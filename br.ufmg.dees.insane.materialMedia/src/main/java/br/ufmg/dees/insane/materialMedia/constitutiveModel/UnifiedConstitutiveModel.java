@@ -203,7 +203,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			((ElastoPlasticConstitutiveModelFilter) this.getFilter()).getReturnMappingAlgorithm().returnMappingAlgorithm(e, ((ElastoPlasticConstitutiveModelFilter) this.getFilter()), am, mat, cv, previous);
 			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
 			stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-		}else if (this.getFilter() instanceof SLFEPCMOttosen) {
+		} else if (this.getFilter() instanceof SLFEPCMOttosen) {
 			((ElastoPlasticConstitutiveModelFilter) this.getFilter()).getReturnMappingAlgorithm().returnMappingAlgorithm(e, ((ElastoPlasticConstitutiveModelFilter) this.getFilter()), am, mat, cv, previous);
 			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
 			//IVector a = am.getActiveDualInternalVariablesVector(s.getTensor());

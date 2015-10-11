@@ -36,31 +36,35 @@ import java.util.ArrayList;
 import java.util.Map;
 
 /**
- * A double precision, general, dynamically re-sizable, two-dimensional matrix class. Row and column
+ * A double precision, general, dynamically re-sizable, two-dimensional matrix
+ * class. Row and column
  * numbering begins with zero. The representation is row major.
  * 
- * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Samuel Silva Penna, Felipe Felix, Alexandre Lopes,
- * Marcella Andrade, Ramon P Silva
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Samuel Silva Penna,
+ *         Felipe Felix, Alexandre Lopes,
+ *         Marcella Andrade, Ramon P Silva
  * @since May 2004, last modified June 2015.
  */
 public class IMatrix implements Serializable, Cloneable {
-  
+
 	private static final long serialVersionUID = 1L;
 	//private static final Exception Exception = null;
 	private int numRow;
 	private int numCol;
 	private double[][] matrix;
-	
+
 	/**
 	 * Default constructor.
 	 */
 	public IMatrix() {
-    	  numRow = 1;
-    	  numCol = 1;
-      }
-	
+		numRow = 1;
+		numCol = 1;
+	}
+
 	/**
-	 * Constructs a new IMatrix and copies the initial values from the parameter matrix.
+	 * Constructs a new IMatrix and copies the initial values from the parameter
+	 * matrix.
+	 * 
 	 * @param matrix the source of the initial values of the new IMatrix
 	 */
 	public IMatrix(IMatrix matrix) {
@@ -76,6 +80,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Constructs a new IMatrix initialized to the values in the matrix array.
+	 * 
 	 * @param matrix array.
 	 */
 	public IMatrix(double[][] matrix) {
@@ -91,6 +96,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Constructs an nRow by nCol identity matrix.
+	 * 
 	 * @param nRow number of rows in this matrix.
 	 * @param nCol number of columns in this matrix.
 	 */
@@ -102,6 +108,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Sets the value of this matrix to sum of itself and matrix m1.
+	 * 
 	 * @param m1 the other matrix
 	 */
 	public final void add(IMatrix m1) {
@@ -110,14 +117,16 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 		for (int i = 0; i < this.getNumRow(); i++) {
 			for (int j = 0; j < this.getNumCol(); j++) {
-//				this.matrix[i][j] += m1.getElement(i, j);
+				//				this.matrix[i][j] += m1.getElement(i, j);
 				this.setElement(i, j, this.getElement(i, j) + m1.getElement(i, j));
 			}
 		}
 	}
-	
+
 	/**
-	 * Evaluates the sum two matrices and returns a new matrix without changing the matrices used for calculation.
+	 * Evaluates the sum two matrices and returns a new matrix without changing
+	 * the matrices used for calculation.
+	 * 
 	 * @param m2 the second given matrix.
 	 * @return The sum in a new matrix (new toReturn = this + m2).
 	 */
@@ -136,6 +145,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Sets the value of this matrix to the matrix sum of matrices m1 and m2.
+	 * 
 	 * @param m1 the first matrix
 	 * @param m2 the second matrix
 	 */
@@ -154,7 +164,9 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Adds the value of the matrix m to current this matrix starting in the row and column specified.
+	 * Adds the value of the matrix m to current this matrix starting in the row
+	 * and column specified.
+	 * 
 	 * @param m the matrix to add
 	 * @param row the row where the m2 will be add
 	 * @param col the column where the m2 will be add
@@ -165,17 +177,19 @@ public class IMatrix implements Serializable, Cloneable {
 		for (int i = row; i < row + m.getNumRow(); i++) {
 			b = 0;
 			for (int j = col; j < col + m.getNumCol(); j++) {
-//				this.matrix[i][j] = this.matrix[i][j] + m.getElement(a, b);
+				//				this.matrix[i][j] = this.matrix[i][j] + m.getElement(a, b);
 				this.setElement(i, j, this.getElement(i, j) + m.getElement(a, b));
 				b++;
 			}
 			a++;
 		}
 	}
-	
+
 	/**
-	 * Sets the value of this matrix to sum of itself and the value of the parameter. This value is
+	 * Sets the value of this matrix to sum of itself and the value of the
+	 * parameter. This value is
 	 * added on the diagonal of the matrix.
+	 * 
 	 * @param e value to be added
 	 */
 	public final void addPerturbDiag(double e) {
@@ -184,10 +198,11 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 	}
 
-
 	/**
-	 * This method defines the square root for DIAGONAL matrices. ATENTION: if the diagonal of the
-	 * matrix contains any negative value, this method terminates the execution of the program.
+	 * This method defines the square root for DIAGONAL matrices. ATENTION: if
+	 * the diagonal of the
+	 * matrix contains any negative value, this method terminates the execution
+	 * of the program.
 	 */
 	public void sqrt() {
 		int i = 0;
@@ -197,23 +212,24 @@ public class IMatrix implements Serializable, Cloneable {
 					throw new Exception();
 				}
 				this.getMatrix()[i][i] = Math.sqrt(this.getMatrix()[i][i]);
-			} 
+			}
 		} catch (Exception e) {
 			System.out.println("IMatrix.sqrt(): element " + i + "," + i + " is negative");
 			System.exit(0);
 		}
-		
-//		for (int i = 0; i < this.getNumRow(); i++) {
-//			if (this.getElement(i, i) >= 0) {
-//				this.getMatrix()[i][i] = Math.sqrt(this.getMatrix()[i][i]);
-//			} else {
-//				this.getMatrix()[i][i] = 0;
-//			}
-//		}
+
+		//		for (int i = 0; i < this.getNumRow(); i++) {
+		//			if (this.getElement(i, i) >= 0) {
+		//				this.getMatrix()[i][i] = Math.sqrt(this.getMatrix()[i][i]);
+		//			} else {
+		//				this.getMatrix()[i][i] = 0;
+		//			}
+		//		}
 	}
 
 	/**
-	 * This method divides the current matrix by the matrix given as parameter, term by term.
+	 * This method divides the current matrix by the matrix given as parameter,
+	 * term by term.
 	 * 
 	 * @param m a matrix.
 	 */
@@ -228,7 +244,8 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * This method divides the matrix m1 by the matrix m2, both given as parameters.
+	 * This method divides the matrix m1 by the matrix m2, both given as
+	 * parameters.
 	 * 
 	 * @param m1 the first matrix.
 	 * @param m2 the second matrix.
@@ -265,8 +282,10 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Returns true if the Object o1 is of type IMatrix and all of the data members of o1 are equal
+	 * Returns true if the Object o1 is of type IMatrix and all of the data
+	 * members of o1 are equal
 	 * to the corresponding data members in this IMatrix.
+	 * 
 	 * @param obj The object with which the comparison is made
 	 * @return true or false
 	 */
@@ -309,6 +328,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Places the values of the specified column into the array parameter.
+	 * 
 	 * @param col the target column number
 	 * @param array the array into which the column values will be placed
 	 */
@@ -320,6 +340,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Places the values of the specified column into the vector parameter.
+	 * 
 	 * @param col the target column number
 	 * @param vector the vector into which the column values will be placed
 	 */
@@ -331,6 +352,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Returns a column of the matrix as an IVector.
+	 * 
 	 * @param col the target column number
 	 * @return a column of the matrix as an IVector
 	 */
@@ -344,6 +366,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Places the values of the specified row into the array parameter.
+	 * 
 	 * @param row the target column number
 	 * @param array the array into which the row values will be placed
 	 */
@@ -355,6 +378,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Places the values of the specified row into the vector parameter.
+	 * 
 	 * @param row the target column number
 	 * @param vector the vector into which the row values will be placed
 	 */
@@ -366,6 +390,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Places the values of the specified row into the vector parameter.
+	 * 
 	 * @param row index.
 	 * @return the row.
 	 */
@@ -379,6 +404,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Places the values of the specified row into the vector parameter.
+	 * 
 	 * @param row the target column number
 	 * @return An ArrayList with the row
 	 */
@@ -389,9 +415,10 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 		return a;
 	}
-	
+
 	/**
 	 * Places the values of the specified row into the vector parameter.
+	 * 
 	 * @param row the target column number
 	 * @return A vector with the row
 	 */
@@ -405,6 +432,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Retrieves the value at the specified row and column of this matrix.
+	 * 
 	 * @param row the row number to be retrieved (zero indexed)
 	 * @param column the column number to be retrieved (zero indexed)
 	 * @return the value at the indexed element
@@ -415,23 +443,25 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Returns the number of columns in this matrix.
+	 * 
 	 * @return number of columns in this matrix
 	 */
 	public int getNumCol() {
 		return numCol;
 	}
 
-	
 	/**
 	 * Sets the number of columns of this matrix.
+	 * 
 	 * @param m the number of columns of this matrix.
 	 */
 	public void setNumCol(int m) {
 		this.numCol = m;
 	}
-	
+
 	/**
 	 * Sets the number of rows of this matrix.
+	 * 
 	 * @param n the number of rows of this matrix.
 	 */
 	public void setNumRow(int n) {
@@ -440,6 +470,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Returns the number of rows in this matrix.
+	 * 
 	 * @return number of rows in this matrix
 	 */
 	public int getNumRow() {
@@ -447,7 +478,8 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Subtracts this matrix from the identity matrix and puts the values back into this (this = I -
+	 * Subtracts this matrix from the identity matrix and puts the values back
+	 * into this (this = I -
 	 * this).
 	 */
 	public final void identityMinus() {
@@ -458,6 +490,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Calculates the determinant of this matrix using LU decomposition.
+	 * 
 	 * @return the determinant of this matrix.
 	 */
 	public double determinantLU() {
@@ -524,13 +557,20 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * LU Decomposition: this matrix must be a square matrix and the LU IMatrix parameter must be
-	 * the same size as this matrix. The matrix LU will be overwritten as the combination of a lower
-	 * diagonal and upper diagonal matrix decomposition of this matrix; the diagonal elements of L
-	 * (unity) are not stored. The IVector parameter records the row permutation effected by the
-	 * partial pivoting, and is used as a parameter to the IVector method LUDBackSolve to solve sets
+	 * LU Decomposition: this matrix must be a square matrix and the LU IMatrix
+	 * parameter must be
+	 * the same size as this matrix. The matrix LU will be overwritten as the
+	 * combination of a lower
+	 * diagonal and upper diagonal matrix decomposition of this matrix; the
+	 * diagonal elements of L
+	 * (unity) are not stored. The IVector parameter records the row permutation
+	 * effected by the
+	 * partial pivoting, and is used as a parameter to the IVector method
+	 * LUDBackSolve to solve sets
 	 * of linear equations.
-	 * @param lu The matrix into which the lower and upper decompositions will be placed.
+	 * 
+	 * @param lu The matrix into which the lower and upper decompositions will
+	 *        be placed.
 	 * @param permutation The row permutation effected by the partial pivoting
 	 */
 	public final void lud(IMatrix lu, IVector permutation) {
@@ -596,12 +636,18 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * LU Decomposition: this matrix must be a square matrix and the LU IMatrix parameter must be
-	 * the same size as this matrix. The matrix LU will be overwritten as the combination of a lower
-	 * diagonal and upper diagonal matrix decomposition of this matrix; the diagonal elements of L
-	 * (unity) are not stored. The IVector parameter records the row permutation effected by the
-	 * partial pivoting, and is used as a parameter to the IVector method LUDBackSolve to solve sets
+	 * LU Decomposition: this matrix must be a square matrix and the LU IMatrix
+	 * parameter must be
+	 * the same size as this matrix. The matrix LU will be overwritten as the
+	 * combination of a lower
+	 * diagonal and upper diagonal matrix decomposition of this matrix; the
+	 * diagonal elements of L
+	 * (unity) are not stored. The IVector parameter records the row permutation
+	 * effected by the
+	 * partial pivoting, and is used as a parameter to the IVector method
+	 * LUDBackSolve to solve sets
 	 * of linear equations.
+	 * 
 	 * @param permutation The row permutation effected by the partial pivoting
 	 */
 	public final void ludOwr(IVector permutation) {
@@ -658,10 +704,14 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Cholesky Decomposition: this matrix must be a symetric square matrix and the L IMatrix
-	 * parameter must be the same size as this matrix. The matrix L will be overwritten as the lower
-	 * diagonal matrix obtained from the decompostion of this matrix; The upper diagonal matrix is
+	 * Cholesky Decomposition: this matrix must be a symetric square matrix and
+	 * the L IMatrix
+	 * parameter must be the same size as this matrix. The matrix L will be
+	 * overwritten as the lower
+	 * diagonal matrix obtained from the decompostion of this matrix; The upper
+	 * diagonal matrix is
 	 * the transpose of the lower diagonal one.
+	 * 
 	 * @param l The matrix into which the lower decomposition will be placed.
 	 */
 	public final void choleskyD(IMatrix l) {
@@ -737,7 +787,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 		IMatrix l = new IMatrix(this.getNumRow(), this.getNumCol());
 		l.setIdentity();
-		
+
 		double det = 1;
 		int n = l.getNumRow() - 1;
 
@@ -771,9 +821,11 @@ public class IMatrix implements Serializable, Cloneable {
 		return det;
 	}
 
-	
 	/**
-	 * Evaluates the multiplication of this matrix with an IVector, returning a new vector without changing the matrix or the vector used for calculation.
+	 * Evaluates the multiplication of this matrix with an IVector, returning a
+	 * new vector without changing the matrix or the vector used for
+	 * calculation.
+	 * 
 	 * @param v1 the given vector.
 	 * @return The result in a new IVector (new IVector toReturn = this * v1).
 	 */
@@ -789,9 +841,11 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 		return aux;
 	}
-	
+
 	/**
-	 * Equivalent to multiply two matrix, take just the values on diagonal and put them in a vector. 
+	 * Equivalent to multiply two matrix, take just the values on diagonal and
+	 * put them in a vector.
+	 * 
 	 * @param m the first matrix to be multiplied.
 	 * @return a vector with just the diagonal values from this multiplication
 	 */
@@ -809,8 +863,10 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Sets the value of this matrix to the result of multiplying itself with matrix m1 (this = this
+	 * Sets the value of this matrix to the result of multiplying itself with
+	 * matrix m1 (this = this
 	 * * m1).
+	 * 
 	 * @param m1 the other matrix
 	 */
 	public final void mul(IMatrix m1) {
@@ -832,59 +888,70 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 	}
-	
+
 	/**
-	 * Evaluates the multiplication of .this matrix with the given 'm1' matrix using multiple threads.
-	 * Sets the results of the multiplication to .this matrix, i.e. [ this = this * m1 ].
+	 * Evaluates the multiplication of .this matrix with the given 'm1' matrix
+	 * using multiple threads.
+	 * Sets the results of the multiplication to .this matrix, i.e. [ this =
+	 * this * m1 ].
+	 * 
 	 * @param m1 the other matrix
 	 */
 	public final void mulInMultipleThreads(IMatrix m1) {
-		
-			if (this.getNumCol() != m1.getNumRow()) { throw (new MismatchedSizeException()); }
-			
-			final int n = this.getNumCol();
-			final int ti = this.getNumRow();
-			final int tj = m1.getNumCol();
-			
-			final double[][] in1 = this.getMatrix();
-			final double[][] in2 = m1.getMatrix();	
 
-			this.setMatrix(new double[ti][tj]);
-			this.setSize(ti, tj);
+		if (this.getNumCol() != m1.getNumRow()) {
+			throw (new MismatchedSizeException());
+		}
 
-			Thread[] threads = new Thread[ti];
-			
-			for (int i = 0; i < ti; i++) {
-				
-				final int row = i;
-				
-				threads[row] = new Thread() {
-					
-					@Override
-					public void run() {
-						for (int j = 0; j < tj; j++) {
-							for (int k = 0; k < n; k++) {
-								matrix[row][j] += in1[row][k] * in2[k][j];
-							}
+		final int n = this.getNumCol();
+		final int ti = this.getNumRow();
+		final int tj = m1.getNumCol();
+
+		final double[][] in1 = this.getMatrix();
+		final double[][] in2 = m1.getMatrix();
+
+		this.setMatrix(new double[ti][tj]);
+		this.setSize(ti, tj);
+
+		Thread[] threads = new Thread[ti];
+
+		for (int i = 0; i < ti; i++) {
+
+			final int row = i;
+
+			threads[row] = new Thread() {
+
+				@Override
+				public void run() {
+					for (int j = 0; j < tj; j++) {
+						for (int k = 0; k < n; k++) {
+							matrix[row][j] += in1[row][k] * in2[k][j];
 						}
 					}
-					
-				};
-				
+				}
+
+			};
+
+		}
+
+		try {
+			for (int i = 0; i < ti; i++) {
+				threads[i].start();
 			}
-			
-			try {				
-				for (int i = 0; i < ti; i++) { threads[i].start(); }
-				for (int i = 0; i < ti; i++) { threads[i].join(); }				
-			} catch (Exception e) { e.printStackTrace(); }
+			for (int i = 0; i < ti; i++) {
+				threads[i].join();
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 
 	}
-	
 
-	
 	/**
-	 * Sets the value of this matrix to the result of multiplying itself with matrix m1 (this = this
-	 *  m1).
+	 * Sets the value of this matrix to the result of multiplying itself with
+	 * matrix m1 (this = this
+	 * m1).
+	 * 
 	 * @param m1 m1
 	 * @return matrix.
 	 */
@@ -902,10 +969,12 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 		return aux;
 	}
-	
+
 	/**
-	 * Sets the value of this matrix to the result of multiplying the two argument matrices together
+	 * Sets the value of this matrix to the result of multiplying the two
+	 * argument matrices together
 	 * (this = m1 * m2).
+	 * 
 	 * @param m1 the first matrix
 	 * @param m2 the second matrix
 	 */
@@ -925,8 +994,11 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Computes the outer product of the two vectors; multiplies the the first vector by the
-	 * transpose of the second vector and places the matrix result into this matrix.
+	 * Computes the outer product of the two vectors; multiplies the the first
+	 * vector by the
+	 * transpose of the second vector and places the matrix result into this
+	 * matrix.
+	 * 
 	 * @param v1 the first vector, treated as a column vector
 	 * @param v2 the second vector, treated as a row vector
 	 */
@@ -943,10 +1015,14 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * This method normalizes the principal diagonal of the matrix given as parameter. This means
-	 * that this matrix is pre and post multiplied by the vector givens as parameter. The operation
-	 * done by this algorithm is equivalent to the following: TKT This method is used in the Babuska
+	 * This method normalizes the principal diagonal of the matrix given as
+	 * parameter. This means
+	 * that this matrix is pre and post multiplied by the vector givens as
+	 * parameter. The operation
+	 * done by this algorithm is equivalent to the following: TKT This method is
+	 * used in the Babuska
 	 * Solver method.
+	 * 
 	 * @param t Vector T. Tij = 1/Kij.
 	 * @param k Stiffness matrix.
 	 */
@@ -960,7 +1036,8 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * This method decomposes the current matrix using the Cholesky Incomplete Decomposition Method.
+	 * This method decomposes the current matrix using the Cholesky Incomplete
+	 * Decomposition Method.
 	 */
 	public void cholInc() {
 		int n = this.getNumCol();
@@ -996,7 +1073,9 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * This method uses the cholesky incomplete decomposition to create a preconditioner matrix M.
+	 * This method uses the cholesky incomplete decomposition to create a
+	 * preconditioner matrix M.
+	 * 
 	 * @return The Matrix M of the Cholesky's Incomplete Preconditioner M = LL'
 	 */
 	public IMatrix incompleteCholeskyPreconditioner() {
@@ -1010,8 +1089,10 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Multiplies the transpose of matrix m1 times the transpose of matrix m2, and places the result
+	 * Multiplies the transpose of matrix m1 times the transpose of matrix m2,
+	 * and places the result
 	 * into this.
+	 * 
 	 * @param m1 The matrix on the left hand side of the multiplication
 	 * @param m2 The matrix on the right hand side of the multiplication
 	 */
@@ -1029,7 +1110,9 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Multiplies the transpose of matrix m1 times matrix m2, and places the result into this.
+	 * Multiplies the transpose of matrix m1 times matrix m2, and places the
+	 * result into this.
+	 * 
 	 * @param m1 The matrix on the left hand side of the multiplication
 	 * @param m2 The matrix on the right hand side of the multiplication
 	 */
@@ -1044,7 +1127,9 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Multiplies matrix m1 times the transpose of matrix m2, and places the result into this.
+	 * Multiplies matrix m1 times the transpose of matrix m2, and places the
+	 * result into this.
+	 * 
 	 * @param m1 The matrix on the left hand side of the multiplication
 	 * @param m2 The matrix on the right hand side of the multiplication
 	 */
@@ -1070,7 +1155,9 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Sets the value of this matrix equal to the negation of the IMatrix parameter.
+	 * Sets the value of this matrix equal to the negation of the IMatrix
+	 * parameter.
+	 * 
 	 * @param m1 The source matrix
 	 */
 	public final void negate(IMatrix m1) {
@@ -1085,9 +1172,13 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Sets the value of this matrix to the values found in the array parameter. The values are
-	 * copied in one row at a time, in row major fashion. The array should be at least equal in
-	 * length to the number of matrix rows times the number of matrix columns in this matrix.
+	 * Sets the value of this matrix to the values found in the array parameter.
+	 * The values are
+	 * copied in one row at a time, in row major fashion. The array should be at
+	 * least equal in
+	 * length to the number of matrix rows times the number of matrix columns in
+	 * this matrix.
+	 * 
 	 * @param matrix the row major source array
 	 */
 	public final void set(double[] matrix) {
@@ -1105,6 +1196,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Sets the value of this matrix to the values found in matrix m1.
+	 * 
 	 * @param m1 the source matrix
 	 */
 	public final void set(IMatrix m1) {
@@ -1120,7 +1212,9 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Copy the values from the array into the specified column of this matrix.
-	 * @param col the column of this matrix into which the array values will be copied
+	 * 
+	 * @param col the column of this matrix into which the array values will be
+	 *        copied
 	 * @param array the source array
 	 */
 	public final void setColumn(int col, double[] array) {
@@ -1131,7 +1225,9 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Copy the values from the vector into the specified column of this matrix.
-	 * @param col the column of this matrix into which the array values will be copied
+	 * 
+	 * @param col the column of this matrix into which the array values will be
+	 *        copied
 	 * @param vector the source vector
 	 */
 	public final void setColumn(int col, IVector vector) {
@@ -1142,6 +1238,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Modifies the value at the specified row and column of this matrix.
+	 * 
 	 * @param row the row number to be modified (zero indexed)
 	 * @param column the column number to be modified (zero indexed)
 	 * @param value the new matrix element value
@@ -1149,9 +1246,10 @@ public class IMatrix implements Serializable, Cloneable {
 	public void setElement(int row, int column, double value) {
 		this.matrix[row][column] = value;
 	}
-	
+
 	/**
 	 * Adds the value at the specified row and column of this matrix.
+	 * 
 	 * @param row the row number to be added (zero indexed)
 	 * @param column the column number to be added (zero indexed)
 	 * @param value to be added
@@ -1177,7 +1275,9 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Copy the values from the array into the specified row of this matrix.
-	 * @param row the row of this matrix into which the array values will be copied.
+	 * 
+	 * @param row the row of this matrix into which the array values will be
+	 *        copied.
 	 * @param array the source array
 	 */
 	public final void setRow(int row, double[] array) {
@@ -1188,7 +1288,9 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Copy the values from the vector into the specified row of this matrix.
-	 * @param row the row of this matrix into which the array values will be copied
+	 * 
+	 * @param row the row of this matrix into which the array values will be
+	 *        copied
 	 * @param vector the source vector
 	 */
 	public final void setRow(int row, IVector vector) {
@@ -1199,6 +1301,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Sets this matrix to a uniform scale matrix; all of the values are reset.
+	 * 
 	 * @param scale The new scale value
 	 */
 	public final void setScale(double scale) {
@@ -1210,9 +1313,12 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Changes the size of this matrix dynamically. If the size is increased no data values will be
-	 * lost. If the size is decreased, only those data values whose matrix positions were eliminated
+	 * Changes the size of this matrix dynamically. If the size is increased no
+	 * data values will be
+	 * lost. If the size is decreased, only those data values whose matrix
+	 * positions were eliminated
 	 * will be lost.
+	 * 
 	 * @param nRow number of desired rows in this matrix
 	 * @param nCol number of desired columns in this matrix
 	 */
@@ -1265,8 +1371,10 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Sets the value of this matrix to the matrix difference of itself and matrix m1 (this = this -
+	 * Sets the value of this matrix to the matrix difference of itself and
+	 * matrix m1 (this = this -
 	 * m1).
+	 * 
 	 * @param m1 the other matrix
 	 */
 	public final void sub(IMatrix m1) {
@@ -1281,8 +1389,10 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Sets the value of this matrix to the matrix difference of matrices m1 and m2 (this = m1 -
+	 * Sets the value of this matrix to the matrix difference of matrices m1 and
+	 * m2 (this = m1 -
 	 * m2).
+	 * 
 	 * @param m1 the first matrix
 	 * @param m2 the second matrix
 	 */
@@ -1299,28 +1409,29 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 	}
-	
+
 	/**
 	 * Subtraction of this matrix by m2 such as return = this - m2.
+	 * 
 	 * @param m2 the second matrix
 	 * @return aux.
 	 */
 	public final IMatrix sub2(IMatrix m2) {
-		
+
 		if (this.getNumRow() != m2.getNumRow() || this.getNumCol() != m2.getNumCol()) {
 			throw (new MismatchedSizeException());
 		}
-		
+
 		IMatrix aux = new IMatrix(this.getNumRow(), this.getNumCol());
-		
+
 		for (int i = 0; i < this.numRow; i++) {
 			for (int j = 0; j < this.numCol; j++) {
 				aux.getMatrix()[i][j] = this.getElement(i, j) - m2.getElement(i, j);
 			}
 		}
-		
+
 		return aux;
-		
+
 	}
 
 	/**
@@ -1337,7 +1448,8 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Transposes this matrix in place without the creation of an auxiliary matrix.
+	 * Transposes this matrix in place without the creation of an auxiliary
+	 * matrix.
 	 */
 	public final void transpose2() { // -----------------------------------
 		double aux = 0;
@@ -1356,6 +1468,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Return the Transpose matrix.
+	 * 
 	 * @return transposed matrix
 	 */
 	public final IMatrix transpose3() {
@@ -1370,6 +1483,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Places the matrix values of the transpose of matrix m1 into this matrix.
+	 * 
 	 * @param m1 the matrix to be transposed (but not modified)
 	 */
 	public final void transpose(IMatrix m1) {
@@ -1382,17 +1496,23 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Copies a sub-matrix derived from this matrix into the target matrix. The upper left of the
-	 * sub-matrix is located at (rowSource, colSource); The lower right of the sub-matrix is located
-	 * at (lastRowSource,lastColSource). The sub-matrix is copied into the the target matrix
+	 * Copies a sub-matrix derived from this matrix into the target matrix. The
+	 * upper left of the
+	 * sub-matrix is located at (rowSource, colSource); The lower right of the
+	 * sub-matrix is located
+	 * at (lastRowSource,lastColSource). The sub-matrix is copied into the the
+	 * target matrix
 	 * starting at (rowDest, colDest).
+	 * 
 	 * @param rowSource the top-most row of the sub-matrix
 	 * @param colSource the left-most column of the sub-matrix
 	 * @param numRow the number of rows in the sub-matrix
 	 * @param numCol the number of columns in the sub-matrix
-	 * @param rowDest the top-most row of the position of the copied sub-matrix within the target
+	 * @param rowDest the top-most row of the position of the copied sub-matrix
+	 *        within the target
 	 *        matrix
-	 * @param colDest the left-most column of the position of the copied sub-matrix within the
+	 * @param colDest the left-most column of the position of the copied
+	 *        sub-matrix within the
 	 *        target matrix
 	 * @param target the matrix into which the sub-matrix will be copied
 	 */
@@ -1406,6 +1526,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Places the column matrix values into a vector.
+	 * 
 	 * @return The vector containing the column matrix values (but not modified)
 	 */
 	public final IVector toVector() {
@@ -1418,7 +1539,9 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Places the matrix values into a vector row by row.
-	 * @return The vector containing the matrix values row by row (but not modified)
+	 * 
+	 * @return The vector containing the matrix values row by row (but not
+	 *         modified)
 	 */
 	public final IVector toVectorByRow() {
 		IVector v = new IVector(this.getNumRow() * this.getNumCol());
@@ -1434,7 +1557,9 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Places the matrix values into a vector column by column.
-	 * @return The vector containing the matrix values column by column (but not modified)
+	 * 
+	 * @return The vector containing the matrix values column by column (but not
+	 *         modified)
 	 */
 	public final IVector toVectorByColumn() {
 		IVector v = new IVector(this.getNumRow() * this.getNumCol());
@@ -1451,7 +1576,8 @@ public class IMatrix implements Serializable, Cloneable {
 	/**
 	 * Places the matrix values into a array of doubles.
 	 * 
-	 * @return The array of doubles containing the matrix values (but not modified)
+	 * @return The array of doubles containing the matrix values (but not
+	 *         modified)
 	 */
 	public final double[][] toDoubleArray() {
 		double[][] d = new double[this.getNumRow()][this.getNumCol()];
@@ -1465,6 +1591,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Scales this matrix by the scale factor s.
+	 * 
 	 * @param s the scalar value
 	 */
 	public final void scale(double s) {
@@ -1477,6 +1604,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Scales this matrix by the scale factor s.
+	 * 
 	 * @param s the scalar value
 	 * @return scaled matrix.
 	 */
@@ -1484,15 +1612,17 @@ public class IMatrix implements Serializable, Cloneable {
 		IMatrix m = new IMatrix(this.getNumRow(), this.getNumCol());
 		for (int i = 0; i < this.getNumRow(); i++) {
 			for (int j = 0; j < this.getNumCol(); j++) {
-				m.setElement(i, j,  this.getElement(i, j) * s);
+				m.setElement(i, j, this.getElement(i, j) * s);
 			}
 		}
 		return m;
 	}
-	
+
 	/**
-	 * Sets the value of this matrix to the scalar multiplication of the scale factor with the
+	 * Sets the value of this matrix to the scalar multiplication of the scale
+	 * factor with the
 	 * matrix m1.
+	 * 
 	 * @param s the scalar value
 	 * @param m1 the source matrix
 	 */
@@ -1506,9 +1636,10 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 	}
-	
+
 	/**
 	 * Returns the inverse of any square matrix.
+	 * 
 	 * @return The inverse matrix of this matrix
 	 */
 	public final IMatrix inverse() {
@@ -1527,6 +1658,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Returns the inverse of this triangle lower matrix.
+	 * 
 	 * @return The inverse matrix
 	 */
 	public final IMatrix inverseTriangleLower() {
@@ -1555,6 +1687,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Returns the inverse of this triangle upper matrix.
+	 * 
 	 * @return The inverse matrix
 	 */
 	public final IMatrix inverseTriangleUpper() {
@@ -1582,8 +1715,10 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * LU Decomposition for generic method with lii defined This matrix must be a square matrix. The
+	 * LU Decomposition for generic method with lii defined This matrix must be
+	 * a square matrix. The
 	 * parameters matL and matU must be the same size of this matrix.
+	 * 
 	 * @param matL The matrix into which the lower decomposition will be placed.
 	 * @param matU The matrix into which the upper decomposition will be placed.
 	 * @param c matL's value of the diagonal line
@@ -1622,8 +1757,10 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * LU Decomposition for generic method with uii defined This matrix must be a square matrix. The
+	 * LU Decomposition for generic method with uii defined This matrix must be
+	 * a square matrix. The
 	 * parameters matL and matU must be the same size of this matrix.
+	 * 
 	 * @param matL The matrix into which the lower decomposition will be placed.
 	 * @param matU The matrix into which the upper decomposition will be placed.
 	 * @param c matU's value of the diagonal line
@@ -1662,8 +1799,10 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Returns the Kronecker product between this matrix and the matrix b. The Kronecker product
+	 * Returns the Kronecker product between this matrix and the matrix b. The
+	 * Kronecker product
 	 * creates higher dimensional objects.
+	 * 
 	 * @param b The other matrix
 	 * @return The Kronecker product.
 	 */
@@ -1713,6 +1852,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Returns the inverse of any square matrix.
+	 * 
 	 * @return The inverse matrix of this matrix
 	 */
 	public final IMatrix pseudoInverse() {
@@ -1726,9 +1866,13 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * If the number of rows of this matrix is equal the number of rows of provided follower matrix,
-	 * then attaches the provided matrix (follower) at right side of this matrix.
-	 * @param follower The provided matrix to append at right side of this matrix.
+	 * If the number of rows of this matrix is equal the number of rows of
+	 * provided follower matrix,
+	 * then attaches the provided matrix (follower) at right side of this
+	 * matrix.
+	 * 
+	 * @param follower The provided matrix to append at right side of this
+	 *        matrix.
 	 */
 	public void followedByAtRight(IMatrix follower) {
 		IMatrix answer = null;
@@ -1762,8 +1906,11 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * If the number of columns of this matrix is equal the number of columns of provided follower
-	 * matrix, then attaches the provided matrix (follower) at lower side of this matrix.
+	 * If the number of columns of this matrix is equal the number of columns of
+	 * provided follower
+	 * matrix, then attaches the provided matrix (follower) at lower side of
+	 * this matrix.
+	 * 
 	 * @param follower The provided matrix to append at bottom of this matrix.
 	 */
 	public void followedByBottom(IMatrix follower) {
@@ -1799,6 +1946,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Trims this matrix to fit in the nRow, nCol matrix.
+	 * 
 	 * @param nRow new row number.
 	 * @param nCol new col number.
 	 */
@@ -1822,9 +1970,10 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 	}
-	
+
 	/**
 	 * This method returns an IMatrix which is part of this IMatrix.
+	 * 
 	 * @param iRow A integer which marks the initial row.
 	 * @param iCol A integer which marks the initial column.
 	 * @param fRow A integer which marks the final row.
@@ -1837,7 +1986,7 @@ public class IMatrix implements Serializable, Cloneable {
 		IMatrix mSel = new IMatrix(fRow - iRow, fCol - iCol);
 		for (int i = 0; i < newRow; i++) {
 			for (int j = 0; j < newCol; j++) {
-				mSel.setElement(i, j, this.getElement(iRow + i, iCol + j));			
+				mSel.setElement(i, j, this.getElement(iRow + i, iCol + j));
 			}
 		}
 		return mSel;
@@ -1845,6 +1994,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * This method returns the getMatrix.
+	 * 
 	 * @return the matrix
 	 */
 	public double[][] getMatrix() {
@@ -1853,6 +2003,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * This method sets the double[][].
+	 * 
 	 * @param matrix the matrix to set
 	 */
 	public void setMatrix(double[][] matrix) {
@@ -1861,6 +2012,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Prints this matrix using text as header.
+	 * 
 	 * @param text A header text.
 	 */
 	public void write(String text) {
@@ -1882,6 +2034,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Dumps this matrix.
+	 * 
 	 * @param msg A message to pass along.
 	 */
 	public void dump(String msg) {
@@ -1895,13 +2048,13 @@ public class IMatrix implements Serializable, Cloneable {
 			double aij;
 			int count;
 			for (int j = 0; j < getNumCol(); j++) {
-				count = 0; 
-//				System.out.printf("*** column %d\n", j);
+				count = 0;
+				//				System.out.printf("*** column %d\n", j);
 				System.out.printf("*** column %d: ", j);
 				for (int i = 0; i < getNumRow(); i++) {
 					aij = getElement(i, j);
 					if (aij != 0) {
-//						System.out.printf("%2d %2d %31.24E\n", i, j, aij);
+						//						System.out.printf("%2d %2d %31.24E\n", i, j, aij);
 						count++;
 					}
 				}
@@ -1909,12 +2062,14 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 	}
-	
+
 	/**
-	 * Dumps the structure of this matrix to a file, i.e., writes 1 if non zero, 0 otherwise.
-	 * @param fileName A file name to write to.
+	 * Dumps the structure of this matrix to a file, i.e., writes 1 if non zero,
+	 * 0 otherwise.
+	 * 
+	 * @throws IOException IOException
 	 */
-	public void  dumpf (String fileName) throws IOException{
+	public void dumpf(String fileName) throws IOException {
 		try {
 			FileWriter output = new FileWriter(fileName, false);
 			PrintWriter line = new PrintWriter(output);
@@ -1925,8 +2080,7 @@ public class IMatrix implements Serializable, Cloneable {
 					line.printf("%d %d", (i + 1), (j + 1));
 					if (this.getElement(i, j) == 0) {
 						line.write(" 0");
-					}
-					else {
+					} else {
 						line.write(" 1");
 					}
 					line.write("\n");
@@ -1940,6 +2094,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Dumps this matrix.
+	 * 
 	 * @param msg A message to pass along.
 	 */
 	public void dumps(String msg) {
@@ -1953,7 +2108,7 @@ public class IMatrix implements Serializable, Cloneable {
 			double aij;
 			int count;
 			for (int j = 0; j < getNumCol(); j++) {
-				count = 0; 
+				count = 0;
 				System.out.printf("*** column %d: ", j);
 				for (int i = 0; i < getNumRow(); i++) {
 					aij = getElement(i, j);
@@ -1965,12 +2120,13 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 	}
-	
+
 	/**
 	 * Constructs an IMatrix from the data structure of a Sparse Matrix.
+	 * 
 	 * @param ap an int[] vector of pointers to columns.
 	 * @param ai an int[] vector of pointers to rows in each column.
-	 * @param ax a double[] vector containing the nonzeros values. 
+	 * @param ax a double[] vector containing the nonzeros values.
 	 */
 	public IMatrix(int[] ap, int[] ai, double[] ax) {
 		numRow = ap.length - 1;
@@ -1982,16 +2138,17 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 	}
-	
+
 	/**
 	 * Constructs an IMatrix from a Sparse Matrix object.
+	 * 
 	 * @param sm the sparse matrix being copied
 	 */
 	public IMatrix(SparseMatrix sm) {
 		double[] ax = sm.getAx();
 		int[] ai = sm.getAi();
 		int[] ap = sm.getAp();
-		
+
 		numRow = ap.length - 1;
 		numCol = numRow;
 		this.matrix = new double[numRow][numCol];
@@ -2001,112 +2158,125 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 	}
-	
+
 	/**
 	 * Delete a specific Row from current Matrix.
-	 * @param mSel the new matrix.
+	 * 
+	 * @param row row
+	 * @return matrix
 	 */
-	public IMatrix delRow(int Row) {
+	public IMatrix delRow(int row) {
 		IMatrix mSel = new IMatrix(this.numRow - 1, this.numCol);
 		int p = 0;
-		for(int i = 0; i < this.numRow; ++i){
-			if (i == Row)
+		for (int i = 0; i < this.numRow; ++i) {
+			if (i == row) {
 				continue;
-			
+			}
 			int q = 0;
-			for(int j = 0; j < this.numCol; ++j){
+			for (int j = 0; j < this.numCol; ++j) {
 				mSel.matrix[p][q] = this.matrix[i][j];
 				++q;
-				}
-			++p;
 			}
-		return mSel; 
-    }
-	
+			++p;
+		}
+		return mSel;
+	}
+
 	/**
 	 * Delete a specific Column from current Matrix.
+	 * 
 	 * @param mSel the new matrix.
 	 */
 	public IMatrix delCol(int Col) {
 		IMatrix mSel = new IMatrix(this.numRow, this.numCol - 1);
 		int p = 0;
-		for(int i = 0; i < this.numRow; ++i){
+		for (int i = 0; i < this.numRow; ++i) {
 			int q = 0;
-			for(int j = 0; j < this.numCol; ++j){
+			for (int j = 0; j < this.numCol; ++j) {
 				if (j == Col)
 					continue;
-				
+
 				mSel.matrix[p][q] = this.matrix[i][j];
 				++q;
-				}
-			++p;
 			}
-		return mSel; 
-    }
-    
-	public IMatrix (double[][] A, int m, int n) {
-		 this.matrix = A;
-		 this.numRow = m;
-		 this.numCol = n;
+			++p;
+		}
+		return mSel;
 	}
-	
-    /** Matrix condition (2 norm)
-	 @return     ratio of largest to smallest singular value.
-	*/
-    public double cond () {
-	   return new SingularValueDecomposition(this).cond();
+
+	public IMatrix(double[][] A, int m, int n) {
+		this.matrix = A;
+		this.numRow = m;
+		this.numCol = n;
 	}
-    
-    /** One norm
-    @return    maximum column sum.
-    */
-    public double norm1 () {
-       double f = 0;
-       for (int j = 0; j < numCol; j++) {
-          double s = 0;
-          for (int i = 0; i < numRow; i++) {
-             s += Math.abs(matrix[i][j]);
-          }
-          f = Math.max(f,s);
-       }
-       return f;
-    }
 
-    /** Two norm
-    @return    maximum singular value.
-    */
-    public double norm2 () {
-       return (new SingularValueDecomposition(this).norm2());
-    }
+	/**
+	 * Matrix condition (2 norm)
+	 * 
+	 * @return ratio of largest to smallest singular value.
+	 */
+	public double cond() {
+		return new SingularValueDecomposition(this).cond();
+	}
 
-    /** Infinity norm
-    @return    maximum row sum.
-    */
-    public double normInf () {
-       double f = 0;
-       for (int i = 0; i < numRow; i++) {
-          double s = 0;
-          for (int j = 0; j < numCol; j++) {
-             s += Math.abs(matrix[i][j]);
-          }
-          f = Math.max(f,s);
-       }
-       return f;
-    }
+	/**
+	 * One norm
+	 * 
+	 * @return maximum column sum.
+	 */
+	public double norm1() {
+		double f = 0;
+		for (int j = 0; j < numCol; j++) {
+			double s = 0;
+			for (int i = 0; i < numRow; i++) {
+				s += Math.abs(matrix[i][j]);
+			}
+			f = Math.max(f, s);
+		}
+		return f;
+	}
 
-    /** Frobenius norm
-    @return    sqrt of sum of squares of all elements.
-    */
-    public double normF () {
-       double f = 0;
-       for (int i = 0; i < numRow; i++) {
-          for (int j = 0; j < numCol; j++) {
-             f = SingularValueDecomposition.hypot(f, matrix[i][j]);
-          }
-       }
-       return f;
-    }
-    
+	/**
+	 * Two norm
+	 * 
+	 * @return maximum singular value.
+	 */
+	public double norm2() {
+		return (new SingularValueDecomposition(this).norm2());
+	}
+
+	/**
+	 * Infinity norm
+	 * 
+	 * @return maximum row sum.
+	 */
+	public double normInf() {
+		double f = 0;
+		for (int i = 0; i < numRow; i++) {
+			double s = 0;
+			for (int j = 0; j < numCol; j++) {
+				s += Math.abs(matrix[i][j]);
+			}
+			f = Math.max(f, s);
+		}
+		return f;
+	}
+
+	/**
+	 * Frobenius norm
+	 * 
+	 * @return sqrt of sum of squares of all elements.
+	 */
+	public double normF() {
+		double f = 0;
+		for (int i = 0; i < numRow; i++) {
+			for (int j = 0; j < numCol; j++) {
+				f = SingularValueDecomposition.hypot(f, matrix[i][j]);
+			}
+		}
+		return f;
+	}
+
 	/**
 	 * Sets this IMatrix to the principal Diagonal.
 	 */

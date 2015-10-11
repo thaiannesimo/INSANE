@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents a ElastoPlastic Drucker Prager constitutive model.
+ * 
  * @author Danilo Bento Oliveira
  * @since 13/09/2010
  */
@@ -49,7 +50,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";
 	public static final String APEX = "APEX";
 	private int numHardeningInternalVar = 1;
-	
+
 	/** Constructs this Constitutive Model. */
 	public SLFEPCMDruckerPrager() {
 
@@ -69,7 +70,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		Tensor nb = this.getElasticTensor(am, mat, cv).ijklDOTkl(n); // nb = strain based
 		return nb;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotentialGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor m = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR));
@@ -100,7 +101,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotentialGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor n = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR));  // n = stress based
+		Tensor n = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR)); // n = stress based
 		double trSig = n.getElement(0, 0) + n.getElement(1, 1) + n.getElement(2, 2);
 		if (trSig != 0) {
 			boolean apex = (Boolean) cv.get(SLFEPCMDruckerPrager.APEX);
@@ -125,8 +126,9 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		}
 		return n;
 	}
+
 	/** {@inheritDoc} */
-	
+
 	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// strain based
 		Tensor m = this.getInelasticPotential(am, mat, cv);
@@ -139,7 +141,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		double alpha = ((IVector) cv.get(SLFEPCMDruckerPrager.ALPHA)).getElement(0);
 		double hsModulus = ((Hardenable) mat).getInelasticModulus(alpha);
 		double dfdq = this.getYieldGradInternalVar(am, mat, cv, null).getElement(0);
-		h.setElement(0, 0, dfdq*hsModulus);
+		h.setElement(0, 0, dfdq * hsModulus);
 
 		h.add(dH);
 		if (hsModulus < 0.0) {
@@ -181,40 +183,42 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		double aux = mat.getMaterialValues(DruckerPrager.MOHR_COULOMB_APROX);
 		double eta = 0.0;
 		//{Meridiano de Tração Theta = 0º}
-		if (aux==1) {
+		if (aux == 1) {
 			eta = (6.0 / Math.sqrt(3.0)) * (Math.sin(phi)) / (3.0 - Math.sin(phi));
 		}
 		//{Meridiano de Compressão Theta = 60º}	
-		if (aux==2) {
+		if (aux == 2) {
 			eta = (6.0 / Math.sqrt(3.0)) * (Math.sin(phi)) / (3.0 + Math.sin(phi));
 		} else {
 			eta = (3.0 * Math.sin(phi)) / Math.sqrt(3.0);
 		}
 		return eta;
 	}
-	
+
 	/**
 	 * @param mat mat.
 	 * @param cv cv.
 	 * @return xsi.
 	 */
-	/*private double getXsi(Material mat, HashMap<Object, Object> cv) {
-		double phi = mat.getMaterialValues(DruckerPrager.FRICTIONAL_ANGLE);
-		double aux = mat.getMaterialValues(DruckerPrager.MOHR_COULOMB_APROX);
-		double xsi = 0.0;
-		//{Meridiano de Tração Theta = 0º}
-		if (aux==1) {
-			xsi = (6.0 / Math.sqrt(3.0)) * (Math.cos(phi)) / (3.0 - Math.sin(phi));
-		}
-		//{Meridiano de Compressão Theta = 60º}	
-		if (aux==2) {
-			xsi = (6.0 / Math.sqrt(3.0)) * (Math.cos(phi)) / (3.0 + Math.sin(phi));
-		} else {
-			xsi = (2.0 * Math.cos(phi)) / Math.sqrt(3.0);
-		}
-		return xsi;
-	}*/
-	
+	/*
+	 * private double getXsi(Material mat, HashMap<Object, Object> cv) {
+	 * double phi = mat.getMaterialValues(DruckerPrager.FRICTIONAL_ANGLE);
+	 * double aux = mat.getMaterialValues(DruckerPrager.MOHR_COULOMB_APROX);
+	 * double xsi = 0.0;
+	 * //{Meridiano de Tração Theta = 0º}
+	 * if (aux==1) {
+	 * xsi = (6.0 / Math.sqrt(3.0)) * (Math.cos(phi)) / (3.0 - Math.sin(phi));
+	 * }
+	 * //{Meridiano de Compressão Theta = 60º}
+	 * if (aux==2) {
+	 * xsi = (6.0 / Math.sqrt(3.0)) * (Math.cos(phi)) / (3.0 + Math.sin(phi));
+	 * } else {
+	 * xsi = (2.0 * Math.cos(phi)) / Math.sqrt(3.0);
+	 * }
+	 * return xsi;
+	 * }
+	 */
+
 	/**
 	 * @param mat mat
 	 * @param cv cv.
@@ -227,7 +231,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		//{Meridiano de Tração Theta = 0º}
 		if (aux == 1) {
 			etat = (6.0 / Math.sqrt(3.0)) * (Math.sin(psi)) / (3.0 - Math.sin(psi));
-			}
+		}
 		//{Meridiano de Compressão Theta = 60º}	
 		if (aux == 2) {
 			etat = (6.0 / Math.sqrt(3.0)) * (Math.sin(psi)) / (3.0 + Math.sin(psi));
@@ -236,9 +240,13 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		}
 		return etat;
 	}
-	
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getLoadingFunction(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getLoadingFunction(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
@@ -251,12 +259,16 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		boolean apex = false;
 		if (a < 0) {
 			apex = false;
-		} 
+		}
 		cv.put(SLFEPCMDruckerPrager.APEX, apex);
 	}
-	
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getLoadingFunction(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getLoadingFunction(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
@@ -266,26 +278,29 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	public double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		boolean apex = (Boolean) cv.get(SLFEPCMDruckerPrager.APEX);
 		if (!apex) {
-		double j2 = this.getJ2(cv);
-		double q = ((IVector) cv.get(SLFEPCMDruckerPrager.INTERNAL_VARIABLES)).getElement(0);
-		Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR));
-		double p = (sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2)) / 3.0;
-		double alpha = p * (this.getEta(mat, cv));
-		double phi = Math.sqrt(j2) + alpha - q; 
-		return phi;
+			double j2 = this.getJ2(cv);
+			double q = ((IVector) cv.get(SLFEPCMDruckerPrager.INTERNAL_VARIABLES)).getElement(0);
+			Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR));
+			double p = (sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2)) / 3.0;
+			double alpha = p * (this.getEta(mat, cv));
+			double phi = Math.sqrt(j2) + alpha - q;
+			return phi;
 		} else {
-		double q = ((IVector) cv.get(SLFEPCMDruckerPrager.INTERNAL_VARIABLES)).getElement(0);
-		Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR));
-		double p = (sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2)) / 3.0;
-		double alpha = p * (this.getEta(mat, cv));
-		double phi =  alpha - q; 
-		return phi;
+			double q = ((IVector) cv.get(SLFEPCMDruckerPrager.INTERNAL_VARIABLES)).getElement(0);
+			Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR));
+			double p = (sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2)) / 3.0;
+			double alpha = p * (this.getEta(mat, cv));
+			double phi = alpha - q;
+			return phi;
 		}
 	}
 
-
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getInternalVariables(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getInternalVariables(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
@@ -298,13 +313,17 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		double h = ((Hardenable) mat).getInelasticModulus(alpha);
 		double sy = mat.getMaterialValues(DruckerPrager.YIELDING);
 		double eta = this.getEta(mat, cv);
-		double kappa = (eta / 3.0 + 1.0 / Math.sqrt(3.0))  * (sy + alpha * h);
+		double kappa = (eta / 3.0 + 1.0 / Math.sqrt(3.0)) * (sy + alpha * h);
 		q.setElement(0, kappa);
 		return q;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
@@ -349,8 +368,12 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		return r;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
@@ -370,10 +393,14 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		}
 		return fYG;
 	}
-//*//
-	
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	//*//
+
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
@@ -386,10 +413,14 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		return r;
 	}
 
-	
-	/**(non-Javadoc).
-	 * Para fluxo plástico não-associativo: Derivada do função potencial pelas variáveis internas.
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * Para fluxo plástico não-associativo: Derivada do função potencial pelas
+	 * variáveis internas.
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
@@ -399,12 +430,16 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	public IVector getYieldGradInternalVar(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector fYGIV = new IVector(1);
 		double eta = this.getEta(mat, cv);
-		fYGIV.setElement(0, (eta / 3.0) + (1.0 / Math.sqrt(3.0)));		
+		fYGIV.setElement(0, (eta / 3.0) + (1.0 / Math.sqrt(3.0)));
 		return fYGIV;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
@@ -422,7 +457,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 			double normM = Math.sqrt(n.ijDOTij(n).getElement(0, 0));
 			// a = s[n+1]ij / norm[s[n+1]ij]
 			Tensor a = n.scale2(1.0 / normM);
-	
+
 			Tensor d = new Tensor(2);
 			d.getTensor().setIdentity();
 			Tensor i = new Tensor(4);
@@ -430,12 +465,12 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 			// i = I(ijkl) = (1/2) * [d(ik) * d(jl) + d(il) * d(jk)]
 			// where d(ij) is the Kronecker Delta
 			i.setTensor((d.ikVECjl(d)).getTensor());
-	
+
 			// aux = 1(ij) VEC 1(kl), where 1(ij) = d(ij) is the
 			// 2nd order identity tensor
 			Tensor aux = d.ijVECkl(d);
 			// aux1 = I(ijkl) - 1(ij) VEC 1(kl)
-	
+
 			Tensor aux1 = i.sub3(aux.scale2(1.0 / 3.0));
 			//		if (am instanceof PlaneStress) {
 			//			Tensor p = new Tensor(4);
@@ -446,17 +481,17 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 			//			p.setValue(3, 3, 3, 3, 2.0);
 			//			aux1 = p;
 			//		}
-	
+
 			// aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
 			//        -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
 			Tensor aux2 = aux1.sub3(a.ijVECkl(a));
 			Tensor d2fds2 = new Tensor(4);
 			// ((1/2) / [(1/2) ^ 0.5] * norm[s[n+1]ij]) * aux2
 			d2fds2 = aux2.scale2(3.0 / (Math.sqrt(3.0) * qvm * 2.0));
-	
+
 			return am.reduceToMatrix(d2fds2);
-				} else {
-		 
+		} else {
+
 			Tensor d = new Tensor(2);
 			d.getTensor().setIdentity();
 			Tensor i = new Tensor(4);
@@ -464,19 +499,23 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 			// i = I(ijkl) = (1/2) * [d(ik) * d(jl) + d(il) * d(jk)]
 			// where d(ij) is the Kronecker Delta
 			i.setTensor((d.ikVECjl(d)).getTensor());
-	
+
 			// aux = 1(ij) VEC 1(kl), where 1(ij) = d(ij) is the
 			// 2nd order identity tensor
 			Tensor aux = d.ijVECkl(d);
 			// aux1 = I(ijkl) - 1(ij) VEC 1(kl)
-	
-			Tensor d2fds2 = i.sub3(aux.scale2(1.0 / 3.0)); 
+
+			Tensor d2fds2 = i.sub3(aux.scale2(1.0 / 3.0));
 			return am.reduceToMatrix(d2fds2);
 		}
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
@@ -488,8 +527,12 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		return am.reduceToMatrix(d2fdq2);
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
@@ -502,8 +545,12 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		return am.reduceToMatrix(d2fdsdq);
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
@@ -516,8 +563,12 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		return am.reduceToMatrix(d2fdqds);
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
@@ -534,8 +585,13 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		return d;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getHeissianMatrix(br.ufmg.dees.insane.util.linearAlgebra.IMatrix, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getHeissianMatrix(br.ufmg.dees.insane.util.linearAlgebra.IMatrix,
+	 *      br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param d matrix
 	 * @param am am
 	 * @param mat mat
@@ -603,8 +659,13 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		return heissian;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getHeissianMatrix(br.ufmg.dees.insane.util.linearAlgebra.IMatrix, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getHeissianMatrix(br.ufmg.dees.insane.util.linearAlgebra.IMatrix,
+	 *      br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param d matrix
 	 * @param am am
 	 * @param mat mat
@@ -654,6 +715,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 
 	/**
 	 * {@inheritDoc}
+	 * 
 	 * @throws Exception
 	 */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
@@ -662,6 +724,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 
 	/**
 	 * The method computes the unload law.
+	 * 
 	 * @param e strain eigenvalues.
 	 * @param am analysis model.
 	 * @param mat material.
@@ -714,7 +777,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		previous.put(SLFEPCMDruckerPrager.LOADING_FUNCTION, new Double(0.0));
 		double k0 = ((DruckerPrager) mat).getMaterialValues(DruckerPrager.YIELDING);
 		previous.put(SLFEPCMDruckerPrager.KAPPA, k0);
-		
+
 		cv.put(SLFEPCMDruckerPrager.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(SLFEPCMDruckerPrager.STRESS_TENSOR, new Tensor(2));
 		cv.put(SLFEPCMDruckerPrager.PLASTIC_STRAIN, new Tensor(2));
@@ -724,7 +787,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		cv.put(SLFEPCMDruckerPrager.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFEPCMDruckerPrager.KAPPA, k0);
 		cv.put(SLFEPCMDruckerPrager.APEX, new Boolean(false));
-		
+
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
 		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
@@ -740,7 +803,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		previous.put(SLFEPCMDruckerPrager.PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.PLASTIC_STRAIN)));
 		previous.put(SLFEPCMDruckerPrager.STRESS_TENSOR, new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR)));
 		previous.put(SLFEPCMDruckerPrager.TOTAL_STRAIN_VECTOR, new IVector((IVector) cv.get(SLFEPCMDruckerPrager.TOTAL_STRAIN_VECTOR)));
-		
+
 	}
 
 }

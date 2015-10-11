@@ -38,8 +38,10 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * This class represents a smeared cracking fixed direction constitutive model with multiples
+ * This class represents a smeared cracking fixed direction constitutive model
+ * with multiples
  * loading functions.
+ * 
  * @author Samuel Silva Penna
  * @since 23/06/2010
  */
@@ -72,12 +74,9 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
 	public static final String LOADING_FUNCTION_2 = "LOADING_FUNCTION_2";
 
 	/** The loading function 1. */
-	public static final String isFirst1 = "isFirst1";
+	public static final String IS_FIRST_1 = "IS_FIRST_1";
 	/** The loading function 1. */
-	public static final String isFirst2 = "isFirst2";
-	
-//	private boolean isFirst1 = true;
-//	private boolean isFirst2 = true;
+	public static final String IS_FIRST_2 = "IS_FIRST_2";
 
 	/** Constructs this Constitutive Model. */
 	public MLFOCMRotationalSCPlaneStressFilter() {
@@ -119,7 +118,7 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
 
 		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
 		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
-		
+
 		double dE1111Dw1 = (e0 / ((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0)) - ((e0 * (v * v) * (w1 - 1.0) * (w2 - 1.0)) / (Math.pow(((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0), 2)));
 		double dE1111Dw2 = -(e0 * (v * v) * (w1 - 1.0) * (w1 - 1.0)) / (Math.pow(((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0), 2));
 		double dE1122Dw1 = ((e0 * (v * v * v) * (w1 - 1.0) * (w2 - 1.0) * (w2 - 1.0)) / (Math.pow(((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0), 2))) - ((e0 * v * (w2 - 1.0)) / ((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0));
@@ -130,7 +129,7 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
 		double dE2222Dw2 = (e0 / ((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0)) - ((e0 * (v * v) * (w1 - 1.0) * (w2 - 1.0)) / (Math.pow(((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0), 2)));
 		double dE1212Dw1 = (-(e0 * (w2 - 1.0)) / (w1 + w2 - 2 * v * (w1 - 1.0) * (w2 - 1.0) - 2.0)) - ((e0 * (w1 - 1.0) * (w2 - 1.0) * (2.0 * v * (w2 - 1.0) - 1.0)) / (Math.pow(w1 + w2 - 2 * v * (w1 - 1.0) * (w2 - 1.0) - 2.0, 2)));
 		double dE1212Dw2 = (-(e0 * (w1 - 1.0)) / (w1 + w2 - 2 * v * (w1 - 1.0) * (w2 - 1.0) - 2.0)) - ((e0 * (w1 - 1.0) * (w2 - 1.0) * (2.0 * v * (w1 - 1.0) - 1.0)) / (Math.pow(w1 + w2 - 2 * v * (w1 - 1.0) * (w2 - 1.0) - 2.0, 2)));
-		
+
 		Tensor mnc = new Tensor(3);
 		mnc.setElement(0, 0, 1.0);
 		mnc.setElement(1, 4, 1.0);
@@ -198,6 +197,7 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
 
 	/**
 	 * The method computes the unload law.
+	 * 
 	 * @param ev strain eigenvalues.
 	 * @param am analysis model.
 	 * @param mat material.
@@ -212,8 +212,7 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
 		double et = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
 		double ec = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C);
 
-		
-		boolean first1 = (Boolean)cv.get(MLFOCMRotationalSCPlaneStressFilter.isFirst1);
+		boolean first1 = (Boolean) cv.get(MLFOCMRotationalSCPlaneStressFilter.IS_FIRST_1);
 		if (first1) {
 			if (currentStrainEigenvalues.getElement(0, 0) >= 0.0) {
 				cv.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_1, et);
@@ -224,7 +223,7 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
 			}
 			first1 = false;
 		}
-		boolean first2 = (Boolean)cv.get(MLFOCMRotationalSCPlaneStressFilter.isFirst2);
+		boolean first2 = (Boolean) cv.get(MLFOCMRotationalSCPlaneStressFilter.IS_FIRST_2);
 		if (first2) {
 			if (currentStrainEigenvalues.getElement(1, 1) >= 0.0) {
 				cv.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_2, et);
@@ -235,8 +234,8 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
 			}
 			first2 = false;
 		}
-		cv.put(MLFOCMRotationalSCPlaneStressFilter.isFirst1,first1);
-		cv.put(MLFOCMRotationalSCPlaneStressFilter.isFirst2,first2);
+		cv.put(MLFOCMRotationalSCPlaneStressFilter.IS_FIRST_1, first1);
+		cv.put(MLFOCMRotationalSCPlaneStressFilter.IS_FIRST_2, first2);
 
 		// Computing the history variable in direction 1.
 		double preMaxStrain = (Double) previous.get(MLFOCMRotationalSCPlaneStressFilter.KAPPA_1);
@@ -421,7 +420,7 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
 		dv[1] = cW2;
 		IVector dam = new IVector(dv);
 		cv.put(Degeneration.DAMAGE_VALUES, dam);
-		
+
 	}
 
 	/** {@inheritDoc} */
@@ -443,7 +442,7 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
 		cv.put(MLFOCMRotationalSCPlaneStressFilter.DW_2, 0.0);
 
 		cv.put(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES, new Tensor(2));
-		IMatrix identity = new IMatrix(3,3);
+		IMatrix identity = new IMatrix(3, 3);
 		identity.setIdentity();
 		cv.put(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX, identity);
 
@@ -465,11 +464,11 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
 		previous.put(MLFOCMRotationalSCPlaneStressFilter.LOADING_FUNCTION_1, 0.0);
 		previous.put(MLFOCMRotationalSCPlaneStressFilter.LOADING_FUNCTION_2, 0.0);
 
-		cv.put(MLFOCMRotationalSCPlaneStressFilter.isFirst1, true);
-		cv.put(MLFOCMRotationalSCPlaneStressFilter.isFirst2, true);
-		previous.put(MLFOCMRotationalSCPlaneStressFilter.isFirst1, true);
-		previous.put(MLFOCMRotationalSCPlaneStressFilter.isFirst2, true);
-		
+		cv.put(MLFOCMRotationalSCPlaneStressFilter.IS_FIRST_1, true);
+		cv.put(MLFOCMRotationalSCPlaneStressFilter.IS_FIRST_2, true);
+		previous.put(MLFOCMRotationalSCPlaneStressFilter.IS_FIRST_1, true);
+		previous.put(MLFOCMRotationalSCPlaneStressFilter.IS_FIRST_2, true);
+
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
 		cv.put(Degeneration.DAMAGE_VALUES, new IVector(2));
