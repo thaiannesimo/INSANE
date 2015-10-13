@@ -27,8 +27,6 @@ package br.ufmg.dees.insane.util.geometry;
 
 import java.io.Serializable;
 
-import com.sun.org.apache.bcel.internal.generic.INSTANCEOF;
-
 /**
  * A class representing a quadratic curve.
  *

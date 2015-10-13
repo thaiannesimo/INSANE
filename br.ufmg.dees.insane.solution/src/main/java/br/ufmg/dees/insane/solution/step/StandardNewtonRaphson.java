@@ -150,8 +150,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 				this.cuu = assembler.getIncrementalCuu();
 			}
 			
-			this.getXPXQ();
-//			this.getXPandXQ();
+//			this.getXPXQ();
+			this.getXPandXQ();
 
 			double lf;
 			if (currentIteration == 1) {

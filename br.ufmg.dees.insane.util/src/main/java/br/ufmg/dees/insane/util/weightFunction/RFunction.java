@@ -26,8 +26,8 @@
 package br.ufmg.dees.insane.util.weightFunction;
 
 /**
- * A class representing a R-Function
- * @author Débora Cordeiro 
+ * A class representing a R-Function.
+ * @author Debora Cordeiro 
  * @since June 2015
  */
 public class RFunction extends WeightFunction implements java.io.Serializable {

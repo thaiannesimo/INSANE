@@ -48,6 +48,7 @@ import javax.swing.JMenu;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
+import javax.swing.KeyStroke;
 import javax.swing.ToolTipManager;
 import javax.swing.WindowConstants;
 import javax.swing.event.InternalFrameEvent;
@@ -65,7 +66,15 @@ import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.command.DrawingAreaSettingsCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.LimitsDialogCommand;
+import br.ufmg.dees.insane.commons.command.SelectAllCommand;
+import br.ufmg.dees.insane.commons.command.SelectAllEdgesCommand;
+import br.ufmg.dees.insane.commons.command.SelectAllFacesCommand;
+import br.ufmg.dees.insane.commons.command.SelectAllVerticesCommand;
+import br.ufmg.dees.insane.commons.command.SelectByNameCommand;
 import br.ufmg.dees.insane.commons.command.SelectCommand;
+import br.ufmg.dees.insane.commons.command.SelectLineCommand;
+import br.ufmg.dees.insane.commons.command.SelectMouseCommand;
+import br.ufmg.dees.insane.commons.command.SelectWindowCommand;
 import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveCommand;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
@@ -166,7 +175,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
 	// Report command
 	private final Command cmdReport = new GenerateReportCommand(this);
-	
+
 	// Results commands
 	private final Command meshStateOnCommand = new MeshStateOnCommand(this);
 	private final Command meshStateScaleCommand = new MeshStateScaleCommand(this);
@@ -202,9 +211,9 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 	private final Command moveCmd = new MoveCommand(this);
 	private final Command viewGlobalAxisCmd = new ViewGlobalAxisCommand(this);
 	private final Command viewLocalAxisCmd = new ViewLocalAxisCommand(this);
-//	private final Command setScaleMouseCmd = new SetScaleMouseCommand(this);
+	// private final Command setScaleMouseCmd = new SetScaleMouseCommand(this);
 	private final Command setRotationMouseCmd = new SetRotationMouseCommand(this);
-//	private final Command setSpinMouseCmd = new SetSpinMouseCommand(this);
+	// private final Command setSpinMouseCmd = new SetSpinMouseCommand(this);
 	private final Command setMoveMouseCmd = new SetMoveMouseCommand(this);
 
 	// Selection commands
@@ -230,6 +239,17 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 	private final Command showSelectionCmd = new ShowSelectionCommand();
 	private final Command showRestoreSelectionCmd = new ShowRestoreSelectionCommand();
 	private final Command hideSelectionCmd = new HideSelectionCommand();
+
+	// Select Commands
+	private Command cmdSelectObj = new SelectMouseCommand(this);
+	private Command cmdSelectByLine = new SelectLineCommand(this);
+	private Command cmdSelectByWindow = new SelectWindowCommand(this);
+	private Command cmdSelectByName = new SelectByNameCommand(this, false);
+	private Command cmdSelectAllFaces = new SelectAllFacesCommand(this);
+	private Command cmdSelectAllEdges = new SelectAllEdgesCommand(this);
+	private Command cmdSelectAllVertex = new SelectAllVerticesCommand(this);
+	private Command cmdSelectAll = new SelectAllCommand(this);
+	private Command cmdSelectClear = new SelectClearCommand(this);
 
 	// Command Zoom
 	// private Command redrawCmd = new RedrawCommandJOGL(this);
@@ -262,7 +282,19 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 	private static JMenu menuRealReport = new JMenu("Report");
 	private static CmdMenu itemReport = new CmdMenu();
 	/********************************************************************************/
-	
+
+	// Menu Select
+	private static JMenu menuSelect = new JMenu();
+	private static CmdMenu itemSelect = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
+	private static CmdMenu itemSelectByLine = new CmdMenu();
+	private static CmdMenu itemSelectByWindow = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
+	private static CmdMenu itemSelectByName = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAllText16.gif")));
+	private static CmdMenu itemSelAllFaces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllF16.gif")));
+	private static CmdMenu itemSelAllEdges = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
+	private static CmdMenu itemSelAllVertex = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
+	private static CmdMenu itemSelectAll = new CmdMenu();
+	private static CmdMenu itemDeSelectAll = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+
 	// Menu View
 	private static JMenu menuView = new JMenu("View");
 	private static CmdMenu itemModelsSelection = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
@@ -306,10 +338,10 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 	private static JMenu menuResults = new JMenu("Results");
 	private static CmdMenu itemNodalPlotContours = new CmdMenu("Nodal Contours");
 	private static CmdMenu itemNodalEigenvalues = new CmdMenu("Compose Eigenvalues Results");
-//	private static CmdMenu itemNodalVector = new CmdMenu("Compose Vectors Results");
-//	private static CmdMenu itemElementsPlotContours = new CmdMenu("Smootheness Contours");
-//	private static CmdMenu itemElementEigenvalues = new CmdMenu("Compose Eigenvalues");
-//	private static CmdMenu itemElementVector = new CmdMenu("Compose Vectors Results");
+	// private static CmdMenu itemNodalVector = new CmdMenu("Compose Vectors Results");
+	// private static CmdMenu itemElementsPlotContours = new CmdMenu("Smootheness Contours");
+	// private static CmdMenu itemElementEigenvalues = new CmdMenu("Compose Eigenvalues");
+	// private static CmdMenu itemElementVector = new CmdMenu("Compose Vectors Results");
 	private static CmdMenu itemDiscontinuousElementsPlotContours = new CmdMenu("Discontinuos Contours");
 	private static CmdMenu itemGraph = new CmdMenu("Graphic");
 	private static CmdMenu itemMeshState = new CmdMenu("Mesh State");
@@ -317,9 +349,9 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
 	// Menu Report
 	private static JMenu menuReport = new JMenu("Report");
-//	private static CmdMenu itemJPEG = new CmdMenu("JPEG Image", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
-//	private static CmdMenu itemPNG = new CmdMenu("PNG Image", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
-//	private static CmdMenu itemPS = new CmdMenu("PostScript", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
+	// private static CmdMenu itemJPEG = new CmdMenu("JPEG Image", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
+	// private static CmdMenu itemPNG = new CmdMenu("PNG Image", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
+	// private static CmdMenu itemPS = new CmdMenu("PostScript", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
 	private static CmdMenu itemXML = new CmdMenu("XML File", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
 	private static CmdMenu itemListData = new CmdMenu("List Data");
 
@@ -390,11 +422,16 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
 	private static JToolBar resultsToolBar = new JToolBar();
 	private static CmdButton nodalResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressRes.gif")));
-//	private static CmdButton nodalVectorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Vector.gif")));
-//	private static CmdButton nodalTensorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Tensor.gif")));
-//	private static CmdButton elementsResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressElementRes.gif")));
-//	private static CmdButton elementsVectorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VectorElement.gif")));
-//	private static CmdButton elementsTensorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TensorElement.gif")));
+	// private static CmdButton nodalVectorButton = new CmdButton(new
+	// ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Vector.gif")));
+	// private static CmdButton nodalTensorButton = new CmdButton(new
+	// ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Tensor.gif")));
+	// private static CmdButton elementsResultsButton = new CmdButton(new
+	// ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressElementRes.gif")));
+	// private static CmdButton elementsVectorButton = new CmdButton(new
+	// ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VectorElement.gif")));
+	// private static CmdButton elementsTensorButton = new CmdButton(new
+	// ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TensorElement.gif")));
 	private static CmdButton elementsDiscontinuousResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressDicon.gif")));
 	private static CmdButton diagramResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Form.gif")));
 	private static CmdButton influenceLineResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Form.gif")));
@@ -465,13 +502,14 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 	 * @param model The Model to be set.
 	 */
 	public void setModel(HalfEdgeDataStructure model) {
-//		this.stepPostp = stepPostp;
-//		parser = new ParserHalfEdge(stepPostp);
-//		this.halfEdgeModelList = parser.getHalfEdgeList();
-//		if (this.halfEdgeModelList != null) {
-//			((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
-//		}
-		this.halfEdgeModelList  = new ArrayList<HalfEdgeDataStructure>(); 
+		// this.stepPostp = stepPostp;
+		// parser = new ParserHalfEdge(stepPostp);
+		// this.halfEdgeModelList = parser.getHalfEdgeList();
+		// if (this.halfEdgeModelList != null) {
+		// ((PostpJOGLController) ((PostpJOGLView)
+		// this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
+		// }
+		this.halfEdgeModelList = new ArrayList<HalfEdgeDataStructure>();
 		this.halfEdgeModelList.add(model);
 		this.model = model;
 		((PostpController) ((PostpView) this.view).getController()).setModel(model);
@@ -486,14 +524,16 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		// ((PostpJOGLView)this.view).getDrawingAreaJOGL().setMouseWheelDraggedCmd(new
 		// SetWheelMoveMouseCommand(this));
 
-		// ((PostpJOGLView) this.view).getDrawingAreaJOGL().setPrecision(((PostpJOGLViewState)
+		// ((PostpJOGLView)
+		// this.view).getDrawingAreaJOGL().setPrecision(((PostpJOGLViewState)
 		// ((PostpJOGLView) this.view).getViewStateJOGL()).getPrecision());
 
 		// this.view).getControllerJOGL().getBarycenter().getCoords());
 		((PostpView) this.view).getDrawingArea().setSnapOn(false);
 		((PostpView) this.view).getDrawingArea().setGridColor(((PostpView) this.view).getViewState().getGridColor());
 		((PostpView) this.view).getDrawingArea().setGridOn(false);
-		// ((PostpJOGLView) this.view).getDrawingAreaJOGL().setGridIncs(((PostpJOGLView)
+		// ((PostpJOGLView)
+		// this.view).getDrawingAreaJOGL().setGridIncs(((PostpJOGLView)
 		// this.view).getViewStateJOGL().getGridXInc(), ((PostpJOGLView)
 		// this.view).getViewState().getGridYInc());
 		((PostpView) this.view).getDrawingArea().setBackground(((PostpView) this.view).getViewState().getBgcolor());
@@ -520,7 +560,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		((PostpView) this.view).getController().fit();
 		((PostpView) this.view).getController().compose();
 		((PostpView) this.view).getDrawingArea().display();
-		
+
 		this.stepLabels = getStepsLabels();
 	}
 
@@ -553,20 +593,20 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
 		((PostpViewState) ((PostpView) this.view).getViewState()).getDiagramViewState().setIsOn(false);
 		((PostpViewState) ((PostpView) this.view).getViewState()).getDiagramViewState().setDiagramOnOff(false);
-		
+
 		((PostpViewState) ((PostpView) this.view).getViewState()).getInfluenceLineViewState().setIsOn(false);
 		((PostpViewState) ((PostpView) this.view).getViewState()).getInfluenceLineViewState().setDiagramOnOff(false);
 
 		((PostpViewState) ((PostpView) this.view).getViewState()).getNodalsPlotContoursViewState().setIsOn(false);
 		((PostpViewState) ((PostpView) this.view).getViewState()).getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
-		
+
 		((PostpViewState) ((PostpView) this.view).getViewState()).getElementsPlotContoursViewState().setIsOn(false);
 		((PostpViewState) ((PostpView) this.view).getViewState()).getElementsPlotContoursViewState().setContourMeshStateOnOff(false);
 
 		((PostpViewState) ((PostpView) this.view).getViewState()).getScaleColorsViewState().setIsOn(false);
-		
+
 		((PostpViewState) ((PostpView) this.view).getViewState()).getMaterialsVisualizable().setIsOn(false);
-		
+
 		((PostpViewState) ((PostpView) this.view).getViewState()).getNodalLoadVisualizable().setIsOn(true);
 	}
 
@@ -574,29 +614,34 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 	 * @param model step.
 	 */
 	public synchronized void setStep(HalfEdgeDataStructure model) {
-//		this.stepPostp = stepPostp;
-//		parser = new ParserHalfEdge(this.stepPostp);
-//		this.halfEdgeModelList = parser.getHalfEdgeList();
-//		if (this.halfEdgeModelList != null) {
-//			((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
-//		}
+		// this.stepPostp = stepPostp;
+		// parser = new ParserHalfEdge(this.stepPostp);
+		// this.halfEdgeModelList = parser.getHalfEdgeList();
+		// if (this.halfEdgeModelList != null) {
+		// ((PostpJOGLController) ((PostpJOGLView)
+		// this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
+		// }
 		this.model = model;
 		((PostpController) ((PostpView) this.view).getController()).setModel(model);
-				
-//		 ((PostpController) this.view.getController()).setIntFrame(this);
-//		 ((PostpController) this.view.getController()).setView(this.view);
-//		 ((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).init();
+
+		// ((PostpController) this.view.getController()).setIntFrame(this);
+		// ((PostpController) this.view.getController()).setView(this.view);
+		// ((PostpJOGLController) ((PostpJOGLView)
+		// this.view).getControllerJOGL()).init();
 		// (this.view).getDrawingArea().setClickedCommand(new
 		// SelectCommand(this));
 		// (this.view).getDrawingArea().setRightClickedCommand(new
 		// PopUpCommand(this));
-//		((PostpJOGLView) this.view).getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
+		// ((PostpJOGLView) this.view).getDrawingAreaJOGL().setWheelCommand(new
+		// ZoomWheelCommand(this));
 		// (this.view).getDrawingArea().setMouseWheelDraggedCmd(new
 		// SetWheelMoveMouseCommand(this));
 		// this.getView().getViewState().setDistort(false);
 		// this.getView().getDrawingArea().setDistort(false);
-		// ((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).compose();
-//		((DrawingAreaJOGL) ((PostpJOGLView) this.view).getDrawingAreaJOGL()).recompose();
+		// ((PostpJOGLController) ((PostpJOGLView)
+		// this.view).getControllerJOGL()).compose();
+		// ((DrawingAreaJOGL) ((PostpJOGLView)
+		// this.view).getDrawingAreaJOGL()).recompose();
 	}
 
 	/** {@inheritDoc} */
@@ -606,7 +651,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
 	/**
 	 * Returns the properties.
-	 *@return The properties.
+	 * @return The properties.
 	 */
 	public InsaneProperties getProperties() {
 		return properties;
@@ -631,7 +676,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		// Report Menu
 		menuRealReport.removeAll();
 		menuRealReport.setMnemonic(KeyEvent.VK_R);
-		
+
 		menuRealReport.add(itemReport);
 		itemReport.setCommand(cmdReport);
 		itemReport.removeListeners();
@@ -690,25 +735,25 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		itemNodalPlotContours.removeListeners();
 		itemNodalPlotContours.addActionListener(this);
 
-//		menuResults.add(itemNodalVector);
-//		// itemNodalVector.setCommand(vectorsResultsNodalsCmd);
-//		itemNodalVector.setMnemonic(KeyEvent.VK_I);
-//		itemNodalVector.removeListeners();
-//		itemNodalVector.addActionListener(this);
-//
+		// menuResults.add(itemNodalVector);
+		// // itemNodalVector.setCommand(vectorsResultsNodalsCmd);
+		// itemNodalVector.setMnemonic(KeyEvent.VK_I);
+		// itemNodalVector.removeListeners();
+		// itemNodalVector.addActionListener(this);
+		//
 		menuResults.add(itemNodalEigenvalues);
 		itemNodalEigenvalues.setCommand(eigevaluesNodalsCmd);
 		itemNodalEigenvalues.setMnemonic(KeyEvent.VK_I);
 		itemNodalEigenvalues.removeListeners();
 		itemNodalEigenvalues.addActionListener(this);
-//
-//		menuResults.addSeparator();
-//
-//		menuResults.add(itemElementsPlotContours);
-//		itemElementsPlotContours.setCommand(elementsPlotContoursCmd);
-//		itemElementsPlotContours.setMnemonic(KeyEvent.VK_R);
-//		itemElementsPlotContours.removeListeners();
-//		itemElementsPlotContours.addActionListener(this);
+		//
+		// menuResults.addSeparator();
+		//
+		// menuResults.add(itemElementsPlotContours);
+		// itemElementsPlotContours.setCommand(elementsPlotContoursCmd);
+		// itemElementsPlotContours.setMnemonic(KeyEvent.VK_R);
+		// itemElementsPlotContours.removeListeners();
+		// itemElementsPlotContours.addActionListener(this);
 
 		menuResults.add(itemDiscontinuousElementsPlotContours);
 		itemDiscontinuousElementsPlotContours.setCommand(discontinuosElementsPlotContoursCmd);
@@ -716,17 +761,17 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		itemDiscontinuousElementsPlotContours.removeListeners();
 		itemDiscontinuousElementsPlotContours.addActionListener(this);
 
-//		menuResults.add(itemElementEigenvalues);
-//		itemElementEigenvalues.setCommand(eigevaluesElementsCmd);
-//		itemElementEigenvalues.setMnemonic(KeyEvent.VK_R);
-//		itemElementEigenvalues.removeListeners();
-//		itemElementEigenvalues.addActionListener(this);
-//
-//		menuResults.add(itemElementVector);
-//		itemElementVector.setCommand(vectorsResultsElementssCmd);
-//		itemElementVector.setMnemonic(KeyEvent.VK_R);
-//		itemElementVector.removeListeners();
-//		itemElementVector.addActionListener(this);
+		// menuResults.add(itemElementEigenvalues);
+		// itemElementEigenvalues.setCommand(eigevaluesElementsCmd);
+		// itemElementEigenvalues.setMnemonic(KeyEvent.VK_R);
+		// itemElementEigenvalues.removeListeners();
+		// itemElementEigenvalues.addActionListener(this);
+		//
+		// menuResults.add(itemElementVector);
+		// itemElementVector.setCommand(vectorsResultsElementssCmd);
+		// itemElementVector.setMnemonic(KeyEvent.VK_R);
+		// itemElementVector.removeListeners();
+		// itemElementVector.addActionListener(this);
 
 		menuResults.addSeparator();
 
@@ -746,31 +791,31 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		menuReport.removeAll();
 		menuReport.setMnemonic(KeyEvent.VK_R);
 
-//		menuReport.add(itemPNG);
-//		itemPNG.setCommand(exportPNGCmd);
-//		itemPNG.setMnemonic(KeyEvent.VK_J);
-//		itemPNG.removeListeners();
-//		itemPNG.addActionListener(this);
+		// menuReport.add(itemPNG);
+		// itemPNG.setCommand(exportPNGCmd);
+		// itemPNG.setMnemonic(KeyEvent.VK_J);
+		// itemPNG.removeListeners();
+		// itemPNG.addActionListener(this);
 
-//		menuReport.add(itemJPEG);
-//		itemJPEG.setCommand(exportJPEGCmd);
-//		itemJPEG.setMnemonic(KeyEvent.VK_J);
-//		itemJPEG.removeListeners();
-//		itemJPEG.addActionListener(this);
+		// menuReport.add(itemJPEG);
+		// itemJPEG.setCommand(exportJPEGCmd);
+		// itemJPEG.setMnemonic(KeyEvent.VK_J);
+		// itemJPEG.removeListeners();
+		// itemJPEG.addActionListener(this);
 
-//		menuReport.add(itemPS);
-//		itemPS.setCommand(exportPSCmd);
-//		itemPS.setMnemonic(KeyEvent.VK_P);
-//		itemPS.removeListeners();
-//		itemPS.addActionListener(this);
+		// menuReport.add(itemPS);
+		// itemPS.setCommand(exportPSCmd);
+		// itemPS.setMnemonic(KeyEvent.VK_P);
+		// itemPS.removeListeners();
+		// itemPS.addActionListener(this);
 
 		menuReport.addSeparator();
 
-//		menuReport.add(itemXML);
-//		itemXML.setCommand(exportXMLCmd);
-//		itemXML.setMnemonic(KeyEvent.VK_X);
-//		itemXML.removeListeners();
-//		itemXML.addActionListener(this);
+		// menuReport.add(itemXML);
+		// itemXML.setCommand(exportXMLCmd);
+		// itemXML.setMnemonic(KeyEvent.VK_X);
+		// itemXML.removeListeners();
+		// itemXML.addActionListener(this);
 
 		menuReport.addSeparator();
 
@@ -804,6 +849,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		itemTile.setMnemonic(KeyEvent.VK_T);
 
 		menus.add(getMenuView());
+		menus.add(getMenuSelect());
 		/****************************/
 		menus.add(menuRealReport);
 		/****************************/
@@ -839,12 +885,12 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		itemDisplay.setMnemonic(KeyEvent.VK_S);
 		itemDisplay.removeListeners();
 		itemDisplay.addActionListener(this);
-		
+
 		menuView.add(itemBackgroundDefault);
 		itemBackgroundDefault.setCommand(backgroundCmd);
 		itemBackgroundDefault.removeListeners();
 		itemBackgroundDefault.addActionListener(this);
-		
+
 		menuView.add(itemBackground);
 		itemBackground.setCommand(backgroundCmd);
 		itemBackground.removeListeners();
@@ -992,6 +1038,76 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		return menuView;
 	}
 
+	/**
+	 * Makes the Select menu.
+	 * @return menuSelectxt
+	 */
+	private JMenu getMenuSelect() {
+		menuSelect.removeAll();
+		menuSelect.setMnemonic(KeyEvent.VK_S);
+
+		menuSelect.add(itemSelect);
+		itemSelect.removeListeners();
+		itemSelect.setCommand(cmdSelectObj);
+		itemSelect.addActionListener(this);
+		itemSelect.setAccelerator(KeyStroke.getKeyStroke("F2"));
+
+		menuSelect.add(itemSelectByLine);
+		itemSelectByLine.removeListeners();
+		itemSelectByLine.setCommand(cmdSelectByLine);
+		itemSelectByLine.addActionListener(this);
+		itemSelectByLine.setAccelerator(KeyStroke.getKeyStroke("F3"));
+
+		menuSelect.add(itemSelectByWindow);
+		itemSelectByWindow.removeListeners();
+		itemSelectByWindow.setCommand(cmdSelectByWindow);
+		itemSelectByWindow.addActionListener(this);
+		itemSelectByWindow.setAccelerator(KeyStroke.getKeyStroke("F4"));
+
+		menuSelect.add(itemSelectByName);
+		itemSelectByName.removeListeners();
+		itemSelectByName.setCommand(cmdSelectByName);
+		itemSelectByName.addActionListener(this);
+
+		menuSelect.addSeparator();
+
+		menuSelect.add(itemSelAllVertex);
+		itemSelAllVertex.removeListeners();
+		itemSelAllVertex.setCommand(cmdSelectAllVertex);
+		itemSelAllVertex.addActionListener(this);
+		itemSelAllVertex.setAccelerator(KeyStroke.getKeyStroke("F5"));
+
+		menuSelect.add(itemSelAllEdges);
+		itemSelAllEdges.removeListeners();
+		itemSelAllEdges.setCommand(cmdSelectAllEdges);
+		itemSelAllEdges.addActionListener(this);
+		itemSelAllEdges.setAccelerator(KeyStroke.getKeyStroke("F6"));
+
+		menuSelect.add(itemSelAllFaces);
+		itemSelAllFaces.removeListeners();
+		itemSelAllFaces.setCommand(cmdSelectAllFaces);
+		itemSelAllFaces.addActionListener(this);
+		itemSelAllFaces.setAccelerator(KeyStroke.getKeyStroke("F7"));
+
+		menuSelect.addSeparator();
+
+		menuSelect.add(itemSelectAll);
+		itemSelectAll.removeListeners();
+		itemSelectAll.setCommand(cmdSelectAll);
+		itemSelectAll.addActionListener(this);
+		itemSelectAll.setAccelerator(KeyStroke.getKeyStroke("F7"));
+
+		menuSelect.addSeparator();
+
+		menuSelect.add(itemDeSelectAll);
+		itemDeSelectAll.removeListeners();
+		itemDeSelectAll.setCommand(cmdSelectClear);
+		itemDeSelectAll.addActionListener(this);
+		itemDeSelectAll.setAccelerator(KeyStroke.getKeyStroke("F8"));
+
+		return menuSelect;
+	}
+
 	/** {@inheritDoc} */
 	@SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
@@ -1090,42 +1206,42 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		nodalResultsButton.removeListeners();
 		nodalResultsButton.addActionListener(this);
 
-//		resultsToolBar.add(nodalVectorButton);
-//		setDimensionButtons(nodalVectorButton);
-//		nodalVectorButton.setToolTipText("Nodal Vector Results");
-//		nodalVectorButton.setCommand(vectorsResultsNodalsCmd);
-//		nodalVectorButton.removeListeners();
-//		nodalVectorButton.addActionListener(this);
-//
-//		resultsToolBar.add(nodalTensorButton);
-//		setDimensionButtons(nodalTensorButton);
-//		nodalTensorButton.setToolTipText("Nodal Tensor Results");
-//		nodalTensorButton.setCommand(eigevaluesNodalsCmd);
-//		nodalTensorButton.removeListeners();
-//		nodalTensorButton.addActionListener(this);
-//
-//		resultsToolBar.addSeparator();
-//
-//		resultsToolBar.add(elementsResultsButton);
-//		setDimensionButtons(elementsResultsButton);
-//		elementsResultsButton.setToolTipText("Element Results");
-//		elementsResultsButton.setCommand(elementsPlotContoursCmd);
-//		elementsResultsButton.removeListeners();
-//		elementsResultsButton.addActionListener(this);
-//
-//		resultsToolBar.add(elementsVectorButton);
-//		setDimensionButtons(elementsVectorButton);
-//		elementsVectorButton.setToolTipText("Element Results");
-//		elementsVectorButton.setCommand(vectorsResultsElementssCmd);
-//		elementsVectorButton.removeListeners();
-//		elementsVectorButton.addActionListener(this);
-//
-//		resultsToolBar.add(elementsTensorButton);
-//		setDimensionButtons(elementsTensorButton);
-//		elementsTensorButton.setToolTipText("Element Results");
-//		elementsTensorButton.setCommand(eigevaluesElementsCmd);
-//		elementsTensorButton.removeListeners();
-//		elementsTensorButton.addActionListener(this);
+		// resultsToolBar.add(nodalVectorButton);
+		// setDimensionButtons(nodalVectorButton);
+		// nodalVectorButton.setToolTipText("Nodal Vector Results");
+		// nodalVectorButton.setCommand(vectorsResultsNodalsCmd);
+		// nodalVectorButton.removeListeners();
+		// nodalVectorButton.addActionListener(this);
+		//
+		// resultsToolBar.add(nodalTensorButton);
+		// setDimensionButtons(nodalTensorButton);
+		// nodalTensorButton.setToolTipText("Nodal Tensor Results");
+		// nodalTensorButton.setCommand(eigevaluesNodalsCmd);
+		// nodalTensorButton.removeListeners();
+		// nodalTensorButton.addActionListener(this);
+		//
+		// resultsToolBar.addSeparator();
+		//
+		// resultsToolBar.add(elementsResultsButton);
+		// setDimensionButtons(elementsResultsButton);
+		// elementsResultsButton.setToolTipText("Element Results");
+		// elementsResultsButton.setCommand(elementsPlotContoursCmd);
+		// elementsResultsButton.removeListeners();
+		// elementsResultsButton.addActionListener(this);
+		//
+		// resultsToolBar.add(elementsVectorButton);
+		// setDimensionButtons(elementsVectorButton);
+		// elementsVectorButton.setToolTipText("Element Results");
+		// elementsVectorButton.setCommand(vectorsResultsElementssCmd);
+		// elementsVectorButton.removeListeners();
+		// elementsVectorButton.addActionListener(this);
+		//
+		// resultsToolBar.add(elementsTensorButton);
+		// setDimensionButtons(elementsTensorButton);
+		// elementsTensorButton.setToolTipText("Element Results");
+		// elementsTensorButton.setCommand(eigevaluesElementsCmd);
+		// elementsTensorButton.removeListeners();
+		// elementsTensorButton.addActionListener(this);
 
 		resultsToolBar.add(elementsDiscontinuousResultsButton);
 		setDimensionButtons(elementsDiscontinuousResultsButton);
@@ -1140,7 +1256,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		diagramResultsButton.setCommand(diagramCmd);
 		diagramResultsButton.removeListeners();
 		diagramResultsButton.addActionListener(this);
-		
+
 		resultsToolBar.add(influenceLineResultsButton);
 		setDimensionButtons(influenceLineResultsButton);
 		influenceLineResultsButton.setToolTipText("Influence Line");
@@ -1193,7 +1309,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		previousStepButton.addActionListener(this);
 
 		// currentStepField.setColumns(10);
-//		currentStepField.setFormat(numberFormat);
+		// currentStepField.setFormat(numberFormat);
 		currentStepField.setText(((PostpViewState) ((IView) this.view).getViewState()).getCurrentStep());
 		currentStepField.setSize(40, 30);
 		currentStepField.setMinimumSize(new Dimension(40, 30));
@@ -1203,7 +1319,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		currentStepField.setBackground(Color.WHITE);
 		currentStepField.setHorizontalAlignment(JTextField.CENTER);
 		currentStepField.setToolTipText("Current Step");
-//		currentStepField.removeListeners();
+		// currentStepField.removeListeners();
 		currentStepField.addActionListener(this);
 		stepModeToolBar.add(currentStepField);
 
@@ -1418,14 +1534,14 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		mouseToolBar.add(scaleButton);
 		setDimensionButtons(scaleButton);
 		scaleButton.setToolTipText("Scale");
-//		scaleButton.setCommand(setScaleMouseCmd);
+		// scaleButton.setCommand(setScaleMouseCmd);
 		scaleButton.removeListeners();
 		scaleButton.addActionListener(this);
 
 		mouseToolBar.add(spinButton);
 		setDimensionButtons(spinButton);
 		spinButton.setToolTipText("Spin");
-//		spinButton.setCommand(setSpinMouseCmd);
+		// spinButton.setCommand(setSpinMouseCmd);
 		spinButton.removeListeners();
 		spinButton.addActionListener(this);
 
@@ -1454,13 +1570,12 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 	@Override
 	public ArrayList<JToolBar> getWestToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
-		
+
 		selectToolBar.removeAll();
 		selectToolBar.setFloatable(true);
 
-		
 		ToolTipManager.sharedInstance().setEnabled(false);
-		
+
 		selectToolBar.add(selectButton);
 		setDimensionButtons(selectButton);
 		selectButton.setToolTipText("Select");
@@ -1640,15 +1755,19 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 	public void setInterfaceCommands() {
 		// ((ZoomCommand) this.zoomCmd).setParent((InternalInterfacePostpJOGL)
 		// this.getOwner().getDesktop().getSelectedFrame());
-		// ((ZoomInCommand) this.zoomInCmd).setParent((InternalInterfacePostpJOGL)
+		// ((ZoomInCommand)
+		// this.zoomInCmd).setParent((InternalInterfacePostpJOGL)
 		// this.getOwner().getDesktop().getSelectedFrame());
-		// ((ZoomOutCommand) this.zoomOutCmd).setParent((InternalInterfacePostpJOGL)
+		// ((ZoomOutCommand)
+		// this.zoomOutCmd).setParent((InternalInterfacePostpJOGL)
 		// this.getOwner().getDesktop().getSelectedFrame());
 		// ((FitCommand) this.fitCmd).setParent((InternalInterfacePostpJOGL)
 		// this.getOwner().getDesktop().getSelectedFrame());
-		// ((ZoomAllCommand) this.zoomAllCmd).setParent((InternalInterfacePostpJOGL)
+		// ((ZoomAllCommand)
+		// this.zoomAllCmd).setParent((InternalInterfacePostpJOGL)
 		// this.getOwner().getDesktop().getSelectedFrame());
-		// ((LastZoomCommand) this.lastZoomCmd).setParent((InternalInterfacePostpJOGL)
+		// ((LastZoomCommand)
+		// this.lastZoomCmd).setParent((InternalInterfacePostpJOGL)
 		// this.getOwner().getDesktop().getSelectedFrame());
 		((LimitsDialogCommand) this.redrawCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 
@@ -1743,11 +1862,11 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
 		itemNodalPlotContours.setText(bundle.getString("uiItemNodalContours"));
 		itemNodalEigenvalues.setText(bundle.getString("uiItemNodalEigenvalues"));
-//		itemNodalVector.setText(bundle.getString("uiItemNodalVector"));
-//
-//		itemElementsPlotContours.setText(bundle.getString("uiItemElementContours"));
-//		itemElementEigenvalues.setText(bundle.getString("uiItemElementEigenvalues"));
-//		itemElementVector.setText(bundle.getString("uiElementVector"));
+		// itemNodalVector.setText(bundle.getString("uiItemNodalVector"));
+		//
+		// itemElementsPlotContours.setText(bundle.getString("uiItemElementContours"));
+		// itemElementEigenvalues.setText(bundle.getString("uiItemElementEigenvalues"));
+		// itemElementVector.setText(bundle.getString("uiElementVector"));
 		itemDiscontinuousElementsPlotContours.setText(bundle.getString("uiItemDiscontinuous"));
 
 		itemGraph.setText(bundle.getString("uiItemGraph"));
@@ -1756,9 +1875,9 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
 		// Menu Report
 		menuReport.setText(bundle.getString("uiMenuReport"));
-//		itemJPEG.setText(bundle.getString("uiItemJPEG"));
-//		itemPNG.setText(bundle.getString("uiItemPNG"));
-//		itemPS.setText(bundle.getString("uiItemPS"));
+		// itemJPEG.setText(bundle.getString("uiItemJPEG"));
+		// itemPNG.setText(bundle.getString("uiItemPNG"));
+		// itemPS.setText(bundle.getString("uiItemPS"));
 		itemXML.setText(bundle.getString("uiItemXML"));
 		itemListData.setText(bundle.getString("uiItemListData"));
 
@@ -1789,7 +1908,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		// Setting resultsToolBar
 		resultsToolBar.setName(bundle.getString("resultsToolBarName"));
 		nodalResultsButton.setToolTipText(bundle.getString("toolTipNodalResults"));
-//		elementsResultsButton.setToolTipText(bundle.getString("toolTipElementResults"));
+		// elementsResultsButton.setToolTipText(bundle.getString("toolTipElementResults"));
 		meshStateButton.setToolTipText(bundle.getString("toolTipMeshState"));
 		graphButton.setToolTipText(bundle.getString("toolTipAddGraph"));
 		infoButton.setToolTipText(bundle.getString("toolTipInformation"));
@@ -1808,7 +1927,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
 		// Select Tool Bar
 		selectToolBar.setName(bundle.getString("selectToolBarName"));
-		//selectButton.setToolTipText(bundle.getString("toolTipSelect"));
+		// selectButton.setToolTipText(bundle.getString("toolTipSelect"));
 		nodeSelectButton.setToolTipText(bundle.getString("toolTipSelectNodes"));
 		elementSelectButton.setToolTipText(bundle.getString("toolTipSelectElements"));
 		degenerationSelectButton.setToolTipText(bundle.getString("toolTipSelectDegenerations"));
@@ -1960,7 +2079,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		itemBackgroundDefault.setSelected(((PostpViewState) ((PostpView) view).getViewState()).isBackgroundDefault());
 		itemBackground.setSelected(!((PostpViewState) ((PostpView) view).getViewState()).isBackgroundDefault());
 	}
-	
+
 	/**
 	 * The method set the dimensions of a button.
 	 * @param btn The button.
@@ -1977,10 +2096,10 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 	@Override
 	public void update(Observable arg0, Object arg1) {
 		try {
-//			StepPostp step = ((FemModelToPostpModel) arg0).getStepPostp();
-//			this.setStep(step);
-//			this.postpModel.addStep(step);
-//			Thread.sleep(100);
+			// StepPostp step = ((FemModelToPostpModel) arg0).getStepPostp();
+			// this.setStep(step);
+			// this.postpModel.addStep(step);
+			// Thread.sleep(100);
 		} catch (Exception e) {
 			System.out.println("Thread Error");
 		}
@@ -2472,7 +2591,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 	public void setStepLabels(String[] stepLabels) {
 		this.stepLabels = stepLabels;
 	}
-	
+
 	/**
 	 * @return halfEdgeModelList
 	 */

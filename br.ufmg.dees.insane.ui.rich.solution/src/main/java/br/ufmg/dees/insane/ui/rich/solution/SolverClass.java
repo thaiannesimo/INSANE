@@ -51,6 +51,7 @@ import br.ufmg.dees.insane.assembler.MfreeAssemblerFlameMatrix;
 import br.ufmg.dees.insane.assembler.MfreeAssemblerSkyline;
 import br.ufmg.dees.insane.assembler.MfreeAssemblerSparse;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
+import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerSparce;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
@@ -102,7 +103,11 @@ public class SolverClass implements Runnable {
 			if (p.getModel() instanceof XFemModel) {
 				a = new XFemAssembler();
 			} else if (p.getModel() instanceof NonLocalFemModel) {
-				a = new NonLocalFemAssembler();
+				if (p.getSolution().getSolverType() == 200) {
+					a = new NonLocalFemAssemblerSparce();
+				} else {
+					a = new NonLocalFemAssembler();
+				}
 			} else if (p.getModel() instanceof GFemModel) {
 				if (p.getSolution() instanceof GlobalLocal) {
 					if (p.getSolution().getGlobalSolverType() == 200 || p.getSolution().getGlobalSolverType() == 201 || p.getSolution().getLocalSolverType() == 200 || p.getSolution().getLocalSolverType() == 201 || p.getSolution().getGlobalLocalSolverType() == 200 || p.getSolution().getGlobalLocalSolverType() == 201) {
