@@ -49,6 +49,7 @@ import javax.swing.SwingConstants;
 import javax.swing.ToolTipManager;
 import javax.swing.WindowConstants;
 
+import br.ufmg.dees.insane.commons.CmdCheckBoxMenu;
 import br.ufmg.dees.insane.commons.CmdMenu;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
@@ -59,6 +60,7 @@ import br.ufmg.dees.insane.commons.command.HelpTopicsCommand;
 import br.ufmg.dees.insane.commons.command.RedoCommand;
 import br.ufmg.dees.insane.commons.command.SetToEnglishCommand;
 import br.ufmg.dees.insane.commons.command.SetToPortugueseCommand;
+import br.ufmg.dees.insane.commons.command.ShowConsoleCommand;
 import br.ufmg.dees.insane.commons.command.UndoCommand;
 
 /**
@@ -79,6 +81,7 @@ public class InsaneInterface extends Interface {
 	// Commands
 	private final Command englishCmd = new SetToEnglishCommand(this);
 	private final Command portugueseCmd = new SetToPortugueseCommand(this);
+	private final Command showConsoleCmd = new ShowConsoleCommand(this);
 	private final Command helpTopicsCmd = new HelpTopicsCommand(this);
 	private final Command bugReportCmd = new BugReportCommand(this);
 	private final Command aboutCmd = new AboutCommand(this);
@@ -112,8 +115,10 @@ public class InsaneInterface extends Interface {
 	// Menu Help
 	private final JMenu menuHelp = new JMenu();
 	private final JMenu menuLanguages = new JMenu();
+	private final JMenu menuGeneralSettings = new JMenu();
 	private final CmdMenu itemEnglish = new CmdMenu("English", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/en.gif")));
 	private final CmdMenu itemPortuguese = new CmdMenu("Portugu\u00eas", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pt.gif")));
+	private static CmdCheckBoxMenu itemShowConsole = new CmdCheckBoxMenu("Console Log");
 	private final CmdMenu itemHelpTopics = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Help16.gif")));
 	private final CmdMenu itemBugReport = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Bug16.gif")));
 	private final CmdMenu itemAbout = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About16.gif")));
@@ -479,7 +484,9 @@ public class InsaneInterface extends Interface {
 		// Menu itens
 		menuLanguages.setMnemonic(Integer.parseInt(bundle.getString("mneLanguageS")));
 		menuLanguages.setText(bundle.getString("mLanguageS"));
-
+		
+		menuGeneralSettings.setText("General Settings");
+		
 		menuFile.setText(bundle.getString("mFile"));
 		menuOpen.setText(bundle.getString("mOpen"));
 		menuResults.setText(bundle.getString("itmResults"));
@@ -658,13 +665,21 @@ public class InsaneInterface extends Interface {
 
 		itemPortuguese.setCommand(portugueseCmd);
 		itemPortuguese.addActionListener(this);
-		itemEnglish.setMnemonic(KeyEvent.VK_P);
+		itemPortuguese.setMnemonic(KeyEvent.VK_P);
 		menuLanguages.add(itemPortuguese);
 
 		menuHelp.add(menuLanguages);
 
 		menuHelp.addSeparator();
 
+		itemShowConsole.setCommand(showConsoleCmd);
+		itemShowConsole.addActionListener(this);
+		itemShowConsole.setMnemonic(KeyEvent.VK_C);
+		menuGeneralSettings.add(itemShowConsole);
+		menuHelp.add(menuGeneralSettings);
+		
+		menuHelp.addSeparator();
+		
 		menuHelp.add(itemBugReport);
 		itemBugReport.setCommand(bugReportCmd);
 		itemBugReport.addActionListener(this);
@@ -1128,5 +1143,19 @@ public class InsaneInterface extends Interface {
 	 */
 	public void setItemAbaqusToInsaneFiles(CmdMenu itemAbaqusToInsaneFiles) {
 		InsaneInterface.itemAbaqusToInsaneFiles = itemAbaqusToInsaneFiles;
+	}
+
+	/**
+	 * @return itemShowConsoleCheckBox
+	 */
+	public static CmdCheckBoxMenu getItemShowConsole() {
+		return itemShowConsole;
+	}
+
+	/**
+	 * @param itemShowConsole itemShowConsole
+	 */
+	public static void setItemShowConsole(CmdCheckBoxMenu itemShowConsole) {
+		InsaneInterface.itemShowConsole = itemShowConsole;
 	}
 }
