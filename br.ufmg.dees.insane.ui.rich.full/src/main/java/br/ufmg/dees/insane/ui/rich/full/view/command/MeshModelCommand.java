@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.ChooseCombinableDialog;
-import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DefineMeshTypeDialog;
 
 /**
  * This command makes a new MeshModel using a copy of Planar Subdivision from the Geometric Model

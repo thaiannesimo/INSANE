@@ -63,6 +63,7 @@ import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpCloudModel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearAlgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -219,8 +220,11 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			}
 
 			endTime = System.currentTimeMillis();
-			System.out.println("Solver type: " + solverName + " took " + (endTime - startTime) + "ms");
-			System.out.println("Condition number is: " + cuu.cond());
+			
+			IConsole.println("Solver type: " + solverName + " took " + (endTime - startTime) + "ms");
+			IConsole.println("Condition number is: " + cuu.cond());
+//			System.out.println("Solver type: " + solverName + " took " + (endTime - startTime) + "ms");
+//			System.out.println("Condition number is: " + cuu.cond());
 			
 			IVector xuEn = sel.getXVector();
 			assembler.setXu(sel.getXVector());
@@ -242,20 +246,26 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				IVector desl1 = null;
 				if (this.assembler.getModel() instanceof HpCloudModel) {
 					desl = xuEn;
-					System.out.println("Displacement parameter = [" + xuEn + "]");
+					IConsole.println("Displacement parameter = [" + xuEn + "]");
+					//System.out.println("Displacement parameter = [" + xuEn + "]");
 					desl1 = assembler.getX();
-					System.out.println("Displacement = [" + desl1 + "]");
+					IConsole.println("Displacement = [" + desl1 + "]");
+					//System.out.println("Displacement = [" + desl1 + "]");
 				} else {
 					desl = assembler.getX();
-					System.out.println("Displacement = [" + desl + "]");
+					IConsole.println("Displacement = [" + desl + "]");
+					//System.out.println("Displacement = [" + desl + "]");
 				}
 				IVector forc = assembler.getE();
-				System.out.println("Force = [" + forc + "]");
+				IConsole.println("Force = [" + forc + "]");
+				//System.out.println("Force = [" + forc + "]");
 				forc.add(assembler.getN());
 				double strainEnergy = (desl.dot(forc)) / 2;
 				int nGL = forc.getSize();
-				System.out.println(" Strain Energy = " + strainEnergy);
-				System.out.println("Degrees of freedom = " + nGL);
+				IConsole.println(" Strain Energy = " + strainEnergy);
+				IConsole.println("Degrees of freedom = " + nGL);
+				//System.out.println(" Strain Energy = " + strainEnergy);
+				//System.out.println("Degrees of freedom = " + nGL);
 			}
 			
 //			 GFemElement e1 = ((GFemElement) assembler.getModel().getElement("E46"));

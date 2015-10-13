@@ -53,7 +53,7 @@ public class IConsole extends JFrame {
 	private static IConsole console;
 
 	private static boolean isShow = false;
-	
+
 	/**
 	 * Create the frame.
 	 */
@@ -68,13 +68,13 @@ public class IConsole extends JFrame {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		this.setTitle("Insane Console Log");
-		
+
 		Dimension dim = new Dimension(603, 378);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
 		this.setMinimumSize(dim);
-		
+
 		setBounds(100, 100, 603, 378);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -84,9 +84,9 @@ public class IConsole extends JFrame {
 		JScrollPane scrollPane = new JScrollPane();
 		contentPane.add(scrollPane, BorderLayout.CENTER);
 
-//		textPane.setCaretColor(new Color(240, 230, 140));
-//		textPane.setForeground(new Color(245, 222, 179));
-//		textPane.setBackground(new Color(30, 22, 5));
+		//		textPane.setCaretColor(new Color(240, 230, 140));
+		//		textPane.setForeground(new Color(245, 222, 179));
+		//		textPane.setBackground(new Color(30, 22, 5));
 
 		textPane.setCaretColor(Color.white);
 		textPane.setForeground(Color.white);
@@ -94,41 +94,34 @@ public class IConsole extends JFrame {
 
 		this.setAlwaysOnTop(false);
 		this.setFocusable(false);
-		
+
 		scrollPane.setViewportView(textPane);
 	}
 
-	public static void initIConsole(){
+	/**
+	 * Initializing the console.
+	 */
+	public static void initIConsole() {
 		if (console == null) {
 			console = new IConsole();
 			console.setAlwaysOnTop(false);
 			console.setFocusable(false);
 		}
 	}
-	
+
 	/**
 	 * @param text text to be printed
 	 */
 	public static void println(String text) {
 		initIConsole();
-//		if (isShow) {
-//			console.setVisible(true);
-//		} else {
-//			console.setVisible(false);
-//		}
 		textPane.append(text + "\n");
 	}
-	
+
 	/**
 	 * @param text text to be printed
 	 */
 	public static void print(String text) {
 		initIConsole();
-//		if (isShow) {
-//			console.setVisible(true);
-//		} else {
-//			console.setVisible(false);
-//		}
 		textPane.append(text);
 	}
 
