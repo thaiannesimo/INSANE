@@ -13028,7 +13028,7 @@ text = internalXMLElement.getText().trim();
 			if (validationMsg.startsWith("Not validated!")) {
 				Exception e = new Exception(validationMsg);
 				IConsole.println("Error reading Xml File: method readXmlFile(String filename)");
-				IConsole.printException("Exception:\n" + e.getMessage());
+				IConsole.println("Exception:\n" + e.getMessage());
 				IConsole.setShow(true);
 				IConsole.getConsole().setVisible(true);
 			}
