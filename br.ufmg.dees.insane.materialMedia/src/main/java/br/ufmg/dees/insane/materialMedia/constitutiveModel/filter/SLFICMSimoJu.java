@@ -47,6 +47,8 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
 	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+	
+	public static final String 	HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
 
 	/** Constructs this Constitutive Model. */
 	public SLFICMSimoJu() {
@@ -111,6 +113,11 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 
 		double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
 		cv.put(SLFICMSimoJu.EQUIVALENT_STRAIN, eqvs);
+		
+		//Persist the hardening softening potential
+		Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
+		double hspot = aux.getValue();
+		cv.put(SLFICMSimoJu.HARDENING_SOFTENING_POTENTIAL, hspot);
 
 		// Computing the historical variable.
 		double preMaxStrain = (Double) previous.get(SLFICMSimoJu.KAPPA);
@@ -176,8 +183,16 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 		IVector dam = new IVector(dv);
 		cv.put(Degeneration.DAMAGE_VALUES, dam);
 		
-		double[] consVar = new double[1];
+		
+//		double[] consVar = new double[1];
+//		consVar[0] = curEQVStrain;
+//		IVector aux = new IVector(consVar);
+//		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
+		
+		//Modified to persist the hardening softening potential
+		double[] consVar = new double[2];
 		consVar[0] = curEQVStrain;
+		consVar[1] = (Double) cv.get(SLFICMSimoJu.HARDENING_SOFTENING_POTENTIAL);
 		IVector aux = new IVector(consVar);
 		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 	}
@@ -198,8 +213,9 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 	 * @return Returns the constitutive variables labels.
 	 */
 	public String[] getConstitutiveVariablesLabels() {
-		String[] labels = new String[1];
+		String[] labels = new String[2];
 		labels[0] = "EquivalentStrain";
+		labels[1] = "HardeningSofteningPotential";
 		return labels;
 	}
 	
@@ -210,6 +226,8 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 		previous.put(SLFICMSimoJu.TDAMAGE, new Double(0.0));
 		Tensor strp = new Tensor(2);
 		previous.put(SLFICMSimoJu.STRAIN_TENSOR, strp);
+		
+		previous.put(SLFICMSimoJu.HARDENING_SOFTENING_POTENTIAL, new Double(0.0)); ///////////
 
 		previous.put(SLFICMSimoJu.LOADING_FUNCTION, new Double(0.0));
 		double k0 = ((SimoJuMaterial) mat).getDamageLaw().getKappa0();
@@ -223,6 +241,8 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 
 		cv.put(SLFICMSimoJu.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFICMSimoJu.KAPPA, k0);
+		
+		cv.put(SLFICMSimoJu.HARDENING_SOFTENING_POTENTIAL, new Double(0.0)); ///////////
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
@@ -238,6 +258,8 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 		previous.put(SLFICMSimoJu.STRAIN_TENSOR, cv.get(SLFICMSimoJu.STRAIN_TENSOR));
 		previous.put(SLFICMSimoJu.LOADING_FUNCTION, cv.get(SLFICMSimoJu.LOADING_FUNCTION));
 		previous.put(SLFICMSimoJu.KAPPA, cv.get(SLFICMSimoJu.KAPPA));
+		
+		previous.put(SLFICMSimoJu.HARDENING_SOFTENING_POTENTIAL, cv.get(SLFICMSimoJu.HARDENING_SOFTENING_POTENTIAL)); ///////
 	}
 
 }
