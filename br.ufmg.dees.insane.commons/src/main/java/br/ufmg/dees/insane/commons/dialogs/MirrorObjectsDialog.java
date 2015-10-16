@@ -67,6 +67,8 @@ import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.L3Curve;
+import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
@@ -274,40 +276,44 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 				}
 
 				if (aux) {
-					boolean hasArc = false;
+
+					
+					//	boolean hasArc = false;
 					for (int i = 0; i < facesList.size(); i++) {
 						mirrorAndCopyFace(facesList.get(i));
 					}
 					for (int i = 0; i < edgesList.size(); i++) {
-						if (edgesList.get(i).getShapeCurve() instanceof Arc)  {
-							hasArc = true;
-						} else {
-							mirrorAndCopyEdge(edgesList.get(i));
-						}
+						//						if (edgesList.get(i).getShapeCurve() instanceof Arc)  {
+						//							hasArc = true;
+						//						} else {
+						mirrorAndCopyEdge(edgesList.get(i));
+						//	}
 					}
 
-					if (hasArc) {
-						JOptionPane.showMessageDialog(
-								intFrame,
-								bundle.getString("dlgMOError2"),
-								bundle.getString("dlgMOError"), 2);
-						hasArc = false;
-					}
+					//					if (hasArc) {
+					//						JOptionPane.showMessageDialog(
+					//								intFrame,
+					//								bundle.getString("dlgMOError2"),
+					//								bundle.getString("dlgMOError"), 2);
+					//						hasArc = false;
+					//					}
 
 					for (int i = 0; i < verticesList.size(); i++) {
 						mirrorVertex(verticesList.get(i));
-					}				
-
-					da.recompose();
-					da.display();
-
+					}
+					
 					verticesList = new ArrayList<Vertex>();
 					edgesList = new ArrayList<Edge>();
 					facesList = new ArrayList<Face>();
 
 					verticesMoveds = new HashMap<String, String>();
+					
+					controller.deSelectAll();	
+					controller.setModel(dataStructure);
 
-					controller.deSelectAll();
+					da.recompose();
+					da.display();
+				
 					close();
 				} else {
 					JOptionPane.showMessageDialog(
@@ -473,6 +479,37 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, start, center, circle);
 			edge = opME.getEdge();
+
+		} else if (curve instanceof Arc) {
+			// mirror the control point
+			Vertex control = this.mirrorVertex(e.getControl1());
+			if (dataStructure.getEdges(control).isEmpty()) {
+				control.setCtrlVertex(true);
+			}
+			this.verticesList.remove(e.getControl1());
+			// mirror the start point
+			Vertex start = this.mirrorVertex(e.getVStart());
+			this.verticesList.remove(e.getVStart());
+			// mirror the end point
+			Vertex end = this.mirrorVertex(e.getVEnd());
+			this.verticesList.remove(e.getVEnd());
+			// make a new quadratic curve
+			Arc quad = new Arc(control.getCoords(), end.getCoords(), start.getCoords(), null);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
+			opME.addEdge(end, start, control, null, quad);
+			edge = opME.getEdge();
+			boolean alreadyExists = false;
+			for (int i = 0; i < dataStructure.getEdgesList().size() - 1; i++) {
+				if (edge.isSimilarTo(dataStructure.getEdgesList().get(i))) {
+					edge = dataStructure.getEdgesList().get(i);
+					alreadyExists = true;
+					break;
+				}
+			}
+			if (alreadyExists) {
+				dataStructure.getEdgesList().removeLast();
+			}
+
 		} else if (curve instanceof QuadraticCurve) {
 			// mirror the control point
 			Vertex control = this.mirrorVertex(e.getControl1());
@@ -502,7 +539,7 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 			if (alreadyExists) {
 				dataStructure.getEdgesList().removeLast();
 			}
-			
+
 		} else if (curve instanceof CubicCurve) {
 			// mirror the control point 1
 			Vertex control1 = this.mirrorVertex(e.getControl1());
@@ -521,8 +558,77 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, end, control1, control2, cubic);
 			edge = opME.getEdge();
-		}
+			boolean alreadyExists = false;
+			for (int i = 0; i < dataStructure.getEdgesList().size() - 1; i++) {
+				if (edge.isSimilarTo(dataStructure.getEdgesList().get(i))) {
+					edge = dataStructure.getEdgesList().get(i);
+					alreadyExists = true;
+					break;
+				}
+			}
+			if (alreadyExists) {
+				dataStructure.getEdgesList().removeLast();
+			}
+		} else if (curve instanceof L3Curve) {
+			// mirror the control point
+			Vertex control = this.mirrorVertex(e.getControl1());
+			if (dataStructure.getEdges(control).isEmpty()) {
+				control.setCtrlVertex(true);
+			}
+			this.verticesList.remove(e.getControl1());
+			// mirror the start point
+			Vertex start = this.mirrorVertex(e.getVStart());
+			this.verticesList.remove(e.getVStart());
+			// mirror the end point
+			Vertex end = this.mirrorVertex(e.getVEnd());
+			this.verticesList.remove(e.getVEnd());
+			// make a new quadratic curve
+			L3Curve l3 = new L3Curve(start.getCoords(), control.getCoords(), end.getCoords());
+			ConstructEdge opME = new ConstructEdge(dataStructure);
+			opME.addEdge(start, end, control, null, l3);
+			edge = opME.getEdge();
+			boolean alreadyExists = false;
+			for (int i = 0; i < dataStructure.getEdgesList().size() - 1; i++) {
+				if (edge.isSimilarTo(dataStructure.getEdgesList().get(i))) {
+					edge = dataStructure.getEdgesList().get(i);
+					alreadyExists = true;
+					break;
+				}
+			}
+			if (alreadyExists) {
+				dataStructure.getEdgesList().removeLast();
+			}
 
+		} else if (curve instanceof L4Curve) {
+			// mirror the control point 1
+			Vertex control1 = this.mirrorVertex(e.getControl1());
+			this.verticesList.remove(e.getControl1());
+			// mirror the control point 2
+			Vertex control2 = this.mirrorVertex(e.getControl2());
+			this.verticesList.remove(e.getControl2());
+			// mirror the start point
+			Vertex start = this.mirrorVertex(e.getVStart());
+			this.verticesList.remove(e.getVStart());
+			// mirror the end point
+			Vertex end = this.mirrorVertex(e.getVEnd());
+			this.verticesList.remove(e.getVEnd());
+			// make a new quadratic curve
+			L4Curve l4 = new L4Curve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
+			ConstructEdge opME = new ConstructEdge(dataStructure);
+			opME.addEdge(start, end, control1, control2, l4);
+			edge = opME.getEdge();
+			boolean alreadyExists = false;
+			for (int i = 0; i < dataStructure.getEdgesList().size() - 1; i++) {
+				if (edge.isSimilarTo(dataStructure.getEdgesList().get(i))) {
+					edge = dataStructure.getEdgesList().get(i);
+					alreadyExists = true;
+					break;
+				}
+			}
+			if (alreadyExists) {
+				dataStructure.getEdgesList().removeLast();
+			}
+		}
 
 
 		return edge;

@@ -152,8 +152,8 @@ public class ConstructEdge {
 		try {
 			lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
 		} catch (Exception e) {
-			this.edge.setId((lastEdgeId + 1) + "");
 		}
+		this.edge.setId((lastEdgeId + 1) + "");
 		this.edge.setControl1(control1);
 		this.edge.setControl2(control2);
 		edge.setShapeCurve(curve);

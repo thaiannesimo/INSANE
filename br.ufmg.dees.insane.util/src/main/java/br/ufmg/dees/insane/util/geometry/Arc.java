@@ -267,7 +267,7 @@ public class Arc extends Curve implements Serializable, Cloneable {
 			y = (r * Math.sin(angle * Math.PI / 180)) + this.getCenter().getY();
 			mapping[i] = new IPoint3d(x, y, z);
 		} // for
-		
+
 		if (invert) {
 			Collections.reverse(Arrays.asList(mapping));
 		}
@@ -288,12 +288,27 @@ public class Arc extends Curve implements Serializable, Cloneable {
 		double angle = Math.toDegrees(Math.acos(dot / (normV1 * normV2)));
 		return angle;
 	}
-	
+
 	/**
 	 *  A method that inverts the curve.
 	 */
 	public void invert() {
 		invert = !invert;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public boolean isSimilar(Curve curve) {
+		boolean isSimilar;
+		if (curve instanceof Arc) {
+			Arc curveAux = (Arc) curve;
+			isSimilar = (this.getStart().isTheSame(curveAux.getStart()) && this.getEnd().isTheSame(curveAux.getEnd()) && this.getCenter().isTheSame(curveAux.getCenter()))
+					|| (this.getStart().isTheSame(curveAux.getEnd()) && this.getEnd().isTheSame(curveAux.getStart()) && this.getCenter().isTheSame(curveAux.getCenter()));
+		} else {
+			isSimilar = false;
+		}
+
+		return isSimilar;		
 	}
 
 }

@@ -178,5 +178,21 @@ public class CubicCurve extends Curve implements Serializable, Cloneable {
 		ctrl2 = (IPoint3d) ctrl1.clone();
 		ctrl1 = aux2;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isSimilar(Curve curve) {
+		boolean isSimilar;
+		if (curve instanceof CubicCurve) {
+			CubicCurve curveAux = (CubicCurve) curve;
+			isSimilar = (this.getPIni().isTheSame(curveAux.getPIni()) && this.getPEnd().isTheSame(curveAux.getPEnd()) && this.getCtrl1().isTheSame(curveAux.getCtrl1()) && this.getCtrl2().isTheSame(curveAux.getCtrl2()))
+					|| (this.getPIni().isTheSame(curveAux.getPEnd()) && this.getPEnd().isTheSame(curveAux.getPIni()) && this.getCtrl1().isTheSame(curveAux.getCtrl2()) && this.getCtrl2().isTheSame(curveAux.getCtrl1()));
+		} else {
+			isSimilar = false;
+		}
+		
+		return isSimilar;		
+	}
+
 
 }

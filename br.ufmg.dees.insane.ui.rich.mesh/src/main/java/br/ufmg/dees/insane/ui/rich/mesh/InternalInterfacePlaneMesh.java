@@ -419,12 +419,12 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 	private static CmdButton btnBreak = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
 	private static CmdButton btnDivideFramed = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
 	private static CmdButton btnSetAttributes = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
-	private static CmdButton btnDivideAndCreateMesh = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
-	private static CmdButton btnCavendish = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
-	private static CmdButton btnSetNodalDistance = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
-	private static CmdButton btnCavendishVD = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
-	private static CmdButton btnGridBased = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
-	private static CmdButton btnPointRefinement = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Temp16.gif")));
+	private static CmdButton btnDivideAndCreateMesh = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/tfm25.gif")));
+	private static CmdButton btnCavendish = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/rdm25.gif")));
+	private static CmdButton btnSetNodalDistance = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/size16.gif")));
+	private static CmdButton btnCavendishVD = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/cam25.gif")));
+	private static CmdButton btnGridBased = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/grd25.gif")));
+	private static CmdButton btnPointRefinement = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ref25.gif")));
 
 	// ToolBar OnOff
 	private static JToolBar onOffToolBar = new JToolBar();
@@ -448,8 +448,8 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 	 * Calls the setInitialInterface() method throwing an exception.
 	 */
 	public InternalInterfacePlaneMesh() {
-		DefineMeshTypeDialog dlg = new DefineMeshTypeDialog(this, true);
-		dlg.setVisible(true);
+		//DefineMeshTypeDialog dlg = new DefineMeshTypeDialog(this, true);
+		//dlg.setVisible(true);
 		this.getView().getViewState().getEdgeVisualizable().setMarkOn(false);
 		this.getView().getDrawingArea().recompose();
 		this.getView().getDrawingArea().display();
@@ -1262,7 +1262,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		// itemBreak.setCommand(cmdBreakRelative);
 		// itemBreak.addActionListener(this);
 
-		if (meshType.equalsIgnoreCase("transfiniteMapping")) {
+		//if (meshType.equalsIgnoreCase("transfiniteMapping")) {
 			menuMesh.add(itemDivideFramed);
 			itemDivideFramed.removeListeners();
 			itemDivideFramed.setCommand(cmdSetDivisions);
@@ -1272,16 +1272,16 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 			itemDivideAndCreateMesh.removeListeners();
 			itemDivideAndCreateMesh.setCommand(cmdDivideAndCreateMesh);
 			itemDivideAndCreateMesh.addActionListener(this);
-		}
+		//}
 
-		if (meshType.equalsIgnoreCase("randomNodeGeneration")) {
+		//if (meshType.equalsIgnoreCase("randomNodeGeneration")) {
 			menuMesh.add(itemCavendish);
 			itemCavendish.removeListeners();
 			itemCavendish.setCommand(cmdCavendish);
 			itemCavendish.addActionListener(this);
-		}
+		//}
 
-		if (meshType.equalsIgnoreCase("randomNodeGenerationVariableDistance")) {
+		//if (meshType.equalsIgnoreCase("randomNodeGenerationVariableDistance")) {
 			menuMesh.add(itemSetNodalDistance);
 			itemSetNodalDistance.removeListeners();
 			itemSetNodalDistance.setCommand(cmdSetNodalDistance);
@@ -1291,14 +1291,14 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 			itemCavendishVD.removeListeners();
 			itemCavendishVD.setCommand(cmdVDCavendish);
 			itemCavendishVD.addActionListener(this);
-		}
+		//}
 
-		if (meshType.equalsIgnoreCase("gridBased")) {
+		//if (meshType.equalsIgnoreCase("gridBased")) {
 			menuMesh.add(itemGridBased);
 			itemGridBased.removeListeners();
 			itemGridBased.setCommand(cmdGridBased);
 			itemGridBased.addActionListener(this);
-		}
+		//}
 
 		menuMesh.addSeparator();
 
@@ -1404,7 +1404,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		// btnBreak.setCommand(cmdBreakRelative);
 		// btnBreak.addActionListener(this);
 
-		if (meshType.equalsIgnoreCase("transfiniteMapping")) {
+		//if (meshType.equalsIgnoreCase("transfiniteMapping")) {
 			meshToolBar.add(btnDivideFramed);
 			setDimensionButtons(btnDivideFramed);
 			btnDivideFramed.removeListeners();
@@ -1420,21 +1420,25 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getEdgeVisualizable().setMarkOn(true);
 			this.getView().getDrawingArea().recompose();
 			this.getView().getDrawingArea().display();
-		}
+		//}
 
-		if (meshType.equalsIgnoreCase("randomNodeGeneration")) {
+			meshToolBar.addSeparator();
+
+		//if (meshType.equalsIgnoreCase("randomNodeGeneration")) {
 			meshToolBar.add(btnCavendish);
 			setDimensionButtons(btnCavendish);
 			btnCavendish.removeListeners();
 			btnCavendish.setCommand(cmdCavendish);
 			btnCavendish.addActionListener(this);
 
-			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getEdgeVisualizable().setMarkOn(false);
-			this.getView().getDrawingArea().recompose();
-			this.getView().getDrawingArea().display();
-		}
+//			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getEdgeVisualizable().setMarkOn(false);
+//			this.getView().getDrawingArea().recompose();
+//			this.getView().getDrawingArea().display();
+		//}
+			
+			meshToolBar.addSeparator();
 
-		if (meshType.equalsIgnoreCase("randomNodeGenerationVariableDistance")) {
+		//if (meshType.equalsIgnoreCase("randomNodeGenerationVariableDistance")) {
 			meshToolBar.add(btnSetNodalDistance);
 			setDimensionButtons(btnSetNodalDistance);
 			btnSetNodalDistance.removeListeners();
@@ -1448,22 +1452,24 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 			btnCavendishVD.addActionListener(this);
 
 			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getVertexVisualizable().setIsOn(true);
-			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getEdgeVisualizable().setMarkOn(false);
-			this.getView().getDrawingArea().recompose();
-			this.getView().getDrawingArea().display();
-		}
+//			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getEdgeVisualizable().setMarkOn(false);
+//			this.getView().getDrawingArea().recompose();
+//			this.getView().getDrawingArea().display();
+		//}
+			
+			meshToolBar.addSeparator();
 
-		if (meshType.equalsIgnoreCase("gridBased")) {
+		//if (meshType.equalsIgnoreCase("gridBased")) {
 			meshToolBar.add(btnGridBased);
 			setDimensionButtons(btnGridBased);
 			btnGridBased.removeListeners();
 			btnGridBased.setCommand(cmdGridBased);
 			btnGridBased.addActionListener(this);
 
-			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getEdgeVisualizable().setMarkOn(false);
-			this.getView().getDrawingArea().recompose();
-			this.getView().getDrawingArea().display();
-		}
+//			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getEdgeVisualizable().setMarkOn(false);
+//			this.getView().getDrawingArea().recompose();
+//			this.getView().getDrawingArea().display();
+		//}
 
 		meshToolBar.addSeparator();
 

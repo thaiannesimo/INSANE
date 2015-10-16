@@ -178,4 +178,20 @@ public class L4Curve extends Curve implements Serializable, Cloneable {
 		p2 = aux2;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public boolean isSimilar(Curve curve) {
+		boolean isSimilar;
+		if (curve instanceof L4Curve) {
+			L4Curve curveAux = (L4Curve) curve;
+			isSimilar = (this.getPIni().isTheSame(curveAux.getPIni()) && this.getPEnd().isTheSame(curveAux.getPEnd()) && this.getP2().isTheSame(curveAux.getP2()) && this.getP3().isTheSame(curveAux.getP3()))
+					|| (this.getPIni().isTheSame(curveAux.getPEnd()) && this.getPEnd().isTheSame(curveAux.getPIni()) && this.getP2().isTheSame(curveAux.getP3()) && this.getP3().isTheSame(curveAux.getP2()));
+		} else {
+			isSimilar = false;
+		}
+		
+		return isSimilar;		
+	}
+
+
 }

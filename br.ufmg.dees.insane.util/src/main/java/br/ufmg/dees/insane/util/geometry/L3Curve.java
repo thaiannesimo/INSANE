@@ -154,5 +154,21 @@ public class L3Curve extends Curve implements Serializable, Cloneable {
 		p1 = (IPoint3d) p3.clone();
 		p3 = (IPoint3d) aux;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isSimilar(Curve curve) {
+		boolean isSimilar;
+		if (curve instanceof L3Curve) {
+			L3Curve curveAux = (L3Curve) curve;
+			isSimilar = (this.getPIni().isTheSame(curveAux.getPIni()) && this.getPEnd().isTheSame(curveAux.getPEnd()) && this.getP2().isTheSame(curveAux.getP2()))
+					|| (this.getPIni().isTheSame(curveAux.getPEnd()) && this.getPEnd().isTheSame(curveAux.getPIni()) && this.getP2().isTheSame(curveAux.getP2()));
+		} else {
+			isSimilar = false;
+		}
+		
+		return isSimilar;		
+	}
+
 
 }
