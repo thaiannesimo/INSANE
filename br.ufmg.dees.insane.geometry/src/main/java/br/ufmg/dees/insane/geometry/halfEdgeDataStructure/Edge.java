@@ -311,9 +311,9 @@ public class Edge implements Serializable, Comparable<Edge> {
 		boolean isSimilar = (this.getVStart().isTheSame(edge.getVStart()) && this.getVEnd().isTheSame(edge.getVEnd()))
 				|| (this.getVStart().isTheSame(edge.getVEnd()) && this.getVEnd().isTheSame(edge.getVStart()));
 		
-		if (this.shapeCurve != null && isSimilar) {
-			isSimilar = this.shapeCurve.isSimilar(edge.getShapeCurve());
-		}
+		//if (this.shapeCurve != null && isSimilar) {
+		//	isSimilar = this.shapeCurve.isSimilar(edge.getShapeCurve());
+		//}
 		
 		return isSimilar;
 	}
