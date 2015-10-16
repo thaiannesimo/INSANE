@@ -162,36 +162,48 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 			curSDAMAGE = prevSDAMAGE;
 			curTDAMAGE = 0.0;
 		} else {
-			// System.out.println("Tilt");
+			System.out.println("Loading/Unloading default case: SLFICMMazarsLemaitre");
+			curSDAMAGE = ((MazarsLemaitreMaterial) mat).getDamage(curEQVStrain);
+			curTDAMAGE = ((MazarsLemaitreMaterial) mat).getInelasticModulus(curEQVStrain);
 		}
 
 		cv.put(SLFICMMazarsLemaitre.LOADING_FUNCTION, f);
 		cv.put(SLFICMMazarsLemaitre.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMMazarsLemaitre.TDAMAGE, curTDAMAGE);
 		
-		double[] dv = new double[1];
-		dv[0] = curSDAMAGE;
-		IVector dam = new IVector(dv);
-		cv.put(Degeneration.DAMAGE_VALUES, dam);
+		double[] consVar = new double[2];
+		consVar[0] = curEQVStrain;
+		consVar[1] = curSDAMAGE;
+		IVector aux = new IVector(consVar);
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 	}
 
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
-		return 6;
+		return 5;
 	}
 
 	/** {@inheritDoc} */
 	public int getNumberOfVariables() {
-		return 6;
+		return 9;
 	}
 
+	/**
+	 * Returns the constitutive variables labels.
+	 * @return Returns the constitutive variables labels.
+	 */
+	public String[] getConstitutiveVariablesLabels() {
+		String[] labels = new String[2];
+		labels[0] = "EquivalentStrain";
+		labels[1] = "Damage";
+		return labels;
+	}
+	
 	/** {@inheritDoc} */
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		previous.put(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN, new Double(0.0));
 		previous.put(SLFICMMazarsLemaitre.SDAMAGE, new Double(0.0));
 		previous.put(SLFICMMazarsLemaitre.TDAMAGE, new Double(0.0));
-		Tensor strp = new Tensor(2);
-		previous.put(SLFICMMazarsLemaitre.STRAIN_TENSOR, strp);
 
 		previous.put(SLFICMMazarsLemaitre.LOADING_FUNCTION, new Double(0.0));
 		double k0 = ((MazarsLemaitreMaterial) mat).getDamageLaw().getKappa0();
@@ -208,7 +220,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
-		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
 	}
 
 	/** {@inheritDoc} */
@@ -216,7 +228,6 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		previous.put(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN, cv.get(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN));
 		previous.put(SLFICMMazarsLemaitre.SDAMAGE, cv.get(SLFICMMazarsLemaitre.SDAMAGE));
 		previous.put(SLFICMMazarsLemaitre.TDAMAGE, cv.get(SLFICMMazarsLemaitre.TDAMAGE));
-		previous.put(SLFICMMazarsLemaitre.STRAIN_TENSOR, cv.get(SLFICMMazarsLemaitre.STRAIN_TENSOR));
 		previous.put(SLFICMMazarsLemaitre.LOADING_FUNCTION, cv.get(SLFICMMazarsLemaitre.LOADING_FUNCTION));
 		previous.put(SLFICMMazarsLemaitre.KAPPA, cv.get(SLFICMMazarsLemaitre.KAPPA));
 	}

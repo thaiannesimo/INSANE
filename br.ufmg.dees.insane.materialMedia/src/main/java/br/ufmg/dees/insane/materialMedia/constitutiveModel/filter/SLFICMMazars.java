@@ -79,27 +79,6 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 		m.scale(-1.0);
 		return m;
 	}
-
-//	/** {@inheritDoc} */
-//	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-//		Tensor strainEigenvalues = (Tensor) cv.get(SLFICMMazars.STRAIN_EIGENVALUES);
-//		Tensor  pEv = this.getPositiveStrainsEigenvalues(strainEigenvalues);
-//		IMatrix eigenVectors = (IMatrix) cv.get(SLFICMMazars.STRAIN_EIGENVECTORS);
-//		double eqvs = (Double) cv.get(SLFICMSIDamageMazars.EQUIVALENT_STRAIN);
-//		Tensor n;
-//		if (eqvs != 0) {
-//			double c = 1.0 / eqvs;
-//			Tensor rot = new Tensor(2);
-//			IMatrix l = am.getStrainTransformationMatrix(eigenVectors);
-//			l.transpose();
-//			IVector eg = l.mul(am.getActiveInternalVariablesVector(strainEigenvalues.getTensor()));
-//			rot.setTensor(am.getActiveInternalVariablesTensor(eg));
-//			n = rot.scale(c * (pEv.getValue(1, 1) + pEv.getValue(2, 2) + pEv.getValue(3, 3)));
-//		} else {
-//			n = new Tensor(2);
-//		}
-//		return n;
-//	}
 	
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
@@ -431,38 +410,39 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 		cv.put(SLFICMMazars.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMMazars.TDAMAGE, curTDAMAGE);
 		
-		double[] dv = new double[1];
-		dv[0] = curSDAMAGE;
-		IVector dam = new IVector(dv);
-		cv.put(Degeneration.DAMAGE_VALUES, dam);
+		double[] consVar = new double[2];
+		consVar[0] = curEQVStrain;
+		consVar[1] = curSDAMAGE;
+		IVector aux = new IVector(consVar);
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 	}
 	
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
-		return 10;
+		return 5;
 	}
 
 	/** {@inheritDoc} */
 	public int getNumberOfVariables() {
-		return 10;
+		return 17;
 	}
 
+	/**
+	 * Returns the constitutive variables labels.
+	 * @return Returns the constitutive variables labels.
+	 */
+	public String[] getConstitutiveVariablesLabels() {
+		String[] labels = new String[2];
+		labels[0] = "EquivalentStrain";
+		labels[1] = "Damage";
+		return labels;
+	}
+	
 	/** {@inheritDoc} */
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		previous.put(SLFICMMazars.EQUIVALENT_STRAIN, new Double(0.0));
 		previous.put(SLFICMMazars.SDAMAGE, new Double(0.0));
 		previous.put(SLFICMMazars.TDAMAGE, new Double(0.0));
-		Tensor strp = new Tensor(2);
-		previous.put(SLFICMMazars.STRAIN_TENSOR, strp);
-		previous.put(SLFICMMazars.STRESS_TENSOR, strp);
-		previous.put(SLFICMMazars.STRAIN_EIGENVALUES, strp);
-		previous.put(SLFICMMazars.STRESS_EIGENVALUES, strp);
-		previous.put(SLFICMMazars.STRAIN_EIGENVECTORS, new IMatrix(3, 3));
-
-		previous.put(SLFICMMazars.ALPHA_T, 0.0);
-		previous.put(SLFICMMazars.ALPHA_C, 0.0);
-		previous.put(SLFICMMazars.D_ALPHA_T, 0.0);
-		previous.put(SLFICMMazars.D_ALPHA_C, 0.0);
 
 		previous.put(SLFICMMazars.LOADING_FUNCTION, new Double(0.0));
 		double k0 = ((MazarsDamage) mat).getMaterialValues(MazarsDamage.KAPPA_0);
@@ -488,7 +468,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 
 		cv.put(Degeneration.IVAR, new IVector(am.getInternalVariablesLabels().length));
 		cv.put(Degeneration.DIVAR, new IVector(am.getDualInternalVariablesLabels().length));
-		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
 	}
 
 	/** {@inheritDoc} */
@@ -496,48 +476,8 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 		previous.put(SLFICMMazars.EQUIVALENT_STRAIN, cv.get(SLFICMMazars.EQUIVALENT_STRAIN));
 		previous.put(SLFICMMazars.SDAMAGE, cv.get(SLFICMMazars.SDAMAGE));
 		previous.put(SLFICMMazars.TDAMAGE, cv.get(SLFICMMazars.TDAMAGE));
-		previous.put(SLFICMMazars.STRAIN_EIGENVALUES, cv.get(SLFICMMazars.STRAIN_EIGENVALUES));
-		previous.put(SLFICMMazars.STRAIN_EIGENVECTORS, cv.get(SLFICMMazars.STRAIN_EIGENVECTORS));
-		previous.put(SLFICMMazars.STRESS_EIGENVALUES, cv.get(SLFICMMazars.STRESS_EIGENVALUES));
-		previous.put(SLFICMMazars.STRAIN_TENSOR, cv.get(SLFICMMazars.STRAIN_TENSOR));
-		previous.put(SLFICMMazars.STRESS_TENSOR, cv.get(SLFICMMazars.STRESS_TENSOR));
 		previous.put(SLFICMMazars.LOADING_FUNCTION, cv.get(SLFICMMazars.LOADING_FUNCTION));
 		previous.put(SLFICMMazars.KAPPA, cv.get(SLFICMMazars.KAPPA));
 	}
-
-//	/**
-//	 * @param e vector.
-//	 * @param am am
-//	 * @param mat mat
-//	 * @param cv cv
-//	 * @param previous pr
-//	 * @return vector
-//	 */
-//	@SuppressWarnings("unchecked")
-//	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-//		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-//		ArrayList<Object> values = new ArrayList<Object>();
-//		ArrayList<Object> weights = new ArrayList<Object>();
-//		ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
-//		for (int i = 0; i < degenerations.size(); i++) {
-//			Degeneration dg = degenerations.get(i);
-//			points.add(i, dg.getRepresentation().getCartesianCoords());
-//			IVector nlv = new IVector((IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE));
-//			values.add(i, nlv);
-//			double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
-//			double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
-//			weights.add(i, w * j);
-//		}
-//		SpatialAverage nlocal = new SpatialAverage();
-//		nlocal.setPoints(points);
-//		nlocal.setValues(values);
-//		nlocal.setWeight(weights);
-//		nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
-//		DistributionFunction alpha = (DistributionFunction) cv.get(Degeneration.ALPHA);
-//		nlocal.setDistributionFunction(alpha);
-//		IVector enl = nlocal.getSpatialAverageVector();
-//
-//		return enl;
-//	}
 
 }

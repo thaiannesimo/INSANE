@@ -164,20 +164,32 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 		cv.put(SLFICMJu.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMJu.TDAMAGE, curTDAMAGE);
 		
-		double[] dv = new double[1];
-		dv[0] = curSDAMAGE;
-		IVector dam = new IVector(dv);
-		cv.put(Degeneration.DAMAGE_VALUES, dam);
+		double[] consVar = new double[2];
+		consVar[0] = curEQVStrain;
+		consVar[1] = curSDAMAGE;
+		IVector aux = new IVector(consVar);
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 	}
 
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
-		return 6;
+		return 5;
 	}
 
 	/** {@inheritDoc} */
 	public int getNumberOfVariables() {
-		return 6;
+		return 9;
+	}
+	
+	/**
+	 * Returns the constitutive variables labels.
+	 * @return Returns the constitutive variables labels.
+	 */
+	public String[] getConstitutiveVariablesLabels() {
+		String[] labels = new String[2];
+		labels[0] = "EquivalentStrain";
+		labels[1] = "Damage";
+		return labels;
 	}
 
 	/** {@inheritDoc} */
@@ -185,8 +197,6 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 		previous.put(SLFICMJu.EQUIVALENT_STRAIN, new Double(0.0));
 		previous.put(SLFICMJu.SDAMAGE, new Double(0.0));
 		previous.put(SLFICMJu.TDAMAGE, new Double(0.0));
-		Tensor strp = new Tensor(2);
-		previous.put(SLFICMJu.STRAIN_TENSOR, strp);
 
 		previous.put(SLFICMJu.LOADING_FUNCTION, new Double(0.0));
 		double k0 = ((JuMaterial) mat).getDamageLaw().getKappa0();
@@ -203,7 +213,7 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
-		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
 	}
 
 	/** {@inheritDoc} */
@@ -211,7 +221,6 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 		previous.put(SLFICMJu.EQUIVALENT_STRAIN, cv.get(SLFICMJu.EQUIVALENT_STRAIN));
 		previous.put(SLFICMJu.SDAMAGE, cv.get(SLFICMJu.SDAMAGE));
 		previous.put(SLFICMJu.TDAMAGE, cv.get(SLFICMJu.TDAMAGE));
-		previous.put(SLFICMJu.STRAIN_TENSOR, cv.get(SLFICMJu.STRAIN_TENSOR));
 		previous.put(SLFICMJu.LOADING_FUNCTION, cv.get(SLFICMJu.LOADING_FUNCTION));
 		previous.put(SLFICMJu.KAPPA, cv.get(SLFICMJu.KAPPA));
 	}

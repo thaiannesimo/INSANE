@@ -137,7 +137,7 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 	protected double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
 		double k = ((DeVreeMaterial) mat).getMaterialValues(DeVreeMaterial.K_R);
 		double v = ((DeVreeMaterial) mat).getMaterialValues(Material.POISSON);
-		double tre = strainTensor.getValue(1, 1) + strainTensor.getValue(2, 2) + strainTensor.getValue(3, 3);
+		double tre = strainTensor.getValue(1, 1) + strainTensor.getValue(2, 2); // + strainTensor.getValue(3, 3);
 
 		Tensor delta = new Tensor(2);
 		delta.setElement(0, 0, 1.0);
@@ -234,10 +234,11 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 		cv.put(SLFICMDeVree.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMDeVree.TDAMAGE, curTDAMAGE);
 
-		double[] dv = new double[1];
-		dv[0] = curSDAMAGE;
-		IVector dam = new IVector(dv);
-		cv.put(Degeneration.DAMAGE_VALUES, dam);
+		double[] consVar = new double[2];
+		consVar[0] = curEQVStrain;
+		consVar[1] = curSDAMAGE;
+		IVector aux = new IVector(consVar);
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 	}
 
 	/**
@@ -258,21 +259,30 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
-		return 6;
+		return 5;
 	}
 
 	/** {@inheritDoc} */
 	public int getNumberOfVariables() {
-		return 6;
+		return 9;
 	}
 
+	/**
+	 * Returns the constitutive variables labels.
+	 * @return Returns the constitutive variables labels.
+	 */
+	public String[] getConstitutiveVariablesLabels() {
+		String[] labels = new String[2];
+		labels[0] = "EquivalentStrain";
+		labels[1] = "Damage";
+		return labels;
+	}
+	
 	/** {@inheritDoc} */
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		previous.put(SLFICMDeVree.EQUIVALENT_STRAIN, new Double(0.0));
 		previous.put(SLFICMDeVree.SDAMAGE, new Double(0.0));
 		previous.put(SLFICMDeVree.TDAMAGE, new Double(0.0));
-		Tensor strp = new Tensor(2);
-		previous.put(SLFICMDeVree.STRAIN_TENSOR, strp);
 
 		previous.put(SLFICMDeVree.LOADING_FUNCTION, new Double(0.0));
 		double k0 = ((DeVreeMaterial) mat).getDamageLaw().getKappa0();
@@ -289,7 +299,7 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
-		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
 	}
 
 	/** {@inheritDoc} */
@@ -297,7 +307,6 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 		previous.put(SLFICMDeVree.EQUIVALENT_STRAIN, cv.get(SLFICMDeVree.EQUIVALENT_STRAIN));
 		previous.put(SLFICMDeVree.SDAMAGE, cv.get(SLFICMDeVree.SDAMAGE));
 		previous.put(SLFICMDeVree.TDAMAGE, cv.get(SLFICMDeVree.TDAMAGE));
-		previous.put(SLFICMDeVree.STRAIN_TENSOR, cv.get(SLFICMDeVree.STRAIN_TENSOR));
 		previous.put(SLFICMDeVree.LOADING_FUNCTION, cv.get(SLFICMDeVree.LOADING_FUNCTION));
 		previous.put(SLFICMDeVree.KAPPA, cv.get(SLFICMDeVree.KAPPA));
 	}

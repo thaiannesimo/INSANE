@@ -171,20 +171,32 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 		cv.put(SLFICMLemaitreChaboche.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMLemaitreChaboche.TDAMAGE, curTDAMAGE);
 		
-		double[] dv = new double[1];
-		dv[0] = curSDAMAGE;
-		IVector dam = new IVector(dv);
-		cv.put(Degeneration.DAMAGE_VALUES, dam);
+		double[] consVar = new double[2];
+		consVar[0] = curEQVStrain;
+		consVar[1] = curSDAMAGE;
+		IVector aux = new IVector(consVar);
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 	}
 
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
-		return 6;
+		return 5;
 	}
 
 	/** {@inheritDoc} */
 	public int getNumberOfVariables() {
-		return 6;
+		return 9;
+	}
+
+	/**
+	 * Returns the constitutive variables labels.
+	 * @return Returns the constitutive variables labels.
+	 */
+	public String[] getConstitutiveVariablesLabels() {
+		String[] labels = new String[2];
+		labels[0] = "EquivalentStrain";
+		labels[1] = "Damage";
+		return labels;
 	}
 
 	/** {@inheritDoc} */
@@ -192,8 +204,6 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 		previous.put(SLFICMLemaitreChaboche.EQUIVALENT_STRAIN, new Double(0.0));
 		previous.put(SLFICMLemaitreChaboche.SDAMAGE, new Double(0.0));
 		previous.put(SLFICMLemaitreChaboche.TDAMAGE, new Double(0.0));
-		Tensor strp = new Tensor(2);
-		previous.put(SLFICMLemaitreChaboche.STRAIN_TENSOR, strp);
 
 		previous.put(SLFICMLemaitreChaboche.LOADING_FUNCTION, new Double(0.0));
 		double k0 = ((LemaitreChabocheMaterial) mat).getDamageLaw().getKappa0();
@@ -210,7 +220,7 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
-		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
 	}
 
 	/** {@inheritDoc} */
@@ -218,7 +228,6 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 		previous.put(SLFICMLemaitreChaboche.EQUIVALENT_STRAIN, cv.get(SLFICMLemaitreChaboche.EQUIVALENT_STRAIN));
 		previous.put(SLFICMLemaitreChaboche.SDAMAGE, cv.get(SLFICMLemaitreChaboche.SDAMAGE));
 		previous.put(SLFICMLemaitreChaboche.TDAMAGE, cv.get(SLFICMLemaitreChaboche.TDAMAGE));
-		previous.put(SLFICMLemaitreChaboche.STRAIN_TENSOR, cv.get(SLFICMLemaitreChaboche.STRAIN_TENSOR));
 		previous.put(SLFICMLemaitreChaboche.LOADING_FUNCTION, cv.get(SLFICMLemaitreChaboche.LOADING_FUNCTION));
 		previous.put(SLFICMLemaitreChaboche.KAPPA, cv.get(SLFICMLemaitreChaboche.KAPPA));
 	}
