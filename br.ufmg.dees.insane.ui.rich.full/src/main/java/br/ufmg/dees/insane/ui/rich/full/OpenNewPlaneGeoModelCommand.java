@@ -86,7 +86,7 @@ public class OpenNewPlaneGeoModelCommand implements Command {
 	 */
 	public void execute() {
 
-		if (ModelList.getModelList().size() == 0) {
+//		if (ModelList.getModelList().size() == 0) {
 			fileChooser = new JFileChooser();
 			String s = bundle.getString("dlgModelName_msg1");
 			fileChooser.setSelectedFile(new File(s));
@@ -114,9 +114,9 @@ public class OpenNewPlaneGeoModelCommand implements Command {
 //				GridSettingsDialog dlg = new GridSettingsDialog(intFrame);
 //				dlg.setVisible(true);
 				
-			} else {
-				this.frame.getStatusBar().addText(bundle.getString("cmdNew_msg3"));
-			}
+//			} else {
+//				this.frame.getStatusBar().addText(bundle.getString("cmdNew_msg3"));
+//			}
 		}
 	}
 

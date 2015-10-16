@@ -333,6 +333,7 @@ import br.ufmg.dees.insane.util.eigenvalueSolver.SubspaceIteration;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IVolume;
+import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
@@ -444,42 +445,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		root.declareNamespace(omNs);
 		root.declareNamespace("http://www.w3.org/2001/XMLSchema-instance", "xsi");
 		root.addAttribute("xsi:schemaLocation", "http://www.dees.ufmg.br insane.xsd", null);
-	}
-
-	/**
-	 * Returns the Model of this application.
-	 * 
-	 * @return The Model of this application.
-	 */
-	public Model getModel() {
-		return (model);
-	}
-
-	/**
-	 * Sets the Model of this application.
-	 * 
-	 * @param m The new model value
-	 */
-	public void setModel(Model m) {
-		model = m;
-	}
-
-	/**
-	 * Returns the Solution of this application.
-	 * 
-	 * @return The Solution of this application.
-	 */
-	public Solution getSolution() {
-		return (solution);
-	}
-
-	/**
-	 * Sets the Solution of this application.
-	 * 
-	 * @param s The new solution value
-	 */
-	public void setSolution(Solution s) {
-		solution = s;
 	}
 
 	/**
@@ -1527,7 +1492,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 	@SuppressWarnings("unchecked")
 	public void fillModelFromFile(String fileName) throws Exception {
 		MfreeShape mfs;
-
 		try {
 			OMElement root = readXmlFile(fileName);
 			String ns = root.getNamespace().getNamespaceURI();
@@ -1642,11 +1606,13 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("BemModel")) {
 					model = new BemModel();
 				} else {
-					throw new Exception("Invalid Model Class");
+					Exception e = new Exception("Invalid Model Class");
+					IConsole.println(e.getMessage());
 				}
 			}
 		} catch (Exception e) {
-			System.out.println("Error fill model");
+			IConsole.println("Error fill model: method fillModelFromFile(String fileName)");
+			IConsole.println("Exception:\n" + e.getMessage());
 		}
 	}
 
@@ -13060,7 +13026,11 @@ text = internalXMLElement.getText().trim();
 			// Validates The XML file
 			String validationMsg = ValidateSAXStream.validateXml("file:///" + filename);
 			if (validationMsg.startsWith("Not validated!")) {
-				throw new Exception(validationMsg);
+				Exception e = new Exception(validationMsg);
+				IConsole.println("Error reading Xml File: method readXmlFile(String filename)");
+				IConsole.printException("Exception:\n" + e.getMessage());
+				IConsole.setShow(true);
+				IConsole.getConsole().setVisible(true);
 			}
 			parser = XMLInputFactory.newInstance().createXMLStreamReader(new FileInputStream(filename));
 
@@ -13076,10 +13046,50 @@ text = internalXMLElement.getText().trim();
 			// docElement=builder.getDocument();
 			return elem;
 		} catch (Exception e) {
+			IConsole.println("Error reading Xml File: method readXmlFile(String filename)");
+			IConsole.println("Exception:\n" + e.getLocalizedMessage());
+			IConsole.setShow(true);
+			IConsole.getConsole().setVisible(true);
 			throw new Exception(e.getLocalizedMessage());
 		}
 	} // end of readXmlFile
 
+	/**
+	 * Returns the Model of this application.
+	 * 
+	 * @return The Model of this application.
+	 */
+	public Model getModel() {
+		return (model);
+	}
+
+	/**
+	 * Sets the Model of this application.
+	 * 
+	 * @param m The new model value
+	 */
+	public void setModel(Model m) {
+		model = m;
+	}
+
+	/**
+	 * Returns the Solution of this application.
+	 * 
+	 * @return The Solution of this application.
+	 */
+	public Solution getSolution() {
+		return (solution);
+	}
+
+	/**
+	 * Sets the Solution of this application.
+	 * 
+	 * @param s The new solution value
+	 */
+	public void setSolution(Solution s) {
+		solution = s;
+	}
+	
 	/**
 	 * @return the path
 	 */
