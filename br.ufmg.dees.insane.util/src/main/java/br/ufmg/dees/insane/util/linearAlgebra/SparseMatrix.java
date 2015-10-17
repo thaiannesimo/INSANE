@@ -49,6 +49,9 @@ public class SparseMatrix  extends IMatrix implements Serializable, Cloneable {
 	private int jCache;
 	private int kCache;
 	
+	private double[] info = new double[90];
+	private double[] control = new double[20];
+	
 	/**
 	 * A native solver based on the SuiteSparse library by Tim Davis. It uses its umfpack package.
 	 * @param ap The column pointer, size n+1.
@@ -59,7 +62,22 @@ public class SparseMatrix  extends IMatrix implements Serializable, Cloneable {
 	 * @param x The solution vector, size n. The java code should allocate it.
 	 * @return x The solution vector.
 	 */
-	native double[] SuiteSparseSolver(int[] ap, int[] ai, double[] ax, double[] b, double[] x);
+	native double[] suiteSparseSolver(int[] ap, int[] ai, double[] ax, double[] b, double[] x);
+
+	/**
+	 * A native solver based on the SuiteSparse library by Tim Davis. It uses its umfpack package.
+	 * @param ap The column pointer, size n+1.
+	 * @param ai A vector of integers, size nnz, containing the row pointer within each column.
+	 * @param ax A vector of doubles, size nnz, containing the value of the sparse matrix
+	 * at the position specified by ap(j), ai(k).
+	 * @param b The right hand side, a vector of doubles with size n.
+	 * @param x The solution vector, size n. The java code should allocate it.
+	 * @param info The info vector, size 90.
+	 * @param control The control vector, size 20.
+	 * @return x The solution vector.
+	 */
+	native double[] suiteSparseSolver2(int[] ap, int[] ai, double[] ax, double[] b, double[] x, double[] info, double[] control);
+	
 	static {
 		System.out.println(System.getProperty("os.name") + "-" + System.getProperty("os.arch"));
 		if (System.getProperty("os.name").trim().toLowerCase().contains("windows")) { // Windows x64 or x32
@@ -169,9 +187,22 @@ public class SparseMatrix  extends IMatrix implements Serializable, Cloneable {
 	 * @return the solution vector.
 	 */
 	public double[] sparseSolver(double[] b, double[] x) {
-		return SuiteSparseSolver(this.ap, this.ai, this.ax, b, x); 
+		return suiteSparseSolver(this.ap, this.ai, this.ax, b, x); 
 	}
 
+	/**
+	 * Native sparse solver (umfpack) from the SuiteSparse.
+	 * @param b the right hand side vector.
+	 * @param x the vector that will store the solution.
+	 * @return the solution vector.
+	 */
+	public double[] sparseSolver2(double[] b, double[] x) {
+		return suiteSparseSolver2(this.ap, this.ai, this.ax, b, x, info, control); 
+	}
+
+	public double getConditionNumber() {
+		return info[67];
+	}
 	/**
 	 * This method solves a linear system by the Babuska procedure TKT U = TF.
 	 * The internal linear systems are solved by the native sparse solver (umfpack).

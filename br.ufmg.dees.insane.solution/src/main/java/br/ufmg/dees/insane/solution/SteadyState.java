@@ -204,7 +204,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
 			} else if (this.getSolverType() == 200) { // SuiteSparse
 				double[] w = new double[sel.getBVector().getSize()];
-				w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
+				w = ((SparseMatrix) cuu).sparseSolver2(sel.getBVector().getVector(), w);
 				sel.setXVector(new IVector(w));
 				solverName = "SuiteSparse/umfpack";
 
@@ -222,8 +222,10 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			endTime = System.currentTimeMillis();			
 			IConsole.println("Solver type: " + solverName + " took " + (endTime - startTime) + "ms");
 			IConsole.println("Condition number is: " + cuu.cond());
-			System.out.println("\nCondition number is: " + cuu.normInf() * cuu.inverse().normInf());
-			
+			IConsole.println("\nCondition number is: " + cuu.normInf() * cuu.inverse().normInf());
+			if (cuu instanceof SparseMatrix){ 
+				IConsole.println("Umfpack condition number estimate is: " + ((SparseMatrix) cuu).getConditionNumber());
+			}
 			IVector xuEn = sel.getXVector();
 			assembler.setXu(sel.getXVector());
 
