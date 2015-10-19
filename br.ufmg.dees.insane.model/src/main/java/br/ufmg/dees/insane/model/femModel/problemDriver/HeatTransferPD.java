@@ -44,8 +44,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 
 /**
- * @author guilherme
- * 
+ * A class representing a Heat Transfer ProblemDriver
+ * @author Guilherme Botelho, Roque Pitangueira
+ * @since  December 2010, last modified October 2015
  */
 public class HeatTransferPD extends Parametric {
 
@@ -208,8 +209,7 @@ public class HeatTransferPD extends Parametric {
 
 	@Override
 	public String getDualVariableLabel() {
-		// olhar o nome no TG
-		return "ThermalForce";
+		return "ThermalPotential";
 	}
 
 	@Override

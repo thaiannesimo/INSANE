@@ -1056,6 +1056,9 @@ public abstract class AnalysisModel implements Serializable {
 		if (s.equals(HeatTransfer_3D.class.getSimpleName())) {
 			return new HeatTransfer_3D();
 		}
+		if (s.equals(HeatTransfer_Axisymmetric.class.getSimpleName())) {
+			return new HeatTransfer_Axisymmetric();
+		}
 		if (s.equals(Heterosis.class.getSimpleName())) {
 			return new Heterosis();
 		}
