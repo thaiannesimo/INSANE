@@ -240,39 +240,16 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			assembler.setNu(sel.getBVector());
 			assembler.setXp();
 			assembler.update();
-
-//			if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
-//				IVector desl = null;
-//				IVector desl1 = null;
-//				if (this.assembler.getModel() instanceof HpCloudModel) {
-//					desl = xuEn;
-//					System.out.println("Displacement parameter = [" + xuEn + "]");
-//					desl1 = assembler.getX();
-//					System.out.println("Displacement = [" + desl1 + "]");
-//				} else {
-//					desl = assembler.getX();
-//					System.out.println("Displacement = [" + desl + "]");
-//				}
-//				IVector forc = assembler.getE();
-//				System.out.println("Force = [" + forc + "]");
-//				forc.add(assembler.getN());
-//				double strainEnergy = (desl.dot(forc)) / 2;
-//				int nGL = forc.getSize();
-//				System.out.println(" Strain Energy = " + strainEnergy);
-//				System.out.println("Degrees of freedom = " + nGL);
-//			}
 			
-			IVector desl = assembler.getX();
-			IVector forc = assembler.getE();
-			double strainEnergy = (desl.dot(forc)) / 2;
-			System.out.println("Strain Energy = " + strainEnergy);
-			
+//			IVector desl = assembler.getX();
+//			IVector forc = assembler.getE();
+//			double strainEnergy = (desl.dot(forc)) / 2;
+//			System.out.println("Strain Energy = " + strainEnergy);
 			
 //			--------------------------------------------------------------------------------------
-			System.out.println("\nStresses\n=============");
-			
+//			System.out.println("\nStresses\n=============");
 //			***For geometric mesh with 10% and N4 (geo10N4.xml) with 50 elements
-			GFemElement eGlobal = ((GFemElement) assembler.getModel().getElement("E22"));
+//			GFemElement eGlobal = ((GFemElement) assembler.getModel().getElement("E22"));
 //			
 //			***For geometric mesh with 10% and N4 (geo10N4.xml) 200 elements
 //			GFemElement eGlobal = ((GFemElement) assembler.getModel().getElement("E93"));
@@ -280,46 +257,47 @@ public class SteadyState extends Solution implements Observer, Serializable {
 //			***For geometric mesh with 10% and N4 (geo10N4.xml) 800 elements
 //			GFemElement eGlobal = ((GFemElement) assembler.getModel().getElement("E481"));
 			
-			double[] b = {7.95552, 0, 0};
-			double[] a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			IVector abc = eGlobal.getPointDualInternalVariables(a);
-			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-			b[0] = 7.986;
-			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			abc = eGlobal.getPointDualInternalVariables(a);
-			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-			b[0] = 7.992;
-			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			abc = eGlobal.getPointDualInternalVariables(a);
-			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-			b[0] = 7.994;
-			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			abc = eGlobal.getPointDualInternalVariables(a);
-			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-			b[0] = 7.995;
-			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			abc = eGlobal.getPointDualInternalVariables(a);
-			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-			b[0] = 7.996;
-			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			abc = eGlobal.getPointDualInternalVariables(a);
-			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-			b[0] = 7.997;
-			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			abc = eGlobal.getPointDualInternalVariables(a);
-			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-			b[0] = 7.9984;
-			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			abc = eGlobal.getPointDualInternalVariables(a);
-			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-			b[0] = 7.99896;
-			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			abc = eGlobal.getPointDualInternalVariables(a);
-			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-			b[0] = 7.99944;
-			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			abc = eGlobal.getPointDualInternalVariables(a);
-			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//			double[] b = {7.95552, 0, 0};
+//			double[] a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			IVector abc = eGlobal.getPointDualInternalVariables(a);
+//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//			b[0] = 7.986;
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a);
+//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//			b[0] = 7.992;
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a);
+//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//			b[0] = 7.994;
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a);
+//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//			b[0] = 7.995;
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a);
+//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//			b[0] = 7.996;
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a);
+//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//			b[0] = 7.997;
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a);
+//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//			b[0] = 7.9984;
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a);
+//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//			b[0] = 7.99896;
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a);
+//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//			b[0] = 7.99944;
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a);
+//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+			
 			if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
 				IVector desl = null;
 				IVector desl1 = null;
@@ -332,7 +310,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 					//System.out.println("Displacement = [" + desl1 + "]");
 				} else {
 					desl = assembler.getX();
-					IConsole.println("Displacement = [" + desl + "]");
+//					IConsole.println("Displacement = [" + desl + "]");
 					//System.out.println("Displacement = [" + desl + "]");
 				}
 				IVector forc = assembler.getE();
@@ -341,7 +319,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				forc.add(assembler.getN());
 				double strainEnergy = (desl.dot(forc)) / 2;
 				int nGL = forc.getSize();
-				IConsole.println(" Strain Energy = " + strainEnergy);
+				IConsole.println("Strain Energy = " + strainEnergy);
 				IConsole.println("Degrees of freedom = " + nGL);
 				//System.out.println(" Strain Energy = " + strainEnergy);
 				//System.out.println("Degrees of freedom = " + nGL);
