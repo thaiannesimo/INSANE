@@ -53,7 +53,7 @@ public class HeatTransfer_Axisymmetric extends HeatTransferAM {
 	/** {@inheritDoc} */
 	@Override
 	public int getDominion() {
-		return 1;
+		return 2;
 	}
 
 	/** {@inheritDoc} */
@@ -104,12 +104,12 @@ public class HeatTransfer_Axisymmetric extends HeatTransferAM {
 	@Override
 	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
 		int nNos = n.getSize();
-		IVector x = new IVector(nNos);
-		x.zero();
-		cN.getColumn(0, x); // nodal r-coordinates
-		double r = x.dot(n); // radius at the integration point
+		IVector r = new IVector(nNos);
+		r.zero();
+		cN.getColumn(0, r); // nodal r-coordinates
+		double radius = r.dot(n); // radius at the integration point
 		// r acts like the element's thickness for dVe=(1 rad)*r dx dy
-		return (2*Math.PI*r);
+		return (2*Math.PI*radius);
 	}
 
 }
