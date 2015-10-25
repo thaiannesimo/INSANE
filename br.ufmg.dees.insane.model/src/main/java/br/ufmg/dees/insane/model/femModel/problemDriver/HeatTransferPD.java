@@ -31,6 +31,7 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.HeatTransferAM;
+import br.ufmg.dees.insane.analysisModel.HeatTransfer_Axisymmetric;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.AreaEquivalentNodalValue;
@@ -109,6 +110,7 @@ public class HeatTransferPD extends Parametric {
 																										// element
 																										// system
 					IMatrix n = equivalenteNodalValues.getStateVariableFunctionMatrix(rst);
+					IVector shapeFunctionAxisymmetric = shape.getShapeFunction(rst, cartesianNodalCoordsMatrix);
 					double h = this.getConvectionCoef(naturalCoords, el); // Load
 																			// vector
 																			// as
@@ -132,7 +134,12 @@ public class HeatTransferPD extends Parametric {
 					convStiffI.transpose();
 					convStiffI.mul(n);
 					convStiffI.scale(h);
-					convStiffI.scale(integrationPointsWeights.getElement(i) * (j));
+					double axisymmetricIntegrationFactor;
+					if(analysisModel instanceof HeatTransfer_Axisymmetric){
+						axisymmetricIntegrationFactor = analysisModel.getIntegrationFactor(shapeFunctionAxisymmetric, cartesianNodalCoordsMatrix, null);
+					}
+					else axisymmetricIntegrationFactor = 1.0;
+					convStiffI.scale(integrationPointsWeights.getElement(i) * (j)*axisymmetricIntegrationFactor);
 
 					convStiff.add(convStiffI); // adds the contribution of each
 												// Gauss point
