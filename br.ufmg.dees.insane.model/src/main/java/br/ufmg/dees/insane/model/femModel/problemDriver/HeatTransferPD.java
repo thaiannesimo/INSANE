@@ -232,7 +232,7 @@ public class HeatTransferPD extends Parametric {
 
 	@Override
 	public String getMPInternalDualVariableLabel() {
-		return "ThermalFlux";
+		return "ThermalFluxPerUnitArea";
 	}
 
 	@Override

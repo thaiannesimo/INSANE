@@ -66,7 +66,7 @@ public class HeatTransfer_Axisymmetric extends HeatTransferAM {
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = { "qr", "qz" };
+		String[] dLabels = { "qr\"", "qz\"" };
 		return dLabels;
 	}
 
