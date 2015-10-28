@@ -113,7 +113,6 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.ElementsSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.FaceSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.GaussSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.GeneralSettingsCommand;
-import br.ufmg.dees.insane.ui.rich.postp.view.command.GenerateReportCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.GraphicCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.HideSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.InfluenceLineSelectionCommand;
@@ -174,7 +173,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 	// Commands
 
 	// Report command
-	private final Command cmdReport = new GenerateReportCommand(this);
+	//private final Command cmdReport = new GenerateReportCommand(this);
 
 	// Results commands
 	private final Command meshStateOnCommand = new MeshStateOnCommand(this);
@@ -279,12 +278,12 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
 	/********************************************************************************/
 	// Menu Report
-	private static JMenu menuRealReport = new JMenu("Report");
-	private static CmdMenu itemReport = new CmdMenu();
+	//private static JMenu menuRealReport = new JMenu("Report");
+	//private static CmdMenu itemReport = new CmdMenu();
 	/********************************************************************************/
 
 	// Menu Select
-	private static JMenu menuSelect = new JMenu();
+	private static JMenu menuSelect = new JMenu("Select");
 	private static CmdMenu itemSelect = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
 	private static CmdMenu itemSelectByLine = new CmdMenu();
 	private static CmdMenu itemSelectByWindow = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
@@ -672,16 +671,16 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
 		setMenuFile();
 
-		/************************************************************/
+		//************************************************************
 		// Report Menu
-		menuRealReport.removeAll();
-		menuRealReport.setMnemonic(KeyEvent.VK_R);
+		//menuRealReport.removeAll();
+		//menuRealReport.setMnemonic(KeyEvent.VK_R);
 
-		menuRealReport.add(itemReport);
-		itemReport.setCommand(cmdReport);
-		itemReport.removeListeners();
-		itemReport.addActionListener(this);
-		/************************************************************/
+		//menuRealReport.add(itemReport);
+		//itemReport.setCommand(cmdReport);
+		//itemReport.removeListeners();
+		//itemReport.addActionListener(this);
+		//************************************************************
 
 		// Setting menu Settings
 		menuSettings.removeAll();
@@ -809,7 +808,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		// itemPS.removeListeners();
 		// itemPS.addActionListener(this);
 
-		menuReport.addSeparator();
+		//menuReport.addSeparator();
 
 		// menuReport.add(itemXML);
 		// itemXML.setCommand(exportXMLCmd);
@@ -817,7 +816,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 		// itemXML.removeListeners();
 		// itemXML.addActionListener(this);
 
-		menuReport.addSeparator();
+		//menuReport.addSeparator();
 
 		menuReport.add(itemListData);
 		itemListData.setCommand(listDataCmd);
@@ -850,9 +849,9 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
 		menus.add(getMenuView());
 		menus.add(getMenuSelect());
-		/****************************/
-		menus.add(menuRealReport);
-		/****************************/
+		//****************************
+		//menus.add(menuRealReport);
+		//****************************
 		menus.add(menuSettings);
 		menus.add(menuResults);
 		menus.add(menuReport);
