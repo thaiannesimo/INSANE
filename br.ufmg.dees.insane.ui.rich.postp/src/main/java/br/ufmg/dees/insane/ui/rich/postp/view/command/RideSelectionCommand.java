@@ -66,7 +66,7 @@ public class RideSelectionCommand implements Command {
 	/** {@inheritDoc} */
 	public void execute() {
 		state = (PostpViewState) ((IView) this.parent.getView()).getViewState();
-		ArrayList<Object> selections = ((IView) this.parent.getView()).getController().getSelection();
+		ArrayList<Object> selections = ((IView) this.parent.getView()).getController().getSelections();
 		Iterator<Object> it = selections.iterator();
 		while (it.hasNext()) {
 			Object obj = it.next();

@@ -444,7 +444,7 @@ public class FacesComposer implements Composable {
 						return;
 					} else {
 						selectedFaces.add(aux);
-						this.view.getController().getSelection().add(aux);
+						this.view.getController().getSelections().add(aux);
 						return;
 					}
 				}

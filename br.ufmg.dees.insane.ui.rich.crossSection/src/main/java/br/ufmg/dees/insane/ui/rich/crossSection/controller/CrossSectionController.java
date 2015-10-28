@@ -221,13 +221,6 @@ public class CrossSectionController extends Controller {
 
 	/** {@inheritDoc} */
 	@Override
-	public ArrayList<Object> getSelection() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public boolean isSelected() {
 		// TODO Auto-generated method stub
 		return false;

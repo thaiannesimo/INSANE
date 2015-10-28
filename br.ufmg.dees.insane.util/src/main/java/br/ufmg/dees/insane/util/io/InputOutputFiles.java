@@ -105,7 +105,7 @@ public class InputOutputFiles {
 	 * @return printer
 	 */
 	public static PrintStream getPrinter(String file, String extension) {
-		File outputFile = new File(file+extension);
+		File outputFile = new File(file + extension);
 		// Creation of output data stream
 		DataOutputStream fo = null;
 		try {

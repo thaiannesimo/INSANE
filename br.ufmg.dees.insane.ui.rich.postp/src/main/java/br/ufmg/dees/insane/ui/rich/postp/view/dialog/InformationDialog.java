@@ -328,7 +328,7 @@ public class InformationDialog extends JDialog {
 	 * Closes the dialog.
 	 */
 	public void close() {
-		((IView) this.intFrame.getView()).getController().getSelection().clear();
+		((IView) this.intFrame.getView()).getController().setSelections(new ArrayList<Object>());
 		((IView) this.intFrame.getView()).getDrawingArea().recompose();
 		this.dispose();
 	}

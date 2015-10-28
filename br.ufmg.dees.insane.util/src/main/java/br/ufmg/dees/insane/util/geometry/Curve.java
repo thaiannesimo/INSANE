@@ -90,6 +90,10 @@ public class Curve implements Serializable, Cloneable {
 		return discrete;
 	}
 
+	/**
+	 * @param curve curve
+	 * @return true or false
+	 */
 	public boolean isSimilar(Curve curve) {	
 		return true;	
 	}

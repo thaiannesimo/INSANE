@@ -37,12 +37,11 @@ import java.util.Map;
 
 /**
  * A double precision, general, dynamically re-sizable, two-dimensional matrix
- * class. Row and column
- * numbering begins with zero. The representation is row major.
+ * class. Row and column numbering begins with zero. The representation is row
+ * major.
  * 
  * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Samuel Silva Penna,
- *         Felipe Felix, Alexandre Lopes,
- *         Marcella Andrade, Ramon P Silva
+ *         Felipe Felix, Alexandre Lopes, Marcella Andrade, Ramon P Silva
  * @since May 2004, last modified June 2015.
  */
 public class IMatrix implements Serializable, Cloneable {
@@ -92,6 +91,17 @@ public class IMatrix implements Serializable, Cloneable {
 				this.matrix[i][j] = matrix[i][j];
 			}
 		}
+	}
+
+	/**
+	 * @param a array of double
+	 * @param nRow number of rows
+	 * @param nCol number of columns
+	 */
+	public IMatrix(double[][] a, int nRow, int nCol) {
+		this.matrix = a;
+		this.numRow = nRow;
+		this.numCol = nCol;
 	}
 
 	/**
@@ -187,8 +197,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Sets the value of this matrix to sum of itself and the value of the
-	 * parameter. This value is
-	 * added on the diagonal of the matrix.
+	 * parameter. This value is added on the diagonal of the matrix.
 	 * 
 	 * @param e value to be added
 	 */
@@ -200,9 +209,8 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * This method defines the square root for DIAGONAL matrices. ATENTION: if
-	 * the diagonal of the
-	 * matrix contains any negative value, this method terminates the execution
-	 * of the program.
+	 * the diagonal of the matrix contains any negative value, this method
+	 * terminates the execution of the program.
 	 */
 	public void sqrt() {
 		int i = 0;
@@ -283,8 +291,8 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Returns true if the Object o1 is of type IMatrix and all of the data
-	 * members of o1 are equal
-	 * to the corresponding data members in this IMatrix.
+	 * members of o1 are equal to the corresponding data members in this
+	 * IMatrix.
 	 * 
 	 * @param obj The object with which the comparison is made
 	 * @return true or false
@@ -479,8 +487,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Subtracts this matrix from the identity matrix and puts the values back
-	 * into this (this = I -
-	 * this).
+	 * into this (this = I - this).
 	 */
 	public final void identityMinus() {
 		IMatrix aux = new IMatrix(this.numRow, this.numCol);
@@ -558,19 +565,15 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * LU Decomposition: this matrix must be a square matrix and the LU IMatrix
-	 * parameter must be
-	 * the same size as this matrix. The matrix LU will be overwritten as the
-	 * combination of a lower
-	 * diagonal and upper diagonal matrix decomposition of this matrix; the
-	 * diagonal elements of L
-	 * (unity) are not stored. The IVector parameter records the row permutation
-	 * effected by the
-	 * partial pivoting, and is used as a parameter to the IVector method
-	 * LUDBackSolve to solve sets
-	 * of linear equations.
+	 * parameter must be the same size as this matrix. The matrix LU will be
+	 * overwritten as the combination of a lower diagonal and upper diagonal
+	 * matrix decomposition of this matrix; the diagonal elements of L (unity)
+	 * are not stored. The IVector parameter records the row permutation
+	 * effected by the partial pivoting, and is used as a parameter to the
+	 * IVector method LUDBackSolve to solve sets of linear equations.
 	 * 
 	 * @param lu The matrix into which the lower and upper decompositions will
-	 *        be placed.
+	 *            be placed.
 	 * @param permutation The row permutation effected by the partial pivoting
 	 */
 	public final void lud(IMatrix lu, IVector permutation) {
@@ -637,16 +640,12 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * LU Decomposition: this matrix must be a square matrix and the LU IMatrix
-	 * parameter must be
-	 * the same size as this matrix. The matrix LU will be overwritten as the
-	 * combination of a lower
-	 * diagonal and upper diagonal matrix decomposition of this matrix; the
-	 * diagonal elements of L
-	 * (unity) are not stored. The IVector parameter records the row permutation
-	 * effected by the
-	 * partial pivoting, and is used as a parameter to the IVector method
-	 * LUDBackSolve to solve sets
-	 * of linear equations.
+	 * parameter must be the same size as this matrix. The matrix LU will be
+	 * overwritten as the combination of a lower diagonal and upper diagonal
+	 * matrix decomposition of this matrix; the diagonal elements of L (unity)
+	 * are not stored. The IVector parameter records the row permutation
+	 * effected by the partial pivoting, and is used as a parameter to the
+	 * IVector method LUDBackSolve to solve sets of linear equations.
 	 * 
 	 * @param permutation The row permutation effected by the partial pivoting
 	 */
@@ -705,12 +704,10 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Cholesky Decomposition: this matrix must be a symetric square matrix and
-	 * the L IMatrix
-	 * parameter must be the same size as this matrix. The matrix L will be
-	 * overwritten as the lower
-	 * diagonal matrix obtained from the decompostion of this matrix; The upper
-	 * diagonal matrix is
-	 * the transpose of the lower diagonal one.
+	 * the L IMatrix parameter must be the same size as this matrix. The matrix
+	 * L will be overwritten as the lower diagonal matrix obtained from the
+	 * decompostion of this matrix; The upper diagonal matrix is the transpose
+	 * of the lower diagonal one.
 	 * 
 	 * @param l The matrix into which the lower decomposition will be placed.
 	 */
@@ -864,8 +861,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Sets the value of this matrix to the result of multiplying itself with
-	 * matrix m1 (this = this
-	 * * m1).
+	 * matrix m1 (this = this * m1).
 	 * 
 	 * @param m1 the other matrix
 	 */
@@ -891,9 +887,8 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Evaluates the multiplication of .this matrix with the given 'm1' matrix
-	 * using multiple threads.
-	 * Sets the results of the multiplication to .this matrix, i.e. [ this =
-	 * this * m1 ].
+	 * using multiple threads. Sets the results of the multiplication to .this
+	 * matrix, i.e. [ this = this * m1 ].
 	 * 
 	 * @param m1 the other matrix
 	 */
@@ -949,8 +944,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Sets the value of this matrix to the result of multiplying itself with
-	 * matrix m1 (this = this
-	 * m1).
+	 * matrix m1 (this = this m1).
 	 * 
 	 * @param m1 m1
 	 * @return matrix.
@@ -972,8 +966,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Sets the value of this matrix to the result of multiplying the two
-	 * argument matrices together
-	 * (this = m1 * m2).
+	 * argument matrices together (this = m1 * m2).
 	 * 
 	 * @param m1 the first matrix
 	 * @param m2 the second matrix
@@ -995,9 +988,8 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Computes the outer product of the two vectors; multiplies the the first
-	 * vector by the
-	 * transpose of the second vector and places the matrix result into this
-	 * matrix.
+	 * vector by the transpose of the second vector and places the matrix result
+	 * into this matrix.
 	 * 
 	 * @param v1 the first vector, treated as a column vector
 	 * @param v2 the second vector, treated as a row vector
@@ -1016,11 +1008,9 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * This method normalizes the principal diagonal of the matrix given as
-	 * parameter. This means
-	 * that this matrix is pre and post multiplied by the vector givens as
-	 * parameter. The operation
-	 * done by this algorithm is equivalent to the following: TKT This method is
-	 * used in the Babuska
+	 * parameter. This means that this matrix is pre and post multiplied by the
+	 * vector givens as parameter. The operation done by this algorithm is
+	 * equivalent to the following: TKT This method is used in the Babuska
 	 * Solver method.
 	 * 
 	 * @param t Vector T. Tij = 1/Kij.
@@ -1090,8 +1080,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Multiplies the transpose of matrix m1 times the transpose of matrix m2,
-	 * and places the result
-	 * into this.
+	 * and places the result into this.
 	 * 
 	 * @param m1 The matrix on the left hand side of the multiplication
 	 * @param m2 The matrix on the right hand side of the multiplication
@@ -1173,11 +1162,9 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Sets the value of this matrix to the values found in the array parameter.
-	 * The values are
-	 * copied in one row at a time, in row major fashion. The array should be at
-	 * least equal in
-	 * length to the number of matrix rows times the number of matrix columns in
-	 * this matrix.
+	 * The values are copied in one row at a time, in row major fashion. The
+	 * array should be at least equal in length to the number of matrix rows
+	 * times the number of matrix columns in this matrix.
 	 * 
 	 * @param matrix the row major source array
 	 */
@@ -1214,7 +1201,7 @@ public class IMatrix implements Serializable, Cloneable {
 	 * Copy the values from the array into the specified column of this matrix.
 	 * 
 	 * @param col the column of this matrix into which the array values will be
-	 *        copied
+	 *            copied
 	 * @param array the source array
 	 */
 	public final void setColumn(int col, double[] array) {
@@ -1227,7 +1214,7 @@ public class IMatrix implements Serializable, Cloneable {
 	 * Copy the values from the vector into the specified column of this matrix.
 	 * 
 	 * @param col the column of this matrix into which the array values will be
-	 *        copied
+	 *            copied
 	 * @param vector the source vector
 	 */
 	public final void setColumn(int col, IVector vector) {
@@ -1277,7 +1264,7 @@ public class IMatrix implements Serializable, Cloneable {
 	 * Copy the values from the array into the specified row of this matrix.
 	 * 
 	 * @param row the row of this matrix into which the array values will be
-	 *        copied.
+	 *            copied.
 	 * @param array the source array
 	 */
 	public final void setRow(int row, double[] array) {
@@ -1290,7 +1277,7 @@ public class IMatrix implements Serializable, Cloneable {
 	 * Copy the values from the vector into the specified row of this matrix.
 	 * 
 	 * @param row the row of this matrix into which the array values will be
-	 *        copied
+	 *            copied
 	 * @param vector the source vector
 	 */
 	public final void setRow(int row, IVector vector) {
@@ -1314,10 +1301,8 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Changes the size of this matrix dynamically. If the size is increased no
-	 * data values will be
-	 * lost. If the size is decreased, only those data values whose matrix
-	 * positions were eliminated
-	 * will be lost.
+	 * data values will be lost. If the size is decreased, only those data
+	 * values whose matrix positions were eliminated will be lost.
 	 * 
 	 * @param nRow number of desired rows in this matrix
 	 * @param nCol number of desired columns in this matrix
@@ -1372,8 +1357,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Sets the value of this matrix to the matrix difference of itself and
-	 * matrix m1 (this = this -
-	 * m1).
+	 * matrix m1 (this = this - m1).
 	 * 
 	 * @param m1 the other matrix
 	 */
@@ -1390,8 +1374,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Sets the value of this matrix to the matrix difference of matrices m1 and
-	 * m2 (this = m1 -
-	 * m2).
+	 * m2 (this = m1 - m2).
 	 * 
 	 * @param m1 the first matrix
 	 * @param m2 the second matrix
@@ -1497,23 +1480,19 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Copies a sub-matrix derived from this matrix into the target matrix. The
-	 * upper left of the
-	 * sub-matrix is located at (rowSource, colSource); The lower right of the
-	 * sub-matrix is located
-	 * at (lastRowSource,lastColSource). The sub-matrix is copied into the the
-	 * target matrix
-	 * starting at (rowDest, colDest).
+	 * upper left of the sub-matrix is located at (rowSource, colSource); The
+	 * lower right of the sub-matrix is located at
+	 * (lastRowSource,lastColSource). The sub-matrix is copied into the the
+	 * target matrix starting at (rowDest, colDest).
 	 * 
 	 * @param rowSource the top-most row of the sub-matrix
 	 * @param colSource the left-most column of the sub-matrix
 	 * @param numRow the number of rows in the sub-matrix
 	 * @param numCol the number of columns in the sub-matrix
 	 * @param rowDest the top-most row of the position of the copied sub-matrix
-	 *        within the target
-	 *        matrix
+	 *            within the target matrix
 	 * @param colDest the left-most column of the position of the copied
-	 *        sub-matrix within the
-	 *        target matrix
+	 *            sub-matrix within the target matrix
 	 * @param target the matrix into which the sub-matrix will be copied
 	 */
 	public final void copySubMatrix(int rowSource, int colSource, int numRow, int numCol, int rowDest, int colDest, IMatrix target) {
@@ -1620,8 +1599,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Sets the value of this matrix to the scalar multiplication of the scale
-	 * factor with the
-	 * matrix m1.
+	 * factor with the matrix m1.
 	 * 
 	 * @param s the scalar value
 	 * @param m1 the source matrix
@@ -1716,8 +1694,8 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * LU Decomposition for generic method with lii defined This matrix must be
-	 * a square matrix. The
-	 * parameters matL and matU must be the same size of this matrix.
+	 * a square matrix. The parameters matL and matU must be the same size of
+	 * this matrix.
 	 * 
 	 * @param matL The matrix into which the lower decomposition will be placed.
 	 * @param matU The matrix into which the upper decomposition will be placed.
@@ -1758,8 +1736,8 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * LU Decomposition for generic method with uii defined This matrix must be
-	 * a square matrix. The
-	 * parameters matL and matU must be the same size of this matrix.
+	 * a square matrix. The parameters matL and matU must be the same size of
+	 * this matrix.
 	 * 
 	 * @param matL The matrix into which the lower decomposition will be placed.
 	 * @param matU The matrix into which the upper decomposition will be placed.
@@ -1800,8 +1778,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Returns the Kronecker product between this matrix and the matrix b. The
-	 * Kronecker product
-	 * creates higher dimensional objects.
+	 * Kronecker product creates higher dimensional objects.
 	 * 
 	 * @param b The other matrix
 	 * @return The Kronecker product.
@@ -1867,12 +1844,11 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * If the number of rows of this matrix is equal the number of rows of
-	 * provided follower matrix,
-	 * then attaches the provided matrix (follower) at right side of this
-	 * matrix.
+	 * provided follower matrix, then attaches the provided matrix (follower) at
+	 * right side of this matrix.
 	 * 
 	 * @param follower The provided matrix to append at right side of this
-	 *        matrix.
+	 *            matrix.
 	 */
 	public void followedByAtRight(IMatrix follower) {
 		IMatrix answer = null;
@@ -1907,9 +1883,8 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * If the number of columns of this matrix is equal the number of columns of
-	 * provided follower
-	 * matrix, then attaches the provided matrix (follower) at lower side of
-	 * this matrix.
+	 * provided follower matrix, then attaches the provided matrix (follower) at
+	 * lower side of this matrix.
 	 * 
 	 * @param follower The provided matrix to append at bottom of this matrix.
 	 */
@@ -2066,7 +2041,7 @@ public class IMatrix implements Serializable, Cloneable {
 	/**
 	 * Dumps the structure of this matrix to a file, i.e., writes 1 if non zero,
 	 * 0 otherwise.
-	 * 
+	 * @param fileName file
 	 * @throws IOException IOException
 	 */
 	public void dumpf(String fileName) throws IOException {
@@ -2184,18 +2159,18 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * Delete a specific Column from current Matrix.
-	 * 
-	 * @param mSel the new matrix.
+	 * @param col column
+	 * @return a matrix
 	 */
-	public IMatrix delCol(int Col) {
+	public IMatrix delCol(int col) {
 		IMatrix mSel = new IMatrix(this.numRow, this.numCol - 1);
 		int p = 0;
 		for (int i = 0; i < this.numRow; ++i) {
 			int q = 0;
 			for (int j = 0; j < this.numCol; ++j) {
-				if (j == Col)
+				if (j == col) {
 					continue;
-
+				}
 				mSel.matrix[p][q] = this.matrix[i][j];
 				++q;
 			}
@@ -2204,14 +2179,8 @@ public class IMatrix implements Serializable, Cloneable {
 		return mSel;
 	}
 
-	public IMatrix(double[][] A, int m, int n) {
-		this.matrix = A;
-		this.numRow = m;
-		this.numCol = n;
-	}
-
 	/**
-	 * Matrix condition (2 norm)
+	 * Matrix condition (2 norm).
 	 * 
 	 * @return ratio of largest to smallest singular value.
 	 */
@@ -2220,7 +2189,7 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * One norm
+	 * One norm.
 	 * 
 	 * @return maximum column sum.
 	 */
@@ -2237,7 +2206,7 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Two norm
+	 * Two norm.
 	 * 
 	 * @return maximum singular value.
 	 */
@@ -2246,7 +2215,7 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Infinity norm
+	 * Infinity norm.
 	 * 
 	 * @return maximum row sum.
 	 */
@@ -2263,7 +2232,7 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Frobenius norm
+	 * Frobenius norm.
 	 * 
 	 * @return sqrt of sum of squares of all elements.
 	 */

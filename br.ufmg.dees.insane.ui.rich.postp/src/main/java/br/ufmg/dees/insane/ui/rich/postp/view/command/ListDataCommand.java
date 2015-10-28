@@ -28,16 +28,20 @@ package br.ufmg.dees.insane.ui.rich.postp.view.command;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.INotePad;
 import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
+
 /**
- * Command to write the data of the current model in a txt document.
- * @author Samuel Silva Penna, Roque Pitangueira
- * @since December 2006
+ * A class to show data from selection.
+ * @author Samuel
+ *
  */
 public class ListDataCommand implements Command {
 
 	private GeneralInternalInterfacePostp intFrame;
+//	private StepPostp model;
+//	private PostpModel postpModel;
 
 	/**
 	 * The Constructor method for this class.
@@ -52,80 +56,59 @@ public class ListDataCommand implements Command {
 		Thread r = new Thread() {
 			@Override
 			public void run() {
-//				intFrame = ((GeneralInternalInterfacePostpJOGL) (intFrame.getOwner()).getDesktop().getSelectedFrame());
-//				INotePad window = new INotePad();
-//				window.setParentModelTitle(intFrame.getPostpModel().getLabel());
-//				window.setCurrentThread(this);
-//				//window.getTextArea().setText(getData(intFrame.getPostpModel()));
-//				window.setVisible(true);
-//				intFrame.getOwner().addInternalFrame(window);
-//				window.load();
+				intFrame = ((GeneralInternalInterfacePostp) (intFrame.getOwner()).getDesktop().getSelectedFrame());
+				INotePad window = new INotePad();
+				window.setCurrentThread(this);
+//				window.getTextArea().append(getData(intFrame.getPlotModel()));
+				window.setVisible(true);
+				window.load();
 			}
 		};
 		r.start();
 	}
 	
 //	/**
-//	 * Return the data of the current model.
-//	 * @param model The current model
-//	 * @return The data.
+//	 * @param xyPlot the model.
+//	 * @return data.
 //	 */
-//	private String getData(PostpModel model) {
+//	private String getData(PlotModel xyPlot) {
 //		DecimalFormat numberFormat = new DecimalFormat();
 //		numberFormat.setDecimalSeparatorAlwaysShown(false);
 //		numberFormat.setGroupingUsed(true);
 //		numberFormat.setMaximumFractionDigits(15);
 //		numberFormat.setMinimumFractionDigits(15);
+//		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+//		fsym.setDecimalSeparator(',');
+//		numberFormat.setDecimalFormatSymbols(fsym);
 //
 //		String data = "";
-//		data += "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
-//		data += "Model: " + model.getLabel() + "\n";
-//		data += "No. steps: " + (model.getStepList()).size() + "\n";
-//		for (int i = 0; i < model.getStepList().size(); i++) {
-//			data += "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
-//			StepPostp step = model.getStepList().get(i);
-//			data += "Step: " + (i + 1) + "\n";
+//		data += "---------------------------------------------------------------------------------------------------------------------------\n";
+//		data += "Graphic Data: " + xyPlot.getTitle() + "\n";
+//		data += "No. Sequences: " + (xyPlot.getSequencesList()).size() + "\n";
+//		for (int i = 0; i < xyPlot.getSequencesList().size(); i++) {
+//			data += "---------------------------------------------------------------------------------------------------------------------------\n";
+//			ISequence seq = xyPlot.getSequencesList().get(i);
+//			data += "Sequence: " + seq.getLabel() + "\n";
 //
-//			data += "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
-//			data += "Node" + "\t" + "coord X           " + "\t\t" + "coord Y           " + "\t\t" + "coord Z           " + "\t\t" + "State Variable X  " + "\t\t" + "State Variable Y  " + "\t\t" + "State Variable Z  " + "\n";
-//			data += "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
+//			Axis axisX = xyPlot.getAxisList().get(0);
+//			Axis axisY = xyPlot.getAxisList().get(1);
 //
-//			for (int j = 0; j < (step.getGeoPostpModelList().get(0)).getPoints().size(); j++) {
-//
-//				PointModel p = (step.getGeoPostpModelList().get(0)).getPoints().get(j);
-//
-//				String x = numberFormat.format(p.getX());
-//				String y = numberFormat.format(p.getY());
-//				String z = numberFormat.format(p.getZ());
-//
-//				String stvX;
-//				String stvY;
-//				String stvZ;
-//
-//				if (p.getValues().containsKey("Displacement-Dx")) {
-//					stvX = numberFormat.format(p.getValue("Displacement-Dx"));
-//				} else {
-//					stvX = numberFormat.format(0.0);
-//				}
-//				if (p.getValues().containsKey("Displacement-Dy")) {
-//					stvY = numberFormat.format(p.getValue("Displacement-Dy"));
-//				} else {
-//					stvY = numberFormat.format(0.0);
-//				}
-//
-//				if (p.getValues().containsKey("Displacement-Dz")) {
-//					stvZ = numberFormat.format(p.getValue("Displacement-Dz"));
-//				} else {
-//					stvZ = numberFormat.format(0.0);
-//				}
-//
-//				data += p.getLabel() + "\t" + x + "\t\t" + y + "\t\t" + z + "\t\t" + stvX + "\t\t" + stvY + "\t\t" + stvZ + "\n";
+//			data += "---------------------------------------------------------------------------------------------------------------------------\n";
+//			data += "Point" + "\t" + axisX.getLabel() + "\t\t" + axisY.getLabel() + "\n";
+//			data += "---------------------------------------------------------------------------------------------------------------------------\n";
+//			data += "%BEGIN_TABLE\n";
+//			for (int j = 0; j < seq.getPointsList().size(); j++) {
+//				String x = numberFormat.format(seq.getPointsList().get(j).getX());
+//				String y = numberFormat.format(seq.getPointsList().get(j).getY());
+//				data += (j + 1) + "\t" + x.replace(".", "") + "\t\t" + y.replace(".", "") + "\n";
 //			}
+//			data += "%END_TABLE\n";
 //			data += "\n\n";
 //		}
 //		return data;
 //	}
-
+	
+	
 	/** {@inheritDoc} */
 	public void undo() {
 

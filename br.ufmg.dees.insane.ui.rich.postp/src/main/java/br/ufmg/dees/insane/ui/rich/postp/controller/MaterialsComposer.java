@@ -79,7 +79,6 @@ public class MaterialsComposer implements Composable {
 	/* Jogl Variables */
 	private int startList;
 	private GLUT glut = new GLUT();
-	private GLU glu;
 
 	public static final String MATERIALS_COMPOSER = "MATERIALS_COMPOSER";
 
@@ -218,14 +217,13 @@ public class MaterialsComposer implements Composable {
 		GL2 gl = dr.getGL().getGL2();
 		float[] colorsB = new float[3];
 
-		glu = new GLU();
 		TessellatorCallBackFunction tessCallback = new TessellatorCallBackFunction(gl);
 		gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 		startList = gl.glGenLists(facesDraw.size());
 		GLUtessellator tobj;
 
 		for (int i = 0; i < facesDraw.size(); i++) {
-			tobj = glu.gluNewTess();
+			tobj = GLU.gluNewTess();
 			FaceDraw fD = (FaceDraw) facesDraw.get(i);
 			Face f = (Face) fD.getRepresents();
 
@@ -248,31 +246,31 @@ public class MaterialsComposer implements Composable {
 				coordsList.add(temp);
 			}
 
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
+			GLU.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
+			GLU.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
+			GLU.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
+			GLU.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
 			// glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
 
-			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_ODD);
+			GLU.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_ODD);
 
 			gl.glNewList(startList + i, GL2.GL_COMPILE);
 			// gl.glShadeModel(GL2.GL_FLAT);
 
 			// start the face
-			glu.gluTessBeginPolygon(tobj, null);
+			GLU.gluTessBeginPolygon(tobj, null);
 
 			// draw the outer contour
-			glu.gluTessBeginContour(tobj);
+			GLU.gluTessBeginContour(tobj);
 			for (int a = 0; a < coordsList.size(); a++) {
-				glu.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));
+				GLU.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));
 			}
-			glu.gluTessEndContour(tobj);
+			GLU.gluTessEndContour(tobj);
 
 			// finish the face
-			glu.gluTessEndPolygon(tobj);
+			GLU.gluTessEndPolygon(tobj);
 			gl.glEndList();
-			glu.gluDeleteTess(tobj);
+			GLU.gluDeleteTess(tobj);
 
 			// fD.getColor().getRGBColorComponents(colorsB);
 			//

@@ -52,7 +52,7 @@ public class InformationCommand implements Command {
 	/** {@inheritDoc} */
 	public void execute() {
 		InternalInterfaceAttributes intFrame = parent;
-		ArrayList<Object> selection = ((IView) intFrame.getView()).getController().getSelection();
+		ArrayList<Object> selection = ((IView) intFrame.getView()).getController().getSelections();
 		InformationDialog dlg = new InformationDialog(intFrame, selection);
 		dlg.setVisible(true);
 	}

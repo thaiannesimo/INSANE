@@ -131,13 +131,6 @@ public class DiscreteCrossSectionController extends Controller {
 
 	/** {@inheritDoc} */
 	@Override
-	public ArrayList<Object> getSelection() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public void init() {
 		discretizationComposer = new DiscretizationComposer(view, this.model);
 		this.getComposers().add(discretizationComposer);

@@ -349,12 +349,6 @@ public class PostpController extends Controller {
 
 	/** {@inheritDoc} */
 	@Override
-	public ArrayList<Object> getSelection() {
-		return super.getSelection();
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public boolean isSelected() {
 		// TODO Auto-generated method stub
 		return false;

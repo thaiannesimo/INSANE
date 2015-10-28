@@ -135,7 +135,7 @@ public class GenerateReportCommand implements Command {
 			File tempFile = new File(path + "-temp.pdf");
 			tempFile.delete();
 		} catch (Exception e) {
-			System.out.println("ERROR: RELATÓRIO NÃO GERADO!");
+			System.out.println("ERROR: REPORT NOT GENERATED!");
 			file.delete();
 			e.printStackTrace();
 		}

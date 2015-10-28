@@ -254,14 +254,6 @@ public abstract class Controller {
 	}
 
 	/**
-	 * Returns the list of a draw selected.
-	 * @return The list of a draw selected.
-	 */
-	public ArrayList<Object> getSelection() {
-		return this.selections;
-	}
-
-	/**
 	 * Returns the location of a draw that contains the given point.
 	 * @param p The given point
 	 * @return The location of a draw that contains the given point.

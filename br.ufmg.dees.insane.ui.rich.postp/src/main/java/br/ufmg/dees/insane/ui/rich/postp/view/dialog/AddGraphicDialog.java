@@ -633,7 +633,7 @@ public class AddGraphicDialog extends JDialog {
 			xyPlotIntFrame.show();
 			this.intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
 		}
-		((IView) this.intFrame.getView()).getController().getSelection().clear();
+		((IView) this.intFrame.getView()).getController().getSelections().clear();
 	}
 
 	/**
@@ -695,7 +695,7 @@ public class AddGraphicDialog extends JDialog {
 		xyPlotIntFrame.setPlotModel(graphicTest);
 		this.intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
 
-		((IView) this.intFrame.getView()).getController().getSelection().clear();
+		((IView) this.intFrame.getView()).getController().getSelections().clear();
 
 	}
 
