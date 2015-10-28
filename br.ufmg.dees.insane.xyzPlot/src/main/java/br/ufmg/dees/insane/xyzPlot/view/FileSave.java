@@ -39,7 +39,7 @@ public class FileSave implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	private PlotModel model;
-	private XYZPlotViewStateJOGL state;
+	private XYZPlotViewState state;
 
 	/**
 	 * The class constructor. 
@@ -67,7 +67,7 @@ public class FileSave implements Serializable {
 	 * Returns view state.
 	 * @return view state
 	 */
-	public XYZPlotViewStateJOGL getState() {
+	public XYZPlotViewState getState() {
 		return state;
 	}
 
@@ -75,7 +75,7 @@ public class FileSave implements Serializable {
 	 * Sets view state.
 	 * @param state view state
 	 */
-	public void setState(XYZPlotViewStateJOGL state) {
+	public void setState(XYZPlotViewState state) {
 		this.state = state;
 	}
 

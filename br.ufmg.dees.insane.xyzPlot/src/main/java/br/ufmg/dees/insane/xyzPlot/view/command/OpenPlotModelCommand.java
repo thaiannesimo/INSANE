@@ -1,0 +1,94 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.xyzPlot.view.command;
+
+import java.io.File;
+import java.io.FileReader;
+
+import javax.swing.JFileChooser;
+
+import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.util.io.InputOutputFiles;
+import br.ufmg.dees.insane.util.plotModel.PlotModel;
+import br.ufmg.dees.insane.xyzPlot.io.XYPlotFile;
+import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlot;
+
+/**
+ * @author Samuel Silva Penna 
+ */
+public class OpenPlotModelCommand implements Command {
+
+	private InsaneInternalInterface parent;
+	private JFileChooser fileChooser = new JFileChooser();
+	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "iplot" }, "TXT Files");
+
+	/**
+	 * @param parent parent interface.
+	 */
+	public OpenPlotModelCommand(InsaneInternalInterface parent) {
+		this.parent = parent;
+		fileChooser.setFileFilter(filter);
+	}
+	
+	/** {@inheritDoc} */
+	public void execute() {
+		Thread r = new Thread() {
+			@Override
+			public void run() {
+				fileChooser.setFileFilter(filter);
+				int returnVal = fileChooser.showOpenDialog(parent);
+				if (returnVal == JFileChooser.APPROVE_OPTION) {
+					File inputFile = fileChooser.getSelectedFile();
+					FileReader reader = InputOutputFiles.getReader(inputFile.getPath());
+					PlotModel model = null;
+					try {
+						model = XYPlotFile.fillModelFromFile(reader);
+					} catch (Exception e) {
+						e.printStackTrace();
+					}
+					InternalInterfaceXYZPlot xyPlotIntFrame = new InternalInterfaceXYZPlot();
+					xyPlotIntFrame.setPlotModel(model);
+					xyPlotIntFrame.validate();
+					xyPlotIntFrame.show();
+					xyPlotIntFrame.setTitle("Values for: " + inputFile.getName());
+					parent.getOwner().addInternalFrame(xyPlotIntFrame);
+				}
+			}
+		};
+		r.start();
+	}
+	
+	/** {@inheritDoc} */
+	public void undo() {
+	}
+
+	/** {@inheritDoc} */
+	public void redo() {
+	}
+
+}

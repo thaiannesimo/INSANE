@@ -34,26 +34,26 @@ import com.jogamp.opengl.GLProfile;
 
 import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.xyzPlot.controller.XYZPlotControllerJOGL;
+import br.ufmg.dees.insane.xyzPlot.controller.XYZPlotController;
 
 /**
  * XYPlotView.
  * @author Samuel Penna, Roque Pitangueira
  */
-public class XYZPlotViewJOGL extends IView implements Serializable {
+public class XYZPlotView extends IView implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	private InternalInterfaceXYZPlotJOGL parent;
+	private InternalInterfaceXYZPlot parent;
 
 	
 	/**
 	 * The constructor of this class.
 	 * @param parent the interface that contain this view.
 	 */
-	public XYZPlotViewJOGL(InternalInterfaceXYZPlotJOGL parent) {
+	public XYZPlotView(InternalInterfaceXYZPlot parent) {
 		this.parent = parent;
-		super.setViewState(new XYZPlotViewStateJOGL());
+		super.setViewState(new XYZPlotViewState());
 
 		// Get the default OpenGL profile, reflecting the best for your running platform
 		GLProfile glp = GLProfile.getDefault();
@@ -65,7 +65,7 @@ public class XYZPlotViewJOGL extends IView implements Serializable {
 		DrawingArea canvas = new DrawingArea(this, caps);
 
 		super.setDrawingArea(canvas);
-		super.setController(new XYZPlotControllerJOGL(this));
+		super.setController(new XYZPlotController(this));
 	}
 	
 	/**
@@ -81,7 +81,7 @@ public class XYZPlotViewJOGL extends IView implements Serializable {
 	 * @param par parent inteface
 	 */
 	public void setInterface(JInternalFrame par) {
-		this.parent = (InternalInterfaceXYZPlotJOGL) par;
+		this.parent = (InternalInterfaceXYZPlot) par;
 	}
 
 	/**

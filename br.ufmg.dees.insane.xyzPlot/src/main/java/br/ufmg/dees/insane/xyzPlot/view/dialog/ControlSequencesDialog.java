@@ -49,8 +49,8 @@ import javax.swing.table.TableRowSorter;
 
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
-import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlotJOGL;
-import br.ufmg.dees.insane.xyzPlot.view.XYZPlotViewJOGL;
+import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlot;
+import br.ufmg.dees.insane.xyzPlot.view.XYZPlotView;
 
 
 /** This JFrame controls which the sequence(s) of a PlotModel is/are to be displayed.
@@ -61,12 +61,12 @@ public class ControlSequencesDialog extends JFrame {
 	private static final long serialVersionUID = 1L;
 
 	private JTable table;
-	private InternalInterfaceXYZPlotJOGL intFrame;
+	private InternalInterfaceXYZPlot intFrame;
 	private ArrayList<ISequence> originalSeqs;
 
 	/** The constructor of this class.
 	 * @param intFrame a InternalInterfaceXYZPlotJOGL. */
-	public ControlSequencesDialog(InternalInterfaceXYZPlotJOGL intFrame) {
+	public ControlSequencesDialog(InternalInterfaceXYZPlot intFrame) {
 		this.intFrame = intFrame;
 		originalSeqs = intFrame.getPlotModel().getSequencesList();
 		init();
@@ -150,7 +150,7 @@ public class ControlSequencesDialog extends JFrame {
 					}
 
 					model.setSequencesList(currentSeqs);
-					((XYZPlotViewJOGL) intFrame.getView()).getDrawingArea().display();
+					((XYZPlotView) intFrame.getView()).getDrawingArea().display();
 
 				}
 			}

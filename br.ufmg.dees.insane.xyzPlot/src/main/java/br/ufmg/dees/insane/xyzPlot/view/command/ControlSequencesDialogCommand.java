@@ -31,7 +31,7 @@ import java.text.SimpleDateFormat;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlotJOGL;
+import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlot;
 import br.ufmg.dees.insane.xyzPlot.view.dialog.ControlSequencesDialog;
 
 /** This class is an implementation of the interface Command. 
@@ -39,20 +39,20 @@ import br.ufmg.dees.insane.xyzPlot.view.dialog.ControlSequencesDialog;
  * @since October 2012. */
 public class ControlSequencesDialogCommand implements Command {
 
-	private InternalInterfaceXYZPlotJOGL intFrame;
+	private InternalInterfaceXYZPlot intFrame;
 
 	/** The constructor of this class.
 	 * @param parent parent interface. */
 	public ControlSequencesDialogCommand(JInternalFrame parent) {
-		this.intFrame = (InternalInterfaceXYZPlotJOGL) parent;
+		this.intFrame = (InternalInterfaceXYZPlot) parent;
 	}
 
 	/** {@inheritDoc} */
 	public void execute() {
 
-		if (((InternalInterfaceXYZPlotJOGL) intFrame.getOwner().getActiveInternalFrame()).getModel() != null) {
+		if (((InternalInterfaceXYZPlot) intFrame.getOwner().getActiveInternalFrame()).getModel() != null) {
 			
-			ControlSequencesDialog dlg = new ControlSequencesDialog(((InternalInterfaceXYZPlotJOGL) intFrame.getOwner().getActiveInternalFrame()));
+			ControlSequencesDialog dlg = new ControlSequencesDialog(((InternalInterfaceXYZPlot) intFrame.getOwner().getActiveInternalFrame()));
 			dlg.setAlwaysOnTop(true);
 			dlg.setVisible(true);
 			

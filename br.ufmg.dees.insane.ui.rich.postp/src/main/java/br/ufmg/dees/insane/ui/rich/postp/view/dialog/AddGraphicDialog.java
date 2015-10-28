@@ -65,8 +65,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.plotModel.Axis;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
-import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlotJOGL;
-import br.ufmg.dees.insane.xyzPlot.view.XYZPlotViewStateJOGL;
+import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlot;
+import br.ufmg.dees.insane.xyzPlot.view.XYZPlotViewState;
 
 /**
  * A dialog used to create and show sequences in a graphic.
@@ -79,7 +79,7 @@ public class AddGraphicDialog extends JDialog {
 
 	private ResourceBundle bundle;
 	private GeneralInternalInterfacePostp intFrame;
-	private XYZPlotViewStateJOGL xyPlotViewState;
+	private XYZPlotViewState xyPlotViewState;
 	private PostpModel postpModel;
 	private JList<String> createdSequencesList;
 	private JTextField nodeLabelField;
@@ -120,7 +120,7 @@ public class AddGraphicDialog extends JDialog {
 	public AddGraphicDialog(GeneralInternalInterfacePostp parent, ViewState vs) {
 		this.intFrame = parent;
 		this.postpModel = this.intFrame.getPostpModel();
-		this.xyPlotViewState = new XYZPlotViewStateJOGL();
+		this.xyPlotViewState = new XYZPlotViewState();
 		stepLabels = this.intFrame.getStepLabels();
 		this.ini = 0;
 		this.fin = this.intFrame.getPostpModel().getModelList().size() - 1;
@@ -534,69 +534,6 @@ public class AddGraphicDialog extends JDialog {
 					}
 
 				}
-
-				//
-				// Vertex v = step.getVertex(nodeLabelField.getText(),
-				// step.getVertices());
-				// if (v != null) {
-				// pointModel = v;
-				// IPoint3d seqPoint = new IPoint3d();
-				//
-				// // Check if pointModel contains the respective value
-				// if
-				// (pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem()))
-				// {
-				// if ((pointModel.getValue((String)
-				// this.xAxisValuesCombo.getSelectedItem())) instanceof Double)
-				// {
-				// seqPoint.setX((Double) pointModel.getValue((String)
-				// this.xAxisValuesCombo.getSelectedItem()));
-				// } else {
-				// seqPoint.setX(0.0);
-				// }
-				// }
-				// if
-				// (pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem()))
-				// {
-				// if ((pointModel.getValue((String)
-				// this.yAxisValuesCombo.getSelectedItem())) instanceof Double)
-				// {
-				// seqPoint.setY((Double) pointModel.getValue((String)
-				// this.yAxisValuesCombo.getSelectedItem()));
-				// } else {
-				// seqPoint.setY(0.0);
-				// }
-				// }
-				//
-				// if
-				// (step.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem()))
-				// {
-				//
-				// if ((step.getValue((String)
-				// this.xAxisValuesCombo.getSelectedItem())) instanceof Double)
-				// {
-				// seqPoint.setX((Double) step.getValue((String)
-				// this.xAxisValuesCombo.getSelectedItem()));
-				// } else {
-				// seqPoint.setX(0.0);
-				// }
-				// }
-				// if
-				// (step.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem()))
-				// {
-				//
-				// if ((step.getValue((String)
-				// this.yAxisValuesCombo.getSelectedItem())) instanceof Double)
-				// {
-				// seqPoint.setY((Double) step.getValue((String)
-				// this.yAxisValuesCombo.getSelectedItem()));
-				// } else {
-				// seqPoint.setY(0.0);
-				// }
-				// }
-				// pointList.add(seqPoint);
-				// }
-
 			}
 
 		}
@@ -689,23 +626,12 @@ public class AddGraphicDialog extends JDialog {
 			axis.add(yy);
 
 			// Creating a XYPLot
-			PlotModel graphicTest = new PlotModel(postpModel.getLabel(), (yAxisValuesCombo.getSelectedItem() + "  x  " + xAxisValuesCombo.getSelectedItem()).trim(), axis, sequencesSelection);
-
-			InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
+			PlotModel graphicTest = new PlotModel(postpModel.getLabel(), (yAxisValuesCombo.getSelectedItem() + "_x_" + xAxisValuesCombo.getSelectedItem()).trim(), axis, sequencesSelection);
+			InternalInterfaceXYZPlot xyPlotIntFrame = new InternalInterfaceXYZPlot();
 			xyPlotIntFrame.setPlotModel(graphicTest);
 			xyPlotIntFrame.validate();
 			xyPlotIntFrame.show();
-
 			this.intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
-
-			// InternalInterfaceXYPlot e = new InternalInterfaceXYPlot();
-			// e.setModel(graphicTest);
-			// e.validate();
-			// e.show();
-			//
-			// this.intFrame.getOwner().addInternalFrame(e);
-
-			// xyPlotIntFrame.getView().getDrawingAreaJOGL().recompose();
 		}
 		((IView) this.intFrame.getView()).getController().getSelection().clear();
 	}
@@ -763,7 +689,7 @@ public class AddGraphicDialog extends JDialog {
 
 		// Creating a XYPLot
 		PlotModel graphicTest = new PlotModel(postpModel.getLabel(), (xAxisValuesCombo.getSelectedItem() + " - " + yAxisValuesCombo.getSelectedItem()).trim(), axis, sequences);
-		InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
+		InternalInterfaceXYZPlot xyPlotIntFrame = new InternalInterfaceXYZPlot();
 		xyPlotIntFrame.validate();
 		xyPlotIntFrame.show();
 		xyPlotIntFrame.setPlotModel(graphicTest);
@@ -974,7 +900,7 @@ public class AddGraphicDialog extends JDialog {
 	 * 
 	 * @return the xyPlotViewState
 	 */
-	public XYZPlotViewStateJOGL getXYZPlotViewState() {
+	public XYZPlotViewState getXYZPlotViewState() {
 		return xyPlotViewState;
 	}
 

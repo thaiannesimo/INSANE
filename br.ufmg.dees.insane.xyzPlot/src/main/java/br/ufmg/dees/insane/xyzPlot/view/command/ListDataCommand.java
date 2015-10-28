@@ -35,21 +35,21 @@ import br.ufmg.dees.insane.commons.view.INotePad;
 import br.ufmg.dees.insane.util.plotModel.Axis;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
-import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlotJOGL;
+import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlot;
 
 /**
  * @author Samuel Silva Penna 
  */
 public class ListDataCommand implements Command {
 
-	private InternalInterfaceXYZPlotJOGL intFrame;
+	private InternalInterfaceXYZPlot intFrame;
 
 	/**
 	 * The constructor of this class.
 	 * @param parent parent interface.
 	 */
 	public ListDataCommand(JInternalFrame parent) {
-		this.intFrame = (InternalInterfaceXYZPlotJOGL) parent;
+		this.intFrame = (InternalInterfaceXYZPlot) parent;
 	}
 
 	/** {@inheritDoc} */
@@ -57,7 +57,7 @@ public class ListDataCommand implements Command {
 		Thread r = new Thread() {
 			@Override
 			public void run() {
-				intFrame = ((InternalInterfaceXYZPlotJOGL) (intFrame.getOwner()).getDesktop().getSelectedFrame());
+				intFrame = ((InternalInterfaceXYZPlot) (intFrame.getOwner()).getDesktop().getSelectedFrame());
 				INotePad window = new INotePad();
 				window.setCurrentThread(this);
 				window.getTextArea().setText(getData(intFrame.getPlotModel()));
@@ -97,12 +97,13 @@ public class ListDataCommand implements Command {
 			data += "---------------------------------------------------------------------------------------------------------------------------\n";
 			data += "Point" + "\t" + axisX.getLabel() + "\t\t" + axisY.getLabel() + "\n";
 			data += "---------------------------------------------------------------------------------------------------------------------------\n";
-
+			data += "%BEGIN_TABLE\n";
 			for (int j = 0; j < seq.getPointsList().size(); j++) {
 				String x = numberFormat.format(seq.getPointsList().get(j).getX());
 				String y = numberFormat.format(seq.getPointsList().get(j).getY());
 				data += (j + 1) + "\t" + x.replace(".", "") + "\t\t" + y.replace(".", "") + "\n";
 			}
+			data += "%END_TABLE\n";
 			data += "\n\n";
 		}
 		return data;

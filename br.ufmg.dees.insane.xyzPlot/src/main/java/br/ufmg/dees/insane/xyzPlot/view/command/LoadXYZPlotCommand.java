@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.xyzPlot.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlotJOGL;
+import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlot;
 
 /** This class is an implementation of the interface Command. 
  * @author Samuel Penna, Filipe Emanuel.
@@ -47,7 +47,7 @@ public class LoadXYZPlotCommand implements Command {
 	/** Opens a new InternalInterfaceXYZPlotJOGL and close the previous active frame. */
 	public void execute() {
 		
-		InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();		
+		InternalInterfaceXYZPlot xyPlotIntFrame = new InternalInterfaceXYZPlot();		
 		parent.addInternalFrame(xyPlotIntFrame);
 		parent.getActiveInternalFrame().dispose();
 		

@@ -37,8 +37,8 @@ import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.xyzPlot.view.FileSave;
-import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlotJOGL;
-import br.ufmg.dees.insane.xyzPlot.view.XYZPlotViewStateJOGL;
+import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlot;
+import br.ufmg.dees.insane.xyzPlot.view.XYZPlotViewState;
 
 /**
  * This class is a implementation of the interface Command.
@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.xyzPlot.view.XYZPlotViewStateJOGL;
  */
 public class SaveSequencesAsCommand implements Command {
 
-	private InternalInterfaceXYZPlotJOGL parent;
+	private InternalInterfaceXYZPlot parent;
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("seqs", "INSANE-POSTP Files");
 	private boolean validFile;
@@ -60,7 +60,7 @@ public class SaveSequencesAsCommand implements Command {
 	 * Creates new SaveAsFileCommand and sets the FileFilter to FileChooser.
 	 * @param parent The JFrame parent.
 	 */
-	public SaveSequencesAsCommand(InternalInterfaceXYZPlotJOGL parent) {
+	public SaveSequencesAsCommand(InternalInterfaceXYZPlot parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
 	}
@@ -70,8 +70,8 @@ public class SaveSequencesAsCommand implements Command {
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
-		this.parent = ((InternalInterfaceXYZPlotJOGL) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
-		if (this.parent instanceof InternalInterfaceXYZPlotJOGL) {
+		this.parent = ((InternalInterfaceXYZPlot) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
+		if (this.parent instanceof InternalInterfaceXYZPlot) {
 			if (this.parent.getPlotModel() != null) {
 				validFile = false;
 				while (!validFile) {
@@ -124,14 +124,14 @@ public class SaveSequencesAsCommand implements Command {
 	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
 	 */
 	private void save() {
-		if (this.parent instanceof InternalInterfaceXYZPlotJOGL) {
+		if (this.parent instanceof InternalInterfaceXYZPlot) {
 			try {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
 				FileSave file = new FileSave();
 				file.setModel((this.parent).getPlotModel());
-				file.setState((XYZPlotViewStateJOGL) (this.parent).getView().getViewState());
+				file.setState((XYZPlotViewState) (this.parent).getView().getViewState());
 				
 				stream.writeObject(file);
 				serialStream.flush();

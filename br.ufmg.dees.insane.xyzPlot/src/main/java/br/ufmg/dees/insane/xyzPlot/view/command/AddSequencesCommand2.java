@@ -39,7 +39,7 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
-import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlotJOGL;
+import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlot;
 import br.ufmg.dees.insane.xyzPlot.view.dialog.PlotModelCreator;
 
 /**
@@ -48,9 +48,9 @@ import br.ufmg.dees.insane.xyzPlot.view.dialog.PlotModelCreator;
  * @author Samuel Penna, Filipe Emanuel.
  * @since October 2012.
  */
-public class OpenSequenceCommand implements Command {
+public class AddSequencesCommand2 implements Command {
 
-	private InternalInterfaceXYZPlotJOGL intFrame;
+	private InternalInterfaceXYZPlot intFrame;
 	private static String mainFolderS = "D:\\INSANE\\ARQUIVOS\\";
 
 	/**
@@ -58,8 +58,8 @@ public class OpenSequenceCommand implements Command {
 	 * 
 	 * @param parent parent interface.
 	 */
-	public OpenSequenceCommand(JInternalFrame parent) {
-		this.intFrame = (InternalInterfaceXYZPlotJOGL) parent;
+	public AddSequencesCommand2(JInternalFrame parent) {
+		this.intFrame = (InternalInterfaceXYZPlot) parent;
 	}
 
 	/** {@inheritDoc} */
@@ -96,7 +96,7 @@ public class OpenSequenceCommand implements Command {
 				// Creating a XYPLot
 				PlotModel model = PlotModelCreator.createPlotModelSequences(contents.toString());
 
-				InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
+				InternalInterfaceXYZPlot xyPlotIntFrame = new InternalInterfaceXYZPlot();
 				xyPlotIntFrame.setPlotModel(model);
 				xyPlotIntFrame.validate();
 				xyPlotIntFrame.show();

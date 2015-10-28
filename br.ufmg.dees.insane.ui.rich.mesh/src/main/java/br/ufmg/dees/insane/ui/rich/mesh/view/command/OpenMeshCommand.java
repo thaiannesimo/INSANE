@@ -59,7 +59,7 @@ public class OpenMeshCommand implements Command {
 	 */
 	public OpenMeshCommand(InsaneInternalInterface parent) {
 		this.parent = parent;
-		this.owner = (InsaneInterface)this.parent.getOwner();
+		this.owner = (InsaneInterface) this.parent.getOwner();
 		fileChooser.setFileFilter(filter);
 	}
 

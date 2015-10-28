@@ -68,36 +68,36 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.PrintableGridCanvas;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
-import br.ufmg.dees.insane.xyzPlot.controller.XYZPlotControllerJOGL;
+import br.ufmg.dees.insane.xyzPlot.controller.XYZPlotController;
 import br.ufmg.dees.insane.xyzPlot.view.command.AddSequencesCommand;
 import br.ufmg.dees.insane.xyzPlot.view.command.ControlSequencesDialogCommand;
 import br.ufmg.dees.insane.xyzPlot.view.command.ListDataCommand;
 import br.ufmg.dees.insane.xyzPlot.view.command.OpenMaxValuesCommand;
-import br.ufmg.dees.insane.xyzPlot.view.command.OpenSequenceCommand;
-import br.ufmg.dees.insane.xyzPlot.view.command.SaveSequencesAsCommand;
+import br.ufmg.dees.insane.xyzPlot.view.command.OpenPlotModelCommand;
+import br.ufmg.dees.insane.xyzPlot.view.command.SavePlotModelCommand;
 
 /**
  * @author Samuel Silva Penna
  */
-public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implements ActionListener, InternalFrameListener, Observer {
+public class InternalInterfaceXYZPlot extends InsaneInternalInterface implements ActionListener, InternalFrameListener, Observer {
 
 	private static final long serialVersionUID = 1L;
 
 	private Locale currentLocale;
 	private InsaneProperties properties = new InsaneProperties();
-	private IView view = new XYZPlotViewJOGL(this);
+	private IView view = new XYZPlotView(this);
 	private JPanel drawArea = new JPanel();
 	private PlotModel model;
 	private NumberFormat numberFormat;
 
 	// Commands
-	private final Command saveSequencesAsCommandCmd = new SaveSequencesAsCommand(this);
-	private final Command addSequencesCommandCmd = new AddSequencesCommand(this);
-	private final Command listDataCmd = new ListDataCommand(this);
+	private final Command saveSequencesAsCmd = new SavePlotModelCommand(this);
+	private final Command openSequencesCmd = new OpenPlotModelCommand(this);
+	private final Command addSequencesCmd = new AddSequencesCommand(this);
 	private final Command controlSeqsCmd = new ControlSequencesDialogCommand(this);
-	private final Command openSequencesCmd = new OpenSequenceCommand(this);
 	private final Command openMaxValuesCmd = new OpenMaxValuesCommand(this);
-
+	private final Command listDataCmd = new ListDataCommand(this);
+	
 	// Command Zoom
 	private Command redrawCmd = new RedrawCommand(this);
 	private Command zoomCmd = new ZoomCommand(this);
@@ -106,22 +106,19 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	private Command fitCmd = new ZoomExtentsCommand(this);
 	private Command zoomAllCmd = new ZoomAllCommand(this);
 	private Command lastZoomCmd = new LastZoomCommand(this);
-	
-//	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
+
 	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
-//	private Command setSpinMouseCmd = new SetSpinMouseCommand(this);
 	private Command setMoveMouseCmd = new SetMoveMouseCommand(this);
-	
-	
+
 	private static JToolBar settingsBar = new JToolBar();
 	// Buttons
-	private static CmdButton saveSeqs = new CmdButton("SaveSeqs");
-	private static CmdButton addSeqs = new CmdButton("LoadSeqs");
+	private static CmdButton saveSeqs = new CmdButton("Save");
+	private static CmdButton openSequences = new CmdButton("Open");
 	private static CmdButton listData = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/iNotePadIcon.gif")));
 	private static CmdButton controlSeqs = new CmdButton("ControlSeqs");
-	private static CmdButton openSequences = new CmdButton("OpenSequences");
+	private static CmdButton addSeqs = new CmdButton("AddSequences");
 	private static CmdButton openMaxValues = new CmdButton("OpenMaxValues");
-	
+
 	// Tool bar zoom
 	private static JToolBar zoomToolBar = new JToolBar();
 	private static CmdButton fit = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
@@ -131,23 +128,17 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	private static CmdButton zoomAll = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
 	private static CmdButton zoomPrevious = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
 	private static CmdButton redraw = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
-	
-	
+
 	// Tool bar plan
 	private static JToolBar mouseToolBar = new JToolBar();
 	private static CmdButton moveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
-	private static CmdButton scaleButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
-	private static CmdButton spinButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
 	private static CmdButton rotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
-	
-	
-	
 
 	/**
 	 * The constructor method. <br>
 	 * Calls the init() method throwing an exception.
 	 */
-	public InternalInterfaceXYZPlotJOGL() {
+	public InternalInterfaceXYZPlot() {
 		try {
 			init();
 		} catch (Exception e) {
@@ -161,7 +152,6 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	 * @throws Exception An Exception can be thrown
 	 */
 	private void init() throws Exception {
-		
 		setUpFormat();
 		this.setFonts();
 		this.setTitle("INSANE XYZPLOT " + InsaneProperties.getVersion());
@@ -175,8 +165,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		this.view.getViewState().setBgcolor(Color.BLACK);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 		this.setInitialInterface();
-		((XYZPlotControllerJOGL) ((IView) this.view).getController()).init();
-		
+		((XYZPlotController) ((IView) this.view).getController()).init();
 	}
 
 	/**
@@ -184,10 +173,9 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	 * @param mdl The Model to be set.
 	 */
 	public void setPlotModel(PlotModel mdl) {
-		
 		this.model = mdl;
-		((XYZPlotControllerJOGL) ((XYZPlotViewJOGL) this.view).getController()).setPlotModel(mdl);
-		((XYZPlotControllerJOGL) ((XYZPlotViewJOGL) this.view).getController()).setView(view);
+		((XYZPlotController) ((XYZPlotView) this.view).getController()).setPlotModel(mdl);
+		((XYZPlotController) ((XYZPlotView) this.view).getController()).setView(view);
 		((IView) this.view).getController().init();
 		Rectangle2D.Double limits = ((IView) this.view).getController().findMinMax();
 		double w = Math.abs(limits.width - limits.x);
@@ -204,11 +192,9 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		((IView) this.view).getViewState().getGeneralVisualizable().setDrawUnit(d / 800.0);
 
 		this.view.getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
-		
-		((PrintableGridCanvas) ((XYZPlotViewJOGL) this.view).getDrawingArea()).setDistort(true);
-		((XYZPlotViewJOGL) this.view).getDrawingArea().display();
-		
 
+		((PrintableGridCanvas) ((XYZPlotView) this.view).getDrawingArea()).setDistort(true);
+		((XYZPlotView) this.view).getDrawingArea().display();
 	}
 
 	/**
@@ -221,7 +207,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 
 	/** {@inheritDoc} */
 	public IView getView() {
-		return (XYZPlotViewJOGL) this.view;
+		return (XYZPlotView) this.view;
 	}
 
 	/** {@inheritDoc} */
@@ -386,20 +372,6 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		mouseToolBar.removeAll();
 		mouseToolBar.setFloatable(true);
 
-		mouseToolBar.add(scaleButton);
-		setDimensionButtons(scaleButton);
-		scaleButton.setToolTipText("Scale");
-//		scaleButton.setCommand(setScaleMouseCmd);
-		scaleButton.removeListeners();
-		scaleButton.addActionListener(this);
-
-		mouseToolBar.add(spinButton);
-		setDimensionButtons(spinButton);
-		spinButton.setToolTipText("Spin");
-//		spinButton.setCommand(setSpinMouseCmd);
-		spinButton.removeListeners();
-		spinButton.addActionListener(this);
-
 		mouseToolBar.add(rotationButton);
 		setDimensionButtons(rotationButton);
 		rotationButton.setToolTipText("Rotate");
@@ -439,40 +411,40 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		settingsBar.removeAll();
 
 		settingsBar.add(saveSeqs);
-		saveSeqs.setToolTipText("Save Sequences");
-		saveSeqs.setCommand(saveSequencesAsCommandCmd);
+		saveSeqs.setToolTipText("Save");
+		saveSeqs.setCommand(saveSequencesAsCmd);
 		saveSeqs.removeListeners();
 		saveSeqs.addActionListener(this);
 
+		settingsBar.add(openSequences);
+		openSequences.setToolTipText("Open");
+		openSequences.setCommand(openSequencesCmd);
+		openSequences.removeListeners();
+		openSequences.addActionListener(this);
+		
 		settingsBar.add(addSeqs);
 		addSeqs.setToolTipText("Add Sequences");
-		addSeqs.setCommand(addSequencesCommandCmd);
+		addSeqs.setCommand(addSequencesCmd);
 		addSeqs.removeListeners();
 		addSeqs.addActionListener(this);
 
-		settingsBar.add(listData);
-		listData.setToolTipText("List Data");
-		listData.setCommand(listDataCmd);
-		listData.removeListeners();
-		listData.addActionListener(this);
-		
 		settingsBar.add(controlSeqs);
 		controlSeqs.setToolTipText("Control Sequences");
 		controlSeqs.setCommand(controlSeqsCmd);
 		controlSeqs.removeListeners();
 		controlSeqs.addActionListener(this);
-		
-		settingsBar.add(openSequences);
-		openSequences.setToolTipText("Open Sequences");
-		openSequences.setCommand(openSequencesCmd);
-		openSequences.removeListeners();
-		openSequences.addActionListener(this);
-		
+
 		settingsBar.add(openMaxValues);
 		openMaxValues.setToolTipText("Open MaxValues");
 		openMaxValues.setCommand(openMaxValuesCmd);
 		openMaxValues.removeListeners();
 		openMaxValues.addActionListener(this);
+		
+		settingsBar.add(listData);
+		listData.setToolTipText("List Data");
+		listData.setCommand(listDataCmd);
+		listData.removeListeners();
+		listData.addActionListener(this);
 
 		tbs.add(settingsBar);
 
@@ -490,7 +462,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		btn.setMinimumSize(dim);
 		btn.setMaximumSize(dim);
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<JToolBar> getWestToolBarList() {
@@ -528,7 +500,8 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		this.currentLocale = currentLocale;
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
 	 * @see javax.swing.event.InternalFrameListener#internalFrameActivated(javax.swing.event.InternalFrameEvent)
 	 * @param arg0 arg.
 	 */
@@ -536,7 +509,8 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		this.getView().getDrawingArea().display();
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
 	 * @see javax.swing.event.InternalFrameListener#internalFrameClosed(javax.swing.event.InternalFrameEvent)
 	 * @param arg0 arg.
 	 */
@@ -544,7 +518,8 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		this.getView().getDrawingArea().display();
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
 	 * @see javax.swing.event.InternalFrameListener#internalFrameClosing(javax.swing.event.InternalFrameEvent)
 	 * @param arg0 arg.
 	 */
@@ -552,7 +527,8 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		this.getView().getDrawingArea().display();
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
 	 * @see javax.swing.event.InternalFrameListener#internalFrameDeactivated(javax.swing.event.InternalFrameEvent)
 	 * @param arg0 arg.
 	 */
@@ -560,7 +536,8 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		this.getView().getDrawingArea().display();
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
 	 * @see javax.swing.event.InternalFrameListener#internalFrameDeiconified(javax.swing.event.InternalFrameEvent)
 	 * @param arg0 arg.
 	 */
@@ -568,7 +545,8 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		this.getView().getDrawingArea().display();
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
 	 * @see javax.swing.event.InternalFrameListener#internalFrameIconified(javax.swing.event.InternalFrameEvent)
 	 * @param arg0 arg.
 	 */
@@ -576,7 +554,8 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		this.getView().getDrawingArea().display();
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
 	 * @see javax.swing.event.InternalFrameListener#internalFrameOpened(javax.swing.event.InternalFrameEvent)
 	 * @param arg0 arg.
 	 */
@@ -584,15 +563,14 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		this.getView().getDrawingArea().display();
 	}
 
-
-	
 	@Override
 	public void setModel(HalfEdgeDataStructure model) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
 	 * @see br.ufmg.dees.insane.commons.view.InternalInterface#getModel()
 	 * @return HEDS
 	 */
@@ -600,7 +578,5 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		// TODO Auto-generated method stub
 		return null;
 	}
-
-
 
 }

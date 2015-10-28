@@ -25,175 +25,68 @@
  */
 package br.ufmg.dees.insane.xyzPlot.view.command;
 
-import java.awt.Toolkit;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.ObjectInputStream;
-import java.util.ArrayList;
-import java.util.Properties;
+import java.io.FileReader;
 
 import javax.swing.JFileChooser;
-import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.SetPathLoadingFilesCommand;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.util.plotModel.ISequence;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.util.io.InputOutputFiles;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
-import br.ufmg.dees.insane.xyzPlot.view.FileSave;
-import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlotJOGL;
-import br.ufmg.dees.insane.xyzPlot.view.XYZPlotViewStateJOGL;
-import br.ufmg.dees.insane.xyzPlot.view.dialog.PlotModelCreator;
+import br.ufmg.dees.insane.xyzPlot.io.XYPlotFile;
+import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlot;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. Its "execute" opens a stored model calling a file chooser
- * to get the file.
- * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira
- * @since 04/07/2006
- * @see gui.command.Command
+ * @author Samuel Silva Penna 
  */
 public class AddSequencesCommand implements Command {
 
-	private final InternalInterfaceXYZPlotJOGL parent;
-	private final JFileChooser fileChooser = new JFileChooser();
-	private final ExtensionFileFilter filter = new ExtensionFileFilter("ipp", "INSANE-POSTP Files");
-	private boolean validFile;
-	private SetPathLoadingFilesCommand setPath;
+	private InsaneInternalInterface parent;
+	private JFileChooser fileChooser = new JFileChooser();
+	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "iplot" }, "TXT Files");
 
 	/**
-	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
-	 * @param parent The JFrame parent.
+	 * @param parent parent interface.
 	 */
-	public AddSequencesCommand(InternalInterfaceXYZPlotJOGL parent) {
+	public AddSequencesCommand(InsaneInternalInterface parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
-		setPath = new SetPathLoadingFilesCommand(this.parent.getOwner());
-	}
-
-	/**
-	 * Calls the file chooser and opens a stored model.
-	 * @see gui.command.Command#execute()
-	 */
-	public void execute() {
-		validFile = false;
-		while (!validFile) {
-			fileChooser.setCurrentDirectory(new File(getPath()));
-			int retVal = fileChooser.showOpenDialog(parent);
-			if (retVal == JFileChooser.APPROVE_OPTION) {
-				// Checks if the file exists and is readable
-				File file = fileChooser.getSelectedFile();
-				if (file.exists() && file.isFile() && file.canRead()) {
-					validFile = true;
-				} else {
-					JOptionPane.showMessageDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message", JOptionPane.ERROR_MESSAGE);
-				}
-			} else {
-				return;
-			}
-		}
-		String pathFile = fileChooser.getSelectedFile().getPath();
-		Object objAux = new Object();
-		try {
-			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
-			objAux = stream.readObject();
-			stream.close();
-		} catch (Exception exc) {
-			Toolkit.getDefaultToolkit().beep();
-			JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
-		}
-
-		setPath.setLastFolderPath(pathFile);
-		setPath.execute();
-		
-		if (parent.getPlotModel() != null & parent.isShowing()) {
-			ArrayList<ISequence> currentSeqList = parent.getPlotModel().getSequencesList();
-
-			FileSave file = (FileSave) objAux;
-			ArrayList<ISequence> seqList = file.getModel().getSequencesList();
-			for (int i = 0; i < seqList.size(); i++) {
-				currentSeqList.add(seqList.get(i));
-			}
-			
-			parent.getPlotModel().setSequencesList(currentSeqList);
-			
-			parent.setPlotModel(parent.getPlotModel());
-			
-			for (int i = 0; i < seqList.size(); i++) {
-				((XYZPlotViewStateJOGL) (parent).getView().getViewState()).addSequenceVisualizable(file.getState().getSequencesVisualizable(i));
-			}
-			
-//			InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
-//			xyPlotIntFrame.setPlotModel(model);
-//			xyPlotIntFrame.validate();
-//			xyPlotIntFrame.show();
-//			xyPlotIntFrame.setTitle("Values for: " + fileChooser.getSelectedFile().getName());
-			//parent.getOwner().addInternalFrame(parent);
-
-//			parent.getOwner().addInternalFrame(xyPlotIntFrame);
-			
-		} else {
-			ArrayList<ISequence> currentSeqList = new ArrayList<ISequence>();
-
-			FileSave file = (FileSave) objAux;
-			ArrayList<ISequence> seqList = file.getModel().getSequencesList();
-			for (int i = 0; i < seqList.size(); i++) {
-				currentSeqList.add(seqList.get(i));
-			}
-			
-			// Creating a XYPLot
-			PlotModel model = PlotModelCreator.createPlotModelSequences(currentSeqList);
-			
-			InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
-			xyPlotIntFrame.setPlotModel(model);
-			xyPlotIntFrame.validate();
-			xyPlotIntFrame.show();
-			xyPlotIntFrame.setTitle("Values for: " + fileChooser.getSelectedFile().getName());
-
-			parent.getOwner().addInternalFrame(xyPlotIntFrame);
-		}
-
-		((IView) parent.getView()).getDrawingArea().display();
-		((IView) parent.getView()).getDrawingArea().recompose();
-
-	}
-
-	/**
-	 * Reads the Insane.properties file and returns the specified Locale. If there is an error
-	 * reading the file, returns the system default Locale.
-	 * @return The Locale specified in the properties file.
-	 */
-	public String getPath() {
-		String aux = "";
-		try {
-			String userPath = System.getProperty("user.home");
-			File insanePath = new File(userPath, ".insane");
-			if (!insanePath.exists()) {
-				insanePath.mkdir();
-			}
-			FileInputStream in = new FileInputStream(new File(insanePath, "Insane.path"));
-			Properties p = new Properties();
-			p.load(in);
-			aux = p.getProperty("LoadingPath");
-			if (aux.equals("default") || aux == null) {
-				aux = "user.home";
-			} 
-			
-		} catch (Exception e) {
-			aux = "user.home";
-		}
-		return aux;
 	}
 	
-	/**
-	 * Impossible to undo - not implemented.
-	 */
+	/** {@inheritDoc} */
+	public void execute() {
+		Thread r = new Thread() {
+			@Override
+			public void run() {
+				fileChooser.setFileFilter(filter);
+				int returnVal = fileChooser.showOpenDialog(parent);
+				if (returnVal == JFileChooser.APPROVE_OPTION) {
+					File inputFile = fileChooser.getSelectedFile();
+					FileReader reader = InputOutputFiles.getReader(inputFile.getPath());
+					PlotModel model = null;
+					try {
+						model = XYPlotFile.fillModelFromFile(reader);
+					} catch (Exception e) {
+						e.printStackTrace();
+					}
+					
+					for (int i = 0; i < model.getSequencesList().size(); i++) {
+						((InternalInterfaceXYZPlot) parent).getPlotModel().getSequencesList().add(model.getSequencesList().get(i));
+					}
+						
+				}
+			}
+		};
+		r.start();
+	}
+	
+	/** {@inheritDoc} */
 	public void undo() {
 	}
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
+	/** {@inheritDoc} */
 	public void redo() {
 	}
 

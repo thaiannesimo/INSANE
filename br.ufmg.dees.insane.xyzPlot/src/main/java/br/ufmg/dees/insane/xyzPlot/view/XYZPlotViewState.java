@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.commons.visualizable.AxisVisualizable;
  * @author Samuel Silva Penna
  * @since 03/06/2010
  */
-public class XYZPlotViewStateJOGL extends ViewState implements Serializable {
+public class XYZPlotViewState extends ViewState implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -56,7 +56,7 @@ public class XYZPlotViewStateJOGL extends ViewState implements Serializable {
 	/**
 	 * The class constructor.
 	 */
-	public XYZPlotViewStateJOGL() {
+	public XYZPlotViewState() {
 
 	}
 

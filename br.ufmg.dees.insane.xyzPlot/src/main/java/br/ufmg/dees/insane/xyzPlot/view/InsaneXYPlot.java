@@ -62,19 +62,19 @@ public class InsaneXYPlot {
 		frame.setLocation((screenSize.width - frameSize.width) / 2, (screenSize.height - frameSize.height) / 2);
 		frame.setVisible(true);
 
-		InternalInterfaceXYZPlotJOGL xyframe = new InternalInterfaceXYZPlotJOGL();
+		InternalInterfaceXYZPlot xyframe = new InternalInterfaceXYZPlot();
 		xyframe.validate();
-		InternalInterfaceXYZPlotJOGL frame1 = new InternalInterfaceXYZPlotJOGL();
+		InternalInterfaceXYZPlot frame1 = new InternalInterfaceXYZPlot();
 		frame1.validate();
-		InternalInterfaceXYZPlotJOGL frame2 = new InternalInterfaceXYZPlotJOGL();
+		InternalInterfaceXYZPlot frame2 = new InternalInterfaceXYZPlot();
 		frame2.validate();
-		InternalInterfaceXYZPlotJOGL frame3 = new InternalInterfaceXYZPlotJOGL();
+		InternalInterfaceXYZPlot frame3 = new InternalInterfaceXYZPlot();
 		frame3.validate();
-		InternalInterfaceXYZPlotJOGL frame4 = new InternalInterfaceXYZPlotJOGL();
+		InternalInterfaceXYZPlot frame4 = new InternalInterfaceXYZPlot();
 		frame4.validate();
-		InternalInterfaceXYZPlotJOGL frame5 = new InternalInterfaceXYZPlotJOGL();
+		InternalInterfaceXYZPlot frame5 = new InternalInterfaceXYZPlot();
 		frame5.validate();
-		InternalInterfaceXYZPlotJOGL frame6 = new InternalInterfaceXYZPlotJOGL();
+		InternalInterfaceXYZPlot frame6 = new InternalInterfaceXYZPlot();
 		frame6.validate();
 
 		xyframe.setPlotModel(createSequence()[0]);

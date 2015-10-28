@@ -40,7 +40,7 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
-import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlotJOGL;
+import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlot;
 import br.ufmg.dees.insane.xyzPlot.view.dialog.PlotModelCreator;
 
 /**
@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.xyzPlot.view.dialog.PlotModelCreator;
  */
 public class OpenMaxValuesCommand implements Command {
 
-	private InternalInterfaceXYZPlotJOGL intFrame;
+	private InternalInterfaceXYZPlot intFrame;
 	private static String mainFolderM = "D:\\INSANE\\ARQUIVOS\\";
 
 	/**
@@ -60,7 +60,7 @@ public class OpenMaxValuesCommand implements Command {
 	 * @param parent parent interface.
 	 */
 	public OpenMaxValuesCommand(JInternalFrame parent) {
-		this.intFrame = (InternalInterfaceXYZPlotJOGL) parent;
+		this.intFrame = (InternalInterfaceXYZPlot) parent;
 	}
 
 	/** {@inheritDoc} */
@@ -97,7 +97,7 @@ public class OpenMaxValuesCommand implements Command {
 				// Creating a XYPLot
 				PlotModel model = PlotModelCreator.createPlotModelMaxValues(contents.toString());
 
-				InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
+				InternalInterfaceXYZPlot xyPlotIntFrame = new InternalInterfaceXYZPlot();
 				xyPlotIntFrame.setPlotModel(model);
 				xyPlotIntFrame.validate();
 				xyPlotIntFrame.show();

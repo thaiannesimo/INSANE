@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.xyzPlot.view.ColorSelection;
  * @author Samuel Penna, Roque Pitangueira, Flavio Fonseca
  * @since April 2005, last modified October 2007
  */
-public class XYZPlotControllerJOGL extends Controller {
+public class XYZPlotController extends Controller {
 
 	private PlotModel xyzPlotModel;
 	private IView view;
@@ -81,7 +81,7 @@ public class XYZPlotControllerJOGL extends Controller {
 	 * The constructor of this class.
 	 * @param view view.
 	 */
-	public XYZPlotControllerJOGL(IView view) {
+	public XYZPlotController(IView view) {
 		this.view = view;
 	}
 

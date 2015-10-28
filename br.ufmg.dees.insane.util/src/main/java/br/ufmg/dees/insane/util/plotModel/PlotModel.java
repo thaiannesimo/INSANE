@@ -30,7 +30,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * @author Samuel Penna 
+ * @author Samuel Penna
  */
 public class PlotModel implements Serializable {
 
@@ -41,14 +41,14 @@ public class PlotModel implements Serializable {
 
 	/** The title of the parent model. */
 	private String parentModelTitle;
-	
+
 	/** An ArrayList containing all Sequences of this graphic. */
 	private ArrayList<ISequence> sequencesList = new ArrayList<ISequence>();
 
 	/** An ArrayList containing all Axis of this graphic. */
 	private ArrayList<Axis> axisList = new ArrayList<Axis>();
 
-	/** 
+	/**
 	 * Constructs a XYZPlot, sets its title to oneTitle.
 	 * @param parentModelTitle parentModelTitle
 	 * @param oneTitle title
@@ -60,7 +60,19 @@ public class PlotModel implements Serializable {
 		title = oneTitle;
 		axisList = axs;
 		sequencesList = seq;
+	}
 
+	/**
+	 * Constructs a XYZPlot, sets its title to oneTitle.
+	 * @param oneTitle title
+	 * @param axs axis list
+	 * @param seq sequences list
+	 */
+	public PlotModel(String oneTitle, ArrayList<Axis> axs, ArrayList<ISequence> seq) {
+		this.parentModelTitle = oneTitle;
+		title = oneTitle;
+		axisList = axs;
+		sequencesList = seq;
 	}
 
 	/**
@@ -71,7 +83,7 @@ public class PlotModel implements Serializable {
 
 	/**
 	 * Returns the title of this graphic.
-	 * @return  The tilte of this graphic.
+	 * @return The tilte of this graphic.
 	 */
 	public String getTitle() {
 		return title;
@@ -79,7 +91,7 @@ public class PlotModel implements Serializable {
 
 	/**
 	 * Sets the title of this graphic.
-	 * @param newTitle  The title of this graphic.
+	 * @param newTitle The title of this graphic.
 	 */
 	public void setTitle(String newTitle) {
 		title = newTitle;
@@ -87,7 +99,7 @@ public class PlotModel implements Serializable {
 
 	/**
 	 * Returns the sequencesList of this graphic.
-	 * @return  The sequencesList of this graphic.
+	 * @return The sequencesList of this graphic.
 	 */
 	public ArrayList<ISequence> getSequencesList() {
 		return sequencesList;
@@ -95,13 +107,13 @@ public class PlotModel implements Serializable {
 
 	/**
 	 * Sets the sequencesList of this graphic.
-	 * @param newSequencesList  The sequncesList of this graphic.
+	 * @param newSequencesList The sequncesList of this graphic.
 	 */
 	public void setSequencesList(ArrayList<ISequence> newSequencesList) {
 		sequencesList = newSequencesList;
 	}
 
-	/** 
+	/**
 	 * Adds a sequnce in this graphic.
 	 * @param newSequence The Sequence which will be add in this graphic.
 	 */
@@ -109,7 +121,7 @@ public class PlotModel implements Serializable {
 		sequencesList.add(newSequence);
 	}
 
-	/** 
+	/**
 	 * Removes a sequence of this graphic.
 	 * @param aSequence The Sequence which will be removed.
 	 */
@@ -124,7 +136,7 @@ public class PlotModel implements Serializable {
 		}
 	}
 
-	/** 
+	/**
 	 * Removes a sequence at the specified position in this graphic.
 	 * @param index The position of the sequence which will be removed.
 	 */
@@ -132,7 +144,7 @@ public class PlotModel implements Serializable {
 		sequencesList.remove(index);
 	}
 
-	/** 
+	/**
 	 * Returns the sequence at the specified position in this sequencesList.
 	 * @param index index
 	 * @return The sequence specified.
@@ -141,7 +153,7 @@ public class PlotModel implements Serializable {
 		return sequencesList.get(index);
 	}
 
-	/** 
+	/**
 	 * Sets the sequence at the specified position in this sequencesList.
 	 * @param index The position of the sequence which will be set.
 	 * @param seq The sequence of this Sequences list.
@@ -150,7 +162,7 @@ public class PlotModel implements Serializable {
 		sequencesList.set(index, seq);
 	}
 
-	/** 
+	/**
 	 * Returns the position of a specified sequence in this sequencesList.
 	 * @param aSeq The sequence of this sequencesList.
 	 * @return the position of a specified sequence in this sequencesList
@@ -168,7 +180,7 @@ public class PlotModel implements Serializable {
 		return index;
 	}
 
-	/** 
+	/**
 	 * Removes all sequences from this list.
 	 */
 	public void clearSequences() {
@@ -177,7 +189,7 @@ public class PlotModel implements Serializable {
 
 	/**
 	 * Returns the axisList of this graphic.
-	 * @return  The axisList of this graphic.
+	 * @return The axisList of this graphic.
 	 */
 	public ArrayList<Axis> getAxisList() {
 		return axisList;
@@ -185,13 +197,13 @@ public class PlotModel implements Serializable {
 
 	/**
 	 * Sets the AxisList of this graphic.
-	 * @param newAxisList  The axisList of this graphic.
+	 * @param newAxisList The axisList of this graphic.
 	 */
 	public void setAxisList(ArrayList<Axis> newAxisList) {
 		axisList = newAxisList;
 	}
 
-	/** 
+	/**
 	 * Adds an axis in this graphic.
 	 * @param newAxis The axis which will be add in this graphic.
 	 */
@@ -199,7 +211,7 @@ public class PlotModel implements Serializable {
 		axisList.add(newAxis);
 	}
 
-	/** 
+	/**
 	 * Removes a axis of this graphic.
 	 * @param aAxis The Axis which will be removed.
 	 */
@@ -214,7 +226,7 @@ public class PlotModel implements Serializable {
 		}
 	}
 
-	/** 
+	/**
 	 * Returns the axis at the specified position in this axisList.
 	 * @param index index
 	 * @return The axis specified.
@@ -223,7 +235,7 @@ public class PlotModel implements Serializable {
 		return axisList.get(index);
 	}
 
-	/** 
+	/**
 	 * Sets the axis at the specified position in this axisList.
 	 * @param index The position of the axis which will be set.
 	 * @param axs The axis of this axis list.
@@ -232,7 +244,7 @@ public class PlotModel implements Serializable {
 		axisList.set(index, axs);
 	}
 
-	/** 
+	/**
 	 * Removes all axis from this list.
 	 */
 	public void clearAxis() {
