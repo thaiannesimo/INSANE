@@ -31,6 +31,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.ContactPointPlane;
+import br.ufmg.dees.insane.analysisModel.HeatTransfer_Axisymmetric;
 import br.ufmg.dees.insane.model.femModel.element.Bar;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.Hexahedral;
@@ -104,7 +105,7 @@ public abstract class EquivalentNodalValue {
 
 			double j = this.getTransformationFactor(naturalCoords); //The transformation factor between global and load natural system
 
-			if (element.getAnalysisModel() instanceof Axisymmetric) {
+			if (element.getAnalysisModel() instanceof Axisymmetric || element.getAnalysisModel() instanceof HeatTransfer_Axisymmetric) {
 				j *= this.getAxisymmetricFactor(naturalCoords);
 			}
 			
@@ -293,7 +294,7 @@ public abstract class EquivalentNodalValue {
 																	// natural
 																	// system
 
-			if (element.getAnalysisModel() instanceof Axisymmetric) {
+			if (element.getAnalysisModel() instanceof Axisymmetric || element.getAnalysisModel() instanceof HeatTransfer_Axisymmetric) {
 				j *= this.getAxisymmetricFactor(naturalCoords);
 			}
 
@@ -489,7 +490,7 @@ public abstract class EquivalentNodalValue {
 																	// natural
 																	// system
 
-			if (element.getAnalysisModel() instanceof Axisymmetric) {
+			if (element.getAnalysisModel() instanceof Axisymmetric || element.getAnalysisModel() instanceof HeatTransfer_Axisymmetric) {
 				j *= this.getAxisymmetricFactor(naturalCoords);
 			}
 
@@ -694,7 +695,7 @@ public abstract class EquivalentNodalValue {
 																	// natural
 																	// system
 
-			if (element.getAnalysisModel() instanceof Axisymmetric) {
+			if (element.getAnalysisModel() instanceof Axisymmetric || element.getAnalysisModel() instanceof HeatTransfer_Axisymmetric) {
 				j *= this.getAxisymmetricFactor(naturalCoords);
 			}
 
@@ -733,7 +734,7 @@ public abstract class EquivalentNodalValue {
 																	// natural
 																	// system
 
-			if (element.getAnalysisModel() instanceof Axisymmetric) {
+			if (element.getAnalysisModel() instanceof Axisymmetric || element.getAnalysisModel() instanceof HeatTransfer_Axisymmetric) {
 				j *= this.getAxisymmetricFactor(naturalCoords);
 			}
 
@@ -771,7 +772,7 @@ public abstract class EquivalentNodalValue {
 																	// natural
 																	// system
 
-			if (element.getAnalysisModel() instanceof Axisymmetric) {
+			if (element.getAnalysisModel() instanceof Axisymmetric || element.getAnalysisModel() instanceof HeatTransfer_Axisymmetric) {
 				j *= this.getAxisymmetricFactor(naturalCoords);
 			}
 
@@ -809,7 +810,7 @@ public abstract class EquivalentNodalValue {
 																	// natural
 																	// system
 
-			if (element.getAnalysisModel() instanceof Axisymmetric) {
+			if (element.getAnalysisModel() instanceof Axisymmetric || element.getAnalysisModel() instanceof HeatTransfer_Axisymmetric) {
 				j *= this.getAxisymmetricFactor(naturalCoords);
 			}
 

@@ -109,7 +109,8 @@ public class HeatTransfer_Axisymmetric extends HeatTransferAM {
 		cN.getColumn(0, r); // nodal r-coordinates
 		double radius = r.dot(n); // radius at the integration point
 		// r acts like the element's thickness for dVe=(1 rad)*r dx dy
-		return (2*Math.PI*radius);
+		return radius;
+		//return (2*Math.PI*radius);
 	}
 
 }
