@@ -549,8 +549,8 @@ public abstract class Material implements Serializable, Documentable {
 		if (VolumetricMaterial.class.getSimpleName().equals(mat)) {
 			material = new VolumetricMaterial();
 		}
-		if (ThermalMaterial.class.getSimpleName().equals(mat)) {
-			material = new ThermalMaterial();
+		if (ThermalIsotropicMaterial.class.getSimpleName().equals(mat)) {
+			material = new ThermalIsotropicMaterial();
 		}
 		if (BondMaterial.class.getSimpleName().equals(mat)) {
 			material = new BondMaterial();
@@ -728,8 +728,8 @@ public abstract class Material implements Serializable, Documentable {
 		if (mat instanceof VolumetricMaterial) {
 			return VolumetricMaterial.class.getSimpleName();
 		}
-		if (mat instanceof ThermalMaterial) {
-			return ThermalMaterial.class.getSimpleName();
+		if (mat instanceof ThermalIsotropicMaterial) {
+			return ThermalIsotropicMaterial.class.getSimpleName();
 		}
 		if (mat instanceof BondMaterial) {
 			return BondMaterial.class.getSimpleName();
@@ -907,7 +907,7 @@ public abstract class Material implements Serializable, Documentable {
 		if (mat instanceof VolumetricMaterial) {
 			return false;	// requer mais de uma
 		}
-		if (mat instanceof ThermalMaterial) {
+		if (mat instanceof ThermalIsotropicMaterial) {
 			return false;
 		}
 		if (mat instanceof BondMaterial) {

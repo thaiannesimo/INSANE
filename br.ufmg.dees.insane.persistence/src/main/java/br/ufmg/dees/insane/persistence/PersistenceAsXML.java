@@ -156,7 +156,7 @@ import br.ufmg.dees.insane.materialMedia.material.SimoJuMaterial;
 import br.ufmg.dees.insane.materialMedia.material.SimoJuMicropolarMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Steel;
 import br.ufmg.dees.insane.materialMedia.material.StretchPolarMicroplaneDamage;
-import br.ufmg.dees.insane.materialMedia.material.ThermalMaterial;
+import br.ufmg.dees.insane.materialMedia.material.ThermalIsotropicMaterial;
 import br.ufmg.dees.insane.materialMedia.material.ThermoForceMaterial;
 import br.ufmg.dees.insane.materialMedia.material.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.materialMedia.material.VolumetricMaterial;
@@ -3459,19 +3459,19 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Conductivity"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(ThermalMaterial.CONDUCTIVITY, Double.parseDouble(text));
+							mat.setMaterialValues(ThermalIsotropicMaterial.CONDUCTIVITY, Double.parseDouble(text));
 						}
 						// Read "<SpecificHeat ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "SpecificHeat"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(ThermalMaterial.SPECIFC_HEAT, Double.parseDouble(text));
+							mat.setMaterialValues(ThermalIsotropicMaterial.SPECIFC_HEAT, Double.parseDouble(text));
 						}
 						// Read "<Emissivity ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Emissivity"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(ThermalMaterial.EMISSIVITY, Double.parseDouble(text));
+							mat.setMaterialValues(ThermalIsotropicMaterial.EMISSIVITY, Double.parseDouble(text));
 						}
 
 

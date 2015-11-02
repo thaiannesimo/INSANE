@@ -486,6 +486,9 @@
 				<xs:element minOccurs="0" ref="BondLawY"/>
 				<xs:element minOccurs="0" ref="BondLawZ"/>
 				<xs:element minOccurs="0" ref="MomentCurvatureList"/>
+				<xs:element minOccurs="0" ref="Conductivity"/>
+                <xs:element minOccurs="0" ref="SpecificHeat"/>
+                <xs:element minOccurs="0" ref="Emissivity"/>
 			</xs:choice>
 			<xs:attribute name="class" type="xs:NCName" use="required"/>
 			<xs:attribute name="label" type="xs:NCName" use="required"/>
@@ -615,6 +618,9 @@
 	<xs:element name="bthc" type="xs:double"/>
 	<xs:element name="CONSTANT_R" type="xs:double"/>
 	<xs:element name="CONSTANT_S" type="xs:double"/>
+	<xs:element name="Conductivity" type="xs:double"/>
+	<xs:element name="SpecificHeat" type="xs:double"/>
+	<xs:element name="Emissivity" type="xs:double"/>	
 	
 	<xs:element name="ShearProperties">
 		<xs:complexType>
