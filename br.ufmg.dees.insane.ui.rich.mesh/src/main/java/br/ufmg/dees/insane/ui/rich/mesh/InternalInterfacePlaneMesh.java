@@ -208,7 +208,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 	private Command cmdSelectOnlyFaces = new SetSelectFaceCommand(this);
 
 	// Mesh Commands
-	private Command cmdSetAttributes = new ChooseAnalysisModelCommand(this);
+	//private Command cmdSetAttributes = new ChooseAnalysisModelCommand(this);
 	// private Command cmdBreakRelative = new BreakEdgeRelativeCommand(this);
 	private Command cmdSetDivisions = new SetDivisionsCommand(this);
 	private Command cmdDelete = new RemoveObjectsCommand(this, true);
@@ -327,7 +327,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 	private static JMenu menuMesh = new JMenu();
 	private static CmdMenu itemBreak = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
 	private static CmdMenu itemDivideFramed = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
-	private static CmdMenu itemSetAttributes = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
+	//private static CmdMenu itemSetAttributes = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
 	private static CmdMenu itemDivideAndCreateMesh = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
 	private static CmdMenu itemCavendish = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
 	private static CmdMenu itemSetNodalDistance = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
@@ -418,7 +418,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 	private static JToolBar meshToolBar = new JToolBar();
 	private static CmdButton btnBreak = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
 	private static CmdButton btnDivideFramed = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
-	private static CmdButton btnSetAttributes = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
+	//private static CmdButton btnSetAttributes = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
 	private static CmdButton btnDivideAndCreateMesh = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/tfm25.gif")));
 	private static CmdButton btnCavendish = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/rdm25.gif")));
 	private static CmdButton btnSetNodalDistance = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/size16.gif")));
@@ -728,8 +728,8 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		itemBreak.setText(bundle.getString("uiBreak"));
 		btnBreak.setToolTipText(bundle.getString("uiBreak"));
 
-		itemSetAttributes.setText(bundle.getString("uiMesh_SetAttributes"));
-		btnSetAttributes.setToolTipText(bundle.getString("uiMesh_SetAttributes"));
+		//itemSetAttributes.setText(bundle.getString("uiMesh_SetAttributes"));
+		//btnSetAttributes.setToolTipText(bundle.getString("uiMesh_SetAttributes"));
 
 		itemDivideAndCreateMesh.setText(bundle.getString("uiIsoMapping"));
 		btnDivideAndCreateMesh.setToolTipText(bundle.getString("uiIsoMapping"));
@@ -1310,10 +1310,10 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 
 		menuMesh.addSeparator();
 
-		menuMesh.add(itemSetAttributes);
-		itemSetAttributes.removeListeners();
-		itemSetAttributes.setCommand(cmdSetAttributes);
-		itemSetAttributes.addActionListener(this);
+//		menuMesh.add(itemSetAttributes);
+//		itemSetAttributes.removeListeners();
+//		itemSetAttributes.setCommand(cmdSetAttributes);
+//		itemSetAttributes.addActionListener(this);
 
 		menuMesh.addSeparator();
 
@@ -1481,11 +1481,11 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 
 		meshToolBar.addSeparator();
 
-		meshToolBar.add(btnSetAttributes);
-		setDimensionButtons(btnSetAttributes);
-		btnSetAttributes.removeListeners();
-		btnSetAttributes.setCommand(cmdSetAttributes);
-		btnSetAttributes.addActionListener(this);
+//		meshToolBar.add(btnSetAttributes);
+//		setDimensionButtons(btnSetAttributes);
+//		btnSetAttributes.removeListeners();
+//		btnSetAttributes.setCommand(cmdSetAttributes);
+//		btnSetAttributes.addActionListener(this);
 
 		return meshToolBar;
 	}

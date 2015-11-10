@@ -48,6 +48,7 @@ import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceMesh;
 
@@ -68,7 +69,7 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
 	private String						gAnModelChoosed;
 	private ResourceBundle				bundle;
 	private final int 					w;
-	private JList<String>						anModelList;
+	private JList<String>				anModelList;
 	private Combinable					combinable;
 
 	/**
@@ -79,6 +80,25 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.combinable = intFrame.getCombinable();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	this.w = 450;
+    	this.init();
+    	this.setDimensionComponent(this, new Dimension(w, 260));
+    	this.setLocationRelativeTo(frame); 
+    	this.setResizable(false);
+        this.setModal(true);
+        this.validate();
+	}
+	
+	/**
+	 * Default constructor.
+	 * @param intFrame The InternalInterfaceMesh
+	 * @param combinable The combinable
+	 */
+	public ChooseAnalysisModelDialog(InternalInterface intFrame, Combinable combinable) {
+		this.intFrame = (InternalInterfaceMesh) intFrame;
+		this.frame = (InsaneInterface) intFrame.getOwner();
+		this.combinable = combinable;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.w = 450;
     	this.init();
@@ -189,6 +209,16 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
 	 */
 	public String getAnalysisTypeId() {
 		return gAnModelChoosed;
-	}  
+	}
+	
+	/**
+	 * Returns the combinable.
+	 * @return the combinable
+	 */
+	public Combinable getCombinable() {
+		return combinable;
+	}
+	
+	
 
 }

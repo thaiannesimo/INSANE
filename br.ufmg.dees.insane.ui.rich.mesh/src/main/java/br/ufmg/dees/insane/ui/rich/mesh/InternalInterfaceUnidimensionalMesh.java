@@ -102,7 +102,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshJOGLController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLViewState;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.ChooseAnalysisModelCommand;
+//import br.ufmg.dees.insane.ui.rich.mesh.view.command.ChooseAnalysisModelCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveFileAsMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveMeshCommand;
@@ -180,7 +180,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh i
 	private Command				cmdSelectOnlyFaces		= new SetSelectFaceCommand(this);
 
 	// Mesh Commands
-	private Command				cmdSetAttributes		= new ChooseAnalysisModelCommand(this);
+//	private Command				cmdSetAttributes		= new ChooseAnalysisModelCommand(this);
 	private Command				cmdBreakRelative		= new BreakEdgeRelativeCommand(this);
 	private Command				cmdDivideOpenFace		= new DivideEdgesCommand(this);
 	private Command				cmdDelete				= new RemoveObjectsCommand(this, false);
@@ -1204,11 +1204,11 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh i
 
 		menuMesh.addSeparator();
 
-		menuMesh.add(itemSetAttributes);
-		itemSetAttributes.removeListeners();
-		itemSetAttributes.setCommand(cmdSetAttributes);
-		itemSetAttributes.addActionListener(this);
-		
+//		menuMesh.add(itemSetAttributes);
+//		itemSetAttributes.removeListeners();
+//		itemSetAttributes.setCommand(cmdSetAttributes);
+//		itemSetAttributes.addActionListener(this);
+
 		menuMesh.addSeparator();
 
 		menuMesh.add(itemListElements);
@@ -1305,14 +1305,12 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh i
 		btnDivideFramed.removeListeners();
 		btnDivideFramed.setCommand(cmdDivideOpenFace);
 		btnDivideFramed.addActionListener(this);
-
-		meshToolBar.addSeparator();
 		
-		meshToolBar.add(btnSetAttributes);
-		setDimensionButtons(btnSetAttributes);
-		btnSetAttributes.removeListeners();
-		btnSetAttributes.setCommand(cmdSetAttributes);
-		btnSetAttributes.addActionListener(this);
+//		meshToolBar.add(btnSetAttributes);
+//		setDimensionButtons(btnSetAttributes);
+//		btnSetAttributes.removeListeners();
+//		btnSetAttributes.setCommand(cmdSetAttributes);
+//		btnSetAttributes.addActionListener(this);
 		
 		return meshToolBar;
 	}

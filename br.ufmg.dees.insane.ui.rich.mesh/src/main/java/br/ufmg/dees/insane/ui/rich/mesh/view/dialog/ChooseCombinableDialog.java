@@ -50,13 +50,11 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceMesh;
+import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 
 /**
  * This dialog allows the user to choose different materials for each face by giving it's label.
@@ -99,7 +97,7 @@ public class ChooseCombinableDialog extends JDialog {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		this.bundle3 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
 
-		if (intFrame instanceof PlaneInternalInterfaceGeo) {
+		if (intFrame instanceof InternalInterfacePlaneMesh) {
 			combinablesLabelList = new String[Combinable.getInstanciablesPlane().size()];
 			for (int i = 0; i < combinablesLabelList.length; i++) {
 				combinablesLabelList[i] = Combinable.getInstanciablesPlane().get(i);
@@ -165,7 +163,7 @@ public class ChooseCombinableDialog extends JDialog {
 					JOptionPane.showMessageDialog(intFrame, bundle3.getString("dlgCombinableWarning"), bundle3.getString("warning"), JOptionPane.WARNING_MESSAGE);
 				} else {
 					// Makes the Internal Interface Mesh
-					newIntFrame = InternalInterfaceMesh.createInstance(combinable);
+					/*newIntFrame = InternalInterfaceMesh.createInstance(combinable);
 					newIntFrame.setCombinable(combinable);
 
 					((IView) newIntFrame.getView()).getViewState().setLimits(((IView) intFrame.getView()).getViewState().getLimits());
@@ -230,7 +228,7 @@ public class ChooseCombinableDialog extends JDialog {
 					((InsaneInterface) intFrame.getOwner()).getUndoCmd().getUndoList().clear();
 					((IView) newIntFrame.getView()).getDrawingArea().display();
 
-					intFrame.getOwner().addInternalFrame(newIntFrame);
+					intFrame.getOwner().addInternalFrame(newIntFrame);*/
 					
 
 					close();

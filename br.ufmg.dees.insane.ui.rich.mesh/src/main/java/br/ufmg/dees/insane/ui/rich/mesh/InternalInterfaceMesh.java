@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.mesh;
 import javax.swing.event.InternalFrameListener;
 
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.combinations.FramedDynamicLinearModalAnalysis;
@@ -36,6 +37,8 @@ import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 import br.ufmg.dees.insane.parser.combinations.PlateStaticLinearAnalysis;
+import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
 
 /**
  * This class makes an Intenalframe for a Desktop, adapted for OpenGL.
@@ -73,6 +76,24 @@ public abstract class InternalInterfaceMesh extends InsaneInternalInterface impl
 		
 		return in;
 	}
+	
+	/**
+	 * A method to return an instance of the InternalInterfaceMeshJOGL according to the Combinable type.
+	 * @param combinable The Combinable instance
+	 * @return the InternalInterfaceMeshJOGL instance
+	 */
+	public static InternalInterfaceMesh createInstance(InternalInterface intFrame) {
+		InternalInterfaceMesh in = null;
+		
+		if (intFrame instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
+			in =  new InternalInterfaceFramedStaticLinearMesh();
+		} else if (intFrame instanceof PlaneInternalInterfaceGeo) {
+			in =  new InternalInterfacePlaneMesh();			
+		}
+		
+		return in;
+	}
+
 
 	/**
 	 * Sets the Mesh Model to this Internal Interface.

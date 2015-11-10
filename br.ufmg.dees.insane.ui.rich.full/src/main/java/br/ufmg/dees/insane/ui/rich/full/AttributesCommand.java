@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.SetsTwoDimensionalElem
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceFramedStaticLinearMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
+import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.NewAnalysisModelDialog;
 
 /**
  * This command makes a new AttributesModel using a copy of Planar Subdivision from the MeshModel
@@ -75,35 +76,52 @@ public class AttributesCommand implements Command {
 	 */
 	public void execute() {
 		this.intFrame = this.frame.getActiveInternalFrame();
-
-		if (intFrame instanceof InternalInterfaceUnidimensionalMesh) {
-			if (intFrame.getCombinable().getAnalysisModel() != null) {
-				this.makeModel();
-			} else {
-				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
-				JOptionPane.showMessageDialog(intFrame, "You have to select the analysis model first.", "Missing Analysis Model", JOptionPane.WARNING_MESSAGE);
-			}
-		} else if (intFrame instanceof InternalInterfaceFramedStaticLinearMesh) {
-			if (intFrame.getCombinable().getAnalysisModel() != null) {
-				this.makeModel();
-			} else {
-				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
-				JOptionPane.showMessageDialog(intFrame, "You have to select the analysis model first.", "Missing Analysis Model", JOptionPane.WARNING_MESSAGE);
-			}
-		} else if (intFrame instanceof InternalInterfacePlaneMesh) {
-			if (intFrame.getCombinable().getAnalysisModel() != null) {
-				SetsTwoDimensionalElementsDialog dlg = new SetsTwoDimensionalElementsDialog(intFrame, true);
-				dlg.setVisible(true);
-				if (dlg.getNewDataStructure() != null) {
-					this.makeModel(dlg.getNewDataStructure(), dlg.getShapesList());				
+		
+		//ChooseCombinableDialog combDialog = new ChooseCombinableDialog(intFrame, true);
+		//combDialog.setVisible(true);
+		
+		//if (combDialog.getCombinable() != null) {
+			
+		//ChooseAnalysisModelDialog anDIalog = new ChooseAnalysisModelDialog(intFrame, combDialog.getCombinable());
+		//anDIalog.setVisible(true);
+		
+		NewAnalysisModelDialog anDIalog = new NewAnalysisModelDialog(intFrame);
+		anDIalog.setVisible(true);
+			
+			intFrame.setCombinable(anDIalog.getCombinable());
+			
+			if (intFrame instanceof InternalInterfaceUnidimensionalMesh) {
+				if (intFrame.getCombinable().getAnalysisModel() != null) {
+					this.makeModel();
+				} else {
+					frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
+					JOptionPane.showMessageDialog(intFrame, "You have to select the analysis model first.", "Missing Analysis Model", JOptionPane.WARNING_MESSAGE);
 				}
-			} else {
-				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
-				JOptionPane.showMessageDialog(intFrame, "You have to select the analysis model first.", "Missing Analysis Model", JOptionPane.WARNING_MESSAGE);
+			} else if (intFrame instanceof InternalInterfaceFramedStaticLinearMesh) {
+				if (intFrame.getCombinable().getAnalysisModel() != null) {
+					this.makeModel();
+				} else {
+					frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
+					JOptionPane.showMessageDialog(intFrame, "You have to select the analysis model first.", "Missing Analysis Model", JOptionPane.WARNING_MESSAGE);
+				}
+			} else if (intFrame instanceof InternalInterfacePlaneMesh) {
+				if (intFrame.getCombinable().getAnalysisModel() != null) {
+					SetsTwoDimensionalElementsDialog dlg = new SetsTwoDimensionalElementsDialog(intFrame, true);
+					dlg.setVisible(true);
+					if (dlg.getNewDataStructure() != null) {
+						this.makeModel(dlg.getNewDataStructure(), dlg.getShapesList());				
+					}
+				} else {
+					frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
+					JOptionPane.showMessageDialog(intFrame, "You have to select the analysis model first.", "Missing Analysis Model", JOptionPane.WARNING_MESSAGE);
+				}
+			} else if (intFrame instanceof GeneralInternalInterfaceAttributes) {
+				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_ATTRIBUTES);
 			}
-		} else if (intFrame instanceof GeneralInternalInterfaceAttributes) {
-			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_ATTRIBUTES);
-		}
+			
+		//}
+
+		
 	}
 
 	/**
