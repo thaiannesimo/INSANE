@@ -76,20 +76,23 @@ public class AttributesCommand implements Command {
 	 */
 	public void execute() {
 		this.intFrame = this.frame.getActiveInternalFrame();
-		
+
 		//ChooseCombinableDialog combDialog = new ChooseCombinableDialog(intFrame, true);
 		//combDialog.setVisible(true);
-		
+
 		//if (combDialog.getCombinable() != null) {
-			
+
 		//ChooseAnalysisModelDialog anDIalog = new ChooseAnalysisModelDialog(intFrame, combDialog.getCombinable());
 		//anDIalog.setVisible(true);
-		
-		NewAnalysisModelDialog anDIalog = new NewAnalysisModelDialog(intFrame);
-		anDIalog.setVisible(true);
-			
+
+		if (!(intFrame instanceof InternalInterfaceAttributes)) {
+			NewAnalysisModelDialog anDIalog = new NewAnalysisModelDialog(intFrame);
+			anDIalog.setVisible(true);
 			intFrame.setCombinable(anDIalog.getCombinable());
-			
+
+
+
+
 			if (intFrame instanceof InternalInterfaceUnidimensionalMesh) {
 				if (intFrame.getCombinable().getAnalysisModel() != null) {
 					this.makeModel();
@@ -118,10 +121,10 @@ public class AttributesCommand implements Command {
 			} else if (intFrame instanceof GeneralInternalInterfaceAttributes) {
 				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_ATTRIBUTES);
 			}
-			
-		//}
 
-		
+		}
+
+
 	}
 
 	/**
@@ -130,12 +133,12 @@ public class AttributesCommand implements Command {
 	private void makeModel() {
 		//Makes the Internal Interface Attributes:
 		InternalInterfaceAttributes newIntFrame = new GeneralInternalInterfaceAttributes();
-		
+
 		//Creating newCombinable from combinable and assigning to the newIntFrame:
 		Combinable combinable = intFrame.getCombinable();
 		Combinable newCombinable = Combinable.getInstance(combinable.getLabel(), combinable.getAnalysisModelLabel());
 		newIntFrame.setCombinable(newCombinable);
-		
+
 		//Setting location and model name in newIntFrame:
 		newIntFrame.setPath(((InsaneInternalInterface) intFrame).getPath());
 		newIntFrame.setModelName(((InsaneInternalInterface) intFrame).getModelName());
@@ -145,11 +148,11 @@ public class AttributesCommand implements Command {
 		newIntFrame.setModel(this.intFrame.getView().getController().getModel().clone());		
 		this.intFrame.getOwner().addInternalFrame(newIntFrame);		
 		newIntFrame.toFront();	
-	
+
 		if (newCombinable.getAnalysisModel() instanceof Grid) {
 			RotationInX rotationX = new RotationInX(-90);
 			((IView) newIntFrame.getView()).getViewState().getGeoTransform().addTransformation(rotationX);
-			
+
 			Matrix4f thisRot = new Matrix4f(((IView) newIntFrame.getView()).getViewState().getGeoTransform().getMatrix());
 			((IView) newIntFrame.getView()).getDrawingArea().setThisRot(thisRot);
 		}
@@ -163,13 +166,13 @@ public class AttributesCommand implements Command {
 	private void makeModel(HalfEdgeDataStructure newDataStructure, ArrayList<Shape> shapesList) {
 		//Makes the Internal Interface Attributes:
 		InternalInterfaceAttributes newIntFrame = new GeneralInternalInterfaceAttributes();
-		
+
 		//Creating newCombinable from combinable and assigning to the newIntFrame:
 		Combinable combinable = intFrame.getCombinable();
 		Combinable newCombinable = Combinable.getInstance(combinable.getLabel(), combinable.getAnalysisModelLabel());
 		newCombinable.setShapeList(shapesList);
 		newIntFrame.setCombinable(newCombinable);
-		
+
 		//Setting location and model name in newIntFrame:
 		newIntFrame.setPath(((InsaneInternalInterface) intFrame).getPath());
 		newIntFrame.setModelName(((InsaneInternalInterface) intFrame).getModelName());
@@ -179,19 +182,19 @@ public class AttributesCommand implements Command {
 		newIntFrame.setModel(newDataStructure);		
 		this.intFrame.getOwner().addInternalFrame(newIntFrame);		
 		newIntFrame.toFront();
-		
+
 		if (newCombinable.getAnalysisModel() instanceof Plate) {
 			RotationInX rotationX = new RotationInX(70);
 			((IView) newIntFrame.getView()).getViewState().getGeoTransform().addTransformation(rotationX);
 
 			RotationInZ rotationZ = new RotationInZ(30);
 			((IView) newIntFrame.getView()).getViewState().getGeoTransform().addTransformation(rotationZ);
-			
+
 			Matrix4f thisRot = new Matrix4f(((IView) newIntFrame.getView()).getViewState().getGeoTransform().getMatrix());
 			((IView) newIntFrame.getView()).getDrawingArea().setThisRot(thisRot);			
 		}
 	}
-	
+
 	/**
 	 * Impossible to undo - Not implemented.
 	 */
