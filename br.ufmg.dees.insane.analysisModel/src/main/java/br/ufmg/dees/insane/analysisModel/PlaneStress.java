@@ -175,9 +175,9 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public IMatrix getStrainTransformationMatrix(double angle) {
 
-		// [ c*c s*s s*c ]
+		//                  [ c*c s*s s*c ]
 		// transformation = [ s*s c*c -s*c ]
-		// [ -2*s*c 2*s*c c*c-s*s ]
+		//                  [ -2*s*c 2*s*c c*c-s*s ]
 
 		double c = Math.cos(angle);
 		double s = Math.sin(angle);
