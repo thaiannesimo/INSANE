@@ -58,8 +58,8 @@
   </dependencies>
   
   <!-- More Project Information -->
-  <name>XYZPlotJOGL</name>
-  <description>Insane XYZ Plot JOGL</description>
+  <name>XYZPlot</name>
+  <description>Insane XYZ Plot</description>
   <url>http://www.dees.ufmg.br/insane</url>
   <inceptionYear>2004</inceptionYear>
   <licenses>

@@ -848,6 +848,8 @@
 				<xs:element minOccurs="0" ref="ALPHA"/>
 				<xs:element minOccurs="0" ref="BETHA"/>
 				<xs:element minOccurs="0" ref="KAPPA"/>
+				<xs:element minOccurs="0" ref="KAPPA_0"/>
+				<xs:element minOccurs="0" ref="KAPPA_F"/>
 				<xs:element minOccurs="0" ref="TLim"/>
 				<xs:element minOccurs="0" ref="DLim"/>
 				<xs:element minOccurs="0" ref="Eeq"/>

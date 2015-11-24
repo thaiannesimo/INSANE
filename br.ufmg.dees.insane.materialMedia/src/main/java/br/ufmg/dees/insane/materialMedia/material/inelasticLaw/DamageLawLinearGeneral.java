@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Damage Material of the type Linear.
+ * A class representing a damage obtained from a linear softening of a stress-strain law.
  * 
  * @author Samuel Silva Penna
  * @since May 2013 - 24/05/2013

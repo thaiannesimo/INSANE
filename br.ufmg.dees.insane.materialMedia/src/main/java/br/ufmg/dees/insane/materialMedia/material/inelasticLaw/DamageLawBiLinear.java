@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Damage Material of the type BiLinear.
+ * A class representing Damage law obtained from a material with bilinear softening of stress-strains law.
  * 
  * @author Samuel Silva Penna
  * @since March 2011

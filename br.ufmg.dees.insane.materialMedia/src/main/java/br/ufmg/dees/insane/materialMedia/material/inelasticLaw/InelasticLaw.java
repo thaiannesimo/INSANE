@@ -65,6 +65,8 @@ public abstract class InelasticLaw implements Serializable {
 	public static final String ALPHA = "alpha";
 	public static final String BETHA = "betha";
 	public static final String KAPPA = "kappa";
+	/* DamageLawExponentialJirasek */
+	public static final String KAPPA_F = "kappa_f";
 	/* DamageLawExponentialGeers */
 	public static final String N = "n";
 	public static final String N1 = "n1";

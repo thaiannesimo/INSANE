@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Damage Material.
+ * A class representing Polynomial Damage law.
  * 
  * @author Samuel Silva Penna
  * @since March 2011

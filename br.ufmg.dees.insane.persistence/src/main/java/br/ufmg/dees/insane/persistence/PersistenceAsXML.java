@@ -123,6 +123,7 @@ import br.ufmg.dees.insane.materialMedia.material.CohesiveLawHillerborgLS;
 import br.ufmg.dees.insane.materialMedia.material.CohesiveLawXu;
 import br.ufmg.dees.insane.materialMedia.material.Concrete;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
+import br.ufmg.dees.insane.materialMedia.material.DamageableMaterial;
 import br.ufmg.dees.insane.materialMedia.material.DeVreeMaterial;
 import br.ufmg.dees.insane.materialMedia.material.DeVreeMicropolarMaterial;
 import br.ufmg.dees.insane.materialMedia.material.DoerrBondLaw;
@@ -165,8 +166,10 @@ import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawBiLinear
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawContinuumPolynomial;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawExponential;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawExponentialGeers;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawExponentialJirasek;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawLinear;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawLinearGeneral;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawLinearJirasek;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawPolynomial;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawPotential;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawPotentialSimplified;
@@ -3296,6 +3299,13 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							((Hardenable) mat).setInelasticLaw(inelasticLaw);
 						}
 
+						// Read "<DamageLaw ...>" used in materials DamageLaw
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DamageLaw"));
+						if (!(xmlElement == null)) {
+							InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+							fillInelasticLaw(ns, xmlElement, mat, dl);
+							((DamageableMaterial) mat).setDamageLaw(dl);
+						}
 						// Read "<LeukartDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LeukartDamageLaw"));
 						if (!(xmlElement == null)) {
@@ -3782,7 +3792,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		}
 	}
 
-
 	/**
 	 * This method fill the damage law of the material.
 	 * 
@@ -3818,7 +3827,12 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			inelasticLaw = new HardeningLawExponentialGeneral();
 		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawPotentialSimplified")) {
 			inelasticLaw = new DamageLawPotentialSimplified();
+		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawExponentialJirasek")) {
+			inelasticLaw = new DamageLawExponentialJirasek();
+		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawLinearJirasek")) {
+			inelasticLaw = new DamageLawLinearJirasek();
 		}
+		
 		return inelasticLaw;
 	}
 
@@ -3947,18 +3961,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				inl.setKappa0(kappa0);
 			}
 		} else if (inl instanceof DamageLawLinearGeneral) {
-			// Linear variables to fill
-			//	internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "FL"));
-			//	if (!(internalXMLElement == null)) {
-			//	text = internalXMLElement.getText().trim();
-			//	double dlim = Double.parseDouble(text);
-			//	((DamageLawLinearGeneral) inl).setFl(dlim);
-			//	}
-			//	internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "KdlF"));
-			//	if (!(internalXMLElement == null)) {
-			//	text = internalXMLElement.getText().trim();
-			//	((DamageLawLinearGeneral) inl).setKf(Double.parseDouble(text));
-			//	}
 			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "Kdl0"));
 			if (!(internalXMLElement == null)) {
 				text = internalXMLElement.getText().trim();
@@ -4065,18 +4067,26 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				text = internalXMLElement.getText().trim();
 				((DamageLawPotentialSimplified) inl).setA(Double.parseDouble(text));
 			}
+		} else if (inl instanceof DamageLawExponentialJirasek || inl instanceof DamageLawLinearJirasek) {
+			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "KAPPA_0"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				double kappa0 = Double.parseDouble(text);
+				((DamageLawExponentialJirasek) inl).setKappa(kappa0);
+				inl.setKappa0(kappa0);
+			}
+			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "KAPPA_F"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				double kappaF = Double.parseDouble(text);
+				((DamageLawExponentialJirasek) inl).setKappaF(kappaF);
+			}
 		} else if (inl instanceof HardeningLawLinear) {
 			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "HardeningModulus"));
 			if (!(internalXMLElement == null)) {
 				text = internalXMLElement.getText().trim();
 				((HardeningLawLinear) inl).setInelaticModulus(Double.parseDouble(text));
 			}
-			/*internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "KinematicModulus"));
-if (!(internalXMLElement == null)) {
-text = internalXMLElement.getText().trim();
-((HardeningLawLinear) inl).setInelaticModulus(Double.parseDouble(text));
-}*/
-
 			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "Yielding"));
 			if (!(internalXMLElement == null)) {
 				text = internalXMLElement.getText().trim();

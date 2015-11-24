@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * strain.
  * 
  * See article: A unified framework for concrete damage and fractuire models including size effects
- * by Rene de Borst and Miguek A. Gutierrez, in International Journal of Fracture, vol 95, pp
+ * by Rene de Borst and Miguel A. Gutierrez, in International Journal of Fracture, vol 95, pp
  * 261-277, 1999.
  * 
  * @author Samuel Silva Penna

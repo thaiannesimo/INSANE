@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Damage Material of the type Continuum Polynomial (Carreira and Chu, 1985).
+ * A class representing Damage Material of the type Continuum Polynomial based on Carreira and Chu(1985/1986) stress-strain law.
  * 
  * @author Samuel Silva Penna
  * @since March 2011
