@@ -56,8 +56,8 @@ public class XYPlotFile {
 	 */
 	public static void fillFileFromModel(PrintStream printer, PlotModel xyPlot) {
 		DecimalFormat numberFormat = new DecimalFormat();
-		numberFormat.setDecimalSeparatorAlwaysShown(false);
-		numberFormat.setGroupingUsed(true);
+		numberFormat.setDecimalSeparatorAlwaysShown(true);
+		numberFormat.setGroupingUsed(false);
 		numberFormat.setMaximumFractionDigits(15);
 		numberFormat.setMinimumFractionDigits(15);
 		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
