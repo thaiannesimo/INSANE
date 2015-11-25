@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Samuel Silva Penna
  * @since May 2009
  */
-public class ExponentialDamage extends Material implements Damageable, Serializable {
+public class ExponentialDamage extends DamageableMaterial implements Damageable, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -86,9 +86,7 @@ public class ExponentialDamage extends Material implements Damageable, Serializa
 
 	/** The tension stretch limit of this Material. */
 	public static final String BETHA_T = "BETHA_T";
-
 	public static final String BETHA_C = "BETHA_C";
-
 	public static final String BETHA_D = "BETHA_D";
 
 	/** The zero value of this Material. */

@@ -54,8 +54,6 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
 
 	/** The strain eigenvalues matrix. */
 	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
-
-	
 	
 	public static final String IS_DAMAGE = "IS_DAMAGE";
 

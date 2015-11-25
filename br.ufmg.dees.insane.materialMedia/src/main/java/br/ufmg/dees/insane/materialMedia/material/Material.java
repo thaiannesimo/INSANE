@@ -483,6 +483,9 @@ public abstract class Material implements Serializable, Documentable {
 		if (FMBMShearMaterial.class.getSimpleName().equals(mat)) {
 			material = new FMBMShearMaterial();
 		}
+		if (DamageableMaterial.class.getSimpleName().equals(mat)) {
+			material = new DamageableMaterial();
+		}
 		if (ExponentialDamage.class.getSimpleName().equals(mat)) {
 			material = new ExponentialDamage();
 		}
@@ -512,7 +515,7 @@ public abstract class Material implements Serializable, Documentable {
 		}
 		if (IFIMaterial.class.getSimpleName().equals(mat)) {
 			material = new IFIMaterial();
-		}
+		} 
 		if (JuMaterial.class.getSimpleName().equals(mat)) {
 			material = new JuMaterial();
 		}
