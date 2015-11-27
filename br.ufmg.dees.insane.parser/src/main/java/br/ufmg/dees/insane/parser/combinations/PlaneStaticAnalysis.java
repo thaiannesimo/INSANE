@@ -51,6 +51,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.materialMedia.material.VolumetricMaterial;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawContinuumPolynomial;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawExponential;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.model.femModel.FemModel;
@@ -174,7 +175,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 		super.setEnrichmentMap(new HashMap<String, EnrichmentType>());
 		super.setDiscontinuityMap(new HashMap<String, LinkedList<Vertex>>());
 		
-		//Setting the defaut Degeneration
+		//Setting the default Degeneration
 		this.addDegeneration("Section", "PrescribedDegeneration", this.getValidDegenerationMap("PrescribedDegeneration"));	
 		
 		//setting problemDriver
@@ -1512,7 +1513,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				if (!withCrackPropagation) {
 					this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));	
 				} else {
@@ -1527,7 +1528,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "FMBMCarreiraIngraffea", this.getValidMaterialMap("FMBMCarreiraIngraffea"));
 				
 				//setting the default Material at default Degeneration
@@ -1538,7 +1539,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "FMBMCarreiraIngraffea", this.getValidMaterialMap("FMBMCarreiraIngraffea"));
 				
 				//setting the default Material at default Degeneration
@@ -1549,7 +1550,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "MazarsDamage", this.getValidMaterialMap("MazarsDamage"));
 				
 				//setting the default Material at default Degeneration
@@ -1560,7 +1561,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "DeVreeMaterial", this.getValidMaterialMap("DeVreeMaterial"));
 				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 				
@@ -1572,7 +1573,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "LemaitreChabocheMaterial", this.getValidMaterialMap("LemaitreChabocheMaterial"));
 				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 				
@@ -1584,7 +1585,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "MazarsLemaitreMaterial", this.getValidMaterialMap("MazarsLemaitreMaterial"));
 				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 				
@@ -1596,7 +1597,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "SimoJuMaterial", this.getValidMaterialMap("SimoJuMaterial"));
 				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 				
@@ -1608,7 +1609,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "IFIMaterial", this.getValidMaterialMap("IFIMaterial"));
 				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 				
@@ -1620,7 +1621,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "JuMaterial", this.getValidMaterialMap("JuMaterial"));
 				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 				
@@ -1632,7 +1633,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "MazarsMaterial", this.getValidMaterialMap("MazarsMaterial"));
 				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 				
@@ -1644,8 +1645,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
-				this.addMaterial("Material", "ExponentialDamage", this.getValidMaterialMap("ExponentialDamage"));
+				//setting the default Material
+				this.addMaterial("Material", "DeBorstMaterial", this.getValidMaterialMap("DeBorstMaterial"));
+				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawExponential.DESCRIPTION, InelasticLaw.getParameters(DamageLawExponential.DESCRIPTION)));
 				
 				//setting the default Material at default Degeneration
 				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
@@ -1655,7 +1657,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "LemaitreMaterial", this.getValidMaterialMap("LemaitreMaterial"));
 				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
 				
@@ -1667,7 +1669,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "VonMises", this.getValidMaterialMap("VonMises"));
 				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
 				
@@ -1679,7 +1681,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "VonMises", this.getValidMaterialMap("VonMises"));
 				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
 				
@@ -1691,7 +1693,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "DruckerPrager", this.getValidMaterialMap("DruckerPrager"));
 				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
 				
@@ -1703,7 +1705,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "VonMises", this.getValidMaterialMap("VonMises"));
 				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
 				
@@ -1715,7 +1717,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "PolarVonMises", this.getValidMaterialMap("PolarVonMises"));
 				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
 				
@@ -1727,7 +1729,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "ThermoForceMaterial", this.getValidMaterialMap("ThermoForceMaterial"));
 				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 				
@@ -1739,7 +1741,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "PseudoRankineDamage", this.getValidMaterialMap("PseudoRankineDamage"));
 				
 				//setting the default Material at default Degeneration
@@ -1750,7 +1752,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "BidissipativeMaterial", this.getValidMaterialMap("BidissipativeMaterial"));
 				
 				//setting the default Material at default Degeneration
@@ -1761,7 +1763,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "VolumetricMaterial", this.getValidMaterialMap("VolumetricMaterial"));
 				((VolumetricMaterial) this.getMaterialsMap().get("Material")).setVolumetricTensionLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 				((VolumetricMaterial) this.getMaterialsMap().get("Material")).setVolumetricCompressionLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
@@ -1774,7 +1776,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
-				//setting the defaut Material
+				//setting the default Material
 				this.addMaterial("Material", "VolumetricDeviatoricMaterial", this.getValidMaterialMap("VolumetricDeviatoricMaterial"));
 				((VolumetricMaterial) this.getMaterialsMap().get("Material")).setVolumetricTensionLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 				((VolumetricMaterial) this.getMaterialsMap().get("Material")).setVolumetricCompressionLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
