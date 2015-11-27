@@ -31,7 +31,6 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.VolumetricMaterial;
@@ -104,7 +103,7 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
 		double wc = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_N);
 
 		double e0 = mat.getMaterialValues(Material.ELASTICITY);
-		double v = mat.getMaterialValues(ExponentialDamage.POISSON);
+		double v = mat.getMaterialValues(Material.POISSON);
 
 		double m0 = e0 / (2.0 * (1.0 + v));
 		double k0 = e0 / (3.0 * (1 - v));
@@ -145,7 +144,7 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
 		double wc = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_N);
 
 		double e0 = mat.getMaterialValues(Material.ELASTICITY);
-		double v = mat.getMaterialValues(ExponentialDamage.POISSON);
+		double v = mat.getMaterialValues(Material.POISSON);
 
 		double m0 = e0 / (2.0 * (1.0 + v));
 		double k0 = e0 / (3.0 * (1 - v));
@@ -225,7 +224,7 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
 		double wc = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_N);
 
 		double e0 = mat.getMaterialValues(Material.ELASTICITY);
-		double v = mat.getMaterialValues(ExponentialDamage.POISSON);
+		double v = mat.getMaterialValues(Material.POISSON);
 
 		double m0 = e0 / (2.0 * (1.0 + v));
 		double k0 = e0 / (3.0 * (1 - 2.0 * v));

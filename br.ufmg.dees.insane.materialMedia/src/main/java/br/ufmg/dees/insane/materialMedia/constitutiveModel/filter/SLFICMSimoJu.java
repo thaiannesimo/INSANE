@@ -155,8 +155,8 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 
 		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
 			// Elastic behavior
-			curSDAMAGE = 0.0;
-			curTDAMAGE = 0.0;
+			curSDAMAGE = ((SimoJuMaterial) mat).getDamage(curEQVStrain);
+			curTDAMAGE = ((SimoJuMaterial) mat).getInelasticModulus(curEQVStrain);
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
 			curSDAMAGE = ((SimoJuMaterial) mat).getDamage(curEQVStrain);

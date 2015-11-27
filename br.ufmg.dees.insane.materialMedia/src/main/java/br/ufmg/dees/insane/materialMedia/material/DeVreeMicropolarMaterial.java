@@ -70,10 +70,9 @@ public class DeVreeMicropolarMaterial extends DeVreeMaterial implements Micromor
 	 * @param alpha the proportionality coefficient among strain and stress antisymmetric tensors
 	 * @param eta the proportionality coefficient among strain and couple-stress antisymmetric tensors
 	 * @param kr proportionality factor between compression and traction behavior
-	 * @param shearFactor shearFactor
 	 */
 	public DeVreeMicropolarMaterial(double elasticity, double poisson, double bendingLength, 
-			double torsionLength, double alpha, double eta, double kr, double shearFactor) {
+			double torsionLength, double alpha, double eta, double kr) {
 		this.setLabel("DeVreeMicropolarMaterial");
 		this.setMaterialValues(new HashMap<String, Double>(4));
 		this.setMaterialValues(Material.ELASTICITY, elasticity);
@@ -83,7 +82,6 @@ public class DeVreeMicropolarMaterial extends DeVreeMaterial implements Micromor
 		this.setMaterialValues(MicromorphicMaterial.ALPHA, alpha);
 		this.setMaterialValues(MicromorphicMaterial.ETA, eta);
 		this.setMaterialValues(DeVreeMaterial.K_R, kr);
-		this.setMaterialValues(Material.SHEAR_FACTOR, shearFactor);
 	}
 	
 	/**
@@ -96,10 +94,9 @@ public class DeVreeMicropolarMaterial extends DeVreeMaterial implements Micromor
 	 * @param bendingLength the bending length
 	 * @param alpha the proportionality coefficient among strain and stress antisymmetric tensors
 	 * @param kr proportionality factor between compression and traction behavior
-	 * @param shearFactor shearFactor
 	 */
 	public DeVreeMicropolarMaterial(double elasticity, double poisson, double bendingLength, 
-			double alpha, double kr, double shearFactor) {
+			double alpha, double kr) {
 		this.setLabel("DeVreeMicropolarMaterial");
 		this.setMaterialValues(new HashMap<String, Double>(4));
 		this.setMaterialValues(Material.ELASTICITY, elasticity);
@@ -107,7 +104,6 @@ public class DeVreeMicropolarMaterial extends DeVreeMaterial implements Micromor
 		this.setMaterialValues(MicromorphicMaterial.LENGTH_BENDING, bendingLength);
 		this.setMaterialValues(MicromorphicMaterial.ALPHA, alpha);
 		this.setMaterialValues(DeVreeMaterial.K_R, kr);
-		this.setMaterialValues(Material.SHEAR_FACTOR, shearFactor);
 	}
 
 	/** {@inheritDoc} */

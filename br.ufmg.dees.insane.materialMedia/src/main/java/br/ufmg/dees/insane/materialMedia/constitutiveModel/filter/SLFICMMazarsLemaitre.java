@@ -147,8 +147,8 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 
 		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
 			// Elastic behavior
-			curSDAMAGE = 0.0;
-			curTDAMAGE = 0.0;
+			curSDAMAGE = ((MazarsLemaitreMaterial) mat).getDamage(curEQVStrain);
+			curTDAMAGE = ((MazarsLemaitreMaterial) mat).getInelasticModulus(curEQVStrain);
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
 			curSDAMAGE = ((MazarsLemaitreMaterial) mat).getDamage(curEQVStrain);

@@ -63,15 +63,13 @@ public class DeVreeMaterial extends Material implements Serializable, Damageable
 	 * @param e0 e0
 	 * @param ni ni
 	 * @param kr kr
-	 * @param shearFactor shearFactor
 	 */
-	public DeVreeMaterial(double e0, double ni, double kr, double shearFactor) {
+	public DeVreeMaterial(double e0, double ni, double kr) {
 		this.setLabel("DeVreeMaterial");
 		this.setMaterialValues(new HashMap<String, Double>(4));
 		this.setMaterialValues(Material.ELASTICITY, e0);
 		this.setMaterialValues(Material.POISSON, ni);
 		this.setMaterialValues(DeVreeMaterial.K_R, kr);
-		this.setMaterialValues(Material.SHEAR_FACTOR, shearFactor);
 	}
 
 	/** {@inheritDoc} */
@@ -80,7 +78,6 @@ public class DeVreeMaterial extends Material implements Serializable, Damageable
 		double elasticity = 0;
 		double poisson = 0;
 		double shearModulus = 0;
-		double shearFactor = 0;
 		if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
 			elasticity = this.getMaterialValues(Material.ELASTICITY);
 		}
@@ -95,9 +92,6 @@ public class DeVreeMaterial extends Material implements Serializable, Damageable
 			shearModulus = elasticity / (2.0 * (1.0 + poisson));
 		}
 
-		if (this.getMaterialValues().containsKey(Material.SHEAR_FACTOR)) {
-			shearFactor = this.getMaterialValues(Material.SHEAR_FACTOR);
-		}
 		IMatrix ps = new IMatrix(6, 6);
 		ps.setElement(0, 0, elasticity);
 		ps.setElement(0, 1, poisson);
@@ -111,12 +105,6 @@ public class DeVreeMaterial extends Material implements Serializable, Damageable
 		ps.setElement(3, 3, shearModulus);
 		ps.setElement(4, 4, shearModulus);
 		ps.setElement(5, 5, shearModulus);
-		ps.setElement(3, 4, shearFactor);
-		ps.setElement(3, 5, shearFactor);
-		ps.setElement(4, 3, shearFactor);
-		ps.setElement(4, 5, shearFactor);
-		ps.setElement(5, 3, shearFactor);
-		ps.setElement(5, 4, shearFactor);
 		return ps;
 	}
 	

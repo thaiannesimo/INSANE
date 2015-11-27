@@ -148,7 +148,7 @@ public class SLFICMMaterialPointLemaitreChaboche extends IsotropicConstitutiveMo
 		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
 			// Elastic behavior
 			curSDAMAGE = ((LemaitreChabocheMaterial) mat).getDamage(curEQVStrain);
-			curTDAMAGE = 0.0;
+			curTDAMAGE = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEQVStrain);
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
 			curSDAMAGE = ((LemaitreChabocheMaterial) mat).getDamage(curEQVStrain);

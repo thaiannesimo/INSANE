@@ -38,8 +38,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 /**
  * A class representing Material.
  * 
- * @author Marcos Fonseca, Jamile Fuina, Flavio Fonseca
- * @since 04/05/2005, last modified June 2008
+ * @author Marcos Fonseca, Jamile Fuina, Flavio Fonseca, Samuel Silva Penna
+ * @since 04/05/2005, last modified 27/11/2015
+ * 
  */
 public abstract class Material implements Serializable, Documentable {
 
@@ -131,8 +132,7 @@ public abstract class Material implements Serializable, Documentable {
 	 * Returns a matrix with the tangent material properties at the informed
 	 * internal variable e.
 	 * 
-	 * @param e
-	 *            a matrix representing the material point internal variable.
+	 * @param e a matrix representing the material point internal variable.
 	 * @return a matrix with the tangent material properties at the informed
 	 *         internal variable e.
 	 */
@@ -144,8 +144,7 @@ public abstract class Material implements Serializable, Documentable {
 	 * Returns a matrix with the secant material properties at the informed
 	 * internal variable e.
 	 * 
-	 * @param e
-	 *            a matrix representing the material point internal variable.
+	 * @param e a matrix representing the material point internal variable.
 	 * @return a matrix with the secant material properties at the informed
 	 *         internal variable e.
 	 */
@@ -163,8 +162,7 @@ public abstract class Material implements Serializable, Documentable {
 	/**
 	 * Returns the material value.
 	 * 
-	 * @param key
-	 *            The key of the material value.
+	 * @param key The key of the material value.
 	 * @return The material value.
 	 */
 	public Double getMaterialValues(String key) {
@@ -174,8 +172,7 @@ public abstract class Material implements Serializable, Documentable {
 	/**
 	 * Returns true if the material has the material values for the key.
 	 * 
-	 * @param key
-	 *            The key of the material values.
+	 * @param key The key of the material values.
 	 * @return True if the material has the material values for the key.
 	 */
 	public boolean materialValuesContainsKey(String key) {
@@ -185,10 +182,8 @@ public abstract class Material implements Serializable, Documentable {
 	/**
 	 * Sets a material value at a key of material Values.
 	 * 
-	 * @param key
-	 *            The key to set the material values.
-	 * @param d
-	 *            The values to set.
+	 * @param key The key to set the material values.
+	 * @param d The values to set.
 	 */
 	public void setMaterialValues(String key, double d) {
 		Double od = new Double(d);
@@ -207,8 +202,7 @@ public abstract class Material implements Serializable, Documentable {
 	/**
 	 * Sets the label of this Material.
 	 * 
-	 * @param m
-	 *            The label of this Material.
+	 * @param m The label of this Material.
 	 */
 	public void setLabel(String m) {
 		this.label = m;
@@ -221,7 +215,7 @@ public abstract class Material implements Serializable, Documentable {
 	 */
 	public HashMap<String, Double> getMaterialValues() {
 		return materialValues;
-	}	
+	}
 
 	/**
 	 * Returns the material values applicable to a given analysis model.
@@ -233,7 +227,7 @@ public abstract class Material implements Serializable, Documentable {
 	public HashMap<String, Double> getMaterialValues(AnalysisModel am) {
 		return materialValues;
 	}
-	
+
 	/**
 	 * Returns a matrix with the secant material properties at zero internal
 	 * variable.
@@ -253,7 +247,7 @@ public abstract class Material implements Serializable, Documentable {
 	public double getShearModulus() {
 		double shearModulus;
 		try {
-			shearModulus = this.getMaterialValues(Material.ELASTICITY).doubleValue() / (2.0 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue()));	
+			shearModulus = this.getMaterialValues(Material.ELASTICITY).doubleValue() / (2.0 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue()));
 		} catch (NullPointerException e) {
 			shearModulus = this.getMaterialValues(Material.E0).doubleValue() / (2.0 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue()));
 		}
@@ -263,10 +257,8 @@ public abstract class Material implements Serializable, Documentable {
 	/**
 	 * Checks if an given analysisModel is combinable with this material.
 	 * 
-	 * @param constModel
-	 *            The Constitutive model to be checked.
-	 * @param am
-	 *            am.
+	 * @param constModel The Constitutive model to be checked.
+	 * @param am am.
 	 * @return Returns true if the analysis model is combinable with this
 	 *         material.
 	 */
@@ -276,10 +268,8 @@ public abstract class Material implements Serializable, Documentable {
 	 * Generates a list of the materials that combine with a given analysis
 	 * model.
 	 * 
-	 * @param constModel
-	 *            The given Constitutive model
-	 * @param am
-	 *            am.
+	 * @param constModel The given Constitutive model
+	 * @param am am.
 	 * @return An array with the materials that combine with the given analysis
 	 *         model
 	 */
@@ -310,53 +300,51 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new ConcreteSun1993());
 		imats.add(new Leukart());
 		imats.add(new LeukartRammMaterial());
-		imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0)); 								// Parametros default do aco: E = 2.0e8 kN/m�; G = 7.7e7 kN/m�; ni = 0.3; shearFactor = 1.0; coef. de dilatacao termica = 1.2e-5 1/C�; densidade especifica = 7850.0 kg/m�
-		imats.add(new LinearElasticOrthotropic(2.0e8, 2.0e8, 2.0e8, 0.3, 0.3, 0.3, 7.7e7, 7.7e7, 7.7e7));			// double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12, double g13, double g23
+		imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0)); // Parametros default do aco: E = 2.0e8 kN/m�; G = 7.7e7 kN/m�; ni = 0.3; shearFactor = 1.0; coef. de dilatacao termica = 1.2e-5 1/C�; densidade especifica = 7850.0 kg/m�
+		imats.add(new LinearElasticOrthotropic(2.0e8, 2.0e8, 2.0e8, 0.3, 0.3, 0.3, 7.7e7, 7.7e7, 7.7e7)); // double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12, double g13, double g23
 		imats.add(new LinearPlasticIsotropic());
 		imats.add(new Ozbolt());
 		imats.add(new PolarLinearElasticIsotropic());
-		imats.add(new FMBMBilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05)); 							// double e0, double ni, double e2, double fc, double ft, double lc, double gf, double bth
-		imats.add(new FMBMBilinearCarreira(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.00028, 0.05)); 						// double e0, double ni, double e2, double fc, double ft, double et, double bth
-		imats.add(new FMBMBilinearIngraffea(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05));					// double e0, double ni, double e2, double fc, double ft, double h, double gf, double bth
-		imats.add(new FMBMCarreira(20000.0, 0.2, 20.0, 0.002, 2.0, 0.00028, 0.05)); 								// double e0, double ni, double fc, double ec, double ft, double et, double bth
-		imats.add(new FMBMCarreiraBilinear(20000.0, 2000.0, 20.0, 0.002, 2.0, 0.2, 0.05, 0.00002, 0.05));			// double e0, double e2, double fc, double ec, double ft, double ni, double lc, double gf, double bth
-		imats.add(new FMBMCarreiraIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05)); 					// double e0, double ni, double lc, double gf, double fc, double ft, double ec, double bth
-		imats.add(new FMBMShearMaterial(20000.0, 0.2, 8333.33, 1.0, 0.00002, 0.05, 0.05, 20.0, 2.0));				// double e0, double ni, double d0II, double tu, double gfs, double lc, double bth, double fc, double ft
-		imats.add(new FMBMStandardTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.5, 2.0, 0.05, 0.00002, 0.05));		// double e0, double ni, double e2, double fc, double ft, double alpha, double sp1, double lc, double gf, double bth
-		imats.add(new FMBMTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 1.0, 0.001, 3.57, 0.05));						// double e0, double ni, double e2, double fc, double ft, double ftr1, double ftr3, double lcs, double bth
-		imats.add(new MazarsDamage(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007));							// double e0, double ni, double aT, double aC, double bT, double bC, double ko
-		imats.add(new MazarsMicropolarDamage());	
-		imats.add(new DeVreeMaterial(20000.0, 0.2, 10.0, 0.05));													// double e0, double ni, double kr, double shearFactor
-		imats.add(new LemaitreChabocheMaterial(20000.0, 0.2, 0.05));												// double e0, double ni, double shearFactor
-		imats.add(new LemaitreChabocheMicropolarMaterial());	
-		imats.add(new MazarsLemaitreMaterial(20000.0, 0.2, 0.05));													// double e0, double ni, double shearFactor
+		imats.add(new FMBMBilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05)); // double e0, double ni, double e2, double fc, double ft, double lc, double gf, double bth
+		imats.add(new FMBMBilinearCarreira(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.00028, 0.05)); // double e0, double ni, double e2, double fc, double ft, double et, double bth
+		imats.add(new FMBMBilinearIngraffea(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05)); // double e0, double ni, double e2, double fc, double ft, double h, double gf, double bth
+		imats.add(new FMBMCarreira(20000.0, 0.2, 20.0, 0.002, 2.0, 0.00028, 0.05)); // double e0, double ni, double fc, double ec, double ft, double et, double bth
+		imats.add(new FMBMCarreiraBilinear(20000.0, 2000.0, 20.0, 0.002, 2.0, 0.2, 0.05, 0.00002, 0.05)); // double e0, double e2, double fc, double ec, double ft, double ni, double lc, double gf, double bth
+		imats.add(new FMBMCarreiraIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05)); // double e0, double ni, double lc, double gf, double fc, double ft, double ec, double bth
+		imats.add(new FMBMShearMaterial(20000.0, 0.2, 8333.33, 1.0, 0.00002, 0.05, 0.05, 20.0, 2.0)); // double e0, double ni, double d0II, double tu, double gfs, double lc, double bth, double fc, double ft
+		imats.add(new FMBMStandardTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.5, 2.0, 0.05, 0.00002, 0.05)); // double e0, double ni, double e2, double fc, double ft, double alpha, double sp1, double lc, double gf, double bth
+		imats.add(new FMBMTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 1.0, 0.001, 3.57, 0.05)); // double e0, double ni, double e2, double fc, double ft, double ftr1, double ftr3, double lcs, double bth
+		imats.add(new MazarsDamage(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007)); // double e0, double ni, double aT, double aC, double bT, double bC, double ko
+		imats.add(new MazarsMicropolarDamage());
+		imats.add(new DeBorstMaterial(20000.0, 0.2, 0.05)); // double e0, double ni, double bth
+		imats.add(new DeVreeMaterial(20000.0, 0.2, 10.0)); // double e0, double ni, double kr
+		imats.add(new LemaitreChabocheMaterial(20000.0, 0.2)); // double e0, double ni
+		imats.add(new LemaitreChabocheMicropolarMaterial());
+		imats.add(new MazarsLemaitreMaterial(20000.0, 0.2)); // double e0, double ni
 		imats.add(new MazarsLemaitreMicropolarMaterial());
-		imats.add(new SimoJuMaterial(20000.0, 0.2, 0.05));															// double e0, double ni, double shearFactor
-		imats.add(new SimoJuMicropolarMaterial());	
-		imats.add(new IFIMaterial(20000.0, 0.2, 0.05));																// double e0, double ni, double shearFactor
-		imats.add(new JuMaterial(20000.0, 0.2, 0.05));																// double e0, double ni, double shearFactor
-		imats.add(new JuMicropolarMaterial());	
-		imats.add(new MazarsMaterial(20000.0, 0.2, 0.00007));														// double e0, double ni, double ko
-		imats.add(new ExponentialDamage(20000.0, 0.2, 0.0001, 0.05, 0.85, 5000.0));									// double e0, double ni, double ko, double bth, double alpha, double betha
-		imats.add(new LemaitreMaterial(20000.0, -2000.0, 0.2, 2.0, 0.00000025, 1.0));								// double elast, double hardening, double ni, double fy, double r, double s
-		imats.add(new VonMises(20000.0, -2000.0, 0.2, 2.0));														// double elast, double hardening, double ni, double fy
-		imats.add(new VonMises(20000.0, -2000.0, 200.0, 0.2, 2.0));													// double elast, double hardening, double kinematichardening, double ni, double fy
-		imats.add(new DruckerPrager(20000.0, -2000.0, 0.2, 2.0, 0.54, 0.54, 1));									// double elast, double hardening, double ni, double fy, double frictional, double dilatancy
-		imats.add(new PolarVonMises(20000.0, -2000.0, 0.2, 2.0, 2000.0, 0.1, 1.25, 0.1));							// double elast, double hardening, double ni, double fy, double alpha, double eta, double lf, double lt
-		imats.add(new ThermoForceMaterial(20000.0, 0.2, 0.05));														// double e0, double ni, double shearFactor
-		imats.add(new PseudoRankineDamage(20000.0, 0.2, 2.0, 0.05, 5.0, 0.00002));									// double e0, double ni, double ft, double bth, double b, double gf																													
-		imats.add(new BidissipativeMaterial(20000.0, 0.2, 3.6, 2.0, 0.1, 5.0, 0.75, 36.0, 20.0, 0.3,				// double e0, double ni, double ft0, double fte, double dt0, double ct, double btht, double fc0, double fce, double dc0, double cc, double bthc, double a1, double p1, double a, double p, double b, double q, double a2, double p2, double at, double bt, double ac, double bc, double kt, double kc, double alpha
-				5.0, 0.75, 0.00007, 1.85, 0.0005, 0.75, 5.043, 2.0, 0.002, 2.25, 0.3333, 3.5, 0.0025,
-				3.0, 9.1, 370.0, 0.3));
-		imats.add(new VolumetricMaterial(20000.0, 0.2, 0.05));														// double e0, double ni, double shearFactor
-		imats.add(new VolumetricDeviatoricMaterial(20000.0, 0.2, 0.05));											// double e0, double ni, double shearFactor
-		imats.add(new ConcreteCohesiveCrack(20000.0, 0.2, 0.00002, 2.0, 416.67));									// double elast, double ni, double gf, double ft, double dint
+		imats.add(new SimoJuMaterial(20000.0, 0.2)); // double e0, double ni
+		imats.add(new SimoJuMicropolarMaterial());
+		imats.add(new IFIMaterial(20000.0, 0.2)); // double e0, double ni
+		imats.add(new JuMaterial(20000.0, 0.2)); // double e0, double ni
+		imats.add(new JuMicropolarMaterial());
+		imats.add(new MazarsMaterial(20000.0, 0.2, 0.00007)); // double e0, double ni, double ko
+		imats.add(new LemaitreMaterial(20000.0, -2000.0, 0.2, 2.0, 0.00000025, 1.0)); // double elast, double hardening, double ni, double fy, double r, double s
+		imats.add(new VonMises(20000.0, -2000.0, 0.2, 2.0)); // double elast, double hardening, double ni, double fy
+		imats.add(new VonMises(20000.0, -2000.0, 200.0, 0.2, 2.0)); // double elast, double hardening, double kinematichardening, double ni, double fy
+		imats.add(new DruckerPrager(20000.0, -2000.0, 0.2, 2.0, 0.54, 0.54, 1)); // double elast, double hardening, double ni, double fy, double frictional, double dilatancy
+		imats.add(new PolarVonMises(20000.0, -2000.0, 0.2, 2.0, 2000.0, 0.1, 1.25, 0.1)); // double elast, double hardening, double ni, double fy, double alpha, double eta, double lf, double lt
+		imats.add(new ThermoForceMaterial(20000.0, 0.2)); // double e0, double ni
+		imats.add(new PseudoRankineDamage(20000.0, 0.2, 2.0, 0.05, 5.0, 0.00002)); // double e0, double ni, double ft, double bth, double b, double gf																													
+		imats.add(new BidissipativeMaterial(20000.0, 0.2, 3.6, 2.0, 0.1, 5.0, 0.75, 36.0, 20.0, 0.3, // double e0, double ni, double ft0, double fte, double dt0, double ct, double btht, double fc0, double fce, double dc0, double cc, double bthc, double a1, double p1, double a, double p, double b, double q, double a2, double p2, double at, double bt, double ac, double bc, double kt, double kc, double alpha
+				5.0, 0.75, 0.00007, 1.85, 0.0005, 0.75, 5.043, 2.0, 0.002, 2.25, 0.3333, 3.5, 0.0025, 3.0, 9.1, 370.0, 0.3));
+		imats.add(new VolumetricMaterial(20000.0, 0.2)); // double e0, double ni
+		imats.add(new VolumetricDeviatoricMaterial(20000.0, 0.2)); // double e0, double ni
+		imats.add(new ConcreteCohesiveCrack(20000.0, 0.2, 0.00002, 2.0, 416.67)); // double elast, double ni, double gf, double ft, double dint
 		return imats;
 	}
 
 	/**
-	 * @param materialValues
-	 *            the materialValues to set
+	 * @param materialValues the materialValues to set
 	 */
 	public void setMaterialValues(HashMap<String, Double> materialValues) {
 		this.materialValues = materialValues;
@@ -384,8 +372,7 @@ public abstract class Material implements Serializable, Documentable {
 	/**
 	 * Creates a instance of Material according with its label.
 	 * 
-	 * @param mat
-	 *            The string label of the material to be created
+	 * @param mat The string label of the material to be created
 	 * @return A instance of Material according with its label
 	 */
 	public static Material createInstance(String mat) {
@@ -486,9 +473,6 @@ public abstract class Material implements Serializable, Documentable {
 		if (DamageableMaterial.class.getSimpleName().equals(mat)) {
 			material = new DamageableMaterial();
 		}
-		if (ExponentialDamage.class.getSimpleName().equals(mat)) {
-			material = new ExponentialDamage();
-		}
 		if (ExponentialSoftening.class.getSimpleName().equals(mat)) {
 			material = new ExponentialSoftening();
 		}
@@ -504,6 +488,9 @@ public abstract class Material implements Serializable, Documentable {
 		if (MazarsMicropolarDamage.class.getSimpleName().equals(mat)) {
 			material = new MazarsMicropolarDamage();
 		}
+		if (DeBorstMaterial.class.getSimpleName().equals(mat)) {
+			material = new DeBorstMaterial();
+		}
 		if (SimoJuMaterial.class.getSimpleName().equals(mat)) {
 			material = new SimoJuMaterial();
 		}
@@ -515,7 +502,7 @@ public abstract class Material implements Serializable, Documentable {
 		}
 		if (IFIMaterial.class.getSimpleName().equals(mat)) {
 			material = new IFIMaterial();
-		} 
+		}
 		if (JuMaterial.class.getSimpleName().equals(mat)) {
 			material = new JuMaterial();
 		}
@@ -548,7 +535,7 @@ public abstract class Material implements Serializable, Documentable {
 		}
 		if (VolumetricDeviatoricMaterial.class.getSimpleName().equals(mat)) {
 			material = new VolumetricDeviatoricMaterial();
-		}		
+		}
 		if (VolumetricMaterial.class.getSimpleName().equals(mat)) {
 			material = new VolumetricMaterial();
 		}
@@ -568,7 +555,7 @@ public abstract class Material implements Serializable, Documentable {
 	 * Get the name of instance of the material.
 	 * 
 	 * @param mat The material whose instance is required.
-	 *            
+	 * 
 	 * @return The name of instance of the material
 	 */
 	public static String getNameOfInstance(Material mat) {
@@ -665,9 +652,6 @@ public abstract class Material implements Serializable, Documentable {
 		if (mat instanceof FMBMShearMaterial) {
 			return FMBMShearMaterial.class.getSimpleName();
 		}
-		if (mat instanceof ExponentialDamage) {
-			return ExponentialDamage.class.getSimpleName();
-		}
 		if (mat instanceof ExponentialSoftening) {
 			return ExponentialSoftening.class.getSimpleName();
 		}
@@ -682,6 +666,9 @@ public abstract class Material implements Serializable, Documentable {
 		}
 		if (mat instanceof MazarsMicropolarDamage) {
 			return MazarsMicropolarDamage.class.getSimpleName();
+		}
+		if (mat instanceof DeBorstMaterial) {
+			return DeBorstMaterial.class.getSimpleName();
 		}
 		if (mat instanceof SimoJuMaterial) {
 			return SimoJuMaterial.class.getSimpleName();
@@ -727,7 +714,7 @@ public abstract class Material implements Serializable, Documentable {
 		}
 		if (mat instanceof VolumetricDeviatoricMaterial) {
 			return VolumetricDeviatoricMaterial.class.getSimpleName();
-		}				
+		}
 		if (mat instanceof VolumetricMaterial) {
 			return VolumetricMaterial.class.getSimpleName();
 		}
@@ -740,14 +727,15 @@ public abstract class Material implements Serializable, Documentable {
 		if (mat instanceof MomentCurvatureMaterial) {
 			return MomentCurvatureMaterial.class.getSimpleName();
 		}
-		return null;	
+		return null;
 	}
 
 	/**
 	 * Return if the material requires damage law.
 	 * 
-	 * @param mat The material to which it is determined whether damage law is required.
-	 *            
+	 * @param mat The material to which it is determined whether damage law is
+	 *            required.
+	 * 
 	 * @return If damage law is required
 	 */
 	public static boolean requiresDamageLaw(Material mat) {
@@ -844,9 +832,6 @@ public abstract class Material implements Serializable, Documentable {
 		if (mat instanceof FMBMShearMaterial) {
 			return false;
 		}
-		if (mat instanceof ExponentialDamage) {
-			return false;
-		}
 		if (mat instanceof ExponentialSoftening) {
 			return false;
 		}
@@ -861,6 +846,9 @@ public abstract class Material implements Serializable, Documentable {
 		}
 		if (mat instanceof MazarsMicropolarDamage) {
 			return false;
+		}
+		if (mat instanceof DeBorstMaterial) {
+			return true;
 		}
 		if (mat instanceof SimoJuMaterial) {
 			return true;
@@ -905,10 +893,10 @@ public abstract class Material implements Serializable, Documentable {
 			return false;
 		}
 		if (mat instanceof VolumetricDeviatoricMaterial) {
-			return false;	// requer mais de uma
-		}			
+			return false; // requer mais de uma
+		}
 		if (mat instanceof VolumetricMaterial) {
-			return false;	// requer mais de uma
+			return false; // requer mais de uma
 		}
 		if (mat instanceof ThermalIsotropicMaterial) {
 			return false;
@@ -921,15 +909,15 @@ public abstract class Material implements Serializable, Documentable {
 		}
 		return false;
 	}
-	
+
 	/**
 	 * Return the DamageLaw.
 	 * @return the damageLaw the DamageLaw.
 	 */
 	public InelasticLaw getDamageLaw() {
 		throw new UnsupportedOperationException("Operation not supported");
-	}	
-	
+	}
+
 	/**
 	 * Set the DamageLaw to damageLaw.
 	 * @param damageLaw the damageLaw to set

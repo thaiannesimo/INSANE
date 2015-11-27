@@ -30,7 +30,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
+import br.ufmg.dees.insane.materialMedia.material.DeBorstMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -54,7 +54,7 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
 
 	/** The strain eigenvalues matrix. */
 	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
-	
+
 	public static final String IS_DAMAGE = "IS_DAMAGE";
 
 	public static final String IS_LOADING = "IS_LOADING";
@@ -66,17 +66,16 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
 
 	/** {@inheritDoc} */
 	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		IMatrix material = ((ExponentialDamage) mat).getPs();
 		double w = (Double) cv.get(SLFOCMSODamageDeBorstFilter.SDAMAGE);
-		double e0 = material.getElement(0, 0);
-		double v = material.getElement(0, 1);
-		double e1 = (1.0 - w) * material.getElement(0, 0);
-		double vxy = material.getElement(0, 1);
-		double vyx = material.getElement(1, 0);
-		double e2 = material.getElement(1, 1);
+		double e0 = mat.getMaterialValues(DeBorstMaterial.E0);
+		double v = mat.getMaterialValues(DeBorstMaterial.POISSON);
+		double e1 = (1.0 - w) * e0;
+		double vxy = v;
+		double vyx = v;
+		double e2 = e0;
 		double k = 1.0 / (1.0 - (1.0 - w) * vxy * vyx);
 		double gxy = (e2 * e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
-		double bth = mat.getMaterialValues(ExponentialDamage.BTH);
+		double bth = mat.getMaterialValues(DeBorstMaterial.BTH);
 		double g = e0 / (2.0 * (1.0 + v));
 		if (gxy < bth * g) {
 			gxy = g * bth;
@@ -94,14 +93,13 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
 
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		IMatrix material = ((ExponentialDamage) mat).getPs();
 		double w = (Double) cv.get(SLFOCMSODamageDeBorstFilter.SDAMAGE);
-		double e0 = mat.getMaterialValues(ExponentialDamage.E0);
-		double v = mat.getMaterialValues(ExponentialDamage.POISSON);
-		double e1 = (1.0 - w) * material.getElement(0, 0);
-		double e2 = material.getElement(1, 1);
+		double e0 = mat.getMaterialValues(DeBorstMaterial.E0);
+		double v = mat.getMaterialValues(DeBorstMaterial.POISSON);
+		double e1 = (1.0 - w) * e0;
+		double e2 = e0;
 		double gxy = (e2 * e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
-		double bth = mat.getMaterialValues(ExponentialDamage.BTH);
+		double bth = mat.getMaterialValues(DeBorstMaterial.BTH);
 		double g = e0 / (2.0 * (1.0 + v));
 		if (gxy < bth * g) {
 			gxy = g * bth;
@@ -168,8 +166,10 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
 		return evCur;
 	}
 
-	/** {@inheritDoc} 
-	 * @throws Exception */
+	/**
+	 * {@inheritDoc}
+	 * @throws Exception
+	 */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor strainEigenvalues = new Tensor(2);
 		double eqvStrain = 0.0;
@@ -190,7 +190,7 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
 		cv.put(SLFOCMSODamageDeBorstFilter.EQUIVALENT_STRAIN, eqvStrain);
 
 		// Computing the crack limit
-		double et = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
+		double et = ((DeBorstMaterial) mat).getDamageLaw().getKappa0();
 
 		// Checking if starts cracking
 		if (Math.abs(et) - Math.abs(eqvStrain) < SLFOCMSODamageDeBorstFilter.ZERO && eqvStrain > 0.0) {
@@ -207,7 +207,7 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
 		}
 		this.unLoadLaw(e, am, mat, cv, previous);
 	}
-	
+
 	/**
 	 * The method computes the unload law.
 	 * @param eigenvalues strain eigenvalues.
@@ -223,7 +223,7 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
 		double curTDamage = 0.0;
 		double prevSDAMAGE = (Double) previous.get(SLFOCMSODamageDeBorstFilter.SDAMAGE);
 
-		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
+		double k0 = ((DeBorstMaterial) mat).getDamageLaw().getKappa0();
 		double kcur = (Double) cv.get(SLFOCMSODamageDeBorstFilter.KAPPA);
 		double kprev = (Double) previous.get(SLFOCMSODamageDeBorstFilter.KAPPA);
 
@@ -234,13 +234,13 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
 		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
 			// Elastic behavior
 			cv.put(SLFOCMSODamageDeBorstFilter.IS_LOADING, new Boolean(true));
-			curSDAMAGE = 0.0;
-			curTDamage = 0.0;
+			curSDAMAGE = ((DeBorstMaterial) mat).getDamage(curEQVStrain);
+			curTDamage = ((DeBorstMaterial) mat).getInelasticModulus(curEQVStrain);
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
 			cv.put(SLFOCMSODamageDeBorstFilter.IS_LOADING, new Boolean(true));
-			curSDAMAGE = ((ExponentialDamage) mat).getDamage(curEQVStrain);
-			curTDamage = ((ExponentialDamage) mat).getInelasticModulus(curEQVStrain);
+			curSDAMAGE = ((DeBorstMaterial) mat).getDamage(curEQVStrain);
+			curTDamage = ((DeBorstMaterial) mat).getInelasticModulus(curEQVStrain);
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
 			cv.put(SLFOCMSODamageDeBorstFilter.IS_LOADING, new Boolean(false));
@@ -254,8 +254,8 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
 		} else {
 			// Loading with damage
 			cv.put(SLFOCMSODamageDeBorstFilter.IS_LOADING, new Boolean(true));
-			curSDAMAGE = ((ExponentialDamage) mat).getDamage(curEQVStrain);
-			curTDamage = ((ExponentialDamage) mat).getInelasticModulus(curEQVStrain);
+			curSDAMAGE = ((DeBorstMaterial) mat).getDamage(curEQVStrain);
+			curTDamage = ((DeBorstMaterial) mat).getInelasticModulus(curEQVStrain);
 		}
 
 		cv.put(SLFOCMSODamageDeBorstFilter.LOADING_FUNCTION, f);
@@ -295,7 +295,7 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
 		previous.put(SLFOCMSODamageDeBorstFilter.SDAMAGE, new Double(0.0));
 		previous.put(SLFOCMSODamageDeBorstFilter.TDAMAGE, new Double(0.0));
 
-		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
+		double k0 = ((DeBorstMaterial) mat).getDamageLaw().getKappa0();
 
 		previous.put(SLFOCMSODamageDeBorstFilter.LOADING_FUNCTION, new Double(0.0));
 		previous.put(SLFOCMSODamageDeBorstFilter.KAPPA, k0);

@@ -124,6 +124,7 @@ import br.ufmg.dees.insane.materialMedia.material.CohesiveLawXu;
 import br.ufmg.dees.insane.materialMedia.material.Concrete;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.material.DamageableMaterial;
+import br.ufmg.dees.insane.materialMedia.material.DeBorstMaterial;
 import br.ufmg.dees.insane.materialMedia.material.DeVreeMaterial;
 import br.ufmg.dees.insane.materialMedia.material.DeVreeMicropolarMaterial;
 import br.ufmg.dees.insane.materialMedia.material.DoerrBondLaw;
@@ -2490,18 +2491,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 						// Read Attribute "<Material label=...>"
 						mat.setLabel(materialNode.getAttributeValue(new QName(null, "label")).trim());
-
-						// // Read Material elements
-						// Iterator<OMElement> matParametersListIter =
-						// materialNode.getChildElements();
-						// while (matParametersListIter.hasNext()) {
-						// OMElement nodeParameter = (OMElement)
-						// matParametersListIter.next();
-						// text = nodeParameter.getText().trim();
-						// String tagName = nodeParameter.getLocalName();
-						// mat.setMaterialValues(tagName,
-						// Double.parseDouble(text));
-						// }
 
 						// Read Material elements
 						// Read "<Elasticity ...>"
@@ -8665,6 +8654,15 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 					InelasticLaw inelasticLaw = ((PolarVonMises) material).getInelasticLaw();
 					fillFileFromInelasticDamageLaw(elmHardLaw, material, inelasticLaw);
+				}
+				
+				if (material instanceof DeBorstMaterial) {
+					OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", "http://www.dees.ufmg.br", null);
+					elmTagDamLaw.addAttribute("class", "" + ((DeBorstMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+					elmMaterial.addChild(elmTagDamLaw);
+
+					InelasticLaw damLaw = ((DeBorstMaterial) material).getDamageLaw();
+					fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
 				}
 
 				if (material instanceof ThermoForceMaterial) {
