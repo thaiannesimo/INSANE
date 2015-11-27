@@ -4983,6 +4983,15 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								} 
 								subPar.init();
 								subPar.generatesNodes();
+							} else if (elmID.equals("SubParametricElement.Triangular")) { 
+								subPar = SubParametricTriangular.createInstance(shapeID);
+								subPar.setModel(model); 
+								subPar.setElement(elm); 
+								while (stk.hasMoreTokens()) { 
+									subPar.addNode(model.getNode(stk.nextToken())); 
+								} 
+								subPar.init();
+								subPar.generatesNodes();
 							} else {
 								while (stk.hasMoreTokens()) {
 									if (this.getModel() instanceof HpCloudModel) {

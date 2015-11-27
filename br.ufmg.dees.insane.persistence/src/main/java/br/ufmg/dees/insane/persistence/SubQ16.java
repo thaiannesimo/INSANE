@@ -33,6 +33,14 @@ package br.ufmg.dees.insane.persistence;
  */
 public class SubQ16 extends SubParametricQuadrilateral {
 
+	/**
+	 * @param nNodes number of nodes
+	 */
+	public SubQ16(int nNodes) {
+		super(nNodes);
+		// TODO Auto-generated constructor stub
+	}
+	
 	@Override
 	public void generatesNodes() {
 		

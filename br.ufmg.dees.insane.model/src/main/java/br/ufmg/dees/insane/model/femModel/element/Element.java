@@ -1679,6 +1679,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
 		if (s.equals("ParametricElement.Triangular")) {
 			return new Triangular();
 		}
+		if (s.equals("SubParametricElement.Triangular")) {
+			return new Triangular();
+		}
 		if (s.equals("ParametricElement.Hexahedral")) {
 			return new Hexahedral();
 		}

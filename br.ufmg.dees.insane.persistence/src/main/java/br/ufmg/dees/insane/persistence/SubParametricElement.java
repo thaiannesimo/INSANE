@@ -62,10 +62,38 @@ public abstract class SubParametricElement {
 	private IPoint3d point;
 	
 	/**
+	 * The number of nodes of the initial element.
+	 */
+	private int nNodes;
+	
+	
+	
+	/**
+	 * @param nNodes number of nodes
+	 */
+	public SubParametricElement(int nNodes) {
+		this.nNodes = nNodes;
+	}
+
+	/**
 	 * Generates the additional nodes.
 	 */
 	public abstract void generatesNodes();
 	
+	/**
+	 * @return the nNodes
+	 */
+	public int getnNodes() {
+		return nNodes;
+	}
+
+	/**
+	 * @param nNodes the nNodes to set
+	 */
+	public void setnNodes(int nNodes) {
+		this.nNodes = nNodes;
+	}
+
 	/**
 	 * Fills the vectors that contain the coordinates
 	 * of the nodes at the vertices.
@@ -87,11 +115,67 @@ public abstract class SubParametricElement {
 	 * @param a the natural xi coordinates of the nodes to be added, ordered following the incidence of the element
 	 * @param b the natural eta coordinates of the nodes to be added, ordered following the incidence of the element
 	 */
-	public abstract void setBoundaryNodes(int nodeInd1, int nodeInd2, double[] a, double[] b);
+	public void setBoundaryNodes(int nodeInd1, int nodeInd2, double[] a, double[] b) {
+		/*
+		 * In order to avoid conflicts in the nodes generation and labeling, 
+		 * for each side of the quadrilateral (triangular), the generation of new nodes
+		 * is performed taking as initial node the extremity node that 
+		 * presents the minor value in the list "initialNodesList". 
+		 * Once the index of the extremity nodes in the list "initialIncidence"
+		 * is informed, the indexes in the list "initialNodesList" are 
+		 * compared, and the order of the two nodes is eventually changed
+		 * in such a way to have the initial node characterized by a minor
+		 * value in the list "initialNodesList".
+		 */
+		
+		int iNode = nodeInd1;
+		int fNode = nodeInd2;
+		
+		/*
+		 * The index, in the initialNodesList, of the first node
+		 */
+		int d1 = getInitialNodesList().lastIndexOf(this.getInitialIncidence().get(nodeInd1));
+		
+		/*
+		 * The index, in the initialNodesList, of the second node
+		 */
+		int d2 = getInitialNodesList().lastIndexOf(this.getInitialIncidence().get(nodeInd2));
+		
+		if (d1 > d2) {
+			iNode = nodeInd2;
+			fNode = nodeInd1;
+		} 
+		
+		//Number of nodes to be added to this side
+		int k = a.length;
+		
+		
+		if (iNode < fNode) {
+			if ((iNode == 0) && (fNode == this.nNodes - 1)) {
+				for (int i = k; i > 0; i--) {
+					this.setBoundaryNode(iNode, fNode, i, a[i - 1], b[i - 1]);
+				}
+			} else {
+				for (int i = 0; i < k; i++) {
+					this.setBoundaryNode(iNode, fNode, i + 1, a[i], b[i]);
+				}
+			}
+		} else {
+			if ((iNode == this.nNodes - 1) && (fNode == 0)) {
+				for (int i = 0; i < k; i++) {
+					this.setBoundaryNode(iNode, fNode, i + 1, a[i], b[i]);
+				}
+			} else {
+				for (int i = k; i > 0; i--) {
+					this.setBoundaryNode(iNode, fNode, i, a[i - 1], b[i - 1]);
+				}
+			}
+		}
+	} //End of setBoundaryNodes
 	
 	/**
 	 * Sets the initial nodes of the model, e.i. the set of nodes
-	 * that represents the equivalent Q4 elements of the model.
+	 * that represents the equivalent Q4 or T3 element of the model.
 	 * @param nodes the initial nodes
 	 */
 	public static void setInitialNodes(ArrayList<Node> nodes) {
@@ -227,19 +311,22 @@ public abstract class SubParametricElement {
 	 * @param s the string that identify the sub-parametric element
 	 * @return the instance of the sub-parametric element
 	 */
-	public static SubParametricQuadrilateral createInstance(String s) {
+	public static SubParametricElement createInstance(String s) {
 		
 		if (s.equals("Q16")) {
-			return new SubQ16();
+			return new SubQ16(4);
 		} 
 		if (s.equals("Q12")) {
-			return new SubQ12();
+			return new SubQ12(4);
 		}
 		if (s.equals("Q8")) {
-			return new SubQ8();
+			return new SubQ8(4);
 		}
 		if (s.equals("Q9")) {
-			return new SubQ9();
+			return new SubQ9(4);
+		}
+		if (s.equals("T6")) {
+			return new SubT6(3);
 		}
 		
 		return null;
