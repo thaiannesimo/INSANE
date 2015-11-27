@@ -324,11 +324,11 @@ public class Insane {
 						System.loadLibrary("jogl_desktop"); // para windows 64 bits
 					}
 				}
-				if (os.contains("linux") || os.contains("Linux")) {
-					if (arq.contains("64")) {
-						System.loadLibrary("libjogl_desktop"); // para linux 64 bits
-					}
-				}
+				//if (os.contains("linux") || os.contains("Linux")) {
+				//	if (arq.contains("64")) {
+				//		System.loadLibrary("libjogl_desktop"); // para linux 64 bits
+				//	}
+				//}
 
 			} finally {
 				field.set(clazz, original);

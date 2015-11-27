@@ -336,7 +336,7 @@ public class ScaleColorsComposer implements Composable {
 						value = f.format(resLimits.get(i));
 					}
 				}
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value);
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value.replace(",", ""));
 			}
 			if (palette.size() == 8) {
 				if (!this.view.getViewState().getBgcolor().equals(Color.BLACK)) {
@@ -367,7 +367,7 @@ public class ScaleColorsComposer implements Composable {
 						value = f.format(resLimits.get(i));
 					}
 				}
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value);
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value.replace(",", ""));
 			}
 		}
 
@@ -456,7 +456,7 @@ public class ScaleColorsComposer implements Composable {
 					value = f.format(resLimits.get(i));
 				}
 
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value);
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value.replace(",", ""));
 
 			}
 			if (palette.size() == 8) {
@@ -480,7 +480,7 @@ public class ScaleColorsComposer implements Composable {
 					value = f.format(resLimits.get(i));
 				}
 
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value);
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value.replace(",", ""));
 
 			}
 		}
@@ -544,33 +544,33 @@ public class ScaleColorsComposer implements Composable {
 			gl.glRasterPos3d(positionX + 0.1 * deltaX, positionY + 1.085 * deltaY, positionZ);
 			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Value: " + key);
 			gl.glRasterPos3d(positionX + 0.1 * deltaX, positionY + 1.055 * deltaY, positionZ);
-			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min.replace(",", ""));
 			gl.glRasterPos3d(positionX + 0.1 * deltaX, positionY + 1.025 * +deltaY, positionZ);
-			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max.replace(",", ""));
 		}
 		if (this.scaleColorsVisualizable.getInfoPosition().equals("BL2")) {
 			gl.glRasterPos3d(positionX + 0.1 * deltaX, positionY - 0.030 * deltaY, positionZ);
 			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Value: " + key);
 			gl.glRasterPos3d(positionX + 0.1 * deltaX, positionY - 0.060 * deltaY, positionZ);
-			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min.replace(",", ""));
 			gl.glRasterPos3d(positionX + 0.1 * deltaX, positionY - 0.090 * +deltaY, positionZ);
-			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max.replace(",", ""));
 		}
 		if (this.scaleColorsVisualizable.getInfoPosition().equals("TR3")) {
 			gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.085 * deltaY, positionZ);
 			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Value: " + key);
 			gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.055 * deltaY, positionZ);
-			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min.replace(",", ""));
 			gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.025 * +deltaY, positionZ);
-			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max.replace(",", ""));
 		}
 		if (this.scaleColorsVisualizable.getInfoPosition().equals("BR4")) {
 			gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.030 * deltaY, positionZ);
 			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Value: " + key);
 			gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.060 * deltaY, positionZ);
-			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min.replace(",", ""));
 			gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.090 * +deltaY, positionZ);
-			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max.replace(",", ""));
 		}
 
 		gl.glPopMatrix();
