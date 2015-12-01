@@ -65,7 +65,7 @@ public class DeBorstMaterial extends DamageableMaterial implements Damageable, S
 	public DeBorstMaterial(double e0, double ni, double bth) {
 		this.setLabel("DeBorstMaterial");
 		this.setMaterialValues(new HashMap<String, Double>(3));
-		this.setMaterialValues(Material.ELASTICITY, e0);
+		this.setMaterialValues(Material.E0, e0);
 		this.setMaterialValues(Material.POISSON, ni);
 		this.setMaterialValues(DeBorstMaterial.BTH, bth);
 	}
@@ -76,8 +76,8 @@ public class DeBorstMaterial extends DamageableMaterial implements Damageable, S
 		double elasticity = 0;
 		double poisson = 0;
 		double shearModulus = 0; 
-		if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
-			elasticity = this.getMaterialValues(Material.ELASTICITY);
+		if (this.getMaterialValues().containsKey(Material.E0)) {
+			elasticity = this.getMaterialValues(Material.E0);
 		}
 
 		if (this.getMaterialValues().containsKey(Material.POISSON)) {

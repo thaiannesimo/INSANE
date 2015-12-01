@@ -173,32 +173,46 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor strainEigenvalues = new Tensor(2);
 		double eqvStrain = 0.0;
+		if (!((Boolean) cv.get(SLFOCMSODamageDeBorstFilter.IS_DAMAGE))) {
+			IMatrix aux = am.getActiveInternalVariablesTensor(e);
+			aux.trim(2, 2);
+			IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
+			IMatrix values = ievd.getD();
 
-		IMatrix aux = am.getActiveInternalVariablesTensor(e);
-		aux.trim(2, 2);
-		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
-		IMatrix values = ievd.getD();
+			strainEigenvalues = new Tensor(2);
+			strainEigenvalues.setTensor(values);
+			cv.put(SLFOCMSODamageDeBorstFilter.STRAIN_EIGENVALUES, strainEigenvalues);
+			IMatrix ev = new IMatrix(ievd.getV());
+			ev.transpose();
+			IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
 
-		strainEigenvalues = new Tensor(2);
-		strainEigenvalues.setTensor(values);
-		cv.put(SLFOCMSODamageDeBorstFilter.STRAIN_EIGENVALUES, strainEigenvalues);
-		IMatrix ev = new IMatrix(ievd.getV());
-		ev.transpose();
-		IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
+			eqvStrain = this.getEquivalentStrain(strainEigenvalues);
+			cv.put(SLFOCMSODamageDeBorstFilter.EQUIVALENT_STRAIN, eqvStrain);
 
-		eqvStrain = this.getEquivalentStrain(strainEigenvalues);
-		cv.put(SLFOCMSODamageDeBorstFilter.EQUIVALENT_STRAIN, eqvStrain);
+			// Computing the crack limit
+			double et = ((DeBorstMaterial) mat).getDamageLaw().getKappa0();
 
-		// Computing the crack limit
-		double et = ((DeBorstMaterial) mat).getDamageLaw().getKappa0();
+			// Checking if starts cracking
+			if (Math.abs(et) - Math.abs(eqvStrain) < SLFOCMSODamageDeBorstFilter.ZERO && eqvStrain > 0.0) {
+				cv.put(SLFOCMSODamageDeBorstFilter.IS_DAMAGE, new Boolean(true));
+				previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, transMatrix);
+			}
+		} else {
+			cv.put(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX, previous.get(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX));
+			IVector localStrain = ((IMatrix) cv.get(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX)).mul(e);
 
-		// Checking if starts cracking
-		if (Math.abs(et) - Math.abs(eqvStrain) < SLFOCMSODamageDeBorstFilter.ZERO && eqvStrain > 0.0) {
-			cv.put(SLFOCMSODamageDeBorstFilter.IS_DAMAGE, new Boolean(true));
-			previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, transMatrix);
+			IMatrix values = am.getActiveInternalVariablesTensor(localStrain);
+			values.trim(2, 2);
+			strainEigenvalues = new Tensor(2);
+			strainEigenvalues.setTensor(values);
+
+			cv.put(MLFOCMFixedSCPlaneStressFilter.STRAIN_EIGENVALUES, strainEigenvalues);
+
+			eqvStrain = this.getEquivalentStrain(strainEigenvalues);
+			cv.put(SLFOCMSODamageDeBorstFilter.EQUIVALENT_STRAIN, eqvStrain);
 		}
 
-		// Computing the history variable.
+		// Computing the historical variable.
 		double preMaxStrain = (Double) previous.get(SLFOCMSODamageDeBorstFilter.KAPPA);
 		if (preMaxStrain <= eqvStrain) {
 			cv.put(SLFOCMSODamageDeBorstFilter.KAPPA, eqvStrain);
@@ -231,7 +245,7 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
 		double kp = kcur - kprev;
 		double fp = f - ((Double) previous.get(SLFOCMSODamageDeBorstFilter.LOADING_FUNCTION));
 
-		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
+		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && Math.abs(kcur - k0) < UnifiedConstitutiveModelFilter.ZERO) {
 			// Elastic behavior
 			cv.put(SLFOCMSODamageDeBorstFilter.IS_LOADING, new Boolean(true));
 			curSDAMAGE = ((DeBorstMaterial) mat).getDamage(curEQVStrain);
@@ -248,7 +262,7 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
 			curTDamage = 0.0;
 		} else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
 			// Reloading
-			cv.put(SLFOCMSODamageDeBorstFilter.IS_LOADING, new Boolean(true));
+			cv.put(SLFOCMSODamageDeBorstFilter.IS_LOADING, new Boolean(false));
 			curSDAMAGE = prevSDAMAGE;
 			curTDamage = 0.0;
 		} else {
@@ -282,7 +296,7 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		int nIV = am.getNumberOfInternalVariables();
-
+	
 		cv.put(SLFOCMSODamageDeBorstFilter.IS_LOADING, new Boolean(true));
 
 		Tensor sEVp = new Tensor(2);
