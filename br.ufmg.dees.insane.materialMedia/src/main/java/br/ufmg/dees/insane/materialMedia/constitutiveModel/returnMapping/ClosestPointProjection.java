@@ -58,6 +58,10 @@ public class ClosestPointProjection extends ReturnMappingAlgorithm {
 	@Override
 	public void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {
 		// Simo and Hughes "Closest Point" Algorithm
+		
+		// Testing the commit process
+	
+		
 		Tensor totalStrain = new Tensor(2);
 		totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
 
