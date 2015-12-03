@@ -482,7 +482,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 					sel.croutSolver();
 				}
 	
-				System.out.println("Condition Number is = " + cuu.cond());
+				System.out.println("Condition Number is = " + cuu.norm1() * cuu.inverse().norm1());
 								
 				globalAssembler.setXu(sel.getXVector());
 //				System.out.println("Displacement, 3rd step: \n" + sel.getXVector());
@@ -1703,15 +1703,15 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			
 			//Informing who are the sonElement to the fatherElements
 			
-			//percorre o fatherInfo pra ver se o elemento é enriquecido
+			//percorre o fatherInfo pra ver se o elemento ï¿½ enriquecido
 			for (int j = 0; j < fatherInfo.size(); j++) {
-				//se o elemento deve ser enriquecido eu descubro qual são os filhos
+				//se o elemento deve ser enriquecido eu descubro qual sï¿½o os filhos
 				if (fatherInfo.get(j).get(0) == fatherElement.getLabel()) {
-					//removendo o primeiro elemento da lista - sobra só os elementos filhos
+					//removendo o primeiro elemento da lista - sobra sï¿½ os elementos filhos
 					fatherInfo.get(j).remove(0);
 					((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
 					//
-					//depois de descobrir o label dos filhos eu busco os filhos através dos vários modelos locais
+					//depois de descobrir o label dos filhos eu busco os filhos atravï¿½s dos vï¿½rios modelos locais
 					ArrayList<String> sonListString = fatherInfo.get(j);
 					ArrayList<Element> sonListElement = this.stringToElement(sonListString);
 					
