@@ -2184,7 +2184,7 @@ public class IMatrix implements Serializable, Cloneable {
 	 * 
 	 * @return ratio of largest to smallest singular value.
 	 */
-	public double cond() {
+	public double cond2norm() {
 		return new SingularValueDecomposition(this).cond();
 	}
 
