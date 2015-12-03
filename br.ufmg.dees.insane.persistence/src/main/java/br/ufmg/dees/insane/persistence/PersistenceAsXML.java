@@ -12526,7 +12526,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				while (nodes.hasNext()) {
 
 					node = nodes.next();
-					fmt.applyPattern("###0.000");
+					fmt.applyPattern("0.000000E00");
 
 					if (loading.nodalValuesContainsKey(node)) {
 						OMElement elmNodeLoad = fac.createOMElement("NodeLoad", "http://www.dees.ufmg.br", null);
@@ -12604,7 +12604,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 							// Creating DOM element LoadPoint
 							OMElement elmLoadPoint = fac.createOMElement("Point", "http://www.dees.ufmg.br", null);
-							fmt.applyPattern("###0.000");
+							fmt.applyPattern("0.000000E00");
 							elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().getX()))));
 							elmLoadPoint.addChild(fac.createOMText(" "));
 							elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().getY()))));
@@ -12614,7 +12614,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 							// Creating DOM element Load
 							OMElement elmLoad = fac.createOMElement("Load", "http://www.dees.ufmg.br", null);
-							fmt.applyPattern("0.000E00");
+							fmt.applyPattern("0.000000E00");
 							int elmNdf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize();
 							for (int i = 0; i < elmNdf; i++) {
 								elmLoad.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getLoad(i)))));
@@ -12646,7 +12646,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 								// Creating DOM element LineLoadPoint
 								OMElement elmLoadPoint = fac.createOMElement("Point", "http://www.dees.ufmg.br", null);
-								fmt.applyPattern("###0.000");
+								fmt.applyPattern("0.000000E00");
 								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().getX()))));
 								elmLoadPoint.addChild(fac.createOMText(" "));
 								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().getY()))));
@@ -12656,7 +12656,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 								// Creating DOM element LineLoad
 								OMElement elmLoad = fac.createOMElement("Load", "http://www.dees.ufmg.br", null);
-								fmt.applyPattern("0.000E00");
+								fmt.applyPattern("0.000000E00");
 								int elmNdf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize();
 								for (int i = 0; i < elmNdf; i++) {
 									elmLoad.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getLoad(i)))));
@@ -12690,7 +12690,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 								// Creating DOM element AreaLoadPoint
 								OMElement elmLoadPoint = fac.createOMElement("Point", "http://www.dees.ufmg.br", null);
-								fmt.applyPattern("###0.000");
+								fmt.applyPattern("0.000000E00");
 								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().getX()))));
 								elmLoadPoint.addChild(fac.createOMText(" "));
 								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().getY()))));
@@ -12700,7 +12700,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 								// Creating DOM element AreaLoad
 								OMElement elmLoad = fac.createOMElement("Load", "http://www.dees.ufmg.br", null);
-								fmt.applyPattern("0.000E00");
+								fmt.applyPattern("0.000000E00");
 								int elmNdf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize();
 								for (int i = 0; i < elmNdf; i++) {
 									elmLoad.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getLoad(i)))));
@@ -12721,7 +12721,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				while (elms.hasNext()) {
 
 					elm = elms.next();
-					fmt.applyPattern("###0.000");
+					fmt.applyPattern("0.000000E00");
 
 					if (loading.elmThermalLoadContainsKey(elm)) {
 						OMElement elmThermalLoad = fac.createOMElement("ThermalLoad", "http://www.dees.ufmg.br", null);
