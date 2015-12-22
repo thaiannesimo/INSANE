@@ -308,6 +308,34 @@ public class Axisymmetric extends Plane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
+	public Tensor expandToTensor(IMatrix a) {
+		Tensor s = new Tensor(4);
+
+		s.setElement(0, 0, a.getElement(0, 0));
+		s.setElement(1, 1, a.getElement(0, 1));
+		s.setElement(2, 2, a.getElement(0, 2));
+		s.setElement(0, 1, a.getElement(0, 3));
+
+		s.setElement(3, 3, a.getElement(1, 0));
+		s.setElement(4, 4, a.getElement(1, 1));
+		s.setElement(5, 5, a.getElement(1, 2));
+		s.setElement(3, 4, a.getElement(1, 3));
+
+		s.setElement(6, 6, a.getElement(2, 0));
+		s.setElement(7, 7, a.getElement(2, 1));
+		s.setElement(8, 8, a.getElement(2, 2));
+		s.setElement(6, 7, a.getElement(2, 3));
+
+		s.setElement(0, 3, a.getElement(3, 0));
+		s.setElement(1, 4, a.getElement(3, 1));
+		s.setElement(2, 5, a.getElement(3, 2));
+		s.setElement(0, 4, a.getElement(3, 3));
+
+		return s;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
 
 		// [ l1 m1 n1 ] eigenvector 1

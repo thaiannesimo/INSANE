@@ -80,7 +80,7 @@ public class SLFEPCMMicropolarVonMises extends
 	 * @param cv cv
 	 * @return tensor
 	 */
-	private Tensor getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+	public Tensor getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// df/ds -> see page 191 book:
 		// "Computational Methods for Plasticity: Theory and Applications" -
 		// authors: Souza Neto; Peric; Owen

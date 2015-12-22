@@ -604,6 +604,17 @@ public abstract class AnalysisModel implements Serializable {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 
+	
+	/**
+	 * Expands a matrix with the lines and columns corresponding to the dual internal variables of this analysis model to a matrix 6x6 (solid case with symmetry).
+	 * 
+	 * @param a The matrix with the lines and columns corresponding to the dual internal variables.
+	 * @return The Tensor  (solid case with symmetry).
+	 */
+
+	public Tensor expandToTensor(IMatrix a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 	/**
 	 * Reduces the matrix 6x6 (solid case with symmetry) to a matrix with the lines and columns corresponding to the dual internal variables.
 	 * 

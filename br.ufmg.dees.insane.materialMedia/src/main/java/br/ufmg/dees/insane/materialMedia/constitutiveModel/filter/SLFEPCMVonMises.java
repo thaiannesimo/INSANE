@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
 
 import java.io.Serializable;
@@ -76,7 +77,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 	 * @param cv cv
 	 * @return tensor
 	 */
-	private Tensor getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+	public Tensor getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// df/ds -> see page 191 book:
 		// "Computational Methods for Plasticity: Theory and Applications" -
 		// authors: Souza Neto; Peric; Owen
@@ -327,7 +328,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		Tensor d2fds2 = new Tensor(4);
 		// ((3/2) / [(3/2) ^ 0.5] * norm[s[n+1]ij]) * aux2
 		d2fds2 = aux2.scale2(3.0 / (qvm * 2.0));
-
+		
 		return am.reduceToMatrix(d2fds2);
 	}
 
@@ -357,7 +358,8 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		return am.reduceToMatrix(d2fdsdq);
 	}
 
-	/**(non-Javadoc).
+	/**(
+	 * non-Javadoc).
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
@@ -386,6 +388,47 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 			d.setElement(0, 0, h);
 		}
 		return d;
+	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @return Tensor
+	 */
+	public Tensor getTangentConsistent1(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		Tensor tangentOperator = new Tensor(4);
+		if (((Double) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) != 0.0) {
+			Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
+			double dgamma = ((Double) cv.get(SLFEPCMVonMises.PLASTIC_MULTIPLIER));
+			double G = mat.getShearModulus();
+			double j2 = this.getJ2(cv);
+			double q = Math.sqrt(3.0 * j2);
+			double alpha = ((IVector) cv.get(SLFEPCMVonMises.ALPHA)).getElement(0);
+			double h = ((Hardenable) mat).getInelasticModulus(alpha);
+
+			Tensor n = this.getInelasticGrad(am, mat, cv).scale2(Math.sqrt(2.0 / 3.0));
+			Tensor nn = n.ijVECkl(n);
+
+			Tensor d = new Tensor(2);
+			d.getTensor().setIdentity();
+			Tensor is = new Tensor(4);
+			is.setTensor((d.ikVECjl(d)).getTensor());
+			Tensor ii = d.ijVECkl(d);
+			Tensor id = is.add2(ii.scale(-1.0 / 3.0));
+
+			double a = (-6.0 * dgamma * Math.pow(G, 2.0)) / (q);
+			double b = (6.0 * Math.pow(G, 2.0)) * ((dgamma / q) - (1.0 / (3.0 * G + h)));
+
+			Tensor aux1 = id.scale2(a);
+			Tensor aux2 = nn.scale2(b);
+			Tensor aux3 = aux1.add2(aux2);
+			Tensor aux4 = elasticTensor.add2(aux3);
+			tangentOperator = new Tensor(aux4);
+	
+		}
+		return tangentOperator;
 	}
 
 	/**(non-Javadoc).
@@ -438,7 +481,54 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
 		return heissian;
 	}
+	
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @return Matrix
+	 */
+	public IMatrix getp(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		
+		double qvm = Math.sqrt(3.0 * this.getJ2(cv));
+		
+		Tensor m = this.getInelasticGrad(am, mat, cv);
+		
+		double normM = Math.sqrt(m.ijDOTij(m).getElement(0, 0));
+		
+		Tensor a = m.scale2(1.0 / normM);
 
+		Tensor d = new Tensor(2);
+		d.getTensor().setIdentity();
+		Tensor i = new Tensor(4);
+		
+		i.setTensor((d.ikVECjl(d)).getTensor());
+		Tensor aux = d.ijVECkl(d);
+		Tensor aux1 = i.sub3(aux.scale2(1.0 / 3.0));
+				/*if (am instanceof PlaneStress) {
+					Tensor p = new Tensor(4);
+					p.setValue(1, 1, 1, 1, 2.0 / 3.0);
+					p.setValue(1, 2, 1, 2, -1.0 / 3.0);
+					p.setValue(2, 1, 2, 1, -1.0 / 3.0);
+					p.setValue(2, 2, 2, 2, 2.0 / 3.0);
+					p.setValue(3, 3, 3, 3, 2.0);
+					aux1 = p;
+				}*/
+
+		// aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
+		//        -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
+		Tensor aux2 = aux1.sub3(a.ijVECkl(a));
+		Tensor d2fds2 = new Tensor(4);
+		double dGamma = (Double) cv.get(SLFEPCMVonMises.PLASTIC_MULTIPLIER);
+		d2fds2 = aux2.scale2((3.0 * dGamma) / (qvm * 2.0));
+		Tensor compliance = am.getComplianceTensor(mat.getPs());
+		Tensor p = compliance.add2(d2fds2);
+		
+		return am.reduceToMatrix(p);
+	}
+
+	
 	/**(non-Javadoc).
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getHeissianMatrix(br.ufmg.dees.insane.util.linearAlgebra.IMatrix, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
 	 * @param d matrix

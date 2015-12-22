@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
 
 import java.io.Serializable;
@@ -31,6 +32,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
@@ -110,6 +112,26 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
 
+	/**
+	 * @param am The analysis model.
+	 * @param mat The material model.
+	 * @param cv The constitutives variables.
+	 * @return The Algor mod matrix.
+	 */
+	public IMatrix getp(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		throw new UnsupportedOperationException("This is not a valid operation!");
+	}
+	
+	/**
+	 * @param am The analysis model.
+	 * @param mat The material model.
+	 * @param cv The constitutives variables.
+	 * @return The Inelastic Grad tensor.
+	 */
+	public Tensor getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		throw new UnsupportedOperationException("This is not a valid operation!");
+	}
+	
 	/**
 	 * @param cpm The analysis model.
 	 * @param mat The material model.

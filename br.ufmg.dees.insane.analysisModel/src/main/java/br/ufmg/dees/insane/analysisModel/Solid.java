@@ -379,6 +379,58 @@ public class Solid extends AnalysisModel implements Serializable {
 	
 	/** {@inheritDoc} */
 	@Override
+	public Tensor expandToTensor(IMatrix a) {
+		Tensor s = new Tensor(4);
+
+		s.setElement(0, 0, a.getElement(0, 0));
+		s.setElement(1, 1, a.getElement(0, 1));
+		s.setElement(2, 2, a.getElement(0, 2));
+		s.setElement(0, 1, a.getElement(0, 3));
+		s.setElement(0, 2, a.getElement(0, 4));
+		s.setElement(1, 2, a.getElement(0, 5));
+		
+		s.setElement(3, 3, a.getElement(1, 0));
+		s.setElement(4, 4, a.getElement(1, 1));
+		s.setElement(5, 5, a.getElement(1, 2));
+		s.setElement(3, 4, a.getElement(1, 3));
+		s.setElement(3, 5, a.getElement(1, 4));
+		s.setElement(4, 5, a.getElement(1, 5));
+		
+		s.setElement(6, 6, a.getElement(2, 0));
+		s.setElement(7, 7, a.getElement(2, 1));
+		s.setElement(8, 8, a.getElement(2, 2));
+		s.setElement(6, 7, a.getElement(2, 3));
+		s.setElement(6, 8, a.getElement(2, 4));
+		s.setElement(7, 8, a.getElement(2, 5));
+		
+		
+		s.setElement(0, 3, a.getElement(3, 0));
+		s.setElement(1, 4, a.getElement(3, 1));
+		s.setElement(2, 5, a.getElement(3, 2));
+		s.setElement(0, 4, a.getElement(3, 3));
+		s.setElement(0, 5, a.getElement(3, 4));
+		s.setElement(1, 5, a.getElement(3, 5));
+		
+		s.setElement(0, 6, a.getElement(4, 0));
+		s.setElement(1, 7, a.getElement(4, 1));
+		s.setElement(2, 8, a.getElement(4, 2));
+		s.setElement(0, 7, a.getElement(4, 3));
+		s.setElement(0, 8, a.getElement(4, 4));
+		s.setElement(1, 8, a.getElement(4, 5));
+		
+		s.setElement(3, 6, a.getElement(5, 0));
+		s.setElement(4, 7, a.getElement(5, 1));
+		s.setElement(5, 8, a.getElement(5, 2));
+		s.setElement(3, 7, a.getElement(5, 3));
+		s.setElement(3, 8, a.getElement(5, 4));
+		s.setElement(4, 8, a.getElement(5, 5));
+
+
+		return s;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(3, (3 * (n.getSize())));
 		for (int i = 0; i < (n.getSize()); i++) {

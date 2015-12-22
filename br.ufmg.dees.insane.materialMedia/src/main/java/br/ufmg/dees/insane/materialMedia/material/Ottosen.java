@@ -81,7 +81,7 @@ public class Ottosen extends ElastoPlasticMaterial {
 		this.setMaterialValues(ElastoPlasticMaterial.YIELDING, fy);
 		this.setMaterialValues(Ottosen.F_CM, fcm);
 		this.setMaterialValues(Ottosen.F_CTM, fctm);
-		this.setMaterialValues(Ottosen.F_CTM, calibra);
+		this.setMaterialValues(Ottosen.CALIBRATION, calibra);
 	}
 	
 	/**
@@ -106,7 +106,102 @@ public class Ottosen extends ElastoPlasticMaterial {
 		this.setMaterialValues(ElastoPlasticMaterial.YIELDING, fy);
 		this.setMaterialValues(Ottosen.F_CM, fcm);
 		this.setMaterialValues(Ottosen.F_CTM, fctm);
-		this.setMaterialValues(Ottosen.F_CTM, calibra);
+		this.setMaterialValues(Ottosen.CALIBRATION, calibra);
+	}
+	
+	/**
+	Returns the K parameter of this Material.
+	 * 
+	 * @return The K parameter.
+	 */
+	
+	
+	public double getK() {
+		double K;
+		if (this.getMaterialValues(CALIBRATION) == 1.0){
+			K = this.getMaterialValues(F_CTM) / this.getMaterialValues(F_CM);
+		} if (this.getMaterialValues(CALIBRATION) == 2.0){
+			K = this.getMaterialValues(F_CTM) / this.getMaterialValues(F_CM);
+		} else {
+			K = this.getMaterialValues(F_CM) / 100;
+		}
+		return K;
+	}
+	
+	public double geta() {
+		double a = 0.0;
+		double k = this.getK();
+		if (this.getMaterialValues(CALIBRATION) == 1.0){
+			if(k == 0.08){
+				a = 1.8076; 
+			} if(k == 0.10){
+				a = 1.2759;
+			} if(k == 0.12){
+				a = 0.9218;
+			} 
+		} if (this.getMaterialValues(CALIBRATION) == 2.0){
+		a = 1.0 / (9.0 * Math.pow(this.getK(), 1.4));
+		} if (this.getMaterialValues(CALIBRATION) == 3.0){
+		a = - 1.66 * Math.pow(this.getK(), 2.0) + 3.49 * this.getK() + 0.73;
+		}	
+		return a;
+	}
+	
+	public double getb() {
+		double b = 0.0;
+		double k = this.getK();
+		if (this.getMaterialValues(CALIBRATION) == 1.0){
+			if(k == 0.08){
+				b = 4.0962; 
+			} if(k == 0.10){
+				b = 3.1962;
+			} if(k == 0.12){
+				b = 2.5969;
+			} 
+		} if (this.getMaterialValues(CALIBRATION) == 2.0){
+		b =  1.0 / (3.7 * Math.pow(this.getK(), 1.1));
+		} if (this.getMaterialValues(CALIBRATION) == 3.0){
+		b = - 0.19 * Math.pow(this.getK(), 2.0) + 0.41 * this.getK() + 3.13;
+		}	
+		return b;
+	}
+	
+	public double getc1() {
+		double c1 = 0.0;
+		double k = this.getK();
+		if (this.getMaterialValues(CALIBRATION) == 1.0){
+			if(k == 0.08){
+				c1 = 14.4863; 
+			} if(k == 0.10){
+				c1 = 11.7365;
+			} if(k == 0.12){
+				c1 = 9.9110;
+			} 
+		} if (this.getMaterialValues(CALIBRATION) == 2.0){
+			c1 = 1.0 / (0.7 * Math.pow(this.getK(), 0.9));
+		} if (this.getMaterialValues(CALIBRATION) == 3.0){
+			c1 = 0.46 * Math.pow(this.getK(), 2.0) - 0.97 * this.getK() + 11.89;
+		}	
+		return c1;
+	}
+	
+	public double getc2() {
+		double c2 = 0.0;
+		double k = this.getK();
+		if (this.getMaterialValues(CALIBRATION) == 1.0){
+			if(k == 0.08){
+				c2 = 0.9914; 
+			} if(k == 0.10){
+				c2 = 0.9801;
+			} if(k == 0.12){
+				c2 = 0.9647;
+			} 
+		} if (this.getMaterialValues(CALIBRATION) == 2.0){
+			c2 =  1.0  - (6.8  * Math.pow(this.getK() - 0.07, 2));
+		} if (this.getMaterialValues(CALIBRATION) == 3.0){
+			c2 = -0.02 * Math.pow(this.getK(), 2.0) - 0.04 * this.getK() + 0.974;
+		}	
+		return c2;
 	}
 
 	/** {@inheritDoc} */
@@ -239,96 +334,6 @@ public class Ottosen extends ElastoPlasticMaterial {
 		return x;
 	}
 
-	
-/**
-	 * Returns the K parameter of this Material.
-	 * 
-	 * @return The K parameter.
-	 */
-	
-	
-	public double getK() {
-		double K;
-		if (this.getMaterialValues(CALIBRATION) == 3.0){
-			K = this.getMaterialValues(F_CM) / 100;
-		} else {
-		K = this.getMaterialValues(F_CTM) / this.getMaterialValues(F_CM);
-		}
-		return K;
-	}
-	
-	public double geta() {
-		double a = 0.0;
-		if (this.getMaterialValues(CALIBRATION) == 1.0){
-			if(this.getK() == 0.08){
-				a = 1.8076; 
-			} if(this.getK() == 0.10){
-				a = 1.2759;
-			} if(this.getK() == 0.12){
-				a = 0.9218;
-			} 
-		} if (this.getMaterialValues(CALIBRATION) == 2.0){
-		a = 1.0 / (9.0 * Math.pow(this.getK(), 1.4));
-		} if (this.getMaterialValues(CALIBRATION) == 3.0){
-		a = - 1.66 * Math.pow(this.getK(), 2.0) + 3.49 * this.getK() + 0.73;
-		}	
-		return a;
-	}
-	
-	public double getb() {
-		double b = 0.0;
-		if (this.getMaterialValues(CALIBRATION) == 1.0){
-			if(this.getK() == 0.08){
-				b = 4.0962; 
-			} if(this.getK() == 0.10){
-				b = 3.1962;
-			} if(this.getK() == 0.12){
-				b = 2.5969;
-			} 
-		} if (this.getMaterialValues(CALIBRATION) == 2.0){
-		b = 1.0 / (3.7 * Math.pow(this.getK(), 1.1));
-		} if (this.getMaterialValues(CALIBRATION) == 3.0){
-		b = - 0.19 * Math.pow(this.getK(), 2.0) + 0.41 * this.getK() + 3.13;
-		}	
-		return b;
-	}
-	
-	public double getc1() {
-		double c1 = 0.0;
-		if (this.getMaterialValues(CALIBRATION) == 1.0){
-			if(this.getK() == 0.08){
-				c1 = 14.4863; 
-			} if(this.getK() == 0.10){
-				c1 = 11.7365;
-			} if(this.getK() == 0.12){
-				c1 = 9.9110;
-			} 
-		} if (this.getMaterialValues(CALIBRATION) == 2.0){
-			c1 = 1.0 / (0.7 * Math.pow(this.getK(), 0.9));
-		} if (this.getMaterialValues(CALIBRATION) == 3.0){
-			c1 = 0.46 * Math.pow(this.getK(), 2.0) - 0.97 * this.getK() + 11.89;
-		}	
-		return c1;
-	}
-	
-	public double getc2() {
-		double c2 = 0.0;
-		if (this.getMaterialValues(CALIBRATION) == 1.0){
-			if(this.getK() == 0.08){
-				c2 = 0.9914; 
-			} if(this.getK() == 0.10){
-				c2 = 0.9801;
-			} if(this.getK() == 0.12){
-				c2 = 0.9647;
-			} 
-		} if (this.getMaterialValues(CALIBRATION) == 2.0){
-			c2 = 1.0  - (6.8  * Math.pow(this.getK() - 0.07, 2));
-		} if (this.getMaterialValues(CALIBRATION) == 3.0){
-			c2 = -0.02 * Math.pow(this.getK(), 2.0) - 0.04 * this.getK() + 0.974;
-		}	
-		return c2;
-	}
-		
 	/**
 	 * 
 	 * @param e44 e44

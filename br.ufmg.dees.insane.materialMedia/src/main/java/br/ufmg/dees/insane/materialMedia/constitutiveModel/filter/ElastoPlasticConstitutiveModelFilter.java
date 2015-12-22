@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.returnMapping.ReturnMappingAlgorithm;
 //import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Hardenable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
@@ -59,9 +60,12 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	public static final String PLASTIC_STRAIN = "PLASTIC_STRAIN";
 	public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";
 	public static final String STRESS_TENSOR = "STRESS_TENSOR";
+	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 	public static final String INTERNAL_VARIABLES = "INTERNAL_VARIABLES";
 	public static final String KAPPA = "KAPPA";
 	public static final String ALPHA = "ALPHA"; // strain associated with the hardening/softening
+	public static final String J_ACT = "J_ACT";
+	public static final String DUAL_INTERNAL_VARIABLES = "DUAL_INTERNAL_VARIABLES";
 	
 	
 	/** Constructs this Constitutive Model. */
@@ -170,6 +174,8 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	 */
 	public abstract IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
+	
+	
 	/**
 	 * @param d matrix d.
 	 * @param am am
@@ -178,6 +184,32 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	 * @param previous pr
 	 * @return the algorithm operator.
 	 */
+
+	public Tensor getTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+
+		Tensor algorMod = new Tensor(4);
+		if (((Double) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) != 0.0) {
+
+			Tensor p = new Tensor(4);
+			IMatrix aux1 = (IMatrix) (this.getp(am, mat, cv).inverse());
+			p = am.expandToTensor(aux1);
+
+			double alpha = ((IVector) cv.get(ElastoPlasticConstitutiveModelFilter.ALPHA)).getElement(0);
+			double h = ((Hardenable) mat).getInelasticModulus(alpha);
+
+			Tensor n = this.getInelasticGrad(am, mat, cv).scale2(Math.sqrt(2.0 / 3.0));
+			
+			Tensor aux2 = n.ijDOTij(p.ijklDOTkl(n));
+			double a = -1.0 / (aux2.getElement(0, 0) + 2.0 * h / 3.0);
+			Tensor aux3 = (p.ijklDOTkl(n)).ijVECkl(p.ijklDOTkl(n));
+			algorMod = p.add2(aux3.scale2(a));
+		}
+
+		return algorMod;
+	}
+	
+
+	
 	public abstract IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
 	/**
@@ -239,6 +271,8 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	public void setReturnMappingAlgorithm(ReturnMappingAlgorithm returnMappingAlgorithm) {
 		this.returnMappingAlgorithm = returnMappingAlgorithm;
 	}
+
+	
 }
 
 /**

@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Hardenable;
-import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
@@ -77,7 +76,7 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
 	 * @param cv cv
 	 * @return tensor
 	 */
-	private Tensor getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+	public Tensor getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// df/ds -> see page 191 book:
 		// "Computational Methods for Plasticity: Theory and Applications" -
 		// authors: Souza Neto; Peric; Owen
@@ -94,15 +93,183 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
 			i.getTensor().setIdentity();
 			s.sub3(i);
 			return s;*/
-			Tensor s = new Tensor(2);
-			s.setElement(0 , 0, 3.0);
-			s.setElement(1 , 1, 0.0);
-			s.setElement(2 , 2, 0.0);
-			return s;
+			//Tensor s = new Tensor(2);
+			//s.setElement(0 , 0, 3.0);
+			//s.setElement(1 , 1, 0.0);
+			//s.setElement(2 , 2, 0.0);
+			
+			Tensor dJ2ds = this.getdJ2ds(am, mat, cv);
+			double dfdj2 = this.getdfdJ2(am, mat, cv);
+			Tensor dJ3ds = this.getdJ3ds(am, mat, cv);
+			double dfdj3 = this.getdfdJ3(am, mat, cv);
+			Tensor dI1ds = this.getdI1ds(am, mat, cv);
+			Tensor aux1 = dJ2ds.scale2(dfdj2);
+			Tensor aux2 = dJ3ds.scale2(dfdj3);
+			Tensor dfds = aux1.add2(aux2.add2(dI1ds));
+			return dfds;
 					}
 		return sig;
 	}
 
+	
+	/**
+	 * @param cv cv.
+	 * @return I1.
+	 */
+	protected double getI1(HashMap<Object, Object> cv) {
+		Tensor sig = (Tensor) cv.get(SLFEPCMOttosen.STRESS_TENSOR);
+		double I1 = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		return I1;
+	}
+	
+	
+
+	/** @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @return tensor
+	 */
+	protected Tensor getdI1ds(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		
+		Tensor sig = (Tensor) cv.get(SLFEPCMRankine.STRESS_TENSOR);
+		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		if (trSig != 0) {
+			Tensor d = new Tensor(2);
+			d.getTensor().setIdentity();
+			return d;
+		}
+		return sig;
+	}
+	/**
+	 * @param cv cv.
+	 * @return j2.
+	 */
+	protected double getJ2(HashMap<Object, Object> cv) {
+		Tensor sig = (Tensor) cv.get(SLFEPCMRankine.STRESS_TENSOR);
+		double tr = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		Tensor d = new Tensor(2);
+		d.getTensor().setIdentity();
+		d.scale(-(1.0 / 3.0) * tr);
+		Tensor s = sig.add2(d);
+		Tensor fi = s.ijDOTij(s);
+		fi.scale(1.0 / 2.0);
+		return fi.getElement(0, 0);
+	}
+	
+	/**
+	 * @param cv cv.
+	 * @return dfdj2.
+	 */
+	protected double getdfdJ2(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		
+		double j2 = this.getJ2(cv);
+		double j3 = this.getJ3(cv);
+		double cos = Math.cos(this.gettheta(am, mat, cv));
+		double aux1 = 4.0 * Math.pow(cos, 2.0) - 1.0;
+		double dfdj2 = cos * Math.sqrt(3.0 / j2) - 9.0 * j3 / (2.0 * Math.pow(j2, 2.0) * aux1);
+		return dfdj2;
+		}
+	
+		
+	
+	
+	/** @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @return tensor
+	 */
+	protected Tensor getdJ2ds(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		
+		Tensor sig = (Tensor) cv.get(SLFEPCMRankine.STRESS_TENSOR);
+		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		if (trSig != 0) {
+			Tensor d = new Tensor(2);
+			d.getTensor().setIdentity();
+			d.scale(-(1.0 / 3.0) * trSig);
+			Tensor s = sig.add2(d);
+			return s;
+		}
+		return sig;
+	}
+	
+	/**
+	 * @param cv cv. 
+	 * @return j3.
+	 */
+	protected double getJ3(HashMap<Object, Object> cv) {
+		
+		Tensor sig = (Tensor) cv.get(SLFEPCMRankine.STRESS_TENSOR);
+		double tr = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		Tensor d = new Tensor(2);
+		d.getTensor().setIdentity();
+		d.scale(-(1.0 / 3.0) * tr);
+		Tensor s = sig.add2(d);
+		Tensor fi = s.ikDOTkj(s);
+		Tensor J3 =  s.ijDOTij(fi);
+		J3.scale(1.0 / 3.0);
+		return J3.getElement(0, 0);
+
+	}
+	
+	/** @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @return dfdj3.
+	 */
+	protected Tensor getdJ3ds(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+
+		Tensor sig = (Tensor) cv.get(SLFEPCMRankine.STRESS_TENSOR);
+		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		if (trSig != 0) {
+			double j2 = this.getJ2(cv);
+			Tensor d = new Tensor(2);
+			d.getTensor().setIdentity();
+			d.scale(-(1.0 / 3.0) * trSig);
+			Tensor s = sig.add2(d);
+			Tensor f = new Tensor(2);
+			f.getTensor().setIdentity();
+			Tensor t = s.ikDOTkj(s).add2(f.scale(-2.0 * j2 / 3.0));
+			return t;
+		}
+		return sig;
+	}
+	
+	/**
+	 * @param cv cv.
+	 * @return dfdj3.
+	 */
+	protected double getdfdJ3(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+
+		double j2 = this.getJ2(cv);
+		double aux1 = 4.0 * Math.pow(Math.cos(this.gettheta(am, mat, cv)), 2.0) - 1.0;
+		double dfdj3 = 3.0 / (j2 * aux1);
+		return dfdj3;
+		}
+	
+	
+	/**
+	 * @param cv cv.
+	 * @return Theta.
+	 */
+	protected double gettheta(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		Tensor sig = (Tensor) cv.get(SLFEPCMRankine.STRESS_TENSOR);
+		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		if (trSig != 0) {
+			double j2 = this.getJ2(cv);
+			double j3 = this.getJ3(cv);
+			double a = (3.0 * Math.sqrt(3.0) * j3) / (2.0 * Math.pow(j2, 3.0 / 2.0));
+			if (a > 1.0) {
+				a = 1.0;
+			}
+			if (a < -1.0) {
+				a = -1.0;
+			}
+			double theta = Math.acos(a) / 3.0;
+			return theta;
+		}
+		return trSig;
+	}
+	
 	/** {@inheritDoc} */
 	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// strain based
@@ -140,7 +307,7 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
 	 * @return yielding function
 	 */
 	public double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		Tensor stressEigenvalues = new Tensor(2);
+		/*Tensor stressEigenvalues = new Tensor(2);
 		
 		Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMRankine.STRESS_TENSOR));
 		//am.getDualInternalVariablesOperator(sig.getTensor());
@@ -166,6 +333,11 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
 		double p = stressEigenvalues.getElement(0, 0) + stressEigenvalues.getElement(1, 1) + stressEigenvalues.getElement(2, 2);
 		double sy = mat.getMaterialValues(VonMises.YIELDING);
 		double phi = 3.0 * s1  + p + 3.0 * (q - sy);
+		return phi;*/
+		
+		double q = ((IVector) cv.get(SLFEPCMRankine.INTERNAL_VARIABLES)).getElement(0);
+		double sy = mat.getMaterialValues(VonMises.YIELDING);
+		double phi = 2.0 * Math.sqrt(3.0 * this.getJ2(cv)) * Math.cos(this.gettheta(am, mat, cv))  + this.getI1(cv) + 3.0 * (q - sy);
 		return phi;
 	}
 
@@ -266,14 +438,6 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
 	public IVector getYieldGradStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		Tensor t = this.getInelasticGrad(am, mat, cv);
 		IVector r = am.getActiveInternalVariablesVector(t.getTensor());
-		// o metodo getYieldGradStress(...) tem que ser reduzido pelo
-		// getActiveInternalVariablesVector(...)
-		// para se coerente com o algoritmo de retorno em relacao as componentes de
-		// deformacao.
-		// Sigma12 = G*Epsilon12
-		// Tau12 = G*Gamma12
-		// onde: Gamma12 = 2*Epsilon12
-		// ou: Gamma12/25 = Epsilon12
 		return r;
 	}
 
@@ -286,11 +450,169 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
 	 * @return vector
 	 */
 	public IVector getYieldGradInternalVar(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		// df/dq = 1.0 -> see book "Computational Methods for Plasticity: Theory and Applications" -
-		// authors: Souza Neto; Peric; Owen page 204
 		IVector fYGIV = new IVector(1);
 		fYGIV.setElement(0, 3.0);
 		return fYGIV;
+	}
+
+protected Tensor getD2J3DS2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		
+		Tensor sig = (Tensor) cv.get(SLFEPCMRankine.STRESS_TENSOR);
+		double tr = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		Tensor d = new Tensor(2);
+		d.getTensor().setIdentity();
+		d.scale(-(1.0 / 3.0) * tr);
+		Tensor s = sig.add2(d);
+		
+		IMatrix x2 = new IMatrix (6, 6);
+		x2.setElement(0, 0, s.getElement(0, 0) -s.getElement(1, 1) - s.getElement(2, 2));
+		x2.setElement(1, 1, s.getElement(1, 1) -s.getElement(0, 0) - s.getElement(2, 2));
+		x2.setElement(2, 2, s.getElement(2, 2) -s.getElement(1, 1) - s.getElement(0, 0));
+		x2.setElement(3, 3, -6.0 * s.getElement(2, 2));
+		x2.setElement(4, 4, -6.0 * s.getElement(0, 0));
+		x2.setElement(5, 5, -6.0 * s.getElement(1, 1));
+		
+		x2.setElement(1, 0, 2.0 * s.getElement(2, 2));
+		x2.setElement(0, 1, 2.0 * s.getElement(2, 2));
+		
+		x2.setElement(0, 2, 2.0 * s.getElement(1, 1));
+		x2.setElement(2, 0, 2.0 * s.getElement(1, 1));
+		
+		x2.setElement(0, 3, 2.0 * s.getElement(1, 0));
+		x2.setElement(3, 0,  2.0 * s.getElement(1, 0));
+		
+		x2.setElement(0, 4,  -4.0 * s.getElement(2, 1));
+		x2.setElement(4, 0, -4.0 * s.getElement(2, 1));
+		
+		x2.setElement(0, 5, 2.0 * s.getElement(2, 0));
+		x2.setElement(5, 0, 2.0 * s.getElement(2, 0));
+		
+
+		x2.setElement(1, 2, 2.0 * s.getElement(0, 0));
+		x2.setElement(2, 1, 2.0 * s.getElement(0, 0));
+		
+		x2.setElement(1, 3, 2.0 * s.getElement(0, 1));
+		x2.setElement(3, 1, 2.0 * s.getElement(0, 1));
+		
+		x2.setElement(1, 4, 2.0 * s.getElement(1, 2));
+		x2.setElement(4, 1, 2.0 * s.getElement(1, 2));
+		
+		x2.setElement(1, 5, -4.0 * s.getElement(2, 0));
+		x2.setElement(5, 1, -4.0 * s.getElement(2, 0));
+		
+		
+		x2.setElement(2, 3, -4.0 * s.getElement(0, 1));
+		x2.setElement(3, 2, -4.0 * s.getElement(0, 1));
+		
+		x2.setElement(2, 4, 2.0 * s.getElement(1, 2));
+		x2.setElement(4, 2, 2.0 * s.getElement(1, 2));
+		
+		x2.setElement(2, 5, 2.0 * s.getElement(2, 1));
+		x2.setElement(5, 2, 2.0 * s.getElement(2, 1));
+		
+		
+		x2.setElement(3, 4, 6.0 * s.getElement(2, 0)); 
+		x2.setElement(4, 3, 6.0 * s.getElement(2, 0));
+		
+		x2.setElement(3, 5, 6.0 * s.getElement(1, 2));
+		x2.setElement(5, 3, 6.0 * s.getElement(1, 2));
+		
+		x2.setElement(4, 5, 6.0 * s.getElement(0, 1));
+		x2.setElement(5, 4, 6.0 * s.getElement(0, 1));
+
+		Tensor f = new Tensor(4);
+		
+		f.setElement(0, 0, x2.getElement(0,0));
+		f.setElement(1, 1, x2.getElement(0,1));
+		f.setElement(2, 2,  x2.getElement(0,2));
+		f.setElement(0, 1,  x2.getElement(0,3)/(2.0));
+		f.setElement(1, 0,  x2.getElement(0,3)/(2.0));
+		f.setElement(0, 2,  x2.getElement(0,5)/2.0);
+		f.setElement(2, 0,  x2.getElement(0,5)/2.0);
+		f.setElement(1, 2,  x2.getElement(0,4)/2.0);
+		f.setElement(2, 1,  x2.getElement(0,4)/2.0);
+		
+		f.setElement(3, 3, x2.getElement(1,0));
+		f.setElement(4, 4, x2.getElement(1,1));
+		f.setElement(5, 5,  x2.getElement(1,2));
+		f.setElement(3, 4,  x2.getElement(1,3)/(2.0));
+		f.setElement(4, 3,  x2.getElement(1,3)/(2.0));
+		f.setElement(3, 5,  x2.getElement(1,5)/2.0);
+		f.setElement(5, 3,  x2.getElement(1,5)/2.0);
+		f.setElement(4, 5,  x2.getElement(1,4)/2.0);
+		f.setElement(5, 4,  x2.getElement(1,4)/2.0);
+
+		f.setElement(6, 6,  x2.getElement(2,0));
+		f.setElement(7, 7, x2.getElement(2,1));
+		f.setElement(8, 8,  x2.getElement(2,2));
+		f.setElement(6, 7,  x2.getElement(2,3)/(2.0));
+		f.setElement(7, 6,  x2.getElement(2,3)/(2.0));
+		f.setElement(6, 8,  x2.getElement(2,5)/2.0);
+		f.setElement(8, 6,  x2.getElement(2,5)/2.0);
+		f.setElement(7, 8,  x2.getElement(2,4)/2.0);
+		f.setElement(8, 7,  x2.getElement(2,4)/2.0);
+
+		f.setElement(0, 3, x2.getElement(3,0)/ 2.0);
+		f.setElement(1, 4, x2.getElement(3,1) / 2.0);
+		f.setElement(2, 5,  x2.getElement(3,2) / 2.0);
+		f.setElement(0, 4,  x2.getElement(3,3)/(2.0));
+		f.setElement(1, 3,  x2.getElement(3,3)/(2.0));
+		f.setElement(0, 5,  x2.getElement(3,5)/2.0);
+		f.setElement(2, 3,  x2.getElement(3,5)/2.0);
+		f.setElement(1, 5,  x2.getElement(3,4)/2.0);
+		f.setElement(2, 4,  x2.getElement(3,4)/2.0);
+
+		f.setElement(3, 0, x2.getElement(3,0));
+		f.setElement(4, 1, x2.getElement(3,1));
+		f.setElement(5, 2,  x2.getElement(3,2));
+		f.setElement(4, 0,  x2.getElement(3,3)/(2.0));
+		f.setElement(3, 1,  x2.getElement(3,3)/(2.0));
+		f.setElement(5, 0,  x2.getElement(3,5)/2.0);
+		f.setElement(3, 2,  x2.getElement(3,5)/2.0);
+		f.setElement(5, 1,  x2.getElement(3,4)/2.0);
+		f.setElement(4, 2,  x2.getElement(3,4)/2.0);
+		
+		f.setElement(0, 6, x2.getElement(5,0) / 2.0);
+		f.setElement(1, 7, x2.getElement(5,1) / 2.0) ;
+		f.setElement(2, 8,  x2.getElement(5,2) / 2.0);
+		f.setElement(0, 7,  x2.getElement(5,3)/(2.0));
+		f.setElement(1, 6,  x2.getElement(5,3)/(2.0));
+		f.setElement(0, 8,  x2.getElement(5,5)/2.0);
+		f.setElement(2, 6,  x2.getElement(5,5)/2.0);
+		f.setElement(1, 8,  x2.getElement(5,4)/2.0);
+		f.setElement(2, 7,  x2.getElement(5,4)/2.0);
+
+		f.setElement(6, 0, x2.getElement(5,0) / 2.0);
+		f.setElement(7, 1, x2.getElement(5,1) / 2.0);
+		f.setElement(8, 2,  x2.getElement(5,2));
+		f.setElement(7, 0,  x2.getElement(5,3)/(2.0));
+		f.setElement(6, 1,  x2.getElement(5,3)/(2.0));
+		f.setElement(8, 0,  x2.getElement(5,5)/2.0);
+		f.setElement(6, 2,  x2.getElement(5,5)/2.0);
+		f.setElement(8, 1,  x2.getElement(5,4)/2.0);
+		f.setElement(7, 2,  x2.getElement(5,4)/2.0);
+
+		f.setElement(3, 6, x2.getElement(4,0));
+		f.setElement(4, 7, x2.getElement(4,1));
+		f.setElement(5, 8,  x2.getElement(4,2));
+		f.setElement(3, 7,  x2.getElement(4,3)/(2.0));
+		f.setElement(4, 6,  x2.getElement(4,3)/(2.0));
+		f.setElement(3, 8,  x2.getElement(4,5)/2.0);
+		f.setElement(5, 6,  x2.getElement(4,5)/2.0);
+		f.setElement(4, 8,  x2.getElement(4,4)/2.0);
+		f.setElement(5, 7,  x2.getElement(4,4)/2.0);
+
+		f.setElement(6, 3, x2.getElement(4,0));
+		f.setElement(7, 4, x2.getElement(4,1));
+		f.setElement(8, 5,  x2.getElement(4,2));
+		f.setElement(7, 3,  x2.getElement(4,3)/(2.0));
+		f.setElement(6, 4,  x2.getElement(4,3)/(2.0));
+		f.setElement(8, 3,  x2.getElement(4,5)/2.0);
+		f.setElement(6, 5,  x2.getElement(4,5)/2.0);
+		f.setElement(8, 4,  x2.getElement(4,4)/2.0);
+		f.setElement(7, 5,  x2.getElement(4,4)/2.0);
+
+		return f.scale2(1.0 / 3.0);
 	}
 
 	/**(non-Javadoc).
@@ -302,50 +624,45 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
 	 * @return vector
 	 */
 	protected IMatrix getD2FDS2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		/*
-		// qvm = [(3/2) * s[n+1]ij * s[n+1]ij] ^ 0.5 = [(3/2) ^ 0.5] * norm[s[n+1]ij]
-		double qvm = Math.sqrt(3.0 * this.getJ2(cv));
-		// m = [(3/2) ^ 0.5] * s[n+1]ij / norm[s[n+1]ij]
-		Tensor m = this.getInelasticGrad(am, mat, cv);
-		// normM = (3/2) * 0.5
-		double normM = Math.sqrt(m.ijDOTij(m).getElement(0, 0));
-		// a = s[n+1]ij / norm[s[n+1]ij]
-		Tensor a = m.scale2(1.0 / normM);
-
+		double j2 = this.getJ2(cv);
+		double j3 = this.getJ3(cv);
+				
+		double cos = Math.cos(this.gettheta(am, mat, cv));
+		double a1 = 4.0 * Math.pow(cos, 2.0) - 1.0;
+		
+		
+		double aux1 = - (3.0 * Math.sqrt(3.0)*j3 / (4.0 * Math.pow(j2, 3.0) * a1) + cos / (2.0 * Math.pow(j2, 1.5))); 
+		double aux2 = 27.0 * Math.pow(j3, 2.0) * cos / (Math.pow(j2, 4.5) * Math.pow(a1, 3.0));
+		double aux3 = aux1 + aux2;
+		Tensor df1 = (this.getdJ2ds(am, mat, cv).ijVECkl(this.getdJ2ds(am, mat, cv))).scale2(aux3);
+		
+		
+		double aux4 = (cos / Math.sqrt(j2) - 3.0 * Math.sqrt(3.0) * j3 / (2.0 * Math.pow(j2, 2.0) * a1));
 		Tensor d = new Tensor(2);
 		d.getTensor().setIdentity();
 		Tensor i = new Tensor(4);
-		// i is the 4th order identity tensor:
-		// i = I(ijkl) = (1/2) * [d(ik) * d(jl) + d(il) * d(jk)]
-		// where d(ij) is the Kronecker Delta
 		i.setTensor((d.ikVECjl(d)).getTensor());
-
-		// aux = 1(ij) VEC 1(kl), where 1(ij) = d(ij) is the
-		// 2nd order identity tensor
-		Tensor aux = d.ijVECkl(d);
-		// aux1 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl)
-
-		Tensor aux1 = i.sub3(aux.scale2(1.0 / 3.0));
-		//		if (am instanceof PlaneStress) {
-		//			Tensor p = new Tensor(4);
-		//			p.setValue(1, 1, 1, 1, 2.0 / 3.0);
-		//			p.setValue(1, 2, 1, 2, -1.0 / 3.0);
-		//			p.setValue(2, 1, 2, 1, -1.0 / 3.0);
-		//			p.setValue(2, 2, 2, 2, 2.0 / 3.0);
-		//			p.setValue(3, 3, 3, 3, 2.0);
-		//			aux1 = p;
-		//		}
-
-		// aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
-		//        -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
-		Tensor aux2 = aux1.sub3(a.ijVECkl(a));
-		Tensor d2fds2 = new Tensor(4);
-		// ((3/2) / [(3/2) ^ 0.5] * norm[s[n+1]ij]) * aux2
-		d2fds2 = aux2.scale2(3.0 / (qvm));
-
-		return am.reduceToMatrix(d2fds2); */
-		Tensor d2fds2 = new Tensor(4);
-		return am.reduceToMatrix(d2fds2);
+		Tensor a2 = d.ijVECkl(d);
+		Tensor df2 = i.sub3(a2.scale2(1.0 / 3.0)).scale2(aux4);
+		
+		double aux5 = Math.sqrt(3.0) / (j2 * a1);
+		Tensor df3 = this.getD2J3DS2(am, mat, cv, previous).scale2(aux5);
+		
+		double aux6 = 4.0 * Math.sqrt(3.0) / ( Math.pow(j2, 2.0) * a1) - (18.0 * cos * j3 /(Math.pow(j2, 3.5) * Math.pow(a1, 3.0))); 
+		Tensor df4 = this.getdJ2ds(am, mat, cv).ijVECkl(this.getdJ3ds(am, mat, cv)).scale2(aux6);
+		
+		
+		double aux7 = Math.sqrt(3.0)/(2.0 * a1 * Math.pow(j2, 2.0));
+		double aux8 = (4.0 * Math.sqrt(3.0) * j3 * cos / Math.pow(a1 * Math.sqrt(j2), 3.0) - 1 / a1) * (3.0 * Math.sqrt(3.0) / (2.0 * Math.pow(j2, 2.0)));
+		double aux9 = aux7 + aux8;
+		Tensor df5 = this.getdJ3ds(am, mat, cv).ijVECkl(this.getdJ2ds(am, mat, cv)).scale2(aux9);
+		
+		double aux10 = - 12.0 * cos / (Math.pow(a1, 3.0) * Math.pow(j2, 2.5)); 
+		Tensor df6 = this.getdJ3ds(am, mat, cv).ijVECkl(this.getdJ3ds(am, mat, cv)).scale2(aux10);
+		
+		Tensor D2FDS2 = df1.add2(df2.add2(df3.add2(df4.add2(df5.add2(df6)))));
+		
+		return am.reduceToMatrix(D2FDS2);
 	}
 
 	/**(non-Javadoc).

@@ -74,6 +74,8 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 				Tensor aux1 = secantOperator.add2(aux);
 				tangentOperator = new Tensor(aux1);
 				r = am.reduceToMatrix(tangentOperator);
+				
+				//r = am.reduceToMatrix((Tensor)(((ElastoPlasticConstitutiveModelFilter) this.getFilter()).getTangentConsistent(am, mat, cv)));
 			}
 		} else {
 			tangentOperator = new Tensor(secantOperator.add2(delta.scale2(hardSoft)));

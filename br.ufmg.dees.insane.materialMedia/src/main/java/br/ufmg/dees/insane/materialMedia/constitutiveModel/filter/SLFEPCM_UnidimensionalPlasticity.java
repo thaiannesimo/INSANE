@@ -240,40 +240,7 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 	 */
 	protected void unLoadLaw(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 	}
-		/*
-		 * double curEQVStrain = (Double) cv.get(SLFEPCM_Danilo.STRAINS); double
-		 * curConstituiveVariables = (Double)
-		 * cv.get(SLFEPCM_Danilo.INTERNAL_VARIABLES); double
-		 * prevConstituiveVariables = (Double)
-		 * previous.get(SLFEPCM_Danilo.INTERNAL_VARIABLES);
-		 */
-		/*
-		 * double elasticModulus = mat.getMaterialValues(VonMises.ELASTICITY);
-		 * double alpha = (Double)(cv.get(SLFEPCM_Danilo.ALPHA)); double
-		 * hsModulus = ((Hardenable) mat).getInelasticModulus(alpha);
-		 * 
-		 * double k0 = mat.getMaterialValues(VonMises.YIELDING); double kcur =
-		 * mat.getMaterialValues(VonMises.YIELDING) + alpha*hsModulus; double
-		 * kprev = (Double) previous.get(SLFEPCM_Danilo.KAPPA);
-		 * 
-		 * double f = this.getLoadingFunction(cpm, mat, cv, previous); double kp
-		 * = kcur - kprev; double fp = f - ((Double)
-		 * previous.get(SLFEPCM_Danilo.LOADING_FUNCTION));
-		 * 
-		 * if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) { // Elastic
-		 * behavior curConstituiveVariables = prevConstituiveVariables;
-		 * 
-		 * } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) { // Unloading
-		 * curConstituiveVariables = prevConstituiveVariables;
-		 * 
-		 * } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) { //
-		 * Reloading curConstituiveVariables = prevConstituiveVariables;
-		 * 
-		 * }
-		 * 
-		 * cv.put(SLFEPCM_Danilo.LOADING_FUNCTION, f);
-		 * cv.put(SLFEPCM_Danilo.INTERNAL_VARIABLES, curConstituiveVariables);
-		 */ 
+		
 
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {

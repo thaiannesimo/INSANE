@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
 
 import java.io.Serializable;
@@ -79,7 +80,7 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 	 * @return tensor
 	 */
 
-	private Tensor getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+	public Tensor getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// df/ds -> see page 191 book:
 		// "Computational Methods for Plasticity: Theory and Applications" -
 		// authors: Souza Neto; Peric; Owen
@@ -142,7 +143,13 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 		aux.setElement(0, 0, -(1.0 / 3.0) * tr);
 		aux.setElement(1, 1, -(1.0 / 3.0) * tr);
 		aux.setElement(2, 2, -(1.0 / 3.0) * tr);
-		Tensor s = sig.add2(aux);
+		Tensor b = new Tensor(2);
+		double betha = ((IVector) cv.get(SLFEPCMVMisesMixHardening.INTERNAL_VARIABLES)).getElement(1);
+		b.setElement(0, 0, betha);
+		b.setElement(1, 1, -0.5 * betha);
+		b.setElement(2, 2, -0.5 * betha);
+		Tensor eta = aux.add2(b);
+		Tensor s = sig.add2(eta);
 		Tensor fi = s.ijDOTij(s);
 		fi.scale(1.0 / 2.0);
 		return fi.getElement(0, 0);
@@ -160,8 +167,7 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 		double j2 = this.getJ2(cv);
 		double q = ((IVector) cv.get(SLFEPCMVMisesMixHardening.INTERNAL_VARIABLES)).getElement(0);
 		double sy = mat.getMaterialValues(VonMises.YIELDING);
-		double b = ((IVector) cv.get(SLFEPCMVMisesMixHardening.INTERNAL_VARIABLES)).getElement(1);
-		double phi = Math.abs(Math.sqrt(3.0 * j2) + b) - sy + q;
+		double phi = Math.sqrt(3.0 * j2) - sy + q;
 		return phi;
 	}
 
@@ -180,7 +186,7 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 		double h = ((Hardenable) mat).getInelasticModulus(alpha);
 		double k = mat.getMaterialValues(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS);
 		double kappa = -alpha * h;
-		double betha =  -alpha * k;
+		double betha =  -2.0 * alpha * k / 3.0;
 		q.setElement(0, kappa);
 		q.setElement(1, betha);
 		return q;
@@ -396,6 +402,47 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 		return d;
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @return Tensor
+	 */
+	public Tensor getTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		Tensor tangentOperator =  new Tensor(4);
+		if (((Double) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) != 0.0) {
+			Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
+			double dgamma = ((Double) cv.get(SLFEPCMVonMises.PLASTIC_MULTIPLIER));
+			double G = mat.getShearModulus();
+			double j2 = this.getJ2(cv);
+			double q = Math.sqrt(3.0 * j2);
+			double alpha = ((IVector) cv.get(SLFEPCMVonMises.ALPHA)).getElement(0);
+			double h = ((Hardenable) mat).getInelasticModulus(alpha);
+			double k = mat.getMaterialValues(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS);
+
+			Tensor n = this.getInelasticGrad(am, mat, cv).scale2(Math.sqrt(2.0 / 3.0));
+			Tensor nn = n.ijVECkl(n);
+					
+			Tensor is = new Tensor(4);
+			is.getTensor().setIdentity();
+			Tensor i = new Tensor(2);
+			i.getTensor().setIdentity();
+			Tensor ii = (i.ijVECkl(i)).scale(-1.0 / 3.0);
+			Tensor id = is.add2(ii);
+
+			double a = (-6.0 * dgamma * Math.pow(G, 2.0)) / (q);
+			double b = (6.0 * Math.pow(G, 2.0)) * ((dgamma / q) - (1.0 / (3.0 * G + h + k)));
+						
+			Tensor aux1 = id.scale2(a);
+			Tensor aux2 = nn.scale2(b);
+			Tensor aux3 = aux1.add2(aux2);
+			Tensor aux4 = elasticTensor.add2(aux3);
+			tangentOperator = new Tensor(aux4);
+		}
+		return tangentOperator;
+	}
+	
 	/**(non-Javadoc).
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getHeissianMatrix(br.ufmg.dees.insane.util.linearAlgebra.IMatrix, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
 	 * @param d matrix
