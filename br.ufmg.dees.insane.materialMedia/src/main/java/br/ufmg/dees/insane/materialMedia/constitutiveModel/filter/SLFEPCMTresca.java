@@ -98,7 +98,7 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 		}
 		return sig;
 	}
-		
+
 	/**
 	 * @param cv cv.
 	 * @return j2.
@@ -114,19 +114,19 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 		fi.scale(1.0 / 2.0);
 		return fi.getElement(0, 0);
 	}
-	
+
 	/**
 	 * @param cv cv.
 	 * @return dfdj2.
 	 */
 	protected double getdfdJ2(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		
+
 		double t = this.gettheta(am, mat, cv) * 180 / Math.PI;
 		double j2 = this.getJ2(cv);
 		double j3 = this.getJ3(cv);
 		double cos = Math.cos(this.gettheta(am, mat, cv));
 		double aux1 = 4.0 * Math.pow(cos, 2.0) - 1.0;
-		
+
 		if (t < tol1 || t > tol2) {
 			double dfdj2 = Math.sqrt(3.0 / j2) / 2.0;
 			return dfdj2;
@@ -135,16 +135,15 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 			return dfdj2;
 		}
 	}
-		
-	
-	
-	/** @param am am
+
+	/**
+	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
 	 * @return tensor
 	 */
 	protected Tensor getdJ2ds(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		
+
 		Tensor sig = (Tensor) cv.get(SLFEPCMTresca.STRESS_TENSOR);
 		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
 		if (trSig != 0) {
@@ -156,13 +155,13 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 		}
 		return sig;
 	}
-	
+
 	/**
-	 * @param cv cv. 
+	 * @param cv cv.
 	 * @return j3.
 	 */
 	protected double getJ3(HashMap<Object, Object> cv) {
-		
+
 		Tensor sig = (Tensor) cv.get(SLFEPCMTresca.STRESS_TENSOR);
 		double tr = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
 		Tensor d = new Tensor(2);
@@ -170,13 +169,14 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 		d.scale(-(1.0 / 3.0) * tr);
 		Tensor s = sig.add2(d);
 		Tensor fi = s.ikDOTkj(s);
-		Tensor J3 =  s.ijDOTij(fi);
+		Tensor J3 = s.ijDOTij(fi);
 		J3.scale(1.0 / 3.0);
 		return J3.getElement(0, 0);
 
 	}
-	
-	/** @param am am
+
+	/**
+	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
 	 * @return dfdj3.
@@ -198,7 +198,7 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 		}
 		return sig;
 	}
-	
+
 	/**
 	 * @param cv cv.
 	 * @return dfdj3.
@@ -206,7 +206,7 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 	protected double getdfdJ3(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
 		double t = this.gettheta(am, mat, cv) * 180 / Math.PI;
-		
+
 		if (t < tol1 || t > tol2) {
 			double dfdj3 = 0.0;
 			return dfdj3;
@@ -217,7 +217,7 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 			return dfdj3;
 		}
 	}
-	
+
 	/**
 	 * @param cv cv.
 	 * @return Theta.
@@ -228,7 +228,7 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 		if (trSig != 0) {
 			double j2 = this.getJ2(cv);
 			double j3 = this.getJ3(cv);
-			double a = (- 3.0 * Math.sqrt(3.0) * j3) / (2.0 * Math.pow(j2, 3.0 / 2.0));
+			double a = (-3.0 * Math.sqrt(3.0) * j3) / (2.0 * Math.pow(j2, 3.0 / 2.0));
 			if (a > 1.0) {
 				a = 1.0;
 			}
@@ -240,7 +240,7 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 		}
 		return trSig;
 	}
-		
+
 	/** {@inheritDoc} */
 	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// strain based
@@ -271,11 +271,13 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 	/**
 	 * (non-Javadoc).
 	 * 
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getLoadingFunction(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
-	 * @param am	am
-	 * @param mat	mat
-	 * @param cv	cv
-	 * @param previous	pr
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getLoadingFunction(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
 	 * @return yielding function
 	 */
 
@@ -288,37 +290,36 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 			double phi = Math.sqrt(3.0 * j2) - (q + sy);
 			return phi;
 		} else {
-		double phi = 2.0 * Math.sqrt(j2) * Math.cos(this.gettheta(am, mat, cv)) - (q + sy);
-		return phi;
+			double phi = 2.0 * Math.sqrt(j2) * Math.cos(this.gettheta(am, mat, cv)) - (q + sy);
+			return phi;
 		}
 	}
-	
 
 	/**
-	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getInternalVariables(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
-	 * @param am	am
-	 * @param mat	mat
-	 * @param cv	cv
-	 * @param previous	pr
-	 * @return vector.
+	 * @param am am
+	 * @param mat mat
+	 * @param alpha alpha
+	 * @param cv cv
+	 * @return the vector of internal variables.
 	 */
-	public IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getInternalVariables(AnalysisModel am, Material mat, IVector alpha, HashMap<Object, Object> cv) {
 		IVector q = new IVector(1);
-		double alpha = ((IVector) cv.get(SLFEPCMTresca.ALPHA)).getElement(0);
-		double h = ((Hardenable) mat).getInelasticModulus(alpha);
-		double kappa = alpha * h;
+		double a = alpha.getElement(0);
+		double h = ((Hardenable) mat).getInelasticModulus(a);
+		double kappa = a * h;
 		q.setElement(0, kappa);
 		return q;
 	}
 
 	/**
 	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
-	 * @param am	am
-	 * @param mat	mat
-	 * @param cv	cv
-	 * @param previous	pr
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
 	 * @return vector
 	 */
 	public IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
@@ -362,11 +363,13 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 	/**
 	 * (non-Javadoc).
 	 * 
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
-	 * @param am	am
-	 * @param mat	mat
-	 * @param cv	cv
-	 * @param previous	pr
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
 	 * @return vector
 	 */
 	public IVector getYieldGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
@@ -386,11 +389,13 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 
 	/**
 	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
-	 * @param am	am
-	 * @param mat	mat
-	 * @param cv	cv
-	 * @param previous	pr
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
 	 * @return vector
 	 */
 	public IVector getYieldGradStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
@@ -398,14 +403,16 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 		IVector r = am.getActiveInternalVariablesVector(t.getTensor());
 		return r;
 	}
-	
-		/**
+
+	/**
 	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
-	 * @param am	am
-	 * @param mat	mat
-	 * @param cv	cv
-	 * @param previous	pr
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
 	 * @return vector
 	 */
 	public IVector getYieldGradInternalVar(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
@@ -413,18 +420,20 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 		fYGIV.setElement(0, 1.0);
 		return fYGIV;
 	}
-	
+
 	/**
 	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
-	 * @param am	am
-	 * @param mat	mat
-	 * @param cv	cv
-	 * @param previous	pr
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
 	 * @return vector
 	 */
 	protected IMatrix getD2FDS2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		
+
 		double t = this.gettheta(am, mat, cv) * 180 / Math.PI;
 		Tensor d = new Tensor(2);
 		d.getTensor().setIdentity();
@@ -432,9 +441,9 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 		i.setTensor((d.ikVECjl(d)).getTensor());
 		Tensor aux = d.ijVECkl(d);
 		Tensor ii = i.sub3(aux.scale2(1.0 / 3.0));
-		
+
 		if (t < tol1 || t > tol2) {
-			
+
 			double qvm = Math.sqrt(3.0 * this.getJ2(cv));
 			Tensor m = this.getInelasticGrad(am, mat, cv);
 			double normM = Math.sqrt(m.ijDOTij(m).getElement(0, 0));
@@ -445,52 +454,52 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 
 			return am.reduceToMatrix(d2fds2);
 		} else {
-			
+
 			double j2 = this.getJ2(cv);
 			double j3 = this.getJ3(cv);
-					
+
 			double cos = Math.cos(this.gettheta(am, mat, cv));
 			double a1 = 4.0 * Math.pow(cos, 2.0) - 1.0;
-			
-			
-			double aux1 = - (3.0 * Math.sqrt(3.0)*j3 / (4.0 * Math.pow(j2, 3.0) * a1) + cos / (2.0 * Math.pow(j2, 1.5))); 
+
+			double aux1 = -(3.0 * Math.sqrt(3.0) * j3 / (4.0 * Math.pow(j2, 3.0) * a1) + cos / (2.0 * Math.pow(j2, 1.5)));
 			double aux2 = 27.0 * Math.pow(j3, 2.0) * cos / (Math.pow(j2, 4.5) * Math.pow(a1, 3.0));
 			double aux3 = aux1 + aux2;
 			Tensor df1 = (this.getdJ2ds(am, mat, cv).ijVECkl(this.getdJ2ds(am, mat, cv))).scale2(aux3);
-			
-			
+
 			double aux4 = (cos / Math.sqrt(j2) - 3.0 * Math.sqrt(3.0) * j3 / (2.0 * Math.pow(j2, 2.0) * a1));
 			Tensor df2 = ii.scale2(aux4);
-			
+
 			double aux5 = Math.sqrt(3.0) / (j2 * a1);
 			Tensor D2J3DS2 = (this.getdJ2ds(am, mat, cv).ijVECkl(d)).scale2(4.0 / 3.0);
 			Tensor df3 = D2J3DS2.scale2(aux5);
-			
-			double aux6 = 4.0 * Math.sqrt(3.0) / ( Math.pow(j2, 2.0) * a1) - (18.0 * cos * j3 /(Math.pow(j2, 3.5) * Math.pow(a1, 3.0))); 
+
+			double aux6 = 4.0 * Math.sqrt(3.0) / (Math.pow(j2, 2.0) * a1) - (18.0 * cos * j3 / (Math.pow(j2, 3.5) * Math.pow(a1, 3.0)));
 			Tensor df4 = this.getdJ2ds(am, mat, cv).ijVECkl(this.getdJ3ds(am, mat, cv)).scale2(aux6);
-			
-			
-			double aux7 = Math.sqrt(3.0)/(2.0 * a1 * Math.pow(j2, 2.0));
+
+			double aux7 = Math.sqrt(3.0) / (2.0 * a1 * Math.pow(j2, 2.0));
 			double aux8 = (4.0 * Math.sqrt(3.0) * j3 * cos / Math.pow(a1 * Math.sqrt(j2), 3.0) - 1 / a1) * (3.0 * Math.sqrt(3.0) / (2.0 * Math.pow(j2, 2.0)));
 			double aux9 = aux7 + aux8;
 			Tensor df5 = this.getdJ3ds(am, mat, cv).ijVECkl(this.getdJ2ds(am, mat, cv)).scale2(aux9);
-			
-			double aux10 = - 12.0 * cos / (Math.pow(a1, 3.0) * Math.pow(j2, 2.5)); 
+
+			double aux10 = -12.0 * cos / (Math.pow(a1, 3.0) * Math.pow(j2, 2.5));
 			Tensor df6 = this.getdJ3ds(am, mat, cv).ijVECkl(this.getdJ3ds(am, mat, cv)).scale2(aux10);
-			
+
 			Tensor D2FDS2 = df1.add2(df2.add2(df3.add2(df4.add2(df5.add2(df6)))));
-			
+
 			return am.reduceToMatrix(D2FDS2);
-			
+
 		}
 	}
+
 	/**
 	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.flter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
-	 * @param am	am
-	 * @param mat	mat
-	 * @param cv	cv
-	 * @param previous	pr
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.flter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
 	 * @return matrix
 	 */
 	protected IMatrix getD2FDQ2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
@@ -500,11 +509,13 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 
 	/**
 	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
-	 * @param am	am
-	 * @param mat	mat
-	 * @param cv	cv
-	 * @param previous	pr
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
 	 * @return matrix
 	 */
 	protected IMatrix getD2FDSDQ(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
@@ -514,11 +525,13 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 
 	/**
 	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
-	 * @param am	am
-	 * @param mat	mat
-	 * @param cv	cv
-	 * @param previous	pr
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
 	 * @return matrix
 	 */
 	protected IMatrix getD2FDQDS(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
@@ -528,11 +541,13 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 
 	/**
 	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
-	 * @param am	am
-	 * @param mat	mat
-	 * @param cv	cv
-	 * @param previous	pr
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
 	 * @return matrix
 	 */
 	public IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
@@ -548,13 +563,15 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 	/**
 	 * (non-Javadoc).
 	 * 
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
-	 * @param am	am
-	 * @param mat	mat
-	 * @param cv	cv
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
 	 * @return Matrix
 	 */
-	
+
 	public IMatrix getp(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		double t = this.gettheta(am, mat, cv) * 180 / Math.PI;
 		Tensor d = new Tensor(2);
@@ -579,36 +596,33 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 		} else {
 			double j2 = this.getJ2(cv);
 			double j3 = this.getJ3(cv);
-					
+
 			double cos = Math.cos(this.gettheta(am, mat, cv));
 			double a1 = 4.0 * Math.pow(cos, 2.0) - 1.0;
-			
-			
-			double aux1 = - (3.0 * Math.sqrt(3.0)*j3 / (4.0 * Math.pow(j2, 3.0) * a1) + cos / (2.0 * Math.pow(j2, 1.5))); 
+
+			double aux1 = -(3.0 * Math.sqrt(3.0) * j3 / (4.0 * Math.pow(j2, 3.0) * a1) + cos / (2.0 * Math.pow(j2, 1.5)));
 			double aux2 = 27.0 * Math.pow(j3, 2.0) * cos / (Math.pow(j2, 4.5) * Math.pow(a1, 3.0));
 			double aux3 = aux1 + aux2;
 			Tensor df1 = (this.getdJ2ds(am, mat, cv).ijVECkl(this.getdJ2ds(am, mat, cv))).scale2(aux3);
-			
-			
+
 			double aux4 = (cos / Math.sqrt(j2) - 3.0 * Math.sqrt(3.0) * j3 / (2.0 * Math.pow(j2, 2.0) * a1));
 			Tensor df2 = ii.scale2(aux4);
-			
+
 			double aux5 = Math.sqrt(3.0) / (j2 * a1);
 			Tensor D2J3DS2 = (this.getdJ2ds(am, mat, cv).ijVECkl(d)).scale2(4.0 / 3.0);
 			Tensor df3 = D2J3DS2.scale2(aux5);
-			
-			double aux6 = 4.0 * Math.sqrt(3.0) / ( Math.pow(j2, 2.0) * a1) - (18.0 * cos * j3 /(Math.pow(j2, 3.5) * Math.pow(a1, 3.0))); 
+
+			double aux6 = 4.0 * Math.sqrt(3.0) / (Math.pow(j2, 2.0) * a1) - (18.0 * cos * j3 / (Math.pow(j2, 3.5) * Math.pow(a1, 3.0)));
 			Tensor df4 = this.getdJ2ds(am, mat, cv).ijVECkl(this.getdJ3ds(am, mat, cv)).scale2(aux6);
-			
-			
-			double aux7 = Math.sqrt(3.0)/(2.0 * a1 * Math.pow(j2, 2.0));
+
+			double aux7 = Math.sqrt(3.0) / (2.0 * a1 * Math.pow(j2, 2.0));
 			double aux8 = (4.0 * Math.sqrt(3.0) * j3 * cos / Math.pow(a1 * Math.sqrt(j2), 3.0) - 1 / a1) * (3.0 * Math.sqrt(3.0) / (2.0 * Math.pow(j2, 2.0)));
 			double aux9 = aux7 + aux8;
 			Tensor df5 = this.getdJ3ds(am, mat, cv).ijVECkl(this.getdJ2ds(am, mat, cv)).scale2(aux9);
-			
-			double aux10 = - 12.0 * cos / (Math.pow(a1, 3.0) * Math.pow(j2, 2.5)); 
+
+			double aux10 = -12.0 * cos / (Math.pow(a1, 3.0) * Math.pow(j2, 2.5));
 			Tensor df6 = this.getdJ3ds(am, mat, cv).ijVECkl(this.getdJ3ds(am, mat, cv)).scale2(aux10);
-			
+
 			Tensor D2FDS2 = df1.add2(df2.add2(df3.add2(df4.add2(df5.add2(df6)))));
 			Tensor compliance = am.getComplianceTensor(mat.getPs());
 			Tensor p = compliance.add2(D2FDS2);
@@ -618,11 +632,13 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 
 	/**
 	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
-	 * @param am	am
-	 * @param mat	mat
-	 * @param cv	cv
-	 * @param previous	pr
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
 	 * @return matrix
 	 */
 	public IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
@@ -660,8 +676,7 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 		IMatrix d2fdq2 = this.getD2FDQ2(am, mat, cv, previous);
 		for (int i = compliance.getNumRow(); i < heissian.getNumRow(); i++) {
 			for (int j = compliance.getNumCol(); j < heissian.getNumCol(); j++) {
-				double value = aux.getElement(i - compliance.getNumRow(), j - compliance.getNumCol())
-						+ dGamma * d2fdq2.getElement(i - compliance.getNumRow(), j - compliance.getNumCol());
+				double value = aux.getElement(i - compliance.getNumRow(), j - compliance.getNumCol()) + dGamma * d2fdq2.getElement(i - compliance.getNumRow(), j - compliance.getNumCol());
 				heissian.setElement(i, j, value);
 			}
 		}
@@ -671,11 +686,13 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 
 	/**
 	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
-	 * @param am	am
-	 * @param mat	mat
-	 * @param cv	cv
-	 * @param previous	pr
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
 	 * @return matrix
 	 */
 	public IMatrix getOperator(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
@@ -723,21 +740,19 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 	 * 
 	 * @throws Exception
 	 */
-	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-			HashMap<Object, Object> previous) throws Exception {
+	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 
 	}
 
 	/**
 	 * The method computes the unload law.
-	 * @param e	strain eigenvalues.
-	 * @param am	analysis model.
-	 * @param mat	material.
-	 * @param cv	constitutive variables.
-	 * @param previous	constitutive variables.
+	 * @param e strain eigenvalues.
+	 * @param am analysis model.
+	 * @param mat material.
+	 * @param cv constitutive variables.
+	 * @param previous constitutive variables.
 	 */
-	protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-			HashMap<Object, Object> previous) {
+	protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 
 	}
 
@@ -807,8 +822,7 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 		previous.put(SLFEPCMTresca.INTERNAL_VARIABLES, cv.get(SLFEPCMTresca.INTERNAL_VARIABLES));
 		previous.put(SLFEPCMTresca.PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SLFEPCMTresca.PLASTIC_STRAIN)));
 		previous.put(SLFEPCMTresca.STRESS_TENSOR, new Tensor((Tensor) cv.get(SLFEPCMTresca.STRESS_TENSOR)));
-		previous.put(SLFEPCMTresca.TOTAL_STRAIN_VECTOR,
-		new IVector((IVector) cv.get(SLFEPCMTresca.TOTAL_STRAIN_VECTOR)));
+		previous.put(SLFEPCMTresca.TOTAL_STRAIN_VECTOR, new IVector((IVector) cv.get(SLFEPCMTresca.TOTAL_STRAIN_VECTOR)));
 
 	}
 

@@ -35,14 +35,13 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * A class representing a unified elasto-plastic constitutive model filter for
- * a micro-morphic continuum.
+ * A class representing a unified elasto-plastic constitutive model filter for a
+ * micro-morphic continuum.
  * @author Lapo Gori
  * @since january 2015
  *
  */
-public abstract class MicromorphicElastoPlasticConstitutiveModelFilter extends
-ElastoPlasticConstitutiveModelFilter {
+public abstract class MicromorphicElastoPlasticConstitutiveModelFilter extends ElastoPlasticConstitutiveModelFilter {
 	
 	private static final long serialVersionUID = 1L;
 
@@ -56,6 +55,14 @@ ElastoPlasticConstitutiveModelFilter {
 
 	
 	
+	/**
+	 * @param e e
+	 * @param am am 
+	 * @param mat mat
+	 * @param cv cv 
+	 * @param previous previous
+	 * @throws ReturnNotAchieved ReturnNotAchieved
+	 */
 	public void returnMappingAlgorithm(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {
 		// Simo and Hughes "Closest Point" Algorithm
 		Tensor totalStrain = new Tensor(2, 6);
@@ -76,7 +83,7 @@ ElastoPlasticConstitutiveModelFilter {
 			Tensor sigma = elasticTensor.cont(elasticStrain); //ijklDOTkl replaced with cont
 			cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
 			// computing hardening law
-			q = this.getInternalVariables(am, mat, cv, previous);
+			q = this.getInternalVariables(am, mat, alpha, cv);
 			cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
 			// computing the yielding condition
 			double f = this.getLoadingFunction(am, mat, cv, previous);

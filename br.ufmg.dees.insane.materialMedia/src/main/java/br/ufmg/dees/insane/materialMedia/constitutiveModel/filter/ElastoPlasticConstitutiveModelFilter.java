@@ -46,14 +46,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-
-	/** The tolerance used to verify plastification. */
 	
-	//private final double tol1 = 0.00001;
-	//private final double tol2 = 0.00000001;
-	/** The number maximum of iteractions. */
-	//private final int maxIte = 1000;
-	//private boolean conv = false;
     private ReturnMappingAlgorithm returnMappingAlgorithm;
 	public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
 	public static final String PLASTIC_MULTIPLIER = "PLASTIC_MULTIPLIER";
@@ -66,7 +59,6 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	public static final String ALPHA = "ALPHA"; // strain associated with the hardening/softening
 	public static final String J_ACT = "J_ACT";
 	public static final String DUAL_INTERNAL_VARIABLES = "DUAL_INTERNAL_VARIABLES";
-	
 	
 	/** Constructs this Constitutive Model. */
 	public ElastoPlasticConstitutiveModelFilter() {
@@ -141,11 +133,11 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	/**
 	 * @param am am
 	 * @param mat mat
+	 * @param alpha alpha
 	 * @param cv cv
-	 * @param previous pr
 	 * @return the vector of internal variables.
 	 */
-	public abstract IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
+	public abstract IVector getInternalVariables(AnalysisModel am, Material mat, IVector alpha, HashMap<Object, Object> cv);
 
 	/**
 	 * @param am am
@@ -173,20 +165,14 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	 * @return the vector of yielding grad.
 	 */
 	public abstract IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
-
-	
 	
 	/**
-	 * @param d matrix d.
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
-	 * @param previous pr
 	 * @return the algorithm operator.
 	 */
-
 	public Tensor getTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-
 		Tensor algorMod = new Tensor(4);
 		if (((Double) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) != 0.0) {
 
@@ -208,8 +194,14 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 		return algorMod;
 	}
 	
-
-	
+	/**
+	 * @param d d
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous previous
+	 * @return h matrix
+	 */
 	public abstract IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
 	/**
@@ -271,8 +263,6 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	public void setReturnMappingAlgorithm(ReturnMappingAlgorithm returnMappingAlgorithm) {
 		this.returnMappingAlgorithm = returnMappingAlgorithm;
 	}
-
-	
 }
 
 /**
@@ -280,9 +270,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
  * A class for a exception.
  */
 final class ReturnNotAchieved extends Exception {
-
 	private static final long serialVersionUID = 1L;
-
 	/**
 	 * Constructor.
 	 * @param message message
@@ -290,5 +278,5 @@ final class ReturnNotAchieved extends Exception {
 	ReturnNotAchieved(String message) {
 		super("Return not achieved with the " + message + " algorithm");
 	}
-
 }
+

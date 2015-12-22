@@ -172,21 +172,20 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 	}
 
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getInternalVariables(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
 	 * @param am am
 	 * @param mat mat
+	 * @param alpha alpha
 	 * @param cv cv
-	 * @param previous pr
-	 * @return vector.
+	 * @return the vector of internal variables.
 	 */
-	public IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getInternalVariables(AnalysisModel am, Material mat, IVector alpha, HashMap<Object, Object> cv) {
 		IVector q = new IVector(2);
-		double alpha = ((IVector) cv.get(SLFEPCMVMisesMixHardening.ALPHA)).getElement(0);
-		double h = ((Hardenable) mat).getInelasticModulus(alpha);
+		double a = alpha.getElement(0);
+		double h = ((Hardenable) mat).getInelasticModulus(a);
 		double k = mat.getMaterialValues(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS);
-		double kappa = -alpha * h;
-		double betha =  -2.0 * alpha * k / 3.0;
+		double kappa = -a * h;
+		double betha =  -2.0 * a * k / 3.0;
 		q.setElement(0, kappa);
 		q.setElement(1, betha);
 		return q;
@@ -414,7 +413,7 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 		if (((Double) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) != 0.0) {
 			Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
 			double dgamma = ((Double) cv.get(SLFEPCMVonMises.PLASTIC_MULTIPLIER));
-			double G = mat.getShearModulus();
+			double g = mat.getShearModulus();
 			double j2 = this.getJ2(cv);
 			double q = Math.sqrt(3.0 * j2);
 			double alpha = ((IVector) cv.get(SLFEPCMVonMises.ALPHA)).getElement(0);
@@ -431,8 +430,8 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 			Tensor ii = (i.ijVECkl(i)).scale(-1.0 / 3.0);
 			Tensor id = is.add2(ii);
 
-			double a = (-6.0 * dgamma * Math.pow(G, 2.0)) / (q);
-			double b = (6.0 * Math.pow(G, 2.0)) * ((dgamma / q) - (1.0 / (3.0 * G + h + k)));
+			double a = (-6.0 * dgamma * Math.pow(g, 2.0)) / (q);
+			double b = (6.0 * Math.pow(g, 2.0)) * ((dgamma / q) - (1.0 / (3.0 * g + h + k)));
 						
 			Tensor aux1 = id.scale2(a);
 			Tensor aux2 = nn.scale2(b);

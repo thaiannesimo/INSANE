@@ -76,7 +76,7 @@ public class CuttingPlane extends ReturnMappingAlgorithm {
 			Tensor sigma = elasticTensor.ijklDOTkl(elasticStrain);
 			cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
 			// computing hardening law
-			q = filter.getInternalVariables(am, mat, cv, previous);
+			q = filter.getInternalVariables(am, mat, alpha, cv);
 			cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
 			// computing the yielding condition
 			double f = filter.getLoadingFunction(am, mat, cv, previous);

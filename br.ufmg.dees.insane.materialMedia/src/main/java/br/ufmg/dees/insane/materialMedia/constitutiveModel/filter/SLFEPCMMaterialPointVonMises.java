@@ -692,7 +692,7 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 	}
 
 	@Override
-	public IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getInternalVariables(AnalysisModel am, Material mat, IVector alpha, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
 

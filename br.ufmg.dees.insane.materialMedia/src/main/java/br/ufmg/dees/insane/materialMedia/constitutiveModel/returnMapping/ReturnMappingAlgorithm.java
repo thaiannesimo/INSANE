@@ -117,9 +117,7 @@ public abstract class ReturnMappingAlgorithm {
  * A class for a exception.
  */
 final class ReturnNotAchieved extends Exception {
-
 	private static final long serialVersionUID = 1L;
-
 	/**
 	 * Constructor.
 	 * @param message message
@@ -127,5 +125,4 @@ final class ReturnNotAchieved extends Exception {
 	ReturnNotAchieved(String message) {
 		super("Return not achieved with the " + message + " algorithm");
 	}
-
 }

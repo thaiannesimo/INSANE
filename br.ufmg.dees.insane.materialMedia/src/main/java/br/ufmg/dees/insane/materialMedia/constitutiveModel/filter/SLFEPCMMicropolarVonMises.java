@@ -45,8 +45,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * @since january 2015
  *
  */
-public class SLFEPCMMicropolarVonMises extends
-		MicromorphicElastoPlasticConstitutiveModelFilter {
+public class SLFEPCMMicropolarVonMises extends MicromorphicElastoPlasticConstitutiveModelFilter {
 
 	private static final long serialVersionUID = 1L;
 
@@ -210,19 +209,18 @@ public class SLFEPCMMicropolarVonMises extends
 	}
 
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getInternalVariables(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
 	 * @param am am
 	 * @param mat mat
+	 * @param alpha alpha
 	 * @param cv cv
-	 * @param previous pr
-	 * @return vector.
+	 * @return the vector of internal variables.
 	 */
-	public IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getInternalVariables(AnalysisModel am, Material mat, IVector alpha, HashMap<Object, Object> cv) {
 		IVector q = new IVector(1);
-		double alpha = ((IVector) cv.get(ElastoPlasticConstitutiveModelFilter.ALPHA)).getElement(0);
-		double h = ((Hardenable) mat).getInelasticModulus(alpha);
-		double kappa = -alpha * h;
+		double a = alpha.getElement(0);
+		double h = ((Hardenable) mat).getInelasticModulus(a);
+		double kappa = -a * h;
 		q.setElement(0, kappa);
 		return q;
 	}

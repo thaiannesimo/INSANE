@@ -106,9 +106,7 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 	 * @param cv	cv
 	 * @return tensor
 	 */
-	
 	private Tensor getInelasticGrad(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-
 		Tensor sig = new Tensor(2);
 		sig.setValue(1.0);
 		return sig;
@@ -120,7 +118,6 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 		Tensor m = this.getInelasticPotential(cpm, mat, cv);
 		Tensor n = this.getLoadingFunctionPotential(cpm, mat, cv);
 		Tensor elasticTensor = this.getElasticTensor(cpm, mat, cv);
-
 		
 		Tensor dH = n.ijDOTij(elasticTensor.ijklDOTkl(m));
 
@@ -151,7 +148,6 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 	 * @return yielding function
 	 */
 	protected double getLoadingFunction(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-
 		Tensor sig = (Tensor) cv.get(SLFEPCM_UnidimensionalPlasticity.STRESS);
 		//double alpha = (Double) (cv.get(SLFEPCM_UnidimensionalPlasticity.PLASTIC_STRAIN));
 		double sy = mat.getMaterialValues(VonMises.YIELDING);
@@ -176,7 +172,6 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 	 * @throws Exception
 	 */
 	public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-
 		/*Tensor strainTensor = new Tensor(1);
 		for (int i = 0; i < e.getSize(); i++) {
 			strainTensor.setElement(i, 0, e.getElement(i));
@@ -219,7 +214,6 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 			}
 		this.unLoadLaw(e, cpm, mat, cv, previous);
 	}
-
 	
 	/*protected IVector getInternalVariables(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector q = new IVector(1);
@@ -288,7 +282,7 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 	}
 
 	@Override
-	public IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getInternalVariables(AnalysisModel am, Material mat, IVector alpha, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 

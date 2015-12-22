@@ -595,8 +595,14 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		return 0;
 	}
 
-	@Override
-	public IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	/**
+	 * @param am am
+	 * @param mat mat
+	 * @param alpha alpha
+	 * @param cv cv
+	 * @return the vector of internal variables.
+	 */
+	public IVector getInternalVariables(AnalysisModel am, Material mat, IVector alpha, HashMap<Object, Object> cv) {
 		return null;
 	}
 

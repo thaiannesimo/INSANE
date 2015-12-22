@@ -42,11 +42,10 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  */
 public class ClosestPointProjection extends ReturnMappingAlgorithm {
 
-	/** The tolerance used to verify plastification. */
-
+	/** The tolerance used to verify plastic flow. */
 	private final double tol1 = 0.00001;
 	private final double tol2 = 0.00000001;
-	/** The number maximum of iteractions. */
+	/** The number maximum of iterations. */
 	private final int maxIte = 1000;
 	private boolean conv = false;
 
@@ -58,20 +57,15 @@ public class ClosestPointProjection extends ReturnMappingAlgorithm {
 	@Override
 	public void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {
 		// Simo and Hughes "Closest Point" Algorithm
-		
-		// Testing the commit process
-	
-		
 		Tensor totalStrain = new Tensor(2);
 		totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
 
 		// 1. - Initializing the variables
 		int k = 0;
 		Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
-		cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
+		//cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 		IVector alpha = new IVector((IVector) previous.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
-		System.out.println(alpha);
-		cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
+		//cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
 		double dGamma = 0.0;
 		cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, dGamma);
 		IVector q = null;
@@ -87,7 +81,7 @@ public class ClosestPointProjection extends ReturnMappingAlgorithm {
 			//
 			filter.getApex(am, mat, cv);
 			// computing hardening law
-			q = filter.getInternalVariables(am, mat, cv, previous);
+			q = filter.getInternalVariables(am, mat, alpha, cv);
 			cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
 			// computing the yielding condition
 			double f = filter.getLoadingFunction(am, mat, cv, previous);

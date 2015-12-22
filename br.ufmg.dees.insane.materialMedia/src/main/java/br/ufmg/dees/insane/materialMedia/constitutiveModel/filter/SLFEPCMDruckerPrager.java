@@ -201,7 +201,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	 * @param cv cv.
 	 * @return xsi.
 	 */
-	
+
 	private double getXsi(Material mat, HashMap<Object, Object> cv) {
 		double phi = mat.getMaterialValues(DruckerPrager.FRICTIONAL_ANGLE);
 		double aux = mat.getMaterialValues(DruckerPrager.MOHR_COULOMB_APROX);
@@ -219,7 +219,6 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		}
 		return xsi;
 	}
-	 
 
 	/**
 	 * @param mat mat
@@ -236,10 +235,10 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		}
 		//{MC Aproach Inner Edges}	
 		if (aux == 2) {
-			etat =  (2.0) * (Math.sin(psi)) / (3.0 + Math.sin(psi));
+			etat = (2.0) * (Math.sin(psi)) / (3.0 + Math.sin(psi));
 		} else {
-		// {MC_Aproach plane strain}
-		etat = (3.0 * Math.tan(psi)) / Math.sqrt(3 + 4.0 * Math.pow(Math.tan(psi), 2.0));
+			// {MC_Aproach plane strain}
+			etat = (3.0 * Math.tan(psi)) / Math.sqrt(3 + 4.0 * Math.pow(Math.tan(psi), 2.0));
 		}
 		return etat;
 	}
@@ -303,22 +302,17 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	}
 
 	/**
-	 * (non-Javadoc).
-	 * 
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getInternalVariables(br.ufmg.dees.insane.analysisModel.AnalysisModel,
-	 *      br.ufmg.dees.insane.materialMedia.material.Material,
-	 *      java.util.HashMap, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
+	 * @param alpha alpha
 	 * @param cv cv
-	 * @param previous pr
-	 * @return vector.
+	 * @return the vector of internal variables.
 	 */
-	public IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getInternalVariables(AnalysisModel am, Material mat, IVector alpha, HashMap<Object, Object> cv) {
 		IVector q = new IVector(1);
-		double alpha = ((IVector) cv.get(SLFEPCMDruckerPrager.ALPHA)).getElement(0);
-		double h = ((Hardenable) mat).getInelasticModulus(alpha);
-		double kappa = - alpha * h;
+		double a = alpha.getElement(0);
+		double h = ((Hardenable) mat).getInelasticModulus(a);
+		double kappa = -a * h;
 		q.setElement(0, kappa);
 		return q;
 	}
@@ -419,9 +413,8 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	}
 
 	/**
-	 * (non-Javadoc).
-	 * Para fluxo plástico não-associativo: Derivada do função potencial pelas
-	 * variáveis internas.
+	 * (non-Javadoc). Para fluxo plástico não-associativo: Derivada do função
+	 * potencial pelas variáveis internas.
 	 * 
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
 	 *      br.ufmg.dees.insane.materialMedia.material.Material,
@@ -436,7 +429,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		IVector fYGIV = new IVector(1);
 		double eta = this.getEta(mat, cv);
 		double xsi = this.getXsi(mat, cv);
-		fYGIV.setElement(0, xsi*((eta / 3.0) + (1.0 / Math.sqrt(3.0))));
+		fYGIV.setElement(0, xsi * ((eta / 3.0) + (1.0 / Math.sqrt(3.0))));
 		return fYGIV;
 	}
 
@@ -456,8 +449,8 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		// qvm = [(1/2) * s[n+1]ij * s[n+1]ij] ^ 0.5 = [(1/2) ^ 0.5] * norm[s[n+1]ij]
 		boolean apex = (Boolean) cv.get(SLFEPCMDruckerPrager.APEX);
 		if (!apex) {
-double qvm = Math.sqrt(3.0 * this.getJ2(cv));
-			
+			double qvm = Math.sqrt(3.0 * this.getJ2(cv));
+
 			Tensor n = this.getInelasticGrad(am, mat, cv).scale2(Math.sqrt(2.0 / 3.0));
 			Tensor nn = n.ijVECkl(n);
 
@@ -468,7 +461,7 @@ double qvm = Math.sqrt(3.0 * this.getJ2(cv));
 			is.setTensor((d.ikVECjl(d)).getTensor());
 			Tensor ii = d.ijVECkl(d);
 			Tensor id = is.add2(ii.scale(-1.0 / 3.0));
-			
+
 			//		if (am instanceof PlaneStress) {
 			//			Tensor p = new Tensor(4);
 			//			p.setValue(1, 1, 1, 1, 2.0 / 3.0);
@@ -481,10 +474,8 @@ double qvm = Math.sqrt(3.0 * this.getJ2(cv));
 
 			Tensor aux2 = id.sub3(nn.ijVECkl(nn));
 			Tensor d2fds2 = new Tensor(4);
-			
-		
-			d2fds2 = aux2.scale2(3.0 / (qvm * 2.0));
 
+			d2fds2 = aux2.scale2(3.0 / (qvm * 2.0));
 
 			return am.reduceToMatrix(d2fds2);
 		} else {
@@ -655,19 +646,21 @@ double qvm = Math.sqrt(3.0 * this.getJ2(cv));
 
 		return heissian;
 	}
-	
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
 	 * @return Matrix
 	 */
 	public IMatrix getp(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		
+
 		double qvm = Math.sqrt(3.0 * this.getJ2(cv));
-		
+
 		Tensor n = this.getInelasticGrad(am, mat, cv).scale2(Math.sqrt(2.0 / 3.0));
 		Tensor nn = n.ijVECkl(n);
 
@@ -677,7 +670,7 @@ double qvm = Math.sqrt(3.0 * this.getJ2(cv));
 		is.setTensor((d.ikVECjl(d)).getTensor());
 		Tensor ii = d.ijVECkl(d);
 		Tensor id = is.add2(ii.scale(-1.0 / 3.0));
-		
+
 		//		if (am instanceof PlaneStress) {
 		//			Tensor p = new Tensor(4);
 		//			p.setValue(1, 1, 1, 1, 2.0 / 3.0);
@@ -690,12 +683,12 @@ double qvm = Math.sqrt(3.0 * this.getJ2(cv));
 
 		Tensor aux2 = id.sub3(nn.ijVECkl(nn));
 		Tensor d2fds2 = new Tensor(4);
-		
+
 		double dGamma = (Double) cv.get(SLFEPCMVonMises.PLASTIC_MULTIPLIER);
-		d2fds2 = aux2.scale2(3.0 * dGamma/ (qvm * 2.0));
+		d2fds2 = aux2.scale2(3.0 * dGamma / (qvm * 2.0));
 		Tensor compliance = am.getComplianceTensor(mat.getPs());
 		Tensor p = compliance.add2(d2fds2);
-		
+
 		return am.reduceToMatrix(p);
 	}
 
