@@ -206,7 +206,7 @@ public class DrawFaceCirMouseCommand implements Command {
 		Circle curve = new Circle(center.getCoords(), vertex.getCoords());
 		Vertex v = dataStructure.getVertex(vertex.getCoords());
 		ConstructEdge opME = new ConstructEdge(dataStructure);
-		opME.addEdge(v, v, curve);
+		opME.addEdge(v, v, center, curve);
 
 		Edge edge = dataStructure.getEdgesList().getLast();
 

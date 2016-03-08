@@ -26,14 +26,18 @@
 package br.ufmg.dees.insane.commons.command;
 
 import java.io.File;
+import java.nio.file.FileSystems;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
+import java.nio.file.Path;
+import java.util.StringTokenizer;
 
 import javax.swing.JFileChooser;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.dialogs.XmlDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.persistence.HEDSPersistence;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to
@@ -47,37 +51,103 @@ public class LoadXmlCommand implements Command {
 
 	private InsaneInternalInterface parent;
 	private HalfEdgeDataStructure heds;
-	
+	private XmlDialog dlg = null;
+
 	private JFileChooser chooser = new JFileChooser();
-	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "igeo" }, "XML Files");
+	private String extension;
+	private final ExtensionFileFilter filterDeg = new ExtensionFileFilter(new String[] { "ideg" }, "Degeneration Files");
+	private final ExtensionFileFilter filterGeo = new ExtensionFileFilter(new String[] { "igeo" }, "Geometry Files");
+	private final ExtensionFileFilter filterMesh = new ExtensionFileFilter(new String[] { "imesh" }, "Mesh Files");
+	//	private final ExtensionFileFilter filterFrame = new ExtensionFileFilter(new String[] { "iframe" }, "Frame Files");
+
 
 	/**
 	 * the {@link Constructor#}.
 	 * @param parent the internal interface
+	 * @param extension the interface corresponding extension
 	 */
-
-	public LoadXmlCommand(InsaneInternalInterface parent) {
+	public LoadXmlCommand(InsaneInternalInterface parent, String extension) {
 		this.parent = parent;
+		this.extension = extension;
 	}
-	
+
 	/**
 	 * Open and draw the elements described on a XML file.
 	 */
-
 	public void execute() {
-		chooser.setFileFilter(filter);
+
+		// Set the file filter for the current interface and the choosable options.
+		if (extension == "ideg") { 
+			chooser.setFileFilter(filterDeg);
+			chooser.addChoosableFileFilter(filterMesh);
+			chooser.addChoosableFileFilter(filterGeo);
+			//			chooser.addChoosableFileFilter(filterFrame);
+		} else if (extension == "igeo") {
+			chooser.setFileFilter(filterGeo);
+			chooser.addChoosableFileFilter(filterMesh);
+			chooser.addChoosableFileFilter(filterDeg);
+			//			chooser.addChoosableFileFilter(filterFrame);
+		} else if (extension == "imesh") {
+			chooser.setFileFilter(filterMesh);
+			chooser.addChoosableFileFilter(filterGeo);
+			chooser.addChoosableFileFilter(filterDeg);
+			//			chooser.addChoosableFileFilter(filterFrame);
+			//		} else if (extension == "iframe") {
+			//			chooser.setFileFilter(filterFrame);
+			//			chooser.addChoosableFileFilter(filterGeo);
+			//			chooser.addChoosableFileFilter(filterDeg);
+			//			chooser.addChoosableFileFilter(filterMesh);
+		}
+
 		int returnVal = chooser.showOpenDialog(parent);
 		if (returnVal == JFileChooser.APPROVE_OPTION) {
-			File newdirPath = chooser.getSelectedFile();
 
-			heds = HEDSPersistence.fillInsaneFromFile(newdirPath);
+			String selectedExtension = chooser.getFileFilter().getDescription();
 
-			(((IView) parent.getView()).getController()).setModel(heds);
-			(((IView) parent.getView()).getController()).fit();
-			((IView) parent.getView()).getDrawingArea().recompose();
-			((IView) parent.getView()).getDrawingArea().display();
+			StringTokenizer st = new StringTokenizer(selectedExtension, ".");
+			selectedExtension = st.nextToken();
+			selectedExtension = st.nextToken(")");
+
+			boolean extensionBoolean = chooser.getSelectedFile().getAbsolutePath().endsWith(selectedExtension);
+
+			//Tests if the selected file exists.
+			File newdirPath = null;
+			Path path = FileSystems.getDefault().getPath(chooser.getSelectedFile().getAbsolutePath());
+			boolean ifFileExists = Files.exists(path, LinkOption.NOFOLLOW_LINKS);
+
+			if (extensionBoolean) {
+				if (ifFileExists) {
+					newdirPath = chooser.getSelectedFile();
+				} else {
+					System.out.println("File does not exist.");
+				}
+			} else {
+				path = FileSystems.getDefault().getPath(chooser.getSelectedFile().getAbsolutePath() + selectedExtension);
+				ifFileExists = Files.exists(path, LinkOption.NOFOLLOW_LINKS);
+
+				if (ifFileExists) {
+					newdirPath = new File(chooser.getSelectedFile().getAbsolutePath() + selectedExtension);
+				} else {
+					System.out.println("File does not exist.");
+				}
+			}
+
+			ProcessingXmlConstructor pxmlc = new ProcessingXmlConstructor(parent, heds);
+			pxmlc.setNewdirPath(newdirPath);
+
+			pxmlc.setIsLoad(true);
+
+			Thread threadProcessing = new Thread(pxmlc);
+
+			dlg = new XmlDialog(parent, threadProcessing, false);
+			pxmlc.setDlg(dlg);
+
+			threadProcessing.start();
+
 		}
+
 	}
+
 
 	/**
 	 * Impossible to undo - not implemented.
@@ -91,5 +161,6 @@ public class LoadXmlCommand implements Command {
 	 */
 	public void redo() {
 	}
+
 
 }

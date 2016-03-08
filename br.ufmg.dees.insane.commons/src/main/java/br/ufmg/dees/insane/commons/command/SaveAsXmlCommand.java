@@ -35,6 +35,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.dialogs.XmlDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.persistence.HEDSPersistence;
 
@@ -47,22 +48,44 @@ import br.ufmg.dees.insane.persistence.HEDSPersistence;
  * @since 2015
  */
 
-public class SaveAsXmlCommand implements Command {
+public class SaveAsXmlCommand implements Command, Runnable {
 
 	private InsaneInternalInterface parent;
 
 	private JFileChooser chooser = new JFileChooser();
-	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "igeo" }, "XML Files");
+
 	private String fileName;
 	private String parentPath;
+	private HEDSPersistence p;
+	private String extension;
+	private File newdirPath;
+	private int returnVal;
+	private final ExtensionFileFilter filterDeg = new ExtensionFileFilter(new String[] { "ideg" }, "Degeneration Files");
+	private final ExtensionFileFilter filterGeo = new ExtensionFileFilter(new String[] { "igeo" }, "Geometry Files");
+	private final ExtensionFileFilter filterMesh = new ExtensionFileFilter(new String[] { "imesh" }, "Mesh Files");
 
 	/**
 	 * the {@link Constructor#}.
 	 * 
 	 * @param parent the internal interface
+	 * @param extension the interface corresponding extension
 	 */
-	public SaveAsXmlCommand(InsaneInternalInterface parent) {
+	public SaveAsXmlCommand(InsaneInternalInterface parent, String extension) {
 		this.parent = parent;
+		this.extension = extension;
+	}
+
+	/**
+	 * the {@link Constructor#}.
+	 * 
+	 * @param parent the internal interface
+	 * @param extension the interface corresponding extension
+	 * @param p
+	 */
+	public SaveAsXmlCommand(InsaneInternalInterface parent, String extension, HEDSPersistence p) {
+		this.parent = parent;
+		this.extension = extension;
+		this.p = p;
 	}
 
 	/**
@@ -74,103 +97,85 @@ public class SaveAsXmlCommand implements Command {
 
 		while (!aux) {
 
-			chooser.setFileFilter(filter);
-			int returnVal = chooser.showSaveDialog(parent);
+			// Set the file filter for the current interface and the choosable options.
+			if (extension == "ideg") { 
+				chooser.setFileFilter(filterDeg);
+			} else if (extension == "igeo") {
+				chooser.setFileFilter(filterGeo);
+			} else if (extension == "imesh") {
+				chooser.setFileFilter(filterMesh);
+			}
+
+			chooser.setSelectedFile(new File(parent.getModelName()));
+
+			this.returnVal = chooser.showSaveDialog(parent);
 
 			if (returnVal == JFileChooser.APPROVE_OPTION) {
 				parentPath = chooser.getSelectedFile().getParent();
 				fileName = chooser.getSelectedFile().getName();
 
-				boolean extentionDEG = fileName.endsWith("-DEG.xml");
-				boolean extension = fileName.endsWith(".igeo");
+				this.parent.getModel().setValue("pathXml", parentPath + File.separator + fileName);
 
-				if (extentionDEG) {
-					int i = fileName.lastIndexOf('-');
+				boolean extensionBoolean = fileName.endsWith(extension);
+
+				if (extensionBoolean) {
+					int i = fileName.lastIndexOf('.');
 
 					if (i > 0 && i < fileName.length() - 1) {
 						fileName = fileName.substring(0, i);
 					}
-				} else {
-
-					if (extension) {
-						int i = fileName.lastIndexOf('.');
-
-						if (i > 0 && i < fileName.length() - 1) {
-							fileName = fileName.substring(0, i);
-						}
-					}
 				}
-				
-				Path path = FileSystems.getDefault().getPath(parentPath + File.separator + fileName);
-				HEDSPersistence p = new HEDSPersistence(parent.getView().getController().getModel(), parentPath + File.separator + fileName);
-				p.setExtension(".igeo");
-				p.setName(fileName);
 
-				boolean ifFileExistsDEG = Files.exists(path, LinkOption.NOFOLLOW_LINKS);
+				Path path = FileSystems.getDefault().getPath(parentPath + File.separator + fileName + "." + extension);
+				newdirPath = new File(parentPath + File.separator + fileName);
+				this.p = new HEDSPersistence(parent.getView().getController().getModel(), parentPath + File.separator + fileName);
+				this.p.setName(fileName);
+				p.setExtension("." + extension);
 
-				if (!ifFileExistsDEG) {
-					Path auxPath = FileSystems.getDefault().getPath(parentPath + File.separator + fileName + ".igeo");
-					boolean ifFileExists = Files.exists(auxPath, LinkOption.NOFOLLOW_LINKS);
+				boolean ifFileExists = Files.exists(path, LinkOption.NOFOLLOW_LINKS);
 
-					if (!ifFileExists) {
-						p.fillFile();
-						aux = true;
-					} else {
-						Object[] options = { "Yes", "No" };
-						int answer = JOptionPane.showOptionDialog(null, "The file already exists, do you wish to overwrite it?", "Warning Message - File already exists", JOptionPane.YES_NO_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, null);
-
-						if (answer == 0) {
-							p.fillFile();
-							aux = true;
-						} else {
-							answer = -1;
-							aux = false;
-						}
-					}
+				if (!ifFileExists) {
+					saveFile();
+					aux = true;
 				} else {
 					Object[] options = { "Yes", "No" };
 					int answer = JOptionPane.showOptionDialog(null, "The file already exists, do you wish to overwrite it?", "Warning Message - File already exists", JOptionPane.YES_NO_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, null);
 
 					if (answer == 0) {
-						p.fillFile();
+						saveFile();
 						aux = true;
 					} else {
-						answer = -1;
 						aux = false;
 					}
 				}
-			} else {
+			} else { 
 				aux = true;
 			}
 		}
+
 	}
 
 	/**
-	 * @return parent
+	 * save file.
 	 */
-	public InsaneInternalInterface getParent() {
-		return parent;
+	public void saveFile() {
+
+		ProcessingXmlConstructor pxmlc = new ProcessingXmlConstructor(parent);
+		Thread threadProcessing = new Thread(pxmlc);
+		pxmlc.setP(p);
+		pxmlc.setNewdirPath(newdirPath);
+		pxmlc.setIsSave(true);
+		XmlDialog dlg = new XmlDialog(parent, threadProcessing, false);
+		pxmlc.setDlg(dlg);
+		threadProcessing.start();	
 	}
 
-	/**
-	 * @return chooser
-	 */
-	public JFileChooser getChooser() {
-		return chooser;
-	}
 
 	/**
-	 * @return fileName
+	 * @return returnVal The value corresponding to the button chose by the user on the FileChooser.
 	 */
-	public String getFileName() {
-		return fileName;
-	}
-
-	/**
-	 * @return parentPath
-	 */
-	public String getParentPath() {
-		return parentPath;
+	public int getReturnVal() {
+		return returnVal;
 	}
 
 	/**
@@ -183,5 +188,12 @@ public class SaveAsXmlCommand implements Command {
 	 * Impossible to redo - not implemented.
 	 */
 	public void redo() {
+	}
+
+	/**
+	 * The run method.
+	 */
+	public void run() {
+		execute();
 	}
 }
