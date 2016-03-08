@@ -73,6 +73,21 @@ public class ValidateSAXStream {
 			return "Not validated! \n" + ex.getLocalizedMessage();
 		}
 	}
+	
+	/**
+	 * @param filename the command line arguments
+	 * @return a message
+	 */
+	public static String validateXmlHEDS(String filename) {
+		try {
+			String s = "insaneHEDS.xsd";
+			ValidateSAXStream vss = new ValidateSAXStream(s);
+			vss.validateSAXStream(vss.getSAXReader(), filename);
+			return "The Validation of " + filename + " is ok!";
+		} catch (Exception ex) {
+			return "Not validated! \n" + ex.getLocalizedMessage();
+			}
+	}
 
 	/** 
 	 * Validates SAXStream against the given schema. This function makes use 

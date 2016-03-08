@@ -197,44 +197,29 @@ public class DrawCBeamDialog2 extends JDialog {
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-			
+
 				double wThic = Double.parseDouble(fieldForWebThickness.getText());
 				double fThic = Double.parseDouble(fieldForFlangeThickness.getText());
 				double wLen = Double.parseDouble(fieldForWebLength.getText());
 				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
-				
+
 				//((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
-				
+
 				CCrossSectionGeometricModel cS = new CCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
-				
+
 				if (state.isZLocked()) {
 					for (int i = 0; i < cS.getDataStructure().getVerticesList().size(); i++) {
 						cS.getDataStructure().getVerticesList().get(i).getCoords().setZ(state.getZ());
 					}					
 				}
-				
-				
-//				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
-//				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setCrossSection(cS);
-//				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setCrossSection(cS);	
-//				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setCrossSection(cS);	
-//				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
-//				 ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-//				 ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
-//				 ((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
-//				
-//				close();
-				
+
 				((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).setModel(cS.getDataStructure());
-				((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).getEdgesComposer().getDataStructure().setEdgesList(cS.getDataStructure().getEdgesList());
-				((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).getFacesComposer().getDataStructure().setFacesList(cS.getDataStructure().getFacesList());
-				((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).getVertexComposer();			
 				((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).fit();
-				 ((IView) intFrame.getView()).getDrawingArea().recompose();
-				 ((IView) intFrame.getView()).getDrawingArea().display();
-							
+				((IView) intFrame.getView()).getDrawingArea().recompose();
+				((IView) intFrame.getView()).getDrawingArea().display();
+
 				close();
-				
+
 
 			}
 		});

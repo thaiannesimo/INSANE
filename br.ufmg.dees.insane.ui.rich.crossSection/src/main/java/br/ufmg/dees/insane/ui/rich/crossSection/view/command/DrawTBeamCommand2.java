@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDegeneration;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawTBeamDialog2;
 
@@ -50,6 +51,7 @@ public class DrawTBeamCommand2 implements Command {
 	 * Calls the dialog.
 	 */
 	public void execute() {
+		((IView) parent.getView()).getDrawingArea().removeAllCommands();
 				
 		DrawTBeamDialog2 dlg = new DrawTBeamDialog2(parent, false);
 		dlg.setVisible(true);		

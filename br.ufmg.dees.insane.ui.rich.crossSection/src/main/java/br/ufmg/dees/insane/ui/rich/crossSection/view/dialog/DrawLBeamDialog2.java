@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLViewState;
  */
 
 public class DrawLBeamDialog2 extends JDialog {
-	
+
 	//Variables declaration
 	private static final long serialVersionUID = 1L;
 	private ResourceBundle bundle;
@@ -74,10 +74,10 @@ public class DrawLBeamDialog2 extends JDialog {
 	//panels
 	private JPanel panel1;
 	private JPanel panel2;
-	
+
 	private InternalInterfaceDegeneration intFrame;
 	private GeoJOGLViewState state;
-		
+
 	/**
 	 * The Constructor method for this class.
 	 * @param parent the parent
@@ -90,14 +90,14 @@ public class DrawLBeamDialog2 extends JDialog {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
-	
+
 	/**
 	 * This method initializes the dialog.
 	 */
 	private void initComponents() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
-		
+
 		this.setSize(new Dimension(270, 160));
 		this.setPreferredSize(new Dimension(270, 160));
 		this.setMaximumSize(new Dimension(270, 160));
@@ -107,23 +107,23 @@ public class DrawLBeamDialog2 extends JDialog {
 		this.setTitle(bundle.getString("dlgDLBTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-	
+
 		getContentPane().setLayout(null);
-		
+
 		panel1 = new JPanel();
 		panel1.setLayout(null);
 		panel1.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDLBPPanel1"),
 				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel1.setBounds(5, 5, 110, 80);
 		getContentPane().add(panel1);
-		
+
 		panel2 = new JPanel();
 		panel2.setLayout(null);
 		panel2.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDLBPPanel2"),
 				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel2.setBounds(125, 5, 110, 80);
 		getContentPane().add(panel2);
-		
+
 		//labels
 		//flange thickness
 		labelFlangeThickness = new JLabel();
@@ -149,35 +149,35 @@ public class DrawLBeamDialog2 extends JDialog {
 		labelWebLength.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel2.add(labelWebLength);
 		labelWebLength.setBounds(10, 50, 40, 25);
-	
+
 		//fields
 		fieldForFlangeThickness = new DecimalField();
 		fieldForFlangeThickness.setText("0.0");
 		fieldForFlangeThickness.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel1.add(fieldForFlangeThickness);
 		fieldForFlangeThickness.setBounds(50, 20, 50, 25);
-		
+
 		fieldForWebThickness = new DecimalField();
 		fieldForWebThickness.setText("0.0");
 		fieldForWebThickness.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel1.add(fieldForWebThickness);
 		fieldForWebThickness.setBounds(50, 50, 50, 25);
-		
+
 		fieldForFlangeLength = new DecimalField();
 		fieldForFlangeLength.setText("0.0");
 		fieldForFlangeLength.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel2.add(fieldForFlangeLength);
 		fieldForFlangeLength.setBounds(50, 20, 50, 25);
-		
+
 		fieldForWebLength = new DecimalField();
 		fieldForWebLength.setText("0.0");
 		fieldForWebLength.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel2.add(fieldForWebLength);
 		fieldForWebLength.setBounds(50, 50, 50, 25);
-					
+
 		// OK button
 		okButton = new JButton();
-		
+
 		okButton.setText(bundle.getString("dlgDLBBtnOk"));
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
@@ -185,47 +185,32 @@ public class DrawLBeamDialog2 extends JDialog {
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-						
-			double wThic = Double.parseDouble(fieldForWebThickness.getText());
-			double fThic = Double.parseDouble(fieldForFlangeThickness.getText());
-			double wLen = Double.parseDouble(fieldForWebLength.getText());
-			double fLen = Double.parseDouble(fieldForFlangeLength.getText());
-									
-			LCrossSectionGeometricModel cS = new LCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
-			
-			if (state.isZLocked()) {
-				for (int i = 0; i < cS.getDataStructure().getVerticesList().size(); i++) {
-					cS.getDataStructure().getVerticesList().get(i).getCoords().setZ(state.getZ());
-				}					
-			}
-			
-//			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
-//			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setCrossSection(cS);
-//			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setCrossSection(cS);
-//			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setCrossSection(cS);	
-//			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
-//			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-//			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
-//						
-//			close();
-			
-			((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).setModel(cS.getDataStructure());
-			((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).getEdgesComposer().getDataStructure().setEdgesList(cS.getDataStructure().getEdgesList());
-			((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).getFacesComposer().getDataStructure().setFacesList(cS.getDataStructure().getFacesList());
-			((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).getVertexComposer();			
-			((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).fit();
-			 ((IView) intFrame.getView()).getDrawingArea().recompose();
-			 ((IView) intFrame.getView()).getDrawingArea().display();
-						
-			close();
-					
-			
-			
+
+				double wThic = Double.parseDouble(fieldForWebThickness.getText());
+				double fThic = Double.parseDouble(fieldForFlangeThickness.getText());
+				double wLen = Double.parseDouble(fieldForWebLength.getText());
+				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
+
+				LCrossSectionGeometricModel cS = new LCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
+
+				if (state.isZLocked()) {
+					for (int i = 0; i < cS.getDataStructure().getVerticesList().size(); i++) {
+						cS.getDataStructure().getVerticesList().get(i).getCoords().setZ(state.getZ());
+					}					
+				}
+
+				((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).setModel(cS.getDataStructure());
+				((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).fit();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
+				((IView) intFrame.getView()).getDrawingArea().display();
+
+				close();
+
 			}
 		});
-		
+
 		// Cancel button
-        cancelButton = new JButton();
+		cancelButton = new JButton();
 		cancelButton.setText(bundle.getString("dlgDLBBtnCancel"));
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(cancelButton);
@@ -236,9 +221,9 @@ public class DrawLBeamDialog2 extends JDialog {
 				close();
 			}
 		});
-				
+
 	} //end of initComponents
-	
+
 	/**
 	 * The method disposes this dialog.
 	 */
@@ -259,5 +244,5 @@ public class DrawLBeamDialog2 extends JDialog {
 	public void setState(GeoJOGLViewState state) {
 		this.state = state;
 	}
-	
+
 }

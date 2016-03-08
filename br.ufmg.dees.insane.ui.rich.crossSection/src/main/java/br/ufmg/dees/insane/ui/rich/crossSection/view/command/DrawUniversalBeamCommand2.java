@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDegeneration;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawUniversalBeamDialog2;
 
@@ -51,6 +52,7 @@ public class DrawUniversalBeamCommand2 implements Command {
 	 * 	Calls the dialog to draw the I beam.
 	 */
 	public void execute() {
+		((IView) parent.getView()).getDrawingArea().removeAllCommands();
 				
 		DrawUniversalBeamDialog2 dlg = new DrawUniversalBeamDialog2(parent, false);
 		dlg.setVisible(true);
