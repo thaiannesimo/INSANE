@@ -59,6 +59,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.Construct
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.commons.draw.VertexDraw;
 
 /**
  * A dialog to draw a circle. <br>
@@ -675,9 +676,10 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		
 		Circle curve = new Circle(center, p);
 		Vertex vertex = dataStructure.getVerticesList().getLast();
+		Vertex centralV = new Vertex(vertexID, center);
 		
 		ConstructEdge opME = new ConstructEdge(dataStructure);
-		opME.addEdge(vertex, vertex, curve);
+		opME.addEdge(vertex, vertex, centralV, curve);
 		Edge edge = dataStructure.getEdgesList().getLast();
 		
 		// kills the internal face and creates the hole on the original face
