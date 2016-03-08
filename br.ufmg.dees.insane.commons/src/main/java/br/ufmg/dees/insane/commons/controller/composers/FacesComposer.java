@@ -253,7 +253,7 @@ public class FacesComposer implements Composable {
 				}
 
 				// finish the face
-//				GLU.gluTessEndPolygon(tobj);
+				GLU.gluTessEndPolygon(tobj);
 				gl.glEndList();
 				GLU.gluDeleteTess(tobj);
 
