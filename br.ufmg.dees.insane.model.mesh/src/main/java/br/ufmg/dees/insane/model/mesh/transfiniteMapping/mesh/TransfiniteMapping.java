@@ -6,6 +6,7 @@ import java.util.LinkedList;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Group;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
@@ -99,21 +100,16 @@ public class TransfiniteMapping extends Mesh {
 						IPoint3d pEnd = face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getVEnd().getCoords();
 
 						try {
-							face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().setNParts(1);
+							face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().setNParts(100);
 							pIni = face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().getDiscrete()[0];
-							pEnd = face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().getDiscrete()[1];
+							pEnd = face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().getDiscrete()[100];
 						} catch (Exception e) {
 							// TODO: handle exception
-						}
-
-						Vertex vAux1Start = new Vertex();
-						Vertex vAux1End = new Vertex();
-						vAux1Start.setCoords(pIni);
-						vAux1End.setCoords(pEnd);
+						}						
 
 						boolean invert;
 
-						if (face.getLoopList().getFirst().getHalfEdgeList().get(t).getVertex().isTheSame(vAux1Start)) {
+						if (face.getLoopList().getFirst().getHalfEdgeList().get(t).getVertex().getCoords().isTheSame(pIni)) {
 							invert = false;
 						} else {
 							invert = true;
@@ -145,6 +141,11 @@ public class TransfiniteMapping extends Mesh {
 								curve.invert();
 								curveList[t] = curve;
 
+							} else if (face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof Group) {
+								Group curve = (Group) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
+								curve.invert();
+								curveList[t] = curve;
+
 							} else {
 								LinearCurve curve = new LinearCurve(pIni, pEnd);
 								curve.invert();
@@ -171,6 +172,10 @@ public class TransfiniteMapping extends Mesh {
 
 							} else if (face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof Arc) {
 								Arc curve = (Arc) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
+								curveList[t] = curve;
+
+							} else if (face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof Group) {
+								Group curve = (Group) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curveList[t] = curve;
 
 							} else {
@@ -220,21 +225,16 @@ public class TransfiniteMapping extends Mesh {
 						IPoint3d pEnd = faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getVEnd().getCoords();
 
 						try {
-							faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().setNParts(1);
+							faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().setNParts(100);
 							pIni = faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().getDiscrete()[0];
-							pEnd = faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().getDiscrete()[1];
+							pEnd = faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().getDiscrete()[100];
 						} catch (Exception e) {
 							// TODO: handle exception
 						}
 
-						Vertex vAux1Start = new Vertex();
-						Vertex vAux1End = new Vertex();
-						vAux1Start.setCoords(pIni);
-						vAux1End.setCoords(pEnd);
-
 						boolean invert;
 
-						if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getVertex().isTheSame(vAux1Start)) {
+						if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getVertex().getCoords().isTheSame(pIni)) {
 							invert = false;
 						} else {
 							invert = true;
@@ -266,6 +266,11 @@ public class TransfiniteMapping extends Mesh {
 								curve.invert();
 								curveList[t] = curve;
 
+							} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof Group) {
+								Group curve = (Group) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
+								curve.invert();
+								curveList[t] = curve;
+
 							} else {
 								LinearCurve curve = new LinearCurve(pIni, pEnd);
 								curve.invert();
@@ -292,6 +297,10 @@ public class TransfiniteMapping extends Mesh {
 
 							} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof Arc) {
 								Arc curve = (Arc) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
+								curveList[t] = curve;
+
+							} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof Group) {
+								Group curve = (Group) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curveList[t] = curve;
 
 							} else {

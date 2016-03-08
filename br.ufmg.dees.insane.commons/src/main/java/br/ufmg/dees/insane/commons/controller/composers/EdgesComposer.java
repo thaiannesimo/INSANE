@@ -30,10 +30,6 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
-import com.jogamp.opengl.GL2;
-import com.jogamp.opengl.GLAutoDrawable;
-import com.jogamp.opengl.util.gl2.GLUT;
-
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.draw.LineDraw;
@@ -44,6 +40,7 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Group;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -54,6 +51,10 @@ import br.ufmg.dees.insane.util.geometry.L3Curve;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
+
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
+import com.jogamp.opengl.util.gl2.GLUT;
 
 /**
  * This class composes an edge.
@@ -181,7 +182,7 @@ public class EdgesComposer implements Composable {
 						edgesList.add(lD);
 					}
 					shapeCurve = auxCurve;
-					
+
 					// composes a l3 curve
 				} else if (shapeCurve instanceof L3Curve) {
 					L3Curve auxCurve = (L3Curve) shapeCurve;
@@ -199,6 +200,19 @@ public class EdgesComposer implements Composable {
 					// composes a l4 curve
 				} else if (shapeCurve instanceof L4Curve) {
 					L4Curve auxCurve = (L4Curve) shapeCurve;
+					auxCurve.setNParts(100);
+					int np = auxCurve.getDiscrete().length;
+
+					for (int a = 0; a < (np - 1); a++) {
+						IPoint3d coord1 = auxCurve.getDiscrete()[a];
+						IPoint3d coord2 = auxCurve.getDiscrete()[a + 1];
+						LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
+						edgesList.add(lD);
+					}
+					shapeCurve = auxCurve;
+
+				} else if (shapeCurve instanceof Group) {
+					Group auxCurve = (Group) shapeCurve;
 					auxCurve.setNParts(100);
 					int np = auxCurve.getDiscrete().length;
 
@@ -350,7 +364,16 @@ public class EdgesComposer implements Composable {
 			for (int i = 0; i < edgesList.size(); i++) {
 				LineDraw draw = edgesList.get(i);
 				if (draw.contains(p) & !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-					controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
+					Edge edge = (Edge) draw.getRepresents();
+					controller.getSelectedEdgesList().add(edge);
+					if (edge.getValues().containsKey("group")) {
+						Group group = (Group) edge.getValue("group");
+						for (int j = 0; j < group.getEdgeList().size(); j++) {
+							if (!controller.getSelectedEdgesList().contains(group.getEdgeList().get(j))) {
+								controller.getSelectedEdgesList().add(group.getEdgeList().get(j));
+							}
+						}
+					}
 				} // end of "if"
 			} // end of "for"
 		} // end of "if"
@@ -362,9 +385,27 @@ public class EdgesComposer implements Composable {
 			for (int i = 0; i < edgesList.size(); i++) {
 				LineDraw draw = edgesList.get(i);
 				if (draw.contains(p) & !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-					controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
+					Edge edge = (Edge) draw.getRepresents();
+					controller.getSelectedEdgesList().add(edge);
+					if (edge.getValues().containsKey("group")) {
+						Group group = (Group) edge.getValue("group");
+						for (int j = 0; j < group.getEdgeList().size(); j++) {
+							if (!controller.getSelectedEdgesList().contains(group.getEdgeList().get(j))) {
+								controller.getSelectedEdgesList().add(group.getEdgeList().get(j));
+							}
+						}
+					}
 				} else if (draw.contains(p) & controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-					controller.getSelectedEdgesList().remove((Edge) draw.getRepresents());
+					Edge edge = (Edge) draw.getRepresents();
+					controller.getSelectedEdgesList().remove(edge);
+					if (edge.getValues().containsKey("group")) {
+						Group group = (Group) edge.getValue("group");
+						for (int j = 0; j < group.getEdgeList().size(); j++) {
+							if (controller.getSelectedEdgesList().contains(group.getEdgeList().get(j))) {
+								controller.getSelectedEdgesList().remove(group.getEdgeList().get(j));
+							}
+						}
+					}
 				}
 			} // end of "for"
 		} // end of "if"

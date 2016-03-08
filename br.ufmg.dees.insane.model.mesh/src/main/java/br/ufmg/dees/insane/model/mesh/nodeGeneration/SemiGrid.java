@@ -9,7 +9,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class SemiGrid {
 
 	private double d;
-	private double percentageTol = 0.77;
+	private double percentageTol = 0.7307;
 	private HalfEdgeDataStructure newDataStructure;
 	private Boundary boundary;
 	private LinkedList<IPoint3d> boundaryNodes = new LinkedList<IPoint3d>();

@@ -166,14 +166,14 @@ public class Boundary {
 
 				double edgeLenght = innerEdges.get(i).getLength();
 
-				int np = (int) Math.round(edgeLenght / l);
+				int np = (int) Math.round(edgeLenght / (l * 0.75));
 
 				if (np == 0) {
 					np = 1;
 				}
 				curve.setNParts(np);		
 
-				for (int k = 0; k <= np; k++) {					
+				for (int k = 0; k <= np; k++) {
 					originalDataStructure.getVerticesList().add(new Vertex("", curve.getDiscrete()[k]));				
 				}
 
@@ -360,14 +360,14 @@ public class Boundary {
 			if (originalDataStructure.getVerticesList().get(i).isCtrlVertex()) {
 				add = false;
 			}
-			for (int j = 0; j < newDataStructure.getVerticesList().size(); j++) {
-				if (originalDataStructure.getVerticesList().get(i).getCoords().distance(newDataStructure.getVerticesList().get(j).getCoords()) < 0.7 * l) {
-					add = false;
-					if (!add) {
-						break;
-					}
-				}
-			}
+//			for (int j = 0; j < newDataStructure.getVerticesList().size(); j++) {
+//				if (originalDataStructure.getVerticesList().get(i).getCoords().distance(newDataStructure.getVerticesList().get(j).getCoords()) < 0.7 * l) {
+//					add = false;
+//					if (!add) {
+//						break;
+//					}
+//				}
+//			}
 			if (add) {
 				add = checkBoundary(originalDataStructure.getVerticesList().get(i).getCoords());
 			}

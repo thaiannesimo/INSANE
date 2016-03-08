@@ -2140,6 +2140,18 @@ public class HalfEdgeDataStructure implements Serializable {
 				ConstructEdge opME = new ConstructEdge(newDataStructure);
 				opME.addEdge(p1, p4, l4);
 				edge = opME.getEdge();
+			} else if (curve instanceof Group) {
+				// copies the point 1
+				Vertex p1 = this.copyVertex(this.getVertex(((Group) e.getShapeCurve()).getPIni()));
+				newVerticesList.remove(this.getVertex(((Group) e.getShapeCurve()).getPIni()));
+				// copies the point 4
+				Vertex p4 = this.copyVertex(this.getVertex(((Group) e.getShapeCurve()).getPEnd()));
+				newVerticesList.remove(this.getVertex(((Group) e.getShapeCurve()).getPEnd()));
+				// makes a new l4 curve
+				//L4Curve l4 = new L4Curve(p1.getCoords(), ((L4Curve) e.getShapeCurve()).getP2(), ((L4Curve) e.getShapeCurve()).getP3(), p4.getCoords());
+				ConstructEdge opME = new ConstructEdge(newDataStructure);
+				opME.addEdge(p1, p4, e.getShapeCurve());
+				edge = opME.getEdge();
 			}
 
 			edge.setId(e.getId());

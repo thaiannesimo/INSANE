@@ -10,7 +10,7 @@ public class Cavendish {
 
 	private double d;
 	private int attemptsTol = 3;
-	private double tol = 0.8;
+	private double tol = 0.7307;
 	private HalfEdgeDataStructure newDataStructure;
 	private Boundary boundary;
 	private LinkedList<IPoint3d> boundaryNodes = new LinkedList<IPoint3d>();
@@ -183,17 +183,22 @@ public class Cavendish {
 							cont++;
 							break;
 						}
+						
+					} else {
+						
+						break;
+						
 					}
 
 					attempts++;
 
 				}
 
-				dy += d * tol / (Math.sqrt(2.0));
+				dy += d / (Math.sqrt(2.0));
 
 			} while (dy < yMax);
 
-			dx += d * tol / (Math.sqrt(2.0));
+			dx += d / (Math.sqrt(2.0));
 
 		} while (dx < xMax);
 
