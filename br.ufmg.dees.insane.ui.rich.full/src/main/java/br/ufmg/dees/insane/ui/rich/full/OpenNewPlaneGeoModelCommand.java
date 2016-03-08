@@ -34,6 +34,7 @@ import java.io.ObjectOutputStream;
 import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.WindowConstants;
 
@@ -58,6 +59,7 @@ public class OpenNewPlaneGeoModelCommand implements Command {
 	private InsaneInterface frame;
 	private JFileChooser fileChooser;
 	private ResourceBundle bundle;
+	private JFrame jFrame;
 
 	private NewStartMenuDialog dialog;
 	private boolean hasDialog;
@@ -86,37 +88,41 @@ public class OpenNewPlaneGeoModelCommand implements Command {
 	 */
 	public void execute() {
 
-//		if (ModelList.getModelList().size() == 0) {
-			fileChooser = new JFileChooser();
-			String s = bundle.getString("dlgModelName_msg1");
-			fileChooser.setSelectedFile(new File(s));
-			fileChooser.setFileFilter(new ExtensionFileFilter("igeo", "INSANE-PREP Files"));
-			fileChooser.setDialogTitle(bundle.getString("dlgModelName_msg0"));
-			fileChooser.setApproveButtonText(bundle.getString("btnOk"));
+		//		if (ModelList.getModelList().size() == 0) {
+		fileChooser = new JFileChooser();
+		String s = bundle.getString("dlgModelName_msg1");
+		fileChooser.setSelectedFile(new File(s));
+		fileChooser.setFileFilter(new ExtensionFileFilter("igeo", "INSANE-PREP Files"));
+		fileChooser.setDialogTitle(bundle.getString("dlgModelName_msg0"));
+		fileChooser.setApproveButtonText(bundle.getString("btnOk"));
 
-			int optionButton = fileChooser.showDialog(frame, null);
+		int optionButton = fileChooser.showDialog(frame, null);
 
-			if (optionButton == JFileChooser.APPROVE_OPTION) {
-				String modelName = fileChooser.getSelectedFile().getName();
-				String path = fileChooser.getSelectedFile().getPath();
-				frame.setPath(path);
-				
-				PlaneInternalInterfaceGeo intFrame = new PlaneInternalInterfaceGeo();
-				intFrame.setPath(path);
-				intFrame.setModelName(modelName);
-				
-				((PlaneInternalInterfaceGeo) intFrame).getModel().setId(modelName);
+		if (optionButton == JFileChooser.APPROVE_OPTION) {
+			String modelName = fileChooser.getSelectedFile().getName();
+			String path = fileChooser.getSelectedFile().getPath();
+			frame.setPath(path);
 
-				// Saving the model.
-				save(intFrame, path, modelName);
+			PlaneInternalInterfaceGeo intFrame = new PlaneInternalInterfaceGeo();
+			intFrame.setPath(path);
+			intFrame.setModelName(modelName);
 
-				// Opening a dialog to set the limits.
-//				GridSettingsDialog dlg = new GridSettingsDialog(intFrame);
-//				dlg.setVisible(true);
-				
-//			} else {
-//				this.frame.getStatusBar().addText(bundle.getString("cmdNew_msg3"));
-//			}
+			((PlaneInternalInterfaceGeo) intFrame).getModel().setId(modelName);
+
+			// Saving the model.
+			save(intFrame, path, modelName);
+
+			// Opening a dialog to set the limits.
+			//				GridSettingsDialog dlg = new GridSettingsDialog(intFrame);
+			//				dlg.setVisible(true);
+
+			//			} else {
+			//				this.frame.getStatusBar().addText(bundle.getString("cmdNew_msg3"));
+			//			}
+
+			if (hasDialog) {
+				this.dialog.dispose();
+			}
 		}
 	}
 
@@ -206,7 +212,7 @@ public class OpenNewPlaneGeoModelCommand implements Command {
 					modelFile.mkdir();
 
 					FileOutputStream serialStream = new FileOutputStream(path + File.separator + label + ".igeo");
-//					parent.setPath(path + File.separator + label + ".igeo");
+					//					parent.setPath(path + File.separator + label + ".igeo");
 					ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
 					HalfEdgeDataStructure dataStructure = ((IView) parent.getView()).getController().getModel();

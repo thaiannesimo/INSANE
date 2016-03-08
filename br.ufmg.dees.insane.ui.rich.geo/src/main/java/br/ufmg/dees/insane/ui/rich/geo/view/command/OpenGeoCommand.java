@@ -62,7 +62,7 @@ public class OpenGeoCommand implements Command {
 		this.owner = (InsaneInterface)this.parent.getOwner();
 		fileChooser.setFileFilter(filter);
 	}
-	
+
 	/**
 	 * @param owner insane interface
 	 */
@@ -82,7 +82,8 @@ public class OpenGeoCommand implements Command {
 			if (returnVal == JFileChooser.APPROVE_OPTION) {
 				File newdirPath = fileChooser.getSelectedFile();
 
-				heds = HEDSPersistence.fillInsaneFromFile(newdirPath);
+				HEDSPersistence hedsP = new HEDSPersistence();
+				heds = hedsP.fillInsaneFromFile(newdirPath);
 
 				(((IView) parent.getView()).getController()).setModel(heds);
 				(((IView) parent.getView()).getController()).fit();
@@ -95,7 +96,8 @@ public class OpenGeoCommand implements Command {
 			if (returnVal == JFileChooser.APPROVE_OPTION) {
 				File newdirPath = fileChooser.getSelectedFile();
 
-				heds = HEDSPersistence.fillInsaneFromFile(newdirPath);
+				HEDSPersistence hedsP = new HEDSPersistence();
+				heds = hedsP.fillInsaneFromFile(newdirPath);
 
 				this.parent = new PlaneInternalInterfaceGeo();
 				this.owner.addInternalFrame(parent);

@@ -8,7 +8,6 @@
 		<xs:complexType>
 			<xs:all>
 				<xs:element minOccurs="1" ref="DataStructure"/>				
-
 			</xs:all>
 		</xs:complexType>
 	</xs:element>
@@ -19,13 +18,12 @@
 	<xs:element name="DataStructure">
 		<xs:complexType>
 			<xs:all>
-				
 				<xs:element minOccurs="1" ref="VertexList"/>
 				<xs:element minOccurs="0" ref="EdgeList"/>
 				<xs:element minOccurs="0" ref="FaceList"/>
 				<xs:element minOccurs="0" ref="SolidList"/>
-
 			</xs:all>
+			<xs:attribute name="name" type="xs:string" use="required"/>
 		</xs:complexType>
 	</xs:element>
 	
@@ -65,14 +63,15 @@
 	<xs:element name="Edge">
 		<xs:complexType>
 			<xs:all>
-				<xs:element ref="Incidence"/>				
+				<xs:element ref="VertexIncidence"/>
+				<xs:element ref="Shape"/>				
 			</xs:all>
 			<xs:attribute name="label" type="xs:string" use="required"/>
-			<xs:attribute name="shape" type="xs:string" use="optional"/>
 		</xs:complexType>
 	</xs:element>
 
-	<xs:element name="Incidence" type="xs:string"/>	
+	<xs:element name="VertexIncidence" type="xs:string"/>	
+	<xs:element name="Shape" type="xs:string"/>
 	
 	<!-- ************************************************************************************************************************** -->
 	<!-- XML Schema for FACE_LIST -->
@@ -87,15 +86,16 @@
 	
 	<xs:element name="Face">
 		<xs:complexType>
-			<xs:all>
-				<xs:element ref="Incidence"/>
-			</xs:all>
+			<xs:sequence>
+				<xs:element maxOccurs="1" minOccurs="0" ref="EdgeIncidence"/>
+				<xs:element maxOccurs="unbounded" minOccurs="0" ref="Hole"/>
+			</xs:sequence>
 			<xs:attribute name="label" type="xs:string" use="required"/>
-			<xs:element minOccurs="0" maxOccurs="unbounded" ref="hole"/>
 		</xs:complexType>
 	</xs:element>
 
-	<xs:element name="hole" type="xs:string"/>
+	<xs:element name="EdgeIncidence" type="xs:string"/>
+	<xs:element name="Hole" type="xs:string"/>
 	
 	<!-- ************************************************************************************************************************** -->
 	<!-- XML Schema for SOLID_LIST -->
@@ -111,11 +111,12 @@
 	<xs:element name="Solid">
 		<xs:complexType>
 			<xs:all>
-				<xs:element ref="Incidence"/>				
+				<xs:element ref="FaceIncidence"/>				
 			</xs:all>
 			<xs:attribute name="label" type="xs:string" use="required"/>
 		</xs:complexType>
 	</xs:element>
 
+	<xs:element name="FaceIncidence" type="xs:string"/>	
 
 </xs:schema>

@@ -128,7 +128,7 @@ public class GeneratingMeshDialog extends JDialog implements ActionListener, Run
 		getContentPane().add(progressBar);
 
 
-		// close button
+		// cancel button
 		cancelButton = new JButton();
 		cancelButton.setText("Cancel");
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));

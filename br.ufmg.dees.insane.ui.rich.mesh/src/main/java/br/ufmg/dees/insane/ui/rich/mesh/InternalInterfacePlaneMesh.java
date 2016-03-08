@@ -49,15 +49,18 @@ import br.ufmg.dees.insane.commons.CmdButton;
 import br.ufmg.dees.insane.commons.CmdMenu;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.CancelCommand;
+import br.ufmg.dees.insane.commons.command.CloseAndSaveCommand;
 import br.ufmg.dees.insane.commons.command.ColorSettingsCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.command.CopyObjectsCommand;
 import br.ufmg.dees.insane.commons.command.DrawingAreaSettingsCommand;
+import br.ufmg.dees.insane.commons.command.ExitAndSaveCommand;
 import br.ufmg.dees.insane.commons.command.GridSettingsCommand;
 import br.ufmg.dees.insane.commons.command.HideSelectionCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.ListElementsCommand;
+import br.ufmg.dees.insane.commons.command.LoadXmlCommand;
 import br.ufmg.dees.insane.commons.command.MirrorObjectCommand;
 import br.ufmg.dees.insane.commons.command.MoveEdgeCommand;
 import br.ufmg.dees.insane.commons.command.MoveObjectsCommand;
@@ -67,6 +70,8 @@ import br.ufmg.dees.insane.commons.command.OffsetObjectCommand;
 import br.ufmg.dees.insane.commons.command.RedrawCommand;
 import br.ufmg.dees.insane.commons.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.commons.command.RotateObjectCommand;
+import br.ufmg.dees.insane.commons.command.SaveAsXmlCommand;
+import br.ufmg.dees.insane.commons.command.SaveXmlCommand;
 import br.ufmg.dees.insane.commons.command.ScaleObjectCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllEdgesCommand;
@@ -111,17 +116,13 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshJOGLController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLViewState;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.ChooseAnalysisModelCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideAndCreateMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.GenerateGridBasedMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.GenerateRandomMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.GenerateRandomMeshVariableDistanceCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.PointBasedRefinementCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetDivisionsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetNodalDistanceCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DefineMeshTypeDialog;
 
 /**
  * Class represents a Internal Internal frame for generate mesh in plane domains.
@@ -131,6 +132,8 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DefineMeshTypeDialog;
 public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements InternalFrameListener {
 
 	private static final long serialVersionUID = 1L;
+	
+	private String extension = "imesh";
 
 	private IView view = new MeshJOGLView(this);
 	private Locale currentLocale;
@@ -138,9 +141,12 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 	private static DecimalField dcfAngIncr = new DecimalField();
 
 	// File Commands
-	private Command cmdOpenMesh = new OpenMeshCommand(this);
-	private Command cmdSaveFile = new SaveMeshCommand(this);
-	private Command cmdSaveFileAs = new SaveMeshCommand(this);
+	private Command cmdClose = new CloseAndSaveCommand(this, this.extension);
+	private Command cmdExit = new ExitAndSaveCommand(this, this.extension);
+	private Command cmdSaveFile = new SaveXmlCommand(this, this.extension);
+	private Command cmdSaveFileAs = new SaveAsXmlCommand(this, this.extension);
+	private Command cmdOpenMesh = new LoadXmlCommand(this, this.extension);
+
 
 	// Windows Commands
 	private Command cmdTileView;
@@ -183,15 +189,15 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 	private Command cmdOffset = new OffsetObjectCommand(this);
 	private Command cmdMoveEdge = new MoveEdgeCommand(this);
 	private Command cmdMoveVertex = new MoveVertexCommand(this);
-//	private Command cmdBreakAt = new BreakEdgeUsingVertexCommand(this);
-//	private Command cmdBreakRelative = new BreakEdgeRelativeCommand(this);
-//	private Command cmdBreakAtLineInters = new BreakEdgeAtIntersectionCommand(this);
-//	private Command cmdJoinFrames = new JoinEdgesCommand(this);
-//	private Command cmdDivideFrames = new DivideEdgesCommand(this);
-//	private Command cmdMakeHole = new MakePolygonalHoleCommand(this);
-//	private Command cmdMakeCircularHole = new MakeCircularHoleCommand(this);
-//	private Command cmdMakeRetangularHole = new MakeRectangularHoleCommand(this);
-//	private Command cmdRemoveHole = new RemoveHoleCommand(this);
+	//	private Command cmdBreakAt = new BreakEdgeUsingVertexCommand(this);
+	//	private Command cmdBreakRelative = new BreakEdgeRelativeCommand(this);
+	//	private Command cmdBreakAtLineInters = new BreakEdgeAtIntersectionCommand(this);
+	//	private Command cmdJoinFrames = new JoinEdgesCommand(this);
+	//	private Command cmdDivideFrames = new DivideEdgesCommand(this);
+	//	private Command cmdMakeHole = new MakePolygonalHoleCommand(this);
+	//	private Command cmdMakeCircularHole = new MakeCircularHoleCommand(this);
+	//	private Command cmdMakeRetangularHole = new MakeRectangularHoleCommand(this);
+	//	private Command cmdRemoveHole = new RemoveHoleCommand(this);
 
 	// Select Commands
 	private Command cmdSelectObj = new SelectMouseCommand(this);
@@ -396,12 +402,12 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 	private static CmdButton btnMirror = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mirror.gif")));
 	private static CmdButton btnRotate = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rotate16.gif")));
 	private static CmdButton btnScale = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
-//	private static CmdButton btnBreakRelative = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
-//	private static CmdButton btnDivide = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
-//	private static CmdButton btnUndo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
-//	private static CmdButton btnRedo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));
+	//	private static CmdButton btnBreakRelative = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
+	//	private static CmdButton btnDivide = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
+	//	private static CmdButton btnUndo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
+	//	private static CmdButton btnRedo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));
 	private static CmdButton btnParalela = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Offset.gif")));
-//	private static CmdButton btnMakeHole = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hole.gif")));
+	//	private static CmdButton btnMakeHole = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hole.gif")));
 
 	// ToolBar Inquiry
 	private static JToolBar inquiryToolBar = new JToolBar();
@@ -658,7 +664,12 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 
 	/** Makes the File menu with its components. */
 	private void setMenuFile() {
-
+		InsaneInterface frame = (InsaneInterface) this.getOwner();
+		frame.getItemSave().setCommand(cmdSaveFile);
+		frame.getItemSaveAs().setCommand(cmdSaveFileAs);
+		frame.getItemClose().setCommand(cmdClose);
+		frame.getItemExit().setCommand(cmdExit);
+		frame.getItemOpenMesh().setCommand(cmdOpenMesh);
 	}
 
 	/** {@inheritDoc} */
@@ -790,51 +801,51 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		btnSelectClear.setToolTipText(bundle.getString("uiUnselectAll"));
 
 		// Menu and Toolbar Modify
-//		menuModify.setText(bundle.getString("uiMnuModify"));
+		//		menuModify.setText(bundle.getString("uiMnuModify"));
 		modifyToolBar.setName(bundle.getString("uiModifyToolBar"));
-//
-//		itemOffset.setText(bundle.getString("uiParallel"));
-//		btnParalela.setToolTipText(bundle.getString("uiParallel"));
-//
-//		itemCopyObj.setText(bundle.getString("uiCopyObj"));
+		//
+		//		itemOffset.setText(bundle.getString("uiParallel"));
+		//		btnParalela.setToolTipText(bundle.getString("uiParallel"));
+		//
+		//		itemCopyObj.setText(bundle.getString("uiCopyObj"));
 		btnCopyObj.setToolTipText(bundle.getString("uiCopyObj"));
-//
-//		itemMoveObj.setText(bundle.getString("uiMoveObj"));
+		//
+		//		itemMoveObj.setText(bundle.getString("uiMoveObj"));
 		btnMoveObj.setToolTipText(bundle.getString("uiMoveObj"));
-//
-//		itemMoveEdge.setText(bundle.getString("uiMove"));
+		//
+		//		itemMoveEdge.setText(bundle.getString("uiMove"));
 		btnMoveE.setToolTipText(bundle.getString("uiMove"));
-//
-//		itemMoveVertex.setText(bundle.getString("uiMoveNodes"));
+		//
+		//		itemMoveVertex.setText(bundle.getString("uiMoveNodes"));
 		btnMoveV.setToolTipText(bundle.getString("uiMoveNodes"));
-//
-//		itemStretch.setText(bundle.getString("uiStretch"));
+		//
+		//		itemStretch.setText(bundle.getString("uiStretch"));
 		btnStretch.setToolTipText(bundle.getString("uiStretch"));
-//
-//		itemJoinFrames.setText(bundle.getString("uiJoin"));
-//		itemDivide.setText(bundle.getString("uiDivide"));
-//
-//		itemMirror.setText(bundle.getString("uiReflexion"));
+		//
+		//		itemJoinFrames.setText(bundle.getString("uiJoin"));
+		//		itemDivide.setText(bundle.getString("uiDivide"));
+		//
+		//		itemMirror.setText(bundle.getString("uiReflexion"));
 		btnMirror.setToolTipText(bundle.getString("uiReflexion"));
-//
-//		itemRotate.setText(bundle.getString("uiRotation"));
+		//
+		//		itemRotate.setText(bundle.getString("uiRotation"));
 		btnRotate.setToolTipText(bundle.getString("uiRotation"));
-//
-//		itemScale.setText(bundle.getString("uiScale"));
+		//
+		//		itemScale.setText(bundle.getString("uiScale"));
 		btnScale.setToolTipText(bundle.getString("uiScale"));
-//
-//		itemMakeHole.setText(bundle.getString("uiMakeHole"));
-//		btnMakeHole.setToolTipText(bundle.getString("uiMakeHole"));
-//
-//		itemMakeHoleCir.setText(bundle.getString("uiMakeHoleCir"));
-//		itemMakeHoleRet.setText(bundle.getString("uiMakeHoleRet"));
-//		itemRemoveHole.setText(bundle.getString("uiRemoveHole"));
-//
-//		itemMakeRegion.setText(bundle.getString("uiRegion"));
-//		btnRegion.setToolTipText(bundle.getString("uiRegion"));
-//
-//		itemDivide.setText(bundle.getString("uiDivide"));
-//		btnDivide.setToolTipText(bundle.getString("uiDivide"));
+		//
+		//		itemMakeHole.setText(bundle.getString("uiMakeHole"));
+		//		btnMakeHole.setToolTipText(bundle.getString("uiMakeHole"));
+		//
+		//		itemMakeHoleCir.setText(bundle.getString("uiMakeHoleCir"));
+		//		itemMakeHoleRet.setText(bundle.getString("uiMakeHoleRet"));
+		//		itemRemoveHole.setText(bundle.getString("uiRemoveHole"));
+		//
+		//		itemMakeRegion.setText(bundle.getString("uiRegion"));
+		//		btnRegion.setToolTipText(bundle.getString("uiRegion"));
+		//
+		//		itemDivide.setText(bundle.getString("uiDivide"));
+		//		btnDivide.setToolTipText(bundle.getString("uiDivide"));
 
 		// Menu View
 		menuView.setText(bundle.getString("uiMnuView"));
@@ -1263,41 +1274,41 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		// itemBreak.addActionListener(this);
 
 		//if (meshType.equalsIgnoreCase("transfiniteMapping")) {
-			menuMesh.add(itemDivideFramed);
-			itemDivideFramed.removeListeners();
-			itemDivideFramed.setCommand(cmdSetDivisions);
-			itemDivideFramed.addActionListener(this);
+		menuMesh.add(itemDivideFramed);
+		itemDivideFramed.removeListeners();
+		itemDivideFramed.setCommand(cmdSetDivisions);
+		itemDivideFramed.addActionListener(this);
 
-			menuMesh.add(itemDivideAndCreateMesh);
-			itemDivideAndCreateMesh.removeListeners();
-			itemDivideAndCreateMesh.setCommand(cmdDivideAndCreateMesh);
-			itemDivideAndCreateMesh.addActionListener(this);
+		menuMesh.add(itemDivideAndCreateMesh);
+		itemDivideAndCreateMesh.removeListeners();
+		itemDivideAndCreateMesh.setCommand(cmdDivideAndCreateMesh);
+		itemDivideAndCreateMesh.addActionListener(this);
 		//}
 
 		//if (meshType.equalsIgnoreCase("randomNodeGeneration")) {
-			menuMesh.add(itemCavendish);
-			itemCavendish.removeListeners();
-			itemCavendish.setCommand(cmdCavendish);
-			itemCavendish.addActionListener(this);
+		menuMesh.add(itemCavendish);
+		itemCavendish.removeListeners();
+		itemCavendish.setCommand(cmdCavendish);
+		itemCavendish.addActionListener(this);
 		//}
 
 		//if (meshType.equalsIgnoreCase("randomNodeGenerationVariableDistance")) {
-			menuMesh.add(itemSetNodalDistance);
-			itemSetNodalDistance.removeListeners();
-			itemSetNodalDistance.setCommand(cmdSetNodalDistance);
-			itemSetNodalDistance.addActionListener(this);
+		menuMesh.add(itemSetNodalDistance);
+		itemSetNodalDistance.removeListeners();
+		itemSetNodalDistance.setCommand(cmdSetNodalDistance);
+		itemSetNodalDistance.addActionListener(this);
 
-			menuMesh.add(itemCavendishVD);
-			itemCavendishVD.removeListeners();
-			itemCavendishVD.setCommand(cmdVDCavendish);
-			itemCavendishVD.addActionListener(this);
+		menuMesh.add(itemCavendishVD);
+		itemCavendishVD.removeListeners();
+		itemCavendishVD.setCommand(cmdVDCavendish);
+		itemCavendishVD.addActionListener(this);
 		//}
 
 		//if (meshType.equalsIgnoreCase("gridBased")) {
-			menuMesh.add(itemGridBased);
-			itemGridBased.removeListeners();
-			itemGridBased.setCommand(cmdGridBased);
-			itemGridBased.addActionListener(this);
+		menuMesh.add(itemGridBased);
+		itemGridBased.removeListeners();
+		itemGridBased.setCommand(cmdGridBased);
+		itemGridBased.addActionListener(this);
 		//}
 
 		menuMesh.addSeparator();
@@ -1310,10 +1321,10 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 
 		menuMesh.addSeparator();
 
-//		menuMesh.add(itemSetAttributes);
-//		itemSetAttributes.removeListeners();
-//		itemSetAttributes.setCommand(cmdSetAttributes);
-//		itemSetAttributes.addActionListener(this);
+		//		menuMesh.add(itemSetAttributes);
+		//		itemSetAttributes.removeListeners();
+		//		itemSetAttributes.setCommand(cmdSetAttributes);
+		//		itemSetAttributes.addActionListener(this);
 
 		menuMesh.addSeparator();
 
@@ -1336,6 +1347,12 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 	private JToolBar getToolBarFile() {
 		fileToolBar.removeAll();
 		fileToolBar.setFloatable(true);
+
+		fileToolBar.add(btnOpen);
+		setDimensionButtons(btnOpen);
+		btnOpen.removeListeners();
+		btnOpen.setCommand(cmdOpenMesh);
+		btnOpen.addActionListener(this);
 
 		fileToolBar.add(btnOpen);
 		setDimensionButtons(btnOpen);
@@ -1405,70 +1422,70 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		// btnBreak.addActionListener(this);
 
 		//if (meshType.equalsIgnoreCase("transfiniteMapping")) {
-			meshToolBar.add(btnDivideFramed);
-			setDimensionButtons(btnDivideFramed);
-			btnDivideFramed.removeListeners();
-			btnDivideFramed.setCommand(cmdSetDivisions);
-			btnDivideFramed.addActionListener(this);
+		meshToolBar.add(btnDivideFramed);
+		setDimensionButtons(btnDivideFramed);
+		btnDivideFramed.removeListeners();
+		btnDivideFramed.setCommand(cmdSetDivisions);
+		btnDivideFramed.addActionListener(this);
 
-			meshToolBar.add(btnDivideAndCreateMesh);
-			setDimensionButtons(btnDivideAndCreateMesh);
-			btnDivideAndCreateMesh.removeListeners();
-			btnDivideAndCreateMesh.setCommand(cmdDivideAndCreateMesh);
-			btnDivideAndCreateMesh.addActionListener(this);
+		meshToolBar.add(btnDivideAndCreateMesh);
+		setDimensionButtons(btnDivideAndCreateMesh);
+		btnDivideAndCreateMesh.removeListeners();
+		btnDivideAndCreateMesh.setCommand(cmdDivideAndCreateMesh);
+		btnDivideAndCreateMesh.addActionListener(this);
 
-			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getEdgeVisualizable().setMarkOn(true);
-			this.getView().getDrawingArea().recompose();
-			this.getView().getDrawingArea().display();
+		((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getEdgeVisualizable().setMarkOn(false);
+		this.getView().getDrawingArea().recompose();
+		this.getView().getDrawingArea().display();
 		//}
 
-			meshToolBar.addSeparator();
+		meshToolBar.addSeparator();
 
 		//if (meshType.equalsIgnoreCase("randomNodeGeneration")) {
-			meshToolBar.add(btnCavendish);
-			setDimensionButtons(btnCavendish);
-			btnCavendish.removeListeners();
-			btnCavendish.setCommand(cmdCavendish);
-			btnCavendish.addActionListener(this);
+		meshToolBar.add(btnCavendish);
+		setDimensionButtons(btnCavendish);
+		btnCavendish.removeListeners();
+		btnCavendish.setCommand(cmdCavendish);
+		btnCavendish.addActionListener(this);
 
-//			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getEdgeVisualizable().setMarkOn(false);
-//			this.getView().getDrawingArea().recompose();
-//			this.getView().getDrawingArea().display();
+		//			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getEdgeVisualizable().setMarkOn(false);
+		//			this.getView().getDrawingArea().recompose();
+		//			this.getView().getDrawingArea().display();
 		//}
-			
-			meshToolBar.addSeparator();
+
+		meshToolBar.addSeparator();
 
 		//if (meshType.equalsIgnoreCase("randomNodeGenerationVariableDistance")) {
-			meshToolBar.add(btnSetNodalDistance);
-			setDimensionButtons(btnSetNodalDistance);
-			btnSetNodalDistance.removeListeners();
-			btnSetNodalDistance.setCommand(cmdSetNodalDistance);
-			btnSetNodalDistance.addActionListener(this);
+		meshToolBar.add(btnSetNodalDistance);
+		setDimensionButtons(btnSetNodalDistance);
+		btnSetNodalDistance.removeListeners();
+		btnSetNodalDistance.setCommand(cmdSetNodalDistance);
+		btnSetNodalDistance.addActionListener(this);
 
-			meshToolBar.add(btnCavendishVD);
-			setDimensionButtons(btnCavendishVD);
-			btnCavendishVD.removeListeners();
-			btnCavendishVD.setCommand(cmdVDCavendish);
-			btnCavendishVD.addActionListener(this);
+		meshToolBar.add(btnCavendishVD);
+		setDimensionButtons(btnCavendishVD);
+		btnCavendishVD.removeListeners();
+		btnCavendishVD.setCommand(cmdVDCavendish);
+		btnCavendishVD.addActionListener(this);
 
-			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getVertexVisualizable().setIsOn(true);
-//			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getEdgeVisualizable().setMarkOn(false);
-//			this.getView().getDrawingArea().recompose();
-//			this.getView().getDrawingArea().display();
+		((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getVertexVisualizable().setIsOn(true);
+		//			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getEdgeVisualizable().setMarkOn(false);
+		//			this.getView().getDrawingArea().recompose();
+		//			this.getView().getDrawingArea().display();
 		//}
-			
-			meshToolBar.addSeparator();
+
+		meshToolBar.addSeparator();
 
 		//if (meshType.equalsIgnoreCase("gridBased")) {
-			meshToolBar.add(btnGridBased);
-			setDimensionButtons(btnGridBased);
-			btnGridBased.removeListeners();
-			btnGridBased.setCommand(cmdGridBased);
-			btnGridBased.addActionListener(this);
+		meshToolBar.add(btnGridBased);
+		setDimensionButtons(btnGridBased);
+		btnGridBased.removeListeners();
+		btnGridBased.setCommand(cmdGridBased);
+		btnGridBased.addActionListener(this);
 
-//			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getEdgeVisualizable().setMarkOn(false);
-//			this.getView().getDrawingArea().recompose();
-//			this.getView().getDrawingArea().display();
+		//			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getEdgeVisualizable().setMarkOn(false);
+		//			this.getView().getDrawingArea().recompose();
+		//			this.getView().getDrawingArea().display();
 		//}
 
 		meshToolBar.addSeparator();
@@ -1481,11 +1498,11 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 
 		meshToolBar.addSeparator();
 
-//		meshToolBar.add(btnSetAttributes);
-//		setDimensionButtons(btnSetAttributes);
-//		btnSetAttributes.removeListeners();
-//		btnSetAttributes.setCommand(cmdSetAttributes);
-//		btnSetAttributes.addActionListener(this);
+		//		meshToolBar.add(btnSetAttributes);
+		//		setDimensionButtons(btnSetAttributes);
+		//		btnSetAttributes.removeListeners();
+		//		btnSetAttributes.setCommand(cmdSetAttributes);
+		//		btnSetAttributes.addActionListener(this);
 
 		return meshToolBar;
 	}
@@ -1773,29 +1790,29 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		btnScale.setCommand(cmdScale);
 		btnScale.addActionListener(this);
 
-//		modifyToolBar.add(btnDivide);
-//		setDimensionButtons(btnDivide);
-//		btnDivide.removeListeners();
-//		btnDivide.setCommand(cmdDivideFrames);
-//		btnDivide.addActionListener(this);
-//
-//		modifyToolBar.add(btnBreakRelative);
-//		setDimensionButtons(btnBreakRelative);
-//		btnBreakRelative.removeListeners();
-//		btnBreakRelative.setCommand(this.cmdBreakRelative);
-//		btnBreakRelative.addActionListener(this);
-//
-//		modifyToolBar.add(btnRegion);
-//		setDimensionButtons(btnRegion);
-//		btnRegion.removeListeners();
-//		btnRegion.setCommand(cmdDrawRegion);
-//		btnRegion.addActionListener(this);
-//
-//		modifyToolBar.add(btnMakeHole);
-//		setDimensionButtons(btnMakeHole);
-//		btnMakeHole.removeListeners();
-//		btnMakeHole.setCommand(cmdMakeRetangularHole);
-//		btnMakeHole.addActionListener(this);
+		//		modifyToolBar.add(btnDivide);
+		//		setDimensionButtons(btnDivide);
+		//		btnDivide.removeListeners();
+		//		btnDivide.setCommand(cmdDivideFrames);
+		//		btnDivide.addActionListener(this);
+		//
+		//		modifyToolBar.add(btnBreakRelative);
+		//		setDimensionButtons(btnBreakRelative);
+		//		btnBreakRelative.removeListeners();
+		//		btnBreakRelative.setCommand(this.cmdBreakRelative);
+		//		btnBreakRelative.addActionListener(this);
+		//
+		//		modifyToolBar.add(btnRegion);
+		//		setDimensionButtons(btnRegion);
+		//		btnRegion.removeListeners();
+		//		btnRegion.setCommand(cmdDrawRegion);
+		//		btnRegion.addActionListener(this);
+		//
+		//		modifyToolBar.add(btnMakeHole);
+		//		setDimensionButtons(btnMakeHole);
+		//		btnMakeHole.removeListeners();
+		//		btnMakeHole.setCommand(cmdMakeRetangularHole);
+		//		btnMakeHole.addActionListener(this);
 
 		return modifyToolBar;
 	}

@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.ViewState;
+import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDegeneration;
 import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
@@ -70,7 +71,7 @@ public class MeshModelCommand implements Command {
 			this.makeMeshModel();
 		} else if (intFrame instanceof InternalInterfaceMesh) {
 			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
-		} else if (intFrame instanceof PlaneInternalInterfaceGeo) {
+		} else if (intFrame instanceof PlaneInternalInterfaceGeo && !(intFrame instanceof InternalInterfaceDegeneration)) {
 			this.makeMeshModel();
 		}
 	}

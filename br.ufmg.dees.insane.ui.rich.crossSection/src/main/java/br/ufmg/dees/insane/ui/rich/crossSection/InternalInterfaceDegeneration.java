@@ -38,18 +38,20 @@ import javax.swing.KeyStroke;
 
 import br.ufmg.dees.insane.commons.CmdButton;
 import br.ufmg.dees.insane.commons.CmdMenu;
+import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.LoadXmlCommand;
 import br.ufmg.dees.insane.commons.command.SaveAsXmlCommand;
+import br.ufmg.dees.insane.commons.command.SaveXmlCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawLBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCommand2;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.PhysicalPropertiesCommand;
 import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLView;
-import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveGeoCommand;
 
 /**
  * The Internal Interface CrossSection.
@@ -59,64 +61,86 @@ import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveGeoCommand;
 public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 
 	private static final long serialVersionUID = 1L;
-	
+
+	private String extension = "ideg";
+
 	//Menu Draw Beam
 	private static JMenu menuDrawB = new JMenu();
-	
+
 	private static CmdMenu drawUniversalBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private static CmdMenu drawTBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionT.gif")));
 	private static CmdMenu drawLBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionL.gif")));
 	private static CmdMenu drawCBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionC.gif")));
-	
+
 	//Draw Tool Bar Beam
 	private static JToolBar drawBToolBar = new JToolBar();
-		
+
 	private static CmdButton drawUniversalBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private static CmdButton drawTBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionT.gif")));
 	private static CmdButton drawLBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionL.gif")));
 	private static CmdButton drawCBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionC.gif")));
-	
+
 	//XML Tool Bar
-	private static JToolBar xmlToolBar = new JToolBar();
-	
-	private static CmdButton saveAsXmlCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
+	private static JToolBar fileToolBar = new JToolBar();
+	private static CmdButton saveXmlCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
+	private static CmdButton saveAsXmlCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
 	private static CmdButton loadXmlCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
 	
+	//Properties Tool Bar
+	private static CmdButton calculateProperties = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Inquiry16.gif")));
+
 	//Command Draw Beam
 	private Command addCmdIbeam = new DrawUniversalBeamCommand2(this);
 	private Command addCmdTbeam = new DrawTBeamCommand2(this);
 	private Command addCmdLbeam = new DrawLBeamCommand2(this);
 	private Command addCmdCbeam = new DrawCBeamCommand2(this);
 
-	
+
 	//Command Save As Xml
-	private Command addCmdSaveXml = new SaveAsXmlCommand(this);
-	private Command addCmdLoadXml = new LoadXmlCommand(this);	
+
+	private Command addCmdSaveXml = new SaveXmlCommand(this, extension);
+	private Command addCmdSaveAsXml = new SaveAsXmlCommand(this, extension);
+	private Command addCmdLoadXml = new LoadXmlCommand(this, extension);
 	
+	//Command Calculate Properties
 	
+	private Command addCmdCalcProp = new PhysicalPropertiesCommand(this);
+
+
+	/** 
+	 * Overrides the superclass' extension.
+	 * @return extension
+	 */
+	@Override
+	public String setExtension() {
+		this.extension = "ideg";
+		return extension;
+	}
+
 	/** {@inheritDoc} */
 	public ArrayList<JMenu> getMenuList() {
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
 		menus = super.getMenuList();
 		menus.add(getMenuDrawB());
-		
+
 		((DrawingArea) ((GeoJOGLView) this.getView()).getDrawingArea()).removeAllCommands();
 		this.setStateButtons();
-		
+
 		return menus;
 	}
+
 	/**
 	 * Makes the Draw Beam menu with its components.
 	 * @return menuDrawB
 	 */
 	private JMenu getMenuDrawB() {
-				
+
 		menuDrawB.add(drawUniversalBeamM);
 		drawUniversalBeamM.setCommand(addCmdIbeam);
 		drawUniversalBeamM.removeListeners();
 		drawUniversalBeamM.addActionListener(this);
 		drawUniversalBeamM.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_U, InputEvent.SHIFT_MASK));
-				
+
 		menuDrawB.add(drawTBeamM);
 		drawTBeamM.setCommand(addCmdTbeam);
 		drawTBeamM.removeListeners();
@@ -128,26 +152,27 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 		drawLBeamM.removeListeners();
 		drawLBeamM.addActionListener(this);
 		drawLBeamM.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, InputEvent.SHIFT_MASK));
-		
+
 		menuDrawB.add(drawCBeamM);
 		drawCBeamM.setCommand(addCmdCbeam);
 		drawCBeamM.removeListeners();
 		drawCBeamM.addActionListener(this);
 		drawCBeamM.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_C, InputEvent.SHIFT_MASK));
-		
+
 		menuDrawB.addSeparator();
-		
+
 		return menuDrawB;
 	}
-	
+
 	/** {@inheritDoc} */
 	public ArrayList<JToolBar> getNorthToolBarList() {
-		ArrayList<JToolBar> tbs = super.getNorthToolBarList();
+		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+		tbs.add(getToolBarFile());
+		tbs.addAll(super.getNorthToolBarList());
 		tbs.add(getToolBarDrawB());
-//		tbs.add(getToolBarXml());
 		return tbs;
 	}
-	
+
 	/**
 	 * Makes the ToolBar Draw Beam with its components.
 	 * @return drawBToolBar
@@ -155,69 +180,82 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 	private JToolBar getToolBarDrawB() {
 		drawBToolBar.removeAll();
 		drawBToolBar.setFloatable(true);
-	
-	drawBToolBar.removeAll();
-	drawBToolBar.setFloatable(true);
-	
-	drawBToolBar.add(drawUniversalBeamCommand);
-	setDimensionButtons(drawUniversalBeamCommand);
-	drawUniversalBeamCommand.setCommand(addCmdIbeam);
-	drawUniversalBeamCommand.removeListeners();
-	drawUniversalBeamCommand.addActionListener(this);
 
-	drawBToolBar.add(drawTBeamCommand);
-	setDimensionButtons(drawTBeamCommand);
-	drawTBeamCommand.setCommand(addCmdTbeam);
-	drawTBeamCommand.removeListeners();
-	drawTBeamCommand.addActionListener(this);
+		drawBToolBar.removeAll();
+		drawBToolBar.setFloatable(true);
 
-	drawBToolBar.add(drawLBeamCommand);
-	setDimensionButtons(drawLBeamCommand);
-	drawLBeamCommand.setCommand(addCmdLbeam);
-	drawLBeamCommand.removeListeners();
-	drawLBeamCommand.addActionListener(this);
+		drawBToolBar.add(drawUniversalBeamCommand);
+		setDimensionButtons(drawUniversalBeamCommand);
+		drawUniversalBeamCommand.setCommand(addCmdIbeam);
+		drawUniversalBeamCommand.removeListeners();
+		drawUniversalBeamCommand.addActionListener(this);
 
-	drawBToolBar.add(drawCBeamCommand);
-	setDimensionButtons(drawCBeamCommand);
-	drawCBeamCommand.setCommand(addCmdCbeam);
-	drawCBeamCommand.removeListeners();
-	drawCBeamCommand.addActionListener(this);
-	
-	return drawBToolBar;
+		drawBToolBar.add(drawTBeamCommand);
+		setDimensionButtons(drawTBeamCommand);
+		drawTBeamCommand.setCommand(addCmdTbeam);
+		drawTBeamCommand.removeListeners();
+		drawTBeamCommand.addActionListener(this);
+
+		drawBToolBar.add(drawLBeamCommand);
+		setDimensionButtons(drawLBeamCommand);
+		drawLBeamCommand.setCommand(addCmdLbeam);
+		drawLBeamCommand.removeListeners();
+		drawLBeamCommand.addActionListener(this);
+
+		drawBToolBar.add(drawCBeamCommand);
+		setDimensionButtons(drawCBeamCommand);
+		drawCBeamCommand.setCommand(addCmdCbeam);
+		drawCBeamCommand.removeListeners();
+		drawCBeamCommand.addActionListener(this);
+		
+		drawBToolBar.addSeparator();
+		
+		drawBToolBar.add(calculateProperties);
+		setDimensionButtons(calculateProperties);
+		calculateProperties.setCommand(addCmdCalcProp);
+		calculateProperties.removeListeners();
+		calculateProperties.addActionListener(this);
+
+		return drawBToolBar;
 	}
-	
+
 	/**
 	 * Makes the ToolBar Xml with its components.
-	 * @return XmlToolBar
+	 * @return fileToolBar
 	 */	
-	//Get Xml Tool Bar
-//	private JToolBar getToolBarXml() {
-//		xmlToolBar.removeAll();
-//		xmlToolBar.setFloatable(true);
-//		
-//		xmlToolBar.add(saveAsXmlCommand);
-//		setDimensionButtons(saveAsXmlCommand);
-//		saveAsXmlCommand.setCommand(addCmdSaveXml);
-//		saveAsXmlCommand.removeListeners();
-//		saveAsXmlCommand.addActionListener(this);	
-//		
-//		xmlToolBar.add(loadXmlCommand);
-//		setDimensionButtons(loadXmlCommand);
-//		loadXmlCommand.setCommand(addCmdLoadXml);
-//		loadXmlCommand.removeListeners();
-//		loadXmlCommand.addActionListener(this);	
-//		
-//		return xmlToolBar;
-//	}
-	
+	/** {@inheritDoc} */
+	@Override
+	public JToolBar getToolBarFile() {
+		fileToolBar.removeAll();
+		fileToolBar.setFloatable(true);
+
+		fileToolBar.add(loadXmlCommand);
+		setDimensionButtons(loadXmlCommand);
+		loadXmlCommand.setCommand(addCmdLoadXml);
+		loadXmlCommand.removeListeners();
+		loadXmlCommand.addActionListener(this);	
+
+		fileToolBar.add(saveXmlCommand);
+		setDimensionButtons(saveXmlCommand);
+		saveXmlCommand.setCommand(addCmdSaveXml);
+		saveXmlCommand.removeListeners();
+		saveXmlCommand.addActionListener(this);	
+
+		fileToolBar.add(saveAsXmlCommand);
+		setDimensionButtons(saveAsXmlCommand);
+		saveAsXmlCommand.setCommand(addCmdSaveAsXml);
+		saveAsXmlCommand.removeListeners();
+		saveAsXmlCommand.addActionListener(this);
+
+		return fileToolBar;
+	}
+
 	/** {@inheritDoc} */
 	public void setAllLabels(Locale currentLoc) {
 		super.setAllLabels(currentLoc);
-		//this.currentLocale = super.currentLocale;
-		//ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", currentLocale);
-		
-		this.setTitle("Cross Section: " + this.getModelName());
-		
+
+		this.setTitle("Degeneration: " + this.getModelName());
+
 		//Menu Draw Beam
 		menuDrawB.setText("Draw Beam");
 		drawBToolBar.setName("Draw Beam");
@@ -225,29 +263,28 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 		drawTBeamM.setText("Draw T Beam");
 		drawLBeamM.setText("Draw L Beam");
 		drawCBeamM.setText("Draw C Beam");
-		
+
 		//Tool Bar Draw Beam
 		drawUniversalBeamCommand.setToolTipText("Universal Beam");
 		drawTBeamCommand.setToolTipText("T Beam");
 		drawCBeamCommand.setToolTipText("C Beam");
 		drawLBeamCommand.setToolTipText("L Beam");
-		
+
 		//Tool Bar Xml
 		saveAsXmlCommand.setToolTipText("Save as Xml");
+		saveXmlCommand.setToolTipText("Save Xml");
 		loadXmlCommand.setToolTipText("Load Xml File");
 
+
 	}
-	
-	/** Sets the StateButtons of this Interface. */
-	
 
-		
-
+	/** Sets the StateButtons of this Interface.*/
 	private void setStateButtons() {
-		
+
 		InsaneInterface frame = (InsaneInterface) this.getOwner();
-//		if (module == InsaneConstants.MODULE_NONE) {
-		
+
+		frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_NONE);
+
 		frame.getStatusBar().enableStateButtons();
 		frame.getStatusBar().setStateButtons();
 
@@ -262,9 +299,9 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 
 		frame.getStatusBar().getMeshBtn().setEnabled(false);
 		frame.getStatusBar().getMeshBtn().setSelected(false);
-		}
-	
-	
+
+	}
+
 	/** 
 	 * This method sets the button's dimensions.
 	 * @param btn the CdmButton

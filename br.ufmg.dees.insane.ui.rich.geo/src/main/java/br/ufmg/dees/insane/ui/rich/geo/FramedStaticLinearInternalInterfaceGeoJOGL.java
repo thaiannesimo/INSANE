@@ -89,6 +89,7 @@ import br.ufmg.dees.insane.commons.command.HideSelectionCommand;
 import br.ufmg.dees.insane.commons.command.JoinEdgesCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.ListElementsCommand;
+import br.ufmg.dees.insane.commons.command.LoadXmlCommand;
 import br.ufmg.dees.insane.commons.command.MirrorObjectCommand;
 import br.ufmg.dees.insane.commons.command.MoveObjectsCommand;
 import br.ufmg.dees.insane.commons.command.ObjectsInfoCommand;
@@ -96,6 +97,8 @@ import br.ufmg.dees.insane.commons.command.OffsetObjectCommand;
 import br.ufmg.dees.insane.commons.command.RedrawCommand;
 import br.ufmg.dees.insane.commons.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.commons.command.RotateObjectCommand;
+import br.ufmg.dees.insane.commons.command.SaveAsXmlCommand;
+import br.ufmg.dees.insane.commons.command.SaveXmlCommand;
 import br.ufmg.dees.insane.commons.command.ScaleObjectCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllEdgesCommand;
@@ -140,9 +143,6 @@ import br.ufmg.dees.insane.ui.rich.geo.controller.GeoJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.CloseFrameGeoCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.ExitGeoFrameCommand;
-import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenFrameGeoCommand;
-import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveAsGeoCommand;
-import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveGeoCommand;
 
 /**
  * @author Carlos Henrique Belem Vilela, Samuel Silva Penna &  Roque Pitangueira
@@ -164,9 +164,9 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private DecimalField        zLockField              = new DecimalField(); 
 
 	// File Commands
-	private Command				cmdOpen					=  new OpenFrameGeoCommand(this);
-	private Command				cmdSaveFile				=  new SaveGeoCommand(this);
-	private Command				cmdSaveFileAs			=  new SaveAsGeoCommand(this);
+	private Command				cmdOpen					=  new LoadXmlCommand(this, "igeo");
+	private Command				cmdSaveFile				=  new SaveXmlCommand(this, "igeo");
+	private Command				cmdSaveFileAs			=  new SaveAsXmlCommand(this, "igeo");
 	private Command				cmdClose				=  new CloseFrameGeoCommand(this);
 	private Command				cmdExit  				=  new ExitGeoFrameCommand(this);
 
@@ -2069,10 +2069,10 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		frame.getStatusBar().enableStateButtons();
 		frame.getStatusBar().setStateButtons();
 
-		frame.getStatusBar().getGridButton().setEnabled(true);	// REVIS�O: false --> true
+		frame.getStatusBar().getGridButton().setEnabled(true);	// REVISAO: false --> true
 		frame.getStatusBar().getGridButton().setSelected(false);
 
-		frame.getStatusBar().getSnapButton().setEnabled(true);	// REVIS�O: false --> true
+		frame.getStatusBar().getSnapButton().setEnabled(true);	// REVISAO: false --> true
 		frame.getStatusBar().getSnapButton().setSelected(false);
 
 		frame.getStatusBar().getKeyBoardButton().setEnabled(true);

@@ -57,6 +57,7 @@ import br.ufmg.dees.insane.commons.command.BreakEdgeAtIntersectionCommand;
 import br.ufmg.dees.insane.commons.command.BreakEdgeRelativeCommand;
 import br.ufmg.dees.insane.commons.command.BreakEdgeUsingVertexCommand;
 import br.ufmg.dees.insane.commons.command.CancelCommand;
+import br.ufmg.dees.insane.commons.command.CloseAndSaveCommand;
 import br.ufmg.dees.insane.commons.command.ColorSettingsCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
@@ -76,7 +77,9 @@ import br.ufmg.dees.insane.commons.command.DrawRectangleCommand;
 import br.ufmg.dees.insane.commons.command.DrawRegionCommand;
 import br.ufmg.dees.insane.commons.command.DrawVertexCommand;
 import br.ufmg.dees.insane.commons.command.DrawingAreaSettingsCommand;
+import br.ufmg.dees.insane.commons.command.ExitAndSaveCommand;
 import br.ufmg.dees.insane.commons.command.GridSettingsCommand;
+import br.ufmg.dees.insane.commons.command.GroupCommand;
 import br.ufmg.dees.insane.commons.command.HideSelectionCommand;
 import br.ufmg.dees.insane.commons.command.JoinEdgesCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
@@ -96,6 +99,7 @@ import br.ufmg.dees.insane.commons.command.RemoveHoleCommand;
 import br.ufmg.dees.insane.commons.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.commons.command.RotateObjectCommand;
 import br.ufmg.dees.insane.commons.command.SaveAsXmlCommand;
+import br.ufmg.dees.insane.commons.command.SaveXmlCommand;
 import br.ufmg.dees.insane.commons.command.ScaleObjectCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllEdgesCommand;
@@ -124,6 +128,7 @@ import br.ufmg.dees.insane.commons.command.SettingsCommand;
 import br.ufmg.dees.insane.commons.command.ShowAllCommand;
 import br.ufmg.dees.insane.commons.command.ShowDistanceBetweenVerticesCommand;
 import br.ufmg.dees.insane.commons.command.ShowSelectionCommand;
+import br.ufmg.dees.insane.commons.command.UnGroupCommand;
 import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomCommand;
 import br.ufmg.dees.insane.commons.command.ZoomExtentsCommand;
@@ -137,8 +142,6 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLView;
-import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeoCommand;
-import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveGeoCommand;
 
 /**
  * @author Carlos Henrique Belem Vilela, Samuel Silva Penna & Roque Pitangueira
@@ -155,17 +158,17 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 	private ArrayList<Command> undoList = new ArrayList<Command>();
 
 	private NumberFormat numberFormat;
+	private String extension = "igeo";
 
 	private static DecimalField dcfAngIncr = new DecimalField();
 
 	// File Commands
-	private Command cmdOpen = new OpenGeoCommand(this);
-	private Command cmdSaveFile = new SaveGeoCommand(this);
-	private Command cmdSaveFileAs = new SaveGeoCommand(this);
-
-	// Command Save As Xml
-	private Command addCmdSaveXml = new SaveAsXmlCommand(this);
-	private Command addCmdLoadXml = new LoadXmlCommand(this);
+	private Command cmdClose = new CloseAndSaveCommand(this, this.setExtension());
+	private Command cmdExit = new ExitAndSaveCommand(this, this.setExtension());
+	private Command cmdNewModel; // = new NewGeoModelCommand((InsaneInterface)this.getOwner());
+	private Command cmdOpen = new LoadXmlCommand(this, extension);
+	private Command cmdSaveFile = new SaveXmlCommand(this, extension);
+	private Command cmdSaveFileAs = new SaveAsXmlCommand(this, extension);
 
 	// Windows Commands
 	private Command cmdTileView; // = new TileViewCommand(this);
@@ -233,6 +236,8 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 	private Command cmdDrawArc = new DrawArcCommand(this, true);
 	private Command cmdDrawL3Curve = new DrawL3Command(this, true);
 	private Command cmdDrawL4Curve = new DrawL4Command(this, true);
+	private Command cmdGroup = new GroupCommand(this);
+	private Command cmdUnGroup = new UnGroupCommand(this);
 
 	// Settings Commands
 	private Command cmdSettings = new SettingsCommand(this, true);
@@ -388,11 +393,6 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 	private static CmdButton btnSave = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 	private static CmdButton btnSaveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
 
-	// ToolBar Xml
-	private static JToolBar xmlToolBar = new JToolBar();
-	private static CmdButton saveAsXmlCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
-	private static CmdButton loadXmlCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
-
 	// ToolBar Zoom
 	private static JToolBar zoomToolBar = new JToolBar();
 	private static CmdButton btnZoomExtents = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
@@ -438,6 +438,8 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 	private static CmdButton btnArc = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArcCSE.gif")));
 	private static CmdButton btnL3Curve = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
 	private static CmdButton btnL4Curve = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
+	private static CmdButton btnGroup = new CmdButton();
+	private static CmdButton btnUnGroup = new CmdButton();
 
 	// ToolBar Select
 	private static JToolBar selectToolBar = new JToolBar();
@@ -493,6 +495,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 	// private static CmdButton paste = new CmdButton(new
 	// ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
 
+
 	/**
 	 * The constructor.
 	 */
@@ -517,6 +520,44 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		this.setMaximizable(true);
 		this.setClosable(true);
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+		this.addInternalFrameListener(new InternalFrameListener() {
+
+			public void internalFrameOpened(InternalFrameEvent e) {
+				// TODO Auto-generated method stub
+
+			}
+
+			public void internalFrameClosing(InternalFrameEvent e) {
+				cmdClose.execute();			
+
+			}
+
+			public void internalFrameClosed(InternalFrameEvent e) {
+				// TODO Auto-generated method stub
+
+			}
+
+			public void internalFrameIconified(InternalFrameEvent e) {
+				// TODO Auto-generated method stub
+
+			}
+
+			public void internalFrameDeiconified(InternalFrameEvent e) {
+				// TODO Auto-generated method stub
+
+			}
+
+			public void internalFrameActivated(InternalFrameEvent e) {
+				// TODO Auto-generated method stub
+
+			}
+
+			public void internalFrameDeactivated(InternalFrameEvent e) {
+				// TODO Auto-generated method stub
+
+			}
+
+		});
 		this.getContentPane().setLayout(new BorderLayout());
 
 		this.drawArea.setLayout(new GridLayout());
@@ -589,7 +630,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		tbs.add(getToolBarFile());
 		tbs.add(getToolBarSettings());
 		tbs.add(getToolBarDraw());
-		tbs.add(getToolBarXml());
+		//		tbs.add(getToolBarXml());
 
 		return tbs;
 	}
@@ -615,12 +656,12 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/** Makes the File menu with its components. */
 	private void setMenuFile() {
-//		InsaneInterface frame = (InsaneInterface) this.getOwner();
-//		frame.getItemSave().setCommand(cmdSaveFile);
-//		frame.getItemSaveAs().setCommand(cmdSaveFileAs);
-//		frame.getItemClose().setCommand(cmdClose);
-//		frame.getItemExit().setCommand(cmdExit);
-//		frame.getItemOpenGeometry().setCommand(cmdOpen);
+		InsaneInterface frame = (InsaneInterface) this.getOwner();
+		frame.getItemSave().setCommand(cmdSaveFile);
+		frame.getItemSaveAs().setCommand(cmdSaveFileAs);
+		frame.getItemClose().setCommand(cmdClose);
+		frame.getItemExit().setCommand(cmdExit);
+		frame.getItemOpenGeometry().setCommand(cmdOpen);
 	}
 
 	/** {@inheritDoc} */
@@ -1497,16 +1538,16 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 	 * 
 	 * @return fileToolBar
 	 */
-	private JToolBar getToolBarFile() {
+	public JToolBar getToolBarFile() { //private
 		fileToolBar.removeAll();
 		fileToolBar.setFloatable(true);
 
-//		fileToolBar.add(btnNewMdl);
-//		setDimensionButtons(btnNewMdl);
-//		btnNewMdl.removeListeners();
-//		btnNewMdl.setCommand(cmdNewModel);
-//		btnNewMdl.addActionListener(this);
-//		btnNewMdl.setEnabled(false);
+		//		fileToolBar.add(btnNewMdl);
+		//		setDimensionButtons(btnNewMdl);
+		//		btnNewMdl.removeListeners();
+		//		btnNewMdl.setCommand(cmdNewModel);
+		//		btnNewMdl.addActionListener(this);
+		//		btnNewMdl.setEnabled(false);
 
 		fileToolBar.add(btnOpen);
 		setDimensionButtons(btnOpen);
@@ -1559,31 +1600,6 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		btnAddView.setEnabled(false);
 
 		return fileToolBar;
-	}
-
-	/**
-	 * Makes the ToolBar Xml with its components.
-	 * 
-	 * @return XmlToolBar
-	 */
-	// Get Xml Tool Bar
-	private JToolBar getToolBarXml() {
-		xmlToolBar.removeAll();
-		xmlToolBar.setFloatable(true);
-
-		xmlToolBar.add(saveAsXmlCommand);
-		setDimensionButtons(saveAsXmlCommand);
-		saveAsXmlCommand.setCommand(addCmdSaveXml);
-		saveAsXmlCommand.removeListeners();
-		saveAsXmlCommand.addActionListener(this);
-
-		xmlToolBar.add(loadXmlCommand);
-		setDimensionButtons(loadXmlCommand);
-		loadXmlCommand.setCommand(addCmdLoadXml);
-		loadXmlCommand.removeListeners();
-		loadXmlCommand.addActionListener(this);
-
-		return xmlToolBar;
 	}
 
 	/**
@@ -1873,7 +1889,19 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		btnFaceR.removeListeners();
 		btnFaceR.setCommand(cmdDrawRectangularFace);
 		btnFaceR.addActionListener(this);
-
+		
+		drawToolBar.add(btnGroup);
+		setDimensionButtons(btnGroup);
+		btnGroup.removeListeners();
+		btnGroup.setCommand(cmdGroup);
+		btnGroup.addActionListener(this);
+		
+		drawToolBar.add(btnUnGroup);
+		setDimensionButtons(btnUnGroup);
+		btnUnGroup.removeListeners();
+		btnUnGroup.setCommand(cmdUnGroup);
+		btnUnGroup.addActionListener(this);
+		
 		return drawToolBar;
 	}
 
@@ -2140,10 +2168,11 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 	}
 
 	/** Sets the StateButtons of this Interface. */
-	private void setStateButtons() {
+	private void setStateButtons() { 
 		InsaneInterface frame = (InsaneInterface) this.getOwner();
 		frame.getStatusBar().enableStateButtons();
 		frame.getStatusBar().setStateButtons();
+
 
 		frame.getStatusBar().getGridButton().setEnabled(true);
 		frame.getStatusBar().getGridButton().setSelected(false);
@@ -2227,6 +2256,14 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		}
 
 	} // end of this class
+
+	/**
+	 * @return extension.
+	 */
+	public String setExtension() {
+		this.extension = "igeo";
+		return extension;
+	}
 
 	/**
 	 * @return view
