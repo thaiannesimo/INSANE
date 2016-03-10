@@ -1266,7 +1266,7 @@ public class DiscontinuityByGFEM {
 
 			} else {
 				propagation = false;
-			}
+			}			
 		}	
 	}
 	

@@ -68,7 +68,8 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
 	private InternalInterfaceAttributes intFrame;
 	private InsaneInterface				frame;
 	private String						constModelChoosed;
-	private JCheckBox 					active;
+	private JCheckBox 					isWithCrackPropagation;
+	private JCheckBox 					isOnlyOneCrack;	
 	private ResourceBundle				bundle;
 	private final int 					w;
 	private JList<String>				constModelList;
@@ -152,15 +153,35 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
     	Dimension dimCheckCrackPropagationPanel  = new Dimension(w, 40);
     	
     	JPanel checkCrackPropagationPanel = new JPanel();
-    	checkCrackPropagationPanel.setLayout(new BoxLayout(checkCrackPropagationPanel, BoxLayout.Y_AXIS));
+    	checkCrackPropagationPanel.setLayout(new BoxLayout(checkCrackPropagationPanel, BoxLayout.X_AXIS));
     	checkCrackPropagationPanel.setBorder(BorderFactory.createTitledBorder("Nucleation and Cracks Propagation"));
   		this.setDimensionComponent(checkCrackPropagationPanel, dimCheckCrackPropagationPanel);
+			
+  		isWithCrackPropagation = new JCheckBox();
+  		isWithCrackPropagation.setText("On / Off");
+  		isWithCrackPropagation.setSelected(((PlaneStaticAnalysis) combinable).isWithCrackPropagation());
+  		isWithCrackPropagation.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				if (!isWithCrackPropagation.isSelected()) {
+					isOnlyOneCrack.setSelected(false);
+			  		isOnlyOneCrack.setEnabled(false);
+				} else {
+			  		isOnlyOneCrack.setEnabled(true);
+				}
+			}
+		});
+		
+  		isOnlyOneCrack = new JCheckBox();
+  		isOnlyOneCrack.setText("Only one crack");  		
+  		isOnlyOneCrack.setSelected(((PlaneStaticAnalysis) combinable).isOnlyOneCrack());
+  		if (!isWithCrackPropagation.isSelected()) {
+	  		isOnlyOneCrack.setEnabled(false); 			
+  		} else {
+	  		isOnlyOneCrack.setEnabled(true); 			
+  		}
   		
-  		active = new JCheckBox();
-  		active.setText("On / Off");
-  		active.setSelected(((PlaneStaticAnalysis) combinable).isWithCrackPropagation());
-  		
-  		checkCrackPropagationPanel.add(active);
+  		checkCrackPropagationPanel.add(isWithCrackPropagation);
+  		checkCrackPropagationPanel.add(isOnlyOneCrack);
   		
   		return checkCrackPropagationPanel;
     }
@@ -180,8 +201,22 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
         btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
 		btnOk.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				((PlaneStaticAnalysis) combinable).setWithCrackPropagation(active.isSelected());
-				combinable.setConstitutiveModelLabel((String) constModelList.getSelectedValue());				
+				String constitutiveModelLabel = constModelList.getSelectedValue();
+				boolean withCrackPropagation = isWithCrackPropagation.isSelected();
+				boolean onlyOneCrack = isOnlyOneCrack.isSelected();
+				
+				boolean hasChanged = false;
+				if (withCrackPropagation != ((PlaneStaticAnalysis) combinable).isWithCrackPropagation()) {
+					hasChanged = true;
+				}
+								
+				((PlaneStaticAnalysis) combinable).setWithCrackPropagation(withCrackPropagation);
+				((PlaneStaticAnalysis) combinable).setOnlyOneCrack(onlyOneCrack);
+				
+				if (!constitutiveModelLabel.equals(combinable.getConstitutiveModelLabel()) || (constitutiveModelLabel.equals(PlaneStaticAnalysis.LINEAR_ANALYSIS) && hasChanged)) {
+					combinable.setConstitutiveModelLabel(constitutiveModelLabel);
+				}
+										
 				dispose();
 			}
 		});

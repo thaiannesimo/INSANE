@@ -64,6 +64,9 @@ public class GFemModel extends FemModel {
 	
 	/** Variable that sets if nucleation phenomena, introduction and propagation of cracks must be evaluated during the analysis. */
 	private boolean withCrackPropagation = false;
+	
+	/** Variable that sets, in the case of nucleation and crack propagation, if only one crack will be nucleated. */
+	private boolean onlyOneCrack = false;
 
 	/**
 	 * @return Enrichment's list.
@@ -111,7 +114,11 @@ public class GFemModel extends FemModel {
 		super.update();		
 		if (withCrackPropagation) {
 			this.evaluateCracksPropagation();
-			this.evaluateCracksNucleation();
+			if (!onlyOneCrack) {
+				this.evaluateCracksNucleation();	
+			} else if (this.discontinuities.size() == 0) {
+				this.evaluateCracksNucleation();
+			}			
 		}
 	}
 	
@@ -321,6 +328,20 @@ public class GFemModel extends FemModel {
 	public boolean isWithCrackPropagation() {
 		return withCrackPropagation;
 	}
+
+	/**
+	 * @param onlyOneCrack the onlyOneCrack to set
+	 */
+	public void setOnlyOneCrack(boolean onlyOneCrack) {
+		this.onlyOneCrack = onlyOneCrack;
+	}
+	
+	/**
+	 * @return the onlyOneCrack
+	 */
+	public boolean isOnlyOneCrack() {
+		return onlyOneCrack;
+	}
 	
 	/**
 	 * Method responsible for evaluating the cracks propagation.
@@ -341,6 +362,9 @@ public class GFemModel extends FemModel {
 			if (!elm.isSplit()) {
 				if (elm.checksStrainLocalization()) {
 					this.discontinuities.add(new DiscontinuityByGFEM("D" + (discontinuities.size() + 1), this, elm));
+					if (onlyOneCrack) {
+						break;
+					}
 				}	
 			}
 		}				

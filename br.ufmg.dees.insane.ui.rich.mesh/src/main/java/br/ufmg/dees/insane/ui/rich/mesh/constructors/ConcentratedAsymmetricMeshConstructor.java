@@ -101,7 +101,7 @@ public class ConcentratedAsymmetricMeshConstructor implements Runnable {
 	@SuppressWarnings("deprecation")
 	public void generateMeshWithDialog() {
 
-Thread threadDlg = new Thread(dlg);
+		Thread threadDlg = new Thread(dlg);
 		
 		try {		
 			
@@ -119,7 +119,7 @@ Thread threadDlg = new Thread(dlg);
 			controller.getView().getDrawingArea().recompose();
 			controller.getView().getDrawingArea().display();
 			
-
+			controller.getView().getViewStateJOGL().getFaceVisualizable().setRequiredTesselator(false);
 
 			try {
 				dlg.dispose();

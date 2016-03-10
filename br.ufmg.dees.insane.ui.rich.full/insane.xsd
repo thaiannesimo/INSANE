@@ -1268,7 +1268,16 @@
 	<!-- ************************************************************************************************************************** -->
 	<!-- XML Schema for IS_WITH_CRACK_PROPAGATION -->
 	<!-- ************************************************************************************************************************** -->
-	<xs:element name="IsWithCrackPropagation" type="xs:string"/>
+	<xs:element name="IsWithCrackPropagation">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element minOccurs="0" ref="OnlyOneCrack"/>
+			</xs:sequence>
+			<xs:attribute name="boolean" type="xs:NCName" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	
+	<xs:element name="OnlyOneCrack" type="xs:string"/>	
 	
 	<!-- ************************************************************************************************************************** -->
 	<!-- XML Schema for NODE_LIST -->

@@ -127,33 +127,35 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 	
 	private boolean isGFEM;
 	
-	private boolean withCrackPropagation = false;
+	private boolean withCrackPropagation;
+	
+	private boolean onlyOneCrack;
 	
 	/* The keys of the applicable constitutive models */
 	
-	private static final String LINEAR_ANALYSIS = "Linear Analysis - LinearElasticConstModel";
-	private static final String FIXED_SMEARED_CRACKING = "Smeared Cracking - Fixed smeared crack";
-	private static final String ROTATING_SMEARED_CRACKING = "Smeared Cracking - Rotating smeared crack";
-	private static final String SLFICM_MAZARS = "Isotropic Damage - SLFICM_Mazars";
-	private static final String SLFICM_SI_DAMAGE_DEVREE = "Isotropic Damage - SLFICM_SIDamage_DeVree";
-	private static final String SLFICM_SI_DAMAGE_LEMAITRE_CHABOCHE = "Isotropic Damage - SLFICM_SIDamage_LemaitreChaboche";
-	private static final String SLFICM_MAZARS_LEMAITRE = "Isotropic Damage - SLFICM_MazarsLemaitre";
-	private static final String SLFICM_SIMO_JU = "Isotropic Damage - SLFICM_SimoJu";
-	private static final String SLFICM_IFI_DAMAGE = "Isotropic Damage - SLFICM_IFIDamage";
-	private static final String SLFICM_JU = "Isotropic Damage - SLFICM_Ju";
-	private static final String SLFICM_SI_DAMAGE_MAZARS = "Isotropic Damage - SLFICM_SIDamage_Mazars";
-	private static final String SLFOCM_SO_DAMAGE_DEBORST = "Orthotropic Damage - SLFOCM_SODamage_DeBorst";	
-	private static final String SLFEPCM_LEMAITRE = "Elastoplastic Damage - SLFEPCM_Lemaitre";
-	private static final String SLFOCM_PLASTICITY_VONMISES = "Plasticity - SLFOCM_Plasticity_VonMises";
-	private static final String SLFEPCM_MIX_HARDENING_VONMISES = "Plasticity - SLFEPCM_Mix_Hardening_VonMises";
-	private static final String SLFEPCM_DRUCKER_PRAGER = "Plasticity - SLFEPCM_DruckerPrager";
-	private static final String SLFEPCM_RANKINE = "Plasticity - SLFEPCM_Rankine";
-	private static final String SLFEPCM_MICROMORPHIC_PLASTICITY_VONMISES = "Plasticity - SLFEPCMMicropolarVonMises";
-	private static final String MLFOCM_THEMODYNAMICAL_FORCE_DAMAGE = "Themodynamical Damage - MLFOCM_Themodynamical_Force_Damage";
-	private static final String SLFOCM_PSEUDO_RANKINE = "Orthotropic Damage - SLFOCM_PseudoRankine";
-	private static final String MLFICM_BD_DAMAGE_MODEL = "BiDissipative Damage - MLFICM_BD_DamageModel";
-	private static final String MLFICM_VOLUMETRIC_DAMAGE_MODEL = "Volumetric Damage - MLFICM_Volumetric_DamageModel";
-	private static final String MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL = "Volumetric Damage - MLFICM_Volumetric_Deviatoric_DamageModel";
+	public static final String LINEAR_ANALYSIS = "Linear Analysis - LinearElasticConstModel";
+	public static final String FIXED_SMEARED_CRACKING = "Smeared Cracking - Fixed smeared crack";
+	public static final String ROTATING_SMEARED_CRACKING = "Smeared Cracking - Rotating smeared crack";
+	public static final String SLFICM_MAZARS = "Isotropic Damage - SLFICM_Mazars";
+	public static final String SLFICM_SI_DAMAGE_DEVREE = "Isotropic Damage - SLFICM_SIDamage_DeVree";
+	public static final String SLFICM_SI_DAMAGE_LEMAITRE_CHABOCHE = "Isotropic Damage - SLFICM_SIDamage_LemaitreChaboche";
+	public static final String SLFICM_MAZARS_LEMAITRE = "Isotropic Damage - SLFICM_MazarsLemaitre";
+	public static final String SLFICM_SIMO_JU = "Isotropic Damage - SLFICM_SimoJu";
+	public static final String SLFICM_IFI_DAMAGE = "Isotropic Damage - SLFICM_IFIDamage";
+	public static final String SLFICM_JU = "Isotropic Damage - SLFICM_Ju";
+	public static final String SLFICM_SI_DAMAGE_MAZARS = "Isotropic Damage - SLFICM_SIDamage_Mazars";
+	public static final String SLFOCM_SO_DAMAGE_DEBORST = "Orthotropic Damage - SLFOCM_SODamage_DeBorst";	
+	public static final String SLFEPCM_LEMAITRE = "Elastoplastic Damage - SLFEPCM_Lemaitre";
+	public static final String SLFOCM_PLASTICITY_VONMISES = "Plasticity - SLFOCM_Plasticity_VonMises";
+	public static final String SLFEPCM_MIX_HARDENING_VONMISES = "Plasticity - SLFEPCM_Mix_Hardening_VonMises";
+	public static final String SLFEPCM_DRUCKER_PRAGER = "Plasticity - SLFEPCM_DruckerPrager";
+	public static final String SLFEPCM_RANKINE = "Plasticity - SLFEPCM_Rankine";
+	public static final String SLFEPCM_MICROMORPHIC_PLASTICITY_VONMISES = "Plasticity - SLFEPCMMicropolarVonMises";
+	public static final String MLFOCM_THEMODYNAMICAL_FORCE_DAMAGE = "Themodynamical Damage - MLFOCM_Themodynamical_Force_Damage";
+	public static final String SLFOCM_PSEUDO_RANKINE = "Orthotropic Damage - SLFOCM_PseudoRankine";
+	public static final String MLFICM_BD_DAMAGE_MODEL = "BiDissipative Damage - MLFICM_BD_DamageModel";
+	public static final String MLFICM_VOLUMETRIC_DAMAGE_MODEL = "Volumetric Damage - MLFICM_Volumetric_DamageModel";
+	public static final String MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL = "Volumetric Damage - MLFICM_Volumetric_Deviatoric_DamageModel";
 
 	/**
 	 * Constructor default.
@@ -1311,6 +1313,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 		
 		if (withCrackPropagation) {
 			((GFemModel) model).setWithCrackPropagation(true);
+			((GFemModel) model).setOnlyOneCrack(onlyOneCrack);
 		}
 		
 		return model;
@@ -1490,7 +1493,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 	}
 	
 	/** {@inheritDoc} */
-	public void setConstitutiveModelLabel(String constitutiveModelLabel) {	
+	public void setConstitutiveModelLabel(String constitutiveModelLabel) {
 		if (constitutiveModelLabel.equals(PlaneStaticAnalysis.LINEAR_ANALYSIS) || !constitutiveModelLabel.equals(super.getConstitutiveModelLabel())) {
 			super.setConstitutiveModelLabel(constitutiveModelLabel);
 			
@@ -1785,7 +1788,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				//setting the default Material at default Degeneration
 				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
 				
-			}
+			}	
 		}
 	}
 
@@ -1801,6 +1804,20 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 	 */
 	public void setWithCrackPropagation(boolean withCrackPropagation) {
 		this.withCrackPropagation = withCrackPropagation;
+	}
+
+	/**
+	 * @return the onlyOneCrack
+	 */
+	public boolean isOnlyOneCrack() {
+		return onlyOneCrack;
+	}
+
+	/**
+	 * @param onlyOneCrack the onlyOneCrack to set
+	 */
+	public void setOnlyOneCrack(boolean onlyOneCrack) {
+		this.onlyOneCrack = onlyOneCrack;
 	}
 	
 }

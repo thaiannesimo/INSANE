@@ -373,7 +373,6 @@ import br.ufmg.dees.insane.util.weightFunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightFunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class representing PersistenceAsXML using XML Schema for validation and Axiom (Axis2) to handle xml files.
@@ -7168,16 +7167,24 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		try {
 			OMElement root = readXmlFile(fileName);
 			String ns = root.getNamespace().getNamespaceURI();
-			String text;
+			String isWithCrackPropagation;
+			String onlyOneCrack;
 
 			// Read "<Model ...>"
 			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 
 			// Read "<IsWithCrackPropagation ...>"
-			OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "IsWithCrackPropagation"));
-			if (!(xmlElement == null)) {
-				text = xmlElement.getText().trim();
-				((GFemModel) model).setWithCrackPropagation(Boolean.parseBoolean(text));
+			OMElement isWithCrackPropagationElement = modelElement.getFirstChildWithName(new QName(ns, "IsWithCrackPropagation"));
+			if (!(isWithCrackPropagationElement == null)) {
+				isWithCrackPropagation = (isWithCrackPropagationElement.getAttributeValue(new QName(null, "boolean"))).trim();
+				((GFemModel) model).setWithCrackPropagation(Boolean.parseBoolean(isWithCrackPropagation));
+				
+				// Read "<OnlyOneCrack ...>"
+				OMElement xmlElement = isWithCrackPropagationElement.getFirstChildWithName(new QName(ns, "OnlyOneCrack"));
+				if (!(xmlElement == null)) {				
+					onlyOneCrack = xmlElement.getText().trim();
+					((GFemModel) model).setOnlyOneCrack(Boolean.parseBoolean(onlyOneCrack));					
+				} // end of if (!(element==null))
 			} // end of if (!(xmlElement==null))
 		} catch (Exception e) {
 			System.out.println("Error fill Is With Crack Propagation!");
@@ -7430,6 +7437,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			if (((GFemModel) model).getDiscontinuities().size() != 0) {
 				fillFileFromDiscontinuitiesByGFEMOutputData();	
 			}
+			if (((GFemModel) model).isWithCrackPropagation()) {
+				fillFileFromIsWithCrackPropagation();
+			}			
 		}
 
 		fillFileFromLoadings();
@@ -9983,7 +9993,13 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		try {
 			// Creating element "IsWithCrackPropagation"
 			OMElement elmIsWithCrackPropagation = fac.createOMElement("IsWithCrackPropagation", "http://www.dees.ufmg.br", null);
-			elmIsWithCrackPropagation.addChild(fac.createOMText(String.valueOf(((GFemModel) model).isWithCrackPropagation())));
+			elmIsWithCrackPropagation.addAttribute("boolean", "" + String.valueOf(((GFemModel) model).isWithCrackPropagation()), null);
+			
+			// Creating element "OnlyOneCrack"
+			OMElement elmOnlyOneCrack = fac.createOMElement("OnlyOneCrack", "http://www.dees.ufmg.br", null);
+			elmOnlyOneCrack.addChild(fac.createOMText(String.valueOf(((GFemModel) model).isOnlyOneCrack())));
+			elmIsWithCrackPropagation.addChild(elmOnlyOneCrack);
+			
 			elmModel.addChild(elmIsWithCrackPropagation);
 			docOutput = root;
 		} catch (Exception e) {

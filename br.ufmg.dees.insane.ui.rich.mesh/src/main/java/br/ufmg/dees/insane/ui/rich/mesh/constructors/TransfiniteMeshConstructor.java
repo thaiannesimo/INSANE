@@ -132,7 +132,8 @@ public class TransfiniteMeshConstructor implements Runnable {
 			controller.getView().getDrawingArea().recompose();
 			controller.getView().getDrawingArea().display();
 
-
+			controller.getView().getViewStateJOGL().getFaceVisualizable().setRequiredTesselator(false);
+			
 			try {
 				dlg.dispose();
 				threadDlg.stop();

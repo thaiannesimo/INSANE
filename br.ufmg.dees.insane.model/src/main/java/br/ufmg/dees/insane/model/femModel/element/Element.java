@@ -1542,7 +1542,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 			// important to construct
 			// the shapeFuction)
 			this.shape = newShape; // now the shape is enriched too
-		}	else if (this.problemDriver.getLabel().equals("HpCloudParametric") || this.problemDriver.getLabel().equals("HpCloudParametricSCNI")|| this.problemDriver.getLabel().equals("HpCloudPhysicallyNonLinear")) {
+		}	else if (this.problemDriver.getLabel().equals("HpCloudParametric") || this.problemDriver.getLabel().equals("HpCloudParametricSCNI") || this.problemDriver.getLabel().equals("HpCloudPhysicallyNonLinear")) {
 			// changing	simple shape to enriched shape
 			MfreeShape oldShape = this.getMfreeShape(); // store the old shape
 			MfreeShape newShape = new HpCloudEnrichedShape(); // make the new shape (now the
@@ -2034,7 +2034,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 				IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
 				IMatrix eigenvalues = ievd.getD();
 				for (int i = 0; i < eigenvalues.getNumRow(); i++) {
-					if (eigenvalues.getElement(i, i) >= ft) {
+					if (eigenvalues.getElement(i, i) >= (ft - 1.0e-6)) {
 						return true;
 					}					
 				}

@@ -69,6 +69,9 @@ public class BackgroundCommand implements Command {
 
 					currentState.getVertexVisualizable().setColor(Color.WHITE);
 					currentState.getVertexVisualizable().setLabelColor(Color.WHITE);
+					
+					currentState.getCrackPathVisualizable().setColor(Color.BLACK);
+					currentState.getCrackPathVisualizable().setLabelColor(Color.BLACK);
 
 					currentState.setBgcolor(Color.BLACK);
 				}
@@ -91,6 +94,9 @@ public class BackgroundCommand implements Command {
 
 					currentState.getVertexVisualizable().setColor(Color.BLACK);
 					currentState.getVertexVisualizable().setLabelColor(Color.BLACK);
+					
+					currentState.getCrackPathVisualizable().setColor(Color.WHITE);
+					currentState.getCrackPathVisualizable().setLabelColor(Color.WHITE);
 
 					currentState.setBgcolor(Color.WHITE);
 				}
