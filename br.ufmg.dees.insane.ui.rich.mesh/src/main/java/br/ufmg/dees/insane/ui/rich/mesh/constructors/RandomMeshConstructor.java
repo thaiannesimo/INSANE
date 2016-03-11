@@ -101,7 +101,7 @@ public class RandomMeshConstructor implements Runnable {
 			controller.getView().getDrawingArea().recompose();
 			controller.getView().getDrawingArea().display();
 
-			controller.getView().getViewStateJOGL().getFaceVisualizable().setRequiredTesselator(false);
+			controller.getView().getViewState().getFaceVisualizable().setRequiredTesselator(false);
 			
 			try {
 				dlg.dispose();

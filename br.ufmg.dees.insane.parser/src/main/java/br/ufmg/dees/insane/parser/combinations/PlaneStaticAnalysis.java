@@ -1494,302 +1494,302 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 	
 	/** {@inheritDoc} */
 	public void setConstitutiveModelLabel(String constitutiveModelLabel) {
-		if (constitutiveModelLabel.equals(PlaneStaticAnalysis.LINEAR_ANALYSIS) || !constitutiveModelLabel.equals(super.getConstitutiveModelLabel())) {
-			super.setConstitutiveModelLabel(constitutiveModelLabel);
+
+		super.setConstitutiveModelLabel(constitutiveModelLabel);
+		
+		this.getMaterialsMap().clear();
+		
+		ArrayList<String> aux = new ArrayList<String>();
+		
+		aux = this.getDegenerationsKeys();
+		
+		for (int i = 0; i < aux.size(); i++) {
+			if (this.getDegenerationsMap().get(aux.get(i)) instanceof PrescribedDegeneration) {
+				((PrescribedDegeneration) this.getDegenerationsMap().get(aux.get(i))).setMaterial(null);				
+			}
+		}	
+		
+		String text = null;	
+		
+		if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.LINEAR_ANALYSIS)) {
+			text = LinearElasticConstModel.class.getSimpleName();
 			
-			this.getMaterialsMap().clear();
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 			
-			ArrayList<String> aux = new ArrayList<String>();
-			
-			aux = this.getDegenerationsKeys();
-			
-			for (int i = 0; i < aux.size(); i++) {
-				if (this.getDegenerationsMap().get(aux.get(i)) instanceof PrescribedDegeneration) {
-					((PrescribedDegeneration) this.getDegenerationsMap().get(aux.get(i))).setMaterial(null);				
-				}
-			}	
-			
-			String text = null;	
-			
-			if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.LINEAR_ANALYSIS)) {
-				text = LinearElasticConstModel.class.getSimpleName();
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				if (!withCrackPropagation) {
-					this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));	
-				} else {
-					this.addMaterial("Material", "ConcreteCohesiveCrack", this.getValidMaterialMap("ConcreteCohesiveCrack"));
-				}
-						
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.FIXED_SMEARED_CRACKING)) {
-				text = "MLFOCM_SCM_FD";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "FMBMCarreiraIngraffea", this.getValidMaterialMap("FMBMCarreiraIngraffea"));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.ROTATING_SMEARED_CRACKING)) {
-				text = "MLFOCM_SCM_RD";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "FMBMCarreiraIngraffea", this.getValidMaterialMap("FMBMCarreiraIngraffea"));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_MAZARS)) {
-				text = "SLFICM_Mazars";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "MazarsDamage", this.getValidMaterialMap("MazarsDamage"));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_DEVREE)) {
-				text = "SLFICM_SIDamage_DeVree";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "DeVreeMaterial", this.getValidMaterialMap("DeVreeMaterial"));
-				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_LEMAITRE_CHABOCHE)) {
-				text = "SLFICM_SIDamage_LemaitreChaboche";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "LemaitreChabocheMaterial", this.getValidMaterialMap("LemaitreChabocheMaterial"));
-				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_MAZARS_LEMAITRE)) {
-				text = "SLFICM_MazarsLemaitre";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "MazarsLemaitreMaterial", this.getValidMaterialMap("MazarsLemaitreMaterial"));
-				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SIMO_JU)) {
-				text = "SLFICM_SimoJu";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "SimoJuMaterial", this.getValidMaterialMap("SimoJuMaterial"));
-				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_IFI_DAMAGE)) {
-				text = "SLFICM_IFIDamage";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "IFIMaterial", this.getValidMaterialMap("IFIMaterial"));
-				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_JU)) {
-				text = "SLFICM_Ju";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "JuMaterial", this.getValidMaterialMap("JuMaterial"));
-				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_MAZARS)) {
-				text = "SLFICM_SIDamage_Mazars";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "MazarsMaterial", this.getValidMaterialMap("MazarsMaterial"));
-				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFOCM_SO_DAMAGE_DEBORST)) {
-				text = "SLFOCM_SODamage_DeBorst";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "DeBorstMaterial", this.getValidMaterialMap("DeBorstMaterial"));
-				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawExponential.DESCRIPTION, InelasticLaw.getParameters(DamageLawExponential.DESCRIPTION)));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_LEMAITRE)) {
-				text = "SLFEPCM_Lemaitre";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "LemaitreMaterial", this.getValidMaterialMap("LemaitreMaterial"));
-				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFOCM_PLASTICITY_VONMISES)) {
-				text = "SLFOCM_Plasticity_VonMises";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "VonMises", this.getValidMaterialMap("VonMises"));
-				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_MIX_HARDENING_VONMISES)) {
-				text = "SLFEPCM_Mix_Hardening_VonMises";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "VonMises", this.getValidMaterialMap("VonMises"));
-				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_DRUCKER_PRAGER)) {
-				text = "SLFEPCM_DruckerPrager";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "DruckerPrager", this.getValidMaterialMap("DruckerPrager"));
-				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_RANKINE)) {
-				text = "SLFEPCM_Rankine";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "VonMises", this.getValidMaterialMap("VonMises"));
-				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			//setting the default Material
+			if (!withCrackPropagation) {
+				this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));	
+			} else {
+				this.addMaterial("Material", "ConcreteCohesiveCrack", this.getValidMaterialMap("ConcreteCohesiveCrack"));
+			}
 					
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_MICROMORPHIC_PLASTICITY_VONMISES)) {
-				text = "SLFEPCM_Micromorphic_Plasticity_VonMises";
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.FIXED_SMEARED_CRACKING)) {
+			text = "MLFOCM_SCM_FD";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "FMBMCarreiraIngraffea", this.getValidMaterialMap("FMBMCarreiraIngraffea"));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.ROTATING_SMEARED_CRACKING)) {
+			text = "MLFOCM_SCM_RD";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "FMBMCarreiraIngraffea", this.getValidMaterialMap("FMBMCarreiraIngraffea"));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_MAZARS)) {
+			text = "SLFICM_Mazars";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "MazarsDamage", this.getValidMaterialMap("MazarsDamage"));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_DEVREE)) {
+			text = "SLFICM_SIDamage_DeVree";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "DeVreeMaterial", this.getValidMaterialMap("DeVreeMaterial"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_LEMAITRE_CHABOCHE)) {
+			text = "SLFICM_SIDamage_LemaitreChaboche";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "LemaitreChabocheMaterial", this.getValidMaterialMap("LemaitreChabocheMaterial"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_MAZARS_LEMAITRE)) {
+			text = "SLFICM_MazarsLemaitre";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "MazarsLemaitreMaterial", this.getValidMaterialMap("MazarsLemaitreMaterial"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SIMO_JU)) {
+			text = "SLFICM_SimoJu";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "SimoJuMaterial", this.getValidMaterialMap("SimoJuMaterial"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_IFI_DAMAGE)) {
+			text = "SLFICM_IFIDamage";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "IFIMaterial", this.getValidMaterialMap("IFIMaterial"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_JU)) {
+			text = "SLFICM_Ju";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "JuMaterial", this.getValidMaterialMap("JuMaterial"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_MAZARS)) {
+			text = "SLFICM_SIDamage_Mazars";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "MazarsMaterial", this.getValidMaterialMap("MazarsMaterial"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFOCM_SO_DAMAGE_DEBORST)) {
+			text = "SLFOCM_SODamage_DeBorst";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "DeBorstMaterial", this.getValidMaterialMap("DeBorstMaterial"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawExponential.DESCRIPTION, InelasticLaw.getParameters(DamageLawExponential.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_LEMAITRE)) {
+			text = "SLFEPCM_Lemaitre";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "LemaitreMaterial", this.getValidMaterialMap("LemaitreMaterial"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFOCM_PLASTICITY_VONMISES)) {
+			text = "SLFOCM_Plasticity_VonMises";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "VonMises", this.getValidMaterialMap("VonMises"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_MIX_HARDENING_VONMISES)) {
+			text = "SLFEPCM_Mix_Hardening_VonMises";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "VonMises", this.getValidMaterialMap("VonMises"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_DRUCKER_PRAGER)) {
+			text = "SLFEPCM_DruckerPrager";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "DruckerPrager", this.getValidMaterialMap("DruckerPrager"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_RANKINE)) {
+			text = "SLFEPCM_Rankine";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "VonMises", this.getValidMaterialMap("VonMises"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
 				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "PolarVonMises", this.getValidMaterialMap("PolarVonMises"));
-				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFOCM_THEMODYNAMICAL_FORCE_DAMAGE)) {
-				text = "MLFOCM_Themodynamical_Force_Damage";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "ThermoForceMaterial", this.getValidMaterialMap("ThermoForceMaterial"));
-				this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFOCM_PSEUDO_RANKINE)) {
-				text = "SLFOCM_PseudoRankine";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "PseudoRankineDamage", this.getValidMaterialMap("PseudoRankineDamage"));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFICM_BD_DAMAGE_MODEL)) {
-				text = "MLFICM_BD_DamageModel";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "BidissipativeMaterial", this.getValidMaterialMap("BidissipativeMaterial"));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DAMAGE_MODEL)) {
-				text = "MLFICM_Volumetric_DamageModel";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "VolumetricMaterial", this.getValidMaterialMap("VolumetricMaterial"));
-				((VolumetricMaterial) this.getMaterialsMap().get("Material")).setVolumetricTensionLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-				((VolumetricMaterial) this.getMaterialsMap().get("Material")).setVolumetricCompressionLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL)) {
-				text = "MLFICM_Volumetric_Deviatoric_DamageModel";
-				
-				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
-				
-				//setting the default Material
-				this.addMaterial("Material", "VolumetricDeviatoricMaterial", this.getValidMaterialMap("VolumetricDeviatoricMaterial"));
-				((VolumetricMaterial) this.getMaterialsMap().get("Material")).setVolumetricTensionLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-				((VolumetricMaterial) this.getMaterialsMap().get("Material")).setVolumetricCompressionLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-				((VolumetricDeviatoricMaterial) this.getMaterialsMap().get("Material")).setDeviatoricLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-				
-				//setting the default Material at default Degeneration
-				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-				
-			}	
-		}
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_MICROMORPHIC_PLASTICITY_VONMISES)) {
+			text = "SLFEPCM_Micromorphic_Plasticity_VonMises";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "PolarVonMises", this.getValidMaterialMap("PolarVonMises"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFOCM_THEMODYNAMICAL_FORCE_DAMAGE)) {
+			text = "MLFOCM_Themodynamical_Force_Damage";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "ThermoForceMaterial", this.getValidMaterialMap("ThermoForceMaterial"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFOCM_PSEUDO_RANKINE)) {
+			text = "SLFOCM_PseudoRankine";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "PseudoRankineDamage", this.getValidMaterialMap("PseudoRankineDamage"));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFICM_BD_DAMAGE_MODEL)) {
+			text = "MLFICM_BD_DamageModel";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "BidissipativeMaterial", this.getValidMaterialMap("BidissipativeMaterial"));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DAMAGE_MODEL)) {
+			text = "MLFICM_Volumetric_DamageModel";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "VolumetricMaterial", this.getValidMaterialMap("VolumetricMaterial"));
+			((VolumetricMaterial) this.getMaterialsMap().get("Material")).setVolumetricTensionLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+			((VolumetricMaterial) this.getMaterialsMap().get("Material")).setVolumetricCompressionLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL)) {
+			text = "MLFICM_Volumetric_Deviatoric_DamageModel";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the default Material
+			this.addMaterial("Material", "VolumetricDeviatoricMaterial", this.getValidMaterialMap("VolumetricDeviatoricMaterial"));
+			((VolumetricMaterial) this.getMaterialsMap().get("Material")).setVolumetricTensionLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+			((VolumetricMaterial) this.getMaterialsMap().get("Material")).setVolumetricCompressionLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+			((VolumetricDeviatoricMaterial) this.getMaterialsMap().get("Material")).setDeviatoricLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+			
+		}	
+
 	}
 
 	/**

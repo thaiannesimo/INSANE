@@ -87,7 +87,7 @@ public class DivideAndCreateMeshCommand implements Command {
 		threadMesh.start();
 		
 		intFrame.getView().getViewState().getEdgeVisualizable().setMarkOn(false);
-		intFrame.getView().getViewState().getFaceVisualizable().setRequiredTesselator(false);
+		// intFrame.getView().getViewState().getFaceVisualizable().setRequiredTesselator(false);
 	}
 	
 	/**
