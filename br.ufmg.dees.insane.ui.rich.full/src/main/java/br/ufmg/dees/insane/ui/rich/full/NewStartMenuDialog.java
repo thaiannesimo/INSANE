@@ -89,7 +89,7 @@ public class NewStartMenuDialog extends JFrame {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(550, 300);
+		Dimension dim = new Dimension(475, 300);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -106,7 +106,7 @@ public class NewStartMenuDialog extends JFrame {
 		// panel
 		panel = new JPanel();
 		panel.setLayout(null);
-		panel.setBounds(0, 0, 740, 490);
+		panel.setBounds(0, 0, 475, 300);
 		getContentPane().add(panel);
 		panel.setBackground(background);
 
@@ -122,7 +122,7 @@ public class NewStartMenuDialog extends JFrame {
 		// Frames
 		ImageIcon img11 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/frames.gif")));
 		this.toolLinearFrameModels.setIcon(img11);
-		this.toolLinearFrameModels.setToolTipText("Framed Structures");
+		this.toolLinearFrameModels.setToolTipText("Frame");
 		this.toolLinearFrameModels.setBounds(30, 30, 70, 70);
 		this.toolLinearFrameModels.setBackground(background);
 		this.toolLinearFrameModels.setBorderPainted(true);
@@ -133,14 +133,14 @@ public class NewStartMenuDialog extends JFrame {
 		this.toolLinearFrameModels.setCommand(new NewJOGLFrameModelCommand(frame, this));
 		this.panel.add(this.toolLinearFrameModels);
 
-		JLabel lb1 = new JLabel("Framed Structures");
-		lb1.setBounds(15, 75, 150, 70);
+		JLabel lb1 = new JLabel("Frame");
+		lb1.setBounds(30, 75, 150, 70);
 		this.panel.add(lb1);
 
 		// Planes
 		ImageIcon img13 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/Planes.gif")));
 		this.toolLinearPlaneModels.setIcon(img13);
-		this.toolLinearPlaneModels.setToolTipText("Plane Structures");
+		this.toolLinearPlaneModels.setToolTipText("Plane");
 		this.toolLinearPlaneModels.setBounds(145, 30, 70, 70);
 		this.toolLinearPlaneModels.setBackground(background);
 		this.toolLinearPlaneModels.setBorderPainted(true);
@@ -152,14 +152,14 @@ public class NewStartMenuDialog extends JFrame {
 		this.toolLinearPlaneModels.setCommand(new OpenNewPlaneGeoModelCommand(frame, this)); // frame
 		this.panel.add(this.toolLinearPlaneModels);
 
-		JLabel lb2 = new JLabel("Plane Structures");
-		lb2.setBounds(135, 75, 150, 70);
+		JLabel lb2 = new JLabel("Plane");
+		lb2.setBounds(145, 75, 150, 70);
 		this.panel.add(lb2);
 
 		// Pre defined Models
 		ImageIcon img12 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		this.toolLinarPreDefModels.setIcon(img12);
-		this.toolLinarPreDefModels.setToolTipText("Pre-Definied Models");
+		this.toolLinarPreDefModels.setToolTipText("Pre-Definied");
 		this.toolLinarPreDefModels.setBounds(260, 30, 70, 70);
 		this.toolLinarPreDefModels.setBackground(background);
 		this.toolLinarPreDefModels.setBorderPainted(true);
@@ -171,29 +171,9 @@ public class NewStartMenuDialog extends JFrame {
 		this.toolLinarPreDefModels.setCommand(new OpenBuildUpCommand(frame, this));
 		this.panel.add(this.toolLinarPreDefModels);
 
-		JLabel lb3 = new JLabel("Pre-Definied Models");
-		lb3.setBounds(245, 75, 150, 70);
-		this.panel.add(lb3);
-
-		// Degeneration Models
-		ImageIcon img16 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DEGicon.gif")));
-//		ImageIcon img16 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Degeneration.gif")));
-		this.toolLinarDegenerationModels.setIcon(img16);
-		this.toolLinarDegenerationModels.setToolTipText("Degeneration Models");
-		this.toolLinarDegenerationModels.setBounds(400, 30, 70, 70);
-		this.toolLinarDegenerationModels.setBackground(background);
-		this.toolLinarDegenerationModels.setBorderPainted(true);
-		// this.toolLinarDegenerationModels.setFocusable(false);
-		this.toolLinarDegenerationModels.setFont(toolFont);
-		this.toolLinarDegenerationModels.removeListeners();
-		this.toolLinarDegenerationModels.addActionListener(frame);
-		this.toolLinarDegenerationModels.setEnabled(true);
-		this.toolLinarDegenerationModels.setCommand(new OpenCrossSectionCommand(frame, this));
-		this.panel.add(this.toolLinarDegenerationModels);
-
-		JLabel lb7 = new JLabel("Degeneration Models");
-		lb7.setBounds(375, 75, 150, 70);
-		this.panel.add(lb7);
+		JLabel lb3 = new JLabel("Pre-Definied");
+		lb3.setBounds(260, 75, 150, 70);
+		this.panel.add(lb3);	
 
 		// Others INSANE Tools:
 		JLabel title5 = new JLabel("Tools:");
@@ -256,8 +236,28 @@ public class NewStartMenuDialog extends JFrame {
 		this.panel.add(this.toolXYZPlot);
 
 		JLabel lb6 = new JLabel("XYZPlot");
-		lb6.setBounds(275, 215, 150, 70);
-		this.panel.add(lb6);
+		lb6.setBounds(260, 215, 150, 70);
+		this.panel.add(lb6);		
+		
+		// Degeneration Models
+		ImageIcon img16 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DEGicon.gif")));
+//		ImageIcon img16 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Degeneration.gif")));
+		this.toolLinarDegenerationModels.setIcon(img16);
+		this.toolLinarDegenerationModels.setToolTipText("Degeneration Models");
+		this.toolLinarDegenerationModels.setBounds(375, 170, 70, 70);
+		this.toolLinarDegenerationModels.setBackground(background);
+		this.toolLinarDegenerationModels.setBorderPainted(true);
+		// this.toolLinarDegenerationModels.setFocusable(false);
+		this.toolLinarDegenerationModels.setFont(toolFont);
+		this.toolLinarDegenerationModels.removeListeners();
+		this.toolLinarDegenerationModels.addActionListener(frame);
+		this.toolLinarDegenerationModels.setEnabled(true);
+		this.toolLinarDegenerationModels.setCommand(new OpenCrossSectionCommand(frame, this));
+		this.panel.add(this.toolLinarDegenerationModels);
+
+		JLabel lb7 = new JLabel("Cross Section");
+		lb7.setBounds(375, 215, 150, 70);
+		this.panel.add(lb7);
 
 		//		Font font = new Font(Font.MONOSPACED, Font.PLAIN, 10);
 		//		JLabel lb7 = new JLabel("Universidade Federal de Minas Gerias");
@@ -268,7 +268,7 @@ public class NewStartMenuDialog extends JFrame {
 		ImageIcon img56 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/logoInit.gif")));
 		this.logoAbout.setIcon(img56);
 		//this.logoAbout.setToolTipText("About");
-		this.logoAbout.setBounds(390, 170, 90, 90);
+		this.logoAbout.setBounds(375, 30, 90, 90);
 		this.logoAbout.setBackground(background);
 		this.logoAbout.setBorderPainted(false);
 		this.logoAbout.setFocusable(false);

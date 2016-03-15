@@ -128,7 +128,6 @@ import br.ufmg.dees.insane.commons.command.SettingsCommand;
 import br.ufmg.dees.insane.commons.command.ShowAllCommand;
 import br.ufmg.dees.insane.commons.command.ShowDistanceBetweenVerticesCommand;
 import br.ufmg.dees.insane.commons.command.ShowSelectionCommand;
-import br.ufmg.dees.insane.commons.command.UnGroupCommand;
 import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomCommand;
 import br.ufmg.dees.insane.commons.command.ZoomExtentsCommand;
