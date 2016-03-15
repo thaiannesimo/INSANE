@@ -237,7 +237,6 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 	private Command cmdDrawL3Curve = new DrawL3Command(this, true);
 	private Command cmdDrawL4Curve = new DrawL4Command(this, true);
 	private Command cmdGroup = new GroupCommand(this);
-	private Command cmdUnGroup = new UnGroupCommand(this);
 
 	// Settings Commands
 	private Command cmdSettings = new SettingsCommand(this, true);
@@ -439,7 +438,6 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 	private static CmdButton btnL3Curve = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
 	private static CmdButton btnL4Curve = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
 	private static CmdButton btnGroup = new CmdButton();
-	private static CmdButton btnUnGroup = new CmdButton();
 
 	// ToolBar Select
 	private static JToolBar selectToolBar = new JToolBar();
@@ -1894,13 +1892,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		setDimensionButtons(btnGroup);
 		btnGroup.removeListeners();
 		btnGroup.setCommand(cmdGroup);
-		btnGroup.addActionListener(this);
-		
-		drawToolBar.add(btnUnGroup);
-		setDimensionButtons(btnUnGroup);
-		btnUnGroup.removeListeners();
-		btnUnGroup.setCommand(cmdUnGroup);
-		btnUnGroup.addActionListener(this);
+		btnGroup.addActionListener(this);		
 		
 		return drawToolBar;
 	}

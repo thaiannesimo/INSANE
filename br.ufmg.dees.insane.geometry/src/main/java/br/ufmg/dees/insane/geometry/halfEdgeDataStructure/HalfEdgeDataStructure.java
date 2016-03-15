@@ -1039,11 +1039,11 @@ public class HalfEdgeDataStructure implements Serializable {
 
 		int size;
 
-//		if (Math.abs(deter) < 0.000000001) {
-//			size = vertexList.size() - 2;
-//		} else {
-//			size = vertexList.size() - 1;
-//		}
+		//		if (Math.abs(deter) < 0.000000001) {
+		//			size = vertexList.size() - 2;
+		//		} else {
+		//			size = vertexList.size() - 1;
+		//		}
 		size = vertexList.size() - 1;
 
 
@@ -1088,8 +1088,8 @@ public class HalfEdgeDataStructure implements Serializable {
 		}
 		return heList;
 	}
-	
-	
+
+
 	/**
 	 * Returns the half edges that will form the face.
 	 * 
@@ -1682,7 +1682,19 @@ public class HalfEdgeDataStructure implements Serializable {
 						eList.add(auxE.getId());
 					}
 				}
+			} else if (curve instanceof Group) {
+				if (auxE.getVStart().getId().equals(id)) {
+					if (!eList.contains(auxE.getId())) {
+						eList.add(auxE.getId());
+					}
+				} else if (auxE.getVEnd().getId().equals(id)) {
+					if (!eList.contains(auxE.getId())) {
+						eList.add(auxE.getId());
+					}
+				}
 			}
+
+
 
 		}
 
@@ -1978,7 +1990,7 @@ public class HalfEdgeDataStructure implements Serializable {
 		newVerticesList.addAll(this.getVerticesList());
 		newEdgesList.addAll(this.getEdgesList());
 		newFacesList.addAll(this.getFacesList());
-		
+
 		for (int i = 0; i < newFacesList.size(); i++) {
 			copyFace(newFacesList.get(i));
 		}
@@ -1988,7 +2000,7 @@ public class HalfEdgeDataStructure implements Serializable {
 		for (int i = 0; i < newVerticesList.size(); i++) {
 			copyVertex(newVerticesList.get(i));
 		}
-		
+
 		return newDataStructure;
 
 	}

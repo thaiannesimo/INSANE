@@ -26,6 +26,8 @@
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
 import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedList;
 
@@ -34,7 +36,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
 
 /**
- * @author gabriel
+ * @author 
  *
  */
 public class Group extends Curve  implements Serializable {
@@ -45,7 +47,6 @@ public class Group extends Curve  implements Serializable {
 	private LinkedList<Edge> edgeList;
 	private HashMap<String, Object> values;
 	private boolean isOuterEdge = false;
-	private boolean invert = false;
 	private IPoint3d pIni;
 	private IPoint3d pEnd;
 
@@ -82,12 +83,11 @@ public class Group extends Curve  implements Serializable {
 		this.id = id;
 		this.edgeList = list;
 
-
-		for (int i = 0; i < this.edgeList.size(); i++) {      //-------------------> Mudar depois
-			edgeList.get(i).setValue("group", this);
-		}
-		pIni = edgeList.getFirst().getVStart().getCoords();   //-------------------> Mudar depois
-		pEnd = edgeList.getLast().getVEnd().getCoords();
+//		for (int i = 0; i < this.edgeList.size(); i++) {      //-------------------> Mudar depois
+//			edgeList.get(i).setValue("group", this);
+//		}
+//		pIni = edgeList.getFirst().getVStart().getCoords();   //-------------------> Mudar depois
+//		pEnd = edgeList.getLast().getVEnd().getCoords();
 
 
 
@@ -281,15 +281,15 @@ public class Group extends Curve  implements Serializable {
 	/** 
 	 * Discretizes this curve.
 	 */
-	public void discrete() {		
-
+	public void discrete() {
+		
 		double[] edgeslenght = new double[edgeList.size()];
 		double lTotal = 0;
 		int largerEdgeIndex = 0;
 		double largerEdgeLenght = 0;
 
 		for (int i = 0; i < edgeslenght.length; i++) {
-			edgeList.get(i).getShapeCurve().setNParts(100);
+			edgeList.get(i).getShapeCurve().setNParts(1000);
 			IPoint3d[] pList = edgeList.get(i).getShapeCurve().getDiscrete();
 			double l = 0;
 			for (int j = 0; j < 100; j++) {
@@ -361,43 +361,27 @@ public class Group extends Curve  implements Serializable {
 			aux += edgesDivisions[i];
 		}
 
-//		if (invert) {
-//			Collections.reverse(Arrays.asList(discrete));
-//		}
-
 		this.setDiscrete(discrete);
 
 	}
 
-	private void organize() {
 
-		LinkedList<Vertex> vL = new LinkedList<Vertex>();
-
-		for (int i = 0; i < edgeList.size(); i++) {			
-			if (vL.contains(edgeList.get(i).getVStart())) {
-				vL.remove(edgeList.get(i).getVStart());
-			} else {
-				vL.add(edgeList.get(i).getVStart());
-			}			
-			if (vL.contains(edgeList.get(i).getVEnd())) {
-				vL.remove(edgeList.get(i).getVEnd());
-			} else {
-				vL.add(edgeList.get(i).getVEnd());
-			}
-		}
-
-
-
-	}
 
 	/**
 	 *  A method that inverts the curve.
 	 */
 	public void invert() {
+		System.out.println("invert");
 		IPoint3d aux = pEnd;
 		pEnd = pIni;
 		pIni = aux;
-		invert = !invert;
+		LinkedList<Edge> auxList = new LinkedList<Edge>();
+		for (int i = edgeList.size() - 1; i >= 0; i--) {
+			auxList.add(edgeList.get(i));
+		}
+		System.out.println(edgeList.size());
+		System.out.println(auxList.size());
+		edgeList = auxList;
 	}
 
 	/**

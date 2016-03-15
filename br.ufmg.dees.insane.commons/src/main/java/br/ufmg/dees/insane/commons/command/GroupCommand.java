@@ -27,15 +27,12 @@
 
 package br.ufmg.dees.insane.commons.command;
 
-import java.util.ArrayList;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Group;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 
 /**
@@ -66,10 +63,12 @@ public class GroupCommand implements Command {
 			edgeList.add(parent.getView().getController().getSelectedEdgesList().get(i));
 		}
 		
-		int id = Integer.parseInt(heds.getEdgesList().getLast().getId()) + 1;
-		Group group = new Group("" + id, edgeList);	
+		Group group = new Group("", edgeList);	
+		heds.getEdgesList().removeAll(group.getEdgeList());
 		ConstructEdge opME = new ConstructEdge(heds);
-		opME.addEdge(heds.getVertex(group.getPIni()), heds.getVertex(group.getPEnd()), group, "" + id);
+		opME.addEdge(heds.getVertex(group.getPIni()), heds.getVertex(group.getPEnd()), group);
+		
+		
 		
 		//ArrayList<Face> facesWithGroup = heds.getFacesWithTheEdge(edgeList.getFirst());
 		//ArrayList<Face> newFacesWithGroup = new ArrayList<Face>();
@@ -91,7 +90,6 @@ public class GroupCommand implements Command {
 //			
 //		}
 		
-		heds.getEdgesList().removeAll(group.getEdgeList());
 		
 //		heds.getFacesList().removeAll(facesWithGroup);
 //		heds.getFacesList().addAll(newFacesWithGroup);

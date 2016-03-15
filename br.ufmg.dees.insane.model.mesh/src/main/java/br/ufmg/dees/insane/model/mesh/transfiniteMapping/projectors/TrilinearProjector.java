@@ -80,29 +80,29 @@ public class TrilinearProjector extends Projector {
 				y = eta[0].getY();
 				z = eta[0].getZ();
 
-		} else if (w == 1){
+		} else if (w == 1) {
 
 			x = psi[0].getX();
 			y = psi[0].getY();
 			z = psi[0].getZ();
 
-		} else{
+		} else {
 		
-		x = 0.5 * (	(u / (1 - v)) * csi[j].getX() + (v / (1 - u)) * csi[d - i].getX() + 
-					(v / (1 - w)) * eta[k].getX() + (w / (1 - v)) * eta[d - j].getX() + 
-					(w / (1 - u)) * psi[i].getX() + (u / (1 - w)) * psi[d - k].getX() -
-					(u) * csi[0].getX() - (v) * eta[0].getX() - (w) * psi[0].getX() );
+		x = 0.5 * 	((u / (1 - v)) * csi[j].getX() + (v / (1 - u)) * csi[d - i].getX()
+					+ (v / (1 - w)) * eta[k].getX() + (w / (1 - v)) * eta[d - j].getX()
+					+ (w / (1 - u)) * psi[i].getX() + (u / (1 - w)) * psi[d - k].getX()
+					- (u) * csi[0].getX() - (v) * eta[0].getX() - (w) * psi[0].getX());
 		
-		y = 0.5 * (	(u / (1 - v)) * csi[j].getY() + (v / (1 - u)) * csi[d - i].getY() + 
-					(v / (1 - w)) * eta[k].getY() + (w / (1 - v)) * eta[d - j].getY() + 
-					(w / (1 - u)) * psi[i].getY() + (u / (1 - w)) * psi[d - k].getY() -
-					(u) * csi[0].getY() - (v) * eta[0].getY() - (w) * psi[0].getY() );
+		y = 0.5 * 	((u / (1 - v)) * csi[j].getY() + (v / (1 - u)) * csi[d - i].getY()
+					+ (v / (1 - w)) * eta[k].getY() + (w / (1 - v)) * eta[d - j].getY()
+					+ (w / (1 - u)) * psi[i].getY() + (u / (1 - w)) * psi[d - k].getY()
+					- (u) * csi[0].getY() - (v) * eta[0].getY() - (w) * psi[0].getY());
 
 		
-		z = 0.5 * (	(u / (1 - v)) * csi[j].getZ() + (v / (1 - u)) * csi[d - i].getZ() + 
-					(v / (1 - w)) * eta[k].getZ() + (w / (1 - v)) * eta[d - j].getZ() + 
-					(w / (1 - u)) * psi[i].getZ() + (u / (1 - w)) * psi[d - k].getZ() -
-					(u) * csi[0].getZ() - (v) * eta[0].getZ() - (w) * psi[0].getZ() );
+		z = 0.5 * 	((u / (1 - v)) * csi[j].getZ() + (v / (1 - u)) * csi[d - i].getZ()
+					+ (v / (1 - w)) * eta[k].getZ() + (w / (1 - v)) * eta[d - j].getZ()
+					+ (w / (1 - u)) * psi[i].getZ() + (u / (1 - w)) * psi[d - k].getZ()
+					- (u) * csi[0].getZ() - (v) * eta[0].getZ() - (w) * psi[0].getZ());
 		}
 		IPoint3d node = new IPoint3d(x, y, z);		
 		return node;
