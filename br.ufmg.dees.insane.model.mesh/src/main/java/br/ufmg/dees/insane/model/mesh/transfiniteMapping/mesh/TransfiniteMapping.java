@@ -23,7 +23,7 @@ import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 public class TransfiniteMapping extends Mesh {
-	
+
 	private HalfEdgeDataStructure newDataStructure = null;
 	private HalfEdgeDataStructure originalDataStructure = null;
 	private LinkedList<Edge> outerEdges = null;
@@ -38,8 +38,8 @@ public class TransfiniteMapping extends Mesh {
 		this.originalDataStructure = originalDataStructure;
 		this.outerEdges = new LinkedList<Edge>();
 	}
-	
-	
+
+
 	/**
 	 * @return originalDataStructure
 	 */
@@ -196,7 +196,7 @@ public class TransfiniteMapping extends Mesh {
 					newDataStructure = constructor.getDataStructure();
 					outerEdges = constructor.getOuterEdges();
 
-				}
+				}				
 
 				if (face.getLoopList().getFirst().getHalfEdgeList().size() == 4) {
 
@@ -225,9 +225,9 @@ public class TransfiniteMapping extends Mesh {
 						IPoint3d pEnd = faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getVEnd().getCoords();
 
 						try {
-							faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().setNParts(100);
-							pIni = faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().getDiscrete()[0];
-							pEnd = faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().getDiscrete()[100];
+							faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().setNParts(100);
+							pIni = faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().getDiscrete()[0];
+							pEnd = faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().getDiscrete()[100];
 						} catch (Exception e) {
 							// TODO: handle exception
 						}
@@ -319,7 +319,7 @@ public class TransfiniteMapping extends Mesh {
 					newDataStructure = constructor.getDataStructure();
 					outerEdges = constructor.getOuterEdges();
 
-				}
+				}				
 
 			}
 
@@ -331,5 +331,5 @@ public class TransfiniteMapping extends Mesh {
 		System.out.println("mesh Consturctor: " + executionTime);
 
 	}
-	
+
 }
