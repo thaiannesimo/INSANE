@@ -331,6 +331,33 @@ public class EdgesComposer implements Composable {
 					} catch (Exception e) {
 						glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());
 					}
+				} else if (curve instanceof L3Curve) {
+					curve.setNParts(100);
+					int pos = Math.abs(((L3Curve) curve).getDiscrete().length / 2);
+					gl.glRasterPos3f((float) (((L3Curve) curve).getDiscrete()[pos]).getX(), (float) (((L3Curve) curve).getDiscrete()[pos]).getY(), (float) (((L3Curve) curve).getDiscrete()[pos]).getZ());
+					try {
+						glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
+					} catch (Exception e) {
+						glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());
+					}
+				} else if (curve instanceof L4Curve) {
+					curve.setNParts(100);
+					int pos = Math.abs(((L4Curve) curve).getDiscrete().length / 2);
+					gl.glRasterPos3f((float) (((L4Curve) curve).getDiscrete()[pos]).getX(), (float) (((L4Curve) curve).getDiscrete()[pos]).getY(), (float) (((L4Curve) curve).getDiscrete()[pos]).getZ());
+					try {
+						glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
+					} catch (Exception e) {
+						glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());
+					}
+				} else if (curve instanceof Group) {
+					curve.setNParts(100);
+					int pos = Math.abs(((Group) curve).getDiscrete().length / 2);
+					gl.glRasterPos3f((float) (((Group) curve).getDiscrete()[pos]).getX(), (float) (((Group) curve).getDiscrete()[pos]).getY(), (float) (((Group) curve).getDiscrete()[pos]).getZ());
+					try {
+						glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
+					} catch (Exception e) {
+						glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());
+					}
 				} else {
 					gl.glRasterPos3f((float) (((edge.getVStart().getCoords().getX() + edge.getVEnd().getCoords().getX()) / 2) + 0.5), (float) (((edge.getVStart().getCoords().getY() + edge.getVEnd().getCoords().getY()) / 2) + 0.5), (float) (((edge.getVStart().getCoords().getZ() + edge.getVEnd().getCoords().getZ()) / 2) + 0.5));
 					try {

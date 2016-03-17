@@ -34,19 +34,22 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 
-import com.jogamp.opengl.GLAutoDrawable;
-
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Group;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.L3Curve;
+import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+
+import com.jogamp.opengl.GLAutoDrawable;
 
 /**
  * A interface defining a model controller.
@@ -483,6 +486,27 @@ public abstract class Controller {
 						pointsList.add(((CubicCurve) edge.getShapeCurve()).getControlPoint1());
 						pointsList.add(((CubicCurve) edge.getShapeCurve()).getControlPoint2());
 
+					}					
+
+					if (edge.getShapeCurve() instanceof L3Curve) {
+						pointsList.add(((L3Curve) edge.getShapeCurve()).getPIni());
+						pointsList.add(((L3Curve) edge.getShapeCurve()).getPEnd());
+						pointsList.add(((L3Curve) edge.getShapeCurve()).getP2());
+
+					}
+
+					if (edge.getShapeCurve() instanceof L4Curve) {
+						pointsList.add(((L4Curve) edge.getShapeCurve()).getPIni());
+						pointsList.add(((L4Curve) edge.getShapeCurve()).getPEnd());
+						pointsList.add(((L4Curve) edge.getShapeCurve()).getP2());
+						pointsList.add(((L4Curve) edge.getShapeCurve()).getP3());
+
+					}
+					
+					if (edge.getShapeCurve() instanceof Group) {
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getPIni());
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getPEnd());
+						
 					}
 				}
 			}

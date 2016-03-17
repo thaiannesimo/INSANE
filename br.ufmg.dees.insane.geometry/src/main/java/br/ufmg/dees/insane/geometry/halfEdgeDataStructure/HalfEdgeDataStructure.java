@@ -1526,7 +1526,31 @@ public class HalfEdgeDataStructure implements Serializable {
 				} else if (auxE.getVEnd().getId().equals(id)) {
 					control = true;
 				}
-			}
+			} else if (curve instanceof L3Curve) {
+				if (auxE.getVStart().getId().equals(id)) {
+					control = true;
+				} else if (auxE.getControl1().getId().equals(id)) {
+					control = true;				
+				} else if (auxE.getVEnd().getId().equals(id)) {
+					control = true;
+				}
+			} else if (curve instanceof L4Curve) {
+				if (auxE.getVStart().getId().equals(id)) {
+					control = true;
+				} else if (auxE.getControl1().getId().equals(id)) {
+					control = true;
+				} else if (auxE.getControl2().getId().equals(id)) {
+					control = true;
+				} else if (auxE.getVEnd().getId().equals(id)) {
+					control = true;
+				}
+			}	else if (curve instanceof Group) {
+					if (auxE.getVStart().getId().equals(id)) {
+						control = true;					
+					} else if (auxE.getVEnd().getId().equals(id)) {
+						control = true;
+					}
+				}
 
 		}
 

@@ -321,6 +321,21 @@ public class FacesComposer implements Composable {
 						int pos = Math.abs(((CubicCurve) curve).getDiscrete().length / 2);
 						gl.glRasterPos3f((float) ((((CubicCurve) curve).getDiscrete()[pos]).getX() + delta), (float) ((((CubicCurve) curve).getDiscrete()[pos]).getY() + delta), (float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
 						glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+					} else if (curve instanceof L3Curve) {
+						curve.setNParts(100);
+						int pos = Math.abs(((L3Curve) curve).getDiscrete().length / 2);
+						gl.glRasterPos3f((float) ((((L3Curve) curve).getDiscrete()[pos]).getX() + delta), (float) ((((L3Curve) curve).getDiscrete()[pos]).getY() + delta), (float) (((L3Curve) curve).getDiscrete()[pos]).getZ());
+						glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+					} else if (curve instanceof L4Curve) {
+						curve.setNParts(100);
+						int pos = Math.abs(((L4Curve) curve).getDiscrete().length / 2);
+						gl.glRasterPos3f((float) ((((L4Curve) curve).getDiscrete()[pos]).getX() + delta), (float) ((((L4Curve) curve).getDiscrete()[pos]).getY() + delta), (float) (((L4Curve) curve).getDiscrete()[pos]).getZ());
+						glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+					} else if (curve instanceof Group) {
+						curve.setNParts(100);
+						int pos = Math.abs(((Group) curve).getDiscrete().length / 2);
+						gl.glRasterPos3f((float) ((((Group) curve).getDiscrete()[pos]).getX() + delta), (float) ((((Group) curve).getDiscrete()[pos]).getY() + delta), (float) (((Group) curve).getDiscrete()[pos]).getZ());
+						glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
 					} else {
 						// gl.glRasterPos3f((float) ((((edge.getVertex().getCoords().getX() + delta)))),
 						// (float) ((((edge.getVertex().getCoords().getY() + delta)))), (float)
