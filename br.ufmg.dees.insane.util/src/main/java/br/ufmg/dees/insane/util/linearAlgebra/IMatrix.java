@@ -973,7 +973,7 @@ public class IMatrix implements Serializable, Cloneable {
 	 */
 	public final void mul(IMatrix m1, IMatrix m2) {
 		if (m1.getNumCol() != m2.getNumRow() || m1.getNumRow() != this.numRow || m2.getNumCol() != this.numCol) {
-			throw (new MismatchedSizeException());
+			throw (new MismatchedSizeException(m1.getNumCol() + " " + m2.getNumRow() + " " + m1.getNumRow() + " " + this.numRow + " " + m2.getNumCol() + " " + this.numCol));
 		}
 
 		this.setZero();

@@ -140,6 +140,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
 						f = ((MfreeAssembler) this.assembler).getQlm();
 					} else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
 						f = ((MfreeAssembler) this.assembler).getRpm();
+					} else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
+						f = ((MfreeAssembler) this.assembler).getRcm();
 					}
 					sel.addToBVector(f);
 				}

@@ -568,6 +568,16 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	}
 
 	/**
+	 * Returns the matrix Cnm (C of the Nitsche Method) of this Element in the global coords.
+	 * 
+	 * @return The matrix Cnm (C of the Nitsche Method) of this Element in the global coords.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IMatrix getCnm() throws Exception {
+		return this.problemDriver.getCnm(this);
+	}
+
+	/**
 	 * Returns the matrix Glm (G of the Lagrange Multipliers Method) of this Element in the global coords.
 	 * 
 	 * @return The matrix Glm (G of the Lagrange Multipliers Method) of this Element in the global coords.
@@ -1989,6 +1999,16 @@ public abstract class Element implements Serializable, Comparable<Element> {
 		return this.problemDriver.getRpm(this);
 	}
 
+	/**
+	 * Returns the vector Rcm (force vector R of the Nitsche's Method) of this Element in the global coords.
+	 * 
+	 * @return The vector Rcm (force vector R of the Nitsche's Method) of this Element in the global coords.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getRcm() throws Exception {
+		return this.problemDriver.getRcm(this);
+	}
+	
 	/**
 	 * Returns the vector Qlm (force vector Q of the Lagrange Multipliers Method) of this Element in the global coords.
 	 * 

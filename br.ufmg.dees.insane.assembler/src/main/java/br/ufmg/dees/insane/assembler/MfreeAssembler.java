@@ -139,8 +139,11 @@ public class MfreeAssembler extends FemAssembler {
 			IMatrix glm = this.getGlm();
 			kr.add(glm, 0, kSize);
 			kr.add(glm.transpose3(), kSize, 0);
-		} else if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
+		}  if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
 			kr.add(this.getCpm());	
+		}else if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
+			kr.add(this.getCpm());	
+			kr.add(this.getCnm());	
 		}
 
 		return kr;
@@ -1259,6 +1262,39 @@ public class MfreeAssembler extends FemAssembler {
 		kpm.scale(penaltyFactor);
 		return kpm;
 	}
+	
+	/** 
+	 * Returns the C matrix from Nitsche's method.
+	 * This matrix is not reduced because the length of Xu is
+	 * the same length of X for Mesh Free Models with Nitsche Penalty Factor.
+	 * This method loops over the list of Essential Boundary Elements.
+	 * @return The C matrix from Nitsche's method.
+	 * @throws Exception  An exception can be thrown
+	 */
+	protected IMatrix getCnm() throws Exception {
+		double nitscheParameter = ((MfreeModel) this.getModel()).getNitscheParameter();
+		IMatrix kcm = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+		ListIterator<Element> boundaryElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+
+		while (boundaryElements.hasNext()) {
+			Element element = boundaryElements.next();
+			int nDOF = element.getNumberOfDegreesOfFreedom();
+			int[] redEquations = this.getElementEquations(element);
+			IMatrix cNm = element.getCnm(); 
+			for (int i = 0; i < nDOF; i++) {
+				int a = redEquations[i];
+				for (int j = 0; j < nDOF; j++) {
+					int b = redEquations[j];
+					if (a > 0 && b > 0) {
+						kcm.setElement(a - 1, b - 1, kcm.getElement(a - 1, b - 1) - cNm.getElement(i, j));
+					}
+				}
+			}
+		}
+		// TODO Remember to create (or add) the transposed matrix
+		kcm.scale(nitscheParameter);
+		return kcm;
+	}
 
 	/** 
 	 * Returns the matrix G from Lagrange Multipliers method.
@@ -1350,6 +1386,34 @@ public class MfreeAssembler extends FemAssembler {
 			}
 		}
 		return (rpm);
+	}
+
+	/**
+	 * Mounts the problem equation's vector Rcm (force vector Rcm from Nitsche Method).
+	 * In Mesh Free Methods this method must loop over Essential Boundary Elements List.
+	 * This vector must be added to vector R.
+	 * @return The force vector Rcm from Nitsche Method, to be added to R.
+	 * @throws Exception An exception can be trown.
+	 */
+	public IVector getRcm() throws Exception {
+		IVector rcm = new IVector(this.getSizeOfXu());
+		rcm.zero();
+		ListIterator<Element> restElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+
+		while (restElements.hasNext()) {
+			Element restElement = restElements.next();
+			int nDOF = restElement.getNumberOfDegreesOfFreedom();
+			int[] redEquations = getElementEquations(restElement);
+			IVector r = restElement.getRpm();
+
+			for (int i = 0; i < nDOF; i++) {
+				int a = redEquations[i];
+				if (a > 0) {
+					rcm.setElement(a - 1, rcm.getElement(a - 1) + r.getElement(i));
+				}
+			}
+		}
+		return (rcm);
 	}
 
 	/**

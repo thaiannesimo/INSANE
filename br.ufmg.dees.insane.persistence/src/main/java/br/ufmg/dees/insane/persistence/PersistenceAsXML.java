@@ -43,6 +43,8 @@ import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
 
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
+
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -373,7 +375,6 @@ import br.ufmg.dees.insane.util.weightFunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightFunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class representing PersistenceAsXML using XML Schema for validation and Axiom (Axis2) to handle xml files.
@@ -485,7 +486,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		if (model instanceof MfreeModel) {
 			fillInfluenceDomainListFromFile(fileName);
 			fillMfreeNodesListFromFile(fileName);
-			fillPenaltyParameterFromFile(fileName);
+			fillPenaltyParameterFromFile(fileName);	
+			fillNitscheParameterFromFile(fileName);
 		}
 		fillMaterialsListFromFile(fileName);
 		fillDegenerationListFromFile(fileName);
@@ -6733,6 +6735,44 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
 		}
 	}
+	/**
+	 * This method fill the Nitsche's method penalty parameter.
+	 * 
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	public void fillNitscheParameterFromFile(String fileName) throws Exception {
+		double nitscheParameter;
+		try {
+			OMElement root = readXmlFile(fileName);
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			// Read "<Model ...>"
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+
+			// Read "<PenaltyParameter ...>"
+			OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "NitscheParameter"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				nitscheParameter = Double.parseDouble(text);
+				if (model instanceof GFemModel) {
+					((GFemModel) model).setPenaltyParameter(nitscheParameter);
+				}
+				if (model instanceof MfreeModel) {
+					((MfreeModel) model).setNitscheParameter(nitscheParameter);
+				}
+			}
+			
+		} catch (Exception e) {
+			System.out.println("Error fill Nitsche's Penalty Parameter!");
+			System.out.println(e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+		}
+	}
+	
+	
+	
 
 	/**
 	 * This method fill the kappa parameter for cauchy.

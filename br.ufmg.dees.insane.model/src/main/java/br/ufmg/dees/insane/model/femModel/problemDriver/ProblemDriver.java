@@ -123,6 +123,13 @@ public abstract class ProblemDriver implements Serializable {
 	public abstract IVector getRpm(Element e);
 
 	/**
+	 * Mounts the problem equation's force vector R (force restraints' vector for Nitsche's method).
+	 * @param e The element for which the vector will be mounted
+	 * @return a vector with the R values
+	 */
+	public abstract IVector getRcm(Element e);
+	
+	/**
 	 * Mounts the problem equation's vector R (restraints' vector for penalty method implemented in GFemParametric).
 	 * @param e The element for which the vector will be mounted
 	 * @return a vector with the R values
@@ -144,6 +151,15 @@ public abstract class ProblemDriver implements Serializable {
 	 */
 	public abstract IMatrix getCpm(Element e) throws Exception;
 
+	/**
+	 * Mounts the problem equation's matrix CNm (restraints' matrix for Nitsche Method).
+	 * @param e The element for which the matrix will be mounted
+	 * @return a matrix with the CNm values
+	 * @throws Exception exception for this method
+	 */
+	public abstract IMatrix getCnm(Element e) throws Exception;
+	
+	
 	/**
 	 * Mounts the problem equation's matrix C (restraints' matrix for Penalty Method - Cauchy implemented in GFemParametric).
 	 * @param e The element for which the matrix will be mounted
