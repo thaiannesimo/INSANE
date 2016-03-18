@@ -48,7 +48,7 @@ public class MeshConstructor implements Runnable {
 	private HalfEdgeDataStructure newDataStructure = null;
 	private double elementSize;
 	private CalculatingPropertiesDialog dlg = null;
-	PhysicalProperties propriedade;
+	PhysicalProperties property;
 
 	/**
 	 * The default constructor.
@@ -115,19 +115,19 @@ public class MeshConstructor implements Runnable {
 				
 				DecimalFormat format = new DecimalFormat("0.000");
 				
-				JOptionPane.showMessageDialog(null, "Area: " + format.format(propriedade.getArea())
-						+ "\nMomento de Inércia - Centróide X: " 
-						+ format.format(propriedade.getMomentoInerciaCentroideX())
-						+ "\nMomento de Inércia - Centróide Y: "
-						+ format.format(propriedade.getMomentoInerciaCentroideY())
-						+ "\nMomento de Inércia em relação à Origem: "
-						+ format.format(propriedade.getMomentoInerciaOrigem())
-						+ "\nMomento de Inércia em relação ao eixo X: "
-						+ format.format(propriedade.getMomentoInerciaX())
-						+ "\nMomento de Inércia em relação ao eixo Y: "
-						+ format.format(propriedade.getMomentoInerciaY()) 
-						+ "\nCoordenadas do centróide: (" + format.format(propriedade.getCentroide().getX())
-						+ "," + format.format(propriedade.getCentroide().getY()) + ")");
+				JOptionPane.showMessageDialog(null, "Area: " + format.format(property.getArea())
+						+ "\nMoment of Inertia - Centroid X: " 
+						+ format.format(property.getMomentoInerciaCentroideX())
+						+ "\nMoment of Inertia - Centroid Y: "
+						+ format.format(property.getMomentoInerciaCentroideY())
+						+ "\nMoment of Inertia referring to the Origin: "
+						+ format.format(property.getMomentoInerciaOrigem())
+						+ "\nMoment of Inertia referring to the X axis: "
+						+ format.format(property.getMomentoInerciaX())
+						+ "\nMoment of Inertia referring to the Y axis: "
+						+ format.format(property.getMomentoInerciaY()) 
+						+ "\nCoordinates of the centroid: (" + format.format(property.getCentroide().getX())
+						+ "," + format.format(property.getCentroide().getY()) + ")");
 				
 			} catch (Exception e2) {
 				// TODO: handle exception
@@ -154,8 +154,8 @@ public class MeshConstructor implements Runnable {
 		
 		tStart = new Date().getTime();
 
-		propriedade = new PhysicalProperties(newDataStructure);
-		propriedade.calcule();
+		property = new PhysicalProperties(newDataStructure);
+		property.calcule();
 		
 		tEnd = new Date().getTime();
 		executionTime = (tEnd - tStart) / 1000.0;
