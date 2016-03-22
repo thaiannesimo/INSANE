@@ -223,7 +223,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 	private Command cmdSetNodalDistance = new SetNodalDistanceCommand(this);
 	private Command cmdVDCavendish = new GenerateRandomMeshVariableDistanceCommand(this);
 	private Command cmdGridBased = new GenerateGridBasedMeshCommand(this);
-	private Command cmdPointRefinement = new PointBasedRefinementCommand(this);
+	private Command cmdRefinement = new PointBasedRefinementCommand(this);
 
 	// Inquiry Commands
 	private Command cmdDistance = new ShowDistanceBetweenVerticesCommand(this);
@@ -333,12 +333,13 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 	private static JMenu menuMesh = new JMenu();
 	private static CmdMenu itemBreak = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
 	private static CmdMenu itemDivideFramed = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
-	//private static CmdMenu itemSetAttributes = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
-	private static CmdMenu itemDivideAndCreateMesh = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
-	private static CmdMenu itemCavendish = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
-	private static CmdMenu itemSetNodalDistance = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
-	private static CmdMenu itemCavendishVD = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
-	private static CmdMenu itemGridBased = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
+	private static CmdMenu itemDivideAndCreateMesh = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/tfm25.gif")));
+	private static CmdMenu itemCavendish = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/rdm25.gif")));
+	private static CmdMenu itemSetNodalDistance = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/size16.gif")));
+	private static CmdMenu itemCavendishVD = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/cam25.gif")));
+	private static CmdMenu itemGridBased = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/grd25.gif")));
+	private static CmdMenu itemRefinement = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ref25.gif")));
+	
 
 	// ****************************************************************************
 	// ToolBars Butons
@@ -424,13 +425,12 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 	private static JToolBar meshToolBar = new JToolBar();
 	private static CmdButton btnBreak = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
 	private static CmdButton btnDivideFramed = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
-	//private static CmdButton btnSetAttributes = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
 	private static CmdButton btnDivideAndCreateMesh = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/tfm25.gif")));
 	private static CmdButton btnCavendish = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/rdm25.gif")));
 	private static CmdButton btnSetNodalDistance = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/size16.gif")));
 	private static CmdButton btnCavendishVD = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/cam25.gif")));
 	private static CmdButton btnGridBased = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/grd25.gif")));
-	private static CmdButton btnPointRefinement = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ref25.gif")));
+	private static CmdButton btnRefinement = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ref25.gif")));
 
 	// ToolBar OnOff
 	private static JToolBar onOffToolBar = new JToolBar();
@@ -617,8 +617,8 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		menus.add(getMenuMesh());
 		// menus.add(getMenuModel());
 		menus.add(getMenuWindow());
-		itemDivideFramed.setEnabled(true);
-		itemBreak.setEnabled(true);
+		//itemDivideFramed.setEnabled(true);
+		//itemBreak.setEnabled(true);
 
 		((IView) this.view).getDrawingArea().removeAllCommands();
 		this.setMenuFile();
@@ -635,8 +635,8 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		tbs.add(getToolBarSettings());
 		tbs.add(getToolBarMesh());
 		// tbs.add(getToolBarModel());
-		btnDivideFramed.setEnabled(true);
-		btnBreak.setEnabled(true);
+		//btnDivideFramed.setEnabled(true);
+		//btnBreak.setEnabled(true);
 
 		return tbs;
 	}
@@ -739,12 +739,25 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		itemBreak.setText(bundle.getString("uiBreak"));
 		btnBreak.setToolTipText(bundle.getString("uiBreak"));
 
-		//itemSetAttributes.setText(bundle.getString("uiMesh_SetAttributes"));
-		//btnSetAttributes.setToolTipText(bundle.getString("uiMesh_SetAttributes"));
+		itemDivideAndCreateMesh.setText("Transfinite Mapping");
+		btnDivideAndCreateMesh.setToolTipText("Transfinite Mapping");
+		
+		btnCavendish.setToolTipText("Random Mesh");
+		itemCavendish.setText("Random Mesh");
+		
+		btnSetNodalDistance.setToolTipText("Set nodal distance");
+		itemSetNodalDistance.setText("Set nodal distance");
+				
+		btnCavendishVD.setToolTipText("Concentrated Asymetric Mesh");
+		itemCavendishVD.setText("Concentrated Asymetric Mesh");
+		
+		btnGridBased.setToolTipText("Grid Based Mesh");
+		itemGridBased.setText("Grid Based Mesh");
 
-		itemDivideAndCreateMesh.setText(bundle.getString("uiIsoMapping"));
-		btnDivideAndCreateMesh.setToolTipText(bundle.getString("uiIsoMapping"));
-
+		btnRefinement.setToolTipText("Mesh Refinement");
+		itemRefinement.setText("Mesh Refinement");
+		
+		
 		// Menu Window
 		menuWindow.setText(bundle.getString("uiMnuWindow"));
 		itemCascade.setText(bundle.getString("uiCascade"));
@@ -1284,6 +1297,8 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		itemDivideAndCreateMesh.setCommand(cmdDivideAndCreateMesh);
 		itemDivideAndCreateMesh.addActionListener(this);
 		//}
+		
+		menuMesh.addSeparator();
 
 		//if (meshType.equalsIgnoreCase("randomNodeGeneration")) {
 		menuMesh.add(itemCavendish);
@@ -1292,6 +1307,8 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		itemCavendish.addActionListener(this);
 		//}
 
+		menuMesh.addSeparator();
+		
 		//if (meshType.equalsIgnoreCase("randomNodeGenerationVariableDistance")) {
 		menuMesh.add(itemSetNodalDistance);
 		itemSetNodalDistance.removeListeners();
@@ -1302,14 +1319,23 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		itemCavendishVD.removeListeners();
 		itemCavendishVD.setCommand(cmdVDCavendish);
 		itemCavendishVD.addActionListener(this);
-		//}
+		//}		
 
+		menuMesh.addSeparator();
+		
 		//if (meshType.equalsIgnoreCase("gridBased")) {
 		menuMesh.add(itemGridBased);
 		itemGridBased.removeListeners();
 		itemGridBased.setCommand(cmdGridBased);
 		itemGridBased.addActionListener(this);
 		//}
+		
+		menuMesh.addSeparator();
+		
+		menuMesh.add(itemRefinement);
+		itemRefinement.removeListeners();
+		itemRefinement.setCommand(cmdRefinement);
+		itemRefinement.addActionListener(this);
 
 		menuMesh.addSeparator();
 
@@ -1490,11 +1516,11 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 
 		meshToolBar.addSeparator();
 
-		meshToolBar.add(btnPointRefinement);
-		setDimensionButtons(btnPointRefinement);
-		btnPointRefinement.removeListeners();
-		btnPointRefinement.setCommand(cmdPointRefinement);
-		btnPointRefinement.addActionListener(this);
+		meshToolBar.add(btnRefinement);
+		setDimensionButtons(btnRefinement);
+		btnRefinement.removeListeners();
+		btnRefinement.setCommand(cmdRefinement);
+		btnRefinement.addActionListener(this);
 
 		meshToolBar.addSeparator();
 

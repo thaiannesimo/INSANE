@@ -436,7 +436,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 	private static CmdButton btnArc = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArcCSE.gif")));
 	private static CmdButton btnL3Curve = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
 	private static CmdButton btnL4Curve = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
-	private static CmdButton btnGroup = new CmdButton();
+	private static CmdButton btnGroup = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeBoundary.gif")));
 
 	// ToolBar Select
 	private static JToolBar selectToolBar = new JToolBar();

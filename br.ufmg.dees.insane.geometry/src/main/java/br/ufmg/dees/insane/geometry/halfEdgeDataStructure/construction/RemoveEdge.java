@@ -108,23 +108,23 @@ public class RemoveEdge {
 		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
 			if ((dataStructure.getEdgesList().get(i).getId().trim()).equals(edgeId)) {
 				edge = dataStructure.getEdgesList().get(i);
-				RemoveVertex opKV = new RemoveVertex(dataStructure);
-				Curve curve = edge.getShapeCurve();
-				if (curve instanceof Circle) {
-					opKV.
-					removeVertex(
-							dataStructure.
-							getEdge(edgeId).
-							getCenter().
-							getId());
-				} else if (curve instanceof Arc) {
-					opKV.removeVertex(dataStructure.getEdge(edgeId).getCenter().getId());
-				} else if (curve instanceof QuadraticCurve) {
-					opKV.removeVertex(dataStructure.getEdge(edgeId).getControl1().getId());
-				} else if (curve instanceof CubicCurve) {
-					opKV.removeVertex(dataStructure.getEdge(edgeId).getControl1().getId());
-					opKV.removeVertex(dataStructure.getEdge(edgeId).getControl2().getId());
-				}
+//				RemoveVertex opKV = new RemoveVertex(dataStructure);
+//				Curve curve = edge.getShapeCurve();
+//				if (curve instanceof Circle) {
+//					opKV.
+//					removeVertex(
+//							dataStructure.
+//							getEdge(edgeId).
+//							getCenter().
+//							getId());
+//				} else if (curve instanceof Arc) {
+//					opKV.removeVertex(dataStructure.getEdge(edgeId).getCenter().getId());
+//				} else if (curve instanceof QuadraticCurve) {
+//					opKV.removeVertex(dataStructure.getEdge(edgeId).getControl1().getId());
+//				} else if (curve instanceof CubicCurve) {
+//					opKV.removeVertex(dataStructure.getEdge(edgeId).getControl1().getId());
+//					opKV.removeVertex(dataStructure.getEdge(edgeId).getControl2().getId());
+//				}
 				dataStructure.getEdgesList().remove(edge);
 			}
 		}

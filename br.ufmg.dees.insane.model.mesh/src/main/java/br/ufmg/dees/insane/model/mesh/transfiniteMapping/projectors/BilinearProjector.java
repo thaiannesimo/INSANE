@@ -29,10 +29,7 @@ package br.ufmg.dees.insane.model.mesh.transfiniteMapping.projectors;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-/**
- * @author gabriel
- *
- */
+
 public class BilinearProjector extends Projector {
 
 	private IPoint3d[] psi1;
