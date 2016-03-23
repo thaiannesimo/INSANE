@@ -6099,6 +6099,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 		ElementValue elmRestraint;
 
+		Element cell;
+		
 		try {
 			OMElement root = readXmlFile(fileName);
 			String ns = root.getNamespace().getNamespaceURI();
@@ -6185,10 +6187,14 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								text = xmlElement.getText().trim();
 								int io = 0;
 								elm = null;
+								cell = null;
 								if (model instanceof MfreeModel) {
 									restElem = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
 									if (!(xmlElement.getAttributeValue(new QName(null, "intOrder")) == null)) {
 										io = Integer.parseInt(xmlElement.getAttributeValue(new QName(null, "intOrder")).trim());
+										// ler label 
+										cell = ((MfreeModel) model).getMfreeElement("C01");
+										System.out.println("cell = " + cell.getLabel());
 									}
 								} else {
 									elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
@@ -6241,7 +6247,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									Element odlElm = elm;
 									elm.setParametricElm(odlElm);
 								} else if (this.model instanceof MfreeModel) {
-									elm = ((MfreeModel) this.model).addMfreeBoundaryElement(elmRestraint, restElem, true, io);
+									elm = ((MfreeModel) this.model).addMfreeBoundaryElement(elmRestraint, restElem, true, io, cell);
 								}
 								restraint.addLineValue(elm, elmRestraint);
 							} // end of Read each "<LineRestraint ...>"

@@ -50,6 +50,7 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.L1;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -341,11 +342,11 @@ public class MfreeParametric extends SolidMech {
 		// MfreeShape mfShape = e.getMfreeShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
 		ArrayList<MfreeNode> sd = e.getSupportDomain();
-//		Element couplingElement = null;
-		// Element couplingElement = ((QuadrilateralCell)
-		// e).getCouplingElement();
-		// ArrayList<Element> elemList = ((QuadrilateralCell)
-		// e).getCouplingElementsList();
+		Element cell = ((BarCell) e).getCell();
+		Degeneration cellDeg = cell.getDegenerations().get(0);
+		// Element couplingElement = null;
+		// Element couplingElement = ((QuadrilateralCell) e).getCouplingElement();
+		// ArrayList<Element> elemList = ((QuadrilateralCell) e).getCouplingElementsList();
 
 		// TODO Number local equations here!
 		// However, I should store this info away from the node data!!!!
@@ -365,11 +366,14 @@ public class MfreeParametric extends SolidMech {
 			k++;
 		}
 		// TODO Number local equations
-
+		IPoint3d p = null;
 		// Loop over gauss points
 		while (gns.hasNext()) {
 			Degeneration degeneration = gns.next();
 			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+			System.out.print(e.getLabel() + " -> " + degeneration.getLabel() +  ": (" + naturalCoords[0] + ", " + naturalCoords[1] + ")");
+			p = degeneration.getRepresentation().getCartesianCoords();
+			System.out.println(" -> (" + p.getX() + ", " + p.getY() + ")");
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			// IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
@@ -397,19 +401,23 @@ public class MfreeParametric extends SolidMech {
 			
 			// TODO I should have implemented the 2nd derivative
 			// IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-			IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi, cartesianNodalCoordsMatrix);
-			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+			//IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi, cartesianNodalCoordsMatrix); // rps
+			//matrixB = degeneration.internalVariableOperatorModifier(matrixB); //rps
+			IMatrix matrixB = globalAnalysisModel.getInternalVariablesOperator(dphi, null, phi, cartesianNodalCoordsMatrix);
+			matrixB = cellDeg.internalVariableOperatorModifier(matrixB);
 			IMatrix nitscheSecTerm = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
 			IMatrix nitscheThiTerm = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
-			IMatrix matrixC = degeneration.mountC();
-			IMatrix matrixN = new IMatrix(matrixB.getNumCol(), matrixB.getNumRow());
+//			IMatrix matrixC = degeneration.mountC();
+			IMatrix matrixC = cellDeg.mountC();
+			System.out.println(matrixC);
+			IMatrix matrixN = new IMatrix(matrixC.getNumRow(), matrixB.getNumCol());
 			//dB
 			matrixN.mul(matrixC, matrixB);
 			//craindo a matrix com n sendo os vetores ortogonais ja e transposta por definicao  
 			IMatrix ort = new IMatrix(2, 3);
 			 ort = getOrtogonalMatrix();
 			 //nDB
-			IMatrix k1 = new IMatrix(ort.getNumRow(), matrixC.getNumCol());
+			IMatrix k1 = new IMatrix(ort.getNumRow(), matrixN.getNumCol());
 			k1.mul(ort, matrixN);
 			//Matriz das funcoes de forma R
 			IMatrix stateVariableOperator = globalAnalysisModel.getStateVariablesOperator(dphi, phi, cartesianNodalCoordsMatrix);	
@@ -1251,7 +1259,7 @@ public class MfreeParametric extends SolidMech {
 			cellKPM.setZero();
 		}
 		IMatrix compCpm = this.getComplementaryCpm(e);
-        System.out.println(" a matriz complementar eh " + compCpm);
+//        System.out.println(" a matriz complementar eh " + compCpm);
 		return (finalKPM.sub2(compCpm));
 	}
 

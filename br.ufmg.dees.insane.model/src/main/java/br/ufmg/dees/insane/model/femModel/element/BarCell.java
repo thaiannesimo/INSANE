@@ -1033,4 +1033,21 @@ public class BarCell extends Bar {
 		}
 		return l;
 	}
+	
+	/** A cell attached to this element. */
+	private Element cell;
+
+	/**
+	 * @return the cell
+	 */
+	public Element getCell() {
+		return cell;
+	}
+
+	/**
+	 * @param cell the cell to set
+	 */
+	public void setCell(Element cell) {
+		this.cell = cell;
+	}
 }

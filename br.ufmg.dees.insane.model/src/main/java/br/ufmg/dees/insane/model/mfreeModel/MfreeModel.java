@@ -381,6 +381,94 @@ public class MfreeModel extends FemModel {
 		return elm;
 	}
 
+	/** 
+	 * Creates an MfreeElement with the ElementValue parameter and adds
+	 * this new MfreeElement to the MfreeBoundaryElements list with
+	 * the adequate Boundary Condition type and integration order.
+	 * If the integration order is not specified, the integration
+	 * order of the element shape is used (not always good).
+	 * @param a The MfreeElement to be added to the MfreeBoundary list.
+	 * @param label The title for this new MfreeElement.
+	 * @param type The type of boundary condition.  True if essential 
+	 * @param intOrder The order of integration of this boundary element
+	 * @param cell the cell attached to this restraint line
+	 * condition, false if not.
+	 * @return The Boundary Element just created.
+	 */
+	public Element addMfreeBoundaryElement(ElementValue a, String label, boolean type, int intOrder, Element cell) {
+		Element elm;
+		String boundaryConditionType = "";
+		String boundaryElemetType = a.getBoundaryElementType(MfreeModel.class.getSimpleName());
+		String boundaryElementAnalysisModelLabel = a.getBoundaryElementAnalysisModelLabel(MfreeModel.class.getSimpleName(), this.getGlobalAnalysisModel().getDominion());
+
+		int[] io = new int[3];
+		for (int i = 0; i < a.getShape().getNumberOfNaturalCoords(); ++i) {
+			if (intOrder == 0) {
+				io[i] = a.getShape().getIntegrationOrder();
+			} else {
+				io[i] = intOrder;
+			}
+		}
+
+		elm = Element.createInstance(boundaryElemetType);
+		elm.setShape(a.getShape());
+		AnalysisModel boundaryElementAnalysisModel = AnalysisModel.createInstance(boundaryElementAnalysisModelLabel);
+//		AnalysisModel boundaryElementAnalysisModel = cell.getAnalysisModel();
+		elm.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
+		elm.setAnalysisModel(boundaryElementAnalysisModel);
+		elm.setMyProblemDriver(this.getProblemDriver());
+		elm.setLabel(label);
+		ConstitutiveModel cm = this.getConstitutiveModelsList().get(0);
+		elm.setConstitutiveModel(cm);
+		System.out.println("this degeneration = " + this.getDegenerationsList().get(0).getLabel());
+		System.out.println("cell degeneration = " + cell.getDegenerations().get(0).getLabel());
+		elm.addDegeneration(this.getDegenerationsList().get(0));
+		((BarCell) elm).setCell(cell);
+
+		ArrayList<PointValue> pvList = a.getPointValuesList();
+		ArrayList<ElementNode> nodeList = new ArrayList<ElementNode>();
+		Node node;
+
+		for (int i = 0; i < pvList.size(); ++i) {
+			node = new Node(pvList.get(i).getCoord());
+			String lab = label + " " + i;
+			node.setLabel(lab);
+
+			if (type) {
+				node.setNodeValues(Node.PRE_STATE_VARIABLE, pvList.get(i).getValues());
+				node.setNodeValues(Node.RESTRAINTS, pvList.get(i).getNatures());
+				boundaryConditionType = ESSENTIAL_BOUNDARIES;
+			} else {
+				node.setNodeValues(Node.PRE_DUAL_VARIABLE, pvList.get(i).getValues());
+				boundaryConditionType = NATURAL_BOUNDARIES;
+			}
+
+			ElementNode elNode = new ElementNode(node);
+			MfreeNode mfNode = new MfreeNode(node);
+			elNode.setMfreeNode(mfNode);
+			nodeList.add(elNode);
+
+			if (mfBoundaryNodes.containsKey(boundaryConditionType)) {
+				this.getMfreeBoundaryNodesList(boundaryConditionType).add(mfNode);
+			} else {
+				mfBoundaryNodes.put(boundaryConditionType, new ArrayList<MfreeNode>());
+				mfBoundaryNodes.get(boundaryConditionType).add(mfNode);
+			}
+		}
+
+		elm.setIncidence(nodeList);
+		((ParametricElement) elm).setIntegrationOrder(io);
+
+		if (mfBoundaryElements.containsKey(boundaryConditionType)) {
+			this.getMfreeBoundaryElementsList(boundaryConditionType).add(elm);
+		} else {
+			mfBoundaryElements.put(boundaryConditionType, new ArrayList<Element>());
+			mfBoundaryElements.get(boundaryConditionType).add(elm);
+		}
+
+		return elm;
+	}
+	
 	/**
 	 * Search inside the vector of Mfree Boundary Elements by an element with
 	 * the specified label.
