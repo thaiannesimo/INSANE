@@ -425,9 +425,9 @@ public class MfreeParametric extends SolidMech {
 			//Transpoe e faz R^t(n^tDB)
 			nitscheSecTerm.mul((stateVariableOperator.transpose3()), k1);
 			//Montagem do terceiro Termo
-			nitscheThiTerm.mul(k1.transpose3(), stateVariableOperator);
-			
-			
+			//nitscheThiTerm.mul(k1.transpose3(), stateVariableOperator);
+			nitscheThiTerm = nitscheSecTerm.transpose3();			
+
 			//
 			
 			double weight = degeneration.getRepresentation().getWeight();
@@ -620,12 +620,12 @@ public class MfreeParametric extends SolidMech {
 	 */	
 	public IMatrix getOrtogonalMatrix() {
 		IMatrix nt = new IMatrix(2, 3);
-		nt.setElement(0, 0, 1);
-		nt.setElement(0, 1, 1);
-		nt.setElement(0, 2, 1);
-		nt.setElement(1, 0, 1);
-		nt.setElement(1, 1, 1);
-		nt.setElement(1, 2, 1);
+		nt.setElement(0, 0, -1);
+		nt.setElement(0, 1,  0);
+		nt.setElement(0, 2,  0);
+		nt.setElement(1, 0,  0);
+		nt.setElement(1, 1,  0);
+		nt.setElement(1, 2, -1);
 		return nt;
 	}
 	

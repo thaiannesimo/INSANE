@@ -1293,7 +1293,7 @@ public class MfreeAssembler extends FemAssembler {
 			}
 		}
 		// TODO Remember to create (or add) the transposed matrix
-		kcm.scale(nitscheParameter);
+		//kcm.scale(nitscheParameter);
 		return kcm;
 	}
 
