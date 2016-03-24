@@ -420,8 +420,8 @@ public class MfreeModel extends FemModel {
 		elm.setLabel(label);
 		ConstitutiveModel cm = this.getConstitutiveModelsList().get(0);
 		elm.setConstitutiveModel(cm);
-		System.out.println("this degeneration = " + this.getDegenerationsList().get(0).getLabel());
-		System.out.println("cell degeneration = " + cell.getDegenerations().get(0).getLabel());
+		//System.out.println("this degeneration = " + this.getDegenerationsList().get(0).getLabel());
+		//System.out.println("cell degeneration = " + cell.getDegenerations().get(0).getLabel());
 		elm.addDegeneration(this.getDegenerationsList().get(0));
 		((BarCell) elm).setCell(cell);
 

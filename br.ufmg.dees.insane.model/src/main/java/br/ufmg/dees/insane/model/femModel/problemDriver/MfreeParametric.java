@@ -50,7 +50,6 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.L1;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -366,14 +365,14 @@ public class MfreeParametric extends SolidMech {
 			k++;
 		}
 		// TODO Number local equations
-		IPoint3d p = null;
+		//IPoint3d p = null;
 		// Loop over gauss points
 		while (gns.hasNext()) {
 			Degeneration degeneration = gns.next();
 			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-			System.out.print(e.getLabel() + " -> " + degeneration.getLabel() +  ": (" + naturalCoords[0] + ", " + naturalCoords[1] + ")");
-			p = degeneration.getRepresentation().getCartesianCoords();
-			System.out.println(" -> (" + p.getX() + ", " + p.getY() + ")");
+			//System.out.print(e.getLabel() + " -> " + degeneration.getLabel() +  ": (" + naturalCoords[0] + ", " + naturalCoords[1] + ")");
+			//p = degeneration.getRepresentation().getCartesianCoords();
+			//System.out.println(" -> (" + p.getX() + ", " + p.getY() + ")");
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			// IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
@@ -409,13 +408,12 @@ public class MfreeParametric extends SolidMech {
 			IMatrix nitscheThiTerm = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
 //			IMatrix matrixC = degeneration.mountC();
 			IMatrix matrixC = cellDeg.mountC();
-			System.out.println(matrixC);
+			//System.out.println(matrixC);
 			IMatrix matrixN = new IMatrix(matrixC.getNumRow(), matrixB.getNumCol());
 			//dB
 			matrixN.mul(matrixC, matrixB);
 			//craindo a matrix com n sendo os vetores ortogonais ja e transposta por definicao  
-			IMatrix ort = new IMatrix(2, 3);
-			 ort = getOrtogonalMatrix();
+			IMatrix ort = getOrtogonalMatrix(e);
 			 //nDB
 			IMatrix k1 = new IMatrix(ort.getNumRow(), matrixN.getNumCol());
 			k1.mul(ort, matrixN);
@@ -616,16 +614,23 @@ public class MfreeParametric extends SolidMech {
 	//Marcella 
 	/**
 	 * Provides an orthogonal matrix.
+	 * @param e the line element from which the normal vector will be evaluated.
 	 * @return an orthogonal matrix
 	 */	
-	public IMatrix getOrtogonalMatrix() {
+	public IMatrix getOrtogonalMatrix(Element e) {
+		Node ni = e.getNode(0);
+		Node nj = e.getNode(1);
+		double length = Math.sqrt(Math.pow(nj.getX() - ni.getX(), 2) + Math.pow(nj.getY() - ni.getY(), 2));
+		double nx = (nj.getX() - ni.getX()) / length;
+		double ny = (nj.getY() - ni.getY()) / length;
+		
 		IMatrix nt = new IMatrix(2, 3);
-		nt.setElement(0, 0, -1);
-		nt.setElement(0, 1,  0);
-		nt.setElement(0, 2,  0);
-		nt.setElement(1, 0,  0);
-		nt.setElement(1, 1,  0);
-		nt.setElement(1, 2, -1);
+		nt.setElement(0, 0, -ny);
+		//nt.setElement(0, 1,  0);
+		nt.setElement(0, 2,  nx);
+		//nt.setElement(1, 0,  0);
+		nt.setElement(1, 1,  nx);
+		nt.setElement(1, 2, -ny);
 		return nt;
 	}
 	

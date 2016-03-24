@@ -1273,7 +1273,7 @@ public class MfreeAssembler extends FemAssembler {
 	 * @throws Exception  An exception can be thrown
 	 */
 	protected IMatrix getCnm() throws Exception {
-		double nitscheParameter = ((MfreeModel) this.getModel()).getNitscheParameter();
+//		double nitscheParameter = ((MfreeModel) this.getModel()).getNitscheParameter();
 		IMatrix kcm = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
 		ListIterator<Element> boundaryElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
 
@@ -1292,8 +1292,7 @@ public class MfreeAssembler extends FemAssembler {
 				}
 			}
 		}
-		// TODO Remember to create (or add) the transposed matrix
-		//kcm.scale(nitscheParameter);
+		// Remember that the transposed matrix is already added
 		return kcm;
 	}
 

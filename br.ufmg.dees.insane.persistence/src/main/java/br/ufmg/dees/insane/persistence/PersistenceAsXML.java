@@ -6194,7 +6194,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 										io = Integer.parseInt(xmlElement.getAttributeValue(new QName(null, "intOrder")).trim());
 										// ler label 
 										cell = ((MfreeModel) model).getMfreeElement("C01");
-										System.out.println("cell = " + cell.getLabel());
+										//System.out.println("cell = " + cell.getLabel());
 									}
 								} else {
 									elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
