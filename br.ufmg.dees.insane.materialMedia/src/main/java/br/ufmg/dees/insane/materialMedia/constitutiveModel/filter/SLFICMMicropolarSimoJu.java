@@ -74,8 +74,14 @@ public class SLFICMMicropolarSimoJu extends IsotropicConstitutiveModelFilter imp
 		double eqvs = (Double) cv.get(SLFICMMicropolarSimoJu.EQUIVALENT_STRAIN);
 		Tensor n;
 		if (eqvs > 0) {
-			n = new Tensor(generalizedStressTensor);
-			n.scale(1.0 / eqvs);
+//			n = new Tensor(generalizedStressTensor);
+//			n.scale(1.0 / eqvs);
+			
+			//Modification to test the use of only the microdeformation tensor
+			//for the loading function
+			n = new Tensor(2, 6);
+			Tensor aux1 = generalizedStressTensor.getMicropolarSubTensor(1);
+			n.setMicropolarSubTensor(aux1.scale(1.0 / eqvs), 1);
 		} else {
 			n = new Tensor(2, 6);
 		}
@@ -98,7 +104,12 @@ public class SLFICMMicropolarSimoJu extends IsotropicConstitutiveModelFilter imp
 	 */
 	protected double getEquivalentStrain(Tensor generalizedStrainTensor, AnalysisModel am, Material mat) {
 		Tensor generalizedElasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-		Tensor aux = generalizedStrainTensor.cont(generalizedElasticTensor.cont(generalizedStrainTensor));
+//		Tensor aux = generalizedStrainTensor.cont(generalizedElasticTensor.cont(generalizedStrainTensor));
+//		double value = Math.sqrt(aux.getTensor().getElement(0, 0));
+//		return value;
+		Tensor elasticTensorA = generalizedElasticTensor.getMicropolarSubTensor(1);
+		Tensor gamma = generalizedStrainTensor.getMicropolarSubTensor(1);
+		Tensor aux = gamma.cont(elasticTensorA.cont(gamma));
 		double value = Math.sqrt(aux.getTensor().getElement(0, 0));
 		return value;
 	}

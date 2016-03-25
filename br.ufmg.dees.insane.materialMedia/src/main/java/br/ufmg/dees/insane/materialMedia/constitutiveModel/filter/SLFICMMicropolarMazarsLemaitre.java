@@ -76,7 +76,13 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 		double eqvs = (Double) cv.get(SLFICMMicropolarMazarsLemaitre.EQUIVALENT_STRAIN);
 		Tensor n;
 		if (eqvs > 0) {
-			n = new Tensor(generalizedStrainTensor.scale(1.0 / eqvs));
+//			n = new Tensor(generalizedStrainTensor.scale(1.0 / eqvs));
+			
+			//Modification to test the use of only the microdeformation tensor
+			//for the loading function
+			n = new Tensor(2, 6);
+			Tensor aux1 = generalizedStrainTensor.getMicropolarSubTensor(1);
+			n.setMicropolarSubTensor(aux1.scale(1.0 / eqvs), 1);
 		} else {
 			n = new Tensor(2, 6);
 		}
@@ -106,7 +112,14 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 		 * 
 		 */
 		
-		Tensor eqvs = new Tensor(generalizedStrainTensor.cont(generalizedStrainTensor));
+//		Tensor eqvs = new Tensor(generalizedStrainTensor.cont(generalizedStrainTensor));
+//		double value = Math.sqrt(eqvs.getTensor().getElement(0, 0));
+//		return value;
+		
+		//Modification to test the use of only the microdeformation tensor
+		//for the loading function
+		Tensor aux1 = generalizedStrainTensor.getMicropolarSubTensor(1);
+		Tensor eqvs = new Tensor(aux1.cont(aux1));
 		double value = Math.sqrt(eqvs.getTensor().getElement(0, 0));
 		return value;
 	}
