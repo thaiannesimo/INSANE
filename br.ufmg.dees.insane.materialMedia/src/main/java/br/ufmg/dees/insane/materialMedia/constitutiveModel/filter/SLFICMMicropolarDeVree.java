@@ -89,13 +89,14 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 		Tensor gammaD = gamma.deviatoric();
 		
 		//The micro-curvature tensor and its deviatoric part
-		Tensor kappa = generalizedStrainTensor.getMicropolarSubTensor(2);
-		Tensor kappaD = kappa.deviatoric();
+//		Tensor kappa = generalizedStrainTensor.getMicropolarSubTensor(2);
+//		Tensor kappaD = kappa.deviatoric();
 		
 		//The trace of the strain and micro-curvature tensors
 		double traceGamma = gamma.trace();
-		double traceKappa = kappa.trace(); //It is zero for the plane problem
-		double traceG = traceGamma + traceKappa;
+//		double traceKappa = kappa.trace(); //It is zero for the plane problem
+//		double traceG = traceGamma + traceKappa;
+		double traceG = traceGamma;
 		
 		/*
 		 * The J2 invariants for the strain and micro-curvature tensors.
@@ -110,8 +111,9 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 		Tensor taux1 = gammaD.cont(gammaD).scale2(0.25);
 		Tensor taux2 = gammaD.cont(gammaD.transpose()).scale2(0.25);
 		double j2Gamma = taux1.add2(taux2).getValue();
-		double j2Kappa = ((kappaD.cont(kappaD)).scale2(0.5)).getValue();
-		double j2 = j2Gamma + j2Kappa;
+//		double j2Kappa = ((kappaD.cont(kappaD)).scale2(0.5)).getValue();
+//		double j2 = j2Gamma + j2Kappa;
+		double j2 = j2Gamma;
 		
 		
 		Tensor n = new Tensor(2, 6);
@@ -125,7 +127,7 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 			 * dJ2/dkappa = kappaD
 			 */
 			Tensor dJ2dgamma = (gammaD.add2(gammaD.transpose())).scale2(0.5);
-			Tensor dJ2dkappa = kappaD;
+//			Tensor dJ2dkappa = kappaD;
 
 			/*
 			 * The derivative of the loading function with respect to the
@@ -147,8 +149,8 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 			 * Its calculated referring to a PLANE PROBLEM
 			 */
 			//Tensor dfdkappa = dJ2dkappa.scale2(aux2 * aux4 / (4.0 * k));
-			Tensor aux8 = dJ2dkappa.scale2(aux4);
-			Tensor dfdkappa = aux6.add2(aux8).scale2(aux2 / (4.0 * k)).add2(aux5);
+//			Tensor aux8 = dJ2dkappa.scale2(aux4);
+//			Tensor dfdkappa = aux6.add2(aux8).scale2(aux2 / (4.0 * k)).add2(aux5);
 
 			/*
 			 * Copy the tensors of the derivatives of the loading function
@@ -157,10 +159,8 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 			 */
 			//IMatrix nMat = new IMatrix(6, 6);
 			n.setMicropolarSubTensor(dfdgamma, 1);
-			n.setMicropolarSubTensor(dfdkappa, 2);
-			//dfdgamma.getTensor().copySubMatrix(0, 0, 3, 3, 0, 0, nMat);
-			//dfdkappa.getTensor().copySubMatrix(0, 0, 3, 3, 3, 3, nMat);
-			//n.setTensor(nMat);
+//			n.setMicropolarSubTensor(dfdkappa, 2);
+
 
 		}
 	
@@ -191,13 +191,14 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 		Tensor gammaD = gamma.deviatoric();
 
 		//The micro-curvature tensor and its deviatoric part
-		Tensor kappa = generalizedStrainTensor.getMicropolarSubTensor(2);
-		Tensor kappaD = kappa.deviatoric();
+//		Tensor kappa = generalizedStrainTensor.getMicropolarSubTensor(2);
+//		Tensor kappaD = kappa.deviatoric();
 
 		//The trace of the strain and micro-curvature tensors
 		double traceGamma = gamma.trace();
-		double traceKappa = kappa.trace(); //It is zero for the plane problem
-		double traceG = traceGamma + traceKappa;
+//		double traceKappa = kappa.trace(); //It is zero for the plane problem
+//		double traceG = traceGamma + traceKappa;
+		double traceG = traceGamma;
 
 		/*
 		 * The J2 invariants for the strain and micro-curvature tensors.
@@ -212,8 +213,9 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 		Tensor taux1 = gammaD.cont(gammaD).scale2(0.25);
 		Tensor taux2 = gammaD.cont(gammaD.transpose()).scale2(0.25);
 		double j2Gamma = taux1.add2(taux2).getValue();
-		double j2Kappa = ((kappaD.cont(kappaD)).scale2(0.5)).getValue();
-		double j2 = j2Gamma + j2Kappa;
+//		double j2Kappa = ((kappaD.cont(kappaD)).scale2(0.5)).getValue();
+//		double j2 = j2Gamma + j2Kappa;
+		double j2 = j2Gamma;
 		
 		//The equivalent strain measure
 		double aux1 = (k - 1.0) / (2.0 * k * (1.0 - 2.0 * v));

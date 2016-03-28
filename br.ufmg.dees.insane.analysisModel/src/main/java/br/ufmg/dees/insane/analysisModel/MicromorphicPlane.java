@@ -123,7 +123,7 @@ public abstract class MicromorphicPlane extends Micromorphic {
 		return m;
 	}
 	
-	/** {@inheritDoc} */
+	/** {@inheritDoc} */ //Used in microplane
 	public int getNumberStressOrStrain() {
 		return 5;
 	}
