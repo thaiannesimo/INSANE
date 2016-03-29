@@ -31,6 +31,8 @@ import java.util.LinkedList;
 import java.util.Vector;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.meshBoundary.Boundary;
+import br.ufmg.dees.insane.geometry.meshBoundary.VariableDistanceBoundary;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -555,6 +557,36 @@ public class Delaunay extends Triangulation {
 		return new IPoint3d((t.getEdge().getP1().getX() + t.getEdge().getNextE().getP1().getX() + t.getEdge().getNextE().getNextE().getP1().getX()) / 3.0, 
 				(t.getEdge().getP1().getY() + t.getEdge().getNextE().getP1().getY() + t.getEdge().getNextE().getNextE().getP1().getY()) / 3.0, 
 				(t.getEdge().getP1().getZ() + t.getEdge().getNextE().getP1().getZ() + t.getEdge().getNextE().getNextE().getP1().getZ()) / 3.0);
+	}
+	
+	/**
+	 * This method applies boundary restrictions to the triangulation.
+	 * @param boundary The boundary
+	 */
+	public void applyBoundaryRestrictions(Boundary boundary) {
+		
+		for (int j = 0; j < this.getTris().size(); j++) {
+			if (!boundary.checkBoundary(this.getTriBaricenter(j))) {
+				this.getTris().remove(j);
+				j--;
+			}
+		}
+		
+	}
+	
+	/**
+	 * This method applies boundary restrictions to the triangulation.
+	 * @param boundary The boundary
+	 */
+	public void applyBoundaryRestrictions(VariableDistanceBoundary boundary) {
+		
+		for (int j = 0; j < this.getTris().size(); j++) {
+			if (!boundary.checkBoundary(this.getTriBaricenter(j))) {
+				this.getTris().remove(j);
+				j--;
+			}
+		}
+		
 	}
 
 	/** 

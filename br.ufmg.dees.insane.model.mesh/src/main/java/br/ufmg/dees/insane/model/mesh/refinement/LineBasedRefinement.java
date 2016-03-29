@@ -1,3 +1,29 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.model.mesh.refinement;
 
 import java.util.ArrayList;
@@ -11,17 +37,18 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.mesh.nodeGeneration.ConcentratedAsymmetricMesh;
-import br.ufmg.dees.insane.model.mesh.nodeGeneration.VariableDistanceBoundary;
+import br.ufmg.dees.insane.geometry.meshBoundary.VariableDistanceBoundary;
 import br.ufmg.dees.insane.model.mesh.nodeGeneration.VariableDistanceCavendish;
-import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
+/**
+ * The mesh refinement class.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since July, 2015.
+ */
 public class LineBasedRefinement {
 
-	private IPoint3d pIni;
-	private IPoint3d pEnd;
 	private double range;
 	private double rate;
 	private double size;
@@ -34,63 +61,72 @@ public class LineBasedRefinement {
 	private ArrayList<Edge> localOuterEdges;
 	private ArrayList<Edge> innerEdges;
 	private ArrayList<IPoint3d> localBoundary;
-	private ArrayList<IPoint3d> TESTE;
-
-
-
-	public LineBasedRefinement (HalfEdgeDataStructure originalMesh, IPoint3d ini, IPoint3d end, double range, double rate, double smoothLevel) {
+	private ArrayList<IPoint3d> list;
+	
+	
+	/**
+	 * The default constructor.
+	 * @param originalMesh The originalMesh to be set.
+	 * @param list The list to be set.
+	 * @param range The range of the refinement.
+	 * @param rate The rate of the refinement.
+	 * @param smoothLevel The smoothLevel to be set.
+	 */	
+	public LineBasedRefinement(HalfEdgeDataStructure originalMesh, ArrayList<IPoint3d> list, double range, double rate, double smoothLevel) {
 		super();
 		this.originalMesh = originalMesh;
-		this.pIni = ini;
-		this.pEnd = end;
+		this.list = list;
 		this.range = range;
 		this.rate = rate;
 		this.smoothLevel = smoothLevel;	
-	}
+	}	
 
-	public LineBasedRefinement (HalfEdgeDataStructure originalMesh, ArrayList<IPoint3d> TESTE, double range, double rate, double smoothLevel) {
-		super();
-		this.originalMesh = originalMesh;
-		this.TESTE = TESTE;
-		this.range = range;
-		this.rate = rate;
-		this.smoothLevel = smoothLevel;	
-	}
-
-
-	public IPoint3d getPIni() {
-		return pIni;
-	}
-
-	public IPoint3d getPEnd() {
-		return pEnd;
-	}
-
+	/**
+	 * @return the range
+	 */
 	public double getRange() {
 		return range;
 	}
 
+	/**
+	 * @return the rate
+	 */
 	public double getRate() {
 		return rate;
 	}
 
+	/**
+	 * @return the originalMesh
+	 */
 	public HalfEdgeDataStructure getOriginalMesh() {
 		return originalMesh;
 	}
 
+	/**
+	 * @return the newDataStructure
+	 */
 	public HalfEdgeDataStructure getNewDataStructure() {
 		return newDataStructure;
 	}
 
+	/**
+	 * @return the new mesh
+	 */
 	public HalfEdgeDataStructure getNewMesh() {
 		return newMesh;
 	}
 
+	/**
+	 * @return the domain
+	 */
 	public HalfEdgeDataStructure getDomain() {
 		return domain;
 	}
 
-	private void defineDomain(){
+	/**
+	 * This method defines the refinement domain.
+	 */
+	private void defineDomain() {
 
 		HalfEdgeDataStructure aux = new HalfEdgeDataStructure();
 
@@ -100,7 +136,7 @@ public class LineBasedRefinement {
 
 			for (int j = 0; j < originalMesh.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().size(); j++) {
 
-				if (getDistanceToReferenceLineTESTE(originalMesh.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().get(j).getVertex().getCoords()) <= range) {					
+				if (getDistanceToReferenceLine(originalMesh.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().get(j).getVertex().getCoords()) <= range) {					
 					add = true;
 					break;
 				}
@@ -201,6 +237,9 @@ public class LineBasedRefinement {
 
 
 
+	/**
+	 * This is the method that commands the refinement process.
+	 */
 	public void refineMesh() {
 
 		System.out.println("range: " + range);
@@ -217,7 +256,7 @@ public class LineBasedRefinement {
 		tStart = new Date().getTime();	
 
 		//VariableDistanceBoundary boundary = new VariableDistanceBoundary(domain, pIni, pEnd, range, size, rate, smoothLevel);
-		VariableDistanceBoundary boundary = new VariableDistanceBoundary(domain, TESTE, range, size, rate, smoothLevel);
+		VariableDistanceBoundary boundary = new VariableDistanceBoundary(domain, list, range, size, rate, smoothLevel);
 		boundary.divideBoundary();		
 
 		tEnd = new Date().getTime();
@@ -285,6 +324,9 @@ public class LineBasedRefinement {
 	}
 
 
+	/**
+	 * The method to fit the refined part back to the original mesh.
+	 */
 	public void fitBack() {
 
 		localOuterEdges = new ArrayList<Edge>();
@@ -352,7 +394,10 @@ public class LineBasedRefinement {
 	}
 
 
-	private void addFace3 (Face face){
+	/**
+	 * @param face the face to be added.
+	 */
+	private void addFace3(Face face) {
 
 		Vertex v1 = face.getLoopList().getFirst().getHalfEdgeList().get(0).getVertex();
 		Vertex v2 = face.getLoopList().getFirst().getHalfEdgeList().get(1).getVertex();
@@ -473,8 +518,11 @@ public class LineBasedRefinement {
 
 		newDataStructure.addFace(faceAux);
 	}
-
-	private void addFace4 (Face face){
+	
+	/**
+	 * @param face the face to be added.
+	 */
+	private void addFace4(Face face) {
 
 		Vertex v1 = face.getLoopList().getFirst().getHalfEdgeList().get(0).getVertex();
 		Vertex v2 = face.getLoopList().getFirst().getHalfEdgeList().get(1).getVertex();
@@ -627,75 +675,25 @@ public class LineBasedRefinement {
 		newDataStructure.addFace(faceAux);
 
 	}
-
-	//	public double getNodalDistance(IPoint3d candidate){
-	//		double d = getDistanceToReferenceLine(candidate);
-	//		if (d >= range) {
-	//			return range;
-	//		} else {
-	//			double dist = (size * Math.pow(d, smoothLevel));
-	//			return dist;
-	//		}
-	//	}
-
-	public double getDistanceToReferenceLine(IPoint3d candidate){
-
-		if (pEnd == null) {
-
-			return pIni.distance(candidate);
-
-		} else {
-
-			double d;
-
-			IVector vEnd = new IVector(pEnd);
-			IVector vCand = new IVector(candidate);
-			IVector vIniNeg = new IVector(pIni);
-			vIniNeg.negate();
-			IVector vEndNeg = new IVector(pEnd);
-			vEndNeg.negate();
-
-			IVector aux1 = vEnd.add2(vIniNeg);
-			IVector aux2 = vCand.add2(vIniNeg);
-
-			double cos1 = aux1.dot(aux2) / (aux1.norm() * aux2.norm());
-
-			aux1.negate();
-			aux2 = vCand.add2(vEndNeg);
-
-			double cos2 = aux1.dot(aux2) / (aux1.norm() * aux2.norm());
-
-			//			System.out.println("\n\ncos1 = " + cos1);
-			//			System.out.println("cos2 = " + cos2);
-
-			if (cos1 < 0) {
-				d = candidate.distance(pIni);
-			} else if (cos2 < 0) {
-				d = candidate.distance(pEnd);
-			} else {
-				IVector aux3 = aux2.cross(aux1);
-				d = Math.sqrt(aux3.normSquared() / aux1.normSquared());
-			}
-
-			return d;
-		}
-
-	}
-
-	public double getDistanceToReferenceLineTESTE(IPoint3d candidate){
+	
+	/**
+	 * @param candidate The point to be evaluated.
+	 * @return the distance between the candidate and the reference line.
+	 */
+	public double getDistanceToReferenceLine(IPoint3d candidate) {
 
 		double d;
 
-		if (TESTE.size() == 1) {
+		if (list.size() == 1) {
 
-			d = getDistanceToLine(candidate, TESTE.get(0), null);
+			d = getDistanceToLine(candidate, list.get(0), null);
 
 		} else {
 
-			d = getDistanceToLine(candidate, TESTE.get(0), TESTE.get(1));
+			d = getDistanceToLine(candidate, list.get(0), list.get(1));
 
-			for (int i = 0; i < TESTE.size() - 1; i++) {
-				double aux = getDistanceToLine(candidate, TESTE.get(i), TESTE.get(i+1));
+			for (int i = 0; i < list.size() - 1; i++) {
+				double aux = getDistanceToLine(candidate, list.get(i), list.get(i + 1));
 				if (aux < d) {
 					d = aux;
 				}
@@ -707,7 +705,13 @@ public class LineBasedRefinement {
 	}
 
 
-	public double getDistanceToLine(IPoint3d candidate, IPoint3d p1, IPoint3d p2){
+	/**
+	 * @param candidate The candidade
+	 * @param p1 The first point of the line
+	 * @param p2 The second point of the line
+	 * @return The distance
+	 */
+	public double getDistanceToLine(IPoint3d candidate, IPoint3d p1, IPoint3d p2) {
 
 		if (p2 == null) {
 

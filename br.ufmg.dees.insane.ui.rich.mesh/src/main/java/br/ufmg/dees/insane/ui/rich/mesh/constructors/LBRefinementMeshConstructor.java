@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * The constructor od point based mesh refinement.
+ * The constructor of line based mesh refinement.
  * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since July, 2015.
  */
@@ -45,25 +45,22 @@ public class LBRefinementMeshConstructor implements Runnable {
 	private HalfEdgeDataStructure originalDataStructure = null;
 	private HalfEdgeDataStructure originalMesh = null;
 	private HalfEdgeDataStructure newDataStructure = null;
-	private IPoint3d p1;
-	private IPoint3d p2;
-	private ArrayList<IPoint3d> TESTE;
+	private ArrayList<IPoint3d> list;
 	private double range;
 	private double rate;
 	private double smoothLevel;
-	private boolean exp;
 	private GeneratingMeshDialog dlg = null;
 
 	/**
 	 * The default constructor.
 	 * @param controller The controller to be set.
 	 * @param originalMesh The originalMesh to be set.
-	 * @param center The refinement point.
+	 * @param list The list to be set.
 	 * @param range The range of the refinement.
 	 * @param rate The rate of the refinement.
-	 * @param exp The boolean to set the refining method.
-	 */
-	public LBRefinementMeshConstructor(Controller controller, HalfEdgeDataStructure originalMesh, IPoint3d p1, IPoint3d p2, double range, double rate, double smoothLevel) {
+	 * @param smoothLevel The smoothLevel to be set.
+	 */	
+	public LBRefinementMeshConstructor(Controller controller, HalfEdgeDataStructure originalMesh, ArrayList<IPoint3d> list, double range, double rate, double smoothLevel) {
 		super();
 		this.controller = controller;
 		this.originalMesh = originalMesh;
@@ -72,28 +69,9 @@ public class LBRefinementMeshConstructor implements Runnable {
 		} else {
 			originalDataStructure = originalMesh;
 		}
-		this.p1 = p1;
-		this.p2 = p2;
+		this.list = list;
 		this.range = range;
 		this.rate = rate;
-		this.exp = exp;		
-		this.smoothLevel = smoothLevel;
-
-	}
-	
-	public LBRefinementMeshConstructor(Controller controller, HalfEdgeDataStructure originalMesh, ArrayList<IPoint3d> TESTE, double range, double rate, double smoothLevel) {
-		super();
-		this.controller = controller;
-		this.originalMesh = originalMesh;
-		if (originalMesh.getValues().containsKey("originalDataStructure")) {
-			originalDataStructure = (HalfEdgeDataStructure) originalMesh.getValue("originalDataStructure");
-		} else {
-			originalDataStructure = originalMesh;
-		}
-		this.TESTE = TESTE;
-		this.range = range;
-		this.rate = rate;
-		this.exp = exp;		
 		this.smoothLevel = smoothLevel;
 
 	}
@@ -162,8 +140,7 @@ public class LBRefinementMeshConstructor implements Runnable {
 	 */
 	public void generateMesh() {
 
-		//LineBasedRefinement lbr = new LineBasedRefinement(originalMesh, p1, p2, range, rate, smoothLevel);
-		LineBasedRefinement lbr = new LineBasedRefinement(originalMesh, TESTE, range, rate, smoothLevel);
+		LineBasedRefinement lbr = new LineBasedRefinement(originalMesh, list, range, rate, smoothLevel);
 		lbr.refineMesh();
 		newDataStructure = lbr.getNewDataStructure();
 		

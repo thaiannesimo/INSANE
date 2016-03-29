@@ -7,6 +7,7 @@ import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.Delaunay
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.meshBoundary.Boundary;
 import br.ufmg.dees.insane.model.mesh.Mesh;
 
 public class GridBasedMesh extends Mesh {
@@ -121,15 +122,9 @@ double tStart = new Date().getTime();
 
 		tStart = new Date().getTime();
 
-		for (int j = 0; j < delaunay.getTris().size(); j++) {
-			if (!boundary.checkBoundary(delaunay.getTriBaricenter(j))) {
-				delaunay.getTris().remove(j);
-				j--;
-			}
-		}
-
+		delaunay.applyBoundaryRestrictions(boundary);
 		newDataStructure = delaunay.fillHalfEdge();
-		
+	
 		tEnd = new Date().getTime();
 		executionTime = (tEnd - tStart) / 1000.0;
 		System.out.println("remove: " + executionTime);

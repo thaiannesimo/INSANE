@@ -5,6 +5,7 @@ import java.util.LinkedList;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.meshBoundary.VariableDistanceBoundary;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 public class VariableDistanceCavendish {

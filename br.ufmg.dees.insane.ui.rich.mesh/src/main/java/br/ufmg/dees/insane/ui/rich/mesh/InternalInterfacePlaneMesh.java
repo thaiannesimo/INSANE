@@ -120,7 +120,9 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideAndCreateMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.GenerateGridBasedMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.GenerateRandomMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.GenerateRandomMeshVariableDistanceCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.PointBasedRefinementCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.LIneBasedMeshCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.MeshRefinementCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.PointBasedMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetDivisionsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetNodalDistanceCommand;
 
@@ -223,7 +225,9 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 	private Command cmdSetNodalDistance = new SetNodalDistanceCommand(this);
 	private Command cmdVDCavendish = new GenerateRandomMeshVariableDistanceCommand(this);
 	private Command cmdGridBased = new GenerateGridBasedMeshCommand(this);
-	private Command cmdRefinement = new PointBasedRefinementCommand(this);
+	private Command cmdRefinement = new MeshRefinementCommand(this);
+	private Command cmdLineBased = new LIneBasedMeshCommand(this);
+	private Command cmdPointBased = new PointBasedMeshCommand(this);		
 
 	// Inquiry Commands
 	private Command cmdDistance = new ShowDistanceBetweenVerticesCommand(this);
@@ -335,10 +339,14 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 	private static CmdMenu itemDivideFramed = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
 	private static CmdMenu itemDivideAndCreateMesh = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/tfm25.gif")));
 	private static CmdMenu itemCavendish = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/rdm25.gif")));
+	private static CmdMenu itemLineBased = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/lbm25.gif")));
+	private static CmdMenu itemPointBased = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pbm25.gif")));	
 	private static CmdMenu itemSetNodalDistance = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/size16.gif")));
 	private static CmdMenu itemCavendishVD = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/cam25.gif")));
 	private static CmdMenu itemGridBased = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/grd25.gif")));
 	private static CmdMenu itemRefinement = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ref25.gif")));
+	
+	
 	
 
 	// ****************************************************************************
@@ -427,6 +435,8 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 	private static CmdButton btnDivideFramed = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
 	private static CmdButton btnDivideAndCreateMesh = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/tfm25.gif")));
 	private static CmdButton btnCavendish = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/rdm25.gif")));
+	private static CmdButton btnPointBased = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pbm25.gif")));
+	private static CmdButton btnLineBased = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/lbm25.gif")));
 	private static CmdButton btnSetNodalDistance = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/size16.gif")));
 	private static CmdButton btnCavendishVD = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/cam25.gif")));
 	private static CmdButton btnGridBased = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/grd25.gif")));
@@ -744,6 +754,12 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		
 		btnCavendish.setToolTipText("Random Mesh");
 		itemCavendish.setText("Random Mesh");
+		
+		btnLineBased.setToolTipText("Line Based Mesh");
+		itemLineBased.setText("Line Based Mesh");
+		
+		btnPointBased.setToolTipText("Point Based Mesh");
+		itemPointBased.setText("Point Based Mesh");
 		
 		btnSetNodalDistance.setToolTipText("Set nodal distance");
 		itemSetNodalDistance.setText("Set nodal distance");
@@ -1306,6 +1322,20 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		itemCavendish.setCommand(cmdCavendish);
 		itemCavendish.addActionListener(this);
 		//}
+		
+		menuMesh.addSeparator();
+		
+		menuMesh.add(itemPointBased);
+		itemPointBased.removeListeners();
+		itemPointBased.setCommand(cmdPointBased);
+		itemPointBased.addActionListener(this);
+		
+		menuMesh.addSeparator();
+
+		menuMesh.add(itemLineBased);
+		itemLineBased.removeListeners();
+		itemLineBased.setCommand(cmdLineBased);
+		itemLineBased.addActionListener(this);
 
 		menuMesh.addSeparator();
 		
@@ -1479,6 +1509,24 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		//			this.getView().getDrawingArea().display();
 		//}
 
+		meshToolBar.addSeparator();
+
+		//if (meshType.equalsIgnoreCase("randomNodeGeneration")) {
+		meshToolBar.add(btnPointBased);
+		setDimensionButtons(btnPointBased);
+		btnPointBased.removeListeners();
+		btnPointBased.setCommand(cmdPointBased);
+		btnPointBased.addActionListener(this);
+		
+		meshToolBar.addSeparator();
+
+		meshToolBar.add(btnLineBased);
+		setDimensionButtons(btnLineBased);
+		btnLineBased.removeListeners();
+		btnLineBased.setCommand(cmdLineBased);
+		btnLineBased.addActionListener(this);
+		
+		
 		meshToolBar.addSeparator();
 
 		//if (meshType.equalsIgnoreCase("randomNodeGenerationVariableDistance")) {

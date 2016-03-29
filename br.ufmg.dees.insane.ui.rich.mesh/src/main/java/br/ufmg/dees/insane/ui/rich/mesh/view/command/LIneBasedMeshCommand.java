@@ -25,67 +25,52 @@
  */
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
-import java.util.ArrayList;
+import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.RefineMeshDialog;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.LineBasedMeshDialog;
 
 /**
- * @author gabriel
- * 
+ * The command thar refines the mesh.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since March, 2016.
  */
-public class PointBasedRefinementCommand implements Command {
+public class LIneBasedMeshCommand implements Command {
 
 	private InternalInterfacePlaneMesh intFrame;
 	private Controller controller;
-	DrawingArea da;
+	private DrawingArea da;
 
 
 	/**
 	 * @param parent 
 	 */
-	public PointBasedRefinementCommand(InternalInterfacePlaneMesh parent) {
+	public LIneBasedMeshCommand(InternalInterfacePlaneMesh parent) {
 		this.intFrame = parent;
 		this.controller = (Controller) ((IView) intFrame.getView()).getController();
 		da = ((IView) intFrame.getView()).getDrawingArea();
 		controller.deSelectAll();
 	}
 
-	/*
-	 * (non-Javadoc)	 * 
-	 * @see br.ufmg.dees.insane.commons.command.Command#execute()
+	/**
+	 * The execute method. 
 	 */
 	public void execute() {
 		
-		
-		if (controller.getSelectedVerticesList().size() == 1) {
-		
-		RefineMeshDialog dlg = new RefineMeshDialog(intFrame, false, controller.getSelectedVerticesList().get(0).getCoords());
-		dlg.setVisible(true);
-		
-		} else if (controller.getSelectedVerticesList().size() == 2) {
-			RefineMeshDialog dlg = new RefineMeshDialog(intFrame, false, controller.getSelectedVerticesList().get(0).getCoords(), controller.getSelectedVerticesList().get(1).getCoords());
+		if (controller.getSelectedEdgesList().size() == 1) {
+			Edge edge = controller.getSelectedEdgesList().get(0);					
+			LineBasedMeshDialog dlg = new LineBasedMeshDialog(intFrame, false, edge);
 			dlg.setVisible(true);
+			da.recompose();
+			da.display();
+		} else {
+			JOptionPane.showMessageDialog(intFrame, "Please select one edge.", "", 0);
 		}
-		
-		ArrayList<IPoint3d> TESTE = new ArrayList<IPoint3d>();
-		
-		for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
-			TESTE.add(controller.getSelectedVerticesList().get(i).getCoords());
-		}
-		
-		RefineMeshDialog dlg = new RefineMeshDialog(intFrame, false, TESTE);
-		dlg.setVisible(true);
-		
-
-		da.recompose();
-		da.display();
-
 	}
 
 	//	/**
@@ -98,15 +83,16 @@ public class PointBasedRefinementCommand implements Command {
 	//
 	//	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.command.Command#undo()
+
+	/**
+	 * The undo method. 
 	 */
 	public void undo() {
 
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.command.Command#redo()
+	/**
+	 * The redo method. 
 	 */
 	public void redo() {
 

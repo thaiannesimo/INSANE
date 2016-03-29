@@ -7,6 +7,7 @@ import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.Delaunay
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.meshBoundary.VariableDistanceBoundary;
 import br.ufmg.dees.insane.model.mesh.Mesh;
 
 public class ConcentratedAsymmetricMesh extends Mesh {
@@ -112,13 +113,7 @@ public class ConcentratedAsymmetricMesh extends Mesh {
 
 		tStart = new Date().getTime();
 
-		for (int j = 0; j < delaunay.getTris().size(); j++) {
-			if (!boundary.checkBoundary(delaunay.getTriBaricenter(j))) {
-				delaunay.getTris().remove(j);
-				j--;
-			}
-		}
-
+		delaunay.applyBoundaryRestrictions(boundary);
 		newDataStructure = delaunay.fillHalfEdge();
 
 		tEnd = new Date().getTime();

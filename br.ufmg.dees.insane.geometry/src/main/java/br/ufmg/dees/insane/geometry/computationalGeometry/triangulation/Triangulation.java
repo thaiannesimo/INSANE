@@ -114,7 +114,7 @@ public class Triangulation {
 
 
 	/**
-	 * The method fill a halfedge data structure from the Delaunay triangulation data structure.
+	 * The method fills a halfedge data structure from the Delaunay triangulation data structure.
 	 * @return The halfedge data structure.
 	 */
 	public HalfEdgeDataStructure fillHalfEdge() {
@@ -260,13 +260,6 @@ public class Triangulation {
 		hEDS.setId("DelaunayHalfEdgeModel");
 		return hEDS;
 	}
-
-
-
-
-
-
-
 
 	/**
 	 * Returns the new points after triangulation.

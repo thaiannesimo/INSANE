@@ -1,5 +1,32 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.model.mesh.nodeGeneration;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.LinkedList;
 
@@ -7,30 +34,81 @@ import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.Delaunay
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.meshBoundary.VariableDistanceBoundary;
 import br.ufmg.dees.insane.model.mesh.Mesh;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+/**
+ * The mesh refinement class.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since July, 2015.
+ */
 public class LineBasedMesh extends Mesh {
-
-	private HalfEdgeDataStructure newDataStructure = null;
-	private HalfEdgeDataStructure originalDataStructure = null;
-	private LinkedList<Edge> outerEdges = null;
+	private double range;
+	private double rate;
+	private double size;
 	private double smoothLevel;
-	private boolean exp;
+	private HalfEdgeDataStructure newMesh;
+	private HalfEdgeDataStructure originalDataStructure;
+	private HalfEdgeDataStructure newDataStructure;
+	private ArrayList<Edge> outerEdges;
+	private ArrayList<IPoint3d> list;
+	
+	
+	/**
+	 * The default constructor.
+	 * @param originalDataStructure The originalDataStructure to be set.
+	 * @param list The list to be set.
+	 * @param range The range of the refinement.
+	 * @param size The size of the mesh.
+	 * @param rate The rate of the refinement.
+	 * @param smoothLevel The smoothLevel to be set.
+	 */	
+	public LineBasedMesh(HalfEdgeDataStructure originalDataStructure, ArrayList<IPoint3d> list, double range, double size, double rate, double smoothLevel) {
+		super();
+		this.originalDataStructure = originalDataStructure;
+		this.list = list;
+		this.range = range;
+		this.size = size;
+		this.rate = rate;
+		this.smoothLevel = smoothLevel;	
+	}	
 
 	/**
-	 * A constructor for this class.
-	 * @param originalDataStructure The originalDataStructure to be set.
+	 * @return the range
 	 */
-	public LineBasedMesh(HalfEdgeDataStructure originalDataStructure, boolean exp, double smoothLevel) {
-		super();
-		this.newDataStructure = new HalfEdgeDataStructure();
-		this.originalDataStructure = originalDataStructure;
-		this.outerEdges = new LinkedList<Edge>();
-		this.exp = exp;
-		this.smoothLevel = smoothLevel;
+	public double getRange() {
+		return range;
 	}
 
+	/**
+	 * @return the rate
+	 */
+	public double getRate() {
+		return rate;
+	}
 
+//	/**
+//	 * @return the originalMesh
+//	 */
+//	public HalfEdgeDataStructure getOriginalMesh() {
+//		return originalMesh;
+//	}
+
+//	/**
+//	 * @return the newDataStructure
+//	 */
+//	public HalfEdgeDataStructure getNewDataStructure() {
+//		return newDataStructure;
+//	}
+
+	/**
+	 * @return the new mesh
+	 */
+	public HalfEdgeDataStructure getNewMesh() {
+		return newMesh;
+	}
+	
 	/**
 	 * @return originalDataStructure
 	 */
@@ -48,14 +126,14 @@ public class LineBasedMesh extends Mesh {
 	/**
 	 * @return outerEdges
 	 */
-	public LinkedList<Edge> getOuterEdges() {
+	public ArrayList<Edge> getOuterEdges() {
 		return outerEdges;
 	}
 
 	/**
 	 * @param outerEdges 
 	 */
-	public void setOuterEdges(LinkedList<Edge> outerEdges) {
+	public void setOuterEdges(ArrayList<Edge> outerEdges) {
 		this.outerEdges = outerEdges;
 	}
 
@@ -66,7 +144,7 @@ public class LineBasedMesh extends Mesh {
 
 		double tStart = new Date().getTime();	
 
-		VariableDistanceBoundary boundary = new VariableDistanceBoundary(originalDataStructure, exp, smoothLevel);
+		VariableDistanceBoundary boundary = new VariableDistanceBoundary(originalDataStructure, list, range, size, rate, smoothLevel);
 		boundary.divideBoundary();
 
 		double tEnd = new Date().getTime();
@@ -112,13 +190,7 @@ public class LineBasedMesh extends Mesh {
 
 		tStart = new Date().getTime();
 
-		for (int j = 0; j < delaunay.getTris().size(); j++) {
-			if (!boundary.checkBoundary(delaunay.getTriBaricenter(j))) {
-				delaunay.getTris().remove(j);
-				j--;
-			}
-		}
-
+		delaunay.applyBoundaryRestrictions(boundary);
 		newDataStructure = delaunay.fillHalfEdge();
 
 		tEnd = new Date().getTime();

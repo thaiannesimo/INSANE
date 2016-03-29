@@ -52,7 +52,6 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.constructors.LBRefinementMeshConstructor;
-import br.ufmg.dees.insane.ui.rich.mesh.constructors.PBRefinementMeshConstructor;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -66,42 +65,21 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 	 * The constructor of this class.
 	 * @param parent The parent.
 	 * @param modal 
-	 * @param p The point.
-	 */
-	public RefineMeshDialog(InternalInterfacePlaneMesh parent, boolean modal, IPoint3d p1) {
+	 * @param list The vertex list.
+	 */	
+	public RefineMeshDialog(InternalInterfacePlaneMesh parent, boolean modal, ArrayList<IPoint3d> list) {
 		super(parent.getOwner(), modal);
 		clearAll();
 		this.intFrame = parent;
 		this.controller = (Controller) ((IView) intFrame.getView()).getController();
 		initComponents();
-		this.p1 = p1;
-	}
-	
-	public RefineMeshDialog(InternalInterfacePlaneMesh parent, boolean modal, IPoint3d p1, IPoint3d p2) {
-		super(parent.getOwner(), modal);
-		clearAll();
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		initComponents();
-		this.p1 = p1;
-		this.p2 = p2;
-	}
-	
-	public RefineMeshDialog(InternalInterfacePlaneMesh parent, boolean modal, ArrayList<IPoint3d> TESTE) {
-		super(parent.getOwner(), modal);
-		clearAll();
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		initComponents();
-		this.TESTE = TESTE;
+		this.list = list;
 	}
 
 	private static final long serialVersionUID = 1L;
 
 
-	private IPoint3d p1 = null;	
-	private IPoint3d p2 = null;
-	private ArrayList<IPoint3d> TESTE;
+	private ArrayList<IPoint3d> list;
 
 
 	// labels
@@ -313,7 +291,7 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 //				} else {
 					
 					//LBRefinementMeshConstructor meshConstructor = new LBRefinementMeshConstructor(controller, original, p1, p2, range, rate, sL);
-					LBRefinementMeshConstructor meshConstructor = new LBRefinementMeshConstructor(controller, original, TESTE, range, rate, sL);
+					LBRefinementMeshConstructor meshConstructor = new LBRefinementMeshConstructor(controller, original, list, range, rate, sL);
 					Thread threadMesh = new Thread(meshConstructor);
 
 					GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);

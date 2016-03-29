@@ -9,6 +9,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.meshBoundary.Boundary;
 import br.ufmg.dees.insane.model.mesh.Mesh;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -112,15 +113,8 @@ public class RandomMesh extends Mesh {
 
 		tStart = new Date().getTime();
 
-		for (int j = 0; j < delaunay.getTris().size(); j++) {
-			if (!boundary.checkBoundary(delaunay.getTriBaricenter(j))) {
-				delaunay.getTris().remove(j);
-				j--;
-			}
-		}
-
+		delaunay.applyBoundaryRestrictions(boundary);
 		newDataStructure = delaunay.fillHalfEdge();
-
 
 		tEnd = new Date().getTime();
 		executionTime = (tEnd - tStart) / 1000.0;
