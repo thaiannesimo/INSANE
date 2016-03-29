@@ -221,29 +221,32 @@ public abstract class GeneralizedContinuum extends AnalysisModel {
 	 * is represented by a second-order tensor, with dimension dependent on the considered 
 	 * generalized continuum.
 	 * @param a The IVector containing the internal variables.
+	 * @param b The matrix of material properties.
 	 * @param n The index that identifies the internal variables tensor.
 	 * @return The IMatrix representing the tensor of internal variables.
 	 */
-	public abstract IMatrix getGeneralizedInternalVariablesTensor(IVector a, int n);
+	public abstract IMatrix getGeneralizedInternalVariablesTensor(IVector a, IMatrix b, int n);
 	
 	/**
 	 * Reduces the generalized tensor containing the internal variables to a vector 
 	 * containing the internal variables, according to the analysis model.
 	 * 
 	 * @param a The IMatrix representing the generalized tensor of internal variables.
+	 * @param b The matrix of material properties.
 	 * @return The IVector containing the internal variables of this analysis model.
 	 */
-    public abstract IVector getGeneralizedInternalVariablesVector(IMatrix a);
+    public abstract IVector getGeneralizedInternalVariablesVector(IMatrix a, IMatrix b);
 	
     /**
 	 * Reduces the generalized tensor containing the internal variables to one of the vectors
 	 * containing the internal variables, according to the analysis model.
 	 *  
 	 * @param a The IMatrix representing the generalized tensor of internal variables.
+	 * @param b The matrix of material properties.
 	 * @param n The index that identifies the considered vector.
 	 * @return The IVector containing the internal variables of this analysis model.
 	 */
-	public abstract IVector getGeneralizedInternalVariablesVector(IMatrix a, int n);
+	public abstract IVector getGeneralizedInternalVariablesVector(IMatrix a, IMatrix b, int n);
 	
 	//Tensors and Vectors of Dual Internal Variables
 	
@@ -344,6 +347,60 @@ public abstract class GeneralizedContinuum extends AnalysisModel {
 	 * @return On of the constitutive matrices of the considered generalized continuum.
 	 */
 	public abstract IMatrix reduceToMatrix(Tensor tn, int n);
+	
+	/**
+	 * Returns the transformation matrix of the generalized stress tensor from a global to 
+	 * a local system. The sub-tensors of the generalized strain tensor can eventually be 
+	 * characterized by different local systems (only in the case of uncoupled loading 
+	 * functions?). The matrix rotationVectors contains the vectors defining the rotation 
+	 * between the systems. In case of a single local system, common to all the sub-tensors, 
+	 * rotationVectors is a 3 x 3 matrix with the three directors (u, v, h) disposed in the 
+	 * lines of the matrix (in general, the eigenvectors of the strain tensor). 
+	 * In case of multiple local systems, rotationVectors is a block 
+	 * diagonal matrix, each diagonal block containing the three directors of a system.
+	 * 
+	 * @param rotationVectors The matrix of the system directions.
+	 * @return The transformation matrix of the generalized strain tensor from a global to 
+	 * 			a local system.
+	 */
+	public abstract IMatrix getGeneralizedStressTransformationMatrix(IMatrix rotationVectors);
+	
+	/**
+	 * Analogous to <tt>getGeneralizedStressTransformationMatrix(IMatrix rotationVectors)</tt>; 
+	 * in this case only the transformation of one of the stress sub-tensors is returned.
+	 * 
+	 * @param rotationVectors The matrix of the system directors.
+	 * @param n The index that identifies the considered sub-tensor.
+	 * @return The transformation matrix of the considered sub-tensor.
+	 */
+	public abstract IMatrix getGeneralizedStressTransformationMatrix(IMatrix rotationVectors, int n);
+	
+	/**
+	 * Returns the transformation matrix of the generalized strain tensor from a global to 
+	 * a local system. The sub-tensors of the generalized strain tensor can eventually be 
+	 * characterized by different local systems (only in the case of uncoupled loading 
+	 * functions?). The matrix rotationVectors contains the vectors defining the rotation 
+	 * between the systems. In case of a single local system, common to all the sub-tensors, 
+	 * rotationVectors is a 3 x 3 matrix with the three directors (u, v, h) disposed in the 
+	 * lines of the matrix (in general, the eigenvectors of the strain tensor). 
+	 * In case of multiple local systems, rotationVectors is a block 
+	 * diagonal matrix, each diagonal block containing the three directors of a system.
+	 * 
+	 * @param rotationVectors The matrix of the system directions.
+	 * @return The transformation matrix of the generalized stress tensor from a glocal to 
+	 * 			a local system.
+	 */
+	public abstract IMatrix getGeneralizedStrainTransformationMatrix(IMatrix rotationVectors);
+	
+	/**
+	 * Analogous to <tt>getGeneralizedStrainTransformationMatrix(IMatrix rotationVectors)</tt>; 
+	 * in this case only the transformation of one of the strain sub-tensors is returned.
+	 * 
+	 * @param rotationVectors The matrix of the system directors.
+	 * @param n The index that identifies the considered sub-tensor.
+	 * @return The transformation matrix of the considered sub-tensor.
+	 */
+	public abstract IMatrix getGeneralizedStrainTransformationMatrix(IMatrix rotationVectors, int n);
 	
 		
 	
