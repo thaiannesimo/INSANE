@@ -2068,6 +2068,7 @@
 			</xs:sequence>
 				<xs:attribute name="elm" type="xs:string" use="required"/>
 			<xs:attribute name="intOrder" type="xs:integer" use="optional"/>
+			<xs:attribute name="cell" type="xs:string" use="optional"/>
 		</xs:complexType>
 	</xs:element>
 	

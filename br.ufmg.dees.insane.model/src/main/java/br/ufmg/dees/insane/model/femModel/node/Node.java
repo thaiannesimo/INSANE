@@ -290,7 +290,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	 * @param key The key to set the point values.
 	 * @param hm The node hashMap to set.
 	 */
-	public void setNodeValues(String key, HashMap< ? , ? > hm) {
+	public void setNodeValues(String key, HashMap< ?, ? > hm) {
 		nodeValues.put(key, hm);
 	}
 

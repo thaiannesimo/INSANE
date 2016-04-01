@@ -248,6 +248,24 @@ public class MfreeModel extends FemModel {
 		return (null);
 	}
 
+	/**
+	 * Returns the MfreeNode with the specified coords.
+	 * @param x The coordinate X of the desired MfreeNode.
+	 * @param y The coordinate Y of the desired MfreeNode.
+	 * @return The MfreeNode with the specified coords.
+	 */
+	public MfreeNode getMfreeNode(double x, double y) {
+		MfreeNode node;
+		ListIterator<MfreeNode> nds = mfNodes.listIterator();
+		while (nds.hasNext()) {
+			node = nds.next();
+			if (node.getPoint().getX() == x && node.getPoint().getY() == y && node.getPoint().getZ() == 0) {
+				return (node);
+			}
+		}
+		return (null);
+	}
+	
 	/** 
 	 * Returns the number of mfreeElements of this Mesh Free Model.
 	 * @return The number of mfreeElements of this Model.
@@ -1185,7 +1203,7 @@ public class MfreeModel extends FemModel {
 				Element elm = addMfreeBoundaryElement(elmLoad.toElementValue(), "Nat " + i, false, intOrders.get(i));
 				load.addLineLoad(elm, elmLoad);
 			}
-		} else if (pontual && linear){
+		} else if (pontual && linear) {
 			System.out.println("*** ERRO: O sistema ainda n�o suporta cargas pontuais misturadas com cargas linearmente distribu�das.");
 		}
 	}

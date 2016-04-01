@@ -134,6 +134,21 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 	}
 	
 	/**
+	 * Constructs a mesh free node given a MfreeNode.
+	 * @param n MfreeNode used to construct a mesh free node.
+	 */
+	public MfreeNode(MfreeNode n) {
+		super(n);
+		this.setNodeValues(n.getNodeValues());
+		this.setLabel(n.getLabel());
+		this.setShapeFunctions(n.getShapeFunctions());
+		this.setInfluenceDomain(n.getInfluenceDomain());
+		this.setGlobalDOFIndexes(n.getGlobalDOFIndexes());
+		this.setSupportDomain(n.getSupportDomain());
+		this.setWeightFunction(n.getWeightFunction());
+	}
+
+	/**
 	 * The weight function.
 	 */	
 	private WeightFunction wf;

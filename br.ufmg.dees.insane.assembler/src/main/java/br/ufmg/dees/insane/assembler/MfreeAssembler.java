@@ -28,7 +28,9 @@ package br.ufmg.dees.insane.assembler;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
+import java.util.TreeSet;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femModel.element.BarCell;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -43,6 +45,7 @@ import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
@@ -143,8 +146,15 @@ public class MfreeAssembler extends FemAssembler {
 		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
 			kr.add(this.getCpm());	
 		} else if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
-			kr.add(this.getCpm());	
-			kr.add(this.getCnm());	
+			kr.add(this.getCpenalty());	 // kr.add(this.getCpm()); 
+			kr.add(this.getCnm());
+//			for (int i = 0; i < kr.getNumRow(); i++) {
+//				for (int j = i; j < kr.getNumCol(); j++) {
+//					if (Math.abs(kr.getElement(i, j) - kr.getElement(j, i)) > 1.0e-8) {
+//						System.out.println("Não é simétrico!");
+//					}
+//				}
+//			}
 		}
 
 		return kr;
@@ -423,10 +433,7 @@ public class MfreeAssembler extends FemAssembler {
 				}
 			}
 		}
-		//efv.zero();
-		//efv.setElement(124, 2.92);
-		//efv.setElement(122, 4.16);
-		//efv.setElement(120, 2.92);
+
 		return (efv);
 	}
 
@@ -1240,7 +1247,13 @@ public class MfreeAssembler extends FemAssembler {
 	 * @throws Exception  An exception can be thrown
 	 */
 	protected IMatrix getCpm() throws Exception {
-		double penaltyFactor = ((MfreeModel) this.getModel()).getPenaltyParameter();
+		double penaltyFactor;
+		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(MfreeModel.PENALTY_METHOD)) {
+			penaltyFactor = ((MfreeModel) this.getModel()).getPenaltyParameter();
+		} else {
+			penaltyFactor = ((MfreeModel) this.getModel()).getNitscheParameter();	
+		}
+		
 		IMatrix kpm = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
 		ListIterator<Element> boundaryElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
 
@@ -1503,4 +1516,215 @@ public class MfreeAssembler extends FemAssembler {
 			}
 		}
 	}
+	
+	//Seria o metodo que chama todo mundo 
+	/**
+	 * 
+	 * @return The "stiffness" penalty matrix.
+	 */
+	public IMatrix getCpenalty() {
+		ListIterator<Element> boundaryElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+		
+		// Lista de nos com restricao
+		TreeSet<MfreeNode> bNodes = new TreeSet<MfreeNode>();
+		
+		// Percorre a lista de elementos no contorno com restricao
+		while (boundaryElements.hasNext()) {
+			Element e = boundaryElements.next();
+			// Busca incidencia do elemento (neste caso, dois nos, que ainda nao estao associados aos nos do modelo)
+			ArrayList<ElementNode> incid = e.getIncidence();
+			MfreeNode en;
+			int nNodes = incid.size();
+			for (int i = 0; i < nNodes; i++) { //Etapa A
+				en = incid.get(i).getMfreeNode();
+				// Cria uma copia do no da lista para evitar alteracoes neste passo afetem o modelo
+				MfreeNode bn = new MfreeNode(((MfreeModel) getModel()).getMfreeNode(en.getX(), en.getY()));
+				// Assumindo que foi encontrado um no do elemento de restricao coincidente com um no do modelo
+				// Copiar as restricoes do no de restricao para setar o no da lista
+				BooleanPointValues bpv = new BooleanPointValues();
+				for (int j = 0; j < en.getNumberOfDegreesOfFreedom(); j++) {
+					bpv.addPointValue(en.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().get(j));
+				}
+				bn.setNodeValues(Node.RESTRAINTS, bpv);
+				// Adiciona uma copia do no da lista para evitar 
+				bNodes.add(bn);
+				// rps bNodes.addAll(getRestraintNodes(e.getNode(i).getMfreeNode()));
+			}
+		}
+		
+//		// Debug mostra a lista formada
+//		//ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(bNodes.size());
+//		Iterator<MfreeNode> nodeIterator = bNodes.iterator();
+//		while (nodeIterator.hasNext()) {
+//			MfreeNode node = nodeIterator.next();
+//			System.out.println(node.getLabel() + " " + node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().get(0) + " " + node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().get(1));
+//			System.out.println(node.getLabel() + " " + node.getNodeValues(Node.EQUATIONS).getIntPointValue().get(0) + " " + node.getNodeValues(Node.EQUATIONS).getIntPointValue().get(1));
+////			dn.add(node);
+//		}
+		
+		// Etapa B e C
+		this.getEquations(this.getRestraintSuportdomain(bNodes));
+		
+		//Etapa D e E
+		IMatrix matM = this.getMtM(bNodes, this.getRestraintSuportdomain(bNodes));
+		matM.scale(((MfreeModel) this.getModel()).getNitscheParameter()); // rps
+		return matM; //retorna a saida MtM
+	}
+
+		// Etapa A
+		// Buscar na lista de nos de todo o problema aqueles que estao no contorno
+		// (primeiro for ate d)
+		// para os nos do contorno, busca quantos nos formam cada elemento de
+		// contorno
+		// no caso da linha n1 e n2 n1*-----------------*n2 (segundo for)
+		/**
+		 * 
+		 * @param nMF a node???.
+		 * @return a list of restrained nodes.
+		 */
+//		public TreeSet<MfreeNode> getRestraintNodes(MfreeNode nMF) {
+//			TreeSet<MfreeNode> nrest = new TreeSet<MfreeNode>();
+//			// rps Element e = nMF.getNodalIntegrationCell();
+//			// rps AnalysisModel restElementAnalysisModel = e.getAnalysisModel();
+//			// rps AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
+//			
+//			// int dof = e.getNumberOfDegreesOfFreedom(); achei que tinha que
+//			// multiplicar por ndb
+//
+////			rps int d = globalAnalysisModel.getDominion(); // Todos os nos
+////			rps int ndB = restElementAnalysisModel.getDominion(); // nos que estao no
+//																// boundary
+//			for (int i = 0; i < d; i++) {
+//				Node n = new Node();
+//				// Se ele estiver restrito
+//				if (n.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) { // Teste
+//																				// para
+//																				// saber
+//																				// se
+//																				// esta
+//																				// no
+//																				// boundary
+//					for (int k = 0; k < ndB; k++) { // Para os nos que formam o
+//													// elemento do contorno na linha
+//													// sao 2
+//						double[] coordBoundary = e.getIncidence().get(k).getCoords(); // coordenadas
+//																			// desses
+//						if (n.getCoords() == coordBoundary) { // adicona o nó de
+//																// meshless na
+//							nrest.add(nMF);
+//						}
+//					}
+//
+//				}
+//
+//			}
+//
+//			return nrest;
+//		}
+
+		// Etapa B Adicionar os nós do dominio de suporte no treeSet dos nos
+		// pertencentes ao boundary
+		// Como parametro esta o TreeSet com os nos do boundary
+		/**
+		 * 
+		 * @param boundNodesList the list of nodes on the restrained boundary.
+		 * @return a list of nodes on the support domain associated to the restrained boundary.
+		 */
+		public TreeSet<MfreeNode> getRestraintSuportdomain(TreeSet<MfreeNode> boundNodesList) {
+			TreeSet<MfreeNode> supportRest = new TreeSet<MfreeNode>(); // Novo
+																		// treeSet
+																		// para
+																		// conter o
+																		// dominio
+																		// de
+																		// suporte e
+																		// os nós do
+																		// contorno
+			// Ate acho que póderiamos usar o mesmo mas so para deixar o debuug mais
+			// claro no momento
+			for (int i = 0; i < boundNodesList.size(); i++) {
+				// percorrendo todos os MfreeNodes que estao no treeSet de
+				// parametros e procurando o dominio suporte deles
+
+				Iterator<MfreeNode> itr = boundNodesList.iterator();
+				ArrayList<MfreeNode> suport = itr.next().getSupportDomain();
+				supportRest.addAll(suport);
+				// Adicionando os MfreeNodes do dominio de suporte no treeSet
+
+			}
+
+			supportRest.addAll(boundNodesList); // Adicionando os nos que estao no
+												// controno, sei que na nossa cabeca
+												// ja se faz isso, mas nao sei se no
+												// algoritmo isso estaria explicito
+
+			return supportRest;
+		}
+
+		// Etapa C
+		/**
+		 * 
+		 * @param nodesInSup nodes in the support domain. 
+		 * @return the equations associated to these nodes.
+		 */
+		public ArrayList<IntPointValues> getEquations(TreeSet<MfreeNode> nodesInSup) {
+			//
+			int eqn = 0;
+			ArrayList<IntPointValues> cellEq = new ArrayList<IntPointValues>(nodesInSup.size());
+			for (int i = 0; i < nodesInSup.size(); i++) {
+				Iterator<MfreeNode> itr = nodesInSup.iterator();
+//				IMatrix shapF = itr.next().getShapeFunctions();
+				int nDOF = itr.next().getNumberOfDegreesOfFreedom();
+				IntPointValues nodeEq = new IntPointValues();
+				for (int j = 0; j < nDOF; j++) {
+					nodeEq.addPointValue(eqn);
+					eqn++;
+				}
+				cellEq.add(i, nodeEq);
+			}
+
+			return cellEq;
+		}
+
+		// Etapa D e E
+		/**
+		 * 
+		 * @param boundaryNodes the nodes restricted at the boundaries.
+		 * @param domainSupportBound the support domain of these nodes.
+		 * @return the matrix product MtM.
+		 */
+		public IMatrix getMtM(TreeSet<MfreeNode> boundaryNodes, TreeSet<MfreeNode> domainSupportBound) {
+			int nDof = this.getModel().getNodesList().get(0).getNumberOfDegreesOfFreedom();
+			IMatrix matM = new IMatrix(nDof * boundaryNodes.size(), domainSupportBound.size() * nDof);
+			// Assim a matriz
+			// terá o número de
+			// linhas o numero
+			// de nos que estao
+			// no contorno e
+			// numero de colunas
+			// o numero do dominio de influencia de todo o contorno
+			for (int l = 0; l < boundaryNodes.size(); l++) { // loop por linhas da
+																// matriz M
+				for (int p = 0; p <= domainSupportBound.size(); p++) { // loop pelas
+																		// colunas,
+																		// supondo
+																		// que ja
+																		// tenha os
+																		// ndofs
+																		// multiplicados
+																		// por cada
+																		// no
+					Iterator<MfreeNode> itr = domainSupportBound.iterator();
+					IMatrix shapF = itr.next().getShapeFunctions();
+					if ((p % 2) == 0) { // direcao y
+						matM.setElement(l, p, shapF.getElement(1, 1)); // Ny
+					} else { // pega a direcao x
+						matM.setElement(l, p, shapF.getElement(0, 0)); // Nx
+					}
+				}
+			}
+			// M^t M
+			matM.mulTransposeLeft(matM, matM);
+			return matM;
+		}
 }
