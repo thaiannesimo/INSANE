@@ -227,8 +227,8 @@ public abstract class InelasticLaw implements Serializable {
 		if (instance instanceof HardeningLawExponential) {
 			description = HardeningLawExponential.DESCRIPTION;
 		}
-		if (instance instanceof HardeningLawExponentialGeneral) {
-			description = HardeningLawExponentialGeneral.DESCRIPTION;
+		if (instance instanceof HardeningLawPotential) {
+			description = HardeningLawPotential.DESCRIPTION;
 		}
 		if (instance instanceof HardeningLawLinear) {
 			description = HardeningLawLinear.DESCRIPTION;
@@ -256,7 +256,7 @@ public abstract class InelasticLaw implements Serializable {
 		instanciables.add(DamageLawPotential.DESCRIPTION);
 		instanciables.add(DamageLawPotentialSimplified.DESCRIPTION);
 		instanciables.add(HardeningLawExponential.DESCRIPTION);
-		instanciables.add(HardeningLawExponentialGeneral.DESCRIPTION);
+		instanciables.add(HardeningLawPotential.DESCRIPTION);
 		instanciables.add(HardeningLawLinear.DESCRIPTION);
 		instanciables.add(HardeningLawSouza.DESCRIPTION);
 		return instanciables;
@@ -304,8 +304,8 @@ public abstract class InelasticLaw implements Serializable {
 		if (HardeningLawExponential.DESCRIPTION.equals(description)) {
 			parametersDefault = HardeningLawExponential.getParametersDefault();
 		}
-		if (HardeningLawExponentialGeneral.DESCRIPTION.equals(description)) {
-			parametersDefault = HardeningLawExponentialGeneral.getParametersDefault();
+		if (HardeningLawPotential.DESCRIPTION.equals(description)) {
+			parametersDefault = HardeningLawPotential.getParametersDefault();
 		}
 		if (HardeningLawLinear.DESCRIPTION.equals(description)) {
 			parametersDefault = HardeningLawLinear.getParametersDefault();
@@ -363,8 +363,8 @@ public abstract class InelasticLaw implements Serializable {
 		if (HardeningLawExponential.DESCRIPTION.equals(description)) {
 			inelasticLaw = new HardeningLawExponential(parameters);
 		}
-		if (HardeningLawExponentialGeneral.DESCRIPTION.equals(description)) {
-			inelasticLaw = new HardeningLawExponentialGeneral(parameters);
+		if (HardeningLawPotential.DESCRIPTION.equals(description)) {
+			inelasticLaw = new HardeningLawPotential(parameters);
 		}
 		if (HardeningLawLinear.DESCRIPTION.equals(description)) {
 			inelasticLaw = new HardeningLawLinear(parameters);

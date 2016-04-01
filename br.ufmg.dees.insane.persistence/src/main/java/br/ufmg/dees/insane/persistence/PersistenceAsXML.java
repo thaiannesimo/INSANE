@@ -178,7 +178,7 @@ import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawPotentia
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawPotentialSimplified;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Hardenable;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawExponential;
-import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawExponentialGeneral;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawPotential;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawSouza;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
@@ -3815,7 +3815,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("HardeningLawSouza")) {
 			inelasticLaw = new HardeningLawSouza();
 		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("HardeningLawExponentialGeneral")) {
-			inelasticLaw = new HardeningLawExponentialGeneral();
+			inelasticLaw = new HardeningLawPotential();
 		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawPotentialSimplified")) {
 			inelasticLaw = new DamageLawPotentialSimplified();
 		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawExponentialJirasek")) {
@@ -4106,32 +4106,32 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				((HardeningLawExponential) inl).setKappa(kappa0);
 			}
 		}
-		if (inl instanceof HardeningLawExponentialGeneral) {
+		if (inl instanceof HardeningLawPotential) {
 			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "a"));
 			if (!(internalXMLElement == null)) {
 				text = internalXMLElement.getText().trim();
-				((HardeningLawExponentialGeneral) inl).setA(Double.parseDouble(text));
+				((HardeningLawPotential) inl).setA(Double.parseDouble(text));
 			}
 			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "b"));
 			if (!(internalXMLElement == null)) {
 				text = internalXMLElement.getText().trim();
-				((HardeningLawExponentialGeneral) inl).setB(Double.parseDouble(text));
+				((HardeningLawPotential) inl).setB(Double.parseDouble(text));
 			}
 			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "n"));
 			if (!(internalXMLElement == null)) {
 				text = internalXMLElement.getText().trim();
-				((HardeningLawExponentialGeneral) inl).setN(Double.parseDouble(text));
+				((HardeningLawPotential) inl).setN(Double.parseDouble(text));
 			}
 			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "k0"));
 			if (!(internalXMLElement == null)) {
 				text = internalXMLElement.getText().trim();
-				((HardeningLawExponentialGeneral) inl).setK0(Double.parseDouble(text));
+				((HardeningLawPotential) inl).setK0(Double.parseDouble(text));
 			}
 			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "Yielding"));
 			if (!(internalXMLElement == null)) {
 				text = internalXMLElement.getText().trim();
 				double fy = Double.parseDouble(text);
-				((HardeningLawExponentialGeneral) inl).setFy(fy);
+				((HardeningLawPotential) inl).setFy(fy);
 			}
 		}
 		if (inl instanceof HardeningLawSouza) {
@@ -9146,26 +9146,26 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawSouza) inelasticLaw).getB())));
 			elmILV.addChild(elmMatPar);
 		}
-		if (inelasticLaw instanceof HardeningLawExponentialGeneral) {
+		if (inelasticLaw instanceof HardeningLawPotential) {
 			elmILV = fac.createOMElement("HardeningVariables", "http://www.dees.ufmg.br", null);
 			OMElement elmMatPar = fac.createOMElement("Yielding", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawExponentialGeneral) inelasticLaw).getFy())));
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawPotential) inelasticLaw).getFy())));
 			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("a", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawExponentialGeneral) inelasticLaw).getA())));
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawPotential) inelasticLaw).getA())));
 			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("b", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawExponentialGeneral) inelasticLaw).getB())));
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawPotential) inelasticLaw).getB())));
 			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("k0", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawExponentialGeneral) inelasticLaw).getK0())));
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawPotential) inelasticLaw).getK0())));
 			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("n", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawExponentialGeneral) inelasticLaw).getN())));
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawPotential) inelasticLaw).getN())));
 			elmILV.addChild(elmMatPar);
 		}
 
