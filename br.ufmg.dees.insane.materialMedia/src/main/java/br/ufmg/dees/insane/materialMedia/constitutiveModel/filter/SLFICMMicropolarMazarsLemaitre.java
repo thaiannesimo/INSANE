@@ -65,7 +65,7 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		Tensor generalizedStrainTensor = new Tensor(((Tensor) cv.get(SLFICMMicropolarMazarsLemaitre.GENERALIZED_STRAIN_TENSOR)));
-		Tensor m = new Tensor(elasticTensor.cont(generalizedStrainTensor)); //ijklDOTkl
+		Tensor m = new Tensor(elasticTensor.ijklDOTkl(generalizedStrainTensor)); //ijklDOTkl
 		m.scale(-1.0);
 		return m;
 	}
@@ -119,7 +119,7 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 		//Modification to test the use of only the microdeformation tensor
 		//for the loading function
 		Tensor aux1 = generalizedStrainTensor.getMicropolarSubTensor(1);
-		Tensor eqvs = new Tensor(aux1.cont(aux1));
+		Tensor eqvs = new Tensor(aux1.ijDOTij(aux1));
 		double value = Math.sqrt(eqvs.getTensor().getElement(0, 0));
 		return value;
 	}
@@ -171,7 +171,7 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 
 		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
 			// Elastic behavior
-			curSDAMAGE = 0.0;
+			curSDAMAGE = ((MazarsLemaitreMicropolarMaterial) mat).getDamage(curEQVStrain);
 			curTDAMAGE = 0.0;
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
@@ -186,7 +186,9 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 			curSDAMAGE = prevSDAMAGE;
 			curTDAMAGE = 0.0;
 		} else {
-			// System.out.println("Tilt");
+			System.out.println("Loading/Unloading default case: SLFICM_Micropolar_MazarsLemaitre");
+			curSDAMAGE = ((MazarsLemaitreMicropolarMaterial) mat).getDamage(curEQVStrain);
+			curTDAMAGE = ((MazarsLemaitreMicropolarMaterial) mat).getInelasticModulus(curEQVStrain);
 		}
 
 		cv.put(SLFICMMicropolarMazarsLemaitre.LOADING_FUNCTION, f);

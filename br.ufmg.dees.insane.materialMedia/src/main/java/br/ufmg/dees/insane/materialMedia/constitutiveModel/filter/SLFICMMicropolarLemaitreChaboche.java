@@ -59,7 +59,7 @@ public class SLFICMMicropolarLemaitreChaboche extends IsotropicConstitutiveModel
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor generalizedElasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		Tensor generalizedStrainTensor = new Tensor(((Tensor) cv.get(SLFICMMicropolarLemaitreChaboche.GENERALIZED_STRAIN_TENSOR)));
-		Tensor m = new Tensor(generalizedElasticTensor.cont(generalizedStrainTensor));
+		Tensor m = new Tensor(generalizedElasticTensor.ijklDOTkl(generalizedStrainTensor));
 		m.scale(-1.0);
 		return m;
 	}
@@ -68,7 +68,7 @@ public class SLFICMMicropolarLemaitreChaboche extends IsotropicConstitutiveModel
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor generalizedElasticTensor = am.getDualInternalVariablesOperatorTensor(mat.getPs());
 		Tensor generalizedStrainTensor = ((Tensor) cv.get(SLFICMMicropolarLemaitreChaboche.GENERALIZED_STRAIN_TENSOR));
-		Tensor generalizedStressTensor = generalizedElasticTensor.cont(generalizedStrainTensor);
+		Tensor generalizedStressTensor = generalizedElasticTensor.ijklDOTkl(generalizedStrainTensor);
 		double eqvs = (Double) cv.get(SLFICMMicropolarLemaitreChaboche.EQUIVALENT_STRAIN);
 		double e0 = ((LemaitreChabocheMicropolarMaterial) mat).getMaterialValues(Material.ELASTICITY);
 		Tensor n;
@@ -79,7 +79,7 @@ public class SLFICMMicropolarLemaitreChaboche extends IsotropicConstitutiveModel
 			n = new Tensor(2, 6);
 			Tensor gamma = generalizedStrainTensor.getMicropolarSubTensor(1);
 			Tensor elasticA = generalizedElasticTensor.getMicropolarSubTensor(1);
-			Tensor sigmaZero = gamma.cont(elasticA);
+			Tensor sigmaZero = gamma.ijDOTijkl(elasticA);
 			n.setMicropolarSubTensor(sigmaZero.scale(1.0 / (eqvs * e0)), 1);
 			
 		} else {
@@ -110,7 +110,7 @@ public class SLFICMMicropolarLemaitreChaboche extends IsotropicConstitutiveModel
 //		return value;
 		Tensor elasticA = generalizedElasticTensor.getMicropolarSubTensor(1);
 		Tensor gamma = generalizedStrainTensor.getMicropolarSubTensor(1);
-		Tensor aux = gamma.cont(elasticA.cont(gamma));
+		Tensor aux = gamma.ijDOTij(elasticA.ijklDOTkl(gamma));
 		double value = Math.sqrt(aux.getTensor().getElement(0, 0) / e0);
 		return value;
 	}
@@ -163,7 +163,7 @@ public class SLFICMMicropolarLemaitreChaboche extends IsotropicConstitutiveModel
 		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
 			// Elastic behavior
 			curSDAMAGE = ((LemaitreChabocheMicropolarMaterial) mat).getDamage(curEQVStrain);
-			curTDAMAGE = 0.0;
+			curTDAMAGE = ((LemaitreChabocheMicropolarMaterial) mat).getInelasticModulus(curEQVStrain);
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
 			curSDAMAGE = ((LemaitreChabocheMicropolarMaterial) mat).getDamage(curEQVStrain);

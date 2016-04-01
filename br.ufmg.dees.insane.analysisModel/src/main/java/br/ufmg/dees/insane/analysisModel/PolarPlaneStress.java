@@ -519,50 +519,50 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 		
 		//sxx
 		s.setElement(0, 0, tn.getValue(1, 1, 1, 1));
-//		s.setElement(0, 1, tn.getValue(1, 1, 1, 2));
-//		s.setElement(0, 2, tn.getValue(1, 1, 2, 1));
+		s.setElement(0, 1, tn.getValue(1, 1, 1, 2));
+		s.setElement(0, 2, tn.getValue(1, 1, 2, 1));
 		s.setElement(0, 3, tn.getValue(1, 1, 2, 2));
-//		s.setElement(0, 4, tn.getValue(1, 1, 4, 6));
-//		s.setElement(0, 5, tn.getValue(1, 1, 5, 6));
+		s.setElement(0, 4, tn.getValue(1, 1, 4, 6));
+		s.setElement(0, 5, tn.getValue(1, 1, 5, 6));
 		
 		//sxy
-//		s.setElement(1, 0, tn.getValue(1, 2, 1, 1));
+		s.setElement(1, 0, tn.getValue(1, 2, 1, 1));
 		s.setElement(1, 1, tn.getValue(1, 2, 1, 2));
 		s.setElement(1, 2, tn.getValue(1, 2, 2, 1));
-//		s.setElement(1, 3, tn.getValue(1, 2, 2, 2));
-//		s.setElement(1, 4, tn.getValue(1, 2, 4, 6));
-//		s.setElement(1, 5, tn.getValue(1, 2, 5, 6));
+		s.setElement(1, 3, tn.getValue(1, 2, 2, 2));
+		s.setElement(1, 4, tn.getValue(1, 2, 4, 6));
+		s.setElement(1, 5, tn.getValue(1, 2, 5, 6));
 		
 		//syx
-//		s.setElement(2, 0, tn.getValue(2, 1, 1, 1));
+		s.setElement(2, 0, tn.getValue(2, 1, 1, 1));
 		s.setElement(2, 1, tn.getValue(2, 1, 1, 2));
 		s.setElement(2, 2, tn.getValue(2, 1, 2, 1));
-//		s.setElement(2, 3, tn.getValue(2, 1, 2, 2));
-//		s.setElement(2, 4, tn.getValue(2, 1, 4, 6));
-//		s.setElement(2, 5, tn.getValue(2, 1, 5, 6));
+		s.setElement(2, 3, tn.getValue(2, 1, 2, 2));
+		s.setElement(2, 4, tn.getValue(2, 1, 4, 6));
+		s.setElement(2, 5, tn.getValue(2, 1, 5, 6));
 		
 		//syy
 		s.setElement(3, 0, tn.getValue(2, 2, 1, 1));
-//		s.setElement(3, 1, tn.getValue(2, 2, 1, 2));
-//		s.setElement(3, 2, tn.getValue(2, 2, 2, 1));
+		s.setElement(3, 1, tn.getValue(2, 2, 1, 2));
+		s.setElement(3, 2, tn.getValue(2, 2, 2, 1));
 		s.setElement(3, 3, tn.getValue(2, 2, 2, 2));
-//		s.setElement(3, 4, tn.getValue(2, 2, 4, 6));
-//		s.setElement(3, 5, tn.getValue(2, 2, 5, 6));
+		s.setElement(3, 4, tn.getValue(2, 2, 4, 6));
+		s.setElement(3, 5, tn.getValue(2, 2, 5, 6));
 		
 		//mxz
-//		s.setElement(4, 0, tn.getValue(4, 6, 1, 1));
-//		s.setElement(4, 1, tn.getValue(4, 6, 1, 2));
-//		s.setElement(4, 2, tn.getValue(4, 6, 2, 1));
-//		s.setElement(4, 3, tn.getValue(4, 6, 2, 2));
+		s.setElement(4, 0, tn.getValue(4, 6, 1, 1));
+		s.setElement(4, 1, tn.getValue(4, 6, 1, 2));
+		s.setElement(4, 2, tn.getValue(4, 6, 2, 1));
+		s.setElement(4, 3, tn.getValue(4, 6, 2, 2));
 		s.setElement(4, 4, tn.getValue(4, 6, 4, 6));
-//		s.setElement(4, 5, tn.getValue(4, 6, 5, 6));
+		s.setElement(4, 5, tn.getValue(4, 6, 5, 6));
 		
 		//myz
-//		s.setElement(5, 0, tn.getValue(5, 6, 1, 1));
-//		s.setElement(5, 1, tn.getValue(5, 6, 1, 2));
-//		s.setElement(5, 2, tn.getValue(5, 6, 2, 1));
-//		s.setElement(5, 3, tn.getValue(5, 6, 2, 2));
-//		s.setElement(5, 4, tn.getValue(5, 6, 4, 6));
+		s.setElement(5, 0, tn.getValue(5, 6, 1, 1));
+		s.setElement(5, 1, tn.getValue(5, 6, 1, 2));
+		s.setElement(5, 2, tn.getValue(5, 6, 2, 1));
+		s.setElement(5, 3, tn.getValue(5, 6, 2, 2));
+		s.setElement(5, 4, tn.getValue(5, 6, 4, 6));
 		s.setElement(5, 5, tn.getValue(5, 6, 5, 6));
 		
 		return s;

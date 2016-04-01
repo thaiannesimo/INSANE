@@ -96,7 +96,7 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor generalizedElasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		Tensor generalizedStrainTensor = new Tensor(((Tensor) cv.get(SLFICMMicropolarMazars.GENERALIZED_STRAIN_TENSOR)));
-		Tensor m = new Tensor(generalizedElasticTensor.cont(generalizedStrainTensor)); //ijklDOTkl replaced by cont
+		Tensor m = new Tensor(generalizedElasticTensor.ijklDOTkl(generalizedStrainTensor)); //ijklDOTkl replaced by cont
 		m.scale(-1.0);
 		return m;
 	}
@@ -177,7 +177,7 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 			es += aux;
 		}
 		Tensor kappa = t.getMicropolarSubTensor(2);
-		es = es + (kappa.cont(kappa)).getElement(0, 0);
+		es = es + (kappa.ijDOTij(kappa)).getElement(0, 0);
 		es = Math.sqrt(es);
 		return es;
 	}
@@ -356,12 +356,12 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 
 		//The generalized stress tensor
 		Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
-		Tensor generalizedStressTensor = elasticTensor.cont(generalizedStrainTensor);
+		Tensor generalizedStressTensor = elasticTensor.ijklDOTkl(generalizedStrainTensor);
 		cv.put(SLFICMMicropolarMazars.GENERALIZED_STRESS_TENSOR, generalizedStressTensor);
 
 		//The stress tensor and its decomposition
 		Tensor principalStress = new Tensor(2, 3);
-		principalStress = elasticTensor.getMicropolarSubTensor(1).cont(strainEigenvalues);
+		principalStress = elasticTensor.getMicropolarSubTensor(1).ijklDOTkl(strainEigenvalues);
 		cv.put(SLFICMMicropolarMazars.STRESS_EIGENVALUES, principalStress);
 
 		Tensor positiveStress = getDecomposedStress(principalStress, 1);
@@ -369,8 +369,8 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 
 		Tensor compliance = new Tensor(am.getComplianceTensor(mat.getPs()));
 		Tensor complianceA = compliance.getMicropolarSubTensor(1);
-		Tensor tStrains = complianceA.cont(positiveStress);
-		Tensor cStrains = complianceA.cont(negativeStress);
+		Tensor tStrains = complianceA.ijklDOTkl(positiveStress);
+		Tensor cStrains = complianceA.ijklDOTkl(negativeStress);
 		
 		double alphaT = this.getAlphaTension(tStrains, cStrains, cv);
 		double dAlphaT = this.getAlphaTensionTangent(tStrains, cStrains, cv);

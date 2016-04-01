@@ -60,7 +60,7 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		Tensor generalizedStrainTensor = new Tensor(((Tensor) cv.get(SLFICMMicropolarDeVree.GENERALIZED_STRAIN_TENSOR)));
-		Tensor m = new Tensor(elasticTensor.cont(generalizedStrainTensor)); //ijklDOTkl
+		Tensor m = new Tensor(elasticTensor.ijklDOTkl(generalizedStrainTensor)); //ijklDOTkl
 		m.scale(-1.0);
 		return m;
 	}
@@ -108,8 +108,8 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 		 * 
 		 * J2 = J2Gamma + J2Kappa
 		 */
-		Tensor taux1 = gammaD.cont(gammaD).scale2(0.25);
-		Tensor taux2 = gammaD.cont(gammaD.transpose()).scale2(0.25);
+		Tensor taux1 = gammaD.ijDOTij(gammaD).scale2(0.25);
+		Tensor taux2 = gammaD.ijDOTij(gammaD.transpose()).scale2(0.25);
 		double j2Gamma = taux1.add2(taux2).getValue();
 //		double j2Kappa = ((kappaD.cont(kappaD)).scale2(0.5)).getValue();
 //		double j2 = j2Gamma + j2Kappa;
@@ -210,8 +210,8 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 		 * 
 		 * J2 = J2Gamma + J2Kappa
 		 */
-		Tensor taux1 = gammaD.cont(gammaD).scale2(0.25);
-		Tensor taux2 = gammaD.cont(gammaD.transpose()).scale2(0.25);
+		Tensor taux1 = gammaD.ijDOTij(gammaD).scale2(0.25);
+		Tensor taux2 = gammaD.ijDOTij(gammaD.transpose()).scale2(0.25);
 		double j2Gamma = taux1.add2(taux2).getValue();
 //		double j2Kappa = ((kappaD.cont(kappaD)).scale2(0.5)).getValue();
 //		double j2 = j2Gamma + j2Kappa;

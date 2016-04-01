@@ -59,7 +59,7 @@ public class SLFICMMicropolarJu extends IsotropicConstitutiveModelFilter impleme
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor generalizedElasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		Tensor generalizedStrainTensor = new Tensor(((Tensor) cv.get(SLFICMMicropolarJu.GENERALIZED_STRAIN_TENSOR)));
-		Tensor m = new Tensor(generalizedElasticTensor.cont(generalizedStrainTensor));
+		Tensor m = new Tensor(generalizedElasticTensor.ijklDOTkl(generalizedStrainTensor));
 		m.scale(-1.0);
 		return m;
 	}
@@ -73,7 +73,7 @@ public class SLFICMMicropolarJu extends IsotropicConstitutiveModelFilter impleme
 //		return n;
 		Tensor elasticA = generalizedElasticTensor.getMicropolarSubTensor(1);
 		Tensor gamma = generalizedStrainTensor.getMicropolarSubTensor(1);
-		Tensor sigmaZero = gamma.cont(elasticA);
+		Tensor sigmaZero = gamma.ijDOTijkl(elasticA);
 		Tensor n = new Tensor(2, 6);
 		n.setMicropolarSubTensor(sigmaZero, 1);
 		return n;
@@ -102,7 +102,7 @@ public class SLFICMMicropolarJu extends IsotropicConstitutiveModelFilter impleme
 		
 		Tensor elasticA = generalizedElasticTensor.getMicropolarSubTensor(1);
 		Tensor gamma = generalizedStrainTensor.getMicropolarSubTensor(1);
-		Tensor aux = gamma.cont(elasticA.cont(gamma));
+		Tensor aux = gamma.ijDOTij(elasticA.ijklDOTkl(gamma));
 		double geq = 0.5 * aux.getTensor().getElement(0, 0);
 		return geq;
 	}

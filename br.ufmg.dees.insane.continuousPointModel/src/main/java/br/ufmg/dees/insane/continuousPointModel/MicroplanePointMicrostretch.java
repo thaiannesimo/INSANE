@@ -90,7 +90,7 @@ public class MicroplanePointMicrostretch extends MicroplanePoint {
 		n.setElement(1, 0, normal.getElement(1));
 		n.setElement(2, 0, normal.getElement(2));
 		Tensor iSym = tanSym.symmetricIdentity();		
-		tanSym = tanSym.iDOTimno(n, iSym);
+		tanSym = tanSym.iDOTijkl(n, iSym);
 		Tensor aux = (n.kroneckerProduct(n)).kroneckerProduct(n);
 		tanSym.sub2(aux);
 		return tanSym;
@@ -108,7 +108,7 @@ public class MicroplanePointMicrostretch extends MicroplanePoint {
 		n.setElement(1, 0, normal.getElement(1));
 		n.setElement(2, 0, normal.getElement(2));
 		Tensor iAntiSym = tanAntiSym.antiSymmetricIdentity();		
-		tanAntiSym = tanAntiSym.iDOTimno(n, iAntiSym);
+		tanAntiSym = tanAntiSym.iDOTijkl(n, iAntiSym);
 		return tanAntiSym;
 	}
 	
@@ -151,7 +151,7 @@ public class MicroplanePointMicrostretch extends MicroplanePoint {
 		n.setElement(1, 0, normal.getElement(1));
 		n.setElement(2, 0, normal.getElement(2));
 		Tensor iDev = dev.deviatoricIdentity();
-		dev = dev.iDOTimno(n, iDev);		
+		dev = dev.iDOTijkl(n, iDev);		
 		return dev;
 	}
 	

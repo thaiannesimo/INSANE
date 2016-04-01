@@ -61,7 +61,7 @@ public class SLFICMMicropolarSimoJu extends IsotropicConstitutiveModelFilter imp
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor generalizedElasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		Tensor generalizedStrainTensor = new Tensor(((Tensor) cv.get(SLFICMMicropolarSimoJu.GENERALIZED_STRAIN_TENSOR)));
-		Tensor m = new Tensor(generalizedElasticTensor.cont(generalizedStrainTensor));
+		Tensor m = new Tensor(generalizedElasticTensor.ijklDOTkl(generalizedStrainTensor));
 		m.scale(-1.0);
 		return m;
 	}
@@ -70,7 +70,7 @@ public class SLFICMMicropolarSimoJu extends IsotropicConstitutiveModelFilter imp
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor generalizedElasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		Tensor generalizedStrainTensor = new Tensor(((Tensor) cv.get(SLFICMMicropolarSimoJu.GENERALIZED_STRAIN_TENSOR)));
-		Tensor generalizedStressTensor = new Tensor(generalizedElasticTensor.cont(generalizedStrainTensor));
+		Tensor generalizedStressTensor = new Tensor(generalizedElasticTensor.ijklDOTkl(generalizedStrainTensor));
 		double eqvs = (Double) cv.get(SLFICMMicropolarSimoJu.EQUIVALENT_STRAIN);
 		Tensor n;
 		if (eqvs > 0) {
@@ -109,7 +109,7 @@ public class SLFICMMicropolarSimoJu extends IsotropicConstitutiveModelFilter imp
 //		return value;
 		Tensor elasticTensorA = generalizedElasticTensor.getMicropolarSubTensor(1);
 		Tensor gamma = generalizedStrainTensor.getMicropolarSubTensor(1);
-		Tensor aux = gamma.cont(elasticTensorA.cont(gamma));
+		Tensor aux = gamma.ijDOTijkl(elasticTensorA.ijklDOTkl(gamma));
 		double value = Math.sqrt(aux.getTensor().getElement(0, 0));
 		return value;
 	}
