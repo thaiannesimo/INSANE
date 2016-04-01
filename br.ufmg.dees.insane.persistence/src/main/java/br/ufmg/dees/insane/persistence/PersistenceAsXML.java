@@ -6192,9 +6192,11 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									restElem = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
 									if (!(xmlElement.getAttributeValue(new QName(null, "intOrder")) == null)) {
 										io = Integer.parseInt(xmlElement.getAttributeValue(new QName(null, "intOrder")).trim());
-										// ler label 
-										cell = ((MfreeModel) model).getMfreeElement("C01");
-										//System.out.println("cell = " + cell.getLabel());
+										// read the cell's label attached to this retrainst line 
+										if (!(xmlElement.getAttributeValue(new QName(null, "cell")) == null)) {
+											String t = xmlElement.getAttributeValue(new QName(null, "cell")).trim().toString();
+											cell = ((MfreeModel) model).getMfreeElement(t);
+										}
 									}
 								} else {
 									elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
