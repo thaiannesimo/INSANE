@@ -526,7 +526,7 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 
 		cv.put(Degeneration.IVAR, new IVector(am.getInternalVariablesLabels().length));
 		cv.put(Degeneration.DIVAR, new IVector(am.getDualInternalVariablesLabels().length));
-		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
 	}
 
 	/** {@inheritDoc} */

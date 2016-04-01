@@ -109,7 +109,7 @@ public class SLFICMMicropolarSimoJu extends IsotropicConstitutiveModelFilter imp
 //		return value;
 		Tensor elasticTensorA = generalizedElasticTensor.getMicropolarSubTensor(1);
 		Tensor gamma = generalizedStrainTensor.getMicropolarSubTensor(1);
-		Tensor aux = gamma.ijDOTijkl(elasticTensorA.ijklDOTkl(gamma));
+		Tensor aux = gamma.ijDOTij(elasticTensorA.ijklDOTkl(gamma));
 		double value = Math.sqrt(aux.getTensor().getElement(0, 0));
 		return value;
 	}
@@ -247,7 +247,6 @@ public class SLFICMMicropolarSimoJu extends IsotropicConstitutiveModelFilter imp
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
-		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
 		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
 	}
 

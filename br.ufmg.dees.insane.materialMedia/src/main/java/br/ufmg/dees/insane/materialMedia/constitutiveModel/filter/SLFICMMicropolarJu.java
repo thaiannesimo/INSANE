@@ -221,6 +221,7 @@ public class SLFICMMicropolarJu extends IsotropicConstitutiveModelFilter impleme
 		previous.put(SLFICMMicropolarJu.TDAMAGE, new Double(0.0));
 		Tensor strp = new Tensor(2, 6);
 		previous.put(SLFICMMicropolarJu.GENERALIZED_STRAIN_TENSOR, strp);
+		previous.put(SLFICMMicropolarJu.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
 		previous.put(SLFICMMicropolarJu.LOADING_FUNCTION, new Double(0.0));
 		double k0 = ((JuMicropolarMaterial) mat).getDamageLaw().getKappa0();
@@ -234,10 +235,12 @@ public class SLFICMMicropolarJu extends IsotropicConstitutiveModelFilter impleme
 
 		cv.put(SLFICMMicropolarJu.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFICMMicropolarJu.KAPPA, k0);
+		
+		cv.put(SLFICMMicropolarJu.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
-		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
 	}
 
 	/** {@inheritDoc} */
@@ -248,6 +251,7 @@ public class SLFICMMicropolarJu extends IsotropicConstitutiveModelFilter impleme
 		previous.put(SLFICMMicropolarJu.GENERALIZED_STRAIN_TENSOR, cv.get(SLFICMMicropolarJu.GENERALIZED_STRAIN_TENSOR));
 		previous.put(SLFICMMicropolarJu.LOADING_FUNCTION, cv.get(SLFICMMicropolarJu.LOADING_FUNCTION));
 		previous.put(SLFICMMicropolarJu.KAPPA, cv.get(SLFICMMicropolarJu.KAPPA));
+		previous.put(SLFICMMicropolarJu.HARDENING_SOFTENING_POTENTIAL, cv.get(SLFICMMicropolarJu.HARDENING_SOFTENING_POTENTIAL));
 	}
 
 }
