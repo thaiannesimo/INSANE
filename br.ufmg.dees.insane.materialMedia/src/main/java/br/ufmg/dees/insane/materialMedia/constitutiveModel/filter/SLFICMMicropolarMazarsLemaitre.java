@@ -55,6 +55,8 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 	 * The generalized strain tensor of the micro-polar continuum.
 	 */
 	public static final String GENERALIZED_STRAIN_TENSOR = "GENERALIZED_STRAIN_TENSOR";
+	
+	public static final String 	HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
 
 	/** Constructs this Constitutive Model. */
 	public SLFICMMicropolarMazarsLemaitre() {
@@ -137,6 +139,11 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 		cv.put(SLFICMMicropolarMazarsLemaitre.GENERALIZED_STRAIN_TENSOR, generalizedStrainTensor);
 		cv.put(SLFICMMicropolarMazarsLemaitre.EQUIVALENT_STRAIN, eqvs);
 
+		//Persist the hardening softening potential
+		Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
+		double hspot = aux.getValue();
+		cv.put(SLFICMMicropolarMazarsLemaitre.HARDENING_SOFTENING_POTENTIAL, hspot);
+		
 		// Computing the historical variable.
 		double preMaxStrain = (Double) previous.get(SLFICMMicropolarMazarsLemaitre.KAPPA);
 		if (preMaxStrain <= eqvs) {
@@ -172,7 +179,7 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
 			// Elastic behavior
 			curSDAMAGE = ((MazarsLemaitreMicropolarMaterial) mat).getDamage(curEQVStrain);
-			curTDAMAGE = 0.0;
+			curTDAMAGE = ((MazarsLemaitreMicropolarMaterial) mat).getInelasticModulus(curEQVStrain);
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
 			curSDAMAGE = ((MazarsLemaitreMicropolarMaterial) mat).getDamage(curEQVStrain);
@@ -195,10 +202,13 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 		cv.put(SLFICMMicropolarMazarsLemaitre.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMMicropolarMazarsLemaitre.TDAMAGE, curTDAMAGE);
 		
-		double[] dv = new double[1];
-		dv[0] = curSDAMAGE;
-		IVector dam = new IVector(dv);
-		cv.put(Degeneration.DAMAGE_VALUES, dam);
+		double[] consVar = new double[3];
+		consVar[0] = curEQVStrain;
+		consVar[1] = curSDAMAGE;
+		consVar[2] = (Double) cv.get(SLFICMMicropolarMazarsLemaitre.HARDENING_SOFTENING_POTENTIAL);
+		IVector aux = new IVector(consVar);
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
+		
 	}
 	
 	/** {@inheritDoc} */
@@ -209,6 +219,19 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 	/** {@inheritDoc} */
 	public int getNumberOfVariables() {
 		return 6;
+	}
+	
+	/**
+	 * Returns the constitutive variables labels.
+	 * 
+	 * @return Returns the constitutive variables labels.
+	 */
+	public String[] getConstitutiveVariablesLabels() {
+		String[] labels = new String[3];
+		labels[0] = "EquivalentStrain";
+		labels[1] = "Damage";
+		labels[2] = "HardeningSofteningPotential";
+		return labels;
 	}
 
 	/** {@inheritDoc} */

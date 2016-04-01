@@ -47,6 +47,8 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
 	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+	
+	public static final String 	HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
 
 	/** Constructs this Constitutive Model. */
 	public SLFICMJu() {
@@ -105,6 +107,11 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 		cv.put(SLFICMJu.STRAIN_TENSOR, strainTensor);
 		cv.put(SLFICMJu.EQUIVALENT_STRAIN, eqvs);
 
+		//Persist the hardening softening potential
+		Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
+		double hspot = aux.getValue();
+		cv.put(SLFICMJu.HARDENING_SOFTENING_POTENTIAL, hspot);
+		
 		// Computing the historical variable.
 		double preMaxStrain = (Double) previous.get(SLFICMJu.KAPPA);
 		double curEQVS = eqvs;
@@ -164,9 +171,10 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 		cv.put(SLFICMJu.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMJu.TDAMAGE, curTDAMAGE);
 		
-		double[] consVar = new double[2];
+		double[] consVar = new double[3];
 		consVar[0] = curEQVStrain;
 		consVar[1] = curSDAMAGE;
+		consVar[2] = (Double) cv.get(SLFICMJu.HARDENING_SOFTENING_POTENTIAL);
 		IVector aux = new IVector(consVar);
 		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 	}
@@ -186,9 +194,10 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 	 * @return Returns the constitutive variables labels.
 	 */
 	public String[] getConstitutiveVariablesLabels() {
-		String[] labels = new String[2];
+		String[] labels = new String[3];
 		labels[0] = "EquivalentStrain";
 		labels[1] = "Damage";
+		labels[2] = "HardeningSofteningPotential";
 		return labels;
 	}
 

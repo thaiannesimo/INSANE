@@ -47,6 +47,8 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
 	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+	
+	public static final String 	HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
 
 	/** Constructs this Constitutive Model. */
 	public SLFICMMazarsLemaitre() {
@@ -102,13 +104,10 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 
 		double eqvs = this.getEquivalentStrain(strainTensor);
 		
-		/*
-		 * Test with all the components of the strain 
-		 * tensor
-		 */
-//		Tensor aux = new Tensor(2);
-//		aux.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
-//		double eqvs = this.getEquivalentStrain(aux);
+		//Persist the hardening softening potential
+		Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
+		double hspot = aux.getValue();
+		cv.put(SLFICMSimoJu.HARDENING_SOFTENING_POTENTIAL, hspot);
 		
 		cv.put(SLFICMMazarsLemaitre.STRAIN_TENSOR, strainTensor);
 		cv.put(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN, eqvs);
@@ -171,9 +170,10 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		cv.put(SLFICMMazarsLemaitre.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMMazarsLemaitre.TDAMAGE, curTDAMAGE);
 		
-		double[] consVar = new double[2];
+		double[] consVar = new double[3];
 		consVar[0] = curEQVStrain;
 		consVar[1] = curSDAMAGE;
+		consVar[2] = (Double) cv.get(SLFICMMazarsLemaitre.HARDENING_SOFTENING_POTENTIAL);
 		IVector aux = new IVector(consVar);
 		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 	}
@@ -193,9 +193,10 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 	 * @return Returns the constitutive variables labels.
 	 */
 	public String[] getConstitutiveVariablesLabels() {
-		String[] labels = new String[2];
+		String[] labels = new String[3];
 		labels[0] = "EquivalentStrain";
 		labels[1] = "Damage";
+		labels[2] = "HardeningSofteningPotential";
 		return labels;
 	}
 	

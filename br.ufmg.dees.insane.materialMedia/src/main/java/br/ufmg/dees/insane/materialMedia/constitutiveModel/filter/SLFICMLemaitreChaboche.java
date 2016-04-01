@@ -47,6 +47,8 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
 	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+	
+	public static final String 	HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
 
 	/** Constructs this Constitutive Model. */
 	public SLFICMLemaitreChaboche() {
@@ -112,6 +114,11 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 		double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
 		cv.put(SLFICMLemaitreChaboche.EQUIVALENT_STRAIN, eqvs);
 
+		//Persist the hardening softening potential
+		Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
+		double hspot = aux.getValue();
+		cv.put(SLFICMLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL, hspot);
+		
 		// Computing the historical variable.
 		double preMaxStrain = (Double) previous.get(SLFICMLemaitreChaboche.KAPPA);
 		double curEQVS = eqvs;
@@ -171,9 +178,10 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 		cv.put(SLFICMLemaitreChaboche.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMLemaitreChaboche.TDAMAGE, curTDAMAGE);
 		
-		double[] consVar = new double[2];
+		double[] consVar = new double[3];
 		consVar[0] = curEQVStrain;
 		consVar[1] = curSDAMAGE;
+		consVar[2] = (Double) cv.get(SLFICMLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL);
 		IVector aux = new IVector(consVar);
 		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 	}
@@ -190,12 +198,14 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 
 	/**
 	 * Returns the constitutive variables labels.
+	 * 
 	 * @return Returns the constitutive variables labels.
 	 */
 	public String[] getConstitutiveVariablesLabels() {
-		String[] labels = new String[2];
+		String[] labels = new String[3];
 		labels[0] = "EquivalentStrain";
 		labels[1] = "Damage";
+		labels[2] = "HardeningSofteningPotential";
 		return labels;
 	}
 

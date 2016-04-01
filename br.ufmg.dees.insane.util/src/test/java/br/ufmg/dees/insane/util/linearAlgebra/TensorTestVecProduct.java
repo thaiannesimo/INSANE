@@ -60,8 +60,36 @@ public class TensorTestVecProduct {
 		
 		Tensor c = a.mijVECnkl(b);
 		
+		assertEquals(1.0, c.getValue(1, 1, 1, 1, 1, 1), 0.0); assertEquals(2.0, c.getValue(1, 1, 1, 1, 1, 2), 0.0); assertEquals(3.0, c.getValue(1, 1, 1, 1, 1, 3), 0.0);
+		assertEquals(2.0, c.getValue(1, 1, 1, 2, 1, 1), 0.0); assertEquals(4.0, c.getValue(1, 1, 1, 2, 1, 2), 0.0); assertEquals(6.0, c.getValue(1, 1, 1, 2, 1, 3), 0.0);
+		assertEquals(3.0, c.getValue(1, 1, 2, 1, 1, 1), 0.0); assertEquals(6.0, c.getValue(1, 1, 2, 1, 1, 2), 0.0); assertEquals(9.0, c.getValue(1, 1, 2, 1, 1, 3), 0.0);
+		assertEquals(4.0, c.getValue(1, 1, 2, 2, 1, 1), 0.0); assertEquals(8.0, c.getValue(1, 1, 2, 2, 1, 2), 0.0); assertEquals(12.0, c.getValue(1, 1, 2, 2, 1, 3), 0.0);
+		
+		assertEquals(4.0, c.getValue(1, 2, 1, 1, 1, 1), 0.0); assertEquals(5.0, c.getValue(1, 2, 1, 1, 1, 2), 0.0); assertEquals(6.0, c.getValue(1, 2, 1, 1, 1, 3), 0.0);
+		assertEquals(8.0, c.getValue(1, 2, 1, 2, 1, 1), 0.0); assertEquals(10.0, c.getValue(1, 2, 1, 2, 1, 2), 0.0); assertEquals(12.0, c.getValue(1, 2, 1, 2, 1, 3), 0.0);
+		assertEquals(12.0, c.getValue(1, 2, 2, 1, 1, 1), 0.0); assertEquals(15.0, c.getValue(1, 2, 2, 1, 1, 2), 0.0); assertEquals(18.0, c.getValue(1, 2, 2, 1, 1, 3), 0.0);
+		assertEquals(16.0, c.getValue(1, 2, 2, 2, 1, 1), 0.0); assertEquals(20.0, c.getValue(1, 2, 2, 2, 1, 2), 0.0); assertEquals(24.0, c.getValue(1, 2, 2, 2, 1, 3), 0.0);
+		
+		assertEquals(7.0, c.getValue(1, 3, 1, 1, 1, 1), 0.0); assertEquals(8.0, c.getValue(1, 3, 1, 1, 1, 2), 0.0); assertEquals(9.0, c.getValue(1, 3, 1, 1, 1, 3), 0.0);
+		assertEquals(14.0, c.getValue(1, 3, 1, 2, 1, 1), 0.0); assertEquals(16.0, c.getValue(1, 3, 1, 2, 1, 2), 0.0); assertEquals(18.0, c.getValue(1, 3, 1, 2, 1, 3), 0.0);
+		assertEquals(21.0, c.getValue(1, 3, 2, 1, 1, 1), 0.0); assertEquals(24.0, c.getValue(1, 3, 2, 1, 1, 2), 0.0); assertEquals(27.0, c.getValue(1, 3, 2, 1, 1, 3), 0.0);
+		assertEquals(28.0, c.getValue(1, 3, 2, 2, 1, 1), 0.0); assertEquals(32.0, c.getValue(1, 3, 2, 2, 1, 2), 0.0); assertEquals(36.0, c.getValue(1, 3, 2, 2, 1, 3), 0.0);
 		
 		
+		assertEquals(5.0, c.getValue(2, 1, 1, 1, 1, 1), 0.0); assertEquals(10.0, c.getValue(2, 1, 1, 1, 1, 2), 0.0); assertEquals(15.0, c.getValue(2, 1, 1, 1, 1, 3), 0.0);
+		assertEquals(6.0, c.getValue(2, 1, 1, 2, 1, 1), 0.0); assertEquals(12.0, c.getValue(2, 1, 1, 2, 1, 2), 0.0); assertEquals(18.0, c.getValue(2, 1, 1, 2, 1, 3), 0.0);
+		assertEquals(7.0, c.getValue(2, 1, 2, 1, 1, 1), 0.0); assertEquals(14.0, c.getValue(2, 1, 2, 1, 1, 2), 0.0); assertEquals(21.0, c.getValue(2, 1, 2, 1, 1, 3), 0.0);
+		assertEquals(8.0, c.getValue(2, 1, 2, 2, 1, 1), 0.0); assertEquals(16.0, c.getValue(2, 1, 2, 2, 1, 2), 0.0); assertEquals(24.0, c.getValue(2, 1, 2, 2, 1, 3), 0.0);
+		
+		assertEquals(20.0, c.getValue(2, 2, 1, 1, 1, 1), 0.0); assertEquals(25.0, c.getValue(2, 2, 1, 1, 1, 2), 0.0); assertEquals(30.0, c.getValue(2, 2, 1, 1, 1, 3), 0.0);
+		assertEquals(24.0, c.getValue(2, 2, 1, 2, 1, 1), 0.0); assertEquals(30.0, c.getValue(2, 2, 1, 2, 1, 2), 0.0); assertEquals(36.0, c.getValue(2, 2, 1, 2, 1, 3), 0.0);
+		assertEquals(28.0, c.getValue(2, 2, 2, 1, 1, 1), 0.0); assertEquals(35.0, c.getValue(2, 2, 2, 1, 1, 2), 0.0); assertEquals(42.0, c.getValue(2, 2, 2, 1, 1, 3), 0.0);
+		assertEquals(32.0, c.getValue(2, 2, 2, 2, 1, 1), 0.0); assertEquals(40.0, c.getValue(2, 2, 2, 2, 1, 2), 0.0); assertEquals(48.0, c.getValue(2, 2, 2, 2, 1, 3), 0.0);
+		
+		assertEquals(35.0, c.getValue(2, 3, 1, 1, 1, 1), 0.0); assertEquals(40.0, c.getValue(2, 3, 1, 1, 1, 2), 0.0); assertEquals(45.0, c.getValue(2, 3, 1, 1, 1, 3), 0.0);
+		assertEquals(42.0, c.getValue(2, 3, 1, 2, 1, 1), 0.0); assertEquals(48.0, c.getValue(2, 3, 1, 2, 1, 2), 0.0); assertEquals(54.0, c.getValue(2, 3, 1, 2, 1, 3), 0.0);
+		assertEquals(49.0, c.getValue(2, 3, 2, 1, 1, 1), 0.0); assertEquals(56.0, c.getValue(2, 3, 2, 1, 1, 2), 0.0); assertEquals(63.0, c.getValue(2, 3, 2, 1, 1, 3), 0.0);
+		assertEquals(56.0, c.getValue(2, 3, 2, 2, 1, 1), 0.0); assertEquals(64.0, c.getValue(2, 3, 2, 2, 1, 2), 0.0); assertEquals(72.0, c.getValue(2, 3, 2, 2, 1, 3), 0.0);
 		
 		
 		System.out.println("a = " + a + " ");

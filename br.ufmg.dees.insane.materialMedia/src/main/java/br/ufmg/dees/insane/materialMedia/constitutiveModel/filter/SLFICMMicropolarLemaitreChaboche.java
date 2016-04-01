@@ -49,6 +49,8 @@ public class SLFICMMicropolarLemaitreChaboche extends IsotropicConstitutiveModel
 	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
 	public static final String GENERALIZED_STRAIN_TENSOR = "GENERALIZED_STRAIN_TENSOR";
+	
+	public static final String 	HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
 
 	/** Constructs this Constitutive Model. */
 	public SLFICMMicropolarLemaitreChaboche() {
@@ -126,6 +128,11 @@ public class SLFICMMicropolarLemaitreChaboche extends IsotropicConstitutiveModel
 		double eqvs = this.getEquivalentStrain(generalizedStrainTensor, am, mat);
 		cv.put(SLFICMMicropolarLemaitreChaboche.EQUIVALENT_STRAIN, eqvs);
 
+		//Persist the hardening softening potential
+		Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
+		double hspot = aux.getValue();
+		cv.put(SLFICMMicropolarLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL, hspot);
+		
 		// Computing the historical variable.
 		double preMaxStrain = (Double) previous.get(SLFICMMicropolarLemaitreChaboche.KAPPA);
 		double curEQVS = eqvs;
@@ -185,10 +192,12 @@ public class SLFICMMicropolarLemaitreChaboche extends IsotropicConstitutiveModel
 		cv.put(SLFICMMicropolarLemaitreChaboche.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMMicropolarLemaitreChaboche.TDAMAGE, curTDAMAGE);
 		
-		double[] dv = new double[1];
-		dv[0] = curSDAMAGE;
-		IVector dam = new IVector(dv);
-		cv.put(Degeneration.DAMAGE_VALUES, dam);
+		double[] consVar = new double[3];
+		consVar[0] = curEQVStrain;
+		consVar[1] = curSDAMAGE;
+		consVar[2] = (Double) cv.get(SLFICMMicropolarLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL);
+		IVector aux = new IVector(consVar);
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 	}
 
 	/** {@inheritDoc} */
@@ -201,6 +210,19 @@ public class SLFICMMicropolarLemaitreChaboche extends IsotropicConstitutiveModel
 		return 6;
 	}
 
+	/**
+	 * Returns the constitutive variables labels.
+	 * 
+	 * @return Returns the constitutive variables labels.
+	 */
+	public String[] getConstitutiveVariablesLabels() {
+		String[] labels = new String[3];
+		labels[0] = "EquivalentStrain";
+		labels[1] = "Damage";
+		labels[2] = "HardeningSofteningPotential";
+		return labels;
+	}
+	
 	/** {@inheritDoc} */
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		previous.put(SLFICMMicropolarLemaitreChaboche.EQUIVALENT_STRAIN, new Double(0.0));

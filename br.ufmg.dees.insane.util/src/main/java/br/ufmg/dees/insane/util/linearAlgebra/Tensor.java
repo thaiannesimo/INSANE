@@ -1049,29 +1049,40 @@ public class Tensor implements Serializable {
 	 * Returns the contractions between this fourth order tensor
 	 *  with another first order tensor 
 	 *  Cijk = Aijkl Cl
-	 *  resulting in a transpose third order tensor.
+	 *  resulting in a TRANSPOSED third order tensor.
 	 * 
 	 * The Unit Testing was performed in this method. (4-OK!!!!)
 	 * 
-	 * @param b The first order tensor.
+	 * @param t1 The first order tensor.
 	 * @return The transpose third order tensor.
+	 */
+	public Tensor ijklDOT2l(Tensor t1) {
+		Tensor t3 = new Tensor(3);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				for (int k = 1; k <= 3; k++) {
+					double value = 0.0;
+					for (int l = 1; l <= 3; l++) {
+						value += this.getValue(i, j, k, l) * t1.getValue(l);
+					}
+					t3.setValue(k, i, j, value);
+				}
+			}
+		}
+		return t3;
+	}
+	
+	/**
+	 * Returns the scalar product of this fourth order tensor 
+	 * with another one of first order 
+	 * Cijk = Aijkl Cl
+	 * resulting in a third order tensor.
+	 * 
+	 * @param b The first order tensor.
+	 * @return the third order tensor.
 	 */
 	public Tensor ijklDOTl(Tensor b) {
 		return this.ijklDOTl(this, b);
-//		int dim = this.getDimension();
-//		Tensor t = new Tensor(Math.abs(this.getOrder() - b.getOrder()), dim);
-//		for (int i = 1; i < dim + 1; i++) {
-//			for (int j = 1; j < dim + 1; j++) {
-//				for (int k = 1; k < dim + 1; k++) {
-//					double c = 0;
-//					for (int l = 1; l < dim + 1; l++) {
-//						c += this.getValue(i, j, k, l) * b.getValue(l);
-//					}
-//					t.setValue(i, j, k, c);
-//				}
-//			}
-//		}
-//		return t;
 	}
 	
 	/**

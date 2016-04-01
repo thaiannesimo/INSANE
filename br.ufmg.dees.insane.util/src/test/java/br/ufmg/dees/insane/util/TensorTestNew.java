@@ -296,7 +296,7 @@ public class TensorTestNew extends TestCase {
 	 * Unit test (ijklDOTl) for contraction between a fourth order tensor with another first order tensor, resulting in a third order tensor.
 	 */
 	public void testTensorijklDOTl() {
-		Tensor result = t4Test.ijklDOTl(t1Test);
+		Tensor result = t4Test.ijklDOT2l(t1Test);
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
 				for (int k = 1; k <= 3; k++) {

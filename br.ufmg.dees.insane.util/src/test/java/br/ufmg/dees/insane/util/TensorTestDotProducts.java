@@ -524,7 +524,7 @@ public class TensorTestDotProducts extends TestCase {
 
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#ijklDOTl(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#ijklDOT2l(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
 	 */
 	public void testIjklDOTlTensor() {
 		System.out.println("-------------------------------------------------");

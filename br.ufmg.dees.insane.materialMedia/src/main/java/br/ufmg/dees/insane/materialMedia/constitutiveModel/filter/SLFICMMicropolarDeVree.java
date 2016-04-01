@@ -50,6 +50,8 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
 	public static final String GENERALIZED_STRAIN_TENSOR = "GENERALIZED_STRAIN_TENSOR";
+	
+	public static final String 	HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
 
 	/** Constructs this Constitutive Model. */
 	public SLFICMMicropolarDeVree() {
@@ -235,6 +237,11 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 		double eqvs = this.getEquivalentStrain(generalizedStrainTensor, am, mat);
 		cv.put(SLFICMMicropolarDeVree.EQUIVALENT_STRAIN, eqvs);
 
+		//Persist the hardening softening potential
+		Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
+		double hspot = aux.getValue();
+		cv.put(SLFICMMicropolarDeVree.HARDENING_SOFTENING_POTENTIAL, hspot);
+		
 		// Computing the historical variable.
 		double preMaxStrain = (Double) previous.get(SLFICMMicropolarDeVree.KAPPA);
 		double curEQVS = eqvs;
@@ -294,10 +301,12 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 		cv.put(SLFICMMicropolarDeVree.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMMicropolarDeVree.TDAMAGE, curTDAMAGE);
 		
-		double[] dv = new double[1];
-		dv[0] = curSDAMAGE;
-		IVector dam = new IVector(dv);
-		cv.put(Degeneration.DAMAGE_VALUES, dam);
+		double[] consVar = new double[3];
+		consVar[0] = curEQVStrain;
+		consVar[1] = curSDAMAGE;
+		consVar[2] = (Double) cv.get(SLFICMMicropolarDeVree.HARDENING_SOFTENING_POTENTIAL);
+		IVector aux = new IVector(consVar);
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 	}
 
 	/** {@inheritDoc} */
@@ -308,6 +317,19 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 	/** {@inheritDoc} */
 	public int getNumberOfVariables() {
 		return 6;
+	}
+	
+	/**
+	 * Returns the constitutive variables labels.
+	 * 
+	 * @return Returns the constitutive variables labels.
+	 */
+	public String[] getConstitutiveVariablesLabels() {
+		String[] labels = new String[3];
+		labels[0] = "EquivalentStrain";
+		labels[1] = "Damage";
+		labels[2] = "HardeningSofteningPotential";
+		return labels;
 	}
 
 	/** {@inheritDoc} */

@@ -47,6 +47,7 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 
 	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+	public static final String 	HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
 
 	/** Constructs this Constitutive Model. */
 	public SLFICMDeVree() {
@@ -82,8 +83,8 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 			}
 		}
 
-		// ao considerar je = eij eij e não 0.5 eij eij, e apenas as componentes de deformacao 
-		//energeticamente ativas, o equilíbrio tangente fica mais estavel.
+		// ao considerar je = eij eij e nï¿½o 0.5 eij eij, e apenas as componentes de deformacao 
+		//energeticamente ativas, o equilï¿½brio tangente fica mais estavel.
 		//double je = e.ijDOTij(e).getValue();
 		double je = 0.5 * e.ijDOTij(e).getValue();
 
@@ -152,8 +153,8 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 			}
 		}
 
-		// ao considerar je = eij eij e não 0.5 eij eij, e apenas as componentes de deformacao 
-		//energeticamente ativas, o equilíbrio tangente fica mais estavel.
+		// ao considerar je = eij eij e nï¿½o 0.5 eij eij, e apenas as componentes de deformacao 
+		//energeticamente ativas, o equilï¿½brio tangente fica mais estavel.
 		//double je = e.ijDOTij(e).getValue();
 
 		double je = 0.5 * e.ijDOTij(e).getValue();
@@ -174,6 +175,11 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 		double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
 		cv.put(SLFICMDeVree.EQUIVALENT_STRAIN, eqvs);
 
+		//Persist the hardening softening potential
+		Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
+		double hspot = aux.getValue();
+		cv.put(SLFICMDeVree.HARDENING_SOFTENING_POTENTIAL, hspot);
+		
 		// Computing the historical variable.
 		double preMaxStrain = (Double) previous.get(SLFICMDeVree.KAPPA);
 		double curEQVS = eqvs;
@@ -234,9 +240,10 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 		cv.put(SLFICMDeVree.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMDeVree.TDAMAGE, curTDAMAGE);
 
-		double[] consVar = new double[2];
+		double[] consVar = new double[3];
 		consVar[0] = curEQVStrain;
 		consVar[1] = curSDAMAGE;
+		consVar[2] = (Double) cv.get(SLFICMDeVree.HARDENING_SOFTENING_POTENTIAL);
 		IVector aux = new IVector(consVar);
 		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 	}
@@ -269,12 +276,14 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 
 	/**
 	 * Returns the constitutive variables labels.
+	 * 
 	 * @return Returns the constitutive variables labels.
 	 */
 	public String[] getConstitutiveVariablesLabels() {
-		String[] labels = new String[2];
+		String[] labels = new String[3];
 		labels[0] = "EquivalentStrain";
 		labels[1] = "Damage";
+		labels[2] = "HardeningSofteningPotential";
 		return labels;
 	}
 	

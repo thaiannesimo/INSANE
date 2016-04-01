@@ -187,21 +187,12 @@ public class SLFICMMicropolarSimoJu extends IsotropicConstitutiveModelFilter imp
 		cv.put(SLFICMMicropolarSimoJu.LOADING_FUNCTION, f);
 		cv.put(SLFICMMicropolarSimoJu.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMMicropolarSimoJu.TDAMAGE, curTDAMAGE);
+	
 		
-		double[] dv = new double[1];
-		dv[0] = curSDAMAGE;
-		IVector dam = new IVector(dv);
-		cv.put(Degeneration.DAMAGE_VALUES, dam);
-		
-//		double[] consVar = new double[1];
-//		consVar[0] = curEQVStrain;
-//		IVector aux = new IVector(consVar);
-//		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
-		
-		//Modified to persist the hardening softening potential
-		double[] consVar = new double[2];
+		double[] consVar = new double[3];
 		consVar[0] = curEQVStrain;
-		consVar[1] = (Double) cv.get(SLFICMMicropolarSimoJu.HARDENING_SOFTENING_POTENTIAL);
+		consVar[1] = curSDAMAGE;
+		consVar[2] = (Double) cv.get(SLFICMMicropolarSimoJu.HARDENING_SOFTENING_POTENTIAL);
 		IVector aux = new IVector(consVar);
 		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 	}
@@ -222,9 +213,10 @@ public class SLFICMMicropolarSimoJu extends IsotropicConstitutiveModelFilter imp
 	 * @return Returns the constitutive variables labels.
 	 */
 	public String[] getConstitutiveVariablesLabels() {
-		String[] labels = new String[2];
+		String[] labels = new String[3];
 		labels[0] = "EquivalentStrain";
-		labels[1] = "HardeningSofteningPotential";
+		labels[1] = "Damage";
+		labels[2] = "HardeningSofteningPotential";
 		return labels;
 	}
 	
