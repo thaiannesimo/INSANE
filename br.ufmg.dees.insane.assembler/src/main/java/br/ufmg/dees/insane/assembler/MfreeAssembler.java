@@ -30,7 +30,6 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.TreeSet;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femModel.element.BarCell;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -1694,8 +1693,9 @@ public class MfreeAssembler extends FemAssembler {
 		 * @return the matrix product MtM.
 		 */
 		public IMatrix getMtM(TreeSet<MfreeNode> boundaryNodes, TreeSet<MfreeNode> domainSupportBound) {
-			int nDof = this.getModel().getNodesList().get(0).getNumberOfDegreesOfFreedom();
-			IMatrix matM = new IMatrix(nDof * boundaryNodes.size(), domainSupportBound.size() * nDof);
+//			int nDof = this.getModel().getNodesList().get(0).getNumberOfDegreesOfFreedom();
+//			IMatrix matM = new IMatrix(nDof * boundaryNodes.size(), domainSupportBound.size() * nDof);
+			IMatrix matM = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
 			// Assim a matriz
 			// terá o número de
 			// linhas o numero
@@ -1724,7 +1724,9 @@ public class MfreeAssembler extends FemAssembler {
 				}
 			}
 			// M^t M
-			matM.mulTransposeLeft(matM, matM);
-			return matM;
+//			IMatrix mtm = new IMatrix(domainSupportBound.size() * nDof, domainSupportBound.size() * nDof);
+			IMatrix mtm = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+			mtm.mulTransposeLeft(matM, matM);
+			return mtm;
 		}
 }

@@ -331,6 +331,7 @@ public class MfreeModel extends FemModel {
 	 */
 	public Element addMfreeBoundaryElement(ElementValue a, String label, boolean type, int intOrder) {
 		Element elm;
+
 		String boundaryConditionType = "";
 		String boundaryElemetType = a.getBoundaryElementType(MfreeModel.class.getSimpleName());
 		String boundaryElementAnalysisModelLabel = a.getBoundaryElementAnalysisModelLabel(MfreeModel.class.getSimpleName(), this.getGlobalAnalysisModel().getDominion());
