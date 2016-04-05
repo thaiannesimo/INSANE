@@ -152,14 +152,21 @@ public abstract class ProblemDriver implements Serializable {
 	public abstract IMatrix getCpm(Element e) throws Exception;
 
 	/**
-	 * Mounts the problem equation's matrix CNm (restraints' matrix for Nitsche Method).
+	 * Mounts the problem equation's matrix Nt.(n.C.B) (restraints' matrix for Nitsche Method).
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the CNm values
 	 * @throws Exception exception for this method
 	 */
 	public abstract IMatrix getCnm(Element e) throws Exception;
 	
-	
+	/**
+	 * Mounts the problem equation's matrix beta.Nt.N (restraints' matrix for Nitsche Method).
+	 * @param e The element for which the matrix will be mounted
+	 * @return a matrix with the NtN values
+	 * @throws Exception exception for this method
+	 */
+	public abstract IMatrix getCpn(Element e) throws Exception;
+
 	/**
 	 * Mounts the problem equation's matrix C (restraints' matrix for Penalty Method - Cauchy implemented in GFemParametric).
 	 * @param e The element for which the matrix will be mounted
@@ -471,4 +478,5 @@ public abstract class ProblemDriver implements Serializable {
 
 		return null;
 	}
+
 }

@@ -275,7 +275,6 @@ public class MfreeParametric extends SolidMech {
 	/** {@inheritDoc} */
 	@SuppressWarnings("unchecked")
 	@Override
-//	public IMatrix getCNitsche(Element e) throws Exception {
 	public IMatrix getCnm(Element e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
@@ -942,6 +941,97 @@ public class MfreeParametric extends SolidMech {
 		return null;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	@SuppressWarnings("unchecked")
+	public IMatrix getCpn(Element e) throws Exception {
+		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
+		IMatrix cellKPM = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+		IMatrix finalKPM = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+		AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
+		AnalysisModel restElementAnalysisModel = e.getAnalysisModel();
+		Shape shapeFEMFunction = e.getShape();
+		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+		ArrayList<MfreeNode> sd = e.getSupportDomain();
+		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+		Iterator<MfreeNode> sdNodes = sd.iterator();
+		ArrayList<IntPointValues> cellEq = new ArrayList<IntPointValues>(sd.size());		
+		int eqn = 0;		
+		int k = 0;	
+
+		while (sdNodes.hasNext()) {
+			//sdNodes guarda os nos do dominio de infleuncia de cada no
+			MfreeNode node = sdNodes.next();	
+			int nDOF = node.getNumberOfDegreesOfFreedom();	
+			IntPointValues nodeEq = new IntPointValues();	
+			for (int j = 0; j < nDOF; j++) {
+				nodeEq.addPointValue(eqn);
+				eqn++;
+			}
+			cellEq.add(k, nodeEq);
+			
+			//Adiciona no arrayList cellEq os valores de eqn, de 0 ou 1 ou seja nodeEq tera o tamanho
+			//numero de nos que estao nesse dominio de influencia multiplicado pelo numero de graus de liberdade de cada no
+			// e como conteudo tera a label do no que faz parte do dominio de influencia 
+			// K guarda o numero de nos de infleuncia que tem, e nessa posicao coloca-se o Node que esta dentro do dominio de influencia
+			
+			k++;	
+		}
+
+		while (gns.hasNext()) {
+			Degeneration degeneration = gns.next();
+			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+			IVector shapeFEM = shapeFEMFunction.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			IMatrix derivedShapeFEM = shapeFEMFunction.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+			IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
+			IVector phi = new IVector(aux.getNumCol());
+			IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
+			aux.getRow(0, phi);
+			aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
+			//Asssemblas as funcoes de forma em nx e ny sendo nas linhas 1 e 2 respectivamente
+			IMatrix stateVariableOperator = globalAnalysisModel.getStateVariablesOperator(dphi, phi, cartesianNodalCoordsMatrix);		
+			IMatrix kPM = new IMatrix(stateVariableOperator.getNumCol(), stateVariableOperator.getNumCol());
+
+			kPM.mulTransposeLeft(stateVariableOperator, stateVariableOperator);
+
+			double weight = degeneration.getRepresentation().getWeight();
+			double jac = restElementAnalysisModel.getJacobianTransformation(derivedShapeFEM, cartesianNodalCoordsMatrix);		
+			double integrationFactor = globalAnalysisModel.getIntegrationFactor(shapeFEM, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+			double coeff = e.getElmCoefficient() * integrationFactor;
+			kPM.scale(weight * jac * coeff);
+
+			Iterator<MfreeNode> dgNodes = degsd.iterator();
+			int dgDOF = globalAnalysisModel.getNumberOfDOF(degsd.size());
+			int[] degLocalEqn = new int[dgDOF];
+			k = 0;
+			int n = 0;
+
+			while (dgNodes.hasNext()) {			
+				MfreeNode node = dgNodes.next();		
+				n = lookup(node.getLabel(), sd);		
+				int nDOF = node.getNumberOfDegreesOfFreedom();		
+				for (int i = 0; i < nDOF; i++) {		
+					degLocalEqn[k] = cellEq.get(n).getIntPointValue(i);	
+					k++;	
+				}		
+			}		
+
+			for (int i = 0; i < dgDOF; i++) {			
+				for (int j = 0; j < dgDOF; j++) {		
+					cellKPM.setElement(degLocalEqn[i], degLocalEqn[j], kPM.getElement(i, j));	
+				}		
+			}			
+
+			finalKPM.add(cellKPM);
+			cellKPM.setZero();
+		}
+//		IMatrix compCpm = this.getComplementaryCpm(e);
+//        System.out.println(" a matriz complementar eh " + compCpm);
+//		return (finalKPM.sub2(compCpm));
+		return finalKPM;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	@SuppressWarnings("unchecked")

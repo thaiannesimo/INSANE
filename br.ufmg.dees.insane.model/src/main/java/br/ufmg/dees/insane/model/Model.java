@@ -123,9 +123,6 @@ public abstract class Model extends Observable {
 	/** The Penalty Parameter to enforce boundary conditions by this method. */
 	private double penaltyParameter = 0.0;
 	
-	/** The Nitsche's penalty Parameter to enforce boundary conditions by this method. */
-	private double nitscheParameter = 0.0;
-
 	/** The Integration Scheme adopted. Empty for Gauss Quadrature.*/
 	private String integrationScheme = "";
 
@@ -942,21 +939,4 @@ public abstract class Model extends Observable {
 		return penaltyParameter;
 	}
 	
-	/**
-	 * Gets the Nitsche's method penalty parameter.
-	 * @return The penalty parameter
-	 */
-	public double getNitscheParameter() {
-		return nitscheParameter;
-	}
-	
-	/**
-	 * Sets the Nitsche's penalty parameter.
-	 * @param nitscheParameter The penalty parameter to set
-	 */
-	public void setNitscheParameter(double nitscheParameter) {
-		this.nitscheParameter = nitscheParameter;
-	}
-
-
 }

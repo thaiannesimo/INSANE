@@ -218,7 +218,6 @@
 				<xs:element minOccurs="0" ref="DiscontinuityList"/>
 				<xs:element minOccurs="0" ref="IsWithCrackPropagation"/>
 				<xs:element minOccurs="0" ref="PenaltyParameter"/>
-				<xs:element minOccurs="0" ref="NitscheParameter"/>
 				<xs:element minOccurs="0" ref="IntegrationScheme"/>
 				<xs:element minOccurs="0" ref="VoronoiCellPostProcessor"/>
 				<xs:element minOccurs="0" ref="AutomaticNodalDistribution"/>
@@ -309,11 +308,6 @@
 	<!-- XML Schema for PENALTY_PARAMETER -->
 	<!-- ************************************************************************************************************************** -->
 	<xs:element name="PenaltyParameter" type="xs:string"/>
-
-	<!-- ************************************************************************************************************************** -->
-	<!-- XML Schema for NITSCHE_PARAMETER -->
-	<!-- ************************************************************************************************************************** -->
-	<xs:element name="NitscheParameter" type="xs:string"/>
 
 	<!-- XML Schema for INTEGRATION_SCHEME -->
 	<xs:element name="IntegrationScheme" type="xs:string"/>

@@ -576,6 +576,16 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	public IMatrix getCnm() throws Exception {
 		return this.problemDriver.getCnm(this);
 	}
+	
+	/**
+	 * Returns the matrix Cpn (C of the Nitsche Method) of this Element in the global coords.
+	 * 
+	 * @return The matrix Cpn (C of the Nitsche Method) of this Element in the global coords.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IMatrix getCpn() throws Exception {
+		return this.problemDriver.getCpn(this);
+	}
 
 	/**
 	 * Returns the matrix Glm (G of the Lagrange Multipliers Method) of this Element in the global coords.

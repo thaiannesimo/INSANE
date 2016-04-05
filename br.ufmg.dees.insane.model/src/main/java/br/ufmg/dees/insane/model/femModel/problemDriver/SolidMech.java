@@ -27,6 +27,9 @@ package br.ufmg.dees.insane.model.femModel.problemDriver;
 
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+
 /**
  * Class representing a solid mech problem driver.
  * @author Flavio Fonseca, Roque Pitangueira

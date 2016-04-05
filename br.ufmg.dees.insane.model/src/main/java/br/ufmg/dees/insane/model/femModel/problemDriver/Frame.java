@@ -551,6 +551,12 @@ public class Frame extends SolidMech {
 		return null;
 	}
 
+	@Override
+	public IMatrix getCpn(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 
 	
 }
