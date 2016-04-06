@@ -152,12 +152,17 @@ public class MfreeAssembler extends FemAssembler {
 			kr.add(glm.transpose3(), kSize, 0);
 		}  
 		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
+			System.out.println("kr (1) condition number = " + kr.cond2norm());
 			kr.add(this.getCpm());	
+			System.out.println("kr (2) condition number = " + kr.cond2norm());
 		} else if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
 			this.lookupNodeWithRestraints();
 			this.setMfreeEquations();
-			kr.add(this.getCpenalty()); //kr.add(this.getCpn()); // kr.add(this.getCpm()); 
-			kr.add(this.getCnm());
+			System.out.println("kr (1) condition number = " + kr.cond2norm());
+			kr.add(this.getCpn()); //kr.add(this.getCpm()); //kr.add(this.getCpenalty());
+			System.out.println("kr (2) condition number = " + kr.cond2norm());
+			kr.add(this.getCnm());  
+			System.out.println("kr (3) condition number = " + kr.cond2norm());
 			this.resetNodeRestraints();
 		}
 
@@ -1272,7 +1277,6 @@ public class MfreeAssembler extends FemAssembler {
 			}
 		}
 		kpm.scale(penaltyFactor);
-		System.out.println(kpm);
 		return kpm;
 	}
 	
@@ -1285,10 +1289,18 @@ public class MfreeAssembler extends FemAssembler {
 	 * @throws Exception  An exception can be thrown
 	 */
 	protected IMatrix getCpn() throws Exception {
+		double penaltyFactor = ((MfreeModel) this.getModel()).getPenaltyParameter();
+		
 		IMatrix kpn = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
 		ListIterator<Element> boundaryElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
 		boolean[] restrainedDof = this.getMfreeDof();
 
+		boolean t = true;
+		for (int i = 0; i < restrainedDof.length; i++) {
+			t = t && restrainedDof[i];
+		}
+		System.out.println("restrainedDof = " + t);
+		
 		while (boundaryElements.hasNext()) {
 			Element element = boundaryElements.next();
 			int nDOF = element.getNumberOfDegreesOfFreedom();
@@ -1298,16 +1310,14 @@ public class MfreeAssembler extends FemAssembler {
 				int a = redEquations[i];
 				for (int j = 0; j < nDOF; j++) {
 					int b = redEquations[j];
-					if (a > 0 && b > 0 && restrainedDof[a - 1] && restrainedDof[b - 1]) {
+					if (a > 0 && b > 0 && restrainedDof[a - 1] && restrainedDof[b - 1]) {			
 						kpn.setElement(a - 1, b - 1, kpn.getElement(a - 1, b - 1) + cpn.getElement(i, j));
 					}
 				}
 			}
 		}
 		// Multiples the final matrix by beta
-		kpn.scale2(((MfreeModel) this.getModel()).getPenaltyParameter());
-		System.out.println(kpn);
-		
+		kpn.scale(penaltyFactor);
 		return kpn;
 	}
 	/** 
@@ -1339,8 +1349,6 @@ public class MfreeAssembler extends FemAssembler {
 			}
 		}
 		// Remember that the transposed matrix is already added
-//		System.out.println(kcm);
-		
 		return kcm;
 	}
 
@@ -1565,7 +1573,7 @@ public class MfreeAssembler extends FemAssembler {
 		mtm.mulTransposeLeft(matM, matM);
 		mtm.scale(((MfreeModel) this.getModel()).getPenaltyParameter());
 		
-		System.out.println(mtm);
+//		System.out.println(mtm);
 		return mtm;
 	}
 
@@ -1590,7 +1598,8 @@ public class MfreeAssembler extends FemAssembler {
 						MfreeNode dn = sd.get(j);
 						int column = dn.getNodeValues(Node.EQUATIONS).getIntPointValue(k);
 						System.out.print(dn.getLabel() + "(" + column + ") / ");
-						matM.setElement(row - 1, column - 1, (matM.getElement(row - 1, column - 1) * 0 + phi.getElement(0, j)));
+						matM.setElement(row - 1, column - 1, phi.getElement(0, j));
+//						matM.setElement(row - 1, column - 1, (matM.getElement(row - 1, column - 1) + phi.getElement(0, j)));
 					}
 					System.out.println();
 				}
