@@ -2015,8 +2015,10 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	 * @return The vector Rcm (force vector R of the Nitsche's Method) of this Element in the global coords.
 	 * @throws Exception An Exception can be thrown
 	 */
-	public IVector getRcm() throws Exception {
-		return this.problemDriver.getRcm(this);
+	
+	
+	public IVector getRNm() throws Exception {
+		return this.problemDriver.getRNm(this);
 	}
 	
 	/**
@@ -2099,5 +2101,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	public void setSplit(boolean isSplit) {
 		this.isSplit = isSplit;
 	}
+
+	
 
 }

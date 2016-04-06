@@ -1016,11 +1016,6 @@ public class GFemParametric extends SolidMech {
 		return null;
 	}
 
-	@Override
-	public IVector getRcm(Element e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
 
 	@Override
 	public IMatrix getCnm(Element e) throws Exception {
@@ -1030,6 +1025,12 @@ public class GFemParametric extends SolidMech {
 
 	@Override
 	public IMatrix getCpn(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getRNm(Element e) {
 		// TODO Auto-generated method stub
 		return null;
 	}

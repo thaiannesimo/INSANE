@@ -1763,8 +1763,10 @@ public class HpCloudParametric extends SolidMech {
 		return null;
 	}
 
+
+
 	@Override
-	public IVector getRcm(Element e) {
+	public IVector getRNm(Element e) {
 		// TODO Auto-generated method stub
 		return null;
 	}

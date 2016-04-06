@@ -127,7 +127,7 @@ public abstract class ProblemDriver implements Serializable {
 	 * @param e The element for which the vector will be mounted
 	 * @return a vector with the R values
 	 */
-	public abstract IVector getRcm(Element e);
+	public abstract IVector getRNm(Element e);
 	
 	/**
 	 * Mounts the problem equation's vector R (restraints' vector for penalty method implemented in GFemParametric).
@@ -478,5 +478,6 @@ public abstract class ProblemDriver implements Serializable {
 
 		return null;
 	}
+
 
 }

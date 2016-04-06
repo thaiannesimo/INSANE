@@ -141,7 +141,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 					} else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
 						f = ((MfreeAssembler) this.assembler).getRpm();
 					} else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
-						f = ((MfreeAssembler) this.assembler).getRcm();
+						f = ((MfreeAssembler) this.assembler).getRNm();
 					}
 					sel.addToBVector(f);
 				}
@@ -150,7 +150,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			long startTime = System.currentTimeMillis();
 			IMatrix cuu = assembler.getCuu();
 			long endTime = System.currentTimeMillis();
-			System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
+			//System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
 			sel.setAMatrix(cuu);
 			
 //			cuu.dumpf("spy.txt");

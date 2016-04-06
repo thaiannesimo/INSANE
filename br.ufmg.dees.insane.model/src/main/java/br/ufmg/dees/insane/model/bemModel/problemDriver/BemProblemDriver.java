@@ -496,11 +496,7 @@ public class BemProblemDriver extends ProblemDriver {
 		return null;
 	}
 
-	@Override
-	public IVector getRcm(Element e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+	
 
 	@Override
 	public IMatrix getCnm(Element e) throws Exception {
@@ -510,6 +506,12 @@ public class BemProblemDriver extends ProblemDriver {
 
 	@Override
 	public IMatrix getCpn(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getRNm(Element e) {
 		// TODO Auto-generated method stub
 		return null;
 	}

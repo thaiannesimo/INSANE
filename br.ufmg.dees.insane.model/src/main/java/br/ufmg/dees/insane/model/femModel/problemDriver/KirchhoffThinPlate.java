@@ -227,14 +227,15 @@ public class KirchhoffThinPlate extends SolidMech {
 		return null;
 	}
 
+
 	@Override
-	public IVector getRcm(Element e) {
+	public IMatrix getCpn(Element e) throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
-	public IMatrix getCpn(Element e) throws Exception {
+	public IVector getRNm(Element e) {
 		// TODO Auto-generated method stub
 		return null;
 	}

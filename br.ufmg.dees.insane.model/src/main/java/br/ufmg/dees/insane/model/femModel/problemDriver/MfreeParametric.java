@@ -401,7 +401,7 @@ public class MfreeParametric extends SolidMech {
 		return (finalStiffnessMatrix);
 	}
 
-	//Marcella 
+	
 	/**
 	 * Provides the normal vector to the integration line written in (transposed) matrix form.
 	 * The line incidence must be oriented in such way that it's normal vector points outward.
@@ -1581,17 +1581,25 @@ public class MfreeParametric extends SolidMech {
 	/** {@inheritDoc} */
 	@SuppressWarnings("unchecked")
 	@Override
-	public IVector getRcm(Element e) {
+	public IVector getRNm(Element e) {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
+		//numero de deslocamentos possiveis dentro do dominio de suporte do Bar
 		AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
+		//plne Stress
 		AnalysisModel boundaryElementAnalysisModel = e.getAnalysisModel();
+		//line 2d
 		Shape shapeFEM = e.getShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+		//Matriz organizada em (x1 y1 / x2 y2)
 		ArrayList<MfreeNode> sd = e.getSupportDomain();
-
+//Pega o dominio de suporte do elemento 
 		int nod = e.getShape().getNumberOfNodes();
+		//pega o numero de deslocamentos por elemento se  e L2 entao 2 se  e L3 entao 3
 		int d = globalAnalysisModel.getDominion();
+		//pega se a analise é plana ou espacial
+		
 		IMatrix prescribedX = new IMatrix(nod, d);
+		//nesse caso uma matriz 2 x 2 com (x1 uy1/ ux2 uy2)
 		for (int dir = 0; dir < d; ++dir) {
 			for (int node = 0; node < nod; ++node) {
 				Node n = e.getNode(node).getNode();
@@ -1629,8 +1637,10 @@ public class MfreeParametric extends SolidMech {
 			IVector shapeFunction = shapeFEM.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IVector prescribedStateVariable = new IVector(boundaryElementAnalysisModel.getDominion());
 			prescribedStateVariable.mult(shapeFunction, prescribedX);
+			//Avliando pela funcao de forma do line 2d considerando apenas as funcoes N1 e N2 da barra e iguais tanto em x quanto em y
 			IMatrix derivedShapeFunction = shapeFEM.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+			//dominio de suporte da celula, 4 oou do ponto de Gauss??? 
 			IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
 			IVector phi = new IVector(aux.getNumCol());
 			IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
@@ -1640,7 +1650,7 @@ public class MfreeParametric extends SolidMech {
 			stateVariableOperator.transpose();
 			IVector rPM = new IVector(stateVariableOperator.getNumRow());
 
-			rPM.mul(stateVariableOperator, prescribedStateVariable);
+			rPM.mul(stateVariableOperator,prescribedStateVariable );
 
 			double weight = degeneration.getRepresentation().getWeight();
 			double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
@@ -1654,7 +1664,8 @@ public class MfreeParametric extends SolidMech {
 			k = 0;
 			int n = 0;
 
-			while (dgNodes.hasNext()) {			
+			while (dgNodes.hasNext()) {	
+				//Faz as interacoes em cada incidencia da celula, talvez deveria ser pelo dominio de suporte
 				MfreeNode node = dgNodes.next();		
 				n = lookup(node.getLabel(), sd);		
 				int nDOF = node.getNumberOfDegreesOfFreedom();		

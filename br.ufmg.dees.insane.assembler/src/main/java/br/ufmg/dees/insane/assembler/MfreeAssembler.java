@@ -1440,28 +1440,28 @@ public class MfreeAssembler extends FemAssembler {
 	 * Mounts the problem equation's vector Rcm (force vector Rcm from Nitsche Method).
 	 * In Mesh Free Methods this method must loop over Essential Boundary Elements List.
 	 * This vector must be added to vector R.
-	 * @return The force vector Rcm from Nitsche Method, to be added to R.
+	 * @return The force vector RNm from Nitsche Method, to be added to R.
 	 * @throws Exception An exception can be trown.
 	 */
-	public IVector getRcm() throws Exception {
-		IVector rcm = new IVector(this.getSizeOfXu());
-		rcm.zero();
+	public IVector getRNm() throws Exception {
+		IVector rN = new IVector(this.getSizeOfXu());
+		rN.zero();
 		ListIterator<Element> restElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
 
 		while (restElements.hasNext()) {
 			Element restElement = restElements.next();
 			int nDOF = restElement.getNumberOfDegreesOfFreedom();
 			int[] redEquations = getElementEquations(restElement);
-			IVector r = restElement.getRpm();
+			IVector r = restElement.getRNm();
 
 			for (int i = 0; i < nDOF; i++) {
 				int a = redEquations[i];
 				if (a > 0) {
-					rcm.setElement(a - 1, rcm.getElement(a - 1) + r.getElement(i));
+					rN.setElement(a - 1, rN.getElement(a - 1) + r.getElement(i));
 				}
 			}
 		}
-		return (rcm);
+		return (rN);
 	}
 
 	/**
