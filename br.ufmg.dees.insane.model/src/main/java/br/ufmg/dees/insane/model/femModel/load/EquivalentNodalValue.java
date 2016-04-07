@@ -890,20 +890,9 @@ public abstract class EquivalentNodalValue {
 	public IMatrix getStateVariableFunctionMatrix(double[] naturalCoords, ArrayList<ElementNode> incidence) {
 		int numberOfNodes = incidence.size();
 		int problemDimension = element.getNode(0).getDofLables().getSize(); // Attention!!
-																			// Taking
-																			// problem
-																			// dimension
-																			// from
-																			// number
-																			// of
-																			// dof
-																			// lables
-																			// in
-																			// the
-																			// first
-																			// node
-																			// from
-																			// element!!
+																			// Taking problem dimension from
+																			// number of dof lables in the
+																			// first node from element!!
 		IMatrix cN = new IMatrix(numberOfNodes, problemDimension);
 		for (int i = 0; i < numberOfNodes; i++) {
 			if (problemDimension == 1) {
