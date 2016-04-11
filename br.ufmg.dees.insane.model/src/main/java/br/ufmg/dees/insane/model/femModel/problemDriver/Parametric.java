@@ -101,7 +101,7 @@ public class Parametric extends SolidMech {
 			IMatrix matrixT;
 			if (analysisModel instanceof ContactPointPlane) {
 				double angle = ((Bar) e).getOrietation();
-				matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle , cartesianNodalCoordsMatrix);
+				matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
 			} else {
 				matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			}
@@ -445,8 +445,6 @@ public class Parametric extends SolidMech {
 		return null;
 	}
 
-
-
 	@Override
 	public IMatrix getCpn(Element e) throws Exception {
 		// TODO Auto-generated method stub
@@ -455,6 +453,12 @@ public class Parametric extends SolidMech {
 
 	@Override
 	public IVector getRNm(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getRNmComplementary(Element e) {
 		// TODO Auto-generated method stub
 		return null;
 	}

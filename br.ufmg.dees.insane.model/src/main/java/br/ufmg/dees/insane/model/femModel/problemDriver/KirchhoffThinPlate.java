@@ -239,5 +239,11 @@ public class KirchhoffThinPlate extends SolidMech {
 		// TODO Auto-generated method stub
 		return null;
 	}
+
+	@Override
+	public IVector getRNmComplementary(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
 }

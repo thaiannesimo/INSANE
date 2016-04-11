@@ -268,5 +268,11 @@ public class FluidFlow extends ProblemDriver {
 		// TODO Auto-generated method stub
 		return null;
 	}
+
+	@Override
+	public IVector getRNmComplementary(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
 }

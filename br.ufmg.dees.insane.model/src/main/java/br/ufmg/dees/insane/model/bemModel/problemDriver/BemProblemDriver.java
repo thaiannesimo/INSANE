@@ -516,4 +516,10 @@ public class BemProblemDriver extends ProblemDriver {
 		return null;
 	}
 
+	@Override
+	public IVector getRNmComplementary(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

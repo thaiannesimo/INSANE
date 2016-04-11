@@ -2010,17 +2010,25 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	}
 
 	/**
-	 * Returns the vector Rcm (force vector R of the Nitsche's Method) of this Element in the global coords.
+	 * Returns the vector RNm (force vector R of the Nitsche's Method) of this Element in the global coords.
 	 * 
-	 * @return The vector Rcm (force vector R of the Nitsche's Method) of this Element in the global coords.
+	 * @return The vector RNm (force vector R of the Nitsche's Method) of this Element in the global coords.
 	 * @throws Exception An Exception can be thrown
 	 */
-	
-	
 	public IVector getRNm() throws Exception {
 		return this.problemDriver.getRNm(this);
 	}
 	
+	/**
+	 * Returns the complementary force vector Rnm (force vector R of the Nitsche Method) of this Element in the global coords.
+	 * 
+	 * @return The vector Rpm (force vector R of the Nitsche Method) of this Element in the global coords.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getRNmComplementary() throws Exception {
+		return this.problemDriver.getRNmComplementary(this);
+	}
+
 	/**
 	 * Returns the vector Qlm (force vector Q of the Lagrange Multipliers Method) of this Element in the global coords.
 	 * 
@@ -2101,7 +2109,5 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	public void setSplit(boolean isSplit) {
 		this.isSplit = isSplit;
 	}
-
-	
 
 }

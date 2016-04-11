@@ -1295,11 +1295,11 @@ public class MfreeAssembler extends FemAssembler {
 		ListIterator<Element> boundaryElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
 		boolean[] restrainedDof = this.getMfreeDof();
 
-		boolean t = true;
-		for (int i = 0; i < restrainedDof.length; i++) {
-			t = t && restrainedDof[i];
-		}
-		System.out.println("restrainedDof = " + t);
+//		boolean t = true;
+//		for (int i = 0; i < restrainedDof.length; i++) {
+//			t = t && restrainedDof[i];
+//		}
+//		System.out.println("restrainedDof = " + t);
 		
 		while (boundaryElements.hasNext()) {
 			Element element = boundaryElements.next();
@@ -1441,6 +1441,8 @@ public class MfreeAssembler extends FemAssembler {
 				}
 			}
 		}
+		// Erro Breno: faltou multiplicar pelo fator de penalidade
+		rpm.scale(((MfreeModel) this.getModel()).getPenaltyParameter());
 		return (rpm);
 	}
 
@@ -1461,7 +1463,7 @@ public class MfreeAssembler extends FemAssembler {
 			int nDOF = restElement.getNumberOfDegreesOfFreedom();
 			int[] redEquations = getElementEquations(restElement);
 			IVector r = restElement.getRNm();
-
+			
 			for (int i = 0; i < nDOF; i++) {
 				int a = redEquations[i];
 				if (a > 0) {
@@ -1469,9 +1471,41 @@ public class MfreeAssembler extends FemAssembler {
 				}
 			}
 		}
+		
+		rN.scale(((MfreeModel) this.getModel()).getPenaltyParameter());
 		return (rN);
 	}
 
+	
+	
+	/**
+	 * Mounts the problem equation's vector Rcm (force vector Rcm from Nitsche Method).
+	 * In Mesh Free Methods this method must loop over Essential Boundary Elements List.
+	 * This vector must be added to vector R.
+	 * @return The force vector RNm from Nitsche Method, to be added to R.
+	 * @throws Exception An exception can be trown.
+	 */
+	public IVector getRNmComplementary() throws Exception {
+		IVector rN = new IVector(this.getSizeOfXu());
+		rN.zero();
+		ListIterator<Element> restElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+
+		while (restElements.hasNext()) {
+			Element restElement = restElements.next();
+			int nDOF = restElement.getNumberOfDegreesOfFreedom();
+			int[] redEquations = getElementEquations(restElement);
+			IVector r = restElement.getRNmComplementary();
+			
+			for (int i = 0; i < nDOF; i++) {
+				int a = redEquations[i];
+				if (a > 0) {
+					rN.setElement(a - 1, rN.getElement(a - 1) - r.getElement(i));
+				}
+			}
+		}
+		return (rN);
+	}
+	
 	/**
 	 * @return The size of the Lagrange Multipliers Vector (Lambda).
 	 */
@@ -1589,19 +1623,19 @@ public class MfreeAssembler extends FemAssembler {
 			MfreeNode node = bn.get(i);
 			for (int k = 0; k < node.getNumberOfDegreesOfFreedom(); k++) {
 				if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k)) {
-					System.out.print("node " + node.getLabel());
+					//System.out.print("node " + node.getLabel());
 					int row = node.getNodeValues(Node.EQUATIONS).getIntPointValue(k);
-					System.out.print("(" + row + ") x columns: ");
+					//System.out.print("(" + row + ") x columns: ");
 					ArrayList<MfreeNode> sd = node.getSupportDomain();
 					IMatrix phi = (IMatrix) node.getShapeFunctions();
 					for (int j = 0; j < sd.size(); j++) {
 						MfreeNode dn = sd.get(j);
 						int column = dn.getNodeValues(Node.EQUATIONS).getIntPointValue(k);
-						System.out.print(dn.getLabel() + "(" + column + ") / ");
+						//System.out.print(dn.getLabel() + "(" + column + ") / ");
 						matM.setElement(row - 1, column - 1, phi.getElement(0, j));
 //						matM.setElement(row - 1, column - 1, (matM.getElement(row - 1, column - 1) + phi.getElement(0, j)));
 					}
-					System.out.println();
+					//System.out.println();
 				}
 			}
 		}
@@ -1647,8 +1681,8 @@ public class MfreeAssembler extends FemAssembler {
 	Iterator<MfreeNode> nodeIterator = bNodes.iterator();
 	while (nodeIterator.hasNext()) {
 		MfreeNode node = nodeIterator.next();
-		System.out.println(node.getLabel() + " " + node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().get(0) + " " + node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().get(1));
-		System.out.println(node.getLabel() + " " + node.getNodeValues(Node.EQUATIONS).getIntPointValue().get(0) + " " + node.getNodeValues(Node.EQUATIONS).getIntPointValue().get(1));
+		//System.out.println(node.getLabel() + " " + node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().get(0) + " " + node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().get(1));
+		//System.out.println(node.getLabel() + " " + node.getNodeValues(Node.EQUATIONS).getIntPointValue().get(0) + " " + node.getNodeValues(Node.EQUATIONS).getIntPointValue().get(1));
 		dn.add(node);
 	}
 	this.setRestrainedNodes(dn);

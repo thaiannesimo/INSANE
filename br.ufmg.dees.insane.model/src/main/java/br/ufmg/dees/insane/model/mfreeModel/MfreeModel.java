@@ -455,9 +455,9 @@ public class MfreeModel extends FemModel {
 
 			if (type) {
 				node.setNodeValues(Node.PRE_STATE_VARIABLE, pvList.get(i).getValues());
-				System.out.println(pvList.get(i).getValues().getDoublePointValue(0));
-				System.out.println(pvList.get(i).getValues().getDoublePointValue(1));
-				System.out.println(Node.PRE_STATE_VARIABLE.toString());
+				//System.out.println(pvList.get(i).getValues().getDoublePointValue(0));
+				//System.out.println(pvList.get(i).getValues().getDoublePointValue(1));
+				//System.out.println(Node.PRE_STATE_VARIABLE.toString());
 				node.setNodeValues(Node.RESTRAINTS, pvList.get(i).getNatures());
 				boundaryConditionType = ESSENTIAL_BOUNDARIES;
 			} else {

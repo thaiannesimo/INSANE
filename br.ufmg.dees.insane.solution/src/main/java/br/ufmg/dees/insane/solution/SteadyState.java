@@ -142,6 +142,10 @@ public class SteadyState extends Solution implements Observer, Serializable {
 						f = ((MfreeAssembler) this.assembler).getRpm();
 					} else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
 						f = ((MfreeAssembler) this.assembler).getRNm();
+						IVector g = ((MfreeAssembler) this.assembler).getRpm();
+						g.sub(f);
+						System.out.println("Norma da diferenca f (RNm) Nitsche e Breno (Rpm) = " + g.norm());
+						f.add(((MfreeAssembler) this.assembler).getRNmComplementary());
 					}
 					sel.addToBVector(f);
 				}
@@ -225,7 +229,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			endTime = System.currentTimeMillis();			
 			System.out.println("Solver type: " + solverName + " took " + (endTime - startTime) + "ms");
 			System.out.println("Condition number is: " + cuu.cond2norm());
-			if (!(cuu instanceof SparseMatrix) && !(cuu instanceof SkylineMatrix)) {
+			if (!(cuu instanceof SparseMatrix) && !(cuu instanceof SkylineMatrix) && !(cuu instanceof FlameMatrix)) {
 				IConsole.println("\nCondition number is: " + cuu.normInf() * cuu.inverse().normInf());
 			}
 			if (cuu instanceof SparseMatrix) { 

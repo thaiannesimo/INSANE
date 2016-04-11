@@ -130,6 +130,14 @@ public abstract class ProblemDriver implements Serializable {
 	public abstract IVector getRNm(Element e);
 	
 	/**
+	 * Mounts the problem equation's complementary force vector R (force restraints' vector for Nitsche's method).
+	 * @param e The element for which the vector will be mounted
+	 * @return a vector with the R values
+	 * @throws Exception 
+	 */
+	public abstract IVector getRNmComplementary(Element e) throws Exception;
+	
+	/**
 	 * Mounts the problem equation's vector R (restraints' vector for penalty method implemented in GFemParametric).
 	 * @param e The element for which the vector will be mounted
 	 * @return a vector with the R values
@@ -478,6 +486,5 @@ public abstract class ProblemDriver implements Serializable {
 
 		return null;
 	}
-
 
 }
