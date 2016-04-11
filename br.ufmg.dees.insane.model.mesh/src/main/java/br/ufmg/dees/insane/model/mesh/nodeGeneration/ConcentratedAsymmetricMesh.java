@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.model.mesh.nodeGeneration;
 import java.util.Date;
 import java.util.LinkedList;
 
+import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.ConstrainedDelaunay;
 import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.Delaunay;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -102,7 +103,7 @@ public class ConcentratedAsymmetricMesh extends Mesh {
 		tStart = new Date().getTime();
 
 		double tol = boundary.getMinDist() * 0.000000001;
-		Delaunay delaunay = new Delaunay(inverted);
+		ConstrainedDelaunay delaunay = new ConstrainedDelaunay(inverted);
 		delaunay.setTolerance(tol);
 		delaunay.compute();
 

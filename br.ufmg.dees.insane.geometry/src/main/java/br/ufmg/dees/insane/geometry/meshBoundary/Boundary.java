@@ -57,6 +57,7 @@ public class Boundary {
 	private HalfEdgeDataStructure newDataStructure;
 	private LinkedList<IPoint3d> boundaryNodes = new LinkedList<IPoint3d>();
 	private LinkedList<Hole> holes = new LinkedList<Hole>();
+	private LinkedList<Boundary> subBoundaries = new LinkedList<Boundary>();
 
 	/**
 	 * The default constructor.
@@ -609,6 +610,64 @@ public class Boundary {
 		}
 
 		return ok;
+	}
+	
+	
+	
+	
+	
+	
+	
+	private void organizeSubBoundaries() {
+		
+		double[][] aux;
+		
+		LinkedList<Face> fi = new LinkedList<Face>();
+		
+		for (int i = 0; i < originalDataStructure.getFacesList().size(); i++) {
+			fi.add(originalDataStructure.getFacesList().get(i));
+		}
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 	}
 
 

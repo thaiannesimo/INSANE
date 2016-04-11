@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.LinkedList;
 
+import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.ConstrainedDelaunay;
 import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.Delaunay;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -103,7 +104,7 @@ public class RandomMesh extends Mesh {
 		tStart = new Date().getTime();
 
 		double tol = elementSize * 0.000000001;
-		Delaunay delaunay = new Delaunay(inverted);
+		ConstrainedDelaunay delaunay = new ConstrainedDelaunay(inverted);
 		delaunay.setTolerance(tol);
 		delaunay.compute();
 

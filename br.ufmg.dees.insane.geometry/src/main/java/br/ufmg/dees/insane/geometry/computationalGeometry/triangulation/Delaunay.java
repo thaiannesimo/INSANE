@@ -51,12 +51,12 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class Delaunay extends Triangulation {
 
-	private Vector<NodeD> nodes;
-	private Vector<EdgeD> edges;
-	private Vector<TriangleD> tris;
-	private EdgeD hullStart;
-	private EdgeD actE;
-	private double tolerance = 0.000000001;
+	protected Vector<NodeD> nodes;
+	protected Vector<EdgeD> edges;
+	protected Vector<TriangleD> tris;
+	protected EdgeD hullStart;
+	protected EdgeD actE;
+	protected double tolerance = 0.000000001;
 
 	/**
 	 * The constructor of this class.
@@ -559,35 +559,7 @@ public class Delaunay extends Triangulation {
 				(t.getEdge().getP1().getZ() + t.getEdge().getNextE().getP1().getZ() + t.getEdge().getNextE().getNextE().getP1().getZ()) / 3.0);
 	}
 	
-	/**
-	 * This method applies boundary restrictions to the triangulation.
-	 * @param boundary The boundary
-	 */
-	public void applyBoundaryRestrictions(Boundary boundary) {
-		
-		for (int j = 0; j < this.getTris().size(); j++) {
-			if (!boundary.checkBoundary(this.getTriBaricenter(j))) {
-				this.getTris().remove(j);
-				j--;
-			}
-		}
-		
-	}
 	
-	/**
-	 * This method applies boundary restrictions to the triangulation.
-	 * @param boundary The boundary
-	 */
-	public void applyBoundaryRestrictions(VariableDistanceBoundary boundary) {
-		
-		for (int j = 0; j < this.getTris().size(); j++) {
-			if (!boundary.checkBoundary(this.getTriBaricenter(j))) {
-				this.getTris().remove(j);
-				j--;
-			}
-		}
-		
-	}
 
 	/** 
 	 * A test method.
