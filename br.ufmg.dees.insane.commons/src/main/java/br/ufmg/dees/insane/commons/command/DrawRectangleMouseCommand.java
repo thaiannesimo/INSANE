@@ -87,6 +87,8 @@ public class DrawRectangleMouseCommand implements Command {
 		}
 
 		controller.deSelectAll();
+		da.recompose();
+		da.display();
 	}
 
 	/**
