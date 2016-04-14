@@ -111,7 +111,7 @@ public class NewStartMenuDialog extends JFrame {
 		panel.setBackground(background);
 
 		// Static Linear Analysis of:
-		JLabel title1 = new JLabel("Analysis Options:");
+		JLabel title1 = new JLabel("Analysis options:");
 		title1.setBounds(10, 5, 200, 20);
 		Font toolFont = new Font(Font.SERIF, Font.ITALIC, 12);
 		title1.setBackground(background);
@@ -156,10 +156,10 @@ public class NewStartMenuDialog extends JFrame {
 		lb2.setBounds(145, 75, 150, 70);
 		this.panel.add(lb2);
 
-		// Pre defined Models
+		// Predefined models
 		ImageIcon img12 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		this.toolLinarPreDefModels.setIcon(img12);
-		this.toolLinarPreDefModels.setToolTipText("Pre-Definied");
+		this.toolLinarPreDefModels.setToolTipText("Predefined");
 		this.toolLinarPreDefModels.setBounds(260, 30, 70, 70);
 		this.toolLinarPreDefModels.setBackground(background);
 		this.toolLinarPreDefModels.setBorderPainted(true);
@@ -171,11 +171,11 @@ public class NewStartMenuDialog extends JFrame {
 		this.toolLinarPreDefModels.setCommand(new OpenBuildUpCommand(frame, this));
 		this.panel.add(this.toolLinarPreDefModels);
 
-		JLabel lb3 = new JLabel("Pre-Definied");
+		JLabel lb3 = new JLabel("Predefined");
 		lb3.setBounds(260, 75, 150, 70);
 		this.panel.add(lb3);	
 
-		// Others INSANE Tools:
+		// Other INSANE Tools:
 		JLabel title5 = new JLabel("Tools:");
 		title5.setBounds(10, 140, 300, 20);
 		title5.setBackground(background);
@@ -185,7 +185,7 @@ public class NewStartMenuDialog extends JFrame {
 		// Solver from File
 		ImageIcon img53 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/ConsoleSolver.gif")));
 		this.toolSolverFromFile.setIcon(img53);
-		this.toolSolverFromFile.setToolTipText("Solver by File");
+		this.toolSolverFromFile.setToolTipText("Solver by file");
 		this.toolSolverFromFile.setBounds(30, 170, 70, 70);
 		this.toolSolverFromFile.setBackground(background);
 		this.toolSolverFromFile.setBorderPainted(true);
@@ -197,14 +197,14 @@ public class NewStartMenuDialog extends JFrame {
 		this.toolSolverFromFile.setCommand(new LoadSolverCommand(frame));
 		this.panel.add(this.toolSolverFromFile);
 
-		JLabel lb4 = new JLabel("Solver by File");
+		JLabel lb4 = new JLabel("Solver by file");
 		lb4.setBounds(30, 215, 150, 70);
 		this.panel.add(lb4);
 
 		// Post Processor from File
 		ImageIcon img54 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/ViewRes.gif")));
 		this.toolPosFromFile.setIcon(img54);
-		this.toolPosFromFile.setToolTipText("View Results");
+		this.toolPosFromFile.setToolTipText("View results");
 		this.toolPosFromFile.setBounds(145, 170, 70, 70);
 		this.toolPosFromFile.setBackground(background);
 		this.toolPosFromFile.setBorderPainted(true);
@@ -216,7 +216,7 @@ public class NewStartMenuDialog extends JFrame {
 		this.toolPosFromFile.setCommand(new LoadPostpXMLCommand(frame));
 		this.panel.add(this.toolPosFromFile);
 
-		JLabel lb5 = new JLabel("View Results");
+		JLabel lb5 = new JLabel("View results");
 		lb5.setBounds(145, 215, 150, 70);
 		this.panel.add(lb5);
 
@@ -243,7 +243,7 @@ public class NewStartMenuDialog extends JFrame {
 		ImageIcon img16 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DEGicon.gif")));
 //		ImageIcon img16 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Degeneration.gif")));
 		this.toolLinarDegenerationModels.setIcon(img16);
-		this.toolLinarDegenerationModels.setToolTipText("Degeneration Models");
+		this.toolLinarDegenerationModels.setToolTipText("Degeneration models");
 		this.toolLinarDegenerationModels.setBounds(375, 170, 70, 70);
 		this.toolLinarDegenerationModels.setBackground(background);
 		this.toolLinarDegenerationModels.setBorderPainted(true);
@@ -255,7 +255,7 @@ public class NewStartMenuDialog extends JFrame {
 		this.toolLinarDegenerationModels.setCommand(new OpenCrossSectionCommand(frame, this));
 		this.panel.add(this.toolLinarDegenerationModels);
 
-		JLabel lb7 = new JLabel("Cross Section");
+		JLabel lb7 = new JLabel("Cross section");
 		lb7.setBounds(375, 215, 150, 70);
 		this.panel.add(lb7);
 
