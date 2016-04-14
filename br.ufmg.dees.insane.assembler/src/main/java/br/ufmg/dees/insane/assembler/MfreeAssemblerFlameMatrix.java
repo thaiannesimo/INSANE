@@ -137,11 +137,11 @@ public class MfreeAssemblerFlameMatrix extends MfreeAssembler {
 		} else if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
 			this.lookupNodeWithRestraints();
 			this.setMfreeEquations();
-			//System.out.println("kr (1) condition number = " + kr.cond2norm());
+			System.out.println("kr (1) condition number = " + kr.cond2norm());
 			kr.add(this.getCpn()); //kr.add(this.getCpm()); //kr.add(this.getCpenalty());
-			//System.out.println("kr (2) condition number = " + kr.cond2norm());
+			System.out.println("kr (2) condition number = " + kr.cond2norm());
 			kr.add(this.getCnm());  
-			//System.out.println("kr (3) condition number = " + kr.cond2norm());
+			System.out.println("kr (3) condition number = " + kr.cond2norm());
 			this.resetNodeRestraints();
 		}
 

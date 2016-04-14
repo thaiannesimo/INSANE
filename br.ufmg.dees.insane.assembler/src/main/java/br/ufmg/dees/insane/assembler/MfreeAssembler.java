@@ -1661,15 +1661,21 @@ public class MfreeAssembler extends FemAssembler {
 			int nNodes = incid.size();
 			for (int i = 0; i < nNodes; i++) { //Etapa A
 				en = incid.get(i).getMfreeNode();
-				// Cria uma copia do no da lista para evitar alteracoes neste passo afetem o modelo
+				// Cria uma copia do no da lista para evitar que alteracoes (temporarias) neste passo afetem os dados do modelo
+				// TODO NOTA: Quando os vertices do elemento de linha nao coincidem, talvez possamos usar os nos
+				// do dominio de suporte deste elemento de linha e aplicar as condicoes de contornos nestes.
+				// A pensar como seria este o caso.
 				MfreeNode bn = (MfreeNode) (((MfreeModel) getModel()).getMfreeNode(en.getX(), en.getY())).clone();
 				// Assumindo que foi encontrado um no do elemento de restricao coincidente com um no do modelo
 				// Copiar as restricoes do no de restricao para setar o no da lista
 				BooleanPointValues bpv = new BooleanPointValues();
+				DoublePointValues dpv = new DoublePointValues();
 				for (int j = 0; j < en.getNumberOfDegreesOfFreedom(); j++) {
 					bpv.addPointValue(en.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().get(j));
+					dpv.addPointValue(en.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue().get(j));
 				}
 				bn.setNodeValues(Node.RESTRAINTS, bpv);
+				bn.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
 				// Adiciona uma copia do no da lista para evitar 
 				bNodes.add(bn);
 			}
@@ -1683,6 +1689,7 @@ public class MfreeAssembler extends FemAssembler {
 		MfreeNode node = nodeIterator.next();
 		//System.out.println(node.getLabel() + " " + node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().get(0) + " " + node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().get(1));
 		//System.out.println(node.getLabel() + " " + node.getNodeValues(Node.EQUATIONS).getIntPointValue().get(0) + " " + node.getNodeValues(Node.EQUATIONS).getIntPointValue().get(1));
+		//System.out.println(node.getLabel() + " " + node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue().get(0) + " " + node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue().get(1));
 		dn.add(node);
 	}
 	this.setRestrainedNodes(dn);
@@ -1721,10 +1728,13 @@ public class MfreeAssembler extends FemAssembler {
 			MfreeNode node = bn.get(i);
 			// Reset node restraints
 			BooleanPointValues bpv = new BooleanPointValues();
+			DoublePointValues dpv = new DoublePointValues();
 			for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
 				bpv.addPointValue(false);
+				dpv.addPointValue(0);
 			}
 			node.setNodeValues(Node.RESTRAINTS, bpv);
+			node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
 		}
 	}
 
