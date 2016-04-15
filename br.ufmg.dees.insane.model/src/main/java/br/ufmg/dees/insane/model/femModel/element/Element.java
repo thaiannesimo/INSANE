@@ -203,6 +203,18 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	/** Checker if this element is divided by a crack. */
 	private boolean isSplit = false;
 	
+	private int integrationPointType = 0;
+	
+	public int getIntegrationPointType() {
+		return integrationPointType;
+	}
+
+	public void setIntegrationPointType(int integrationPointType) {
+		this.integrationPointType = integrationPointType;
+	}
+	
+	
+	
 	/**
 	 * Returns the label of this Element.
 	 * 

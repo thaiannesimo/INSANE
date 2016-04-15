@@ -46,6 +46,7 @@ public class IntegrationPoint {
 	public static final int VOLUME_GAUSS = 3;
 	public static final int LOGARITHMIC = 4;
 	public static final int TRIANG_AREA_GAUSS = 5;
+	public static final int GAUSS_LOBATTO = 6;////////////////////////////////////////////////////////////////////
 	
 	/** 
 	 * Returns the gaussCoord of this IntegrationPoint.
@@ -122,6 +123,10 @@ public class IntegrationPoint {
 		case 5:
 			ip = new TriangularAreaGaussPoint();
 			break;
+			
+		case 6:
+			ip = new GaussLobattoPoint();/////////////////////////////////////////////////////////////////////
+			break;
 		
 		default:
 			throw new UnsupportedOperationException("undefined integration point type!");
@@ -130,6 +135,23 @@ public class IntegrationPoint {
 		return ip;
 		
 	}
+	
+	public static IntegrationPoint createBarIntegrationPoints(int integrationPointType){
+		
+		switch (integrationPointType) {
+		
+		case 0:
+			return new GaussPoint();
+//			break;
+			
+		case 2:
+			return new GaussLobattoPoint();
+//			break;
+		default:
+			throw new UnsupportedOperationException("Integration Point not supported!");
+		}
+		}
+	
 	
 	/** Fills ArrayLists with integration points and weights.
 	 * @param iNumberNaturalCoords The number of natural coordinates.

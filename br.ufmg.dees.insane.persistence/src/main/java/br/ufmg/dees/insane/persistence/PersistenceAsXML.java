@@ -4917,6 +4917,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						int beginIndex = att.lastIndexOf(".");
 						String shapeID = att.substring(beginIndex + 1, endIndex);
 						String elmID = att.substring(0, beginIndex);
+						
 						if (model.getShape(shapeID) == null) {
 							shp = Shape.createInstance(shapeID);
 							model.add(shp);
@@ -4925,6 +4926,17 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						elm = Element.createInstance(elmID);
 						elm.setShape(model.getShape(shapeID));
 						elm.setMyProblemDriver(model.getProblemDriver());
+						if (elmID.equals("ParametricElement.Bar")) {
+							// Read "<IntegrationPointType>" para Elements do tipo "ParametricElement.Bar"
+							xmlElement = elementNode.getFirstChildWithName(new QName(ns, "IntegrationPointType"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								((Bar) elm).setIntegrationPointType(Integer.parseInt(text));
+							} else {
+								((Bar) elm).setIntegrationPointType(0);	
+							}
+							// end a Read "<IntegrationPointType>"								
+						}
 
 						if (this.getModel().getProblemDriver() instanceof GFemParametric || this.getModel().getProblemDriver() instanceof GFEMPhysicallyNonLinear) {
 							Element oldElm = elm;

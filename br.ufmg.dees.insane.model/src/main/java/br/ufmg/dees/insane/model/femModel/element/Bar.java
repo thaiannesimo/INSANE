@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemModel.problemDriver.GFemParametric;
 import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation1D;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -58,6 +59,8 @@ import br.ufmg.dees.insane.util.xfem.Segment;
 public class Bar extends ParametricElement {
 
 	private static final long serialVersionUID = 1L;
+	
+//	private double integrationPointType = 0;
 	
 	private double orientation = 0;
 
@@ -103,13 +106,18 @@ public class Bar extends ParametricElement {
 	@Override
 	public void initDegenerations()	{
 		int k = 1;
-		IntegrationPoint ip = new GaussPoint();
+		IntegrationPoint ip = IntegrationPoint.createBarIntegrationPoints(this.getIntegrationPointType());
 		for (int i = 0; i < (this.getIntegrationOrder()[0]); i++) {
 			Representation representation = new Representation();
 			INaturalCoords nc = new INaturalCoords();
+			if (this.getIntegrationPointType()==2){			
+			nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 2, i));
+			representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 2, i));
+			}else{
 			nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, i));
-			representation.setNaturalcoords(nc);
 			representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i));
+			}
+			representation.setNaturalcoords(nc);
 			representation.setAnalysisModel(this.getAnalysisModel());
 			representation.setCm(this.getConstitutiveModel());
 			(this.getDegenerations().get(k - 1)).setRepresentation(representation);
