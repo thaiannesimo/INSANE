@@ -83,6 +83,26 @@ import br.ufmg.dees.insane.util.xfem.Segment;
  * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna, Leandro Lopes
  * @since September 2003, last modified 25/06/2015
  */
+/**
+ * @author JoãoFMelo
+ *
+ */
+/**
+ * @author JoãoFMelo
+ *
+ */
+/**
+ * @author JoãoFMelo
+ *
+ */
+/**
+ * @author JoãoFMelo
+ *
+ */
+/**
+ * @author JoãoFMelo
+ *
+ */
 public abstract class Element implements Serializable, Comparable<Element> {
 
 	private static final long serialVersionUID = 1L;
@@ -204,16 +224,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	private boolean isSplit = false;
 	
 	private int integrationPointType = 0;
-	
-	public int getIntegrationPointType() {
-		return integrationPointType;
-	}
-
-	public void setIntegrationPointType(int integrationPointType) {
-		this.integrationPointType = integrationPointType;
-	}
-	
-	
 	
 	/**
 	 * Returns the label of this Element.
@@ -2120,6 +2130,22 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	 */
 	public void setSplit(boolean isSplit) {
 		this.isSplit = isSplit;
+	}
+	
+	/**
+	 * Returns the IntegrationPointType of this Element (working for ParametricElement.Bar).
+	 * @return The IntegrationPointType of this Element.
+	 */
+	public int getIntegrationPointType() {
+		return integrationPointType;
+	}
+
+	/**
+	 * Sets the IntegrationPointType of this Element (working for ParametricElement.Bar - 0 for GaussPoint, 2 for GuassLobattoPoint).
+	 * @param integrationPointType will be 0 for GaussPoint and 2 for GaussLobattoPoint.
+	 */
+	public void setIntegrationPointType(int integrationPointType) {
+		this.integrationPointType = integrationPointType;
 	}
 
 }

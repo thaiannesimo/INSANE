@@ -29,10 +29,9 @@ import java.util.ArrayList;
 
 /**
  * A class representing a IntegrationPoint.
- * @author Marcelo Lucas, Roque Pitangueira
+ * @author Marcelo Lucas, Roque Pitangueira, João Felipe Melo
  * @since May 2004
  */
-
 public class IntegrationPoint {
 
 	/** The two dimensional array containing the POSSIBLE coordinates of this GaussPoint. */
@@ -46,7 +45,7 @@ public class IntegrationPoint {
 	public static final int VOLUME_GAUSS = 3;
 	public static final int LOGARITHMIC = 4;
 	public static final int TRIANG_AREA_GAUSS = 5;
-	public static final int GAUSS_LOBATTO = 6;////////////////////////////////////////////////////////////////////
+	public static final int GAUSS_LOBATTO = 6;
 	
 	/** 
 	 * Returns the gaussCoord of this IntegrationPoint.
@@ -123,10 +122,6 @@ public class IntegrationPoint {
 		case 5:
 			ip = new TriangularAreaGaussPoint();
 			break;
-			
-		case 6:
-			ip = new GaussLobattoPoint();/////////////////////////////////////////////////////////////////////
-			break;
 		
 		default:
 			throw new UnsupportedOperationException("undefined integration point type!");
@@ -136,7 +131,12 @@ public class IntegrationPoint {
 		
 	}
 	
-	public static IntegrationPoint createBarIntegrationPoints(int integrationPointType){
+	/** 
+	 * Returns an object GaussPoint or GaussLobattoPoint for ParametricElement.Bar Elements.
+	 * @param integrationPointType 0 for GaussPoint, 2 for GaussLobattoPoint.
+	 * @return GaussPoint or GaussLobattoPoint object.
+	 */
+	public static IntegrationPoint createBarIntegrationPoints(int integrationPointType) {
 		
 		switch (integrationPointType) {
 		

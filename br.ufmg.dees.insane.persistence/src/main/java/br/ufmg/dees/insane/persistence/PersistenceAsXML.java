@@ -381,9 +381,9 @@ import br.ufmg.dees.insane.util.xfem.Segment;
  * 
  * The Class ValidateSAXStream, validates the xml file against the Insane XML Schema
  * 
- * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski
+ * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski, João Felipe Melo
  * @since September 2003.
- * @version 14/11/2012, last modified May 2014
+ * @version 14/11/2012, last modified Abr 2015
  */
 public class PersistenceAsXML extends Observable implements Persistence, Observer, Serializable {
 

@@ -110,10 +110,10 @@ public class Bar extends ParametricElement {
 		for (int i = 0; i < (this.getIntegrationOrder()[0]); i++) {
 			Representation representation = new Representation();
 			INaturalCoords nc = new INaturalCoords();
-			if (this.getIntegrationPointType()==2){			
+			if (this.getIntegrationPointType() == 2) {			
 			nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 2, i));
 			representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 2, i));
-			}else{
+			} else {
 			nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, i));
 			representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i));
 			}
