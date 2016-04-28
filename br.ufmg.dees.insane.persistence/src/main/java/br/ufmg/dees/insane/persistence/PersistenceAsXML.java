@@ -381,7 +381,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
  * 
  * The Class ValidateSAXStream, validates the xml file against the Insane XML Schema
  * 
- * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski, João Felipe Melo
+ * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski, Joï¿½o Felipe Melo
  * @since September 2003.
  * @version 14/11/2012, last modified Abr 2015
  */
@@ -5093,7 +5093,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 							if (((ContactPointPlane) elm.getAnalysisModel()) instanceof ContactPointPlane) {
 
-								((Bar) elm).setOrietation(io);
+								((Bar) elm).setOrientation(io);
 								elm.getIncidence().get(1).setAngle(io);
 							}
 
@@ -5507,7 +5507,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									//elm = new HpCloudMfreeCell();
 									//elm.setParametricElm(oldElm);																		
 								} else if (model instanceof MfreeModel && !(model.getConstraintImpositionMethod().equals(""))) {
-									elm = ((MfreeModel) this.model).addMfreeBoundaryElement(elmLoad.toElementValue(), boundaryElem, false, io);
+									elm = ((MfreeModel) this.model).addMfreeBoundaryElement(elmLoad.toElementValue(), boundaryElem, false, io, null);
 								}
 								load.addLineLoad(elm, elmLoad);
 							} // end of Read each "<LineLoad ...>"
@@ -11420,7 +11420,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					if (!(model.getIntegrationScheme().equals(Model.SCNI))) {
 						// Creating DOM element "Angle"
 						if (elm.getAnalysisModel() instanceof ContactPointPlane) {
-							double io = ((Bar) elm).getOrietation();
+							double io = ((Bar) elm).getOrientation();
 							OMElement angle = fac.createOMElement("Angle", "http://www.dees.ufmg.br", null);
 							angle.addChild(fac.createOMText(String.valueOf(io)));
 							elmElement.addChild(angle);
