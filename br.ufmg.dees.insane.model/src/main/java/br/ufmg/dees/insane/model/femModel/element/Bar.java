@@ -40,13 +40,11 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemModel.problemDriver.GFemParametric;
 import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation1D;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
@@ -67,14 +65,14 @@ public class Bar extends ParametricElement {
 	/**
 	 * @return the orientation
 	 */
-	public double getOrietation() {
+	public double getOrientation() {
 		return orientation;
 	}
 
 	/**
 	 * @param orientation the orientation to set
 	 */
-	public void setOrietation(double orientation) {
+	public void setOrientation(double orientation) {
 		this.orientation = orientation;
 	}
 
@@ -221,7 +219,7 @@ public class Bar extends ParametricElement {
 		IVector displ = new IVector(this.getStateVariables());
 		IMatrix t;
 		if (analysisModel instanceof ContactPointPlane) {
-			double angle = this.getOrietation();
+			double angle = this.getOrientation();
 			t = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, b);
 		} else {
 			t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, b), b);

@@ -599,6 +599,26 @@ public abstract class Element implements Serializable, Comparable<Element> {
 		return this.problemDriver.getCnm(this);
 	}
 	
+	 /**
+     * Returns the incremental form of matrix Cnm (C of the Nitsche Method) of this Element in the global coords.
+     *
+     * @return The incremental form of matrix Cnm (C of the Nitsche Method) of this Element in the global coords.
+     * @throws Exception An Exception can be thrown
+     */
+    public IMatrix getIncrementalCnm() throws Exception {
+        return this.problemDriver.getIncrementalCnm(this);
+    }
+
+    /**
+     * Returns the total form of matrix Cnm (C of the Nitsche Method) of this Element in the global coords.
+     *
+     * @return The total form of matrix Cnm (C of the Nitsche Method) of this Element in the global coords.
+     * @throws Exception An Exception can be thrown
+     */
+    public IMatrix getTotalCnm() throws Exception {
+        return this.problemDriver.getTotalCnm(this);
+    }
+    
 	/**
 	 * Returns the matrix Cpn (C of the Nitsche Method) of this Element in the global coords.
 	 * 
@@ -1711,7 +1731,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 		if (s.equals("ParametricElement.HpBarCell")) {
 			return new HpBarCell();
 		}
-
 		if (s.equals("ParametricElement.BarCell")) {
 			return new BarCell();
 		}
@@ -2049,6 +2068,26 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	 */
 	public IVector getRNmComplementary() throws Exception {
 		return this.problemDriver.getRNmComplementary(this);
+	}
+
+	/**
+	 * Returns the incremental form or the complementary force vector Rnm (force vector R of the Nitsche Method) of this Element in the global coords.
+	 * 
+	 * @return The vector Rpm (force vector R of the Nitsche Method) of this Element in the global coords.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getIncrementalRNmComplementary() throws Exception {
+		return this.problemDriver.getIncrementalRNmComplementary(this);
+	}
+
+	/**
+	 * Returns the total form or the complementary force vector Rnm (force vector R of the Nitsche Method) of this Element in the global coords.
+	 * 
+	 * @return The vector Rpm (force vector R of the Nitsche Method) of this Element in the global coords.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getTotalRNmComplementary() throws Exception {
+		return this.problemDriver.getTotalRNmComplementary(this);
 	}
 
 	/**
