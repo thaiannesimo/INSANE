@@ -333,7 +333,7 @@ public class MfreeModel extends FemModel {
 		Element elm;
 
 		String boundaryConditionType = "";
-		String boundaryElemetType = a.getBoundaryElementType(MfreeModel.class.getSimpleName());
+		String boundaryElementType = a.getBoundaryElementType(MfreeModel.class.getSimpleName());
 		String boundaryElementAnalysisModelLabel = a.getBoundaryElementAnalysisModelLabel(MfreeModel.class.getSimpleName(), this.getGlobalAnalysisModel().getDominion());
 
 		int[] io = new int[3];
@@ -345,7 +345,7 @@ public class MfreeModel extends FemModel {
 			}
 		}
 
-		elm = Element.createInstance(boundaryElemetType);
+		elm = Element.createInstance(boundaryElementType);
 		elm.setShape(a.getShape());
 		AnalysisModel boundaryElementAnalysisModel = AnalysisModel.createInstance(boundaryElementAnalysisModelLabel);
 		elm.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
@@ -417,7 +417,7 @@ public class MfreeModel extends FemModel {
 	public Element addMfreeBoundaryElement(ElementValue a, String label, boolean type, int intOrder, Element cell) {
 		Element elm;
 		String boundaryConditionType = "";
-		String boundaryElemetType = a.getBoundaryElementType(MfreeModel.class.getSimpleName());
+		String boundaryElementType = a.getBoundaryElementType(MfreeModel.class.getSimpleName());
 		String boundaryElementAnalysisModelLabel = a.getBoundaryElementAnalysisModelLabel(MfreeModel.class.getSimpleName(), this.getGlobalAnalysisModel().getDominion());
 
 		int[] io = new int[3];
@@ -429,7 +429,10 @@ public class MfreeModel extends FemModel {
 			}
 		}
 
-		elm = Element.createInstance(boundaryElemetType);
+		//System.out.println(boundaryElementType);
+		//System.out.println(boundaryElementAnalysisModelLabel);
+		
+		elm = Element.createInstance(boundaryElementType);
 		elm.setShape(a.getShape());
 		AnalysisModel boundaryElementAnalysisModel = AnalysisModel.createInstance(boundaryElementAnalysisModelLabel);
 //		AnalysisModel boundaryElementAnalysisModel = cell.getAnalysisModel();
@@ -437,10 +440,17 @@ public class MfreeModel extends FemModel {
 		elm.setAnalysisModel(boundaryElementAnalysisModel);
 		elm.setMyProblemDriver(this.getProblemDriver());
 		elm.setLabel(label);
-		ConstitutiveModel cm = this.getConstitutiveModelsList().get(0);
+		ConstitutiveModel cm;
+		if (cell != null) {
+			cm = cell.getConstitutiveModel();
+		} else {
+			cm = this.getConstitutiveModelsList().get(0);
+		}
 		elm.setConstitutiveModel(cm);
-		//System.out.println("this degeneration = " + this.getDegenerationsList().get(0).getLabel());
-		//System.out.println("cell degeneration = " + cell.getDegenerations().get(0).getLabel());
+//		System.out.println("this degeneration = " + this.getDegenerationsList().get(0).getLabel());
+//		if (cell != null) {
+//			System.out.println("cell degeneration = " + cell.getDegenerations().get(0).getLabel());
+//		}
 		elm.addDegeneration(this.getDegenerationsList().get(0));
 		((BarCell) elm).setCell(cell);
 
@@ -716,39 +726,39 @@ public class MfreeModel extends FemModel {
 		Iterator<MfreeNode> k = getMfreeNodesList().iterator();
 		while (k.hasNext()) {
 			Node node = k.next();
-			//			node.clearDOFLables();
-			//			((MfreeNode) node).init(node.getDofLables());
-			//			((MfreeNode) node).setSupportDomain(((MfreeNode) node).findNodeSupportDomain(mfNodes));
-			((MfreeNode) node).setSupportDomain(((MfreeNode) node).findNodeSupportDomain(mfNodes, this.listOfSegments));
+			//node.clearDOFLables();
+			//((MfreeNode) node).init(node.getDofLables());
+			//((MfreeNode) node).setSupportDomain(((MfreeNode) node).findNodeSupportDomain(mfNodes));
+			((MfreeNode) node).setSupportDomain(((MfreeNode) node).findNodeSupportDomain(this.mfNodes, this.listOfSegments));
 			// begin debug
-			//			ArrayList<MfreeNode> nsd = ((MfreeNode) node).getSupportDomain();
-			//			System.out.print("Support domain for node " + node.getLabel() + ": [");
-			//			for (int is = 0; is < nsd.size(); is++) {
-			//				System.out.print(nsd.get(is).getLabel() + " ");
-			//			}
-			//			System.out.println("]");
+			//ArrayList<MfreeNode> nsd = ((MfreeNode) node).getSupportDomain();
+			//System.out.print("Support domain for node " + node.getLabel() + ": [");
+			//for (int is = 0; is < nsd.size(); is++) {
+			//	System.out.print(nsd.get(is).getLabel() + " ");
+			//}
+			//System.out.println("]");
 			// end debug
-			//			node.setSupportDomain(node.findNodeSupportDomain(mfNodes));
+			//node.setSupportDomain(node.findNodeSupportDomain(mfNodes));
 		}
 
 		Iterator<MfreeNode> kr = getMfreeBoundaryNodesList(NATURAL_BOUNDARIES).iterator();
 		while (kr.hasNext()) {
 			MfreeNode boundaryNode = (kr.next());
-			boundaryNode.setSupportDomain(boundaryNode.findNodeSupportDomain(mfNodes, this.listOfSegments));
+			boundaryNode.setSupportDomain(boundaryNode.findNodeSupportDomain(this.mfNodes, this.listOfSegments));
 		}
 
 		kr = getMfreeBoundaryNodesList(ESSENTIAL_BOUNDARIES).iterator();
 		while (kr.hasNext()) {
 			MfreeNode boundaryNode = (kr.next());
-			boundaryNode.setSupportDomain(boundaryNode.findNodeSupportDomain(mfNodes, this.listOfSegments));
+			boundaryNode.setSupportDomain(boundaryNode.findNodeSupportDomain(this.mfNodes, this.listOfSegments));
 		}
 
 		ListIterator<Element> j = getElementsList().listIterator();
 		while (j.hasNext()) {
 			Element elem = j.next();
 			elem.setGlobalAnalysisModel(getGlobalAnalysisModel());
-			//			elem.setSupportDomain(elem.findCellSupportDomain(mfNodes));
-			//			elem.setSupportDomain(elem.findCellSupportDomain(mfNodes, this.listOfSegments));
+			//elem.setSupportDomain(elem.findCellSupportDomain(mfNodes));
+			//elem.setSupportDomain(elem.findCellSupportDomain(mfNodes, this.listOfSegments));
 			elem.init();
 			// Find elements attached to each mesh free node
 			for (int ie = 0; ie < elem.getIncidence().size(); ie++) {
@@ -764,7 +774,7 @@ public class MfreeModel extends FemModel {
 			Element cell = jm.next();
 			cell.setMfreeShape(this.getMfreeShape());
 			cell.setGlobalAnalysisModel(getGlobalAnalysisModel());
-			//			cell.setSupportDomain(cell.findCellSupportDomain(mfNodes));
+			//cell.setSupportDomain(cell.findCellSupportDomain(mfNodes));
 			if (getGlobalAnalysisModel().getDominion() == 2) {
 				if (cell instanceof QuadrilateralCell) {
 					((QuadrilateralCell) cell).setListOfSegments(listOfSegments);
@@ -779,14 +789,13 @@ public class MfreeModel extends FemModel {
 			if (cell instanceof NodalIntegrationCell) {
 				((NodalIntegrationCell) cell).initBoundariesIntegrationPoints();
 			}
-			cell.setSupportDomain(cell.findCellSupportDomain(mfNodes, this.listOfSegments));
+			cell.setSupportDomain(cell.findCellSupportDomain(this.mfNodes, this.listOfSegments));
+			//cell.init();
 
-			//			cell.init();
-
-			//			// Find elements attached to each mesh free node
-			//			for (int ie = 0; ie < elem.getIncidence().size(); ie++) {
-			//				this.getMfreeNode(elem.getIncidence().get(ie).getLabel()).addElement(elem);
-			//			}
+			//// Find elements attached to each mesh free node
+			//for (int ie = 0; ie < elem.getIncidence().size(); ie++) {
+			//	this.getMfreeNode(elem.getIncidence().get(ie).getLabel()).addElement(elem);
+			//}
 
 			// Sets the list of coupling elements to this cell
 			if (getGlobalAnalysisModel().getDominion() == 2) {
@@ -823,14 +832,14 @@ public class MfreeModel extends FemModel {
 							((HexahedralCell) cell).setCouplingElement(couplingElement);
 						}
 						count++;
-						//						System.out.println("Coupling element " + ((QuadrilateralCell) cell).getCouplingElement().getLabel() + " belongs to cell " + cell.getLabel());
+						//System.out.println("Coupling element " + ((QuadrilateralCell) cell).getCouplingElement().getLabel() + " belongs to cell " + cell.getLabel());
 					} // endif
 				} while (j.hasNext() && !foundElement);
 			}
 
 			cell.init();
 
-			//			System.out.println();
+			//System.out.println();
 
 			// Evaluates the cell's nodes shape functions
 			MfreeShape mfShape = this.getMfreeShape();
@@ -838,9 +847,9 @@ public class MfreeModel extends FemModel {
 			for (int ie = 0; ie < cell.getIncidence().size(); ie++) {
 				MfreeNode node = this.getMfreeNode(cell.getIncidence().get(ie).getLabel());
 				if (node.getShapeFunctions() == null) {
-					//					System.out.print("N" + node.getLabel() + "(" + node.getSupportDomain().size() + ") ");
+					//System.out.print("N" + node.getLabel() + "(" + node.getSupportDomain().size() + ") ");
 					node.setShapeFunctions(mfShape.getShapeFunction(node.getPoint(), node.getSupportDomain(), node.getConnectedElement()));
-					//					node.setShapeFunctions(mfShape.getShapeFunction(node.getPoint(), node.getSupportDomain(), ((QuadrilateralCell) cell).getCouplingElement()));
+					//node.setShapeFunctions(mfShape.getShapeFunction(node.getPoint(), node.getSupportDomain(), ((QuadrilateralCell) cell).getCouplingElement()));
 				}
 			}
 		} // end while jm
@@ -866,30 +875,6 @@ public class MfreeModel extends FemModel {
 			boundaryCell.init();
 		}
 
-		// begin debug
-		//		int nx = 20;
-		//		double lx = 5.0;
-		//		double dx = lx / nx;
-		//		IPoint3d p = new IPoint3d(0.0, 0.5, 0.0);
-		//		MfreeShape mfShape = this.getMfreeShape();
-		//		QuadrilateralCell elem = new QuadrilateralCell();
-		////		MfreeNode node = this.getMfreeNode("11");
-		////		System.out.println("Connected element for node 11: " + node.getConnectedElement().getLabel());
-		//		for (int ix = 0; ix <= nx; ix++) {
-		//			double x = dx * ix;
-		//			p.setX(x);
-		////			IMatrix aux = mfShape.getShapeFunction(p, this.getMfreeNodesList(), node.getConnectedElement());
-		//			IMatrix aux = mfShape.getShapeFunction(p, this.getMfreeNodesList(), elem.getElementContainingPoint(p, getElementsList()));
-		//			IVector phi = new IVector(aux.getNumCol());
-		//			aux.getRow(1, phi); 
-		//			System.out.format("[ %6.2f, %6.2f] ", x, p.getY());
-		//			for (int ip = 0; ip < phi.getSize(); ip++) {
-		//				System.out.format("%10e ", phi.getElement(ip));
-		//			}
-		//			System.out.println();
-		//		}
-		// end debug
-
 	} // end init()
 
 	/** {@inheritDoc} */
@@ -898,18 +883,19 @@ public class MfreeModel extends FemModel {
 		this.setChanged();
 		this.hasChanged();
 		this.notifyObservers(this);
-		//		ListIterator<Element> elements = this.getElementsList().listIterator();
-		//		while (elements.hasNext()) {
-		//			Element elm = elements.next();
-		//			elm.update();
-		//		}
 
 		ListIterator<Element> cells = this.getMfreeElementsList().listIterator();
 		while (cells.hasNext()) {
 			Element cell = cells.next();
 			cell.update();
 		}
-
+		
+		// Update essential boundary elements
+		ListIterator<Element> boundaryElements = this.getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+		while (boundaryElements.hasNext()) {
+			Element bar = boundaryElements.next();
+			bar.update();
+		}
 	}
 
 	/** 

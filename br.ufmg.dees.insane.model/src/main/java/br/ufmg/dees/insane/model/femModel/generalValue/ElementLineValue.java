@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.model.femModel.shape.L4;
 
 /**
  * A class representing a distributed value.<br>
- * @author  Felício Barros, Phillipe Alves, Roque Pitangueira
+ * @author  Felï¿½cio Barros, Phillipe Alves, Roque Pitangueira
  * @since  May 2011
  */
 public class ElementLineValue extends ElementValue implements java.io.Serializable {
@@ -121,7 +121,8 @@ public class ElementLineValue extends ElementValue implements java.io.Serializab
 				elementRestAnalysisModelLabel = "Line_1D";
 				break;
 			case 2:
-				elementRestAnalysisModelLabel = "Line_2D";
+				//elementRestAnalysisModelLabel = "Line_2D";
+				elementRestAnalysisModelLabel = "Line_2D_PlaneStressMfree";
 				break;
 			case 3:
 				elementRestAnalysisModelLabel = "Line_3D";

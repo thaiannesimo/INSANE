@@ -100,7 +100,7 @@ public class Parametric extends SolidMech {
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix matrixT;
 			if (analysisModel instanceof ContactPointPlane) {
-				double angle = ((Bar) e).getOrietation();
+				double angle = ((Bar) e).getOrientation();
 				matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
 			} else {
 				matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
@@ -260,8 +260,8 @@ public class Parametric extends SolidMech {
 			
 			IMatrix matrixT;
 			if (analysisModel instanceof ContactPointPlane) {
-				double angle = ((Bar) e).getOrietation();
-				matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle , cartesianNodalCoordsMatrix);
+				double angle = ((Bar) e).getOrientation();
+				matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
 			} else {
 				matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			}
@@ -459,6 +459,30 @@ public class Parametric extends SolidMech {
 
 	@Override
 	public IVector getRNmComplementary(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getIncrementalCnm(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getTotalCnm(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getIncrementalRNmComplementary(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getTotalRNmComplementary(Element e) throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}

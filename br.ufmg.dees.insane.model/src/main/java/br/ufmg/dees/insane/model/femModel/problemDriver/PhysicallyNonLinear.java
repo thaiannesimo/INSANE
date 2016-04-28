@@ -77,7 +77,7 @@ public class PhysicallyNonLinear extends Parametric {
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix matrixT;
 			if (analysisModel instanceof ContactPointPlane) {
-				double angle = ((Bar) e).getOrietation();
+				double angle = ((Bar) e).getOrientation();
 				matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle , cartesianNodalCoordsMatrix);
 			} else {
 				matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
@@ -117,7 +117,7 @@ public class PhysicallyNonLinear extends Parametric {
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix matrixT;
 			if (analysisModel instanceof ContactPointPlane) {
-				double angle = ((Bar) e).getOrietation();
+				double angle = ((Bar) e).getOrientation();
 				matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle , cartesianNodalCoordsMatrix);
 			} else {
 				matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);

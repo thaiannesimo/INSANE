@@ -936,6 +936,7 @@ public abstract class AnalysisModel implements Serializable {
 		iams.add(new Heterosis());
 		iams.add(new Line_1D());
 		iams.add(new Line_2D());
+		iams.add(new Line_2D_PlaneStressMfree());
 		iams.add(new Line_3D());
 		iams.add(new ContactPointLine());
 		iams.add(new ContactPointPlane());
@@ -1080,6 +1081,9 @@ public abstract class AnalysisModel implements Serializable {
 		}
 		if (s.equals(Line_2D.class.getSimpleName())) {
 			return new Line_2D();
+		}
+		if (s.equals(Line_2D_PlaneStressMfree.class.getSimpleName())) {
+			return new Line_2D_PlaneStressMfree();
 		}
 		if (s.equals(Line_3D.class.getSimpleName())) {
 			return new Line_3D();

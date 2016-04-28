@@ -69,7 +69,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
-import br.ufmg.dees.insane.util.linearAlgebra.MatrizSkyline;
 import br.ufmg.dees.insane.util.linearAlgebra.SkylineMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -130,7 +129,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			}
 			IVector v = assembler.getNp();
 			sel.addToBVector(v);
-			sel.addToBVector(assembler.getEp());		
+			sel.addToBVector(assembler.getEp());
 			sel.addToBVector(this.getCupXp());
 
 			if (this.assembler.getModel() instanceof MfreeModel || this.assembler.getModel() instanceof HpCloudModel) {
@@ -142,25 +141,17 @@ public class SteadyState extends Solution implements Observer, Serializable {
 						f = ((MfreeAssembler) this.assembler).getRpm();
 					} else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
 						f = ((MfreeAssembler) this.assembler).getRNm();
-						IVector g = ((MfreeAssembler) this.assembler).getRpm();
-						g.sub(f);
-						System.out.println("Norma da diferenca f (RNm) Nitsche e Breno (Rpm) = " + g.norm());
 						f.add(((MfreeAssembler) this.assembler).getRNmComplementary());
 					}
 					sel.addToBVector(f);
 				}
 			}
-
+			
 			long startTime = System.currentTimeMillis();
 			IMatrix cuu = assembler.getCuu();
 			long endTime = System.currentTimeMillis();
-			//System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
+			System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
 			sel.setAMatrix(cuu);
-			
-//			cuu.dumpf("spy.txt");
-//			System.exit(0);
-//			cuu.dump("*** testing Babuska ***");
-//			cuu.dumps("NNZ = " + ((SparseMatrix) cuu).getNumberOfNonzeros());
 			
 			// Choice of the solver:
 			startTime = System.currentTimeMillis();
@@ -192,13 +183,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 				solverName = "preconditionedConjugateGradientsSolver";
 
-			} else if (this.getSolverType() == 8) { // Cholesky Skyline
-				IVector y = new IVector(sel.getBVector().getSize());
-				((MatrizSkyline) cuu).choleskyD((MatrizSkyline) cuu);
-				y.choleskyDBackSolve(cuu, sel.getBVector());
-				sel.setXVector(y);
-				solverName = "Cholesky Skyline";
-
 			} else if (this.getSolverType() == 9) { // LDL^T Skyline
 				sel.setXVector(((SkylineMatrix) cuu).ldltSolver(sel.getBVector(), 3));
 				solverName = "LDL^T Skyline";
@@ -215,7 +199,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				sel.setXVector(new IVector(w));
 				solverName = "SuiteSparse/umfpack";
 
-			} else if (this.getSolverType() == 201) { // SuiteSparse
+			} else if (this.getSolverType() == 201) { // SuiteSparse + Babuska
 				double[] w = new double[sel.getBVector().getSize()];
 				w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
 				sel.setXVector(new IVector(w));
@@ -228,7 +212,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
 			endTime = System.currentTimeMillis();			
 			System.out.println("Solver type: " + solverName + " took " + (endTime - startTime) + "ms");
-			System.out.println("Condition number is: " + cuu.cond2norm());
+//			System.out.println("Condition number is: " + cuu.cond2norm());
 			if (!(cuu instanceof SparseMatrix) && !(cuu instanceof SkylineMatrix) && !(cuu instanceof FlameMatrix)) {
 				IConsole.println("\nCondition number is: " + cuu.normInf() * cuu.inverse().normInf());
 			}
@@ -237,6 +221,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			}
 			IVector xuEn = sel.getXVector();
 			assembler.setXu(sel.getXVector());
+			
+			// TEMPORARY. It will be discarded after October 2016. // rps
+			//((MfreeAssembler) assembler).setXuMd();
+			//((MfreeAssembler) assembler).setXuMb();
+			//((MfreeAssembler) assembler).setXu1(sel.getXVector()); // put into the velocity field the mls parameters
+			// TEMPORARY. It will be discarded after October 2016. // rps
 			
 //			System.out.println("Displacement is:\n" + sel.getXVector());
 
@@ -629,6 +619,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				IVector forc = assembler.getE();
 				IConsole.println("Force = [" + forc + "]");
 				//System.out.println("Force = [" + forc + "]");
+						
 				forc.add(assembler.getN());
 				double strainEnergy = (desl.dot(forc)) / 2;
 				int nGL = forc.getSize();
@@ -775,7 +766,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 		int problemDimension = cN.getNumCol();
 		//
 		if (problemDimension == 2) {
-			if (e1.getAnalysisModel() instanceof GFemReissnerMindlinPlate){
+			if (e1.getAnalysisModel() instanceof GFemReissnerMindlinPlate) {
 				IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
 				displacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);	
 			//

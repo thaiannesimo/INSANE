@@ -266,4 +266,28 @@ public class FlatShell extends SolidMech {
 		return null;
 	}
 
+	@Override
+	public IMatrix getIncrementalCnm(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getTotalCnm(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getIncrementalRNmComplementary(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getTotalRNmComplementary(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

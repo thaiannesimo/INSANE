@@ -868,7 +868,7 @@ public abstract class EquivalentNodalValue {
 		IVector shapeFunction = shape.getShapeFunction(naturalCoords, cN);		
 		IMatrix matrixT;
 		if (analysisModel instanceof ContactPointPlane) {
-			double angle = ((Bar) this.element).getOrietation();
+			double angle = ((Bar) this.element).getOrientation();
 			matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle , cN);
 		} else {
 			matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cN);

@@ -647,11 +647,22 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 				v = ((MfreeAssembler) this.assembler).getQlm();
 			} else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
 				v = ((MfreeAssembler) this.assembler).getRpm();
+			} else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
+				v = ((MfreeAssembler) this.assembler).getRNm();
+				if (equilibriumType == (byte) 1) {
+//					v.add(((MfreeAssembler) this.assembler).getIncrementalRNmComplementary());
+					v.add(((MfreeAssembler) this.assembler).getRNmComplementary());
+				} else if (equilibriumType == (byte) 2) {
+//					v.add(((MfreeAssembler) this.assembler).getTotalRNmComplementary());
+					v.add(((MfreeAssembler) this.assembler).getRNmComplementary());
+				} else {
+//					v.add(((MfreeAssembler) this.assembler).getIncrementalRNmComplementary());
+					v.add(((MfreeAssembler) this.assembler).getRNmComplementary());
+				}
 			}
-
 			this.r.add(v);
 		}	
-
+		
 		this.rPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.r);
 
 		dxq.zero();
@@ -692,6 +703,11 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 			this.q.sub(this.r, this.f);
 			this.qPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.q);
 			
+			System.out.println("i  r  f  q");
+			for (int kk = 0; kk < r.getSize(); kk++) {
+				System.out.printf("%2d  %20.12e  %20.12e  %20.12e\n", (kk + 1), r.getElement(kk), f.getElement(kk), q.getElement(kk));	
+			}
+
 			setConvergence();
 			this.hasChanged();
 			this.setChanged();

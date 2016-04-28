@@ -2001,7 +2001,7 @@ public class IMatrix implements Serializable, Cloneable {
 			System.out.println(text);
 			for (int j = 0; j < this.getNumRow(); j++) {
 				for (int k = 0; k < this.getNumCol(); k++) {
-					System.out.format("  %12.9f  ", this.getElement(j, k));
+					System.out.format("%18.9e ", this.getElement(j, k));
 				}
 				System.out.println();
 			}

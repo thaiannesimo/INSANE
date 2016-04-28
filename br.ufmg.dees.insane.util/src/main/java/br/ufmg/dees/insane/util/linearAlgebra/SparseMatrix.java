@@ -200,9 +200,15 @@ public class SparseMatrix  extends IMatrix implements Serializable, Cloneable {
 		return suiteSparseSolver2(this.ap, this.ai, this.ax, b, x, info, control); 
 	}
 
+	/**
+	 * Returns an estimate of the condition number of this matrix, after solving 
+	 * the system of equation.
+	 * @return the condition number of this matrix.
+	 */
 	public double getConditionNumber() {
 		return info[67];
 	}
+	
 	/**
 	 * This method solves a linear system by the Babuska procedure TKT U = TF.
 	 * The internal linear systems are solved by the native sparse solver (umfpack).

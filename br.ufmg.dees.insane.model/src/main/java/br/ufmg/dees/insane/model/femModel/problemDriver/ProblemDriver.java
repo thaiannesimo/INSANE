@@ -130,6 +130,22 @@ public abstract class ProblemDriver implements Serializable {
 	public abstract IVector getRNm(Element e);
 	
 	/**
+	 * Mounts the problem equation's incremental form of the complementary force vector R (force restraints' vector for Nitsche's method).
+	 * @param e The element for which the vector will be mounted
+	 * @return a vector with the R values
+	 * @throws Exception 
+	 */
+	public abstract IVector getIncrementalRNmComplementary(Element e) throws Exception;
+	
+	/**
+	 * Mounts the problem equation's incremental form of the complementary force vector R (force restraints' vector for Nitsche's method).
+	 * @param e The element for which the vector will be mounted
+	 * @return a vector with the R values
+	 * @throws Exception 
+	 */
+	public abstract IVector getTotalRNmComplementary(Element e) throws Exception;
+	
+	/**
 	 * Mounts the problem equation's complementary force vector R (force restraints' vector for Nitsche's method).
 	 * @param e The element for which the vector will be mounted
 	 * @return a vector with the R values
@@ -167,6 +183,22 @@ public abstract class ProblemDriver implements Serializable {
 	 */
 	public abstract IMatrix getCnm(Element e) throws Exception;
 	
+	  /**
+     * Mounts the problem equation's incremental matrix Cnm from Nitsche's method.
+     * @param e The element for which the matrix will be mounted
+     * @return a matrix with the Cnm values
+     * @throws Exception An Exception can be thrown
+     */
+    public abstract IMatrix getIncrementalCnm(Element e) throws Exception;
+   
+    /**
+     * Mounts the problem equation's total matrix C from Nitsche's method.
+     * @param e The element for which the matrix will be mounted
+     * @return a matrix with the Cnm values
+     * @throws Exception An Exception can be thrown
+     */
+    public abstract IMatrix getTotalCnm(Element e) throws Exception;
+
 	/**
 	 * Mounts the problem equation's matrix beta.Nt.N (restraints' matrix for Nitsche Method).
 	 * @param e The element for which the matrix will be mounted
