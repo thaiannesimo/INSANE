@@ -1328,6 +1328,7 @@
 				<xs:element minOccurs="0" ref="ScalingFactor"/>
 				<xs:element minOccurs="0" ref="Strain"/>
 				<xs:element minOccurs="0" ref="Stress"/>
+				<xs:element minOccurs="0" ref="MasterDOFs"/>
 			</xs:all>
 		</xs:complexType>
 	</xs:element>
@@ -1355,6 +1356,7 @@
 	<xs:element name="ScalingFactor" type="xs:string"/>
 	<xs:element name="Strain" type="xs:string"/>
 	<xs:element name="Stress" type="xs:string"/>
+	<xs:element name="MasterDOFs" type="xs:string"/>
 	
 	<!-- ************************************************************************************************************************** -->
 	<!-- XML Schema for ELEMENT_LIST -->

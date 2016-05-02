@@ -153,6 +153,14 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	
 	/** The nodal cloud. */
 	public static final String CLOUD = "CLOUD";
+	
+	/**
+	 * The key for possible master-slave restraints of this Node. 
+	 * False indicates the there is no master-slave relation for the 
+	 * considered dof. Otherwise, a string indicates which node is the 
+	 * master for the dof of the present node.
+	 */
+	public static final String MASTER_SLAVE_DOF = "MASTER_SLAVE_DOF";
 
 	/** 
 	 * The angle between the local X axis and the global X axis.<p>

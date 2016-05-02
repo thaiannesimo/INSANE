@@ -435,6 +435,13 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 	/** Variable used to determine whether the data to be written in the XML document relate to the input data. */
 	private boolean inputData = false;
+	
+	/**
+	 * Variable used to determine if master-slave relations between 
+	 * dofs are being used. In this case, the proper assembler must 
+	 * be called in ui.rich.solution.SolverClass
+	 */
+	private boolean mfcMasterSlave = false;
 
 	/**
 	 * Initialize this persistence.
@@ -1871,6 +1878,36 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									}
 									node.setNodeValues(Node.RESTRAINTS, bpv);
 								} // end of Read "<Restraints ...>"
+								
+								// Read "<MasterDOFs ...>"
+								/*
+								 * String for the assignment of master-slave relation between degrees 
+								 * of freedom. The number of input values is the same of the restraints. 
+								 * A false value means that no master-slave relation exists for the 
+								 * considered DOF. Otherwise, the name of the master node related to this 
+								 * one must be informed. Ex: 
+								 * <MasterDOFs>false 3</MasterDOFs> indicates that the first dof has no 
+								 * master-slave relation, while the second dof is related to the same of 
+								 * the node "3".
+								 * 
+								 * Works only for linear and omogeneous relations, with no multiple 
+								 * slave relations.
+								 */
+								//TODO eventually generalize the approach
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "MasterDOFs"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									StringPointValues spv = new StringPointValues();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									String tokenValue;
+									for (int i = 0; i < cont; i++) {
+										tokenValue = stk.nextToken();
+										spv.addPointValue(tokenValue);
+									}
+									this.setMfcMasterSlave(true);
+									node.setNodeValues(Node.MASTER_SLAVE_DOF, spv);
+								} // end of Read "<MasterDOFs ...>"
 
 								// Read "<Stiffness ...>"
 								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, this.getModel().getProblemDriver().getCoefficientCLabel()));
@@ -13234,6 +13271,20 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 	 */
 	public void setId(String id) {
 		this.id = id;
+	}
+
+	/**
+	 * @return the mfcMasterSlave
+	 */
+	public boolean isMfcMasterSlave() {
+		return mfcMasterSlave;
+	}
+
+	/**
+	 * @param mfcMasterSlave the mfcMasterSlave to set
+	 */
+	public void setMfcMasterSlave(boolean mfcMasterSlave) {
+		this.mfcMasterSlave = mfcMasterSlave;
 	}
 }
 
