@@ -87,6 +87,7 @@ public class FemAssemblerMFCMasterSlave extends FemAssembler {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.assembler.FemAssembler#setXu(br.ufmg.dees.insane.util.linearAlgebra.IVector)
 	 */
+	//TODO Maybe this modification is not necessary?
 	@Override
 	public void setXu(IVector xu) {
 		Node node;
@@ -153,7 +154,7 @@ public class FemAssemblerMFCMasterSlave extends FemAssembler {
 				if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) == 0 && node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF)) {
 					String masterLabel = node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i);
 					int masterEq = this.getModel().getNode(masterLabel).getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-					node.getNodeValues(Node.MASTER_SLAVE_DOF).setPointValueAsInt(i, masterEq);
+					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, masterEq);
 				}
 			}
 		}
