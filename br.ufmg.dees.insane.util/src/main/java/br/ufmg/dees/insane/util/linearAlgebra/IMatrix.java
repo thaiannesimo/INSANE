@@ -1576,7 +1576,8 @@ public class IMatrix implements Serializable, Cloneable {
 	public final void scale(double s) {
 		for (int i = 0; i < this.getNumRow(); i++) {
 			for (int j = 0; j < this.getNumCol(); j++) {
-				this.matrix[i][j] = this.matrix[i][j] * s;
+				//this.matrix[i][j] = this.matrix[i][j] * s;
+				this.setElement(i, j, this.getElement(i, j) * s);
 			}
 		}
 	}

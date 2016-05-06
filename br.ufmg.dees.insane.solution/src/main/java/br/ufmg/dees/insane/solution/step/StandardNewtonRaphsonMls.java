@@ -623,10 +623,10 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 			q.sub(r, this.f);
 			this.qPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.q);
 
-			System.out.println("i  r  f  q");
-			for (int kk = 0; kk < r.getSize(); kk++) {
-				System.out.printf("%2d  %20.12e  %20.12e  %20.12e\n", (kk + 1), r.getElement(kk), f.getElement(kk), q.getElement(kk));	
-			}
+//			System.out.println("i  r  f  q");
+//			for (int kk = 0; kk < r.getSize(); kk++) {
+//				System.out.printf("%2d  %20.12e  %20.12e  %20.12e\n", (kk + 1), r.getElement(kk), f.getElement(kk), q.getElement(kk));	
+//			}
 
 			setConvergence();
 			this.hasChanged();
