@@ -160,11 +160,15 @@ public class MfreeAssembler extends FemAssembler {
 			kr.add(this.getCpm());
 			kr.write("depois Penalty");
 		} else if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
-			kr.write("antes Nitsche");
+			long startTime = System.currentTimeMillis();
+			System.out.println("kr (1) maximum eigenvalue = " + kr.norm2());
+			long endTime = System.currentTimeMillis();
+			System.out.printf("\nAutovalor de CUU(%6d x %6d) took %d ms\n", kr.getNumRow(), kr.getNumRow(), (endTime - startTime));
+//			kr.write("antes Nitsche");
 			kr.add(this.getCpn());
-			kr.write("depois penalidade Nitsche");
+//			kr.write("depois penalidade Nitsche");
 			kr.add(this.getCnm());
-			kr.write("depois de CNm");
+//			kr.write("depois de CNm");
 		}
 
 		return kr;

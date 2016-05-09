@@ -64,7 +64,7 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
 	protected native double[] flameLU(double[] a, double[] x, double[] b, int m, int nb);
 	
 	/**
-	 * 
+	 * Matrix condition number (2 norm). Uses the SVD native method from libFlame.
 	 * @param a The square matrix
 	 * @param m The number of rows of matrix A.
 	 * @param n The number of coluns of matrix A.
@@ -72,6 +72,16 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
 	 */
 	protected native double flameSvdCond2Norm(double[] a, int m, int n);
 	
+	/**
+	 * Matrix condition number (2 norm). Uses the SVD native method from libFlame.
+	 * @param a The square matrix
+	 * @param m The number of rows of matrix A.
+	 * @param n The number of coluns of matrix A.
+	 * @return the largest singular value.
+	 */
+	protected native double flameSvdNorm2(double[] a, int m, int n);
+
+	// Load libraries
 	static {
 		System.out.println(System.getProperty("os.name") + "-" + System.getProperty("os.arch"));
 		if (System.getProperty("os.name").trim().toLowerCase().contains("windows")) { // Windows x64 or x32
@@ -257,19 +267,36 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
 	}
 	
 	/**
-	 * LU Solve utilizing FLAME Library One or more Linear problems; this method takes the Imatrix and the permutation vector produced and solves the
-	 * equation (LU)*x = b by placing the solution vector x into this vector. This vector should be the same length or longer than b.
-	 * @param b The b IMatrix in the equation A*x = b
-	 * @param x The x IMatrix in the equation Ax=b;
-	 */
-	
-	/**
 	 * Matrix condition (2 norm).
-	 * 
+	 * Uses the SVD native method from libFlame.
 	 * @return ratio of largest to smallest singular value.
 	 */
 	@Override
 	public double cond2norm() {
 		return flameSvdCond2Norm(this.flameVector, this.getNumRow(), this.getNumCol());
+	}
+	
+	/**
+	 * Two norm.
+	 * Uses the SVD native method from libFlame.
+	 * @return maximum singular value.
+	 */
+	@Override
+	public double norm2() {
+		return flameSvdNorm2(this.flameVector, this.getNumRow(), this.getNumCol());
+	}
+
+	/**
+	 * Scales this matrix by the scale factor s.
+	 * 
+	 * @param s the scalar value
+	 */
+	@Override
+	public void scale(double s) {
+		for (int j = 0; j < this.getNumCol(); j++) {
+			for (int i = 0; i < this.getNumRow(); i++) {
+				this.setElement(i, j, this.getElement(i, j) * s);
+			}
+		}
 	}
 }

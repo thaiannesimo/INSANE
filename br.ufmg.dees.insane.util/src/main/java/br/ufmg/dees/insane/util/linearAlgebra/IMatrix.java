@@ -1573,7 +1573,7 @@ public class IMatrix implements Serializable, Cloneable {
 	 * 
 	 * @param s the scalar value
 	 */
-	public final void scale(double s) {
+	public void scale(double s) {
 		for (int i = 0; i < this.getNumRow(); i++) {
 			for (int j = 0; j < this.getNumCol(); j++) {
 				//this.matrix[i][j] = this.matrix[i][j] * s;
