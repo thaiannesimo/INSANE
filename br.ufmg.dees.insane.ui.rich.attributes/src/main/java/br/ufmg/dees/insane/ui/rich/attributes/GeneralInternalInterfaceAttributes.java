@@ -94,6 +94,7 @@ import br.ufmg.dees.insane.commons.command.ShowFacesLabelCommand;
 import br.ufmg.dees.insane.commons.command.ShowSelectionCommand;
 import br.ufmg.dees.insane.commons.command.ShowVerticesCoordsCommand;
 import br.ufmg.dees.insane.commons.command.ShowVerticesLabelCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.SetDistributionFunctionCommand;
 import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomCommand;
 import br.ufmg.dees.insane.commons.command.ZoomExtentsCommand;
@@ -213,7 +214,8 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	
 	private Command cmdEnrichmentList = new CreateEnrichmentCommand(this);
 	private Command cmdDiscontinuityList = new CreateDiscontinuityCommand(this);
-
+	//Adicionando o comando 
+	private Command cmdFunctions = new SetDistributionFunctionCommand(this);
 	// Element Attribute Commands
 	private Command cmdElementConcLoad = new ElementsConcentradedLoadsCommand(this);
 	private Command cmdElementLineLoads = new ElementsDistributedLoadsCommand(this);
@@ -462,7 +464,10 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private static JToolBar secmatToolBar = new JToolBar();
 	private static CmdButton btnSectionList = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Section.gif")));
 	private static CmdButton btnMaterialList = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
-
+	private static CmdButton btnfunctions = new CmdButton(" F");
+	
+	
+	
 	private static JToolBar modelToolBar = new JToolBar();
 	private static CmdButton btnCheckData = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
 	private static CmdButton btnExportXMLFem = new CmdButton("E");
@@ -1776,6 +1781,15 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 			btnDiscontinuityList.removeListeners();
 			btnDiscontinuityList.setCommand(cmdDiscontinuityList);
 			btnDiscontinuityList.addActionListener(this);
+			
+			
+			// Adiconando o botão F
+			secmatToolBar.add(btnfunctions);
+			setDimensionButtons(btnfunctions);
+			btnfunctions.removeListeners();
+			btnfunctions.setCommand(cmdFunctions);
+			btnfunctions.addActionListener(this);
+			
 		}		
 		
 		return secmatToolBar;

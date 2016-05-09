@@ -59,6 +59,7 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunction;
 
 /**
  * A class to represent a general combination between the classes of the fem model, analysis model,
@@ -91,10 +92,11 @@ public abstract class Combinable implements Serializable {
 	private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;	
 	private HashMap<String, EnrichmentType> enrichmentMap;
 	private HashMap<String, LinkedList<Vertex>> discontinuityMap;
-
+	private HashMap<String, Double> functionsMap;
+	
 	private HashMap<String, Object> solutionMap;
 
-	private ArrayList<Loading> loadings;
+	protected ArrayList<Loading> loadings;
 	private ArrayList<LoadCase> loadCases;
 	private ArrayList<LoadCombination> loadCombinations;
 
@@ -117,7 +119,40 @@ public abstract class Combinable implements Serializable {
 	protected ArrayList getValidIterativeStrategyFromINSANE() {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
+	
+	
+	
+	@SuppressWarnings("rawtypes")
+	protected ArrayList getValidFunctionsFromINSANE() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	
+	/**
+	 * @return the DistributionMapKeys
+	 */
+	public ArrayList<String> getDistributionFunctionsKeys() {
+		ArrayList<String> list = new ArrayList<String>();
+		//list.add
+	list.addAll(functionsMap.keySet());
+		return list;
+	}
+	
+	
+	
 
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	/**
 	 * @return the analysis type list.
 	 */
@@ -386,6 +421,17 @@ public abstract class Combinable implements Serializable {
 		return types;
 	}
 	
+	
+	/**
+	 * The method gets all types of constitutive models available for the Combinable.
+	 * @return a list of labels of all types of constitutive models
+	 */
+	public String[] getStaticDistributionfunctionLabel() {
+		String[] functionslabels = DistributionFunction.getArrayfunctionsName();
+		return functionslabels;
+	}
+	
+	
 	/**
 	 * The method gets the specified Analysis Model.
 	 * @param s the name of the Analysis Model to get
@@ -419,6 +465,8 @@ public abstract class Combinable implements Serializable {
 			return new PlaneStaticAnalysis();
 		} else if (s.equals("Plate Static Linear Analysis")) {
 			return new PlateStaticLinearAnalysis();		
+		} else if (s.equals("Non Local Static Analysis")) {
+			return new NonLocalStaticAnalysis();		
 		}
 		return null;
 	}
@@ -442,6 +490,8 @@ public abstract class Combinable implements Serializable {
 			return new PlaneStaticAnalysis(analysisModelLabel);
 		} else if (combinableLabel.equals("Plate Static Linear Analysis")) {
 			return new PlateStaticLinearAnalysis(analysisModelLabel);		
+		}else if (combinableLabel.equals("Non Local Static Analysis")) {
+			return new NonLocalStaticAnalysis(analysisModelLabel);		
 		}
 		return null;
 	}
@@ -467,6 +517,7 @@ public abstract class Combinable implements Serializable {
 		ArrayList<String> s = new ArrayList<String>();
 		s.add("Plane Static Analysis");
 		s.add("Plate Static Linear Analysis");		
+		s.add("Non Local Static Analysis");
 		return s;
 	}
 	
@@ -1042,5 +1093,7 @@ public abstract class Combinable implements Serializable {
 	public InelasticLaw createInelasticLaw(String description, HashMap<String, Double> parameters) {
 		return InelasticLaw.createInstance(description, parameters);
 	}
+
+	
 
 }

@@ -7881,7 +7881,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			elmDistFunc.addChild(elmDimL);
 
 			// Creating element "Constant"
-			OMElement elmCons = fac.createOMElement("DimL", "http://www.dees.ufmg.br", null);
+			OMElement elmCons = fac.createOMElement("Constant", "http://www.dees.ufmg.br", null);
 
 			if (distFunc instanceof GaussianDistribution) {
 				elmCons.addChild(fac.createOMText(String.valueOf(distFunc.getConstant())));

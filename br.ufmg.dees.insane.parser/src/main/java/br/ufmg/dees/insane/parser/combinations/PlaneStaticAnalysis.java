@@ -1819,5 +1819,26 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 	public void setOnlyOneCrack(boolean onlyOneCrack) {
 		this.onlyOneCrack = onlyOneCrack;
 	}
+
+	
+	public HashMap<String, Double> getFunctionsMap() {
+		return null;
+	}
+
+	
+//	public void setLoadings(ArrayList<Loading> loadings) {
+//		super.setLoadings(loadings);
+//	}
+//	
+//	
+//	public void setLoadCombinations(ArrayList<LoadCombination> loadCombinations) {
+//		super.setLoadCombinations(loadCombinations);
+//	}
+//	
+//	
+//	public void setLoadCases(ArrayList<LoadCase> loadCases) {
+//		super.setLoadCases(loadCases);
+//	}
+
 	
 }

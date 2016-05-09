@@ -786,6 +786,27 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "dlgMaterial_msg14", "This material is being used, can not be removed!" },
 			{ "dlgMaterial_msg15", "None" },
 
+			
+			
+			// Descricao das funcoes de enriquecimento nao locais
+			{ "dlgNonLocalFunction_msg0", "Statics Non Linear Functions" },
+			{ "dlgNonLocalFunction_msg1", "Functions Media" },
+			{ "dlgNonLocalFunction_msg2", "Included in Model" },
+			{ "dlgNonLocalFunction_msg3", "Properties" },
+			{ "dlgNonLocalFunction_msg4", "Options" },
+			{ "dlgNonLocalFunction_msg5", "Description" },
+			{ "dlgNonLocalFunction_msg6", "Value" },
+			{ "dlgNonLocalFunction_msg7", "Remove the function  " },
+			{ "dlNonLocalFunction_msg8", "New function" },
+			{ "dlgNonLocalFunction_msg9", "Function Label" },
+			{ "dlgNonLocalFunction_msg10", "A function with this name already exist." },
+			{ "dlgvNonLocalFunction_msg11", "This field needs a real number." },
+			{ "dlgNonLocalFunction_msg12", "Not defined yet." },
+			{ "dlgNonLocalFunction_msg13", "The function wasn't defined yet!" },
+			{ "dlgNonLocalFunction_msg14", "This function is being used, can not be removed!" },
+			{ "dlgNonLocalFunction_msg15", "None" },
+			
+			
 			// Enrichment Dialog
 			{ "dlgEnrichment_msg0", "Polynomial" },
 			{ "dlgEnrichment_msg1", "Global-Local" },
@@ -1364,7 +1385,23 @@ public class UiRichPrep extends ListResourceBundle {
 
 			// Make FemModelCommand
 			{ "cmdMakeFEM_msg1", "The Finite Elements Model was created." + "\nTo solution, press the button [PROCESSOR]." }, { "cmdMakeFEM_msg2", "The INSANE isn't able to process " + "\nmodels with combined elements." },
-
+			{ "dlgMaterial_msg0", "Material" },
+			{ "dlgFunction_msg1", "Functions Media" },
+			{ "dlgFunction_msg2", "Included in Model" },
+			{ "dlgMaterial_msg3", "Properties" },
+			{ "dlgMaterial_msg4", "Options" },
+			{ "dlgFunction_msg5", "Static distribution Functions" },
+			{ "dlgMaterial_msg6", "Value" },
+			{ "dlgMaterial_msg7", "Remove the material:  " },
+			{ "dlgMaterial_msg8", "New material" },
+			{ "dlgMaterial_msg9", "Name" },
+			{ "dlgMaterial_msg10", "A material with this name already exist." },
+			{ "dlgMaterial_msg11", "This field needs a real number." },
+			{ "dlgMaterial_msg12", "Not defined yet." },
+			{ "dlgMaterial_msg13", "The materials wasn't defined yet!" },
+			{ "dlgMaterial_msg14", "This material is being used, can not be removed!" },
+			{ "dlgMaterial_msg15", "None" },
+			
 	// ------------------------------------------------------------------------------
 	// END OF LOCALIZED KEY/VALUE PAIRS
 	};

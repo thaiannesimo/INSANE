@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.util.statistics.distributionFunction;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -39,6 +41,11 @@ public class StepDistribution extends DistributionFunction {
 	 */
 	public StepDistribution() {
 
+	}
+	
+	public StepDistribution(double dimL, double constant){
+		this.setDiml(dimL);
+		this.setConstant(constant);
 	}
 
 	/**
@@ -68,5 +75,22 @@ public class StepDistribution extends DistributionFunction {
 			alpha = 0.0;
 		}
 		return alpha;
+	}
+	@Override
+	public HashMap<String, Double> getParametersMap() {
+		HashMap<String, Double> parametersMap = new HashMap<String, Double>();
+		parametersMap.put(DistributionFunction.L, this.getDimL());
+		parametersMap.put(DistributionFunction.K, this.getConstant());
+		return parametersMap;
+	}
+	
+	@Override
+	public void setParameters(Double[] parameters) {
+		this.setConstant(parameters[0]);
+		  this.setDiml(parameters[1]);
+		  System.out.println(this.getClass().getSimpleName());
+		  System.out.println(" a constante é " + parameters[0]);
+		  System.out.println(" o L  é " + parameters[1]);
+		
 	}
 }

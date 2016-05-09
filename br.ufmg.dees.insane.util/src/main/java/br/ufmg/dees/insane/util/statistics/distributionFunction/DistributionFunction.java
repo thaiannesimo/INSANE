@@ -25,6 +25,9 @@
  */
 package br.ufmg.dees.insane.util.statistics.distributionFunction;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -37,6 +40,12 @@ public abstract class DistributionFunction {
 	private IPoint3d origin;
 	private double diml;
 	private double constant;
+	
+	/** Chave relativa ao valor do raio de influencia da funcao */
+	public static final String L = "L";
+	
+	/** Chave relativa ao valor da constante que muda a suavidade da curva*/
+	public static final String K = "K";
 	
 	/** The method returns the alpha value.
 	 * @param dist the parameter distance from the "origin" point.
@@ -90,6 +99,42 @@ public abstract class DistributionFunction {
 	 */
 	public void setConstant(double cstk) {
 		this.constant = cstk;
+	}
+
+	public abstract HashMap<String, Double> getParametersMap();
+	
+	
+	public abstract void setParameters(Double[] parameters);
+	
+	/**
+	 * Generates a list of the functions model.
+	 */
+	public static ArrayList<DistributionFunction> getInstanciables() {
+		ArrayList<DistributionFunction> functionsList = new ArrayList<DistributionFunction>();
+    	functionsList.add(new GaussianDistribution(0.0,1.0));
+		functionsList.add(new BellDistribution(0.0, 1.0));
+		functionsList.add(new ConstantDistribution(0.0, 1.0));
+		functionsList.add(new LinearDistribution(0.0));
+		functionsList.add(new StepDistribution(0.0, 1.0));
+		return functionsList;
+	}
+	
+
+	
+	
+	public static String [] getArrayfunctionsName(){
+		String [] functionslabel = new String[5];
+		functionslabel[0]= "BellDistribution";
+		functionslabel[1]= "ConstantDistribution";
+		functionslabel[2]= "GaussianDistribution";
+		functionslabel[3]= "StepDistribution";
+		functionslabel[4]= "LinearDistribution";
+		return functionslabel;
+	}
+	public static Object getNameOfInstance(String label) {
+		
+		// TODO Auto-generated method stub
+		return null;
 	}
 	
 }

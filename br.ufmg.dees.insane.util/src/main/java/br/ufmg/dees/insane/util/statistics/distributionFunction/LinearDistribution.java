@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.util.statistics.distributionFunction;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -39,6 +41,10 @@ public class LinearDistribution extends DistributionFunction {
 	 */
 	public LinearDistribution() {
 
+	}
+	
+	public LinearDistribution(double dimL){
+		this.setDiml(dimL);
 	}
 
 	/**
@@ -55,5 +61,20 @@ public class LinearDistribution extends DistributionFunction {
 		}
 		return alpha;
 	}
+	@Override
+	public HashMap<String, Double> getParametersMap() {
+		HashMap<String, Double> parametersMap = new HashMap<String, Double>();
+		parametersMap.put(DistributionFunction.L, this.getDimL());
+		return parametersMap;
+	}
+	
+	
+	@Override
+	public void setParameters(Double[] parameters) {
+		  this.setDiml(parameters[0]);
+		  System.out.println(" Pegou os valores corretos");
+		
+	}
+
 
 }

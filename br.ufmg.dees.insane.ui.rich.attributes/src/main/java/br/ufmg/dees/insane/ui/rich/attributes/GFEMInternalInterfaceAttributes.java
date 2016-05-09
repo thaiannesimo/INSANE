@@ -121,6 +121,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.ShowNodalLoadsCommand
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.VerifyDataConsistenceCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.VisibleLoadCombinationCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CreateMaterialCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.SetDistributionFunctionCommand;
 
 /**
  * This class makes an Intenalframe for a Desktop.
@@ -145,7 +146,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	private Command cmdSaveFileAs = new SaveFileAsAttributesCommand(this);
 	private Command cmdClose; // = new CloseCommand(this);
 	private Command cmdExit; // = new ExitCommand(this);
-
+    
 	// Windows Commands
 	private Command cmdTileView; // = new TileViewCommand(this);
 	private Command cmdCascadeView; // = new CascadeViewCommand(this);
@@ -226,7 +227,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	private Command cmdLoadCases = new LoadCaseCommand(this);
 	private Command cmdChooseLoadingsToShow = new VisibleLoadCombinationCommand(this);
 	private Command cmdListElements = new ListElementsCommand(this);
-
+	private Command cmdFunctions = new SetDistributionFunctionCommand(this);
 	private Command cmdEnrichmentList = new CreateEnrichmentCommand(this);
 
 	private Command cmdCheckData = new VerifyDataConsistenceCommand(this);
@@ -342,11 +343,13 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	private static CmdMenu itemElemAttr = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElmAttributes16.gif")));
 	private static CmdMenu itemModelMatList = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
 	private static CmdMenu itemModelSecList = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Section.gif")));
+//	private static CmdMenu itemNonLocalAnalysys = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/nonLocalAnalysis.gif")));
 	private static CmdMenu itemElemEndReleases = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Liberation16.gif")));
 	private static CmdMenu itemElemTempChanges = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TempChange16.gif")));
 	private static CmdMenu itemElemPreStrains = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PreStrains16.gif")));
 	private static CmdMenu itemElemIniEqNForce = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/IniEqForce16.gif")));
 	private static CmdMenu itemModelEnrList = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
+	
 
 	// Menu Loads
 	private static JMenu menuLoads = new JMenu();
@@ -365,7 +368,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	private static CmdButton btnSaveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
 	private static CmdButton btnUndo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
 	private static CmdButton btnRedo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));
-
+   
 	// ToolBar Zoom
 	private static JToolBar zoomToolBar = new JToolBar();
 	private static CmdButton btnZoomExtents = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
@@ -440,7 +443,9 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	private static CmdButton btnSectionList = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Section.gif")));
 	private static CmdButton btnMaterialList = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
 	private static CmdButton btnEnrichmentList = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
-
+	private static CmdButton btnfunctions = new CmdButton(" F ");
+	
+	
 	private static JToolBar modelToolBar = new JToolBar();
 	private static CmdButton btnCheckData = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
 	private static CmdButton btnExportXMLFem = new CmdButton("E");
@@ -844,7 +849,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		itemElemTempChanges.setText(bundle.getString("uiFem_TempChanges"));
 		itemElemPreStrains.setText(bundle.getString("uiFem_PreStrains"));
 		itemElemIniEqNForce.setText(bundle.getString("uiFem_IniEquiNodeForces"));
-
+		
 		itemModelEnrList.setText(bundle.getString("uiFem_EnrichmentList"));
 
 		elmToolBar.setName(bundle.getString("uiFem_Element"));
@@ -858,7 +863,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		secmatToolBar.setName(bundle.getString("uiSecMatToolBar"));
 		btnMaterialList.setToolTipText(bundle.getString("uiFem_MaterialList"));
 		btnSectionList.setToolTipText(bundle.getString("uiFem_SectionList"));
-
+		btnfunctions.setToolTipText("Non Local Analysis");
 		btnEnrichmentList.setToolTipText(bundle.getString("uiFem_EnrichmentList"));
 
 		// Menu Loads
@@ -1524,7 +1529,8 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		btnRedo.setCommand(((InsaneInterface) this.getOwner()).getRedoCmd());
 		btnRedo.addActionListener(this);
 		btnRedo.setEnabled(false);
-
+		
+		
 		fileToolBar.addSeparator();
 
 		fileToolBar.add(btnMdlViews);
@@ -1669,6 +1675,14 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		btnEnrichmentList.removeListeners();
 		btnEnrichmentList.setCommand(cmdEnrichmentList);
 		btnEnrichmentList.addActionListener(this);
+		
+		
+		secmatToolBar.add(btnfunctions);
+		setDimensionButtons(btnfunctions);
+		btnfunctions.removeListeners();
+		btnfunctions.setCommand(cmdFunctions);
+		btnfunctions.addActionListener(this);
+		
 
 		secmatToolBar.add(btnSectionList);
 		setDimensionButtons(btnSectionList);

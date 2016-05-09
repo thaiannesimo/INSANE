@@ -774,6 +774,27 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "dlgMaterial_msg14", "This material is being used, can not be removed!" },
 			{ "dlgMaterial_msg15", "None" },
 
+
+			
+			// Descricao das funcoes de enriquecimento nao locais
+			{ "dlgNonLocalFunction_msg0", "Statics Non Linear Functions" },
+			{ "dlgNonLocalFunction_msg1", "Functions Media" },
+			{ "dlgNonLocalFunction_msg2", "Included in Model" },
+			{ "dlgNonLocalFunction_msg3", "Properties" },
+			{ "dlgNonLocalFunction_msg4", "Options" },
+			{ "dlgNonLocalFunction_msg5", "Description" },
+			{ "dlgNonLocalFunction_msg6", "Value" },
+			{ "dlgNonLocalFunction_msg7", "Remove the function  " },
+			{ "dlNonLocalFunction_msg8", "New function" },
+			{ "dlgNonLocalFunction_msg9", "Function Label" },
+			{ "dlgNonLocalFunction_msg10", "A function with this name already exist." },
+			{ "dlgvNonLocalFunction_msg11", "This field needs a real number." },
+			{ "dlgNonLocalFunction_msg12", "Not defined yet." },
+			{ "dlgNonLocalFunction_msg13", "The function wasn't defined yet!" },
+			{ "dlgNonLocalFunction_msg14", "This function is being used, can not be removed!" },
+			{ "dlgNonLocalFunction_msg15", "None" },
+
+
 			// Enrichment Dialog
 			{ "dlgEnrichment_msg0", "Polynomial" },
 			{ "dlgEnrichment_msg1", "Global-Local" },

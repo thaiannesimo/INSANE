@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.util.statistics.distributionFunction;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -33,7 +35,14 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @since October 2010 (11/10/2010)
  */
 public class ConstantDistribution extends DistributionFunction {
-
+	public ConstantDistribution (){
+		
+	}
+	
+	public ConstantDistribution(double dimL, double constant){
+		this.setDiml(dimL);
+		this.setConstant(constant);
+	}
 	/**
 	 * The method returns the alpha value.
 	 * @param point the parameter distance from the "origin" point.
@@ -48,5 +57,19 @@ public class ConstantDistribution extends DistributionFunction {
 		}
 		return alpha;
 	}
-
+	@Override
+	public HashMap<String, Double> getParametersMap() {
+		HashMap<String, Double> parametersMap = new HashMap<String, Double>();
+		parametersMap.put(DistributionFunction.L, this.getDimL());
+		parametersMap.put(DistributionFunction.K, this.getConstant());
+		return parametersMap;
+	}
+	
+	@Override
+	public void setParameters(Double[] parameters) {
+		this.setConstant(parameters[0]);
+		  this.setDiml(parameters[1]);
+		  System.out.println(" Pegou os valores corretos");
+		
+	}
 }

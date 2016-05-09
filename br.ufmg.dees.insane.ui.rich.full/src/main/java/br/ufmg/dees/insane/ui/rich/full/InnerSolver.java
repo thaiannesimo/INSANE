@@ -64,7 +64,7 @@ public class InnerSolver extends Thread {
 			pXML.getModel().addObserver(pXML);
 			Iterator<LoadCombination> it = pXML.getModel().getLoadCombinationsList().iterator();
 			while (it.hasNext()) {
-				a.assignInitialState();
+				//a.assignInitialState();
 				LoadCombination loadCombination = it.next();
 				pXML.getSolution().setLoadCombination(loadCombination);
 				PersistenceAsXML.setData(intFrame.getCombinable().getDegenerationsDataStructureMap());

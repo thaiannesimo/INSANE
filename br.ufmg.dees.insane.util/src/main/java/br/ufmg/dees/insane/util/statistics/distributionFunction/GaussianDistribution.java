@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.util.statistics.distributionFunction;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -44,6 +46,14 @@ public class GaussianDistribution extends DistributionFunction {
 	public GaussianDistribution() {
 
 	}
+	
+	/**
+	 * The constructor of this class..
+	 */
+	public GaussianDistribution(double dimL, double constant){
+		this.setDiml(dimL);
+		this.setConstant(constant);
+	}
 
 	/**
 	 * The method returns the alpha value.
@@ -59,5 +69,21 @@ public class GaussianDistribution extends DistributionFunction {
 		}
 		return alpha;
 	}
-
+	
+	@Override
+	public HashMap<String, Double> getParametersMap() {
+		HashMap<String, Double> parametersMap = new HashMap<String, Double>();
+		parametersMap.put(DistributionFunction.L, this.getDimL());
+		parametersMap.put(DistributionFunction.K, this.getConstant());
+		return parametersMap;
+	}
+	
+	
+	@Override
+	public void setParameters(Double[] parameters) {
+		this.setConstant(parameters[0]);
+		  this.setDiml(parameters[1]);
+		  System.out.println(" Pegou os valores corretos");
+		
+	}
 }
