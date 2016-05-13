@@ -89,16 +89,37 @@ public abstract class AnalysisModel implements Serializable {
 	 */
 	public abstract IMatrix getDualInternalVariablesOperator(IMatrix e);
 
+	
 	/**
-	 * Mounts the fourth order tensor of the material properties for the analysis model type.
+	 * Mounts the constitutive operator for the analysis model type, using the 
+	 * informed matrix of material properties. The operator is represented by a fourth-order 
+	 * tensor for a classic continuum. In case of a generalized continuum, the dimension of the 
+	 * tensor depends on the peculiar continuum model.
 	 * 
 	 * @param e The matrix of material properties.
-	 * @return The tensor representing the transformation between dual internal variable and the internal variable (D)
+	 * @return The tensor representing the transformation between the dual internal 
+	 * 			variables tensor and the internal variables tensor.
 	 */
 	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 
+	/**
+	 * METHOD FOR GENERALIZED CONTINUA
+	 * Mounts one of the constitutive operators for the analysis model type, using the informed 
+	 * matrix of material properties. The operator is represented by a fourth-order tensor, 
+	 * with dimension dependent on the specific operator of the peculiar generalized continuum 
+	 * considered.
+	 * 
+	 * @param e The matrix of material properties.
+	 * @param n The index that identifies the constitutive operator.
+	 * @return The tensor representing the transformation between one of the dual internal 
+	 *			variables tensors and the correspondent internal variables tensor.
+	 */
+	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e, int n) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
 	/**
 	 * Mounts the matrix of the material properties for the analysis model type.
 	 * 
@@ -106,6 +127,18 @@ public abstract class AnalysisModel implements Serializable {
 	 * @return The matrix representing the transformation between dual internal variable and the internal variable (D)
 	 */
 	public IMatrix reduceToMatrix(Tensor tensor) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * Reduce the generalized constitutive operator to a matrix, according to this 
+	 * constitutive model.
+	 * 
+	 * @param tn The generalized tensor representing the constitutive operator 
+	 * @param n The index that identifies which one of the matrices must be mounted
+	 * @return On of the constitutive matrices of the considered generalized continuum.
+	 */
+	public IMatrix reduceToMatrix(Tensor tn, int n) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 
@@ -118,6 +151,21 @@ public abstract class AnalysisModel implements Serializable {
 	public IMatrix getCompliance(IMatrix e) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
+	
+	/**
+	 * METHOD FOR GENERALIZED CONTINUA
+	 * Mounts one of the compliance matrix for the analysis model type, using the informed 
+	 * matrix of material properties. The dimension of the matrices depends on the peculiar 
+	 * continuum model and on the peculiar analysis model.
+	 * 
+	 * @param e The matrix of material properties.
+	 * @param n The index that identifies the compliance sub-matrix.
+	 * @return The tensor representing the transformation between one of the internal 
+	 *			variables tensors and the correspondent dual internal variables tensor.
+	 */
+	public IMatrix getCompliance(IMatrix e, int n) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/**
 	 * Mounts the compliance matrix of the material properties for the analysis model type.
@@ -126,6 +174,22 @@ public abstract class AnalysisModel implements Serializable {
 	 * @return The matrix representing the transformation between dual internal variable and the internal variable (D)
 	 */
 	public Tensor getComplianceTensor(IMatrix e) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * METHOD FOR GENERALIZED CONTINUA
+	 * Mounts one of the compliance constitutive operators for the analysis model type, using the informed 
+	 * matrix of material properties. The operator is represented by a fourth-order tensor, 
+	 * with dimension dependent on the specific operator of the peculiar generalized continuum 
+	 * considered.
+	 * 
+	 * @param e The matrix of material properties.
+	 * @param n The index that identifies the constitutive operator.
+	 * @return The tensor representing the transformation between one of the internal 
+	 *			variables tensors and the correspondent dual internal variables tensor.
+	 */
+	public IMatrix getComplianceTensor(IMatrix e, int n) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 
@@ -562,6 +626,20 @@ public abstract class AnalysisModel implements Serializable {
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
+	
+	/**
+	 * Expands the vector containing the internal variables to one of the tensors 
+	 * of internal variables. The generalized tensor of internal variables 
+	 * is represented by a second-order tensor, with dimension dependent on the considered 
+	 * generalized continuum.
+	 * @param a The IVector containing the internal variables.
+	 * @param b The matrix of material properties.
+	 * @param n The index that identifies the internal variables tensor.
+	 * @return The IMatrix representing the tensor of internal variables.
+	 */
+	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b, int n) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/**
 	 * Returns the non zero internal dual variables tensor that performs in one point.
@@ -571,6 +649,19 @@ public abstract class AnalysisModel implements Serializable {
 	 * @return The IVector according this Analysis Model.
 	 */
 	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * Expands the vector containing the dual internal variables to one of the tensors 
+	 * of dual internal variables. The generalized tensor of dual internal variables 
+	 * is represented by a second-order tensor, with dimension dependent on the considered 
+	 * generalized continuum.
+	 * @param a The IVector containing the dual internal variables.
+	 * @param n The index that identifies the dual internal variables tensor.
+	 * @return The IMatrix representing the tensor of dual internal variables.
+	 */
+	public IMatrix getDualInternalVariablesTensor(IVector a, int n) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 
@@ -646,24 +737,28 @@ public abstract class AnalysisModel implements Serializable {
 	}
 
 	/**
-	 * Expands the vector containing internal variables to a tensor(3x3), only with the energetically active variables.
-	 * 
-	 * @param a The IVector containing internal variables of the point.
-	 * @return The IMatrix(3x3) according this Analysis Model.
+	 * Expands the vector containing the active internal variables to a tensor, containing  
+	 * only the energetically active variables. The tensor of active internal variables 
+	 * is represented by a second-order tensor, with dimension dependent on the considered 
+	 * continuum model (3 for a classic continuum).
+	 * @param a The IVector containing the active internal variables.
+	 * @return The IMatrix representing the tensor of active internal variables.
 	 */
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
 	/**
-	 * Specific method for enhanced tensorial formulations. 
-	 * Expands the vector containing internal variables to a 
-	 * sub-tensor of a generalized tensor, only with the energetically 
-	 * active variables.
+	 * METHOD FOR GENERALIZED CONTINUA
+	 * Expands the vector containing the active internal variables to one of the tensors 
+	 * of energetically active internal variables of the considered generalized continuum. 
+	 * Such object is represented by a second order tensor with dimension dependent on the 
+	 * specific operator of the considered generalized continuum.
 	 * 
-	 * @param a the vector to be expanded
-	 * @param n the index of the sub-tensor
-	 * @return the sub-tensor
+	 * @param a The IVector containing the active internal variables.
+	 * @param n The index that identifies the internal variables tensor.
+	 * @return The IMatrix representing one of the tensors of active internal 
+	 * 			variables of the considered generalized continuum.
 	 */
 	public IMatrix getActiveInternalVariablesTensor(IVector a, int n) {
 		throw new UnsupportedOperationException("Operation not supported");
@@ -676,6 +771,21 @@ public abstract class AnalysisModel implements Serializable {
 	 * @return The IMatrix(3x3) according this Analysis Model.
 	 */
 	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * Expands the vector containing the active dual internal variables to one of the tensors 
+	 * of energetically active dual internal variables of the considered generalized continuum. 
+	 * Such object is represented by a second order tensor with dimension dependent on the 
+	 * specific operator of the considered generalized continuum.
+	 * 
+	 * @param a The IVector containing the active dual internal variables.
+	 * @param n The index that identifies the dual internal variables tensor.
+	 * @return The IMatrix representing one of the tensors of active dual internal 
+	 * 			variables of the considered generalized continuum.
+	 */
+	public IMatrix getActiveDualInternalVariablesTensor(IVector a, int n) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 
@@ -692,12 +802,15 @@ public abstract class AnalysisModel implements Serializable {
 	}
 	
 	/**
-	 * Specific method for enhanced tensorial formulations. Reduces a sub-tensor 
-	 * of a generalized tensor to a vector, according to the analysis model.
-	 * 
-	 * @param a the matrix representing a sub-tensor
-	 * @param n the index of the sub-tensor
-	 * @return the vector corresponding to the sub-tensor
+	 * METHOD FOR GENERALIZED CONTINUA
+	 * Reduces the generalized tensor containing the internal variables to one of the vectors
+	 * containing only the energetically active internal variables, according to the 
+	 * analysis model.
+	 *  
+	 * @param a The IMatrix representing the generalized tensor of internal variables.
+	 * @param n The index that identifies the considered vector.
+	 * @return The IVector containing the energetically active internal 
+	 * 			variables of this analysis model.
 	 */
 	public IVector getActiveInternalVariablesVector(IMatrix a, int n) {
 		throw new UnsupportedOperationException("Operation not supported");
@@ -712,6 +825,20 @@ public abstract class AnalysisModel implements Serializable {
 	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
+	
+	/**
+	 * Reduces the generalized tensor containing the dual internal variables to one of the vectors
+	 * containing only the energetically active dual internal variables, according to the 
+	 * analysis model.
+	 *  
+	 * @param a The IMatrix representing the generalized tensor of dual internal variables.
+	 * @param n The index that identifies the considered vector.
+	 * @return The IVector containing the energetically active dual internal 
+	 * 			variables of this analysis model.
+	 */
+	public IVector getActiveDualInternalVariablesVector(IMatrix a, int n) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/**
 	 * Transforms the Tensor(3x3) into a vector(6) containing internal variables, also the energetically inactive ones.
@@ -721,6 +848,19 @@ public abstract class AnalysisModel implements Serializable {
 	 * @return The IVector(6) according this Analysis Model.
 	 */
 	public IVector getInternalVariablesVector(IMatrix a, IMatrix b) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+    /**
+	 * Reduces the generalized tensor containing the internal variables to one of the vectors
+	 * containing the internal variables, according to the analysis model.
+	 *  
+	 * @param a The IMatrix representing the generalized tensor of internal variables.
+	 * @param b The matrix of material properties.
+	 * @param n The index that identifies the considered vector.
+	 * @return The IVector containing the internal variables of this analysis model.
+	 */
+	public IVector getGeneralizedInternalVariablesVector(IMatrix a, IMatrix b, int n) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 
@@ -734,7 +874,7 @@ public abstract class AnalysisModel implements Serializable {
 	public IVector getDualInternalVariablesVector(IMatrix a, IMatrix b) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-
+	
 	// Methods for nonlinear analysis
 	/**
 	 * Returns the Non-Linear Internal Variable Operator matrix related to analysis model type (Ex: matrix B).

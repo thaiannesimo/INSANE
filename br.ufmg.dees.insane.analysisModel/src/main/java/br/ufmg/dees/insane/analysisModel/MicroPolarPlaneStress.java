@@ -147,7 +147,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 	
 	/** {@inheritDoc} */
 	@Override
-	public Tensor getGeneralizedDualInternalVariablesOperatorTensor(IMatrix e) {
+	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
 		
 		/*
 		 * Returns the fourth-order tensor with dimension 6 that performs
@@ -195,18 +195,10 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 		
 		return s;
 	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) { 
-		
-		return this.getGeneralizedDualInternalVariablesOperatorTensor(e);
-		
-	}
 
 	/** {@inheritDoc} */
 	@Override
-	public Tensor getGeneralizedDualInternalVariablesOperatorTensor(IMatrix e, int n) {
+	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e, int n) {
 		
 		/*
 		 * For n = 1 returns the fourth-order tensor A with dimension 3 
@@ -275,7 +267,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getGeneralizedComplianceTensor(IMatrix e) {
+	public IMatrix getCompliance(IMatrix e) {
 		
 		/*
 		 * Returns the compliance matrix
@@ -313,15 +305,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 	
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getCompliance(IMatrix e) {
-		
-		return this.getGeneralizedComplianceTensor(e);
-		
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getGeneralizedComplianceTensor(IMatrix e, int n) {
+	public IMatrix getCompliance(IMatrix e, int n) {
 		
 		/*
 		 * For n = 1, returns the compliance matrix
@@ -372,11 +356,81 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 		return null;
 	}
 
+	
+	
+	
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getComplianceTensor(br.ufmg.dees.insane.util.linearAlgebra.IMatrix)
+	 */
+	@Override
+	public Tensor getComplianceTensor(IMatrix e) {
+		/*
+		 * Returns the compliance tensor, e.i. the tensor that 
+		 * performs the operation
+		 * 
+		 * | exx exy  0  0 0   0   |	 | sxx sxy 0 0 0   0   |
+		 * | eyx eyy  0  0 0   0   |     | syx syy 0 0 0   0   |
+		 * |  0   0  ezz 0 0   0   | = C |  0   0  0 0 0   0   |
+		 * |  0   0   0  0 0 kxz*Lf|     |  0   0  0 0 0 mxz/Lf|
+		 * |  0   0   0  0 0 kyz*Lf|     |  0   0  0 0 0 myz/Lf|
+		 * |  0   0   0  0 0   0   |     |  0   0  0 0 0   0   |
+		 * 
+		 * The only non-zero components of this tensor are
+		 * C1111 = 1/E
+		 * C1122 = -v/E
+		 * C2211 = -v/E
+		 * C2222 = 1/E
+		 * C1212 = (G + a)/(4Ga)
+		 * C1221 = - (G - a)/(4Ga)
+		 * C2112 = - (G - a)/(4Ga)
+		 * C2121 = (G + a)/(4Ga)
+		 * C4646 = 1/(2G)
+		 * C5656 = 1/(2G)
+		 * 
+		 * See if ezz must be considered
+		 * C3311 = -v/E ???
+		 * C3322 = -v/E ???
+		 */
+		
+		Tensor c = new Tensor(4, 6);
+		
+		double el = e.getElement(0, 0);
+		double v = e.getElement(0, 1);
+		double g = e.getElement(3, 3);
+		double a = e.getElement(3, 1);
+		
+		double k = 1.0 / el;
+		
+		c.setValue(1, 1, 1, 1, k);
+		c.setValue(1, 1, 2, 2, -k * v);
+		c.setValue(2, 2, 1, 1, -k * v);
+		c.setValue(2, 2, 2, 2, k);
+		c.setValue(1, 2, 1, 2, (g + a) / (4.0 * g * a));
+		c.setValue(1, 2, 2, 1, -(g - a) / (4.0 * g * a));
+		c.setValue(2, 1, 1, 2, -(g - a) / (4.0 * g * a));
+		c.setValue(2, 1, 2, 1, (g + a) / (4.0 * g * a));
+		c.setValue(4, 6, 4, 6, 1.0 / (2.0 * g));
+		c.setValue(5, 6, 5, 6, 1.0 / (2.0 * g));
+		
+		//c.setValue(3, 3, 1, 1, -k * v); //???
+		//c.setValue(3, 3, 2, 2, -k * v); //???
+		
+		return c;
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.analysisModel.GeneralizedContinuum#getComplianceTensor(br.ufmg.dees.insane.util.linearAlgebra.IMatrix, int)
+	 */
+	@Override
+	public IMatrix getComplianceTensor(IMatrix e, int n) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
 	//Tensors and Vectors of Internal Variables
 	
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getGeneralizedActiveInternalVariablesTensor(IVector a) {
+	public IMatrix getActiveInternalVariablesTensor(IVector a) {
 		
 		/*
 		 * Returns the 6 x 6 matrix
@@ -407,7 +461,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 	
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getGeneralizedActiveInternalVariablesTensor(IVector a, int n) {
+	public IMatrix getActiveInternalVariablesTensor(IVector a, int n) {
 		
 		/*
 		 * For n = 1, expands the vector [exx exy eyx eyy] 
@@ -450,7 +504,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getGeneralizedActiveInternalVariablesVector(IMatrix a) {
+	public IVector getActiveInternalVariablesVector(IMatrix a) {
 		
 		/*
 		 * Returns the vector [exx exy eyx eyy kxz*Lf kyz*Lf] 
@@ -480,7 +534,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getGeneralizedActiveInternalVariablesVector(IMatrix a, int n) {
+	public IVector getActiveInternalVariablesVector(IMatrix a, int n) {
 		/*
 		 * For n = 1, returns the vector [exx exy eyx eyy] 
 		 * associated to the 3x3 matrix
@@ -525,7 +579,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getGeneralizedInternalVariablesTensor(IVector a, IMatrix b) {
+	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 		
 		/*
 		 * Returns the 6 x 6 matrix
@@ -561,7 +615,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getGeneralizedInternalVariablesTensor(IVector a, IMatrix b, int n) {
+	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b, int n) {
 		
 		/*
 		 * For n = 1, returns the 3 x 3 matrix
@@ -609,37 +663,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getGeneralizedInternalVariablesVector(IMatrix a, IMatrix b) {
-		//TODO
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getGeneralizedInternalVariablesVector(IMatrix a, IMatrix b, int n) {
-		//TODO
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-
-	//Tensors and Vectors of Dual Internal Variables
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getGeneralizedActiveDualInternalVariablesTensor(IVector a) {
-		//TODO
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getGeneralizedActiveDualInternalVariablesTensor(IVector a, int n) {
-		//TODO
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getGeneralizedActiveDualInternalVariablesVector(IMatrix a) {
+	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
 		
 		/*
 		 * Returns the vector [sxx sxy syx syy mxz/Lf myz/Lf] 
@@ -667,40 +691,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 		return vec;
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector getGeneralizedActiveDualInternalVariablesVector(IMatrix a, int n) {
-		//TODO
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getGeneralizedDualInternalVariablesTensor(IVector a) {
-		//TODO
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getGeneralizedDualInternalVariablesTensor(IVector a, int n) {
-		//TODO
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getGeneralizedDualInternalVariablesVector(IMatrix a) {
-		//TODO
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getGeneralizeDualInternalVariablesVector(IMatrix a, int n) {
-		//TODO
-		throw new UnsupportedOperationException("Operation not supported");
-	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -826,17 +816,19 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 		 * 
 		 * If there is a single local system, common to both the micro-deformation and 
 		 * micro-curvatures components, rotationVectors is a 3 x 3 matrix containing the 
-		 * three directors of the local system expressed in the global one (usually, 
-		 * the three eigenvectors of the micro-deformation tensor), ordered in lines
+		 * three directors of the local system expressed in the global one (e.g., 
+		 * the three eigenvectors of the symmetric part of the micro-deformation tensor), 
+		 * ordered in lines
 		 * 
-		 * 	|	ux	uy	uz	| 1st eigenvector (axis 1)
-		 * 	|	vx	vy	vz	| 2nd eigenvector (axis 2)
-		 * 	|	0	0	1	| 3rd eigenvector (axis 3)
+		 * 	|	ux	uy	uz	| 1st director (axis 1)
+		 * 	|	vx	vy	vz	| 2nd director (axis 2)
+		 * 	|	0	0	1	| 3rd director (axis 3)
 		 * 
 		 * In case of multiple local system (i.e., one for the micro-deformation tensor and 
 		 * the other for the micro-curvature tensor), rotationVectors is a 6 x 6 diagonal 
 		 * block matrix; each block containing the three directors of the correspondent local 
-		 * system (this case is limited to constitutive models with UNCOUPLED loading functions)
+		 * system (this case should be only used in case of constitutive models with UNCOUPLED 
+		 * loading functions)
 		 * 
 		 * 	|	u1x	u1y	u1z	 0  0   0   | 1st director of the system 1 (axis 1)
 		 * 	|	v1x	v1y	v1z	 0  0   0   | 2nd director of the system 1 (axis 2)
@@ -959,9 +951,9 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 		 * The matrix rotationVectors is a 3 x 3 matrix, containing the three directors 
 		 * of the local system expressed in the global one, organized in lines 
 		 * 
-		 *  |	ux	uy	uz	| 1st eigenvector (axis 1)
-		 * 	|	vx	vy	vz	| 2nd eigenvector (axis 2)
-		 * 	|	0	0	1	| 3rd eigenvector (axis 3)
+		 *  |	ux	uy	uz	| 1st director (axis 1)
+		 * 	|	vx	vy	vz	| 2nd director (axis 2)
+		 * 	|	0	0	1	| 3rd director (axis 3)
 		 * 
 		 * For n = 1, the transformation matrix of the micro-strain vector is 
 		 * returned, a 4 x 4 matrix
@@ -1033,7 +1025,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 	 *  Methods that guarantee the communication with micro-plane constitutive models
 	 */
 	//////////////////////////////////////////////////////////////////////////////////////
-	//TODO
+	//TODO migrate the methods from the class PolarPlaneStress
 
 
 }
