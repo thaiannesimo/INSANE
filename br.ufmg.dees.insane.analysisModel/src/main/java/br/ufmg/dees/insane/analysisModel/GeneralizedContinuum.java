@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -100,6 +101,29 @@ public abstract class GeneralizedContinuum extends AnalysisModel {
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 		return s;
 	}
+	
+	/**
+	 * Return a sub-tensor of the informed tensor, identified by the integer "n", according 
+	 * to the considered continuum model.
+	 * @param tn The informed tensor
+	 * @param n The integer identifying the sub-tensor
+	 * @return The sub-tensor
+	 */
+	public Tensor getSubTensor(Tensor tn, int n) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * Set the sub-tensor "subTensor" in the global tensor "targetTensor", according to 
+	 * this analysis model and to the parameter "n".
+	 * @param targetTensor The global tensor
+	 * @param subTensor The sub-tensor
+	 * @param n The parameter identifying the position of the sub-tensor
+	 */
+	public void setSubTensor(Tensor targetTensor, Tensor subTensor, int n) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
 	
 	/**
 	 * Returns the transformation matrix of the generalized stress tensor from a global to 

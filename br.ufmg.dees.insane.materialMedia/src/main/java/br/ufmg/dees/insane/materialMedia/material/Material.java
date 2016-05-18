@@ -925,4 +925,16 @@ public abstract class Material implements Serializable, Documentable {
 	public void setDamageLaw(InelasticLaw damageLaw) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
+	
+	/**
+	 * Return the bulk modulus of this material according to 
+	 * the analysis model.
+	 * @param am The analysis model
+	 * @return the bulk modulus
+	 */
+	public double getBulkModulus(AnalysisModel am) {
+		double elasticity = this.getMaterialValues(Material.ELASTICITY);
+		double poisson = this.getMaterialValues(Material.POISSON);
+		return am.getBulkModulus(elasticity, poisson);
+	}
 }

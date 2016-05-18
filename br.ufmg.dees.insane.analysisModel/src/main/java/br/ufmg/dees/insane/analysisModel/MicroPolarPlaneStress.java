@@ -1019,6 +1019,18 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 		
 		return te;
 	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getBulkModulus(double, double)
+	 */
+	@Override
+	public double getBulkModulus(double elasticity, double poisson) {
+		double k = elasticity / 3.0 / (1.0 - poisson);
+		return k;
+	}
+	
+	
+	
 	
 	//////////////////////////////////////////////////////////////////////////////////////
 	/*

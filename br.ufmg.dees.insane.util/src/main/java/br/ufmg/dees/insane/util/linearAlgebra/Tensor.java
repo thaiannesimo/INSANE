@@ -3662,6 +3662,205 @@ public class Tensor implements Serializable {
 		return t;
 	}
 	
+	//----------------------------------------------------------------
+	/*
+	 * 
+	 * Methods that allow to obtain sub-tensors or invariants of subtensors
+	 * 
+	 */
+	
+	/**
+	 * Returns a sub-tensor of this tensor. The sub-tensor is identified by means of two 
+	 * arrays, containing the initial and final values of its indexes inside the global 
+	 * tensor.
+	 * 
+	 * Ex1: Second-order tensor with dimension 4
+	 * 
+	 * S = | 1 2 3  0  |
+	 * 	   | 4 5 6  0  |
+	 *     | 7 8 9  0  |
+	 *     | 0 0 0 101 |
+	 *     
+	 * The command getSubTensor({1, 1}, {3, 3}) returns the tensor 
+	 * 
+	 * S1 = | 1 2 3 |
+	 * 		| 4 5 6 |
+	 * 		| 7 8 9 |
+	 * 
+	 * while the command getSubTensor({4, 4}, {4, 4}) return the tensor 
+	 * 
+	 * S2 = 105
+	 * 
+	 * @param initialInd The initial values of the indexes of the sub-tensor w.r.t. the global tensor
+	 * @param finalInd The final values of the indexes of the sub-tensor w.r.t. the global tensor
+	 * @return The sub-tensor
+	 */
+	public Tensor getSubTensor(int[] initialInd, int[] finalInd) {
+		
+		Tensor tn = null;
+		
+		
+		//The order of this tensor
+		int order = this.getOrder();
+		
+		if (order == 2) {
+			//The initial value of the first index
+			int iIn = initialInd[0];
+			//The initial value of the second index
+			int jIn = initialInd[1];
+			//The final value of the first index
+			int iF = finalInd[0];
+			//The final value of the second index
+			int jF = finalInd[1];
+			//The range of the first index
+			int rI = iF - iIn + 1;
+			//The range of the second index
+			int rJ = jF - jIn + 1;
+			
+			IMatrix targetMatrix = new IMatrix(rI, rJ);
+			IMatrix tnMatrix = this.getTensor();
+			
+			tnMatrix.copySubMatrix(iIn - 1, jIn - 1, rI, rJ, 0, 0, targetMatrix);
+			int[] dimension = {rI, rJ};
+			tn = new Tensor(order, dimension);
+			tn.setTensor(targetMatrix);
+			
+		} else if (order == 4) {
+			
+			//The dimension of the first index of this tensor
+			int dimI = this.getDimension()[0];
+			//The dimension of the second index of this tensor
+			int dimJ = this.getDimension()[0];
+			//The dimension of the third index of this tensor
+			int dimK = this.getDimension()[0];
+			//The dimension of the fourth index of this tensor
+			int dimL = this.getDimension()[0];
+			
+			//The initial value of the first index
+			int iIn = initialInd[0];
+			//The initial value of the second index
+			int jIn = initialInd[1];
+			//The initial value of the third index
+			int kIn = initialInd[2];
+			//The initial value of the fourth index
+			int lIn = initialInd[3];
+			//The final value of the first index
+			int iF = finalInd[0];
+			//The final value of the second index
+			int jF = finalInd[1];
+			//The final value of the third index
+			int kF = finalInd[2];
+			//The final value of the fourth index
+			int lF = finalInd[3];
+			//The range of the first index
+			int rI = iF - iIn + 1;
+			//The range of the second index
+			int rJ = jF - jIn + 1;
+			//The range of the third index
+			int rK = kF - kIn + 1;
+			//The range of the fourth index
+			int rL = lF - lIn + 1;
+			
+			int[] dimension = {rI, rJ, rK, rL};
+			tn = new Tensor(order, dimension);
+			IMatrix targetMatrix = tn.getTensor();
+			
+			
+			for (int i = iIn; i < iF + 1; i++) {
+				for (int j = jIn; j < jF + 1; j++) {
+					this.getTensor().copySubMatrix((i - 1) * dimI + kIn - 1, (j - 1) * dimJ + kIn - 1, rK, rL, 
+							(i - iIn) * rK, (j - jIn) * rL, targetMatrix);
+				}
+			}
+			
+			tn.setTensor(targetMatrix);
+		}
+		
+		return tn;
+	}
+	
+	/**
+	 * Put the tensor "subTensor" inside this tensor. The position of the sub-tensor 
+	 * insided the target tensor is given by two arrays containing the initial and final 
+	 * values of the sub-tensor indexes inside the global tensor.
+	 * @param subTensor The sub-tensor
+	 * @param initialInd The initial values of the indexes of the sub-tensor w.r.t. the global tensor
+	 * @param finalInd The final values of the indexes of the sub-tensor w.r.t. the global tensor
+	 */
+	public void setSubTensor(Tensor subTensor, int[] initialInd, int[] finalInd) {
+		
+		int order = this.getOrder();
+		
+		if (order == 2) {
+			
+			//The initial value of the first index
+			int iIn = initialInd[0];
+			//The initial value of the second index
+			int jIn = initialInd[1];
+			//The final value of the first index
+			int iF = finalInd[0];
+			//The final value of the second index
+			int jF = finalInd[1];
+			//The range of the first index
+			int rI = iF - iIn + 1;
+			//The range of the second index
+			int rJ = jF - jIn + 1;
+			
+			IMatrix targetMatrix = this.getTensor();
+			
+			subTensor.getTensor().copySubMatrix(0, 0, rI, rJ, iIn - 1, jIn - 1, targetMatrix);
+			
+		} else if (order == 4) {
+			
+			//The dimension of the first index of this tensor
+			int dimI = this.getDimension()[0];
+			//The dimension of the second index of this tensor
+			int dimJ = this.getDimension()[0];
+			//The dimension of the third index of this tensor
+			int dimK = this.getDimension()[0];
+			//The dimension of the fourth index of this tensor
+			int dimL = this.getDimension()[0];
+			
+			//The initial value of the first index
+			int iIn = initialInd[0];
+			//The initial value of the second index
+			int jIn = initialInd[1];
+			//The initial value of the third index
+			int kIn = initialInd[2];
+			//The initial value of the fourth index
+			int lIn = initialInd[3];
+			//The final value of the first index
+			int iF = finalInd[0];
+			//The final value of the second index
+			int jF = finalInd[1];
+			//The final value of the third index
+			int kF = finalInd[2];
+			//The final value of the fourth index
+			int lF = finalInd[3];
+			//The range of the first index
+			int rI = iF - iIn + 1;
+			//The range of the second index
+			int rJ = jF - jIn + 1;
+			//The range of the third index
+			int rK = kF - kIn + 1;
+			//The range of the fourth index
+			int rL = lF - lIn + 1;
+			
+			IMatrix targetMatrix = this.getTensor();
+			
+			for (int i = iIn; i < iF + 1; i++) {
+				for (int j = jIn; j < jF + 1; j++) {
+					subTensor.getTensor().copySubMatrix((i - iIn) * rK, (j - jIn) * rL, rK, rL, 
+							(i - 1) * dimI + kIn - 1, (j - 1) * dimJ + kIn - 1, targetMatrix);
+				}
+			}
+			
+		}
+		
+	}
+	
+	//----------------------------------------------------------------
+	
 	// ---------------------------------------------------------------
 		/*
 		 * The following methods refers to the generalized representation of 
@@ -3699,6 +3898,8 @@ public class Tensor implements Serializable {
 			
 			return tr;
 		}
+		
+		
 		
 		/**
 		 * Returns a sub-tensor of this generalized second-order or 

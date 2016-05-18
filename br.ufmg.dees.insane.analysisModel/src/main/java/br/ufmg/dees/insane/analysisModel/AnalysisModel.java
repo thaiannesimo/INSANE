@@ -1364,5 +1364,22 @@ public abstract class AnalysisModel implements Serializable {
 	public boolean checksStrainLocalization(IMatrix ct) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
+
+	/**
+	 * Return the bulk modulus of a material accoding to this analysis model. The 
+	 * present method referes to a general three-dimensional case, with 
+	 * 
+	 * K = E / 3(1-2V)
+	 * 
+	 * This method must be overrided in case of reduced analysis models. 
+	 * 
+	 * @param elasticity The elastic modulus of the material
+	 * @param poisson the Poisson's modulus of the material
+	 * @return The bulk modulus of the material
+	 */
+	public double getBulkModulus(double elasticity, double poisson) {
+		double k = elasticity / 3.0 / (1.0 - 2.0 * poisson);
+		return k;
+	}
 	
 }

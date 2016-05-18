@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @author Lapo Gori
  * @since March 2016
  */
-public abstract class MicroPolarPlane extends GeneralizedContinuum {
+public abstract class MicroPolarPlane extends MicroPolar {
 
 
 	private static final long serialVersionUID = 1L;

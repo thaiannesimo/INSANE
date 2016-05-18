@@ -80,7 +80,7 @@ public class MixedDeviatoricVolumetricMicroPolarMazars extends
 		//The Cosserat's shear modulus
 		double a0 = ((MixedDeviatoricVolumetricMicroPolarMazarsMaterial) mat).getMaterialValues(MicromorphicMaterial.ALPHA);
 		//The volumetric modulus
-		double k0;
+		double k0 = mat.getBulkModulus(am);
 		
 		
 		return secantDegradation;
