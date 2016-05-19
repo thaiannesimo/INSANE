@@ -691,8 +691,8 @@ public class MfreeAssembler extends FemAssembler {
        double nu = ((MfreeModel) getModel()).getMaterialsList().get(0).getMaterialValues(Material.POISSON);
        double iz = Math.pow(h, 3) / 12.0;
        double[] v = new double[2];
-       IVector du = new IVector(this.getSizeOfXu()); 
-       IVector xu = this.getXu();
+       IVector xu = this.getPhysicalVector(this.getXu());
+       IVector du = new IVector(xu.getSize());      
        
        MfreeNode node;
        Iterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().iterator();

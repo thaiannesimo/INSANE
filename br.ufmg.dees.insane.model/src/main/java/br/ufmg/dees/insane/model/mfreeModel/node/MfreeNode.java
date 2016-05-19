@@ -378,7 +378,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 			dn.add(node);
 //			System.out.print(" " + node.getLabel());
 		}
-//		System.out.println("]");
+//		System.out.println("] (" + dn.size() + ")");
 		return dn;
 	}
 	
