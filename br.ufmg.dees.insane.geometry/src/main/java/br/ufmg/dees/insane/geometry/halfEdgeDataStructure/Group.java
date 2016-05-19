@@ -35,10 +35,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
 
-/**
- * @author 
- *
- */
+
 public class Group extends Curve  implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -289,7 +286,7 @@ public class Group extends Curve  implements Serializable {
 		double largerEdgeLenght = 0;
 
 		for (int i = 0; i < edgeslenght.length; i++) {
-			edgeList.get(i).getShapeCurve().setNParts(1000);
+			edgeList.get(i).getShapeCurve().setNParts(10000);
 			IPoint3d[] pList = edgeList.get(i).getShapeCurve().getDiscrete();
 			double l = 0;
 			for (int j = 0; j < 100; j++) {

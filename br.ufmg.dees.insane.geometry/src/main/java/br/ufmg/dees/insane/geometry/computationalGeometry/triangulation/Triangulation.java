@@ -185,14 +185,17 @@ public class Triangulation {
 			for (int e = 0; e < outerEdges.size(); e++) {
 
 				if (newEdge1.isSimilarTo(outerEdges.get(e))) {
+					outerEdges.get(e).setValue("isInnerEdge", true);
 					newEdge1 = outerEdges.get(e);
 					alreadyExists1 = true;
 				}
 				if (newEdge2.isSimilarTo(outerEdges.get(e))) {
+					outerEdges.get(e).setValue("isInnerEdge", true);
 					newEdge2 = outerEdges.get(e);
 					alreadyExists2 = true;
 				}
 				if (newEdge3.isSimilarTo(outerEdges.get(e))) {
+					outerEdges.get(e).setValue("isInnerEdge", true);
 					newEdge3 = outerEdges.get(e);
 					alreadyExists3 = true;
 				}
@@ -241,14 +244,9 @@ public class Triangulation {
 			Loop loopAux = new Loop("T" + contFace);
 			loopAux.setHalfEdgeList(heList);
 
-			//try {
 				heList.get(0).setLoop(loopAux);
 				heList.get(1).setLoop(loopAux);
 				heList.get(2).setLoop(loopAux);
-//			} catch (Exception e2) {
-//				// TODO: handle exception
-//				System.out.println("deu pau");
-//			}
 
 			Face faceAux = new Face(("T" + contFace) + "", loopAux);
 			loopAux.setFace(faceAux);
@@ -262,7 +260,7 @@ public class Triangulation {
 	}
 
 	/**
-	 * Returns the new points after triangulation.
+	 * Returns the new points after the triangulation.
 	 */
 	public void getNewPoints() {
 		//System.out.println("Triangulacao");

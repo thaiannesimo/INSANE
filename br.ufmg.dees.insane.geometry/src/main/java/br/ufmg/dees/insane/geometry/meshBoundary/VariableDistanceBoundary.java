@@ -5,6 +5,7 @@ import java.util.LinkedList;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Group;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
@@ -59,7 +60,7 @@ public class VariableDistanceBoundary {
 		}
 		this.lineBased = false;
 	}
-	
+
 	public VariableDistanceBoundary(HalfEdgeDataStructure dataStructure, ArrayList<IPoint3d> line, double r, double size, double refRate, double smoothLevel ) {
 		super();
 		this.originalDataStructure = dataStructure;
@@ -279,14 +280,7 @@ public class VariableDistanceBoundary {
 								|| candidate.distance(originalDataStructure.getVerticesList().getLast().getCoords()) < auxDist * innerTol)) {
 
 							add = true;
-
-//							for (int j = 0; j < originalDataStructure.getVerticesList().size(); j++) {
-//								if (candidate.distance(originalDataStructure.getVerticesList().get(j).getCoords()) < nd * innerTol * innerTol * tol) {
-//									add = false;
-//									break;
-//								}
-//							}
-
+							
 						} else {
 							add = false;
 						}							
@@ -294,7 +288,6 @@ public class VariableDistanceBoundary {
 
 					if (add) {
 						originalDataStructure.getVerticesList().add(new Vertex("", candidate));
-						//cont++;
 					}
 
 				}
@@ -342,11 +335,21 @@ public class VariableDistanceBoundary {
 
 				double edgeLenght = faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getLength();
 
+
 				int np = (int) Math.round(edgeLenght / l);
 
 				if (np == 0) {
 					np = 1;
 				}
+
+				try {
+					if ((boolean) faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getValue("isInnerEdge")) {
+						np = 1;
+					}
+				} catch (Exception e) {
+					
+				}
+
 
 				IPoint3d pIni = faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getVStart().getCoords();
 				IPoint3d pEnd = faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getVEnd().getCoords();
@@ -403,6 +406,12 @@ public class VariableDistanceBoundary {
 						curve.setNParts(np);
 						curveList[i] = curve;
 
+					} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof Group) {
+						Group curve = (Group) faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().clone();
+						curve.invert();
+						curve.setNParts(np);
+						curveList[i] = curve;
+
 					} else {
 						LinearCurve curve = new LinearCurve(pIni, pEnd);
 						curve.invert();
@@ -434,6 +443,11 @@ public class VariableDistanceBoundary {
 
 					} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof Arc) {
 						Arc curve = (Arc) faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().clone();
+						curve.setNParts(np);
+						curveList[i] = curve;
+
+					} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof Group) {
+						Group curve = (Group) faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().clone();
 						curve.setNParts(np);
 						curveList[i] = curve;
 
@@ -521,12 +535,12 @@ public class VariableDistanceBoundary {
 
 							add = true;
 
-//							for (int j = 0; j < originalDataStructure.getVerticesList().size(); j++) {
-//								if (candidate.distance(originalDataStructure.getVerticesList().get(j).getCoords()) < nd * innerTol * tol) {
-//									add = false;
-//									break;
-//								}
-//							}
+							//							for (int j = 0; j < originalDataStructure.getVerticesList().size(); j++) {
+							//								if (candidate.distance(originalDataStructure.getVerticesList().get(j).getCoords()) < nd * innerTol * tol) {
+							//									add = false;
+							//									break;
+							//								}
+							//							}
 
 						} else {
 							add = false;
@@ -557,14 +571,14 @@ public class VariableDistanceBoundary {
 			if (originalDataStructure.getVerticesList().get(i).isCtrlVertex()) {
 				add = false;
 			}
-//			for (int j = 0; j < newDataStructure.getVerticesList().size(); j++) {
-//				if (originalDataStructure.getVerticesList().get(i).getCoords().distance(newDataStructure.getVerticesList().get(j).getCoords()) < innerTol * tol * getNodalDistance(newDataStructure.getVerticesList().get(j).getCoords())) {
-//					add = false;
-//					if (!add) {
-//						break;
-//					}
-//				}
-//			}
+			//			for (int j = 0; j < newDataStructure.getVerticesList().size(); j++) {
+			//				if (originalDataStructure.getVerticesList().get(i).getCoords().distance(newDataStructure.getVerticesList().get(j).getCoords()) < innerTol * tol * getNodalDistance(newDataStructure.getVerticesList().get(j).getCoords())) {
+			//					add = false;
+			//					if (!add) {
+			//						break;
+			//					}
+			//				}
+			//			}
 			if (add) {
 				add = checkBoundary(originalDataStructure.getVerticesList().get(i).getCoords());
 			}
@@ -760,6 +774,14 @@ public class VariableDistanceBoundary {
 						if (np == 0) {
 							np = 1;
 						}
+						
+						try {
+							if ((boolean) faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getValue("isInnerEdge")) {
+								np = 1;
+							}
+						} catch (Exception e) {
+							
+						}
 
 						IPoint3d pIni = faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getVStart().getCoords();
 						IPoint3d pEnd = faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getVEnd().getCoords();
@@ -816,6 +838,12 @@ public class VariableDistanceBoundary {
 								curve.setNParts(np);
 								curveList[i] = curve;
 
+							} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof Group) {
+								Group curve = (Group) faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().clone();
+								curve.invert();
+								curve.setNParts(np);
+								curveList[i] = curve;
+
 							} else {
 								LinearCurve curve = new LinearCurve(pIni, pEnd);
 								curve.invert();
@@ -847,6 +875,11 @@ public class VariableDistanceBoundary {
 
 							} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof Arc) {
 								Arc curve = (Arc) faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().clone();
+								curve.setNParts(np);
+								curveList[i] = curve;
+
+							} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof Group) {
+								Group curve = (Group) faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().clone();
 								curve.setNParts(np);
 								curveList[i] = curve;
 
@@ -885,12 +918,12 @@ public class VariableDistanceBoundary {
 
 								add = true;
 
-//								for (int j = 0; j < originalDataStructure.getVerticesList().size(); j++) {
-//									if (candidate.distance(originalDataStructure.getVerticesList().get(j).getCoords()) < nd * innerTol * tol) {
-//										add = false;
-//										break;
-//									}
-//								}
+								//								for (int j = 0; j < originalDataStructure.getVerticesList().size(); j++) {
+								//									if (candidate.distance(originalDataStructure.getVerticesList().get(j).getCoords()) < nd * innerTol * tol) {
+								//										add = false;
+								//										break;
+								//									}
+								//								}
 
 							} else {
 								add = false;
@@ -954,54 +987,54 @@ public class VariableDistanceBoundary {
 	}
 
 
-//	/**
-//	 * @param candidate The candidate
-//	 * @return the distance to the reference line
-//	 */
-//	public double getDistanceToReferenceLine(IPoint3d candidate) {
-//
-//		if (pEnd == null) {
-//
-//			return pIni.distance(candidate);
-//
-//		} else {
-//
-//			double d;
-//
-//			IVector vEnd = new IVector(pEnd);
-//			IVector vCand = new IVector(candidate);
-//			IVector vIniNeg = new IVector(pIni);
-//			vIniNeg.negate();
-//			IVector vEndNeg = new IVector(pEnd);
-//			vEndNeg.negate();
-//
-//			IVector aux1 = vEnd.add2(vIniNeg);
-//			IVector aux2 = vCand.add2(vIniNeg);
-//
-//			double cos1 = aux1.dot(aux2) / (aux1.norm() * aux2.norm());
-//
-//			aux1.negate();
-//			aux2 = vCand.add2(vEndNeg);
-//
-//			double cos2 = aux1.dot(aux2) / (aux1.norm() * aux2.norm());
-//
-//			//			System.out.println("\n\ncos1 = " + cos1);
-//			//			System.out.println("cos2 = " + cos2);
-//
-//			if (cos1 < 0) {
-//				d = candidate.distance(pIni);
-//			} else if (cos2 < 0) {
-//				d = candidate.distance(pEnd);
-//			} else {
-//				IVector aux3 = aux2.cross(aux1);
-//				d = Math.sqrt(aux3.normSquared() / aux1.normSquared());
-//			}
-//
-//			return d;
-//		}
-//
-//	}
-	
+	//	/**
+	//	 * @param candidate The candidate
+	//	 * @return the distance to the reference line
+	//	 */
+	//	public double getDistanceToReferenceLine(IPoint3d candidate) {
+	//
+	//		if (pEnd == null) {
+	//
+	//			return pIni.distance(candidate);
+	//
+	//		} else {
+	//
+	//			double d;
+	//
+	//			IVector vEnd = new IVector(pEnd);
+	//			IVector vCand = new IVector(candidate);
+	//			IVector vIniNeg = new IVector(pIni);
+	//			vIniNeg.negate();
+	//			IVector vEndNeg = new IVector(pEnd);
+	//			vEndNeg.negate();
+	//
+	//			IVector aux1 = vEnd.add2(vIniNeg);
+	//			IVector aux2 = vCand.add2(vIniNeg);
+	//
+	//			double cos1 = aux1.dot(aux2) / (aux1.norm() * aux2.norm());
+	//
+	//			aux1.negate();
+	//			aux2 = vCand.add2(vEndNeg);
+	//
+	//			double cos2 = aux1.dot(aux2) / (aux1.norm() * aux2.norm());
+	//
+	//			//			System.out.println("\n\ncos1 = " + cos1);
+	//			//			System.out.println("cos2 = " + cos2);
+	//
+	//			if (cos1 < 0) {
+	//				d = candidate.distance(pIni);
+	//			} else if (cos2 < 0) {
+	//				d = candidate.distance(pEnd);
+	//			} else {
+	//				IVector aux3 = aux2.cross(aux1);
+	//				d = Math.sqrt(aux3.normSquared() / aux1.normSquared());
+	//			}
+	//
+	//			return d;
+	//		}
+	//
+	//	}
+
 	/**
 	 * @param candidate The candidate
 	 * @return the distance to the reference line
@@ -1029,8 +1062,8 @@ public class VariableDistanceBoundary {
 
 		return d;
 	}
-	
-	
+
+
 	public double getDistanceToLine(IPoint3d candidate, IPoint3d p1, IPoint3d p2){
 
 		if (p2 == null) {

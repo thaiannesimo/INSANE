@@ -35,10 +35,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Group;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 
-/**
- * @author gabriel
- *
- */
+
 public class GroupCommand implements Command {
 
 	private InternalInterface parent;

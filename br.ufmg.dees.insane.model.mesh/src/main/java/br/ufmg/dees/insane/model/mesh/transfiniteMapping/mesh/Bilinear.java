@@ -133,18 +133,22 @@ public class Bilinear {
 				for (int e = 0; e < this.getOuterEdges().size(); e++) {
 
 					if (newEdge1.isSimilarTo(this.getOuterEdges().get(e))) {
+						outerEdges.get(e).setValue("isInnerEdge", true);
 						newEdge1 = this.getOuterEdges().get(e);
 						alreadyExists1 = true;
 					}
 					if (newEdge2.isSimilarTo(this.getOuterEdges().get(e))) {
+						outerEdges.get(e).setValue("isInnerEdge", true);
 						newEdge2 = this.getOuterEdges().get(e);
 						alreadyExists2 = true;
 					}
 					if (newEdge3.isSimilarTo(this.getOuterEdges().get(e))) {
+						outerEdges.get(e).setValue("isInnerEdge", true);
 						newEdge3 = this.getOuterEdges().get(e);
 						alreadyExists3 = true;
 					}
 					if (newEdge4.isSimilarTo(this.getOuterEdges().get(e))) {
+						outerEdges.get(e).setValue("isInnerEdge", true);
 						newEdge4 = this.getOuterEdges().get(e);
 						alreadyExists4 = true;
 					}

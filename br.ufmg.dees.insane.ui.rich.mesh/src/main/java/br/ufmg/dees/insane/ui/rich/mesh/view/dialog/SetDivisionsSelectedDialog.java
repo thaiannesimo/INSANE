@@ -106,7 +106,6 @@ public class SetDivisionsSelectedDialog extends JDialog implements ActionListene
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle(bundle.getString("dlgIsoMapping_msg0"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 

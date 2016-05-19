@@ -31,6 +31,7 @@ import java.util.LinkedList;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Group;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
@@ -165,9 +166,21 @@ public class Boundary {
 					curve = new LinearCurve(innerEdges.get(i).getVStart().getCoords(), innerEdges.get(i).getVEnd().getCoords());
 				}
 
-				double edgeLenght = innerEdges.get(i).getLength();
+				double edgeLenght;
+
+				try {
+					innerEdges.get(i).getShapeCurve().setNParts(150);
+					edgeLenght = 0;
+					for (int j = 1; j < innerEdges.get(i).getShapeCurve().getDiscrete().length; j++) {
+						edgeLenght += innerEdges.get(i).getShapeCurve().getDiscrete()[j].
+								distance(innerEdges.get(i).getShapeCurve().getDiscrete()[j - 1]);
+					}
+				} catch (Exception e) {
+					edgeLenght = innerEdges.get(i).getLength();
+				}
 
 				int np = (int) Math.round(edgeLenght / (l * 0.75));
+
 
 				if (np == 0) {
 					np = 1;
@@ -199,13 +212,13 @@ public class Boundary {
 						outerEdgesInOrder.add(outerEdges.get(i));
 						outerEdges.remove(i);
 						i += -1;
-						
+
 					}		
 
 				}
 
 			}
-			
+
 			//System.out.println("outerEdgesInOrder " + outerEdgesInOrder.size());
 
 
@@ -216,13 +229,24 @@ public class Boundary {
 			loop.setHalfEdgeList(heList);
 
 			Face faceAux = new Face("", loop);
-			
+
 			//System.out.println("heList " + heList.size());
 
 			Curve[] curveList = new Curve[faceAux.getLoopList().getFirst().getHalfEdgeList().size()];
 			for (int i = 0; i < faceAux.getLoopList().getFirst().getHalfEdgeList().size(); i++) {
 
 				double edgeLenght = faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getLength();
+				
+				try {
+					faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().setNParts(150);
+					edgeLenght = 0;
+					for (int j = 1; j < faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().getDiscrete().length; j++) {
+						edgeLenght += faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().getDiscrete()[j].
+								distance(faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().getDiscrete()[j - 1]);
+					}
+				} catch (Exception e) {
+					edgeLenght = faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getLength();
+				}
 
 				int np = (int) Math.round(edgeLenght / l);
 
@@ -285,6 +309,12 @@ public class Boundary {
 						curve.setNParts(np);
 						curveList[i] = curve;
 
+					} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof Group) {
+						Group curve = (Group) faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().clone();
+						curve.invert();
+						curve.setNParts(np);
+						curveList[i] = curve;
+						
 					} else {
 						LinearCurve curve = new LinearCurve(pIni, pEnd);
 						curve.invert();
@@ -316,6 +346,11 @@ public class Boundary {
 
 					} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof Arc) {
 						Arc curve = (Arc) faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().clone();
+						curve.setNParts(np);
+						curveList[i] = curve;
+						
+					} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof Group) {
+						Group curve = (Group) faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().clone();
 						curve.setNParts(np);
 						curveList[i] = curve;
 
@@ -361,14 +396,14 @@ public class Boundary {
 			if (originalDataStructure.getVerticesList().get(i).isCtrlVertex()) {
 				add = false;
 			}
-//			for (int j = 0; j < newDataStructure.getVerticesList().size(); j++) {
-//				if (originalDataStructure.getVerticesList().get(i).getCoords().distance(newDataStructure.getVerticesList().get(j).getCoords()) < 0.7 * l) {
-//					add = false;
-//					if (!add) {
-//						break;
-//					}
-//				}
-//			}
+			//			for (int j = 0; j < newDataStructure.getVerticesList().size(); j++) {
+			//				if (originalDataStructure.getVerticesList().get(i).getCoords().distance(newDataStructure.getVerticesList().get(j).getCoords()) < 0.7 * l) {
+			//					add = false;
+			//					if (!add) {
+			//						break;
+			//					}
+			//				}
+			//			}
 			if (add) {
 				add = checkBoundary(originalDataStructure.getVerticesList().get(i).getCoords());
 			}
@@ -397,7 +432,7 @@ public class Boundary {
 				if (originalDataStructure.getFacesList().get(f).getLoopList().get(h).getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) {
 
 					Circle curve = (Circle) originalDataStructure.getFacesList().get(f).getLoopList().get(h).getHalfEdgeList().get(0).getEdge().getShapeCurve().clone();
-					int np = (int) Math.round(curve.getRadius() * 2 * Math.PI / l);
+					int np = (int) Math.round(curve.getRadius() * 2 * Math.PI / (l * 0.75));
 
 					if (np < 3) {
 						np = 3;
@@ -441,20 +476,31 @@ public class Boundary {
 
 					LinkedList<IPoint3d> aux = new LinkedList<IPoint3d>();
 
-//					for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
-//						aux.add(loop.getHalfEdgeList().get(j).getVertex().getCoords());
-//					}
-//
-//					holes.add(new Hole(aux));
+					//					for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
+					//						aux.add(loop.getHalfEdgeList().get(j).getVertex().getCoords());
+					//					}
+					//
+					//					holes.add(new Hole(aux));
 
 					Face faceAux = new Face("", loop);			
 
 					Curve[] curveList = new Curve[faceAux.getLoopList().getFirst().getHalfEdgeList().size()];
 					for (int i = 0; i < faceAux.getLoopList().getFirst().getHalfEdgeList().size(); i++) {
 
-						double edgeLenght = faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getLength();
+						double edgeLenght;
 
-						int np = (int) Math.round(edgeLenght / l);
+						try {
+							faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().setNParts(150);
+							edgeLenght = 0;
+							for (int j = 1; j < faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().getDiscrete().length; j++) {
+								edgeLenght += faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().getDiscrete()[j].
+										distance(faceAux.getLoopList().getFirst().getHalfEdgeList().get(j).getEdge().getShapeCurve().getDiscrete()[j - 1]);
+							}
+						} catch (Exception e) {
+							edgeLenght = faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getLength();
+						}
+
+						int np = (int) Math.round(edgeLenght / (l * 0.75));
 
 						if (np == 0) {
 							np = 1;
@@ -514,7 +560,14 @@ public class Boundary {
 								curve.invert();
 								curve.setNParts(np);
 								curveList[i] = curve;
+								
+							} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof Group) {
+								Group curve = (Group) faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().clone();
+								curve.invert();
+								curve.setNParts(np);
+								curveList[i] = curve;
 
+								
 							} else {
 								LinearCurve curve = new LinearCurve(pIni, pEnd);
 								curve.invert();
@@ -549,6 +602,11 @@ public class Boundary {
 								curve.setNParts(np);
 								curveList[i] = curve;
 
+							} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof Group) {
+								Group curve = (Group) faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().clone();
+								curve.setNParts(np);
+								curveList[i] = curve;
+								
 							} else {
 								LinearCurve curve = new LinearCurve(pIni, pEnd);
 								curve.setNParts(np);
@@ -576,7 +634,7 @@ public class Boundary {
 						}
 
 					}
-					
+
 					holes.add(new Hole(aux));
 
 				}
@@ -611,63 +669,63 @@ public class Boundary {
 
 		return ok;
 	}
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
 	private void organizeSubBoundaries() {
-		
+
 		double[][] aux;
-		
+
 		LinkedList<Face> fi = new LinkedList<Face>();
-		
+
 		for (int i = 0; i < originalDataStructure.getFacesList().size(); i++) {
 			fi.add(originalDataStructure.getFacesList().get(i));
 		}
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	}
 
 
