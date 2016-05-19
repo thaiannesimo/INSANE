@@ -129,21 +129,19 @@ public class MfreeAssemblerFlameMatrix extends MfreeAssembler {
 			IMatrix glm = this.getGlm();
 			kr.add(glm, 0, kSize);
 			kr.add(glm.transpose3(), kSize, 0);
+			System.out.println("kr (Lagrange) condition number = " + kr.cond2norm());
 		}
 		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
-//			System.out.println("kr (1) condition number = " + kr.cond2norm());
 			kr.add(this.getCpm());	
-//			System.out.println("kr (2) condition number = " + kr.cond2norm());
+			System.out.println("kr (Penalty) condition number = " + kr.cond2norm());
 		} else if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
-			long startTime = System.currentTimeMillis();
-			System.out.println("kr (1) maximum eigenvalue = " + kr.norm2());
-			long endTime = System.currentTimeMillis();
-			System.out.printf("\nAutovalor de CUU(%6d x %6d) took %d ms na libFlame\n", kr.getNumRow(), kr.getNumRow(), (endTime - startTime));
-//			System.out.println("kr (1) condition number = " + kr.cond2norm());
+//			long startTime = System.currentTimeMillis();
+//			System.out.println("kr (1) maximum eigenvalue = " + kr.norm2());
+//			long endTime = System.currentTimeMillis();
+//			System.out.printf("\nAutovalor de CUU(%6d x %6d) took %d ms na libFlame\n", kr.getNumRow(), kr.getNumRow(), (endTime - startTime));
 			kr.add(this.getCpn());
-//			System.out.println("kr (2) condition number = " + kr.cond2norm());
 			kr.add(this.getCnm());  
-//			System.out.println("kr (3) condition number = " + kr.cond2norm());
+			System.out.println("kr (Nitsche) condition number = " + kr.cond2norm());
 		}
 
 		return kr;

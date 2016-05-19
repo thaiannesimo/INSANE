@@ -223,9 +223,11 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			assembler.setXu(sel.getXVector());
 			
 			// TEMPORARY. It will be discarded after October 2016. // rps
-			((MfreeAssembler) assembler).setXuMd();
-			((MfreeAssembler) assembler).setXuMb();
-			//((MfreeAssembler) assembler).setXu1(sel.getXVector()); // put into the velocity field the mls parameters
+			if (assembler instanceof MfreeAssembler) {
+				((MfreeAssembler) assembler).setXuMd();
+				((MfreeAssembler) assembler).setXuMb();
+				//((MfreeAssembler) assembler).setXu1(sel.getXVector()); // put into the velocity field the mls parameters
+			}
 			// TEMPORARY. It will be discarded after October 2016. // rps
 			
 //			System.out.println("Displacement is:\n" + sel.getXVector());

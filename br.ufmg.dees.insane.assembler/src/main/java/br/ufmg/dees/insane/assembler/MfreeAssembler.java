@@ -154,21 +154,19 @@ public class MfreeAssembler extends FemAssembler {
 			IMatrix glm = this.getGlm();
 			kr.add(glm, 0, kSize);
 			kr.add(glm.transpose3(), kSize, 0);
+			System.out.println("kr (Lagrange) condition number = " + kr.cond2norm());
 		}  
 		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
-			kr.write("antes Penalty");
 			kr.add(this.getCpm());
-			kr.write("depois Penalty");
+			System.out.println("kr (Penalty) condition number = " + kr.cond2norm());
 		} else if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
-			long startTime = System.currentTimeMillis();
-			System.out.println("kr (1) maximum eigenvalue = " + kr.norm2());
-			long endTime = System.currentTimeMillis();
-			System.out.printf("\nAutovalor de CUU(%6d x %6d) took %d ms\n", kr.getNumRow(), kr.getNumRow(), (endTime - startTime));
-//			kr.write("antes Nitsche");
+//			long startTime = System.currentTimeMillis();
+//			System.out.println("kr (1) maximum eigenvalue = " + kr.norm2());
+//			long endTime = System.currentTimeMillis();
+//			System.out.printf("\nAutovalor de CUU(%6d x %6d) took %d ms\n", kr.getNumRow(), kr.getNumRow(), (endTime - startTime));
 			kr.add(this.getCpn());
-//			kr.write("depois penalidade Nitsche");
 			kr.add(this.getCnm());
-//			kr.write("depois de CNm");
+			System.out.println("kr (Nitsche) condition number = " + kr.cond2norm());
 		}
 
 		return kr;
