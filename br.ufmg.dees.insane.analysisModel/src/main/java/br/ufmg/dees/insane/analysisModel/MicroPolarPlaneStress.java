@@ -232,7 +232,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 		 * C2323 = 2G
 		 */
 		
-		Tensor tn = new Tensor(2, 3);
+		Tensor tn = new Tensor(4, 3);
 		
 		double el = e.getElement(0, 0);
 		double v = e.getElement(0, 1);
@@ -1029,7 +1029,62 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 		return k;
 	}
 	
+	/**
+	 * Returns the volumetric projector for the plane-stress case.
+	 * 
+	 * Pv_ijkl = 1/2 id_ij id_kl 
+	 * 
+	 * @return The volumetric projector for the plane-stress case
+	 */
+	public Tensor getVolumetricProjector() {
+		
+		Tensor id = new Tensor(2, 3);
+		id.setValue(1, 1, 1.0);
+		id.setValue(2, 2, 1.0);
+		
+		Tensor pV = id.ijVECkl(id);
+		
+		return pV.scale(1.0 / 2.0);
+		
+	}
 	
+	/**
+	 * Returns the deviatoric projector for the plane-stress case.
+	 * @return The deviatoric projector for the plane-stress case
+	 */
+	public Tensor getDeviatoricProjector() {
+
+		Tensor id = new Tensor(2, 3);
+		id.setValue(1, 1, 1.0);
+		id.setValue(2, 2, 1.0);
+
+		Tensor volProj = this.getVolumetricProjector();
+		Tensor fourthIdSym = Tensor.fourthOrdIdSym(id);
+
+		Tensor pDSym = fourthIdSym.add2(volProj.scale(-1.0));
+
+		return pDSym;
+
+
+	}
+	
+	/**
+	 * Returns the skew-symmetric deviatoric projector for the plane-stress case.
+	 * @return The skew-symmetric deviatoric projector for the plane-stress case
+	 */
+	public Tensor getSkewDeviatoricProjector() {
+
+		Tensor id = new Tensor(2, 3);
+		id.setValue(1, 1, 1.0);
+		id.setValue(2, 2, 1.0);
+
+		Tensor iDSkew = Tensor.fourthOrdIdSkw(id);
+
+		return iDSkew;
+
+
+	}
+
 	
 	
 	//////////////////////////////////////////////////////////////////////////////////////

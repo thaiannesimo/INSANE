@@ -1382,4 +1382,31 @@ public abstract class AnalysisModel implements Serializable {
 		return k;
 	}
 	
+	/**
+	 * Returns the fourth-order volumetric projection 
+	 * tensor, according to the analysis model.
+	 * @return The fourth-order volumetric projection tensor
+	 */
+	public Tensor getVolumetricProjector() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * Returns the fourth-order deviatoric projection 
+	 * tensor, according to the analysis model.
+	 * @return The fourth-order deviatoric projection tensor
+	 */
+	public Tensor getDeviatoricProjector() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * Returns the fourth-order skew-symmetric deviatoric projection 
+	 * tensor, according to the analysis model.
+	 * @return The fourth-order skew-symmetric deviatoric projection tensor
+	 */
+	public Tensor getSkewDeviatoricProjector() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
 }

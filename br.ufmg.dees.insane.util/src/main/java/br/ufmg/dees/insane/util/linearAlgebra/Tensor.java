@@ -3511,6 +3511,33 @@ public class Tensor implements Serializable {
 	}
 	
 	/**
+	 * Return the fourth-order identity tensor mounted using 
+	 * the informed second-order identity tensor "id", with the rule
+	 * 
+	 * ID_ijkl = id_ik id_jl
+	 * 
+	 * This method should be used in case of reduced problems (e.g., 
+	 * plane-stress) where only active components are considered.
+	 * 
+	 * @param id The informed second-order identity tensor
+	 * @return The fourth-order identity tensor
+	 */
+	public static Tensor fourthOrdId(Tensor id) {
+		int dim = id.getDimension()[0];
+		Tensor t = new Tensor(4, dim);
+		for (int i = 1; i <= dim; i++) {
+			for (int k = 1; k <= dim; k++) {
+				for (int j = 1; j <= dim; j++) {
+					for (int l = 1; l <= dim; l++) {
+						t.setValue(i, j, k, l, id.getValue(i, k) * id.getValue(j, l));
+					}
+				}
+			}
+		}
+		return t;
+	}
+	
+	/**
 	 * Returns the fourth order identity tensor such that
 	 * A = ID : A, where A is a fourth order tensor, for the
 	 * default dimension.
@@ -3547,6 +3574,33 @@ public class Tensor implements Serializable {
 	}
 	
 	/**
+	 * Return the fourth-order transpose identity tensor mounted using 
+	 * the informed second-order identity tensor "id", with the rule
+	 * 
+	 * ID_ijkl = id_il id_jk
+	 * 
+	 * This method should be used in case of reduced problems (e.g., 
+	 * plane-stress) where only active components are considered.
+	 * 
+	 * @param id The informed second-order identity tensor
+	 * @return The fourth-order identity tensor
+	 */
+	public static Tensor fourthOrdIdT(Tensor id) {
+		int dim = id.getDimension()[0];
+		Tensor t = new Tensor(4, dim);
+		for (int i = 1; i <= dim; i++) {
+			for (int k = 1; k <= dim; k++) {
+				for (int j = 1; j <= dim; j++) {
+					for (int l = 1; l <= dim; l++) {
+						t.setValue(i, j, k, l, id.getValue(i, l) * id.getValue(j, k));
+					}
+				}
+			}
+		}
+		return t;
+	}
+	
+	/**
 	 * Returns the fourth order identity tensor such that
 	 * At = ID* : A, where A is a fourth order tensor, for the
 	 * default dimension.
@@ -3570,6 +3624,33 @@ public class Tensor implements Serializable {
 		Tensor idT = Tensor.fourthOrdIdT(dim);
 		
 		t = id.add2(idT);
+		t = t.scale2(0.5);
+		
+		return t;
+	}
+	
+	/**
+	 * Returns the fourth order symmetric identity tensor 
+	 * mounted from the informed second-order identity 
+	 * tensor. This method should be called by specific 
+	 * analysis models. For example, a stress-plane 
+	 * analysis model should call this method using a 
+	 * reduced second-order identity tensor.
+	 * 
+	 * id = | 1 0 0 |
+	 * 		| 0 1 0 |
+	 * 		| 0 0 0 |
+	 * 
+	 * @param id The second-order identity tensor
+	 * @return The fourth order symmetric identity tensor 
+	 */
+	public static Tensor fourthOrdIdSym(Tensor id) {
+		int dim = id.getDimension()[0];
+		Tensor t = new Tensor(4, dim);
+		Tensor iD = Tensor.fourthOrdId(id);
+		Tensor iDT = Tensor.fourthOrdIdT(id);
+		
+		t = iD.add2(iDT);
 		t = t.scale2(0.5);
 		
 		return t;
@@ -3611,6 +3692,49 @@ public class Tensor implements Serializable {
 		Tensor t = Tensor.fourthOrdIdSkw(3);
 		return t;
 	}
+	
+	/**
+	 * Returns the fourth order skew-symmetric identity tensor 
+	 * mounted from the informed second-order identity 
+	 * tensor. This method should be called by specific 
+	 * analysis models. For example, a stress-plane 
+	 * analysis model should call this method using a 
+	 * reduced second-order identity tensor.
+	 * 
+	 * id = | 1 0 0 |
+	 * 		| 0 1 0 |
+	 * 		| 0 0 0 |
+	 * 
+	 * @param id The second-order identity tensor
+	 * @return The fourth order skew-symmetric identity tensor 
+	 */
+	public static Tensor fourthOrdIdSkw(Tensor id) {
+		int dim = id.getDimension()[0];
+		Tensor t = new Tensor(4, dim);
+		Tensor iD = Tensor.fourthOrdId(id);
+		Tensor iDT = Tensor.fourthOrdIdT(id);
+		
+		t = iD.sub3(iDT);
+		t = t.scale2(0.5);
+		
+		return t;
+	}
+	
+	/**
+	 * Returns the fourth-order volumetric projector tensor, 
+	 * with dimension three.
+	 * 
+	 * Pv = 1/3 id_ij id_kl
+	 * 
+	 * @return The fourth-order volumetric projector tensor
+	 */
+//	public Tensor getVolumetricProjector() {
+//		
+//		Tensor id = Tensor.secondOrdId();
+//		Tensor pV = id.ijVECkl(id);
+//		return pV.scale(1.0 / 3.0);
+//		
+//	}
 	
 	/**
 	 * Return the trace of this tensor. Must be a second order tensor!
@@ -3858,6 +3982,8 @@ public class Tensor implements Serializable {
 		}
 		
 	}
+	
+	
 	
 	//----------------------------------------------------------------
 	

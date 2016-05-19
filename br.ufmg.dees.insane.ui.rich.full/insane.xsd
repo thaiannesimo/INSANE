@@ -461,6 +461,9 @@
 				<xs:element minOccurs="0" ref="bthc"/>
 				<xs:element minOccurs="0" ref="Kr"/>
 				<xs:element minOccurs="0" ref="EquivalentStrain"/>
+				<xs:element minOccurs="0" ref="BETA_VOLUMETRIC_DAMAGE_FACTOR"/>
+				<xs:element minOccurs="0" ref="BETA_DEVIATORIC_DAMAGE_FACTOR"/>
+				<xs:element minOccurs="0" ref="BETA_SHEAR_COSSERAT_DAMAGE_FACTOR"/>
 				<xs:element minOccurs="0" ref="HardeningLaw"/>
 				<xs:element minOccurs="0" ref="DamageLaw"/>
 				<xs:element minOccurs="0" ref="LeukartDamageLaw"/>
@@ -477,6 +480,7 @@
 				<xs:element minOccurs="0" ref="DeVreeMicropolarDamageLaw"/>
 				<xs:element minOccurs="0" ref="LemaitreChabocheDamageLaw"/>
 				<xs:element minOccurs="0" ref="LemaitreChabocheMicropolarDamageLaw"/>
+				<xs:element minOccurs="0" ref="GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsDamageLaw"/>
 				<xs:element minOccurs="0" ref="VolumetricTensionEvolution"/>
 				<xs:element minOccurs="0" ref="VolumetricCompressionEvolution"/>
 				<xs:element minOccurs="0" ref="DeviatoricEvolution"/>
@@ -588,6 +592,9 @@
 	<xs:element name="Betha_T" type="xs:double"/>
 	<xs:element name="Betha_C" type="xs:double"/>
 	<xs:element name="Betha_D" type="xs:double"/>
+	<xs:element name="BETA_VOLUMETRIC_DAMAGE_FACTOR" type="xs:double"/>
+	<xs:element name="BETA_DEVIATORIC_DAMAGE_FACTOR" type="xs:double"/>
+	<xs:element name="BETA_SHEAR_COSSERAT_DAMAGE_FACTOR" type="xs:double"/>
 	<xs:element name="Aph" type="xs:double"/>
 	<xs:element name="Aph_T" type="xs:double"/>
 	<xs:element name="Aph_C" type="xs:double"/>
@@ -773,6 +780,15 @@
 	</xs:element>
 	
 	<xs:element name="LemaitreChabocheMicropolarDamageLaw">
+		<xs:complexType>
+			<xs:all>
+				<xs:element minOccurs="0" ref="DamageLawVariables"/>
+			</xs:all>
+			<xs:attribute name="class" type="xs:NCName" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	
+	<xs:element name="GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsDamageLaw">
 		<xs:complexType>
 			<xs:all>
 				<xs:element minOccurs="0" ref="DamageLawVariables"/>

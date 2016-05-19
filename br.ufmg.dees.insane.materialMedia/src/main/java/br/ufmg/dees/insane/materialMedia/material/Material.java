@@ -322,6 +322,7 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new LemaitreChabocheMicropolarMaterial());
 		imats.add(new MazarsLemaitreMaterial(20000.0, 0.2)); // double e0, double ni
 		imats.add(new MazarsLemaitreMicropolarMaterial());
+		imats.add(new GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial());
 		imats.add(new SimoJuMaterial(20000.0, 0.2)); // double e0, double ni
 		imats.add(new SimoJuMicropolarMaterial());
 		imats.add(new IFIMaterial(20000.0, 0.2)); // double e0, double ni
@@ -518,6 +519,9 @@ public abstract class Material implements Serializable, Documentable {
 		if (MazarsLemaitreMicropolarMaterial.class.getSimpleName().equals(mat)) {
 			material = new MazarsLemaitreMicropolarMaterial();
 		}
+		if (GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial.class.getSimpleName().equals(mat)) {
+			material = new GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial();
+		}
 		if (DeVreeMaterial.class.getSimpleName().equals(mat)) {
 			material = new DeVreeMaterial();
 		}
@@ -697,6 +701,9 @@ public abstract class Material implements Serializable, Documentable {
 		if (mat instanceof MazarsLemaitreMicropolarMaterial) {
 			return MazarsLemaitreMicropolarMaterial.class.getSimpleName();
 		}
+		if (mat instanceof GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial) {
+			return GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial.class.getSimpleName();
+		}
 		if (mat instanceof DeVreeMaterial) {
 			return DeVreeMaterial.class.getSimpleName();
 		}
@@ -846,6 +853,9 @@ public abstract class Material implements Serializable, Documentable {
 		}
 		if (mat instanceof MazarsMicropolarDamage) {
 			return false;
+		}
+		if (mat instanceof GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial) {
+			return true;
 		}
 		if (mat instanceof DeBorstMaterial) {
 			return true;

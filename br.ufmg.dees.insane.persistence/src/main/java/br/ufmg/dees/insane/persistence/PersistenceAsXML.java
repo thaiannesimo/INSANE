@@ -136,6 +136,8 @@ import br.ufmg.dees.insane.materialMedia.material.EligehausenBondLaw;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialSoftening;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
+import br.ufmg.dees.insane.materialMedia.material.GeneralIsotropicDeviatoricVolumetricDamageableMaterial;
+import br.ufmg.dees.insane.materialMedia.material.GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial;
 import br.ufmg.dees.insane.materialMedia.material.HawkinsBondLaw;
 import br.ufmg.dees.insane.materialMedia.material.IFIMaterial;
 import br.ufmg.dees.insane.materialMedia.material.JuMaterial;
@@ -3317,6 +3319,24 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(LemaitreMaterial.CONSTANT_S, Double.parseDouble(text));
 						}
+						// Read "<BETA_VOLUMETRIC_DAMAGE_FACTOR>" used in GeneralIsotropicDeviatoricVolumetricDamageableMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETA_VOLUMETRIC_DAMAGE_FACTOR"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_VOLUMETRIC_DAMAGE_FACTOR, Double.parseDouble(text));
+						}
+						// Read "<BETA_DEVIATORIC_DAMAGE_FACTOR>" used in GeneralIsotropicDeviatoricVolumetricDamageableMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETA_DEVIATORIC_DAMAGE_FACTOR"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_DEVIATORIC_DAMAGE_FACTOR, Double.parseDouble(text));
+						}
+						// Read "<BETA_SHEAR_COSSERAT_DAMAGE_FACTOR>" used in GeneralIsotropicDeviatoricVolumetricDamageableMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETA_SHEAR_COSSERAT_DAMAGE_FACTOR"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_SHEAR_COSSERAT_DAMAGE_FACTOR, Double.parseDouble(text));
+						}
 
 						// Read "<HardeningLaw ...>" used in elastoplastic materials
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningLaw"));
@@ -3430,6 +3450,14 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
 							fillInelasticLaw(ns, xmlElement, mat, dl);
 							((LemaitreChabocheMicropolarMaterial) mat).setDamageLaw(dl);
+						}
+						// Read "<GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsDamageLaw ...>" used in materials 
+						//GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsDamageLaw"));
+						if (!(xmlElement == null)) {
+							InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+							fillInelasticLaw(ns, xmlElement, mat, dl);
+							((GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial) mat).setDamageLaw(dl);
 						}
 						// Read "<VolumetricTensionEvolution ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "VolumetricTensionEvolution"));

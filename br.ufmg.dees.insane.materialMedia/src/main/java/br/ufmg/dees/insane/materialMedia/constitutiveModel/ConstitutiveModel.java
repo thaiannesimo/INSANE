@@ -57,6 +57,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMTresca;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVMisesMixHardening;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCM_UnidimensionalPlasticity;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFGICMDeviatoricVolumetricMicroPolarMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMDeVree;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMIFIDamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMJu;
@@ -437,6 +438,7 @@ public abstract class ConstitutiveModel {
 		}
 		
 		// SLFICM: Single Loading Function Isotropic Constitutive Model
+		// SLFGICM: Single Loading Function Generali Isotropic Constitutive Model
 		// MLFOCM: Multiple Loading Function Orthotropic Constitutive Model
 		// SLFMM: Single Loading Function Microplane Model
 		if (constModel.equals("SLFICM_Mazars")) {
@@ -533,6 +535,12 @@ public abstract class ConstitutiveModel {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_SimoJu");
 			SLFICM_NonLocal_SimoJu filter = new SLFICM_NonLocal_SimoJu();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFGICM_MixedDeviatoricVolumetricMicroPolarMazars")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFGICM_MixedDeviatoricVolumetricMicroPolarMazars");
+			SLFGICMDeviatoricVolumetricMicroPolarMazars filter = new SLFGICMDeviatoricVolumetricMicroPolarMazars();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		if (constModel.equals("SLFEPCM_Lemaitre")) {
