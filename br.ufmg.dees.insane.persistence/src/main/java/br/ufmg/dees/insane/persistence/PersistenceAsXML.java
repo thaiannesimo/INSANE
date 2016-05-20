@@ -151,6 +151,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMicropolarMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MazarsMaterial;
+import br.ufmg.dees.insane.materialMedia.material.MazarsModifiedDamage;
 import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MomentCurvatureMaterial;
@@ -3353,6 +3354,24 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							fillInelasticLaw(ns, xmlElement, mat, dl);
 							((DamageableMaterial) mat).setDamageLaw(dl);
 						}
+						
+						// Read "<TensionDamageLaw ...>" used in materials DamageLaw
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "TensionDamageLaw"));
+						if (!(xmlElement == null)) {
+							InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+							fillInelasticLaw(ns, xmlElement, mat, dl);
+							((MazarsModifiedDamage) mat).setTensionDamageLaw(dl);
+						}
+						
+						
+						// Read "<CompessionDamageLaw ...>" used in materials DamageLaw
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "CompressionDamageLaw"));
+						if (!(xmlElement == null)) {
+							InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+							fillInelasticLaw(ns, xmlElement, mat, dl);
+							((MazarsModifiedDamage) mat).setCompressionDamageLaw(dl);
+						}
+						
 						// Read "<LeukartDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LeukartDamageLaw"));
 						if (!(xmlElement == null)) {

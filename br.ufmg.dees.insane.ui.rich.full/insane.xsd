@@ -481,6 +481,8 @@
 				<xs:element minOccurs="0" ref="LemaitreChabocheDamageLaw"/>
 				<xs:element minOccurs="0" ref="LemaitreChabocheMicropolarDamageLaw"/>
 				<xs:element minOccurs="0" ref="GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsDamageLaw"/>
+				<xs:element minOccurs="0" ref="TensionDamageLaw"/>
+				<xs:element minOccurs="0" ref="CompressionDamageLaw"/>			
 				<xs:element minOccurs="0" ref="VolumetricTensionEvolution"/>
 				<xs:element minOccurs="0" ref="VolumetricCompressionEvolution"/>
 				<xs:element minOccurs="0" ref="DeviatoricEvolution"/>
@@ -797,6 +799,24 @@
 		</xs:complexType>
 	</xs:element>
 	
+	<xs:element name="TensionDamageLaw">
+		<xs:complexType>
+			<xs:all>
+				<xs:element minOccurs="0" ref="DamageLawVariables"/>
+			</xs:all>
+			<xs:attribute name="class" type="xs:NCName" use="required"/>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="CompressionDamageLaw">
+		<xs:complexType>
+			<xs:all>
+				<xs:element minOccurs="0" ref="DamageLawVariables"/>
+			</xs:all>
+			<xs:attribute name="class" type="xs:NCName" use="required"/>
+		</xs:complexType>
+	</xs:element>
+
 	<xs:element name="VolumetricTensionEvolution">
 		<xs:complexType>
 			<xs:all>
