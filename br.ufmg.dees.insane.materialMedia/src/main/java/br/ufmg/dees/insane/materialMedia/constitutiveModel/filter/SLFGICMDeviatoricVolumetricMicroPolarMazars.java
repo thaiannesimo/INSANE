@@ -368,10 +368,13 @@ public class SLFGICMDeviatoricVolumetricMicroPolarMazars extends
 		cv.put(SLFGICMDeviatoricVolumetricMicroPolarMazars.SDAMAGE, curSDAMAGE);
 		cv.put(SLFGICMDeviatoricVolumetricMicroPolarMazars.TDAMAGE, curTDAMAGE);
 		
-		double[] consVar = new double[3];
+		double[] consVar = new double[6];
 		consVar[0] = curEQVStrain;
 		consVar[1] = curSDAMAGE;
 		consVar[2] = (Double) cv.get(SLFGICMDeviatoricVolumetricMicroPolarMazars.HARDENING_SOFTENING_POTENTIAL);
+		consVar[3] = curSDAMAGE * ((GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial) mat).getMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_VOLUMETRIC_DAMAGE_FACTOR);
+		consVar[4] = curSDAMAGE * ((GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial) mat).getMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_DEVIATORIC_DAMAGE_FACTOR);
+		consVar[5] = curSDAMAGE * ((GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial) mat).getMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_SHEAR_COSSERAT_DAMAGE_FACTOR);
 		IVector aux = new IVector(consVar);
 		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 	}
@@ -392,10 +395,13 @@ public class SLFGICMDeviatoricVolumetricMicroPolarMazars extends
 	 * @return Returns the constitutive variables labels.
 	 */
 	public String[] getConstitutiveVariablesLabels() {
-		String[] labels = new String[3];
+		String[] labels = new String[6];
 		labels[0] = "EquivalentStrain";
 		labels[1] = "Damage";
 		labels[2] = "HardeningSofteningPotential";
+		labels[3] = "Dk";
+		labels[4] = "Dg";
+		labels[5] = "Da";
 		return labels;
 	}
 	
