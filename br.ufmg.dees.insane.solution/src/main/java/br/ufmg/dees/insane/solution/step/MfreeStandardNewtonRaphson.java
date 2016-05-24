@@ -168,8 +168,8 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 	 * @throws Exception e
 	 */
 	private void getXPandXQ() throws Exception {
-		if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-			System.out.println("*** Error in getXPandXQ() at MfreeStandardNewtonRaphson. Operation not supported with Lagrange Multipliers.");
+		if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS) && (this.assembler instanceof SparseMatrix || this.assembler instanceof SkylineMatrix)) {
+			System.out.println("*** Error in getXPandXQ() at MfreeStandardNewtonRaphson. Operation not supported with Lagrange Multipliers and SkylineMatrix nor SparseMatrix.");
 		}
 		
 		if (cuu instanceof SkylineMatrix) { // LDL^T with skyline storage
@@ -703,11 +703,6 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 			this.q.sub(this.r, this.f);
 			this.qPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.q);
 			
-			System.out.println("i  r  f  q");
-			for (int kk = 0; kk < r.getSize(); kk++) {
-				System.out.printf("%2d  %20.12e  %20.12e  %20.12e\n", (kk + 1), r.getElement(kk), f.getElement(kk), q.getElement(kk));	
-			}
-
 			setConvergence();
 			this.hasChanged();
 			this.setChanged();
