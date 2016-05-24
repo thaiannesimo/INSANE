@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.GeneralizedContinuum;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.GeneralIsotropicDeviatoricVolumetricDamageableMaterial;
-import br.ufmg.dees.insane.materialMedia.material.JuMicropolarMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialMedia.material.GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial;
@@ -119,7 +118,11 @@ public class SLFGICMDeviatoricVolumetricMicroPolarMazars extends
 		Tensor pDSkw = am.getSkewDeviatoricProjector();
 		
 		// The direction of degradation of the secant tensor A^S
-		Tensor ma = ((pV.scale2(-3.0 * bK * k0)).add2(pD.scale2(-2.0 * bG * g0))).add2(pDSkw.scale2(-2.0 * bA * a0));
+		Tensor aux1 = pV.scale2(-3.0 * bK * k0);
+		Tensor aux2 = pD.scale2(-2.0 * bG * g0);
+		Tensor aux3 = pDSkw.scale2(-2.0 * bA * a0);
+		
+		Tensor ma = aux1.add2(aux2.add2(aux3));
 		
 		// The direction of degradation of the secant tensor C^S
 		Tensor mc = c0.scale2(-bG);

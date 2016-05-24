@@ -31,7 +31,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropolarMazars;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropolarMazarsA;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -300,7 +300,7 @@ public class MazarsMicropolarDamage extends Material implements MicromorphicMate
 	}
 	
 	/**
-	 * Returns the value of the variable damage value, e.i., the 
+	 * Returns the value of the variable damage value, i.e., the 
 	 * damage value itself. Depending on the kind of input for 
 	 * alpha and betha, it can be the damage variable in 
 	 * tension or in compression.
@@ -383,7 +383,7 @@ public class MazarsMicropolarDamage extends Material implements MicromorphicMate
 	@Override
 	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
 		if (constModel instanceof UCMSingleLoadingFunction) {
-			if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFICMMicropolarMazars) {
+			if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFICMMicropolarMazarsA) {
 				return true;				
 			}
 		}
