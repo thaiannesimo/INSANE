@@ -751,22 +751,104 @@ public class FemAssembler implements Assembler, Serializable {
 	}
 
 	/** {@inheritDoc} */
+//	public void numberEquations() {
+//		initEquations();
+//
+//		Node node;
+//		ArrayList<Node> listNodes = femModel.getNodesList();
+//		for (int k = 0; k < listNodes.size(); k++) {
+//			node = listNodes.get(k);
+//			for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+//				if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
+//					this.setSizeOfXu(this.getSizeOfXu() + 1);
+//					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
+//				} else {
+//					this.setSizeOfXp(this.getSizeOfXp() + 1);
+//					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
+//				}
+//				this.setSizeOfX(this.getSizeOfX() + 1);
+//			}
+//		}
+//	}
 	public void numberEquations() {
-		initEquations();
+
+		/*
+		 * The method has been modified in order to allow the use 
+		 * of Multi Freedom Constraints with the master-slave method. 
+		 * 
+		 * Limitations: 
+		 * <ul>
+		 * <li>The method is here limited to linear and homogenoeous constraints 
+		 * 		of the kind U2x=U4x, U3y=U10y etc.;
+		 * <li>No external restraint is assigned to the slave dofs;
+		 * <li>???? Works only (at the moment) for quasi-static analisys, where only the 
+		 * 		matrix C is assembled
+		 * </ul>
+		 * 
+		 * The vector X of nodal values is decomposed as U = (Uc Um Us Up), 
+		 * where Uc are unconstrained dofs, Um master dofs, Us slave dofs, and 
+		 * Up constrained (prescribed) dofs, with the following expression for 
+		 * the system equation<br>
+		 * <br>
+		 * | Kcc Kcm Kcs Kcp | |Uc|   |Fc| <br>
+		 * | Kmc Kmm Kms Kmp | |Um| = |Fm| <br>
+		 * | Ksc Ksm Kss Ksp | |Us|   |Fs| <br>
+		 * | Kpc Kpm Kps Kpp | |Up|	  |Fu| <br>
+		 * 
+		 * Eliminating the slave dofs, the system is expressed as
+		 * <br>
+		 * <br>
+		 * |Kuu Kup | |Uu| = |Fp|<br>
+		 * |Kpu Kpp | |Up|   |Fu|<br>
+		 * 
+		 * or
+		 * 
+		 */
+		this.initEquations();
 
 		Node node;
-		ArrayList<Node> listNodes = femModel.getNodesList();
+		ArrayList<Node> listNodes = this.getModel().getNodesList();
+		//Loop over the nodes of the model
 		for (int k = 0; k < listNodes.size(); k++) {
 			node = listNodes.get(k);
+			//Loop over the dofs of each node
 			for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+				//Unconstrained dof
 				if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
-					this.setSizeOfXu(this.getSizeOfXu() + 1);
-					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
+					/*
+					 * Check if the dof is slave. If so, it is not numbered. Its number is assigned 
+					 * outside the first loop over the nodes, when all the other dofs have already 
+					 * been defined.
+					 */
+					//TODO slave dofs are assumed to be externally unconstrained
+					if (!node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF) || node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i).equals("false")) { //No master-slave
+						this.setSizeOfXu(this.getSizeOfXu() + 1);
+						node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
+						this.setSizeOfX(this.getSizeOfX() + 1);
+					} 
+					//Constrained dof
 				} else {
 					this.setSizeOfXp(this.getSizeOfXp() + 1);
 					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
+					this.setSizeOfX(this.getSizeOfX() + 1);
 				}
-				this.setSizeOfX(this.getSizeOfX() + 1);
+//				this.setSizeOfX(this.getSizeOfX() + 1);
+			}
+		}
+		
+		/*
+		 * Slave dofs numbering. To each slave dof, the number of the correspondent master 
+		 * dof is assigned
+		 */
+		for (int k = 0; k < listNodes.size(); k++) {
+			node = listNodes.get(k);
+			//Loop over the dofs of the selected node
+			for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+				if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) == 0 && node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF)) {
+					String masterLabel = node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i);
+					int masterEq = this.getModel().getNode(masterLabel).getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, masterEq);
+				}
 			}
 		}
 	}

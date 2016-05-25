@@ -332,8 +332,8 @@ public class SLFICMMicropolarMazarsA extends IsotropicConstitutiveModelFilter im
 		
 		//The generalized strain tensor
 		Tensor generalizedStrainTensor = new Tensor(2, 6);
-		IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs());
-		//IMatrix acv = am.getActiveInternalVariablesTensor(e);
+//		IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs());
+		IMatrix acv = am.getActiveInternalVariablesTensor(e);
 		generalizedStrainTensor.setTensor(acv);
 		cv.put(SLFICMMicropolarMazarsA.GENERALIZED_STRAIN_TENSOR, generalizedStrainTensor);
 

@@ -438,13 +438,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 	/** Variable used to determine whether the data to be written in the XML document relate to the input data. */
 	private boolean inputData = false;
-	
-	/**
-	 * Variable used to determine if master-slave relations between 
-	 * dofs are being used. In this case, the proper assembler must 
-	 * be called in ui.rich.solution.SolverClass
-	 */
-	private boolean mfcMasterSlave = false;
 
 	/**
 	 * Initialize this persistence.
@@ -1908,7 +1901,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 										tokenValue = stk.nextToken();
 										spv.addPointValue(tokenValue);
 									}
-									this.setMfcMasterSlave(true);
 									node.setNodeValues(Node.MASTER_SLAVE_DOF, spv);
 								} // end of Read "<MasterDOFs ...>"
 
@@ -13318,20 +13310,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 	 */
 	public void setId(String id) {
 		this.id = id;
-	}
-
-	/**
-	 * @return the mfcMasterSlave
-	 */
-	public boolean isMfcMasterSlave() {
-		return mfcMasterSlave;
-	}
-
-	/**
-	 * @param mfcMasterSlave the mfcMasterSlave to set
-	 */
-	public void setMfcMasterSlave(boolean mfcMasterSlave) {
-		this.mfcMasterSlave = mfcMasterSlave;
 	}
 }
 

@@ -151,8 +151,6 @@ public class SolverClass implements Runnable {
 					a = new FemAssemblerFlameMatrix();
 				} else if (p.getSolution().getSolverType() == 200) {
 					a = new FemAssemblerSparse();
-				} else if (p.isMfcMasterSlave()) {
-					a = new FemAssemblerMFCMasterSlave();
 				} else {
 					a = new FemAssembler();
 				}
