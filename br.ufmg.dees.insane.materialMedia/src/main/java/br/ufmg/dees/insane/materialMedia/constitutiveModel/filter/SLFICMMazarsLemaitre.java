@@ -205,6 +205,8 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		previous.put(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN, new Double(0.0));
 		previous.put(SLFICMMazarsLemaitre.SDAMAGE, new Double(0.0));
 		previous.put(SLFICMMazarsLemaitre.TDAMAGE, new Double(0.0));
+		
+		previous.put(SLFICMMazarsLemaitre.HARDENING_SOFTENING_POTENTIAL, new Double(0.0)); 
 
 		previous.put(SLFICMMazarsLemaitre.LOADING_FUNCTION, new Double(0.0));
 		double k0 = ((MazarsLemaitreMaterial) mat).getDamageLaw().getKappa0();
@@ -218,6 +220,8 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 
 		cv.put(SLFICMMazarsLemaitre.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFICMMazarsLemaitre.KAPPA, k0);
+		
+		cv.put(SLFICMMazarsLemaitre.HARDENING_SOFTENING_POTENTIAL, new Double(0.0)); 
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));

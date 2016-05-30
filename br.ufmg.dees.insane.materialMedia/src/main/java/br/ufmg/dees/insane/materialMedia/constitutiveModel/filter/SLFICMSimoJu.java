@@ -217,7 +217,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 		Tensor strp = new Tensor(2);
 		previous.put(SLFICMSimoJu.STRAIN_TENSOR, strp);
 		
-		previous.put(SLFICMSimoJu.HARDENING_SOFTENING_POTENTIAL, new Double(0.0)); ///////////
+		previous.put(SLFICMSimoJu.HARDENING_SOFTENING_POTENTIAL, new Double(0.0)); 
 
 		previous.put(SLFICMSimoJu.LOADING_FUNCTION, new Double(0.0));
 		double k0 = ((SimoJuMaterial) mat).getDamageLaw().getKappa0();

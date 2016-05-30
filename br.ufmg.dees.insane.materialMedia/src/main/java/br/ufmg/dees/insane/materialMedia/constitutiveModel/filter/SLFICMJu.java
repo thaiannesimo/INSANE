@@ -206,6 +206,8 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 		previous.put(SLFICMJu.EQUIVALENT_STRAIN, new Double(0.0));
 		previous.put(SLFICMJu.SDAMAGE, new Double(0.0));
 		previous.put(SLFICMJu.TDAMAGE, new Double(0.0));
+		
+		previous.put(SLFICMJu.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
 		previous.put(SLFICMJu.LOADING_FUNCTION, new Double(0.0));
 		double k0 = ((JuMaterial) mat).getDamageLaw().getKappa0();
@@ -219,6 +221,8 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 
 		cv.put(SLFICMJu.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFICMJu.KAPPA, k0);
+		
+		cv.put(SLFICMJu.HARDENING_SOFTENING_POTENTIAL, new Double(0.0)); 
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));

@@ -176,9 +176,9 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 		cv.put(SLFICMDeVree.EQUIVALENT_STRAIN, eqvs);
 
 		//Persist the hardening softening potential
-		Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
-		double hspot = aux.getValue();
-		cv.put(SLFICMDeVree.HARDENING_SOFTENING_POTENTIAL, hspot);
+//		Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
+//		double hspot = aux.getValue();
+//		cv.put(SLFICMDeVree.HARDENING_SOFTENING_POTENTIAL, hspot);
 		
 		// Computing the historical variable.
 		double preMaxStrain = (Double) previous.get(SLFICMDeVree.KAPPA);
@@ -292,7 +292,9 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 		previous.put(SLFICMDeVree.EQUIVALENT_STRAIN, new Double(0.0));
 		previous.put(SLFICMDeVree.SDAMAGE, new Double(0.0));
 		previous.put(SLFICMDeVree.TDAMAGE, new Double(0.0));
-
+		
+		previous.put(SLFICMDeVree.HARDENING_SOFTENING_POTENTIAL, new Double(0.0)); 
+		
 		previous.put(SLFICMDeVree.LOADING_FUNCTION, new Double(0.0));
 		double k0 = ((DeVreeMaterial) mat).getDamageLaw().getKappa0();
 		previous.put(SLFICMDeVree.KAPPA, k0);
@@ -305,6 +307,8 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 
 		cv.put(SLFICMDeVree.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFICMDeVree.KAPPA, k0);
+		
+		cv.put(SLFICMDeVree.HARDENING_SOFTENING_POTENTIAL, new Double(0.0)); 
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
@@ -318,6 +322,7 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 		previous.put(SLFICMDeVree.TDAMAGE, cv.get(SLFICMDeVree.TDAMAGE));
 		previous.put(SLFICMDeVree.LOADING_FUNCTION, cv.get(SLFICMDeVree.LOADING_FUNCTION));
 		previous.put(SLFICMDeVree.KAPPA, cv.get(SLFICMDeVree.KAPPA));
+		previous.put(SLFICMSimoJu.HARDENING_SOFTENING_POTENTIAL, cv.get(SLFICMSimoJu.HARDENING_SOFTENING_POTENTIAL)); ///////
 	}
 
 }

@@ -215,6 +215,8 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 		previous.put(SLFICMLemaitreChaboche.SDAMAGE, new Double(0.0));
 		previous.put(SLFICMLemaitreChaboche.TDAMAGE, new Double(0.0));
 
+		previous.put(SLFICMLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL, new Double(0.0)); 
+		
 		previous.put(SLFICMLemaitreChaboche.LOADING_FUNCTION, new Double(0.0));
 		double k0 = ((LemaitreChabocheMaterial) mat).getDamageLaw().getKappa0();
 		previous.put(SLFICMLemaitreChaboche.KAPPA, k0);
@@ -227,6 +229,8 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 
 		cv.put(SLFICMLemaitreChaboche.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFICMLemaitreChaboche.KAPPA, k0);
+		
+		cv.put(SLFICMLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
