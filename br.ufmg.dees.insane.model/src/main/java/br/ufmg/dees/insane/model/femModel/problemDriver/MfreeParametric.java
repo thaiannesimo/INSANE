@@ -536,7 +536,8 @@ public class MfreeParametric extends SolidMech {
 
 			double weight = degeneration.getRepresentation().getWeight();
 			double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-			double integrationFactor = globalAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+//			double integrationFactor = globalAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+			double integrationFactor = boundaryElementAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
 			double coeff = e.getElmCoefficient() * integrationFactor;
 			qLM.scale(weight * jac * coeff);
 
@@ -1582,7 +1583,7 @@ public class MfreeParametric extends SolidMech {
 		int nod = e.getShape().getNumberOfNodes();
 		//pega o numero de deslocamentos por elemento se  e L2 entao 2 se  e L3 entao 3
 		int d = analysisModel.getDominion();
-		//pega se a analise � plana ou espacial
+		//pega se a analise é plana ou espacial
 		
 		IMatrix prescribedX = new IMatrix(nod, d);
 		//nesse caso uma matriz 2 x 2 com (x1 uy1/ ux2 uy2)
@@ -2071,7 +2072,8 @@ public class MfreeParametric extends SolidMech {
 			
 			double weight = degeneration.getRepresentation().getWeight();
 			double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-			double integrationFactor = globalAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+//			double integrationFactor = globalAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+			double integrationFactor = boundaryElementAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
 			double coeff = e.getElmCoefficient() * integrationFactor;
 			if (shapeFEM instanceof L1) {
 				weight = 1.0;
