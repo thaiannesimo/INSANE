@@ -136,8 +136,6 @@ import br.ufmg.dees.insane.materialMedia.material.EligehausenBondLaw;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialSoftening;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
-import br.ufmg.dees.insane.materialMedia.material.GeneralIsotropicDeviatoricVolumetricDamageableMaterial;
-import br.ufmg.dees.insane.materialMedia.material.GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial;
 import br.ufmg.dees.insane.materialMedia.material.HawkinsBondLaw;
 import br.ufmg.dees.insane.materialMedia.material.IFIMaterial;
 import br.ufmg.dees.insane.materialMedia.material.JuMaterial;
@@ -151,7 +149,6 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMicropolarMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MazarsMaterial;
-import br.ufmg.dees.insane.materialMedia.material.MazarsModifiedDamage;
 import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MomentCurvatureMaterial;
@@ -260,6 +257,7 @@ import br.ufmg.dees.insane.model.hpCloudModel.cell.HpCloudNodalIntegrationCell;
 import br.ufmg.dees.insane.model.hpCloudModel.hpQuadrilateralCell.HpQuadrilateralCell;
 import br.ufmg.dees.insane.model.hpCloudModel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.hpCloudModel.problemDriver.HpCloudParametric;
+import br.ufmg.dees.insane.model.integral_J.J_integralPath;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Brick;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Circle;
@@ -329,6 +327,7 @@ import br.ufmg.dees.insane.solution.iterativeStrategy.WorkControl;
 import br.ufmg.dees.insane.solution.solverAdapter.BEMSolverAdapter;
 import br.ufmg.dees.insane.solution.solverAdapter.FEMSolverAdapter;
 import br.ufmg.dees.insane.solution.solverAdapter.GFEMSolverAdapter;
+import br.ufmg.dees.insane.solution.step.LEFMcrackPropagationStep;
 import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
@@ -378,15 +377,16 @@ import br.ufmg.dees.insane.util.weightFunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightFunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class representing PersistenceAsXML using XML Schema for validation and Axiom (Axis2) to handle xml files.
  * 
  * The Class ValidateSAXStream, validates the xml file against the Insane XML Schema
  * 
- * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski, Jo�o Felipe Melo
+ * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski
  * @since September 2003.
- * @version 14/11/2012, last modified Abr 2015
+ * @version 14/11/2012, last modified May 2014
  */
 public class PersistenceAsXML extends Observable implements Persistence, Observer, Serializable {
 
@@ -489,7 +489,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		if (model instanceof MfreeModel) {
 			fillInfluenceDomainListFromFile(fileName);
 			fillMfreeNodesListFromFile(fileName);
-			fillPenaltyParameterFromFile(fileName);	
+			fillPenaltyParameterFromFile(fileName);
 		}
 		fillMaterialsListFromFile(fileName);
 		fillDegenerationListFromFile(fileName);
@@ -1111,10 +1111,57 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					step = new MfreeStandardNewtonRaphson();
 				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonMls")) {
 					step = new StandardNewtonRaphsonMls();
+				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("LEFMcrackPropagationStep")) {
+					step = new LEFMcrackPropagationStep();
+					
+					// Read "<SolverType ...>"
+					xmlElement = stepElement.getFirstChildWithName(new QName(ns, "SolverType"));
+					if (!(xmlElement == null)) {
+						text = xmlElement.getText().trim();
+						((LEFMcrackPropagationStep) step).setSolverType(Integer.parseInt(text));
+					}
+					
+					// Read "<crackTipPoint ...>"
+					xmlElement = stepElement.getFirstChildWithName(new QName(ns, "crackTipPoint"));
+					J_integralPath J_path;
+					if (!(xmlElement == null)) {
+						J_path = null;
+						text = xmlElement.getText().trim();
+						ArrayList<Double> crackTipPointCoordinates = new ArrayList<Double>();
+						StringTokenizer stk = new StringTokenizer(text, " ");
+						int cont = stk.countTokens();
+						for (int i = 0; i < cont; i++) {
+							crackTipPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+						}
+						((J_integralPath) J_path).setCrackTipPoint(crackTipPointCoordinates);
+					}
+					
+					// Read "<pathRadius ...>"
+					xmlElement = stepElement.getFirstChildWithName(new QName(ns, "pathRadius"));
+					if (!(xmlElement == null)) {
+						J_path = null;
+						text = xmlElement.getText().trim();
+						((J_integralPath) J_path).setPathRadius(Integer.parseInt(text));
+					}
+					
+					// Read "<pathStartingPoint ...>"
+					xmlElement = stepElement.getFirstChildWithName(new QName(ns, "pathStartingPoint"));
+					if (!(xmlElement == null)) {
+						J_path = null;
+						text = xmlElement.getText().trim();
+						ArrayList<Double> pathStartingPointCoord = new ArrayList<Double>();
+						StringTokenizer stk = new StringTokenizer(text, " ");
+						int cont = stk.countTokens();
+						for (int i = 0; i < cont; i++) {
+							pathStartingPointCoord.add(Double.parseDouble(stk.nextToken()));
+						}
+						((J_integralPath) J_path).setPathStartingPoint(pathStartingPointCoord);
+					}
+					
 				} else {
 					throw new Exception("Invalid Step Class");
 				}
-
+				
 				// setting the solver adapter
 				if (this.model instanceof GFemModel) {
 					step.setSolverAdapter(new GFEMSolverAdapter());
@@ -1874,35 +1921,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									}
 									node.setNodeValues(Node.RESTRAINTS, bpv);
 								} // end of Read "<Restraints ...>"
-								
-								// Read "<MasterDOFs ...>"
-								/*
-								 * String for the assignment of master-slave relation between degrees 
-								 * of freedom. The number of input values is the same of the restraints. 
-								 * A false value means that no master-slave relation exists for the 
-								 * considered DOF. Otherwise, the name of the master node related to this 
-								 * one must be informed. Ex: 
-								 * <MasterDOFs>false 3</MasterDOFs> indicates that the first dof has no 
-								 * master-slave relation, while the second dof is related to the same of 
-								 * the node "3".
-								 * 
-								 * Works only for linear and omogeneous relations, with no multiple 
-								 * slave relations.
-								 */
-								//TODO eventually generalize the approach
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "MasterDOFs"));
-								if (!(xmlElement == null)) {
-									text = xmlElement.getText().trim();
-									StringPointValues spv = new StringPointValues();
-									StringTokenizer stk = new StringTokenizer(text, " ");
-									int cont = stk.countTokens();
-									String tokenValue;
-									for (int i = 0; i < cont; i++) {
-										tokenValue = stk.nextToken();
-										spv.addPointValue(tokenValue);
-									}
-									node.setNodeValues(Node.MASTER_SLAVE_DOF, spv);
-								} // end of Read "<MasterDOFs ...>"
 
 								// Read "<Stiffness ...>"
 								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, this.getModel().getProblemDriver().getCoefficientCLabel()));
@@ -3312,24 +3330,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(LemaitreMaterial.CONSTANT_S, Double.parseDouble(text));
 						}
-						// Read "<BETA_VOLUMETRIC_DAMAGE_FACTOR>" used in GeneralIsotropicDeviatoricVolumetricDamageableMaterial
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETA_VOLUMETRIC_DAMAGE_FACTOR"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							mat.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_VOLUMETRIC_DAMAGE_FACTOR, Double.parseDouble(text));
-						}
-						// Read "<BETA_DEVIATORIC_DAMAGE_FACTOR>" used in GeneralIsotropicDeviatoricVolumetricDamageableMaterial
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETA_DEVIATORIC_DAMAGE_FACTOR"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							mat.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_DEVIATORIC_DAMAGE_FACTOR, Double.parseDouble(text));
-						}
-						// Read "<BETA_SHEAR_COSSERAT_DAMAGE_FACTOR>" used in GeneralIsotropicDeviatoricVolumetricDamageableMaterial
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETA_SHEAR_COSSERAT_DAMAGE_FACTOR"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							mat.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_SHEAR_COSSERAT_DAMAGE_FACTOR, Double.parseDouble(text));
-						}
 
 						// Read "<HardeningLaw ...>" used in elastoplastic materials
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningLaw"));
@@ -3346,24 +3346,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							fillInelasticLaw(ns, xmlElement, mat, dl);
 							((DamageableMaterial) mat).setDamageLaw(dl);
 						}
-						
-						// Read "<TensionDamageLaw ...>" used in materials DamageLaw
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "TensionDamageLaw"));
-						if (!(xmlElement == null)) {
-							InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
-							fillInelasticLaw(ns, xmlElement, mat, dl);
-							((MazarsModifiedDamage) mat).setTensionDamageLaw(dl);
-						}
-						
-						
-						// Read "<CompessionDamageLaw ...>" used in materials DamageLaw
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "CompressionDamageLaw"));
-						if (!(xmlElement == null)) {
-							InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
-							fillInelasticLaw(ns, xmlElement, mat, dl);
-							((MazarsModifiedDamage) mat).setCompressionDamageLaw(dl);
-						}
-						
 						// Read "<LeukartDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LeukartDamageLaw"));
 						if (!(xmlElement == null)) {
@@ -3461,14 +3443,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
 							fillInelasticLaw(ns, xmlElement, mat, dl);
 							((LemaitreChabocheMicropolarMaterial) mat).setDamageLaw(dl);
-						}
-						// Read "<GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsDamageLaw ...>" used in materials 
-						//GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsDamageLaw"));
-						if (!(xmlElement == null)) {
-							InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
-							fillInelasticLaw(ns, xmlElement, mat, dl);
-							((GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial) mat).setDamageLaw(dl);
 						}
 						// Read "<VolumetricTensionEvolution ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "VolumetricTensionEvolution"));
@@ -4993,7 +4967,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						int beginIndex = att.lastIndexOf(".");
 						String shapeID = att.substring(beginIndex + 1, endIndex);
 						String elmID = att.substring(0, beginIndex);
-						
 						if (model.getShape(shapeID) == null) {
 							shp = Shape.createInstance(shapeID);
 							model.add(shp);
@@ -5002,17 +4975,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						elm = Element.createInstance(elmID);
 						elm.setShape(model.getShape(shapeID));
 						elm.setMyProblemDriver(model.getProblemDriver());
-						if (elmID.equals("ParametricElement.Bar")) {
-							// Read "<IntegrationPointType>" para Elements do tipo "ParametricElement.Bar"
-							xmlElement = elementNode.getFirstChildWithName(new QName(ns, "IntegrationPointType"));
-							if (!(xmlElement == null)) {
-								text = xmlElement.getText().trim();
-								((Bar) elm).setIntegrationPointType(Integer.parseInt(text));
-							} else {
-								((Bar) elm).setIntegrationPointType(0);	
-							}
-							// end a Read "<IntegrationPointType>"								
-						}
 
 						if (this.getModel().getProblemDriver() instanceof GFemParametric || this.getModel().getProblemDriver() instanceof GFEMPhysicallyNonLinear) {
 							Element oldElm = elm;
@@ -5583,7 +5545,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									//elm = new HpCloudMfreeCell();
 									//elm.setParametricElm(oldElm);																		
 								} else if (model instanceof MfreeModel && !(model.getConstraintImpositionMethod().equals(""))) {
-									elm = ((MfreeModel) this.model).addMfreeBoundaryElement(elmLoad.toElementValue(), boundaryElem, false, io, null);
+									elm = ((MfreeModel) this.model).addMfreeBoundaryElement(elmLoad.toElementValue(), boundaryElem, false, io);
 								}
 								load.addLineLoad(elm, elmLoad);
 							} // end of Read each "<LineLoad ...>"
@@ -7920,7 +7882,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			elmDistFunc.addChild(elmDimL);
 
 			// Creating element "Constant"
-			OMElement elmCons = fac.createOMElement("Constant", "http://www.dees.ufmg.br", null);
+			OMElement elmCons = fac.createOMElement("DimL", "http://www.dees.ufmg.br", null);
 
 			if (distFunc instanceof GaussianDistribution) {
 				elmCons.addChild(fac.createOMText(String.valueOf(distFunc.getConstant())));
