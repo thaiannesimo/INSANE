@@ -30,6 +30,10 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 
+/**
+  * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since September, 2014.
+ */
 public class BilinearProjector extends Projector {
 
 	private IPoint3d[] psi1;
@@ -40,19 +44,30 @@ public class BilinearProjector extends Projector {
 	private int t;
 
 	/**
-	 * @param c1 
-	 * @param c2 
-	 * @param c3 
-	 * @param c4 
-	 * @param h 
-	 * @param t 
+	 * The constructor.
+	 * @param c1 The curve 1.
+	 * @param d1 The values that define the division ratio.
+	 * @param c2 The curve 2.
+	 * @param d2 The values that define the division ratio.
+	 * @param c3 The curve 3.
+	 * @param d3 The values that define the division ratio.
+	 * @param c4 The curve 4.
+	 * @param d4 The values that define the division ratio.
+	 * @param h The number of horizontal divisions.
+	 * @param t The number of horizontal divisions.
 	 */
-	public BilinearProjector(Curve c1, Curve c2, Curve c3, Curve c4, int h, int t) {
+	public BilinearProjector(Curve c1, double[] d1, Curve c2, double[] d2, Curve c3, double[] d3, Curve c4, double[] d4, int h, int t) {
 		super();
-		c1.setNParts(h);
-		c2.setNParts(t);
-		c3.setNParts(h);
-		c4.setNParts(t);
+		c1.setVariableDiscrete(h, d1[0], d1[1]);
+		c2.setVariableDiscrete(t, d2[0], d2[1]);
+		c3.setVariableDiscrete(h, d3[0], d3[1]);
+		c4.setVariableDiscrete(t, d4[0], d4[1]);
+		
+//		c1.setNParts(h);
+//		c2.setNParts(t);
+//		c3.setNParts(h);
+//		c4.setNParts(t);
+				
 		this.h = h;
 		this.t = t;
 		this.psi1 = c1.getDiscrete();

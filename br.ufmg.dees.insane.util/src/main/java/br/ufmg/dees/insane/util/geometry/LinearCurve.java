@@ -70,7 +70,7 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
 		return pEnd;
 	}
 
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void setNParts(int np) {
@@ -91,14 +91,36 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
 		IPoint3d[] mapping = new IPoint3d[this.getNParts() + 1];
 		for (int count = 0; count <= this.getNParts(); count++) {
 			t1 = (double) count / this.getNParts();
-			t2 = 1 - t1;
+			t2 = 1.0 - t1;
 			nx = t1 * p2x + t2 * p1x;
 			ny = t1 * p2y + t2 * p1y;
 			mapping[count] = new IPoint3d(nx, ny, pIni.getZ());
 		}
 		this.setDiscrete(mapping);
 	}
-	
+
+	/** 
+	 * Returns a point in the curve given the parameter 0 <= t <= 1.
+	 * @param t the parameterized variable.
+	 * @return an array of IPoint3d with the discrete points of this curve
+	 */
+	public IPoint3d getPoint(double t) {
+		double nx, ny, t1, t2;
+		double p1x, p1y, p2x, p2y;
+		t1 = t;
+		t2 = 1.0 - t;
+		p1x = pIni.getX();
+		p1y = pIni.getY();
+		p2x = pEnd.getX();
+		p2y = pEnd.getY();		
+		nx = t1 * p2x + t2 * p1x;
+		ny = t1 * p2y + t2 * p1y;
+		IPoint3d[] mapping = new IPoint3d[1];
+		mapping[0] = new IPoint3d(nx, ny, pIni.getZ());
+		this.setDiscrete(mapping);
+		return this.getDiscrete()[0];		
+	} 
+
 	/**
 	 * @param ini the pIni to set
 	 */
@@ -112,7 +134,7 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
 	public void setPEnd(IPoint3d end) {
 		pEnd = end;
 	}
-	
+
 	/**
 	 *  A method that inverts the curve.
 	 */

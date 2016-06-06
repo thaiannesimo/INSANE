@@ -1,3 +1,29 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.model.mesh.transfiniteMapping.mesh;
 
 import java.util.ArrayList;
@@ -12,13 +38,18 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.mesh.transfiniteMapping.projectors.TrilinearProjector;
 import br.ufmg.dees.insane.util.geometry.Curve;
 
+/**
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since September, 2014.
+ */
 public class Trilinear {
 
 	private HalfEdgeDataStructure dataStructure = null;
 	private LinkedList<Edge> outerEdges = null;
 
 	/**
-	 * @param transfiniteMeshConstructor
+	 * The constructor.
+	 * @param transfiniteMeshConstructor 
 	 */
 	public Trilinear(TransfiniteMapping transfiniteMeshConstructor) {
 		super();
@@ -34,7 +65,7 @@ public class Trilinear {
 	}
 
 	/**
-	 * @param dataStructure
+	 * @param dataStructure 
 	 */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
@@ -48,19 +79,23 @@ public class Trilinear {
 	}
 
 	/**
-	 * @param outerEdges
+	 * @param outerEdges 
 	 */
 	public void setOuterEdges(LinkedList<Edge> outerEdges) {
 		this.outerEdges = outerEdges;
 	}
 
 	/**
-	 * @param c1
-	 * @param c2
-	 * @param c3
-	 * @param d
+	 * The method that generate the mesh in a triangular face.
+	 * @param c1 The curve 1.
+	 * @param d1 The values that define the division ratio.
+	 * @param c2 The curve 2.
+	 * @param d2 The values that define the division ratio.
+	 * @param c3 The curve 3.
+	 * @param d3 The values that define the division ratio.
+	 * @param d The number of divisions.
 	 */
-	public void generateMesh(Curve c1, Curve c2, Curve c3, int d) {
+	public void generateMesh(Curve c1, double[] d1, Curve c2, double[] d2, Curve c3, double[] d3, int d) {
 
 		if (d == 0) {
 			d = 1;
@@ -71,7 +106,7 @@ public class Trilinear {
 
 		int cont = 0;
 
-		TrilinearProjector tp = new TrilinearProjector(c1, c2, c3, d);
+		TrilinearProjector tp = new TrilinearProjector(c1, d1, c2, d2, c3, d3, d);
 		for (int j = 0; j < d + 1; j++) {
 			for (int i = 0; i < d + 1 - j; i++) {
 				int lastVertexId = this.getDataStructure().getVerticesList().size();
@@ -295,6 +330,6 @@ public class Trilinear {
 			}
 
 		}
-		
+
 	}
 }

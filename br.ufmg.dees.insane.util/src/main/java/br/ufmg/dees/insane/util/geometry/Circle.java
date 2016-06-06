@@ -330,6 +330,52 @@ public class Circle extends Curve implements Serializable {
 
 		this.setDiscrete(mapping);
 	}
+	
+	/** 
+	 * Returns a point in the curve given the parameter 0 <= t <= 1.
+	 * @param t the parameterized variable.
+	 * @return an array of IPoint3d with the discrete points of this curve
+	 */
+	public IPoint3d getPoint(double t) {
+		
+		double angleIncr = 360.0;
+		double x = 0;
+		double y = 0;
+		double z = 0;
+		double c1, c2, angle;
+		
+		angle = angleIncr * t;
+		c1 = this.getRadius() * Math.cos(angle * Math.PI / 180);
+		c2 = this.getRadius() * Math.sin(angle * Math.PI / 180);
+
+		switch (drawPlane) {
+		case 1: // draw plane = XY
+			x = c1 + pCenter.getX();
+			y = c2 + pCenter.getY();
+			z = pCenter.getZ();
+			break;
+
+		case 2: // draw plane = XZ
+			x = c1 + pCenter.getX();
+			y = pCenter.getY();
+			z = c2 + pCenter.getZ();
+			break;
+
+		case 3: // draw plane = YZ
+			x = pCenter.getX();
+			y = c2 + pCenter.getY();
+			z = c1 + pCenter.getZ();
+			break;
+
+		default:
+			break;
+		}
+
+		IPoint3d[] mapping = new IPoint3d[1];
+		mapping[0] = new IPoint3d(x, y, z);
+		this.setDiscrete(mapping);
+		return this.getDiscrete()[0];
+	} 
 
 	/**
 	 * Returns the angle between two vectors.

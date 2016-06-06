@@ -274,6 +274,27 @@ public class Arc extends Curve implements Serializable, Cloneable {
 
 		this.setDiscrete(mapping);
 	}
+	
+	/** 
+	 * Returns a point in the curve given the parameter 0 <= t <= 1.
+	 * @param t the parameterized variable.
+	 * @return an array of IPoint3d with the discrete points of this curve
+	 */
+	public IPoint3d getPoint(double t) {
+		double angleIncr = angArc;
+		double x = 0;
+		double y = 0;
+		double angle;
+		double z = this.start.getZ();
+		double r = this.getRadius();
+		angle = angStart + angleIncr * (t);
+		x = (r * Math.cos(angle * Math.PI / 180)) + this.getCenter().getX();
+		y = (r * Math.sin(angle * Math.PI / 180)) + this.getCenter().getY();
+		IPoint3d[] mapping = new IPoint3d[1];
+		mapping[0] = new IPoint3d(x, y, z);
+		this.setDiscrete(mapping);
+		return this.getDiscrete()[0];		
+	} 
 
 	/** 
 	 * Returns the angle between two vectors.

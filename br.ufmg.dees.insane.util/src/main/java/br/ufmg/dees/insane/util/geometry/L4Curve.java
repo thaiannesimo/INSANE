@@ -137,6 +137,26 @@ public class L4Curve extends Curve implements Serializable, Cloneable {
 
 		this.setDiscrete(mapping);
 	}
+	
+	/** 
+	 * Returns a point in the curve given the parameter 0 <= t <= 1.
+	 * @param t the parameterized variable.
+	 * @return an array of IPoint3d with the discrete points of this curve
+	 */
+	public IPoint3d getPoint(double t) {
+		double nx, ny, nz;
+		double n1 = (t - 1.0 / 3.0) * (t - 2.0 / 3.0) * (t - 1) * 9.0 / 2.0 * (-1.0);
+		double n2 = (t) * (t - 2.0 / 3.0) * (t - 1) * 27.0 / 2.0;
+		double n3 = (t) * (t - 1.0 / 3.0) * (t - 1) * 27.0 / 2.0 * (-1.0);
+		double n4 = (t) * (t - 1.0 / 3.0) * (t - 2.0 / 3.0) * 9.0 / 2.0;
+		nx = p1.getX() * n1 + p2.getX() * n2 + p3.getX() * n3 + p4.getX() * n4;
+		ny = p1.getY() * n1 + p2.getY() * n2 + p3.getY() * n3 + p4.getY() * n4;
+		nz = p1.getZ() * n1 + p2.getZ() * n2 + p3.getZ() * n3 + p4.getZ() * n4;
+		IPoint3d[] mapping = new IPoint3d[1];
+		mapping[0] = new IPoint3d(nx, ny, nz);
+		this.setDiscrete(mapping);
+		return this.getDiscrete()[0];		
+	} 
 
 	/**
 	 * @param ini the p1 to set

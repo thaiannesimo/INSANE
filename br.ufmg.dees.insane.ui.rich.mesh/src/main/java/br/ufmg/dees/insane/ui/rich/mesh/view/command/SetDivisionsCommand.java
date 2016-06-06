@@ -33,8 +33,8 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SetDivisionsNonSelectedDialo
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SetDivisionsSelectedDialog;
 
 /**
- * @author gabriel
- * 
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since September, 2014.
  */
 public class SetDivisionsCommand implements Command {
 
@@ -50,9 +50,7 @@ public class SetDivisionsCommand implements Command {
 		controller.deSelectAll();
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * 
+	/**
 	 * @see br.ufmg.dees.insane.commons.command.Command#execute()
 	 */
 	public void execute() {
@@ -70,14 +68,14 @@ public class SetDivisionsCommand implements Command {
 
 	}
 
-	/* (non-Javadoc)
+	/**
 	 * @see br.ufmg.dees.insane.commons.command.Command#undo()
 	 */
 	public void undo() {
 
 	}
 
-	/* (non-Javadoc)
+	/**
 	 * @see br.ufmg.dees.insane.commons.command.Command#redo()
 	 */
 	public void redo() {

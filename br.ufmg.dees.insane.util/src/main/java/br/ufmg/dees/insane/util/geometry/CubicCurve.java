@@ -122,6 +122,30 @@ public class CubicCurve extends Curve implements Serializable, Cloneable {
 		}
 		this.setDiscrete(mapping);
 	}
+	
+	/** 
+	 * Returns a point in the curve given the parameter 0 <= t <= 1.
+	 * @param t the parameterized variable.
+	 * @return an array of IPoint3d with the discrete points of this curve
+	 */
+	public IPoint3d getPoint(double t) {
+		double nx, ny;
+		double p1x, p1y, p2x, p2y, ctrl1x, ctrl1y, ctrl2x, ctrl2y;
+		p1x = pIni.getX();
+		p1y = pIni.getY();
+		p2x = pEnd.getX();
+		p2y = pEnd.getY();
+		ctrl1x = ctrl1.getX();
+		ctrl1y = ctrl1.getY();
+		ctrl2x = ctrl2.getX();
+		ctrl2y = ctrl2.getY();
+		nx = -p1x * Math.pow(t, 3) + 3 * p1x * Math.pow(t, 2) + p1x + p2x * Math.pow(t, 3) + 3 * Math.pow(t, 3) * ctrl1x - 6 * Math.pow(t, 2) * ctrl1x - 3 * t * p1x + 3 * t * ctrl1x - 3 * Math.pow(t, 3) * ctrl2x + 3 * Math.pow(t, 2) * ctrl2x;
+		ny = -p1y * Math.pow(t, 3) + 3 * p1y * Math.pow(t, 2) + p1y + p2y * Math.pow(t, 3) + 3 * Math.pow(t, 3) * ctrl1y - 6 * Math.pow(t, 2) * ctrl1y - 3 * t * p1y + 3 * t * ctrl1y - 3 * Math.pow(t, 3) * ctrl2y + 3 * Math.pow(t, 2) * ctrl2y;
+		IPoint3d[] mapping = new IPoint3d[1];
+		mapping[0] = new IPoint3d(nx, ny, pIni.getZ());
+		this.setDiscrete(mapping);
+		return this.getDiscrete()[0];		
+	} 
 
 	/**
 	 * Return the ctrl1.

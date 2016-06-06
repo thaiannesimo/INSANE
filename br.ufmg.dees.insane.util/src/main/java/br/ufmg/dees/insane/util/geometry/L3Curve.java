@@ -124,6 +124,25 @@ public class L3Curve extends Curve implements Serializable, Cloneable {
 		this.setDiscrete(mapping);
 	}
 
+	/** 
+	 * Returns a point in the curve given the parameter 0 <= t <= 1.
+	 * @param t the parameterized variable.
+	 * @return an array of IPoint3d with the discrete points of this curve
+	 */
+	public IPoint3d getPoint(double t) {
+		double nx, ny, nz;
+		double n1 = (t - 1.0 / 2.0) * (t - 1.0) * 2.0;
+		double n2 = (t) * (t - 1.0) * 4.0 * (-1.0);
+		double n3 = (t) * (t - 1.0 / 2.0) * 2.0;
+		nx = p1.getX() * n1 + p2.getX() * n2 + p3.getX() * n3;
+		ny = p1.getY() * n1 + p2.getY() * n2 + p3.getY() * n3;
+		nz = p1.getZ() * n1 + p2.getZ() * n2 + p3.getZ() * n3;
+		IPoint3d[] mapping = new IPoint3d[1];
+		mapping[0] = new IPoint3d(nx, ny, nz);
+		this.setDiscrete(mapping);
+		return this.getDiscrete()[0];		
+	} 
+
 	/**
 	 * @param ini the p1 to set
 	 */
@@ -137,7 +156,7 @@ public class L3Curve extends Curve implements Serializable, Cloneable {
 	public void setP2(IPoint3d p2) {
 		this.p2 = p2;
 	}
-	
+
 
 	/**
 	 * @param end the p3 to set
@@ -154,7 +173,7 @@ public class L3Curve extends Curve implements Serializable, Cloneable {
 		p1 = (IPoint3d) p3.clone();
 		p3 = (IPoint3d) aux;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public boolean isSimilar(Curve curve) {
@@ -166,7 +185,7 @@ public class L3Curve extends Curve implements Serializable, Cloneable {
 		} else {
 			isSimilar = false;
 		}
-		
+
 		return isSimilar;		
 	}
 

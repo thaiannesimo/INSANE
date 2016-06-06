@@ -55,7 +55,7 @@ public class SetDivisionsNonSelectedDialog implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		JOptionPane.showMessageDialog(intFrame, "Select at least one vertex.", "Info", 1);
+		JOptionPane.showMessageDialog(intFrame, "Select at least one edge.", "Info", 1);
 	}
 	
 	/** The undo method. */

@@ -90,6 +90,82 @@ public class Curve implements Serializable, Cloneable {
 		return discrete;
 	}
 
+	/** 
+	 * Returns a point in the curve given the parameter 0 <= t >= 1.
+	 * @param t the parameterized variable.
+	 * @return an array of IPoint3d with the discrete points of this curve
+	 */
+	public IPoint3d getPoint(double t) {
+		return discrete[0];
+	}
+
+	/** 
+	 * Returns a point in the curve given the parameter 0 <= t <= 1.
+	 * @param n The number of divisions
+	 * @param d1 The reference in the first node.
+	 * @param dn The reference in the last node.
+	 */
+	public void setVariableDiscrete(int n, double d1, double dn) {
+		double nD = (double) n;		
+		IPoint3d[] mapping = new IPoint3d[n + 1];
+
+		//double s = 1.0;
+
+		//	for (int i = 0; i <= n; i++) {
+
+
+		//			double r1 = d1 * u;
+		//			double rn = dn * (u - 1.0) + 1.0;
+		//			if (r1 < 0.0) {
+		//				r1 = 0.0;
+		//			}
+		//			if (r1 > 1.0) {
+		//				r1 = 1.0;
+		//			}
+		//			if (rn < 0.0) {
+		//				rn = 0.0;
+		//			}
+		//			if (rn > 1.0) {
+		//				rn = 1.0;
+		//			}
+		//			double t = r1 * Math.pow((1.0 - u), s) + rn * Math.pow(u, s);
+
+		//double iD = (double) i;
+
+
+		//			double u = iD / nD;
+		//			double a = d1 + dn - 2.0;
+		//			double b = 3.0 - dn - 2 * d1;
+		//			double c = d1;
+		//			
+		//			double t = a * Math.pow(u, 3.0) + b * Math.pow(u, 2.0) + c * u;
+		//			mapping[i] = this.getPoint(t);			
+		//		}
+		//		
+
+
+		double l1 = 2.0 / (nD * (1 + dn / d1));
+		double dl = (2.0 / (nD * (nD - 1.0))) * ((dn - d1) / (dn + d1));
+		double t = 0.0;
+		System.out.println(t);
+		mapping[0] = this.getPoint(t);
+		t = l1;
+		System.out.println(t);
+		mapping[1] = this.getPoint(t);
+		for (int i = 2; i < n; i++) {
+			double iD = (double) i - 1;
+			t += l1 + iD * dl;
+			System.out.println(t);
+			mapping[i] =  this.getPoint(t);
+		}
+		t = 1.0;
+		System.out.println(t);
+		mapping[n] = this.getPoint(t);
+
+
+		setDiscrete(mapping);
+	}
+
 	/**
 	 * @param curve curve
 	 * @return true or false

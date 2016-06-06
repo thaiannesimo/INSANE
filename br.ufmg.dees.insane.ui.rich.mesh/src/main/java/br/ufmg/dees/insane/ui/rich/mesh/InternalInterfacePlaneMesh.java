@@ -125,6 +125,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.MeshRefinementCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.PointBasedMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetDivisionsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetNodalDistanceCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetTransfiniteReferenceCommand;
 
 /**
  * Class represents a Internal Internal frame for generate mesh in plane domains.
@@ -219,6 +220,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 	//private Command cmdSetAttributes = new ChooseAnalysisModelCommand(this);
 	// private Command cmdBreakRelative = new BreakEdgeRelativeCommand(this);
 	private Command cmdSetDivisions = new SetDivisionsCommand(this);
+	private Command cmdSetTransfiniteReference = new SetTransfiniteReferenceCommand(this);
 	private Command cmdDelete = new RemoveObjectsCommand(this, true);
 	private Command cmdDivideAndCreateMesh = new DivideAndCreateMeshCommand(this);
 	private Command cmdCavendish = new GenerateRandomMeshCommand(this);
@@ -337,6 +339,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 	private static JMenu menuMesh = new JMenu();
 	private static CmdMenu itemBreak = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
 	private static CmdMenu itemDivideFramed = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
+	private static CmdMenu itemSetTransfiniteReferences = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/size16.gif")));
 	private static CmdMenu itemDivideAndCreateMesh = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/tfm25.gif")));
 	private static CmdMenu itemCavendish = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/rdm25.gif")));
 	private static CmdMenu itemLineBased = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/lbm25.gif")));
@@ -433,6 +436,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 	private static JToolBar meshToolBar = new JToolBar();
 	private static CmdButton btnBreak = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
 	private static CmdButton btnDivideFramed = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
+	private static CmdButton btnSetTransfiniteReferences = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/size16.gif")));
 	private static CmdButton btnDivideAndCreateMesh = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/tfm25.gif")));
 	private static CmdButton btnCavendish = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/rdm25.gif")));
 	private static CmdButton btnPointBased = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pbm25.gif")));
@@ -745,6 +749,9 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 
 		itemDivideFramed.setText(bundle.getString("uiDivide"));
 		btnDivideFramed.setToolTipText(bundle.getString("uiDivide"));
+		
+		itemSetTransfiniteReferences.setText("Difine Transfinite References");
+		btnSetTransfiniteReferences.setToolTipText("Difine Transfinite References");
 
 		itemBreak.setText(bundle.getString("uiBreak"));
 		btnBreak.setToolTipText(bundle.getString("uiBreak"));
@@ -1307,7 +1314,12 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		itemDivideFramed.removeListeners();
 		itemDivideFramed.setCommand(cmdSetDivisions);
 		itemDivideFramed.addActionListener(this);
-
+		
+		menuMesh.add(itemSetTransfiniteReferences);
+		itemSetTransfiniteReferences.removeListeners();
+		itemSetTransfiniteReferences.setCommand(cmdSetTransfiniteReference);
+		itemSetTransfiniteReferences.addActionListener(this);
+				
 		menuMesh.add(itemDivideAndCreateMesh);
 		itemDivideAndCreateMesh.removeListeners();
 		itemDivideAndCreateMesh.setCommand(cmdDivideAndCreateMesh);
@@ -1483,6 +1495,12 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		btnDivideFramed.removeListeners();
 		btnDivideFramed.setCommand(cmdSetDivisions);
 		btnDivideFramed.addActionListener(this);
+		
+		meshToolBar.add(btnSetTransfiniteReferences);
+		setDimensionButtons(btnSetTransfiniteReferences);
+		btnSetTransfiniteReferences.removeListeners();
+		btnSetTransfiniteReferences.setCommand(cmdSetTransfiniteReference);
+		btnSetTransfiniteReferences.addActionListener(this);
 
 		meshToolBar.add(btnDivideAndCreateMesh);
 		setDimensionButtons(btnDivideAndCreateMesh);

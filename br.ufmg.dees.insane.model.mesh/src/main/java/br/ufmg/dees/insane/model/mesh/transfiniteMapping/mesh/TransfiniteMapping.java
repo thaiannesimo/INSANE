@@ -1,3 +1,29 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.model.mesh.transfiniteMapping.mesh;
 
 import java.util.ArrayList;
@@ -10,7 +36,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Group;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.mesh.Mesh;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -22,6 +47,10 @@ import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
+/**
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since September, 2014.
+ */
 public class TransfiniteMapping extends Mesh {
 
 	private HalfEdgeDataStructure newDataStructure = null;
@@ -93,6 +122,9 @@ public class TransfiniteMapping extends Mesh {
 				if (face.getLoopList().getFirst().getHalfEdgeList().size() == 3) {
 
 					Curve[] curveList = new Curve[3];
+					
+					boolean[] invertList = new boolean[3];
+
 
 					for (int t = 0; t < 3; t++) {
 
@@ -115,6 +147,8 @@ public class TransfiniteMapping extends Mesh {
 							invert = true;
 						}
 
+						invertList[t] = invert;
+
 						if (invert) {
 							if (face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof L4Curve) {
 								L4Curve curve = (L4Curve) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
@@ -185,13 +219,38 @@ public class TransfiniteMapping extends Mesh {
 
 						}
 
-					}
+						curveList[t].setNParts(100);
 
-					Trilinear constructor = new Trilinear(this);
+					}
 
 					int d = Divisions.getNumberOfDivisions(face.getLoopList().getFirst().getHalfEdgeList().get(0).getEdge());
 
-					constructor.generateMesh(curveList[0], curveList[1], curveList[2], d);
+					double[] d1, d2, d3;
+
+					d1 = Divisions.getReferences(face.getLoopList().getFirst().getHalfEdgeList().get(0).getEdge());
+					if (invertList[0]) {
+						double aux = d1 [0];
+						d1[0] = d1 [1];
+						d1[1] = aux;
+					}
+
+
+					d2 = Divisions.getReferences(face.getLoopList().getFirst().getHalfEdgeList().get(1).getEdge());
+					if (invertList[1]) {
+						double aux = d2 [0];
+						d2[0] = d2 [1];
+						d2[1] = aux;
+					}
+
+					d3 = Divisions.getReferences(face.getLoopList().getFirst().getHalfEdgeList().get(2).getEdge());
+					if (invertList[2]) {
+						double aux = d3 [0];
+						d3[0] = d3 [1];
+						d3[1] = aux;
+					}
+
+					Trilinear constructor = new Trilinear(this);
+					constructor.generateMesh(curveList[0], d1, curveList[1], d2, curveList[2], d3, d);
 
 					newDataStructure = constructor.getDataStructure();
 					outerEdges = constructor.getOuterEdges();
@@ -201,7 +260,9 @@ public class TransfiniteMapping extends Mesh {
 				if (face.getLoopList().getFirst().getHalfEdgeList().size() == 4) {
 
 					Curve[] curveList = new Curve[4];
-
+					
+					boolean[] invertList = new boolean[4];
+					
 					ArrayList<Edge> edgeList = new ArrayList<Edge>();
 
 					for (int t = 0; t < 4; t++) {
@@ -215,9 +276,6 @@ public class TransfiniteMapping extends Mesh {
 					loop.setHalfEdgeList(heList);
 
 					Face faceAux = new Face("", loop);
-
-					int h = Divisions.getNumberOfDivisions(faceAux.getLoopList().getFirst().getHalfEdgeList().get(0).getEdge());
-					int v = Divisions.getNumberOfDivisions(faceAux.getLoopList().getFirst().getHalfEdgeList().get(1).getEdge());
 
 					for (int t = 0; t < 4; t++) {
 
@@ -239,6 +297,8 @@ public class TransfiniteMapping extends Mesh {
 						} else {
 							invert = true;
 						}
+						
+						invertList[t] = invert;
 
 						if (invert) {
 							if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof L4Curve) {
@@ -310,11 +370,45 @@ public class TransfiniteMapping extends Mesh {
 
 						}
 
+						curveList[t].setNParts(100);
+
+					}
+
+					int h = Divisions.getNumberOfDivisions(faceAux.getLoopList().getFirst().getHalfEdgeList().get(0).getEdge());
+					int v = Divisions.getNumberOfDivisions(faceAux.getLoopList().getFirst().getHalfEdgeList().get(1).getEdge());
+
+					double[] d1, d2, d3, d4;
+
+					d1 = Divisions.getReferences(faceAux.getLoopList().getFirst().getHalfEdgeList().get(0).getEdge());
+					if (invertList[0]) {
+						double aux = d1 [0];
+						d1[0] = d1 [1];
+						d1[1] = aux;
+					}
+
+					d2 = Divisions.getReferences(faceAux.getLoopList().getFirst().getHalfEdgeList().get(1).getEdge());
+					if (invertList[1]) {
+						double aux = d2 [0];
+						d2[0] = d2 [1];
+						d2[1] = aux;
+					}
+
+					d3 = Divisions.getReferences(faceAux.getLoopList().getFirst().getHalfEdgeList().get(2).getEdge());
+					if (invertList[2]) {
+						double aux = d3 [0];
+						d3[0] = d3 [1];
+						d3[1] = aux;
+					}
+					
+					d4 = Divisions.getReferences(faceAux.getLoopList().getFirst().getHalfEdgeList().get(3).getEdge());
+					if (invertList[3]) {
+						double aux = d4 [0];
+						d4[0] = d4 [1];
+						d4[1] = aux;
 					}
 
 					Bilinear constructor = new Bilinear(this);
-
-					constructor.generateMesh(curveList[0], curveList[1], curveList[2], curveList[3], h, v);
+					constructor.generateMesh(curveList[0], d1, curveList[1], d2, curveList[2], d3, curveList[3], d4, h, v);
 
 					newDataStructure = constructor.getDataStructure();
 					outerEdges = constructor.getOuterEdges();

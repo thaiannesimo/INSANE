@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 public class Divisions {
 
 	/**
-	 * A method that returns the previous set number of divisions in an edge. If this number has not been set, returns 1.
+	 * A method that returns the previous set number of divisions in the edge. If this number has not been set, returns 1.
 	 * @param edge The edge to be inquired.
 	 * @return The number of divisions of the edge.
 	 */
@@ -49,7 +49,24 @@ public class Divisions {
 	}
 
 	/**
-	 * A method that sets the number of divisions in an edge.
+	 * A method that returns the previous set division references. If this it has not been set, returns {1.0 , 1.0}.
+	 * @param edge The edge to be inquired.
+	 * @return The number of divisions of the edge.
+	 */
+	public static double[] getReferences(Edge edge) {
+		double d1 = 1.0, dn = 1.0;
+		if (edge.getValues().containsKey("d1")) {
+			d1 = (Double) edge.getValue("d1");
+		}
+		if (edge.getValues().containsKey("dn")) {
+			dn = (Double) edge.getValue("dn");
+		}
+		double[] ref = {d1 , dn};
+		return ref;
+	}
+
+	/**
+	 * A method that sets the number of divisions in the edge.
 	 * @param edge The edge to have it's number of divisions set.
 	 * @param divisions The number of divisions to set.
 	 */
@@ -110,4 +127,23 @@ public class Divisions {
 			}
 		}
 	}
+
+	/**
+	 * A method that sets the division reference d1 in the edge.
+	 * @param edge The edge to have it's number of divisions set.
+	 * @param d1 The reference in the first vertex.
+	 */
+	public static void setReferenceD1(Edge edge, double d1) {
+		edge.setValue("d1", d1);
+	}
+	
+	/**
+	 * A method that sets the division reference dn in the edge.
+	 * @param edge The edge to have it's number of divisions set.
+	 * @param dn The reference in the first vertex.
+	 */
+	public static void setReferenceDn(Edge edge, double dn) {
+		edge.setValue("dn", dn);
+	}
+
 }

@@ -111,7 +111,29 @@ public class QuadraticCurve extends Curve implements Serializable, Cloneable {
 		this.setDiscrete(mapping);
 	}
 
-
+	/** 
+	 * Returns a point in the curve given the parameter 0 <= t <= 1.
+	 * @param t the parameterized variable.
+	 * @return an array of IPoint3d with the discrete points of this curve
+	 */
+	public IPoint3d getPoint(double t) {
+		double nx, ny, n;
+		double p1x, p1y, p2x, p2y, ctrlx, ctrly;
+		n = 2.0;
+		p1x = pIni.getX();
+		p1y = pIni.getY();
+		p2x = pEnd.getX();
+		p2y = pEnd.getY();
+		ctrlx = ctrl.getX();
+		ctrly = ctrl.getY();
+		nx = -p1x * Math.pow(t, 2) + p1x + Math.pow(t, 2) * p2x - n * Math.pow(t, 2) * (ctrlx - p1x) + n * t * (ctrlx - p1x);
+		ny = -p1y * Math.pow(t, 2) + p1y + Math.pow(t, 2) * p2y - n * Math.pow(t, 2) * (ctrly - p1y) + n * t * (ctrly - p1y);
+		IPoint3d[] mapping = new IPoint3d[1];
+		mapping[0] = new IPoint3d(nx, ny, pIni.getZ());
+		this.setDiscrete(mapping);
+		return this.getDiscrete()[0];		
+	} 
+	
 	/**
 	 * @param ctrl the ctrl to set
 	 */

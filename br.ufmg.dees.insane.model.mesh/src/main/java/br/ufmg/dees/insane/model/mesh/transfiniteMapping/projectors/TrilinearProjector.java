@@ -30,8 +30,8 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * @author gabriel
- *
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since September, 2014.
  */
 public class TrilinearProjector extends Projector {
 
@@ -41,16 +41,20 @@ public class TrilinearProjector extends Projector {
 	private int d;
 
 	/**
-	 * @param c1 
-	 * @param c2 
-	 * @param c3 
-	 * @param d 
+	 * The constructor.
+	 * @param c1 The curve 1.
+	 * @param d1 The values that define the division ratio.
+	 * @param c2 The curve 2.
+	 * @param d2 The values that define the division ratio.
+	 * @param c3 The curve 3.
+	 * @param d3 The values that define the division ratio.
+	 * @param d The number of divisions.
 	 */
-	public TrilinearProjector(Curve c1, Curve c2, Curve c3, int d) {
+	public TrilinearProjector(Curve c1, double[] d1, Curve c2, double[] d2, Curve c3, double[] d3, int d) {
 		super();
-		c1.setNParts(d);
-		c2.setNParts(d);
-		c3.setNParts(d);
+		c1.setVariableDiscrete(d, d1[0], d1[1]);
+		c2.setVariableDiscrete(d, d2[0], d2[1]);
+		c3.setVariableDiscrete(d, d3[0], d3[1]);
 		this.d = d;
 		this.psi = c1.getDiscrete();
 		this.csi = c2.getDiscrete();
@@ -65,20 +69,20 @@ public class TrilinearProjector extends Projector {
 		double u = ((double) i) / d;
 		double v = ((double) j) / d;
 		double w = ((double) k) / d;
-		
+
 		double x, y, z;
-		
+
 		if (u == 1) {
-			
+
 			x = csi[0].getX();
 			y = csi[0].getY();
 			z = csi[0].getZ();
 
-			} else if (v == 1) {
+		} else if (v == 1) {
 
-				x = eta[0].getX();
-				y = eta[0].getY();
-				z = eta[0].getZ();
+			x = eta[0].getX();
+			y = eta[0].getY();
+			z = eta[0].getZ();
 
 		} else if (w == 1) {
 
@@ -87,19 +91,19 @@ public class TrilinearProjector extends Projector {
 			z = psi[0].getZ();
 
 		} else {
-		
-		x = 0.5 * 	((u / (1 - v)) * csi[j].getX() + (v / (1 - u)) * csi[d - i].getX()
+
+			x = 0.5 * 	((u / (1 - v)) * csi[j].getX() + (v / (1 - u)) * csi[d - i].getX()
 					+ (v / (1 - w)) * eta[k].getX() + (w / (1 - v)) * eta[d - j].getX()
 					+ (w / (1 - u)) * psi[i].getX() + (u / (1 - w)) * psi[d - k].getX()
 					- (u) * csi[0].getX() - (v) * eta[0].getX() - (w) * psi[0].getX());
-		
-		y = 0.5 * 	((u / (1 - v)) * csi[j].getY() + (v / (1 - u)) * csi[d - i].getY()
+
+			y = 0.5 * 	((u / (1 - v)) * csi[j].getY() + (v / (1 - u)) * csi[d - i].getY()
 					+ (v / (1 - w)) * eta[k].getY() + (w / (1 - v)) * eta[d - j].getY()
 					+ (w / (1 - u)) * psi[i].getY() + (u / (1 - w)) * psi[d - k].getY()
 					- (u) * csi[0].getY() - (v) * eta[0].getY() - (w) * psi[0].getY());
 
-		
-		z = 0.5 * 	((u / (1 - v)) * csi[j].getZ() + (v / (1 - u)) * csi[d - i].getZ()
+
+			z = 0.5 * 	((u / (1 - v)) * csi[j].getZ() + (v / (1 - u)) * csi[d - i].getZ()
 					+ (v / (1 - w)) * eta[k].getZ() + (w / (1 - v)) * eta[d - j].getZ()
 					+ (w / (1 - u)) * psi[i].getZ() + (u / (1 - w)) * psi[d - k].getZ()
 					- (u) * csi[0].getZ() - (v) * eta[0].getZ() - (w) * psi[0].getZ());

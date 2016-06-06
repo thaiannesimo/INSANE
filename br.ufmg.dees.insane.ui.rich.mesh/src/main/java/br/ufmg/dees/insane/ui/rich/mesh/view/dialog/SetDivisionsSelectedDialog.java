@@ -45,20 +45,19 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
 
 /**
- * @author gabriel
- * 
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since September, 2014.
  */
 public class SetDivisionsSelectedDialog extends JDialog implements ActionListener {
 
 
 	/**
-	 * @param parent
-	 * @param modal
+	 * The constructor.
+	 * @param parent 
+	 * @param modal 
 	 */
 	public SetDivisionsSelectedDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
@@ -66,7 +65,7 @@ public class SetDivisionsSelectedDialog extends JDialog implements ActionListene
 		this.intFrame = parent;
 		this.controller = (Controller) ((IView) intFrame.getView()).getController();
 		this.da = ((IView) intFrame.getView()).getDrawingArea();
-		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
+		//this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -85,8 +84,8 @@ public class SetDivisionsSelectedDialog extends JDialog implements ActionListene
 	private JButton closeButton;
 
 	private InternalInterface intFrame;
-	private HalfEdgeDataStructure dataStructure;
-	private Edge edge;
+	//private HalfEdgeDataStructure dataStructure;
+	//private Edge edge;
 	private Controller controller;
 	private DrawingArea da;
 	private ResourceBundle bundle;
@@ -204,17 +203,16 @@ public class SetDivisionsSelectedDialog extends JDialog implements ActionListene
 	 */
 	private void clearAll() {
 		intFrame = null;
-		dataStructure = null;
-		edge = null;
+		//dataStructure = null;
+		//edge = null;
 		controller = null;
 		da = null;
 		bundle = null;
 		nDivisions = 0;
 
 	}
-
-	/* 
-	 * 
+	/**
+	 * @param e  
 	 */
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
