@@ -634,7 +634,7 @@ public final class ComputationalGeometry {
 	/**
 	 * Returns a boolean according if the point is in or out of the polygon.
 	 * @param p The point to be analyzed
-	 * @param shape The polygon that may contain the poing
+	 * @param shape The polygon that may contain the point
 	 * @return A boolean according if the point is in or out of the polygon
 	 * 
 	 * Stolen from http://wwwisg.cs.uni-magdeburg.de/graphik/algdat/dateien/winter/
