@@ -35,9 +35,9 @@ import java.util.ArrayList;
 public class J_integralPath {
 
 	private ArrayList<Double> crackTipPoint = new ArrayList<Double>();
-	private double pathRadius;
 	private ArrayList<Double> pathStartingPoint = new ArrayList<Double>();
-	
+	private double pathOuterRadius;
+	private double pathInnerRadius;
 	
 	/**
 	 * @return crackTipPoint
@@ -56,17 +56,30 @@ public class J_integralPath {
 	/**
 	 * @return pathRadius
 	 */
-	public double getpPathRadius() {
-		return pathRadius;
+	public double getPathOuterRadius() {
+		return pathOuterRadius;
 	}
 	
 	/**
 	 * @param pathRadius
 	 */
-	public void setPathRadius(double pathRadius) {
-		this.pathRadius = pathRadius;
+	public void setPathOuterRadius(double pathOuterRadius) {
+		this.pathOuterRadius = pathOuterRadius;
 	}
 	
+	/**
+	 * @return pathInnerRadius
+	 */
+	public double getpPathInnerRadius() {
+		return pathInnerRadius;
+	}
+	
+	/**
+	 * @param pathInnerRadius
+	 */
+	public void setPathInnerRadius(double pathInnerRadius) {
+		this.pathInnerRadius = pathInnerRadius;
+	}
 	
 	/**
 	 * @return crackTipPoint

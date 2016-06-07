@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.model.parser;
 
 import java.awt.Polygon;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
@@ -49,6 +50,8 @@ public class femParser {
 	private J_integralPath crackTipPoint;
 	private J_integralPath pathRadius;
 	private Polygon outerPoly;
+	private Polygon innerPoly;
+	private ArrayList<ArrayList<Double>> nodesOnOuterPoly = new ArrayList<ArrayList<Double>>();
 	
 //	private Assembler assembler;
 //	
@@ -64,14 +67,12 @@ public class femParser {
 //		asb.init();
 //	}
 	
-	public ArrayList<Double> getOuterSquare() {
-		ArrayList<Double> listOfElement = new ArrayList<Double>();
-		
-		double radius = pathRadius.getpPathRadius();
+	public Polygon getOuterPolygon() {
+		double radius = pathRadius.getPathOuterRadius();
 		double[] theta0 = {45, 135, 225, 315};
 		
-		int xp[] = null;
-		int yp[] = null;
+		int xp[] = new int[4];
+		int yp[] = new int[4];
 		for (int i = 0; i < theta0.length; i++) {
 			double x = radius * Math.cos(theta0[i]);
 			xp[i] = (int) x;
@@ -81,7 +82,25 @@ public class femParser {
 		
 		outerPoly = new Polygon(xp, yp, xp.length);
 		
-		return listOfElement;
+		return outerPoly;
+	}
+	
+	public Polygon getInnerPolygon() {
+		double radius = pathRadius.getpPathInnerRadius();
+		double[] theta0 = {45, 135, 225, 315};
+		
+		int xp[] = new int[4];
+		int yp[] = new int[4];
+		for (int i = 0; i < theta0.length; i++) {
+			double x = radius * Math.cos(theta0[i]);
+			xp[i] = (int) x;
+			double y = radius * Math.sin(theta0[i]);
+			yp[i] = (int) y;
+		}
+		
+		innerPoly = new Polygon(xp, yp, xp.length);
+		
+		return innerPoly;
 	}
 	
 	
@@ -90,82 +109,41 @@ public class femParser {
 		ListIterator<Element> elements = this.model.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
-			double[] xp = null;
-			double[] yp = null;
-			for (int i = 0; i < element.getIncidence().size(); i++) {
-				xp[i] = element.getIncidence().get(i).getX();
-				yp[i] = element.getIncidence().get(i).getY();
-			}
+			//Coordinates of outer polygon nodes
+			double[] xpOutPoly = Arrays.stream(getOuterPolygon().xpoints).asDoubleStream().toArray();
+			double[] ypOutPoly = Arrays.stream(getOuterPolygon().ypoints).asDoubleStream().toArray();
+			//Coordinates of outer polygon nodes
+			double[] xpInPoly = Arrays.stream(getInnerPolygon().xpoints).asDoubleStream().toArray();
+			double[] ypInPoly = Arrays.stream(getInnerPolygon().ypoints).asDoubleStream().toArray();
 			
-			if (geometry.pointInPolygon(xp, yp, crackTipPoint.getCrackTipPoint().get(0), crackTipPoint.getCrackTipPoint().get(1))) {
+			// Loop over element nodes
+			int nodeOnOuterPolygon = 0;
+			for (int i = 0; i < element.getIncidence().size(); i++) {
+				// check if node is over the outer polygon
+				if (geometry.pointInPolygon(xpOutPoly, ypOutPoly, element.getIncidence().get(i).getX(), element.getIncidence().get(i).getY())) {
+					nodeOnOuterPolygon = i;
+					if (geometry.pointInPolygon(xpInPoly, ypInPoly, element.getIncidence().get(i).getX(), element.getIncidence().get(i).getY())) {
+						listOfElement.add(element);
+						//Storing nodes over the outer polygon
+						ArrayList<Double> node = new ArrayList<Double>();
+						node.add(Double.parseDouble(element.getIncidence().get(nodeOnOuterPolygon).getLabel()));
+						node.add(element.getIncidence().get(nodeOnOuterPolygon).getX());
+						node.add(element.getIncidence().get(nodeOnOuterPolygon).getY());
+						this.nodesOnOuterPoly.add(node);
+						//
+						break;
+					}
+				}
 			}
 		}
-		
 		return listOfElement;
 	}
 	
-	
-	
 	/**
-	 * @param coordinates coordinates.
-	 * @return list.
+	 * @return nodesOnOuterPoly
 	 */
-	public ArrayList<Double> geometricProperties(IVector coordinates) {
-
-		double r;
-		double theta;
-
-		double a = coordinates.getElement(0);
-		double b = coordinates.getElement(1);
-
-		double lx, ly;
-
-		double x0 = crackTipPoint.getCrackTipPoint().get(0);
-		double y0 = crackTipPoint.getCrackTipPoint().get(1);
-
-		lx = a - x0;
-		ly = b - y0;
-
-		// if (Math.abs(Math.abs(lx) - Math.abs(ly)) < 1E-10) {
-		// if (ly >= 0) {
-		// lx = Math.abs(lx);
-		// } else {
-		// lx = -Math.abs(lx);
-		// }
-		// //ly = lx;
-		// }
-
-		double temp = Math.pow(lx, 2) + Math.pow(ly, 2);
-		r = Math.sqrt(temp);
-
-		if (r == 0) {
-			theta = 0;
-		} else {
-			lx = lx / r;
-			ly = ly / r;
-
-			theta = Math.acos(lx);
-
-			if (lx > 0) {
-				if (ly * lx < 0) {
-					theta = 2 * Math.PI - theta; // quarto quadrante
-				}
-			} else if (lx < 0) {
-				if (ly * lx > 0) {
-					theta = 2 * Math.PI - theta; // terceiro quadrante
-				}
-			} else if (lx == 0) {
-				if (ly < 0) {
-					theta = 3 * Math.PI / 2; // terceiro quadrante
-				}
-			}
-		}
-
-		// storing r and theta at ArrayList
-		ArrayList<Double> geoProp = new ArrayList<Double>();
-		geoProp.add(r);
-		geoProp.add(theta);
-
-		return geoProp;
+	public ArrayList<ArrayList<Double>> getNodesOnOuterPoly() {
+		return nodesOnOuterPoly;
 	}
+	
 }

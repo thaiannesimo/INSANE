@@ -1124,8 +1124,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					// Read "<crackTipPoint ...>"
 					xmlElement = stepElement.getFirstChildWithName(new QName(ns, "crackTipPoint"));
 					J_integralPath J_path;
+					J_path = null;
 					if (!(xmlElement == null)) {
-						J_path = null;
 						text = xmlElement.getText().trim();
 						ArrayList<Double> crackTipPointCoordinates = new ArrayList<Double>();
 						StringTokenizer stk = new StringTokenizer(text, " ");
@@ -1136,18 +1136,25 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						((J_integralPath) J_path).setCrackTipPoint(crackTipPointCoordinates);
 					}
 					
-					// Read "<pathRadius ...>"
-					xmlElement = stepElement.getFirstChildWithName(new QName(ns, "pathRadius"));
+					// Read "<pathOuterRadius ...>"
+					xmlElement = stepElement.getFirstChildWithName(new QName(ns, "pathOuterRadius"));
 					if (!(xmlElement == null)) {
-						J_path = null;
+//						J_path = null;
 						text = xmlElement.getText().trim();
-						((J_integralPath) J_path).setPathRadius(Integer.parseInt(text));
+						((J_integralPath) J_path).setPathOuterRadius(Integer.parseInt(text));
 					}
-					
+
+					// Read "<pathInnerRadius ...>"
+					xmlElement = stepElement.getFirstChildWithName(new QName(ns, "pathInnerRadius"));
+					if (!(xmlElement == null)) {
+//						J_path = null;
+						text = xmlElement.getText().trim();
+						((J_integralPath) J_path).setPathInnerRadius(Integer.parseInt(text));
+					}
 					// Read "<pathStartingPoint ...>"
 					xmlElement = stepElement.getFirstChildWithName(new QName(ns, "pathStartingPoint"));
 					if (!(xmlElement == null)) {
-						J_path = null;
+//						J_path = null;
 						text = xmlElement.getText().trim();
 						ArrayList<Double> pathStartingPointCoord = new ArrayList<Double>();
 						StringTokenizer stk = new StringTokenizer(text, " ");
