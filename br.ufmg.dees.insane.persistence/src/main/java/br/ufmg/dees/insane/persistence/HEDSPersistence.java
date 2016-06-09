@@ -90,6 +90,7 @@ public class HEDSPersistence implements Serializable {
 	private HashMap<String, Vertex> verticesMap = new HashMap<String, Vertex>();
 	private HashMap<String, Edge> edgesMap = new HashMap<String, Edge>();
 	private String extension = ".xml";
+	private HalfEdgeDataStructure originalHeds = null;
 
 	/** creating the axiom factory. */
 	private static OMFactory fac;
@@ -131,6 +132,14 @@ public class HEDSPersistence implements Serializable {
 
 	public HalfEdgeDataStructure getDataStructure() {
 		return heds;
+	}
+	
+	/**
+	 * @param oheds The original dataStructure of this application before applied the mesh command.
+	 */
+	
+	public void setOriginalHeds(HalfEdgeDataStructure oheds) {
+		this.originalHeds = oheds;
 	}
 
 	/**
@@ -479,6 +488,22 @@ public class HEDSPersistence implements Serializable {
 		fillDegenerationFileFromHEDS(heds);
 		serializeTreeIntoXMLDocument(newdirPath.getAbsolutePath() + extension);
 	}	
+	
+	/**
+	 * This method creates the file for the original data structure.
+	 */
+
+	public void fillOriginalFile() {
+		try {
+			init();
+			File newdirPath = new File(path + " (original geometry)");
+			fillFileFromHEDS(originalHeds);
+			serializeTreeIntoXMLDocument(newdirPath.getAbsolutePath() + extension);
+		} catch (Exception e) {
+			// TODO: handle exception
+		}
+	}	
+	
 
 	/**
 	 * @param newdirPath file which contains the dataStructure.

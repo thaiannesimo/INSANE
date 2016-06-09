@@ -112,6 +112,9 @@ public class SaveXmlCommand implements Command, Runnable {
 	}
 
 	
+	/**
+	 * @throws Exception e
+	 */
 	public void execute2() throws Exception {
 
 		boolean aux = false;
@@ -199,10 +202,6 @@ public class SaveXmlCommand implements Command, Runnable {
 	 * The run method.
 	 */
 	public void run() {
-		//		if (dlg == null) {
-		//			p.fillFile();			
-		//		} else {
-		//
-		//		}
+
 	}
 }

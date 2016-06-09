@@ -42,11 +42,11 @@ import javax.swing.WindowConstants;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * The dialog to warn the user that the mesh is being generated and to cancel the process with desired.
+ * The dialog to warn the user that the mesh is being generated and to cancel the process when desired.
  * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since March, 2015.
  */
-public class CalculatingPropertiesDialog  extends JDialog implements ActionListener, Runnable {
+public class GeneratingMeshDialog  extends JDialog implements ActionListener, Runnable {
 
 	private static final long serialVersionUID = 1L;
 	
@@ -59,7 +59,7 @@ public class CalculatingPropertiesDialog  extends JDialog implements ActionListe
 	 * @param thread 
 	 * @param modal 
 	 */
-	public CalculatingPropertiesDialog(InternalInterface parent, Thread thread, boolean modal) {
+	public GeneratingMeshDialog(InternalInterface parent, Thread thread, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.thread = thread;

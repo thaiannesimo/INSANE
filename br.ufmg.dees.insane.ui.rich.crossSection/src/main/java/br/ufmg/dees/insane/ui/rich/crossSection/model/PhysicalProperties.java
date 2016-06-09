@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**
  * This class returns the physicals properties of a cross section.
  * 
- * @author Neimar Silveira, Saulo Espíndola
+ * @author Neimar Silveira, Saulo Espindola
  * @since 13/08/2015
  */
 
@@ -45,63 +45,96 @@ public class PhysicalProperties {
 
 	private HalfEdgeDataStructure dataStructure;
 	private double area;
-	private double momentoInerciaX;
-	private double momentoInerciaY;
+	private double momentOfInertiaX;
+	private double momentOfInertiaY;
 	private double qX;
 	private double qY;
-	private double momentoInerciaOrigem;
-	private IPoint3d centroide;
-	private double momentoInerciaCentroideX;
-	private double momentoInerciaCentroideY;
+	private double polarMomentOfInertia;
+	private IPoint3d centroid;
+	private double momentOfInertiaCentroidX;
+	private double momentOfInertiaCentroidY;
 
+	/**
+	 * @param dataStructure the Half Edge Data Structure
+	 */
 	public PhysicalProperties(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
 	}
 
-	// Getters and Setters
+	/**
+	 * @return dataStructure
+	 */
 	public HalfEdgeDataStructure getDataStructure() {
 		return dataStructure;
 	}
 
+	/**
+	 * @return area
+	 */
 	public double getArea() {
 		return area;
 	}
 
-	public double getMomentoInerciaX() {
-		return momentoInerciaX;
+	/**
+	 * @return momentOfInertiaX
+	 */
+	public double getMomentOfInertiaX() {
+		return momentOfInertiaX;
 	}
 
-	public double getMomentoInerciaY() {
-		return momentoInerciaY;
+	/**
+	 * @return momentOfInertiaY
+	 */
+	public double getMomentOfInertiaY() {
+		return momentOfInertiaY;
 	}
 
+	/**
+	 * @return qX the first moment of area about the x axis
+	 */
 	public double getqX() {
 		return qX;
 	}
 
+	/**
+	 * @return qY the first moment of area about the y axis
+	 */
 	public double getqY() {
 		return qY;
 	}
 
-	public double getMomentoInerciaOrigem() {
-		return momentoInerciaOrigem;
+	/**
+	 * @return polarMomentOfInertia
+	 */
+	public double getPolarMomentOfInertia() {
+		return polarMomentOfInertia;
 	}
 
-	public IPoint3d getCentroide() {
-		return centroide;
+	/**
+	 * @return centroid
+	 */
+	public IPoint3d getCentroid() {
+		return centroid;
 	}
 
-	public double getMomentoInerciaCentroideX() {
-		return momentoInerciaCentroideX;
+	/**
+	 * @return momentOfInertiaCentroidX
+	 */
+	public double getMomentOfInertiaCentroidX() {
+		return momentOfInertiaCentroidX;
 	}
 
-	public double getMomentoInerciaCentroideY() {
-		return momentoInerciaCentroideY;
+	/**
+	 * @return momentOfInertiaCentroidY
+	 */
+	public double getMomentOfInertiaCentroidY() {
+		return momentOfInertiaCentroidY;
 	}
 
-	public void calcule() {
-		// MÉTODO CALCULO DE AREA POLIGONO, PRIMEIRO MOMENTO, CENTRO DE MASSA,
-		// MOMENTO INERCIA
+	/**
+	 * Calculates the area, the moment of inertia and the centroid of the poligone.  
+	 */
+	public void calcule() {	
 
 		double xIni;
 		double yIni;
@@ -112,11 +145,9 @@ public class PhysicalProperties {
 		IPoint3d pontoIni;
 		IPoint3d pontoEnd;
 
-		// ÁREA e MOMENTOS DE INÉRCIA EM RELAÇÃO À X, Y e ORIGEM
-
 		area = 0;
-		momentoInerciaX = 0;
-		momentoInerciaY = 0;
+		momentOfInertiaX = 0;
+		momentOfInertiaY = 0;
 
 		for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
 			Face triangulo = dataStructure.getFacesList().get(i);
@@ -152,10 +183,10 @@ public class PhysicalProperties {
 				deltaY = yEnd - yIni;
 				deltaX = xEnd - xIni;
 
-				// ÁREA
+				// Area
 				area += yIni * deltaX + deltaX * deltaY / 2.0;
 
-				// Qx E Qy
+				// First moment of area
 				qY += 1.0 / 2.0
 						* (xIni * xIni + xIni * deltaX + deltaX * deltaX / 3.0)
 						* deltaY;
@@ -163,14 +194,14 @@ public class PhysicalProperties {
 						* (yIni * yIni + yIni * deltaY + deltaY * deltaY / 3.0)
 						* deltaX;
 
-				// MOMENTO DE INÉRCIA
-				momentoInerciaX += -1.0
+				// Moment of inertia
+				momentOfInertiaX += -1.0
 						/ 3.0
 						* (Math.pow(yIni, 3) + 3.0 * Math.pow(yIni, 2) * deltaY
 								/ 2.0 + yIni * Math.pow(deltaY, 2) + Math.pow(
 								deltaY, 3) / 4.0) * deltaX;
 
-				momentoInerciaY += 1.0
+				momentOfInertiaY += 1.0
 						/ 3.0
 						* (Math.pow(xIni, 3) + 3.0 * Math.pow(xIni, 2) * deltaX
 								/ 2.0 + xIni * Math.pow(deltaX, 2) + Math.pow(
@@ -183,18 +214,16 @@ public class PhysicalProperties {
 			area = area * (-1);
 		}
 
-		// MOMENTO EM RELAÇÃO À ORIGEM
-		momentoInerciaOrigem = momentoInerciaX + momentoInerciaY;
+		polarMomentOfInertia = momentOfInertiaX + momentOfInertiaY;
 
-		// CENTRO DE MASSA
+		// Centroid
 		double xCentro = qY / area;
 		double yCentro = qX / area;
-		centroide = new IPoint3d(xCentro, yCentro, 0);
+		centroid = new IPoint3d(xCentro, yCentro, 0);
 
-		// TEOREMA DOS EIXOS PARALELOS
-		momentoInerciaCentroideX = momentoInerciaX
+		momentOfInertiaCentroidX = momentOfInertiaX
 				- (area * Math.pow(yCentro, 2));
-		momentoInerciaCentroideY = momentoInerciaY
+		momentOfInertiaCentroidY = momentOfInertiaY
 				- (area * Math.pow(xCentro, 2));
 
 	}

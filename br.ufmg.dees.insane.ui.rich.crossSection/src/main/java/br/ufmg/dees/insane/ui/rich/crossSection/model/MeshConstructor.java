@@ -26,15 +26,14 @@
 
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
-import java.text.DecimalFormat;
 import java.util.Date;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.controller.Controller;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.mesh.nodeGeneration.RandomMesh;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.CalculatingPropertiesDialog;
+import br.ufmg.dees.insane.persistence.HEDSPersistence;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.GeneratingMeshDialog;
 
 /**
  * A class to organize the random mesh generator.
@@ -43,12 +42,16 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.CalculatingPropertie
  */
 public class MeshConstructor implements Runnable {
 
+	private InsaneInternalInterface intFrame;
+	
 	private Controller controller;
 	private HalfEdgeDataStructure originalDataStructure = null;
 	private HalfEdgeDataStructure newDataStructure = null;
 	private double elementSize;
-	private CalculatingPropertiesDialog dlg = null;
-	PhysicalProperties property;
+	private GeneratingMeshDialog dlg = null;
+	private PhysicalProperties property;
+	private HEDSPersistence hedsP = null;
+	
 
 	/**
 	 * The default constructor.
@@ -66,7 +69,7 @@ public class MeshConstructor implements Runnable {
 	/**
 	 * @param dlg The associated dialog to be set.
 	 */
-	public void setDlg(CalculatingPropertiesDialog dlg) {
+	public void setDlg(GeneratingMeshDialog dlg) {
 		this.dlg = dlg;
 	}
 
@@ -82,6 +85,13 @@ public class MeshConstructor implements Runnable {
 	 */
 	public HalfEdgeDataStructure getNewDataStructure() {
 		return newDataStructure;
+	}
+	
+	/**
+	 * @param hedsP HEDSPersistence.
+	 */
+	public void setHedsP(HEDSPersistence hedsP) {
+		this.hedsP = hedsP;
 	}
 
 	/**
@@ -113,22 +123,6 @@ public class MeshConstructor implements Runnable {
 				dlg.dispose();
 				threadDlg.stop();
 				
-				DecimalFormat format = new DecimalFormat("0.000");
-				
-				JOptionPane.showMessageDialog(null, "Area: " + format.format(property.getArea())
-						+ "\nMoment of Inertia - Centroid X: " 
-						+ format.format(property.getMomentoInerciaCentroideX())
-						+ "\nMoment of Inertia - Centroid Y: "
-						+ format.format(property.getMomentoInerciaCentroideY())
-						+ "\nMoment of Inertia referring to the Origin: "
-						+ format.format(property.getMomentoInerciaOrigem())
-						+ "\nMoment of Inertia referring to the X axis: "
-						+ format.format(property.getMomentoInerciaX())
-						+ "\nMoment of Inertia referring to the Y axis: "
-						+ format.format(property.getMomentoInerciaY()) 
-						+ "\nCoordinates of the centroid: (" + format.format(property.getCentroide().getX())
-						+ "," + format.format(property.getCentroide().getY()) + ")");
-				
 			} catch (Exception e2) {
 				// TODO: handle exception
 			}
@@ -142,15 +136,16 @@ public class MeshConstructor implements Runnable {
 	 */
 	public void generateMesh() {
 		
-		double tStart = new Date().getTime();
+		double tStart = new Date().getTime();		
 
+		controller.getModel().getValues().put("originalDataStructure", originalDataStructure);
+		
 		RandomMesh rm = new RandomMesh(originalDataStructure, elementSize);
 		rm.generateMesh();
 		newDataStructure = rm.getNewDataStructure();
 		
 		double tEnd = new Date().getTime();
 		double executionTime = (tEnd - tStart) / 1000.0;
-		System.out.println("mesh: " + executionTime);
 		
 		tStart = new Date().getTime();
 
@@ -159,7 +154,12 @@ public class MeshConstructor implements Runnable {
 		
 		tEnd = new Date().getTime();
 		executionTime = (tEnd - tStart) / 1000.0;
-		System.out.println("properties: " + executionTime);
+		
+//		try {
+//			hedsP.setOriginalHeds(originalDataStructure);
+//		} catch (Exception e) {
+//			// TODO: handle exception
+//		}
 		
 	}
 	

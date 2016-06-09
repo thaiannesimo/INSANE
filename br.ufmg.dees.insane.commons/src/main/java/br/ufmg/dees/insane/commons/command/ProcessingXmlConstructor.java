@@ -191,7 +191,13 @@ public class ProcessingXmlConstructor implements Runnable {
 	 * A method to save the file.
 	 */
 	public void saveFile() {
+		try {
+			p.setOriginalHeds((HalfEdgeDataStructure) parent.getModel().getValue("originalDataStructure"));
+		} catch (Exception e) {
+			// TODO: handle exception
+		}
 		p.fillFile();
+		p.fillOriginalFile();
 	}
 
 	/**

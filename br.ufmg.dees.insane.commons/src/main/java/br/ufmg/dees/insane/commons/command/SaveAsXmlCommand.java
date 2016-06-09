@@ -80,7 +80,7 @@ public class SaveAsXmlCommand implements Command, Runnable {
 	 * 
 	 * @param parent the internal interface
 	 * @param extension the interface corresponding extension
-	 * @param p
+	 * @param p the HEDSPersistence for this file
 	 */
 	public SaveAsXmlCommand(InsaneInternalInterface parent, String extension, HEDSPersistence p) {
 		this.parent = parent;

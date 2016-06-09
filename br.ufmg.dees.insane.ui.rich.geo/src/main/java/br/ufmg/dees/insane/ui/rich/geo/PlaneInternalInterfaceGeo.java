@@ -77,7 +77,7 @@ import br.ufmg.dees.insane.commons.command.DrawRectangleCommand;
 import br.ufmg.dees.insane.commons.command.DrawRegionCommand;
 import br.ufmg.dees.insane.commons.command.DrawVertexCommand;
 import br.ufmg.dees.insane.commons.command.DrawingAreaSettingsCommand;
-import br.ufmg.dees.insane.commons.command.ExitAndSaveCommand;
+import br.ufmg.dees.insane.commons.command.ExitCommand;
 import br.ufmg.dees.insane.commons.command.GridSettingsCommand;
 import br.ufmg.dees.insane.commons.command.GroupCommand;
 import br.ufmg.dees.insane.commons.command.HideSelectionCommand;
@@ -163,7 +163,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	// File Commands
 	private Command cmdClose = new CloseAndSaveCommand(this, this.setExtension());
-	private Command cmdExit = new ExitAndSaveCommand(this, this.setExtension());
+	private Command cmdExit = new ExitCommand(this);
 	private Command cmdNewModel; // = new NewGeoModelCommand((InsaneInterface)this.getOwner());
 	private Command cmdOpen = new LoadXmlCommand(this, extension);
 	private Command cmdSaveFile = new SaveXmlCommand(this, extension);
@@ -1776,7 +1776,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		dcfAngIncr.setAlignmentX(0.0F);
 		dcfAngIncr.setAlignmentY(0.0F);
 		dcfAngIncr.setHorizontalAlignment(JTextField.CENTER);
-		// viewToolBar.add(dcfAngIncr); //REVIS���O: Conversado!
+		// viewToolBar.add(dcfAngIncr); //REVISAO: Conversado!
 		dcfAngIncr.removeListeners();
 		dcfAngIncr.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -1886,13 +1886,13 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		btnFaceR.removeListeners();
 		btnFaceR.setCommand(cmdDrawRectangularFace);
 		btnFaceR.addActionListener(this);
-		
+
 		drawToolBar.add(btnGroup);
 		setDimensionButtons(btnGroup);
 		btnGroup.removeListeners();
 		btnGroup.setCommand(cmdGroup);
 		btnGroup.addActionListener(this);		
-		
+
 		return drawToolBar;
 	}
 

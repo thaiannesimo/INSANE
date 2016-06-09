@@ -39,17 +39,20 @@ import javax.swing.KeyStroke;
 import br.ufmg.dees.insane.commons.CmdButton;
 import br.ufmg.dees.insane.commons.CmdMenu;
 import br.ufmg.dees.insane.commons.InsaneConstants;
+import br.ufmg.dees.insane.commons.command.CloseAndSaveCommand;
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.ExitCommand;
 import br.ufmg.dees.insane.commons.command.LoadXmlCommand;
 import br.ufmg.dees.insane.commons.command.SaveAsXmlCommand;
 import br.ufmg.dees.insane.commons.command.SaveXmlCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CalculatePropertiesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawLBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCommand2;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.PhysicalPropertiesCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.MeshGeneratingCommand;
 import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLView;
 
@@ -63,6 +66,13 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 	private static final long serialVersionUID = 1L;
 
 	private String extension = "ideg";
+	
+	// File Commands
+	private Command cmdClose = new CloseAndSaveCommand(this, this.setExtension());
+	private Command cmdExit = new ExitCommand(this);
+	private Command cmdOpen = new LoadXmlCommand(this, extension);
+	private Command cmdSaveFile = new SaveXmlCommand(this, extension);
+	private Command cmdSaveFileAs = new SaveAsXmlCommand(this, extension);
 
 	//Menu Draw Beam
 	private static JMenu menuDrawB = new JMenu();
@@ -87,6 +97,7 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 	private static CmdButton loadXmlCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
 	
 	//Properties Tool Bar
+	private static CmdButton meshConstructor = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
 	private static CmdButton calculateProperties = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Inquiry16.gif")));
 
 	//Command Draw Beam
@@ -104,7 +115,8 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 	
 	//Command Calculate Properties
 	
-	private Command addCmdCalcProp = new PhysicalPropertiesCommand(this);
+	private Command addCmdMeshGen = new MeshGeneratingCommand(this);
+	private Command addCmdCalcProp = new CalculatePropertiesCommand(this);
 
 
 	/** 
@@ -116,6 +128,16 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 		this.extension = "ideg";
 		return extension;
 	}
+	
+	/** Makes the File menu with its components. */
+	private void setMenuFile() {
+		InsaneInterface frame = (InsaneInterface) this.getOwner();
+		frame.getItemSave().setCommand(cmdSaveFile);
+		frame.getItemSaveAs().setCommand(cmdSaveFileAs);
+		frame.getItemClose().setCommand(cmdClose);
+		frame.getItemExit().setCommand(cmdExit);
+		frame.getItemOpenGeometry().setCommand(cmdOpen);
+	}
 
 	/** {@inheritDoc} */
 	public ArrayList<JMenu> getMenuList() {
@@ -124,6 +146,7 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 		menus.add(getMenuDrawB());
 
 		((DrawingArea) ((GeoJOGLView) this.getView()).getDrawingArea()).removeAllCommands();
+		this.setMenuFile();
 		this.setStateButtons();
 
 		return menus;
@@ -210,6 +233,13 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 		
 		drawBToolBar.addSeparator();
 		
+		
+		drawBToolBar.add(meshConstructor);
+		setDimensionButtons(meshConstructor);
+		meshConstructor.setCommand(addCmdMeshGen);
+		meshConstructor.removeListeners();
+		meshConstructor.addActionListener(this);
+		
 		drawBToolBar.add(calculateProperties);
 		setDimensionButtons(calculateProperties);
 		calculateProperties.setCommand(addCmdCalcProp);
@@ -275,6 +305,9 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 		saveXmlCommand.setToolTipText("Save Xml");
 		loadXmlCommand.setToolTipText("Load Xml File");
 
+		//Tool Bar Properties
+		meshConstructor.setToolTipText("Random Mesh Generator");
+		calculateProperties.setToolTipText("Calculate Properties");
 
 	}
 

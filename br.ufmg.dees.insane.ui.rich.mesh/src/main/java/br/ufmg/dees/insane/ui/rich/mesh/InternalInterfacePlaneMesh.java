@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.command.CopyObjectsCommand;
 import br.ufmg.dees.insane.commons.command.DrawingAreaSettingsCommand;
-import br.ufmg.dees.insane.commons.command.ExitAndSaveCommand;
+import br.ufmg.dees.insane.commons.command.ExitCommand;
 import br.ufmg.dees.insane.commons.command.GridSettingsCommand;
 import br.ufmg.dees.insane.commons.command.HideSelectionCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
@@ -135,7 +135,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetTransfiniteReferenceComm
 public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements InternalFrameListener {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	private String extension = "imesh";
 
 	private IView view = new MeshJOGLView(this);
@@ -145,7 +145,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 
 	// File Commands
 	private Command cmdClose = new CloseAndSaveCommand(this, this.extension);
-	private Command cmdExit = new ExitAndSaveCommand(this, this.extension);
+	private Command cmdExit = new ExitCommand(this);
 	private Command cmdSaveFile = new SaveXmlCommand(this, this.extension);
 	private Command cmdSaveFileAs = new SaveAsXmlCommand(this, this.extension);
 	private Command cmdOpenMesh = new LoadXmlCommand(this, this.extension);
@@ -498,6 +498,44 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 		this.getContentPane().add(this.getDrawArea(), BorderLayout.CENTER);
 		this.setFonts();
 		this.setInitialInterface();
+		this.addInternalFrameListener(new InternalFrameListener() {
+
+			public void internalFrameOpened(InternalFrameEvent e) {
+				// TODO Auto-generated method stub
+
+			}
+
+			public void internalFrameClosing(InternalFrameEvent e) {
+				cmdClose.execute();			
+
+			}
+
+			public void internalFrameClosed(InternalFrameEvent e) {
+				// TODO Auto-generated method stub
+
+			}
+
+			public void internalFrameIconified(InternalFrameEvent e) {
+				// TODO Auto-generated method stub
+
+			}
+
+			public void internalFrameDeiconified(InternalFrameEvent e) {
+				// TODO Auto-generated method stub
+
+			}
+
+			public void internalFrameActivated(InternalFrameEvent e) {
+				// TODO Auto-generated method stub
+
+			}
+
+			public void internalFrameDeactivated(InternalFrameEvent e) {
+				// TODO Auto-generated method stub
+
+			}
+
+		});
 	}
 
 	/** Sets the initial Interface. */

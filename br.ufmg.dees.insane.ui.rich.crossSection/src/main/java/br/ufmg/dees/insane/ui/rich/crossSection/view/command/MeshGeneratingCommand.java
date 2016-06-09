@@ -28,39 +28,54 @@ package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.CavendishDialogDegeneration;
 
 /**
  * This class returns the physicals properties of a cross section.
  * 
- * @author Silveira, Neimar & Espíndola, Saulo
+ * @author Silveira, Neimar & Espindola, Saulo
  * @since 13/08/2015
  */
 
-public class PhysicalPropertiesCommand implements Command {
+public class MeshGeneratingCommand implements Command {
 
 	private InternalInterface parent;
 
-	public PhysicalPropertiesCommand(InternalInterface parent) {
+	/**
+	 * @param parent the Internal Interface
+	 */
+	public MeshGeneratingCommand(InternalInterface parent) {
 		this.parent = parent;
 	}
 
-//	public void callDialog() {
+
+	/**
+	 *  Generates the mesh.
+	 */
 	public void execute() {
+
+		((IView) parent.getView()).getDrawingArea().removeAllCommands();
 
 		CavendishDialogDegeneration dlg = new CavendishDialogDegeneration(parent, false);
 		dlg.setVisible(true);	
 
 	}
 
-public void undo() {
-	// TODO Auto-generated method stub
-	
-}
+	/**
+	 * 	Undo.
+	 */
+	public void undo() {
+		// TODO Auto-generated method stub
 
-public void redo() {
-	// TODO Auto-generated method stub
-	
-}
-	
+	}
+
+	/**
+	 * 	Redo.
+	 */
+	public void redo() {
+		// TODO Auto-generated method stub
+
+	}
+
 }

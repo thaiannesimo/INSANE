@@ -39,6 +39,7 @@ import java.util.ResourceBundle;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -58,7 +59,7 @@ import br.ufmg.dees.insane.util.geometry.Circle;
  * @since March, 2015.
  */
 public class CavendishDialogDegeneration extends JDialog implements
-		ActionListener {
+ActionListener {
 
 	private static final long serialVersionUID = 1L;
 
@@ -94,7 +95,7 @@ public class CavendishDialogDegeneration extends JDialog implements
 				.getController();
 		this.bundle = ResourceBundle.getBundle(
 				"br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner()
-						.getLocale());
+				.getLocale());
 		initComponents();
 	}
 
@@ -107,7 +108,7 @@ public class CavendishDialogDegeneration extends JDialog implements
 				.getDefaultToolkit()
 				.getImage(
 						ClassLoader
-								.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+						.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
 		Dimension dim = new Dimension(300, 175);
@@ -169,105 +170,113 @@ public class CavendishDialogDegeneration extends JDialog implements
 					sizeCoefficient = 0;
 					ok = false;
 				}
+				try {
+					if (ok) {
 
-				if (ok) {
+						HalfEdgeDataStructure original = new HalfEdgeDataStructure();
+//
+//						if (controller.getModel().getValues().containsKey("originalDataStructure")) {
+//							original = (HalfEdgeDataStructure) controller.getModel().getValue("originalDataStructure");
+//						} else {
+//							original = controller.getModel();
+//						}
 
-					HalfEdgeDataStructure original = new HalfEdgeDataStructure();
-
-					if (controller.getModel().getValues().containsKey("originalDataStructure")) {
-						original = (HalfEdgeDataStructure) controller.getModel().getValue("originalDataStructure");
-					} else {
 						original = controller.getModel();
-					}
-					
-//					 intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(true);
+						
+						//			 intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(true);
 
-					controller.deSelectAll();
+						controller.deSelectAll();
 
-					// Method to establish the value of elementSize
-					double xMin = original.getVerticesList().getFirst()
-							.getCoords().getX();
-					double xMax = original.getVerticesList().getFirst()
-							.getCoords().getX();
-					double yMin = original.getVerticesList().getFirst()
-							.getCoords().getY();
-					double yMax = original.getVerticesList().getFirst()
-							.getCoords().getY();
+						// Method to establish the value of elementSize
+						double xMin = original.getVerticesList().getFirst()
+								.getCoords().getX();
+						double xMax = original.getVerticesList().getFirst()
+								.getCoords().getX();
+						double yMin = original.getVerticesList().getFirst()
+								.getCoords().getY();
+						double yMax = original.getVerticesList().getFirst()
+								.getCoords().getY();
 
-					// For circle faces
-					if (original.getFacesList().getFirst().getLoopList()
-							.getFirst().getHalfEdgeList().get(0).getEdge()
-							.getShapeCurve() instanceof Circle) {
-						xMax = ((Circle) original.getFacesList().getFirst().getLoopList()
+						// For circle faces
+						if (original.getFacesList().getFirst().getLoopList()
 								.getFirst().getHalfEdgeList().get(0).getEdge()
-								.getShapeCurve()).getRadius();
-								
-						//yMax = original.getVerticesList().getLast().getCoords().getY();
+								.getShapeCurve() instanceof Circle) {
+							xMax = ((Circle) original.getFacesList().getFirst().getLoopList()
+									.getFirst().getHalfEdgeList().get(0).getEdge()
+									.getShapeCurve()).getRadius();
 
-//						double deltaX2 = Math.pow((xMax - xMin), 2);
-//						double deltaY2 = Math.pow((yMax - yMin), 2);
-//						double radius = Math.sqrt(deltaX2 + deltaY2);
-						double area = Math.pow(xMax, 2) * Math.PI;
-						elementSize = Math.sqrt(area) * sizeCoefficient;
+							//yMax = original.getVerticesList().getLast().getCoords().getY();
 
-					} else {
+							//				double deltaX2 = Math.pow((xMax - xMin), 2);
+							//				double deltaY2 = Math.pow((yMax - yMin), 2);
+							//				double radius = Math.sqrt(deltaX2 + deltaY2);
+							double area = Math.pow(xMax, 2) * Math.PI;
+							elementSize = Math.sqrt(area) * sizeCoefficient;
 
-						// For polygons
-						for (int i = 0; i < original.getVerticesList().size(); i++) {
-							if (original.getVerticesList().get(i).getCoords()
-									.getX() < xMin) {
-								xMin = original.getVerticesList().get(i)
-										.getCoords().getX();
+						} else {
+
+							// For polygons
+							for (int i = 0; i < original.getVerticesList().size(); i++) {
+								if (original.getVerticesList().get(i).getCoords()
+										.getX() < xMin) {
+									xMin = original.getVerticesList().get(i)
+											.getCoords().getX();
+								}
+
+								if (original.getVerticesList().get(i).getCoords()
+										.getX() > xMax) {
+									xMax = original.getVerticesList().get(i)
+											.getCoords().getX();
+								}
+
+								if (original.getVerticesList().get(i).getCoords()
+										.getY() < yMin) {
+									yMin = original.getVerticesList().get(i)
+											.getCoords().getY();
+								}
+
+								if (original.getVerticesList().get(i).getCoords()
+										.getY() > yMax) {
+									yMax = original.getVerticesList().get(i)
+											.getCoords().getY();
+								}
 							}
 
-							if (original.getVerticesList().get(i).getCoords()
-									.getX() > xMax) {
-								xMax = original.getVerticesList().get(i)
-										.getCoords().getX();
-							}
-
-							if (original.getVerticesList().get(i).getCoords()
-									.getY() < yMin) {
-								yMin = original.getVerticesList().get(i)
-										.getCoords().getY();
-							}
-
-							if (original.getVerticesList().get(i).getCoords()
-									.getY() > yMax) {
-								yMax = original.getVerticesList().get(i)
-										.getCoords().getY();
-							}
+							double deltaX = xMax - xMin;
+							double deltaY = yMax - yMin;
+							double area = deltaX * deltaY;
+							elementSize = Math.sqrt(area) * sizeCoefficient;
 						}
 
-						double deltaX = xMax - xMin;
-						double deltaY = yMax - yMin;
-						double area = deltaX * deltaY;
-						elementSize = Math.sqrt(area) * sizeCoefficient;
+						MeshConstructor meshConstructor = new MeshConstructor(controller, original, elementSize);
+						Thread threadMesh = new Thread(meshConstructor);
+
+						GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
+						meshConstructor.setDlg(dlg);
+
+						threadMesh.start();			
+
+						//			controller.setModel(rm.getNewDataStructure());
+						//
+						//			controller.getView().getDrawingAreaJOGL().recompose();
+						//			controller.getView().getDrawingAreaJOGL().display();
+						//			
+						setVisible(false);
+
+
+						//			PhysicalProperties propriedade = new PhysicalProperties(controller.getModel());
+						//			propriedade.calcule();
+
+						clearAll();
+						close();
+						dispose();
 					}
 
-					MeshConstructor meshConstructor = new MeshConstructor(controller, original, elementSize);
-					Thread threadMesh = new Thread(meshConstructor);
-
-					CalculatingPropertiesDialog dlg = new CalculatingPropertiesDialog(intFrame, threadMesh, false);
-					meshConstructor.setDlg(dlg);
-					
-					threadMesh.start();			
-
-//					controller.setModel(rm.getNewDataStructure());
-//
-//					controller.getView().getDrawingAreaJOGL().recompose();
-//					controller.getView().getDrawingAreaJOGL().display();
-//					
-					setVisible(false);
-
-
-//					PhysicalProperties propriedade = new PhysicalProperties(controller.getModel());
-//					propriedade.calcule();
-
-					clearAll();
+				} catch (Exception e) {
 					close();
-					dispose();
+					JOptionPane.showMessageDialog(intFrame, "You need to have at least one face to proceed.");
 				}
+
 
 			}
 		});
