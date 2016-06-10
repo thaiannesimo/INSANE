@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.values.PointValue;
  * A class to obtain the equivalent nodal values associated with a dual value
  * prescribed in an element.
  * 
- * @author Fel�cio Barros, Phillipe Alves, Roque Pitangueira
+ * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since May 2011
  * @see Element
  * @see ElementValue
