@@ -83,18 +83,21 @@ public class GFemElement extends ParametricElement {
 	public static final String LOCAL_ELEMENTS = "LOCAL_ELEMENTS";
 
 	/**
-	 * The key informing how boundary from global element will transfer to local
-	 * element. 0->don't transfer any information 1->transfer original Dirichlet
-	 * boundary 2->transfer original Neumann boundary 3->transfer Dirichlet
-	 * global answer 4->transfer Neumann global answer 5->transfer Dirichlet and
-	 * Neumann global answer
+	 * The key informing how boundary from global element will transfer to local element.
+	 * 0->don't transfer any information
+	 * 1->transfer original Dirichlet boundary
+	 * 2->transfer original Neumann boundary
+	 * 3->transfer Dirichlet global answer
+	 * 4->transfer Neumann global answer
+	 * 5->transfer Dirichlet and Neumann global answer
 	 */
 	public static final String BOUNDARY_INFORMATION = "BOUNDARY_INFORMATION";
 
 	/**
-	 * The key informing in which step the element is been analysed. step
-	 * 1-->global analysis step 2-->local analysis step 3-->global analysis
-	 * using local enrichment
+	 * The key informing in which step the element is been analysed.
+	 * step 1-->global analysis
+	 * step 2-->local analysis
+	 * step 3-->global analysis using local enrichment
 	 */
 	public static final String STEP_GL = "STEP_GL";
 
