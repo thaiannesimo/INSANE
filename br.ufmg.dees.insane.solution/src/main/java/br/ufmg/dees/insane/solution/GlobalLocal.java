@@ -505,10 +505,11 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 				System.out.println("Strain Energy, 3rd step = " + strainEnergy);
 				
 				//--------------------------------------------------------------------------------------
-//				double[] b = {0.5, 0, 0};
-//				GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E1"));
-//				double[] a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//				IVector abc = eGlobal.getPointDualInternalVariables(a, e1);
+				double[] b = {0.5, 0, 0};
+				GFemElement eGlobal = ((GFemElement) localAssembler.getModel().getElement("E1"));
+				GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E1"));
+				double[] a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+				IVector abc = eGlobal.getPointDualInternalVariables(a, e1);
 //				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
 //				b[0] = 1.0;
 //				e1 = ((GFemElement) localAssembler.getModel().getElement("E2"));

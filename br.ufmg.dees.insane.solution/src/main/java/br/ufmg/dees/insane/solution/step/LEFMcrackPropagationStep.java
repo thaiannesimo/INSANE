@@ -63,7 +63,7 @@ import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpCloudModel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
-import br.ufmg.dees.insane.solution.J_integral.J_integral;
+import br.ufmg.dees.insane.solution.J_integral.stressMethod;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.parser.femParser;
 import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
@@ -93,7 +93,7 @@ public class LEFMcrackPropagationStep extends Observable implements Step, Clonea
 	private Assembler assembler;
 	private LoadCombination loadCombination;
 	private ValueCombination restraintCombination;
-	private J_integral J_integral;
+	private stressMethod stressMethod;
 	private femParser femPars;
 
 	/** {@inheritDoc} */
@@ -245,7 +245,6 @@ public class LEFMcrackPropagationStep extends Observable implements Step, Clonea
 			double strainEnergy = (desl.dot(forc)) / 2;
 			System.out.println("Strain Energy = " + strainEnergy);
 			
-			System.out.println("J is = " + J_integral.J_integralCalculator());
 			System.out.println("Elements = " + femPars.getElementsAroundCrackTip1().get(0).getLabel());
 			
 		} else {			
@@ -639,11 +638,11 @@ public class LEFMcrackPropagationStep extends Observable implements Step, Clonea
 		this.femPars = femPars;
 	}
 
-	public J_integral getJ_integral() {
-		return J_integral;
+	public stressMethod getStressMethod() {
+		return stressMethod;
 	}
 
-	public void setJ_integral(J_integral j_integral) {
-		J_integral = j_integral;
+	public void setStressMethod(stressMethod stressMethod) {
+		this.stressMethod = stressMethod;
 	}
 }

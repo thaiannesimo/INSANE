@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.solution.J_integral.J_integralPath;
+import br.ufmg.dees.insane.solution.J_integral.stressMethod;
 
 /**
  * A class representing a fem parser for LEFM crack propagation process.
@@ -49,6 +50,7 @@ public class femParser {
 //	private Polygon innerPoly;
 	private ArrayList<ArrayList<Double>> nodesOnOuterPoly = new ArrayList<ArrayList<Double>>();
 	private J_integralPath j_IntegralPath;
+	private stressMethod stressMethod;
 
 	/**
 	 * 
@@ -294,10 +296,20 @@ public class femParser {
 	public void setModel(FemModel model) {
 		this.model = model;
 	}
+	
 	public J_integralPath getJ_IntegralPath() {
 		return j_IntegralPath;
 	}
+	
 	public void setJ_IntegralPath(J_integralPath j_IntegralPath) {
 		this.j_IntegralPath = j_IntegralPath;
+	}
+	
+	public stressMethod getStressMethod() {
+		return stressMethod;
+	}
+	
+	public void setStressMethod(stressMethod stressMethod) {
+		this.stressMethod = stressMethod;
 	}
 }

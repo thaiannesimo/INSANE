@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.solution.step.LEFMcrackPropagationStep;
 import br.ufmg.dees.insane.solution.step.Step;
-import br.ufmg.dees.insane.solution.J_integral.J_integral;
+import br.ufmg.dees.insane.solution.J_integral.stressMethod;
 import br.ufmg.dees.insane.solution.parser.femParser;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
@@ -69,6 +69,7 @@ public class LEFMcrackPropagationEquilibriumPath extends StaticEquilibriumPath {
 	private Step step;
 	private LoadCombination loadCombination;
 	private femParser femParser;
+	private stressMethod stressMethod;
 
 	public static final String STEP = "STEP";
 	public static final String NUM_MAX_STEPS = "NUM_MAX_STEPS";
@@ -118,6 +119,9 @@ public class LEFMcrackPropagationEquilibriumPath extends StaticEquilibriumPath {
 		((LEFMcrackPropagationStep) step).setLoadCombination(loadCombination);
 		femParser.setModel((FemModel) step.getAssembler().getModel());
 		((LEFMcrackPropagationStep) step).setFemPars(femParser);
+		stressMethod.setModel((FemModel) step.getAssembler().getModel());		
+		((LEFMcrackPropagationStep) step).setStressMethod(stressMethod);
+		
 		
 		this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
 		this.step.setConstantLoad(this.getAssembler().setConstantLoad());

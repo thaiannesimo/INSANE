@@ -259,6 +259,7 @@ import br.ufmg.dees.insane.model.hpCloudModel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.hpCloudModel.problemDriver.HpCloudParametric;
 import br.ufmg.dees.insane.solution.J_integral.J_integral;
 import br.ufmg.dees.insane.solution.J_integral.J_integralPath;
+import br.ufmg.dees.insane.solution.J_integral.stressMethod;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Brick;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Circle;
@@ -1103,6 +1104,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			}
 			
 			//Implementations for the J-integral calculations
+			stressMethod stressMethod;
+			stressMethod = new stressMethod();
 			// Read "<crackTipPoint ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "crackTipPoint"));
 			J_path = new J_integralPath();
@@ -1115,6 +1118,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					crackTipPointCoordinates.add(Double.parseDouble(stk.nextToken()));
 				}
 				((J_integralPath) J_path).setCrackTipPoint(crackTipPointCoordinates);
+				((stressMethod) stressMethod).setCrackTipPoint(crackTipPointCoordinates);
 			}
 			
 			// Read "<numberOfElementLayers ...>"
@@ -1163,9 +1167,40 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				}
 				((J_integralPath) J_path).setElementOnPath(elementOnPath);
 			}
+
+			//Filling stress method class
+			// Read "<crackMode ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "crackMode"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				((stressMethod) stressMethod).setCrackMode(Integer.parseInt(text));
+			}
+
+			// Read "<rC ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "rC"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				((stressMethod) stressMethod).setRC(Double.parseDouble(text));
+			}
+
+			// Read "<analyticKI ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "analyticKI"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				((stressMethod) stressMethod).setAnalyticKI(Double.parseDouble(text));
+			}
+
+			// Read "<analyticKII ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "analyticKII"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				((stressMethod) stressMethod).setAnalyticKII(Double.parseDouble(text));
+			}
+			
 			if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("LEFMcrackPropagationEquilibriumPath")) {
 				femParser = new femParser();
 				femParser.setJ_IntegralPath(J_path);
+				femParser.setStressMethod(stressMethod);
 				((LEFMcrackPropagationEquilibriumPath) solution).setFemParser(femParser);
 				J_integral J_integ = new J_integral();
 				J_integ.setFemParser(femParser);

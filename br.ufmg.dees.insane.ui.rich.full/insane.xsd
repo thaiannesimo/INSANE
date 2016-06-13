@@ -68,6 +68,10 @@
 				<xs:element minOccurs="0" ref="crackTipPoint"/>
 				<xs:element minOccurs="0" ref="numberOfElementLayers"/>
 				<xs:element minOccurs="0" ref="integralJpath"/>
+				<xs:element minOccurs="0" ref="crackMode"/>
+				<xs:element minOccurs="0" ref="rC"/>
+				<xs:element minOccurs="0" ref="analyticKI"/>
+				<xs:element minOccurs="0" ref="analytuicKII"/>
 			</xs:all>
 			<xs:attribute name="class" type="xs:NCName" use="required"/>
 		</xs:complexType>
@@ -208,7 +212,10 @@
 	<xs:element name="crackTipPoint" type="xs:string"/>
 	<xs:element name="numberOfElementLayers" type="xs:string"/>
 	<xs:element name="integralJpath" type="xs:string"/>
-	
+	<xs:element name="crackMode" type="xs:string"/>
+	<xs:element name="rC" type="xs:string"/>
+	<xs:element name="analyticKI" type="xs:string"/>
+	<xs:element name="analytuicKII" type="xs:string"/>
 
 	<!-- ************************************************************************************************************************** -->	
 	<!-- XML Schema for Model -->
