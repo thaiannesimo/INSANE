@@ -146,10 +146,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 					sel.addToBVector(f);
 				}
 			}
-			//
-//			femParser femParser = ((FemModel) this.assembler.getModel()).getf;
-//			(femParser).setModel((FemModel) this.assembler.getModel());
-			//
+			
 			long startTime = System.currentTimeMillis();
 			IMatrix cuu = assembler.getCuu();
 			long endTime = System.currentTimeMillis();
@@ -246,8 +243,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			assembler.setNu(sel.getBVector());
 			assembler.setXp();
 			assembler.update();
-			
-//			System.out.println(femParser.getElementsAroundCrackTip());
 			
 //			IVector desl = assembler.getX();
 //			IVector forc = assembler.getE();

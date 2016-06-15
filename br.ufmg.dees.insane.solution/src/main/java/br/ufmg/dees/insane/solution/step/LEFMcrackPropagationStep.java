@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.solution.step;
 
 import java.io.Serializable;
+import java.text.DecimalFormat;
 import java.util.Observable;
 import java.util.Observer;
 
@@ -63,9 +64,7 @@ import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpCloudModel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
-import br.ufmg.dees.insane.solution.J_integral.stressMethod;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
-import br.ufmg.dees.insane.solution.parser.femParser;
 import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.io.IConsole;
@@ -79,8 +78,8 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
- * A class representing a Linear Solver for LEFM crack propagation process for each step.
- * It's based on SteadyState class.
+ * A class representing a Linear Solver for LEFM crack propagation process.
+ * It's based on Steady state class.
  * @author Mohammad Malekan, Samuel Penna, Felicio Barros, Roque Pitangueira
  * @since June 2016
  */
@@ -93,8 +92,6 @@ public class LEFMcrackPropagationStep extends Observable implements Step, Clonea
 	private Assembler assembler;
 	private LoadCombination loadCombination;
 	private ValueCombination restraintCombination;
-	private stressMethod stressMethod;
-	private femParser femPars;
 
 	/** {@inheritDoc} */
 	@Override
@@ -153,7 +150,7 @@ public class LEFMcrackPropagationStep extends Observable implements Step, Clonea
 					sel.addToBVector(f);
 				}
 			}
-			
+	
 			long startTime = System.currentTimeMillis();
 			IMatrix cuu = assembler.getCuu();
 			long endTime = System.currentTimeMillis();
@@ -244,8 +241,6 @@ public class LEFMcrackPropagationStep extends Observable implements Step, Clonea
 			IVector forc = assembler.getFp();
 			double strainEnergy = (desl.dot(forc)) / 2;
 			System.out.println("Strain Energy = " + strainEnergy);
-			
-			System.out.println("Elements = " + femPars.getElementsAroundCrackTip1().get(0).getLabel());
 			
 		} else {			
 				assembler.addLoading(loadCombination);
@@ -628,21 +623,5 @@ public class LEFMcrackPropagationStep extends Observable implements Step, Clonea
 	@Override
 	public void setLoadFactorMultiplier(double loadFactorMultiplier) {
 		// TODO Auto-generated method stub	
-	}
-
-	public femParser getFemPars() {
-		return femPars;
-	}
-
-	public void setFemPars(femParser femPars) {
-		this.femPars = femPars;
-	}
-
-	public stressMethod getStressMethod() {
-		return stressMethod;
-	}
-
-	public void setStressMethod(stressMethod stressMethod) {
-		this.stressMethod = stressMethod;
 	}
 }

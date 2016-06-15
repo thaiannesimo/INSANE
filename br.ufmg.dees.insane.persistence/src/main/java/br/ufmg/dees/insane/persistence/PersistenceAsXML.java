@@ -257,9 +257,7 @@ import br.ufmg.dees.insane.model.hpCloudModel.cell.HpCloudNodalIntegrationCell;
 import br.ufmg.dees.insane.model.hpCloudModel.hpQuadrilateralCell.HpQuadrilateralCell;
 import br.ufmg.dees.insane.model.hpCloudModel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.hpCloudModel.problemDriver.HpCloudParametric;
-import br.ufmg.dees.insane.solution.J_integral.J_integral;
-import br.ufmg.dees.insane.solution.J_integral.J_integralPath;
-import br.ufmg.dees.insane.solution.J_integral.stressMethod;
+import br.ufmg.dees.insane.model.integral_J.J_integralPath;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Brick;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Circle;
@@ -274,7 +272,6 @@ import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MlsShape2D;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MlsShape2DShifted;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MlsShape3DShifted;
-import br.ufmg.dees.insane.solution.parser.femParser;
 import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.BellShapedFunctionDirection;
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.CrackGrowthDirectionLaw;
@@ -306,7 +303,6 @@ import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.InfluenceLine;
-import br.ufmg.dees.insane.solution.LEFMcrackPropagationEquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.ModeSuperposition;
@@ -966,8 +962,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		IterativeStrategy[] isVector;
 		ArrayList<IterativeStrategy> isList;
 		ToleranceControl toleranceControl;
-		J_integralPath J_path;
-		femParser femParser;
 
 		try {
 			OMElement root = readXmlFile(fileName);
@@ -1003,8 +997,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				((GlobalLocal) solution).setGlobalPath(fileName);
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(BemSteadyState.class.getSimpleName())) {
 				solution = new BemSteadyState();
-			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("LEFMcrackPropagationEquilibriumPath")) {
-				solution = new LEFMcrackPropagationEquilibriumPath(); 
 			} else {
 				throw new Exception("Invalid Solution Class");
 			}
@@ -1102,111 +1094,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			} else {
 				printSteps = 1;
 			}
-			
-			//Implementations for the J-integral calculations
-			stressMethod stressMethod;
-			stressMethod = new stressMethod();
-			// Read "<crackTipPoint ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns, "crackTipPoint"));
-			J_path = new J_integralPath();
-			if (!(xmlElement == null)) {
-				text = xmlElement.getText().trim();
-				ArrayList<Double> crackTipPointCoordinates = new ArrayList<Double>();
-				StringTokenizer stk = new StringTokenizer(text, " ");
-				int cont = stk.countTokens();
-				for (int i = 0; i < cont; i++) {
-					crackTipPointCoordinates.add(Double.parseDouble(stk.nextToken()));
-				}
-				((J_integralPath) J_path).setCrackTipPoint(crackTipPointCoordinates);
-				((stressMethod) stressMethod).setCrackTipPoint(crackTipPointCoordinates);
-			}
-			
-			// Read "<numberOfElementLayers ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns, "numberOfElementLayers"));
-			if (!(xmlElement == null)) {
-				text = xmlElement.getText().trim();
-				((J_integralPath) J_path).setNumberOfElementLayers(Integer.parseInt(text));
-			}
-			
-			// Read "<pathOuterRadius ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns, "pathOuterRadius"));
-			if (!(xmlElement == null)) {
-				text = xmlElement.getText().trim();
-				((J_integralPath) J_path).setPathOuterRadius(Double.parseDouble(text));
-			}
 
-			// Read "<pathInnerRadius ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns, "pathInnerRadius"));
-			if (!(xmlElement == null)) {
-				text = xmlElement.getText().trim();
-				((J_integralPath) J_path).setPathInnerRadius(Double.parseDouble(text));
-			}
-			
-			// Read "<pathStartingPoint ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns, "pathStartingPoint"));
-			if (!(xmlElement == null)) {
-				text = xmlElement.getText().trim();
-				ArrayList<Double> pathStartingPointCoord = new ArrayList<Double>();
-				StringTokenizer stk = new StringTokenizer(text, " ");
-				int cont = stk.countTokens();
-				for (int i = 0; i < cont; i++) {
-					pathStartingPointCoord.add(Double.parseDouble(stk.nextToken()));
-				}
-				((J_integralPath) J_path).setPathStartingPoint(pathStartingPointCoord);
-			}
-			
-			// Read "<integralJpath ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns, "integralJpath"));
-			if (!(xmlElement == null)) {
-				text = xmlElement.getText().trim();
-				ArrayList<String> elementOnPath = new ArrayList<String>();
-				StringTokenizer stk = new StringTokenizer(text, " ");
-				int cont = stk.countTokens();
-				for (int i = 0; i < cont; i++) {
-					elementOnPath.add(stk.nextToken());
-				}
-				((J_integralPath) J_path).setElementOnPath(elementOnPath);
-			}
-
-			//Filling stress method class
-			// Read "<crackMode ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns, "crackMode"));
-			if (!(xmlElement == null)) {
-				text = xmlElement.getText().trim();
-				((stressMethod) stressMethod).setCrackMode(Integer.parseInt(text));
-			}
-
-			// Read "<rC ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns, "rC"));
-			if (!(xmlElement == null)) {
-				text = xmlElement.getText().trim();
-				((stressMethod) stressMethod).setRC(Double.parseDouble(text));
-			}
-
-			// Read "<analyticKI ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns, "analyticKI"));
-			if (!(xmlElement == null)) {
-				text = xmlElement.getText().trim();
-				((stressMethod) stressMethod).setAnalyticKI(Double.parseDouble(text));
-			}
-
-			// Read "<analyticKII ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns, "analyticKII"));
-			if (!(xmlElement == null)) {
-				text = xmlElement.getText().trim();
-				((stressMethod) stressMethod).setAnalyticKII(Double.parseDouble(text));
-			}
-			
-			if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("LEFMcrackPropagationEquilibriumPath")) {
-				femParser = new femParser();
-				femParser.setJ_IntegralPath(J_path);
-				femParser.setStressMethod(stressMethod);
-				((LEFMcrackPropagationEquilibriumPath) solution).setFemParser(femParser);
-				J_integral J_integ = new J_integral();
-				J_integ.setFemParser(femParser);
-			}
-			// end of Implementations for the J-integral calculations
-			
 			// Read "<Step ...>"
 			OMElement stepElement = solElement.getFirstChildWithName(new QName(ns, "Step"));
 			if (!(stepElement == null)) {
@@ -1224,7 +1112,59 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonMls")) {
 					step = new StandardNewtonRaphsonMls();
 				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("LEFMcrackPropagationStep")) {
-					step = new LEFMcrackPropagationStep();					
+					step = new LEFMcrackPropagationStep();
+					
+					// Read "<SolverType ...>"
+					xmlElement = stepElement.getFirstChildWithName(new QName(ns, "SolverType"));
+					if (!(xmlElement == null)) {
+						text = xmlElement.getText().trim();
+						((LEFMcrackPropagationStep) step).setSolverType(Integer.parseInt(text));
+					}
+					
+					// Read "<crackTipPoint ...>"
+					xmlElement = stepElement.getFirstChildWithName(new QName(ns, "crackTipPoint"));
+					J_integralPath J_path;
+					J_path = null;
+					if (!(xmlElement == null)) {
+						text = xmlElement.getText().trim();
+						ArrayList<Double> crackTipPointCoordinates = new ArrayList<Double>();
+						StringTokenizer stk = new StringTokenizer(text, " ");
+						int cont = stk.countTokens();
+						for (int i = 0; i < cont; i++) {
+							crackTipPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+						}
+						((J_integralPath) J_path).setCrackTipPoint(crackTipPointCoordinates);
+					}
+					
+					// Read "<pathOuterRadius ...>"
+					xmlElement = stepElement.getFirstChildWithName(new QName(ns, "pathOuterRadius"));
+					if (!(xmlElement == null)) {
+//						J_path = null;
+						text = xmlElement.getText().trim();
+						((J_integralPath) J_path).setPathOuterRadius(Integer.parseInt(text));
+					}
+
+					// Read "<pathInnerRadius ...>"
+					xmlElement = stepElement.getFirstChildWithName(new QName(ns, "pathInnerRadius"));
+					if (!(xmlElement == null)) {
+//						J_path = null;
+						text = xmlElement.getText().trim();
+						((J_integralPath) J_path).setPathInnerRadius(Integer.parseInt(text));
+					}
+					// Read "<pathStartingPoint ...>"
+					xmlElement = stepElement.getFirstChildWithName(new QName(ns, "pathStartingPoint"));
+					if (!(xmlElement == null)) {
+//						J_path = null;
+						text = xmlElement.getText().trim();
+						ArrayList<Double> pathStartingPointCoord = new ArrayList<Double>();
+						StringTokenizer stk = new StringTokenizer(text, " ");
+						int cont = stk.countTokens();
+						for (int i = 0; i < cont; i++) {
+							pathStartingPointCoord.add(Double.parseDouble(stk.nextToken()));
+						}
+						((J_integralPath) J_path).setPathStartingPoint(pathStartingPointCoord);
+					}
+					
 				} else {
 					throw new Exception("Invalid Step Class");
 				}
