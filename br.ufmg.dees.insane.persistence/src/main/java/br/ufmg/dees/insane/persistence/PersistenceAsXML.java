@@ -11556,9 +11556,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 
 
-					// - Pegar, em cada T3, a degenera��o de cada um de seus 3 n�s
-					// - Persistir esssa degenera��o com seus valores inernos
-					// - retirar a persist�ncia dos valores internos para os n�s, retirar do arquivo XSD tamb�m
+					// - Pegar, em cada T3, a degeneraï¿½ï¿½o de cada um de seus 3 nï¿½s
+					// - Persistir esssa degeneraï¿½ï¿½o com seus valores inernos
+					// - retirar a persistï¿½ncia dos valores internos para os nï¿½s, retirar do arquivo XSD tambï¿½m
 					//
 
 
@@ -12915,7 +12915,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 			}
 
-			// End of creating elements "ScalarFunctions"	//REVIS�O: LoadCombination --> ScalarFunctions
+			// End of creating elements "ScalarFunctions"	//REVISï¿½O: LoadCombination --> ScalarFunctions
 
 			// ***LOADCOMBINATIONS TREE***
 
