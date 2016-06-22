@@ -26,11 +26,10 @@
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
 import java.io.Serializable;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedList;
 
+import sun.nio.cs.ext.TIS_620;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
@@ -42,6 +41,8 @@ public class Group extends Curve  implements Serializable {
 
 	private String id;
 	private LinkedList<Edge> edgeList;
+	private LinkedList<IPoint3d> pIniList;
+	private double[] edgesLenghtAcm;
 	private HashMap<String, Object> values;
 	private boolean isOuterEdge = false;
 	private IPoint3d pIni;
@@ -80,11 +81,11 @@ public class Group extends Curve  implements Serializable {
 		this.id = id;
 		this.edgeList = list;
 
-//		for (int i = 0; i < this.edgeList.size(); i++) {      //-------------------> Mudar depois
-//			edgeList.get(i).setValue("group", this);
-//		}
-//		pIni = edgeList.getFirst().getVStart().getCoords();   //-------------------> Mudar depois
-//		pEnd = edgeList.getLast().getVEnd().getCoords();
+		//		for (int i = 0; i < this.edgeList.size(); i++) {      //-------------------> Mudar depois
+		//			edgeList.get(i).setValue("group", this);
+		//		}
+		//		pIni = edgeList.getFirst().getVStart().getCoords();   //-------------------> Mudar depois
+		//		pEnd = edgeList.getLast().getVEnd().getCoords();
 
 
 
@@ -133,6 +134,8 @@ public class Group extends Curve  implements Serializable {
 		LinkedList<Edge> orderedList = new LinkedList<Edge>();
 		orderedList.add(list.get(index));
 		list.remove(index);
+		pIniList = new LinkedList<IPoint3d>();
+		pIniList.add(pIni);
 
 
 		while (list.size() != 0) {
@@ -145,10 +148,12 @@ public class Group extends Curve  implements Serializable {
 				if (list.get(i).getVStart().getCoords().isTheSame(last)) {
 					index = i;
 					foundNext = true;
+					pIniList.add(list.get(i).getVStart().getCoords());
 				} else if (list.get(i).getVEnd().getCoords().isTheSame(last)) {
 					index = i;
 					foundNext = true;
 					isVStart = false;
+					pIniList.add(list.get(i).getVEnd().getCoords());
 				}
 				i++;
 			}
@@ -165,7 +170,25 @@ public class Group extends Curve  implements Serializable {
 
 		pEnd = last;
 		edgeList = orderedList;
-		
+
+		edgesLenghtAcm = new double[edgeList.size()];
+		double lTotal = 0;
+
+		for (int i = 0; i < edgesLenghtAcm.length; i++) {
+			edgeList.get(i).getShapeCurve().setNParts(10000);
+			IPoint3d[] pList = edgeList.get(i).getShapeCurve().getDiscrete();
+			double l = 0;
+			for (int j = 0; j < 100; j++) {
+				l += pList[j].distance(pList[j + 1]);
+			}
+			lTotal += l;
+			edgesLenghtAcm[i] = lTotal;
+		}
+
+		for (int i = 0; i < edgesLenghtAcm.length; i++) {
+			edgesLenghtAcm[i] = edgesLenghtAcm[i] / lTotal;
+		}
+
 	}
 
 
@@ -279,7 +302,7 @@ public class Group extends Curve  implements Serializable {
 	 * Discretizes this curve.
 	 */
 	public void discrete() {
-		
+
 		double[] edgeslenght = new double[edgeList.size()];
 		double lTotal = 0;
 		int largerEdgeIndex = 0;
@@ -298,7 +321,7 @@ public class Group extends Curve  implements Serializable {
 				largerEdgeLenght = l;
 				largerEdgeIndex = i;
 			}
-		}		
+		}
 
 		int[] edgesDivisions = new int[edgeList.size()];
 		int nAux = 0;
@@ -312,7 +335,7 @@ public class Group extends Curve  implements Serializable {
 		if (nAux != this.getNParts()) {
 			edgesDivisions[largerEdgeIndex] += (this.getNParts() - nAux);
 		}
-		
+
 
 		IPoint3d[] discrete = new IPoint3d[this.getNParts() + 1];
 		int aux = 0;
@@ -333,7 +356,7 @@ public class Group extends Curve  implements Serializable {
 				k++;
 			}
 		}
-		
+
 		aux += edgesDivisions[0];
 
 		for (int i = 1; i < edgesDivisions.length; i++) {
@@ -360,6 +383,45 @@ public class Group extends Curve  implements Serializable {
 
 		this.setDiscrete(discrete);
 
+	}
+
+	/** 
+	 * Returns a point in the curve given the parameter 0 <= t <= 1.
+	 * @param t the parameterized variable.
+	 * @return an array of IPoint3d with the discrete points of this curve
+	 */
+	public IPoint3d getPoint(double t) {		
+
+		int i = -1;
+		boolean found = false;
+
+		while (!found) {
+			i++;
+			if (t <= edgesLenghtAcm[i]) {
+				found = true;
+			}
+		}
+
+		double l1, l2, l;
+		if (i == 0) {
+			l1 = 0.0;
+		} else {
+			l1 = edgesLenghtAcm[i - 1];
+		}
+		l2 = edgesLenghtAcm[i];
+
+		if (!edgeList.get(i).getVStart().getCoords().isTheSame(pIniList.get(i))) {
+			double aux = l1;
+			l1 = l2;
+			l2 = aux;
+		}
+
+		l = (t - l1) / (l2 - l1);
+
+		IPoint3d[] mapping = new IPoint3d[1];
+		mapping[0] = new IPoint3d(edgeList.get(i).getShapeCurve().getPoint(l));
+		this.setDiscrete(mapping);
+		return this.getDiscrete()[0];
 	}
 
 
@@ -390,5 +452,69 @@ public class Group extends Curve  implements Serializable {
 		}
 		this.edgeList = null;
 	}
+
+	/** 
+	 * Returns a point in the curve given the parameter 0 <= t <= 1.
+	 * @param n The number of divisions
+	 * @param d1 The reference in the first node
+	 * @param dn The reference in the last node
+	 */
+	@Override
+	public void setVariableDiscrete(int n, double d1, double dn) {
+		super.setVariableDiscrete(n, d1, dn);
+
+		if (n > edgeList.size()) {
+
+			IPoint3d[] auxMapping = this.getDiscrete();
+
+			for (int i = 0; i < edgeList.size(); i++) {
+
+				boolean ok = false;
+				IPoint3d closestPoint = auxMapping[0];
+				int closestIndex = 0;
+
+				for (int j = 0; j < auxMapping.length; j++) {
+
+					if (auxMapping[j].isTheSame(edgeList.get(i).getVStart().getCoords())) {
+						ok = true;
+						break;
+					} else if (edgeList.get(i).getVStart().getCoords().distance(auxMapping[j]) < edgeList.get(i).getVStart().getCoords().distance(closestPoint)) {
+						closestPoint = auxMapping[j];
+						closestIndex = j;
+					}
+
+				}
+
+				if (!ok) {
+					auxMapping[closestIndex] = edgeList.get(i).getVStart().getCoords();
+				}
+
+				ok = false;
+				closestPoint = auxMapping[0];
+				closestIndex = 0;
+
+				for (int j = 0; j < auxMapping.length; j++) {
+
+					if (auxMapping[j].isTheSame(edgeList.get(i).getVEnd().getCoords())) {
+						ok = true;
+						break;
+					} else if (edgeList.get(i).getVEnd().getCoords().distance(auxMapping[j]) < edgeList.get(i).getVEnd().getCoords().distance(closestPoint)) {
+						closestPoint = auxMapping[j];
+						closestIndex = j;
+					}
+
+				}
+
+				if (!ok) {
+					auxMapping[closestIndex] = edgeList.get(i).getVEnd().getCoords();
+				}
+
+			}
+
+			this.setDiscrete(auxMapping);		
+		}
+
+	}
+
 
 }
