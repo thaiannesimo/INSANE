@@ -83,26 +83,6 @@ import br.ufmg.dees.insane.util.xfem.Segment;
  * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna, Leandro Lopes
  * @since September 2003, last modified 25/06/2015
  */
-/**
- * @author JoãoFMelo
- *
- */
-/**
- * @author JoãoFMelo
- *
- */
-/**
- * @author JoãoFMelo
- *
- */
-/**
- * @author JoãoFMelo
- *
- */
-/**
- * @author JoãoFMelo
- *
- */
 public abstract class Element implements Serializable, Comparable<Element> {
 
 	private static final long serialVersionUID = 1L;
