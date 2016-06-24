@@ -37,9 +37,11 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemModel.discontinuity.crackGrowthByGFEM;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpCloudModel.hpQuadrilateralCell.HpBarCell;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -51,7 +53,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since Aug 2011
  */
 public class CrackEnrichmentModeI extends EnrichmentType {
-
+	
+	private crackGrowthByGFEM crackGrowthByGFEM;
 	private String label;
 	private ArrayList<Double> initialPoint = new ArrayList<Double>();
 	private double q;
@@ -1072,6 +1075,13 @@ public class CrackEnrichmentModeI extends EnrichmentType {
 			ElementNode currentNode, Element localElement) {
 		// TODO Auto-generated method stub
 		return null;
+	}
+
+	public void setDiscontinuity(crackGrowthByGFEM crackGrowthByGFEM, IPoint3d initialPoint) {
+		this.crackGrowthByGFEM = crackGrowthByGFEM;
+		for (int i = 0; i < initialPoint.getCoords().length; i++) {
+			this.initialPoint.add(i, initialPoint.getCoords()[i]);
+		}
 	}
 
 }

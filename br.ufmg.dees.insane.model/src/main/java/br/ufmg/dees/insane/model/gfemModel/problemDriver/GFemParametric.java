@@ -60,6 +60,7 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.SolidMech;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemModel.discontinuity.DiscontinuityByGFEM;
+import br.ufmg.dees.insane.model.gfemModel.discontinuity.crackGrowthByGFEM;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -722,9 +723,16 @@ public class GFemParametric extends SolidMech {
 		
 		ArrayList<String> keys = new ArrayList<String>();
 		keys.addAll(((GFemElement) e).getCracksIntegrationPoints().keySet());
-		for (int i = 0; i < keys.size(); i++) {			
-			IPoint3d pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
-			IPoint3d pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
+		for (int i = 0; i < keys.size(); i++) {
+			IPoint3d pIni = null;
+			IPoint3d pFin = null;
+			if (((GFemElement) e).getDiscontinuityType().equals("DiscontinuityByGFEM")) {
+				pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
+				pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
+			} else if (((GFemElement) e).getDiscontinuityType().equals("crackGrowthByGFEM")) {
+				pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + crackGrowthByGFEM.ELM_FIRST_POINT);
+				pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + crackGrowthByGFEM.ELM_SECOND_POINT);
+			}
 			
 			IVector crackOrientation = new IVector(new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
 			double scale = 1.0 / crackOrientation.norm();
@@ -753,7 +761,7 @@ public class GFemParametric extends SolidMech {
 			while (gns.hasNext()) {
 				Degeneration degeneration = gns.next();
 				double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-				IVector crackOpening = ((GFemElement) e).getCrackOpening(naturalCoords, keys.get(i));
+				IVector crackOpening = ((GFemElement) e).getCrackOpening(naturalCoords, keys.get(i), ((GFemElement) e).getDiscontinuityType());
 				Representation representation = degeneration.getRepresentation();
 				// ////////////////////////////////////////////////////////////////////////////////////////
 				System.out.print(" " + degeneration.getLabel() + "=");

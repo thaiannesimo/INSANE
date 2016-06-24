@@ -32,7 +32,9 @@ import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.generalValue.FEMValues;
 import br.ufmg.dees.insane.model.gfemModel.discontinuity.DiscontinuityByGFEM;
+import br.ufmg.dees.insane.model.gfemModel.discontinuity.crackGrowthByGFEM;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
@@ -61,6 +63,11 @@ public class GFemModel extends FemModel {
 	
 	/** This FemModel's discontinuity by GFEM list. */
 	private final ArrayList<DiscontinuityByGFEM> discontinuities = new ArrayList<DiscontinuityByGFEM>();
+	private final ArrayList<crackGrowthByGFEM> discontinuities1 = new ArrayList<crackGrowthByGFEM>();
+
+	/** DiscontinuityType */
+	private String discontinuityType;
+	GFemElement element;
 	
 	/** Variable that sets if nucleation phenomena, introduction and propagation of cracks must be evaluated during the analysis. */
 	private boolean withCrackPropagation = false;
@@ -314,6 +321,13 @@ public class GFemModel extends FemModel {
 	public ArrayList<DiscontinuityByGFEM> getDiscontinuities() {
 		return discontinuities;
 	}
+	
+	/**
+	 * @return the discontinuities
+	 */
+	public ArrayList<crackGrowthByGFEM> getDiscontinuities1() {
+		return discontinuities1;
+	}
 
 	/**
 	 * @param withCrackPropagation the withCrackPropagation to set
@@ -369,6 +383,13 @@ public class GFemModel extends FemModel {
 			}
 		}				
 	}
-	
-}
 
+	public String getDiscontinuityType() {
+		return discontinuityType;
+	}
+
+	public void setDiscontinuityType(String discontinuityType) {
+		this.discontinuityType = discontinuityType;
+//		this.element.setDiscontinuityType(discontinuityType);
+	}
+}

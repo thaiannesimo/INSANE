@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemModel.discontinuity.DiscontinuityByGFEM;
+import br.ufmg.dees.insane.model.gfemModel.discontinuity.crackGrowthByGFEM;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -49,37 +50,9 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 	private String label;
 	
 	/** The discontinuity represented by this discontinuous enrichment. */
+	private crackGrowthByGFEM discontinuityCrack;
 	private DiscontinuityByGFEM discontinuity;
-
-	@Override
-	public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public void setEnrichmentParameterX(ArrayList<Integer> parX) {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public void setEnrichmentParameterY(ArrayList<Integer> parY) {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public void setEnrichmentParameterZ(ArrayList<Integer> parZ) {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {	
-		// TODO Auto-generated method stub
-		return null;
-	}
+	private String discontinuityType;
 
 	@Override
 	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element element) {
@@ -88,19 +61,37 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 		IPoint3d firstPoint = null;
 		IPoint3d secondPoint = null;
 		IPoint3d analysisPoint = null;
-		if (this.discontinuity.getElemDiscontinuity().contains(element)) {
-			firstPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
-			secondPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
-			analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());	
-		} else {
-			for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
-				if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
-					firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i).getElementValues(label + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
-					secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i).getElementValues(label + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
-					break;
+		if (this.discontinuityType.equals("DiscontinuityByGFEM")) {
+			if (this.discontinuity.getElemDiscontinuity().contains(element)) {
+				firstPoint = (IPoint3d) element.getElementValues(label + "-" + crackGrowthByGFEM.ELM_FIRST_POINT);
+				secondPoint = (IPoint3d) element.getElementValues(label + "-" + crackGrowthByGFEM.ELM_SECOND_POINT);
+				analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());	
+			} else {
+				for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
+					if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
+						firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i).getElementValues(label + "-" + crackGrowthByGFEM.ELM_FIRST_POINT);
+						secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i).getElementValues(label + "-" + crackGrowthByGFEM.ELM_SECOND_POINT);
+						break;
+					}
 				}
+				analysisPoint = currentNode.getPoint();
 			}
-			analysisPoint = currentNode.getPoint();
+		} else if (this.discontinuityType.equals("crackGrowthByGFEM")) {
+			String elemLabel = label.substring(0, label.length() - 8);
+			if (this.discontinuityCrack.getElemDiscontinuity().contains(element)) {
+				firstPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + crackGrowthByGFEM.ELM_FIRST_POINT);
+				secondPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + crackGrowthByGFEM.ELM_SECOND_POINT);
+				analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());	
+			} else {
+				for (int i = 0; i < this.discontinuityCrack.getElemDiscontinuity().size(); i++) {
+					if (this.discontinuityCrack.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
+						firstPoint = (IPoint3d) this.discontinuityCrack.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + crackGrowthByGFEM.ELM_FIRST_POINT);
+						secondPoint = (IPoint3d) this.discontinuityCrack.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + crackGrowthByGFEM.ELM_SECOND_POINT);
+						break;
+					}
+				}
+				analysisPoint = currentNode.getPoint();
+			}
 		}
 		
 		IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(), secondPoint.getZ() - firstPoint.getZ());
@@ -339,12 +330,54 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 		// TODO Auto-generated method stub
 		
 	}
+	
 
+	@Override
+	public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void setEnrichmentParameterX(ArrayList<Integer> parX) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void setEnrichmentParameterY(ArrayList<Integer> parY) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void setEnrichmentParameterZ(ArrayList<Integer> parZ) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {	
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
+	/**
+	 * @param discontinuity the discontinuity to set
+	 */
+	public void setDiscontinuity(crackGrowthByGFEM discontinuity) {
+		this.discontinuityCrack = discontinuity;
+		this.discontinuityType = "crackGrowthByGFEM";
+		
+	}
+	
 	/**
 	 * @param discontinuity the discontinuity to set
 	 */
 	public void setDiscontinuity(DiscontinuityByGFEM discontinuity) {
 		this.discontinuity = discontinuity;
+		this.discontinuityType = "DiscontinuityByGFEM";
 	}
 
 }
