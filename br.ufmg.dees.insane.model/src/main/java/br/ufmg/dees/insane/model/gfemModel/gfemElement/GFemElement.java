@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemModel.discontinuity.DiscontinuityByGFEM;
+import br.ufmg.dees.insane.model.gfemModel.discontinuity.crackGrowthByGFEM;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -83,18 +84,21 @@ public class GFemElement extends ParametricElement {
 	public static final String LOCAL_ELEMENTS = "LOCAL_ELEMENTS";
 
 	/**
-	 * The key informing how boundary from global element will transfer to local
-	 * element. 0->don't transfer any information 1->transfer original Dirichlet
-	 * boundary 2->transfer original Neumann boundary 3->transfer Dirichlet
-	 * global answer 4->transfer Neumann global answer 5->transfer Dirichlet and
-	 * Neumann global answer
+	 * The key informing how boundary from global element will transfer to local element.
+	 * 0->don't transfer any information
+	 * 1->transfer original Dirichlet boundary
+	 * 2->transfer original Neumann boundary
+	 * 3->transfer Dirichlet global answer
+	 * 4->transfer Neumann global answer
+	 * 5->transfer Dirichlet and Neumann global answer
 	 */
 	public static final String BOUNDARY_INFORMATION = "BOUNDARY_INFORMATION";
 
 	/**
-	 * The key informing in which step the element is been analysed. step
-	 * 1-->global analysis step 2-->local analysis step 3-->global analysis
-	 * using local enrichment
+	 * The key informing in which step the element is been analysed.
+	 * step 1-->global analysis
+	 * step 2-->local analysis
+	 * step 3-->global analysis using local enrichment
 	 */
 	public static final String STEP_GL = "STEP_GL";
 
@@ -111,6 +115,9 @@ public class GFemElement extends ParametricElement {
 	 * something-->twins elements
 	 */
 	public static final String LOCAL_TWINS = "LOCAL_TWINS";
+	
+	/** DiscontinuityType */
+	private String discontinuityType;
 
 	/**
 	 * Return the Internal Variables in a provided point.
@@ -1317,7 +1324,7 @@ public class GFemElement extends ParametricElement {
 	 * @return The normal and tangential displacements associated with separation of the surfaces of the analyzed crack at provided point.
 	 * 
 	 */	
-	public IVector getCrackOpening(double[] p, String crackLabel) {
+	public IVector getCrackOpening(double[] p, String crackLabel, String discontinuityType) {
 		IMatrix cN = this.getCartesianNodalCoordsMatrix();
 		IMatrix localDerivates = ((EnrichedShape) this.getShape()).getOriginalShape().getDerivedShapeFunction(p, cN);
 		IVector shape = ((EnrichedShape) this.getShape()).getOriginalShape().getShapeFunction(p, cN);
@@ -1342,9 +1349,15 @@ public class GFemElement extends ParametricElement {
 		}
 		
 		IVector globalDisplacements = n.mul(crackDOFs);
-		
-		IPoint3d pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
-		IPoint3d pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
+		IPoint3d pIni = null;
+		IPoint3d pFin = null;
+		if (discontinuityType.equals("DiscontinuityByGFEM")) {
+			pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
+			pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
+		} else if (discontinuityType.equals("crackGrowthByGFEM")) {
+			pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + crackGrowthByGFEM.ELM_FIRST_POINT);
+			pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + crackGrowthByGFEM.ELM_SECOND_POINT);
+		}
 		
 		IVector crackOrientation = new IVector(new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
 		double scale = 1.0 / crackOrientation.norm();
@@ -1367,5 +1380,12 @@ public class GFemElement extends ParametricElement {
 		
 		return localDisplacements;
 	}
-		
+
+	public String getDiscontinuityType() {
+		return discontinuityType;
+	}
+
+	public void setDiscontinuityType(String discontinuityType) {
+		this.discontinuityType = discontinuityType;
+	}
 }
