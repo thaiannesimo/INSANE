@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.NearTipEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichmentModeII;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableCrackEnrichmentModeII;
@@ -157,6 +158,8 @@ public class EnrichedShape extends Shape implements Serializable {
 				} else if (enrichmentArray.get(contEnrich) instanceof TrigonometricEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
 				} else if (enrichmentArray.get(contEnrich) instanceof DiscontinuousEnrichment) {
+					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+				} else if (enrichmentArray.get(contEnrich) instanceof NearTipEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 				} else {
 					// nodalParcialMultipliers =
@@ -385,8 +388,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
 		// loop nodes adding multipliers contribution of each node
 		int numberOfNodes = incidence.size();
-		for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop
-																		// in
+		for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop																		// in
 																		// nodes
 																		// (cont
 																		// =
@@ -485,6 +487,11 @@ public class EnrichedShape extends Shape implements Serializable {
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
+				} else if (enrichmentArray.get(contEnrich) instanceof NearTipEnrichment) {
+					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 				} else {
 					// multipliers =
 					// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,

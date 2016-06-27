@@ -63,20 +63,21 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 		IPoint3d analysisPoint = null;
 		if (this.discontinuityType.equals("DiscontinuityByGFEM")) {
 			if (this.discontinuity.getElemDiscontinuity().contains(element)) {
-				firstPoint = (IPoint3d) element.getElementValues(label + "-" + crackGrowthByGFEM.ELM_FIRST_POINT);
-				secondPoint = (IPoint3d) element.getElementValues(label + "-" + crackGrowthByGFEM.ELM_SECOND_POINT);
+				firstPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
+				secondPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
 				analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());	
 			} else {
 				for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
 					if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
-						firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i).getElementValues(label + "-" + crackGrowthByGFEM.ELM_FIRST_POINT);
-						secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i).getElementValues(label + "-" + crackGrowthByGFEM.ELM_SECOND_POINT);
+						firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i).getElementValues(label + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
+						secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i).getElementValues(label + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
 						break;
 					}
 				}
 				analysisPoint = currentNode.getPoint();
 			}
 		} else if (this.discontinuityType.equals("crackGrowthByGFEM")) {
+			//To have Discontinuity label only, without additional expression due to discontinuity type
 			String elemLabel = label.substring(0, label.length() - 8);
 			if (this.discontinuityCrack.getElemDiscontinuity().contains(element)) {
 				firstPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + crackGrowthByGFEM.ELM_FIRST_POINT);

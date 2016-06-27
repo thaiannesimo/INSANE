@@ -238,6 +238,9 @@ import br.ufmg.dees.insane.model.femModel.shape.Q8QP1;
 import br.ufmg.dees.insane.model.femModel.shape.Q8QP2;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.femModel.shape.T6QP;
+import br.ufmg.dees.insane.model.gfemModel.crackGrowth.SIFcalculator.computeInteractionIntegral;
+import br.ufmg.dees.insane.model.gfemModel.crackGrowth.SIFcalculator.crackData;
+import br.ufmg.dees.insane.model.gfemModel.crackGrowth.SIFcalculator.stressMethod;
 import br.ufmg.dees.insane.model.gfemModel.discontinuity.DiscontinuityByGFEM;
 import br.ufmg.dees.insane.model.gfemModel.discontinuity.crackGrowthByGFEM;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichmentModeI;
@@ -245,6 +248,7 @@ import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichmentModeII;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.NearTipEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableCrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableCrackEnrichmentModeII;
@@ -311,7 +315,7 @@ import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.InfluenceLine;
-//import br.ufmg.dees.insane.solution.LEFMcrackPropagationEquilibriumPath;
+import br.ufmg.dees.insane.solution.LEFMcrackPropagationEquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.ModeSuperposition;
@@ -336,7 +340,7 @@ import br.ufmg.dees.insane.solution.iterativeStrategy.WorkControl;
 import br.ufmg.dees.insane.solution.solverAdapter.BEMSolverAdapter;
 import br.ufmg.dees.insane.solution.solverAdapter.FEMSolverAdapter;
 import br.ufmg.dees.insane.solution.solverAdapter.GFEMSolverAdapter;
-//import br.ufmg.dees.insane.solution.step.LEFMcrackPropagationStep;
+import br.ufmg.dees.insane.solution.step.LEFMcrackPropagationStep;
 import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
@@ -450,6 +454,10 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 	/**Define the DiscontinuityType. */
 	String DiscontinuityType = "";
 	GFemElement element;
+	/**Required parameters for crackEnrichment class for crackGrowthByGFEM. */
+	private double qCrack;
+	private double theta0;
+	private double lambda;
 	
 	/**
 	 * Initialize this persistence.
@@ -974,8 +982,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		IterativeStrategy[] isVector;
 		ArrayList<IterativeStrategy> isList;
 		ToleranceControl toleranceControl;
-//		J_integralPath J_path;
-//		femParser femParser;
+		computeInteractionIntegral interacInteg;
 
 		try {
 			OMElement root = readXmlFile(fileName);
@@ -1011,8 +1018,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				((GlobalLocal) solution).setGlobalPath(fileName);
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(BemSteadyState.class.getSimpleName())) {
 				solution = new BemSteadyState();
-//			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("LEFMcrackPropagationEquilibriumPath")) {
-//				solution = new LEFMcrackPropagationEquilibriumPath(); 
+			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("LEFMcrackPropagationEquilibriumPath")) {
+				solution = new LEFMcrackPropagationEquilibriumPath(); 
 			} else {
 				throw new Exception("Invalid Solution Class");
 			}
@@ -1111,23 +1118,21 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				printSteps = 1;
 			}
 			
-//			//Implementations for the J-integral calculations
-//			crackData crackData;
-//			crackData = new crackData();
-//			// Read "<crackTipPoint ...>"
-//			xmlElement = solElement.getFirstChildWithName(new QName(ns, "crackTipPoint"));
-//			J_path = new J_integralPath();
-//			if (!(xmlElement == null)) {
-//				text = xmlElement.getText().trim();
-//				ArrayList<Double> crackTipPointCoordinates = new ArrayList<Double>();
-//				StringTokenizer stk = new StringTokenizer(text, " ");
-//				int cont = stk.countTokens();
-//				for (int i = 0; i < cont; i++) {
-//					crackTipPointCoordinates.add(Double.parseDouble(stk.nextToken()));
-//				}
-//				((J_integralPath) J_path).setCrackTipPoint(crackTipPointCoordinates);
-//				((crackData) crackData).setCrackTipPoint(crackTipPointCoordinates);
-//			}
+//			//Implementations for the SIF calculations
+			crackData crackData;
+			crackData = new crackData();
+			// Read "<crackTipPoint ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "crackTipPoint"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				ArrayList<Double> crackTipPointCoordinates = new ArrayList<Double>();
+				StringTokenizer stk = new StringTokenizer(text, " ");
+				int cont = stk.countTokens();
+				for (int i = 0; i < cont; i++) {
+					crackTipPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+				}
+				((crackData) crackData).setCrackTipPoint(crackTipPointCoordinates);
+			}
 //			
 //			// Read "<numberOfElementLayers ...>"
 //			xmlElement = solElement.getFirstChildWithName(new QName(ns, "numberOfElementLayers"));
@@ -1135,102 +1140,55 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 //				text = xmlElement.getText().trim();
 //				((J_integralPath) J_path).setNumberOfElementLayers(Integer.parseInt(text));
 //			}
-//			
-//			// Read "<pathOuterRadius ...>"
-//			xmlElement = solElement.getFirstChildWithName(new QName(ns, "pathOuterRadius"));
-//			if (!(xmlElement == null)) {
-//				text = xmlElement.getText().trim();
-//				((J_integralPath) J_path).setPathOuterRadius(Double.parseDouble(text));
-//			}
-//
-//			// Read "<pathInnerRadius ...>"
-//			xmlElement = solElement.getFirstChildWithName(new QName(ns, "pathInnerRadius"));
-//			if (!(xmlElement == null)) {
-//				text = xmlElement.getText().trim();
-//				((J_integralPath) J_path).setPathInnerRadius(Double.parseDouble(text));
-//			}
-//			
-//			// Read "<pathStartingPoint ...>"
-//			xmlElement = solElement.getFirstChildWithName(new QName(ns, "pathStartingPoint"));
-//			if (!(xmlElement == null)) {
-//				text = xmlElement.getText().trim();
-//				ArrayList<Double> pathStartingPointCoord = new ArrayList<Double>();
-//				StringTokenizer stk = new StringTokenizer(text, " ");
-//				int cont = stk.countTokens();
-//				for (int i = 0; i < cont; i++) {
-//					pathStartingPointCoord.add(Double.parseDouble(stk.nextToken()));
-//				}
-//				((J_integralPath) J_path).setPathStartingPoint(pathStartingPointCoord);
-//			}
-//			
-//			// Read "<integralJpath ...>"
-//			xmlElement = solElement.getFirstChildWithName(new QName(ns, "integralJpath"));
-//			if (!(xmlElement == null)) {
-//				text = xmlElement.getText().trim();
-//				ArrayList<String> elementOnPath = new ArrayList<String>();
-//				StringTokenizer stk = new StringTokenizer(text, " ");
-//				int cont = stk.countTokens();
-//				for (int i = 0; i < cont; i++) {
-//					elementOnPath.add(stk.nextToken());
-//				}
-//				((J_integralPath) J_path).setElementOnPath(elementOnPath);
-//			}
-//			
-//			//Filling the crackData class
-//			// Read "<crackMode ...>"
-//			xmlElement = solElement.getFirstChildWithName(new QName(ns, "crackMode"));
-//			if (!(xmlElement == null)) {
-//				text = xmlElement.getText().trim();
-//				((crackData) crackData).setCrackMode(Integer.parseInt(text));
-//			}
-//
-//			// Read "<crackDirectionAngle ...>"
-//			xmlElement = solElement.getFirstChildWithName(new QName(ns, "crackDirectionAngle"));
-//			if (!(xmlElement == null)) {
-//				text = xmlElement.getText().trim();
-//				((crackData) crackData).setCrackDirectionAngle(Double.parseDouble(text));
-//			}
-//			
-//			// Read "<elementsIntersectedByCrack ...>"
-//			xmlElement = solElement.getFirstChildWithName(new QName(ns, "elementsIntersectedByCrack"));
-//			if (!(xmlElement == null)) {
-//				text = xmlElement.getText().trim();
-//				ArrayList<String> elementsPassedByCrack = new ArrayList<String>();
-//				StringTokenizer stk = new StringTokenizer(text, " ");
-//				int cont = stk.countTokens();
-//				for (int i = 0; i < cont; i++) {
-//					elementsPassedByCrack.add(stk.nextToken());
-//				}
-//				((crackData) crackData).setElemIntersectedByCrack(elementsPassedByCrack);
-//			}
-//						
-//			// Read "<analyticKI ...>"
-//			xmlElement = solElement.getFirstChildWithName(new QName(ns, "analyticKI"));
-//			if (!(xmlElement == null)) {
-//				text = xmlElement.getText().trim();
-//				((crackData) crackData).setAnalyticKI(Double.parseDouble(text));
-//			}
-//
-//			// Read "<analyticKII ...>"
-//			xmlElement = solElement.getFirstChildWithName(new QName(ns, "analyticKII"));
-//			if (!(xmlElement == null)) {
-//				text = xmlElement.getText().trim();
-//				((crackData) crackData).setAnalyticKII(Double.parseDouble(text));
-//			}
-//			
-//			if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("LEFMcrackPropagationEquilibriumPath")) {
-//				femParser = new femParser();
-//				femParser.setJ_IntegralPath(J_path);
-////				femParser.setStressMethod(stressMethod);
-//				((LEFMcrackPropagationEquilibriumPath) solution).setFemParser(femParser);
-//				stressMethod stressMethod = new stressMethod();
-//				stressMethod.setCrackData(crackData);
-//				((LEFMcrackPropagationEquilibriumPath) solution).setStressMethod(stressMethod);
-//				((LEFMcrackPropagationEquilibriumPath) solution).setCrackData(crackData);
-//				J_integral J_integ = new J_integral();
-//				J_integ.setFemParser(femParser);
-//			}
-//			// end of Implementations for the J-integral calculations
+
+			// Read "<crackDirectionAngle ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "crackDirectionAngle"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				((crackData) crackData).setCrackDirectionAngle(Double.parseDouble(text));
+			}
+			
+			// Read "<elementsIntersectedByCrack ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "elementsIntersectedByCrack"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				ArrayList<String> elementsPassedByCrack = new ArrayList<String>();
+				StringTokenizer stk = new StringTokenizer(text, " ");
+				int cont = stk.countTokens();
+				for (int i = 0; i < cont; i++) {
+					elementsPassedByCrack.add(stk.nextToken());
+				}
+				((crackData) crackData).setElemIntersectedByCrack(elementsPassedByCrack);
+			}
+			
+			// Read "<crackModes ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "crackModes"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				StringTokenizer stk = new StringTokenizer(text, " ");
+				int cont = stk.countTokens();
+				int[] crackModes = new int[cont];
+				for (int i = 0; i < cont; i++) {
+					crackModes[i] = Integer.parseInt(stk.nextToken());
+				}
+				((crackData) crackData).setCrackModes(crackModes);
+			}
+									
+			// Read "<analyticKI ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "InteractIntegRadiusMultiplier"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				((crackData) crackData).setIntegralRadiusMultiplier(Double.parseDouble(text));
+			}
+			
+			stressMethod stressMethod = new stressMethod();
+			stressMethod.setCrackData(crackData);
+			stressMethod.setModel(this.model);
+			
+			interacInteg = new computeInteractionIntegral();
+			interacInteg.setModel(this.model);
+			interacInteg.setCrackData(crackData);
+//			// end of Implementations for the SIF calculations
 			
 			// Read "<Step ...>"
 			OMElement stepElement = solElement.getFirstChildWithName(new QName(ns, "Step"));
@@ -1248,8 +1206,10 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					step = new MfreeStandardNewtonRaphson();
 				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonMls")) {
 					step = new StandardNewtonRaphsonMls();
-//				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("LEFMcrackPropagationStep")) {
-//					step = new LEFMcrackPropagationStep();					
+				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("LEFMcrackPropagationStep")) {
+					step = new LEFMcrackPropagationStep();
+					((LEFMcrackPropagationStep) step).setStressMethod(stressMethod);
+					((LEFMcrackPropagationStep) step).setInteracIntegral(interacInteg);
 				} else {
 					throw new Exception("Invalid Step Class");
 				}
@@ -1353,7 +1313,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 				((StaticEquilibriumPath) solution).getStep().setToleranceControl(toleranceControl);
 			} // end of reading step
-
+			
 			// Read "<IterativeStrategyList ...>"
 			OMElement iterStragListElement = solElement.getFirstChildWithName(new QName(ns, "IterativeStrategyList"));
 			if (!(iterStragListElement == null)) {
@@ -5532,7 +5492,10 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							}
 						} // end of Read "<TractionPrescribed>"
 
-						if ((model instanceof MfreeModel || model instanceof HpCloudModel) && (elm instanceof QuadrilateralCell || elm instanceof HexahedralCell || elm instanceof TriangularCell || elm instanceof NodalIntegrationCell || elm instanceof HpCloudMfreeCell || elm instanceof HpCloudNodalIntegrationCell || elm instanceof HpCloudHexahedralCell)) {
+						if ((model instanceof MfreeModel || model instanceof HpCloudModel) && 
+								(elm instanceof QuadrilateralCell || elm instanceof HexahedralCell || elm instanceof TriangularCell || 
+										elm instanceof NodalIntegrationCell || elm instanceof HpCloudMfreeCell || 
+										elm instanceof HpCloudNodalIntegrationCell || elm instanceof HpCloudHexahedralCell)) {
 
 							if (model instanceof HpCloudModel) {
 								Element paramElement = elm.getParametricElm();
@@ -7176,6 +7139,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									q.add(Double.parseDouble(stk.nextToken()));
 								}
 								((CrackEnrichmentModeI) enrich).setLambda(q.get(0));
+								this.lambda = q.get(0);
 							}
 							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
 							if (!(xmlElement == null)) {
@@ -7187,6 +7151,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									q.add(Double.parseDouble(stk.nextToken()));
 								}
 								((CrackEnrichmentModeI) enrich).setQ(q.get(0));
+								this.qCrack = q.get(0);
 							}
 							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
 							if (!(xmlElement == null)) {
@@ -7198,6 +7163,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									theta.add(Double.parseDouble(stk.nextToken()));
 								}
 								((CrackEnrichmentModeI) enrich).setTheta0(theta.get(0));
+								this.theta0 = theta.get(0);
 							}
 						}
 						if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichmentModeII")) {
@@ -7311,6 +7277,32 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								((TrigonometricEnrichment) enrich).setAssossiateFrequency(freq);
 							}
 						}
+						if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("NearTipEnrichment")) {
+							enrich = new NearTipEnrichment();
+							enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+								}
+								((NearTipEnrichment) enrich).setInitialPoint(initialPointCoordinates);
+							}
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Double> theta = new ArrayList<Double>();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									theta.add(Double.parseDouble(stk.nextToken()));
+								}
+								((NearTipEnrichment) enrich).setTheta0(theta.get(0));
+							}
+						}
 						if (model instanceof HpCloudModel) {
 							((HpCloudModel) model).add(enrich);
 						} else {
@@ -7391,9 +7383,11 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								((GFemModel) model).setDiscontinuityType(DiscontinuityType);
 								((GFemElement) this.element).setDiscontinuityType(DiscontinuityType);
 							} else if (DiscontinuityType.equals("crackGrowthByGFEM")) {
-								((GFemModel) model).getDiscontinuities1().add(new crackGrowthByGFEM(firstPoint, secondPoint, label, model));
+								((GFemModel) model).getDiscontinuities1().add(new crackGrowthByGFEM(firstPoint, secondPoint, label, model, 
+										this.qCrack, this.lambda, this.theta0));
 								((GFemModel) model).setDiscontinuityType(DiscontinuityType);
 								((GFemElement) this.element).setDiscontinuityType(DiscontinuityType);
+								
 							}
 						}	
 					}
@@ -10024,6 +10018,135 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						elmEnrichment.addChild(elmTheta);
 					}
 
+				} else if (enr instanceof CrackEnrichmentModeII) {
+
+					// Creating element "initialPoint"
+					if (((CrackEnrichmentModeII) enr).getInitialPoint() != null) {
+						OMElement elmInitialPoint = fac.createOMElement("InitialPoint", "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("###0.000000");
+						for (int i = 0; i < ((CrackEnrichmentModeII) enr).getInitialPoint().size(); i++) {
+							elmInitialPoint.addChild(fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentModeII) enr).getInitialPoint().get(i)))));
+							if (i != ((CrackEnrichmentModeII) enr).getInitialPoint().size() - 1) {
+								elmInitialPoint.addChild(fac.createOMText(" "));
+							}
+						}
+						elmEnrichment.addChild(elmInitialPoint);
+					}	
+					// Creating elements "Lambda"
+					if (((CrackEnrichmentModeII) enr).getLambda() != 0) {
+						OMElement elmLambda = fac.createOMElement("Lambda", "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("###0.000000");
+						elmLambda.addChild(fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentModeII) enr).getLambda()))));
+						elmEnrichment.addChild(elmLambda);
+					}
+					// Creating elements "Q"
+					if (((CrackEnrichmentModeII) enr).getQ() != 0) {
+						OMElement elmQ = fac.createOMElement("Q", "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("###0.000000000");
+						elmQ.addChild(fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentModeII) enr).getQ()))));
+						elmEnrichment.addChild(elmQ);
+					}
+					// Creating elements "Theta"
+					if (((CrackEnrichmentModeII) enr).getTheta0() != 0) {
+						OMElement elmTheta = fac.createOMElement("Theta", "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("###0.00000000000");
+						elmTheta.addChild(fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentModeII) enr).getTheta0()))));
+						elmEnrichment.addChild(elmTheta);
+					}
+					
+				} else if (enr instanceof StableCrackEnrichmentModeI) {
+
+					// Creating element "initialPoint"
+					if (((StableCrackEnrichmentModeI) enr).getInitialPoint() != null) {
+						OMElement elmInitialPoint = fac.createOMElement("InitialPoint", "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("###0.000000");
+						for (int i = 0; i < ((StableCrackEnrichmentModeI) enr).getInitialPoint().size(); i++) {
+							elmInitialPoint.addChild(fac.createOMText(String.valueOf(fmt.format(((StableCrackEnrichmentModeI) enr).getInitialPoint().get(i)))));
+							if (i != ((StableCrackEnrichmentModeI) enr).getInitialPoint().size() - 1) {
+								elmInitialPoint.addChild(fac.createOMText(" "));
+							}
+						}
+						elmEnrichment.addChild(elmInitialPoint);
+					}	
+					// Creating elements "Lambda"
+					if (((StableCrackEnrichmentModeI) enr).getLambda() != 0) {
+						OMElement elmLambda = fac.createOMElement("Lambda", "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("###0.000000");
+						elmLambda.addChild(fac.createOMText(String.valueOf(fmt.format(((StableCrackEnrichmentModeI) enr).getLambda()))));
+						elmEnrichment.addChild(elmLambda);
+					}
+					// Creating elements "Q"
+					if (((StableCrackEnrichmentModeI) enr).getQ() != 0) {
+						OMElement elmQ = fac.createOMElement("Q", "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("###0.000000000");
+						elmQ.addChild(fac.createOMText(String.valueOf(fmt.format(((StableCrackEnrichmentModeI) enr).getQ()))));
+						elmEnrichment.addChild(elmQ);
+					}
+					// Creating elements "Theta"
+					if (((StableCrackEnrichmentModeI) enr).getTheta0() != 0) {
+						OMElement elmTheta = fac.createOMElement("Theta", "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("###0.00000000000");
+						elmTheta.addChild(fac.createOMText(String.valueOf(fmt.format(((StableCrackEnrichmentModeI) enr).getTheta0()))));
+						elmEnrichment.addChild(elmTheta);
+					}
+
+				} else if (enr instanceof StableCrackEnrichmentModeII) {
+
+					// Creating element "initialPoint"
+					if (((StableCrackEnrichmentModeII) enr).getInitialPoint() != null) {
+						OMElement elmInitialPoint = fac.createOMElement("InitialPoint", "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("###0.000000");
+						for (int i = 0; i < ((StableCrackEnrichmentModeII) enr).getInitialPoint().size(); i++) {
+							elmInitialPoint.addChild(fac.createOMText(String.valueOf(fmt.format(((StableCrackEnrichmentModeII) enr).getInitialPoint().get(i)))));
+							if (i != ((StableCrackEnrichmentModeII) enr).getInitialPoint().size() - 1) {
+								elmInitialPoint.addChild(fac.createOMText(" "));
+							}
+						}
+						elmEnrichment.addChild(elmInitialPoint);
+					}	
+					// Creating elements "Lambda"
+					if (((StableCrackEnrichmentModeII) enr).getLambda() != 0) {
+						OMElement elmLambda = fac.createOMElement("Lambda", "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("###0.000000");
+						elmLambda.addChild(fac.createOMText(String.valueOf(fmt.format(((StableCrackEnrichmentModeII) enr).getLambda()))));
+						elmEnrichment.addChild(elmLambda);
+					}
+					// Creating elements "Q"
+					if (((StableCrackEnrichmentModeII) enr).getQ() != 0) {
+						OMElement elmQ = fac.createOMElement("Q", "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("###0.000000000");
+						elmQ.addChild(fac.createOMText(String.valueOf(fmt.format(((StableCrackEnrichmentModeII) enr).getQ()))));
+						elmEnrichment.addChild(elmQ);
+					}
+					// Creating elements "Theta"
+					if (((StableCrackEnrichmentModeII) enr).getTheta0() != 0) {
+						OMElement elmTheta = fac.createOMElement("Theta", "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("###0.00000000000");
+						elmTheta.addChild(fac.createOMText(String.valueOf(fmt.format(((StableCrackEnrichmentModeII) enr).getTheta0()))));
+						elmEnrichment.addChild(elmTheta);
+					}
+					
+				} else if (enr instanceof NearTipEnrichment) {
+
+					// Creating element "initialPoint"
+					if (((NearTipEnrichment) enr).getInitialPoint() != null) {
+						OMElement elmInitialPoint = fac.createOMElement("InitialPoint", "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("###0.000000");
+						for (int i = 0; i < ((NearTipEnrichment) enr).getInitialPoint().size(); i++) {
+							elmInitialPoint.addChild(fac.createOMText(String.valueOf(fmt.format(((NearTipEnrichment) enr).getInitialPoint().get(i)))));
+							if (i != ((NearTipEnrichment) enr).getInitialPoint().size() - 1) {
+								elmInitialPoint.addChild(fac.createOMText(" "));
+							}
+						}
+						elmEnrichment.addChild(elmInitialPoint);
+					}	
+					// Creating elements "Theta"
+					if (((NearTipEnrichment) enr).getTheta0() != 0) {
+						OMElement elmTheta = fac.createOMElement("Theta", "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("###0.00000000000");
+						elmTheta.addChild(fac.createOMText(String.valueOf(fmt.format(((NearTipEnrichment) enr).getTheta0()))));
+						elmEnrichment.addChild(elmTheta);
+					}
 				} else if (enr instanceof GlobalLocalEnrichment) {
 
 				} else if (enr instanceof PolynomialEnrichment) {

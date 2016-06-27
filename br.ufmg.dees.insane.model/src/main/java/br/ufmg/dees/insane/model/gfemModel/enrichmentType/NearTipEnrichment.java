@@ -28,41 +28,30 @@ package br.ufmg.dees.insane.model.gfemModel.enrichmentType;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.GFemPlaneStrain;
-import br.ufmg.dees.insane.analysisModel.GFemPlaneStress;
-import br.ufmg.dees.insane.analysisModel.HpCloudPlaneStrain;
-import br.ufmg.dees.insane.analysisModel.HpCloudPlaneStress;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemModel.discontinuity.crackGrowthByGFEM;
-import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
-import br.ufmg.dees.insane.model.hpCloudModel.hpQuadrilateralCell.HpBarCell;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * A class representing a crack enrichment for mode I. For more information see Felicio's
- * PH thesis pg47.
+ * A class representing a near tip enrichment.
  * 
- * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
- * @since Aug 2011
+ * @author Mohammad Malekan, Felicio Barros
+ * @since June 2016
+ * @see Enriched element-free galerkin methods for crack tip fields, Fleming  et al., Int. J. Numer. Meth. Engng, 40(8):1483—1504, 1997.
  */
 public class NearTipEnrichment extends EnrichmentType {
 	
 	private crackGrowthByGFEM crackGrowthByGFEM;
 	private String label;
 	private ArrayList<Double> initialPoint = new ArrayList<Double>();
-	private double q;
 	private double theta0; // distance between direction of the crack (in the
 	// way of crack growing) and cartesian coordinate x
-	// --> more information see pag 170 Finite Element
-	// Analysis B. Szabo and I. Babuska 1991
-	private double lambda;
+	// --> more information see pag 170 Finite Element Analysis B. Szabo and I. Babuska 1991
 
 	/** {@inheritDoc} */
 	public String getLabel() {
@@ -72,13 +61,6 @@ public class NearTipEnrichment extends EnrichmentType {
 	/** {@inheritDoc} */
 	public void setLabel(String label) {
 		this.label = label;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfParameters() {
-		// TODO Auto-generated method stub
-		return 0;
 	}
 
 	@Override
@@ -126,26 +108,33 @@ public class NearTipEnrichment extends EnrichmentType {
 		double B4 = Math.sqrt(r) * Math.cos(theta / 2) * Math.sin(theta);
 //		double B4IEps = Math.sqrt(ri) * Math.cos(thetai / 2) * Math.sin(thetai);
 
-		ArrayList<Double> multipliersB1 = new ArrayList<Double>();
-		ArrayList<Double> multipliersB2 = new ArrayList<Double>();
-		ArrayList<Double> multipliersB3 = new ArrayList<Double>();
-		ArrayList<Double> multipliersB4 = new ArrayList<Double>();
+		ArrayList<Double> multipliersBx = new ArrayList<Double>();
+		ArrayList<Double> multipliersBy = new ArrayList<Double>();
+//		ArrayList<Double> multipliersB3 = new ArrayList<Double>();
+//		ArrayList<Double> multipliersB4 = new ArrayList<Double>();
 		
 //		double B1, B2, B3, B4;
 //		B1 = B1Eps * cost - phiEta * sent;
 //		phiI = phiIEps * cost - phiIEta * sent;
-		multipliersB1.add(B1);
-		multipliersB2.add(B2);
-		multipliersB3.add(B3);
-		multipliersB4.add(B4);
+		multipliersBx.add(B1);
+		multipliersBx.add(B2);
+		multipliersBx.add(B3);
+		multipliersBx.add(B4);
+		
+		multipliersBy.add(B1);
+		multipliersBy.add(B2);
+		multipliersBy.add(B3);
+		multipliersBy.add(B4);
+//		multipliersB3.add(B3);
+//		multipliersB4.add(B4);
 
 		// all nodal dofs have the same multiplier, then:
 		ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
 
-		multipliers.add(multipliersB1);
-		multipliers.add(multipliersB2);
-		multipliers.add(multipliersB3);
-		multipliers.add(multipliersB4);
+		multipliers.add(multipliersBx);
+		multipliers.add(multipliersBy);
+//		multipliers.add(multipliersB3);
+//		multipliers.add(multipliersB4);
 
 		return multipliers;
 	}
@@ -156,156 +145,12 @@ public class NearTipEnrichment extends EnrichmentType {
 		double x0 = initialPoint.get(0);
 		double y0 = initialPoint.get(1);
 
-		double a = naturalCoordsInGlobalCoords.getElement(0);
-		double b = naturalCoordsInGlobalCoords.getElement(1);
-
 		double r = this.geometricProperties(naturalCoordsInGlobalCoords).get(0);
 		double theta = this.geometricProperties(naturalCoordsInGlobalCoords).get(1);
 		
 		double sint = Math.sin(this.theta0);
 		double cost = Math.cos(this.theta0);
 		
-		theta = theta - this.theta0;
-		if (theta > Math.PI) {
-			theta = theta - 2 * Math.PI;
-		} else if (theta < ((-1) * Math.PI)) {
-			theta = theta + 2 * Math.PI;
-		}
-//
-//		IVector nodalPointCoordsInGlobalCoords = new IVector(2);
-//		nodalPointCoordsInGlobalCoords.setElement(0, currentNode.getX());
-//		nodalPointCoordsInGlobalCoords.setElement(1, currentNode.getY());
-//
-//		double ri = this.geometricProperties(nodalPointCoordsInGlobalCoords).get(0);
-//		double thetaI = this.geometricProperties(nodalPointCoordsInGlobalCoords).get(1);
-//
-//		thetaI = thetaI - this.theta0;
-//		if (thetaI > Math.PI) {
-//			thetaI = thetaI - 2 * Math.PI;
-//		} else if (thetaI < -Math.PI) {
-//			thetaI = thetaI + 2 * Math.PI;
-//		}
-//
-		// derivadas com relacao a epsilon
-		double dr = ((a - x0) * cost + (b - y0) * sint) / r;
-		double dtheta = -(-(a - x0) * sint + (b - y0) * cost) / Math.pow(r, 2);
-		double B1 = Math.sqrt(r) * Math.sin(theta / 2);
-		double dB1Deps = Math.pow(r, -1/2) * Math.sin(theta / 2) * dr / 2 - Math.sqrt(r) * Math.cos(theta / 2) * dtheta / 2;
-		
-		double B2 = Math.sqrt(r) * Math.cos(theta / 2);
-		double dB2Deps = Math.pow(r, -1/2) * Math.cos(theta / 2) * dr / 2 + Math.sqrt(r) * Math.cos(theta / 2) * dtheta / 2;
-		
-		double B3 = Math.sqrt(r) * Math.sin(theta / 2) * Math.sin(theta);
-		double dB3Deps = Math.pow(r, -1/2) * Math.sin(theta / 2) * Math.sin(theta) * dr / 2 + Math.sqrt(r) * 
-				(- Math.cos(theta / 2) * Math.sin(theta) / 2 - Math.sin(theta / 2) * Math.cos(theta));
-				
-		double B4 = Math.sqrt(r) * Math.cos(theta / 2) * Math.sin(theta);
-		double dB4Deps = Math.pow(r, -1/2) * Math.cos(theta / 2) * Math.sin(theta) * dr / 2 + Math.sqrt(r) * 
-				(Math.sin(theta / 2) * Math.sin(theta) / 2 - Math.cos(theta / 2) * Math.cos(theta));
-		
-		// derivadas com relacao a eta
-		dr = (-(a - x0) * sint + (b - y0) * cost) / r;
-		dtheta = ((a - x0) * cost + (b - y0) * sint) / Math.pow(r, 2);
-		double dB1Deta = Math.pow(r, -1/2) * Math.sin(theta / 2) * dr / 2 - Math.sqrt(r) * Math.cos(theta / 2) * dtheta / 2;
-		double dB2Deta = Math.pow(r, -1/2) * Math.cos(theta / 2) * dr / 2 + Math.sqrt(r) * Math.cos(theta / 2) * dtheta / 2;
-		double dB3Deta = Math.pow(r, -1/2) * Math.sin(theta / 2) * Math.sin(theta) * dr / 2 + Math.sqrt(r) * 
-				(- Math.cos(theta / 2) * Math.sin(theta) / 2 - Math.sin(theta / 2) * Math.cos(theta));
-		double dB4Deta = Math.pow(r, -1/2) * Math.cos(theta / 2) * Math.sin(theta) * dr / 2 + Math.sqrt(r) * 
-				(Math.sin(theta / 2) * Math.sin(theta) / 2 - Math.cos(theta / 2) * Math.cos(theta));
-		
-		ArrayList<Double> multipliersB1 = new ArrayList<Double>();
-		ArrayList<Double> multipliersB2 = new ArrayList<Double>();
-		ArrayList<Double> multipliersB3 = new ArrayList<Double>();
-		ArrayList<Double> multipliersB4 = new ArrayList<Double>();
-		
-//		double B1, B2, B3, B4;
-//		B1 = B1Eps * cost - phiEta * sent;
-//		phiI = phiIEps * cost - phiIEta * sent;
-		multipliersB1.add(B1);
-		multipliersB2.add(B2);
-		multipliersB3.add(B3);
-		multipliersB4.add(B4);
-
-		// all nodal dofs have the same multiplier, then:
-		ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
-
-		multipliers.add(multipliersB1);
-		multipliers.add(multipliersB2);
-		multipliers.add(multipliersB3);
-		multipliers.add(multipliersB4);
-		
-//		double dr = ((a - x0) * cost + (b - y0) * sent) / r; // derivadas com
-//		// relaï¿½ï¿½o a
-//		// epsilon
-//		
-//
-//		double dPHIepsDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.cos(lambda * theta) - lambda * Math.cos((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) + lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
-//		double dPHIetaDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.sin(lambda * theta) + lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) + lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
-//
-//		
-//
-//		double dPHIepsDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.cos(lambda * theta) - lambda * Math.cos((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) + lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
-//		double dPHIetaDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.sin(lambda * theta) + lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) + lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
-//
-		double phiI = 0;
-		double dPHIdx = 0;
-
-		// em X
-		ArrayList<Double> xDerivedMult1 = new ArrayList<Double>();
-		
-//		phiI = phiIEps * cost - phiIEta * sent;
-//		if (phiI != 0) {
-//			dPHIdx = dPHIdx / phiI; // ! Normalizando e zerando no ponto
-//			// x_i,y_i
-//		}
-		xDerivedMult1.add(dPHIdx);
-
-		// em Y
-		ArrayList<Double> xDerivedMult2 = new ArrayList<Double>();
-//		dPHIdx = (dPHIepsDeps - dPHIetaDeta) * (sent * cost) - dPHIepsDeta * Math.pow(sent, 2) + dPHIetaDeps * Math.pow(cost, 2);
-//		phiI = phiIEps * sent + phiIEta * cost;
-//		if (phiI != 0) {
-//			dPHIdx = dPHIdx / phiI; // ! Normalizando e zerando no ponto
-//			// x_i,y_i
-//		}
-		xDerivedMult2.add(dPHIdx);
-
-		// all nodal dofs have the same multiplier, then:
-
-		ArrayList<ArrayList<Double>> xDerivedMult = new ArrayList<ArrayList<Double>>();
-
-		xDerivedMult.add(xDerivedMult1);
-		xDerivedMult.add(xDerivedMult2);
-
-		return xDerivedMult;
-
-	}
-
-	/** {@inheritDoc} */
-	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
-
-		double x0 = initialPoint.get(0);
-		double y0 = initialPoint.get(1);
-
-		double a = naturalCoordsInGlobalCoords.getElement(0);
-		double b = naturalCoordsInGlobalCoords.getElement(1);
-
-		double g = localElement.getDegenerations().get(0).getMaterial().getShearModulus();
-		double k = 0;
-		if (localElement.getAnalysisModel() instanceof GFemPlaneStress) {
-			k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / (1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
-		}
-		// else if(localElement.getAnalysisModel() instanceof GfemPlaneStrain){
-		// double k = 3 -
-		// 4*localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
-		// }
-
-		double sent = Math.sin(this.theta0);
-		double cost = Math.cos(this.theta0);
-
-		double r = this.geometricProperties(naturalCoordsInGlobalCoords).get(0);
-		double theta = this.geometricProperties(naturalCoordsInGlobalCoords).get(1);
-
 		theta = theta - this.theta0;
 		if (theta > Math.PI) {
 			theta = theta - 2 * Math.PI;
@@ -327,257 +172,235 @@ public class NearTipEnrichment extends EnrichmentType {
 			thetaI = thetaI + 2 * Math.PI;
 		}
 
-		double phiIEps = (Math.pow(ri, lambda)) / (2 * g) * ((k - q * (lambda + 1)) * Math.cos(lambda * thetaI) - lambda * Math.cos((lambda - 2) * thetaI));
-		double phiIEta = (Math.pow(ri, lambda)) / (2 * g) * ((k + q * (lambda + 1)) * Math.sin(lambda * thetaI) + lambda * Math.sin((lambda - 2) * thetaI));
-
-		double dr = ((a - x0) * cost + (b - y0) * sent) / r; // derivadas com
-		// relaï¿½ï¿½o a
-		// epsilon
-		double dtheta = -(-(a - x0) * sent + (b - y0) * cost) / Math.pow(r, 2);
-
-		double dPHIepsDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.cos(lambda * theta) - lambda * Math.cos((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) + lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
-		double dPHIetaDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.sin(lambda * theta) + lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) + lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
-
-		dr = (-(a - x0) * sent + (b - y0) * cost) / r; // derivadas com
-		// relaï¿½ï¿½o a eta
-		dtheta = ((a - x0) * cost + (b - y0) * sent) / Math.pow(r, 2);
-
-		double dPHIepsDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.cos(lambda * theta) - lambda * Math.cos((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) + lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
-		double dPHIetaDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.sin(lambda * theta) + lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) + lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
-
+		// derivatives w.r.t the Epsilon
+		double B1_I = Math.sqrt(ri) * Math.sin(thetaI / 2);
+		double dB1Deps = -Math.pow(r, -1/2) * Math.sin(theta / 2) / 2;
+		
+		double B2_I = Math.sqrt(ri) * Math.cos(thetaI / 2);
+		double dB2Deps = Math.pow(r, -1/2) * Math.cos(theta / 2) / 2;
+		
+		double B3_I = Math.sqrt(ri) * Math.sin(thetaI / 2) * Math.sin(thetaI);
+		double dB3Deps = -Math.pow(r, -1/2) * Math.sin(3 * theta / 2) * Math.sin(theta) / 2;
+				
+		double B4_I = Math.sqrt(ri) * Math.cos(thetaI / 2) * Math.sin(thetaI);
+		double dB4Deps = -Math.pow(r, -1/2) * Math.cos(3 * theta / 2) * Math.sin(theta) / 2;
+		
+		// derivatives w.r.t the eta
+		double dB1Deta = Math.pow(r, -1/2) * Math.cos(theta / 2) / 2;
+		double dB2Deta = Math.pow(r, -1/2) * Math.sin(theta / 2) / 2;
+		double dB3Deta = Math.pow(r, -1/2) * (Math.sin(theta / 2) + Math.sin(3 * theta / 2) * Math.cos(theta)) / 2;
+		double dB4Deta = Math.pow(r, -1/2) * (Math.cos(theta / 2) + Math.cos(3 * theta / 2) * Math.cos(theta)) / 2;
+		
 		double phiI = 0;
-		double dPHIdy = 0;
-
-		// em X
-		ArrayList<Double> yDerivedMult1 = new ArrayList<Double>();
-		dPHIdy = (dPHIepsDeps - dPHIetaDeta) * (sent * cost) - dPHIetaDeps * Math.pow(sent, 2) + dPHIepsDeta * Math.pow(cost, 2);
-		phiI = phiIEps * cost - phiIEta * sent;
+		double dBdx = 0;
+		
+		//w.r.t X
+		ArrayList<Double> multipliersDBx = new ArrayList<Double>();
+		//B1
+		dBdx = dB1Deps * cost - dB1Deta * sint;
+		phiI = B1_I * cost - B1_I * sint;
 		if (phiI != 0) {
-			dPHIdy = dPHIdy / phiI; // ! Normalizando e zerando no ponto
-			// x_i,y_i
+			dBdx = dBdx / phiI; // !Normalizing on the point (x_i, y_i)
 		}
-		yDerivedMult1.add(dPHIdy);
-
-		// em Y
-		ArrayList<Double> yDerivedMult2 = new ArrayList<Double>();
-		dPHIdy = dPHIepsDeps * Math.pow(sent, 2) + dPHIetaDeta * Math.pow(cost, 2) + (dPHIepsDeta + dPHIetaDeps) * sent * cost;
-		phiI = phiIEps * sent + phiIEta * cost;
+		multipliersDBx.add(dBdx);
+		
+		//B2
+		dBdx = dB2Deps * cost - dB2Deta * sint;
+		phiI = B2_I * cost - B2_I * sint;
 		if (phiI != 0) {
-			dPHIdy = dPHIdy / phiI; // ! Normalizando e zerando no ponto
-			// x_i,y_i
+			dBdx = dBdx / phiI;
 		}
-		yDerivedMult2.add(dPHIdy);
+		multipliersDBx.add(dBdx);
+		
+		//B3
+		dBdx = dB3Deps * cost - dB3Deta * sint;
+		phiI = B3_I * cost - B3_I * sint;
+		if (phiI != 0) {
+			dBdx = dBdx / phiI;
+		}
+		multipliersDBx.add(dBdx);
+		
+		//B4
+		dBdx = dB4Deps * cost - dB4Deta * sint;
+		phiI = B4_I * cost - B4_I * sint;
+		if (phiI != 0) {
+			dBdx = dBdx / phiI;
+		}
+		multipliersDBx.add(dBdx);
+		
+		//w.r.t Y
+		ArrayList<Double> multipliersDBy = new ArrayList<Double>();
+		//B1
+		dBdx = dB1Deps * sint + dB1Deta * cost;
+		phiI = B1_I * sint + B1_I * cost;
+		if (phiI != 0) {
+			dBdx = dBdx / phiI;
+		}
+		multipliersDBy.add(dBdx);
+		
+		//B2
+		dBdx = dB2Deps * sint + dB2Deta * cost;
+		phiI = B2_I * sint + B2_I * cost;
+		if (phiI != 0) {
+			dBdx = dBdx / phiI;
+		}
+		multipliersDBy.add(dBdx);
+
+		//B3
+		dBdx = dB3Deps * sint + dB3Deta * cost;
+		phiI = B3_I * sint + B3_I * cost;
+		if (phiI != 0) {
+			dBdx = dBdx / phiI;
+		}
+		multipliersDBy.add(dBdx);
+
+		//B4
+		dBdx = dB4Deps * sint + dB4Deta * cost;
+		phiI = B4_I * sint + B4_I * cost;
+		if (phiI != 0) {
+			dBdx = dBdx / phiI;
+		}
+		multipliersDBy.add(dBdx);
 
 		// all nodal dofs have the same multiplier, then:
+		ArrayList<ArrayList<Double>> xDerivedMult = new ArrayList<ArrayList<Double>>();
 
-		ArrayList<ArrayList<Double>> yDerivedMult = new ArrayList<ArrayList<Double>>();
+		xDerivedMult.add(multipliersDBx);
+		xDerivedMult.add(multipliersDBy);
 
-		yDerivedMult.add(yDerivedMult1);
-		yDerivedMult.add(yDerivedMult2);
-
-		return yDerivedMult;
-
+		return xDerivedMult;
 	}
 
-	//enriquecimento de trinca para o mï¿½todo h-p cloud
-	@Override
-	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode, Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
-		//public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode, ParametricElement parametricElement, AnalysisModel analysisModel) 
-		double xi = currentMfreeNode.getX();
-		double yi = currentMfreeNode.getY();
-		//double zero = 1E-12;
-		//double g =localElement.getDegenerations().get(0).getMaterial().getShearModulus();
-		double k = 0;
-		double g = 0;
-		ArrayList<Degeneration> dg = new ArrayList<Degeneration>();
-		AnalysisModel an = null;
+	/** {@inheritDoc} */
+	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
 
-		if (parametricElement != null) {
-			//ArrayList<Degeneration>  dg = parametricElement.getDegenerations();
-			dg = parametricElement.getDegenerations();
-			an = parametricElement.getAnalysisModel();
+		double x0 = initialPoint.get(0);
+		double y0 = initialPoint.get(1);
 
-		} else if (element != null) {
-			dg = element.getDegenerations();
-			an = element.getGlobalAnalysisModel();
-		}
-		g = dg.get(0).getMaterial().getShearModulus();
+		double r = this.geometricProperties(naturalCoordsInGlobalCoords).get(0);
+		double theta = this.geometricProperties(naturalCoordsInGlobalCoords).get(1);
 
-		if (parametricElement instanceof HpBarCell) {
-			if (an instanceof HpCloudPlaneStress) {
-				k = (3 - dg.get(0).getMaterial().getMaterialValues("POISSON")) / (1 + dg.get(0).getMaterial().getMaterialValues("POISSON"));
-			} else if (an instanceof HpCloudPlaneStrain) {
-				k = 3 - 4 * dg.get(0).getMaterial().getMaterialValues("POISSON");
-			}
-		} else {
-
-			if (an instanceof HpCloudPlaneStress) {
-				k = (3 - dg.get(0).getMaterial().getMaterialValues("POISSON")) / (1 + dg.get(0).getMaterial().getMaterialValues("POISSON"));
-			} else if (an instanceof HpCloudPlaneStrain) {
-				k = 3 - 4 * dg.get(0).getMaterial().getMaterialValues("POISSON");
-			}
-		}
-		//if (a instanceof PlaneStressMfree) {
-		//				if (parametricElement.getGlobalAnalysisModel() instanceof PlaneStressMfree) {
-		//					k = (3 - dg.get(0).getMaterial().getMaterialValues("POISSON")) / (1 + dg.get(0).getMaterial().getMaterialValues("POISSON"));
-		//				} else if (parametricElement.getGlobalAnalysisModel() instanceof PlaneStrainMfree) {
-		//					k = 3 - 4 * dg.get(0).getMaterial().getMaterialValues("POISSON");
-		//				}
-		//			} else {
-		//
-		//				if (parametricElement.getAnalysisModel() instanceof PlaneStressMfree) {
-		//					k = (3 - dg.get(0).getMaterial().getMaterialValues("POISSON")) / (1 + dg.get(0).getMaterial().getMaterialValues("POISSON"));
-		//				} else if (parametricElement.getAnalysisModel() instanceof PlaneStrainMfree) {
-		//					k = 3 - 4 * dg.get(0).getMaterial().getMaterialValues("POISSON");
-		//				}
-
-		//			}
-
-		//		 else if (element !=null) {
-		//			if (element.getAnalysisModel() instanceof PlaneStressMfree) {
-		//				
-		//			}
-		//		}
-
-		//double cost = Math.cos(this.theta0);
-		//double sent = Math.sin(this.theta0);
-		double cost = Math.cos(Math.PI);
-		double sent = Math.sin(Math.PI);
-
-		double r = this.geometricProperties(coordsOfxq).get(0);
-		double theta = this.geometricProperties(coordsOfxq).get(1);
-
-		//theta = theta - this.theta0;
-		theta = theta - Math.PI;
+		double sint = Math.sin(this.theta0);
+		double cost = Math.cos(this.theta0);
+		
+		theta = theta - this.theta0;
 		if (theta > Math.PI) {
 			theta = theta - 2 * Math.PI;
-		} else if (theta < -Math.PI) {
+		} else if (theta < ((-1) * Math.PI)) {
 			theta = theta + 2 * Math.PI;
 		}
 
-		IVector coordinates = new IVector(2);
-		coordinates.setElement(0, xi);
-		coordinates.setElement(1, yi);
+		IVector nodalPointCoordsInGlobalCoords = new IVector(2);
+		nodalPointCoordsInGlobalCoords.setElement(0, currentNode.getX());
+		nodalPointCoordsInGlobalCoords.setElement(1, currentNode.getY());
 
-		double ri = this.geometricProperties(coordinates).get(0);
-		double thetai = this.geometricProperties(coordinates).get(1);
+		double ri = this.geometricProperties(nodalPointCoordsInGlobalCoords).get(0);
+		double thetaI = this.geometricProperties(nodalPointCoordsInGlobalCoords).get(1);
 
-		thetai = thetai - this.theta0;
-		if (thetai > Math.PI) {
-			thetai = thetai - 2 * Math.PI;
-		} else if (thetai < (-Math.PI)) {
-			thetai = thetai + 2 * Math.PI;
+		thetaI = thetaI - this.theta0;
+		if (thetaI > Math.PI) {
+			thetaI = thetaI - 2 * Math.PI;
+		} else if (thetaI < -Math.PI) {
+			thetaI = thetaI + 2 * Math.PI;
 		}
 
-		double phiEps = ((Math.pow(r, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.cos(lambda * theta)) - lambda * Math.cos((lambda - 2) * theta));
-		double phiIEps = ((Math.pow(ri, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.cos(lambda * thetai)) - lambda * Math.cos((lambda - 2) * thetai));
-		double phiEta = ((Math.pow(r, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.sin(lambda * theta)) + lambda * Math.sin((lambda - 2) * theta));
-		double phiIEta = ((Math.pow(ri, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.sin(lambda * thetai)) + lambda * Math.sin((lambda - 2) * thetai));
-
-		ArrayList<Double> multipliersX = new ArrayList<Double>();
-		ArrayList<Double> multipliersY = new ArrayList<Double>();
-		double phi;
-		double phiI;
-
-		// em x
-		phi = phiEps * cost - phiEta * sent;
-		phiI = phiIEps * cost - phiIEta * sent;
+		// derivatives w.r.t the Epsilon
+		double B1_I = Math.sqrt(ri) * Math.sin(thetaI / 2);
+		double dB1Deps = -Math.pow(r, -1/2) * Math.sin(theta / 2) / 2;
+		
+		double B2_I = Math.sqrt(ri) * Math.cos(thetaI / 2);
+		double dB2Deps = Math.pow(r, -1/2) * Math.cos(theta / 2) / 2;
+		
+		double B3_I = Math.sqrt(ri) * Math.sin(thetaI / 2) * Math.sin(thetaI);
+		double dB3Deps = -Math.pow(r, -1/2) * Math.sin(3 * theta / 2) * Math.sin(theta) / 2;
+				
+		double B4_I = Math.sqrt(ri) * Math.cos(thetaI / 2) * Math.sin(thetaI);
+		double dB4Deps = -Math.pow(r, -1/2) * Math.cos(3 * theta / 2) * Math.sin(theta) / 2;
+		
+		// derivatives w.r.t the eta
+		double dB1Deta = Math.pow(r, -1/2) * Math.cos(theta / 2) / 2;
+		double dB2Deta = Math.pow(r, -1/2) * Math.sin(theta / 2) / 2;
+		double dB3Deta = Math.pow(r, -1/2) * (Math.sin(theta / 2) + Math.sin(3 * theta / 2) * Math.cos(theta)) / 2;
+		double dB4Deta = Math.pow(r, -1/2) * (Math.cos(theta / 2) + Math.cos(3 * theta / 2) * Math.cos(theta)) / 2;
+		
+		double phiI = 0;
+		double dBdx = 0;
+		
+		//w.r.t X
+		ArrayList<Double> multipliersDBx = new ArrayList<Double>();
+		//B1
+		dBdx = dB1Deps * cost - dB1Deta * sint;
+		phiI = B1_I * cost - B1_I * sint;
 		if (phiI != 0) {
-			phi = (phi / phiI) - 1;
+			dBdx = dBdx / phiI; // !Normalizing on the point (x_i, y_i)
 		}
-		multipliersX.add(phi);
-
-		//teste///////////////
-		//multipliersY.add(phi);
-		//fim test///////////
-
-		// em y
-		phi = phiEps * sent + phiEta * cost;
-		phiI = phiIEps * sent + phiIEta * cost;
+		multipliersDBx.add(dBdx);
+		
+		//B2
+		dBdx = dB2Deps * cost - dB2Deta * sint;
+		phiI = B2_I * cost - B2_I * sint;
 		if (phiI != 0) {
-			phi = (phi / phiI) - 1;
+			dBdx = dBdx / phiI;
 		}
-		multipliersY.add(phi);
+		multipliersDBx.add(dBdx);
+		
+		//B3
+		dBdx = dB3Deps * cost - dB3Deta * sint;
+		phiI = B3_I * cost - B3_I * sint;
+		if (phiI != 0) {
+			dBdx = dBdx / phiI;
+		}
+		multipliersDBx.add(dBdx);
+		
+		//B4
+		dBdx = dB4Deps * cost - dB4Deta * sint;
+		phiI = B4_I * cost - B4_I * sint;
+		if (phiI != 0) {
+			dBdx = dBdx / phiI;
+		}
+		multipliersDBx.add(dBdx);
+		
+		//w.r.t Y
+		ArrayList<Double> multipliersDBy = new ArrayList<Double>();
+		//B1
+		dBdx = dB1Deps * sint + dB1Deta * cost;
+		phiI = B1_I * sint + B1_I * cost;
+		if (phiI != 0) {
+			dBdx = dBdx / phiI;
+		}
+		multipliersDBy.add(dBdx);
+		
+		//B2
+		dBdx = dB2Deps * sint + dB2Deta * cost;
+		phiI = B2_I * sint + B2_I * cost;
+		if (phiI != 0) {
+			dBdx = dBdx / phiI;
+		}
+		multipliersDBy.add(dBdx);
 
-		//teste///////////////
-		//multipliersX.add(phi);
-		//fim test///////////
+		//B3
+		dBdx = dB3Deps * sint + dB3Deta * cost;
+		phiI = B3_I * sint + B3_I * cost;
+		if (phiI != 0) {
+			dBdx = dBdx / phiI;
+		}
+		multipliersDBy.add(dBdx);
 
+		//B4
+		dBdx = dB4Deps * sint + dB4Deta * cost;
+		phiI = B4_I * sint + B4_I * cost;
+		if (phiI != 0) {
+			dBdx = dBdx / phiI;
+		}
+		multipliersDBy.add(dBdx);
+		
 		// all nodal dofs have the same multiplier, then:
+		ArrayList<ArrayList<Double>> yDerivedMult = new ArrayList<ArrayList<Double>>();
 
-		ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
-
-		multipliers.add(multipliersX);
-		multipliers.add(multipliersY);
-
-		return multipliers;
-	}
-	@Override
-	public ArrayList<Double> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element localElement) {
-
-		ArrayList<Double> yDerivedMult = new ArrayList<Double>();
-
-		double a = naturalCoordsInGlobalCoords.getElement(0);
-		double b = naturalCoordsInGlobalCoords.getElement(1);
-		double c = naturalCoordsInGlobalCoords.getElement(2);
-
-		double[] g = new double[3];
-		g[0] = a;
-		g[1] = b;
-		g[2] = c;
-
-		IMatrix derivedShapeFunction = ((EnrichedShape) localElement.getShape()).getDerivedShapeFunction(g, localElement);
-
-		double[] nodalDisplacementOnDouble = localElement.getStateVariables();
-		IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-		for (int i = 0; i < nodalDisplacement.getNumRow(); i++) {
-			nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[2 * i]);
-			nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[2 * i + 1]);
-		}
-
-		IMatrix derivedShapeFunctionY = derivedShapeFunction.getRow2(1);
-
-		IMatrix yDevMultMatrix = derivedShapeFunctionY.mul2(nodalDisplacement);
-
-		for (int i = 0; i < yDevMultMatrix.getNumCol(); i++) {
-			yDerivedMult.set(i, yDevMultMatrix.getElement(0, i));
-		}
+		yDerivedMult.add(multipliersDBx);
+		yDerivedMult.add(multipliersDBy);
 
 		return yDerivedMult;
-	}
-
-	@Override
-	public ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element localElement) {
-
-		ArrayList<Double> zDerivedMult = new ArrayList<Double>();
-
-		double a = naturalCoordsInGlobalCoords.getElement(0);
-		double b = naturalCoordsInGlobalCoords.getElement(1);
-		double c = naturalCoordsInGlobalCoords.getElement(2);
-
-		double[] g = new double[3];
-		g[0] = a;
-		g[1] = b;
-		g[2] = c;
-
-		IMatrix derivedShapeFunction = ((EnrichedShape) localElement.getShape()).getDerivedShapeFunction(g, localElement);
-
-		double[] nodalDisplacementOnDouble = localElement.getStateVariables();
-		IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-		for (int i = 0; i < nodalDisplacement.getNumRow(); i++) {
-			nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[2 * i]);
-			nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[2 * i + 1]);
-		}
-
-		IMatrix derivedShapeFunctionZ = derivedShapeFunction.getRow2(2);
-
-		IMatrix zDevMultMatrix = derivedShapeFunctionZ.mul2(nodalDisplacement);
-
-		for (int i = 0; i < zDevMultMatrix.getNumCol(); i++) {
-			zDerivedMult.set(i, zDevMultMatrix.getElement(0, i));
-		}
-
-		return zDerivedMult;
 	}
 
 	/**
@@ -599,15 +422,6 @@ public class NearTipEnrichment extends EnrichmentType {
 
 		lx = a - x0;
 		ly = b - y0;
-
-		// if (Math.abs(Math.abs(lx) - Math.abs(ly)) < 1E-10) {
-		// if (ly >= 0) {
-		// lx = Math.abs(lx);
-		// } else {
-		// lx = -Math.abs(lx);
-		// }
-		// //ly = lx;
-		// }
 
 		double temp = Math.pow(lx, 2) + Math.pow(ly, 2);
 		r = Math.sqrt(temp);
@@ -634,27 +448,12 @@ public class NearTipEnrichment extends EnrichmentType {
 				}
 			}
 		}
-
 		// storing r and theta at ArrayList
 		ArrayList<Double> geoProp = new ArrayList<Double>();
 		geoProp.add(r);
 		geoProp.add(theta);
 
 		return geoProp;
-	}
-
-	/**
-	 * @return q.
-	 */
-	public double getQ() {
-		return q;
-	}
-
-	/**
-	 * @param q q.
-	 */
-	public void setQ(double q) {
-		this.q = q;
 	}
 
 	/**
@@ -684,39 +483,42 @@ public class NearTipEnrichment extends EnrichmentType {
 	public void setInitialPoint(ArrayList<Double> initialPoint) {
 		this.initialPoint = initialPoint;
 	}
-
-	/**
-	 * @return lambda.
-	 */
-	public double getLambda() {
-		return lambda;
+	
+	public void setDiscontinuity(crackGrowthByGFEM crackGrowthByGFEM, IPoint3d initialPoint) {
+		this.crackGrowthByGFEM = crackGrowthByGFEM;
+		for (int i = 0; i < initialPoint.getCoords().length; i++) {
+			this.initialPoint.add(i, initialPoint.getCoords()[i]);
+		}
 	}
 
-	/**
-	 * @param lambda to set.
-	 */
-	public void setLambda(double lambda) {
-		this.lambda = lambda;
-	}
 	
 	@Override
-	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+			ElementNode currentNode) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
-	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+			ElementNode currentNode) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
-	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+			ElementNode currentNode) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	@Override
+	public int getNumberOfParameters() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+	
 	@Override
 	public void setEnrichmentParameterX(ArrayList<Integer> parX) {
 		// TODO Auto-generated method stub
@@ -736,18 +538,21 @@ public class NearTipEnrichment extends EnrichmentType {
 	}
 
 	@Override
-	public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
+	public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY,
+			ArrayList<Integer> parZ) {
 		// TODO Auto-generated method stub
 
 	}
 
 	@Override
-	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+			ElementNode currentNode) {
 		return null;
 	}
 
 	@Override
-	public ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element localElement) {
+	public ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+			Element localElement) {
 
 		ArrayList<Double> xDerivedMult = new ArrayList<Double>();
 
@@ -755,286 +560,21 @@ public class NearTipEnrichment extends EnrichmentType {
 	}
 	
 	@Override
-	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
+	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, 
+			ElementNode currentNode, Element localElement) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	
 	@Override
-	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
-
-		double x0 = initialPoint.get(0);
-		double y0 = initialPoint.get(1);
-
-		double a = coordsOfxq.getElement(0);
-		double b = coordsOfxq.getElement(1);
-
-		double k = 0;
-		double g = 0;
-		ArrayList<Degeneration> dg = new ArrayList<Degeneration>();
-		AnalysisModel an = null;
-
-		if (parametricElement != null) {
-			//ArrayList<Degeneration>  dg = parametricElement.getDegenerations();
-			dg = parametricElement.getDegenerations();
-			an = parametricElement.getAnalysisModel();
-
-		} else if (element != null) {
-			dg = element.getDegenerations();
-			an = element.getGlobalAnalysisModel();
-		}
-		g = dg.get(0).getMaterial().getShearModulus();
-
-		if (parametricElement instanceof HpBarCell) {
-			if (an instanceof HpCloudPlaneStress) {
-				k = (3 - dg.get(0).getMaterial().getMaterialValues("POISSON")) / (1 + dg.get(0).getMaterial().getMaterialValues("POISSON"));
-			} else if (an instanceof HpCloudPlaneStrain) {
-				k = 3 - 4 * dg.get(0).getMaterial().getMaterialValues("POISSON");
-			}
-		} else {
-
-			if (an instanceof HpCloudPlaneStress) {
-				k = (3 - dg.get(0).getMaterial().getMaterialValues("POISSON")) / (1 + dg.get(0).getMaterial().getMaterialValues("POISSON"));
-			} else if (an instanceof HpCloudPlaneStrain) {
-				k = 3 - 4 * dg.get(0).getMaterial().getMaterialValues("POISSON");
-			}
-		}
-
-		//double sent = Math.sin(this.theta0);
-		//double cost = Math.cos(this.theta0);
-		double sent = Math.sin(Math.PI);
-		double cost = Math.cos(Math.PI);
-
-		double r = this.geometricProperties(coordsOfxq).get(0);
-		double theta = this.geometricProperties(coordsOfxq).get(1);
-
-		theta = theta - this.theta0;
-		if (theta > Math.PI) {
-			theta = theta - 2 * Math.PI;
-		} else if (theta < ((-1) * Math.PI)) {
-			theta = theta + 2 * Math.PI;
-		}
-
-		IVector nodalPointCoordsInGlobalCoords = new IVector(2);
-		nodalPointCoordsInGlobalCoords.setElement(0, mfreeNode.getX());
-		nodalPointCoordsInGlobalCoords.setElement(1, mfreeNode.getY());
-
-		double ri = this.geometricProperties(nodalPointCoordsInGlobalCoords).get(0);
-		double thetaI = this.geometricProperties(nodalPointCoordsInGlobalCoords).get(1);
-
-		//thetaI = thetaI - this.theta0;
-		thetaI = thetaI - Math.PI;
-		if (thetaI > Math.PI) {
-			thetaI = thetaI - 2 * Math.PI;
-		} else if (thetaI < -Math.PI) {
-			thetaI = thetaI + 2 * Math.PI;
-		}
-
-		double phiIEps = (Math.pow(ri, lambda)) / (2 * g) * ((k - q * (lambda + 1)) * Math.cos(lambda * thetaI) - lambda * Math.cos((lambda - 2) * thetaI));
-		double phiIEta = (Math.pow(ri, lambda)) / (2 * g) * ((k + q * (lambda + 1)) * Math.sin(lambda * thetaI) + lambda * Math.sin((lambda - 2) * thetaI));
-
-		double dr = ((a - x0) * cost + (b - y0) * sent) / r; // derivadas com
-		// relaï¿½ï¿½o a
-		// epsilon
-		double dtheta = -(-(a - x0) * sent + (b - y0) * cost) / Math.pow(r, 2);
-
-		double dPHIepsDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.cos(lambda * theta) - lambda * Math.cos((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) + lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
-		double dPHIetaDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.sin(lambda * theta) + lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) + lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
-
-		dr = (-(a - x0) * sent + (b - y0) * cost) / r; // derivadas com
-		// relaï¿½ï¿½o a eta
-		dtheta = ((a - x0) * cost + (b - y0) * sent) / Math.pow(r, 2);
-
-		double dPHIepsDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.cos(lambda * theta) - lambda * Math.cos((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) + lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
-		double dPHIetaDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.sin(lambda * theta) + lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) + lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
-
-		double phiI = 0;
-		double dPHIdx = 0;
-
-		// em X
-		ArrayList<Double> xDerivedMult1 = new ArrayList<Double>();
-		ArrayList<Double> xDerivedMult2 = new ArrayList<Double>();
-		dPHIdx = dPHIepsDeps * Math.pow(cost, 2) + dPHIetaDeta * Math.pow(sent, 2) - (dPHIepsDeta + dPHIetaDeps) * sent * cost;
-		phiI = phiIEps * cost - phiIEta * sent;
-		if (phiI != 0) {
-			dPHIdx = dPHIdx / phiI; // ! Normalizando e zerando no ponto
-			// x_i,y_i
-		}
-		xDerivedMult1.add(dPHIdx);
-
-		//teste
-		////////////////////////
-		//xDerivedMult2.add(dPHIdx);
-		////////////////////////
-		//fim teste
-
-
-		// em Y
-		//ArrayList<Double> xDerivedMult2 = new ArrayList<Double>();
-		dPHIdx = (dPHIepsDeps - dPHIetaDeta) * (sent * cost) - dPHIepsDeta * Math.pow(sent, 2) + dPHIetaDeps * Math.pow(cost, 2);
-		phiI = phiIEps * sent + phiIEta * cost;
-		if (phiI != 0) {
-			dPHIdx = dPHIdx / phiI; // ! Normalizando e zerando no ponto
-			// x_i,y_i
-		}
-		//teste
-		////////////////////////
-		//xDerivedMult1.add(dPHIdx);
-		////////////////////////
-		//fim teste
-		xDerivedMult2.add(dPHIdx);
-
-		// all nodal dofs have the same multiplier, then:
-
-		ArrayList<ArrayList<Double>> xDerivedMult = new ArrayList<ArrayList<Double>>();
-
-		xDerivedMult.add(xDerivedMult1);
-		xDerivedMult.add(xDerivedMult2);
-
-		return xDerivedMult;
-	}
-	@Override
-	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
-		double x0 = initialPoint.get(0);
-		double y0 = initialPoint.get(1);
-
-		double a = coordsOfxq.getElement(0);
-		double b = coordsOfxq.getElement(1);
-
-		double k = 0;
-		double g = 0;
-		ArrayList<Degeneration> dg = new ArrayList<Degeneration>();
-		AnalysisModel an = null;
-
-		if (parametricElement != null) {
-			//ArrayList<Degeneration>  dg = parametricElement.getDegenerations();
-			dg = parametricElement.getDegenerations();
-			an = parametricElement.getAnalysisModel();
-
-		} else if (element != null) {
-			dg = element.getDegenerations();
-			an = element.getGlobalAnalysisModel();
-		}
-		g = dg.get(0).getMaterial().getShearModulus();
-
-		if (parametricElement instanceof HpBarCell) {
-			if (an instanceof HpCloudPlaneStress) {
-				k = (3 - dg.get(0).getMaterial().getMaterialValues("POISSON")) / (1 + dg.get(0).getMaterial().getMaterialValues("POISSON"));
-			} else if (an instanceof HpCloudPlaneStrain) {
-				k = 3 - 4 * dg.get(0).getMaterial().getMaterialValues("POISSON");
-			}
-		} else {
-
-			if (an instanceof HpCloudPlaneStress) {
-				k = (3 - dg.get(0).getMaterial().getMaterialValues("POISSON")) / (1 + dg.get(0).getMaterial().getMaterialValues("POISSON"));
-			} else if (an instanceof HpCloudPlaneStrain) {
-				k = 3 - 4 * dg.get(0).getMaterial().getMaterialValues("POISSON");
-			}
-		}
-
-		//double sent = Math.sin(this.theta0);
-		//double cost = Math.cos(this.theta0);
-		double sent = Math.sin(Math.PI);
-		double cost = Math.cos(Math.PI);
-
-		double r = this.geometricProperties(coordsOfxq).get(0);
-		double theta = this.geometricProperties(coordsOfxq).get(1);
-
-		//theta = theta - this.theta0;
-		theta = theta - Math.PI;
-		if (theta > Math.PI) {
-			theta = theta - 2 * Math.PI;
-		} else if (theta < ((-1) * Math.PI)) {
-			theta = theta + 2 * Math.PI;
-		}
-
-		IVector nodalPointCoordsInGlobalCoords = new IVector(2);
-		nodalPointCoordsInGlobalCoords.setElement(0, mfreeNode.getX());
-		nodalPointCoordsInGlobalCoords.setElement(1, mfreeNode.getY());
-
-		double ri = this.geometricProperties(nodalPointCoordsInGlobalCoords).get(0);
-		double thetaI = this.geometricProperties(nodalPointCoordsInGlobalCoords).get(1);
-
-		thetaI = thetaI - this.theta0;
-		if (thetaI > Math.PI) {
-			thetaI = thetaI - 2 * Math.PI;
-		} else if (thetaI < -Math.PI) {
-			thetaI = thetaI + 2 * Math.PI;
-		}
-
-		double phiIEps = (Math.pow(ri, lambda)) / (2 * g) * ((k - q * (lambda + 1)) * Math.cos(lambda * thetaI) - lambda * Math.cos((lambda - 2) * thetaI));
-		double phiIEta = (Math.pow(ri, lambda)) / (2 * g) * ((k + q * (lambda + 1)) * Math.sin(lambda * thetaI) + lambda * Math.sin((lambda - 2) * thetaI));
-
-		double dr = ((a - x0) * cost + (b - y0) * sent) / r; // derivadas com
-		// relaï¿½ï¿½o a
-		// epsilon
-		double dtheta = -(-(a - x0) * sent + (b - y0) * cost) / Math.pow(r, 2);
-
-		double dPHIepsDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.cos(lambda * theta) - lambda * Math.cos((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) + lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
-		double dPHIetaDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.sin(lambda * theta) + lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) + lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
-
-		dr = (-(a - x0) * sent + (b - y0) * cost) / r; // derivadas com
-		// relaï¿½ï¿½o a eta
-		dtheta = ((a - x0) * cost + (b - y0) * sent) / Math.pow(r, 2);
-
-		double dPHIepsDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.cos(lambda * theta) - lambda * Math.cos((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) + lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
-		double dPHIetaDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.sin(lambda * theta) + lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) + lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
-
-		double phiI = 0;
-		double dPHIdy = 0;
-
-		// em X
-		ArrayList<Double> yDerivedMult1 = new ArrayList<Double>();
-		ArrayList<Double> yDerivedMult2 = new ArrayList<Double>();
-		dPHIdy = (dPHIepsDeps - dPHIetaDeta) * (sent * cost) - dPHIetaDeps * Math.pow(sent, 2) + dPHIepsDeta * Math.pow(cost, 2);
-		phiI = phiIEps * cost - phiIEta * sent;
-		if (phiI != 0) {
-			dPHIdy = dPHIdy / phiI; // ! Normalizando e zerando no ponto
-			// x_i,y_i
-		}
-		yDerivedMult1.add(dPHIdy);
-		
-		/////////////////////////
-		//teste
-		//yDerivedMult2.add(dPHIdy);
-		//fim teste
-		/////////////////////////////////
-
-
-		// em Y
-		//ArrayList<Double> yDerivedMult2 = new ArrayList<Double>();
-		dPHIdy = dPHIepsDeps * Math.pow(sent, 2) + dPHIetaDeta * Math.pow(cost, 2) + (dPHIepsDeta + dPHIetaDeps) * sent * cost;
-		phiI = phiIEps * sent + phiIEta * cost;
-		if (phiI != 0) {
-			dPHIdy = dPHIdy / phiI; // ! Normalizando e zerando no ponto
-			// x_i,y_i
-		}
-		yDerivedMult2.add(dPHIdy);
-
-		/////////////////////////
-		//teste
-		//yDerivedMult1.add(dPHIdy);
-		//fim teste
-		/////////////////////////////////
-		
-		
-		// all nodal dofs have the same multiplier, then:
-
-		ArrayList<ArrayList<Double>> yDerivedMult = new ArrayList<ArrayList<Double>>();
-
-		yDerivedMult.add(yDerivedMult1);
-		yDerivedMult.add(yDerivedMult2);
-
-		return yDerivedMult;
-	}
-
-	@Override
-	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
+	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, 
+			Element element, ParametricElement parametricElement) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 	@Override
-	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq,
+			MfreeNode mfreeNode) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -1104,11 +644,42 @@ public class NearTipEnrichment extends EnrichmentType {
 		return null;
 	}
 
-	public void setDiscontinuity(crackGrowthByGFEM crackGrowthByGFEM, IPoint3d initialPoint) {
-		this.crackGrowthByGFEM = crackGrowthByGFEM;
-		for (int i = 0; i < initialPoint.getCoords().length; i++) {
-			this.initialPoint.add(i, initialPoint.getCoords()[i]);
-		}
+	@Override
+	public ArrayList<Double> getYDerivedEnrichmentMultipliers(
+			IVector naturalCoordsInGlobalCoords, Element element) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<Double> getZDerivedEnrichmentMultipliers(
+			IVector naturalCoordsInGlobalCoords, Element element) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(
+			IVector coordsOfxq, MfreeNode currentMfreeNode, Element element,
+			ParametricElement parametricElement, AnalysisModel analysisModel) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(
+			IVector coordsOfxq, MfreeNode mfreeNode, Element element,
+			ParametricElement parametricElement) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(
+			IVector coordsOfxq, MfreeNode mfreeNode, Element element,
+			ParametricElement parametricElement) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }

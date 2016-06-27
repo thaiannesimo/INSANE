@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.model.gfemModel.enrichmentType;
 
 import java.util.ArrayList;
+
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.GFemPlaneStrain;
 import br.ufmg.dees.insane.analysisModel.GFemPlaneStress;
@@ -888,6 +889,13 @@ public class StableCrackEnrichmentModeI extends EnrichmentType {
 		this.theta0 = theta0;
 	}
 
+	/**
+	 * @return initialPoint
+	 */
+	public ArrayList<Double> getInitialPoint() {
+		return initialPoint;
+	}
+	
 	/**
 	 * @param initialPoint points.
 	 */

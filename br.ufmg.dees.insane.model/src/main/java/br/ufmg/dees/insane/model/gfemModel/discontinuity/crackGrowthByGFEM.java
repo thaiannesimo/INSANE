@@ -45,9 +45,9 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.L2;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichmentModeI;
-import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichmentModeII;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -89,8 +89,8 @@ public class crackGrowthByGFEM {
 	/** The near tip enrichment for mode I SIF. */
 	private CrackEnrichmentModeI enrichmentNearTipI = new CrackEnrichmentModeI();
 	
-	/** The near tip enrichment for mode II SIF. */
-	private CrackEnrichmentModeII enrichmentNearTipII = new CrackEnrichmentModeII();
+	/**  */
+	private PolynomialEnrichment enrichmentPoly = new PolynomialEnrichment();
 	
 	/** The Model. */
 	private Model model;
@@ -109,6 +109,9 @@ public class crackGrowthByGFEM {
 	 * in order to capture the crackTip stress gradiants. */
 	private ArrayList<Node> enrichedNodesByNearTipFunction = new ArrayList<Node>();
 	
+	/** List of enriched nodes to be enriched by via polynomial enrichment function. */
+	private ArrayList<Node> enrichedNodesByPolyFunction = new ArrayList<Node>();
+	
 	/** The discrete constitutive model. **/
 	private CrackingConstModel discreteConstitutiveModel = new CohesiveCrackConstModel();
 	
@@ -119,6 +122,11 @@ public class crackGrowthByGFEM {
 	
 	/** The second point of discontinuity in the element. */
 	public static final String ELM_SECOND_POINT = "ELM_SECOND_POINT";
+	
+	/**Required parameters for crackEnrichment class  */
+	private double q;
+	private double theta0;
+	private double lambda;
 	
 	/**
 	 * The default constructor of this Discontinuity.
@@ -134,18 +142,34 @@ public class crackGrowthByGFEM {
 	 * @param label Discontinuity's label.
 	 * @param model The Model.
 	 */
-	public crackGrowthByGFEM(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model) {
+	public crackGrowthByGFEM(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model, double Q, double lambda, double theta) {
 		this.firstPoint = firstPoint;
 		this.lastPoint = lastPoint;
 		this.label = label;
 		this.model = model;
 		this.elements = model.getElementsList();
 		
+		this.q = Q;
+		this.lambda = lambda;
+		this.theta0 = theta;
+		
 		this.enrichmentDiscontinuous.setLabel(label + "-discEnr");
 		this.enrichmentDiscontinuous.setDiscontinuity(this);
 		
 		this.enrichmentNearTipI.setLabel(label + "-nearTipIEnr");
-		this.enrichmentNearTipI.setDiscontinuity(this, this.getLastPoint());
+		this.enrichmentNearTipI.setDiscontinuity(this, this.getLastPoint(), this.q, this.lambda, this.theta0);
+//		int[] param = {1, 2};
+		ArrayList<Integer> parX = new ArrayList<Integer>();
+		ArrayList<Integer> parY = new ArrayList<Integer>();
+		ArrayList<Integer> parZ = new ArrayList<Integer>();
+		
+		parX.add(2);
+		parX.add(0);
+		parY.add(0);
+		parY.add(2);
+		parZ.add(0);
+		parZ.add(0);
+		this.enrichmentPoly.setDiscontinuity(this, parX, parY, parZ);
 		
 		this.buildNotch();
 	}
@@ -661,35 +685,36 @@ public class crackGrowthByGFEM {
 		ArrayList<Node> nodesToBeEnrichedByHeaviside = new ArrayList<Node>();
 		//Filling nodesToBeEnrichedByHeaviside Array
 		for (int i = 0; i < elemDiscontinuity.size(); i++) {
-//			if (!elemDiscontinuity.get(i).getLabel().equals(lastElement.getLabel())) {
+			if (!elemDiscontinuity.get(i).getLabel().equals(lastElement.getLabel())) {
 				for (int j = 0; j < elemDiscontinuity.get(i).getIncidence().size(); j++) {
 					if (!nodesNotEnriched.contains(elemDiscontinuity.get(i).getIncidence().get(j).getNode()) && 
 							!nodesToBeEnrichedByHeaviside.contains(elemDiscontinuity.get(i).getIncidence().get(j).getNode())) {
-//						if (!lastElemNodes.contains(elemDiscontinuity.get(i).getIncidence().get(j).getNode())) {
+						if (!lastElemNodes.contains(elemDiscontinuity.get(i).getIncidence().get(j).getNode())) {
 							nodesToBeEnrichedByHeaviside.add(elemDiscontinuity.get(i).getIncidence().get(j).getNode());
 						}
-//					}
-//				}
+					}
+				}
 			}
 		}
 
 		// Sets nodes to be enriched by nearTip function (crackEnrichmentModeI or ModeII)
 		ArrayList<Node> nodesToBeEnrichedByNearTipFunc = new ArrayList<Node>();
 		//Filling nodesToBeEnrichedByNearTipFunc Array
-//		for (int i = 0; i < nodesNotEnriched.size(); i++) {
-//			if (!nodesToBeEnrichedByNearTipFunc.contains(nodesNotEnriched.get(i))) {
-//				nodesToBeEnrichedByNearTipFunc.add(nodesNotEnriched.get(i));
-//			}
-//		}
-//		for (int i = 0; i < lastElement.getIncidence().size(); i++) {
-//			if (!nodesToBeEnrichedByNearTipFunc.contains(lastElement.getIncidence().get(i).getNode())) {
-//				nodesToBeEnrichedByNearTipFunc.add(lastElement.getIncidence().get(i).getNode());
-//			}
-//		}
+		for (int i = 0; i < nodesNotEnriched.size(); i++) {
+			if (!nodesToBeEnrichedByNearTipFunc.contains(nodesNotEnriched.get(i))) {
+				nodesToBeEnrichedByNearTipFunc.add(nodesNotEnriched.get(i));
+			}
+		}
+		for (int i = 0; i < lastElement.getIncidence().size(); i++) {
+			if (!nodesToBeEnrichedByNearTipFunc.contains(lastElement.getIncidence().get(i).getNode())) {
+				nodesToBeEnrichedByNearTipFunc.add(lastElement.getIncidence().get(i).getNode());
+			}
+		}
+		
+		ArrayList<Node> nodesToBeEnrichedByPoly = new ArrayList<Node>(); 
 			
-		// Enriching the nodes via Heaviside and near tip functions
-		this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByNearTipFunc);
-
+		// Enriching the nodes via Heaviside, near tip functions and Polynomial enrichment
+		this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByNearTipFunc, nodesToBeEnrichedByPoly);
 	}
 
 	/**
@@ -707,7 +732,19 @@ public class crackGrowthByGFEM {
 		this.enrichmentDiscontinuous.setDiscontinuity(this);
 		
 		this.enrichmentNearTipI.setLabel(label + "-nearTipIEnr");
-		this.enrichmentNearTipI.setDiscontinuity(this, this.getLastPoint());
+		this.enrichmentNearTipI.setDiscontinuity(this, this.getLastPoint(), this.q, this.lambda, this.theta0);
+//		int[] param = {1, 2};
+		ArrayList<Integer> parX = new ArrayList<Integer>();
+		ArrayList<Integer> parY = new ArrayList<Integer>();
+		ArrayList<Integer> parZ = new ArrayList<Integer>();
+		
+		parX.add(2);
+		parX.add(0);
+		parY.add(0);
+		parY.add(2);
+		parZ.add(0);
+		parZ.add(0);
+		this.enrichmentPoly.setDiscontinuity(this, parX, parY, parZ);
 		
 		this.buildCrack(element);
 	}
@@ -974,13 +1011,16 @@ public class crackGrowthByGFEM {
 		// Sets nodes to be enriched by nearTip function (crackEnrichmentModeI or ModeII)
 		ArrayList<Node> nodesToBeEnrichedByNearTipFunc = new ArrayList<Node>();
 		//Filling nodesToBeEnrichedByNearTipFunc Array
-//		for (int i = 0; i < nodesNotEnriched.size(); i++) {
-//			if (!nodesToBeEnrichedByNearTipFunc.contains(nodesNotEnriched.get(i))) {
-//				nodesToBeEnrichedByNearTipFunc.add(nodesNotEnriched.get(i));
-//			}
-//		}
-		// Enriching the nodes.
-		this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByNearTipFunc);
+		for (int i = 0; i < nodesNotEnriched.size(); i++) {
+			if (!nodesToBeEnrichedByNearTipFunc.contains(nodesNotEnriched.get(i))) {
+				nodesToBeEnrichedByNearTipFunc.add(nodesNotEnriched.get(i));
+			}
+		}
+		
+		ArrayList<Node> nodesToBeEnrichedByPoly = new ArrayList<Node>(); 
+		
+		// Enriching the nodes via Heaviside, near tip functions and Polynomial enrichment
+		this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByNearTipFunc, nodesToBeEnrichedByPoly);
 		
 		// Finalize the build of this discontinuity through the propagation evaluated by the update method.
 		this.update();
@@ -1182,14 +1222,17 @@ public class crackGrowthByGFEM {
 				// Sets nodes to be enriched by nearTip function (crackEnrichmentModeI or ModeII)
 				ArrayList<Node> nodesToBeEnrichedByNearTipFunc = new ArrayList<Node>();
 				//Filling nodesToBeEnrichedByNearTipFunc Array
-//				for (int i = 0; i < nodesNotEnriched.size(); i++) {
-//					if (!nodesToBeEnrichedByNearTipFunc.contains(nodesNotEnriched.get(i)) &&
-//						!enrichedNodesByNearTipFunction.contains(nodesNotEnriched.get(i))) {
-//						nodesToBeEnrichedByNearTipFunc.add(nodesNotEnriched.get(i));
-//					}
-//				}
-				// Enriching the nodes.
-				this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByNearTipFunc);
+				for (int i = 0; i < nodesNotEnriched.size(); i++) {
+					if (!nodesToBeEnrichedByNearTipFunc.contains(nodesNotEnriched.get(i)) &&
+						!enrichedNodesByNearTipFunction.contains(nodesNotEnriched.get(i))) {
+						nodesToBeEnrichedByNearTipFunc.add(nodesNotEnriched.get(i));
+					}
+				}
+				
+				ArrayList<Node> nodesToBeEnrichedByPoly = new ArrayList<Node>(); 
+				
+				// Enriching the nodes via Heaviside, near tip functions and Polynomial enrichment
+				this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByNearTipFunc, nodesToBeEnrichedByPoly);
 				
 			} else {
 				propagation = false;
@@ -1374,14 +1417,17 @@ public class crackGrowthByGFEM {
 				// Sets nodes to be enriched by nearTip function (crackEnrichmentModeI or ModeII)
 				ArrayList<Node> nodesToBeEnrichedByNearTipFunc = new ArrayList<Node>();
 				//Filling nodesToBeEnrichedByNearTipFunc Array
-//				for (int i = 0; i < nodesNotEnriched.size(); i++) {
-//					if (!nodesToBeEnrichedByNearTipFunc.contains(nodesNotEnriched.get(i)) &&
-//						!enrichedNodesByNearTipFunction.contains(nodesNotEnriched.get(i))) {
-//						nodesToBeEnrichedByNearTipFunc.add(nodesNotEnriched.get(i));
-//					}
-//				}
-				// Enriching the nodes.
-				this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByNearTipFunc);
+				for (int i = 0; i < nodesNotEnriched.size(); i++) {
+					if (!nodesToBeEnrichedByNearTipFunc.contains(nodesNotEnriched.get(i)) &&
+						!enrichedNodesByNearTipFunction.contains(nodesNotEnriched.get(i))) {
+						nodesToBeEnrichedByNearTipFunc.add(nodesNotEnriched.get(i));
+					}
+				}
+				
+				ArrayList<Node> nodesToBeEnrichedByPoly = new ArrayList<Node>(); 
+				
+				// Enriching the nodes via Heaviside, near tip functions and Polynomial enrichment
+				this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByNearTipFunc, nodesToBeEnrichedByPoly);
 
 			} else {
 				propagation = false;
@@ -1550,7 +1596,8 @@ public class crackGrowthByGFEM {
 	 * @param nodesToBeEnriched The nodes to be enriched to represent this discontinuity through GFEM.
 	 */	
 	@SuppressWarnings("unchecked")
-	private void enrichingNodes(ArrayList<Node> nodesToBeEnrichedByHeavisied, ArrayList<Node> nodesToBeEnrichedByNearTip) {
+	private void enrichingNodes(ArrayList<Node> nodesToBeEnrichedByHeavisied, ArrayList<Node> nodesToBeEnrichedByNearTip, 
+			ArrayList<Node> nodesToBeEnrichedByPoly) {
 		ArrayList<String> dOFLabels = elements.get(0).getAnalysisModel().getDOFLabels().getPointValue();		
 		
 		for (int i = 0; i < nodesToBeEnrichedByHeavisied.size(); i++) {	
@@ -1786,6 +1833,152 @@ public class crackGrowthByGFEM {
 		//end of loop over nodes of near tip modeI enrichment
 		}
 		
+		for (int i = 0; i < nodesToBeEnrichedByPoly.size(); i++) {	
+			// Assigns polynomial enrichment.
+			if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+				((ArrayList<EnrichmentType>) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE)).add(enrichmentPoly);
+			} else {
+				ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+				enrich.add(enrichmentPoly);
+				nodesToBeEnrichedByPoly.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
+			}
+			
+			// Includes DOFLabels relating to polynomial enrichment.
+			if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
+				for (int j = 0; j < dOFLabels.size(); j++) {
+					for (int k = 0; k < dOFLabels.size(); k++) {
+						((StringPointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.DOF_LABELS))
+						.addPointValue(label + "-polyEnr-" + dOFLabels.get(j) + Integer.toString(k));
+					}
+				}
+			} else {
+				StringPointValues spvDOFLabels = new StringPointValues();
+				for (int j = 0; j < dOFLabels.size(); j++) {
+					for (int k = 0; k < dOFLabels.size(); k++) {
+						spvDOFLabels.addPointValue(dOFLabels.get(j));
+					}
+				}
+				for (int j = 0; j < dOFLabels.size(); j++) {
+					for (int k = 0; k < dOFLabels.size(); k++) {
+						spvDOFLabels.addPointValue(label + "-nearTipIEnr-" + dOFLabels.get(j) + Integer.toString(k));
+					}
+				}
+				nodesToBeEnrichedByPoly.get(i).setNodeValues(Node.DOF_LABELS, spvDOFLabels);	
+			}
+			
+			// Includes restraint relating to polynomial enrichment.
+			if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+				for (int j = 0; j < dOFLabels.size(); j++) {
+					for (int k = 0; k < dOFLabels.size(); k++) {
+						((BooleanPointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.RESTRAINTS))
+						.addPointValue(((BooleanPointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
+					}
+				}
+			}
+			
+			// Includes mass relating to polynomial enrichment, if the node requires this information.
+			if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+				for (int j = 0; j < dOFLabels.size(); j++) {
+					for (int k = 0; k < dOFLabels.size(); k++) {
+						((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
+					}
+				}
+			}			
+			
+			// Includes damping relating to polynomial enrichment, if the node requires this information.
+			if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+				for (int j = 0; j < dOFLabels.size(); j++) {
+					for (int k = 0; k < dOFLabels.size(); k++) {
+						((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
+					}
+				}
+			}
+			
+			// Includes spring relating to polynomial enrichment, if the node requires this information.
+			if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+				for (int j = 0; j < dOFLabels.size(); j++) {
+					for (int k = 0; k < dOFLabels.size(); k++) {
+						((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+					}
+				}
+			}
+			
+			// Includes pre state variable relating to polynomial enrichment, if the node requires this information.
+			if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+				for (int j = 0; j < dOFLabels.size(); j++) {
+					for (int k = 0; k < dOFLabels.size(); k++) {
+						((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+					}
+				}
+			}
+		
+			// Includes element pre state variable relating to polynomial enrichment, if the node requires this information.
+			if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+				for (int j = 0; j < dOFLabels.size(); j++) {
+					for (int k = 0; k < dOFLabels.size(); k++) {
+						((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE)).addPointValue(0.0);
+					}
+				}
+			}
+			
+			// Includes pre derived state variable relating to polynomial enrichment, if the node requires this information.
+			if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
+				for (int j = 0; j < dOFLabels.size(); j++) {
+					for (int k = 0; k < dOFLabels.size(); k++) {
+						((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+					}
+				}
+			}
+			
+			// Includes state variable relating to polynomial enrichment, if the node requires this information.
+			if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+				for (int j = 0; j < dOFLabels.size(); j++) {
+					for (int k = 0; k < dOFLabels.size(); k++) {
+						((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+					}
+				}
+			}
+			
+			// Includes derived state variable relating to polynomial enrichment, if the node requires this information.
+			if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+				for (int j = 0; j < dOFLabels.size(); j++) {
+					for (int k = 0; k < dOFLabels.size(); k++) {
+						((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+					}
+				}
+			}
+			
+			// Includes second derived state variable relating to polynomial enrichment, if the node requires this information.
+			if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+				for (int j = 0; j < dOFLabels.size(); j++) {
+					for (int k = 0; k < dOFLabels.size(); k++) {
+						((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+					}
+				}
+			}
+			
+			// Includes unknown dual variable relating to polynomial enrichment, if the node requires this information.
+			if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+				for (int j = 0; j < dOFLabels.size(); j++) {
+					for (int k = 0; k < dOFLabels.size(); k++) {
+						((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
+					}
+				}
+			}
+			
+			// Includes nodal loads relating to polynomial enrichment, if the node requires this information.
+			for (int j = 0; j < model.getLoadingList().size(); j++) {
+				if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedByPoly.get(i))) {
+					for (int k = 0; k < dOFLabels.size(); k++) {
+						for (int l = 0; l < dOFLabels.size(); l++) {
+							model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedByPoly.get(i)).addPointValue(0.0);
+						}
+					}
+				}
+			}
+		//end of loop over nodes of polynomial enrichment
+		}
+		
 		// Stores the nodes that were enriched by the Heaviside function
 		enrichedNodesByHeaviside.addAll(nodesToBeEnrichedByHeavisied);
 		
@@ -1793,6 +1986,9 @@ public class crackGrowthByGFEM {
 		// Stores the nodes that were enriched by the near tip modeI function
 		enrichedNodesByNearTipFunction.addAll(nodesToBeEnrichedByNearTip);
 
+		// Stores the nodes that were enriched by the polynomial function
+		enrichedNodesByPolyFunction.addAll(nodesToBeEnrichedByPoly);
+		
 		// Print the enriched nodes due to this discontinuity.
 		if (enrichedNodesByHeaviside.size() > 0) {
 			System.out.println("\nHeavisied enriched nodes due to the discontinuity " + label + ":");
@@ -1804,6 +2000,13 @@ public class crackGrowthByGFEM {
 			System.out.println("\nNearTip enriched nodes due to the discontinuity " + label + ":");
 			for (int i = 0; i < enrichedNodesByNearTipFunction.size(); i++) {
 				System.out.println(enrichedNodesByNearTipFunction.get(i).getLabel());
+			}
+		}
+		
+		if (enrichedNodesByPolyFunction.size() > 0) {
+			System.out.println("\nPolynomial enriched nodes due to the discontinuity " + label + ":");
+			for (int i = 0; i < enrichedNodesByPolyFunction.size(); i++) {
+				System.out.println(enrichedNodesByPolyFunction.get(i).getLabel());
 			}
 		}
 		
@@ -2204,5 +2407,5 @@ public class crackGrowthByGFEM {
 	public void setEnrichedNodesByCrackTipFunction(ArrayList<Node> enrichedNodesByNearTipFunc) {
 		this.enrichedNodesByNearTipFunction = enrichedNodesByNearTipFunc;
 	}
-	
+
 }
