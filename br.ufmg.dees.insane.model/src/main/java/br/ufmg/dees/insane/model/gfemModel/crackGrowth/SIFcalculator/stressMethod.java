@@ -37,19 +37,13 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class representing a stress method to calculate SIF for LEFM.
- * Ref. A comparison of stress intensity factors obtained through crack closure integral
- * and other approaches using eXtended EFGM, Muthu et al, Comput Mech (2013) 52:587–605
  * @author Mohammad Malekan, Felicio Barros
  * @since June 2016
+ * @see A comparison of stress intensity factors obtained through crack closure integral
+ * and other approaches using eXtended EFGM, Muthu et al, Comput Mech (2013) 52:587–605
  */
 public class stressMethod {
-//	private int crackMode;
-//	private double analyticKI;
-//	private double analyticKII;
 	private Model model;
-	private ComputationalGeometry geometry;
-//	private ArrayList<Double> crackTipPoint = new ArrayList<Double>();
-//	private J_integralPath j_IntegralPath;
 	private crackData crackData;
 	
 	
@@ -60,122 +54,39 @@ public class stressMethod {
 		this.crackData = crackData;
 	}
 	
-//	public J_integralPath getJ_IntegralPath() {
-//		return j_IntegralPath;
-//	}
-//	public void setJ_IntegralPath(J_integralPath j_IntegralPath) {
-//		this.j_IntegralPath = j_IntegralPath;
-//	}
-	
-//	public int getCrackMode() {
-//		return crackMode;
-//	}
-//	public void setCrackMode(int crackMode) {
-//		this.crackMode = crackMode;
-//	}
-//	
-//	public double getAnalyticKI() {
-//		return analyticKI;
-//	}
-//	public void setAnalyticKI(double analyticKI) {
-//		this.analyticKI = analyticKI;
-//	}
-//	
-//	public double getAnalyticKII() {
-//		return analyticKII;
-//	}
-//	public void setAnalyticKII(double analyticKII) {
-//		this.analyticKII = analyticKII;
-//	}
-	
 	public Model getModel() {
 		return model;
 	}
 	public void setModel(Model model) {
 		this.model = model;
 	}
-	
-//	public ArrayList<Double> getCrackTipPoint() {
-//		return crackTipPoint;
-//	}
-//	public void setCrackTipPoint(ArrayList<Double> crackTipPoint) {
-//		this.crackTipPoint = crackTipPoint;
-//	}
 
 	/**
-	 * A method to obtain the element(s) around the crack tip.
+	 * A method to obtain the element(s) around the crack tip, except those elements that intersected completely by the crack.
 	 * @return list of element(s)
 	 */
 	public ArrayList<Element> getCrackTipElements() {
 		ArrayList<Element> listOfElement = new ArrayList<Element>();
 		ArrayList<Double> crackTipPoint = this.getCrackData().getCrackTipPoint();
 		ListIterator<Element> elements = this.model.getElementsList().listIterator();
-//		boolean crackTipInsideOfElement = false;
 		while (elements.hasNext()) {
-//			while (!crackTipInsideOfElement) {
-				Element element = elements.next();
-				boolean elemIntersectedByCrack = false;
-				for (int j = 0; j < this.getCrackData().getElemIntersectedByCrack().size(); j++) {
-					if (this.getCrackData().getElemIntersectedByCrack().get(j).equals(element.getLabel())) {
-						elemIntersectedByCrack = false;
-						break;
-					} else {
-						elemIntersectedByCrack = true;
-					}
+			Element element = elements.next();
+			boolean elemIntersectedByCrack = false;
+			for (int j = 0; j < this.getCrackData().getElemIntersectedByCrack().size(); j++) {
+				if (this.getCrackData().getElemIntersectedByCrack().get(j).equals(element.getLabel())) {
+					elemIntersectedByCrack = false;
+					break;
+				} else {
+					elemIntersectedByCrack = true;
 				}
-				if(elemIntersectedByCrack) {
-					boolean isCrackTipInsideOfElement = false;
-					if (ComputationalGeometry.isPointInOrOnPolygon(new IPoint3d(crackTipPoint.get(0), crackTipPoint.get(1)), element.getVertices())) {
-						listOfElement.add(element);
-//							System.out.println("The crack tip is align on the node " + element.getIncidence().get(i).getLabel() + " of element " + element.getLabel());
-							isCrackTipInsideOfElement = false;
-							break;
-						} else {
-							isCrackTipInsideOfElement = true;
-						}
-					}
-//					if (isCrackTipInsideOfElement) {
-//						double[] xpElem = new double[element.getIncidence().size()];
-//						double[] ypElem = new double[element.getIncidence().size()];
-//						for (int i = 0; i < element.getIncidence().size(); i++) {
-//							xpElem[i] = element.getIncidence().get(i).getX();
-//							ypElem[i] = element.getIncidence().get(i).getY();
-//						}
-//						// check if crack tip is lying in the element
-//						geometry = new ComputationalGeometry();
-//						if (geometry.pointInPolygon(xpElem, ypElem, crackTipPoint.get(0), crackTipPoint.get(1))) {
-////							System.out.println("The crack tip is inside of the element " + element.getLabel());
-//						}
-//					}
+			}
+			if(elemIntersectedByCrack) {
+				if (ComputationalGeometry.isPointInOrOnPolygon(new IPoint3d(crackTipPoint.get(0), crackTipPoint.get(1)), element.getVertices())) {
+					listOfElement.add(element);
+					break;
 				}
-				
-				
-//				double[] xpElem = new double[element.getIncidence().size()];
-//				double[] ypElem = new double[element.getIncidence().size()];
-//				for (int i = 0; i < element.getIncidence().size(); i++) {
-//					xpElem[i] = element.getIncidence().get(i).getX();
-//					ypElem[i] = element.getIncidence().get(i).getY();
-//				}
-//				// check if crack tip is lying in the element
-//				geometry = new ComputationalGeometry();
-//				if (geometry.pointInPolygon(xpElem, ypElem, crackTipPoint.get(0), crackTipPoint.get(1))) {
-//					crackTipInsideOfElement = true;
-//					for (int i = 0; i < element.getIncidence().size(); i++) {
-//						
-//						if (crackTipPoint.get(0) == element.getIncidence().get(i).getX() 
-//								&& crackTipPoint.get(1) == element.getIncidence().get(i).getY()) {
-//							crackTipInsideOfElement = false;
-//							listOfElement.add(element);
-//							
-//						}
-//					}
-//					if (crackTipInsideOfElement) {
-//						listOfElement.add(element);
-//						break;
-//					}
-//				}
-//			}
-//		}
+			}
+		}
 		return listOfElement;
 	}
 	
@@ -198,8 +109,6 @@ public class stressMethod {
 				Degeneration degeneration = gns.next();
 				double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 				double[] natCoordsInCartesian = aux.getCartesianPointCoords(naturalCoords).getVector();
-//				double r = this.geometricProperties(crackTipNaturalCoords, naturalCoords).get(0);
-//				double theta = this.geometricProperties(crackTipNaturalCoords, naturalCoords).get(1);
 				double r = this.geometricProperties(crackTipNaturalCoords, natCoordsInCartesian).get(0);
 				double theta = this.geometricProperties(crackTipNaturalCoords, natCoordsInCartesian).get(1);
 				theta = theta - theta0;
@@ -245,7 +154,6 @@ public class stressMethod {
 		ArrayList<Double> crackTipPoint = this.getCrackData().getCrackTipPoint();
 		for (int i = 0; i < this.getCrackTipElements().size(); i++) {
 			Element aux = this.getCrackTipElements().get(i);
-//			double[] crackTipNaturalCoords = aux.getNaturalCoords(new IPoint3d(this.getCrackTipPoint().get(0), this.getCrackTipPoint().get(1))).getCoords();
 			double[] crackTipNaturalCoords = {crackTipPoint.get(0), crackTipPoint.get(1)};
 			ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
 			while (gns.hasNext()) {
@@ -253,8 +161,6 @@ public class stressMethod {
 				Degeneration degeneration = gns.next();
 				double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 				double[] natCoordsInCartesian = aux.getCartesianPointCoords(naturalCoords).getVector();
-//				double r = this.geometricProperties(crackTipNaturalCoords, naturalCoords).get(0);
-//				double theta = this.geometricProperties(crackTipNaturalCoords, naturalCoords).get(1);
 				double r = this.geometricProperties(crackTipNaturalCoords, natCoordsInCartesian).get(0);
 				double theta = this.geometricProperties(crackTipNaturalCoords, natCoordsInCartesian).get(1);
 				IVector abc = aux.getPointDualInternalVariables(naturalCoords);
@@ -331,7 +237,6 @@ public class stressMethod {
 				}
 			}
 		}
-
 		// storing r and theta at ArrayList
 		ArrayList<Double> geoProp = new ArrayList<Double>();
 		geoProp.add(r);

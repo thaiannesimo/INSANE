@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.model.gfemModel.crackGrowth.SIFcalculator;
 
 import java.util.ArrayList;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
 
@@ -35,7 +36,7 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
  * @since June 2016
  */
 public class crackData {
-	private int crackMode;
+	private int[] crackModes;
 	private double analyticKI;
 	private double analyticKII;
 	private ArrayList<String> crackEdgeNodes = new ArrayList<String>();
@@ -43,6 +44,7 @@ public class crackData {
 	private double crackDirectionAngle;
 	private ArrayList<String> elementsIntersectedByCrack;
 	private Element crackTipElement;
+	private double integralRadiusMultiplier;
 		
 	
 	public ArrayList<Double> getCrackTipPoint() {
@@ -52,11 +54,11 @@ public class crackData {
 		this.crackTipPoint = crackTipPoint;
 	}
 	
-	public int getCrackMode() {
-		return crackMode;
+	public int[] getCrackModes() {
+		return crackModes;
 	}
-	public void setCrackMode(int crackMode) {
-		this.crackMode = crackMode;
+	public void setCrackModes(int[] crackModes) {
+		this.crackModes = crackModes;
 	}
 	
 	public double getAnalyticKI() {
@@ -93,11 +95,18 @@ public class crackData {
 	public void setElemIntersectedByCrack(ArrayList<String> elemIntersectedCrack) {
 		this.elementsIntersectedByCrack = elemIntersectedCrack;
 	}
-	public Element getCrackTipElement() {
+	public Element getCrackTipElement() {			
 		return crackTipElement;
 	}
 	public void setCrackTipElement(Element crackTipElement) {
 		this.crackTipElement = crackTipElement;
+	}
+	
+	public double getIntegralRadiusMultiplier() {
+		return integralRadiusMultiplier;
+	}
+	public void setIntegralRadiusMultiplier(double integralRadiusMultiplier) {
+		this.integralRadiusMultiplier = integralRadiusMultiplier;
 	}
 	
 }
