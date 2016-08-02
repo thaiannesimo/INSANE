@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /**
  * The mesh refinement class.
  * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
- * @since July, 2015.
+ * @since June, 2016.
  */
 public class LineBasedRefinement {
 
@@ -257,7 +257,9 @@ public class LineBasedRefinement {
 
 		//VariableDistanceBoundary boundary = new VariableDistanceBoundary(domain, pIni, pEnd, range, size, rate, smoothLevel);
 		VariableDistanceBoundary boundary = new VariableDistanceBoundary(domain, list, range, size, rate, smoothLevel);
-		boundary.divideBoundary();		
+		boundary.createBoundary();
+
+		
 
 		tEnd = new Date().getTime();
 		executionTime = (tEnd - tStart) / 1000.0;

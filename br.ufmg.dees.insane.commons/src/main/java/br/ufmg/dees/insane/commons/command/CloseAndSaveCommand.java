@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import java.beans.PropertyVetoException;
+
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.WindowConstants;
@@ -65,16 +67,28 @@ public class CloseAndSaveCommand implements Command {
 				this.parent.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);		
 			} else if (saveFile.getReturnVal() == JFileChooser.APPROVE_OPTION) {
 				this.parent.setVisible(false);
+				try {
+					this.parent.setIcon(true);
+				} catch (PropertyVetoException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
 				this.parent.dispose();
 				ModelList.getModelList().remove(this.parent.getView().getController().getModel().getId());
-			} 
+			}
 		} else if (result == JOptionPane.NO_OPTION) {
 			this.parent.setVisible(false);
+			try {
+				this.parent.setIcon(true);
+			} catch (PropertyVetoException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
 			this.parent.dispose();
 			ModelList.getModelList().remove(this.parent.getView().getController().getModel().getId());
 		} else if (result == JOptionPane.CANCEL_OPTION) {
 			this.parent.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
-		} 
+		}
 
 	}
 

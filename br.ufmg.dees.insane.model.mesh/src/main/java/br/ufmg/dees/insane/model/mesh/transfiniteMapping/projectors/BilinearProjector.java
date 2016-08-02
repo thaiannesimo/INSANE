@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 
 /**
-  * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since September, 2014.
  */
 public class BilinearProjector extends Projector {
@@ -62,12 +62,12 @@ public class BilinearProjector extends Projector {
 		c2.setVariableDiscrete(t, d2[0], d2[1]);
 		c3.setVariableDiscrete(h, d3[0], d3[1]);
 		c4.setVariableDiscrete(t, d4[0], d4[1]);
-		
-//		c1.setNParts(h);
-//		c2.setNParts(t);
-//		c3.setNParts(h);
-//		c4.setNParts(t);
-				
+
+		//		c1.setNParts(h);
+		//		c2.setNParts(t);
+		//		c3.setNParts(h);
+		//		c4.setNParts(t);
+
 		this.h = h;
 		this.t = t;
 		this.psi1 = c1.getDiscrete();

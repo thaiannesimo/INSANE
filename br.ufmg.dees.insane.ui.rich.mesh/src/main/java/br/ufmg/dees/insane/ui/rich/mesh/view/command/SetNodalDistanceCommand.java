@@ -50,10 +50,8 @@ public class SetNodalDistanceCommand implements Command {
 		controller.deSelectAll();
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see br.ufmg.dees.insane.commons.command.Command#execute()
+	/**
+	 * The execute method.
 	 */
 	public void execute() {
 
@@ -70,15 +68,15 @@ public class SetNodalDistanceCommand implements Command {
 
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.command.Command#undo()
+	/**
+	 * The undo method.
 	 */
 	public void undo() {
 
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.command.Command#redo()
+	/**
+	 * The redo method.
 	 */
 	public void redo() {
 

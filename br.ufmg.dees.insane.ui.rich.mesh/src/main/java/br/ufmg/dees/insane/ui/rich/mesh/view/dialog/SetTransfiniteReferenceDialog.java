@@ -74,7 +74,7 @@ public class SetTransfiniteReferenceDialog extends JDialog implements ActionList
 
 	// labels
 	private JLabel label1;
-	private JLabel label2;
+//	private JLabel label2;
 
 	// fields
 	private DecimalField fieldNumberOfDivisions;

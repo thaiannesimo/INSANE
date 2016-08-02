@@ -23,26 +23,27 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.constructors.TransfiniteMeshConstructor;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
 
 /**
- * @author 
- * 
+ * A class to perform the transfinite meshing.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since April, 2015.
  */
 public class DivideAndCreateMeshCommand implements Command {
 
 	private InternalInterface intFrame;
 	private Controller controller;
-	private DrawingArea da;
+//	private DrawingArea da;
 
 
 	/**
@@ -51,7 +52,7 @@ public class DivideAndCreateMeshCommand implements Command {
 	public DivideAndCreateMeshCommand(InternalInterface parent) {
 		this.intFrame = parent;
 		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		da = ((IView) intFrame.getView()).getDrawingArea();
+//		da = ((IView) intFrame.getView()).getDrawingArea();
 		controller.deSelectAll();
 	}
 
@@ -59,20 +60,6 @@ public class DivideAndCreateMeshCommand implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-
-//		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-//		da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-//		controller.deSelectAll();
-//		TransfiniteMeshConstructor transfiniteMeshConstructor = new TransfiniteMeshConstructor(controller.getModel());
-//		transfiniteMeshConstructor.generateMesh();
-//		intFrame.getView().getViewStateJOGL().getEdgeVisualizable().setMarkOn(false);
-//		controller.setModel(transfiniteMeshConstructor.getNewDataStructure());
-//		intFrame.getView().getViewStateJOGL().getFaceVisualizable().setRequiredTesselator(false);
-//		controller.deSelectAll();
-//		da.recompose();
-//		da.display();
-//		
-//		clearAll();
 		
 		HalfEdgeDataStructure original = controller.getModel();
 		
@@ -93,22 +80,22 @@ public class DivideAndCreateMeshCommand implements Command {
 	/**
 	 * Clears the initial variables.
 	 */
-	private void clearAll() {
+	public void clearAll() {
 		intFrame = null;
 		controller = null;
-		da = null;
+//		da = null;
 
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.command.Command#undo()
+	/**
+	 * The undo method.
 	 */
 	public void undo() {
 
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.command.Command#redo()
+	/**
+	 * The redo method.
 	 */
 	public void redo() {
 

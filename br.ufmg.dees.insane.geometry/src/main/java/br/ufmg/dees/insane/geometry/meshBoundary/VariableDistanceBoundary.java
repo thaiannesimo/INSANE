@@ -1,3 +1,29 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.geometry.meshBoundary;
 
 import java.util.ArrayList;
@@ -22,6 +48,19 @@ import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
+/**
+ * A class to represent the boundary of a plane region, witn differet node distances.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since February, 2015.
+ */
+/**
+ * @author gabriel
+ *
+ */
+/**
+ * @author gabriel
+ *
+ */
 public class VariableDistanceBoundary {
 
 	private HalfEdgeDataStructure originalDataStructure;
@@ -35,16 +74,19 @@ public class VariableDistanceBoundary {
 	private double innerTol = 0.75;
 	private double smoothLevel = 1.0;
 	private boolean exp = false;
-	//private IPoint3d pIni;
-	//private IPoint3d pEnd;
 	private double r;
 	private double size;
 	private double refRate;
 	private boolean lineBased;
 	private ArrayList<IPoint3d> line;
 
-
-	public VariableDistanceBoundary(HalfEdgeDataStructure dataStructure, boolean exp, double smoothLevel ) {
+	/**
+	 * The default constructor.
+	 * @param dataStructure The dataStructure to be set.
+	 * @param exp Defines the algorithm that calculates the size distribution function.
+	 * @param smoothLevel The smoothness level to be used in the size distribution function.
+	 */
+	public VariableDistanceBoundary(HalfEdgeDataStructure dataStructure, boolean exp, double smoothLevel) {
 		super();
 		this.originalDataStructure = dataStructure;
 		this.exp = exp;
@@ -61,7 +103,16 @@ public class VariableDistanceBoundary {
 		this.lineBased = false;
 	}
 
-	public VariableDistanceBoundary(HalfEdgeDataStructure dataStructure, ArrayList<IPoint3d> line, double r, double size, double refRate, double smoothLevel ) {
+	/**
+	 * The default constructor.
+	 * @param dataStructure The dataStructure to be set.
+	 * @param smoothLevel The smoothness level to be used in the size distribution function.
+	 * @param line The line used in the refinement.
+	 * @param r The range of the refinement.
+	 * @param size The average size of the mesh in he boundary.
+	 * @param refRate The refinement rate.
+	 */
+	public VariableDistanceBoundary(HalfEdgeDataStructure dataStructure, ArrayList<IPoint3d> line, double r, double size, double refRate, double smoothLevel) {
 		super();
 		this.originalDataStructure = dataStructure;
 		this.exp = false;
@@ -75,69 +126,151 @@ public class VariableDistanceBoundary {
 
 
 
+	/**
+	 * @return originalDataStructure
+	 */
 	public HalfEdgeDataStructure getOriginalDataStructure() {
 		return originalDataStructure;
 	}
 
 
+	/**
+	 * @param dataStructure 
+	 */
 	public void setOriginalDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.originalDataStructure = dataStructure;
 	}
 
 
+	/**
+	 * @return newDataStructure
+	 */
 	public HalfEdgeDataStructure getNewDataStructure() {
 		return newDataStructure;
 	}
 
 
+	/**
+	 * @return boundaryNodes
+	 */
 	public LinkedList<IPoint3d> getBoundaryNodes() {
 		return boundaryNodes;
 	}
 
 
+	/**
+	 * @return maxDist
+	 */
 	public double getMaxDist() {
 		return maxDist;
 	}
 
+	/**
+	 * @return minDist
+	 */
 	public double getMinDist() {
 		return minDist;
 	}	
 
 
+	/**
+	 * @return references
+	 */
 	public LinkedList<Vertex> getReferences() {
 		return references;
 	}
 
+	/**
+	 * @return tol
+	 */
 	public double getTol() {
 		return tol;
 	}
 
+	/**
+	 * @param tol 
+	 */
 	public void setTol(double tol) {
 		this.tol = tol;
 	}
 
+	/**
+	 * @return smoothLevel
+	 */
 	public double getSmoothLevel() {
 		return smoothLevel;
 	}
 
 
+	/**
+	 * @param smoothLevel 
+	 */
 	public void setSmoothLevel(double smoothLevel) {
 		this.smoothLevel = smoothLevel;
 	}
 
 
+	/**
+	 * @return exp
+	 */
 	public boolean isExp() {
 		return exp;
 	}
 
 
+	/**
+	 * @param exp 
+	 */
 	public void setExp(boolean exp) {
 		this.exp = exp;
 	}
 
 
+	/**
+	 * This method allows the creation of a boundary object without performing divisions.
+	 */
+	public void createBoundary() {
 
-	public void divideBoundary(){
+		if (!lineBased) {
+
+			minDist = (Double) references.get(0).getValue("nodalDistance");
+			maxDist = (Double) references.get(0).getValue("nodalDistance");
+			for (int i = 0; i < references.size(); i++) {
+				if (minDist > (Double) references.get(i).getValue("nodalDistance")) {
+					minDist = (Double) references.get(i).getValue("nodalDistance");
+				}
+				if (maxDist < (Double) references.get(i).getValue("nodalDistance")) {
+					maxDist = (Double) references.get(i).getValue("nodalDistance");
+				}
+			}
+			if (exp) {
+				refineNodalDistances(100);
+			}
+
+		} else {
+
+			minDist = size * refRate;
+			maxDist = size;
+
+		}
+
+		for (int i = 0; i < originalDataStructure.getVerticesList().size(); i++) {
+			boundaryNodes.add(originalDataStructure.getVerticesList().get(i).getCoords());
+		}
+
+		newDataStructure = new HalfEdgeDataStructure();
+		ConstructVertex opMV = new ConstructVertex(newDataStructure);
+		for (int i = 0; i < boundaryNodes.size(); i++) {
+			opMV.addVertex(boundaryNodes.get(i));
+		}
+
+	}
+
+
+	/**
+	 * The method that divides the boundary.
+	 */
+	public void divideBoundary() {
 
 		double l;
 
@@ -280,7 +413,7 @@ public class VariableDistanceBoundary {
 								|| candidate.distance(originalDataStructure.getVerticesList().getLast().getCoords()) < auxDist * innerTol)) {
 
 							add = true;
-							
+
 						} else {
 							add = false;
 						}							
@@ -347,7 +480,7 @@ public class VariableDistanceBoundary {
 						np = 1;
 					}
 				} catch (Exception e) {
-					
+
 				}
 
 
@@ -460,48 +593,6 @@ public class VariableDistanceBoundary {
 
 				}
 
-				//int cont = 0;
-
-				//				for (int k = 0; k <= np; k++) {
-				//					
-				//					IPoint3d candidate = new IPoint3d(curveList[i].getDiscrete()[k]);
-				//					double nd = getNodalDistance(candidate);
-				//					
-				//					boolean add = false;
-				//					
-				//					if (k == 0 || k == np) {
-				//						add = true;
-				//					}
-				//					
-				//					if (boundaryNodes.isEmpty()) {
-				//						add = true;
-				//					} else {
-				//						if (!(candidate.distance(boundaryNodes.getFirst()) < nd * percentageTol
-				//								|| candidate.distance(boundaryNodes.getLast()) < nd * percentageTol)) {
-				//							add = true;
-				//						} else {
-				//							add = false;
-				//						}
-				//					}
-				//					
-				//					for (int m = 0; m < cont - 1; m++) {
-				//						if (candidate.distance(boundaryNodes.get(boundaryNodes.size() - m - 1)) < nd) {
-				//							add = false;
-				//							break;
-				//						}
-				//					}
-				//					
-				//					if (k != 0 && k != np) {
-				//						for (int m = 0; m < originalDataStructure.getVerticesList().size(); m++) {
-				//							if (candidate.distance(originalDataStructure.getVerticesList().get(m).getCoords()) < nd) {
-				//								add = false;
-				//								break;
-				//							}
-				//						}
-				//					}
-
-
-
 				for (int k = 0; k <= np; k++) {
 
 					IPoint3d candidate = new IPoint3d(curveList[i].getDiscrete()[k]);
@@ -535,13 +626,6 @@ public class VariableDistanceBoundary {
 
 							add = true;
 
-							//							for (int j = 0; j < originalDataStructure.getVerticesList().size(); j++) {
-							//								if (candidate.distance(originalDataStructure.getVerticesList().get(j).getCoords()) < nd * innerTol * tol) {
-							//									add = false;
-							//									break;
-							//								}
-							//							}
-
 						} else {
 							add = false;
 						}							
@@ -549,7 +633,6 @@ public class VariableDistanceBoundary {
 
 					if (add) {
 						boundaryNodes.add(candidate);
-						//cont++;
 					}
 
 				}
@@ -571,14 +654,7 @@ public class VariableDistanceBoundary {
 			if (originalDataStructure.getVerticesList().get(i).isCtrlVertex()) {
 				add = false;
 			}
-			//			for (int j = 0; j < newDataStructure.getVerticesList().size(); j++) {
-			//				if (originalDataStructure.getVerticesList().get(i).getCoords().distance(newDataStructure.getVerticesList().get(j).getCoords()) < innerTol * tol * getNodalDistance(newDataStructure.getVerticesList().get(j).getCoords())) {
-			//					add = false;
-			//					if (!add) {
-			//						break;
-			//					}
-			//				}
-			//			}
+
 			if (add) {
 				add = checkBoundary(originalDataStructure.getVerticesList().get(i).getCoords());
 			}
@@ -607,7 +683,12 @@ public class VariableDistanceBoundary {
 
 	}
 
-	public double getNodalDistance(IPoint3d candidate){
+	/**
+	 * The method that contains the size distribution functions.
+	 * @param candidate The point of interest, where the function will be calculated.
+	 * @return The value of the function in the candidate point.
+	 */
+	public double getNodalDistance(IPoint3d candidate) {
 
 		double dist = 0.0;
 
@@ -654,17 +735,15 @@ public class VariableDistanceBoundary {
 			} else {
 				dist = (size * Math.pow(d, smoothLevel) + size * refRate * Math.pow(r - d, smoothLevel)) / Math.pow(r, smoothLevel);
 			}
-
-			//System.out.println("d = " + d);
-
-
 		}	
-
-		//System.out.println("f = " + dist);
 
 		return dist;
 	}
 
+	/**
+	 * This methods is responsible for altering the given reference values in the case of using the exponential size distribution function.
+	 * @param n Te number of iterations.
+	 */
 	public void refineNodalDistances(int n) {
 		for (int i = 0; i < references.size(); i++) {
 			double aux = (Double) references.get(i).getValue("nodalDistance");
@@ -774,13 +853,13 @@ public class VariableDistanceBoundary {
 						if (np == 0) {
 							np = 1;
 						}
-						
+
 						try {
 							if ((boolean) faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getValue("isInnerEdge")) {
 								np = 1;
 							}
 						} catch (Exception e) {
-							
+
 						}
 
 						IPoint3d pIni = faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getVStart().getCoords();
@@ -918,34 +997,14 @@ public class VariableDistanceBoundary {
 
 								add = true;
 
-								//								for (int j = 0; j < originalDataStructure.getVerticesList().size(); j++) {
-								//									if (candidate.distance(originalDataStructure.getVerticesList().get(j).getCoords()) < nd * innerTol * tol) {
-								//										add = false;
-								//										break;
-								//									}
-								//								}
 
 							} else {
 								add = false;
 							}						
 
-							//							for (int m = 0; m < cont; m++) {
-							//								if (candidate.distance(newDataStructure.getVerticesList().get(newDataStructure.getVerticesList().size() - m - 1)) < nd * percentageTol) {
-							//									add = false;
-							//									break;
-							//								}
-							//							}
-							//							if (k != 0 && k != np) {
-							//								for (int m = 0; m < originalDataStructure.getVerticesList().size(); m++) {
-							//									if (candidate.distance(originalDataStructure.getVerticesList().get(m).getCoords()) < nd * percentageTol) {
-							//										add = false;
-							//										break;
-							//									}
-							//								}
-							//							}
+
 							if (add) {
 								newDataStructure.getVerticesList().add(new Vertex("", candidate));
-								//cont++;
 							}
 
 						}
@@ -986,57 +1045,8 @@ public class VariableDistanceBoundary {
 		return ok;
 	}
 
-
-	//	/**
-	//	 * @param candidate The candidate
-	//	 * @return the distance to the reference line
-	//	 */
-	//	public double getDistanceToReferenceLine(IPoint3d candidate) {
-	//
-	//		if (pEnd == null) {
-	//
-	//			return pIni.distance(candidate);
-	//
-	//		} else {
-	//
-	//			double d;
-	//
-	//			IVector vEnd = new IVector(pEnd);
-	//			IVector vCand = new IVector(candidate);
-	//			IVector vIniNeg = new IVector(pIni);
-	//			vIniNeg.negate();
-	//			IVector vEndNeg = new IVector(pEnd);
-	//			vEndNeg.negate();
-	//
-	//			IVector aux1 = vEnd.add2(vIniNeg);
-	//			IVector aux2 = vCand.add2(vIniNeg);
-	//
-	//			double cos1 = aux1.dot(aux2) / (aux1.norm() * aux2.norm());
-	//
-	//			aux1.negate();
-	//			aux2 = vCand.add2(vEndNeg);
-	//
-	//			double cos2 = aux1.dot(aux2) / (aux1.norm() * aux2.norm());
-	//
-	//			//			System.out.println("\n\ncos1 = " + cos1);
-	//			//			System.out.println("cos2 = " + cos2);
-	//
-	//			if (cos1 < 0) {
-	//				d = candidate.distance(pIni);
-	//			} else if (cos2 < 0) {
-	//				d = candidate.distance(pEnd);
-	//			} else {
-	//				IVector aux3 = aux2.cross(aux1);
-	//				d = Math.sqrt(aux3.normSquared() / aux1.normSquared());
-	//			}
-	//
-	//			return d;
-	//		}
-	//
-	//	}
-
 	/**
-	 * @param candidate The candidate
+	 * @param candidate The candidate.
 	 * @return the distance to the reference line
 	 */
 	public double getDistanceToReferenceLine(IPoint3d candidate) {
@@ -1052,7 +1062,7 @@ public class VariableDistanceBoundary {
 			d = getDistanceToLine(candidate, line.get(0), line.get(1));
 
 			for (int i = 0; i < line.size() - 1; i++) {
-				double aux = getDistanceToLine(candidate, line.get(i), line.get(i+1));
+				double aux = getDistanceToLine(candidate, line.get(i), line.get(i + 1));
 				if (aux < d) {
 					d = aux;
 				}
@@ -1064,7 +1074,13 @@ public class VariableDistanceBoundary {
 	}
 
 
-	public double getDistanceToLine(IPoint3d candidate, IPoint3d p1, IPoint3d p2){
+	/**
+	 * @param candidate The candidate.
+	 * @param p1 
+	 * @param p2 
+	 * @return the distance to the reference line
+	 */
+	public double getDistanceToLine(IPoint3d candidate, IPoint3d p1, IPoint3d p2) {
 
 		if (p2 == null) {
 
@@ -1090,10 +1106,7 @@ public class VariableDistanceBoundary {
 			aux2 = vCand.add2(vEndNeg);
 
 			double cos2 = aux1.dot(aux2) / (aux1.norm() * aux2.norm());
-
-			//			System.out.println("\n\ncos1 = " + cos1);
-			//			System.out.println("cos2 = " + cos2);
-
+			
 			if (cos1 < 0) {
 				d = candidate.distance(p1);
 			} else if (cos2 < 0) {

@@ -1,3 +1,29 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.Dimension;
@@ -6,7 +32,6 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ResourceBundle;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
@@ -15,18 +40,22 @@ import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
+
+/**
+ * A class to perform let the user know that he mesh is being generated..
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since April, 2015.
+ */
 public class GeneratingCavendishhDialog extends JDialog implements ActionListener, Runnable {
 
+	private static final long serialVersionUID = 1L;
 	private CavendishDialog 					dlg;
 	private InternalInterface			intFrame;
-	private ResourceBundle				bundle;
+//	private ResourceBundle				bundle;
 
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
-	 */
-	/**
-	 * @param parent .
 	 * @param dlg .
 	 * @param modal .
 	 */
@@ -37,6 +66,10 @@ public class GeneratingCavendishhDialog extends JDialog implements ActionListene
 		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 	}
 
+	
+	/**
+	 * The ren method.
+	 */
 	public void run() {
 		initComponents();		
 	}
@@ -47,6 +80,9 @@ public class GeneratingCavendishhDialog extends JDialog implements ActionListene
 	// buttons
 	private JButton cancelButton;
 
+	/**
+	 * 
+	 */
 	public void initComponents() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
@@ -101,12 +137,12 @@ public class GeneratingCavendishhDialog extends JDialog implements ActionListene
 	 */
 	private void clearAll() {
 		intFrame = null;
-		bundle = null;
+//		bundle = null;
 
 	}
 
-	/* 
-	 * 
+	/**
+	 * @param e 
 	 */
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub

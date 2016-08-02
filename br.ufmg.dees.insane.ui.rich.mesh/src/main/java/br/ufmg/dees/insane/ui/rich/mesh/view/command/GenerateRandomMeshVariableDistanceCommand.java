@@ -23,25 +23,26 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DefineRefiningGenerateMeshDialog;
 
 /**
- * @author gabriel
- * 
+ * A class to perform the transfinite meshing.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since April, 2015.
  */
 public class GenerateRandomMeshVariableDistanceCommand implements Command {
 
 	private InternalInterface intFrame;
 	private Controller controller;
-	DrawingArea da;
+//	DrawingArea da;
 
 
 	/**
@@ -50,64 +51,42 @@ public class GenerateRandomMeshVariableDistanceCommand implements Command {
 	public GenerateRandomMeshVariableDistanceCommand(InternalInterface parent) {
 		this.intFrame = parent;
 		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		da = ((IView) intFrame.getView()).getDrawingArea();
+//		da = ((IView) intFrame.getView()).getDrawingArea();
 		controller.deSelectAll();
 	}
 
-	/*
-	 * (non-Javadoc)	 * 
-	 * @see br.ufmg.dees.insane.commons.command.Command#execute()
+	/**
+	 * The execute method.
 	 */
 	public void execute() {
 
 		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		da = ((IView) intFrame.getView()).getDrawingArea();
+//		da = ((IView) intFrame.getView()).getDrawingArea();
 		
 		DefineRefiningGenerateMeshDialog dlg = new DefineRefiningGenerateMeshDialog((InternalInterfacePlaneMesh) intFrame, false);
-		dlg.setVisible(true);
-		
-//		controller.deSelectAll();
-//		VariableDistanceBoundary boundary = new VariableDistanceBoundary(controller.getModel().getFacesList().getFirst(), controller.getModel(), true);
-//		boundary.divideBoundary();
-//		VariableDistanceCavendish cavendish = new VariableDistanceCavendish(boundary);
-//		cavendish.fillNodes();
-//		cavendish.fillHEDS();
-//		LinkedList<Vertex> inverted = new LinkedList<Vertex>();
-//		int i = cavendish.getNewDataStructure().getVerticesList().size() - 1;
-//		do {
-//			inverted.add(cavendish.getNewDataStructure().getVerticesList().get(i));
-//			i += -1;
-//		} while (i >= 0);
-//		Delaunay delaunay = new Delaunay(inverted);
-//		delaunay.compute();
-//		controller.setModel(delaunay.fillHalfEdge());
-//		intFrame.getView().getViewStateJOGL().getVertexStateVisualizable().setIsOn(false);
-//		controller.deSelectAll();
-//		da.recompose();
-//		da.display();
-//		clearAll();
+		dlg.setVisible(true);		
 
 	}
 	
-//	/**
-//	 * Clears the initial variables.
-//	 */
-//	private void clearAll() {
-//		intFrame = null;
-//		controller = null;
+	/**
+	 * Clears the initial variables.
+	 */
+	public void clearAll() {
+		intFrame = null;
+		controller = null;
 //		da = null;
-//
-//	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.command.Command#undo()
+	}
+
+	/**
+	 * The undo method.
 	 */
 	public void undo() {
 
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.command.Command#redo()
+	/**
+	 * The redo method.
 	 */
 	public void redo() {
 

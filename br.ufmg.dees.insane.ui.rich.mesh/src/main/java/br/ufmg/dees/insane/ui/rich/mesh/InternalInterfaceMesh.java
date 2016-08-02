@@ -79,7 +79,7 @@ public abstract class InternalInterfaceMesh extends InsaneInternalInterface impl
 	
 	/**
 	 * A method to return an instance of the InternalInterfaceMeshJOGL according to the Combinable type.
-	 * @param combinable The Combinable instance
+	 * @param intFrame The intFrame instance
 	 * @return the InternalInterfaceMeshJOGL instance
 	 */
 	public static InternalInterfaceMesh createInstance(InternalInterface intFrame) {

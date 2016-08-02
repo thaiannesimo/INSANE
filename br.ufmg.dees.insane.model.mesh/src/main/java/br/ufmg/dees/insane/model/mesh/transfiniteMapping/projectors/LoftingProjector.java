@@ -30,15 +30,15 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * @author gabriel
- *
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since September, 2014.
  */
 public class LoftingProjector extends Projector {
-	
+
 	private IPoint3d[] psi1;
 	private IPoint3d[] psi2;
 	private int t;
-	
+
 	/**
 	 * @param c1 
 	 * @param c2 
@@ -63,7 +63,7 @@ public class LoftingProjector extends Projector {
 		double x = (1 - v) * psi1[i].getX() + (v) * psi2[i].getX();
 		double y = (1 - v) * psi1[i].getY() + (v) * psi2[i].getY();
 		double z = (1 - v) * psi1[i].getX() + (v) * psi2[i].getX();
-		
+
 		IPoint3d node = new IPoint3d(x, y, z);		
 		return node;
 	}

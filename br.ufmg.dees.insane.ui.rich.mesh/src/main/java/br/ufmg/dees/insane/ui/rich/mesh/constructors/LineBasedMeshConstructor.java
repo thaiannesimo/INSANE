@@ -80,7 +80,18 @@ public class LineBasedMeshConstructor implements Runnable {
 		this.smoothLevel = smoothLevel;
 
 	}
-
+	
+	
+	/**
+	 * Another constructor.
+	 * @param controller The controller to be set.
+	 * @param originalMesh The originalMesh to be set.
+	 * @param edge The edge to be set.
+	 * @param range The range of the refinement.
+	 * @param size The size of the mesh.
+	 * @param rate The rate of the refinement.
+	 * @param smoothLevel The smoothLevel to be set.
+	 */	
 	public LineBasedMeshConstructor(Controller controller, HalfEdgeDataStructure originalMesh, Edge edge, double range, double size, double rate, double smoothLevel) {
 		super();
 		this.controller = controller;

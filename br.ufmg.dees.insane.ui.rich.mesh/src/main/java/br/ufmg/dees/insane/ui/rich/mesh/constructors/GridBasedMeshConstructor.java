@@ -42,7 +42,7 @@ public class GridBasedMeshConstructor implements Runnable {
 	private Controller controller;
 	private HalfEdgeDataStructure originalDataStructure = null;
 	private HalfEdgeDataStructure newDataStructure = null;
-	private Face initial;
+//	private Face initial;
 	private double elementSize;
 	private boolean hex;
 	private GeneratingMeshDialog dlg = null;
@@ -59,7 +59,7 @@ public class GridBasedMeshConstructor implements Runnable {
 		super();
 		this.controller = controller;
 		this.originalDataStructure = originalDataStructure;
-		this.initial = initial;
+//		this.initial = initial;
 		this.elementSize = elementSize;
 		this.hex = hex;
 	}

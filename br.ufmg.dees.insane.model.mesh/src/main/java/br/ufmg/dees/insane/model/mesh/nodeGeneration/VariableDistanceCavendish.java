@@ -1,3 +1,29 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.model.mesh.nodeGeneration;
 
 import java.util.LinkedList;
@@ -8,6 +34,11 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.Construct
 import br.ufmg.dees.insane.geometry.meshBoundary.VariableDistanceBoundary;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+/**
+ * This is the class responsible for generating randomly distributed nodes with a variable average distance between them into a given two dimensional region.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since February, 2015.
+ */
 public class VariableDistanceCavendish {
 
 	private double d;
@@ -20,6 +51,9 @@ public class VariableDistanceCavendish {
 	private LinkedList<Vertex> references = new LinkedList<Vertex>();
 	private int initialNodeNumber;
 
+	/**
+	 * @param boundary The boundary
+	 */
 	public VariableDistanceCavendish(VariableDistanceBoundary boundary) {
 		super();
 		this.tol = boundary.getTol();
@@ -38,78 +72,116 @@ public class VariableDistanceCavendish {
 
 
 
+	/**
+	 * @return d
+	 */
 	public double getD() {
 		return d;
 	}
 
 
 
+	/**
+	 * @param d 
+	 */
 	public void setD(double d) {
 		this.d = d;
 	}
 
 
 
+	/**
+	 * @return attemptsTol
+	 */
 	public int getAttemptsTol() {
 		return attemptsTol;
 	}
 
 
 
+	/**
+	 * @param attemptsTol 
+	 */
 	public void setAttemptsTol(int attemptsTol) {
 		this.attemptsTol = attemptsTol;
 	}
 
 
 
+	/**
+	 * @return tol
+	 */
 	public double getPercentageTol() {
 		return tol;
 	}
 
 
 
+	/**
+	 * @param percentageTol 
+	 */
 	public void setPercentageTol(double percentageTol) {
 		this.tol = percentageTol;
 	}
 
 
 
+	/**
+	 * @return newDataStructure
+	 */
 	public HalfEdgeDataStructure getNewDataStructure() {
 		return newDataStructure;
 	}
 
 
 
+	/**
+	 * @param newDataStructure 
+	 */
 	public void setNewDataStructure(HalfEdgeDataStructure newDataStructure) {
 		this.newDataStructure = newDataStructure;
 	}
 
 
 
+	/**
+	 * @return boundaryNodes
+	 */
 	public LinkedList<IPoint3d> getBoundary() {
 		return boundaryNodes;
 	}
 
 
 
+	/**
+	 * @param boundary 
+	 */
 	public void setBoundary(LinkedList<IPoint3d> boundary) {
 		this.boundaryNodes = boundary;
 	}
 
 
 
+	/**
+	 * @return nodes
+	 */
 	public LinkedList<IPoint3d> getNodes() {
 		return nodes;
 	}
 
 
 
+	/**
+	 * @param nodes 
+	 */
 	public void setNodes(LinkedList<IPoint3d> nodes) {
 		this.nodes = nodes;
 	}
 
 
-
+	/**
+	 * This method generates the internal nodes.
+	 */
 	public void fillNodes() {
 
 		double xMin = boundaryNodes.get(0).getX();
@@ -139,16 +211,16 @@ public class VariableDistanceCavendish {
 		int cont = 0;
 
 		do {
-			
+
 			Double[] aux = new Double[2];				
 			aux[0] = (double) cont;
 			aux[1] = dx;
 			num.add(aux);
 			double dYMin = 0.0;
-			
+
 			cont = 0;
 			dy = yMin;			
-			
+
 			do {				
 
 				double ndDx = boundary.getNodalDistance(new IPoint3d(dx, dy));
@@ -163,33 +235,33 @@ public class VariableDistanceCavendish {
 						it += 1;
 					} while (dBack > dx - ndDx && it <= num.size());
 				}
-				
+
 				if (dy == yMin) {
 					dYMin = ndDx;
 				} else if (ndDx < dYMin) {
 					dYMin = ndDx;
 				}
-				
+
 				int attempts = 0;
-				
+
 				while (attempts < attemptsTol) {
-					
+
 					double xAl = dx + (d * tol * Math.random() / 2.0);
 					double yAl = dy + (d * tol * Math.random() / 2.0);
 					IPoint3d candidate = new IPoint3d(xAl, yAl);
 					double nd = boundary.getNodalDistance(candidate);
-					
+
 					if (boundary.checkBoundary(candidate)) {
-						
+
 						boolean ok = true;
-						
+
 						for (int i = 0; i < initialNodeNumber; i++) {
 							if (candidate.distance(nodes.get(i)) < nd) {
 								ok = false;
 								break;
 							}
 						}
-						
+
 						if (ok) {
 							for (int i = nodes.size() - back - cont - 2; i < nodes.size(); i++) {
 								if (candidate.distance(nodes.get(i)) < nd * tol) {
@@ -198,36 +270,36 @@ public class VariableDistanceCavendish {
 								}
 							}
 						}
-						
+
 						if (ok) {
 							nodes.add(candidate);
 							cont++;
 							break;
 						}
 					}
-					
-					
-					
+
+
+
 					attempts++;
-					
+
 				}
-				
+
 				//dy += ndDx * tol  / 2.0;
 				dy += d / (Math.sqrt(2.0));
-				
+
 			} while (dy < yMax);
-			
+
 			//dx += dYMin * tol  / 2.0;
 			dx += d / (Math.sqrt(2.0));
-			
+
 		} while (dx < xMax);
-		
+
 	}
 
 
-
-
-
+	/**
+	 * @return newDataStructure
+	 */
 	public HalfEdgeDataStructure fillHEDS() {
 		newDataStructure = new HalfEdgeDataStructure();
 		ConstructVertex opMV = new ConstructVertex(newDataStructure);
@@ -236,5 +308,5 @@ public class VariableDistanceCavendish {
 		}		
 		return newDataStructure;
 	}
-	
+
 }

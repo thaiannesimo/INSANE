@@ -37,126 +37,126 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since July, 2015.
  */
-public class PBRefinementMeshConstructor implements Runnable {
+public class PBRefinementMeshConstructor{ //implements Runnable {
 
-	private Controller controller;
-	private HalfEdgeDataStructure originalDataStructure = null;
-	private HalfEdgeDataStructure originalMesh = null;
-	private HalfEdgeDataStructure newDataStructure = null;
-	private IPoint3d center;
-	private double range;
-	private double rate;
-	private double smoothLevel;
-	private boolean exp;
-	private GeneratingMeshDialog dlg = null;
-
-	/**
-	 * The default constructor.
-	 * @param controller The controller to be set.
-	 * @param originalMesh The originalMesh to be set.
-	 * @param center The refinement point.
-	 * @param range The range of the refinement.
-	 * @param rate The rate of the refinement.
-	 * @param exp The boolean to set the refining method.
-	 */
-	public PBRefinementMeshConstructor(Controller controller, HalfEdgeDataStructure originalMesh, IPoint3d center, double range, double rate, boolean exp, double smoothLevel) {
-		super();
-		this.controller = controller;
-		this.originalMesh = originalMesh;
-		if (originalMesh.getValues().containsKey("originalDataStructure")) {
-			originalDataStructure = (HalfEdgeDataStructure) originalMesh.getValue("originalDataStructure");
-		} else {
-			originalDataStructure = originalMesh;
-		}
-		this.center = center;
-		this.range = range;
-		this.rate = rate;
-		this.exp = exp;		
-		this.smoothLevel = smoothLevel;
-
-	}
-
-	/**
-	 * @param dlg The associated dialog to be set.
-	 */
-	public void setDlg(GeneratingMeshDialog dlg) {
-		this.dlg = dlg;
-	}
-
-	/**
-	 * @return originalDataStructure
-	 */
-	public HalfEdgeDataStructure getOriginalDataStructure() {
-		return originalDataStructure;
-	}
-
-	/**
-	 * @return newDataStructure
-	 */
-	public HalfEdgeDataStructure getNewDataStructure() {
-		return newDataStructure;
-	}
-
-	/**
-	 * A method to call the mesh generator and the dialog.
-	 */
-	@SuppressWarnings("deprecation")
-	public void generateMeshWithDialog() {
-
-		Thread threadDlg = new Thread(dlg);
-
-		try {		
-
-			dlg.run();
-
-		} catch (Exception e) {
-			// TODO: handle exception
-
-			generateMesh();
-			controller.setModel(newDataStructure);
-			controller.getModel().setValue("originalDataStructure", originalDataStructure);
-			controller.getModel().setValue("originalmesh", originalMesh);
-			controller.getModel().setValue("smooth", smoothLevel);
-
-			controller.deSelectAll();
-			controller.getView().getDrawingArea().recompose();
-			controller.getView().getDrawingArea().display();
-
-
-
-			try {
-				dlg.dispose();
-				threadDlg.stop();
-			} catch (Exception e2) {
-				// TODO: handle exception
-			}
-
-		}
-	}
-
-
-	/**
-	 * A method to refine the mesh.
-	 */
-	public void generateMesh() {
-
-		PointBasedRefinement pbr = new PointBasedRefinement(originalMesh, center, range, rate, exp, smoothLevel);
-		pbr.refineMesh();
-		newDataStructure = pbr.getNewDataStructure();
-
-	}
-
-
-	/**
-	 * The run method.
-	 */
-	public void run() {
-		if (dlg == null) {
-			generateMesh();
-		} else {
-			generateMeshWithDialog();
-
-		}
-	}
+//	private Controller controller;
+//	private HalfEdgeDataStructure originalDataStructure = null;
+//	private HalfEdgeDataStructure originalMesh = null;
+//	private HalfEdgeDataStructure newDataStructure = null;
+//	private IPoint3d center;
+//	private double range;
+//	private double rate;
+//	private double smoothLevel;
+//	private boolean exp;
+//	private GeneratingMeshDialog dlg = null;
+//
+//	/**
+//	 * The default constructor.
+//	 * @param controller The controller to be set.
+//	 * @param originalMesh The originalMesh to be set.
+//	 * @param center The refinement point.
+//	 * @param range The range of the refinement.
+//	 * @param rate The rate of the refinement.
+//	 * @param exp The boolean to set the refining method.
+//	 */
+//	public PBRefinementMeshConstructor(Controller controller, HalfEdgeDataStructure originalMesh, IPoint3d center, double range, double rate, boolean exp, double smoothLevel) {
+//		super();
+//		this.controller = controller;
+//		this.originalMesh = originalMesh;
+//		if (originalMesh.getValues().containsKey("originalDataStructure")) {
+//			originalDataStructure = (HalfEdgeDataStructure) originalMesh.getValue("originalDataStructure");
+//		} else {
+//			originalDataStructure = originalMesh;
+//		}
+//		this.center = center;
+//		this.range = range;
+//		this.rate = rate;
+//		this.exp = exp;		
+//		this.smoothLevel = smoothLevel;
+//
+//	}
+//
+//	/**
+//	 * @param dlg The associated dialog to be set.
+//	 */
+//	public void setDlg(GeneratingMeshDialog dlg) {
+//		this.dlg = dlg;
+//	}
+//
+//	/**
+//	 * @return originalDataStructure
+//	 */
+//	public HalfEdgeDataStructure getOriginalDataStructure() {
+//		return originalDataStructure;
+//	}
+//
+//	/**
+//	 * @return newDataStructure
+//	 */
+//	public HalfEdgeDataStructure getNewDataStructure() {
+//		return newDataStructure;
+//	}
+//
+//	/**
+//	 * A method to call the mesh generator and the dialog.
+//	 */
+//	@SuppressWarnings("deprecation")
+//	public void generateMeshWithDialog() {
+//
+//		Thread threadDlg = new Thread(dlg);
+//
+//		try {		
+//
+//			dlg.run();
+//
+//		} catch (Exception e) {
+//			// TODO: handle exception
+//
+//			generateMesh();
+//			controller.setModel(newDataStructure);
+//			controller.getModel().setValue("originalDataStructure", originalDataStructure);
+//			controller.getModel().setValue("originalmesh", originalMesh);
+//			controller.getModel().setValue("smooth", smoothLevel);
+//
+//			controller.deSelectAll();
+//			controller.getView().getDrawingArea().recompose();
+//			controller.getView().getDrawingArea().display();
+//
+//
+//
+//			try {
+//				dlg.dispose();
+//				threadDlg.stop();
+//			} catch (Exception e2) {
+//				// TODO: handle exception
+//			}
+//
+//		}
+//	}
+//
+//
+//	/**
+//	 * A method to refine the mesh.
+//	 */
+//	public void generateMesh() {
+//
+//		PointBasedRefinement pbr = new PointBasedRefinement(originalMesh, center, range, rate, exp, smoothLevel);
+//		pbr.refineMesh();
+//		newDataStructure = pbr.getNewDataStructure();
+//
+//	}
+//
+//
+//	/**
+//	 * The run method.
+//	 */
+//	public void run() {
+//		if (dlg == null) {
+//			generateMesh();
+//		} else {
+//			generateMeshWithDialog();
+//
+//		}
+//	}
 
 }

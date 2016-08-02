@@ -25,6 +25,10 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import java.beans.PropertyVetoException;
+
+import javax.swing.JInternalFrame;
+
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
@@ -56,7 +60,20 @@ public class CloseCommand implements Command {
      * Closes the current model.
      */
     public void execute() {
-    	((InsaneInterface) intFrame.getOwner()).getDesktop().getSelectedFrame().dispose();
+    	JInternalFrame interAux = ((InsaneInterface) intFrame.getOwner()).getDesktop().getSelectedFrame();
+    	try {
+			interAux.setIcon(true);
+		} catch (PropertyVetoException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
+    	interAux.dispose();
+    	try {
+			((InsaneInterface) intFrame.getOwner()).getDesktop().getAllFrames()[0].setSelected(true);
+		} catch (PropertyVetoException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
     	((InsaneInterface) intFrame.getOwner()).getStatusBar().disableStateButtons();
     	((InsaneInterface) intFrame.getOwner()).getItemClose().setCommand(new DoesNothingCommand());
     	((InsaneInterface) intFrame.getOwner()).getItemSave().setCommand(new DoesNothingCommand());

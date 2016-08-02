@@ -33,24 +33,19 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
-import java.util.ResourceBundle;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.WindowConstants;
 
-import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 
 /**
- * @author gabriel
- * 
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since April, 2015.
  */
 public class GridBasedDialog extends JDialog implements ActionListener {
 
@@ -58,7 +53,7 @@ public class GridBasedDialog extends JDialog implements ActionListener {
 
 	// labels
 	private JLabel label1;
-	private JLabel label2;
+//	private JLabel label2;
 
 	// fields
 	private DecimalField fieldElementSize;
@@ -68,12 +63,12 @@ public class GridBasedDialog extends JDialog implements ActionListener {
 	private JButton closeButton;
 
 	private InternalInterface intFrame;
-	private HalfEdgeDataStructure dataStructure;
-	private Controller controller;
-	private DrawingArea da;
-	private ResourceBundle bundle;
+//	private HalfEdgeDataStructure dataStructure;
+//	private Controller controller;
+//	private DrawingArea da;
+//	private ResourceBundle bundle;
 	private double elementSize;
-	private GridBasedDialog thisObject;
+//	private GridBasedDialog thisObject;
 
 
 	/**
@@ -85,11 +80,11 @@ public class GridBasedDialog extends JDialog implements ActionListener {
 		super(parent.getOwner(), modal);
 		clearAll();
 		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		this.da = ((IView) intFrame.getView()).getDrawingArea();
-		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-		thisObject = this;
+//		this.controller = (Controller) ((IView) intFrame.getView()).getController();
+//		this.da = ((IView) intFrame.getView()).getDrawingArea();
+//		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
+//		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+//		thisObject = this;
 		initComponents();
 	}
 
@@ -176,7 +171,7 @@ public class GridBasedDialog extends JDialog implements ActionListener {
 
 		// close button
 		closeButton = new JButton();
-		closeButton.setText(bundle.getString("dlgClose"));
+		closeButton.setText("Cancel");
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
 		closeButton.setBounds(180, 105, 80, 25);
@@ -201,10 +196,10 @@ public class GridBasedDialog extends JDialog implements ActionListener {
 	 */
 	private void clearAll() {
 		intFrame = null;
-		dataStructure = null;
-		controller = null;
-		da = null;
-		bundle = null;
+//		dataStructure = null;
+//		controller = null;
+//		da = null;
+//		bundle = null;
 		elementSize = 0;
 
 	}

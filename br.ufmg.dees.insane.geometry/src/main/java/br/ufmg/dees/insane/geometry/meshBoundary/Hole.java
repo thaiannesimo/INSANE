@@ -71,27 +71,3 @@ public class Hole {
 		return !p.isPointInPolygon(boundaryNodes);
 	}	
 }
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	

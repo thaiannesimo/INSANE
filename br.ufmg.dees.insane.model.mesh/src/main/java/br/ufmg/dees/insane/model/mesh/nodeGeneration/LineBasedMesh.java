@@ -27,11 +27,9 @@
 package br.ufmg.dees.insane.model.mesh.nodeGeneration;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.ConstrainedDelaunay;
-import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.Delaunay;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -143,28 +141,26 @@ public class LineBasedMesh extends Mesh {
 	 */
 	public void generateMesh() {
 
-		double tStart = new Date().getTime();	
+//		double tStart = new Date().getTime();	
 
 		VariableDistanceBoundary boundary = new VariableDistanceBoundary(originalDataStructure, list, range, size, rate, smoothLevel);
 		boundary.divideBoundary();
 
-		double tEnd = new Date().getTime();
-		double executionTime = (tEnd - tStart) / 1000.0;
-		System.out.println("boundary: " + executionTime);
+//		double tEnd = new Date().getTime();
+//		double executionTime = (tEnd - tStart) / 1000.0;
+//		System.out.println("boundary: " + executionTime);
 
-		tStart = new Date().getTime();
+//		tStart = new Date().getTime();
 
 		VariableDistanceCavendish cavendish = new VariableDistanceCavendish(boundary);
 		cavendish.fillNodes();
 		cavendish.fillHEDS();
 
-		//controller.setModel(cavendish.getNewDataStructure());
+//		tEnd = new Date().getTime();
+//		executionTime = (tEnd - tStart) / 1000.0;
+//		System.out.println("cavendish: " + executionTime);
 
-		tEnd = new Date().getTime();
-		executionTime = (tEnd - tStart) / 1000.0;
-		System.out.println("cavendish: " + executionTime);
-
-		tStart = new Date().getTime();
+//		tStart = new Date().getTime();
 
 		LinkedList<Vertex> inverted = new LinkedList<Vertex>();
 		int i = cavendish.getNewDataStructure().getVerticesList().size() - 1;
@@ -173,11 +169,11 @@ public class LineBasedMesh extends Mesh {
 			i += -1;
 		} while (i >= 0);
 
-		tEnd = new Date().getTime();
-		executionTime = (tEnd - tStart) / 1000.0;
-		System.out.println("invert: " + executionTime);
+//		tEnd = new Date().getTime();
+//		executionTime = (tEnd - tStart) / 1000.0;
+//		System.out.println("invert: " + executionTime);
 
-		tStart = new Date().getTime();
+//		tStart = new Date().getTime();
 
 		double tol = boundary.getMinDist() * 0.000000001;
 		ConstrainedDelaunay delaunay = new ConstrainedDelaunay(inverted);
@@ -185,18 +181,18 @@ public class LineBasedMesh extends Mesh {
 		delaunay.compute();
 
 
-		tEnd = new Date().getTime();
-		executionTime = (tEnd - tStart) / 1000.0;
-		System.out.println("delaunay: " + executionTime);
+//		tEnd = new Date().getTime();
+//		executionTime = (tEnd - tStart) / 1000.0;
+//		System.out.println("delaunay: " + executionTime);
 
-		tStart = new Date().getTime();
+//		tStart = new Date().getTime();
 
 		delaunay.applyBoundaryRestrictions(boundary);
 		newDataStructure = delaunay.fillHalfEdge();
 
-		tEnd = new Date().getTime();
-		executionTime = (tEnd - tStart) / 1000.0;
-		System.out.println("remove: " + executionTime);
+//		tEnd = new Date().getTime();
+//		executionTime = (tEnd - tStart) / 1000.0;
+//		System.out.println("remove: " + executionTime);
 
 
 	}

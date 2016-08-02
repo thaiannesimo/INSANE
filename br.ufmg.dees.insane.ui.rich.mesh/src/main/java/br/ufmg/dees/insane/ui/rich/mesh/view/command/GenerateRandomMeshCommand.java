@@ -28,19 +28,19 @@ package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.CavendishDialog;
 
 /**
- * @author gabriel
- * 
+ * A class to perform the transfinite meshing.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since April, 2015.
  */
 public class GenerateRandomMeshCommand implements Command {
 
 	private InternalInterface intFrame;
 	private Controller controller;
-	DrawingArea da;
+//	DrawingArea da;
 
 
 	/**
@@ -49,13 +49,12 @@ public class GenerateRandomMeshCommand implements Command {
 	public GenerateRandomMeshCommand(InternalInterface parent) {
 		this.intFrame = parent;
 		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		da = ((IView) intFrame.getView()).getDrawingArea();
+//		da = ((IView) intFrame.getView()).getDrawingArea();
 		controller.deSelectAll();
 	}
 
-	/*
-	 * (non-Javadoc)	 * 
-	 * @see br.ufmg.dees.insane.commons.command.Command#execute()
+	/**
+	 * The execute method.
 	 */
 	public void execute() {
 		CavendishDialog dlg = new CavendishDialog(intFrame, false);
@@ -63,25 +62,25 @@ public class GenerateRandomMeshCommand implements Command {
 		
 	}
 	
-//	/**
-//	 * Clears the initial variables.
-//	 */
-//	private void clearAll() {
-//		intFrame = null;
-//		controller = null;
+	/**
+	 * Clears the initial variables.
+	 */
+	public void clearAll() {
+		intFrame = null;
+		controller = null;
 //		da = null;
-//
-//	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.command.Command#undo()
+	}
+
+	/**
+	 * The undo method.
 	 */
 	public void undo() {
 
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.command.Command#redo()
+	/**
+	 * The redo method.
 	 */
 	public void redo() {
 
