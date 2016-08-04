@@ -26,16 +26,16 @@ package br.ufmg.dees.insane.draw;
  */
 
 
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import com.jogamp.opengl.GL2;
+
 import java.awt.Color;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
-
-import com.jogamp.opengl.GL2;
-
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna

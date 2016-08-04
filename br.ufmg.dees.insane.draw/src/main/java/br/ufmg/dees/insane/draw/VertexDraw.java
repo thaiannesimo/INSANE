@@ -1,4 +1,3 @@
-package br.ufmg.dees.insane.draw;
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
@@ -25,18 +24,19 @@ package br.ufmg.dees.insane.draw;
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
+package br.ufmg.dees.insane.draw;
+
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import com.jogamp.opengl.GL2;
 
 import java.awt.Point;
 import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.Shape;
 import java.awt.geom.GeneralPath;
-
-import com.jogamp.opengl.GL2;
-
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author Samuel Silva Penna
