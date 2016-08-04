@@ -25,20 +25,20 @@
  */
 package br.ufmg.dees.insane.assembler;
 
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
+import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
+
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.TreeSet;
-
-import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.ElementNode;
-import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
-import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.SparseMatrix;
 
 /**
  * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F partitioned in the form. <br>

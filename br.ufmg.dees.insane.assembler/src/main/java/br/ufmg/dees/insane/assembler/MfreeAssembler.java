@@ -25,29 +25,29 @@
  */
 package br.ufmg.dees.insane.assembler;
 
+import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.BarCell;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.HexahedralCell;
+import br.ufmg.dees.insane.model.femmodel.element.NodalIntegrationCell;
+import br.ufmg.dees.insane.model.femmodel.element.QuadrilateralCell;
+import br.ufmg.dees.insane.model.femmodel.element.TriangularCell;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
+import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
+import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
+
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.TreeSet;
-
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femModel.element.BarCell;
-import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
-import br.ufmg.dees.insane.model.femModel.element.NodalIntegrationCell;
-import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
-import br.ufmg.dees.insane.model.femModel.element.TriangularCell;
-import br.ufmg.dees.insane.model.femModel.node.ElementNode;
-import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
-import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
-import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
-import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
 /**
  * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F 
@@ -1047,7 +1047,7 @@ public class MfreeAssembler extends FemAssembler {
 		} else {
 			IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
 			ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
-			//		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+			//		ListIterator<Element> elements = femmodel.getElementsList().listIterator();
 			while (elements.hasNext()) {
 				Element element = elements.next();
 				int[] redEquations = this.getElementEquations(element);
@@ -1077,7 +1077,7 @@ public class MfreeAssembler extends FemAssembler {
 		} else {
 			IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
 			ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
-			//		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+			//		ListIterator<Element> elements = femmodel.getElementsList().listIterator();
 			while (elements.hasNext()) {
 				Element element = elements.next();
 				int[] redEquations = this.getElementEquations(element);
@@ -1107,7 +1107,7 @@ public class MfreeAssembler extends FemAssembler {
 		} else {
 			IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
 			ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
-			//		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+			//		ListIterator<Element> elements = femmodel.getElementsList().listIterator();
 			while (elements.hasNext()) {
 				Element element = elements.next();
 				int[] redEquations = this.getElementEquations(element);
@@ -1190,7 +1190,7 @@ public class MfreeAssembler extends FemAssembler {
 		} else {
 			IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
 			ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
-			//		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+			//		ListIterator<Element> elements = femmodel.getElementsList().listIterator();
 			while (elements.hasNext()) {
 				Element element = elements.next();
 				int[] redEquations = this.getElementEquations(element);
@@ -1220,7 +1220,7 @@ public class MfreeAssembler extends FemAssembler {
 		} else {
 			IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
 			ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
-			//		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+			//		ListIterator<Element> elements = femmodel.getElementsList().listIterator();
 			while (elements.hasNext()) {
 				Element element = elements.next();
 				int[] redEquations = this.getElementEquations(element);
@@ -1249,7 +1249,7 @@ public class MfreeAssembler extends FemAssembler {
 		} else {
 			IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
 			ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
-			//		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+			//		ListIterator<Element> elements = femmodel.getElementsList().listIterator();
 			while (elements.hasNext()) {
 				Element element = elements.next();
 				int[] redEquations = this.getElementEquations(element);

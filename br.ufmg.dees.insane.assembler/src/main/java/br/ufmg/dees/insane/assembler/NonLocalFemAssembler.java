@@ -25,18 +25,18 @@
  */
 package br.ufmg.dees.insane.assembler;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonlocal.NonLocalApproach;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.NonLocalApproach;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * @author Samuel Silva Penna
@@ -56,7 +56,7 @@ public class NonLocalFemAssembler extends FemAssembler {
 
 	/**
 	 * @throws Exception e
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.NonLocalApproach#updateNonLocalVariables()
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonlocal.NonLocalApproach#updateNonLocalVariables()
 	 */
 	public void updateLocalVariables() throws Exception {
 		// atualiza as deformacoes, contudo, estas nao sao necessariamente as

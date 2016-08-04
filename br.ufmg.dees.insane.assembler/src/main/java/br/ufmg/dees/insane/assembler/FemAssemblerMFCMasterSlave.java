@@ -25,12 +25,11 @@
  */
 package br.ufmg.dees.insane.assembler;
 
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import java.util.ArrayList;
 import java.util.ListIterator;
-
-import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class that extends the FemAssembler class, in order to introduce 
