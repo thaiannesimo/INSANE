@@ -24,34 +24,43 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.assembler.bemDiagonalEvaluation;
+package br.ufmg.dees.insane.assembler.bemdiagonalevaluation;
 
 import br.ufmg.dees.insane.assembler.BemImplicit;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-/** The BemImplicitAdapter abstract class.
- * @since January 2014 */
+/**
+ * The BemImplicitAdapter abstract class.
+ * 
+ * @since January 2014
+ */
 public abstract class BemImplicitAdapter {
 
-	/**@param assembler A BemImplicit.
-	 * @param c A IMatrix.
-	 * @param p A IVector.
-	 * @return A IVector. */
-	public abstract IVector evaluateStrainSolutionVectorDueToP(BemImplicit assembler, IMatrix c, IVector p);
+  /**
+   * @param assembler A BemImplicit.
+   * @param c A IMatrix.
+   * @param p A IVector.
+   * @return A IVector.
+   */
+  public abstract IVector evaluateStrainSolutionVectorDueToP(BemImplicit assembler, IMatrix c,
+      IVector p);
 
-	/**@param assembler A BemImplicit.
-	 * @param c A IMatrix.
-	 * @param deq A IVector.
-	 * @return A IVector. */
-	public abstract IVector evaluateStrainSolutionVectorDueToQ(BemImplicit assembler, IMatrix c, IVector deq);
+  /**
+   * @param assembler A BemImplicit.
+   * @param c A IMatrix.
+   * @param deq A IVector.
+   * @return A IVector.
+   */
+  public abstract IVector evaluateStrainSolutionVectorDueToQ(BemImplicit assembler, IMatrix c,
+      IVector deq);
 
-	/**@param assembler A BemImplicit.
-	 * @param iCuu A IMatrix.
-	 * @param ep A IVector.
-	 * @return A IVector. */
-	public abstract IVector getInitalStressDueToP(BemImplicit assembler, IMatrix iCuu, IVector ep);
+  /**
+   * @param assembler A BemImplicit.
+   * @param iCuu A IMatrix.
+   * @param ep A IVector.
+   * @return A IVector.
+   */
+  public abstract IVector getInitalStressDueToP(BemImplicit assembler, IMatrix iCuu, IVector ep);
 
 }
-
-

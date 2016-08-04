@@ -24,42 +24,50 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.assembler.bemDiagonalEvaluation;
+package br.ufmg.dees.insane.assembler.bemdiagonalevaluation;
+
+import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
+import br.ufmg.dees.insane.model.bemmodel.integration.BemRegularIntegrator;
+import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
+import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.model.bemModel.element.BemElement;
-import br.ufmg.dees.insane.model.bemModel.integration.BemRegularIntegrator;
-import br.ufmg.dees.insane.model.bemModel.node.BemNode;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-
-/** A auxiliary class to assemble the diagonal terms of the first BIE using the indirect formulation.
+/**
+ * A auxiliary class to assemble the diagonal terms of the first BIE using the
+ * indirect formulation.
+ * 
  * @author Filipe Emanuel.
- * @since July 2012. */
+ * @since July 2012.
+ */
 public class DiagonalTermsIndirectCPVElasticity extends DiagonalTermsIndirectCPV {
 
-	@Override
-	public String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+  @Override
+  public String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement,
+      HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
-		boolean singular = bemElement.containNodeAsIncidence(ccp);
+    boolean singular = bemElement.containNodeAsIncidence(ccp);
 
-		if (singular) {
+    if (singular) {
 
-			BemProblemDriver pd = (BemProblemDriver) bemElement.getProblemDriver();
+      BemProblemDriver pd = (BemProblemDriver) bemElement.getProblemDriver();
 
-			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-			integrations.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL, new int[] {pd.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+      HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+      integrations.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL,
+          new int[] { pd.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL });
 
-			BemRegularIntegrator.integrate(coefficients, integrations, bemElement, ccp, 12, pd.getFundamentalSolution());
+      BemRegularIntegrator.integrate(coefficients, integrations, bemElement, ccp, 12,
+          pd.getFundamentalSolution());
 
-			cancelStronglySingularContribution(bemElement, ccp, coefficients, BemElement.FIRST_BIE + BemElement.SECOND_KERNEL);
+      cancelStronglySingularContribution(bemElement, ccp, coefficients,
+          BemElement.FIRST_BIE + BemElement.SECOND_KERNEL);
 
-		}
+    }
 
-		return BemElement.FIRST_BIE + BemElement.SECOND_KERNEL;
+    return BemElement.FIRST_BIE + BemElement.SECOND_KERNEL;
 
-	}
+  }
 
 }

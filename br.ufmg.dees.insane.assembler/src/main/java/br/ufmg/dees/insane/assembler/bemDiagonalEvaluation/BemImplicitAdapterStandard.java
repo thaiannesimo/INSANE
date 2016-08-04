@@ -24,56 +24,59 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.assembler.bemDiagonalEvaluation;
+package br.ufmg.dees.insane.assembler.bemdiagonalevaluation;
 
 import br.ufmg.dees.insane.assembler.BemImplicit;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 
-/** A BemImplicitAdapter.
- * @since January 2014 */
+/**
+ * A BemImplicitAdapter.
+ * 
+ * @since January 2014
+ */
 public class BemImplicitAdapterStandard extends BemImplicitAdapter {
 
-	@Override
-	public IVector evaluateStrainSolutionVectorDueToP(BemImplicit assembler, IMatrix c, IVector p) {
+  @Override
+  public IVector evaluateStrainSolutionVectorDueToP(BemImplicit assembler, IMatrix c, IVector p) {
 
-		return (new LinearEquationSystems()).croutSolver(c, p);
+    return (new LinearEquationSystems()).croutSolver(c, p);
 
-	}
+  }
 
-	@Override
-	public IVector evaluateStrainSolutionVectorDueToQ(BemImplicit assembler, IMatrix c, IVector q) {
+  @Override
+  public IVector evaluateStrainSolutionVectorDueToQ(BemImplicit assembler, IMatrix c, IVector q) {
 
-		return (new LinearEquationSystems()).croutSolver(c, q);
+    return (new LinearEquationSystems()).croutSolver(c, q);
 
-	}
+  }
 
-	@Override
-	public IVector getInitalStressDueToP(BemImplicit assembler, IMatrix iCuu, IVector ep) {
+  @Override
+  public IVector getInitalStressDueToP(BemImplicit assembler, IMatrix iCuu, IVector ep) {
 
-		BemProblemDriver pd = ((BemProblemDriver) assembler.getModel().getProblemDriver());
+    BemProblemDriver pd = ((BemProblemDriver) assembler.getModel().getProblemDriver());
 
-		IMatrix c = assembler.getmC();
+    IMatrix c = assembler.getmC();
 
-		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
+    if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 
-			//print("         - DIVAR Evaluating [c] matrix. \n");
-			c.sub(iCuu);
+      // print(" - DIVAR Evaluating [c] matrix. \n");
+      c.sub(iCuu);
 
-		} else if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE)) {
+    } else if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE)) {
 
-			//print("         - IVAR Evaluating [c] matrix. \n");
-			IMatrix mI = new IMatrix(assembler.getSizeOfS(), assembler.getSizeOfS());
-			mI.setIdentity();
-			c.mulInMultipleThreads(mI.sub2(iCuu));
+      // print(" - IVAR Evaluating [c] matrix. \n");
+      IMatrix mI = new IMatrix(assembler.getSizeOfS(), assembler.getSizeOfS());
+      mI.setIdentity();
+      c.mulInMultipleThreads(mI.sub2(iCuu));
 
-		}
+    }
 
-		//print("         - IVAR Evaluating [vSo] vector. \n");
-		return c.mul(ep);
+    // print(" - IVAR Evaluating [vSo] vector. \n");
+    return c.mul(ep);
 
-	}
+  }
 
 }
