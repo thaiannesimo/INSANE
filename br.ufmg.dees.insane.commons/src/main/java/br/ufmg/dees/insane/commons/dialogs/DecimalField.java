@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.commons.dialogs;
 
+import javax.swing.JTextField;
+
 import java.awt.Toolkit;
 import java.text.NumberFormat;
 import java.text.ParseException;
-
-import javax.swing.JTextField;
 
 /**
  * A class representing a field for decimal numbers.

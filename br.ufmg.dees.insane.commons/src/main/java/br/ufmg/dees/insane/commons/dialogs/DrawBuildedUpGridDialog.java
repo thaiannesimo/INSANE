@@ -25,15 +25,21 @@
  */
 package br.ufmg.dees.insane.commons.dialogs;
 
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.Image;
-import java.awt.Insets;
-import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.util.ArrayList;
-import java.util.ResourceBundle;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.ZoomExtentsCommand;
+import br.ufmg.dees.insane.commons.controller.Controller;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -45,21 +51,15 @@ import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.ZoomExtentsCommand;
-import br.ufmg.dees.insane.commons.controller.Controller;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.commons.view.jogl.ViewState;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Image;
+import java.awt.Insets;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 /**
  * 
@@ -140,7 +140,7 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener {
 		this.da = ((IView) intFrame.getView()).getDrawingArea();
 		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
 		this.state = ((IView) this.intFrame.getView()).getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", intFrame.getOwner().getLocale());
 		cmdExtents = new ZoomExtentsCommand(parent);
 		initComponents();
 	}
@@ -158,7 +158,7 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener {
 		this.controller = ((IView) intFrame.getView()).getController();
 		this.dataStructure = ((Controller) ((IView) intFrame.getView()).getController()).getModel();
 		this.state = ((IView) this.intFrame.getView()).getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", frame.getLocale());
 		initComponents();
 		this.setLocationRelativeTo(frame);
 		this.setResizable(true);

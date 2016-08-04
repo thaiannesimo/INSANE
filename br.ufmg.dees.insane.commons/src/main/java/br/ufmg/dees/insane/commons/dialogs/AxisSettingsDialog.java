@@ -25,16 +25,11 @@
  */
 package br.ufmg.dees.insane.commons.dialogs;
 
-import java.awt.BorderLayout;
-import java.awt.Component;
-import java.awt.Container;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.text.NumberFormat;
-import java.util.Locale;
-import java.util.ResourceBundle;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -46,11 +41,16 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.commons.view.jogl.ViewState;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.Container;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.text.NumberFormat;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 /**
  * A dialog to Mirror Command. <br>
@@ -84,7 +84,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener {
 		this.intFrame = (InternalInterface) parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.state = (ViewState) ((IView) this.intFrame.getView()).getViewState();
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", frame.getLocale());
 		this.setTitle(bundle.getString("dlgAxis_msg1"));
 		NumberFormat nf = NumberFormat.getNumberInstance(Locale.UK);
 		nf.setMaximumFractionDigits(3);

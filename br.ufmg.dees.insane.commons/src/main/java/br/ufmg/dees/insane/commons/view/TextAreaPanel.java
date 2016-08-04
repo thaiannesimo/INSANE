@@ -25,13 +25,7 @@
  */
 package br.ufmg.dees.insane.commons.view;
 
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.util.Locale;
-import java.util.ResourceBundle;
+import br.ufmg.dees.insane.commons.dialogs.TextAreaDialog;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -40,108 +34,123 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.ScrollPaneConstants;
 
-import br.ufmg.dees.insane.commons.dialogs.TextAreaDialog;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 /**
  * A class representing console dialog on desktop.<br>
- * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque & Penna, Samuel. 
+ * 
+ * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque
+ *         & Penna, Samuel.
  * @since October 2006 - Modified April 2007
  */
 public class TextAreaPanel extends JPanel implements InterfaceComponent {
 
-	private static final long serialVersionUID = 1L;
-	private final JButton editBtn, clearBtn;
-	private final Interface parent;
-	private final JTextArea textArea;
+  private static final long serialVersionUID = 1L;
+  private final JButton editBtn, clearBtn;
+  private final Interface parent;
+  private final JTextArea textArea;
 
-	/**
-	 * Constructor.
-	 * @param par parent
-	 */
-	public TextAreaPanel(Interface par) {
+  /**
+   * Constructor.
+   * 
+   * @param par parent
+   */
+  public TextAreaPanel(Interface par) {
 
-		super(new BorderLayout(5, 1));
-		parent = par;
+    super(new BorderLayout(5, 1));
+    parent = par;
 
-		// Buttons
-		editBtn = new JButton();
-		editBtn.setPreferredSize(new Dimension(85, 15));
-		editBtn.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent event) {
-				new TextAreaDialog(parent, true, textArea);
-			}
-		});
+    // Buttons
+    editBtn = new JButton();
+    editBtn.setPreferredSize(new Dimension(85, 15));
+    editBtn.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
+        new TextAreaDialog(parent, true, textArea);
+      }
+    });
 
-		clearBtn = new JButton();
-		clearBtn.setPreferredSize(new Dimension(85, 15));
-		clearBtn.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent event) {
-				clear();
-			}
-		});
+    clearBtn = new JButton();
+    clearBtn.setPreferredSize(new Dimension(85, 15));
+    clearBtn.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
+        clear();
+      }
+    });
 
-		JPanel buttonPanel = new JPanel();
-		buttonPanel.setLayout(new GridLayout(2, 1, 1, 1));
-		buttonPanel.add(editBtn);
-		buttonPanel.add(clearBtn);
+    JPanel buttonPanel = new JPanel();
+    buttonPanel.setLayout(new GridLayout(2, 1, 1, 1));
+    buttonPanel.add(editBtn);
+    buttonPanel.add(clearBtn);
 
-		textArea = new JTextArea(2, 100);
-		textArea.setLineWrap(true);
-		textArea.setEditable(false);
+    textArea = new JTextArea(2, 100);
+    textArea.setLineWrap(true);
+    textArea.setEditable(false);
 
-		JScrollPane scroller = new JScrollPane(textArea, ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS, ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+    JScrollPane scroller = new JScrollPane(textArea, ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS,
+        ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 
-		this.setAllLabels(parent.getLocale());
-		this.add(scroller, BorderLayout.CENTER);
-		this.add(buttonPanel, BorderLayout.EAST);
-		this.setBorder(BorderFactory.createEmptyBorder(3, 5, 1, 5));
-		this.clear();
-	}
+    this.setAllLabels(parent.getLocale());
+    this.add(scroller, BorderLayout.CENTER);
+    this.add(buttonPanel, BorderLayout.EAST);
+    this.setBorder(BorderFactory.createEmptyBorder(3, 5, 1, 5));
+    this.clear();
+  }
 
-	/**
-	 * Sets text.
-	 * @param str text
-	 */
-	public void setText(String str) {
-		textArea.setText(str);
-		textArea.setCaretPosition(textArea.getText().length());
-	}
+  /**
+   * Sets text.
+   * 
+   * @param str text
+   */
+  public void setText(String str) {
+    textArea.setText(str);
+    textArea.setCaretPosition(textArea.getText().length());
+  }
 
-	/**
-	 * Adds text.
-	 * @param str text
-	 */
-	public void addText(String str) {
-		textArea.append("\n");
-		textArea.append(str);
-		textArea.setCaretPosition(textArea.getText().length());
-	}
+  /**
+   * Adds text.
+   * 
+   * @param str text
+   */
+  public void addText(String str) {
+    textArea.append("\n");
+    textArea.append(str);
+    textArea.setCaretPosition(textArea.getText().length());
+  }
 
-	/**
-	 * Clears text area.
-	 */
-	public void clear() {
-		textArea.setText("Universidade Federal de Minas Gerais");
-		textArea.append("\nEscola de Engenharia");
-		textArea.setCaretPosition(textArea.getText().length());
-	}
+  /**
+   * Clears text area.
+   */
+  public void clear() {
+    textArea.setText("Universidade Federal de Minas Gerais");
+    textArea.append("\nEscola de Engenharia");
+    textArea.setCaretPosition(textArea.getText().length());
+  }
 
-	/**
-	 * Returns text area.
-	 * @return text area
-	 */
-	public JTextArea getTextArea() {
-		return this.textArea;
-	}
+  /**
+   * Returns text area.
+   * 
+   * @return text area
+   */
+  public JTextArea getTextArea() {
+    return this.textArea;
+  }
 
-	/**
-	 * Sets all labels, accordingly to the current locale.
-	 * @param currentLocale current locale
-	 */
-	public void setAllLabels(Locale currentLocale) {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", currentLocale);
-		editBtn.setText(bundle.getString("gHistory"));
-		clearBtn.setText(bundle.getString("gClear"));
-	}
+  /**
+   * Sets all labels, accordingly to the current locale.
+   * 
+   * @param currentLocale current locale
+   */
+  public void setAllLabels(Locale currentLocale) {
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons",
+        currentLocale);
+    editBtn.setText(bundle.getString("gHistory"));
+    clearBtn.setText(bundle.getString("gClear"));
+  }
 
 }

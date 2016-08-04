@@ -25,15 +25,15 @@
  */
 package br.ufmg.dees.insane.commons.draw;
 
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import com.jogamp.opengl.GL2;
+
 import java.awt.Color;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
-
-import com.jogamp.opengl.GL2;
-
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author Fernanda Mello, Flavio Fonseca, Roque Pitangueira, Samuel Penna, Tulio Antunes

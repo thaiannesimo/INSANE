@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.commons.draw;
 
+import com.jogamp.opengl.GL2;
+
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
-
-import com.jogamp.opengl.GL2;
 
 /**
  * Defines the methods that implement a drawer.

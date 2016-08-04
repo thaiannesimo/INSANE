@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import java.util.ResourceBundle;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 
 import javax.swing.JOptionPane;
 import javax.swing.WindowConstants;
 
-import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import java.util.ResourceBundle;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo.
@@ -53,7 +53,7 @@ public class ExitCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", parent.getLocale());
 
 			Object[] options = { "Exit without saving", "No" };
 			int result = JOptionPane.showOptionDialog(null, "Your changes will be lost if you don't save them. Do you wish to proceed?", bundle.getString("cmdExitGeoFrameTitle"), JOptionPane.YES_NO_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, null);

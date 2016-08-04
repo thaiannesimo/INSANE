@@ -25,16 +25,16 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+
+import javax.swing.JInternalFrame;
+
 import java.awt.Image;
 import java.awt.Point;
 import java.awt.Toolkit;
 import java.util.ResourceBundle;
-
-import javax.swing.JInternalFrame;
-
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * This class is a implementation of the interface Command.
@@ -59,7 +59,7 @@ public class ZoomCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", intFrame.getOwner().getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", intFrame.getOwner().getLocale());
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
 	
 		((IView) intFrame.getView()).getDrawingArea().setClickedCommand(new SetZoomCommand(intFrame));

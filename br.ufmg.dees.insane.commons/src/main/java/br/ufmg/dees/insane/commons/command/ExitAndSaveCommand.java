@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import java.util.ResourceBundle;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 
 import javax.swing.JOptionPane;
 import javax.swing.WindowConstants;
 
-import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import java.util.ResourceBundle;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo.
@@ -58,7 +58,7 @@ public class ExitAndSaveCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", parent.getLocale());
 		int result = JOptionPane.showConfirmDialog(null, bundle.getString("cmdExitGeoFrameMessage"), bundle.getString("cmdExitGeoFrameTitle"), JOptionPane.YES_NO_CANCEL_OPTION);
 		if (result == JOptionPane.YES_OPTION) {
 			SaveXmlCommand saveFile = new SaveXmlCommand(parent, extension);

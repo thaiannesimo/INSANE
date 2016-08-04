@@ -25,13 +25,13 @@
  */
 package br.ufmg.dees.insane.commons.visualizable;
 
+import com.jogamp.opengl.util.gl2.GLUT;
+
 import java.awt.Color;
 import java.awt.Font;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
-
-import com.jogamp.opengl.util.gl2.GLUT;
 
 /**
  * A class representing the visualization properties.

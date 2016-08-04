@@ -25,10 +25,7 @@
  */
 package br.ufmg.dees.insane.commons.dialogs;
 
-import java.awt.BorderLayout;
-import java.awt.Container;
-import java.awt.event.WindowEvent;
-import java.util.ResourceBundle;
+import br.ufmg.dees.insane.commons.view.Interface;
 
 import javax.swing.BorderFactory;
 import javax.swing.JDialog;
@@ -36,7 +33,10 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.ScrollPaneConstants;
 
-import br.ufmg.dees.insane.commons.view.Interface;
+import java.awt.BorderLayout;
+import java.awt.Container;
+import java.awt.event.WindowEvent;
+import java.util.ResourceBundle;
 
 
 /**
@@ -63,7 +63,7 @@ public class TextAreaDialog extends JDialog {
 		
 		parent = owner;
 		
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", parent.getLocale());
 		this.setTitle(bundle.getString("gCmdHistory"));
 		output = new JTextArea(25, 100);
 		output.setEditable(true);

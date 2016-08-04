@@ -25,14 +25,14 @@
  */
 package br.ufmg.dees.insane.commons.view;
 
+import javax.swing.JComponent;
+
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.Rectangle;
 import java.awt.Toolkit;
 import java.net.URL;
-
-import javax.swing.JComponent;
 
 /**
  * An Image component providing a method subscription.

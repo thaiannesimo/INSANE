@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import java.util.ResourceBundle;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 import javax.swing.JOptionPane;
 
-import br.ufmg.dees.insane.commons.view.InternalInterface;
+import java.util.ResourceBundle;
 
 /**
  * A command to scale objects.
@@ -47,7 +47,7 @@ public class ScaleObjectNoneSelectedCommand implements Command {
 	 */
 	public ScaleObjectNoneSelectedCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 	}
 
 	/**

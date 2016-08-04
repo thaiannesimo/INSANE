@@ -25,10 +25,10 @@
  */
 package br.ufmg.dees.insane.commons.view;
 
+import javax.swing.JDesktopPane;
+
 import java.awt.Graphics;
 import java.awt.Image;
-
-import javax.swing.JDesktopPane;
 
 /**
  * Class extendig JDesktopPane, with an background image.

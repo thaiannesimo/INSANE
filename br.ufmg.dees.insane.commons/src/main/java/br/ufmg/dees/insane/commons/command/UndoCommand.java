@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import java.util.Vector;
+import br.ufmg.dees.insane.commons.view.Interface;
 
 import javax.swing.JFrame;
 
-import br.ufmg.dees.insane.commons.view.Interface;
+import java.util.Vector;
 
 /** The undo command.
  *
