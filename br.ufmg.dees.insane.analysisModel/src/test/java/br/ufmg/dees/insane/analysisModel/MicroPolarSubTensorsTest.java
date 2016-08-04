@@ -1,14 +1,14 @@
 /**
  * 
  */
-package br.ufmg.dees.insane.analysisModel;
+package br.ufmg.dees.insane.analysismodel;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import org.junit.Before;
 import org.junit.Test;
-
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * @author lapo
@@ -24,7 +24,7 @@ public class MicroPolarSubTensorsTest {
 	}
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.analysisModel.MicroPolar#getSubTensor(br.ufmg.dees.insane.util.linearAlgebra.Tensor, int)}.
+	 * Test method for {@link br.ufmg.dees.insane.analysismodel.MicroPolar#getSubTensor(br.ufmg.dees.insane.util.linearalgebra.Tensor, int)}.
 	 */
 	@Test
 	public void testGetSubTensor() {

@@ -24,13 +24,13 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.analysisModel;
+package br.ufmg.dees.insane.analysismodel;
+
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import java.util.HashMap;
-
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /** A class representing an BemPlaneStress analysis model.
  * @author Filipe Emanuel, Rodrigo Peixoto.

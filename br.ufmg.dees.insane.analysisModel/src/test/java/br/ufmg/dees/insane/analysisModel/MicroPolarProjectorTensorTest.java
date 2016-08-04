@@ -23,15 +23,15 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.analysisModel;
+package br.ufmg.dees.insane.analysismodel;
 
 
 import static org.junit.Assert.assertEquals;
 
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
 import org.junit.Before;
 import org.junit.Test;
-
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * Test for the volumetric and deviatoric projectors for the 
@@ -49,7 +49,7 @@ public class MicroPolarProjectorTensorTest {
 	}
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.analysisModel.MicroPolarPlaneStress#getVolumetricProjector()}.
+	 * Test method for {@link br.ufmg.dees.insane.analysismodel.MicroPolarPlaneStress#getVolumetricProjector()}.
 	 */
 	@Test
 	public void testGetVolumetricProjector() {
@@ -70,7 +70,7 @@ public class MicroPolarProjectorTensorTest {
 	}
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.analysisModel.MicroPolarPlaneStress#getDeviatoricProjector()}.
+	 * Test method for {@link br.ufmg.dees.insane.analysismodel.MicroPolarPlaneStress#getDeviatoricProjector()}.
 	 */
 	@Test
 	public void testGetDeviatoricProjector() {

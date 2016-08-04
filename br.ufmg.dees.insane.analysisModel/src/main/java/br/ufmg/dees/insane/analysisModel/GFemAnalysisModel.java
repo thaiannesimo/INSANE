@@ -24,11 +24,11 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.analysisModel;
+package br.ufmg.dees.insane.analysismodel;
 
-import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**A interface representing a GFem Ananlysisi Model.
  * @author Phillipe Alves

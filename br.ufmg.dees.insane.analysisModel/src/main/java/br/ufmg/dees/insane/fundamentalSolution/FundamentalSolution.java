@@ -24,13 +24,13 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.fundamentalSolution;
-
-import java.util.HashMap;
+package br.ufmg.dees.insane.fundamentalsolution;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.HashMap;
 
 /** An abstract class containing the signatures of the methods to access the fundamental solutions.
  * @author Filipe Emanuel, Roque Pitangueira, Tatiana Ribeiro.
