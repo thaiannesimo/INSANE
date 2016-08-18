@@ -1,0 +1,47 @@
+<chapter id="ch3">
+	<title>Model</title>
+
+	<para>Escrever...</para>
+
+	<section>
+		<title>Model Equilibrium:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Model Stiffness Matrix:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Model Reduced Stiffness Matrix:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Equivalent Nodal Forces:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Equivalent Nodal Reduced Forces:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Nodal Forces:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Nodal Reduced Forces:</title>
+
+		<para>Escrever...</para>
+	</section>
+</chapter>

@@ -1,0 +1,95 @@
+<chapter id="ch2">
+	<title>Elements</title>
+
+	<para>Escrever...</para>
+
+	<section>
+		<title>Shape Functions:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Displacements:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Derived Shape Functions:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Strain:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Constitutive Matrix:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Stiffness Matrix:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Reduced Stiffness Matrix:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Nodal Forces:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Nodal Reduced Forces:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Equivalent Nodal Forces:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Equivalent Nodal Reduced Forces:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Total Nodal Forces:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Total Nodal Reduced Forces:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Translation Matrix:</title>
+
+		<para>Escrever...</para>
+	</section>
+	
+	<section>
+		<title>Element Equilibrium:</title>
+
+		<para>Escrever...</para>
+	</section>
+</chapter>
