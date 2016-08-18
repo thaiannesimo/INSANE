@@ -27,13 +27,13 @@ package br.ufmg.dees.insane.draw;
 
 
 
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
-import com.jogamp.opengl.GL2;
-
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
+
+import com.jogamp.opengl.GL2;
+
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author gabriel
