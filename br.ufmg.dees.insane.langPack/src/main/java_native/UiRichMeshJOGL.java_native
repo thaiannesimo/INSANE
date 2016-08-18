@@ -68,6 +68,10 @@ public class UiRichMeshJOGL extends ListResourceBundle {
 		{"dlgCNLLTitle", "Line Load"},
 		{"dlgCNLLWarning", "There is already another line load with this name!"},
 		
+		//CreateNewAreaLoadDialog
+		{"dlgCNALTitle", "Area Load"},
+		{"dlgCNALWarning", "There is already another area load with this name!"},		
+		
 		//CreateNewLoadCombinationDialog
 		{"dlgCNLCTitle", "Load Combination"},
 		{"dlgCNLCNewCombination", "< New Combination >"},
@@ -126,6 +130,12 @@ public class UiRichMeshJOGL extends ListResourceBundle {
 		{"dlgLEDChooseLineLoad", "Choose the current line load"},
 		{"dlgLEDWarning", "The distances entered are invalid!"},
 		{"dlgLEDWarning2", "Some values weren't correctly entered!"},
+
+		//LoadingElementsAreaDialog
+		{"dlgLEATitle", "Elements Area Loads"},
+		{"dlgLEAChooseLoading", "Choose the current Loading"},
+		{"dlgLEAChooseAreaLoad", "Choose the current area load"},
+		{"dlgLEAWarning", "The distances entered are invalid!"},		
 		
 		//LoadingNodesDialog
 		{"dlgLNTitle", "Nodal Loads"},

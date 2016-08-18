@@ -46,7 +46,7 @@ public class XyPlot_pt extends ListResourceBundle {
 
 		// Insert key/value pairs here
 		
-		{"graphic", "Gráfico"},
+		{"graphic", "Gr\u00e1fico"},
 		
 		
 		// END OF LOCALIZED KEY/VALUE PAIRS

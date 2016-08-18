@@ -51,7 +51,7 @@ public class Commons_pt extends ListResourceBundle {
 		{"gClear", "Limpar"},
 		{"gHistory", "Hist\u00f3rico"},
 		{"gCmdHistory", "Hist\u00f3rico de Comandos"},
-		{"gVersion", "Versão"},
+		{"gVersion", "Vers\u00e3o"},
 
 		//About text
 		{"about1", "INSANE \u00e9 oferecido para voc\u00ea por"},
@@ -116,7 +116,7 @@ public class Commons_pt extends ListResourceBundle {
 		{"uiSizeLabelSettings", "Tam."},
 		{"uiPlainLabelSettings", "Plano"},
 		{"uiBoldLabelSettings", "Negrito"},
-		{"uiItalicLabelSettings", "Itálico"},
+		{"uiItalicLabelSettings", "It\u00e1lico"},
 		{"uiLabelOnLabelSettings", "Nome Ligado"},
 		{"uiColorLabelSettings", "Cor"},
 		{"uiChooseLabelColorLabelSettings", "Escolha a Cor do Nome"},
@@ -128,9 +128,9 @@ public class Commons_pt extends ListResourceBundle {
 		//Axis XYZ Settings Panel
 		{"uiAxisXYZSettings", "Eixos XYZ"},
 		{"uiFeaturesAxisXYZSettings", "Atributos"},
-		{"uiVisibleAxisXYZSettings", "Visível"},
+		{"uiVisibleAxisXYZSettings", "Vis\u00edvel"},
 		{"uiSizeAxisXYZSettings", "Tamanho"},
-		{"uiPositionAxisXYZSettings", "Posição"},
+		{"uiPositionAxisXYZSettings", "Posi\u00e7\u00e3o"},
 		{"uiAtModelAxisXYZSettings", "No baricentro do modelo"},
 
 		// LimitsSetting Dialog
@@ -178,7 +178,7 @@ public class Commons_pt extends ListResourceBundle {
 		{"fcExport", "Exportar"},
 		{"fcTextFiles", "Arquivo Texto"},
 		{"fcFileExists01", "O arquivo"},
-		{"fcFileExists02", "existe.\nDeseja sobrescrevê-lo?"},
+		{"fcFileExists02", "existe.\nDeseja sobrescrev\u00ea-lo?"},
 		{"fcWarning", "Aviso"},
 		{"fcError", "Erro"},
 		{"fcErrorOccurred", "An error has occurred while saving file."},
@@ -187,8 +187,8 @@ public class Commons_pt extends ListResourceBundle {
 		{"notepad01", "Bloco de Notas"}, 
 		{"notepad02", "Selecionar Tudo"},
 		{"notepad03", "Localizar"},
-		{"notepad04", "Localizar Próxima"},
-		{"notepad05", "Não foi possível localizar"},
+		{"notepad04", "Localizar Pr\u00f3xima"},
+		{"notepad05", "N\u00e3o foi poss\u00edvel localizar"},
 
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

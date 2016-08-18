@@ -45,7 +45,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		
 		// Insert key/value pairs here
 		
-		{"postProcessor", "Pós-Processador"},
+		{"postProcessor", "P\u00f3s-Processador"},
 		
 		//Menu File
 		{"uiMenuFile", "File"},
@@ -58,7 +58,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		
 		// Menu View
 		{"uiMenuView", "Vista"},
-		{"uiItemModelSelection", "Seleção de Modelo"},
+		{"uiItemModelSelection", "Sele\u00e7\u00e3o de Modelo"},
 		{"uiItemDisplay", "Visualizar"},
        
         {"uiMenuZoom", "Aproximar"},
@@ -73,15 +73,15 @@ public class UiRichPostp_pt extends ListResourceBundle {
         {"uiItemShowSelection", "Mostrar apenas os selecionados"},
         {"uiItemHideSelection", "Esconder os selecionados"},
         {"uiItemShowAll", "Mostrar todos"},
-        {"uiItemProjectionXY", "Projeção no plano XY"},
-        {"uiItemProjectionYZ", "Projeção no plano YZ"},
-        {"uiItemProjectionXZ", "Projeção no plano XZ"},
+        {"uiItemProjectionXY", "Proje\u00e7\u00e3o no plano XY"},
+        {"uiItemProjectionYZ", "Proje\u00e7\u00e3o no plano YZ"},
+        {"uiItemProjectionXZ", "Proje\u00e7\u00e3o no plano XZ"},
         {"uiItemPerspectiveSE", "Perspectiva SE"},
         {"uiItemPerspectiveSW", "Perspectiva SW"},
         {"uiItemPerspective", "Perspectiva"},
-        {"uiItemRotationX", "Rotação no eixo X"},
-        {"uiItemRotationY", "Rotação no eixo Y"},
-        {"uiItemRotationZ", "Rotação no eixoZ"},
+        {"uiItemRotationX", "Rota\u00e7\u00e3o no eixo X"},
+        {"uiItemRotationY", "Rota\u00e7\u00e3o no eixo Y"},
+        {"uiItemRotationZ", "Rota\u00e7\u00e3o no eixoZ"},
         
         {"uiItemMove", "Mover"},
         {"uiItemGlobalAxis", "Visualizar Eixos Globais"},
@@ -89,33 +89,33 @@ public class UiRichPostp_pt extends ListResourceBundle {
 
 		// Menu Settings
 		{"uiMenuSettings", "Atribuir"},
-		{"uiItemGenSettings", "Atribuições Gerais"},
+		{"uiItemGenSettings", "Atribui\u00e7\u00f5es Gerais"},
 		{"uiItemLimitsSettings", "Area de desenho"},
-		{"uiItemFaceSettings", "Atribuições de Faces"},
-		{"uiItemEdgeSettings", "Atribuições de Arestas"},
-		{"uiItemVertexSettings", "Atribuições de Vertices"},
-		{"uiItemScaleColorsSettings", "Atribuições da Escala de Cores"},
+		{"uiItemFaceSettings", "Atribui\u00e7\u00f5es de Faces"},
+		{"uiItemEdgeSettings", "Atribui\u00e7\u00f5es de Arestas"},
+		{"uiItemVertexSettings", "Atribui\u00e7\u00f5es de Vertices"},
+		{"uiItemScaleColorsSettings", "Atribui\u00e7\u00f5es da Escala de Cores"},
 		
 
 		// Menu View Results
 		{"uiMenuResults", "Resultados"},
 		{"uiMenuNodalResults", "Resultados Nodais"},
 		{"uiItemNodalContours", "Contornos de valores"},
-		{"uiItemNodalEigenvalues", "Composição de Autovalores"},
-		{"uiItemNodalVector", "Composição de Vetores"},
+		{"uiItemNodalEigenvalues", "Composi\u00e7\u00e3o de Autovalores"},
+		{"uiItemNodalVector", "Composi\u00e7\u00e3o de Vetores"},
 		
 		{"uiMenuElementResults", "Resultados nos Elementos"},
 		{"uiItemElementContours", "Contornos de Valores"},
-		{"uiItemElementEigenvalues", "Composição de Autovalores "},
-		{"uiElementVector", "Composição de Vetores"},
-		{"uiItemDiscontinuous", "Resultados Descontínos"},
+		{"uiItemElementEigenvalues", "Composi\u00e7\u00e3o de Autovalores "},
+		{"uiElementVector", "Composi\u00e7\u00e3o de Vetores"},
+		{"uiItemDiscontinuous", "Resultados Descont\u00ednos"},
 		
-		{"uiItemGraph", "Adicionar Gráfico"},
+		{"uiItemGraph", "Adicionar Gr\u00e1fico"},
 		{"uiItemMeshState", "Estado da Malha"},
-		{"uiItemInformation", "Informação"},
+		{"uiItemInformation", "Informa\u00e7\u00e3o"},
 
 		// Menu Report
-		{"uiMenuReport", "Relatório"},
+		{"uiMenuReport", "Relat\u00f3rio"},
 		{"uiItemJPEG", "Imagem JPEG"},
 		{"uiItemPNG", "Imagem PNG"},
 		{"uiItemPS", "PostScript"},
@@ -135,24 +135,24 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"toolTipOpen", "Abrir"},
 		{"toolTipSave", "Salvar"},
 		{"toolTipSaveAs", "Salvar como"},
-		{"toolTipModelselection", "Seleção de Modelos"},
+		{"toolTipModelselection", "Sele\u00e7\u00e3o de Modelos"},
 		
 		// Setting tool bar
-		{"settingsToolBarName", "Atribuições"},
-		{"toolTipGenSettings", "Atribuições gerais"},
-		{"toolTipFaceSettings", "Atribuições de faces"},
-		{"toolTipEdgesSettings", "Atribuições de arestas"},
-		{"toolTipVertexSettings", "Atribuições de vertices"},
-		{"toolTipScaleColorsSettings", "Atribuições de escala de cores"},
-		{"toolTipLimitsSettings", "Atribuições da área de desenho"},
+		{"settingsToolBarName", "Atribui\u00e7\u00f5es"},
+		{"toolTipGenSettings", "Atribui\u00e7\u00f5es gerais"},
+		{"toolTipFaceSettings", "Atribui\u00e7\u00f5es de faces"},
+		{"toolTipEdgesSettings", "Atribui\u00e7\u00f5es de arestas"},
+		{"toolTipVertexSettings", "Atribui\u00e7\u00f5es de vertices"},
+		{"toolTipScaleColorsSettings", "Atribui\u00e7\u00f5es de escala de cores"},
+		{"toolTipLimitsSettings", "Atribui\u00e7\u00f5es da \u00e1rea de desenho"},
 		
 		//Setting resultsToolBar
 		{"resultsToolBarName", "Resultados"},
 		{"toolTipNodalResults", "Resultados Nodais"},
 		{"toolTipElementResults", "Resultados nos Elementos"},
 		{"toolTipMeshState", "Estado da Malha"},
-		{"toolTipAddGraph", "Adicionar Gráfico"},
-		{"toolTipInformation", "Informação"},
+		{"toolTipAddGraph", "Adicionar Gr\u00e1fico"},
+		{"toolTipInformation", "Informa\u00e7\u00e3o"},
 
 		// Setting stepModeBar tool bar
 		{"stepModeToolBarName", "Passo"},
@@ -170,16 +170,16 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		//Select Tool Bar
 		{"selectToolBarName", ""},
 		{"toolTipSelect", "Selecionar"},
-		{"toolTipSelectNodes", "Selecionar apenas nós"},
+		{"toolTipSelectNodes", "Selecionar apenas n\u00f3s"},
 		{"toolTipSelectElements", "Selecionar apenas elementos"},
-		{"toolTipSelectDegenerations", "Selecionar apenas degenerações"},
-		{"toolTipClearSelection", "Limpar Seleção"},
+		{"toolTipSelectDegenerations", "Selecionar apenas degenera\u00e7\u00f5es"},
+		{"toolTipClearSelection", "Limpar Sele\u00e7\u00e3o"},
 
 		//Setting Show toolbar
 		{"showToolBarName", ""},
-		{"toolTipShowNodes", "Mostrar nós"},
+		{"toolTipShowNodes", "Mostrar n\u00f3s"},
 		{"toolTipShowElements", "Mostrar elementos"},
-		{"toolTipShowDegenerations", "Mostrar degenerações"},
+		{"toolTipShowDegenerations", "Mostrar degenera\u00e7\u00f5es"},
 		
 		//EastToolBar
 		
@@ -191,19 +191,19 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"toolTipZoomOut", "Afastar"},
 		{"toolTipZoomAll", "Enquadrar nos limites"},
 		{"toolTipFit", "Enquadrar nos extremos"},
-		{"toolTipZoomPrevious", "Última aproximação"},
+		{"toolTipZoomPrevious", "\u00daltima aproxima\u00e7\u00e3o"},
 
 		// Setting the PlanBar
 		{"viewToolBarName", ""},
-		{"toolTipXYPlane", "Projeção no plano XY"},
-		{"toolTipXZPlane", "Projeção no plano XZ"},
-		{"toolTipYZPlane", "Projeção no plano YZ"},
+		{"toolTipXYPlane", "Proje\u00e7\u00e3o no plano XY"},
+		{"toolTipXZPlane", "Proje\u00e7\u00e3o no plano XZ"},
+		{"toolTipYZPlane", "Proje\u00e7\u00e3o no plano YZ"},
 		{"toolTipPerspectiveSE", "Perspective SE"},
 		{"toolTipPerspectiveSW", "Perspectiva SW"},
 		{"toolTipPerspective", "Perspectiva"},
-		{"toolTipRotationX", "Rotação no eixo X"},
-		{"toolTipRotationY", "Rotação no eixo Y"},
-		{"toolTipRotationZ", "Rotação no eixo Z"},
+		{"toolTipRotationX", "Rota\u00e7\u00e3o no eixo X"},
+		{"toolTipRotationY", "Rota\u00e7\u00e3o no eixo Y"},
+		{"toolTipRotationZ", "Rota\u00e7\u00e3o no eixo Z"},
 		{"angleJLabel", "Angulo:"},
 		{"toolTipAngleStep", "Incremento do angulo"},
 
@@ -218,36 +218,36 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		//Dialogs
 		
 		//AddGraphicDialog
-        {"dlgAddGraphicTitle", "Adicionar Gráfico"},	
-		{"dlgNodeLabel", "Indentificador do nó"},	
+        {"dlgAddGraphicTitle", "Adicionar Gr\u00e1fico"},	
+		{"dlgNodeLabel", "Indentificador do n\u00f3"},	
 		{"dlgXAxisValue", "Valor do eixo X"},	
 		{"dlgYAxisValue", "Valor do eixo Y"},	
-		{"dlgSequenceTitle", "Título da Seqüência"},
-		{"dlgSequencesList", "Lista de Seqüências"},
-		{"dlgCreateSequence", "Criar Seqüência"},
-		{"dlgSequence", "Seqüência"},
-		{"dlgOnNodes", "Nós"},	
-		{"dlgOnDegeneration", "Degenerações"},	
+		{"dlgSequenceTitle", "T\u00edtulo da Seq\u00fc\u00eancia"},
+		{"dlgSequencesList", "Lista de Seq\u00fc\u00eancias"},
+		{"dlgCreateSequence", "Criar Seq\u00fc\u00eancia"},
+		{"dlgSequence", "Seq\u00fc\u00eancia"},
+		{"dlgOnNodes", "N\u00f3s"},	
+		{"dlgOnDegeneration", "Degenera\u00e7\u00f5es"},	
 		{"dlgNew", "Novo"},	
 		{"dlgAdd", "Adicionar"},	
 		{"dlgModify", "Modificar"},	
 		{"dlgDelete", "Apagar"},	
-		{"dlgViewSelection", "Ver Selecão"},	
-		{"dlgClearSelection", "Limpar Seleção"},	
+		{"dlgViewSelection", "Ver Selec\u00e3o"},	
+		{"dlgClearSelection", "Limpar Sele\u00e7\u00e3o"},	
 		{"dlgOK1", "OK"},	
 		{"dlgCancel1", "Cancelar"},
 		{"dlgStep", "Passo"},
 		
-		{"dlgError1", "Selecionar uma seqüência!"},			
+		{"dlgError1", "Selecionar uma seq\u00fc\u00eancia!"},			
 		{"dlgErrorMessage1", "Menssagem de Erro"},
-		{"dlgError2", "O nó indicado não existe"},			
+		{"dlgError2", "O n\u00f3 indicado n\u00e3o existe"},			
 		{"dlgErrorMessage2", "Menssagem de Erro"},
-		{"dlgError3", "selecionar uma seqüência"},			
+		{"dlgError3", "selecionar uma seq\u00fc\u00eancia"},			
 		{"dlgErrorMessage3", "Menssagem de Erro"},
-		{"dlgError5", "Por favor, especifique um título para a seqüência."},
+		{"dlgError5", "Por favor, especifique um t\u00edtulo para a seq\u00fc\u00eancia."},
 		
 		//ColorsPalette32ChooserDialog
-		{"dlgColorsPalette32Title", "Seleção de Paleta de Cores"},
+		{"dlgColorsPalette32Title", "Sele\u00e7\u00e3o de Paleta de Cores"},
 		{"dlgOK2", "    OK    "},
 		{"dlgCancel2",  "Cancelar"},
 		{"dlgFull32PaletteCheckBox", "Paleta Completa"},
@@ -255,7 +255,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgGray32PaletteCheckBox", "Paleta Cinza"},
 		
 		//ColorsPalette8ChooserDialog
-		{"dlgColorsPalette8Title", "Seleção de Paleta de Cores"},
+		{"dlgColorsPalette8Title", "Sele\u00e7\u00e3o de Paleta de Cores"},
 		{"dlgOK3", "    OK    "},
 		{"dlgCancel3",  "Cancelar"},
 		{"dlgFull8PaletteCheckBox", "Paleta Completa"},
@@ -263,50 +263,50 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgGray8PaletteCheckBox", "Paleta Cinza"},
 		
 		//ContoursDiscontinuousElementResults
-		{"dlgDiscElementResultsTitle", "Seleção de contorno"},
+		{"dlgDiscElementResultsTitle", "Sele\u00e7\u00e3o de contorno"},
 		{"dlgOK4", "    OK    "},
 		{"dlgCancel4",  "Cancelar"},
-		{"dlgDiscValueSelection", "Seleção de valor"},
+		{"dlgDiscValueSelection", "Sele\u00e7\u00e3o de valor"},
 		{"dlgDiscCopy", ">> Copiar >>"},
 		{"dlgDiscPalette", "Paleta"},
 		{"dlgDiscView", "Ver"},
-		{"dlgDiscMessage", "Você deve selecionar um valor!"},
+		{"dlgDiscMessage", "Voc\u00ea deve selecionar um valor!"},
 		{"dlgDiscWarning", "Aviso"},
 		{"dlgDiscOpenInNewWindow", "Abrir em uma nova janela"},
 		{"dlgDiscValue", "Valor:"},
-		{"dlgDiscPrecision", "Precisão:"},
+		{"dlgDiscPrecision", "Precis\u00e3o:"},
 		
 		//ContoursElementResultsSelectionDialog
-		{"dlgElementResultsTitle", "Seleção de contorno"},
+		{"dlgElementResultsTitle", "Sele\u00e7\u00e3o de contorno"},
 		{"dlgOK5", "    OK    "},
 		{"dlgCancel5",  "Cancelar"},
-		{"dlgElementResultsValueSelection", "Seleção de valor"},
+		{"dlgElementResultsValueSelection", "Sele\u00e7\u00e3o de valor"},
 		{"dlgElementResultsCopy", ">> Copiar >>"},
 		{"dlgElementResultsPalette",  "Paleta"},
 		{"dlgElementResultsView", "Ver"},
-		{"dlgElementResultsMessage", "Você deve selecionar um valor!"},
+		{"dlgElementResultsMessage", "Voc\u00ea deve selecionar um valor!"},
 		{"dlgElementResultsGaussValues", "A partir dos valores de Gauss"},
 		{"dlgElementResultsGaussNodalValues", "A partir dos valores nodais e Gauss"},
 		{"dlgElementResultsNodalValues", "A partir dos valores nodais"},
 		{"dlgElementResultsWarning", "Aviso"},
 		{"dlgElementResultsOpenInNewWindow", "Abrir em uma nova janela"},
 		{"dlgElementResultsValue", "Valor:"},
-		{"dlgElementResultsPrecision", "Precisão:"},
+		{"dlgElementResultsPrecision", "Precis\u00e3o:"},
 		
 		//ContoursNodalResultsSelectionDialog
-		{"dlgNodalResultsTitle", "Seleção de contorno"},
+		{"dlgNodalResultsTitle", "Sele\u00e7\u00e3o de contorno"},
 		{"dlgOK6", "    OK    "},
 		{"dlgCancel6",  "Cancelar"},
-		{"dlgNodalResultsValueSelection", "Seleção de valor"},
+		{"dlgNodalResultsValueSelection", "Sele\u00e7\u00e3o de valor"},
 		{"dlgNodalResultsCopy", ">> Copiar >>"},
 		{"dlgNodalResultsPalette", "Paleta"},
 		{"dlgNodalResultsView", "Ver"},
 		{"dlgNodalResultsMessage", "You must select a value!"},
-		{"dlgNodalResultsNodalValues", "Você deve selecionar um valor!"},
+		{"dlgNodalResultsNodalValues", "Voc\u00ea deve selecionar um valor!"},
 		{"dlgNodalResultsWarning", "Aviso"},
 		{"dlgNodalResultsOpenInNewWindow", "Abrir em uma nova janela"},
 		{"dlgNodalResultsValue", "Valor:"},
-		{"dlgNodalResultsPrecision", "Precisão:"},
+		{"dlgNodalResultsPrecision", "Precis\u00e3o:"},
 		
 		//LoadingDialog
 		{"dlgLoadingFilesLoaded", "Arquivos carregados"},
@@ -317,7 +317,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgLoadingTitle", "Loading..."},		
 		
 		//InformationDialog
-		{"dlgInformationTitle", "Informação"},
+		{"dlgInformationTitle", "Informa\u00e7\u00e3o"},
 		{
 					"dlgInformationText",
 					"\n************************************************************************" + " \n\n                                          Nada foi selecionado! \n\n" + "************************************************************************ \n\n" + "                             Para checar alguma Informa\u00e7\u00e3o, \n"
@@ -348,7 +348,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgMeshStateLabelY", "      Y:  "},
 		{"dlgMeshStateLabelZ", "      Z:  "},
 		{"dlgMeshStateOpenInNewWindow", "Abrir em uma nova janela"},
-		{"dlgMeshStateScaleSettings", "  Atribuição de escala: "},
+		{"dlgMeshStateScaleSettings", "  Atribui\u00e7\u00e3o de escala: "},
 		{"dlgMeshStateViewMS", "  Ver estado da malha: "},
 		
 		//MeshStateScaleDialog
@@ -361,12 +361,12 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgMeshStateScaleZScale", " escala Z:"},
 		
 		//ModelSelectionDialog
-		{"dlgModelSelectionTitle", "Seleção de Modelos"},
-		{"dlgModelSelectionBorder", "Lista de seleção"},
+		{"dlgModelSelectionTitle", "Sele\u00e7\u00e3o de Modelos"},
+		{"dlgModelSelectionBorder", "Lista de sele\u00e7\u00e3o"},
 		{"dlgModelSelectionView", "Ver"},
 		{"dlgModelSelectionClose", "Fechar"},
 		{"dlgModelSelectionDelete", "Apagar"},
-		{"dlgError4", "Você deve selecionar um modelo!"},			
+		{"dlgError4", "Voc\u00ea deve selecionar um modelo!"},			
 		{"dlgErrorMessage4", "Menssagem de erro"},
 		
 		//TranslationDialog
@@ -377,12 +377,12 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgTranslationRight", "Direita"},
 		{"dlgTranslationRestore", "Restaurar"},
 		{"dlgTranslationClose", "Fechar"},
-		{"dlgTranslationSetTranslation", "Atribuir translação:"},
+		{"dlgTranslationSetTranslation", "Atribuir transla\u00e7\u00e3o:"},
 		{"dlgTranslationSetScale", "Atribuir escala"},
 		
 		//VerticesSettingsDialog
-		{"dlgVerticesSettingsTitle", "Configuração de Vertices"},
-		{"dlgVerticesSettingsBorder1", "Atribuições da Fonte"},
+		{"dlgVerticesSettingsTitle", "Configura\u00e7\u00e3o de Vertices"},
+		{"dlgVerticesSettingsBorder1", "Atribui\u00e7\u00f5es da Fonte"},
 		{"dlgVerticesSettingsFont", "Fonte"},
 		{"dlgVerticesSettingsSize", "Tamanho"},
 		{"dlgVerticesSettingsPlain", "Normal"},
@@ -394,10 +394,10 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgVerticesSettingsCoordsOff", "Coords desligar"},
 		{"dlgVerticesSettingsChoose", "Escolher"},
 		{"dlgVerticesSettingsLabelColor", "Cor do ID"},
-		{"dlgVerticesSettingsBorder2", "Atribuição dos Vertices"},
+		{"dlgVerticesSettingsBorder2", "Atribui\u00e7\u00e3o dos Vertices"},
 		{"dlgVerticesSettingsMarkSize", "Tamanho da Marca"},
 		{"dlgVerticesSettingsVerticesColor", "Cor do Vertice"},
-		{"dlgVerticesSettingsBorder3", "Atribuição do Estado"},
+		{"dlgVerticesSettingsBorder3", "Atribui\u00e7\u00e3o do Estado"},
 		{"dlgVerticesSettingsVerticesStateColor", "Cor do Vertice"},
 		{"dlgVerticesSettingsModifyAll", "Modificar Todas as Janelas"},
 		{"dlgVerticesSettingsModifySelected", "Modificar Janela Selecionada"},
@@ -407,14 +407,14 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		
 		//DisplayDialog
 		{"dlgDisplayTitle", "Exibir - "},
-		{"dlgDisplayBorder", "Atribuir exibição"},
+		{"dlgDisplayBorder", "Atribuir exibi\u00e7\u00e3o"},
 		{"dlgDisplayMesh", "Malha"},
 		{"dlgDisplayMeshOnOff", "Malha ligado/desligado"},
 		{"dlgDisplayMeshStateOnOff", "Estado da malha ligado/desligado"},
-		{"dlgDisplayNodesDegenerationBorder", "Nós e Degenerações"},
-		{"dlgDisplayNodesOnOff", "Nós ligado/desligado"},
-		{"dlgDisplayNodeLabelsOnOff", "Id. dos nós ligado/desligado"},
-		{"dlgDisplayNodeCoordsOnOff", "Coords. dos nós ligado/desligado"},
+		{"dlgDisplayNodesDegenerationBorder", "N\u00f3s e Degenera\u00e7\u00f5es"},
+		{"dlgDisplayNodesOnOff", "N\u00f3s ligado/desligado"},
+		{"dlgDisplayNodeLabelsOnOff", "Id. dos n\u00f3s ligado/desligado"},
+		{"dlgDisplayNodeCoordsOnOff", "Coords. dos n\u00f3s ligado/desligado"},
 		{"dlgDisplayNodesStateOnOff", "Estado ligado/desligado"},
 		{"dlgDisplayGaussMarksOnOff", "Marcas de Gauss ligado/desligado"},
 		{"dlgDisplayElementsBorder", "Elementos"},
@@ -424,19 +424,19 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgDisplayResultsBorder", "Resultados"},
 		{"dlgDisplayMeshContoursOnOff", "Contornos na malha ligado/desligado"},
 		{"dlgDisplayMeshStateContoursOnOff", "Contornos no estado da malha ligado/desligado"},
-		{"dlgDisplayDiscontinuosContoursOnOff", "Descontínos ligado/desligado"},
+		{"dlgDisplayDiscontinuosContoursOnOff", "Descont\u00ednos ligado/desligado"},
 		{"dlgDisplayScaleOnOff", "Escala ligado/desligado"},
 		{"dlgDisplayDiagramsOnOff", "Diagramas ligado/desligado"},
 		{"dlgDisplayAttributesBorder", "Atributos"},
 		{"dlgDisplayNodalLoadsOnOff", "Cargas nodais ligado/desligado"},
 		{"dlgDisplayElementLoadsOnOff", "Cargas nos elementos ligado/desligado"},
-		{"dlgDisplayRestraintsOnOff", "Restrições ligado/desligado"},
-		{"dlgDisplayRestraintsStateOnOff", "Restrições no estado da malha ligado/desligado"},
+		{"dlgDisplayRestraintsOnOff", "Restri\u00e7\u00f5es ligado/desligado"},
+		{"dlgDisplayRestraintsStateOnOff", "Restri\u00e7\u00f5es no estado da malha ligado/desligado"},
 		{"dlgDisplayView", "Ver"},
 				
 		//EdgesSttingsDialog
-		{"dlgEdgesSettingsTitle", "Configuração de Arestas - "},
-		{"dlgEdgesSettingsLabelBorder", "Atribuição de id."},
+		{"dlgEdgesSettingsTitle", "Configura\u00e7\u00e3o de Arestas - "},
+		{"dlgEdgesSettingsLabelBorder", "Atribui\u00e7\u00e3o de id."},
 		{"dlgEdgesSettingsSize", "Tamanho"},
 		{"dlgEdgesSettingsFont", "Fonte"},
 		{"dlgEdgesSettingsStylePlain", "Normal"},
@@ -446,7 +446,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgEdgesSettingsLabelOff", "Id. desligado"},
 		{"dlgEdgesSettingsChoose", "Escolher"},
 		{"dlgEdgesSettingsLabelColor", "Cor de id."},
-		{"dlgEdgesSettingsEdgesBorder", "Atribuição de arestas"},
+		{"dlgEdgesSettingsEdgesBorder", "Atribui\u00e7\u00e3o de arestas"},
 		{"dlgEdgesSettingsEdgesColor", "Cor"},
 		{"dlgEdgesSettingsLineWidth", "Espessura"},
 		{"dlgEdgesSettingsEdgesStateBorder", "Estado das Arestas"},
@@ -460,8 +460,8 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgEdgesSettingsChooseLabelColor", "Escolher cor"},		
 				
 		//FaceSettingsDialog
-		{"dlgFaceSettingsTitle", "Configuração de faces - "},
-		{"dlgFaceSettingsLabelBorder", "Atribuição de id."},
+		{"dlgFaceSettingsTitle", "Configura\u00e7\u00e3o de faces - "},
+		{"dlgFaceSettingsLabelBorder", "Atribui\u00e7\u00e3o de id."},
 		{"dlgFaceSettingsFont", "Fonte"},
 		{"dlgFaceSettingsSize", "Tamanho"},
 		{"dlgFaceSettingsStylePlain", "Normal"},
@@ -471,7 +471,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgFaceSettingsLabelOff", "Id. desligado"},
 		{"dlgFaceSettingsChoose", "Escolher"},
 		{"dlgFaceSettingsLabelColor", "Cor do id."},
-		{"dlgFaceSettingsFaceBorder", "Atribuição de faces"},
+		{"dlgFaceSettingsFaceBorder", "Atribui\u00e7\u00e3o de faces"},
 		{"dlgFaceSettingsFillType", "Preenchimento"},
 		{"dlgFaceSettingsIntensity", "Intensidade"},
 		{"dlgFaceSettingsFaceColor", "Cor da face"},
@@ -485,14 +485,14 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgFaceSettingsChooseLabelColor", "Escolher cor"},
 				
 		//Import Setting Dialog
-		{"dlgImportSettingsTitle", "Atributos de Importação"},
+		{"dlgImportSettingsTitle", "Atributos de Importa\u00e7\u00e3o"},
 		{"dlgImportSettingsCancel", "Cancelar"},
 		{"dlgImportSettingsOK", "OK"},
-		{"dlgImportSettingsBorder", "Configurações"},
-		{"dlgImportSettingsIV", "Variáveis internas"},
-		{"dlgImportSettingsIDV", "Variáveis internas duais"},
-		{"dlgImportSettingsEIV", "Variáveis internas extrapoladas"},
-		{"dlgImportSettingsEIDV", "Variáveis internas extrapoladas duais"}
+		{"dlgImportSettingsBorder", "Configura\u00e7\u00f5es"},
+		{"dlgImportSettingsIV", "Vari\u00e1veis internas"},
+		{"dlgImportSettingsIDV", "Vari\u00e1veis internas duais"},
+		{"dlgImportSettingsEIV", "Vari\u00e1veis internas extrapoladas"},
+		{"dlgImportSettingsEIDV", "Vari\u00e1veis internas extrapoladas duais"}
 				
 	}; // END OF LOCALIZED KEY/VALUE PAIRS
 }
