@@ -1,0 +1,445 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.analysisModel;
+
+import java.io.Serializable;
+
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+
+/** 
+ * A class representing a PolarPlaneStress. Modified to include the deformation ezz
+ * @author Jamile Fuina
+ * @since 17/11/2005
+ * @version january 2015
+ */
+public class PolarPlaneStressTest extends PolarPlane implements Serializable {
+
+	private static final long serialVersionUID = 1L;
+
+	/**
+	 * Constructs a Polar Plane Stress Analysis Model.
+	 */
+	public PolarPlaneStressTest() {
+		super();
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+		int nNos = d.getNumCol();
+		IMatrix dG = new IMatrix(2, d.getNumCol());
+		IMatrix b = new IMatrix(7, (3 * nNos));
+		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
+		dG.mul(j1, d);
+		for (int i = 0; i < nNos; i++) {
+			b.setElement(0, (3 * i), dG.getElement(0, i));
+			b.setElement(1, ((3 * i) + 1), dG.getElement(0, i));
+			b.setElement(1, ((3 * i) + 2), -n.getElement(i));
+			b.setElement(2, (3 * i), dG.getElement(1, i));
+			b.setElement(2, ((3 * i) + 2), n.getElement(i));
+			b.setElement(3, ((3 * i) + 1), dG.getElement(1, i));
+			b.setElement(4, (3 * i), dG.getElement(0, i));
+			b.setElement(4, ((3 * i) + 1), dG.getElement(1, i));
+			b.setElement(5, ((3 * i) + 2), dG.getElement(0, i));
+			b.setElement(6, ((3 * i) + 2), dG.getElement(1, i));
+		}
+		return b;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
+		double lf = p.getElement(3, 0);
+		double v = p.getElement(0, 1);
+		int nNos = (e.getNumCol()) / 3;
+		for (int i = 0; i < nNos; i++) {
+			e.setElement(4, (3 * i), -v * e.getElement(4, (3 * i)));
+			e.setElement(4, ((3 * i) + 1), -v * e.getElement(4, ((3 * i) + 1)));
+			e.setElement(5, ((3 * i) + 2), lf * (e.getElement(4, ((3 * i) + 2))));
+			e.setElement(6, ((3 * i) + 2), lf * (e.getElement(5, ((3 * i) + 2))));
+		}
+		return e;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
+		IMatrix d = new IMatrix(7, 7);
+		double g = e.getElement(3, 3);
+		double elast = e.getElement(0, 0);
+		double ni = e.getElement(0, 1);
+		double alpha = e.getElement(3, 1);
+		d.setElement(0, 0, (elast / (1.0 - ni * ni)));
+		d.setElement(0, 3, (elast * ni / (1.0 - ni * ni)));
+		d.setElement(1, 1, g + alpha);
+		d.setElement(1, 2, g - alpha);
+		d.setElement(2, 1, g - alpha);
+		d.setElement(2, 2, g + alpha);
+		d.setElement(3, 0, (elast * ni / (1.0 - ni * ni)));
+		d.setElement(3, 3, (elast / (1.0 - ni * ni)));
+		d.setElement(5, 5, 2.0 * g);
+		d.setElement(6, 6, 2.0 * g);        
+		return d;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public int getNumberOfInternalVariables() {
+		return 7;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public int getNumberOfDualInternalVariables() {
+		return 7;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public String[] getInternalVariablesLabels() {
+//		String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03baxzLf", "\u03bayzLf"};
+		String[] dLabels = {"Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gzz", "Strain_gxzLf", "Strain_gyzLf"};
+		return dLabels;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public String[] getDualInternalVariablesLabels() {
+//		String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy", "\u03bcxz/Lf", "\u03bcyz/Lf"};
+		String[] dLabels = {"Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Szz", "Stress_Sxz/Lf", "Stress_Syz/Lf"};
+		return dLabels;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector expandVector(IVector a) {
+		IVector vector = new IVector(18);
+		vector.setElement(0, a.getElement(0));
+		vector.setElement(1, a.getElement(1));
+		vector.setElement(3, a.getElement(2));
+		vector.setElement(4, a.getElement(3));
+		vector.setElement(8, a.getElement(4));
+		vector.setElement(11, a.getElement(5));
+		vector.setElement(14, a.getElement(6));
+		return vector;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector reducedVector(IVector a) {
+		IVector vector = new IVector(7);
+		vector.setElement(0, a.getElement(0));
+		vector.setElement(1, a.getElement(1));
+		vector.setElement(2, a.getElement(3));
+		vector.setElement(3, a.getElement(4));
+		vector.setElement(4, a.getElement(8));
+		vector.setElement(5, a.getElement(11));
+		vector.setElement(6, a.getElement(14));
+		return vector;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public String getLabel() {
+		return "PolarPlaneStress";
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public double getJ2(IVector s) {
+		double j2 = 0.0;
+		IMatrix p = this.getPMatrix();
+		for (int i = 0; i < this.getNumberOfInternalVariables(); i++) {
+			for (int j = 0; j < this.getNumberOfInternalVariables(); j++) {
+				j2 += s.getElement(i) * p.getElement(i, j) * s.getElement(j);
+			}
+		}
+		j2 *= 0.5;
+		return j2;
+	}
+
+		
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getPMatrix() {
+		IMatrix p = new IMatrix(7, 7);
+		p.setElement(0, 0, 2.0 / 3.0);
+		p.setElement(3, 3, 2.0 / 3.0);
+		p.setElement(4, 4, 2.0 / 3.0);
+		p.setElement(0, 3, -1.0 / 3.0);
+		p.setElement(0, 4, -1.0 / 3.0);
+		p.setElement(3, 0, -1.0 / 3.0);
+		p.setElement(3, 4, -1.0 / 3.0);
+		p.setElement(4, 0, -1.0 / 3.0);
+		p.setElement(4, 3, -1.0 / 3.0);
+		p.setElement(1, 1, 1.0 / 2.0);
+		p.setElement(1, 2, 1.0 / 2.0);
+		p.setElement(2, 1, 1.0 / 2.0);
+		p.setElement(2, 2, 1.0 / 2.0);
+		p.setElement(5, 5, 1.0);
+		p.setElement(6, 6, 1.0);
+		return p;
+	}	
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
+		IMatrix m = new IMatrix(7, 7);
+		m.setElement(0, 0, a.getElement(0, 0));
+		m.setElement(0, 3, a.getElement(0, 4));
+		m.setElement(1, 1, a.getElement(1, 1));
+		m.setElement(1, 2, a.getElement(1, 3));
+		m.setElement(2, 1, a.getElement(3, 1));
+		m.setElement(2, 2, a.getElement(3, 3));
+		m.setElement(3, 0, a.getElement(4, 0));
+		m.setElement(3, 3, a.getElement(4, 4));
+		m.setElement(5, 5, a.getElement(11, 11));
+		m.setElement(6, 6, a.getElement(14, 14));		
+		return m;
+	}
+	
+	//------------------------------------------------------------------------
+	// New methods that extends the compatibility with the filters
+	//------------------------------------------------------------------------
+	/** {@inheritDoc} */
+	@Override
+	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) { 
+		Tensor s = new Tensor(4, 6);
+		
+		double el = e.getElement(0, 0);
+		double v = e.getElement(0, 1);
+		double g = e.getElement(3, 3);
+		double a = e.getElement(3, 1);
+		
+		double k = el / (1 - v * v);
+		
+		s.setValue(1, 1, 1, 1, k);
+		s.setValue(1, 1, 2, 2, k * v);
+		s.setValue(2, 2, 1, 1, k * v);
+		s.setValue(2, 2, 2, 2, k);
+		s.setValue(1, 2, 1, 2, g + a);
+		s.setValue(1, 2, 2, 1, g - a);
+		s.setValue(2, 1, 1, 2, g - a);
+		s.setValue(2, 1, 2, 1, g + a);
+		s.setValue(4, 6, 4, 6, 2.0 * g);
+		s.setValue(5, 6, 5, 6, 2.0 * g);
+		
+		return s;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getCompliance(IMatrix e) {
+		/*
+		 * Returns the compliance matrix
+		 * 
+		 * |   exx  |   | 1/E	    0            0       -v/E	0     0      0   |
+		 * |   exy  | 	|  0	(G+a)/4Ga	-(G-a)/4Ga	   0	0     0      0   |
+		 * |   eyx  |   |  0   -(G-a)/4Ga	(G+a)/4Ga	   0	0  	  0		 0   |
+		 * |   eyy  | =	|-v/E	    0            0        1/E	0     0		 0   |
+		 * |   ezz  |   |-v/E       0            0       -v/E	0     0      0   |
+		 * | kxz Lf |	|  0	    0 			 0		   0	0	1/2G     0   |
+		 * | kyz Lf |	|  0	    0 			 0		   0	0	  0		1/2G |
+		 * 
+		 */
+		IMatrix c = new IMatrix(7, 7);
+		
+		double el = e.getElement(0, 0);
+		double v = e.getElement(0, 1);
+		double g = e.getElement(3, 3);
+		double a = e.getElement(3, 1);
+		
+		double k = 1 / el;
+		
+		c.setElement(0, 0, k);
+		c.setElement(0, 3, -v * k);
+		c.setElement(1, 1, (g + a) / (4.0 * g * a));
+		c.setElement(1, 2, -(g - a) / (4.0 * g * a));
+		c.setElement(2, 1, -(g - a) / (4.0 * g * a));
+		c.setElement(2, 2, (g + a) / (4.0 * g * a));
+		c.setElement(3, 0, -v * k);
+		c.setElement(3, 3, k);
+		c.setElement(4, 0, -v * k);
+		c.setElement(4, 3, -v * k);
+		c.setElement(5, 5, 1.0 / (2.0 * g));
+		c.setElement(6, 6, 1.0 / (2.0 * g));
+
+		return c;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public Tensor getComplianceTensor(IMatrix e) {
+		Tensor c = new Tensor(4, 6);
+		
+		double el = e.getElement(0, 0);
+		double v = e.getElement(0, 1);
+		double g = e.getElement(3, 3);
+		double a = e.getElement(3, 1);
+		
+		double k = 1 / el;
+		
+		c.setValue(1, 1, 1, 1, k);
+		c.setValue(1, 1, 2, 2, -k * v);
+		c.setValue(2, 2, 1, 1, -k * v);
+		c.setValue(2, 2, 2, 2, k);
+		c.setValue(1, 2, 1, 2, (g + a) / (4.0 * g * a));
+		c.setValue(1, 2, 2, 1, -(g - a) / (4.0 * g * a));
+		c.setValue(2, 1, 1, 2, -(g - a) / (4.0 * g * a));
+		c.setValue(2, 1, 2, 1, (g + a) / (4.0 * g * a));
+		c.setValue(3, 3, 1, 1, -v * k);
+		c.setValue(3, 3, 2, 2, -v * k);
+		c.setValue(4, 6, 4, 6, 1.0 / (2.0 * g));
+		c.setValue(5, 6, 5, 6, 1.0 / (2.0 * g));
+		
+		return c;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getActiveInternalVariablesTensor(IVector a) {
+		IMatrix tn = new IMatrix(6, 6);
+		
+		tn.setElement(0, 0, a.getElement(0)); //exx
+		tn.setElement(0, 1, a.getElement(1)); //exy
+		tn.setElement(1, 0, a.getElement(2)); //eyx
+		tn.setElement(1, 1, a.getElement(3)); //eyy
+		tn.setElement(2, 2, a.getElement(4)); //ezz
+		
+		tn.setElement(3, 5, a.getElement(5)); //kxz Lf
+		tn.setElement(4, 5, a.getElement(6)); //kyz Lf
+		
+		return tn;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getActiveInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(7);
+		
+		vec.setElement(0, a.getElement(0, 0)); //exx
+		vec.setElement(1, a.getElement(0, 1)); //exy
+		vec.setElement(2, a.getElement(1, 0)); //eyx
+		vec.setElement(3, a.getElement(1, 1)); //eyy
+		vec.setElement(4, a.getElement(2, 2)); //ezz
+		
+		vec.setElement(5, a.getElement(3, 5)); //kxz Lf
+		vec.setElement(6, a.getElement(4, 5)); //kyz Lf
+
+		return vec;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(7);
+
+		vec.setElement(0, a.getElement(0, 0)); //sxx
+		vec.setElement(1, a.getElement(0, 1)); //sxy
+		vec.setElement(2, a.getElement(1, 0)); //syx
+		vec.setElement(3, a.getElement(1, 1)); //syy
+		vec.setElement(4, a.getElement(2, 2)); //szz
+		
+		vec.setElement(5, a.getElement(3, 5)); //mxz Lf
+		vec.setElement(6, a.getElement(4, 5)); //myz Lf
+		
+		return vec;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix reduceToMatrix(Tensor tn) {
+		/*
+		 * Reduce a fourth order tensor with dimension equal to 6
+		 * to a 7 x 7 matrix, e.i. the size of the compliance matrix
+		 */
+		IMatrix s = new IMatrix(7, 7);
+		
+		s.setElement(0, 0, tn.getValue(1, 1, 1, 1));
+		s.setElement(0, 1, tn.getValue(1, 1, 1, 2));
+		s.setElement(0, 2, tn.getValue(1, 1, 2, 1));
+		s.setElement(0, 3, tn.getValue(1, 1, 2, 2));
+		s.setElement(0, 4, tn.getValue(1, 1, 3, 3));
+		s.setElement(0, 5, tn.getValue(1, 1, 4, 6));
+		s.setElement(0, 6, tn.getValue(1, 1, 5, 6));
+		
+		s.setElement(1, 0, tn.getValue(1, 2, 1, 1));
+		s.setElement(1, 1, tn.getValue(1, 2, 1, 2));
+		s.setElement(1, 2, tn.getValue(1, 2, 2, 1));
+		s.setElement(1, 3, tn.getValue(1, 2, 2, 2));
+		s.setElement(1, 4, tn.getValue(1, 2, 3, 3));
+		s.setElement(1, 5, tn.getValue(1, 2, 4, 6));
+		s.setElement(1, 6, tn.getValue(1, 2, 5, 6));
+		
+		s.setElement(2, 0, tn.getValue(2, 1, 1, 1));
+		s.setElement(2, 1, tn.getValue(2, 1, 1, 2));
+		s.setElement(2, 2, tn.getValue(2, 1, 2, 1));
+		s.setElement(2, 3, tn.getValue(2, 1, 2, 2));
+		s.setElement(2, 4, tn.getValue(2, 1, 3, 3));
+		s.setElement(2, 5, tn.getValue(2, 1, 4, 6));
+		s.setElement(2, 6, tn.getValue(2, 1, 5, 6));
+		
+		s.setElement(3, 0, tn.getValue(2, 3, 1, 1));
+		s.setElement(3, 1, tn.getValue(2, 3, 1, 2));
+		s.setElement(3, 2, tn.getValue(2, 3, 2, 1));
+		s.setElement(3, 3, tn.getValue(2, 3, 2, 2));
+		s.setElement(3, 4, tn.getValue(2, 3, 3, 3));
+		s.setElement(3, 5, tn.getValue(2, 3, 4, 6));
+		s.setElement(3, 6, tn.getValue(2, 3, 5, 6));
+		
+		s.setElement(4, 0, tn.getValue(3, 3, 1, 1));
+		s.setElement(4, 1, tn.getValue(3, 3, 1, 2));
+		s.setElement(4, 2, tn.getValue(3, 3, 2, 1));
+		s.setElement(4, 3, tn.getValue(3, 3, 2, 2));
+		s.setElement(4, 4, tn.getValue(3, 3, 3, 3));
+		s.setElement(4, 5, tn.getValue(3, 3, 4, 6));
+		s.setElement(4, 6, tn.getValue(3, 3, 5, 6));
+		
+		s.setElement(5, 0, tn.getValue(4, 6, 1, 1));
+		s.setElement(5, 1, tn.getValue(4, 6, 1, 2));
+		s.setElement(5, 2, tn.getValue(4, 6, 2, 1));
+		s.setElement(5, 3, tn.getValue(4, 6, 2, 2));
+		s.setElement(5, 4, tn.getValue(4, 6, 3, 3));
+		s.setElement(5, 5, tn.getValue(4, 6, 4, 6));
+		s.setElement(5, 6, tn.getValue(4, 6, 5, 6));
+		
+		s.setElement(6, 0, tn.getValue(5, 6, 1, 1));
+		s.setElement(6, 1, tn.getValue(5, 6, 1, 2));
+		s.setElement(6, 2, tn.getValue(5, 6, 2, 1));
+		s.setElement(6, 3, tn.getValue(5, 6, 2, 2));
+		s.setElement(6, 4, tn.getValue(5, 6, 3, 3));
+		s.setElement(6, 5, tn.getValue(5, 6, 4, 6));
+		s.setElement(6, 6, tn.getValue(5, 6, 5, 6));
+		
+		return s;
+	}
+	
+
+	
+	//------------------------------------------------------------------------
+}
