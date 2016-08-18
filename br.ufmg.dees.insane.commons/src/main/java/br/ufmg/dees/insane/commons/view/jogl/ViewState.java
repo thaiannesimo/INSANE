@@ -25,6 +25,11 @@
  */
 package br.ufmg.dees.insane.commons.view.jogl;
 
+import java.awt.Color;
+import java.awt.geom.Rectangle2D;
+import java.io.Serializable;
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.visualizable.AxisVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.BoundaryVisualizable;
@@ -47,14 +52,9 @@ import br.ufmg.dees.insane.commons.visualizable.SelectionVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
-import br.ufmg.dees.insane.geometry.geometrictransformations.projections.Axonometric;
-import br.ufmg.dees.insane.geometry.geometrictransformations.projections.Projection;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-
-import java.awt.Color;
-import java.awt.geom.Rectangle2D;
-import java.io.Serializable;
-import java.util.ArrayList;
+import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
+import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Projection;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 /**
  * A class representing the state of the view.

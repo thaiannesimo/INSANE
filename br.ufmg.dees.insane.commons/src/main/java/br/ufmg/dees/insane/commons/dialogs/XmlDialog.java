@@ -26,7 +26,12 @@
 
 package br.ufmg.dees.insane.commons.dialogs;
 
-import br.ufmg.dees.insane.commons.view.InternalInterface;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Image;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
@@ -34,12 +39,7 @@ import javax.swing.JLabel;
 import javax.swing.JProgressBar;
 import javax.swing.WindowConstants;
 
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.Image;
-import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * The dialog to warn the user that the mesh is being generated and to cancel the process with desired.

@@ -26,13 +26,13 @@
 
 package br.ufmg.dees.insane.commons.command;
 
+import java.io.File;
+
 import br.ufmg.dees.insane.commons.dialogs.XmlDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.persistence.HEDSPersistence;
-
-import java.io.File;
 
 /**
  * A class to organize the random mesh generator.

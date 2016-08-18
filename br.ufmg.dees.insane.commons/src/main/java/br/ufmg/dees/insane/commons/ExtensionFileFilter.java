@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.commons;
 
-import javax.swing.filechooser.FileFilter;
-
 import java.io.File;
 import java.util.Enumeration;
 import java.util.Hashtable;
+
+import javax.swing.filechooser.FileFilter;
 
 /**
  * A convenience implementation of FileFilter that filters out all files except

@@ -25,14 +25,14 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import java.beans.PropertyVetoException;
+
+import javax.swing.JInternalFrame;
+
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-
-import javax.swing.JInternalFrame;
-
-import java.beans.PropertyVetoException;
 
 /**
 * @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel.

@@ -26,23 +26,6 @@
 
 package br.ufmg.dees.insane.commons.controller;
 
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Group;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.util.geometry.Arc;
-import br.ufmg.dees.insane.util.geometry.Circle;
-import br.ufmg.dees.insane.util.geometry.CubicCurve;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.geometry.L3Curve;
-import br.ufmg.dees.insane.util.geometry.L4Curve;
-import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-
-import com.jogamp.opengl.GLAutoDrawable;
-
 import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
@@ -50,6 +33,23 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
+
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Group;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.L3Curve;
+import br.ufmg.dees.insane.util.geometry.L4Curve;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+
+import com.jogamp.opengl.GLAutoDrawable;
 
 /**
  * A interface defining a model controller.

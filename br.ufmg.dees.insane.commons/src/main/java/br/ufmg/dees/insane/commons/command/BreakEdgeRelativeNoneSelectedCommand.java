@@ -25,70 +25,67 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import br.ufmg.dees.insane.commons.view.InternalInterface;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
-import java.util.ResourceBundle;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * A command to break edge.
- * 
  * @author Nassrrlh, Jale
  * @since 03/02/2012
  */
 public class BreakEdgeRelativeNoneSelectedCommand implements Command {
 
-  private InternalInterface intFrame;
-  private ResourceBundle bundle;
+	private InternalInterface			intFrame;
+	private ResourceBundle				bundle;
 
-  /**
-   * Default constructor.
-   * 
-   * @param parent The InternalInterfaceGeo
-   */
-  public BreakEdgeRelativeNoneSelectedCommand(InternalInterface parent) {
-    this.intFrame = parent;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL",
-        intFrame.getOwner().getLocale());
-  }
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterfaceGeo
+	 */
+	public BreakEdgeRelativeNoneSelectedCommand(InternalInterface parent) {
+		this.intFrame = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+	}
 
-  /**
-   * The execute1 method.
-   */
-  public void execute1() {
-    JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBERMsg1"), "Info", 1);
-  }
+	/**
+	 * The execute1 method.
+	 */
+	public void execute1() {
+		JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBERMsg1"), "Info", 1);
+	}
+	
+	/**
+	 * The execute2 method.
+	 */
+	public void execute2() {
+		JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBERMsg2"), "Info", 1);
+	}
+	
+	/**
+	 * The execute3 method.
+	 */
+	public void execute3() {
+		JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBERMsg3"), "Info", 1);
+	}
+	
+	/** The undo method. */
+	public void undo() {
+		
+	}
 
-  /**
-   * The execute2 method.
-   */
-  public void execute2() {
-    JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBERMsg2"), "Info", 1);
-  }
+	/** The redo method. */
+	public void redo() {
+		
+	}
 
-  /**
-   * The execute3 method.
-   */
-  public void execute3() {
-    JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBERMsg3"), "Info", 1);
-  }
-
-  /** The undo method. */
-  public void undo() {
-
-  }
-
-  /** The redo method. */
-  public void redo() {
-
-  }
-
-  /**
-   * The execute method of the Command design pattern.
-   */
-  public void execute() {
-
-  }
-
+    /**
+     * The execute method of the Command design pattern.
+     */
+	public void execute() {
+		
+	}
+	
 }

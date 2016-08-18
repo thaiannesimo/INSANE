@@ -25,13 +25,13 @@
  */
 package br.ufmg.dees.insane.commons.controller;
 
-import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import java.awt.Point;
 
 import com.jogamp.opengl.GLAutoDrawable;
 
-import java.awt.Point;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * An auxiliar interface for the controller classes of the insane system.

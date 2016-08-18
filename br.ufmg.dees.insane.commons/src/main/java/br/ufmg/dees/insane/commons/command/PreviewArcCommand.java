@@ -25,15 +25,15 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import java.awt.Toolkit;
+
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import javax.swing.JOptionPane;
-
-import java.awt.Toolkit;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * @author Vilela, Carlos Henrique Belem

@@ -24,11 +24,11 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 package br.ufmg.dees.insane.commons;
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.CommandHolder;
-
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.CommandHolder;
 
 /**
  *

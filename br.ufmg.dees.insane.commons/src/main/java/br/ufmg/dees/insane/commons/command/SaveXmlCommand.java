@@ -25,14 +25,14 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import br.ufmg.dees.insane.commons.dialogs.XmlDialog;
-import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.persistence.HEDSPersistence;
-
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
+
+import br.ufmg.dees.insane.commons.dialogs.XmlDialog;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.persistence.HEDSPersistence;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to

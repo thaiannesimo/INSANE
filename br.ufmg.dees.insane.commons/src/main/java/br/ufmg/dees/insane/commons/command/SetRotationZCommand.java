@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import javax.swing.JInternalFrame;
+
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.Matrix4f;
-import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.RotationInZ;
-
-import javax.swing.JInternalFrame;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInZ;
 
 /**
  * This is a class to set the rotation about the X axis (adapted for OpenGL).

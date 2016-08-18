@@ -25,18 +25,6 @@
  */
 package br.ufmg.dees.insane.commons.dialogs;
 
-import br.ufmg.dees.insane.commons.InsaneProperties;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-
-import javax.swing.Box;
-import javax.swing.BoxLayout;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JComponent;
-import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
-import javax.swing.border.MatteBorder;
-
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -50,6 +38,18 @@ import java.awt.event.ActionListener;
 import java.util.ResourceBundle;
 import java.util.StringTokenizer;
 import java.util.Vector;
+
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JComponent;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.MatteBorder;
+
+import br.ufmg.dees.insane.commons.InsaneProperties;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
  * @author Fonseca, Flavio & Pitangueira, Roque
@@ -67,7 +67,7 @@ public class AboutDialog extends EnhancedDialog {
 	public AboutDialog(InsaneInterface parent) {
 		super(parent, "", true);
 
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichFull", parent.getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", parent.getLocale());
 
 		this.setTitle(bundle.getString("aboutTitle"));
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
@@ -180,7 +180,7 @@ public class AboutDialog extends EnhancedDialog {
 
 			FontMetrics fm = g.getFontMetrics();
 			
-			ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", parent.getCurrentLocale());
+			ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getCurrentLocale());
 			String version = bundle.getString("gVersion") + " " + InsaneProperties.getVersion();
 			g.setFont(new Font("Dialog", Font.PLAIN, 15));
 			g.setColor(Color.WHITE);

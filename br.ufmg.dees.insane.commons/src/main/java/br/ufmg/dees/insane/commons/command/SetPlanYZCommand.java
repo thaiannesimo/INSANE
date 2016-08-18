@@ -25,13 +25,13 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import javax.swing.JInternalFrame;
+
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.Matrix4f;
-import br.ufmg.dees.insane.geometry.geometrictransformations.projections.Axonometric;
-import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.RotationInY;
-
-import javax.swing.JInternalFrame;
+import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInY;
 
 /**
  * This is a class to set the view plan to the YZ plan (adapted for OpenGL).

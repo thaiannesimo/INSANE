@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.commons.visualizable;
 
-import com.jogamp.opengl.util.gl2.GLUT;
-
 import java.awt.Color;
 import java.awt.Font;
 import java.io.Serializable;
+
+import com.jogamp.opengl.util.gl2.GLUT;
 
 
 /**

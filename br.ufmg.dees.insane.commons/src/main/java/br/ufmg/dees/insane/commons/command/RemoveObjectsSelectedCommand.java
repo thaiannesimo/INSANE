@@ -25,20 +25,20 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import java.util.ArrayList;
+import java.util.ResourceBundle;
+
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.RemoveEdge;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.RemoveFace;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.RemoveVertex;
-
-import java.util.ArrayList;
-import java.util.ResourceBundle;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVertex;
 
 /**
  * A command to remove the selected vertices, edges, and faces.
@@ -65,7 +65,7 @@ public class RemoveObjectsSelectedCommand implements Command {
 		this.intFrame = parent;
 		this.controller = (Controller) ((IView) intFrame.getView()).getController();
 		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		this.execute();
 	}
 

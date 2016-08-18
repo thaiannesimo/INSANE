@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-
 import java.awt.Image;
 import java.awt.Toolkit;
+
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * Command which prepares the Interface to receive data to add lines.

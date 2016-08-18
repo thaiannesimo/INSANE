@@ -25,13 +25,13 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import java.awt.Toolkit;
 
 import javax.swing.JOptionPane;
 
-import java.awt.Toolkit;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * This class is an implementation of Command interface.

@@ -25,10 +25,10 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import javax.swing.JFrame;
+
 import br.ufmg.dees.insane.commons.dialogs.AboutDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-
-import javax.swing.JFrame;
 
 /**
  * A class representing the About command.

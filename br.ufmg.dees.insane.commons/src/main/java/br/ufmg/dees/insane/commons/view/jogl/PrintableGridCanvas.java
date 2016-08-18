@@ -26,7 +26,12 @@
 
 package br.ufmg.dees.insane.commons.view.jogl;
 
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Point;
+import java.awt.event.MouseListener;
+import java.awt.event.MouseMotionListener;
+import java.awt.event.MouseWheelListener;
 
 import com.jogamp.opengl.GL;
 import com.jogamp.opengl.GL2;
@@ -35,12 +40,7 @@ import com.jogamp.opengl.GLEventListener;
 import com.jogamp.opengl.awt.GLCanvas;
 import com.jogamp.opengl.glu.GLU;
 
-import java.awt.Color;
-import java.awt.Cursor;
-import java.awt.Point;
-import java.awt.event.MouseListener;
-import java.awt.event.MouseMotionListener;
-import java.awt.event.MouseWheelListener;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author Samuel Penna, Roque Pitangueira.
@@ -90,9 +90,9 @@ public abstract class PrintableGridCanvas extends GLCanvas implements MouseListe
 	private double yGridMax = 10.0;
 	private double zGridMin = -10.0;
 	private double zGridMax = 10.0;
-	private double gridIncX = 5;
-	private double gridIncY = 5;
-	private double gridIncZ = 5;
+	private double gridIncX = 1;
+	private double gridIncY = 1;
+	private double gridIncZ = 1;
 
 	/**
 	 * The constructor of this class.

@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-
 import java.awt.Desktop;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
+
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
 *

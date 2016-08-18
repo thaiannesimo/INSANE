@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import javax.swing.JFrame;
-
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Properties;
+
+import javax.swing.JFrame;
 
 /**
  *

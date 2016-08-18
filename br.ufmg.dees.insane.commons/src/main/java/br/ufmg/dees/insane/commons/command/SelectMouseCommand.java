@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import java.awt.Cursor;
+
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.ViewState;
-
-import java.awt.Cursor;
 
 /**
  * Command which prepares the Interface to receive data to add lines, it works for OpenGl.

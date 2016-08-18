@@ -25,15 +25,6 @@
  */
 package br.ufmg.dees.insane.commons.draw;
 
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
-import com.jogamp.opengl.GL2;
-import com.jogamp.opengl.util.texture.TextureData;
-
 import java.awt.Color;
 import java.awt.Point;
 import java.awt.Polygon;
@@ -43,6 +34,15 @@ import java.awt.geom.GeneralPath;
 import java.awt.image.BufferedImage;
 import java.nio.Buffer;
 import java.util.LinkedList;
+
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.util.texture.TextureData;
+
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * The class represents a face draw.

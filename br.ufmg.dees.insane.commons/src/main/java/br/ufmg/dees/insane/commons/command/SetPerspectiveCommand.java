@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.commons.command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.Matrix4f;
-import br.ufmg.dees.insane.geometry.geometrictransformations.projections.Axonometric;
-import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.RotationInX;
+import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
 
 /**
  * This class is used to apply a geometric transformation over the elements.

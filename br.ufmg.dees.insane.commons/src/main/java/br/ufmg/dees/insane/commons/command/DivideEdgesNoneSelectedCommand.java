@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import br.ufmg.dees.insane.commons.view.InternalInterface;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
-import java.util.ResourceBundle;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * A command to divide objects.
@@ -47,7 +47,7 @@ public class DivideEdgesNoneSelectedCommand implements Command {
 	 */
 	public DivideEdgesNoneSelectedCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 	}
 
 	/**

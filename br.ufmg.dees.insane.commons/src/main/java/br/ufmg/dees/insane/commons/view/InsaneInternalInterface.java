@@ -25,7 +25,8 @@
  */
 package br.ufmg.dees.insane.commons.view;
 
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+
 
 /**
  * A class which defines some common methods to the Insane internal interfaces.

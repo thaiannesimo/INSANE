@@ -25,10 +25,10 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import java.util.ResourceBundle;
+
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-
-import java.util.ResourceBundle;
 
 /**
  *
@@ -50,7 +50,7 @@ public class GridCommand implements Command {
 	/** {@inheritDoc} */
 	public void execute() {
 		
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichFull", parent.getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", parent.getLocale());
 		InternalInterface intFrame = parent.getActiveInternalFrame();
 		
 		if (intFrame != null) {

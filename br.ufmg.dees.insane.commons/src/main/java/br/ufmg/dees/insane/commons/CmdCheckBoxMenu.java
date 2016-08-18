@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.commons;
 
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.CommandHolder;
-
 import javax.swing.ImageIcon;
 import javax.swing.JCheckBoxMenuItem;
+
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.CommandHolder;
 
 
 /**

@@ -26,9 +26,14 @@
 
 package br.ufmg.dees.insane.commons.view.jogl;
 
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Point;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseWheelEvent;
+import java.nio.FloatBuffer;
+import java.nio.IntBuffer;
+import java.text.NumberFormat;
 
 import com.jogamp.common.nio.Buffers;
 import com.jogamp.opengl.GL;
@@ -38,14 +43,9 @@ import com.jogamp.opengl.GLCapabilities;
 import com.jogamp.opengl.glu.GLU;
 import com.jogamp.opengl.glu.GLUquadric;
 
-import java.awt.Color;
-import java.awt.Cursor;
-import java.awt.Point;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseWheelEvent;
-import java.nio.FloatBuffer;
-import java.nio.IntBuffer;
-import java.text.NumberFormat;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author Samuel Penna, Roque Pitangueira.
