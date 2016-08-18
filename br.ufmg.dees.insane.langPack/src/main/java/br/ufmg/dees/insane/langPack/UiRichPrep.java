@@ -44,10 +44,6 @@ public class UiRichPrep extends ListResourceBundle {
 
 			// Insert key/value pairs here
 
-			{"geometry", "Geometry"},			
-			{"mesh", "Mesh"},
-			{"attributes", "Attributes"},		
-		
 			// Menu Help
 			{ "mHelp", "Help" },
 			{ "mHelpTopics", "Help Topics" },
@@ -104,7 +100,6 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "uiMakeHoleRet", "Inserir retangular hole" },
 			{ "uiRemoveHole", "Remove hole" },
 			{ "uiDivide", "Divide in N parts" },
-			{ "uiIsoMapping", "Isoparametric mapping by dividing the edge" },			
 			{ "uiDivideFrame", "Divide frame element" },
 			{ "uiDivideBoundary", "Divide element boundary" },
 			{ "uiBreak", "Break at indicated position" },
@@ -153,9 +148,7 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "uiFem_Combin", "Define loadings and combinations..." },
 			{ "uiFem_NForces", "Apply concentrated loads at node" },
 			{ "uiFem_ECForces", "Apply concentrated loads at frame elements" },
-			{ "uiFem_PECForces", "Apply concentrated loads at edge of plane elements" },
 			{ "uiFem_EDForces", "Apply line loads at frame elements" },
-			{ "uiFem_PEDForces", "Apply line loads at edge of plane elements" },
 			{ "uiFem_EPlnLoad", "Apply line loads at plane elements" },
 			{ "uiFem_ESForces", "Apply area loads at plane elements" },
 			{ "uiFem_EPtForces", "Apply concentrated loads inside of plane elements" },
@@ -198,8 +191,6 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "uiRectangle", "Rectangle" },
 			{ "uiQuadraticCurve", "Quadratic Curve" },
 			{ "uiCubicCurve", "Cubic Curve" },
-			{ "uiL3Curve", "L3 Curve" },
-			{ "uiL4Curve", "L4 Curve" },
 			{ "uiCircle", "Circle" },
 			{ "uiArc", "Arc (Center, Start, End" },
 			{ "uiZPlane", "Lock Z= " },
@@ -295,7 +286,7 @@ public class UiRichPrep extends ListResourceBundle {
 			// ToolBars Show
 			{ "uiShowNodeLabels", "Show the nodes id." },
 			{ "uiShowNodeCoords", "Show the nodes coordinates." },
-			{ "uiShowElementCoords", "Show the elements id." },
+			{ "uiShowElementCoords", "Show the elements coordinates." },
 			{ "uiShowSectionId", "Show the cross sections id." },
 
 			// Builded-Up Show
@@ -353,8 +344,6 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "dlgSelectFace", "Select two faces to make a hole." },
 			{ "dlgSelectHole", "Select the hole that will be removed." },
 			{ "dlgExistFace", "Already exist a face or hole inside this bondary." },
-			{ "dlgSelectEdge", "Select one edge to divide." }, //INCLUSÃO
-
 
 			{ "NotImplemented", "It's not implemented yet." },
 
@@ -744,8 +733,7 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "dlgCrossSec_msg28", "The list of sections was brought up to date." },
 			{ "dlgCrossSec_msg29", "Microplane section" },
 			{ "dlgCrossSec_msg30", "Microplane" },
-			{ "dlgCrossSec_msg31", "This section is being used, can not be removed!" },
-			
+
 			// Section Generic Dialog
 			{ "dlgSecGeneric_msg1", "Section Area" },
 			{ "dlgSecGeneric_msg2", "Torsion's moment of inertia ( Ix )" },
@@ -786,7 +774,7 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "dlgMaterial_msg14", "This material is being used, can not be removed!" },
 			{ "dlgMaterial_msg15", "None" },
 
-			
+
 			
 			// Descricao das funcoes de enriquecimento nao locais
 			{ "dlgNonLocalFunction_msg0", "Statics Non Linear Functions" },
@@ -805,8 +793,8 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "dlgNonLocalFunction_msg13", "The function wasn't defined yet!" },
 			{ "dlgNonLocalFunction_msg14", "This function is being used, can not be removed!" },
 			{ "dlgNonLocalFunction_msg15", "None" },
-			
-			
+
+
 			// Enrichment Dialog
 			{ "dlgEnrichment_msg0", "Polynomial" },
 			{ "dlgEnrichment_msg1", "Global-Local" },
@@ -945,9 +933,6 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "dlgProcessor_msg9", "The model was solved." },
 			{ "dlgProcessor_msg10", "Save the model before solver." },
 			{ "dlgProcessor_msg11", "Remote" },
-			{ "dlgProcessor_msg12", "The parameters of the solution were not defined yet." },
-			{"cmdVerifyDataProblem", "There's a problem with the data!"},
-			{"warning", "Warning"},
 
 			// Processor Dialog Solution List
 			{ "dlgSolution_msg0", " Solution Type" },
@@ -1052,13 +1037,6 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "dlgFramedAttr_msg6", "Image" },
 			{ "dlgFramedAttr_msg7", "Loading" },
 			{ "dlgFramedAttr_msg8", "Temperature variation" },
-			
-			//Isoparametric Mesh Dialog
-			{ "dlgIsoMapping_msg0", "Generate Isoparametric Mesh" },       //INCLUSÃO
-			{ "dlgIsoMapping_msg1", "Divide edge in" },
-			{ "dlgIsoMapping_msg2", "parts." },
-			{ "dlgClose", "Close" },
-
 
 			// ------------------------------------------------------------------------------
 			// Commands
@@ -1385,23 +1363,7 @@ public class UiRichPrep extends ListResourceBundle {
 
 			// Make FemModelCommand
 			{ "cmdMakeFEM_msg1", "The Finite Elements Model was created." + "\nTo solution, press the button [PROCESSOR]." }, { "cmdMakeFEM_msg2", "The INSANE isn't able to process " + "\nmodels with combined elements." },
-			{ "dlgMaterial_msg0", "Material" },
-			{ "dlgFunction_msg1", "Functions Media" },
-			{ "dlgFunction_msg2", "Included in Model" },
-			{ "dlgMaterial_msg3", "Properties" },
-			{ "dlgMaterial_msg4", "Options" },
-			{ "dlgFunction_msg5", "Static distribution Functions" },
-			{ "dlgMaterial_msg6", "Value" },
-			{ "dlgMaterial_msg7", "Remove the material:  " },
-			{ "dlgMaterial_msg8", "New material" },
-			{ "dlgMaterial_msg9", "Name" },
-			{ "dlgMaterial_msg10", "A material with this name already exist." },
-			{ "dlgMaterial_msg11", "This field needs a real number." },
-			{ "dlgMaterial_msg12", "Not defined yet." },
-			{ "dlgMaterial_msg13", "The materials wasn't defined yet!" },
-			{ "dlgMaterial_msg14", "This material is being used, can not be removed!" },
-			{ "dlgMaterial_msg15", "None" },
-			
+
 	// ------------------------------------------------------------------------------
 	// END OF LOCALIZED KEY/VALUE PAIRS
 	};

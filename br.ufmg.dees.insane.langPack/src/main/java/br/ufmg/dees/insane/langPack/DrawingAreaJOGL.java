@@ -49,11 +49,11 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 
 			// Commons
 			{ "dlgVertexID", "Vertex ID" },
-			{ "dlgCoordX", "Coord. X" },
+			{ "dlgCoordX", "Coordinate X" },
 			{ "dlgCoordX2", "X Coord." },
-			{ "dlgCoordY", "Coord. Y" },
+			{ "dlgCoordY", "Coordinate Y" },
 			{ "dlgCoordY2", "Y Coord." },
-			{ "dlgCoordZ", "Coord. Z" },
+			{ "dlgCoordZ", "Coordinate Z" },
 			{ "dlgCoordZ2", "Z Coord." },
 			{ "dlgEdgeID", "Edge ID" },
 			{ "dlgFaceID", "Face ID" },
@@ -220,12 +220,6 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 			{ "dlgDCCError1", "1- The coordinates of the vertices must be real numbers;" },
 			{ "dlgDCCError2", "\n2- The ID of the vertices must be valids;" },
 			{ "dlgDCCError3", "\n3- The vertices must be differents." },
-			
-			// Draw L3 Curve Dialog
-			{ "dlgDL3CTitle", "Draw L3 Curve" },
-			
-			// Draw L4 Curve Dialog
-			{ "dlgDL4CTitle", "Draw L4 Curve" },
 
 			// Draw Edge Dialog
 			{ "dlgDEdTitle", "Draw Edge" },
@@ -783,8 +777,6 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 			// Show Distance Between Vertices Command
 			{ "cmdSDMsg1", "Select two vertices." }, { "cmdSDMsg2", "Distances ----> " }, { "cmdSDMsg3", "Total distance between vertices: " }, { "cmdSDMsg4", "Select only two vertices." },
 
-			// Isoparametric mapping by dividing the edge
-			{ "cmdIsoMappMsg", "Select one edge." },
 	};
 
 }
