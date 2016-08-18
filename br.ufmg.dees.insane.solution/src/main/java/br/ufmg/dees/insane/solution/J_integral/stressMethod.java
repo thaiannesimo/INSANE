@@ -23,7 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.solution.SIFcalculators;
+package br.ufmg.dees.insane.solution.J_integral;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /**
  * A class representing a stress method to calculate SIF for LEFM.
  * Ref. A comparison of stress intensity factors obtained through crack closure integral
- * and other approaches using eXtended EFGM, Muthu et al, Comput Mech (2013) 52:587–605
+ * and other approaches using eXtended EFGM, Muthu et al, Comput Mech (2013) 52:587ï¿½605
  * @author Mohammad Malekan, Felicio Barros
  * @since June 2016
  */

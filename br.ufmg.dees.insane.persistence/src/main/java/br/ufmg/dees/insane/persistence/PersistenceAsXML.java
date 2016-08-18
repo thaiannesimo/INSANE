@@ -181,8 +181,8 @@ import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawPotentia
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawPotentialSimplified;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Hardenable;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawExponential;
-import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawPotential;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawPotential;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawSouza;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureAxialLaw;
@@ -315,7 +315,6 @@ import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.InfluenceLine;
-import br.ufmg.dees.insane.solution.LEFMcrackPropagationEquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.ModeSuperposition;
@@ -1019,7 +1018,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(BemSteadyState.class.getSimpleName())) {
 				solution = new BemSteadyState();
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("LEFMcrackPropagationEquilibriumPath")) {
-				solution = new LEFMcrackPropagationEquilibriumPath(); 
+			//	solution = new LEFMcrackPropagationEquilibriumPath(); 
 			} else {
 				throw new Exception("Invalid Solution Class");
 			}

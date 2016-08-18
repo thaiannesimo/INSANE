@@ -23,9 +23,9 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.solution.SIFcalculators;
+package br.ufmg.dees.insane.solution.J_integral;
 
-import br.ufmg.dees.insane.solution.parser.femParser;
+import br.ufmg.dees.insane.model.parser.femParser;
 
 /**
  * A class representing a J integral calculation for LEFM crack propagation process.
