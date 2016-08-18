@@ -26,29 +26,29 @@
 
 package br.ufmg.dees.insane.assembler;
 
-import br.ufmg.dees.insane.analysismodel.BemAnalysisModel;
-import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapter;
-import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterMukherjee;
-import br.ufmg.dees.insane.fundamentalsolution.FundamentalSolution;
-import br.ufmg.dees.insane.materialMedia.degeneration.BEMDegenerationForCSDA;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.bemmodel.BemModel;
-import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
-import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
-import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
-import br.ufmg.dees.insane.model.bemmodel.element.CellWithEmbeddedDiscontinuityGenerationCriteria;
-import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
-import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
+
+import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.BemImplicitAdapter;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.BemImplicitAdapterMukherjee;
+import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
+import br.ufmg.dees.insane.materialMedia.degeneration.BEMDegenerationForCSDA;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.bemModel.BemModel;
+import br.ufmg.dees.insane.model.bemModel.element.BemConstantElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemElementWithEmbeddedDiscont;
+import br.ufmg.dees.insane.model.bemModel.element.CellWithEmbeddedDiscontinuityGenerationCriteria;
+import br.ufmg.dees.insane.model.bemModel.node.BemNode;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
+import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class representing an implicit assembler for a getModel().

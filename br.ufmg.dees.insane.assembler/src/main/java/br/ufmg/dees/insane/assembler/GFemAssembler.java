@@ -25,37 +25,37 @@
  */
 package br.ufmg.dees.insane.assembler;
 
-import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementAreaValue;
-import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementLineValue;
-import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementValue;
-import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementVolumeValue;
-import br.ufmg.dees.insane.model.femmodel.generalvalue.InitialEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femmodel.load.ElementAreaLoad;
-import br.ufmg.dees.insane.model.femmodel.load.ElementLineLoad;
-import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
-import br.ufmg.dees.insane.model.femmodel.load.ElementVolumeLoad;
-import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
-import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.loads.LoadCase;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
-import br.ufmg.dees.insane.util.loads.PointLoad;
-import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointvalues.PointValues;
-import br.ufmg.dees.insane.util.values.PointValue;
-import br.ufmg.dees.insane.util.values.ValueCase;
-import br.ufmg.dees.insane.util.values.ValueCombination;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Set;
+
+import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementAreaValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementLineValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementVolumeValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.InitialEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementVolumeLoad;
+import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
+import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
+import br.ufmg.dees.insane.util.values.PointValue;
+import br.ufmg.dees.insane.util.values.ValueCase;
+import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
  * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira, Yuri Oselieri

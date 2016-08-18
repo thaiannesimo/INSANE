@@ -26,42 +26,41 @@
 
 package br.ufmg.dees.insane.assembler;
 
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
-import br.ufmg.dees.insane.fundamentalsolution.FundamentalSolution;
-import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
+import java.util.ArrayList;
+import java.util.HashMap;
+
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.BemPlaneStress;
+import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
+import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStress;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.model.bemmodel.BemModel;
-import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
-import br.ufmg.dees.insane.model.bemmodel.integration.BemIntegrationCriterionBeer;
-import br.ufmg.dees.insane.model.bemmodel.integration.Strongly2D3DGaoDavies;
-import br.ufmg.dees.insane.model.bemmodel.integration.Weakly2D3DLachatWatson;
-import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
-import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.femmodel.load.ElementLineLoad;
-import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
-import br.ufmg.dees.insane.model.femmodel.load.FEMLoading;
-import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.femmodel.shape.BL3;
-import br.ufmg.dees.insane.model.femmodel.shape.BU1;
-import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.bemModel.BemModel;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriterionBeer;
+import br.ufmg.dees.insane.model.bemModel.integration.Strongly2D3DGaoDavies;
+import br.ufmg.dees.insane.model.bemModel.integration.Weakly2D3DLachatWatson;
+import br.ufmg.dees.insane.model.bemModel.node.BemNode;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
+import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.BL3;
+import br.ufmg.dees.insane.model.femModel.shape.BU1;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.PointLoad;
-import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
-import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
-import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-
+import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
+import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 import junit.framework.TestCase;
 
 /**
