@@ -42,7 +42,6 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemModel.discontinuity.DiscontinuityByGFEM;
-import br.ufmg.dees.insane.model.gfemModel.discontinuity.crackGrowthByGFEM;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -115,9 +114,6 @@ public class GFemElement extends ParametricElement {
 	 * something-->twins elements
 	 */
 	public static final String LOCAL_TWINS = "LOCAL_TWINS";
-	
-	/** DiscontinuityType */
-	private String discontinuityType;
 
 	/**
 	 * Return the Internal Variables in a provided point.
@@ -1324,7 +1320,7 @@ public class GFemElement extends ParametricElement {
 	 * @return The normal and tangential displacements associated with separation of the surfaces of the analyzed crack at provided point.
 	 * 
 	 */	
-	public IVector getCrackOpening(double[] p, String crackLabel, String discontinuityType) {
+	public IVector getCrackOpening(double[] p, String crackLabel) {
 		IMatrix cN = this.getCartesianNodalCoordsMatrix();
 		IMatrix localDerivates = ((EnrichedShape) this.getShape()).getOriginalShape().getDerivedShapeFunction(p, cN);
 		IVector shape = ((EnrichedShape) this.getShape()).getOriginalShape().getShapeFunction(p, cN);
@@ -1349,15 +1345,15 @@ public class GFemElement extends ParametricElement {
 		}
 		
 		IVector globalDisplacements = n.mul(crackDOFs);
-		IPoint3d pIni = null;
-		IPoint3d pFin = null;
-		if (discontinuityType.equals("DiscontinuityByGFEM")) {
-			pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
-			pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
-		} else if (discontinuityType.equals("crackGrowthByGFEM")) {
-			pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + crackGrowthByGFEM.ELM_FIRST_POINT);
-			pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + crackGrowthByGFEM.ELM_SECOND_POINT);
-		}
+		IPoint3d pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
+		IPoint3d pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
+//		if (discontinuityType.equals("DiscontinuityByGFEM")) {
+//			pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
+//			pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
+//		} else if (discontinuityType.equals("crackGrowthByGFEM")) {
+//			pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + crackGrowthByGFEM.ELM_FIRST_POINT);
+//			pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + crackGrowthByGFEM.ELM_SECOND_POINT);
+//		}
 		
 		IVector crackOrientation = new IVector(new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
 		double scale = 1.0 / crackOrientation.norm();
@@ -1381,11 +1377,4 @@ public class GFemElement extends ParametricElement {
 		return localDisplacements;
 	}
 
-	public String getDiscontinuityType() {
-		return discontinuityType;
-	}
-
-	public void setDiscontinuityType(String discontinuityType) {
-		this.discontinuityType = discontinuityType;
-	}
 }

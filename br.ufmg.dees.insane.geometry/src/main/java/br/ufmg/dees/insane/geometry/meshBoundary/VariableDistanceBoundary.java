@@ -476,7 +476,7 @@ public class VariableDistanceBoundary {
 				}
 
 				try {
-					if ((boolean) faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getValue("isInnerEdge")) {
+					if ((Boolean) faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getValue("isInnerEdge")) {
 						np = 1;
 					}
 				} catch (Exception e) {
@@ -855,7 +855,7 @@ public class VariableDistanceBoundary {
 						}
 
 						try {
-							if ((boolean) faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getValue("isInnerEdge")) {
+							if ((Boolean) faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getValue("isInnerEdge")) {
 								np = 1;
 							}
 						} catch (Exception e) {

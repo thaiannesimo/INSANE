@@ -147,7 +147,6 @@ public class LEFMcrackPropagationStep extends Observable implements Step, Clonea
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() throws Exception {
 		if (assembler.getSizeOfXu() != 0) {
 			stepCount++;
@@ -635,103 +634,86 @@ public class LEFMcrackPropagationStep extends Observable implements Step, Clonea
 		this.loadFactorMultiplier = loadFactorMultiplier;
 	}
 
-	@Override
 	public IVector getXP() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
 	public IVector getX() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
 	public int getCurrentIteration() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
-	@Override
 	public int getNumMaxIterations() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
-	@Override
 	public void setNumMaxIterations(int numMI) {
 		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
 	public IVector getXQ() throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
 	public void assignStepState(double lambda) {
 		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
 	public void setIterativeStrategy(IterativeStrategy itestr) {
 		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
 	public IterativeStrategy getIterativeStrategy() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
 	public IVector getProportionalLoad() throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
 	public IVector getConstantLoad() throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
 	public void setProportionalLoad(IVector proportionalLoad) {
 		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
 	public void setConstantLoad(IVector constantLoad) {
 		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
 	public IVector getDxp() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
 	public IVector getDxq() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
 	public IMatrix getCuu() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
 	public IVector getDx() {
 		// TODO Auto-generated method stub
 		return null;
