@@ -23,20 +23,22 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.continuousPointModel;
 
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+package br.ufmg.dees.insane.continuouspointmodel;
+
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import junit.framework.TestCase;
 
 /** 
- * A test of class ReissnerMindlinPlatePoint.
+ * A test of class KirchhoffPlatePoint.
  * @author Samir Silva
  * @since 16/10/2006
  */
-public class ReissnerMindlinPlatePointTest extends TestCase {
+public class KirchhoffPlatePointTest extends TestCase {
 
-	private ReissnerMindlinPlatePoint rMPP;
+	private KirchhoffPlatePoint kPP;
 	private IMatrix e;
 	private IMatrix c;
 
@@ -47,18 +49,18 @@ public class ReissnerMindlinPlatePointTest extends TestCase {
 	/** {@inheritDoc} */
 	@Override
 	protected void setUp() throws Exception {
-		rMPP = new ReissnerMindlinPlatePoint();
+		kPP = new KirchhoffPlatePoint();
 
 		e = new IMatrix(6, 6);
 		e.setZero();
-		e.setElement(0, 0, 1);
-		e.setElement(0, 1, 0.25);
-		e.setElement(1, 0, 0.25);
-		e.setElement(1, 1, 1);
-		e.setElement(2, 2, 1);
-		e.setElement(3, 3, 0.4);
-		e.setElement(4, 4, 0.4);
-		e.setElement(5, 5, 0.4);
+		e.setElement(0, 0, 1092000);
+		e.setElement(0, 1, 0.3);
+		e.setElement(1, 0, 0.3);
+		e.setElement(1, 1, 1092000);
+		e.setElement(2, 2, 1092000);
+		e.setElement(3, 3, 420000);
+		e.setElement(4, 4, 420000);
+		e.setElement(5, 5, 420000);
 
 		c = new IMatrix(3, 1);
 		c.setZero();
@@ -96,27 +98,26 @@ public class ReissnerMindlinPlatePointTest extends TestCase {
 	 * testGetInternalVariableOperator.
 	 */
 	public void testGetInternalVariableOperator() {
-		IMatrix l = new IMatrix(5, 5);
+		IMatrix l = new IMatrix(3, 3);
 		l.setZero();
+
 		l.setElement(0, 0, 0.1);
 		l.setElement(1, 1, 0.1);
 		l.setElement(2, 2, 0.1);
-		l.setElement(3, 3, 1);
-		l.setElement(4, 4, 1);
 
-		assertEquals(l, rMPP.getInternalVariableOperator(null, null, null, c));
+		assertEquals(l, kPP.getInternalVariableOperator(null, null, null, c));
 	}
 
 	/**
 	 * testGetDualInternalVariableOperator.
 	 */
 	public void testGetDualInternalVariableOperator() {
-		IMatrix d = new IMatrix(5, 5);
+		IMatrix d = new IMatrix(3, 3);
 		d.setZero();
 
-		double elast = 1;
-		double v = 0.25;
-		double g = 0.4;
+		double elast = 1092000;
+		double v = 0.3;
+		double g = 420000;
 		double cte = 1 / (1 - v * v);
 
 		d.setElement(0, 0, (elast * cte));
@@ -124,24 +125,26 @@ public class ReissnerMindlinPlatePointTest extends TestCase {
 		d.setElement(1, 0, (elast * v * cte));
 		d.setElement(1, 1, (elast * cte));
 		d.setElement(2, 2, g);
-		d.setElement(3, 3, (5 * g / 6));
-		d.setElement(4, 4, (5 * g / 6));
 
-		assertEquals(d, rMPP.getDualInternalVariableOperator(e)); 
+		for (int i = 0; i < d.getNumRow(); i++) {
+			for (int j = 0; j < d.getNumCol(); j++) {
+				assertEquals("error", d.getElement(i, j), kPP.getDualInternalVariableOperator(e).getElement(i, j), 0.001);
+			}
+		}
 	}
 
 	/**
 	 * testGetNumberOfInternalVariables.
 	 */
 	public void testGetNumberOfInternalVariables() {
-		assertEquals("error", 5, rMPP.getNumberOfInternalVariables(), 0);
+		assertEquals("error", 3, kPP.getNumberOfInternalVariables(), 0);
 	}
 
 	/**
 	 * testGetNumberOfDualInternalVariables.
 	 */
 	public void testGetNumberOfDualInternalVariables() {
-		assertEquals("error", 5, rMPP.getNumberOfDualInternalVariables(), 0);
+		assertEquals("error", 3, kPP.getNumberOfDualInternalVariables(), 0);
 	}
 
 	/**
@@ -152,11 +155,9 @@ public class ReissnerMindlinPlatePointTest extends TestCase {
 
 		v.setElement(0, 1);
 		v.setElement(1, 2);
-		v.setElement(2, 3);
-		v.setElement(3, 4);
-		v.setElement(4, 5);
+		v.setElement(2, 3); 
 
-		assertEquals(v, rMPP.expandVector(iV));
+		assertEquals(v, kPP.expandVector(iV));
 	}
 
 	/**
@@ -168,44 +169,36 @@ public class ReissnerMindlinPlatePointTest extends TestCase {
 
 		m.setElement(0, 0, 1);
 		m.setElement(0, 1, 3);
-		m.setElement(0, 2, 4);
 		m.setElement(1, 0, 3);
 		m.setElement(1, 1, 2);
-		m.setElement(1, 2, 5);
-		m.setElement(2, 0, 4);
-		m.setElement(2, 1, 5);
 
-		assertEquals(m, rMPP.toTensor(iV));
+		assertEquals(m, kPP.toTensor(iV));
 	}
 
 	/**
 	 * testReduceVector.
 	 */
 	public void testReduceVector() {
-		IVector v = new IVector(5);
+		IVector v = new IVector(3);
 
 		v.setElement(0, 1);
 		v.setElement(1, 2);
 		v.setElement(2, 3);
-		v.setElement(3, 4);
-		v.setElement(4, 5);
 
-		assertEquals(v, rMPP.reducedVector(a));
+		assertEquals(v, kPP.reducedVector(a));
 	}
 
 	/**
 	 * testReduceTensor.
 	 */
 	public void testReduceTensor() {
-		IVector v = new IVector(5);
+		IVector v = new IVector(3);
 
 		v.setElement(0, 1);
 		v.setElement(1, 2);
 		v.setElement(2, 3);
-		v.setElement(3, 4);
-		v.setElement(4, 5);
 
-		assertEquals(v, rMPP.toVector(a1));
+		assertEquals(v, kPP.toVector(a1));
 	}
 	
 }

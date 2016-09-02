@@ -23,20 +23,21 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.continuousPointModel;
+package br.ufmg.dees.insane.continuouspointmodel;
 
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import junit.framework.TestCase;
 
 /** 
- * A class representing EulerPointTest.
+ * A class representing TimoPointTest.
  * @author Marcos Fonseca
  * @since 16/01/2006
  */
-public class EulerPointTest extends TestCase {
-
-	private EulerPoint tp;
+public class TimoPointTest extends TestCase {
+	
+	private TimoPoint tp;
 	private IVector coord;
 	private IMatrix ep;
 	private IVector v3;
@@ -46,7 +47,7 @@ public class EulerPointTest extends TestCase {
 	/** {@inheritDoc} */
 	@Override
 	protected void setUp() throws Exception {
-		tp = new EulerPoint();
+		tp = new TimoPoint();
 		coord = new IVector(3);
 		coord.setElement(0, 1.0);
 		coord.setElement(1, 2.0);
@@ -81,24 +82,28 @@ public class EulerPointTest extends TestCase {
 		v6.setElement(3, 200.0);
 		v6.setElement(4, 300.0);
 		v6.setElement(5, 0.0);
+        
 	}
 
 	/**
-	 * Class under test for IMatrix getInternalVariableOperator(IMatrix, IMatrix, IVector, IMatrix).
+	 * Test method for
+	 * 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.getInternalVariableOperator(IMatrix,
+	 * IVector, IMatrix)'.
 	 */
-	public void testGetInternalVariableOperatorIMatrixIMatrixIVectorIMatrix() {
-		IMatrix resp = new IMatrix(3, 4);
-		resp.setZero();
+	public void testGetInternalVariableOperatorIMatrixIVectorIMatrix() {
+		IMatrix resp = new IMatrix(3, 6);
 		resp.setElement(0, 0, 1.0);
-		resp.setElement(0, 2, 3.0);
-		resp.setElement(0, 3, -2.0);
-		resp.setElement(1, 1, -3.0);
-		resp.setElement(2, 1, 2.0);
+		resp.setElement(1, 1, 1.0);
+		resp.setElement(2, 2, 1.0);
+		resp.setElement(0, 4, 3.0);
+		resp.setElement(0, 5, -2.0);
+		resp.setElement(1, 3, -3.0);
+		resp.setElement(2, 3, 2.0);
 		assertEquals(resp, tp.getInternalVariableOperator(null, null, null, coord.toMatrix()));
 	}
-	
+    
 	/**
-	 * testGetDualInternalVariableOperator.
+	 * Test method for 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.getDualInternalVariableOperator(IMatrix)'.
 	 */
 	public void testGetDualInternalVariableOperator() {
 		IMatrix c = new IMatrix(3, 3);
@@ -109,21 +114,21 @@ public class EulerPointTest extends TestCase {
 	}
 
 	/**
-	 * testGetNumberOfInternalVariables.
+	 * Test method for 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.getNumberOfInternalVariables()'.
 	 */
 	public void testGetNumberOfInternalVariables() {
 		assertEquals("error", 3, tp.getNumberOfInternalVariables(), 0);
 	}
 
 	/**
-	 * testGetNumberOfDualInternalVariables.
+	 * Test method for 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.getNumberOfDualInternalVariables()'.
 	 */
 	public void testGetNumberOfDualInternalVariables() {
 		assertEquals("error", 3, tp.getNumberOfDualInternalVariables(), 0);
 	}
 
 	/**
-	 * testGetInternalVariablesTensor.
+	 * Test method for 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.getInternalVariablesTensor(IVector, IMatrix)'.
 	 */
 	public void testGetInternalVariablesTensor() {
 		assertEquals("error", 100.0, tp.getInternalVariablesTensor(v3, null).getElement(0, 0), 0);
@@ -134,32 +139,33 @@ public class EulerPointTest extends TestCase {
 	}
 
 	/**
-	 * testExpandVector.
+	 * Test method for 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.expandVector(IVector)'.
 	 */
 	public void testExpandVector() {
 		assertEquals(v6, tp.expandVector(v3));
 	}
 
 	/**
-	 * testExpandTensor.
+	 * Test method for 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.expandTensor(IVector)'.
 	 */
 	public void testExpandTensor() {
 		assertEquals("error", 100.0, tp.toTensor(v3).getElement(0, 0), 0);
-		assertEquals("error", 200.0, tp.toTensor(v3).getElement(0, 1), 0);
-		assertEquals("error", 300.0, tp.toTensor(v3).getElement(0, 2), 0);
-		assertEquals("error", 200.0, tp.toTensor(v3).getElement(1, 0), 0);
-		assertEquals("error", 300.0, tp.toTensor(v3).getElement(2, 0), 0);
+        assertEquals("error", 200.0, tp.toTensor(v3).getElement(0, 1), 0);
+        assertEquals("error", 300.0, tp.toTensor(v3).getElement(0, 2), 0);
+        assertEquals("error", 200.0, tp.toTensor(v3).getElement(1, 0), 0);
+        assertEquals("error", 300.0, tp.toTensor(v3).getElement(2, 0), 0);
+
 	}
 
 	/**
-	 * testReduceVector.
+	 * Test method for 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.reduceVector(IVector)'.
 	 */
 	public void testReduceVector() {
 		assertEquals(v3, tp.reducedVector(v6));
 	}
 
 	/**
-	 * testReduceTensor.
+	 * Test method for 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.reduceTensor(IMatrix)'.
 	 */
 	public void testReduceTensor() {
 		assertEquals(v3, tp.toVector(tensor));
