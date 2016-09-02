@@ -26,6 +26,18 @@
 
 package br.ufmg.dees.insane.persistence;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
+import org.apache.axiom.om.OMElement;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -34,18 +46,6 @@ import java.util.ListIterator;
 import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
-
-import org.apache.axiom.om.OMElement;
-
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * @author Samuel Silva Penna

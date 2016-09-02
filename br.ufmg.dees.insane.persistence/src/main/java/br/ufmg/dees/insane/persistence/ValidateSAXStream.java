@@ -25,6 +25,9 @@
  */
 package br.ufmg.dees.insane.persistence;
 
+import org.xml.sax.SAXException;
+import org.xml.sax.XMLReader;
+
 import java.io.File;
 import java.io.IOException;
 
@@ -34,9 +37,6 @@ import javax.xml.validation.Schema;
 import javax.xml.validation.SchemaFactory;
 import javax.xml.validation.Validator;
 import javax.xml.validation.ValidatorHandler;
-
-import org.xml.sax.SAXException;
-import org.xml.sax.XMLReader;
 
 /**
  * This class Validates a XML file against The insane.xsd XML Schema.

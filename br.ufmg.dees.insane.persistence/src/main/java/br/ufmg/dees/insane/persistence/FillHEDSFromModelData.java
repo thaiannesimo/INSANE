@@ -26,17 +26,18 @@
 
 package br.ufmg.dees.insane.persistence;
 
-import java.util.LinkedList;
 
-import javax.xml.namespace.QName;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 
 import org.apache.axiom.om.OMElement;
 
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import java.util.LinkedList;
+
+import javax.xml.namespace.QName;
 
 
 /**

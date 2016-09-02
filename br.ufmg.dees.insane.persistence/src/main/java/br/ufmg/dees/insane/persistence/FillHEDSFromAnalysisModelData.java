@@ -26,9 +26,9 @@
 
 package br.ufmg.dees.insane.persistence;
 
-import org.apache.axiom.om.OMElement;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import org.apache.axiom.om.OMElement;
 
 
 /**

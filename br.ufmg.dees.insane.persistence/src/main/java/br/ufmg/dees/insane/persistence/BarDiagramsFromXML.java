@@ -25,6 +25,20 @@
  */
 package br.ufmg.dees.insane.persistence;
 
+import br.ufmg.dees.insane.persistence.pdfreport.PdfReportTools;
+import br.ufmg.dees.insane.util.diagrams.BarDiagrams;
+import br.ufmg.dees.insane.util.diagrams.SectionProperties;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.plotmodel.ISequence;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.PointValueArray;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.scalarfunction.Increment;
+
+import org.apache.axiom.om.OMElement;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -32,20 +46,6 @@ import java.util.ListIterator;
 import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
-
-import org.apache.axiom.om.OMElement;
-
-import br.ufmg.dees.insane.persistence.pdfReport.PDFReportTools;
-import br.ufmg.dees.insane.util.diagrams.BarDiagrams;
-import br.ufmg.dees.insane.util.diagrams.SectionProperties;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.plotModel.ISequence;
-import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointValues.PointValueArray;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
-import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
 /**
  * A class to construct force and displacement diagrams from XML file data.
@@ -95,7 +95,7 @@ public class BarDiagramsFromXML {
 	public  Increment getDeformedShape(String bar, HashMap<String, ISequence> displacementDiagrams) {
 		Increment deformedShape = null;
 		try {
-			OMElement root = PDFReportTools.readXmlFile(this.xmlFile);
+			OMElement root = PdfReportTools.readXmlFile(this.xmlFile);
 			String ns = root.getNamespace().getNamespaceURI();
 			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 			//Read "<ElementList ...>"
@@ -120,7 +120,7 @@ public class BarDiagramsFromXML {
 	public HashMap<String, ISequence> getDisplacementDiagram(String bar, HashMap<String, ISequence> forceDiagrams) {
 		HashMap<String, ISequence> dispDriagram = null;
 		try {
-			OMElement root = PDFReportTools.readXmlFile(this.xmlFile);
+			OMElement root = PdfReportTools.readXmlFile(this.xmlFile);
 			String ns = root.getNamespace().getNamespaceURI();
 			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 			//Read "<ElementList ...>"
@@ -225,7 +225,7 @@ public class BarDiagramsFromXML {
 	public HashMap<String, ISequence> getForceDiagram(String bar, double inc) {
 		HashMap<String, ISequence> aBarForceDiagrams = null;
 		try {
-			OMElement root = PDFReportTools.readXmlFile(this.xmlFile);
+			OMElement root = PdfReportTools.readXmlFile(this.xmlFile);
 			String ns = root.getNamespace().getNamespaceURI();
 			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 			//Read "<ElementList ...>"

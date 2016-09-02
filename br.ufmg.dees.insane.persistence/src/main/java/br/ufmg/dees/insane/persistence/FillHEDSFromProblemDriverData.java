@@ -26,11 +26,10 @@
 
 package br.ufmg.dees.insane.persistence;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+
 import org.apache.axiom.om.OMElement;
-
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
-
 
 /**
  * @author Samuel Silva Penna
@@ -38,25 +37,26 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
  */
 public class FillHEDSFromProblemDriverData {
 
-	/**
-	 * @param xmlElement xmlElement
-	 * @param ns namespace
-	 * @param heModel data structure.
-	 * @throws Exception Exception The exception.
-	 */
-	public static void fillProblemDriverFromFile(HalfEdgeDataStructure heModel, OMElement xmlElement, String ns) throws Exception {
-		try {
-			String text;
-			if (!(xmlElement == null)) {
-				text = xmlElement.getText().trim();
-				ProblemDriver probDriver = ProblemDriver.createInstance(text);
-				heModel.setValue("ProblemDriver", probDriver.getLabel());
-			} // end of if (!(xmlElement==null))
-		} catch (Exception e) {
-			System.out.println("Error fill Problem Driver!");
-			System.out.println(e.getLocalizedMessage());
-			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
-		}
-	}
-	
+  /**
+   * @param xmlElement xmlElement
+   * @param ns namespace
+   * @param heModel data structure.
+   * @throws Exception Exception The exception.
+   */
+  public static void fillProblemDriverFromFile(HalfEdgeDataStructure heModel, OMElement xmlElement,
+      String ns) throws Exception {
+    try {
+      String text;
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ProblemDriver probDriver = ProblemDriver.createInstance(text);
+        heModel.setValue("ProblemDriver", probDriver.getLabel());
+      } // end of if (!(xmlElement==null))
+    } catch (Exception e) {
+      System.out.println("Error fill Problem Driver!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+    }
+  }
+
 }

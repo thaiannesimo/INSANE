@@ -25,7 +25,7 @@
  */
 package br.ufmg.dees.insane.persistence;
 
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * @author Lapo Gori
