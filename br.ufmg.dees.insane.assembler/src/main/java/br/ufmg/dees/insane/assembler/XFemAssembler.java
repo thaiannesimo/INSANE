@@ -25,15 +25,15 @@
  */
 package br.ufmg.dees.insane.assembler;
 
-import java.util.ListIterator;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XFEMElementNode;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.ElementNode;
-import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
-import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import java.util.ListIterator;
 
 /**
  * @author Kelson Wolff

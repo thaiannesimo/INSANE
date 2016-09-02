@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.assembler;
 
-import java.util.ListIterator;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.util.linearalgebra.FlameMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
-import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.util.linearAlgebra.FlameMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import java.util.ListIterator;
 
 /**
  * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F partitioned in the form. <br>

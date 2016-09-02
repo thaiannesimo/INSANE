@@ -26,33 +26,33 @@
 
 package br.ufmg.dees.insane.assembler;
 
+import br.ufmg.dees.insane.analysismodel.BemPlateReissnerMindlin;
+import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.DiagonalTerms;
+import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.DiagonalTermsClassical;
+import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.DiagonalTermsIndirectCPVElasticity;
+import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.DiagonalTermsIndirectCPVPlates;
+import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.DiagonalTermsSelfRegular;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
+import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
+import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.load.ElementLineLoad;
+import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Set;
-
-import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;
-import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DiagonalTerms;
-import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DiagonalTermsClassical;
-import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DiagonalTermsIndirectCPVElasticity;
-import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DiagonalTermsIndirectCPVPlates;
-import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DiagonalTermsSelfRegular;
-import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemElement;
-import br.ufmg.dees.insane.model.bemModel.node.BemNode;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
-import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
-import br.ufmg.dees.insane.model.femModel.node.ElementNode;
-import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.loads.LoadCase;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
-import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
  * A abstract class representing an assembler for a BemModel.
@@ -63,7 +63,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 public abstract class BemAssembler implements Assembler {
 
 	/** The BemModel of this Assembler. */
-	private BemModel bemModel;
+	private BemModel bemmodel;
 
 	/** The number of EqBoundaryDoF. */
 	private int iSizeEqBoundaryDoF;
@@ -142,12 +142,12 @@ public abstract class BemAssembler implements Assembler {
 
 	/** {@inheritDoc} */
 	public void setModel(Model a) {
-		bemModel = (BemModel) a;
+		bemmodel = (BemModel) a;
 	}
 
 	/** {@inheritDoc} */
 	public Model getModel() {
-		return bemModel;
+		return bemmodel;
 	}
 
 	/** {@inheritDoc} */
@@ -225,7 +225,7 @@ public abstract class BemAssembler implements Assembler {
 	/** {@inheritDoc} */
 	public void init() {
 
-		bemModel.init();
+		bemmodel.init();
 
 		this.numberEquations();
 		setDiagonalTerms();
@@ -609,7 +609,7 @@ public abstract class BemAssembler implements Assembler {
 	/** Instantiate the diagonal term of this assembler. */
 	private void setDiagonalTerms() {
 
-		BemProblemDriver pd = (BemProblemDriver) bemModel.getProblemDriver();
+		BemProblemDriver pd = (BemProblemDriver) bemmodel.getProblemDriver();
 
 		if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
 			firstBIEformulationBoundary = new DiagonalTermsClassical();
@@ -620,7 +620,7 @@ public abstract class BemAssembler implements Assembler {
 		}
 
 		if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.INDIRECTCPV)) {
-			if (bemModel.getGlobalAnalysisModel() instanceof BemPlateReissnerMindlin) {
+			if (bemmodel.getGlobalAnalysisModel() instanceof BemPlateReissnerMindlin) {
 				firstBIEformulationBoundary = new DiagonalTermsIndirectCPVPlates();
 			} else {
 				firstBIEformulationBoundary = new DiagonalTermsIndirectCPVElasticity();

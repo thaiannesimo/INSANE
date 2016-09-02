@@ -25,22 +25,22 @@
  */
 package br.ufmg.dees.insane.assembler;
 
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
+import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.SkylineMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.SymmRCM;
+import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
+
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.TreeSet;
-
-import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.ElementNode;
-import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
-import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.SkylineMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.SymmRCM;
-import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
 /**
  * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F 
@@ -358,7 +358,7 @@ public class MfreeAssemblerSkyline extends MfreeAssembler {
 		this.setSizeOfXu(0);
 		this.setSizeOfXp(0);
 		MfreeNode node;
-		//		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
+		//		ListIterator<Node> nodes = femmodel.getNodesList().listIterator();
 		Iterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().iterator();		
 		while (nodes.hasNext()) {
 			IntPointValues ipv = new IntPointValues();
@@ -399,7 +399,7 @@ public class MfreeAssemblerSkyline extends MfreeAssembler {
 		
 		IMatrix kr = new SkylineMatrix(this.getSizeOfXu(), this.getProfile());
 		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
-		//		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+		//		ListIterator<Element> elements = femmodel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
@@ -417,7 +417,7 @@ public class MfreeAssemblerSkyline extends MfreeAssembler {
 		}
 
 		//Adding nodal stiffness to model's stiffness matrix
-		//		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
+		//		ListIterator<Node> nodes = femmodel.getNodesList().listIterator();
 		ListIterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().listIterator();
 		while (nodes.hasNext()) {
 			Node node = nodes.next();
@@ -452,7 +452,7 @@ public class MfreeAssemblerSkyline extends MfreeAssembler {
 		
 		IMatrix kr = new SkylineMatrix(this.getSizeOfXu(), this.getProfile());
 		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
-		//		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+		//		ListIterator<Element> elements = femmodel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
@@ -470,7 +470,7 @@ public class MfreeAssemblerSkyline extends MfreeAssembler {
 		}
 
 		//Adding nodal stiffness to model's stiffness matrix
-		//		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
+		//		ListIterator<Node> nodes = femmodel.getNodesList().listIterator();
 		ListIterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().listIterator();
 		while (nodes.hasNext()) {
 			Node node = nodes.next();
