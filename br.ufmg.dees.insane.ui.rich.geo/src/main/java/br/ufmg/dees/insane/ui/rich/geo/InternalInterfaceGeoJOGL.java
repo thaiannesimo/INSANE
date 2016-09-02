@@ -26,10 +26,10 @@
 
 package br.ufmg.dees.insane.ui.rich.geo;
 
-import javax.swing.event.InternalFrameListener;
-
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
+
+import javax.swing.event.InternalFrameListener;
 
 /**
  * @author Samuel Silva Penna

@@ -25,13 +25,13 @@
  */
 package br.ufmg.dees.insane.ui.rich.geo.view;
 
-import com.jogamp.opengl.GLCapabilities;
-import com.jogamp.opengl.GLProfile;
-
 import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.geo.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoJOGLPrepController;
+
+import com.jogamp.opengl.GLCapabilities;
+import com.jogamp.opengl.GLProfile;
 
 /**
  * @author Vilela, Carlos Henrique Belem

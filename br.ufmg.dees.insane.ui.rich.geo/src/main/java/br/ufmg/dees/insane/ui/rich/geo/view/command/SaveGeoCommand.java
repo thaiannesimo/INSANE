@@ -23,7 +23,13 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.geo.view.command;
+
+import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.persistence.HEDSPersistence;
 
 import java.io.File;
 import java.nio.file.FileSystems;
@@ -34,122 +40,129 @@ import java.nio.file.Path;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
-import br.ufmg.dees.insane.commons.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.persistence.HEDSPersistence;
-
 /**
  * This class is a implementation of the interface Command.
+ * 
  * @author Samuel Penna, Roque Pitangueira, Carlos Belem
  * @see br.ufmg.dees.insane.commons.command.Command
  */
 public class SaveGeoCommand implements Command {
 
-	private InsaneInternalInterface parent;
+  private InsaneInternalInterface parent;
 
-	private JFileChooser chooser = new JFileChooser();
-	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "igeo" }, "XML Files");
-	private String fileName;
-	private String parentPath;
+  private JFileChooser chooser = new JFileChooser();
+  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "igeo" },
+      "XML Files");
+  private String fileName;
+  private String parentPath;
 
-	/**
-	 * Creates new SaveFileCommand and sets the FileFilter do FileChooser.
-	 * @param parent The JFrame parent.
-	 */
-	public SaveGeoCommand(InsaneInternalInterface parent) {
-		this.parent = parent;
-	}
+  /**
+   * Creates new SaveFileCommand and sets the FileFilter do FileChooser.
+   * 
+   * @param parent The JFrame parent.
+   */
+  public SaveGeoCommand(InsaneInternalInterface parent) {
+    this.parent = parent;
+  }
 
-	/**
-	 * Saves the current model accordding to ModelState name. If ModelState has its initial name it
-	 * prompts a dialog to choose another name.
-	 * @see gui.command.Command#execute()
-	 */
-	public void execute() {
-		boolean aux = false;
-		while (!aux) {
-			chooser.setFileFilter(filter);
-			int returnVal = chooser.showSaveDialog(parent);
+  /**
+   * Saves the current model accordding to ModelState name. If ModelState has
+   * its initial name it prompts a dialog to choose another name.
+   * 
+   * @see gui.command.Command#execute()
+   */
+  public void execute() {
+    boolean aux = false;
+    while (!aux) {
+      chooser.setFileFilter(filter);
+      int returnVal = chooser.showSaveDialog(parent);
 
-			if (returnVal == JFileChooser.APPROVE_OPTION) {
-				parentPath = chooser.getSelectedFile().getParent();
-				fileName = chooser.getSelectedFile().getName();
+      if (returnVal == JFileChooser.APPROVE_OPTION) {
+        parentPath = chooser.getSelectedFile().getParent();
+        fileName = chooser.getSelectedFile().getName();
 
-				boolean extentionDEG = fileName.endsWith("-DEG.xml");
-				boolean extension = fileName.endsWith(".igeo");
+        boolean extentionDEG = fileName.endsWith("-DEG.xml");
+        boolean extension = fileName.endsWith(".igeo");
 
-				if (extentionDEG) {
-					int i = fileName.lastIndexOf('-');
+        if (extentionDEG) {
+          int i = fileName.lastIndexOf('-');
 
-					if (i > 0 && i < fileName.length() - 1) {
-						fileName = fileName.substring(0, i);
-					}
-				} else {
+          if (i > 0 && i < fileName.length() - 1) {
+            fileName = fileName.substring(0, i);
+          }
+        } else {
 
-					if (extension) {
-						int i = fileName.lastIndexOf('.');
+          if (extension) {
+            int i = fileName.lastIndexOf('.');
 
-						if (i > 0 && i < fileName.length() - 1) {
-							fileName = fileName.substring(0, i);
-						}
-					}
-				}
-				
-				Path path = FileSystems.getDefault().getPath(parentPath + File.separator + fileName);
-				HEDSPersistence p = new HEDSPersistence(parent.getView().getController().getModel(), parentPath + File.separator + fileName);
-				p.setName(fileName);
-				p.setExtension(".igeo");
-				
-				boolean ifFileExistsDEG = Files.exists(path, LinkOption.NOFOLLOW_LINKS);
+            if (i > 0 && i < fileName.length() - 1) {
+              fileName = fileName.substring(0, i);
+            }
+          }
+        }
 
-				if (!ifFileExistsDEG) {
-					Path auxPath = FileSystems.getDefault().getPath(parentPath + File.separator + fileName + ".igeo");
-					boolean ifFileExists = Files.exists(auxPath, LinkOption.NOFOLLOW_LINKS);
+        Path path = FileSystems.getDefault().getPath(parentPath + File.separator + fileName);
+        HEDSPersistence p = new HEDSPersistence(parent.getView().getController().getModel(),
+            parentPath + File.separator + fileName);
+        p.setName(fileName);
+        p.setExtension(".igeo");
 
-					if (!ifFileExists) {
-						p.fillFile();
-						aux = true;
-					} else {
-						Object[] options = { "Yes", "No" };
-						int answer = JOptionPane.showOptionDialog(null, "The file already exists, do you wish to overwrite it?", "Warning Message - File already exists", JOptionPane.YES_NO_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, null);
+        boolean ifFileExistsDEG = Files.exists(path, LinkOption.NOFOLLOW_LINKS);
 
-						if (answer == 0) {
-							p.fillFile();
-							aux = true;
-						} else {
-							answer = -1;
-							aux = false;
-						}
-					}
-				} else {
-					Object[] options = { "Yes", "No" };
-					int answer = JOptionPane.showOptionDialog(null, "The file already exists, do you wish to overwrite it?", "Warning Message - File already exists", JOptionPane.YES_NO_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, null);
+        if (!ifFileExistsDEG) {
+          Path auxPath = FileSystems.getDefault()
+              .getPath(parentPath + File.separator + fileName + ".igeo");
+          boolean ifFileExists = Files.exists(auxPath, LinkOption.NOFOLLOW_LINKS);
 
-					if (answer == 0) {
-						p.fillFile();
-						aux = true;
-					} else {
-						answer = -1;
-						aux = false;
-					}
-				}
-			} else {
-				aux = true;
-			}
-		}
-	}
+          if (!ifFileExists) {
+            p.fillFile();
+            aux = true;
+          } else {
+            Object[] options = { "Yes", "No" };
+            int answer = JOptionPane.showOptionDialog(null,
+                "The file already exists, do you wish to overwrite it?",
+                "Warning Message - File already exists", JOptionPane.YES_NO_OPTION,
+                JOptionPane.PLAIN_MESSAGE, null, options, null);
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+            if (answer == 0) {
+              p.fillFile();
+              aux = true;
+            } else {
+              answer = -1;
+              aux = false;
+            }
+          }
+        } else {
+          Object[] options = { "Yes", "No" };
+          int answer = JOptionPane.showOptionDialog(null,
+              "The file already exists, do you wish to overwrite it?",
+              "Warning Message - File already exists", JOptionPane.YES_NO_OPTION,
+              JOptionPane.PLAIN_MESSAGE, null, options, null);
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+          if (answer == 0) {
+            p.fillFile();
+            aux = true;
+          } else {
+            answer = -1;
+            aux = false;
+          }
+        }
+      } else {
+        aux = true;
+      }
+    }
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

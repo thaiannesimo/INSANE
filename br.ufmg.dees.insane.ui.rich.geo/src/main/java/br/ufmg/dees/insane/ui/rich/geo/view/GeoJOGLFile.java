@@ -26,9 +26,10 @@
 
 package br.ufmg.dees.insane.ui.rich.geo.view;
 
-import java.io.Serializable;
 
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+
+import java.io.Serializable;
 
 /**
  * This class is used to store the data structure and the view state necessary for its visualization.

@@ -23,61 +23,66 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.geo.view.command;
+
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
 
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
-
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo.
- * Its "execute" opens a stored model calling a file chooser to get the file.
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo. Its "execute" opens a stored model calling a file chooser to
+ * get the file.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 19 January 2009
  * @see gui.command.Command
  */
 public class ExitGeoFrameCommand implements Command {
-	private FramedStaticLinearInternalInterfaceGeoJOGL parent;
+  private FramedStaticLinearInternalInterfaceGeoJOGL parent;
 
-	/**
-	 * The constructor.
-	 * 
-	 * @param parent The JFrame parent.
-	 */
-	public ExitGeoFrameCommand(FramedStaticLinearInternalInterfaceGeoJOGL parent) {
-		this.parent = parent;
-	}
+  /**
+   * The constructor.
+   * 
+   * @param parent The JFrame parent.
+   */
+  public ExitGeoFrameCommand(FramedStaticLinearInternalInterfaceGeoJOGL parent) {
+    this.parent = parent;
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
-		int result = JOptionPane.showConfirmDialog(null, bundle.getString("cmdExitGeoFrameMessage"), bundle.getString("cmdExitGeoFrameTitle"), JOptionPane.YES_NO_CANCEL_OPTION);
-		if (result == JOptionPane.YES_OPTION) {
-			SaveGeoCommand saveFile = new SaveGeoCommand(parent);
-			saveFile.execute();
-			System.exit(0);
-		} else if (result == JOptionPane.NO_OPTION) {
-			System.exit(0);
-		}
-	}
+  /** {@inheritDoc} */
+  public void execute() {
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
+        parent.getLocale());
+    int result = JOptionPane.showConfirmDialog(null, bundle.getString("cmdExitGeoFrameMessage"),
+        bundle.getString("cmdExitGeoFrameTitle"), JOptionPane.YES_NO_CANCEL_OPTION);
+    if (result == JOptionPane.YES_OPTION) {
+      SaveGeoCommand saveFile = new SaveGeoCommand(parent);
+      saveFile.execute();
+      System.exit(0);
+    } else if (result == JOptionPane.NO_OPTION) {
+      System.exit(0);
+    }
+  }
 
-	/**
-	 * Impossible to undo.
-	 */
-	public void undo() {
-		// TODO Auto-generated method stub
+  /**
+   * Impossible to undo.
+   */
+  public void undo() {
+    // TODO Auto-generated method stub
 
-	}
+  }
 
-	/**
-	 * Impossible to redo.
-	 */
-	public void redo() {
-		// TODO Auto-generated method stub
+  /**
+   * Impossible to redo.
+   */
+  public void redo() {
+    // TODO Auto-generated method stub
 
-	}
+  }
 
 }
