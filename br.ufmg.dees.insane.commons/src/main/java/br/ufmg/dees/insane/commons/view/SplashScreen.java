@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.commons.view;
 
+import br.ufmg.dees.insane.commons.InsaneProperties;
+
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
@@ -38,8 +40,6 @@ import java.awt.Toolkit;
 import java.awt.Window;
 import java.util.Locale;
 import java.util.ResourceBundle;
-
-import br.ufmg.dees.insane.commons.InsaneProperties;
 
 /**
  * Class representing the SplashScreen of the application.
@@ -96,7 +96,7 @@ public final class SplashScreen extends Window {
 	 * Method initSplash.
 	 */
 	private void initSplash() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", currentLocale);
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", currentLocale);
 		versionMessage = bundle.getString("gVersion") + " " + InsaneProperties.getVersion();
 		message = bundle.getString("gLoading") + " INSANE";
 

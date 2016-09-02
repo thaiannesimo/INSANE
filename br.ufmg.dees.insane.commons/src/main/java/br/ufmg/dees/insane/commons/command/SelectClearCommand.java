@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import java.awt.Cursor;
-
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.ViewState;
+
+import java.awt.Cursor;
 
 /**
  * This command calls the controller to deselect all elements.

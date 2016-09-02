@@ -25,15 +25,15 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import java.util.ResourceBundle;
-
-import javax.swing.JInternalFrame;
-
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import java.util.ResourceBundle;
+
+import javax.swing.JInternalFrame;
 
 /**
  * This class is a implementation of the interface Command. This command set the first limits initialized as the current one.
@@ -61,7 +61,7 @@ public class ZoomAllCommand implements Command {
 		((IView) intFrame.getView()).getViewState().setTranslationY(0.0);
 		((IView) intFrame.getView()).getViewState().setTranslationZ(0.0);
 		
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", intFrame.getOwner().getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", intFrame.getOwner().getLocale());
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomAll"));
 		
 		((IView) intFrame.getView()).getViewState().setLimits(((IView) intFrame.getView()).getViewState().getFirstLimits()[3], ((IView) intFrame.getView()).getViewState().getFirstLimits()[4], ((IView) intFrame.getView()).getViewState().getFirstLimits()[5]);

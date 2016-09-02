@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import br.ufmg.dees.insane.commons.view.Interface;
+
 import java.util.Vector;
 
 import javax.swing.JFrame;
-
-import br.ufmg.dees.insane.commons.view.Interface;
 
 /** The redo command.
  *

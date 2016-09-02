@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.commons.view;
 
-import java.io.Serializable;
+import br.ufmg.dees.insane.geometry.geometrictransformations.GeneralTransform;
+import br.ufmg.dees.insane.geometry.geometrictransformations.GeoTransform;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
-import br.ufmg.dees.insane.geometry.geometricTransformations.GeneralTransform;
-import br.ufmg.dees.insane.geometry.geometricTransformations.GeoTransform;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import java.io.Serializable;
 
 /**
  * A class representing the state of the model.

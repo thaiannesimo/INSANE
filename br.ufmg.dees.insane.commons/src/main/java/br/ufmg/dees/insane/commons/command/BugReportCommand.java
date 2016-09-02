@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+
 import java.util.ResourceBundle;
 
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
-
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
  *
@@ -52,7 +52,7 @@ public class BugReportCommand implements Command {
 	
     /** {@inheritDoc} */
     public void execute() {
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", parent.getLocale());
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichFull", parent.getLocale());
     	JOptionPane.showMessageDialog(parent,
     			bundle.getString("bug1") + "\n<html><a href:=\"insane@dees.ufmg.br\">insane@dees.ufmg.br</a></html>",
     			bundle.getString("bug2"), JOptionPane.INFORMATION_MESSAGE);

@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.commons;
 
-import javax.swing.ImageIcon;
-import javax.swing.JToggleButton;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+
+import javax.swing.ImageIcon;
+import javax.swing.JToggleButton;
 
 /**
  * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel

@@ -26,6 +26,17 @@
 
 package br.ufmg.dees.insane.commons.dialogs;
 
+import br.ufmg.dees.insane.commons.controller.Controller;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
@@ -45,17 +56,6 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
-
-import br.ufmg.dees.insane.commons.controller.Controller;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to create frame sections.
@@ -132,7 +132,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
 		this.da = ((IView) intFrame.getView()).getDrawingArea();
 		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
 		((IView) this.intFrame.getView()).getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 

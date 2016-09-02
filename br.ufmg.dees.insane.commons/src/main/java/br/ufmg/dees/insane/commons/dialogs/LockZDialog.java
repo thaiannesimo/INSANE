@@ -26,6 +26,13 @@
 
 package br.ufmg.dees.insane.commons.dialogs;
 
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.SetSelectVertexCommand;
+import br.ufmg.dees.insane.commons.controller.Controller;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
@@ -46,13 +53,6 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
-
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.SetSelectVertexCommand;
-import br.ufmg.dees.insane.commons.controller.Controller;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * A dialog to set the z coordinate of the drawings.
@@ -97,7 +97,7 @@ public class LockZDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.controller = (Controller) ((IView) intFrame.getView()).getController();
 		this.da = ((IView) intFrame.getView()).getDrawingArea();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 

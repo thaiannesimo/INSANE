@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.commons.view.jogl;
 
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  *This class represents a float matrix necessary to operates rotations in jogl.

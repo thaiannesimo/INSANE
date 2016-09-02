@@ -25,14 +25,14 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.commons.view.ModelList;
+
 import java.beans.PropertyVetoException;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.WindowConstants;
-
-import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.commons.view.ModelList;
 
 /**
  * This class closes the FramedStaticLinearInternalInterfaceGeoJOGL asking if

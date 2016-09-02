@@ -27,13 +27,13 @@
 
 package br.ufmg.dees.insane.commons.command;
 
-import java.util.LinkedList;
-
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Group;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Group;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
+
+import java.util.LinkedList;
 
 
 public class GroupCommand implements Command {

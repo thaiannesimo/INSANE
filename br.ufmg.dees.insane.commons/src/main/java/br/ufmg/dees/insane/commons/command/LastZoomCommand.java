@@ -25,13 +25,13 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import java.util.ResourceBundle;
-
-import javax.swing.JInternalFrame;
-
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
+
+import java.util.ResourceBundle;
+
+import javax.swing.JInternalFrame;
 
 /**
  * @author Samuel Penna, Debora Cordeiro
@@ -56,7 +56,7 @@ public class LastZoomCommand implements Command {
 	/** {@inheritDoc} */
 	public void execute() {
 		
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", parent.getOwner().getLocale());
 		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomPrevious"));
 	
 		if (count < (((IView) parent.getView()).getViewState().getPreviousLimits().size() - 1)) {

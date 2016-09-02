@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -34,8 +36,6 @@ import java.util.ResourceBundle;
 
 import javax.swing.JFrame;
 import javax.swing.UIManager;
-
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
  *
@@ -135,7 +135,7 @@ public class SetToEnglishCommand implements Command {
 			File propertiesFile = new File(insanePath, "Insane.properties");
 			properties.store(new FileOutputStream(propertiesFile), "#Insane properties file");
 		} catch (IOException e) {
-			ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", parent.getLocale());
+			ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichFull", parent.getLocale());
 			parent.addOutputText(bundle.getString("cmSavingFile"));
 		}
 	}

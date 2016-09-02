@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+
 import java.beans.PropertyVetoException;
 
 import javax.swing.JInternalFrame;
-
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * This class is a implementation of the interface Command.

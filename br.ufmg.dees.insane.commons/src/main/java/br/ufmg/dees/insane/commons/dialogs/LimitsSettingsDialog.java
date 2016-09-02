@@ -25,6 +25,10 @@
  */
 package br.ufmg.dees.insane.commons.dialogs;
 
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
+
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
@@ -41,10 +45,6 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
-
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 
 /**This is the dialog box to set limits. 
  * @author Debora Cordeiro, Carlos Belem
@@ -81,7 +81,7 @@ public class LimitsSettingsDialog extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (ViewState) ((IView) intFrame.getView()).getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 	

@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.commons.dialogs;
 
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -37,8 +39,6 @@ import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-
-import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * An abstract class extending JDialog representing a dialog on screen.
@@ -68,7 +68,7 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
 	* @return The associated command
 	*/
     public int showDialog(InternalInterface parent, String title) {
-    	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getLocale());
+    	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", parent.getLocale());
     	
 		dlg = new JDialog(parent.getOwner(), title, true);
 		dlg.setModal(true);
@@ -110,7 +110,7 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
 	* @return The associated command
 	*/
 	public int showDialog(JFrame parent, String title) {
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", parent.getLocale());
 		
 		dlg = new JDialog(parent, title, true);
 		dlg.setSize(new Dimension(300, 200));

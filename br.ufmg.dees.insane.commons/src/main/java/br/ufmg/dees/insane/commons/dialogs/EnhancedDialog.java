@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.commons.dialogs;
 
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dialog;
@@ -38,8 +40,6 @@ import java.awt.event.WindowEvent;
 
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
-
-import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * A dialog box that handles window closing, the ENTER key and the ESCAPE key

@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.commons.dialogs;
 
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -38,8 +40,6 @@ import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
-
-import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * An abstract class extending JComponent representing a dialog on screen.

@@ -25,6 +25,11 @@
  */
 package br.ufmg.dees.insane.commons.dialogs;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
+
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Container;
@@ -47,11 +52,6 @@ import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 
 /**
  * A dialog to Grid Command.
@@ -95,7 +95,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 		this.intFrame = (InternalInterface) parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.state = ((IView) this.intFrame.getView()).getViewState();
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", frame.getLocale());
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", frame.getLocale());
 		this.setTitle("Grid");
 
 		setUpFormat();

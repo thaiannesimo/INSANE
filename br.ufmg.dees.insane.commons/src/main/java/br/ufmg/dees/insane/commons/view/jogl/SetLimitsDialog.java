@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.commons.view.jogl;
 
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
-import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * @author Samuel Silva Penna
