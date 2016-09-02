@@ -25,6 +25,11 @@
  */
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
+import br.ufmg.dees.insane.commons.controller.Controller;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
+
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
@@ -40,11 +45,6 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
-
-import br.ufmg.dees.insane.commons.controller.Controller;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 
 /**
  * @author
@@ -79,7 +79,7 @@ public class DefineMeshTypeDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.controller = (Controller) ((IView) intFrame.getView()).getController();
 		this.da = ((IView) intFrame.getView()).getDrawingArea();
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 	

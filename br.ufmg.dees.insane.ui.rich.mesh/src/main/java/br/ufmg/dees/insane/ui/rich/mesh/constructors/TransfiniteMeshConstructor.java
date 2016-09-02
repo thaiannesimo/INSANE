@@ -26,147 +26,146 @@
 
 package br.ufmg.dees.insane.ui.rich.mesh.constructors;
 
-import java.util.LinkedList;
-
 import br.ufmg.dees.insane.commons.controller.Controller;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.mesh.transfiniteMapping.mesh.TransfiniteMapping;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
+
+import java.util.LinkedList;
 
 /**
  * A class to organize the transfinite mapping mesh generator.
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * 
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
+ *         Silva Penna.
  * @since September, 2014.
  */
 public class TransfiniteMeshConstructor implements Runnable {
 
-	private Controller controller;
-	private HalfEdgeDataStructure newDataStructure = null;
-	private HalfEdgeDataStructure originalDataStructure = null;
-	private LinkedList<Edge> outerEdges = null;
-	private GeneratingMeshDialog dlg = null;
+  private Controller controller;
+  private HalfEdgeDataStructure newDataStructure = null;
+  private HalfEdgeDataStructure originalDataStructure = null;
+  private LinkedList<Edge> outerEdges = null;
+  private GeneratingMeshDialog dlg = null;
 
+  /**
+   * A constructor for this class.
+   * 
+   * @param originalDataStructure The originalDataStructure to be set.
+   * @param controller The controller to be set.
+   */
+  public TransfiniteMeshConstructor(Controller controller,
+      HalfEdgeDataStructure originalDataStructure) {
+    super();
+    this.controller = controller;
+    this.newDataStructure = new HalfEdgeDataStructure();
+    this.originalDataStructure = originalDataStructure;
+    this.outerEdges = new LinkedList<Edge>();
+  }
 
-	/**
-	 * A constructor for this class.
-	 * @param originalDataStructure The originalDataStructure to be set.
-	 * @param controller The controller to be set.
-	 */
-	public TransfiniteMeshConstructor(Controller controller, HalfEdgeDataStructure originalDataStructure) {
-		super();
-		this.controller = controller;
-		this.newDataStructure = new HalfEdgeDataStructure();
-		this.originalDataStructure = originalDataStructure;
-		this.outerEdges = new LinkedList<Edge>();
-	}
+  /**
+   * A constructor for this class.
+   * 
+   * @param originalDataStructure The originalDataStructure to be set.
+   */
+  public TransfiniteMeshConstructor(HalfEdgeDataStructure originalDataStructure) {
+    super();
+    this.newDataStructure = new HalfEdgeDataStructure();
+    this.originalDataStructure = originalDataStructure;
+    this.outerEdges = new LinkedList<Edge>();
+  }
 
+  /**
+   * @param dlg The associated dialog to be set.
+   */
+  public void setDlg(GeneratingMeshDialog dlg) {
+    this.dlg = dlg;
+  }
 
-	/**
-	 * A constructor for this class.
-	 * @param originalDataStructure The originalDataStructure to be set.
-	 */
-	public TransfiniteMeshConstructor(HalfEdgeDataStructure originalDataStructure) {
-		super();
-		this.newDataStructure = new HalfEdgeDataStructure();
-		this.originalDataStructure = originalDataStructure;
-		this.outerEdges = new LinkedList<Edge>();
-	}
+  /**
+   * @return originalDataStructure
+   */
+  public HalfEdgeDataStructure getOriginalDataStructure() {
+    return originalDataStructure;
+  }
 
+  /**
+   * @return newDataStructure
+   */
+  public HalfEdgeDataStructure getNewDataStructure() {
+    return newDataStructure;
+  }
 
-	/**
-	 * @param dlg The associated dialog to be set.
-	 */
-	public void setDlg(GeneratingMeshDialog dlg) {
-		this.dlg = dlg;
-	}
+  /**
+   * @return outerEdges
+   */
+  public LinkedList<Edge> getOuterEdges() {
+    return outerEdges;
+  }
 
-	/**
-	 * @return originalDataStructure
-	 */
-	public HalfEdgeDataStructure getOriginalDataStructure() {
-		return originalDataStructure;
-	}
+  /**
+   * @param outerEdges
+   */
+  public void setOuterEdges(LinkedList<Edge> outerEdges) {
+    this.outerEdges = outerEdges;
+  }
 
-	/**
-	 * @return newDataStructure
-	 */
-	public HalfEdgeDataStructure getNewDataStructure() {
-		return newDataStructure;
-	}
+  /**
+   * A method to call the mesh generator and the dialog.
+   */
+  @SuppressWarnings("deprecation")
+  public void generateMeshWithDialog() {
 
-	/**
-	 * @return outerEdges
-	 */
-	public LinkedList<Edge> getOuterEdges() {
-		return outerEdges;
-	}
+    Thread threadDlg = new Thread(dlg);
 
-	/**
-	 * @param outerEdges 
-	 */
-	public void setOuterEdges(LinkedList<Edge> outerEdges) {
-		this.outerEdges = outerEdges;
-	}
+    try {
 
+      dlg.run();
 
-	/**
-	 * A method to call the mesh generator and the dialog.
-	 */
-	@SuppressWarnings("deprecation")
-	public void generateMeshWithDialog() {
+    } catch (Exception e) {
+      // TODO: handle exception
 
-		Thread threadDlg = new Thread(dlg);
+      generateMesh();
+      controller.setModel(newDataStructure);
 
-		try {		
+      controller.deSelectAll();
+      controller.getView().getDrawingArea().recompose();
+      controller.getView().getDrawingArea().display();
 
-			dlg.run();
+      controller.getView().getViewState().getFaceVisualizable().setRequiredTesselator(false);
 
-		} catch (Exception e) {
-			// TODO: handle exception
+      try {
+        dlg.dispose();
+        threadDlg.stop();
+      } catch (Exception e2) {
+        // TODO: handle exception
+      }
 
-			generateMesh();
-			controller.setModel(newDataStructure);
+    }
+  }
 
-			controller.deSelectAll();
-			controller.getView().getDrawingArea().recompose();
-			controller.getView().getDrawingArea().display();
+  /**
+   * A method to generate the mesh.
+   */
+  public void generateMesh() {
 
-			controller.getView().getViewState().getFaceVisualizable().setRequiredTesselator(false);
-			
-			try {
-				dlg.dispose();
-				threadDlg.stop();
-			} catch (Exception e2) {
-				// TODO: handle exception
-			}
+    TransfiniteMapping tm = new TransfiniteMapping(originalDataStructure);
+    tm.generateMesh();
+    newDataStructure = tm.getNewDataStructure();
 
-		}
-	}
+  }
 
+  /**
+   * The run method.
+   */
+  public void run() {
+    if (dlg == null) {
+      generateMesh();
+    } else {
+      generateMeshWithDialog();
 
-	/**
-	 * A method to generate the mesh.
-	 */
-	public void generateMesh() {
-		
-		TransfiniteMapping tm = new TransfiniteMapping(originalDataStructure);
-		tm.generateMesh();
-		newDataStructure = tm.getNewDataStructure();
+    }
+  }
 
-	}
-	
-	
-	/**
-	 * The run method.
-	 */
-	public void run() {
-		if (dlg == null) {
-			generateMesh();
-		} else {
-			generateMeshWithDialog();
-
-		}
-	}
-	
 }

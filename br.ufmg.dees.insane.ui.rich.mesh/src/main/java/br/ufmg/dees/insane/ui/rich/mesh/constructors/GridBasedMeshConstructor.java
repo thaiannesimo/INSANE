@@ -27,9 +27,9 @@
 package br.ufmg.dees.insane.ui.rich.mesh.constructors;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.mesh.nodeGeneration.GridBasedMesh;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.mesh.nodegeneration.GridBasedMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
 
 /**

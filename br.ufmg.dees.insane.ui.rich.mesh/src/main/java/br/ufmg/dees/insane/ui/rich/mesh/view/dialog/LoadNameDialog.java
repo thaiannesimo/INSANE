@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Container;
@@ -40,8 +42,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
  * A dialog to read the load's name.
@@ -70,8 +70,8 @@ public class LoadNameDialog extends JDialog implements ActionListener {
 	public LoadNameDialog(InsaneInterface frame, JDialog dlg, String[] loadNames) {
 		super(dlg, null, true);
 		this.loadsNames = loadNames;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
-		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", frame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", frame.getLocale());
+		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL", frame.getOwner().getLocale());
 		this.setTitle(bundle.getString("dlgMaterial_msg8"));
 		initialize();
 		this.setDimensionComponent(this, new Dimension(290, 100));

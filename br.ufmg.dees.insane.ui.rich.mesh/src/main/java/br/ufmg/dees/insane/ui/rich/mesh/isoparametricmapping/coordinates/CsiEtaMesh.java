@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.mesh.isoparametricMapping.coordinates;
+package br.ufmg.dees.insane.ui.rich.mesh.isoparametricmapping.coordinates;
 
 /**
  * A class to represent the mesh in the local coordinate system for quadrilaterals.

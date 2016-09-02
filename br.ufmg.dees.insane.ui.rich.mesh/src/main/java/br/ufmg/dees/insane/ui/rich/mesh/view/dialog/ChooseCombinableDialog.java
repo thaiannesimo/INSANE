@@ -26,6 +26,13 @@
 
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
+import br.ufmg.dees.insane.commons.InsaneConstants;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceMesh;
+import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
+
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -47,13 +54,6 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
-
-import br.ufmg.dees.insane.commons.InsaneConstants;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 
 /**
  * This dialog allows the user to choose different materials for each face by giving it's label.

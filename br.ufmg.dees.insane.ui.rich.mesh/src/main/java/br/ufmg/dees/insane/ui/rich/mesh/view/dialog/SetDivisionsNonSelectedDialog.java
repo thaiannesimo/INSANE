@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
-
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * A command to divide objects.
@@ -48,7 +48,7 @@ public class SetDivisionsNonSelectedDialog implements Command {
 	 */
 	public SetDivisionsNonSelectedDialog(InternalInterface parent) {
 		this.intFrame = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 	}
 
 	/**

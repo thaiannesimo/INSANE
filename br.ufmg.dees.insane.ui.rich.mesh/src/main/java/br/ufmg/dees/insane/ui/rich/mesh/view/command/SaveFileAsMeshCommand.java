@@ -23,7 +23,19 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
+
+import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLFile;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLViewState;
 
 import java.awt.Toolkit;
 import java.io.File;
@@ -34,135 +46,140 @@ import java.util.ResourceBundle;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
-import br.ufmg.dees.insane.commons.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLFile;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLViewState;
-
 /**
- * This class is a implementation of the interface Command. Its unabled to undo or redo. Its
- * "execute" method verify the existence of a model, and if that is one, it calls a file chooser to
- * set the models name and the save routine is called.
+ * This class is a implementation of the interface Command. Its unabled to undo
+ * or redo. Its "execute" method verify the existence of a model, and if that is
+ * one, it calls a file chooser to set the models name and the save routine is
+ * called.
+ * 
  * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira, Carlos Belem
  * @since 5 August 2009
  */
 public class SaveFileAsMeshCommand implements Command {
 
-	private InternalInterface parent;
-	private final JFileChooser fileChooser = new JFileChooser();
-	private final ExtensionFileFilter filter = new ExtensionFileFilter("imesh", "INSANE-MESH Files");
-	private boolean validFile;
-	private ResourceBundle bundle;
+  private InternalInterface parent;
+  private final JFileChooser fileChooser = new JFileChooser();
+  private final ExtensionFileFilter filter = new ExtensionFileFilter("imesh", "INSANE-MESH Files");
+  private boolean validFile;
+  private ResourceBundle bundle;
 
-	/**
-	 * Creates new SaveAsFileCommand and sets the FileFilter to FileChooser.
-	 * @param parent The JFrame parent.
-	 */
-	public SaveFileAsMeshCommand(InternalInterface parent) {
-		this.parent = parent;
-		fileChooser.setFileFilter(filter);
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
-	}
+  /**
+   * Creates new SaveAsFileCommand and sets the FileFilter to FileChooser.
+   * 
+   * @param parent The JFrame parent.
+   */
+  public SaveFileAsMeshCommand(InternalInterface parent) {
+    this.parent = parent;
+    fileChooser.setFileFilter(filter);
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL",
+        parent.getLocale());
+  }
 
-	/**
-	 * Saves the current model according to ModelState name. Prompts a dialog to choose another
-	 * model name.
-	 * @see gui.command.Command#execute()
-	 */
-	public void execute() {
-		this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
-		if (this.parent instanceof InternalInterfaceUnidimensionalMesh) {
-			if (((IView) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getController().getModel() != null) {
-				validFile = false;
-				while (!validFile) {
-					// fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
-					// this.parent).getView().getViewState().getPath()));
-					fileChooser.setDialogTitle(bundle.getString("saveAs"));
-					int retVal = fileChooser.showSaveDialog(parent);
-					if (retVal == JFileChooser.APPROVE_OPTION) {
-						// Getting the file name
-						String s = fileChooser.getSelectedFile().getName();
-						// Getting the file extension
-						String ext = new String();
-						int i = s.lastIndexOf('.');
-						if (i > 0 && i < s.length() - 1) {
-							ext = s.substring(i + 1).toLowerCase();
-						}
-						// Comparing the extension
-						if (!ext.equals("imesh")) {
-							s = s + ".imesh";
-							File file = fileChooser.getSelectedFile();
-							// Changing the file in case of no good extensions
-							fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
-						}
-						// Checks if the file exists
-						if (fileChooser.getSelectedFile().exists()) {
-							if (((InternalInterfaceUnidimensionalMesh) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
-								validFile = true;
-							} else {
-								int value = 10;
-								value = JOptionPane.showConfirmDialog(parent, bundle.getString("file") + " \"" + fileChooser.getSelectedFile().getPath() + "\" " + bundle.getString("exists") + ".\n" + bundle.getString("replaceFile"), bundle.getString("warning"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-								if (value == JOptionPane.YES_OPTION) {
-									validFile = true;
-								}
-							}
-						} else {
-							validFile = true;
-						}
-					} else {
-						return;
-					}
-				}
-				String modelName = fileChooser.getSelectedFile().getName();
-				String path = fileChooser.getSelectedFile().getPath();
-				((InternalInterfaceUnidimensionalMesh) this.parent).setModelName(modelName);
-				((InternalInterfaceUnidimensionalMesh) this.parent).setPath(path);
-				save();
-			}
-		} 
-	}
+  /**
+   * Saves the current model according to ModelState name. Prompts a dialog to
+   * choose another model name.
+   * 
+   * @see gui.command.Command#execute()
+   */
+  public void execute() {
+    this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop())
+        .getSelectedFrame());
+    if (this.parent instanceof InternalInterfaceUnidimensionalMesh) {
+      if (((IView) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getController()
+          .getModel() != null) {
+        validFile = false;
+        while (!validFile) {
+          // fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
+          // this.parent).getView().getViewState().getPath()));
+          fileChooser.setDialogTitle(bundle.getString("saveAs"));
+          int retVal = fileChooser.showSaveDialog(parent);
+          if (retVal == JFileChooser.APPROVE_OPTION) {
+            // Getting the file name
+            String s = fileChooser.getSelectedFile().getName();
+            // Getting the file extension
+            String ext = new String();
+            int i = s.lastIndexOf('.');
+            if (i > 0 && i < s.length() - 1) {
+              ext = s.substring(i + 1).toLowerCase();
+            }
+            // Comparing the extension
+            if (!ext.equals("imesh")) {
+              s = s + ".imesh";
+              File file = fileChooser.getSelectedFile();
+              // Changing the file in case of no good extensions
+              fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+            }
+            // Checks if the file exists
+            if (fileChooser.getSelectedFile().exists()) {
+              if (((InternalInterfaceUnidimensionalMesh) this.parent).getPath()
+                  .equals(fileChooser.getSelectedFile().getPath())) {
+                validFile = true;
+              } else {
+                int value = 10;
+                value = JOptionPane.showConfirmDialog(parent,
+                    bundle.getString("file") + " \"" + fileChooser.getSelectedFile().getPath()
+                        + "\" " + bundle.getString("exists") + ".\n"
+                        + bundle.getString("replaceFile"),
+                    bundle.getString("warning"), JOptionPane.YES_NO_OPTION,
+                    JOptionPane.WARNING_MESSAGE);
+                if (value == JOptionPane.YES_OPTION) {
+                  validFile = true;
+                }
+              }
+            } else {
+              validFile = true;
+            }
+          } else {
+            return;
+          }
+        }
+        String modelName = fileChooser.getSelectedFile().getName();
+        String path = fileChooser.getSelectedFile().getPath();
+        ((InternalInterfaceUnidimensionalMesh) this.parent).setModelName(modelName);
+        ((InternalInterfaceUnidimensionalMesh) this.parent).setPath(path);
+        save();
+      }
+    }
+  }
 
-	/**
-	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
-	 */
-	private void save() {
-		if (this.parent instanceof InternalInterfaceUnidimensionalMesh) {
-			try {
-				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
-				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
+  /**
+   * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
+   */
+  private void save() {
+    if (this.parent instanceof InternalInterfaceUnidimensionalMesh) {
+      try {
+        FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
+        ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-				HalfEdgeDataStructure dataStructure = ((IView) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getController().getModel();
-				MeshJOGLViewState viewState = (MeshJOGLViewState) ((IView) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getViewState();
-				Combinable combinable = ((InternalInterfaceUnidimensionalMesh) this.parent).getCombinable();
-		
-				MeshJOGLFile file = new MeshJOGLFile(dataStructure, viewState, combinable);
-				
-				stream.writeObject(file);
-				serialStream.flush();
-				stream.close();
-			} catch (Exception exc) {
-				Toolkit.getDefaultToolkit().beep();
-				JOptionPane.showMessageDialog(parent, exc.getMessage(), bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
-			}
-		} 
-	}
+        HalfEdgeDataStructure dataStructure = ((IView) ((InternalInterfaceUnidimensionalMesh) this.parent)
+            .getView()).getController().getModel();
+        MeshJOGLViewState viewState = (MeshJOGLViewState) ((IView) ((InternalInterfaceUnidimensionalMesh) this.parent)
+            .getView()).getViewState();
+        Combinable combinable = ((InternalInterfaceUnidimensionalMesh) this.parent).getCombinable();
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+        MeshJOGLFile file = new MeshJOGLFile(dataStructure, viewState, combinable);
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+        stream.writeObject(file);
+        serialStream.flush();
+        stream.close();
+      } catch (Exception exc) {
+        Toolkit.getDefaultToolkit().beep();
+        JOptionPane.showMessageDialog(parent, exc.getMessage(), bundle.getString("errorMessage"),
+            JOptionPane.ERROR_MESSAGE);
+      }
+    }
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

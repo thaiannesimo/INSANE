@@ -25,6 +25,10 @@
  */
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
+import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
+
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
@@ -38,10 +42,6 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.WindowConstants;
-
-import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 
 /**
  * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.

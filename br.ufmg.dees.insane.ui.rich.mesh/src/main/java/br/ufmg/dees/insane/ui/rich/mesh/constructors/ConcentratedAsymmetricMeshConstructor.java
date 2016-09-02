@@ -27,133 +27,138 @@
 package br.ufmg.dees.insane.ui.rich.mesh.constructors;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.mesh.nodeGeneration.ConcentratedAsymmetricMesh;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.mesh.nodegeneration.ConcentratedAsymmetricMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
 
 /**
  * A class to organize the random mesh generator.
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * 
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
+ *         Silva Penna.
  * @since April, 2015.
  */
 public class ConcentratedAsymmetricMeshConstructor implements Runnable {
 
-	private Controller controller;
-	private HalfEdgeDataStructure originalDataStructure;
-	private HalfEdgeDataStructure newDataStructure;
-	private double smoothLevel;
-	private boolean exp;
-	private GeneratingMeshDialog dlg = null;
+  private Controller controller;
+  private HalfEdgeDataStructure originalDataStructure;
+  private HalfEdgeDataStructure newDataStructure;
+  private double smoothLevel;
+  private boolean exp;
+  private GeneratingMeshDialog dlg = null;
 
-	/**
-	 * The default constructor.
-	 * @param originalDataStructure The originalDataStructure to be set.
-	 * @param controller The controller to be set.
-	 * @param exp The boolean to set the refining method.
-	 * @param smoothLevel The smooth level.
-	 */
-	public ConcentratedAsymmetricMeshConstructor(Controller controller, HalfEdgeDataStructure originalDataStructure, boolean exp, double smoothLevel) {
-		super();
-		this.controller = controller;
-		this.originalDataStructure = originalDataStructure;
-		this.exp = exp;
-		this.smoothLevel = smoothLevel;
-	}
-	
-	/**
-	 * The default constructor.
-	 * @param originalDataStructure The originalDataStructure to be set.
-	 * @param exp The boolean to set the refining method.
-	 * @param smoothLevel The smooth level.
-	 */
-	public ConcentratedAsymmetricMeshConstructor(HalfEdgeDataStructure originalDataStructure, boolean exp, double smoothLevel) {
-		super();
-		this.originalDataStructure = originalDataStructure;
-		this.exp = exp;
-		this.exp = exp;
-		this.smoothLevel = smoothLevel;
-	}
+  /**
+   * The default constructor.
+   * 
+   * @param originalDataStructure The originalDataStructure to be set.
+   * @param controller The controller to be set.
+   * @param exp The boolean to set the refining method.
+   * @param smoothLevel The smooth level.
+   */
+  public ConcentratedAsymmetricMeshConstructor(Controller controller,
+      HalfEdgeDataStructure originalDataStructure, boolean exp, double smoothLevel) {
+    super();
+    this.controller = controller;
+    this.originalDataStructure = originalDataStructure;
+    this.exp = exp;
+    this.smoothLevel = smoothLevel;
+  }
 
-	/**
-	 * @param dlg The associated dialog to be set.
-	 */
-	public void setDlg(GeneratingMeshDialog dlg) {
-		this.dlg = dlg;
-	}
+  /**
+   * The default constructor.
+   * 
+   * @param originalDataStructure The originalDataStructure to be set.
+   * @param exp The boolean to set the refining method.
+   * @param smoothLevel The smooth level.
+   */
+  public ConcentratedAsymmetricMeshConstructor(HalfEdgeDataStructure originalDataStructure,
+      boolean exp, double smoothLevel) {
+    super();
+    this.originalDataStructure = originalDataStructure;
+    this.exp = exp;
+    this.exp = exp;
+    this.smoothLevel = smoothLevel;
+  }
 
-	/**
-	 * @return originalDataStructure
-	 */
-	public HalfEdgeDataStructure getOriginalDataStructure() {
-		return originalDataStructure;
-	}
+  /**
+   * @param dlg The associated dialog to be set.
+   */
+  public void setDlg(GeneratingMeshDialog dlg) {
+    this.dlg = dlg;
+  }
 
-	/**
-	 * @return newDataStructure
-	 */
-	public HalfEdgeDataStructure getNewDataStructure() {
-		return newDataStructure;
-	}
+  /**
+   * @return originalDataStructure
+   */
+  public HalfEdgeDataStructure getOriginalDataStructure() {
+    return originalDataStructure;
+  }
 
-	/**
-	 * A method to call the mesh generator and the dialog.
-	 */
-	@SuppressWarnings("deprecation")
-	public void generateMeshWithDialog() {
+  /**
+   * @return newDataStructure
+   */
+  public HalfEdgeDataStructure getNewDataStructure() {
+    return newDataStructure;
+  }
 
-		Thread threadDlg = new Thread(dlg);
-		
-		try {		
-			
-			dlg.run();
-			
-		} catch (Exception e) {
-			// TODO: handle exception
+  /**
+   * A method to call the mesh generator and the dialog.
+   */
+  @SuppressWarnings("deprecation")
+  public void generateMeshWithDialog() {
 
-			generateMesh();
-			controller.setModel(newDataStructure);
-			controller.getModel().setValue("originalDataStructure", originalDataStructure);
-			controller.getModel().setValue("smooth", smoothLevel);
+    Thread threadDlg = new Thread(dlg);
 
-			controller.deSelectAll();
-			controller.getView().getDrawingArea().recompose();
-			controller.getView().getDrawingArea().display();
-			
-			controller.getView().getViewState().getFaceVisualizable().setRequiredTesselator(false);
+    try {
 
-			try {
-				dlg.dispose();
-				threadDlg.stop();
-			} catch (Exception e2) {
-				// TODO: handle exception
-			}
+      dlg.run();
 
-		}
-	}
+    } catch (Exception e) {
+      // TODO: handle exception
 
+      generateMesh();
+      controller.setModel(newDataStructure);
+      controller.getModel().setValue("originalDataStructure", originalDataStructure);
+      controller.getModel().setValue("smooth", smoothLevel);
 
-	/**
-	 * A method to generate the mesh.
-	 */
-	public void generateMesh() {		
+      controller.deSelectAll();
+      controller.getView().getDrawingArea().recompose();
+      controller.getView().getDrawingArea().display();
 
-		ConcentratedAsymmetricMesh cam = new ConcentratedAsymmetricMesh(originalDataStructure, exp, smoothLevel);
-		cam.generateMesh();
-		newDataStructure = cam.getNewDataStructure();
-		
-	}
-	
+      controller.getView().getViewState().getFaceVisualizable().setRequiredTesselator(false);
 
-	/**
-	 * The run method.
-	 */
-	public void run() {
-		if (dlg == null) {
-			generateMesh();
-		} else {
-			generateMeshWithDialog();
+      try {
+        dlg.dispose();
+        threadDlg.stop();
+      } catch (Exception e2) {
+        // TODO: handle exception
+      }
 
-		}
-	}
-	
+    }
+  }
+
+  /**
+   * A method to generate the mesh.
+   */
+  public void generateMesh() {
+
+    ConcentratedAsymmetricMesh cam = new ConcentratedAsymmetricMesh(originalDataStructure, exp,
+        smoothLevel);
+    cam.generateMesh();
+    newDataStructure = cam.getNewDataStructure();
+
+  }
+
+  /**
+   * The run method.
+   */
+  public void run() {
+    if (dlg == null) {
+      generateMesh();
+    } else {
+      generateMeshWithDialog();
+
+    }
+  }
+
 }

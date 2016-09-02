@@ -26,60 +26,65 @@
 
 package br.ufmg.dees.insane.ui.rich.mesh.constructors;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.commons.controller.Controller;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.mesh.nodeGeneration.LineBasedMesh;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.mesh.nodegeneration.LineBasedMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
 
+import java.util.ArrayList;
+
 /**
  * The constructor of line based mesh refinement.
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * 
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
+ *         Silva Penna.
  * @since March, 2016.
  */
 public class LineBasedMeshConstructor implements Runnable {
-	private Controller controller;
-	private HalfEdgeDataStructure originalDataStructure = null;
-	private HalfEdgeDataStructure originalMesh = null;
-	private HalfEdgeDataStructure newDataStructure = null;
-	private ArrayList<IPoint3d> list;
-	private double range;
-	private double size;
-	private double rate;
-	private double smoothLevel;
-	private GeneratingMeshDialog dlg = null;
+  private Controller controller;
+  private HalfEdgeDataStructure originalDataStructure = null;
+  private HalfEdgeDataStructure originalMesh = null;
+  private HalfEdgeDataStructure newDataStructure = null;
+  private ArrayList<IPoint3d> list;
+  private double range;
+  private double size;
+  private double rate;
+  private double smoothLevel;
+  private GeneratingMeshDialog dlg = null;
 
-	/**
-	 * The default constructor.
-	 * @param controller The controller to be set.
-	 * @param originalMesh The originalMesh to be set.
-	 * @param list The list to be set.
-	 * @param range The range of the refinement.
-	 * @param size The size of the mesh.
-	 * @param rate The rate of the refinement.
-	 * @param smoothLevel The smoothLevel to be set.
-	 */	
-	public LineBasedMeshConstructor(Controller controller, HalfEdgeDataStructure originalMesh, ArrayList<IPoint3d> list, double range, double size, double rate, double smoothLevel) {
-		super();
-		this.controller = controller;
-		this.originalMesh = originalMesh;
-		if (originalMesh.getValues().containsKey("originalDataStructure")) {
-			originalDataStructure = (HalfEdgeDataStructure) originalMesh.getValue("originalDataStructure");
-		} else {
-			originalDataStructure = originalMesh;
-		}
-		this.list = list;
-		this.range = range;
-		this.size = size;
-		this.rate = rate;
-		this.smoothLevel = smoothLevel;
+  /**
+   * The default constructor.
+   * 
+   * @param controller The controller to be set.
+   * @param originalMesh The originalMesh to be set.
+   * @param list The list to be set.
+   * @param range The range of the refinement.
+   * @param size The size of the mesh.
+   * @param rate The rate of the refinement.
+   * @param smoothLevel The smoothLevel to be set.
+   */
+  public LineBasedMeshConstructor(Controller controller, HalfEdgeDataStructure originalMesh,
+      ArrayList<IPoint3d> list, double range, double size, double rate, double smoothLevel) {
+    super();
+    this.controller = controller;
+    this.originalMesh = originalMesh;
+    if (originalMesh.getValues().containsKey("originalDataStructure")) {
+      originalDataStructure = (HalfEdgeDataStructure) originalMesh
+          .getValue("originalDataStructure");
+    } else {
+      originalDataStructure = originalMesh;
+    }
+    this.list = list;
+    this.range = range;
+    this.size = size;
+    this.rate = rate;
+    this.smoothLevel = smoothLevel;
 
-	}
+  }
 	
 	
 	/**
@@ -92,122 +97,120 @@ public class LineBasedMeshConstructor implements Runnable {
 	 * @param rate The rate of the refinement.
 	 * @param smoothLevel The smoothLevel to be set.
 	 */	
-	public LineBasedMeshConstructor(Controller controller, HalfEdgeDataStructure originalMesh, Edge edge, double range, double size, double rate, double smoothLevel) {
-		super();
-		this.controller = controller;
-		this.originalMesh = originalMesh;
-		if (originalMesh.getValues().containsKey("originalDataStructure")) {
-			originalDataStructure = (HalfEdgeDataStructure) originalMesh.getValue("originalDataStructure");
-		} else {
-			originalDataStructure = originalMesh;
-		}
-		Curve curve;
-		try {
-			curve = edge.getShapeCurve();
-			curve.setNParts(100);
-		} catch (Exception e) {
-			curve = new LinearCurve(edge.getVStart().getCoords(), edge.getVEnd().getCoords());
-			curve.setNParts(100);
-		}
-		double aux = 0.0;
-		for (int i = 1; i < curve.getDiscrete().length; i++) {
-			aux += curve.getDiscrete()[i].distance(curve.getDiscrete()[i - 1]);
-		}
-		aux = aux / (size * rate);
-		int np = (int) aux;
-		curve.setNParts(np);
-		this.list = new ArrayList<IPoint3d>();
-		for (int i = 0; i < curve.getDiscrete().length; i++) {
-			this.list.add(curve.getDiscrete()[i]);
-		}
-		this.range = range;
-		this.size = size;
-		this.rate = rate;
-		this.smoothLevel = smoothLevel;
+  public LineBasedMeshConstructor(Controller controller, HalfEdgeDataStructure originalMesh,
+      Edge edge, double range, double size, double rate, double smoothLevel) {
+    super();
+    this.controller = controller;
+    this.originalMesh = originalMesh;
+    if (originalMesh.getValues().containsKey("originalDataStructure")) {
+      originalDataStructure = (HalfEdgeDataStructure) originalMesh
+          .getValue("originalDataStructure");
+    } else {
+      originalDataStructure = originalMesh;
+    }
+    Curve curve;
+    try {
+      curve = edge.getShapeCurve();
+      curve.setNParts(100);
+    } catch (Exception e) {
+      curve = new LinearCurve(edge.getVStart().getCoords(), edge.getVEnd().getCoords());
+      curve.setNParts(100);
+    }
+    double aux = 0.0;
+    for (int i = 1; i < curve.getDiscrete().length; i++) {
+      aux += curve.getDiscrete()[i].distance(curve.getDiscrete()[i - 1]);
+    }
+    aux = aux / (size * rate);
+    int np = (int) aux;
+    curve.setNParts(np);
+    this.list = new ArrayList<IPoint3d>();
+    for (int i = 0; i < curve.getDiscrete().length; i++) {
+      this.list.add(curve.getDiscrete()[i]);
+    }
+    this.range = range;
+    this.size = size;
+    this.rate = rate;
+    this.smoothLevel = smoothLevel;
 
-	}
+  }
 
-	/**
-	 * @param dlg The associated dialog to be set.
-	 */
-	public void setDlg(GeneratingMeshDialog dlg) {
-		this.dlg = dlg;
-	}
+  /**
+   * @param dlg The associated dialog to be set.
+   */
+  public void setDlg(GeneratingMeshDialog dlg) {
+    this.dlg = dlg;
+  }
 
-	/**
-	 * @return originalDataStructure
-	 */
-	public HalfEdgeDataStructure getOriginalDataStructure() {
-		return originalDataStructure;
-	}
+  /**
+   * @return originalDataStructure
+   */
+  public HalfEdgeDataStructure getOriginalDataStructure() {
+    return originalDataStructure;
+  }
 
-	/**
-	 * @return newDataStructure
-	 */
-	public HalfEdgeDataStructure getNewDataStructure() {
-		return newDataStructure;
-	}
+  /**
+   * @return newDataStructure
+   */
+  public HalfEdgeDataStructure getNewDataStructure() {
+    return newDataStructure;
+  }
 
-	/**
-	 * A method to call the mesh generator and the dialog.
-	 */
-	@SuppressWarnings("deprecation")
-	public void generateMeshWithDialog() {
+  /**
+   * A method to call the mesh generator and the dialog.
+   */
+  @SuppressWarnings("deprecation")
+  public void generateMeshWithDialog() {
 
-		Thread threadDlg = new Thread(dlg);
+    Thread threadDlg = new Thread(dlg);
 
-		try {		
+    try {
 
-			dlg.run();
+      dlg.run();
 
-		} catch (Exception e) {
-			// TODO: handle exception
+    } catch (Exception e) {
+      // TODO: handle exception
 
-			generateMesh();
-			controller.setModel(newDataStructure);
-			controller.getModel().setValue("originalDataStructure", originalDataStructure);
-			controller.getModel().setValue("originalmesh", originalMesh);
-			controller.getModel().setValue("smooth", smoothLevel);
+      generateMesh();
+      controller.setModel(newDataStructure);
+      controller.getModel().setValue("originalDataStructure", originalDataStructure);
+      controller.getModel().setValue("originalmesh", originalMesh);
+      controller.getModel().setValue("smooth", smoothLevel);
 
-			controller.deSelectAll();
-			controller.getView().getDrawingArea().recompose();
-			controller.getView().getDrawingArea().display();
+      controller.deSelectAll();
+      controller.getView().getDrawingArea().recompose();
+      controller.getView().getDrawingArea().display();
 
+      try {
+        dlg.dispose();
+        threadDlg.stop();
+      } catch (Exception e2) {
+        // TODO: handle exception
+      }
 
+    }
+  }
 
-			try {
-				dlg.dispose();
-				threadDlg.stop();
-			} catch (Exception e2) {
-				// TODO: handle exception
-			}
+  /**
+   * A method to refine the mesh.
+   */
+  public void generateMesh() {
 
-		}
-	}
+    LineBasedMesh lbm = new LineBasedMesh(originalMesh, list, range, size, rate, smoothLevel);
+    lbm.generateMesh();
+    newDataStructure = lbm.getNewDataStructure();
 
+  }
 
-	/**
-	 * A method to refine the mesh.
-	 */
-	public void generateMesh() {
+  /**
+   * The run method.
+   */
+  public void run() {
+    if (dlg == null) {
+      generateMesh();
+    } else {
+      generateMeshWithDialog();
 
-		LineBasedMesh lbm = new LineBasedMesh(originalMesh, list, range, size, rate, smoothLevel);
-		lbm.generateMesh();
-		newDataStructure = lbm.getNewDataStructure();
-
-	}
-
-
-	/**
-	 * The run method.
-	 */
-	public void run() {
-		if (dlg == null) {
-			generateMesh();
-		} else {
-			generateMeshWithDialog();
-
-		}
-	}
+    }
+  }
 
 }

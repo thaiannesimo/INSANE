@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
@@ -37,8 +39,6 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.WindowConstants;
-
-import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 
 /**
@@ -63,7 +63,7 @@ public class GeneratingCavendishhDialog extends JDialog implements ActionListene
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.dlg = dlg;
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 	}
 
 	

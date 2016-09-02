@@ -27,114 +27,117 @@
 package br.ufmg.dees.insane.ui.rich.mesh.constructors;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.mesh.nodeGeneration.RandomMesh;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.mesh.nodegeneration.RandomMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
 
 /**
  * A class to organize the random mesh generator.
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * 
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
+ *         Silva Penna.
  * @since April, 2015.
  */
 public class RandomMeshConstructor implements Runnable {
 
-	private Controller controller;
-	private HalfEdgeDataStructure originalDataStructure = null;
-	private HalfEdgeDataStructure newDataStructure = null;
-	private double elementSize;
-	private GeneratingMeshDialog dlg = null;
+  private Controller controller;
+  private HalfEdgeDataStructure originalDataStructure = null;
+  private HalfEdgeDataStructure newDataStructure = null;
+  private double elementSize;
+  private GeneratingMeshDialog dlg = null;
 
-	/**
-	 * The default constructor.
-	 * @param originalDataStructure The originalDataStructure to be set.
-	 * @param controller The controller to be set.
-	 * @param elementSize The average size of the sides of the triangular elements.
-	 */
-	public RandomMeshConstructor(Controller controller, HalfEdgeDataStructure originalDataStructure, double elementSize) {
-		super();
-		this.controller = controller;
-		this.originalDataStructure = originalDataStructure;
-		this.elementSize = elementSize;
-	}
+  /**
+   * The default constructor.
+   * 
+   * @param originalDataStructure The originalDataStructure to be set.
+   * @param controller The controller to be set.
+   * @param elementSize The average size of the sides of the triangular
+   *          elements.
+   */
+  public RandomMeshConstructor(Controller controller, HalfEdgeDataStructure originalDataStructure,
+      double elementSize) {
+    super();
+    this.controller = controller;
+    this.originalDataStructure = originalDataStructure;
+    this.elementSize = elementSize;
+  }
 
-	/**
-	 * @param dlg The associated dialog to be set.
-	 */
-	public void setDlg(GeneratingMeshDialog dlg) {
-		this.dlg = dlg;
-	}
+  /**
+   * @param dlg The associated dialog to be set.
+   */
+  public void setDlg(GeneratingMeshDialog dlg) {
+    this.dlg = dlg;
+  }
 
-	/**
-	 * @return originalDataStructure
-	 */
-	public HalfEdgeDataStructure getOriginalDataStructure() {
-		return originalDataStructure;
-	}
+  /**
+   * @return originalDataStructure
+   */
+  public HalfEdgeDataStructure getOriginalDataStructure() {
+    return originalDataStructure;
+  }
 
-	/**
-	 * @return newDataStructure
-	 */
-	public HalfEdgeDataStructure getNewDataStructure() {
-		return newDataStructure;
-	}
+  /**
+   * @return newDataStructure
+   */
+  public HalfEdgeDataStructure getNewDataStructure() {
+    return newDataStructure;
+  }
 
-	/**
-	 * A method to call the mesh generator and the dialog.
-	 */
-	@SuppressWarnings("deprecation")
-	public void generateMeshWithDialog() {
+  /**
+   * A method to call the mesh generator and the dialog.
+   */
+  @SuppressWarnings("deprecation")
+  public void generateMeshWithDialog() {
 
-		Thread threadDlg = new Thread(dlg);
-		
-		try {		
-			
-			dlg.run();
-			
-		} catch (Exception e) {
-			// TODO: handle exception
+    Thread threadDlg = new Thread(dlg);
 
-			generateMesh();
-			controller.setModel(newDataStructure);
-			controller.getModel().setValue("originalDataStructure", originalDataStructure);	
+    try {
 
-			controller.deSelectAll();
-			controller.getView().getDrawingArea().recompose();
-			controller.getView().getDrawingArea().display();
+      dlg.run();
 
-			controller.getView().getViewState().getFaceVisualizable().setRequiredTesselator(false);
-			
-			try {
-				dlg.dispose();
-				threadDlg.stop();
-			} catch (Exception e2) {
-				// TODO: handle exception
-			}
+    } catch (Exception e) {
+      // TODO: handle exception
 
-		}
-	}
+      generateMesh();
+      controller.setModel(newDataStructure);
+      controller.getModel().setValue("originalDataStructure", originalDataStructure);
 
+      controller.deSelectAll();
+      controller.getView().getDrawingArea().recompose();
+      controller.getView().getDrawingArea().display();
 
-	/**
-	 * A method to generate the mesh.
-	 */
-	public void generateMesh() {
+      controller.getView().getViewState().getFaceVisualizable().setRequiredTesselator(false);
 
-		RandomMesh rm = new RandomMesh(originalDataStructure, elementSize);
-		rm.generateMesh();
-		newDataStructure = rm.getNewDataStructure();
-	}
-	
+      try {
+        dlg.dispose();
+        threadDlg.stop();
+      } catch (Exception e2) {
+        // TODO: handle exception
+      }
 
-	/**
-	 * The run method.
-	 */
-	public void run() {
-		if (dlg == null) {
-			generateMesh();
-		} else {
-			generateMeshWithDialog();
+    }
+  }
 
-		}
-	}
-	
+  /**
+   * A method to generate the mesh.
+   */
+  public void generateMesh() {
+
+    RandomMesh rm = new RandomMesh(originalDataStructure, elementSize);
+    rm.generateMesh();
+    newDataStructure = rm.getNewDataStructure();
+  }
+
+  /**
+   * The run method.
+   */
+  public void run() {
+    if (dlg == null) {
+      generateMesh();
+    } else {
+      generateMeshWithDialog();
+
+    }
+  }
+
 }

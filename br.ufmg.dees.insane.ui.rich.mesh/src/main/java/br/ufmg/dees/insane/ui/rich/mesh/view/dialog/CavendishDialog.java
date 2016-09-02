@@ -26,6 +26,13 @@
 
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
+import br.ufmg.dees.insane.commons.controller.Controller;
+import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.ui.rich.mesh.constructors.RandomMeshConstructor;
+
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
@@ -41,193 +48,191 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.WindowConstants;
 
-import br.ufmg.dees.insane.commons.controller.Controller;
-import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.mesh.constructors.RandomMeshConstructor;
-
 /**
  * The dialog associated to the random mesh.
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * 
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
+ *         Silva Penna.
  * @since March, 2015.
  */
 public class CavendishDialog extends JDialog implements ActionListener {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	// labels
-	private JLabel label1;
+  // labels
+  private JLabel label1;
 
-	// fields
-	private DecimalField fieldElementSize;
+  // fields
+  private DecimalField fieldElementSize;
 
-	// buttons
-	private JButton okButton;
-	private JButton closeButton;
+  // buttons
+  private JButton okButton;
+  private JButton closeButton;
 
-	private InternalInterface intFrame;
-	private Controller controller;
-	private ResourceBundle bundle;
-	private double elementSize;
+  private InternalInterface intFrame;
+  private Controller controller;
+  private ResourceBundle bundle;
+  private double elementSize;
 
+  /**
+   * The default constructor.
+   * 
+   * @param parent The parent to be set.
+   * @param modal The modal to be set.
+   */
+  public CavendishDialog(InternalInterface parent, boolean modal) {
+    super(parent.getOwner(), modal);
+    clearAll();
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) intFrame.getView()).getController();
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
+        intFrame.getOwner().getLocale());
+    initComponents();
+  }
 
-	/**
-	 * The default constructor.
-	 * @param parent The parent to be set.
-	 * @param modal The modal to be set.
-	 */
-	public CavendishDialog(InternalInterface parent, boolean modal) {
-		super(parent.getOwner(), modal);
-		clearAll();
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-		initComponents();
-	}
+  /**
+   * Initializes the dialog's components.
+   */
+  public void initComponents() {
 
-	/**
-	 * Initializes the dialog's components.
-	 */
-	public void initComponents() {
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
 
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
+    Dimension dim = new Dimension(300, 175);
+    this.setSize(dim);
+    this.setPreferredSize(dim);
+    this.setMaximumSize(dim);
+    this.setMinimumSize(dim);
+    this.setAlwaysOnTop(true);
 
-		Dimension dim = new Dimension(300, 175);
-		this.setSize(dim);
-		this.setPreferredSize(dim);
-		this.setMaximumSize(dim);
-		this.setMinimumSize(dim);
-		this.setAlwaysOnTop(true);
+    this.setResizable(false);
+    this.setTitle("Random Node Generation");
+    this.setLocationRelativeTo(this.intFrame.getOwner());
+    setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
-		this.setResizable(false);
-		this.setTitle("Random Node Generation");
-		this.setLocationRelativeTo(this.intFrame.getOwner());
-		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    getContentPane().setLayout(null);
 
-		getContentPane().setLayout(null);
+    // label 1
+    label1 = new JLabel();
+    label1.setText("Average element size: ");
+    label1.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(label1);
+    label1.setBounds(20, 30, 150, 25);
 
-		// label 1
-		label1 = new JLabel();
-		label1.setText("Average element size: ");
-		label1.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(label1);
-		label1.setBounds(20, 30, 150, 25);
+    // field element size
+    fieldElementSize = new DecimalField();
+    fieldElementSize.setText("1.0");
+    fieldElementSize.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(fieldElementSize);
+    fieldElementSize.setBounds(120, 55, 100, 25);
+    fieldElementSize.addFocusListener(new FocusListener() {
 
-		// field element size
-		fieldElementSize = new DecimalField();
-		fieldElementSize.setText("1.0");
-		fieldElementSize.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(fieldElementSize);
-		fieldElementSize.setBounds(120, 55, 100, 25);
-		fieldElementSize.addFocusListener(new FocusListener() {
+      public void focusGained(FocusEvent e) {
+        fieldElementSize.setSelectionStart(0);
+        fieldElementSize.setSelectionEnd(fieldElementSize.getText().length());
+      }
 
-			public void focusGained(FocusEvent e) {
-				fieldElementSize.setSelectionStart(0);
-				fieldElementSize.setSelectionEnd(fieldElementSize.getText().length());
-			}
+      public void focusLost(FocusEvent e) {
+        // TODO Auto-generated method stub
+      }
 
-			public void focusLost(FocusEvent e) {
-				// TODO Auto-generated method stub
-			}
+    });
 
-		});
+    // ok button
+    okButton = new JButton();
+    okButton.setText("OK");
+    okButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(okButton);
+    okButton.setBounds(35, 105, 80, 25);
+    okButton.addActionListener(new ActionListener() {
 
-		// ok button
-		okButton = new JButton();
-		okButton.setText("OK");
-		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(okButton);
-		okButton.setBounds(35, 105, 80, 25);
-		okButton.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
 
+        boolean ok = true;
+        try {
+          elementSize = Double.parseDouble(fieldElementSize.getText());
+        } catch (Exception e) {
+          elementSize = 0;
+          ok = false;
+        }
 
-			public void actionPerformed(ActionEvent event) {
+        if (ok) {
 
-				boolean ok = true;
-				try {
-					elementSize = Double.parseDouble(fieldElementSize.getText());
-				} catch (Exception e) {
-					elementSize = 0;
-					ok = false;
-				}
+          HalfEdgeDataStructure original = new HalfEdgeDataStructure();
 
-				if (ok) {
+          if (controller.getModel().getValues().containsKey("originalDataStructure")) {
+            original = (HalfEdgeDataStructure) controller.getModel()
+                .getValue("originalDataStructure");
+          } else {
+            original = controller.getModel();
+          }
 
-					HalfEdgeDataStructure original = new HalfEdgeDataStructure();
+          // intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(true);
+          controller.deSelectAll();
 
-					if (controller.getModel().getValues().containsKey("originalDataStructure")) {
-						original = (HalfEdgeDataStructure) controller.getModel().getValue("originalDataStructure");
-					} else {
-						original = controller.getModel();
-					}
+          RandomMeshConstructor meshConstructor = new RandomMeshConstructor(controller, original,
+              elementSize);
+          Thread threadMesh = new Thread(meshConstructor);
 
-					//intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(true);
-					controller.deSelectAll();
-					
-					RandomMeshConstructor meshConstructor = new RandomMeshConstructor(controller, original, elementSize);
-					Thread threadMesh = new Thread(meshConstructor);
+          GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
+          meshConstructor.setDlg(dlg);
 
-					GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
-					meshConstructor.setDlg(dlg);
-					
-					threadMesh.start();					
+          threadMesh.start();
 
-					clearAll();
-					close();
-				}
+          clearAll();
+          close();
+        }
 
-			}
-		});
+      }
+    });
 
-		// close button
-		closeButton = new JButton();
-		closeButton.setText(bundle.getString("dlgClose"));
-		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(closeButton);
-		closeButton.setBounds(180, 105, 80, 25);
-		closeButton.addActionListener(new ActionListener() {
+    // close button
+    closeButton = new JButton();
+    closeButton.setText(bundle.getString("dlgClose"));
+    closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(closeButton);
+    closeButton.setBounds(180, 105, 80, 25);
+    closeButton.addActionListener(new ActionListener() {
 
-			public void actionPerformed(ActionEvent event) {
-				clearAll();
-				close();
-			}
-		});
-	}
+      public void actionPerformed(ActionEvent event) {
+        clearAll();
+        close();
+      }
+    });
+  }
 
-	/**
-	 * The method disposes this dialog.
-	 */
-	private void close() {
-		this.dispose();
-	}
+  /**
+   * The method disposes this dialog.
+   */
+  private void close() {
+    this.dispose();
+  }
 
-	/**
-	 * Clears the initial variables.
-	 */
-	private void clearAll() {
-		intFrame = null;
-		controller = null;
-		bundle = null;
-		elementSize = 0;
+  /**
+   * Clears the initial variables.
+   */
+  private void clearAll() {
+    intFrame = null;
+    controller = null;
+    bundle = null;
+    elementSize = 0;
 
-	}
+  }
 
-	/**
-	 * Cancel the dialog.
-	 */
-	public void cancel() {
-		clearAll();
-		close();
-	}
+  /**
+   * Cancel the dialog.
+   */
+  public void cancel() {
+    clearAll();
+    close();
+  }
 
-	/**
-	 *@param e 
-	 */	
-	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
+  /**
+   * @param e
+   */
+  public void actionPerformed(ActionEvent e) {
+    // TODO Auto-generated method stub
 
-	}
+  }
 }

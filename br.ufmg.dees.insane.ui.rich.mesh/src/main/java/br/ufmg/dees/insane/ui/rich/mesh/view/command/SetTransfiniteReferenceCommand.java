@@ -25,13 +25,13 @@
  */
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SetTransfiniteReferenceDialog;
+
+import javax.swing.JOptionPane;
 
 /**
  * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.

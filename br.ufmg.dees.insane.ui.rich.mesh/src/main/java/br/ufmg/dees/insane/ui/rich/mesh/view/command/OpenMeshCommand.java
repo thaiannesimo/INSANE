@@ -23,20 +23,21 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
-
-import java.io.File;
-
-import javax.swing.JFileChooser;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.persistence.HEDSPersistence;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
+
+import java.io.File;
+
+import javax.swing.JFileChooser;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to
@@ -48,78 +49,79 @@ import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
  */
 public class OpenMeshCommand implements Command {
 
-	private InsaneInterface owner;
-	private InsaneInternalInterface parent;
-	private JFileChooser fileChooser = new JFileChooser();
-	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "imesh" }, "XML Files");
-	private HalfEdgeDataStructure heds;
+  private InsaneInterface owner;
+  private InsaneInternalInterface parent;
+  private JFileChooser fileChooser = new JFileChooser();
+  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "imesh" },
+      "XML Files");
+  private HalfEdgeDataStructure heds;
 
-	/**
-	 * @param parent parent interface.
-	 */
-	public OpenMeshCommand(InsaneInternalInterface parent) {
-		this.parent = parent;
-		this.owner = (InsaneInterface) this.parent.getOwner();
-		fileChooser.setFileFilter(filter);
-	}
+  /**
+   * @param parent parent interface.
+   */
+  public OpenMeshCommand(InsaneInternalInterface parent) {
+    this.parent = parent;
+    this.owner = (InsaneInterface) this.parent.getOwner();
+    fileChooser.setFileFilter(filter);
+  }
 
-	/**
-	 * @param owner insane interface
-	 */
-	public OpenMeshCommand(InsaneInterface owner) {
-		this.owner = owner;
-		fileChooser.setFileFilter(filter);
-	}
+  /**
+   * @param owner insane interface
+   */
+  public OpenMeshCommand(InsaneInterface owner) {
+    this.owner = owner;
+    fileChooser.setFileFilter(filter);
+  }
 
-	/**
-	 * Calls the file chooser and opens a stored model.
-	 * 
-	 * @see gui.command.Command#execute()
-	 */
-	public void execute() {
-		fileChooser.setFileFilter(filter);
-		if (parent != null && parent.isVisible()) {
-			int returnVal = fileChooser.showOpenDialog(parent);
-			if (returnVal == JFileChooser.APPROVE_OPTION) {
-				File newdirPath = fileChooser.getSelectedFile();
+  /**
+   * Calls the file chooser and opens a stored model.
+   * 
+   * @see gui.command.Command#execute()
+   */
+  public void execute() {
+    fileChooser.setFileFilter(filter);
+    if (parent != null && parent.isVisible()) {
+      int returnVal = fileChooser.showOpenDialog(parent);
+      if (returnVal == JFileChooser.APPROVE_OPTION) {
+        File newdirPath = fileChooser.getSelectedFile();
 
-				HEDSPersistence hedsP = new HEDSPersistence();
-				heds = hedsP.fillInsaneFromFile(newdirPath);
+        HEDSPersistence hedsP = new HEDSPersistence();
+        heds = hedsP.fillInsaneFromFile(newdirPath);
 
-				(((IView) parent.getView()).getController()).setModel(heds);
-				(((IView) parent.getView()).getController()).fit();
-				((IView) parent.getView()).getDrawingArea().recompose();
-				((IView) parent.getView()).getDrawingArea().display();
+        (((IView) parent.getView()).getController()).setModel(heds);
+        (((IView) parent.getView()).getController()).fit();
+        ((IView) parent.getView()).getDrawingArea().recompose();
+        ((IView) parent.getView()).getDrawingArea().display();
 
-			}
-		} else {
-			int returnVal = fileChooser.showOpenDialog(owner);
-			if (returnVal == JFileChooser.APPROVE_OPTION) {
-				File newdirPath = fileChooser.getSelectedFile();
+      }
+    } else {
+      int returnVal = fileChooser.showOpenDialog(owner);
+      if (returnVal == JFileChooser.APPROVE_OPTION) {
+        File newdirPath = fileChooser.getSelectedFile();
 
-				HEDSPersistence hedsP = new HEDSPersistence();
-				heds = hedsP.fillInsaneFromFile(newdirPath);
+        HEDSPersistence hedsP = new HEDSPersistence();
+        heds = hedsP.fillInsaneFromFile(newdirPath);
 
-				this.parent = new InternalInterfacePlaneMesh();
-				this.owner.addInternalFrame(parent);
-				(((IView) parent.getView()).getController()).setModel(heds);
-				(((IView) parent.getView()).getController()).fit();
-				((IView) parent.getView()).getDrawingArea().recompose();
-				((IView) parent.getView()).getDrawingArea().display();
-			}
-		}
-	}
+        this.parent = new InternalInterfacePlaneMesh();
+        this.owner.addInternalFrame(parent);
+        (((IView) parent.getView()).getController()).setModel(heds);
+        (((IView) parent.getView()).getController()).fit();
+        ((IView) parent.getView()).getDrawingArea().recompose();
+        ((IView) parent.getView()).getDrawingArea().display();
+      }
+    }
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

@@ -30,75 +30,77 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.constructors.TransfiniteMeshConstructor;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
 
 /**
  * A class to perform the transfinite meshing.
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * 
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
+ *         Silva Penna.
  * @since April, 2015.
  */
 public class DivideAndCreateMeshCommand implements Command {
 
-	private InternalInterface intFrame;
-	private Controller controller;
-//	private DrawingArea da;
+  private InternalInterface intFrame;
+  private Controller controller;
+  // private DrawingArea da;
 
+  /**
+   * @param parent
+   */
+  public DivideAndCreateMeshCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) intFrame.getView()).getController();
+    // da = ((IView) intFrame.getView()).getDrawingArea();
+    controller.deSelectAll();
+  }
 
-	/**
-	 * @param parent 
-	 */
-	public DivideAndCreateMeshCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-//		da = ((IView) intFrame.getView()).getDrawingArea();
-		controller.deSelectAll();
-	}
+  /**
+   * The execute method.
+   */
+  public void execute() {
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		
-		HalfEdgeDataStructure original = controller.getModel();
-		
-		controller.deSelectAll();
-		
-		TransfiniteMeshConstructor meshConstructor = new TransfiniteMeshConstructor(controller, original);
-		Thread threadMesh = new Thread(meshConstructor);
+    HalfEdgeDataStructure original = controller.getModel();
 
-		GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
-		meshConstructor.setDlg(dlg);
-		
-		threadMesh.start();
-		
-		intFrame.getView().getViewState().getEdgeVisualizable().setMarkOn(false);
-		// intFrame.getView().getViewState().getFaceVisualizable().setRequiredTesselator(false);
-	}
-	
-	/**
-	 * Clears the initial variables.
-	 */
-	public void clearAll() {
-		intFrame = null;
-		controller = null;
-//		da = null;
+    controller.deSelectAll();
 
-	}
+    TransfiniteMeshConstructor meshConstructor = new TransfiniteMeshConstructor(controller,
+        original);
+    Thread threadMesh = new Thread(meshConstructor);
 
-	/**
-	 * The undo method.
-	 */
-	public void undo() {
+    GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
+    meshConstructor.setDlg(dlg);
 
-	}
+    threadMesh.start();
 
-	/**
-	 * The redo method.
-	 */
-	public void redo() {
+    intFrame.getView().getViewState().getEdgeVisualizable().setMarkOn(false);
+    // intFrame.getView().getViewState().getFaceVisualizable().setRequiredTesselator(false);
+  }
 
-	}
+  /**
+   * Clears the initial variables.
+   */
+  public void clearAll() {
+    intFrame = null;
+    controller = null;
+    // da = null;
+
+  }
+
+  /**
+   * The undo method.
+   */
+  public void undo() {
+
+  }
+
+  /**
+   * The redo method.
+   */
+  public void redo() {
+
+  }
 
 }
