@@ -25,16 +25,15 @@
  */
 package br.ufmg.dees.insane.model.parser;
 
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.integralj.J_integralPath;
+
 import java.awt.Polygon;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.ListIterator;
-
-import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.integral_J.J_integralPath;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 //import br.ufmg.dees.insane.assembler.Assembler;
 
