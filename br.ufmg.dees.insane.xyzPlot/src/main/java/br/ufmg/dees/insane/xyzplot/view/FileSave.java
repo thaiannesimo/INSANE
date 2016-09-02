@@ -23,60 +23,66 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.xyzPlot.view;
+
+package br.ufmg.dees.insane.xyzplot.view;
+
+import br.ufmg.dees.insane.util.plotmodel.PlotModel;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.util.plotModel.PlotModel;
-
 /**
  * A class representing the save model.
+ * 
  * @author Samuel Silva Penna
  * @since 03/06/2010
  */
 public class FileSave implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private PlotModel model;
-	private XYZPlotViewState state;
+  private PlotModel model;
+  private XyzPlotViewState state;
 
-	/**
-	 * The class constructor. 
-	 */
-	public FileSave() {
-	}
+  /**
+   * The class constructor.
+   */
+  public FileSave() {
+  }
 
-	/**
-	 * Returns model.
-	 * @return model
-	 */
-	public PlotModel getModel() {
-		return model;
-	}
+  /**
+   * Returns model.
+   * 
+   * @return model
+   */
+  public PlotModel getModel() {
+    return model;
+  }
 
-	/**
-	 * Sets model.
-	 * @param model XYPlot
-	 */
-	public void setModel(PlotModel model) {
-		this.model = model;
-	}
+  /**
+   * Sets model.
+   * 
+   * @param model XYPlot
+   */
+  public void setModel(PlotModel model) {
+    this.model = model;
+  }
 
-	/**
-	 * Returns view state.
-	 * @return view state
-	 */
-	public XYZPlotViewState getState() {
-		return state;
-	}
+  /**
+   * Returns view state.
+   * 
+   * @return view state
+   */
+  public XyzPlotViewState getState() {
+    return state;
+  }
 
-	/**
-	 * Sets view state.
-	 * @param state view state
-	 */
-	public void setState(XYZPlotViewState state) {
-		this.state = state;
-	}
+  /**
+   * Sets view state.
+   * 
+   * @param state view state
+   */
+  public void setState(XyzPlotViewState state) {
+    this.state = state;
+  }
 
 }
