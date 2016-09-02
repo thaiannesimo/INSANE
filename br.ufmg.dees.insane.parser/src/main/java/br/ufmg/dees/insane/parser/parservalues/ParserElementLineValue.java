@@ -24,45 +24,47 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.parser.parserValues;
+package br.ufmg.dees.insane.parser.parservalues;
+
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
-import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-
 /**
- * The class parser line element values from information of an element to an array of double
- * that was obtained from a mapping based on a shape function.
+ * The class parser line element values from information of an element to an
+ * array of double that was obtained from a mapping based on a shape function.
+ * 
  * @author Samuel Silva Penna & Roque Pitangueira
  * @since October 2007
  *
  */
 public class ParserElementLineValue extends ParserElementValue {
 
-	/**
-	 * The Constructor method for this class.
-	 * @param elementLoadList The list of element loads.
-	 */
-	public ParserElementLineValue(ArrayList<ElementLoad> elementLoadList) {
-		super(elementLoadList);
-		this.setElementValues(Element.LINE_DUAL_VARIABLE);
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param elementLoadList The list of element loads.
+   */
+  public ParserElementLineValue(ArrayList<ElementLoad> elementLoadList) {
+    super(elementLoadList);
+    this.setElementValues(Element.LINE_DUAL_VARIABLE);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<Double> getValues(Shape shape, IVector values) {
-		ArrayList<Double> result = new ArrayList<Double>();
-		double delta = 0.1;
-		double qsi1 = -1.0;
-		for (int i = 0; i < 21; i++) {
-			double[] nC = { qsi1 };
-			result.add(computeValue(shape, values, nC));
-			qsi1 += delta;
-		}
-		return result;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public ArrayList<Double> getValues(Shape shape, IVector values) {
+    ArrayList<Double> result = new ArrayList<Double>();
+    double delta = 0.1;
+    double qsi1 = -1.0;
+    for (int i = 0; i < 21; i++) {
+      double[] nC = { qsi1 };
+      result.add(computeValue(shape, values, nC));
+      qsi1 += delta;
+    }
+    return result;
+  }
 
 }

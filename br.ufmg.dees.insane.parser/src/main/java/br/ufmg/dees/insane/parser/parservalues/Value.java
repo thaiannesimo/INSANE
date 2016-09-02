@@ -24,11 +24,11 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.parser.parserValues;
-
-import java.util.ArrayList;
+package br.ufmg.dees.insane.parser.parservalues;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import java.util.ArrayList;
 
 /**
  * @author Samuel Silva Penna & Roque Pitangueira

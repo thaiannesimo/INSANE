@@ -25,41 +25,41 @@
  */
 package br.ufmg.dees.insane.parser.combinations;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.femmodel.shape.CCSUnidimensional;
+import br.ufmg.dees.insane.model.femmodel.shape.NCSHexahedral;
+import br.ufmg.dees.insane.model.femmodel.shape.NCSQuadrilateral;
+import br.ufmg.dees.insane.model.femmodel.shape.NCSTetrahedral;
+import br.ufmg.dees.insane.model.femmodel.shape.NCSTriangular;
+import br.ufmg.dees.insane.model.femmodel.shape.NCSUnidimensional;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.loads.DomainLoad;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunction;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.ListIterator;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
-import br.ufmg.dees.insane.model.femModel.shape.CCSUnidimensional;
-import br.ufmg.dees.insane.model.femModel.shape.NCSHexahedral;
-import br.ufmg.dees.insane.model.femModel.shape.NCSQuadrilateral;
-import br.ufmg.dees.insane.model.femModel.shape.NCSTetrahedral;
-import br.ufmg.dees.insane.model.femModel.shape.NCSTriangular;
-import br.ufmg.dees.insane.model.femModel.shape.NCSUnidimensional;
-import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
-import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.loads.DomainLoad;
-import br.ufmg.dees.insane.util.loads.LoadCase;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
-import br.ufmg.dees.insane.util.loads.Loading;
-import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointValues.StringPointValues;
-import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunction;
 
 /**
  * A class to represent a general combination between the classes of the fem model, analysis model,

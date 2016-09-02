@@ -25,17 +25,17 @@
  */
 package br.ufmg.dees.insane.parser.transcriptor;
 
+import br.ufmg.dees.insane.parser.transcriptor.modeldata.ElementTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.modeldata.MaterialTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.modeldata.NodeTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.modeldata.SectionTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.modeldata.TranscriptionModel;
+
 import java.io.DataOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintStream;
-
-import br.ufmg.dees.insane.parser.transcriptor.modelData.ElementTranscription;
-import br.ufmg.dees.insane.parser.transcriptor.modelData.MaterialTranscription;
-import br.ufmg.dees.insane.parser.transcriptor.modelData.NodeTranscription;
-import br.ufmg.dees.insane.parser.transcriptor.modelData.SectionTranscription;
-import br.ufmg.dees.insane.parser.transcriptor.modelData.TranscriptionModel;
 
 /**
  * Class responsible for writing a file with model information from Nastran.

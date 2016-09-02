@@ -25,10 +25,10 @@
  */
 package br.ufmg.dees.insane.parser.transcriptor;
 
+import br.ufmg.dees.insane.parser.transcriptor.modeldata.TranscriptionModel;
+
 import java.io.FileReader;
 import java.io.IOException;
-
-import br.ufmg.dees.insane.parser.transcriptor.modelData.TranscriptionModel;
 
 /**
  * Class responsible for transcription file information of ABAQUS to model the data.

@@ -25,15 +25,15 @@
  */
 package br.ufmg.dees.insane.parser.transcriptor;
 
+import br.ufmg.dees.insane.parser.transcriptor.modeldata.ElementTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.modeldata.MaterialTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.modeldata.NodeTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.modeldata.SectionTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.modeldata.TranscriptionModel;
+
 import java.io.FileReader;
 import java.util.ArrayList;
 import java.util.StringTokenizer;
-
-import br.ufmg.dees.insane.parser.transcriptor.modelData.ElementTranscription;
-import br.ufmg.dees.insane.parser.transcriptor.modelData.MaterialTranscription;
-import br.ufmg.dees.insane.parser.transcriptor.modelData.NodeTranscription;
-import br.ufmg.dees.insane.parser.transcriptor.modelData.SectionTranscription;
-import br.ufmg.dees.insane.parser.transcriptor.modelData.TranscriptionModel;
 
 /**
  * A class to fill the model from Nastran data file.
