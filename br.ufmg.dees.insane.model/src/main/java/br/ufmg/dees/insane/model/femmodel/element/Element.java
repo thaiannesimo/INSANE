@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.materialpoint.MaterialPoint;

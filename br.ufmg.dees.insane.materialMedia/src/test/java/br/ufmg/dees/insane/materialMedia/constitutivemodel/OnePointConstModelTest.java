@@ -27,13 +27,12 @@ package br.ufmg.dees.insane.materialMedia.constitutivemodel;
 
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuouspointmodel.TimoPoint;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
 import junit.framework.TestCase;
 
 import java.util.HashMap;

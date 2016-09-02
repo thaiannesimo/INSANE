@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
 import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.BEMDegenerationForCSDA;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.material.Material;

@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.model.gfemmodel.gfemelement;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femmodel.element.Element;

@@ -26,11 +26,11 @@
 
 package br.ufmg.dees.insane.predefinedmodels.output;
 
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.IsotropicConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.UCMSingleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialMedia.degeneration.BEMDegenerationForCSDA;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;

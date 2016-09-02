@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.analysismodel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.analysismodel.EmbeddedBond;
 import br.ufmg.dees.insane.analysismodel.Line_2D;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.model.femmodel.element.ReinforcedElement;
@@ -41,7 +41,6 @@ import br.ufmg.dees.insane.model.femmodel.shape.Q8;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-
 import junit.framework.TestCase;
 
 /** A test of class EmbeddedReinforcement.

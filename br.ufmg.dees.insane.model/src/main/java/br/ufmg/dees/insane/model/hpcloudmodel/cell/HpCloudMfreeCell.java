@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.model.hpcloudmodel.cell;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
@@ -51,7 +51,7 @@ import java.util.TreeSet;
 
 /**
  * This class representing a H-p Cloud Meshfree cell.
- * @author Hudson C. R. Pereira, Felício B. Barros
+ * @author Hudson C. R. Pereira, Felï¿½cio B. Barros
  * @since 2014
  */
 public class HpCloudMfreeCell extends ParametricElement {

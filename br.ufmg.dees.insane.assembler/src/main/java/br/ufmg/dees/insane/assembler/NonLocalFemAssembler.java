@@ -26,9 +26,9 @@
 package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonlocal.NonLocalApproach;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.nonlocal.NonLocalApproach;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -56,7 +56,7 @@ public class NonLocalFemAssembler extends FemAssembler {
 
 	/**
 	 * @throws Exception e
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonlocal.NonLocalApproach#updateNonLocalVariables()
+	 * @see br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.nonlocal.NonLocalApproach#updateNonLocalVariables()
 	 */
 	public void updateLocalVariables() throws Exception {
 		// atualiza as deformacoes, contudo, estas nao sao necessariamente as

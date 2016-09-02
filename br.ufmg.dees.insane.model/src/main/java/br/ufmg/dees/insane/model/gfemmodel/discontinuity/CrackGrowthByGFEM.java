@@ -27,8 +27,8 @@
 package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.CohesiveCrackConstModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.CohesiveCrackConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.CrackingConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;

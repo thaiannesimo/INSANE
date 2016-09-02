@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.model.xfemmodel.xfemproblemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.CohesiveCrackConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.degeneration.XFEMPrescribedDegeneration;

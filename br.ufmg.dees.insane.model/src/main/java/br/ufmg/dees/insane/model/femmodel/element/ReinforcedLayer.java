@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.model.femmodel.element;
 
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukart;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukartSimo;
@@ -56,7 +56,7 @@ import java.util.ListIterator;
 /**
  * A class representing an emdedded layer.
  * @author Saulo Silvestre de castro
- * @since Março 2013
+ * @since Marï¿½o 2013
  */
 public class ReinforcedLayer extends Layer {
    
@@ -501,7 +501,7 @@ public class ReinforcedLayer extends Layer {
 	
 	/**
 	 * Return the nodal state variable of this layer.
-	 * @param gNOfDOF gNOfDOF é o numero de graus de liberdade globlal do elemento
+	 * @param gNOfDOF gNOfDOF ï¿½ o numero de graus de liberdade globlal do elemento
 	 * @return state variables array
 	 */
 	public double[] getStateVariables(int gNOfDOF) {

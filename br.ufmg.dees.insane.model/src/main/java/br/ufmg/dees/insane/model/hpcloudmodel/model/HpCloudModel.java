@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.model.hpcloudmodel.model;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.HexahedralCell;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
@@ -65,7 +65,7 @@ import java.util.ListIterator;
 
 /**
  * Class representing a H-p Cloud model.
- * @author Hudson C. Reis Pereira, Felício B. Barros, Roque Pitangueira
+ * @author Hudson C. Reis Pereira, Felï¿½cio B. Barros, Roque Pitangueira
  * @since May 2014
  */
 public class HpCloudModel extends MfreeModel {
@@ -378,10 +378,10 @@ public class HpCloudModel extends MfreeModel {
 				if (node.getShapeFunctions() == null) {
 					System.out.print("N" + node.getLabel() + "(" + node.getSupportDomain().size() + ") ");
 					//node.setShapeFunctions(mfShape.getShapeFunction(node.getPoint(), node.getSupportDomain(), node.getConnectedElement()));
-					// Avalia as funções de forma com o domínio de influência centrado nos nós e não nos pontos de gauss
-					//como feito anteriormente na obtenção das funções de forma.					
+					// Avalia as funï¿½ï¿½es de forma com o domï¿½nio de influï¿½ncia centrado nos nï¿½s e nï¿½o nos pontos de gauss
+					//como feito anteriormente na obtenï¿½ï¿½o das funï¿½ï¿½es de forma.					
 					//node.setShapeFunctions(enrichedShape.getShapeFunction(node.getPoint(), node.getSupportDomain(), node.getConnectedElement(), parametricElement, cell.getAnalysisModel()));
-					// a passagem da variável cell abaixo inviabiliza o acomplamento com o MEF
+					// a passagem da variï¿½vel cell abaixo inviabiliza o acomplamento com o MEF
 					node.setShapeFunctions(enrichedShape.getShapeFunction(node.getPoint(), node.getSupportDomain(), cell, parametricElement, cell.getAnalysisModel()));
 					//node.setShapeFunctions(mfShape.getShapeFunction(node.getPoint(), node.getSupportDomain(), ((QuadrilateralCell) cell).getCouplingElement()));
 				}
@@ -1065,7 +1065,7 @@ public class HpCloudModel extends MfreeModel {
 
 					elementLoads.add(elmLoad);
 				} else if (!(vertices.isEmpty()) && vertices.size() != 1) {
-					System.out.println("*** ERRO: Número de vértices de Voronoi por elemento de borda natural não previsto: " + vertices.size());
+					System.out.println("*** ERRO: Nï¿½mero de vï¿½rtices de Voronoi por elemento de borda natural nï¿½o previsto: " + vertices.size());
 				}
 			}
 		}
@@ -1314,7 +1314,7 @@ public class HpCloudModel extends MfreeModel {
 	//
 	//					elementLoads.add(elmLoad);
 	//				} else if (!(vertices.isEmpty()) && vertices.size() != 1) {
-	//					System.out.println("*** ERRO: Número de vértices de Voronoi por elemento de borda natural não previsto: " + vertices.size());
+	//					System.out.println("*** ERRO: Nï¿½mero de vï¿½rtices de Voronoi por elemento de borda natural nï¿½o previsto: " + vertices.size());
 	//				}
 	//			}
 	//		}
