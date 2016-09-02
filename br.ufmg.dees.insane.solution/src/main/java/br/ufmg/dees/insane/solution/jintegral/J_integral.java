@@ -23,19 +23,35 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.solution.iterativeStrategy;
 
-import java.io.Serializable;
+package br.ufmg.dees.insane.solution.jintegral;
+
+import br.ufmg.dees.insane.model.parser.femParser;
 
 /**
- * @author Samuel Penna, Roque Pitangueira
- *
+ * A class representing a J integral calculation for LEFM crack propagation process.
+ * @author Mohammad Malekan, Samuel Penna, Felicio Barros, Roque Pitangueira
+ * @since June 2016
  */
-public interface SignControl extends Serializable {
+public class J_integral {
+
+	femParser femParser;
 	
-	/**
-	 * @return the sign of load factor in arc legth control methods.
-	 */
-	public double getSign();
-	
+	public double J_integralCalculator() {
+		double J_integral = 10;
+		
+//		for (int i = 0; i < JpathPoints.getNodesOnOuterPoly().size(); i++) {
+//			double[] point = {JpathPoints.getNodesOnOuterPoly().get(i).get(1), JpathPoints.getNodesOnOuterPoly().get(i).get(2)};
+////			J_integral += ;
+//		}
+		return J_integral;
+	}
+
+	public femParser getFemParser() {
+		return femParser;
+	}
+
+	public void setFemParser(femParser femParser) {
+		this.femParser = femParser;
+	}
 }

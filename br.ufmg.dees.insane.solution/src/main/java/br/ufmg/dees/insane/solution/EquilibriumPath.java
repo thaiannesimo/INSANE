@@ -23,13 +23,14 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.solution;
 
 import java.io.Serializable;
 import java.util.Observable;
 import java.util.Observer;
 
-/** 
+/**
  * A class defining an Equilibrium Path.
  *
  * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca
@@ -37,52 +38,54 @@ import java.util.Observer;
  */
 public abstract class EquilibriumPath extends Solution implements Observer, Serializable {
 
-	private static final long serialVersionUID = 1L;
-	private int numMaxSteps;
-	private int currentStep;
-	
-	/**
-	 * The constructor method.
-	 */
-	public EquilibriumPath() {
-	}    
-	
-	/**
-	 * Returns the current step.
-	 * @return The current step.
-	 */
-	public int getCurrentStep() {
-		return currentStep;
-	}
+  private static final long serialVersionUID = 1L;
+  private int numMaxSteps;
+  private int currentStep;
 
-	/**
-	 * @return Returns the numMaxSteps.
-	 */
-	public int getNumMaxSteps() {
-		return numMaxSteps;
-	}
+  /**
+   * The constructor method.
+   */
+  public EquilibriumPath() {
+  }
 
-	/**
-	 * Sets the maximum number of steps.
-	 * @param numMS the maximum number of steps
-	 */
-	public void setNumMaxSteps(int numMS) {
-		numMaxSteps = numMS;
-	}
+  /**
+   * Returns the current step.
+   * 
+   * @return The current step.
+   */
+  public int getCurrentStep() {
+    return currentStep;
+  }
 
-	/** {@inheritDoc} */
-	
-	public void update(Observable o, Object arg) {
-		this.hasChanged();
-		this.setChanged();
-		this.notifyObservers(this);
-	}
+  /**
+   * @return Returns the numMaxSteps.
+   */
+  public int getNumMaxSteps() {
+    return numMaxSteps;
+  }
 
-	/**
-	 * @param cStep the currentStep to set
-	 */
-	public void setCurrentStep(int cStep) {
-		this.currentStep = cStep;
-	}
+  /**
+   * Sets the maximum number of steps.
+   * 
+   * @param numMS the maximum number of steps
+   */
+  public void setNumMaxSteps(int numMS) {
+    numMaxSteps = numMS;
+  }
+
+  /** {@inheritDoc} */
+
+  public void update(Observable o, Object arg) {
+    this.hasChanged();
+    this.setChanged();
+    this.notifyObservers(this);
+  }
+
+  /**
+   * @param cStep the currentStep to set
+   */
+  public void setCurrentStep(int cStep) {
+    this.currentStep = cStep;
+  }
 
 }

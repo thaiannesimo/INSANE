@@ -25,20 +25,20 @@
  */
 package br.ufmg.dees.insane.solution.step;
 
-import java.io.Serializable;
-import java.util.Observable;
-
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
-import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
-import br.ufmg.dees.insane.util.linearAlgebra.FlameMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
-import br.ufmg.dees.insane.util.linearAlgebra.SkylineMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.SparseMatrix;
+import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
+import br.ufmg.dees.insane.util.linearalgebra.FlameMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.SkylineMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
+
+import java.io.Serializable;
+import java.util.Observable;
 
 /** 
  * A class defining a Standard Newton-Rapson.

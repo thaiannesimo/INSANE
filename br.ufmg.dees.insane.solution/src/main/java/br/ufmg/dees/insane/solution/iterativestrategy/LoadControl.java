@@ -23,83 +23,70 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.solution.iterativeStrategy;
-
-import java.util.HashMap;
+package br.ufmg.dees.insane.solution.iterativestrategy;
 
 import br.ufmg.dees.insane.solution.step.Step;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+
+import java.io.Serializable;
+import java.util.HashMap;
 
 /**
- * A class defining a Work Control.
+ * A class defining a Load Control.
  * 
- * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
- * @since July 2005
+ * @author Jamile Fuina, Roque Pitangueira
+ * @since March 2005
  */
-public class WorkControl implements IterativeStrategy {
+public class LoadControl implements IterativeStrategy, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	private Step step;
-
 	private double loadFactor;
-	private double workValue;
-	private double lambda;
-	private int q = 1;
 
 	public static final String LOAD_FACTOR = "LOAD_FACTOR";
 
 	/**
 	 * Constructor method.
 	 */
-	public WorkControl() {
+	public LoadControl() {
 	}
 
 	/**
 	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
+	 * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
 	 * @param map map
 	 */
 	public void setIterativeStrategy(HashMap<String, Object> map) {
-		this.loadFactor = (Double) map.get(WorkControl.LOAD_FACTOR);
+		this.loadFactor = (Double) map.get(LoadControl.LOAD_FACTOR);
 	}
 
 	/**
 	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#getKeys()
+	 * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#getKeys()
 	 * @return keys
 	 */
 	public String[] getKeys() {
 		String[] keys = new String[1];
-		keys[0] = WorkControl.LOAD_FACTOR;
+		keys[0] = LoadControl.LOAD_FACTOR;
 		return keys;
 	}
 
 	/**
-	 * @param loadFactor the displacement adopted to the Displacement Control Strategy
+	 * @param loadFactor the load factor adopted to the Load Control Strategy
 	 */
-	public WorkControl(double loadFactor) {
+	public LoadControl(double loadFactor) {
 		this.loadFactor = loadFactor;
 	}
 
 	/** {@inheritDoc} */
 
-	public double getPredictor() throws Exception {
-		if (q == 1) {
-			this.workValue = this.loadFactor * this.loadFactor * this.step.getDxp().dot(this.step.getProportionalLoad());
-		}
-
-		lambda = Math.sqrt(Math.abs(this.workValue / this.step.getDxp().dot(this.step.getProportionalLoad())));
-		lambda = this.getPivot(this.step.getCuu()) * lambda;
-		q++;
-		return lambda;
+	public double getPredictor() {
+		return loadFactor;
 	}
 
 	/** {@inheritDoc} */
 
-	public double getCorrector() throws Exception {
-		lambda = -(this.step.getDxq().dot(this.step.getProportionalLoad()) / this.step.getDxp().dot(this.step.getProportionalLoad()));
-		return lambda;
+	public double getCorrector() {
+		return 0.0;
 	}
 
 	/** {@inheritDoc} */
@@ -117,40 +104,18 @@ public class WorkControl implements IterativeStrategy {
 	/** {@inheritDoc} */
 
 	public double getLambda() {
-		return lambda;
+		return loadFactor;
 	}
 
 	/** {@inheritDoc} */
 
 	public void setStep(Step sp) {
-		this.step = sp;
 	}
 
 	/** {@inheritDoc} */
 
 	public Step getStep() {
-		return step;
-	}
-
-	/**
-	 * Returns the pivot.
-	 * @param c the matrix
-	 * @return the pivot
-	 */
-	private double getPivot(IMatrix c) {
-		double min = c.getElement(0, 0);
-		for (int i = 1; i < this.step.getAssembler().getSizeOfXu(); i++) {
-			if (c.getElement(i, i) < min) {
-				min = c.getElement(i, i);
-			}
-		}
-		if (min < 0.0) {
-			min = -1.0;
-		} else {
-			min = 1.0;
-		}
-
-		return min;
+		return null;
 	}
 
 }

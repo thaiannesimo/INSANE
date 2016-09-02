@@ -23,80 +23,81 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.solution;
 
-
-/** 
+/**
  * An interface defining a modal solution.
+ * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since July 2008
  */
 public interface DynamicNonLinearSolution {
 
-	public static final String STANDARD_NEWTON_RAPHSON = "StandardNewtonRaphson";
-	public static final String MODIFIED_NEWTON_RAPHSON = "ModifiedNewtonRaphson";
-	
-	public static final byte FORCE = 1;
-	public static final byte DISPLACEMENT = 2;
-	public static final byte BOTH = 3;
-	
-	/**
-	 * @return the iterationMethod
-	 */
-	public String getIterationMethod();
+  public static final String STANDARD_NEWTON_RAPHSON = "StandardNewtonRaphson";
+  public static final String MODIFIED_NEWTON_RAPHSON = "ModifiedNewtonRaphson";
 
-	/**
-	 * @param iterationMethod the iterationMethod to set
-	 */
-	public void setIterationMethod(String iterationMethod);
-	
-	/**
-	 * @return the tolerance
-	 */
-	public double getTolerance();
+  public static final byte FORCE = 1;
+  public static final byte DISPLACEMENT = 2;
+  public static final byte BOTH = 3;
 
-	/**
-	 * @param tolerance the tolerance to set
-	 */
-	public void setTolerance(double tolerance);
+  /**
+   * @return the iterationMethod
+   */
+  public String getIterationMethod();
 
-	/**
-	 * @return the currentIteration
-	 */
-	public int getCurrentIteration();
+  /**
+   * @param iterationMethod the iterationMethod to set
+   */
+  public void setIterationMethod(String iterationMethod);
 
-	/**
-	 * @param currentIteration the currentIteration to set
-	 */
-	public void setCurrentIteration(int currentIteration);
+  /**
+   * @return the tolerance
+   */
+  public double getTolerance();
 
-	/**
-	 * @return the numMaxIterations
-	 */
-	public int getNumMaxIterations();
+  /**
+   * @param tolerance the tolerance to set
+   */
+  public void setTolerance(double tolerance);
 
-	/**
-	 * @param numMaxIterations the numMaxIterations to set
-	 */
-	public void setNumMaxIterations(int numMaxIterations);
-	
-	/**
-	 * @return if convergence was reached
-	 */
-	public boolean getConvergence();
-	
-	/**
-	 * @return last iteration error
-	 */
-	public double getError();
+  /**
+   * @return the currentIteration
+   */
+  public int getCurrentIteration();
 
-	/**
-	 * @return the convType
-	 */
-	public byte getConvType();
+  /**
+   * @param currentIteration the currentIteration to set
+   */
+  public void setCurrentIteration(int currentIteration);
 
-	/**
-	 * @param convType the convType to set
-	 */
-	public void setConvType(byte convType);
+  /**
+   * @return the numMaxIterations
+   */
+  public int getNumMaxIterations();
+
+  /**
+   * @param numMaxIterations the numMaxIterations to set
+   */
+  public void setNumMaxIterations(int numMaxIterations);
+
+  /**
+   * @return if convergence was reached
+   */
+  public boolean getConvergence();
+
+  /**
+   * @return last iteration error
+   */
+  public double getError();
+
+  /**
+   * @return the convType
+   */
+  public byte getConvType();
+
+  /**
+   * @param convType the convType to set
+   */
+  public void setConvType(byte convType);
 }

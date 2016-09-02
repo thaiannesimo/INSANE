@@ -23,34 +23,47 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.solution.J_integral;
 
-import br.ufmg.dees.insane.model.parser.femParser;
+package br.ufmg.dees.insane.solution.iterativestrategy;
+
+import br.ufmg.dees.insane.solution.step.Step;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * A class representing a J integral calculation for LEFM crack propagation process.
- * @author Mohammad Malekan, Samuel Penna, Felicio Barros, Roque Pitangueira
- * @since June 2016
+ * @author Samuel Penna, Roque Pitangueira
+ *
  */
-public class J_integral {
+public class StepIncrementSignControl implements SignControl {
 
-	femParser femParser;
-	
-	public double J_integralCalculator() {
-		double J_integral = 10;
-		
-//		for (int i = 0; i < JpathPoints.getNodesOnOuterPoly().size(); i++) {
-//			double[] point = {JpathPoints.getNodesOnOuterPoly().get(i).get(1), JpathPoints.getNodesOnOuterPoly().get(i).get(2)};
-////			J_integral += ;
-//		}
-		return J_integral;
-	}
+  private static final long serialVersionUID = 1L;
 
-	public femParser getFemParser() {
-		return femParser;
-	}
+  private double sign = 1.0;
+  private Step step;
+  private IVector stepIncX;
 
-	public void setFemParser(femParser femParser) {
-		this.femParser = femParser;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param step the step;
+   * @param stepIncX the step increment vector.
+   */
+  public StepIncrementSignControl(Step step, IVector stepIncX) {
+    this.step = step;
+    this.stepIncX = stepIncX;
+  }
+
+  /** {@inheritDoc} */
+
+  public double getSign() {
+    IVector xp = this.step.getDxp();
+    if (step.getLabel() != 1) {
+      double num = this.stepIncX.dot(xp);
+      if (num < 0.0) {
+        sign = -1.0;
+      }
+    }
+
+    return sign;
+  }
+
 }

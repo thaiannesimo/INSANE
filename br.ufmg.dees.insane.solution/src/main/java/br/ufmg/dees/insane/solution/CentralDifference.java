@@ -25,14 +25,14 @@
  */
 package br.ufmg.dees.insane.solution;
 
-import java.util.HashMap;
-import java.util.Iterator;
-
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
+
+import java.util.HashMap;
+import java.util.Iterator;
 
 /**
  * A class defining a Central Difference Dynamic Solution.

@@ -23,45 +23,36 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.solution.iterativeStrategy;
+package br.ufmg.dees.insane.solution.iterativestrategy;
 
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
- * A class defining an Update Orthogonal Arc Length Control.
+ * A class defining an Initial Orthogonal Arc Length Control.
  *
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
-public class UpdateOrthogonalArcLengthControl extends ArcLengthControl {
+public class InitialOrthogonalArcLengthControl extends ArcLengthControl {
 
 	private static final long serialVersionUID = 1L;
 
 	/**
 	 * Constructor method.
 	 */
-	public UpdateOrthogonalArcLengthControl() {
+	public InitialOrthogonalArcLengthControl() {
 	}
 
 	/**
-	 * @param loadFactor load factor
+	 * @param loadFactor laod factor
 	 */
-	public UpdateOrthogonalArcLengthControl(double loadFactor) {
+	public InitialOrthogonalArcLengthControl(double loadFactor) {
 		super(loadFactor);
 	}
 
 	/** {@inheritDoc} */
 	
 	public double getCorrector() throws Exception {
-		IVector xq = this.getStep().getDxq();
-		IVector xp = this.getStep().getDxp();
-		int n = xp.getSize();
-		this.setLambda(-this.getIncX().dot(xq) / this.getIncX().dot(xp));
-		IVector aux2 = new IVector(n);
-		IVector aux3 = new IVector(n);
-		aux2.scale(this.getLambda(), xp);
-		aux3.add(aux2, xq);
-		this.getIncX().add(this.getIncX(), aux3);
+		this.setLambda(-this.getIncXinicial().dot(this.getStep().getDxq()) / this.getIncXinicial().dot(this.getStep().getDxp()));
 		this.getStepIncX().add(this.getStep().getDx());
 		return this.getLambda();
 	}

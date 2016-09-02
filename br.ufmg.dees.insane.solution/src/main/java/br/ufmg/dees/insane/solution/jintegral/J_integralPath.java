@@ -23,11 +23,11 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.solution.J_integral;
+
+package br.ufmg.dees.insane.solution.jintegral;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.model.femModel.element.Element;
 
 /**
  * A class representing a J integral path calculation for LEFM crack propagation process.

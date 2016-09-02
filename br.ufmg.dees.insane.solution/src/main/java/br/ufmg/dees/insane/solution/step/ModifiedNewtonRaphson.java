@@ -25,16 +25,16 @@
  */
 package br.ufmg.dees.insane.solution.step;
 
-import java.io.Serializable;
-import java.util.Observable;
-
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
-import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
-import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+
+import java.io.Serializable;
+import java.util.Observable;
 
 /**
  * A class defining a Standard Newton-Rapson.
@@ -638,7 +638,7 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 	}
 
 	/** (non-Javadoc).
-	 * @see br.ufmg.dees.insane.solution.step.Step#setSolverAdapter(br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter)
+	 * @see br.ufmg.dees.insane.solution.step.Step#setSolverAdapter(br.ufmg.dees.insane.solution.solveradapter.SolverAdapter)
 	 * @param solverAdapter solverAdapter.
 	 */
 	public void setSolverAdapter(SolverAdapter solverAdapter) {

@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.solution;
 
-import java.util.HashMap;
-
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.values.ValueCombination;
+
+import java.util.HashMap;
 
 /**
  * A class representing a modal solution by acceleration superposition.

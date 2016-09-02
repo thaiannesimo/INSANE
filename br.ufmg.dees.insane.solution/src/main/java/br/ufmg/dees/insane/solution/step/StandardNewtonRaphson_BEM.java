@@ -25,9 +25,9 @@
  */
 package br.ufmg.dees.insane.solution.step;
 
-import br.ufmg.dees.insane.solution.iterativeStrategy.ArcLengthControl;
-import br.ufmg.dees.insane.solution.iterativeStrategy.LoadControl;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.solution.iterativestrategy.ArcLengthControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class defining a Standard Newton-Raphson.

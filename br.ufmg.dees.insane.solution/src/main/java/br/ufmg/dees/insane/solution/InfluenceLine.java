@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.solution;
 
 import java.io.Serializable;
@@ -39,97 +40,97 @@ import java.util.Observer;
 
 public class InfluenceLine extends SteadyState implements Observer, Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** Barras que serao percorridas pela carga movel. */
-	private String[] loadingPath;
+  /** Barras que serao percorridas pela carga movel. */
+  private String[] loadingPath;
 
-	private double increment;
+  private double increment;
 
-	/**
-	 * Secoes adicionais para o calculo da carga incrementalem que se deseja
-	 * obter a linha de influencia.
-	 */
-	private HashMap<String, double[]> sectionsMap = new HashMap<String, double[]>();
+  /**
+   * Secoes adicionais para o calculo da carga incrementalem que se deseja obter
+   * a linha de influencia.
+   */
+  private HashMap<String, double[]> sectionsMap = new HashMap<String, double[]>();
 
-	private ArrayList<String> elmKeys = new ArrayList<String>();
-	private ArrayList<Double> section = new ArrayList<Double>();
+  private ArrayList<String> elmKeys = new ArrayList<String>();
+  private ArrayList<Double> section = new ArrayList<Double>();
 
-	/**
-	 * Default constructor.
-	 */
-	public InfluenceLine() {
+  /**
+   * Default constructor.
+   */
+  public InfluenceLine() {
 
-	}
+  }
 
-	/**
-	 * @param a increment.
-	 */
-	public void setIncrement(double a) {
-		this.increment = a;
-	}
+  /**
+   * @param a increment.
+   */
+  public void setIncrement(double a) {
+    this.increment = a;
+  }
 
-	/**
-	 * @return Increment.
-	 */
-	public double getIncrement() {
-		return this.increment;
-	}
+  /**
+   * @return Increment.
+   */
+  public double getIncrement() {
+    return this.increment;
+  }
 
-	/**
-	 * @return loading path.
-	 */
-	public String[] getLoadingPath() {
-		return loadingPath;
-	}
+  /**
+   * @return loading path.
+   */
+  public String[] getLoadingPath() {
+    return loadingPath;
+  }
 
-	/**
-	 * @param loadingPath loading path.
-	 */
-	public void setLoadingPath(String[] loadingPath) {
-		this.loadingPath = loadingPath;
-	}
+  /**
+   * @param loadingPath loading path.
+   */
+  public void setLoadingPath(String[] loadingPath) {
+    this.loadingPath = loadingPath;
+  }
 
-	/**
-	 * @return sections map.
-	 */
-	public HashMap<String, double[]> getSectionsMap() {
-		return sectionsMap;
-	}
+  /**
+   * @return sections map.
+   */
+  public HashMap<String, double[]> getSectionsMap() {
+    return sectionsMap;
+  }
 
-	/**
-	 * @param sectionsMap sections map.
-	 */
-	public void setSectionsMap(HashMap<String, double[]> sectionsMap) {
-		this.sectionsMap = sectionsMap;
-	}
+  /**
+   * @param sectionsMap sections map.
+   */
+  public void setSectionsMap(HashMap<String, double[]> sectionsMap) {
+    this.sectionsMap = sectionsMap;
+  }
 
-	/**
-	 * @return elements keys.
-	 */
-	public ArrayList<String> getElmKeys() {
-		return elmKeys;
-	}
+  /**
+   * @return elements keys.
+   */
+  public ArrayList<String> getElmKeys() {
+    return elmKeys;
+  }
 
-	/**
-	 * @param keys keys.
-	 */
-	public void setKeys(ArrayList<String> keys) {
-		this.elmKeys = keys;
-	}
+  /**
+   * @param keys keys.
+   */
+  public void setKeys(ArrayList<String> keys) {
+    this.elmKeys = keys;
+  }
 
-	/**
-	 * @return section.
-	 */
-	public ArrayList<Double> getSection() {
-		return section;
-	}
+  /**
+   * @return section.
+   */
+  public ArrayList<Double> getSection() {
+    return section;
+  }
 
-	/**
-	 * @param section section.
-	 */
-	public void setSection(ArrayList<Double> section) {
-		this.section = section;
-	}
+  /**
+   * @param section section.
+   */
+  public void setSection(ArrayList<Double> section) {
+    this.section = section;
+  }
 
 }

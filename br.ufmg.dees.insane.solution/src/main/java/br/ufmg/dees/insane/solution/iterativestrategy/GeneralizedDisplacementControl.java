@@ -23,70 +23,104 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.solution.iterativeStrategy;
-
-import java.io.Serializable;
-import java.util.HashMap;
+package br.ufmg.dees.insane.solution.iterativestrategy;
 
 import br.ufmg.dees.insane.solution.step.Step;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.HashMap;
 
 /**
- * A class defining a Load Control.
+ * A class defining a Generalized Displacement Control.
  * 
- * @author Jamile Fuina, Roque Pitangueira
- * @since March 2005
+ * @author Jamile Fuina, Roque Pitangueira, Samuel Penna, Ramon Silva (mesh free)
+ * @since July 2005, last modified July 2013
  */
-public class LoadControl implements IterativeStrategy, Serializable {
-
+public class GeneralizedDisplacementControl implements IterativeStrategy {
 	private static final long serialVersionUID = 1L;
-
+	private Step step;
 	private double loadFactor;
+	private double lambda;
+	private IVector dxi;
+	private IVector dxi1;
+	private IVector sumdx;
+	private double aux1;
+	private int q = 1;
 
 	public static final String LOAD_FACTOR = "LOAD_FACTOR";
 
 	/**
 	 * Constructor method.
 	 */
-	public LoadControl() {
+	public GeneralizedDisplacementControl() {
 	}
 
 	/**
 	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
+	 * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
 	 * @param map map
 	 */
 	public void setIterativeStrategy(HashMap<String, Object> map) {
-		this.loadFactor = (Double) map.get(LoadControl.LOAD_FACTOR);
+		this.loadFactor = (Double) map.get(GeneralizedDisplacementControl.LOAD_FACTOR);
 	}
 
 	/**
 	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#getKeys()
+	 * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#getKeys()
 	 * @return keys
 	 */
 	public String[] getKeys() {
 		String[] keys = new String[1];
-		keys[0] = LoadControl.LOAD_FACTOR;
+		keys[0] = GeneralizedDisplacementControl.LOAD_FACTOR;
 		return keys;
 	}
 
 	/**
-	 * @param loadFactor the load factor adopted to the Load Control Strategy
+	 * @param loadFactor the displacement adopted to the Displacement Control Strategy
 	 */
-	public LoadControl(double loadFactor) {
+	public GeneralizedDisplacementControl(double loadFactor) {
 		this.loadFactor = loadFactor;
 	}
 
 	/** {@inheritDoc} */
 
 	public double getPredictor() {
-		return loadFactor;
+		IVector xp = this.step.getDxp();
+		int n = xp.getSize();
+		if (q == 1) {
+			sumdx = new IVector(n);
+			dxi = new IVector(n);
+			dxi1 = new IVector(n);
+			dxi = xp;
+			dxi1 = xp;
+			aux1 = xp.dot(xp);
+			lambda = this.loadFactor;
+		} else {
+			dxi1 = dxi;
+			dxi = xp;
+			double gsp = aux1 / dxi1.dot(xp);
+			lambda = this.loadFactor * Math.sqrt(Math.abs(gsp));
+			if ((sumdx.dot(xp)) < 0.0) {
+				lambda *= -1;
+			}
+		}
+		sumdx.scale(lambda, xp);
+		q++;
+		return lambda;
 	}
 
 	/** {@inheritDoc} */
 
-	public double getCorrector() {
-		return 0.0;
+	public double getCorrector() throws Exception {
+		IVector unbalancedX = this.step.getDxq();
+		IVector xp = this.step.getDxp();
+		lambda = -dxi1.dot(unbalancedX) / dxi1.dot(xp);
+		IVector aux2 = new IVector(xp.getSize());
+		IVector aux3 = new IVector(unbalancedX.getSize());
+		aux2.scale(lambda, xp);
+		aux3.add(aux2, unbalancedX);
+		sumdx.add(sumdx, aux3);
+		return lambda;
 	}
 
 	/** {@inheritDoc} */
@@ -104,18 +138,19 @@ public class LoadControl implements IterativeStrategy, Serializable {
 	/** {@inheritDoc} */
 
 	public double getLambda() {
-		return loadFactor;
+		return lambda;
 	}
 
 	/** {@inheritDoc} */
 
 	public void setStep(Step sp) {
+		this.step = sp;
 	}
 
 	/** {@inheritDoc} */
 
 	public Step getStep() {
-		return null;
+		return step;
 	}
 
 }

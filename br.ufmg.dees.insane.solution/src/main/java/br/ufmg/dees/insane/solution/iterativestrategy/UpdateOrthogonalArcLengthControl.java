@@ -23,45 +23,47 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.solution.iterativeStrategy;
+package br.ufmg.dees.insane.solution.iterativestrategy;
 
-import br.ufmg.dees.insane.solution.step.Step;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-/**
- * @author Samuel Penna, Roque Pitangueira
+/** 
+ * A class defining an Update Orthogonal Arc Length Control.
  *
+ * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
+ * @since July 2005
  */
-public class StepIncrementSignControl implements SignControl {
+public class UpdateOrthogonalArcLengthControl extends ArcLengthControl {
 
 	private static final long serialVersionUID = 1L;
-	
-	private double sign = 1.0;
-	private Step step;
-	private IVector stepIncX;
-	
+
 	/**
-	 * The Constructor method for this class.
-	 * @param step the step;
-	 * @param stepIncX the step increment vector.
+	 * Constructor method.
 	 */
-	public StepIncrementSignControl(Step step, IVector stepIncX) {
-		this.step = step;
-		this.stepIncX = stepIncX;
+	public UpdateOrthogonalArcLengthControl() {
+	}
+
+	/**
+	 * @param loadFactor load factor
+	 */
+	public UpdateOrthogonalArcLengthControl(double loadFactor) {
+		super(loadFactor);
 	}
 
 	/** {@inheritDoc} */
 	
-	public double getSign() {
-		IVector xp = this.step.getDxp();
-		if (step.getLabel() != 1) {
-			double num = this.stepIncX.dot(xp);
-			if (num < 0.0) {
-				sign = -1.0;
-			}
-		}
-
-		return sign;
+	public double getCorrector() throws Exception {
+		IVector xq = this.getStep().getDxq();
+		IVector xp = this.getStep().getDxp();
+		int n = xp.getSize();
+		this.setLambda(-this.getIncX().dot(xq) / this.getIncX().dot(xp));
+		IVector aux2 = new IVector(n);
+		IVector aux3 = new IVector(n);
+		aux2.scale(this.getLambda(), xp);
+		aux3.add(aux2, xq);
+		this.getIncX().add(this.getIncX(), aux3);
+		this.getStepIncX().add(this.getStep().getDx());
+		return this.getLambda();
 	}
 
 }

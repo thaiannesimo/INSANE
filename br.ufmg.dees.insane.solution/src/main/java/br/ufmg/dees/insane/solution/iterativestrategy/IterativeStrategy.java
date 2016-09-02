@@ -23,12 +23,12 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.solution.iterativeStrategy;
+package br.ufmg.dees.insane.solution.iterativestrategy;
+
+import br.ufmg.dees.insane.solution.step.Step;
 
 import java.io.Serializable;
 import java.util.HashMap;
-
-import br.ufmg.dees.insane.solution.step.Step;
 
 
 /** 

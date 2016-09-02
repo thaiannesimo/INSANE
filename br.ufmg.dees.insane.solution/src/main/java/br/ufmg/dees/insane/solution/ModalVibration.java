@@ -23,263 +23,278 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.solution;
+
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.Axisymmetric;
+import br.ufmg.dees.insane.analysismodel.BFSKirchhoffPlate;
+import br.ufmg.dees.insane.analysismodel.Beam;
+import br.ufmg.dees.insane.analysismodel.CKZKirchhoffPlate;
+import br.ufmg.dees.insane.analysismodel.CowperKirchhoffPlate;
+import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
+import br.ufmg.dees.insane.analysismodel.Grid;
+import br.ufmg.dees.insane.analysismodel.Heterosis;
+import br.ufmg.dees.insane.analysismodel.Line_1D;
+import br.ufmg.dees.insane.analysismodel.Line_2D;
+import br.ufmg.dees.insane.analysismodel.Line_3D;
+import br.ufmg.dees.insane.analysismodel.MZCKirchhoffPlate;
+import br.ufmg.dees.insane.analysismodel.PlaneFrame;
+import br.ufmg.dees.insane.analysismodel.PlaneStrain;
+import br.ufmg.dees.insane.analysismodel.PlaneStress;
+import br.ufmg.dees.insane.analysismodel.PlaneTruss;
+import br.ufmg.dees.insane.analysismodel.PolarPlaneStrain;
+import br.ufmg.dees.insane.analysismodel.PolarPlaneStress;
+import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
+import br.ufmg.dees.insane.analysismodel.Solid;
+import br.ufmg.dees.insane.analysismodel.SpaceFrame;
+import br.ufmg.dees.insane.analysismodel.SpaceTruss;
+import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
+import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.util.eigenvaluesolver.EigenvalueSolver;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.values.ValueCombination;
 
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Observable;
 import java.util.Observer;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Axisymmetric;
-import br.ufmg.dees.insane.analysisModel.BFSKirchhoffPlate;
-import br.ufmg.dees.insane.analysisModel.Beam;
-import br.ufmg.dees.insane.analysisModel.CKZKirchhoffPlate;
-import br.ufmg.dees.insane.analysisModel.CowperKirchhoffPlate;
-import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
-import br.ufmg.dees.insane.analysisModel.Grid;
-import br.ufmg.dees.insane.analysisModel.Heterosis;
-import br.ufmg.dees.insane.analysisModel.Line_1D;
-import br.ufmg.dees.insane.analysisModel.Line_2D;
-import br.ufmg.dees.insane.analysisModel.Line_3D;
-import br.ufmg.dees.insane.analysisModel.MZCKirchhoffPlate;
-import br.ufmg.dees.insane.analysisModel.PlaneFrame;
-import br.ufmg.dees.insane.analysisModel.PlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PlaneStress;
-import br.ufmg.dees.insane.analysisModel.PlaneTruss;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
-import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
-import br.ufmg.dees.insane.analysisModel.Solid;
-import br.ufmg.dees.insane.analysisModel.SpaceFrame;
-import br.ufmg.dees.insane.analysisModel.SpaceTruss;
-import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
-import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.util.eigenvalueSolver.EigenvalueSolver;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
-import br.ufmg.dees.insane.util.values.ValueCombination;
-
 /**
  * This Solution solves the eigenvalue problem for a vibration modal problem.
+ * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2007, last modified April 2014
  */
 public class ModalVibration extends Solution implements ModalSolution, Observer, Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private Assembler assembler;
-	private EigenvalueSolver modalSolver;
-	private LoadCombination loadCombination;
+  private Assembler assembler;
+  private EigenvalueSolver modalSolver;
+  private LoadCombination loadCombination;
 
-	/** The current mode. */
-	private int currentMode;
+  /** The current mode. */
+  private int currentMode;
 
-	/** The number of natural frequencies. */
-	private int numberOfModes;
+  /** The number of natural frequencies. */
+  private int numberOfModes;
 
-	/** The precision of this solution. */
-	private double precision;
+  /** The precision of this solution. */
+  private double precision;
 
-	/** The natural frequencies. */
-	private IVector naturalFrequencies;
+  /** The natural frequencies. */
+  private IVector naturalFrequencies;
 
-	/** The natural vibration modes. */
-	private IMatrix naturalVibrationModes;
+  /** The natural vibration modes. */
+  private IMatrix naturalVibrationModes;
 
-	public static final String NUMBER_OF_MODES = "NUMBER_OF_MODES";
-	public static final String PRECISION = "PRECISION";
-	public static final String MODAL_SOLVER = "MODAL_SOLVER";
-	public static final String SOLVER_TYPE = "SOLVER_TYPE";
+  public static final String NUMBER_OF_MODES = "NUMBER_OF_MODES";
+  public static final String PRECISION = "PRECISION";
+  public static final String MODAL_SOLVER = "MODAL_SOLVER";
+  public static final String SOLVER_TYPE = "SOLVER_TYPE";
 
-	/**
-	 * Initializes the solution from a map.
-	 * @param map map
-	 */
-	public void setModalVibration(HashMap<String, Object> map) {
-		this.numberOfModes = (Integer) map.get(ModalVibration.NUMBER_OF_MODES);
-		this.precision = (Double) map.get(ModalVibration.PRECISION);
-		this.modalSolver = (EigenvalueSolver) map.get(ModalVibration.MODAL_SOLVER);
-		this.setSolverType((Integer) map.get(ModalVibration.SOLVER_TYPE));
-	}
+  /**
+   * Initializes the solution from a map.
+   * 
+   * @param map map
+   */
+  public void setModalVibration(HashMap<String, Object> map) {
+    this.numberOfModes = (Integer) map.get(ModalVibration.NUMBER_OF_MODES);
+    this.precision = (Double) map.get(ModalVibration.PRECISION);
+    this.modalSolver = (EigenvalueSolver) map.get(ModalVibration.MODAL_SOLVER);
+    this.setSolverType((Integer) map.get(ModalVibration.SOLVER_TYPE));
+  }
 
-	/**
-	 * @return keys
-	 */
-	public String[] getKeys() {
-		String[] keys = new String[4];
-		keys[0] = ModalVibration.NUMBER_OF_MODES;
-		keys[1] = ModalVibration.PRECISION;
-		keys[2] = ModalVibration.SOLVER_TYPE;
-		return keys;
-	}
+  /**
+   * @return keys
+   */
+  public String[] getKeys() {
+    String[] keys = new String[4];
+    keys[0] = ModalVibration.NUMBER_OF_MODES;
+    keys[1] = ModalVibration.PRECISION;
+    keys[2] = ModalVibration.SOLVER_TYPE;
+    return keys;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void execute() throws Exception {
-		currentMode = 0;
-		IMatrix cuu = assembler.getCuu();
-		IMatrix auu = assembler.getAuu();
-		modalSolver.setModalProblem(cuu, auu);
-		modalSolver.setNumOfModes(numberOfModes);
-		modalSolver.setPrecision(precision);
-		modalSolver.setSolverType(this.getSolverType());
-		modalSolver.modalSolver();
-		naturalFrequencies = new IVector(modalSolver.getEigenValues());
-		for (int i = 0; i < numberOfModes; i++) {
-			naturalFrequencies.setElement(i, Math.sqrt(naturalFrequencies.getElement(i)));
-		}
-		naturalVibrationModes = modalSolver.getEigenVectors();
+  /** {@inheritDoc} */
+  @Override
+  public void execute() throws Exception {
+    currentMode = 0;
+    IMatrix cuu = assembler.getCuu();
+    IMatrix auu = assembler.getAuu();
+    modalSolver.setModalProblem(cuu, auu);
+    modalSolver.setNumOfModes(numberOfModes);
+    modalSolver.setPrecision(precision);
+    modalSolver.setSolverType(this.getSolverType());
+    modalSolver.modalSolver();
+    naturalFrequencies = new IVector(modalSolver.getEigenValues());
+    for (int i = 0; i < numberOfModes; i++) {
+      naturalFrequencies.setElement(i, Math.sqrt(naturalFrequencies.getElement(i)));
+    }
+    naturalVibrationModes = modalSolver.getEigenVectors();
 
-		// Setting mode displacements to each degree of freedom
-		// and persisting it in many files
-		for (int i = 0; i < numberOfModes; i++) {
-			currentMode++;
-			assembler.setXu(naturalVibrationModes.getColumn(i));
-			assembler.update();
-			this.hasChanged();
-			this.setChanged();
-			this.notifyObservers(this);
-		}
-	}
+    // Setting mode displacements to each degree of freedom
+    // and persisting it in many files
+    for (int i = 0; i < numberOfModes; i++) {
+      currentMode++;
+      assembler.setXu(naturalVibrationModes.getColumn(i));
+      assembler.update();
+      this.hasChanged();
+      this.setChanged();
+      this.notifyObservers(this);
+    }
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public Assembler getAssembler() {
-		return this.assembler;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public Assembler getAssembler() {
+    return this.assembler;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setAssembler(Assembler asb) {
-		this.assembler = asb;
-		asb.init();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void setAssembler(Assembler asb) {
+    this.assembler = asb;
+    asb.init();
+  }
 
-	/** {@inheritDoc} */
+  /** {@inheritDoc} */
 
-	public EigenvalueSolver getModalSolver() {
-		return modalSolver;
-	}
+  public EigenvalueSolver getModalSolver() {
+    return modalSolver;
+  }
 
-	/** {@inheritDoc} */
+  /** {@inheritDoc} */
 
-	public void setModalSolver(EigenvalueSolver modSolver) {
-		this.modalSolver = modSolver;
-	}
+  public void setModalSolver(EigenvalueSolver modSolver) {
+    this.modalSolver = modSolver;
+  }
 
-	/** {@inheritDoc} */
+  /** {@inheritDoc} */
 
-	public IVector getNaturalFrequencies() {
-		return naturalFrequencies;
-	}
+  public IVector getNaturalFrequencies() {
+    return naturalFrequencies;
+  }
 
-	/**
-	 * Sets the natural frequencies.
-	 * @param natFreq the naturalFrequencies to set
-	 */
-	public void setNaturalFrequencies(IVector natFreq) {
-		this.naturalFrequencies = natFreq;
-	}
+  /**
+   * Sets the natural frequencies.
+   * 
+   * @param natFreq the naturalFrequencies to set
+   */
+  public void setNaturalFrequencies(IVector natFreq) {
+    this.naturalFrequencies = natFreq;
+  }
 
-	/**
-	 * Returns the natural vibration modes.
-	 * @return the naturalVibrationModes
-	 */
-	public IMatrix getNaturalVibrationModes() {
-		return naturalVibrationModes;
-	}
+  /**
+   * Returns the natural vibration modes.
+   * 
+   * @return the naturalVibrationModes
+   */
+  public IMatrix getNaturalVibrationModes() {
+    return naturalVibrationModes;
+  }
 
-	/**
-	 * Sets the natural vibration modes.
-	 * @param natVibModes the naturalVibrationModes to set
-	 */
-	public void setNaturalVibrationModes(IMatrix natVibModes) {
-		this.naturalVibrationModes = natVibModes;
-	}
+  /**
+   * Sets the natural vibration modes.
+   * 
+   * @param natVibModes the naturalVibrationModes to set
+   */
+  public void setNaturalVibrationModes(IMatrix natVibModes) {
+    this.naturalVibrationModes = natVibModes;
+  }
 
-	/** {@inheritDoc} */
+  /** {@inheritDoc} */
 
-	public int getNumberOfModes() {
-		return numberOfModes;
-	}
+  public int getNumberOfModes() {
+    return numberOfModes;
+  }
 
-	/** {@inheritDoc} */
+  /** {@inheritDoc} */
 
-	public void setNumberOfModes(int numModes) {
-		this.numberOfModes = numModes;
-	}
+  public void setNumberOfModes(int numModes) {
+    this.numberOfModes = numModes;
+  }
 
-	/** {@inheritDoc} */
+  /** {@inheritDoc} */
 
-	public void update(Observable o, Object arg) {
-		this.hasChanged();
-		this.setChanged();
-		this.notifyObservers(this);
-	}
+  public void update(Observable o, Object arg) {
+    this.hasChanged();
+    this.setChanged();
+    this.notifyObservers(this);
+  }
 
-	/** {@inheritDoc} */
+  /** {@inheritDoc} */
 
-	public double getPrecision() {
-		return precision;
-	}
+  public double getPrecision() {
+    return precision;
+  }
 
-	/** {@inheritDoc} */
+  /** {@inheritDoc} */
 
-	public void setPrecision(double prec) {
-		this.precision = prec;
-	}
+  public void setPrecision(double prec) {
+    this.precision = prec;
+  }
 
-	/**
-	 * Returns the current mode.
-	 * @return the currentMode
-	 */
-	public int getCurrentMode() {
-		return currentMode;
-	}
+  /**
+   * Returns the current mode.
+   * 
+   * @return the currentMode
+   */
+  public int getCurrentMode() {
+    return currentMode;
+  }
 
-	/**
-	 * Sets the current mode.
-	 * @param cm the currentMode to set
-	 */
-	public void setCurrentMode(int cm) {
-		this.currentMode = cm;
-	}
+  /**
+   * Sets the current mode.
+   * 
+   * @param cm the currentMode to set
+   */
+  public void setCurrentMode(int cm) {
+    this.currentMode = cm;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public LoadCombination getLoadCombination() {
-		return loadCombination;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public LoadCombination getLoadCombination() {
+    return loadCombination;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setLoadCombination(LoadCombination loadCombination) {
-		this.getAssembler().getModel().setCurrentLoadCombination(loadCombination.getLabel());
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void setLoadCombination(LoadCombination loadCombination) {
+    this.getAssembler().getModel().setCurrentLoadCombination(loadCombination.getLabel());
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BFSKirchhoffPlate || am instanceof CKZKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame || am instanceof Grid || am instanceof Heterosis || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D || am instanceof MZCKirchhoffPlate || am instanceof PlaneFrame || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss
-				|| am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss || am instanceof TimoshenkoSpaceFrame) {
-			return true;
-		}
-		return false;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public boolean isCombinable(AnalysisModel am) {
+    if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BFSKirchhoffPlate
+        || am instanceof CKZKirchhoffPlate || am instanceof CowperKirchhoffPlate
+        || am instanceof EulerSpaceFrame || am instanceof Grid || am instanceof Heterosis
+        || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D
+        || am instanceof MZCKirchhoffPlate || am instanceof PlaneFrame || am instanceof PlaneStrain
+        || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof PolarPlaneStrain
+        || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
+        || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss
+        || am instanceof TimoshenkoSpaceFrame) {
+      return true;
+    }
+    return false;
+  }
 
-	@Override
-	public ValueCombination getRestraintCombination() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public ValueCombination getRestraintCombination() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	@Override
-	public void setRestraintCombination(ValueCombination rc) {
-		// TODO Auto-generated method stub
-		
-	}
+  @Override
+  public void setRestraintCombination(ValueCombination rc) {
+    // TODO Auto-generated method stub
+
+  }
 
 }

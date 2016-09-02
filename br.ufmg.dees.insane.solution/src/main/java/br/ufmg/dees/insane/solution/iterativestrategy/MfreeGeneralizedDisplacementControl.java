@@ -23,20 +23,21 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.solution.iterativeStrategy;
+package br.ufmg.dees.insane.solution.iterativestrategy;
+
+import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
+import br.ufmg.dees.insane.solution.step.Step;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.HashMap;
-
-import br.ufmg.dees.insane.solution.step.Step;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class defining a Generalized Displacement Control.
  * 
- * @author Jamile Fuina, Roque Pitangueira, Samuel Penna, Ramon Silva (mesh free)
- * @since July 2005, last modified July 2013
+ * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
+ * @since July 2005
  */
-public class GeneralizedDisplacementControl implements IterativeStrategy {
+public class MfreeGeneralizedDisplacementControl implements IterativeStrategy {
 	private static final long serialVersionUID = 1L;
 	private Step step;
 	private double loadFactor;
@@ -52,59 +53,59 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
 	/**
 	 * Constructor method.
 	 */
-	public GeneralizedDisplacementControl() {
+	public MfreeGeneralizedDisplacementControl() {
 	}
 
 	/**
 	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
+	 * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
 	 * @param map map
 	 */
 	public void setIterativeStrategy(HashMap<String, Object> map) {
-		this.loadFactor = (Double) map.get(GeneralizedDisplacementControl.LOAD_FACTOR);
+		this.loadFactor = (Double) map.get(MfreeGeneralizedDisplacementControl.LOAD_FACTOR);
 	}
 
 	/**
 	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#getKeys()
+	 * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#getKeys()
 	 * @return keys
 	 */
 	public String[] getKeys() {
 		String[] keys = new String[1];
-		keys[0] = GeneralizedDisplacementControl.LOAD_FACTOR;
+		keys[0] = MfreeGeneralizedDisplacementControl.LOAD_FACTOR;
 		return keys;
 	}
 
 	/**
 	 * @param loadFactor the displacement adopted to the Displacement Control Strategy
 	 */
-	public GeneralizedDisplacementControl(double loadFactor) {
+	public MfreeGeneralizedDisplacementControl(double loadFactor) {
 		this.loadFactor = loadFactor;
 	}
 
 	/** {@inheritDoc} */
 
 	public double getPredictor() {
-		IVector xp = this.step.getDxp();
-		int n = xp.getSize();
 		if (q == 1) {
-			sumdx = new IVector(n);
-			dxi = new IVector(n);
-			dxi1 = new IVector(n);
+			IVector xp = ((MfreeStandardNewtonRaphson) getStep()).getDxpMfree();
+			sumdx = new IVector(step.getAssembler().getSizeOfXu());
+			dxi = new IVector(step.getAssembler().getSizeOfXu());
+			dxi1 = new IVector(step.getAssembler().getSizeOfXu());
 			dxi = xp;
 			dxi1 = xp;
 			aux1 = xp.dot(xp);
 			lambda = this.loadFactor;
 		} else {
+			IVector xp = ((MfreeStandardNewtonRaphson) getStep()).getDxpMfree();
 			dxi1 = dxi;
-			dxi = xp;
+			dxi = ((MfreeStandardNewtonRaphson) getStep()).getDxpMfree();
 			double gsp = aux1 / dxi1.dot(xp);
 			lambda = this.loadFactor * Math.sqrt(Math.abs(gsp));
 			if ((sumdx.dot(xp)) < 0.0) {
 				lambda *= -1;
 			}
 		}
-		sumdx.scale(lambda, xp);
+		sumdx.scale(lambda, ((MfreeStandardNewtonRaphson) getStep()).getDxpMfree());
 		q++;
 		return lambda;
 	}
@@ -112,11 +113,11 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
 	/** {@inheritDoc} */
 
 	public double getCorrector() throws Exception {
-		IVector unbalancedX = this.step.getDxq();
-		IVector xp = this.step.getDxp();
+		IVector unbalancedX = ((MfreeStandardNewtonRaphson) getStep()).getDxqMfree();
+		IVector xp = ((MfreeStandardNewtonRaphson) getStep()).getDxpMfree();
 		lambda = -dxi1.dot(unbalancedX) / dxi1.dot(xp);
-		IVector aux2 = new IVector(xp.getSize());
-		IVector aux3 = new IVector(unbalancedX.getSize());
+		IVector aux2 = new IVector(this.step.getAssembler().getSizeOfXu());
+		IVector aux3 = new IVector(this.step.getAssembler().getSizeOfXu());
 		aux2.scale(lambda, xp);
 		aux3.add(aux2, unbalancedX);
 		sumdx.add(sumdx, aux3);

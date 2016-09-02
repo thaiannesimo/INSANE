@@ -23,59 +23,20 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.solution.iterativeStrategy;
 
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+package br.ufmg.dees.insane.solution.iterativestrategy;
+
+import java.io.Serializable;
 
 /**
  * @author Samuel Penna, Roque Pitangueira
  *
  */
-public class PivotSignControl implements SignControl {
+public interface SignControl extends Serializable {
 
-	private static final long serialVersionUID = 1L;
-	
-	private double sign = 1.0;
-	private IMatrix cuu;
-
-	/**
-	 * The Constructor method for this class.
-	 * @param cuu the reduced stiffness matrix.
-	 */
-	public PivotSignControl(IMatrix cuu) {
-		this.cuu = cuu;
-	}
-	
-	
-	/** {@inheritDoc} */
-	
-	public double getSign() {
-		IMatrix matL = new IMatrix(cuu.getNumRow(), cuu.getNumCol());
-		IMatrix matU = new IMatrix(cuu.getNumRow(), cuu.getNumCol());
-		cuu.genericL(matL, matU, 1.0);
-		this.sign = this.getPivot(matU);
-		return sign;
-	}
-	
-	/**
-	 * Returns pivot.
-	 * @param c the matrix
-	 * @return the pivot
-	 */
-	private double getPivot(IMatrix c) {
-		double min = c.getElement(0, 0);
-		for (int i = 1; i < c.getNumRow(); i++) {
-			if (c.getElement(i, i) < min) {
-				min = c.getElement(i, i);
-			}
-		}
-		if (min < 0.0) {
-			min = -1.0;
-		} else {
-			min = 1.0;
-		}
-
-		return min;
-	}
+  /**
+   * @return the sign of load factor in arc legth control methods.
+   */
+  public double getSign();
 
 }

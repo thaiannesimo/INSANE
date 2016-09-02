@@ -23,12 +23,12 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.solution.iterativeStrategy;
-
-import java.util.HashMap;
+package br.ufmg.dees.insane.solution.iterativestrategy;
 
 import br.ufmg.dees.insane.solution.step.Step;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.HashMap;
 
 /**
  * A class defining an Arc Length Control.
@@ -61,7 +61,7 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 
 	/**
 	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
+	 * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
 	 * @param map map
 	 */
 	public void setIterativeStrategy(HashMap<String, Object> map) {
@@ -70,7 +70,7 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 
 	/**
 	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#getKeys()
+	 * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#getKeys()
 	 * @return keys
 	 */
 	public String[] getKeys() {
