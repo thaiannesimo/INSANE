@@ -25,6 +25,18 @@
  */
 package br.ufmg.dees.insane.ui.rich.solution;
 
+import br.ufmg.dees.insane.commons.CmdButton;
+import br.ufmg.dees.insane.commons.CmdMenu;
+import br.ufmg.dees.insane.commons.InsaneConstants;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.ui.rich.solution.view.SolutionView;
+import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
+
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
@@ -37,18 +49,6 @@ import javax.swing.ImageIcon;
 import javax.swing.JMenu;
 import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
-
-import br.ufmg.dees.insane.commons.CmdButton;
-import br.ufmg.dees.insane.commons.CmdMenu;
-import br.ufmg.dees.insane.commons.InsaneConstants;
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.solution.view.SolutionView;
-import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
 
 /**
  * @author Samuel Penna
@@ -260,7 +260,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	/** {@inheritDoc} */
 	public void setAllLabels(Locale currentLoc) {
 		this.currentLocale = currentLoc;
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", currentLocale);
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichSolution", currentLocale);
 
 		menuSolution.setText(bundle.getString("uiMenuSolution"));
 		itemOpenLearn.setText(bundle.getString("uiOpenLearn"));

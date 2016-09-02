@@ -25,6 +25,12 @@
  */
 package br.ufmg.dees.insane.ui.rich.solution.view;
 
+import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.command.SetPathLoadingSolverFilesCommand;
+import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
+
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -48,12 +54,6 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
-
-import br.ufmg.dees.insane.commons.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.command.SetPathLoadingSolverFilesCommand;
-import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML;
-import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
 
 /**
  * Solver Interface.
@@ -95,7 +95,7 @@ public class SolverInterface extends JFrame {
 	public SolverInterface(Interface parent) {
 		this.parent = parent;
 		this.solverInterface = this;
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", parent.getCurrentLocale());
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichSolution", parent.getCurrentLocale());
 		setPath = new SetPathLoadingSolverFilesCommand(parent);
 		initComponents();
 	}

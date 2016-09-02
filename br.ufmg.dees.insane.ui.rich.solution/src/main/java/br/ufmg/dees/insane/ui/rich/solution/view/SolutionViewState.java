@@ -25,10 +25,10 @@
  */
 package br.ufmg.dees.insane.ui.rich.solution.view;
 
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
+
 import java.awt.Color;
 import java.io.Serializable;
-
-import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 
 /**
  * A class representing the state of the model.

@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.ui.rich.solution.view;
 
-import java.util.ResourceBundle;
-
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalVibration;
+
+import java.util.ResourceBundle;
 
 /**
  * This Class starts the console writer in case of non-synchronized process.
@@ -58,7 +58,7 @@ public class ShowConsoleWriter implements Runnable {
 	 * Runs class.
 	 */
 	public void run() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", parent.getCurrentLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichSolution", parent.getCurrentLocale());
 		try {
 			console.setLocationRelativeTo(parent);
 			//parent.addInternalFrame(console);

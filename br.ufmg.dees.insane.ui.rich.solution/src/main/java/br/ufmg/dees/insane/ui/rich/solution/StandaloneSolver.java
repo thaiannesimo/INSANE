@@ -23,11 +23,8 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.solution;
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.Iterator;
+package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.BemExplicit;
@@ -47,244 +44,263 @@ import br.ufmg.dees.insane.assembler.MfreeAssemblerSkyline;
 import br.ufmg.dees.insane.assembler.MfreeAssemblerSparse;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
-import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
-import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
-import br.ufmg.dees.insane.model.hpCloudModel.model.HpCloudModel;
-import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
-import br.ufmg.dees.insane.model.xfemModel.XFemModel;
+import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
+import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
+import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Iterator;
+
 /**
  * This Class starts the solver in case of non-synchronized process.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since 14/12/2006, Standalone version Ramon P Silva, since April 2015.
  */
 public class StandaloneSolver {
-	
-	private static boolean isSynchSolver;
-	private static SynchronizedSolverManager syncSolverManager;
 
-	/**
-	 * Constructor method.
-	 * @param p PersistenceAsXML
-	 */
-	public StandaloneSolver(PersistenceAsXML p) {
-//		this.p = p;
-		syncSolverManager = new SynchronizedSolverManager();
-	}
-	
-	/**
-	 * Runs the solver.
-	 * @param args file name
-	 */
-	public static void main(String[] args) {
+  private static boolean isSynchSolver;
+  private static SynchronizedSolverManager syncSolverManager;
 
-		PersistenceAsXML p = new PersistenceAsXML();
-		String fileName = args[0];
+  /**
+   * Constructor method.
+   * 
+   * @param p PersistenceAsXML
+   */
+  public StandaloneSolver(PersistenceAsXML p) {
+    // this.p = p;
+    syncSolverManager = new SynchronizedSolverManager();
+  }
 
-		File f = null;
-		String path = "";
-		boolean bool = false;
+  /**
+   * Runs the solver.
+   * 
+   * @param args file name
+   */
+  public static void main(String[] args) {
 
-		try {
-			// create new files
-			f = new File(fileName);
+    PersistenceAsXML p = new PersistenceAsXML();
+    String fileName = args[0];
 
-			// returns true if the file exists
-			bool = f.exists();
+    File f = null;
+    String path = "";
+    boolean bool = false;
 
-			// if file exists
-			if (bool) {
-				// get absolute path
-				path = f.getAbsolutePath();
-			}
-		} catch (Exception e) {
-			// if any error occurs
-			e.printStackTrace();
-		}
+    try {
+      // create new files
+      f = new File(fileName);
 
-		String aux = fileName.replace(".xml", "");
-		
-		p.setPath(".");
-		p.setSubPath(aux);
-		p.setFileName(aux);
+      // returns true if the file exists
+      bool = f.exists();
 
-		try {
-			p.fillInsaneFromFile(path);
-//			p.fillInsaneFromFile(fileName);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		
-//		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", parent.getCurrentLocale());
-		// Tip: Keep this try block in sync with SolverClass.java  --rps
-		try {
-			Assembler a = null;
-			ArrayList<Assembler> al = new ArrayList<Assembler>();
-			if (p.getModel() instanceof XFemModel) {
-				a = new XFemAssembler();
-			} else if (p.getModel() instanceof NonLocalFemModel) {
-				a = new NonLocalFemAssembler();
-			} else if (p.getModel() instanceof GFemModel) {
-				if (p.getSolution().getSolverType() == 100) {
-					a = new GFemAssemblerFlameMatrix();
-				} else if (p.getSolution().getSolverType() == 9) {
-					a = new GFemAssemblerSkyline();
-				} else if (p.getSolution().getSolverType() == 200) {
-					a = new GFemAssemblerSparse();
-				} else {
-					a = new GFemAssembler();
-				}
-			} else if (p.getModel() instanceof HpCloudModel) {
-				a = new HpCloudAssembler();
-			} else if (p.getModel() instanceof MfreeModel) {
-				if (p.getSolution().getSolverType() == 9) {
-					a = new MfreeAssemblerSkyline();
-				} else if (p.getSolution().getSolverType() == 100) {
-					a = new MfreeAssemblerFlameMatrix();
-					} else if (p.getSolution().getSolverType() == 200) {
-					a = new MfreeAssemblerSparse();
-				} else {
-					a = new MfreeAssembler();
-				}	
-			} else if (p.getModel() instanceof BemModel) {
-				if (p.getSolution() instanceof BemSteadyState) {
-					a = new BemExplicit();
-				} else {
-					a = new BemImplicit();
-				}
-			} else if (p.getModel() instanceof FemModel) {
-				if (p.getSolution().getSolverType() == 9) {
-					a = new FemAssemblerSkyline();
-				} else if (p.getSolution().getSolverType() == 100) {
-					a = new FemAssemblerFlameMatrix();
-				} else if (p.getSolution().getSolverType() == 200) {
-					a = new FemAssemblerSparse();
-				} else {
-					a = new FemAssembler();
-				}
-			}
+      // if file exists
+      if (bool) {
+        // get absolute path
+        path = f.getAbsolutePath();
+      }
+    } catch (Exception e) {
+      // if any error occurs
+      e.printStackTrace();
+    }
 
-			p.setId("Main");
-			p.init();
-			a.setModel(p.getModel());
-			p.getModel().addObserver(p);
-			if (isSynchSolver) {
-				p.addObserver(syncSolverManager);
-			}
-			p.getSolution().setAssembler(a);
+    String aux = fileName.replace(".xml", "");
 
-			//Reading Local Models from file (local models files may be located at the same folder where Global Model is located)
-			//Local Models are: Global model name + "local name read at global model file "
-			if (p.getSolution() instanceof GlobalLocal) {
+    p.setPath(".");
+    p.setSubPath(aux);
+    p.setFileName(aux);
 
-				// directory where is located the global Model
-				String globalPath = ((GlobalLocal) p.getSolution()).getGlobalPath();
-				String s = globalPath.replace(".xml", "");
+    try {
+      p.fillInsaneFromFile(path);
+      // p.fillInsaneFromFile(fileName);
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
 
-				for (int i = 0; i < ((GlobalLocal) p.getSolution()).getLocalPath().size(); i++) {
-					String currentLocalPath = s + ((GlobalLocal) p.getSolution()).getLocalPath().get(i) + ".xml";
+    // ResourceBundle bundle =
+    // ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichSolution",
+    // parent.getCurrentLocale());
+    // Tip: Keep this try block in sync with SolverClass.java --rps
+    try {
+      Assembler a = null;
+      ArrayList<Assembler> al = new ArrayList<Assembler>();
+      if (p.getModel() instanceof XFemModel) {
+        a = new XFemAssembler();
+      } else if (p.getModel() instanceof NonLocalFemModel) {
+        a = new NonLocalFemAssembler();
+      } else if (p.getModel() instanceof GFemModel) {
+        if (p.getSolution().getSolverType() == 100) {
+          a = new GFemAssemblerFlameMatrix();
+        } else if (p.getSolution().getSolverType() == 9) {
+          a = new GFemAssemblerSkyline();
+        } else if (p.getSolution().getSolverType() == 200) {
+          a = new GFemAssemblerSparse();
+        } else {
+          a = new GFemAssembler();
+        }
+      } else if (p.getModel() instanceof HpCloudModel) {
+        a = new HpCloudAssembler();
+      } else if (p.getModel() instanceof MfreeModel) {
+        if (p.getSolution().getSolverType() == 9) {
+          a = new MfreeAssemblerSkyline();
+        } else if (p.getSolution().getSolverType() == 100) {
+          a = new MfreeAssemblerFlameMatrix();
+        } else if (p.getSolution().getSolverType() == 200) {
+          a = new MfreeAssemblerSparse();
+        } else {
+          a = new MfreeAssembler();
+        }
+      } else if (p.getModel() instanceof BemModel) {
+        if (p.getSolution() instanceof BemSteadyState) {
+          a = new BemExplicit();
+        } else {
+          a = new BemImplicit();
+        }
+      } else if (p.getModel() instanceof FemModel) {
+        if (p.getSolution().getSolverType() == 9) {
+          a = new FemAssemblerSkyline();
+        } else if (p.getSolution().getSolverType() == 100) {
+          a = new FemAssemblerFlameMatrix();
+        } else if (p.getSolution().getSolverType() == 200) {
+          a = new FemAssemblerSparse();
+        } else {
+          a = new FemAssembler();
+        }
+      }
 
-					File file = new File(currentLocalPath);
+      p.setId("Main");
+      p.init();
+      a.setModel(p.getModel());
+      p.getModel().addObserver(p);
+      if (isSynchSolver) {
+        p.addObserver(syncSolverManager);
+      }
+      p.getSolution().setAssembler(a);
 
-					PersistenceAsXML pl = new PersistenceAsXML();
-					pl.setId("local");
-					pl.setPath(p.getPath());
-					pl.setSubPath(p.getSubPath());
-					String aux2 = file.getName().replace(".xml", "");
-					pl.setFileName(aux2);
-					pl.fillInsaneFromFile(currentLocalPath);
+      // Reading Local Models from file (local models files may be located at
+      // the same folder where Global Model is located)
+      // Local Models are: Global model name + "local name read at global model
+      // file "
+      if (p.getSolution() instanceof GlobalLocal) {
 
-					Assembler currentLocalAssembler;
+        // directory where is located the global Model
+        String globalPath = ((GlobalLocal) p.getSolution()).getGlobalPath();
+        String s = globalPath.replace(".xml", "");
 
-					if (pl.getModel() instanceof XFemModel) {
-						currentLocalAssembler = new XFemAssembler();
-					} else if (pl.getModel() instanceof NonLocalFemModel) {
-						currentLocalAssembler = new NonLocalFemAssembler();
-					} else if (pl.getModel() instanceof GFemModel) {
-						currentLocalAssembler = new GFemAssembler();
-					} else if (p.getModel() instanceof MfreeModel) {
-						currentLocalAssembler = new MfreeAssembler();
-					} else {
-						currentLocalAssembler = new FemAssembler();
-					}
+        for (int i = 0; i < ((GlobalLocal) p.getSolution()).getLocalPath().size(); i++) {
+          String currentLocalPath = s + ((GlobalLocal) p.getSolution()).getLocalPath().get(i)
+              + ".xml";
 
-					pl.init();
-					currentLocalAssembler.setModel(pl.getModel());
-					pl.getModel().addObserver(pl);
+          File file = new File(currentLocalPath);
 
-					//adding local name
-					pl.getModel().setLabel(((GlobalLocal) p.getSolution()).getLocalPath().get(i));
+          PersistenceAsXML pl = new PersistenceAsXML();
+          pl.setId("local");
+          pl.setPath(p.getPath());
+          pl.setSubPath(p.getSubPath());
+          String aux2 = file.getName().replace(".xml", "");
+          pl.setFileName(aux2);
+          pl.fillInsaneFromFile(currentLocalPath);
 
-					al.add(currentLocalAssembler);
+          Assembler currentLocalAssembler;
 
-					//adding load and restraint combination from local element
-					Iterator<LoadCombination> itl = pl.getModel().getLoadCombinationsList().iterator();
+          if (pl.getModel() instanceof XFemModel) {
+            currentLocalAssembler = new XFemAssembler();
+          } else if (pl.getModel() instanceof NonLocalFemModel) {
+            currentLocalAssembler = new NonLocalFemAssembler();
+          } else if (pl.getModel() instanceof GFemModel) {
+            currentLocalAssembler = new GFemAssembler();
+          } else if (p.getModel() instanceof MfreeModel) {
+            currentLocalAssembler = new MfreeAssembler();
+          } else {
+            currentLocalAssembler = new FemAssembler();
+          }
 
-					while (itl.hasNext()) {
-						LoadCombination loadCombination = itl.next();
-						((GlobalLocal) p.getSolution()).addLoadCombinationList(loadCombination);
-						Iterator<ValueCombination> ite;
-						ValueCombination restraintCombination;
+          pl.init();
+          currentLocalAssembler.setModel(pl.getModel());
+          pl.getModel().addObserver(pl);
 
-						//adding restraints (related with penalty method)
-						if ((pl.getModel() instanceof GFemModel) && (!((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().isEmpty())) {
-							ite = ((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().iterator();
-							restraintCombination = ite.next();
-						} else {
-							restraintCombination = null;
-						}
-						((GlobalLocal) p.getSolution()).addRestraintCombinationList(restraintCombination);
-					}
-					// finish adding load and restraint
-				}
-				((GlobalLocal) p.getSolution()).setLocalAssemblerList(al);
-			}
+          // adding local name
+          pl.getModel().setLabel(((GlobalLocal) p.getSolution()).getLocalPath().get(i));
 
-			Iterator<LoadCombination> it = p.getModel().getLoadCombinationsList().iterator();
+          al.add(currentLocalAssembler);
 
-			while (it.hasNext()) {
-				LoadCombination loadCombination = it.next();
-				p.getSolution().setLoadCombination(loadCombination);
+          // adding load and restraint combination from local element
+          Iterator<LoadCombination> itl = pl.getModel().getLoadCombinationsList().iterator();
 
-				// applying penalty method (only in GFemModel)
-				if ((p.getModel() instanceof GFemModel) && (!((GFemModel) a.getModel()).getRestraintCombinationsList().isEmpty())) {
-					Iterator<ValueCombination> ite = ((GFemModel) a.getModel()).getRestraintCombinationsList().iterator();
-					ValueCombination restraintCombination = ite.next();
-					p.getSolution().setRestraintCombination(restraintCombination);
-				}
+          while (itl.hasNext()) {
+            LoadCombination loadCombination = itl.next();
+            ((GlobalLocal) p.getSolution()).addLoadCombinationList(loadCombination);
+            Iterator<ValueCombination> ite;
+            ValueCombination restraintCombination;
 
-				try {
-					p.getSolution().execute();
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
+            // adding restraints (related with penalty method)
+            if ((pl.getModel() instanceof GFemModel)
+                && (!((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList()
+                    .isEmpty())) {
+              ite = ((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList()
+                  .iterator();
+              restraintCombination = ite.next();
+            } else {
+              restraintCombination = null;
+            }
+            ((GlobalLocal) p.getSolution()).addRestraintCombinationList(restraintCombination);
+          }
+          // finish adding load and restraint
+        }
+        ((GlobalLocal) p.getSolution()).setLocalAssemblerList(al);
+      }
 
-		} catch (Exception e) {
-//			Toolkit.getDefaultToolkit().beep();
-//			JOptionPane.showMessageDialog(null, bundle.getString("gmException") + "\n" + e.getClass(), bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);
-		}
-	}
+      Iterator<LoadCombination> it = p.getModel().getLoadCombinationsList().iterator();
 
-	/**
-	 * @return true or false
-	 */
-	public boolean isSynchSolver() {
-		return isSynchSolver;
-	}
+      while (it.hasNext()) {
+        LoadCombination loadCombination = it.next();
+        p.getSolution().setLoadCombination(loadCombination);
 
-	/**
-	 * @param isSynchSolver true or false
-	 */
-	public void setSynchSolver(boolean isSynchSolver) {
-		StandaloneSolver.isSynchSolver = isSynchSolver;
-	}
+        // applying penalty method (only in GFemModel)
+        if ((p.getModel() instanceof GFemModel)
+            && (!((GFemModel) a.getModel()).getRestraintCombinationsList().isEmpty())) {
+          Iterator<ValueCombination> ite = ((GFemModel) a.getModel()).getRestraintCombinationsList()
+              .iterator();
+          ValueCombination restraintCombination = ite.next();
+          p.getSolution().setRestraintCombination(restraintCombination);
+        }
+
+        try {
+          p.getSolution().execute();
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
+      }
+
+    } catch (Exception e) {
+      // Toolkit.getDefaultToolkit().beep();
+      // JOptionPane.showMessageDialog(null, bundle.getString("gmException") +
+      // "\n" + e.getClass(), bundle.getString("gmError"),
+      // JOptionPane.ERROR_MESSAGE);
+    }
+  }
+
+  /**
+   * @return true or false
+   */
+  public boolean isSynchSolver() {
+    return isSynchSolver;
+  }
+
+  /**
+   * @param isSynchSolver true or false
+   */
+  public void setSynchSolver(boolean isSynchSolver) {
+    StandaloneSolver.isSynchSolver = isSynchSolver;
+  }
 
 }

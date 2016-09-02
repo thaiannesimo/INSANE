@@ -23,19 +23,20 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.solution;
+
+import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.FemAssembler;
+import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 import java.awt.Toolkit;
 import java.util.Iterator;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
-
-import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.FemAssembler;
-import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 /**
  * This Class starts the solver in case of non-synchronized process.
@@ -62,7 +63,7 @@ public class SolverClassJOGL implements Runnable {
 	 * Runs the solver.
 	 */
 	public void run() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", parent.getCurrentLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichSolution", parent.getCurrentLocale());
 		try {
 			Thread.sleep(500);
 			Assembler a = new FemAssembler();
