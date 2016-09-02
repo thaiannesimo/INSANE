@@ -1,4 +1,3 @@
-package br.ufmg.dees.insane.draw;
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
@@ -25,21 +24,22 @@ package br.ufmg.dees.insane.draw;
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
+package br.ufmg.dees.insane.draw;
+
+import br.ufmg.dees.insane.commons.view.GeometricTransformation;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.RotationInX;
+import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.RotationInY;
+import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.RotationInZ;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
+import com.jogamp.opengl.GL2;
 
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Point;
 import java.awt.Rectangle;
-
-import com.jogamp.opengl.GL2;
-
-import br.ufmg.dees.insane.commons.view.GeometricTransformation;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
-import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInY;
-import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInZ;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * A class representing a generic draw.
