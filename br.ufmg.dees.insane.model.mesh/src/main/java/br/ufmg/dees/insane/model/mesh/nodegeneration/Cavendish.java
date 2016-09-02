@@ -24,51 +24,48 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.model.mesh.nodeGeneration;
+package br.ufmg.dees.insane.model.mesh.nodegeneration;
+
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.LinkedList;
 
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
-import br.ufmg.dees.insane.geometry.meshBoundary.Boundary;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
 /**
- * This is the class responsible for generating nodes belonging to a predefined grid.
+ * This is the class responsible for generating randomly distributed nodes with a constant average distance between them into a given two dimensional region.
  * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since July, 2015.
  */
-public class SemiGrid {
+public class Cavendish {
 
 	private double d;
-	private double percentageTol = 0.7307;
+	private int attemptsTol = 3;
+	private double tol = 0.7307;
 	private HalfEdgeDataStructure newDataStructure;
 	private Boundary boundary;
 	private LinkedList<IPoint3d> boundaryNodes = new LinkedList<IPoint3d>();
 	private LinkedList<IPoint3d> nodes = new LinkedList<IPoint3d>();
 	private int initialNodeNumber;
-	private boolean hex;
 
 
 	/**
 	 * @param d The desired average distance between nodes.
 	 * @param boundary The boundary
-	 * @param hex Defines the grid.
 	 */
-	public SemiGrid(double d, Boundary boundary, boolean hex) {
+	public Cavendish(double d, Boundary boundary) {
 		super();
-		this.d = d;
+		this.d = d * tol;
 		this.boundary = boundary;
 		this.boundaryNodes = boundary.getBoundaryNodes();
-		//		for (int i = 0; i < boundary.getNewNodes().size(); i++) {
-		//			this.nodes.add((IPoint3d) boundary.getNewNodes().get(i).clone());
-		//		}
 		initialNodeNumber = boundary.getNewDataStructure().getVerticesList().size();
 		for (int i = 0; i < initialNodeNumber; i++) {
 			this.nodes.add((IPoint3d) boundary.getNewDataStructure().getVerticesList().get(i).getCoords().clone());
 		}
-		this.hex = hex;
 	}
+
+
 
 	/**
 	 * @return d
@@ -76,6 +73,7 @@ public class SemiGrid {
 	public double getD() {
 		return d;
 	}
+
 
 
 	/**
@@ -86,11 +84,30 @@ public class SemiGrid {
 	}
 
 
+
 	/**
-	 * @return percentageTol
+	 * @return attemptsTol
+	 */
+	public int getAttemptsTol() {
+		return attemptsTol;
+	}
+
+
+
+	/**
+	 * @param attemptsTol 
+	 */
+	public void setAttemptsTol(int attemptsTol) {
+		this.attemptsTol = attemptsTol;
+	}
+
+
+
+	/**
+	 * @return tol
 	 */
 	public double getPercentageTol() {
-		return percentageTol;
+		return tol;
 	}
 
 
@@ -99,7 +116,7 @@ public class SemiGrid {
 	 * @param percentageTol 
 	 */
 	public void setPercentageTol(double percentageTol) {
-		this.percentageTol = percentageTol;
+		this.tol = percentageTol;
 	}
 
 
@@ -112,12 +129,14 @@ public class SemiGrid {
 	}
 
 
+
 	/**
 	 * @param newDataStructure 
 	 */
 	public void setNewDataStructure(HalfEdgeDataStructure newDataStructure) {
 		this.newDataStructure = newDataStructure;
 	}
+
 
 
 	/**
@@ -128,12 +147,14 @@ public class SemiGrid {
 	}
 
 
-	/**
+
+	 /**
 	 * @param boundary 
 	 */
 	public void setBoundary(LinkedList<IPoint3d> boundary) {
 		this.boundaryNodes = boundary;
 	}
+
 
 
 	/**
@@ -144,12 +165,14 @@ public class SemiGrid {
 	}
 
 
+
 	/**
 	 * @param nodes 
 	 */
 	public void setNodes(LinkedList<IPoint3d> nodes) {
 		this.nodes = nodes;
 	}
+
 
 
 	/**
@@ -180,16 +203,25 @@ public class SemiGrid {
 		double dx = xMin;
 		double dy = yMin;
 
-		if (!hex) {
-			int cont = 0;
+		int last = 0;		
+		int last2 = 0;		
+		int cont = 0;
+
+		do {
+
+			last2 = last;
+			last = cont;
+			cont = 0;
+			dy = yMin;
+
 			do {
 
-				dy = yMin;
+				int attempts = 0;
 
-				do {
+				while (attempts < attemptsTol) {
 
-					double xAl = dx;
-					double yAl = dy;
+					double xAl = dx + (d * Math.random() / (Math.sqrt(2.0)));
+					double yAl = dy + (d * Math.random() / (Math.sqrt(2.0)));
 					IPoint3d candidate = new IPoint3d(xAl, yAl);
 
 					if (boundary.checkBoundary(candidate)) {
@@ -197,78 +229,57 @@ public class SemiGrid {
 						boolean ok = true;
 
 						for (int i = 0; i < initialNodeNumber; i++) {
-							if (candidate.distance(nodes.get(i)) < d * percentageTol) {
-								ok = false;
-								break;
-							}
-						}						
-
-						if (ok) {
-							nodes.add(candidate);
-						}
-					}						
-
-					cont++;
-					dy += d - d * cont * 1e-9;
-
-				} while (dy < yMax);
-				dx += d;
-
-			} while (dx < xMax);
-
-		} else {
-
-			boolean isEven = false;
-
-			do {
-
-				isEven = !isEven;
-
-				dy = yMin;
-
-				if (isEven) {
-					dy -= d / 2.0;
-				}
-
-				do {
-
-					double xAl = dx;
-					double yAl = dy;
-					IPoint3d candidate = new IPoint3d(xAl, yAl);
-
-					if (boundary.checkBoundary(candidate)) {
-
-						boolean ok = true;
-
-						for (int i = 0; i < initialNodeNumber; i++) {
-							if (candidate.distance(nodes.get(i)) < d * percentageTol) {
+							if (candidate.distance(nodes.get(i)) < d) {
 								ok = false;
 								break;
 							}
 						}
 
 						if (ok) {
-							nodes.add(candidate);
+							if (candidate.distance(nodes.getLast()) < d) {
+								ok = false;
+							}
 						}
+
+						if (ok) {
+							for (int i = nodes.size() - last - last2 - cont - 1; i < nodes.size() - cont; i++) {
+								if (candidate.distance(nodes.get(i)) < d) {
+									ok = false;
+									break;
+								}
+							}
+						}
+
+						if (ok) {
+							nodes.add(candidate);
+							cont++;
+							break;
+						}
+
+					} else {
+
+						break;
 
 					}
 
-					dy += d;
+					attempts++;
 
-				} while (dy < yMax);
+				}
 
-				dx += d * Math.sqrt(3.0) / 2.0;
+				dy += d / (Math.sqrt(2.0));
 
-			} while (dx < xMax);
-		}
+			} while (dy < yMax);
 
+			dx += d / (Math.sqrt(2.0));
+
+		} while (dx < xMax);
 
 	}
 
 
 
 	/**
-	 * @return .
+	 * @return newDataStructure
 	 */
 	public HalfEdgeDataStructure fillHEDS() {
 		newDataStructure = new HalfEdgeDataStructure();

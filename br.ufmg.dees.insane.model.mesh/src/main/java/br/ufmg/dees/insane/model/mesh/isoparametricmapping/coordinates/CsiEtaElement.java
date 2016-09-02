@@ -24,30 +24,30 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.model.mesh.isoparametricMapping.coordinates;
+package br.ufmg.dees.insane.model.mesh.isoparametricmapping.coordinates;
 
 /**
- * A class to represent an element in the local coordinate system for triangles.
- * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira.
- * @since March, 2014.
- */
-public class Csi3Element {
+* A class to represent an element in the local coordinate system for quadrilaterals.
+* @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira.
+* @since March, 2014.
+*/
+public class CsiEtaElement {
 
-	private Csi3[] knotList = null;
+	private CsiEta[] knotList = null;
 	private int id = 0;
 	private int nKnots = 0;
 
 	/**
 	 * @return knotList
 	 */
-	public Csi3[] getKnotList() {
+	public CsiEta[] getKnotList() {
 		return knotList;
 	}
 
 	/**
 	 * @param k The knotList to be set.
 	 */
-	public void setKnotList(Csi3[] k) {
+	public void setKnotList(CsiEta[] k) {
 		this.knotList = k;
 	}
 
@@ -84,7 +84,7 @@ public class Csi3Element {
 	 * @param k The position of the desired knot to be returned.
 	 * @return The knot at position k.
 	 */
-	public Csi3 getKnot(int k) {
+	public CsiEta getKnot(int k) {
 		return this.knotList[k];
 	}
 
@@ -93,7 +93,7 @@ public class Csi3Element {
 	 * @param n The position at which the desired knot will be set.
 	 * @param p The knot to be set at position n.
 	 */
-	public void setKnot(int n, Csi3 p) {
+	public void setKnot(int n, CsiEta p) {
 		this.knotList[n] = p;
 	}
 
@@ -102,9 +102,9 @@ public class Csi3Element {
 	 * @param k The nKnots to be set.
 	 * @param id The id to be set.
 	 */
-	public Csi3Element(int k, int id) {
+	public CsiEtaElement(int k, int id) {
 		super();
-		this.knotList = new Csi3[k + 1];
+		this.knotList = new CsiEta[k + 1];
 		this.nKnots = k;
 		this.id = id;
 	}
@@ -114,8 +114,7 @@ public class Csi3Element {
 	 * @param n The size of the knotList to be created.
 	 */
 	public void createKnotList(int n) {
-		this.knotList = new Csi3[n + 1];
+		this.knotList = new CsiEta[n + 1];
 	}
 
 }
-
