@@ -30,72 +30,71 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * This class represent the basics structures of this PostpModel.
- * The fields can be initiate by a points list and a defined Boudaries,
- * or a points list and the respectives Patches, or just a points list.
+ * This class represent the basics structures of this PostpModel. The fields can
+ * be initiate by a points list and a defined Boudaries, or a points list and
+ * the respectives Patches, or just a points list.
+ * 
  * @author Samuel Silva Penna
  * @since 13/06/2006
  */
 public class PostpModel implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	
-	public static final String GLOBAL_ANALYSIS_MODEL = "GLOBAL_ANALYSIS_MODEL";
-	public static final String PROBLEM_DRIVER = "PROBLEM_DRIVER";
-	
-	/** 
-	 * The label of this PostpModel.  
-	 */
-	private String label = "Postp-JOGL";
-	
-	/** 
-	 * The patches list of this PostpModel.
-	 */
-	private ArrayList<StepPostp> modelList;
+  private static final long serialVersionUID = 1L;
 
-	/** 
-	 * The default constructor. 
-	 */
-	public PostpModel() {
-		this.modelList = new ArrayList<StepPostp>();
-	}
+  public static final String GLOBAL_ANALYSIS_MODEL = "GLOBAL_ANALYSIS_MODEL";
+  public static final String PROBLEM_DRIVER = "PROBLEM_DRIVER";
 
-	
+  /**
+   * The label of this PostpModel.
+   */
+  private String label = "Postp-JOGL";
 
-	/**
-	 * The method return the label.
-	 * @return Returns The label.
-	 */
-	public String getLabel() {
-		return label;
-	}
+  /**
+   * The patches list of this PostpModel.
+   */
+  private ArrayList<StepPostp> modelList;
 
-	/**
-	 * The method set the field label from the parameter label.
-	 * @param label The label to set.
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+  /**
+   * The default constructor.
+   */
+  public PostpModel() {
+    this.modelList = new ArrayList<StepPostp>();
+  }
 
+  /**
+   * The method return the label.
+   * 
+   * @return Returns The label.
+   */
+  public String getLabel() {
+    return label;
+  }
 
+  /**
+   * The method set the field label from the parameter label.
+   * 
+   * @param label The label to set.
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-	/**
-	 * Return the ArrayList<HalfEdgeDataStructure>.
-	 * @return the modelList the ArrayList<HalfEdgeDataStructure>.
-	 */
-	public ArrayList<StepPostp> getModelList() {
-		return modelList;
-	}
+  /**
+   * Return the ArrayList<HalfEdgeDataStructure>.
+   * 
+   * @return the modelList the ArrayList<HalfEdgeDataStructure>.
+   */
+  public ArrayList<StepPostp> getModelList() {
+    return modelList;
+  }
 
+  /**
+   * Set the ArrayList<HalfEdgeDataStructure> to modelList.
+   * 
+   * @param modelList the modelList to set
+   */
+  public void setModelList(ArrayList<StepPostp> modelList) {
+    this.modelList = modelList;
+  }
 
-
-	/**
-	 * Set the ArrayList<HalfEdgeDataStructure> to modelList.
-	 * @param modelList the modelList to set
-	 */
-	public void setModelList(ArrayList<StepPostp> modelList) {
-		this.modelList = modelList;
-	}
-
-} //end of this class
+} // end of this class
