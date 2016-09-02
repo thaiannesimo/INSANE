@@ -25,6 +25,15 @@
  */
 package br.ufmg.dees.insane.ui.rich.full;
 
+import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.ModelList;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLFile;
+
 import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileInputStream;
@@ -32,15 +41,6 @@ import java.io.ObjectInputStream;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
-
-import br.ufmg.dees.insane.commons.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLFile;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its

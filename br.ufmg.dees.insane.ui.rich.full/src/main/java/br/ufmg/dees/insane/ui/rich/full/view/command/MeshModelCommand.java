@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.ViewState;
-import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDegeneration;
+import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceDegeneration;
 import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;

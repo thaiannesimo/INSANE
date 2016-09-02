@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.full;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Container;
@@ -42,8 +44,6 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
-
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
  * This is a dialog to choose the elements combination to compose the meshModel.
@@ -74,7 +74,7 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
 		this.nVertex = nV;
 		this.nEdges = nEd;
 		this.nFaces = nFc;	
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", frame.getLocale());
     	this.w = 270;
     	init();
     	this.setTitle(bundle.getString("cmdParserGM_msg0"));

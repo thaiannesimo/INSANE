@@ -351,6 +351,7 @@
 	<xs:element name="Material">
 		<xs:complexType>
 			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element minOccurs="0" ref="Material"/>
 				<xs:element minOccurs="0" ref="Elasticity"/>
 				<xs:element minOccurs="0" ref="Elasticity2"/>
 				<xs:element minOccurs="0" ref="Elasticity11"/>

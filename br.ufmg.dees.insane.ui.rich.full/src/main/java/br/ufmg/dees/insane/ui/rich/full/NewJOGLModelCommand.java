@@ -25,6 +25,17 @@
  */
 package br.ufmg.dees.insane.ui.rich.full;
 
+import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.InsaneProperties;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.ModelList;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLFile;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLViewState;
+
 import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -33,17 +44,6 @@ import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
-
-import br.ufmg.dees.insane.commons.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.InsaneProperties;
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLFile;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLViewState;
 
 /**
  * @author Samuel Silva Penna
@@ -65,7 +65,7 @@ public class NewJOGLModelCommand implements Command {
 	 * Makes the model.
 	 */
 	public void execute() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", frame.getLocale());
 
 		if (ModelList.getModelList().size() == 0) {
 			fileChooser = new JFileChooser();

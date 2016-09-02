@@ -25,6 +25,18 @@
  */
 package br.ufmg.dees.insane.ui.rich.full;
 
+import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.InsaneProperties;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.ModelList;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geo.InternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLFile;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLViewState;
+
 import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -35,143 +47,136 @@ import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
-import br.ufmg.dees.insane.commons.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.InsaneProperties;
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geo.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLFile;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLViewState;
-
 /**
  * @author Samuel Silva Penna
  */
 public class NewJOGLFrameModelCommand implements Command {
 
-	private InsaneInterface parent;
-	private JFileChooser fileChooser;
-	private ResourceBundle bundle;
-	private JFrame frame;
-	private boolean hasDialog = false;
+  private InsaneInterface parent;
+  private JFileChooser fileChooser;
+  private ResourceBundle bundle;
+  private JFrame frame;
+  private boolean hasDialog = false;
 
-	/**
-	 * @param parent The InternalInterface
-	 */
-	public NewJOGLFrameModelCommand(InsaneInterface parent) {
-		this.parent = parent;
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
-	}
+  /**
+   * @param parent The InternalInterface
+   */
+  public NewJOGLFrameModelCommand(InsaneInterface parent) {
+    this.parent = parent;
+    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
+        parent.getLocale());
+  }
 
-	/**
-	 * @param parent The InternalInterface
-	 * @param frame The frame that calls this command and will be closed
-	 */
-	public NewJOGLFrameModelCommand(InsaneInterface parent, JFrame frame) {
-		this.parent = parent;
-		this.frame = frame;
-		this.hasDialog = true;
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
-	}
+  /**
+   * @param parent The InternalInterface
+   * @param frame The frame that calls this command and will be closed
+   */
+  public NewJOGLFrameModelCommand(InsaneInterface parent, JFrame frame) {
+    this.parent = parent;
+    this.frame = frame;
+    this.hasDialog = true;
+    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", frame.getLocale());
+  }
 
-	/**
-	 * Makes the model.
-	 */
-	public void execute() {
+  /**
+   * Makes the model.
+   */
+  public void execute() {
 
-		if (ModelList.getModelList().size() == 0) {
-			fileChooser = new JFileChooser();
-			String s = bundle.getString("dlgModelName_msg1");
-			fileChooser.setSelectedFile(new File(s));
-			fileChooser.setFileFilter(new ExtensionFileFilter("igeo", "INSANE-PREP Files"));
-			fileChooser.setDialogTitle(bundle.getString("dlgModelName_msg0"));
-			fileChooser.setApproveButtonText(bundle.getString("btnOk"));
+    if (ModelList.getModelList().size() == 0) {
+      fileChooser = new JFileChooser();
+      String s = bundle.getString("dlgModelName_msg1");
+      fileChooser.setSelectedFile(new File(s));
+      fileChooser.setFileFilter(new ExtensionFileFilter("igeo", "INSANE-PREP Files"));
+      fileChooser.setDialogTitle(bundle.getString("dlgModelName_msg0"));
+      fileChooser.setApproveButtonText(bundle.getString("btnOk"));
 
-			int optionButton = fileChooser.showDialog(parent, null);
+      int optionButton = fileChooser.showDialog(parent, null);
 
-			if (optionButton == JFileChooser.APPROVE_OPTION) {
-				File file = fileChooser.getSelectedFile();
-				if (file.exists() && file.isFile() && file.canRead()) {
-					JOptionPane.showMessageDialog(parent, bundle.getString("dlgModelName_msg7"), bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
-				} else {
-					String modelName = fileChooser.getSelectedFile().getName();
-					String path = fileChooser.getSelectedFile().getPath();
-					parent.setPath(path);
+      if (optionButton == JFileChooser.APPROVE_OPTION) {
+        File file = fileChooser.getSelectedFile();
+        if (file.exists() && file.isFile() && file.canRead()) {
+          JOptionPane.showMessageDialog(parent, bundle.getString("dlgModelName_msg7"),
+              bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
+        } else {
+          String modelName = fileChooser.getSelectedFile().getName();
+          String path = fileChooser.getSelectedFile().getPath();
+          parent.setPath(path);
 
-					FramedStaticLinearInternalInterfaceGeoJOGL intFrame = new FramedStaticLinearInternalInterfaceGeoJOGL();
-					intFrame.setPath(path);
-					intFrame.setModelName(modelName);
+          FramedStaticLinearInternalInterfaceGeoJOGL intFrame = new FramedStaticLinearInternalInterfaceGeoJOGL();
+          intFrame.setPath(path);
+          intFrame.setModelName(modelName);
 
-					parent.addInternalFrame(intFrame);
-					((FramedStaticLinearInternalInterfaceGeoJOGL) intFrame).getModel().setId(modelName);
-					parent.getItemSave().setVisible(true);
-					parent.getItemSaveAs().setVisible(true);
+          parent.addInternalFrame(intFrame);
+          ((FramedStaticLinearInternalInterfaceGeoJOGL) intFrame).getModel().setId(modelName);
+          parent.getItemSave().setVisible(true);
+          parent.getItemSaveAs().setVisible(true);
 
-					// Saving the model.
-					save(intFrame, path, modelName);
+          // Saving the model.
+          save(intFrame, path, modelName);
 
-					// Opening a dialog to set the limits.
-//					GridSettingsDialog dlg = new GridSettingsDialog(intFrame);
-//					dlg.setVisible(true);
+          // Opening a dialog to set the limits.
+          // GridSettingsDialog dlg = new GridSettingsDialog(intFrame);
+          // dlg.setVisible(true);
 
-					if (hasDialog) {
-						this.frame.dispose();
-					}
-				}
-			}
-		}
-	}
+          if (hasDialog) {
+            this.frame.dispose();
+          }
+        }
+      }
+    }
+  }
 
-	/**
-	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
-	 * @param parent interface
-	 * @param path path
-	 * @param label label
-	 */
-	private void save(InternalInterfaceGeoJOGL parent, String path, String label) {
-		if (parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
-			try {
-				File modelFile = new File(path);
-				modelFile.mkdir();
+  /**
+   * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
+   * 
+   * @param parent interface
+   * @param path path
+   * @param label label
+   */
+  private void save(InternalInterfaceGeoJOGL parent, String path, String label) {
+    if (parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
+      try {
+        File modelFile = new File(path);
+        modelFile.mkdir();
 
-				FileOutputStream serialStream = new FileOutputStream(path + File.separator + label + ".igeo");
-				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
+        FileOutputStream serialStream = new FileOutputStream(
+            path + File.separator + label + ".igeo");
+        ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-				HalfEdgeDataStructure dataStructure = ((IView) parent.getView()).getController().getModel();
-				GeoJOGLViewState viewState = (GeoJOGLViewState) ((IView) parent.getView()).getViewState();
-				GeoJOGLFile geofile = new GeoJOGLFile(dataStructure, viewState);
+        HalfEdgeDataStructure dataStructure = ((IView) parent.getView()).getController().getModel();
+        GeoJOGLViewState viewState = (GeoJOGLViewState) ((IView) parent.getView()).getViewState();
+        GeoJOGLFile geofile = new GeoJOGLFile(dataStructure, viewState);
 
-				stream.writeObject(geofile);
-				serialStream.flush();
-				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + parent.getModelName());
-				stream.close();
-			} catch (Exception exc) {
-				Toolkit.getDefaultToolkit().beep();
-				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
-			}
-		}
-	}
+        stream.writeObject(geofile);
+        serialStream.flush();
+        parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + parent.getModelName());
+        stream.close();
+      } catch (Exception exc) {
+        Toolkit.getDefaultToolkit().beep();
+        JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message",
+            JOptionPane.ERROR_MESSAGE);
+      }
+    }
+  }
 
-	/**
-	 * Impossible to undo - Not implemented.
-	 */
-	public void undo() {
-	}
+  /**
+   * Impossible to undo - Not implemented.
+   */
+  public void undo() {
+  }
 
-	/**
-	 * Impossible to redo - Not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to redo - Not implemented.
+   */
+  public void redo() {
+  }
 
-	/**
-	 * @param frame the frame to set
-	 */
-	public void setFrame(InsaneInterface frame) {
-		this.parent = frame;
-	}
+  /**
+   * @param frame the frame to set
+   */
+  public void setFrame(InsaneInterface frame) {
+    this.parent = frame;
+  }
 
 }

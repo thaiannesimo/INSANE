@@ -23,7 +23,17 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.full;
+
+import br.ufmg.dees.insane.commons.CmdButton;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuildUpCommand;
+import br.ufmg.dees.insane.ui.rich.crosssection.view.command.OpenCrossSectionCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXMLCommand;
+import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
+import br.ufmg.dees.insane.xyzplot.view.command.LoadXyzPlotCommand;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -38,248 +48,249 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 
-import br.ufmg.dees.insane.commons.CmdButton;
-import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuildUpCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCommand;
-import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXMLCommand;
-import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
-import br.ufmg.dees.insane.xyzPlot.view.command.LoadXYZPlotCommand;
-
 /**
  * @author Samuel Silva Penna
  */
 public class NewStartMenuDialog extends JFrame {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private Color background = new Color(245, 245, 245);
+  private Color background = new Color(245, 245, 245);
 
-	// INSANE Models
-	private final CmdButton toolLinearFrameModels = new CmdButton();
-	private final CmdButton toolLinearPlaneModels = new CmdButton();
-	private final CmdButton toolLinarPreDefModels = new CmdButton();
-	private final CmdButton toolLinarDegenerationModels = new CmdButton();
+  // INSANE Models
+  private final CmdButton toolLinearFrameModels = new CmdButton();
+  private final CmdButton toolLinearPlaneModels = new CmdButton();
+  private final CmdButton toolLinarPreDefModels = new CmdButton();
+  private final CmdButton toolLinarDegenerationModels = new CmdButton();
 
-	// INSANE tools
-	private final CmdButton toolSolverFromFile = new CmdButton();
-	private final CmdButton toolPosFromFile = new CmdButton();
-	private final CmdButton toolXYZPlot = new CmdButton();
-	private final CmdButton logoAbout = new CmdButton();
+  // INSANE tools
+  private final CmdButton toolSolverFromFile = new CmdButton();
+  private final CmdButton toolPosFromFile = new CmdButton();
+  private final CmdButton toolXYZPlot = new CmdButton();
+  private final CmdButton logoAbout = new CmdButton();
 
-	private InsaneInterface frame;
-	private ResourceBundle bundle;
-	private JPanel panel;
+  private InsaneInterface frame;
+  private ResourceBundle bundle;
+  private JPanel panel;
 
-	/**
-	 * The default constructor.
-	 * 
-	 * @param frame the InsaneInterface.
-	 */
-	public NewStartMenuDialog(InsaneInterface frame) {
-		this.frame = frame;
-		this.setResizable(true);
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
-		initComponents();
-	}
+  /**
+   * The default constructor.
+   * 
+   * @param frame the InsaneInterface.
+   */
+  public NewStartMenuDialog(InsaneInterface frame) {
+    this.frame = frame;
+    this.setResizable(true);
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
+        frame.getLocale());
+    initComponents();
+  }
 
-	/** Initializes the components of the dialog. */
-	public void initComponents() {
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
+  /** Initializes the components of the dialog. */
+  public void initComponents() {
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
 
-		Dimension dim = new Dimension(475, 300);
-		this.setSize(dim);
-		this.setPreferredSize(dim);
-		this.setMaximumSize(dim);
-		this.setMinimumSize(dim);
+    Dimension dim = new Dimension(475, 300);
+    this.setSize(dim);
+    this.setPreferredSize(dim);
+    this.setMaximumSize(dim);
+    this.setMinimumSize(dim);
 
-		this.setResizable(false);
-		this.setTitle(bundle.getString("dlgNSMDTitle"));
-		this.setLocationRelativeTo(this.frame);
-		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    this.setResizable(false);
+    this.setTitle(bundle.getString("dlgNSMDTitle"));
+    this.setLocationRelativeTo(this.frame);
+    setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
-		getContentPane().setLayout(null);
-		getContentPane().setBackground(background);
+    getContentPane().setLayout(null);
+    getContentPane().setBackground(background);
 
-		// panel
-		panel = new JPanel();
-		panel.setLayout(null);
-		panel.setBounds(0, 0, 475, 300);
-		getContentPane().add(panel);
-		panel.setBackground(background);
+    // panel
+    panel = new JPanel();
+    panel.setLayout(null);
+    panel.setBounds(0, 0, 475, 300);
+    getContentPane().add(panel);
+    panel.setBackground(background);
 
-		// Static Linear Analysis of:
-		JLabel title1 = new JLabel("Analysis options:");
-		title1.setBounds(10, 5, 200, 20);
-		Font toolFont = new Font(Font.SERIF, Font.ITALIC, 12);
-		title1.setBackground(background);
-		Font titleFont = new Font(Font.SERIF, Font.BOLD, 12);
-		title1.setFont(titleFont);
-		panel.add(title1);
+    // Static Linear Analysis of:
+    JLabel title1 = new JLabel("Analysis options:");
+    title1.setBounds(10, 5, 200, 20);
+    Font toolFont = new Font(Font.SERIF, Font.ITALIC, 12);
+    title1.setBackground(background);
+    Font titleFont = new Font(Font.SERIF, Font.BOLD, 12);
+    title1.setFont(titleFont);
+    panel.add(title1);
 
-		// Frames
-		ImageIcon img11 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/frames.gif")));
-		this.toolLinearFrameModels.setIcon(img11);
-		this.toolLinearFrameModels.setToolTipText("Frame");
-		this.toolLinearFrameModels.setBounds(30, 30, 70, 70);
-		this.toolLinearFrameModels.setBackground(background);
-		this.toolLinearFrameModels.setBorderPainted(true);
-		// this.toolLinearFrameModels.setFocusable(false);
-		this.toolLinearFrameModels.setFont(toolFont);
-		this.toolLinearFrameModels.removeListeners();
-		this.toolLinearFrameModels.addActionListener(this.frame);
-		this.toolLinearFrameModels.setCommand(new NewJOGLFrameModelCommand(frame, this));
-		this.panel.add(this.toolLinearFrameModels);
+    // Frames
+    ImageIcon img11 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(
+        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/frames.gif")));
+    this.toolLinearFrameModels.setIcon(img11);
+    this.toolLinearFrameModels.setToolTipText("Frame");
+    this.toolLinearFrameModels.setBounds(30, 30, 70, 70);
+    this.toolLinearFrameModels.setBackground(background);
+    this.toolLinearFrameModels.setBorderPainted(true);
+    // this.toolLinearFrameModels.setFocusable(false);
+    this.toolLinearFrameModels.setFont(toolFont);
+    this.toolLinearFrameModels.removeListeners();
+    this.toolLinearFrameModels.addActionListener(this.frame);
+    this.toolLinearFrameModels.setCommand(new NewJOGLFrameModelCommand(frame, this));
+    this.panel.add(this.toolLinearFrameModels);
 
-		JLabel lb1 = new JLabel("Frame");
-		lb1.setBounds(30, 75, 150, 70);
-		this.panel.add(lb1);
+    JLabel lb1 = new JLabel("Frame");
+    lb1.setBounds(30, 75, 150, 70);
+    this.panel.add(lb1);
 
-		// Planes
-		ImageIcon img13 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/Planes.gif")));
-		this.toolLinearPlaneModels.setIcon(img13);
-		this.toolLinearPlaneModels.setToolTipText("Plane");
-		this.toolLinearPlaneModels.setBounds(145, 30, 70, 70);
-		this.toolLinearPlaneModels.setBackground(background);
-		this.toolLinearPlaneModels.setBorderPainted(true);
-		// this.toolLinearFrameModels.setFocusable(false);
-		this.toolLinearPlaneModels.setFont(toolFont);
-		this.toolLinearPlaneModels.removeListeners();
-		this.toolLinearPlaneModels.addActionListener(frame);
-		this.toolLinearPlaneModels.setEnabled(true);
-		this.toolLinearPlaneModels.setCommand(new OpenNewPlaneGeoModelCommand(frame, this)); // frame
-		this.panel.add(this.toolLinearPlaneModels);
+    // Planes
+    ImageIcon img13 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(
+        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/Planes.gif")));
+    this.toolLinearPlaneModels.setIcon(img13);
+    this.toolLinearPlaneModels.setToolTipText("Plane");
+    this.toolLinearPlaneModels.setBounds(145, 30, 70, 70);
+    this.toolLinearPlaneModels.setBackground(background);
+    this.toolLinearPlaneModels.setBorderPainted(true);
+    // this.toolLinearFrameModels.setFocusable(false);
+    this.toolLinearPlaneModels.setFont(toolFont);
+    this.toolLinearPlaneModels.removeListeners();
+    this.toolLinearPlaneModels.addActionListener(frame);
+    this.toolLinearPlaneModels.setEnabled(true);
+    this.toolLinearPlaneModels.setCommand(new OpenNewPlaneGeoModelCommand(frame, this)); // frame
+    this.panel.add(this.toolLinearPlaneModels);
 
-		JLabel lb2 = new JLabel("Plane");
-		lb2.setBounds(145, 75, 150, 70);
-		this.panel.add(lb2);
+    JLabel lb2 = new JLabel("Plane");
+    lb2.setBounds(145, 75, 150, 70);
+    this.panel.add(lb2);
 
-		// Predefined models
-		ImageIcon img12 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		this.toolLinarPreDefModels.setIcon(img12);
-		this.toolLinarPreDefModels.setToolTipText("Predefined");
-		this.toolLinarPreDefModels.setBounds(260, 30, 70, 70);
-		this.toolLinarPreDefModels.setBackground(background);
-		this.toolLinarPreDefModels.setBorderPainted(true);
-		// this.toolLinarPreDefModels.setFocusable(false);
-		this.toolLinarPreDefModels.setFont(toolFont);
-		this.toolLinarPreDefModels.removeListeners();
-		this.toolLinarPreDefModels.addActionListener(frame);
-		this.toolLinarPreDefModels.setEnabled(true);
-		this.toolLinarPreDefModels.setCommand(new OpenBuildUpCommand(frame, this));
-		this.panel.add(this.toolLinarPreDefModels);
+    // Predefined models
+    ImageIcon img12 = new ImageIcon(Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+    this.toolLinarPreDefModels.setIcon(img12);
+    this.toolLinarPreDefModels.setToolTipText("Predefined");
+    this.toolLinarPreDefModels.setBounds(260, 30, 70, 70);
+    this.toolLinarPreDefModels.setBackground(background);
+    this.toolLinarPreDefModels.setBorderPainted(true);
+    // this.toolLinarPreDefModels.setFocusable(false);
+    this.toolLinarPreDefModels.setFont(toolFont);
+    this.toolLinarPreDefModels.removeListeners();
+    this.toolLinarPreDefModels.addActionListener(frame);
+    this.toolLinarPreDefModels.setEnabled(true);
+    this.toolLinarPreDefModels.setCommand(new OpenBuildUpCommand(frame, this));
+    this.panel.add(this.toolLinarPreDefModels);
 
-		JLabel lb3 = new JLabel("Predefined");
-		lb3.setBounds(260, 75, 150, 70);
-		this.panel.add(lb3);	
+    JLabel lb3 = new JLabel("Predefined");
+    lb3.setBounds(260, 75, 150, 70);
+    this.panel.add(lb3);
 
-		// Other INSANE Tools:
-		JLabel title5 = new JLabel("Tools:");
-		title5.setBounds(10, 140, 300, 20);
-		title5.setBackground(background);
-		title5.setFont(titleFont);
-		this.panel.add(title5);
+    // Other INSANE Tools:
+    JLabel title5 = new JLabel("Tools:");
+    title5.setBounds(10, 140, 300, 20);
+    title5.setBackground(background);
+    title5.setFont(titleFont);
+    this.panel.add(title5);
 
-		// Solver from File
-		ImageIcon img53 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/ConsoleSolver.gif")));
-		this.toolSolverFromFile.setIcon(img53);
-		this.toolSolverFromFile.setToolTipText("Solver by file");
-		this.toolSolverFromFile.setBounds(30, 170, 70, 70);
-		this.toolSolverFromFile.setBackground(background);
-		this.toolSolverFromFile.setBorderPainted(true);
-		// this.toolSolverFromFile.setFocusable(false);
-		this.toolSolverFromFile.setFont(toolFont);
-		this.toolSolverFromFile.removeListeners();
-		this.toolSolverFromFile.addActionListener(frame);
-		this.toolSolverFromFile.setEnabled(true);
-		this.toolSolverFromFile.setCommand(new LoadSolverCommand(frame));
-		this.panel.add(this.toolSolverFromFile);
+    // Solver from File
+    ImageIcon img53 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader
+        .getSystemResource("br/ufmg/dees/insane/images/InitialDialog/ConsoleSolver.gif")));
+    this.toolSolverFromFile.setIcon(img53);
+    this.toolSolverFromFile.setToolTipText("Solver by file");
+    this.toolSolverFromFile.setBounds(30, 170, 70, 70);
+    this.toolSolverFromFile.setBackground(background);
+    this.toolSolverFromFile.setBorderPainted(true);
+    // this.toolSolverFromFile.setFocusable(false);
+    this.toolSolverFromFile.setFont(toolFont);
+    this.toolSolverFromFile.removeListeners();
+    this.toolSolverFromFile.addActionListener(frame);
+    this.toolSolverFromFile.setEnabled(true);
+    this.toolSolverFromFile.setCommand(new LoadSolverCommand(frame));
+    this.panel.add(this.toolSolverFromFile);
 
-		JLabel lb4 = new JLabel("Solver by file");
-		lb4.setBounds(30, 215, 150, 70);
-		this.panel.add(lb4);
+    JLabel lb4 = new JLabel("Solver by file");
+    lb4.setBounds(30, 215, 150, 70);
+    this.panel.add(lb4);
 
-		// Post Processor from File
-		ImageIcon img54 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/ViewRes.gif")));
-		this.toolPosFromFile.setIcon(img54);
-		this.toolPosFromFile.setToolTipText("View results");
-		this.toolPosFromFile.setBounds(145, 170, 70, 70);
-		this.toolPosFromFile.setBackground(background);
-		this.toolPosFromFile.setBorderPainted(true);
-		// this.toolPosFromFile.setFocusable(false);
-		this.toolPosFromFile.setFont(toolFont);
-		this.toolPosFromFile.removeListeners();
-		this.toolPosFromFile.addActionListener(frame);
-		this.toolPosFromFile.setEnabled(true);
-		this.toolPosFromFile.setCommand(new LoadPostpXMLCommand(frame));
-		this.panel.add(this.toolPosFromFile);
+    // Post Processor from File
+    ImageIcon img54 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(
+        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/ViewRes.gif")));
+    this.toolPosFromFile.setIcon(img54);
+    this.toolPosFromFile.setToolTipText("View results");
+    this.toolPosFromFile.setBounds(145, 170, 70, 70);
+    this.toolPosFromFile.setBackground(background);
+    this.toolPosFromFile.setBorderPainted(true);
+    // this.toolPosFromFile.setFocusable(false);
+    this.toolPosFromFile.setFont(toolFont);
+    this.toolPosFromFile.removeListeners();
+    this.toolPosFromFile.addActionListener(frame);
+    this.toolPosFromFile.setEnabled(true);
+    this.toolPosFromFile.setCommand(new LoadPostpXMLCommand(frame));
+    this.panel.add(this.toolPosFromFile);
 
-		JLabel lb5 = new JLabel("View results");
-		lb5.setBounds(145, 215, 150, 70);
-		this.panel.add(lb5);
+    JLabel lb5 = new JLabel("View results");
+    lb5.setBounds(145, 215, 150, 70);
+    this.panel.add(lb5);
 
-		// XYZPlot
-		ImageIcon img55 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/XYZPlotTool.gif")));
-		this.toolXYZPlot.setIcon(img55);
-		this.toolXYZPlot.setToolTipText("XYZPlot");
-		this.toolXYZPlot.setBounds(260, 170, 70, 70);
-		this.toolXYZPlot.setBackground(background);
-		this.toolXYZPlot.setBorderPainted(true);
-		// this.toolXYZPlot.setFocusable(false);
-		this.toolXYZPlot.setFont(toolFont);
-		this.toolXYZPlot.removeListeners();
-		this.toolXYZPlot.addActionListener(frame);
-		this.toolXYZPlot.setEnabled(true);
-		this.toolXYZPlot.setCommand(new LoadXYZPlotCommand(frame));
-		this.panel.add(this.toolXYZPlot);
+    // XYZPlot
+    ImageIcon img55 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(
+        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/XYZPlotTool.gif")));
+    this.toolXYZPlot.setIcon(img55);
+    this.toolXYZPlot.setToolTipText("XYZPlot");
+    this.toolXYZPlot.setBounds(260, 170, 70, 70);
+    this.toolXYZPlot.setBackground(background);
+    this.toolXYZPlot.setBorderPainted(true);
+    // this.toolXYZPlot.setFocusable(false);
+    this.toolXYZPlot.setFont(toolFont);
+    this.toolXYZPlot.removeListeners();
+    this.toolXYZPlot.addActionListener(frame);
+    this.toolXYZPlot.setEnabled(true);
+    this.toolXYZPlot.setCommand(new LoadXyzPlotCommand(frame));
+    this.panel.add(this.toolXYZPlot);
 
-		JLabel lb6 = new JLabel("XYZPlot");
-		lb6.setBounds(260, 215, 150, 70);
-		this.panel.add(lb6);		
-		
-		// Degeneration Models
-		ImageIcon img16 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DEGicon.gif")));
-//		ImageIcon img16 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Degeneration.gif")));
-		this.toolLinarDegenerationModels.setIcon(img16);
-		this.toolLinarDegenerationModels.setToolTipText("Degeneration models");
-		this.toolLinarDegenerationModels.setBounds(375, 170, 70, 70);
-		this.toolLinarDegenerationModels.setBackground(background);
-		this.toolLinarDegenerationModels.setBorderPainted(true);
-		// this.toolLinarDegenerationModels.setFocusable(false);
-		this.toolLinarDegenerationModels.setFont(toolFont);
-		this.toolLinarDegenerationModels.removeListeners();
-		this.toolLinarDegenerationModels.addActionListener(frame);
-		this.toolLinarDegenerationModels.setEnabled(true);
-		this.toolLinarDegenerationModels.setCommand(new OpenCrossSectionCommand(frame, this));
-		this.panel.add(this.toolLinarDegenerationModels);
+    JLabel lb6 = new JLabel("XYZPlot");
+    lb6.setBounds(260, 215, 150, 70);
+    this.panel.add(lb6);
 
-		JLabel lb7 = new JLabel("Cross section");
-		lb7.setBounds(375, 215, 150, 70);
-		this.panel.add(lb7);
+    // Degeneration Models
+    ImageIcon img16 = new ImageIcon(Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DEGicon.gif")));
+    // ImageIcon img16 = new
+    // ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Degeneration.gif")));
+    this.toolLinarDegenerationModels.setIcon(img16);
+    this.toolLinarDegenerationModels.setToolTipText("Degeneration models");
+    this.toolLinarDegenerationModels.setBounds(375, 170, 70, 70);
+    this.toolLinarDegenerationModels.setBackground(background);
+    this.toolLinarDegenerationModels.setBorderPainted(true);
+    // this.toolLinarDegenerationModels.setFocusable(false);
+    this.toolLinarDegenerationModels.setFont(toolFont);
+    this.toolLinarDegenerationModels.removeListeners();
+    this.toolLinarDegenerationModels.addActionListener(frame);
+    this.toolLinarDegenerationModels.setEnabled(true);
+    this.toolLinarDegenerationModels.setCommand(new OpenCrossSectionCommand(frame, this));
+    this.panel.add(this.toolLinarDegenerationModels);
 
-		//		Font font = new Font(Font.MONOSPACED, Font.PLAIN, 10);
-		//		JLabel lb7 = new JLabel("Universidade Federal de Minas Gerias");
-		//		lb7.setFont(font);
-		//		lb7.setBounds(340, 15, 250, 70);
-		//		this.panel.add(lb7);
+    JLabel lb7 = new JLabel("Cross section");
+    lb7.setBounds(375, 215, 150, 70);
+    this.panel.add(lb7);
 
-		ImageIcon img56 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/logoInit.gif")));
-		this.logoAbout.setIcon(img56);
-		//this.logoAbout.setToolTipText("About");
-		this.logoAbout.setBounds(375, 30, 90, 90);
-		this.logoAbout.setBackground(background);
-		this.logoAbout.setBorderPainted(false);
-		this.logoAbout.setFocusable(false);
-		this.logoAbout.setFont(toolFont);
-		this.logoAbout.removeListeners();
-		this.logoAbout.addActionListener(frame);
-		this.logoAbout.setEnabled(true);
-		this.logoAbout.setCommand(new DoesNothingCommand());
-		this.panel.add(this.logoAbout);
+    // Font font = new Font(Font.MONOSPACED, Font.PLAIN, 10);
+    // JLabel lb7 = new JLabel("Universidade Federal de Minas Gerias");
+    // lb7.setFont(font);
+    // lb7.setBounds(340, 15, 250, 70);
+    // this.panel.add(lb7);
 
+    ImageIcon img56 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(
+        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/logoInit.gif")));
+    this.logoAbout.setIcon(img56);
+    // this.logoAbout.setToolTipText("About");
+    this.logoAbout.setBounds(375, 30, 90, 90);
+    this.logoAbout.setBackground(background);
+    this.logoAbout.setBorderPainted(false);
+    this.logoAbout.setFocusable(false);
+    this.logoAbout.setFont(toolFont);
+    this.logoAbout.removeListeners();
+    this.logoAbout.addActionListener(frame);
+    this.logoAbout.setEnabled(true);
+    this.logoAbout.setCommand(new DoesNothingCommand());
+    this.panel.add(this.logoAbout);
 
-	}
+  }
 
 }

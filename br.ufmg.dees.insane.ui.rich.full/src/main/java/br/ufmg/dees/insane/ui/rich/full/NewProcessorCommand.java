@@ -23,13 +23,8 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.full;
-
-import java.io.File;
-import java.text.DecimalFormat;
-import java.util.ResourceBundle;
-
-import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.InsaneConstants;
@@ -37,12 +32,18 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.BuildFemModelCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
+
+import java.io.File;
+import java.text.DecimalFormat;
+import java.util.ResourceBundle;
+
+import javax.swing.JOptionPane;
 
 /**
  * This command calls a dialog to set processor parameters.
@@ -52,137 +53,145 @@ import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
  */
 public class NewProcessorCommand implements Command {
 
-	private InternalInterfaceAttributes intFrame;
-	private final InsaneInterface frame;
-	private ResourceBundle bundle;
-	private static int q = 0;
-	private DecimalFormat fmt = new DecimalFormat();
-	private File newdirPath;
+  private InternalInterfaceAttributes intFrame;
+  private final InsaneInterface frame;
+  private ResourceBundle bundle;
+  private static int q = 0;
+  private DecimalFormat fmt = new DecimalFormat();
+  private File newdirPath;
 
-	/**
-	 * This constructor receives frame.
-	 * 
-	 * @param owner The owner InsaneInterface
-	 */
-	public NewProcessorCommand(InsaneInterface owner) {
-		this.frame = owner;
-		fmt.applyPattern("00");
-	}
+  /**
+   * This constructor receives frame.
+   * 
+   * @param owner The owner InsaneInterface
+   */
+  public NewProcessorCommand(InsaneInterface owner) {
+    this.frame = owner;
+    fmt.applyPattern("00");
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		this.intFrame = (InternalInterfaceAttributes) this.frame.getActiveInternalFrame();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());		
-		
-		String msg = intFrame.getCombinable().verifyDataConsistency(((IView) intFrame.getView()).getController().getModel());		
+  /** {@inheritDoc} */
+  public void execute() {
+    this.intFrame = (InternalInterfaceAttributes) this.frame.getActiveInternalFrame();
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
+        frame.getLocale());
 
-		if (msg.equals("")) {
-			BuildFemModelCommand cmd = new BuildFemModelCommand(intFrame);
-			cmd.execute();
-			
-			NewProcessorDialog dlg = new NewProcessorDialog(intFrame);
-			
-			if (dlg.isOk()) {
-				q++;
-				this.intFrame.setCurrentProcessing(q);
-				newdirPath = new File(this.intFrame.getPath() + File.separator + "Processing-" + fmt.format(q));
-				if (newdirPath.mkdir()) {
-				}
-				
-				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_PROCESSOR);
-				
-				Model femModel = intFrame.getFemModel();
-				Solution solution = intFrame.getSolution();
-				
-				PersistenceAsXML persistence = new PersistenceAsXML();
-				persistence.setModel(femModel);
-				persistence.setSolution(solution);
-				persistence.init();
-				String path = newdirPath.getAbsolutePath();
-				String modelName = this.intFrame.getModelName() + "-Processing-" + String.valueOf(fmt.format(q));
-				persistence.setPath(path);
-				path += File.separator + modelName + ".xml";
-				persistence.fillFileFromModelInputData();
-				persistence.serializeTreeIntoXMLDocument(path);
-			
-				this.solver((FemModel) femModel, solution, (FemAssembler) solution.getAssembler());					
-			}
-		} else {
-			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdVerifyDataProblem") + "\n\n" + msg, bundle.getString("warning"), JOptionPane.ERROR_MESSAGE);
-		}		
-	}
+    String msg = intFrame.getCombinable()
+        .verifyDataConsistency(((IView) intFrame.getView()).getController().getModel());
 
-	/**
-	 * Solve the model.
-	 * @param femModel The FemModel
-	 * @param solution The Solution
-	 * @param femAssembler assembler
-	 */
-	private void solver(FemModel femModel, Solution solution, FemAssembler femAssembler) {
-		int nError = 0;
+    if (msg.equals("")) {
+      BuildFemModelCommand cmd = new BuildFemModelCommand(intFrame);
+      cmd.execute();
 
-		PersistenceAsXML pXML = new PersistenceAsXML();
-		pXML.setModel(femModel);
-		pXML.setSolution(solution);
-		String path = newdirPath.getAbsolutePath();
-		String modelName = this.intFrame.getModelName();
-		pXML.setPath(path);
-		String m = "";
-		if (modelName.contains(".")) {
-			m = modelName.substring(0, modelName.indexOf("."));
-		} else {
-			m = modelName;
-		}
-		
-		m += "-Processing-" + String.valueOf(fmt.format(q));
+      NewProcessorDialog dlg = new NewProcessorDialog(intFrame);
 
-		pXML.setFileName(m);
+      if (dlg.isOk()) {
+        q++;
+        this.intFrame.setCurrentProcessing(q);
+        newdirPath = new File(
+            this.intFrame.getPath() + File.separator + "Processing-" + fmt.format(q));
+        if (newdirPath.mkdir()) {
+        }
 
-		final ShowConsoleWriter console = new ShowConsoleWriter(frame, pXML);
-		final Thread t1 = new Thread(console);
-		final InnerSolver s = new InnerSolver(pXML, femAssembler, intFrame);
-		console.setCurrentThread(s);
-		t1.start();
-		s.start();
-		Thread n = new Thread() {
+        frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_PROCESSOR);
 
-			@Override
-			public void run() {
-				long startTime = System.currentTimeMillis();
-				String str = "Start solve.";
-				console.getConsole().getTextArea().append(str + "\n\n");
-				while (s.isAlive()) {
-					try {
-						sleep(100);
-					} catch (InterruptedException e) {
-						e.printStackTrace();
-					}
-				}
-				long endTime = System.currentTimeMillis();
-				double dif = (endTime - startTime) / 1000.0;
-				console.getConsole().getTextArea().append("\nSolved in " + dif + " seconds.");
-				console.getConsole().getTextArea().append("\nEnd solve.");	
-				console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
-			}
-		};
-		n.start();
+        Model femModel = intFrame.getFemModel();
+        Solution solution = intFrame.getSolution();
 
-		if (nError == 0) {
-			frame.getStatusBar().getPostBtn().setEnabled(true);
+        PersistenceAsXML persistence = new PersistenceAsXML();
+        persistence.setModel(femModel);
+        persistence.setSolution(solution);
+        persistence.init();
+        String path = newdirPath.getAbsolutePath();
+        String modelName = this.intFrame.getModelName() + "-Processing-"
+            + String.valueOf(fmt.format(q));
+        persistence.setPath(path);
+        path += File.separator + modelName + ".xml";
+        persistence.fillFileFromModelInputData();
+        persistence.serializeTreeIntoXMLDocument(path);
 
-			String msg = bundle.getString("dlgProcessor_msg9");
-			frame.getStatusBar().addText(msg);
-			frame.setSolved(true);
-			intFrame.setFemModel(null);
-		}
-	}
-	
-	/** {@inheritDoc} */
-	public void undo() {
-	}
+        this.solver((FemModel) femModel, solution, (FemAssembler) solution.getAssembler());
+      }
+    } else {
+      JOptionPane.showMessageDialog(intFrame,
+          bundle.getString("cmdVerifyDataProblem") + "\n\n" + msg, bundle.getString("warning"),
+          JOptionPane.ERROR_MESSAGE);
+    }
+  }
 
-	/** {@inheritDoc} */
-	public void redo() {
-	}
+  /**
+   * Solve the model.
+   * 
+   * @param femModel The FemModel
+   * @param solution The Solution
+   * @param femAssembler assembler
+   */
+  private void solver(FemModel femModel, Solution solution, FemAssembler femAssembler) {
+    int nError = 0;
+
+    PersistenceAsXML pXML = new PersistenceAsXML();
+    pXML.setModel(femModel);
+    pXML.setSolution(solution);
+    String path = newdirPath.getAbsolutePath();
+    String modelName = this.intFrame.getModelName();
+    pXML.setPath(path);
+    String m = "";
+    if (modelName.contains(".")) {
+      m = modelName.substring(0, modelName.indexOf("."));
+    } else {
+      m = modelName;
+    }
+
+    m += "-Processing-" + String.valueOf(fmt.format(q));
+
+    pXML.setFileName(m);
+
+    final ShowConsoleWriter console = new ShowConsoleWriter(frame, pXML);
+    final Thread t1 = new Thread(console);
+    final InnerSolver s = new InnerSolver(pXML, femAssembler, intFrame);
+    console.setCurrentThread(s);
+    t1.start();
+    s.start();
+    Thread n = new Thread() {
+
+      @Override
+      public void run() {
+        long startTime = System.currentTimeMillis();
+        String str = "Start solve.";
+        console.getConsole().getTextArea().append(str + "\n\n");
+        while (s.isAlive()) {
+          try {
+            sleep(100);
+          } catch (InterruptedException e) {
+            e.printStackTrace();
+          }
+        }
+        long endTime = System.currentTimeMillis();
+        double dif = (endTime - startTime) / 1000.0;
+        console.getConsole().getTextArea().append("\nSolved in " + dif + " seconds.");
+        console.getConsole().getTextArea().append("\nEnd solve.");
+        console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(
+            console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
+      }
+    };
+    n.start();
+
+    if (nError == 0) {
+      frame.getStatusBar().getPostBtn().setEnabled(true);
+
+      String msg = bundle.getString("dlgProcessor_msg9");
+      frame.getStatusBar().addText(msg);
+      frame.setSolved(true);
+      intFrame.setFemModel(null);
+    }
+  }
+
+  /** {@inheritDoc} */
+  public void undo() {
+  }
+
+  /** {@inheritDoc} */
+  public void redo() {
+  }
 
 }

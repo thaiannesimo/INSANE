@@ -25,13 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.rich.full;
 
-import java.awt.Toolkit;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.ObjectOutputStream;
-
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DrawBuildedUpBeamCommand;
@@ -39,11 +32,18 @@ import br.ufmg.dees.insane.commons.command.DrawBuildedUpGridCommand;
 import br.ufmg.dees.insane.commons.command.DrawBuildedUpTrussCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geo.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLFile;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLViewState;
+
+import java.awt.Toolkit;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.ObjectOutputStream;
+
+import javax.swing.JOptionPane;
 
 /**
  * BuildedUpChooseCommand.

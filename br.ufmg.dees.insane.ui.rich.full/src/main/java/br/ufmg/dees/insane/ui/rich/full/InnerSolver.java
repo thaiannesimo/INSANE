@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.ui.rich.full;
 
-import java.util.Iterator;
-
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+
+import java.util.Iterator;
 
 /**
  * @author Samuel Silva Penna

@@ -25,6 +25,12 @@
  */
 package br.ufmg.dees.insane.ui.rich.full;
 
+import br.ufmg.dees.insane.commons.CmdButton;
+import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -46,12 +52,6 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-
-import br.ufmg.dees.insane.commons.CmdButton;
-import br.ufmg.dees.insane.commons.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
  * NewFrameGeoModelDialog - Initial Dialog for Framed Analysis Choose.
@@ -84,7 +84,7 @@ public class NewFrameGeoModelDialog extends JDialog implements ActionListener {
 	public NewFrameGeoModelDialog(InsaneInterface parent) {
 		this.frame = parent;
 		this.dlg = this;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", frame.getLocale());
 		this.w = 900;
 		this.getCommands();
 		init();
