@@ -23,165 +23,171 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.util.statistics;
+
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunction;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunction;
-
 /**
  * A class representing a spatial average.
+ * 
  * @author Samuel Silva Penna
  * @since October 2010 (12/10/2010)
  */
 public class SpatialAverage {
 
-	private IPoint3d origin;
-	private ArrayList<IPoint3d> points;
-	private ArrayList<Object> values;
-	private ArrayList<Object> weight;
-	private DistributionFunction distributionFunction;
+  private IPoint3d origin;
+  private ArrayList<IPoint3d> points;
+  private ArrayList<Object> values;
+  private ArrayList<Object> weight;
+  private DistributionFunction distributionFunction;
 
-	/**
-	 * The constructor of this class..
-	 */
-	public SpatialAverage() {
+  /**
+   * The constructor of this class..
+   */
+  public SpatialAverage() {
 
-	}
+  }
 
-	/**
-	 * @return the vector containing the average values.
-	 */
-	public IVector getSpatialAverageVector() {
-		IVector average = new IVector(((IVector) values.get(0)).getSize());
-		// double volume = 0.0;
-		double volume = this.getVolume();
-		for (int i = 0; i < this.points.size(); i++) {
-			IPoint3d s = points.get(i);
-			IVector v = new IVector((IVector) values.get(i));
-			distributionFunction.setOrigin(this.getOrigin());
-			double alpha = distributionFunction.getValue(s);
-			double w = (Double) this.getWeight().get(i);
-			v.scale(alpha * w / volume);
-			average.add(v);
-			// volume+=alpha*w;
-		}
-		// average.scale(1.0/volume);
+  /**
+   * @return the vector containing the average values.
+   */
+  public IVector getSpatialAverageVector() {
+    IVector average = new IVector(((IVector) values.get(0)).getSize());
+    // double volume = 0.0;
+    double volume = this.getVolume();
+    for (int i = 0; i < this.points.size(); i++) {
+      IPoint3d s = points.get(i);
+      IVector v = new IVector((IVector) values.get(i));
+      distributionFunction.setOrigin(this.getOrigin());
+      double alpha = distributionFunction.getValue(s);
+      double w = (Double) this.getWeight().get(i);
+      v.scale(alpha * w / volume);
+      average.add(v);
+      // volume+=alpha*w;
+    }
+    // average.scale(1.0/volume);
 
-		return average;
-	}
+    return average;
+  }
 
-	/**
-	 * @return the vector containing the average values.
-	 */
-	public IMatrix getSpatialAverageMatrix() {
-		IMatrix aux = ((IMatrix) values.get(0));
-		IMatrix average = new IMatrix(aux.getNumRow(), aux.getNumCol());
-		double volume = 0.0;
-		for (int i = 0; i < this.points.size(); i++) {
-			IPoint3d s = points.get(i);
-			IMatrix v = new IMatrix((IMatrix) values.get(i));
-			distributionFunction.setOrigin(this.getOrigin());
-			double alpha = distributionFunction.getValue(s);
-			double w = (Double) this.getWeight().get(i);
-			v.scale(alpha * w);
-			average.add(v);
-			volume += alpha * w;
-		}
-		average.scale(1.0 / volume);
-		return average;
-	}
+  /**
+   * @return the vector containing the average values.
+   */
+  public IMatrix getSpatialAverageMatrix() {
+    IMatrix aux = ((IMatrix) values.get(0));
+    IMatrix average = new IMatrix(aux.getNumRow(), aux.getNumCol());
+    double volume = 0.0;
+    for (int i = 0; i < this.points.size(); i++) {
+      IPoint3d s = points.get(i);
+      IMatrix v = new IMatrix((IMatrix) values.get(i));
+      distributionFunction.setOrigin(this.getOrigin());
+      double alpha = distributionFunction.getValue(s);
+      double w = (Double) this.getWeight().get(i);
+      v.scale(alpha * w);
+      average.add(v);
+      volume += alpha * w;
+    }
+    average.scale(1.0 / volume);
+    return average;
+  }
 
-	/**
-	 * @return the volume of the spatial distribution.
-	 */
-	public double getVolume() {
-		double volume = 0.0;
-		for (int i = 0; i < this.points.size(); i++) {
-			IPoint3d s = points.get(i);
-			distributionFunction.setOrigin(this.getOrigin());
-			double alpha = distributionFunction.getValue(s);
-			double w = (Double) this.getWeight().get(i);
-			volume += alpha * w;
-		}
-		return volume;
-	}
+  /**
+   * @return the volume of the spatial distribution.
+   */
+  public double getVolume() {
+    double volume = 0.0;
+    for (int i = 0; i < this.points.size(); i++) {
+      IPoint3d s = points.get(i);
+      distributionFunction.setOrigin(this.getOrigin());
+      double alpha = distributionFunction.getValue(s);
+      double w = (Double) this.getWeight().get(i);
+      volume += alpha * w;
+    }
+    return volume;
+  }
 
-	/**
-	 * Return the IPoint3d.
-	 * @return the origin the IPoint3d.
-	 */
-	public IPoint3d getOrigin() {
-		return origin;
-	}
+  /**
+   * Return the IPoint3d.
+   * 
+   * @return the origin the IPoint3d.
+   */
+  public IPoint3d getOrigin() {
+    return origin;
+  }
 
-	/**
-	 * Set the IPoint3d to origin.
-	 * @param origin the origin to set
-	 */
-	public void setOrigin(IPoint3d origin) {
-		this.origin = origin;
-	}
+  /**
+   * Set the IPoint3d to origin.
+   * 
+   * @param origin the origin to set
+   */
+  public void setOrigin(IPoint3d origin) {
+    this.origin = origin;
+  }
 
-	/**
-	 * Return the Alpha.
-	 * @return the distributionFunction the Alpha.
-	 */
-	public DistributionFunction getDistributionFunction() {
-		return distributionFunction;
-	}
+  /**
+   * Return the Alpha.
+   * 
+   * @return the distributionFunction the Alpha.
+   */
+  public DistributionFunction getDistributionFunction() {
+    return distributionFunction;
+  }
 
-	/**
-	 * Set the Alpha to distributionFunction.
-	 * @param distributionFunction the distributionFunction to set
-	 */
-	public void setDistributionFunction(DistributionFunction distributionFunction) {
-		this.distributionFunction = distributionFunction;
-	}
+  /**
+   * Set the Alpha to distributionFunction.
+   * 
+   * @param distributionFunction the distributionFunction to set
+   */
+  public void setDistributionFunction(DistributionFunction distributionFunction) {
+    this.distributionFunction = distributionFunction;
+  }
 
-	/**
-	 * @return the points
-	 */
-	public ArrayList<IPoint3d> getPoints() {
-		return points;
-	}
+  /**
+   * @return the points
+   */
+  public ArrayList<IPoint3d> getPoints() {
+    return points;
+  }
 
-	/**
-	 * @param points the points to set
-	 */
-	public void setPoints(ArrayList<IPoint3d> points) {
-		this.points = points;
-	}
+  /**
+   * @param points the points to set
+   */
+  public void setPoints(ArrayList<IPoint3d> points) {
+    this.points = points;
+  }
 
-	/**
-	 * @return the values
-	 */
-	public ArrayList<Object> getValues() {
-		return values;
-	}
+  /**
+   * @return the values
+   */
+  public ArrayList<Object> getValues() {
+    return values;
+  }
 
-	/**
-	 * @param values the values to set
-	 */
-	public void setValues(ArrayList<Object> values) {
-		this.values = values;
-	}
+  /**
+   * @param values the values to set
+   */
+  public void setValues(ArrayList<Object> values) {
+    this.values = values;
+  }
 
-	/**
-	 * @return the weight
-	 */
-	public ArrayList<Object> getWeight() {
-		return weight;
-	}
+  /**
+   * @return the weight
+   */
+  public ArrayList<Object> getWeight() {
+    return weight;
+  }
 
-	/**
-	 * @param weight the weight to set
-	 */
-	public void setWeight(ArrayList<Object> weight) {
-		this.weight = weight;
-	}
+  /**
+   * @param weight the weight to set
+   */
+  public void setWeight(ArrayList<Object> weight) {
+    this.weight = weight;
+  }
 
 }

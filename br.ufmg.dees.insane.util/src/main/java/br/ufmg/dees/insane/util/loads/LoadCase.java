@@ -23,104 +23,108 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.util.loads;
+
+import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
-
 /**
  * A class representing a load case.
+ * 
  * @author Roque Pitangueira, Flavio Fonseca
  * @since 2006, last modified October 2007
  */
 public class LoadCase implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private String label;
-	private Loading loadings;
-	private boolean isIncremental;
-	private ScalarFunction function;
+  private String label;
+  private Loading loadings;
+  private boolean isIncremental;
+  private ScalarFunction function;
 
-	/**
-	 * The constructor of this class.
-	 * @param label label.
-	 */
-	public LoadCase(String label) {
-		this.label = label;
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param label label.
+   */
+  public LoadCase(String label) {
+    this.label = label;
+  }
 
-	/**
-	 * The constructor of this class..
-	 */
-	public LoadCase() {
+  /**
+   * The constructor of this class..
+   */
+  public LoadCase() {
 
-	}
+  }
 
-	/**
-	 * @return Returns the factor.
-	 */
-	public ScalarFunction getScalarFunction() {
-		return function;
-	}
+  /**
+   * @return Returns the factor.
+   */
+  public ScalarFunction getScalarFunction() {
+    return function;
+  }
 
-	/**
-	 * @param function The function to set.
-	 */
-	public void setScalarFunction(ScalarFunction function) {
-		this.function = function;
-	}
+  /**
+   * @param function The function to set.
+   */
+  public void setScalarFunction(ScalarFunction function) {
+    this.function = function;
+  }
 
-	/**
-	 * @return Returns the isIncremental.
-	 */
-	public boolean isIncremental() {
-		return isIncremental;
-	}
+  /**
+   * @return Returns the isIncremental.
+   */
+  public boolean isIncremental() {
+    return isIncremental;
+  }
 
-	/**
-	 * @param isIncremental The isIncremental to set.
-	 */
-	public void setIsIncremental(boolean isIncremental) {
-		this.isIncremental = isIncremental;
-	}
+  /**
+   * @param isIncremental The isIncremental to set.
+   */
+  public void setIsIncremental(boolean isIncremental) {
+    this.isIncremental = isIncremental;
+  }
 
-	/**
-	 * @return Returns the label.
-	 */
-	public String getLabel() {
-		return label;
-	}
+  /**
+   * @return Returns the label.
+   */
+  public String getLabel() {
+    return label;
+  }
 
-	/**
-	 * @param label The label to set.
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+  /**
+   * @param label The label to set.
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-	/**
-	 * Returns the value of the scalar function in the time given.
-	 * @param time The time in which the function will be evaluated.
-	 * @return The value of the scalar function in the time given.
-	 */
-	public double getValue(double time) {
-		return function.getValue(time);
-	}
+  /**
+   * Returns the value of the scalar function in the time given.
+   * 
+   * @param time The time in which the function will be evaluated.
+   * @return The value of the scalar function in the time given.
+   */
+  public double getValue(double time) {
+    return function.getValue(time);
+  }
 
-	/**
-	 * @return the loadings
-	 */
-	public Loading getLoading() {
-		return loadings;
-	}
+  /**
+   * @return the loadings
+   */
+  public Loading getLoading() {
+    return loadings;
+  }
 
-	/**
-	 * @param loadings the loadings to set
-	 */
-	public void setLoading(Loading loadings) {
-		this.loadings = loadings;
-	}
+  /**
+   * @param loadings the loadings to set
+   */
+  public void setLoading(Loading loadings) {
+    this.loadings = loadings;
+  }
 
 }

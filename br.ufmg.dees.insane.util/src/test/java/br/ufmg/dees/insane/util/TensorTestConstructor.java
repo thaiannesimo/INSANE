@@ -3,7 +3,8 @@
  */
 package br.ufmg.dees.insane.util;
 
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
 import junit.framework.TestCase;
 
 /**
@@ -20,14 +21,14 @@ public class TensorTestConstructor extends TestCase {
 	}
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#Tensor(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#Tensor(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
 	 */
 	public void testTensorTensor() {
 //		fail("Not yet implemented");
 	}
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#Tensor(int)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#Tensor(int)}.
 	 */
 	public void testTensorInt() {
 		
@@ -65,14 +66,14 @@ public class TensorTestConstructor extends TestCase {
 	}
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#Tensor(double)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#Tensor(double)}.
 	 */
 	public void testTensorDouble() {
 //		fail("Not yet implemented");
 	}
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#Tensor(int, int)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#Tensor(int, int)}.
 	 */
 	public void testTensorIntInt() {
 
@@ -109,7 +110,7 @@ public class TensorTestConstructor extends TestCase {
 	}
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#Tensor(int, int[])}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#Tensor(int, int[])}.
 	 */
 	public void testTensorIntIntArray() {
 

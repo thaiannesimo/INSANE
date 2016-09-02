@@ -25,8 +25,9 @@
  */
 package br.ufmg.dees.insane.util.xfem;
 
-import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
 import junit.framework.TestCase;
 
 /**

@@ -25,9 +25,9 @@
  */
 package br.ufmg.dees.insane.util.geometry;
 
-import java.io.Serializable;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import java.io.Serializable;
 
 /**
  * A class representing a circle.

@@ -26,10 +26,11 @@
 package br.ufmg.dees.insane.util.statistics;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.statistics.distributionFunction.BellDistribution;
-import br.ufmg.dees.insane.util.statistics.distributionFunction.GaussianDistribution;
-import br.ufmg.dees.insane.util.statistics.distributionFunction.LinearDistribution;
-import br.ufmg.dees.insane.util.statistics.distributionFunction.StepDistribution;
+import br.ufmg.dees.insane.util.statistics.distributionfunction.BellDistribution;
+import br.ufmg.dees.insane.util.statistics.distributionfunction.GaussianDistribution;
+import br.ufmg.dees.insane.util.statistics.distributionfunction.LinearDistribution;
+import br.ufmg.dees.insane.util.statistics.distributionfunction.StepDistribution;
+
 import junit.framework.TestCase;
 
 /**

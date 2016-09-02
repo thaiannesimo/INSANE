@@ -3,7 +3,8 @@
  */
 package br.ufmg.dees.insane.util;
 
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
 import junit.framework.TestCase;
 
 /**
@@ -20,7 +21,7 @@ public class TensorTestDotProducts extends TestCase {
 	}
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#iDOTi(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#iDOTi(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
 	 */
 	public void testIDOTiTensor() {
 		
@@ -44,7 +45,7 @@ public class TensorTestDotProducts extends TestCase {
 
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#iDOTij(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#iDOTij(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
 	 */
 	public void testIDOTijTensor() {
 		
@@ -74,7 +75,7 @@ public class TensorTestDotProducts extends TestCase {
 
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#iDOTijk(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#iDOTijk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
 	 */
 	public void testIDOTijkTensor() {
 		
@@ -106,7 +107,7 @@ public class TensorTestDotProducts extends TestCase {
 
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#iDOTijkl(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#iDOTijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
 	 */
 	public void testIDOTijklTensor() {
 		
@@ -155,7 +156,7 @@ public class TensorTestDotProducts extends TestCase {
 
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#ijDOTj(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijDOTj(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
 	 */
 	public void testIjDOTjTensor() {
 		
@@ -185,7 +186,7 @@ public class TensorTestDotProducts extends TestCase {
 	}
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#ijDOTij(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijDOTij(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
 	 */
 	public void testIjDOTijTensor() {
 		System.out.println("-------------------------------------------------");
@@ -210,7 +211,7 @@ public class TensorTestDotProducts extends TestCase {
 	}
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#ijDOTijk(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijDOTijk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
 	 */
 	public void testIjDOTijkTensor() {
 		
@@ -246,7 +247,7 @@ public class TensorTestDotProducts extends TestCase {
 
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#ijDOTijkl(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijDOTijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
 	 */
 	public void testIjDOTijklTensor() {
 		
@@ -278,7 +279,7 @@ public class TensorTestDotProducts extends TestCase {
 
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#nmDOTnmijkl(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#nmDOTnmijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
 	 */
 	public void testNmDOTnmijklTensor() {
 		System.out.println("-------------------------------------------------");
@@ -400,7 +401,7 @@ public class TensorTestDotProducts extends TestCase {
 
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#ijkDOTk(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkDOTk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
 	 */
 	public void testIjkDOTkTensor() {
 		System.out.println("-------------------------------------------------");
@@ -430,7 +431,7 @@ public class TensorTestDotProducts extends TestCase {
 
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#ijkDOTjk(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkDOTjk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
 	 */
 	public void testIjkDOTjkTensor() {
 		System.out.println("-------------------------------------------------");
@@ -462,7 +463,7 @@ public class TensorTestDotProducts extends TestCase {
 	}
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#ijkDOTijk(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkDOTijk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
 	 */
 	public void testIjkDOTijkTensor() {
 		System.out.println("-------------------------------------------------");
@@ -492,7 +493,7 @@ public class TensorTestDotProducts extends TestCase {
 
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#ijkDOTijkl(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkDOTijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
 	 */
 	public void testIjkDOTijklTensor() {
 		System.out.println("-------------------------------------------------");
@@ -524,7 +525,7 @@ public class TensorTestDotProducts extends TestCase {
 
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#ijklDOT2l(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijklDOT2l(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
 	 */
 	public void testIjklDOTlTensor() {
 		System.out.println("-------------------------------------------------");
@@ -572,7 +573,7 @@ public class TensorTestDotProducts extends TestCase {
 
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#ijklDOTkl(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijklDOTkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
 	 */
 	public void testIjklDOTklTensor() {
 		System.out.println("-------------------------------------------------");
@@ -616,7 +617,7 @@ public class TensorTestDotProducts extends TestCase {
 
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#ijklDOTjkl(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijklDOTjkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
 	 */
 	public void testIjklDOTjklTensor() {
 		System.out.println("-------------------------------------------------");
@@ -667,7 +668,7 @@ public class TensorTestDotProducts extends TestCase {
 
 
 	/**
-	 * Test method for {@link br.ufmg.dees.insane.util.linearAlgebra.Tensor#ijklDOTijkl(br.ufmg.dees.insane.util.linearAlgebra.Tensor)}.
+	 * Test method for {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijklDOTijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
 	 */
 	public void testIjklDOTijklTensor() {
 		

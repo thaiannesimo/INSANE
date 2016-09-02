@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.util.values;
 
 import java.io.Serializable;
@@ -31,94 +32,96 @@ import java.util.ListIterator;
 
 /**
  * Class representing a load combination.
+ * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since 2006
  */
 public class ValueCombination implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private String label;
-	private final ArrayList<ValueCase> valueCases = new ArrayList<ValueCase>();
+  private String label;
+  private final ArrayList<ValueCase> valueCases = new ArrayList<ValueCase>();
 
-	/**
-	 * This default constructor.
-	 */
-	public ValueCombination() {
+  /**
+   * This default constructor.
+   */
+  public ValueCombination() {
 
-	}
-	
-	/**
-	 * This constructor.
-	 * @param label the value combination label
-	 */
-	public ValueCombination(String label) {
-		this.label = label;
-	}
-	
-	/**
-	 * @return Returns the label.
-	 */
-	public String getLabel() {
-		return label;
-	}
+  }
 
-	/**
-	 * @param label The label to set.
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+  /**
+   * This constructor.
+   * 
+   * @param label the value combination label
+   */
+  public ValueCombination(String label) {
+    this.label = label;
+  }
 
-	/**
-	 * @return number of value cases
-	 */
-	public int getNumberOfValueCases() {
-		return (valueCases.size());
-	}
+  /**
+   * @return Returns the label.
+   */
+  public String getLabel() {
+    return label;
+  }
 
-	/**
-	 * @return value cases list
-	 */
-	public ArrayList<ValueCase> getValueCasesList() {
-		return (valueCases);
-	}
+  /**
+   * @param label The label to set.
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-	/**
-	 * @param a ValueCase label
-	 * @return value case with specified label
-	 */
-	public ValueCase getValueCase(String a) {
-		ValueCase lc;
-		ListIterator<ValueCase> lcs = valueCases.listIterator();
-		while (lcs.hasNext()) {
-			lc = lcs.next();
-			if (lc.getLabel().equals(a)) {
-				return (lc);
-			}
-		}
-		return (null);
-	}
+  /**
+   * @return number of value cases
+   */
+  public int getNumberOfValueCases() {
+    return (valueCases.size());
+  }
 
-	/**
-	 * @param lc ValueCase to add
-	 */
-	public void add(ValueCase lc) {
-		valueCases.add(lc);
-	}
+  /**
+   * @return value cases list
+   */
+  public ArrayList<ValueCase> getValueCasesList() {
+    return (valueCases);
+  }
 
-	/**
-	 * @param l ValueCase to remove
-	 */
-	public void remove(ValueCase l) {
-		ValueCase lc;
-		ListIterator<ValueCase> lcs = valueCases.listIterator();
-		while (lcs.hasNext()) {
-			lc = lcs.next();
-			if (lc.getLabel().equals(l.getLabel())) {
-				valueCases.remove(lc);
-			}
-		}
-	}
+  /**
+   * @param a ValueCase label
+   * @return value case with specified label
+   */
+  public ValueCase getValueCase(String a) {
+    ValueCase lc;
+    ListIterator<ValueCase> lcs = valueCases.listIterator();
+    while (lcs.hasNext()) {
+      lc = lcs.next();
+      if (lc.getLabel().equals(a)) {
+        return (lc);
+      }
+    }
+    return (null);
+  }
+
+  /**
+   * @param lc ValueCase to add
+   */
+  public void add(ValueCase lc) {
+    valueCases.add(lc);
+  }
+
+  /**
+   * @param l ValueCase to remove
+   */
+  public void remove(ValueCase l) {
+    ValueCase lc;
+    ListIterator<ValueCase> lcs = valueCases.listIterator();
+    while (lcs.hasNext()) {
+      lc = lcs.next();
+      if (lc.getLabel().equals(l.getLabel())) {
+        valueCases.remove(lc);
+      }
+    }
+  }
 
 }

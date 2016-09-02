@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.util.loads;
 
 import java.io.Serializable;
@@ -31,94 +32,96 @@ import java.util.ListIterator;
 
 /**
  * Class representing a load combination.
+ * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since 2006
  */
 public class LoadCombination implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private String label;
-	private final ArrayList<LoadCase> loadCases = new ArrayList<LoadCase>();
+  private String label;
+  private final ArrayList<LoadCase> loadCases = new ArrayList<LoadCase>();
 
-	/**
-	 * This default constructor.
-	 */
-	public LoadCombination() {
+  /**
+   * This default constructor.
+   */
+  public LoadCombination() {
 
-	}
-	
-	/**
-	 * This constructor.
-	 * @param label the load combination label
-	 */
-	public LoadCombination(String label) {
-		this.label = label;
-	}
-	
-	/**
-	 * @return Returns the label.
-	 */
-	public String getLabel() {
-		return label;
-	}
+  }
 
-	/**
-	 * @param label The label to set.
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+  /**
+   * This constructor.
+   * 
+   * @param label the load combination label
+   */
+  public LoadCombination(String label) {
+    this.label = label;
+  }
 
-	/**
-	 * @return number of load cases
-	 */
-	public int getNumberOfLoadCases() {
-		return (loadCases.size());
-	}
+  /**
+   * @return Returns the label.
+   */
+  public String getLabel() {
+    return label;
+  }
 
-	/**
-	 * @return load cases list
-	 */
-	public ArrayList<LoadCase> getLoadCasesList() {
-		return (loadCases);
-	}
+  /**
+   * @param label The label to set.
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-	/**
-	 * @param a LoadCase label
-	 * @return load case with specified label
-	 */
-	public LoadCase getLoadCase(String a) {
-		LoadCase lc;
-		ListIterator<LoadCase> lcs = loadCases.listIterator();
-		while (lcs.hasNext()) {
-			lc = lcs.next();
-			if (lc.getLabel().equals(a)) {
-				return (lc);
-			}
-		}
-		return (null);
-	}
+  /**
+   * @return number of load cases
+   */
+  public int getNumberOfLoadCases() {
+    return (loadCases.size());
+  }
 
-	/**
-	 * @param lc LoadCase to add
-	 */
-	public void add(LoadCase lc) {
-		loadCases.add(lc);
-	}
+  /**
+   * @return load cases list
+   */
+  public ArrayList<LoadCase> getLoadCasesList() {
+    return (loadCases);
+  }
 
-	/**
-	 * @param l LoadCase to remove
-	 */
-	public void remove(LoadCase l) {
-		LoadCase lc;
-		ListIterator<LoadCase> lcs = loadCases.listIterator();
-		while (lcs.hasNext()) {
-			lc = lcs.next();
-			if (lc.getLabel().equals(l.getLabel())) {
-				loadCases.remove(lc);
-			}
-		}
-	}
+  /**
+   * @param a LoadCase label
+   * @return load case with specified label
+   */
+  public LoadCase getLoadCase(String a) {
+    LoadCase lc;
+    ListIterator<LoadCase> lcs = loadCases.listIterator();
+    while (lcs.hasNext()) {
+      lc = lcs.next();
+      if (lc.getLabel().equals(a)) {
+        return (lc);
+      }
+    }
+    return (null);
+  }
+
+  /**
+   * @param lc LoadCase to add
+   */
+  public void add(LoadCase lc) {
+    loadCases.add(lc);
+  }
+
+  /**
+   * @param l LoadCase to remove
+   */
+  public void remove(LoadCase l) {
+    LoadCase lc;
+    ListIterator<LoadCase> lcs = loadCases.listIterator();
+    while (lcs.hasNext()) {
+      lc = lcs.next();
+      if (lc.getLabel().equals(l.getLabel())) {
+        loadCases.remove(lc);
+      }
+    }
+  }
 
 }

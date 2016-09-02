@@ -29,48 +29,47 @@ package br.ufmg.dees.insane.util.loads;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-
 /**
  * A class representing a load.
+ * 
  * @author Debora Cordeiro, Roque Pitangueira
  * @since 19/10/2009
  */
 public class DomainLoad implements Serializable {
-	
-   /**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
 
-	private String id;
-	private ArrayList<PointLoad> list;
-	
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * @return the list
-	 */
-	public ArrayList<PointLoad> getList() {
-		return list;
-	}
+  private String id;
+  private ArrayList<PointLoad> list;
 
-	/**
-	 * @param list the list to set
-	 */
-	public void setList(ArrayList<PointLoad> list) {
-		this.list = list;
-	}
-	
-	/**
-	 * @return the id
-	 */
-	public String getId() {
-		return id;
-	}
+  /**
+   * @return the list
+   */
+  public ArrayList<PointLoad> getList() {
+    return list;
+  }
 
-	/**
-	 * @param id the id to set
-	 */
-	public void setId(String id) {
-		this.id = id;
-	}
+  /**
+   * @param list the list to set
+   */
+  public void setList(ArrayList<PointLoad> list) {
+    this.list = list;
+  }
+
+  /**
+   * @return the id
+   */
+  public String getId() {
+    return id;
+  }
+
+  /**
+   * @param id the id to set
+   */
+  public void setId(String id) {
+    this.id = id;
+  }
 }

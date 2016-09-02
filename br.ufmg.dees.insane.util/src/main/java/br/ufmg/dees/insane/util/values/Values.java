@@ -26,164 +26,169 @@
 
 package br.ufmg.dees.insane.util.values;
 
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
-
 /**
  * A class representing a load.
+ * 
  * @author Debora Cordeiro, Roque Pitangueira, Phillipe Alves
  * @since 19/10/2009
  */
 public class Values implements Serializable {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
 
-	private String id;
+  private String id;
 
-	private HashMap<String, DoublePointValues> nodalValues;
-	private HashMap<String, ArrayList<DomainValue>> elementValues;
-	private HashMap<String, DoublePointValues> preStrains;
-	private HashMap<String, DoublePointValues> initialEquivalentNodalValues;
-	private HashMap<String, DoublePointValues> temperature;
+  private HashMap<String, DoublePointValues> nodalValues;
+  private HashMap<String, ArrayList<DomainValue>> elementValues;
+  private HashMap<String, DoublePointValues> preStrains;
+  private HashMap<String, DoublePointValues> initialEquivalentNodalValues;
+  private HashMap<String, DoublePointValues> temperature;
 
-	/**
-	 * The constructor.
-	 */
-	public Values() {
+  /**
+   * The constructor.
+   */
+  public Values() {
 
-	}
+  }
 
-	/**
-	 * The constructor.
-	 * @param id the values name
-	 */
-	public Values(String id) {
-		this.id = id;
-		this.nodalValues = new HashMap<String, DoublePointValues>();
-		this.elementValues = new HashMap<String, ArrayList<DomainValue>>();
-		this.preStrains = new HashMap<String, DoublePointValues>();
-		this.initialEquivalentNodalValues = new HashMap<String, DoublePointValues>();
-		this.temperature = new HashMap<String, DoublePointValues>();
-	}
+  /**
+   * The constructor.
+   * 
+   * @param id the values name
+   */
+  public Values(String id) {
+    this.id = id;
+    this.nodalValues = new HashMap<String, DoublePointValues>();
+    this.elementValues = new HashMap<String, ArrayList<DomainValue>>();
+    this.preStrains = new HashMap<String, DoublePointValues>();
+    this.initialEquivalentNodalValues = new HashMap<String, DoublePointValues>();
+    this.temperature = new HashMap<String, DoublePointValues>();
+  }
 
-	/**
-	 * @return the temperature
-	 */
-	public HashMap<String, DoublePointValues> getTemperature() {
-		return temperature;
-	}
+  /**
+   * @return the temperature
+   */
+  public HashMap<String, DoublePointValues> getTemperature() {
+    return temperature;
+  }
 
-	/**
-	 * @param temperature the temperature to set
-	 */
-	public void setTemperature(HashMap<String, DoublePointValues> temperature) {
-		this.temperature = temperature;
-	}
+  /**
+   * @param temperature the temperature to set
+   */
+  public void setTemperature(HashMap<String, DoublePointValues> temperature) {
+    this.temperature = temperature;
+  }
 
-	/**
-	 * The constructor.
-	 * @param id the values name
-	 * @param nodalLoads the nodal values
-	 * @param elementLoads the elements values
-	 */
-	public Values(String id, HashMap<String, DoublePointValues> nodalLoads, HashMap<String, ArrayList<DomainValue>> elementLoads) {
-		this.id = id;
-		this.nodalValues = nodalLoads;
-		this.elementValues = elementLoads;
-	}
+  /**
+   * The constructor.
+   * 
+   * @param id the values name
+   * @param nodalLoads the nodal values
+   * @param elementLoads the elements values
+   */
+  public Values(String id, HashMap<String, DoublePointValues> nodalLoads,
+      HashMap<String, ArrayList<DomainValue>> elementLoads) {
+    this.id = id;
+    this.nodalValues = nodalLoads;
+    this.elementValues = elementLoads;
+  }
 
-	/**
-	 * @param edgeLabel label
-	 * @param valueLabel label.
-	 * @return domain value.
-	 */
-	public DomainValue getDomainLoad(String edgeLabel, String valueLabel) {
-		ArrayList<DomainValue> values = this.getElementLoads().get(edgeLabel);
-		DomainValue domainLoad = null;
+  /**
+   * @param edgeLabel label
+   * @param valueLabel label.
+   * @return domain value.
+   */
+  public DomainValue getDomainLoad(String edgeLabel, String valueLabel) {
+    ArrayList<DomainValue> values = this.getElementLoads().get(edgeLabel);
+    DomainValue domainLoad = null;
 
-		for (int i = 0; i < values.size(); i++) {
-			if (values.get(i).getId().equals(valueLabel)) {
-				domainLoad = values.get(i);
-			}
-		}
+    for (int i = 0; i < values.size(); i++) {
+      if (values.get(i).getId().equals(valueLabel)) {
+        domainLoad = values.get(i);
+      }
+    }
 
-		return domainLoad;
-	}
+    return domainLoad;
+  }
 
-	/**
-	 * @return the nodalLoads
-	 */
-	public HashMap<String, DoublePointValues> getNodalLoads() {
-		return nodalValues;
-	}
+  /**
+   * @return the nodalLoads
+   */
+  public HashMap<String, DoublePointValues> getNodalLoads() {
+    return nodalValues;
+  }
 
-	/**
-	 * @param nodalLoads the nodalLoads to set
-	 */
-	public void setNodalLoads(HashMap<String, DoublePointValues> nodalLoads) {
-		this.nodalValues = nodalLoads;
-	}
+  /**
+   * @param nodalLoads the nodalLoads to set
+   */
+  public void setNodalLoads(HashMap<String, DoublePointValues> nodalLoads) {
+    this.nodalValues = nodalLoads;
+  }
 
-	/**
-	 * @return the elementLoads
-	 */
-	public HashMap<String, ArrayList<DomainValue>> getElementLoads() {
-		return elementValues;
-	}
+  /**
+   * @return the elementLoads
+   */
+  public HashMap<String, ArrayList<DomainValue>> getElementLoads() {
+    return elementValues;
+  }
 
-	/**
-	 * @param elementLoads the elementLoads to set
-	 */
-	public void setElementLoads(HashMap<String, ArrayList<DomainValue>> elementLoads) {
-		this.elementValues = elementLoads;
-	}
+  /**
+   * @param elementLoads the elementLoads to set
+   */
+  public void setElementLoads(HashMap<String, ArrayList<DomainValue>> elementLoads) {
+    this.elementValues = elementLoads;
+  }
 
-	/**
-	 * @return the id
-	 */
-	public String getId() {
-		return id;
-	}
+  /**
+   * @return the id
+   */
+  public String getId() {
+    return id;
+  }
 
-	/**
-	 * @param id the id to set
-	 */
-	public void setId(String id) {
-		this.id = id;
-	}
+  /**
+   * @param id the id to set
+   */
+  public void setId(String id) {
+    this.id = id;
+  }
 
-	/**
-	 * @return the initialEquivalentNodalLoads
-	 */
-	public HashMap<String, DoublePointValues> getInitialEquivalentNodalLoads() {
-		return initialEquivalentNodalValues;
-	}
+  /**
+   * @return the initialEquivalentNodalLoads
+   */
+  public HashMap<String, DoublePointValues> getInitialEquivalentNodalLoads() {
+    return initialEquivalentNodalValues;
+  }
 
-	/**
-	 * @param initialEquivalentNodalLoads the initialEquivalentNodalLoads to set
-	 */
-	public void setInitialEquivalentNodalLoads(HashMap<String, DoublePointValues> initialEquivalentNodalLoads) {
-		this.initialEquivalentNodalValues = initialEquivalentNodalLoads;
-	}
+  /**
+   * @param initialEquivalentNodalLoads the initialEquivalentNodalLoads to set
+   */
+  public void setInitialEquivalentNodalLoads(
+      HashMap<String, DoublePointValues> initialEquivalentNodalLoads) {
+    this.initialEquivalentNodalValues = initialEquivalentNodalLoads;
+  }
 
-	/**
-	 * @return the preStrains
-	 */
-	public HashMap<String, DoublePointValues> getPreStrains() {
-		return preStrains;
-	}
+  /**
+   * @return the preStrains
+   */
+  public HashMap<String, DoublePointValues> getPreStrains() {
+    return preStrains;
+  }
 
-	/**
-	 * @param preStrains the preStrains to set
-	 */
-	public void setPreStrains(HashMap<String, DoublePointValues> preStrains) {
-		this.preStrains = preStrains;
-	}
+  /**
+   * @param preStrains the preStrains to set
+   */
+  public void setPreStrains(HashMap<String, DoublePointValues> preStrains) {
+    this.preStrains = preStrains;
+  }
 
 }

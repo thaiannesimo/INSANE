@@ -26,17 +26,17 @@
 
 package br.ufmg.dees.insane.util.diagrams;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.plotmodel.ISequence;
+import br.ufmg.dees.insane.util.pointvalues.PointValueArray;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarfunction.Increment;
+
 import java.util.ArrayList;
 import java.util.HashMap;
-
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.plotModel.ISequence;
-import br.ufmg.dees.insane.util.pointValues.PointValueArray;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
-import br.ufmg.dees.insane.util.pointValues.StringPointValues;
-import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
 /**
  * 
