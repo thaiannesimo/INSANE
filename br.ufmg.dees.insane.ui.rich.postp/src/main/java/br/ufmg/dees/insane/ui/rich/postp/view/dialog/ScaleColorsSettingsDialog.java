@@ -25,6 +25,12 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
+import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
+
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
@@ -47,12 +53,6 @@ import javax.swing.JSlider;
 import javax.swing.border.TitledBorder;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
-
-import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.commons.view.jogl.ViewState;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * @author Samuel Silva Penna, Roque Pitangueira

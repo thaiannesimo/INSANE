@@ -25,14 +25,14 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
+import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+
 import java.io.File;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
-
-import br.ufmg.dees.insane.commons.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its

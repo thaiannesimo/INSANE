@@ -25,6 +25,12 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.visualizable.VertexStateVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
+
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Frame;
@@ -48,12 +54,6 @@ import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
-
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.commons.visualizable.VertexStateVisualizable;
-import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * This class represents a dialog to set the vertices properties.
@@ -110,7 +110,7 @@ public class VerticesSettingsDialog extends JDialog {
 	 */
 	public VerticesSettingsDialog(Frame parent, boolean modal) {
 		super(parent, modal);
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -123,7 +123,7 @@ public class VerticesSettingsDialog extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (PostpViewState) ((IView) this.intFrame.getView()).getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 

@@ -25,6 +25,9 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.ui.rich.postp.view.LoadingSplashScreen;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -39,9 +42,6 @@ import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
-
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.postp.view.LoadingSplashScreen;
 
 /**
  * A class representing creation dialog on screen.<br>
@@ -62,7 +62,7 @@ public final class LoadingDialog extends JDialog {
 	 */
 	public LoadingDialog(InsaneInterface owner) {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", owner.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPostp", owner.getLocale());
 		this.setIconImage(ico);
 		this.parent = owner;
 		this.setSize(new Dimension(500, 300));

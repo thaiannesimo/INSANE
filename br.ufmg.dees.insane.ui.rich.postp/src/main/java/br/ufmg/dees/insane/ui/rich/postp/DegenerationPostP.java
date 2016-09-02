@@ -23,10 +23,11 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp;
 
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -37,192 +38,192 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public final class DegenerationPostP {
 
-	private IPoint3d centroid;
-	private HalfEdgeDataStructure dataStructure;
+  private IPoint3d centroid;
+  private HalfEdgeDataStructure dataStructure;
 
-	private double n;
-	private double vy;
-	private double vz;
-	private double t;
-	private double my;
-	private double mz;
+  private double n;
+  private double vy;
+  private double vz;
+  private double t;
+  private double my;
+  private double mz;
 
-	private double a;
-	private double iy;
-	private double iz;
-	private double iyz;
+  private double a;
+  private double iy;
+  private double iz;
+  private double iyz;
 
-	/**
-	 * @param n n
-	 * @param vy vy
-	 * @param vz vz
-	 * @param t t
-	 * @param my my
-	 * @param mz mz
-	 */
-	public DegenerationPostP(double n, double vy, double vz, double t, double my, double mz) {
+  /**
+   * @param n n
+   * @param vy vy
+   * @param vz vz
+   * @param t t
+   * @param my my
+   * @param mz mz
+   */
+  public DegenerationPostP(double n, double vy, double vz, double t, double my, double mz) {
 
-		this.n = n;
-		this.vy = vy;
-		this.vz = vz;
-		this.t = t;
-		this.my = my;
-		this.mz = mz;
-	}
+    this.n = n;
+    this.vy = vy;
+    this.vz = vz;
+    this.t = t;
+    this.my = my;
+    this.mz = mz;
+  }
 
-	/**
-	 * calculate stress.
-	 */
-	public void calculeStress() {
-		for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
-			this.stressAtPoint(this.getDataStructure().getVerticesList().get(i));
-		}
-	}
+  /**
+   * calculate stress.
+   */
+  public void calculeStress() {
+    for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
+      this.stressAtPoint(this.getDataStructure().getVerticesList().get(i));
+    }
+  }
 
-	/**
-	 * @param v vertex.
-	 */
-	public void stressAtPoint(Vertex v) {
+  /**
+   * @param v vertex.
+   */
+  public void stressAtPoint(Vertex v) {
 
-		double y = v.getCoords().getY();
-		double z = v.getCoords().getZ();
+    double y = v.getCoords().getY();
+    double z = v.getCoords().getZ();
 
-		double sigmalX = 0.0;
+    double sigmalX = 0.0;
 
-		// Shear Tension - Sigma x
+    // Shear Tension - Sigma x
 
-		// Normal Tension - Tal xy
-		// t
-		// talXY += t / ix * (x - centroid.getX());
+    // Normal Tension - Tal xy
+    // t
+    // talXY += t / ix * (x - centroid.getX());
 
-		// vx
-		// talXY += vz;
+    // vx
+    // talXY += vz;
 
-		// vx
-		// talXY += vy;
+    // vx
+    // talXY += vy;
 
-		// n
-		sigmalX += n / a;
+    // n
+    sigmalX += n / a;
 
-		// mz
-		sigmalX += -(mz * iy + mz * iyz) / (iy * iz - iyz * iyz) * (y - centroid.getY());
+    // mz
+    sigmalX += -(mz * iy + mz * iyz) / (iy * iz - iyz * iyz) * (y - centroid.getY());
 
-		// mz
-		sigmalX += (my * iz + mz * iyz) / (iy * iz - iyz * iyz) * (z - centroid.getZ());
+    // mz
+    sigmalX += (my * iz + mz * iyz) / (iy * iz - iyz * iyz) * (z - centroid.getZ());
 
-		v.setValue("SIGMAX", sigmalX);
-	}
+    v.setValue("SIGMAX", sigmalX);
+  }
 
-	/**
-	 * @return the vy
-	 */
-	public double getVy() {
-		return vy;
-	}
+  /**
+   * @return the vy
+   */
+  public double getVy() {
+    return vy;
+  }
 
-	/**
-	 * @param vy the vy to set
-	 */
-	public void setVy(double vy) {
-		this.vy = vy;
-	}
+  /**
+   * @param vy the vy to set
+   */
+  public void setVy(double vy) {
+    this.vy = vy;
+  }
 
-	/**
-	 * @return the vz
-	 */
-	public double getVz() {
-		return vz;
-	}
+  /**
+   * @return the vz
+   */
+  public double getVz() {
+    return vz;
+  }
 
-	/**
-	 * @param vz the vz to set
-	 */
-	public void setVz(double vz) {
-		this.vz = vz;
-	}
+  /**
+   * @param vz the vz to set
+   */
+  public void setVz(double vz) {
+    this.vz = vz;
+  }
 
-	/**
-	 * @return the t
-	 */
-	public double getT() {
-		return t;
-	}
+  /**
+   * @return the t
+   */
+  public double getT() {
+    return t;
+  }
 
-	/**
-	 * @param t the t to set
-	 */
-	public void setT(double t) {
-		this.t = t;
-	}
+  /**
+   * @param t the t to set
+   */
+  public void setT(double t) {
+    this.t = t;
+  }
 
-	/**
-	 * @return the n
-	 */
-	public double getN() {
-		return n;
-	}
+  /**
+   * @return the n
+   */
+  public double getN() {
+    return n;
+  }
 
-	/**
-	 * @param n the n to set
-	 */
-	public void setN(double n) {
-		this.n = n;
-	}
+  /**
+   * @param n the n to set
+   */
+  public void setN(double n) {
+    this.n = n;
+  }
 
-	/**
-	 * @return the my
-	 */
-	public double getMy() {
-		return my;
-	}
+  /**
+   * @return the my
+   */
+  public double getMy() {
+    return my;
+  }
 
-	/**
-	 * @param my the my to set
-	 */
-	public void setMy(double my) {
-		this.my = my;
-	}
+  /**
+   * @param my the my to set
+   */
+  public void setMy(double my) {
+    this.my = my;
+  }
 
-	/**
-	 * @return the mz
-	 */
-	public double getMz() {
-		return mz;
-	}
+  /**
+   * @return the mz
+   */
+  public double getMz() {
+    return mz;
+  }
 
-	/**
-	 * @param mz the mz to set
-	 */
-	public void setMz(double mz) {
-		this.mz = mz;
-	}
+  /**
+   * @param mz the mz to set
+   */
+  public void setMz(double mz) {
+    this.mz = mz;
+  }
 
-	/**
-	 * @return the centroid
-	 */
-	public IPoint3d getCentroid() {
-		return centroid;
-	}
+  /**
+   * @return the centroid
+   */
+  public IPoint3d getCentroid() {
+    return centroid;
+  }
 
-	/**
-	 * @param centroid the centroid to set
-	 */
-	public void setCentroid(IPoint3d centroid) {
-		this.centroid = centroid;
-	}
+  /**
+   * @param centroid the centroid to set
+   */
+  public void setCentroid(IPoint3d centroid) {
+    this.centroid = centroid;
+  }
 
-	/**
-	 * @return the dataStructure
-	 */
-	public HalfEdgeDataStructure getDataStructure() {
-		return dataStructure;
-	}
+  /**
+   * @return the dataStructure
+   */
+  public HalfEdgeDataStructure getDataStructure() {
+    return dataStructure;
+  }
 
-	/**
-	 * @param dataStructure the dataStructure to set
-	 */
-	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-		this.dataStructure = dataStructure;
-	}
+  /**
+   * @param dataStructure the dataStructure to set
+   */
+  public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+    this.dataStructure = dataStructure;
+  }
 
 } // end of this class

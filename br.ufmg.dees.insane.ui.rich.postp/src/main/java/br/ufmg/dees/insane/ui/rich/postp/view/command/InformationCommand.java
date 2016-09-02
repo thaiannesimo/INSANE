@@ -25,14 +25,14 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.InformationDialog;
+
+import java.util.ArrayList;
 
 /**
  * Load the information dialog.

@@ -25,6 +25,12 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
+import br.ufmg.dees.insane.ui.rich.postp.ColorsPalette;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
+
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
@@ -41,12 +47,6 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JPanel;
-
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.commons.view.jogl.ViewState;
-import br.ufmg.dees.insane.ui.rich.postp.ColorsPalette;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * A class representing creation dialog on screen.<br>
@@ -75,7 +75,7 @@ public class ColorsPalette32ChooserDialog extends JDialog {
 	public ColorsPalette32ChooserDialog(GeneralInternalInterfacePostp parent, ViewState vs) {
 		this.parent = parent;
 		this.state = vs;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPostp", parent.getOwner().getLocale());
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		this.setSize(new Dimension(500, 500));

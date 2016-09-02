@@ -25,6 +25,14 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
+import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.MeshVisualizable;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
+
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
@@ -42,14 +50,6 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
-import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.commons.view.jogl.ViewState;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.view.MeshVisualizable;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * A class representing creation dialog on screen.<br>
@@ -81,7 +81,7 @@ public final class MeshStateScalesDialog extends JDialog {
 	 * @param vs The view state
 	 */
 	public MeshStateScalesDialog(InsaneInterface parent, ViewState vs) {
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPostp", parent.getLocale());
 		this.setTitle(bundle.getString("dlgMeshStateScaleTitle"));
 
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));

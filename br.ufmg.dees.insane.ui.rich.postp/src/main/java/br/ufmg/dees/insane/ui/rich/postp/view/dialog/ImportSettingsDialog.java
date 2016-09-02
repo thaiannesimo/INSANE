@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+
 import java.awt.Dimension;
 import java.awt.Image;
 import java.awt.Toolkit;
@@ -39,8 +41,6 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
-
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
  * A class representing creation dialog on screen.<br>
@@ -69,7 +69,7 @@ public final class ImportSettingsDialog extends JDialog {
 	 */
 	public ImportSettingsDialog(InsaneInterface parent) {
 		this.owner = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", owner.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPostp", owner.getLocale());
 		initComponents();
 	}
 

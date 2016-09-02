@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.ModelSelectionDialog;
+
+import java.util.ArrayList;
 
 /**
  * Command to select a modelo to show.

@@ -25,6 +25,13 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
+import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.InsaneProperties;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.xyzplot.view.InternalInterfaceXyzPlot;
+
 import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -33,13 +40,6 @@ import java.io.ObjectOutputStream;
 import javax.swing.JFileChooser;
 import javax.swing.JInternalFrame;
 import javax.swing.JOptionPane;
-
-import br.ufmg.dees.insane.commons.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.InsaneProperties;
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
-import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlot;
 
 /**
  * This class is a implementation of the interface Command.
@@ -114,9 +114,9 @@ public class SaveFileCommand implements Command {
 				}
 				((IView) ((GeneralInternalInterfacePostp) this.parent).getView()).getDrawingArea().display();
 			}
-		} else if (this.parent instanceof InternalInterfaceXYZPlot) {
-			if (((InternalInterfaceXYZPlot) this.parent).getModel() != null) {
-				if (((InternalInterfaceXYZPlot) parent).getModelName().equals("untitled.ipp")) {
+		} else if (this.parent instanceof InternalInterfaceXyzPlot) {
+			if (((InternalInterfaceXyzPlot) this.parent).getModel() != null) {
+				if (((InternalInterfaceXyzPlot) parent).getModelName().equals("untitled.ipp")) {
 					validFile = false;
 					while (!validFile) {
 						int retVal = fileChooser.showSaveDialog(parent);
@@ -151,15 +151,15 @@ public class SaveFileCommand implements Command {
 							return;
 						}
 					}
-					((InternalInterfaceXYZPlot) this.parent).setModelName(fileChooser.getSelectedFile().getName());
-					((InternalInterfaceXYZPlot) this.parent).setPath(fileChooser.getSelectedFile().getPath());
+					((InternalInterfaceXyzPlot) this.parent).setModelName(fileChooser.getSelectedFile().getName());
+					((InternalInterfaceXyzPlot) this.parent).setPath(fileChooser.getSelectedFile().getPath());
 					save();
 
 				} else {
-					fileChooser.setSelectedFile(new File(((InternalInterfaceXYZPlot) this.parent).getPath()));
+					fileChooser.setSelectedFile(new File(((InternalInterfaceXyzPlot) this.parent).getPath()));
 					save();
 				}
-				((InternalInterfaceXYZPlot) this.parent).getView().getDrawingArea().display();
+				((InternalInterfaceXyzPlot) this.parent).getView().getDrawingArea().display();
 			}
 
 		}
@@ -185,11 +185,11 @@ public class SaveFileCommand implements Command {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 			}
-		} else if (parent instanceof InternalInterfaceXYZPlot) {
+		} else if (parent instanceof InternalInterfaceXyzPlot) {
 			try {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-				stream.writeObject(((InternalInterfaceXYZPlot) this.parent).getModel());
+				stream.writeObject(((InternalInterfaceXyzPlot) this.parent).getModel());
 				serialStream.flush();
 				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - ");
 				stream.close();

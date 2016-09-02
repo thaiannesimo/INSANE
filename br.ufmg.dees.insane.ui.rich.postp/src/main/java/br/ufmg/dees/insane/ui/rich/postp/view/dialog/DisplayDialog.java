@@ -25,6 +25,10 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
+
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Image;
@@ -40,10 +44,6 @@ import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.LineBorder;
-
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * @author Samuel Silva Penna
@@ -95,7 +95,7 @@ public class DisplayDialog extends JDialog {
 	public DisplayDialog(GeneralInternalInterfacePostp parent) {
 		this.intFrame = parent;
 		this.state = (PostpViewState) ((IView) this.intFrame.getView()).getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 

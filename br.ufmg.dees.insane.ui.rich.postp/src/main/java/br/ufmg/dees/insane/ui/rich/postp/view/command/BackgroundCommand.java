@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
-import java.awt.Color;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
+
+import java.awt.Color;
 
 /**
  * Show the global axis of the current model.

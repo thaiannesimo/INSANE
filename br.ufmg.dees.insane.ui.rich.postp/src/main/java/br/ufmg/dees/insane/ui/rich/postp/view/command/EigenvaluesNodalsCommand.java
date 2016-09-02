@@ -23,138 +23,151 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
+
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.model.postp.PostpModel;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.dialog.TensorResultsNodalsDialog;
 
 import java.util.ArrayList;
 
 import javax.swing.JOptionPane;
 
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.view.dialog.TensorResultsNodalsDialog;
-
 /**
  * Command to set the nodal result dialog.
+ * 
  * @author Samuel Silva Penna, Roque Pitangueira
  * @since December 2006
  */
 public class EigenvaluesNodalsCommand implements Command {
 
-	private GeneralInternalInterfacePostp parent;
-	private HalfEdgeDataStructure model;
-	private PostpModel postpModel;
+  private GeneralInternalInterfacePostp parent;
+  private HalfEdgeDataStructure model;
+  private PostpModel postpModel;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent The parent interface.
-	 */
-	public EigenvaluesNodalsCommand(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface.
+   */
+  public EigenvaluesNodalsCommand(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		if (parent != null) {
-			ArrayList<String> keys = new ArrayList<String>();
-			this.model = parent.getModel();
-			this.postpModel = parent.getPostpModel();
-			for (int i = 0; i < this.model.getVerticesList().size(); i++) {
-				Vertex p = this.model.getVerticesList().get(i);
-				for (int j = 0; j < p.getKeys().size(); j++) {
-					String key = (p).getKeys().get(j);
-					if (p.getValue(key) instanceof Double) {
-						// add the keys if only the keys wasn't add yet.
-						if (!this.checkKey(keys, key)) {
-							keys.add(key);
-						}
-					}
-				}
-			}
-			String[] keysString = new String[keys.size()];
-			for (int k = 0; k < keys.size(); k++) {
-				keysString[k] = keys.get(k);
-			}
-			TensorResultsNodalsDialog dlg = new TensorResultsNodalsDialog(parent, keysString);
-			dlg.setPostpModel(this.postpModel);
-			dlg.setVisible(true);
-		} else {
-			String message = "Select a Frame!";
-			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
-		}
-	}
+  /** {@inheritDoc} */
+  public void execute() {
+    if (parent != null) {
+      ArrayList<String> keys = new ArrayList<String>();
+      this.model = parent.getModel();
+      this.postpModel = parent.getPostpModel();
+      for (int i = 0; i < this.model.getVerticesList().size(); i++) {
+        Vertex p = this.model.getVerticesList().get(i);
+        for (int j = 0; j < p.getKeys().size(); j++) {
+          String key = (p).getKeys().get(j);
+          if (p.getValue(key) instanceof Double) {
+            // add the keys if only the keys wasn't add yet.
+            if (!this.checkKey(keys, key)) {
+              keys.add(key);
+            }
+          }
+        }
+      }
+      String[] keysString = new String[keys.size()];
+      for (int k = 0; k < keys.size(); k++) {
+        keysString[k] = keys.get(k);
+      }
+      TensorResultsNodalsDialog dlg = new TensorResultsNodalsDialog(parent, keysString);
+      dlg.setPostpModel(this.postpModel);
+      dlg.setVisible(true);
+    } else {
+      String message = "Select a Frame!";
+      JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message",
+          JOptionPane.ERROR_MESSAGE);
+    }
+  }
 
-	/**
-	 * Check if a key is in an specified list.
-	 * @param list The list.
-	 * @param s The specified key.
-	 * @return true or false.
-	 */
-	public boolean checkKey(ArrayList<String> list, String s) {
-		for (int i = 0; i < list.size(); i++) {
-			if ((list.get(i)).equals(s)) {
-				return true;
-			}
-		}
-		return false;
-	}
+  /**
+   * Check if a key is in an specified list.
+   * 
+   * @param list The list.
+   * @param s The specified key.
+   * @return true or false.
+   */
+  public boolean checkKey(ArrayList<String> list, String s) {
+    for (int i = 0; i < list.size(); i++) {
+      if ((list.get(i)).equals(s)) {
+        return true;
+      }
+    }
+    return false;
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
-		
-	}
+  /** {@inheritDoc} */
+  public void undo() {
 
-	/** {@inheritDoc} */
-	public void redo() {
-		
-	}
+  }
 
-	/**
-	 * The method return the model.
-	 * @return Returns The model.
-	 */
-	public HalfEdgeDataStructure getModel() {
-		return model;
-	}
+  /** {@inheritDoc} */
+  public void redo() {
 
-	/**
-	 * The method set the field model from the parameter model.
-	 * @param model The model to set.
-	 */
-	public void setModel(HalfEdgeDataStructure model) {
-		this.model = model;
-	}
+  }
 
-	/**
-	 * The method return the postpModel.
-	 * @return Returns The postpModel.
-	 */
-	public PostpModel getPostpModel() {
-		return postpModel;
-	}
+  /**
+   * The method return the model.
+   * 
+   * @return Returns The model.
+   */
+  public HalfEdgeDataStructure getModel() {
+    return model;
+  }
 
-	/**
-	 * The method set the field postpModel from the parameter postpModel.
-	 * @param postpModel The postpModel to set.
-	 */
-	public void setPostpModel(PostpModel postpModel) {
-		this.postpModel = postpModel;
-	}
+  /**
+   * The method set the field model from the parameter model.
+   * 
+   * @param model The model to set.
+   */
+  public void setModel(HalfEdgeDataStructure model) {
+    this.model = model;
+  }
 
-	/**The method return the getParent.
-	 * @return the parent
-	 */
-	public GeneralInternalInterfacePostp getParent() {
-		return parent;
-	}
+  /**
+   * The method return the postpModel.
+   * 
+   * @return Returns The postpModel.
+   */
+  public PostpModel getPostpModel() {
+    return postpModel;
+  }
 
-	/**The method sets the InternalInterfacePostp.
-	 * @param parent the parent to set
-	 */
-	public void setParent(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-	}
+  /**
+   * The method set the field postpModel from the parameter postpModel.
+   * 
+   * @param postpModel The postpModel to set.
+   */
+  public void setPostpModel(PostpModel postpModel) {
+    this.postpModel = postpModel;
+  }
+
+  /**
+   * The method return the getParent.
+   * 
+   * @return the parent
+   */
+  public GeneralInternalInterfacePostp getParent() {
+    return parent;
+  }
+
+  /**
+   * The method sets the InternalInterfacePostp.
+   * 
+   * @param parent the parent to set
+   */
+  public void setParent(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+  }
 
 }

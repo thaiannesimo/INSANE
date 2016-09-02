@@ -25,9 +25,9 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.view;
 
-import java.io.Serializable;
-
 import br.ufmg.dees.insane.model.postp.PostpModel;
+
+import java.io.Serializable;
 
 /**
  * A class representing the state of the model.

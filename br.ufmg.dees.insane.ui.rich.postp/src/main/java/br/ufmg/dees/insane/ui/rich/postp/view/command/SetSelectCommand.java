@@ -25,13 +25,13 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
-import java.awt.Color;
-import java.awt.Cursor;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.SelectCommand;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+
+import java.awt.Color;
+import java.awt.Cursor;
 
 /**
  * Set the select mouse command.

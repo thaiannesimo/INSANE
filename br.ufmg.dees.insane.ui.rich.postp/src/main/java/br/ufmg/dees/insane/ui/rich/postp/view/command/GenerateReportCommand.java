@@ -23,20 +23,21 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
-
-import java.io.File;
-
-import javax.swing.JFileChooser;
-import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.persistence.pdfReport.PDFReport;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.persistence.pdfreport.PdfReport;
 import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+
+import java.io.File;
+
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
 
 /**
  * A command to break edges into smaller edges.
@@ -125,7 +126,7 @@ public class GenerateReportCommand implements Command {
 		// bd.getDisplacementDiagram("1", forceDiagrams);
 		// Increment deformada = bd.getDeformedShape("1", dispDiagrams);
 
-		PDFReport report = PDFReport.createInstance(xmlFile);
+		PdfReport report = PdfReport.createInstance(xmlFile);
 		report.setPdfFile(path);
 		report.setPrintAll(true);
 		File file = fileChooser.getSelectedFile();

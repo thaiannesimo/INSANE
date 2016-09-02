@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+
+import java.util.ArrayList;
 
 /**
  * Command to set the eigenvalues element result dialog.

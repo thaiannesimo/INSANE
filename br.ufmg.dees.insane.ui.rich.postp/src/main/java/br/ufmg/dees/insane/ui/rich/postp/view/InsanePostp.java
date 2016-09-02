@@ -25,6 +25,10 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.view;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.SplashScreen;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXMLCommand;
+
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Toolkit;
@@ -35,10 +39,6 @@ import java.util.Properties;
 
 import javax.swing.UIManager;
 import javax.swing.plaf.FontUIResource;
-
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.SplashScreen;
-import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXMLCommand;
 
 /**
  * This is the main class of INSANE. Sets Look and Feel, validates and centers

@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 import java.awt.Color;
 import java.text.NumberFormat;
 import java.util.LinkedList;
 import java.util.Locale;
-
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author Penna, S.S. Pitangueira, Roque

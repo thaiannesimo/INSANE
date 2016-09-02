@@ -25,13 +25,13 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.view;
 
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
+
 import java.awt.Color;
 import java.awt.Font;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
-
-import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 
 /**
  * A class representing the state of the model.

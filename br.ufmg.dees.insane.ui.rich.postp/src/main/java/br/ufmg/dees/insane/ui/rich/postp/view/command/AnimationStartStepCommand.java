@@ -25,17 +25,17 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
-import java.text.DecimalFormat;
-import java.util.ArrayList;
-
-import javax.swing.JInternalFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
+
+import java.text.DecimalFormat;
+import java.util.ArrayList;
+
+import javax.swing.JInternalFrame;
 
 /**
  * Command to control the animation interaction.

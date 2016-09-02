@@ -23,7 +23,15 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
+
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.model.postp.PostpModel;
+import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -51,396 +59,400 @@ import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
-
 /**
  * @author Samuel Penna, Roque Pitangueira
  * @since 24/12/2006
  */
 public class VectorResultsNodalsDialog extends JDialog {
 
-	private static final long serialVersionUID = 1L;
-	private GeneralInternalInterfacePostp intFrame;
-	private PostpModel postpModel;
-	private PostpViewState state;
-	// Variables declaration - do not modify
-	private JButton copyButton1;
-	private JButton copyButton2;
-	private JButton resetButton;
-	private JButton viewButton;
-	private JButton closeButton;
-	private JButton addButton;
-	private JCheckBox openInANewWindowCheckBox;
-	private JLabel jLabel1;
-	private JList<String> keyValuesList;
-	private JList<String> vectorValuesList;
-	private JPanel vectorPanel;
-	private JPanel jPanel2;
-	private JPanel vectorValuesListPanel;
-	private JScrollPane keyValuesScrollPane;
-	private JScrollPane jScrollPane2;
-	private JTextField copyTextField1;
-	private JTextField copyTextField2;
-	private JTextField vectoV1TextField;
-	private JTextField vectoV2TextField;
-	private JTextField labelTextField;
-	// End of variables declaration
-	private String[] keysValues;
-	private Vector<String> vectorDataValues;
-	private VectorResultsNodalsDialog thisDlg;
+  private static final long serialVersionUID = 1L;
+  private GeneralInternalInterfacePostp intFrame;
+  private PostpModel postpModel;
+  private PostpViewState state;
+  // Variables declaration - do not modify
+  private JButton copyButton1;
+  private JButton copyButton2;
+  private JButton resetButton;
+  private JButton viewButton;
+  private JButton closeButton;
+  private JButton addButton;
+  private JCheckBox openInANewWindowCheckBox;
+  private JLabel jLabel1;
+  private JList<String> keyValuesList;
+  private JList<String> vectorValuesList;
+  private JPanel vectorPanel;
+  private JPanel jPanel2;
+  private JPanel vectorValuesListPanel;
+  private JScrollPane keyValuesScrollPane;
+  private JScrollPane jScrollPane2;
+  private JTextField copyTextField1;
+  private JTextField copyTextField2;
+  private JTextField vectoV1TextField;
+  private JTextField vectoV2TextField;
+  private JTextField labelTextField;
+  // End of variables declaration
+  private String[] keysValues;
+  private Vector<String> vectorDataValues;
+  private VectorResultsNodalsDialog thisDlg;
 
-	/**
-	 * The constructor of this class.
-	 */
-	public VectorResultsNodalsDialog() {
-		init();
-	}
+  /**
+   * The constructor of this class.
+   */
+  public VectorResultsNodalsDialog() {
+    init();
+  }
 
-	/**
-	 * The constructor of this class.
-	 * @param parent The parent interface.
-	 * @param keys The keys of nodal values.
-	 */
-	public VectorResultsNodalsDialog(GeneralInternalInterfacePostp parent, String[] keys) {
-		this.intFrame = parent;
-		this.state = (PostpViewState) ((IView) this.intFrame.getView()).getViewState();
-		this.keysValues = new String[keys.length + 1];
-		for (int i = 0; i < this.keysValues.length - 1; i++) {
-			this.keysValues[i] = keys[i];
-		}
-		this.keysValues[keysValues.length - 1] = "";
-		vectorDataValues = new Vector<String>();
+  /**
+   * The constructor of this class.
+   * 
+   * @param parent The parent interface.
+   * @param keys The keys of nodal values.
+   */
+  public VectorResultsNodalsDialog(GeneralInternalInterfacePostp parent, String[] keys) {
+    this.intFrame = parent;
+    this.state = (PostpViewState) ((IView) this.intFrame.getView()).getViewState();
+    this.keysValues = new String[keys.length + 1];
+    for (int i = 0; i < this.keysValues.length - 1; i++) {
+      this.keysValues[i] = keys[i];
+    }
+    this.keysValues[keysValues.length - 1] = "";
+    vectorDataValues = new Vector<String>();
 
-		new Thread(new Runnable() {
+    new Thread(new Runnable() {
 
-			public void run() {
-				init();
-			}
-		}).start();
-	}
+      public void run() {
+        init();
+      }
+    }).start();
+  }
 
-	/**
-	 * This method is called from within the constructor to initialize the form. WARNING: Do NOT
-	 * modify this code. The content of this method is always regenerated by the Form Editor.
-	 */
-	private void init() {
-		thisDlg = this;
-		this.setTitle("Vector Result" + " - " + this.intFrame.getPostpModel().getLabel());
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
+  /**
+   * This method is called from within the constructor to initialize the form.
+   * WARNING: Do NOT modify this code. The content of this method is always
+   * regenerated by the Form Editor.
+   */
+  private void init() {
+    thisDlg = this;
+    this.setTitle("Vector Result" + " - " + this.intFrame.getPostpModel().getLabel());
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
 
-		keyValuesScrollPane = new JScrollPane();
-		keyValuesList = new JList<String>();
-		copyTextField1 = new JTextField();
-		copyTextField2 = new JTextField();
-		copyButton1 = new JButton();
-		copyButton2 = new JButton();
-		vectorPanel = new JPanel();
-		vectoV1TextField = new JTextField();
-		vectoV2TextField = new JTextField();
-		jPanel2 = new JPanel();
-		jLabel1 = new JLabel();
-		labelTextField = new JTextField();
-		resetButton = new JButton();
-		viewButton = new JButton();
-		closeButton = new JButton();
-		vectorValuesListPanel = new JPanel();
-		jScrollPane2 = new JScrollPane();
-		vectorValuesList = new JList<String>();
-		addButton = new JButton();
-		openInANewWindowCheckBox = new JCheckBox();
+    keyValuesScrollPane = new JScrollPane();
+    keyValuesList = new JList<String>();
+    copyTextField1 = new JTextField();
+    copyTextField2 = new JTextField();
+    copyButton1 = new JButton();
+    copyButton2 = new JButton();
+    vectorPanel = new JPanel();
+    vectoV1TextField = new JTextField();
+    vectoV2TextField = new JTextField();
+    jPanel2 = new JPanel();
+    jLabel1 = new JLabel();
+    labelTextField = new JTextField();
+    resetButton = new JButton();
+    viewButton = new JButton();
+    closeButton = new JButton();
+    vectorValuesListPanel = new JPanel();
+    jScrollPane2 = new JScrollPane();
+    vectorValuesList = new JList<String>();
+    addButton = new JButton();
+    openInANewWindowCheckBox = new JCheckBox();
 
-		getContentPane().setLayout(null);
+    getContentPane().setLayout(null);
 
-		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-		keyValuesScrollPane.setBorder(BorderFactory.createTitledBorder(""));
-		keyValuesList.setBackground(new Color(0, 0, 0));
-		keyValuesList.setFont(new Font("Arial", Font.PLAIN, 12));
-		keyValuesList.setForeground(new Color(0, 255, 0));
-		keyValuesList.setListData(this.keysValues);
-		keyValuesList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-		keyValuesList.setSelectionBackground(new Color(153, 204, 255));
-		keyValuesList.setVisibleRowCount(50);
-		keyValuesList.setFixedCellHeight(20);
-		keyValuesScrollPane.setViewportView(keyValuesList);
+    setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    keyValuesScrollPane.setBorder(BorderFactory.createTitledBorder(""));
+    keyValuesList.setBackground(new Color(0, 0, 0));
+    keyValuesList.setFont(new Font("Arial", Font.PLAIN, 12));
+    keyValuesList.setForeground(new Color(0, 255, 0));
+    keyValuesList.setListData(this.keysValues);
+    keyValuesList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    keyValuesList.setSelectionBackground(new Color(153, 204, 255));
+    keyValuesList.setVisibleRowCount(50);
+    keyValuesList.setFixedCellHeight(20);
+    keyValuesScrollPane.setViewportView(keyValuesList);
 
-		getContentPane().add(keyValuesScrollPane);
-		keyValuesScrollPane.setBounds(10, 10, 200, 230);
+    getContentPane().add(keyValuesScrollPane);
+    keyValuesScrollPane.setBounds(10, 10, 200, 230);
 
-		copyTextField1.setBackground(new Color(0, 0, 0));
-		copyTextField1.setEditable(false);
-		copyTextField1.setFont(new Font("Arial", Font.PLAIN, 12));
-		copyTextField1.setForeground(new Color(0, 255, 0));
-		copyTextField1.setHorizontalAlignment(SwingConstants.CENTER);
-		copyTextField1.setText("");
-		getContentPane().add(copyTextField1);
-		copyTextField1.setBounds(330, 20, 100, 30);
+    copyTextField1.setBackground(new Color(0, 0, 0));
+    copyTextField1.setEditable(false);
+    copyTextField1.setFont(new Font("Arial", Font.PLAIN, 12));
+    copyTextField1.setForeground(new Color(0, 255, 0));
+    copyTextField1.setHorizontalAlignment(SwingConstants.CENTER);
+    copyTextField1.setText("");
+    getContentPane().add(copyTextField1);
+    copyTextField1.setBounds(330, 20, 100, 30);
 
-		copyTextField2.setBackground(new Color(0, 0, 0));
-		copyTextField2.setEditable(false);
-		copyTextField2.setFont(new Font("Arial", Font.PLAIN, 12));
-		copyTextField2.setForeground(new Color(0, 255, 0));
-		copyTextField2.setHorizontalAlignment(SwingConstants.CENTER);
-		copyTextField2.setText("");
-		getContentPane().add(copyTextField2);
-		copyTextField2.setBounds(330, 60, 100, 30);
+    copyTextField2.setBackground(new Color(0, 0, 0));
+    copyTextField2.setEditable(false);
+    copyTextField2.setFont(new Font("Arial", Font.PLAIN, 12));
+    copyTextField2.setForeground(new Color(0, 255, 0));
+    copyTextField2.setHorizontalAlignment(SwingConstants.CENTER);
+    copyTextField2.setText("");
+    getContentPane().add(copyTextField2);
+    copyTextField2.setBounds(330, 60, 100, 30);
 
-		copyButton1.setText(">> Copy >>");
-		copyButton1.setMaximumSize(new Dimension(95, 23));
-		copyButton1.setMinimumSize(new Dimension(95, 23));
-		copyButton1.setPreferredSize(new Dimension(95, 23));
-		getContentPane().add(copyButton1);
-		copyButton1.setBounds(220, 27, 100, 23);
-		copyButton1.addActionListener(new ActionListener() {
+    copyButton1.setText(">> Copy >>");
+    copyButton1.setMaximumSize(new Dimension(95, 23));
+    copyButton1.setMinimumSize(new Dimension(95, 23));
+    copyButton1.setPreferredSize(new Dimension(95, 23));
+    getContentPane().add(copyButton1);
+    copyButton1.setBounds(220, 27, 100, 23);
+    copyButton1.addActionListener(new ActionListener() {
 
-			public void actionPerformed(ActionEvent event) {
-				copyTextField1.setText(addText(keyValuesList));
-				vectoV1TextField.setText(addText(keyValuesList));
-			}
-		});
+      public void actionPerformed(ActionEvent event) {
+        copyTextField1.setText(addText(keyValuesList));
+        vectoV1TextField.setText(addText(keyValuesList));
+      }
+    });
 
-		copyButton2.setText(">> Copy >>");
-		copyButton2.setMaximumSize(new Dimension(95, 23));
-		copyButton2.setMinimumSize(new Dimension(95, 23));
-		copyButton2.setPreferredSize(new Dimension(95, 23));
-		getContentPane().add(copyButton2);
-		copyButton2.setBounds(220, 60, 100, 23);
-		copyButton2.addActionListener(new ActionListener() {
+    copyButton2.setText(">> Copy >>");
+    copyButton2.setMaximumSize(new Dimension(95, 23));
+    copyButton2.setMinimumSize(new Dimension(95, 23));
+    copyButton2.setPreferredSize(new Dimension(95, 23));
+    getContentPane().add(copyButton2);
+    copyButton2.setBounds(220, 60, 100, 23);
+    copyButton2.addActionListener(new ActionListener() {
 
-			public void actionPerformed(ActionEvent event) {
-				copyTextField2.setText(addText(keyValuesList));
-				vectoV2TextField.setText(addText(keyValuesList));
-			}
-		});
+      public void actionPerformed(ActionEvent event) {
+        copyTextField2.setText(addText(keyValuesList));
+        vectoV2TextField.setText(addText(keyValuesList));
+      }
+    });
 
-		vectorPanel.setLayout(new GridLayout(2, 2));
-		vectorPanel.setBorder(BorderFactory.createTitledBorder("Vector"));
+    vectorPanel.setLayout(new GridLayout(2, 2));
+    vectorPanel.setBorder(BorderFactory.createTitledBorder("Vector"));
 
-		vectoV1TextField.setBackground(new Color(0, 0, 0));
-		vectoV1TextField.setEditable(false);
-		vectoV1TextField.setFont(new Font("Arial", Font.PLAIN, 12));
-		vectoV1TextField.setForeground(new Color(0, 255, 0));
-		vectoV1TextField.setHorizontalAlignment(SwingConstants.CENTER);
-		vectoV1TextField.setText("");
-		vectorPanel.add(vectoV1TextField);
+    vectoV1TextField.setBackground(new Color(0, 0, 0));
+    vectoV1TextField.setEditable(false);
+    vectoV1TextField.setFont(new Font("Arial", Font.PLAIN, 12));
+    vectoV1TextField.setForeground(new Color(0, 255, 0));
+    vectoV1TextField.setHorizontalAlignment(SwingConstants.CENTER);
+    vectoV1TextField.setText("");
+    vectorPanel.add(vectoV1TextField);
 
-		vectoV2TextField.setBackground(new Color(0, 0, 0));
-		vectoV2TextField.setEditable(false);
-		vectoV2TextField.setFont(new Font("Arial", Font.PLAIN, 12));
-		vectoV2TextField.setForeground(new Color(0, 255, 0));
-		vectoV2TextField.setHorizontalAlignment(SwingConstants.CENTER);
-		vectoV2TextField.setText("");
-		vectorPanel.add(vectoV2TextField);
-		getContentPane().add(vectorPanel);
-		vectorPanel.setBounds(220, 100, 90, 130);
+    vectoV2TextField.setBackground(new Color(0, 0, 0));
+    vectoV2TextField.setEditable(false);
+    vectoV2TextField.setFont(new Font("Arial", Font.PLAIN, 12));
+    vectoV2TextField.setForeground(new Color(0, 255, 0));
+    vectoV2TextField.setHorizontalAlignment(SwingConstants.CENTER);
+    vectoV2TextField.setText("");
+    vectorPanel.add(vectoV2TextField);
+    getContentPane().add(vectorPanel);
+    vectorPanel.setBounds(220, 100, 90, 130);
 
-		jPanel2.setLayout(null);
+    jPanel2.setLayout(null);
 
-		jPanel2.setBorder(BorderFactory.createTitledBorder("Label"));
-		jLabel1.setFont(new Font("Arial", Font.PLAIN, 12));
-		jLabel1.setText("Value :");
-		jPanel2.add(jLabel1);
-		jLabel1.setBounds(10, 30, 60, 30);
+    jPanel2.setBorder(BorderFactory.createTitledBorder("Label"));
+    jLabel1.setFont(new Font("Arial", Font.PLAIN, 12));
+    jLabel1.setText("Value :");
+    jPanel2.add(jLabel1);
+    jLabel1.setBounds(10, 30, 60, 30);
 
-		labelTextField.setBackground(new Color(0, 0, 0));
-		labelTextField.setForeground(new Color(0, 255, 0));
-		labelTextField.setCaretColor(new Color(0, 255, 0));
-		labelTextField.setText("");
-		jPanel2.add(labelTextField);
-		labelTextField.setBounds(50, 30, 150, 30);
+    labelTextField.setBackground(new Color(0, 0, 0));
+    labelTextField.setForeground(new Color(0, 255, 0));
+    labelTextField.setCaretColor(new Color(0, 255, 0));
+    labelTextField.setText("");
+    jPanel2.add(labelTextField);
+    labelTextField.setBounds(50, 30, 150, 30);
 
-		getContentPane().add(jPanel2);
-		jPanel2.setBounds(450, 10, 210, 80);
+    getContentPane().add(jPanel2);
+    jPanel2.setBounds(450, 10, 210, 80);
 
-		resetButton.setText("Reset");
-		getContentPane().add(resetButton);
-		resetButton.setBounds(360, 160, 80, 23);
+    resetButton.setText("Reset");
+    getContentPane().add(resetButton);
+    resetButton.setBounds(360, 160, 80, 23);
 
-		viewButton.setText("View");
-		getContentPane().add(viewButton);
-		viewButton.setBounds(360, 200, 80, 23);
-		viewButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent event) {
-				if (vectorValuesList.getSelectedValue() != null) {
-					view();
-				} else {
-					String message = "Select a value!";
-					JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-				}
+    viewButton.setText("View");
+    getContentPane().add(viewButton);
+    viewButton.setBounds(360, 200, 80, 23);
+    viewButton.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
+        if (vectorValuesList.getSelectedValue() != null) {
+          view();
+        } else {
+          String message = "Select a value!";
+          JOptionPane.showMessageDialog(thisDlg, message, "Warning",
+              JOptionPane.INFORMATION_MESSAGE);
+        }
 
-			}
-		});
+      }
+    });
 
-		vectorValuesListPanel.setLayout(new GridLayout());
+    vectorValuesListPanel.setLayout(new GridLayout());
 
-		vectorValuesListPanel.setBorder(BorderFactory.createTitledBorder(""));
-		vectorValuesList.setBackground(new Color(0, 0, 0));
-		vectorValuesList.setForeground(new Color(0, 255, 0));
-		jScrollPane2.setViewportView(vectorValuesList);
+    vectorValuesListPanel.setBorder(BorderFactory.createTitledBorder(""));
+    vectorValuesList.setBackground(new Color(0, 0, 0));
+    vectorValuesList.setForeground(new Color(0, 255, 0));
+    jScrollPane2.setViewportView(vectorValuesList);
 
-		vectorValuesListPanel.add(jScrollPane2);
+    vectorValuesListPanel.add(jScrollPane2);
 
-		getContentPane().add(vectorValuesListPanel);
-		vectorValuesListPanel.setBounds(450, 100, 210, 140);
+    getContentPane().add(vectorValuesListPanel);
+    vectorValuesListPanel.setBounds(450, 100, 210, 140);
 
-		addButton.setText("Add");
-		getContentPane().add(addButton);
-		addButton.setBounds(360, 120, 80, 23);
-		addButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent event) {
-				if (!vectoV1TextField.getText().equals("") || !vectoV2TextField.getText().equals("")) {
-					addValues();
-				} else {
-					String message = "You must fill the values!";
-					JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-				}
-			}
-		});
+    addButton.setText("Add");
+    getContentPane().add(addButton);
+    addButton.setBounds(360, 120, 80, 23);
+    addButton.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
+        if (!vectoV1TextField.getText().equals("") || !vectoV2TextField.getText().equals("")) {
+          addValues();
+        } else {
+          String message = "You must fill the values!";
+          JOptionPane.showMessageDialog(thisDlg, message, "Warning",
+              JOptionPane.INFORMATION_MESSAGE);
+        }
+      }
+    });
 
-		closeButton.setText("Close");
-		getContentPane().add(closeButton);
-		closeButton.setBounds(540, 250, 100, 23);
-		closeButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent event) {
-				close();
-			}
-		});
+    closeButton.setText("Close");
+    getContentPane().add(closeButton);
+    closeButton.setBounds(540, 250, 100, 23);
+    closeButton.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
+        close();
+      }
+    });
 
-		openInANewWindowCheckBox.setText("Open in a new Window");
-		openInANewWindowCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		openInANewWindowCheckBox.setMargin(new Insets(0, 0, 0, 0));
-		getContentPane().add(openInANewWindowCheckBox);
-		openInANewWindowCheckBox.setBounds(20, 250, 150, 15);
+    openInANewWindowCheckBox.setText("Open in a new Window");
+    openInANewWindowCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+    openInANewWindowCheckBox.setMargin(new Insets(0, 0, 0, 0));
+    getContentPane().add(openInANewWindowCheckBox);
+    openInANewWindowCheckBox.setBounds(20, 250, 150, 15);
 
-		this.setSize(new Dimension(675, 325));
-		this.setMaximumSize(new Dimension(675, 325));
-		this.setMinimumSize(new Dimension(675, 325));
-		this.setPreferredSize(new Dimension(675, 325));
-		this.setLocationRelativeTo(this.intFrame.getOwner());
-		this.setResizable(false);
-		this.setAlwaysOnTop(true);
+    this.setSize(new Dimension(675, 325));
+    this.setMaximumSize(new Dimension(675, 325));
+    this.setMinimumSize(new Dimension(675, 325));
+    this.setPreferredSize(new Dimension(675, 325));
+    this.setLocationRelativeTo(this.intFrame.getOwner());
+    this.setResizable(false);
+    this.setAlwaysOnTop(true);
 
-		pack();
+    pack();
 
-	}
+  }
 
-	/**
-	 * Close the dialog.
-	 */
-	public void close() {
-		this.dispose();
-	}
+  /**
+   * Close the dialog.
+   */
+  public void close() {
+    this.dispose();
+  }
 
-	/**
-	 * Add values in the vector field.
-	 */
-	private void addValues() {
-		PostpModel postp = (this.intFrame).getPostpModel();
-		for (int i = 0; i < postp.getModelList().size(); i++) {
-			StepPostp step = postp.getModelList().get(i);
-			LinkedList<Vertex> points = step.getModel().getVerticesList();
-			for (int j = 0; j < points.size(); j++) {
-				Vertex point = points.get(j);
-				double s1 = (Double) point.getValue(vectoV1TextField.getText());
-				double s2 = (Double) point.getValue(vectoV2TextField.getText());
-				double v1 = Math.sqrt(Math.pow(s1, 2) + Math.pow(s2, 2));
-				if (labelTextField.getText().equals("")) {
-					point.getValues().put(vectoV1TextField.getText() + "X" + vectoV2TextField.getText(), v1);
-					if (!vectorDataValues.contains(vectoV1TextField.getText() + "X" + vectoV2TextField.getText())) {
-						vectorDataValues.add(vectoV1TextField.getText() + "X" + vectoV2TextField.getText());
-					}
-				} else {
-					point.getValues().put(labelTextField.getText(), v1);
-					if (!vectorDataValues.contains(labelTextField.getText())) {
-						vectorDataValues.add(labelTextField.getText());
-					}
-				}
+  /**
+   * Add values in the vector field.
+   */
+  private void addValues() {
+    PostpModel postp = (this.intFrame).getPostpModel();
+    for (int i = 0; i < postp.getModelList().size(); i++) {
+      StepPostp step = postp.getModelList().get(i);
+      LinkedList<Vertex> points = step.getModel().getVerticesList();
+      for (int j = 0; j < points.size(); j++) {
+        Vertex point = points.get(j);
+        double s1 = (Double) point.getValue(vectoV1TextField.getText());
+        double s2 = (Double) point.getValue(vectoV2TextField.getText());
+        double v1 = Math.sqrt(Math.pow(s1, 2) + Math.pow(s2, 2));
+        if (labelTextField.getText().equals("")) {
+          point.getValues().put(vectoV1TextField.getText() + "X" + vectoV2TextField.getText(), v1);
+          if (!vectorDataValues
+              .contains(vectoV1TextField.getText() + "X" + vectoV2TextField.getText())) {
+            vectorDataValues.add(vectoV1TextField.getText() + "X" + vectoV2TextField.getText());
+          }
+        } else {
+          point.getValues().put(labelTextField.getText(), v1);
+          if (!vectorDataValues.contains(labelTextField.getText())) {
+            vectorDataValues.add(labelTextField.getText());
+          }
+        }
 
-			}
-		}
-		this.vectorValuesList.setListData(vectorDataValues);
-		this.postpModel = postp;
-		this.intFrame.setPostpModel(postp);
-		this.intFrame.setStep(((StepPostp) postp.getModelList().get(0)).getModel());
-	}
+      }
+    }
+    this.vectorValuesList.setListData(vectorDataValues);
+    this.postpModel = postp;
+    this.intFrame.setPostpModel(postp);
+    this.intFrame.setStep(((StepPostp) postp.getModelList().get(0)).getModel());
+  }
 
-	/**
-	 * Show the results.
-	 */
-	public void view() {
-		if (this.openInANewWindowCheckBox.isSelected()) {
-			this.state = (PostpViewState) ((IView) intFrame.getView()).getViewState();
+  /**
+   * Show the results.
+   */
+  public void view() {
+    if (this.openInANewWindowCheckBox.isSelected()) {
+      this.state = (PostpViewState) ((IView) intFrame.getView()).getViewState();
 
-			// setting the contours configurations (on/off)
-			this.state.getElementsPlotContoursViewState().setIsOn(false);
-			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
-			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
-			this.state.getNodalsPlotContoursViewState().setIsOn(true);
-			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
+      // setting the contours configurations (on/off)
+      this.state.getElementsPlotContoursViewState().setIsOn(false);
+      this.state.getElementsPlotContoursViewState().setContourOnOff(false);
+      this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
+      this.state.getNodalsPlotContoursViewState().setIsOn(true);
+      this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
 
-			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			this.state.getNodalsPlotContoursViewState().setKeyValue((String) this.vectorValuesList.getSelectedValue());
+      this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
+      this.state.getNodalsPlotContoursViewState()
+          .setKeyValue((String) this.vectorValuesList.getSelectedValue());
 
-			GeneralInternalInterfacePostp intFrame = new GeneralInternalInterfacePostp();
-			intFrame.validate();
-			intFrame.setPostpModel(this.postpModel);
-			intFrame.setModel(((StepPostp) this.postpModel.getModelList().get(0)).getModel());
-			intFrame.setTitle(this.postpModel.getLabel());
-			this.intFrame.getOwner().addInternalFrame(intFrame);
-			intFrame.toFront();
-			((IView) intFrame.getView()).getDrawingArea().recompose();
-		} else {
+      GeneralInternalInterfacePostp intFrame = new GeneralInternalInterfacePostp();
+      intFrame.validate();
+      intFrame.setPostpModel(this.postpModel);
+      intFrame.setModel(((StepPostp) this.postpModel.getModelList().get(0)).getModel());
+      intFrame.setTitle(this.postpModel.getLabel());
+      this.intFrame.getOwner().addInternalFrame(intFrame);
+      intFrame.toFront();
+      ((IView) intFrame.getView()).getDrawingArea().recompose();
+    } else {
 
-			this.state = (PostpViewState) ((IView) intFrame.getView()).getViewState();
+      this.state = (PostpViewState) ((IView) intFrame.getView()).getViewState();
 
-			// setting the contours configurations (on/off)
-			this.state.getElementsPlotContoursViewState().setIsOn(false);
-			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
-			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
-			this.state.getNodalsPlotContoursViewState().setIsOn(true);
-			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
+      // setting the contours configurations (on/off)
+      this.state.getElementsPlotContoursViewState().setIsOn(false);
+      this.state.getElementsPlotContoursViewState().setContourOnOff(false);
+      this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
+      this.state.getNodalsPlotContoursViewState().setIsOn(true);
+      this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
 
-			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			this.state.getNodalsPlotContoursViewState().setKeyValue((String) this.vectorValuesList.getSelectedValue());
+      this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
+      this.state.getNodalsPlotContoursViewState()
+          .setKeyValue((String) this.vectorValuesList.getSelectedValue());
 
-			((IView) intFrame.getView()).getDrawingArea().recompose();
-		}
-		this.state.getScaleColorsViewState().setIsOn(true);
-	}
+      ((IView) intFrame.getView()).getDrawingArea().recompose();
+    }
+    this.state.getScaleColorsViewState().setIsOn(true);
+  }
 
-	/**
-	 * Add a text in a list passed as parameter.
-	 * @param list The list.
-	 * @return the text added.
-	 */
-	@SuppressWarnings("deprecation")
-	private String addText(JList<String> list) {
-		String text = "";
-		for (int i = 0; i < list.getSelectedValues().length; i++) {
-			text += ((String) list.getSelectedValues()[i]);
-		}
-		return text;
-	}
+  /**
+   * Add a text in a list passed as parameter.
+   * 
+   * @param list The list.
+   * @return the text added.
+   */
+  @SuppressWarnings("deprecation")
+  private String addText(JList<String> list) {
+    String text = "";
+    for (int i = 0; i < list.getSelectedValues().length; i++) {
+      text += ((String) list.getSelectedValues()[i]);
+    }
+    return text;
+  }
 
-	/**
-	 * The method returns the intFrame.
-	 * @return the intFrame
-	 */
-	public GeneralInternalInterfacePostp getIntFrame() {
-		return intFrame;
-	}
+  /**
+   * The method returns the intFrame.
+   * 
+   * @return the intFrame
+   */
+  public GeneralInternalInterfacePostp getIntFrame() {
+    return intFrame;
+  }
 
-	/**
-	 * Set InternalInterfacePostp to intFrame.
-	 * @param intFrame the intFrame to set
-	 */
-	public void setIntFrame(GeneralInternalInterfacePostp intFrame) {
-		this.intFrame = intFrame;
-	}
+  /**
+   * Set InternalInterfacePostp to intFrame.
+   * 
+   * @param intFrame the intFrame to set
+   */
+  public void setIntFrame(GeneralInternalInterfacePostp intFrame) {
+    this.intFrame = intFrame;
+  }
 
 }

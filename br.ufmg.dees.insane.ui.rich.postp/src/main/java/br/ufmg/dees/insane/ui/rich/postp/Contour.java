@@ -25,9 +25,9 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp;
 
-import java.util.LinkedList;
-
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import java.util.LinkedList;
 
 /**
  * The class represents a contour.
