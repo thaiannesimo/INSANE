@@ -23,7 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.langPack;
+package br.ufmg.dees.insane.langpack;
 
 import java.util.ListResourceBundle;
 
@@ -1403,10 +1403,6 @@ public class UiRichPrep_pt extends ListResourceBundle {
 																								{"cmdOpenFrameWarning1", "O arquivo \""},
 																								{"cmdOpenFrameWarning2", "\" n\u00e3o existe."},
 																								{"cmdOpenFrameWarning3", "N\u00e3o \u00e9 poss\u00edvel abrir o arquivo."},
-
-
-//NewStartMenuDialog
-{"dlgNSMDTitle", "New Projet"},
 
 																								// Check Model
 																								{"cmdCheckModel_msg1", "\nVerificando os dados do modelo:"},

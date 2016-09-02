@@ -33,7 +33,7 @@
               <tasks>
                 <native2ascii
                   encoding="UTF-8"
-                  dest="src/main/java/br/ufmg/dees/insane/langPack"
+                  dest="src/main/java/br/ufmg/dees/insane/langpack"
                   src="src/main/java_native"
                   includes="*.java_native" ext=".java"/>
               </tasks>

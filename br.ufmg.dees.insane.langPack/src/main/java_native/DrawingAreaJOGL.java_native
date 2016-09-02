@@ -23,7 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.langPack;
+package br.ufmg.dees.insane.langpack;
 
 import java.util.ListResourceBundle;
 
@@ -49,11 +49,11 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 
 			// Commons
 			{ "dlgVertexID", "Vertex ID" },
-			{ "dlgCoordX", "Coordinate X" },
+			{ "dlgCoordX", "Coord. X" },
 			{ "dlgCoordX2", "X Coord." },
-			{ "dlgCoordY", "Coordinate Y" },
+			{ "dlgCoordY", "Coord. Y" },
 			{ "dlgCoordY2", "Y Coord." },
-			{ "dlgCoordZ", "Coordinate Z" },
+			{ "dlgCoordZ", "Coord. Z" },
 			{ "dlgCoordZ2", "Z Coord." },
 			{ "dlgEdgeID", "Edge ID" },
 			{ "dlgFaceID", "Face ID" },
@@ -220,6 +220,12 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 			{ "dlgDCCError1", "1- The coordinates of the vertices must be real numbers;" },
 			{ "dlgDCCError2", "\n2- The ID of the vertices must be valids;" },
 			{ "dlgDCCError3", "\n3- The vertices must be differents." },
+			
+			// Draw L3 Curve Dialog
+			{ "dlgDL3CTitle", "Draw L3 Curve" },
+			
+			// Draw L4 Curve Dialog
+			{ "dlgDL4CTitle", "Draw L4 Curve" },
 
 			// Draw Edge Dialog
 			{ "dlgDEdTitle", "Draw Edge" },
@@ -777,6 +783,8 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 			// Show Distance Between Vertices Command
 			{ "cmdSDMsg1", "Select two vertices." }, { "cmdSDMsg2", "Distances ----> " }, { "cmdSDMsg3", "Total distance between vertices: " }, { "cmdSDMsg4", "Select only two vertices." },
 
+			// Isoparametric mapping by dividing the edge
+			{ "cmdIsoMappMsg", "Select one edge." },
 	};
 
 }
