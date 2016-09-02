@@ -27,8 +27,8 @@ package br.ufmg.dees.insane.materialMedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.BemAnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.IsotropicConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.SimoJuMaterial;
 import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.DamageLawExponentialForCSDA;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;

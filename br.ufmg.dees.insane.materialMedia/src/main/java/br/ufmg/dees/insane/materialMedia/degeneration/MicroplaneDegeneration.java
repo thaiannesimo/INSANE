@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.analysismodel.PolarPlaneStress;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.StretchPolarPlaneStress;
 import br.ufmg.dees.insane.continuouspointmodel.MicroplanePoint;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.MicroplaneConstModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometricproperties.PrescribedGeometricProperties;

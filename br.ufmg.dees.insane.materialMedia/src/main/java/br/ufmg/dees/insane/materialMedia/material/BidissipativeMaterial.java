@@ -26,9 +26,9 @@
 package br.ufmg.dees.insane.materialMedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMultipleLoadingFunction;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMBiDissipativeDamageModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.UCMMultipleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFICMBiDissipativeDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 

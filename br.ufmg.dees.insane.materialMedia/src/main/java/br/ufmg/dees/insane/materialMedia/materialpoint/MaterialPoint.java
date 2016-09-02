@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.materialpoint;
 
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometricproperties.IGeometricPoint;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;

@@ -26,13 +26,13 @@
 package br.ufmg.dees.insane.materialMedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.IsotropicConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankine;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.OnePointConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.UCMSingleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFOCMPseudoRankine;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.Damageable;
 
 import java.util.ArrayList;

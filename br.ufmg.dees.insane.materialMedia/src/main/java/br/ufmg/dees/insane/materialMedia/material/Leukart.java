@@ -26,9 +26,9 @@
 package br.ufmg.dees.insane.materialMedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukartSimo;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukartVree;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.MicroplaneConstModelLeukartSimo;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.MicroplaneConstModelLeukartVree;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;

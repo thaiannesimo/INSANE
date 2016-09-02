@@ -26,12 +26,12 @@
 package br.ufmg.dees.insane.materialMedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMRankine;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVMisesMixHardening;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.UCMSingleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.VonMisesConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFEPCMRankine;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFEPCMVMisesMixHardening;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;

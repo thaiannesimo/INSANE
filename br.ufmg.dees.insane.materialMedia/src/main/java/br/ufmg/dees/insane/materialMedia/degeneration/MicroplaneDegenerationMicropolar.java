@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.materialMedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Micromorphic;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicropolar;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.MicroplaneConstModelMicropolar;
 import br.ufmg.dees.insane.materialMedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialpoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;

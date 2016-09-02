@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.materialMedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.MicroplanePointOzbolt;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelOzbolt;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.MicroplaneConstModelOzbolt;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialMedia.materialpoint.MaterialPoint;

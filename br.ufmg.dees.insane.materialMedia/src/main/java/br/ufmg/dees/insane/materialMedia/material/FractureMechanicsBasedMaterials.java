@@ -26,19 +26,19 @@
 package br.ufmg.dees.insane.materialMedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCFDSecantEquilibrium;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCFDTangentEquilibrium;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDSecantEquilibrium;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDTangentEquilibrium;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.SmearedCrackingConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMultipleLoadingFunction;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCAxisymmetricFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStrainFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStressFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCAxisymmetricFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCPlaneStrainFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCPlaneStressFilter;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.SCFDSecantEquilibrium;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.SCFDTangentEquilibrium;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.SCRDSecantEquilibrium;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.SCRDTangentEquilibrium;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.SmearedCrackingConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.UCMMultipleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMFixedSCAxisymmetricFilter;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMFixedSCPlaneStrainFilter;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMFixedSCPlaneStressFilter;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMRotationalSCAxisymmetricFilter;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMRotationalSCPlaneStrainFilter;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMRotationalSCPlaneStressFilter;
 import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 

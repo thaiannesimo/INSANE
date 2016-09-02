@@ -26,9 +26,9 @@
 package br.ufmg.dees.insane.materialMedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMultipleLoadingFunction;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDamageModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.UCMMultipleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFICMVolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -224,7 +224,7 @@ public class VolumetricMaterial extends Material implements Serializable {
 	}
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel, br.ufmg.dees.insane.analysismodel.AnalysisModel)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel, br.ufmg.dees.insane.analysismodel.AnalysisModel)
 	 * @param constModel const model
 	 * @param am am.
 	 * @return true or false

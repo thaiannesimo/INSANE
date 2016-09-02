@@ -29,7 +29,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Micromorphic;
 import br.ufmg.dees.insane.continuouspointmodel.MicroplanePoint;
 import br.ufmg.dees.insane.continuouspointmodel.MicroplanePointMicrostretch;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicrostretch;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.MicroplaneConstModelMicrostretch;
 import br.ufmg.dees.insane.materialMedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialpoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;

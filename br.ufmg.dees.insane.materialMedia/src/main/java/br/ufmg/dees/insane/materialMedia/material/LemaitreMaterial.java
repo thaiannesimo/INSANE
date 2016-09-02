@@ -26,10 +26,10 @@
 package br.ufmg.dees.insane.materialMedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMLemaitre;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.UCMSingleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.VonMisesConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFEPCMLemaitre;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;
@@ -62,7 +62,7 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 
 	/** {@inheritDoc} */
 	@Override
-		public double getBulkModulus() { // Bulk Modulus - Módulo Volumétrico 
+		public double getBulkModulus() { // Bulk Modulus - Mï¿½dulo Volumï¿½trico 
 			double bulkModulus =  this.getMaterialValues(Material.ELASTICITY) / (3 * (1.0 - (2.0 * this.getMaterialValues(Material.POISSON))));
 			return bulkModulus;
 		}

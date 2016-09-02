@@ -26,8 +26,8 @@
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
 import br.ufmg.dees.insane.continuouspointmodel.MicroplanePointLeukart;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukart;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukartVree;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.MicroplaneConstModelLeukart;
+import br.ufmg.dees.insane.materialMedia.constitutivemodel.MicroplaneConstModelLeukartVree;
 import br.ufmg.dees.insane.materialMedia.material.Leukart;
 import br.ufmg.dees.insane.materialMedia.materialpoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
