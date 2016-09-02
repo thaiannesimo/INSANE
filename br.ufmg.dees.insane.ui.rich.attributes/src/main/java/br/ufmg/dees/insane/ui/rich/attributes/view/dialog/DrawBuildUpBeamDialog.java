@@ -26,6 +26,16 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
+import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
+import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -49,16 +59,6 @@ import javax.swing.JTable;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
-
-import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
-import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
-import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to create a predefined Beam.
@@ -120,7 +120,7 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 	public DrawBuildUpBeamDialog(InsaneInterface parent) {
 		this.owner = parent;
 		this.dataStructure = new HalfEdgeDataStructure();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL");
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL");
 		initComponents();
 	}
 

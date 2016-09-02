@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
-import javax.swing.JComboBox;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.CreateNewLoadingDialog;
+
+import javax.swing.JComboBox;
 
 /**
  * A command to open the CreateNewLoadingDialog.

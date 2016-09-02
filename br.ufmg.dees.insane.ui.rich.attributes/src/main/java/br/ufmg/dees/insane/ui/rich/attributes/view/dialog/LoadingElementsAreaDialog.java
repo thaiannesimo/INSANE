@@ -25,6 +25,22 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateNewAreaLoadCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateNewLoadingCommand;
+import br.ufmg.dees.insane.util.loads.DomainAreaLoad;
+import br.ufmg.dees.insane.util.loads.DomainLoad;
+import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
@@ -52,567 +68,579 @@ import javax.swing.JPanel;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateNewAreaLoadCommand;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateNewLoadingCommand;
-import br.ufmg.dees.insane.util.loads.DomainAreaLoad;
-import br.ufmg.dees.insane.util.loads.DomainLoad;
-import br.ufmg.dees.insane.util.loads.Loading;
-import br.ufmg.dees.insane.util.loads.PointLoad;
-import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
-
 /**
  * This class represents a dialog to set area load.
+ * 
  * @author Cordeiro, Debora; Lopes, Leandro
  * @since 21 Oct 2009
  */
 public class LoadingElementsAreaDialog extends JDialog implements ActionListener, ChangeListener {
 
-	private static final long serialVersionUID = 1L;
-
-	private JButton btnClose;
-	private JButton btnNewLoading;
-	private JButton btnNewAreaLoad;
-	private JButton btnModify;
-	private JButton btnAccept;
-
-	private TwoPanelsTable tableLoads;
-	private InternalInterfaceAttributes intFrame;
-	private int w;
-	private Container container;
-	private JComboBox<String> loadings;
-	private JComboBox<String> areaLoads;
-	private ResourceBundle bundle;
-	private ResourceBundle bundle2;
-	private ArrayList<Face> faceList;
-	private Combinable combinable;
-	private ArrayList<String> leftList;
-	private ArrayList<String> loadingsID;
-	private ArrayList<String> areaLoadID;
-	private ArrayList<DomainLoad> areaLoadsList;
-	private Image ico;
-
-	private static Dimension dimPanelImg = new Dimension(160, 190);
-	private static Dimension dimButtons = new Dimension(100, 25);
-	private NumberFormat numberFormat;
-
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterfaceAttributes
-	 * @param faceList ArrayList of faces
-	 */
-	public LoadingElementsAreaDialog(/* General */InternalInterfaceAttributes parent, ArrayList<Face> faceList) {
-		this.intFrame = parent;
-		this.faceList = faceList;
-		this.combinable = intFrame.getCombinable();
-		this.loadingsID = combinable.getLoadingsLabels();
-		this.areaLoadID = new ArrayList<String>();
-		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
-		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-		numberFormat.setMaximumFractionDigits(3);
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
-		this.w = 520;
-		init();
-		this.setTitle(bundle2.getString("dlgLEATitle"));
-		this.setDimensionComponent(this, new Dimension(w, 455));
-		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
-		this.setResizable(false);
-		this.setModal(true);
-		this.validate();
-		this.setVisible(true);
-	}
-
-	/** Initializes the components of the dialog. */
-	public void init() {
-
-		ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
-
-		container = getContentPane();
-		container.setLayout(new BoxLayout(container, BoxLayout.Y_AXIS));
-		container.add(getLoadingPanel());
-		container.add(getAreaLoadPanel());
-		container.add(getTabLoads());
-		container.add(getPanelModify());
-		container.add(getAnalysisPanel());
-		container.add(getPanelButtons());
-		
-		//Habilita o botao modify se existir algum carregamento selecionado.
-		if (loadings.getSelectedItem() != null && areaLoads.getSelectedItem() != null) {
-			btnModify.setEnabled(true);
-		} else {
-			btnModify.setEnabled(false);
-		}	
-	}
-
-	/**
-	 * Returns the loading panel.
-	 * @return elemAnalysisPanel
-	 */
-	private JPanel getLoadingPanel() {
-
-		Dimension dimLoadingPanel = new Dimension(w, 60);
-
-		JPanel loadingPanel = new JPanel();
-		loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-		loadingPanel.setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLEAChooseLoading")));
-		this.setDimensionComponent(loadingPanel, dimLoadingPanel);
-
-		Dimension dimComboBox = new Dimension(180, 25);
-		loadings = new JComboBox<String>();
-
-		this.setDimensionComponent(loadings, dimComboBox);
-
-		for (int i = 0; i < loadingsID.size(); i++) {
-			loadings.addItem(loadingsID.get(i));
-		}
-
-		if (loadingsID.size() != 0) {
-			loadings.setSelectedIndex(0);
-		}
-
-		loadings.addActionListener(this);
-
-		btnNewLoading = new JButton(bundle2.getString("new"));
-		this.setDimensionComponent(btnNewLoading, dimButtons);
-		btnNewLoading.addActionListener(this);
-
-		loadingPanel.add(loadings);
-		loadingPanel.add(btnNewLoading);
-
-		return loadingPanel;
-	}
-
-	/**
-	 * Returns the area load panel.
-	 * @return elemAnalysisPanel
-	 */
-	private JPanel getAreaLoadPanel() {
-
-		Dimension dimLoadingPanel = new Dimension(w, 60);
-
-		JPanel loadingPanel2 = new JPanel();
-		loadingPanel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-		loadingPanel2.setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLEAChooseAreaLoad")));
-		this.setDimensionComponent(loadingPanel2, dimLoadingPanel);
-
-		Dimension dimComboBox = new Dimension(180, 25);
-		areaLoads = new JComboBox<String>();
-		this.setDimensionComponent(areaLoads, dimComboBox);
-
-		updateAreaLoads();
-		areaLoads.addActionListener(this);
-
-		btnNewAreaLoad = new JButton(bundle2.getString("new"));
-		this.setDimensionComponent(btnNewAreaLoad, dimButtons);
-		btnNewAreaLoad.addActionListener(this);
-		btnNewAreaLoad.setEnabled(false);
-		if (loadings.getSelectedItem() != null) {
-			btnNewAreaLoad.setEnabled(true);
-		}
-
-		loadingPanel2.add(areaLoads);
-		loadingPanel2.add(btnNewAreaLoad);
-
-		return loadingPanel2;
-	}
-
-	/**
-	 * Returns the analysis model panel.
-	 * @return elemAnalysisPanel
-	 */
-	private JPanel getAnalysisPanel() {
-
-		Dimension dimAnalysisPanel = new Dimension(w, 45);
-		Dimension dimTxtf = new Dimension(w - 20, 20);
-
-		JPanel elemAnalysisPanel = new JPanel();
-		elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-		elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
-		this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
-
-		JLabel label = new JLabel(combinable.getAnalysisModelLabel());
-		this.setDimensionComponent(label, dimTxtf);
-
-		elemAnalysisPanel.add(label);
-
-		return elemAnalysisPanel;
-	}
-
-	/**
-	 * Return the tab Loads.
-	 * @return panelLoads
-	 */
-	private JPanel getTabLoads() {
-		JPanel panelLoads = new JPanel();
-		panelLoads.setLayout(new BoxLayout(panelLoads, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelLoads, new Dimension(w, 190));
-
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElementLoad.gif"));
-		panelLoads.add(getImagePanel(img));
-
-		tableLoads = new TwoPanelsTable(panelLoads, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
-		tableLoads.setHeader(bundle2.getString("loadDirection"), bundle2.getString("value"));
-		tableLoads.setColors(Color.BLACK, Color.GREEN);
-		tableLoads.enable();
-		tableLoads.setEnabled(false);
-		updateValues();
-
-		return panelLoads;
-	}
-
-	/**
-	 * Returns the panel buttons.
-	 * @return panelButtons
-	 */
-	private JPanel getPanelModify() {
-		btnAccept = new JButton(bundle2.getString("accept"));
-		this.setDimensionComponent(btnAccept, dimButtons);
-		btnAccept.addActionListener(this);
-		btnAccept.setEnabled(false);
-
-		btnModify = new JButton(bundle2.getString("modify"));
-		this.setDimensionComponent(btnModify, dimButtons);
-		btnModify.addActionListener(this);
-		btnModify.setEnabled(false);
-
-		JPanel panelButtons = new JPanel();
-		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
-		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
-
-		panelButtons.add(btnAccept);
-		panelButtons.add(btnModify);
-
-		return panelButtons;
-	}
-
-	/**
-	 * Returns a panel with a image.
-	 * @param img The ImageIcon
-	 * @return panelImage
-	 */
-	private JPanel getImagePanel(ImageIcon img) {
-		JPanel panelImage = new JPanel();
-		this.setDimensionComponent(panelImage, dimPanelImg);
-		panelImage.setBorder(BorderFactory.createLoweredBevelBorder());
-		panelImage.setLayout(new GridLayout(1, 1, 2, 2));
-		panelImage.add(new JLabel(img));
-
-		return panelImage;
-	}
-
-	/**
-	 * Returns the panel buttons.
-	 * @return panelButtons
-	 */
-	private JPanel getPanelButtons() {
-		btnClose = new JButton(bundle.getString("btnClose"));
-		this.setDimensionComponent(btnClose, dimButtons);
-		btnClose.addActionListener(this);
-		getRootPane().setDefaultButton(btnClose);
-
-		JPanel panelButtons = new JPanel();
-		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
-		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
-
-		panelButtons.add(btnClose);
-
-		return panelButtons;
-	}
-
-	// ****************************************************************************
-
-	/**
-	 * Sets the dimensions for the components.
-	 * @param comp The Component
-	 * @param dim The Dimension
-	 */
-	private void setDimensionComponent(Component comp, Dimension dim) {
-		comp.setSize(dim);
-		comp.setPreferredSize(dim);
-		comp.setMinimumSize(dim);
-		comp.setMaximumSize(dim);
-	}
-
-
-	/** {@inheritDoc} */
-	@SuppressWarnings({ "rawtypes", "unchecked" })
-	public void actionPerformed(ActionEvent e) {
-
-		if (e.getSource() == btnClose) {
-			this.dispose();
-		} else if (e.getSource() == btnNewLoading) {
-			JComboBox[] a = new JComboBox[1];
-			a[0] = loadings;
-			Command cmd = new CreateNewLoadingCommand(intFrame, a);
-			cmd.execute();
-			if (loadings.getItemCount() != 0) {
-				btnNewAreaLoad.setEnabled(true);				
-			}			
-		} else if (e.getSource() == btnNewAreaLoad) {
-			int verify = areaLoads.getItemCount();
-			Command cmd = new CreateNewAreaLoadCommand(intFrame, this);
-			cmd.execute();
-			if (areaLoads.getItemCount() != 0) {
-				btnModify.setEnabled(true);				
-			}
-			if (areaLoads.getItemCount() != verify) {
-				tableLoads.setEnabled(true);
-				loadings.setEnabled(false);
-				areaLoads.setEnabled(false);
-				btnModify.setEnabled(false);
-				btnClose.setEnabled(false);
-				btnAccept.setEnabled(true);
-				btnNewLoading.setEnabled(false);
-				btnNewAreaLoad.setEnabled(false);				
-			}		
-		} else if (e.getSource() == loadings) {
-			updateAreaLoadsID();
-			updateAreaLoads();
-			
-			//Habilita o botao modify se existir algum carregamento selecionado.
-			if (loadings.getSelectedItem() != null && areaLoads.getSelectedItem() != null) {
-				btnModify.setEnabled(true);
-			} else {
-				btnModify.setEnabled(false);
-			}
-		} else if (e.getSource() == areaLoads) {
-			updateValues();
-		} else if (e.getSource() == btnModify) {
-			tableLoads.setEnabled(true);
-			loadings.setEnabled(false);
-			areaLoads.setEnabled(false);
-			btnModify.setEnabled(false);
-			btnClose.setEnabled(false);
-			btnAccept.setEnabled(true);
-			btnNewLoading.setEnabled(false);
-			btnNewAreaLoad.setEnabled(false);
-		} else if (e.getSource() == btnAccept) {
-			try {
-				for (int i = 0; i < faceList.size(); i++) {
-					ArrayList<PointLoad> list = new ArrayList<PointLoad>();				
-					
-					DoublePointValues values = new DoublePointValues();
-
-					for (int j = 0; j < leftList.size(); j++) {
-						values.addPointValue((Double) tableLoads.getComponentValue(j));
-						((AttributesViewState) ((IView) this.intFrame.getView()).getViewState()).setLoadValue((Double) tableLoads.getComponentValue(j));
-					}				
-					
-					for (int j = 0; j < faceList.get(i).getLoopList().get(0).getHalfEdgeList().size(); j++) {
-						PointLoad pointLoad = new PointLoad();
-						pointLoad.setLoad(values);					
-						pointLoad.setCoord(faceList.get(i).getLoopList().get(0).getHalfEdgeList().get(j).getVertex().getCoords());					
-						list.add(pointLoad);
-					}
-					
-					DomainAreaLoad pl = new DomainAreaLoad((String) areaLoads.getSelectedItem());
-					pl.setList(list);
-					pl.setId((String) areaLoads.getSelectedItem());
-
-					try {
-						this.combinable.getLoading((String) loadings.getSelectedItem()).getDomainLoad(faceList.get(i).getId(), (String) areaLoads.getSelectedItem()).setList(list);
-					} catch (NullPointerException n) {
-						try {
-							this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(faceList.get(i).getId()).add(pl);
-						} catch (Exception f) {
-							ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
-							loads.add(pl);
-							this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(faceList.get(i).getId(), loads);
-						}
-					}
-				}
-				
-				tableLoads.setEnabled(false);
-				loadings.setEnabled(true);
-				areaLoads.setEnabled(true);
-				btnModify.setEnabled(true);
-				btnClose.setEnabled(true);
-				btnAccept.setEnabled(false);
-				btnNewLoading.setEnabled(true);
-				btnNewAreaLoad.setEnabled(true);
-				
-				((IView) intFrame.getView()).getDrawingArea().recompose();
-				((IView) intFrame.getView()).getDrawingArea().display();
-			} catch (NumberFormatException exc) {
-				JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning2"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
-			}
-		}
-	}
-
-	/**
-	 * Updates the table's values.
-	 */
-	public void updateValues() {
-		try {
-			Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
-			DoublePointValues valuesA = new DoublePointValues();
-
-			for (int i = 0; i < l.getElementLoads().get(faceList.get(0).getId()).size(); i++) {
-				if (l.getElementLoads().get(faceList.get(0).getId()).get(i).getId().equals((String) areaLoads.getSelectedItem())) {
-					valuesA = l.getElementLoads().get(faceList.get(0).getId()).get(i).getList().get(0).getLoads();
-					i = l.getElementLoads().get(faceList.get(0).getId()).size();
-				}
-			}
-
-			for (int i = 0; i < leftList.size(); i++) {
-				tableLoads.setComponentValue(i, valuesA.getDoublePointValue(i));
-			}
-		} catch (Exception e) {
-			for (int i = 0; i < leftList.size(); i++) {
-				tableLoads.setComponentValue(i, 0.0);
-			}
-		}
-	}
-
-	/**
-	 * Updates the area loads ids.
-	 */
-	public void updateAreaLoadsID() {
-		try {
-			areaLoadID = new ArrayList<String>();
-			Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
-			ArrayList<DomainLoad> values = l.getElementLoads().get(faceList.get(0).getId());
-
-			for (int i = 0; i < values.size(); i++) {
-				if (values.get(i) instanceof DomainAreaLoad) {
-					areaLoadID.add(values.get(i).getId());
-				}
-			}
-		} catch (NullPointerException e) {
-			// TODO: handle exception
-		}
-
-	}
-
-	/**
-	 * Updates the area loads.
-	 */
-	public void updateAreaLoads() {
-		try {
-			areaLoadsList = new ArrayList<DomainLoad>();
-
-			if (loadings.getSelectedItem() != null) {
-				if (faceList.size() == 1) {
-					areaLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(faceList.get(0).getId());
-				}
-			}
-			areaLoads.removeAllItems();
-			areaLoads.repaint();
-
-			for (int i = 0; i < areaLoadsList.size(); i++) {
-				if (areaLoadsList.get(i) instanceof DomainAreaLoad) {
-					areaLoads.addItem(areaLoadsList.get(i).getId());
-				}
-			}
-
-			if (areaLoads.getItemCount() != 0) {
-				areaLoads.setSelectedIndex(0);
-			}
-
-		} catch (NullPointerException e) {
-
-			areaLoads.removeAllItems();
-			areaLoads.repaint();
-
-		}
-
-	}
-
-	/**
-	 * @return the loadings
-	 */
-	public JComboBox<String> getLoadings() {
-		return loadings;
-	}
-
-	/**
-	 * @param loadings the loadings to set
-	 */
-	public void setLoadings(JComboBox<String> loadings) {
-		this.loadings = loadings;
-	}
-
-	/**
-	 * @return the areaLoads
-	 */
-	public JComboBox<String> getAreaLoads() {
-		return areaLoads;
-	}
-
-	/**
-	 * @param areaLoads the areaLoads to set
-	 */
-	public void setAreaLoads(JComboBox<String> areaLoads) {
-		this.areaLoads = areaLoads;
-	}
-
-	/**
-	 * @return the areaLoadID
-	 */
-	public ArrayList<String> getAreaLoadID() {
-		return areaLoadID;
-	}
-
-	/**
-	 * @param areaLoadID the areaLoadID to set
-	 */
-	public void setAreaLoadID(ArrayList<String> areaLoadID) {
-		this.areaLoadID = areaLoadID;
-	}
-
-	/** {@inheritDoc} */
-	public void stateChanged(ChangeEvent e) {
-	}
-
-	/**
-	 * @return the allAreaLoadID
-	 */
-	public ArrayList<String> getAllAreaLoadID() {
-		ArrayList<String> allAreaLoadsID = new ArrayList<String>();
-		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
-		
-		ArrayList<String> keys = new ArrayList<String>();
-		keys.addAll(l.getElementLoads().keySet());
-		
-		for (int i = 0; i < keys.size(); i++) {
-			ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
-			for (int j = 0; j < values.size(); j++) {
-				if (values.get(j) instanceof DomainAreaLoad && !allAreaLoadsID.contains(values.get(j).getId())) {
-					allAreaLoadsID.add(values.get(j).getId());
-				}
-			}			
-		}
-
-		return allAreaLoadsID;
-	}
-
-	/**
-	 * @return the allLoadID
-	 */
-	public ArrayList<String> getAllLoadID() {
-		ArrayList<String> allLoadID = new ArrayList<String>();
-		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
-		
-		ArrayList<String> keys = new ArrayList<String>();
-		keys.addAll(l.getElementLoads().keySet());
-		
-		for (int i = 0; i < keys.size(); i++) {
-			ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
-			for (int j = 0; j < values.size(); j++) {
-				allLoadID.add(values.get(j).getId());
-			}			
-		}
-
-		return allLoadID;
-	}
-	
+  private static final long serialVersionUID = 1L;
+
+  private JButton btnClose;
+  private JButton btnNewLoading;
+  private JButton btnNewAreaLoad;
+  private JButton btnModify;
+  private JButton btnAccept;
+
+  private TwoPanelsTable tableLoads;
+  private InternalInterfaceAttributes intFrame;
+  private int w;
+  private Container container;
+  private JComboBox<String> loadings;
+  private JComboBox<String> areaLoads;
+  private ResourceBundle bundle;
+  private ResourceBundle bundle2;
+  private ArrayList<Face> faceList;
+  private Combinable combinable;
+  private ArrayList<String> leftList;
+  private ArrayList<String> loadingsID;
+  private ArrayList<String> areaLoadID;
+  private ArrayList<DomainLoad> areaLoadsList;
+  private Image ico;
+
+  private static Dimension dimPanelImg = new Dimension(160, 190);
+  private static Dimension dimButtons = new Dimension(100, 25);
+  private NumberFormat numberFormat;
+
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceAttributes
+   * @param faceList ArrayList of faces
+   */
+  public LoadingElementsAreaDialog(/* General */InternalInterfaceAttributes parent,
+      ArrayList<Face> faceList) {
+    this.intFrame = parent;
+    this.faceList = faceList;
+    this.combinable = intFrame.getCombinable();
+    this.loadingsID = combinable.getLoadingsLabels();
+    this.areaLoadID = new ArrayList<String>();
+    this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
+    numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+    numberFormat.setMaximumFractionDigits(3);
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
+        intFrame.getOwner().getLocale());
+    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL",
+        intFrame.getOwner().getLocale());
+    this.w = 520;
+    init();
+    this.setTitle(bundle2.getString("dlgLEATitle"));
+    this.setDimensionComponent(this, new Dimension(w, 455));
+    this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
+    this.setResizable(false);
+    this.setModal(true);
+    this.validate();
+    this.setVisible(true);
+  }
+
+  /** Initializes the components of the dialog. */
+  public void init() {
+
+    ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
+
+    container = getContentPane();
+    container.setLayout(new BoxLayout(container, BoxLayout.Y_AXIS));
+    container.add(getLoadingPanel());
+    container.add(getAreaLoadPanel());
+    container.add(getTabLoads());
+    container.add(getPanelModify());
+    container.add(getAnalysisPanel());
+    container.add(getPanelButtons());
+
+    // Habilita o botao modify se existir algum carregamento selecionado.
+    if (loadings.getSelectedItem() != null && areaLoads.getSelectedItem() != null) {
+      btnModify.setEnabled(true);
+    } else {
+      btnModify.setEnabled(false);
+    }
+  }
+
+  /**
+   * Returns the loading panel.
+   * 
+   * @return elemAnalysisPanel
+   */
+  private JPanel getLoadingPanel() {
+
+    Dimension dimLoadingPanel = new Dimension(w, 60);
+
+    JPanel loadingPanel = new JPanel();
+    loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+    loadingPanel
+        .setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLEAChooseLoading")));
+    this.setDimensionComponent(loadingPanel, dimLoadingPanel);
+
+    Dimension dimComboBox = new Dimension(180, 25);
+    loadings = new JComboBox<String>();
+
+    this.setDimensionComponent(loadings, dimComboBox);
+
+    for (int i = 0; i < loadingsID.size(); i++) {
+      loadings.addItem(loadingsID.get(i));
+    }
+
+    if (loadingsID.size() != 0) {
+      loadings.setSelectedIndex(0);
+    }
+
+    loadings.addActionListener(this);
+
+    btnNewLoading = new JButton(bundle2.getString("new"));
+    this.setDimensionComponent(btnNewLoading, dimButtons);
+    btnNewLoading.addActionListener(this);
+
+    loadingPanel.add(loadings);
+    loadingPanel.add(btnNewLoading);
+
+    return loadingPanel;
+  }
+
+  /**
+   * Returns the area load panel.
+   * 
+   * @return elemAnalysisPanel
+   */
+  private JPanel getAreaLoadPanel() {
+
+    Dimension dimLoadingPanel = new Dimension(w, 60);
+
+    JPanel loadingPanel2 = new JPanel();
+    loadingPanel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+    loadingPanel2
+        .setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLEAChooseAreaLoad")));
+    this.setDimensionComponent(loadingPanel2, dimLoadingPanel);
+
+    Dimension dimComboBox = new Dimension(180, 25);
+    areaLoads = new JComboBox<String>();
+    this.setDimensionComponent(areaLoads, dimComboBox);
+
+    updateAreaLoads();
+    areaLoads.addActionListener(this);
+
+    btnNewAreaLoad = new JButton(bundle2.getString("new"));
+    this.setDimensionComponent(btnNewAreaLoad, dimButtons);
+    btnNewAreaLoad.addActionListener(this);
+    btnNewAreaLoad.setEnabled(false);
+    if (loadings.getSelectedItem() != null) {
+      btnNewAreaLoad.setEnabled(true);
+    }
+
+    loadingPanel2.add(areaLoads);
+    loadingPanel2.add(btnNewAreaLoad);
+
+    return loadingPanel2;
+  }
+
+  /**
+   * Returns the analysis model panel.
+   * 
+   * @return elemAnalysisPanel
+   */
+  private JPanel getAnalysisPanel() {
+
+    Dimension dimAnalysisPanel = new Dimension(w, 45);
+    Dimension dimTxtf = new Dimension(w - 20, 20);
+
+    JPanel elemAnalysisPanel = new JPanel();
+    elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+    elemAnalysisPanel
+        .setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
+    this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
+
+    JLabel label = new JLabel(combinable.getAnalysisModelLabel());
+    this.setDimensionComponent(label, dimTxtf);
+
+    elemAnalysisPanel.add(label);
+
+    return elemAnalysisPanel;
+  }
+
+  /**
+   * Return the tab Loads.
+   * 
+   * @return panelLoads
+   */
+  private JPanel getTabLoads() {
+    JPanel panelLoads = new JPanel();
+    panelLoads.setLayout(new BoxLayout(panelLoads, BoxLayout.X_AXIS));
+    this.setDimensionComponent(panelLoads, new Dimension(w, 190));
+
+    ImageIcon img = new ImageIcon(
+        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElementLoad.gif"));
+    panelLoads.add(getImagePanel(img));
+
+    tableLoads = new TwoPanelsTable(panelLoads, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+    tableLoads.setHeader(bundle2.getString("loadDirection"), bundle2.getString("value"));
+    tableLoads.setColors(Color.BLACK, Color.GREEN);
+    tableLoads.enable();
+    tableLoads.setEnabled(false);
+    updateValues();
+
+    return panelLoads;
+  }
+
+  /**
+   * Returns the panel buttons.
+   * 
+   * @return panelButtons
+   */
+  private JPanel getPanelModify() {
+    btnAccept = new JButton(bundle2.getString("accept"));
+    this.setDimensionComponent(btnAccept, dimButtons);
+    btnAccept.addActionListener(this);
+    btnAccept.setEnabled(false);
+
+    btnModify = new JButton(bundle2.getString("modify"));
+    this.setDimensionComponent(btnModify, dimButtons);
+    btnModify.addActionListener(this);
+    btnModify.setEnabled(false);
+
+    JPanel panelButtons = new JPanel();
+    this.setDimensionComponent(panelButtons, new Dimension(w, 35));
+    panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
+
+    panelButtons.add(btnAccept);
+    panelButtons.add(btnModify);
+
+    return panelButtons;
+  }
+
+  /**
+   * Returns a panel with a image.
+   * 
+   * @param img The ImageIcon
+   * @return panelImage
+   */
+  private JPanel getImagePanel(ImageIcon img) {
+    JPanel panelImage = new JPanel();
+    this.setDimensionComponent(panelImage, dimPanelImg);
+    panelImage.setBorder(BorderFactory.createLoweredBevelBorder());
+    panelImage.setLayout(new GridLayout(1, 1, 2, 2));
+    panelImage.add(new JLabel(img));
+
+    return panelImage;
+  }
+
+  /**
+   * Returns the panel buttons.
+   * 
+   * @return panelButtons
+   */
+  private JPanel getPanelButtons() {
+    btnClose = new JButton(bundle.getString("btnClose"));
+    this.setDimensionComponent(btnClose, dimButtons);
+    btnClose.addActionListener(this);
+    getRootPane().setDefaultButton(btnClose);
+
+    JPanel panelButtons = new JPanel();
+    this.setDimensionComponent(panelButtons, new Dimension(w, 35));
+    panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
+
+    panelButtons.add(btnClose);
+
+    return panelButtons;
+  }
+
+  // ****************************************************************************
+
+  /**
+   * Sets the dimensions for the components.
+   * 
+   * @param comp The Component
+   * @param dim The Dimension
+   */
+  private void setDimensionComponent(Component comp, Dimension dim) {
+    comp.setSize(dim);
+    comp.setPreferredSize(dim);
+    comp.setMinimumSize(dim);
+    comp.setMaximumSize(dim);
+  }
+
+  /** {@inheritDoc} */
+  @SuppressWarnings({ "rawtypes", "unchecked" })
+  public void actionPerformed(ActionEvent e) {
+
+    if (e.getSource() == btnClose) {
+      this.dispose();
+    } else if (e.getSource() == btnNewLoading) {
+      JComboBox[] a = new JComboBox[1];
+      a[0] = loadings;
+      Command cmd = new CreateNewLoadingCommand(intFrame, a);
+      cmd.execute();
+      if (loadings.getItemCount() != 0) {
+        btnNewAreaLoad.setEnabled(true);
+      }
+    } else if (e.getSource() == btnNewAreaLoad) {
+      int verify = areaLoads.getItemCount();
+      Command cmd = new CreateNewAreaLoadCommand(intFrame, this);
+      cmd.execute();
+      if (areaLoads.getItemCount() != 0) {
+        btnModify.setEnabled(true);
+      }
+      if (areaLoads.getItemCount() != verify) {
+        tableLoads.setEnabled(true);
+        loadings.setEnabled(false);
+        areaLoads.setEnabled(false);
+        btnModify.setEnabled(false);
+        btnClose.setEnabled(false);
+        btnAccept.setEnabled(true);
+        btnNewLoading.setEnabled(false);
+        btnNewAreaLoad.setEnabled(false);
+      }
+    } else if (e.getSource() == loadings) {
+      updateAreaLoadsID();
+      updateAreaLoads();
+
+      // Habilita o botao modify se existir algum carregamento selecionado.
+      if (loadings.getSelectedItem() != null && areaLoads.getSelectedItem() != null) {
+        btnModify.setEnabled(true);
+      } else {
+        btnModify.setEnabled(false);
+      }
+    } else if (e.getSource() == areaLoads) {
+      updateValues();
+    } else if (e.getSource() == btnModify) {
+      tableLoads.setEnabled(true);
+      loadings.setEnabled(false);
+      areaLoads.setEnabled(false);
+      btnModify.setEnabled(false);
+      btnClose.setEnabled(false);
+      btnAccept.setEnabled(true);
+      btnNewLoading.setEnabled(false);
+      btnNewAreaLoad.setEnabled(false);
+    } else if (e.getSource() == btnAccept) {
+      try {
+        for (int i = 0; i < faceList.size(); i++) {
+          ArrayList<PointLoad> list = new ArrayList<PointLoad>();
+
+          DoublePointValues values = new DoublePointValues();
+
+          for (int j = 0; j < leftList.size(); j++) {
+            values.addPointValue((Double) tableLoads.getComponentValue(j));
+            ((AttributesViewState) ((IView) this.intFrame.getView()).getViewState())
+                .setLoadValue((Double) tableLoads.getComponentValue(j));
+          }
+
+          for (int j = 0; j < faceList.get(i).getLoopList().get(0).getHalfEdgeList().size(); j++) {
+            PointLoad pointLoad = new PointLoad();
+            pointLoad.setLoad(values);
+            pointLoad.setCoord(faceList.get(i).getLoopList().get(0).getHalfEdgeList().get(j)
+                .getVertex().getCoords());
+            list.add(pointLoad);
+          }
+
+          DomainAreaLoad pl = new DomainAreaLoad((String) areaLoads.getSelectedItem());
+          pl.setList(list);
+          pl.setId((String) areaLoads.getSelectedItem());
+
+          try {
+            this.combinable.getLoading((String) loadings.getSelectedItem())
+                .getDomainLoad(faceList.get(i).getId(), (String) areaLoads.getSelectedItem())
+                .setList(list);
+          } catch (NullPointerException n) {
+            try {
+              this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads()
+                  .get(faceList.get(i).getId()).add(pl);
+            } catch (Exception f) {
+              ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
+              loads.add(pl);
+              this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads()
+                  .put(faceList.get(i).getId(), loads);
+            }
+          }
+        }
+
+        tableLoads.setEnabled(false);
+        loadings.setEnabled(true);
+        areaLoads.setEnabled(true);
+        btnModify.setEnabled(true);
+        btnClose.setEnabled(true);
+        btnAccept.setEnabled(false);
+        btnNewLoading.setEnabled(true);
+        btnNewAreaLoad.setEnabled(true);
+
+        ((IView) intFrame.getView()).getDrawingArea().recompose();
+        ((IView) intFrame.getView()).getDrawingArea().display();
+      } catch (NumberFormatException exc) {
+        JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning2"),
+            bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
+      }
+    }
+  }
+
+  /**
+   * Updates the table's values.
+   */
+  public void updateValues() {
+    try {
+      Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
+      DoublePointValues valuesA = new DoublePointValues();
+
+      for (int i = 0; i < l.getElementLoads().get(faceList.get(0).getId()).size(); i++) {
+        if (l.getElementLoads().get(faceList.get(0).getId()).get(i).getId()
+            .equals((String) areaLoads.getSelectedItem())) {
+          valuesA = l.getElementLoads().get(faceList.get(0).getId()).get(i).getList().get(0)
+              .getLoads();
+          i = l.getElementLoads().get(faceList.get(0).getId()).size();
+        }
+      }
+
+      for (int i = 0; i < leftList.size(); i++) {
+        tableLoads.setComponentValue(i, valuesA.getDoublePointValue(i));
+      }
+    } catch (Exception e) {
+      for (int i = 0; i < leftList.size(); i++) {
+        tableLoads.setComponentValue(i, 0.0);
+      }
+    }
+  }
+
+  /**
+   * Updates the area loads ids.
+   */
+  public void updateAreaLoadsID() {
+    try {
+      areaLoadID = new ArrayList<String>();
+      Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
+      ArrayList<DomainLoad> values = l.getElementLoads().get(faceList.get(0).getId());
+
+      for (int i = 0; i < values.size(); i++) {
+        if (values.get(i) instanceof DomainAreaLoad) {
+          areaLoadID.add(values.get(i).getId());
+        }
+      }
+    } catch (NullPointerException e) {
+      // TODO: handle exception
+    }
+
+  }
+
+  /**
+   * Updates the area loads.
+   */
+  public void updateAreaLoads() {
+    try {
+      areaLoadsList = new ArrayList<DomainLoad>();
+
+      if (loadings.getSelectedItem() != null) {
+        if (faceList.size() == 1) {
+          areaLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem())
+              .getElementLoads().get(faceList.get(0).getId());
+        }
+      }
+      areaLoads.removeAllItems();
+      areaLoads.repaint();
+
+      for (int i = 0; i < areaLoadsList.size(); i++) {
+        if (areaLoadsList.get(i) instanceof DomainAreaLoad) {
+          areaLoads.addItem(areaLoadsList.get(i).getId());
+        }
+      }
+
+      if (areaLoads.getItemCount() != 0) {
+        areaLoads.setSelectedIndex(0);
+      }
+
+    } catch (NullPointerException e) {
+
+      areaLoads.removeAllItems();
+      areaLoads.repaint();
+
+    }
+
+  }
+
+  /**
+   * @return the loadings
+   */
+  public JComboBox<String> getLoadings() {
+    return loadings;
+  }
+
+  /**
+   * @param loadings the loadings to set
+   */
+  public void setLoadings(JComboBox<String> loadings) {
+    this.loadings = loadings;
+  }
+
+  /**
+   * @return the areaLoads
+   */
+  public JComboBox<String> getAreaLoads() {
+    return areaLoads;
+  }
+
+  /**
+   * @param areaLoads the areaLoads to set
+   */
+  public void setAreaLoads(JComboBox<String> areaLoads) {
+    this.areaLoads = areaLoads;
+  }
+
+  /**
+   * @return the areaLoadID
+   */
+  public ArrayList<String> getAreaLoadID() {
+    return areaLoadID;
+  }
+
+  /**
+   * @param areaLoadID the areaLoadID to set
+   */
+  public void setAreaLoadID(ArrayList<String> areaLoadID) {
+    this.areaLoadID = areaLoadID;
+  }
+
+  /** {@inheritDoc} */
+  public void stateChanged(ChangeEvent e) {
+  }
+
+  /**
+   * @return the allAreaLoadID
+   */
+  public ArrayList<String> getAllAreaLoadID() {
+    ArrayList<String> allAreaLoadsID = new ArrayList<String>();
+    Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
+
+    ArrayList<String> keys = new ArrayList<String>();
+    keys.addAll(l.getElementLoads().keySet());
+
+    for (int i = 0; i < keys.size(); i++) {
+      ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
+      for (int j = 0; j < values.size(); j++) {
+        if (values.get(j) instanceof DomainAreaLoad
+            && !allAreaLoadsID.contains(values.get(j).getId())) {
+          allAreaLoadsID.add(values.get(j).getId());
+        }
+      }
+    }
+
+    return allAreaLoadsID;
+  }
+
+  /**
+   * @return the allLoadID
+   */
+  public ArrayList<String> getAllLoadID() {
+    ArrayList<String> allLoadID = new ArrayList<String>();
+    Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
+
+    ArrayList<String> keys = new ArrayList<String>();
+    keys.addAll(l.getElementLoads().keySet());
+
+    for (int i = 0; i < keys.size(); i++) {
+      ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
+      for (int j = 0; j < values.size(); j++) {
+        allLoadID.add(values.get(j).getId());
+      }
+    }
+
+    return allLoadID;
+  }
+
 }

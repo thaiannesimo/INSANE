@@ -25,137 +25,153 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
+import br.ufmg.dees.insane.analysismodel.FrameElmAnalysis;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
+import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.ElementAttributesDialog;
+
 import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
-import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
-import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.ElementAttributesDialog;
-
 /**
  * This command sets the attributes of the selected elements.
+ * 
  * @author Belem, Carlos & Pitangueira, Roque
  * @since 24 August 2009
  */
 public class ElementAttributesCommand implements Command, Cloneable {
 
-	private /*General*/InternalInterfaceAttributes	intFrame;
-	private int							pane;
-	private ResourceBundle				bundle;
+  private /* General */InternalInterfaceAttributes intFrame;
+  private int pane;
+  private ResourceBundle bundle;
 
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterfaceAttributes
-	 * @param pane the number of the pane to open
-	 */
-	public ElementAttributesCommand(/*General*/InternalInterfaceAttributes parent, int pane) {
-		this.intFrame = parent;
-		this.pane = pane;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getLocale());
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceAttributes
+   * @param pane the number of the pane to open
+   */
+  public ElementAttributesCommand(/* General */InternalInterfaceAttributes parent, int pane) {
+    this.intFrame = parent;
+    this.pane = pane;
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL",
+        intFrame.getLocale());
+  }
 
-	/** Execute method. */
-	public void execute() {
-		AttributesController controller = (AttributesController) ((IView) this.intFrame.getView()).getController();
-		LinkedList<Edge> selectedEdge = null;
-		LinkedList<Face> selectedFace = null;
-		
-		if (intFrame.getCombinable().getAnalysisModel() instanceof FrameElmAnalysis) {
-			selectedEdge = new LinkedList<Edge>();
-			
-			for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
-				selectedEdge.add(controller.getSelectedEdgesList().get(i));
-			}		
-			
-			if (selectedEdge.isEmpty()) {
-				controller.getSelectedEdgesList().addAll(controller.getModel().getEdgesList());
-				for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
-					selectedEdge.add(controller.getSelectedEdgesList().get(i));
-				}
-			}			
-		} else {
-			selectedEdge = new LinkedList<Edge>();
-			selectedFace = new LinkedList<Face>();
-			
-			for (int i = 0; i < controller.getSelectedFacesList().size(); i++) {
-				selectedFace.add(controller.getSelectedFacesList().get(i));
-				for (int j = 0; j < controller.getSelectedFacesList().get(i).getLoopList().size(); j++) {
-					for (int k = 0; k < controller.getSelectedFacesList().get(i).getLoopList().get(j).getHalfEdgeList().size(); k++) {
-						if (!controller.getSelectedEdgesList().contains(controller.getSelectedFacesList().get(i).getLoopList().get(j).getHalfEdgeList().get(k).getEdge())) {
-							controller.getSelectedEdgesList().add(controller.getSelectedFacesList().get(i).getLoopList().get(j).getHalfEdgeList().get(k).getEdge());							
-							selectedEdge.add(controller.getSelectedFacesList().get(i).getLoopList().get(j).getHalfEdgeList().get(k).getEdge());
-						}
-					}
-				}			
-			}			
-			for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
-				if (!selectedEdge.contains(controller.getSelectedEdgesList().get(i))) {
-					selectedEdge.add(controller.getSelectedEdgesList().get(i));
-					if (controller.getSelectedEdgesList().get(i).getLeftHalfEdge().getLoop() != null) {
-						if (!controller.getSelectedFacesList().contains(controller.getSelectedEdgesList().get(i).getLeftHalfEdge().getLoop().getFace())) {
-							controller.getSelectedFacesList().add(controller.getSelectedEdgesList().get(i).getLeftHalfEdge().getLoop().getFace());
-							selectedFace.add(controller.getSelectedEdgesList().get(i).getLeftHalfEdge().getLoop().getFace());
-						}					
-					}
-					if (controller.getSelectedEdgesList().get(i).getRightHalfEdge().getLoop() != null) {
-						if (!controller.getSelectedFacesList().contains(controller.getSelectedEdgesList().get(i).getRightHalfEdge().getLoop().getFace())) {
-							controller.getSelectedFacesList().add(controller.getSelectedEdgesList().get(i).getRightHalfEdge().getLoop().getFace());
-							selectedFace.add(controller.getSelectedEdgesList().get(i).getRightHalfEdge().getLoop().getFace());					
-						}					
-					}					
-				}
-			}				
-			
-			if (selectedEdge.isEmpty() && selectedFace.isEmpty()) {
-				controller.getSelectedFacesList().addAll(controller.getModel().getFacesList());
-				for (int i = 0; i < controller.getSelectedFacesList().size(); i++) {
-					selectedFace.add(controller.getSelectedFacesList().get(i));
-				}
-			
-				controller.getSelectedEdgesList().addAll(controller.getModel().getEdgesList());
-				for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
-					selectedEdge.add(controller.getSelectedEdgesList().get(i));
-				}
-				
-				((IView) intFrame.getView()).getDrawingArea().recompose();
-				((IView) intFrame.getView()).getDrawingArea().display();
-			}			
-		}
-		
-		if (!selectedEdge.isEmpty() || !selectedFace.isEmpty()) {
-			ElementAttributesDialog dlg = new ElementAttributesDialog(intFrame, selectedEdge, selectedFace);
-			dlg.getTabbedPane().setSelectedIndex(pane);
-			dlg.setVisible(true);
-		} else {
-			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdElementAtt"), bundle.getString("warning"), JOptionPane.WARNING_MESSAGE);
-		}
-		
-		controller.deSelectAll();
-	}
-	
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
+  /** Execute method. */
+  public void execute() {
+    AttributesController controller = (AttributesController) ((IView) this.intFrame.getView())
+        .getController();
+    LinkedList<Edge> selectedEdge = null;
+    LinkedList<Face> selectedFace = null;
 
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
+    if (intFrame.getCombinable().getAnalysisModel() instanceof FrameElmAnalysis) {
+      selectedEdge = new LinkedList<Edge>();
 
-	/** {@inheritDoc} */
-	public Object clone() {
-		try {
-			ElementAttributesCommand cmd = (ElementAttributesCommand) super.clone();
-			return cmd;
-		} catch (CloneNotSupportedException e) {
-			throw new Error("Clonning ERROR - This should never happen!");
-		}
-	}
-	
+      for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
+        selectedEdge.add(controller.getSelectedEdgesList().get(i));
+      }
+
+      if (selectedEdge.isEmpty()) {
+        controller.getSelectedEdgesList().addAll(controller.getModel().getEdgesList());
+        for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
+          selectedEdge.add(controller.getSelectedEdgesList().get(i));
+        }
+      }
+    } else {
+      selectedEdge = new LinkedList<Edge>();
+      selectedFace = new LinkedList<Face>();
+
+      for (int i = 0; i < controller.getSelectedFacesList().size(); i++) {
+        selectedFace.add(controller.getSelectedFacesList().get(i));
+        for (int j = 0; j < controller.getSelectedFacesList().get(i).getLoopList().size(); j++) {
+          for (int k = 0; k < controller.getSelectedFacesList().get(i).getLoopList().get(j)
+              .getHalfEdgeList().size(); k++) {
+            if (!controller.getSelectedEdgesList().contains(controller.getSelectedFacesList().get(i)
+                .getLoopList().get(j).getHalfEdgeList().get(k).getEdge())) {
+              controller.getSelectedEdgesList().add(controller.getSelectedFacesList().get(i)
+                  .getLoopList().get(j).getHalfEdgeList().get(k).getEdge());
+              selectedEdge.add(controller.getSelectedFacesList().get(i).getLoopList().get(j)
+                  .getHalfEdgeList().get(k).getEdge());
+            }
+          }
+        }
+      }
+      for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
+        if (!selectedEdge.contains(controller.getSelectedEdgesList().get(i))) {
+          selectedEdge.add(controller.getSelectedEdgesList().get(i));
+          if (controller.getSelectedEdgesList().get(i).getLeftHalfEdge().getLoop() != null) {
+            if (!controller.getSelectedFacesList().contains(
+                controller.getSelectedEdgesList().get(i).getLeftHalfEdge().getLoop().getFace())) {
+              controller.getSelectedFacesList().add(
+                  controller.getSelectedEdgesList().get(i).getLeftHalfEdge().getLoop().getFace());
+              selectedFace.add(
+                  controller.getSelectedEdgesList().get(i).getLeftHalfEdge().getLoop().getFace());
+            }
+          }
+          if (controller.getSelectedEdgesList().get(i).getRightHalfEdge().getLoop() != null) {
+            if (!controller.getSelectedFacesList().contains(
+                controller.getSelectedEdgesList().get(i).getRightHalfEdge().getLoop().getFace())) {
+              controller.getSelectedFacesList().add(
+                  controller.getSelectedEdgesList().get(i).getRightHalfEdge().getLoop().getFace());
+              selectedFace.add(
+                  controller.getSelectedEdgesList().get(i).getRightHalfEdge().getLoop().getFace());
+            }
+          }
+        }
+      }
+
+      if (selectedEdge.isEmpty() && selectedFace.isEmpty()) {
+        controller.getSelectedFacesList().addAll(controller.getModel().getFacesList());
+        for (int i = 0; i < controller.getSelectedFacesList().size(); i++) {
+          selectedFace.add(controller.getSelectedFacesList().get(i));
+        }
+
+        controller.getSelectedEdgesList().addAll(controller.getModel().getEdgesList());
+        for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
+          selectedEdge.add(controller.getSelectedEdgesList().get(i));
+        }
+
+        ((IView) intFrame.getView()).getDrawingArea().recompose();
+        ((IView) intFrame.getView()).getDrawingArea().display();
+      }
+    }
+
+    if (!selectedEdge.isEmpty() || !selectedFace.isEmpty()) {
+      ElementAttributesDialog dlg = new ElementAttributesDialog(intFrame, selectedEdge,
+          selectedFace);
+      dlg.getTabbedPane().setSelectedIndex(pane);
+      dlg.setVisible(true);
+    } else {
+      JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdElementAtt"),
+          bundle.getString("warning"), JOptionPane.WARNING_MESSAGE);
+    }
+
+    controller.deSelectAll();
+  }
+
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
+
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
+
+  /** {@inheritDoc} */
+  public Object clone() {
+    try {
+      ElementAttributesCommand cmd = (ElementAttributesCommand) super.clone();
+      return cmd;
+    } catch (CloneNotSupportedException e) {
+      throw new Error("Clonning ERROR - This should never happen!");
+    }
+  }
+
 }

@@ -25,6 +25,19 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
+import br.ufmg.dees.insane.analysismodel.FrameElmAnalysis;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateMaterialCommand;
+import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceCrossSection;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -58,614 +71,623 @@ import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
-import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateMaterialCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
-
 /**
  * This class allows the user to create new materials.
+ * 
  * @author Pitangueira, Roque & Cordeiro, Debora
  * @since 01/10/2007
  * @version 08/07/2009
  */
 public class ModelCrossSectionListDialog extends JDialog implements ActionListener {
 
-	private static final long serialVersionUID = 1L;
-	public static final int OK_OPTION = 0;
-	public static final int CANCEL_OPTION = 1;
-	private JButton btnClose;
-	private JButton btnAdd, btnRemove, btnModify, btnApply, btnAddMat;
+  private static final long serialVersionUID = 1L;
+  public static final int OK_OPTION = 0;
+  public static final int CANCEL_OPTION = 1;
+  private JButton btnClose;
+  private JButton btnAdd, btnRemove, btnModify, btnApply, btnAddMat;
 
-	private JPanel propertiesPanel, panel1;
+  private JPanel propertiesPanel, panel1;
 
-	private JList<String> listPanel;
-	private TwoPanelsTable table;
-	
-	private InternalInterface intFrame;
-	private InsaneInterface frame;
-	private Combinable combinable;
-	
-	private int w;
-	private Container container;
-	private NumberFormat nf;
-	private ResourceBundle bundle;
-	private ResourceBundle bundle2;
-	private ArrayList<String> degenerationsList;
-	private int matIndex;
-	private String[] degenerationNames;
-	private JComboBox<String> cmbMatMedia, cmbDegMedia;
-	
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterfaceCrossSection
-	 */
-	public ModelCrossSectionListDialog(InternalInterface parent) {
-		this.intFrame = parent;
-		this.frame = (InsaneInterface) intFrame.getOwner();
-		this.combinable = intFrame.getCombinable();
-		this.degenerationsList = combinable.getDegenerationsKeys();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
-		this.w = 500;
-		init();
-		this.setTitle(bundle2.getString("dlgMCSLTitle"));
-		this.setDimensionComponent(this, new Dimension(w, 455));
-		this.setLocationRelativeTo(frame);
-		this.setResizable(false);
-		this.setModal(true);
-		this.validate();	
-	}
+  private JList<String> listPanel;
+  private TwoPanelsTable table;
 
-	/** Initializes the components of the dialog. */
-	public void init() {
-		
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);		
-		nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
-		nf.setMaximumFractionDigits(3);
-		nf.setMinimumFractionDigits(3);
+  private InternalInterface intFrame;
+  private InsaneInterface frame;
+  private Combinable combinable;
 
-		// ......................................................................
+  private int w;
+  private Container container;
+  private NumberFormat nf;
+  private ResourceBundle bundle;
+  private ResourceBundle bundle2;
+  private ArrayList<String> degenerationsList;
+  private int matIndex;
+  private String[] degenerationNames;
+  private JComboBox<String> cmbMatMedia, cmbDegMedia;
 
-		container = getContentPane();
-		container.add(BorderLayout.NORTH, getMaterialPanel());
-		container.add(BorderLayout.SOUTH, getButtonsPanel());
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceCrossSection
+   */
+  public ModelCrossSectionListDialog(InternalInterface parent) {
+    this.intFrame = parent;
+    this.frame = (InsaneInterface) intFrame.getOwner();
+    this.combinable = intFrame.getCombinable();
+    this.degenerationsList = combinable.getDegenerationsKeys();
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
+        intFrame.getOwner().getLocale());
+    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL",
+        intFrame.getOwner().getLocale());
+    this.w = 500;
+    init();
+    this.setTitle(bundle2.getString("dlgMCSLTitle"));
+    this.setDimensionComponent(this, new Dimension(w, 455));
+    this.setLocationRelativeTo(frame);
+    this.setResizable(false);
+    this.setModal(true);
+    this.validate();
+  }
 
-	/** 
-	 * Return the tab Restraints.
-	 * @return sectionPanel
-	 */
-	private JPanel getMaterialPanel() {
-		JPanel sectionPanel = new JPanel();
-		this.setDimensionComponent(sectionPanel, new Dimension(w, 320));
-		sectionPanel.setLayout(new BoxLayout(sectionPanel, BoxLayout.X_AXIS));
-		sectionPanel.add(getMaterialListPanel());
-		sectionPanel.add(getPropertiesPanel());
+  /** Initializes the components of the dialog. */
+  public void init() {
 
-		return sectionPanel;
-	}
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
+    nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
+    nf.setMaximumFractionDigits(3);
+    nf.setMinimumFractionDigits(3);
 
-	/**
-	 * @return materialPanel
-	 */
-	private JPanel getMaterialListPanel() {
-		Dimension dimMaterialPanel = new Dimension(200, 320);
-		Dimension dimPanelCombo = new Dimension(200, 60);
-		Dimension dimComboBox = new Dimension(180, 25);
-		Dimension dimPanelList = new Dimension(200, 260);
-		Dimension dimScrollPanel = new Dimension(180, 225);
+    // ......................................................................
 
-		// ---------------------------------------------------------------------
+    container = getContentPane();
+    container.add(BorderLayout.NORTH, getMaterialPanel());
+    container.add(BorderLayout.SOUTH, getButtonsPanel());
+  }
 
-		JPanel panel = new JPanel();
-		panel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg1")));
-		panel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
-		this.setDimensionComponent(panel, dimPanelCombo);
+  /**
+   * Return the tab Restraints.
+   * 
+   * @return sectionPanel
+   */
+  private JPanel getMaterialPanel() {
+    JPanel sectionPanel = new JPanel();
+    this.setDimensionComponent(sectionPanel, new Dimension(w, 320));
+    sectionPanel.setLayout(new BoxLayout(sectionPanel, BoxLayout.X_AXIS));
+    sectionPanel.add(getMaterialListPanel());
+    sectionPanel.add(getPropertiesPanel());
 
-		// ComboBox
-		ArrayList<String> idDegenerationList = combinable.getValidDegenerationTypes();
-		
-		cmbDegMedia = new JComboBox<String>();
-		for (int i = 0; i < idDegenerationList.size(); i++) {
-			cmbDegMedia.addItem(idDegenerationList.get(i));
-		}
-		cmbDegMedia.setPreferredSize(dimComboBox);
-		
-		panel.add(cmbDegMedia);
+    return sectionPanel;
+  }
 
-		// ----------------------------------------------------------------------
+  /**
+   * @return materialPanel
+   */
+  private JPanel getMaterialListPanel() {
+    Dimension dimMaterialPanel = new Dimension(200, 320);
+    Dimension dimPanelCombo = new Dimension(200, 60);
+    Dimension dimComboBox = new Dimension(180, 25);
+    Dimension dimPanelList = new Dimension(200, 260);
+    Dimension dimScrollPanel = new Dimension(180, 225);
 
-		JPanel panel2 = new JPanel();
-		panel2.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg2")));
-		panel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
-		this.setDimensionComponent(panel2, dimPanelList);
+    // ---------------------------------------------------------------------
 
-		listPanel = new JList<String>(updatesDegenerationNames());
-		listPanel.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-		listPanel.setSelectedIndex(0);
-		listPanel.setVisibleRowCount(10);
-		listPanel.setFixedCellHeight(20);
-		listPanel.setAutoscrolls(true);
-		listPanel.addListSelectionListener(new ListSelectionListener() {
-			@SuppressWarnings("deprecation")
-			public void valueChanged(ListSelectionEvent e) {
-				if (listPanel.getSelectedValues().length != 0) {
-					btnApply.setEnabled(false);
-					btnAdd.setEnabled(true);
-					btnRemove.setEnabled(true);
-					btnModify.setEnabled(true);
+    JPanel panel = new JPanel();
+    panel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg1")));
+    panel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+    this.setDimensionComponent(panel, dimPanelCombo);
 
-					matIndex = listPanel.getSelectedIndex();
+    // ComboBox
+    ArrayList<String> idDegenerationList = combinable.getValidDegenerationTypes();
 
-					ArrayList<String> cssList = degenerationsList;
-					String css = cssList.get(matIndex);
-					setDegenerationTypeToShow(css);
-					updateCSSPropertiesPanel(css);
-				}
-			}
-		});
+    cmbDegMedia = new JComboBox<String>();
+    for (int i = 0; i < idDegenerationList.size(); i++) {
+      cmbDegMedia.addItem(idDegenerationList.get(i));
+    }
+    cmbDegMedia.setPreferredSize(dimComboBox);
 
-		JScrollPane scrollPanel = new JScrollPane(listPanel);
-		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
-		listPanel.setForeground(new Color(0, 255, 0));
-		listPanel.setBackground(new Color(0, 0, 0));
-		this.setDimensionComponent(scrollPanel, dimScrollPanel);
+    panel.add(cmbDegMedia);
 
-		panel2.add(scrollPanel);
+    // ----------------------------------------------------------------------
 
-		// ----------------------------------------------------------------------
-		
-		setDegenerationTypeToShow(degenerationsList.get(listPanel.getSelectedIndex()));
-		
-		// ----------------------------------------------------------------------		
+    JPanel panel2 = new JPanel();
+    panel2.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg2")));
+    panel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+    this.setDimensionComponent(panel2, dimPanelList);
 
-		JPanel materialPanel = new JPanel();
-		materialPanel.setLayout(new BoxLayout(materialPanel, BoxLayout.Y_AXIS));
-		this.setDimensionComponent(materialPanel, dimMaterialPanel);
+    listPanel = new JList<String>(updatesDegenerationNames());
+    listPanel.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    listPanel.setSelectedIndex(0);
+    listPanel.setVisibleRowCount(10);
+    listPanel.setFixedCellHeight(20);
+    listPanel.setAutoscrolls(true);
+    listPanel.addListSelectionListener(new ListSelectionListener() {
+      @SuppressWarnings("deprecation")
+      public void valueChanged(ListSelectionEvent e) {
+        if (listPanel.getSelectedValues().length != 0) {
+          btnApply.setEnabled(false);
+          btnAdd.setEnabled(true);
+          btnRemove.setEnabled(true);
+          btnModify.setEnabled(true);
 
-		materialPanel.add(panel);
-		materialPanel.add(panel2);
+          matIndex = listPanel.getSelectedIndex();
 
-		return materialPanel;
-	}
+          ArrayList<String> cssList = degenerationsList;
+          String css = cssList.get(matIndex);
+          setDegenerationTypeToShow(css);
+          updateCSSPropertiesPanel(css);
+        }
+      }
+    });
 
-	/**
-	 * @return propertiesPanel
-	 */
-	private JPanel getPropertiesPanel() {
-		Dimension dimPanelC2 = new Dimension(290, 340);
-	
-		propertiesPanel = new JPanel();
-		propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
-		propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.Y_AXIS));
-		this.setDimensionComponent(propertiesPanel, dimPanelC2);
-	
-		ArrayList<String> list = new ArrayList<String>();
-		for (int i = 0; i < 8; i++) {
-			list.add(" ");
-		}
-		
-		table = new TwoPanelsTable(propertiesPanel, list, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
-		table.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
-		table.setColors(Color.BLACK, Color.GREEN);
-		table.enable();
-		table.setEnabled(false);
+    JScrollPane scrollPanel = new JScrollPane(listPanel);
+    scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
+    listPanel.setForeground(new Color(0, 255, 0));
+    listPanel.setBackground(new Color(0, 0, 0));
+    this.setDimensionComponent(scrollPanel, dimScrollPanel);
 
-		
-		for (int i = 0; i < list.size(); i++) {
-			table.setComponentValue(i, list.get(i));
-		}
-		
-		Dimension dimPanelCombo = new Dimension(270, 60);
-		Dimension dimComboBox = new Dimension(160, 25);
-		panel1 = new JPanel();
-		panel1.setBorder(BorderFactory.createTitledBorder("Material"));
-		panel1.setLayout(new BoxLayout(panel1, BoxLayout.X_AXIS));
-			
-		this.setDimensionComponent(panel1, dimPanelCombo);
+    panel2.add(scrollPanel);
 
-		// ComboBox
-		ArrayList<String> idMaterialList = combinable.getMaterialsKeys();
-		
-		cmbMatMedia = new JComboBox<String>();
-		for (int i = 0; i < idMaterialList.size(); i++) {
-			cmbMatMedia.addItem(idMaterialList.get(i));
-		}
-		this.setDimensionComponent(cmbMatMedia, dimComboBox);
-		cmbMatMedia.setEnabled(false);		
-		panel1.add(cmbMatMedia);		
-		
-		//btn add new material
-		Dimension dimButtons = new Dimension(100, 25);
-			
-		btnAddMat = new JButton("New Mat");
-		this.setDimensionComponent(btnAddMat, dimButtons);
-		btnAddMat.addActionListener(this);		
-		btnAddMat.setEnabled(false);		
-		panel1.add(btnAddMat);
-		
-		propertiesPanel.add(panel1);
-		
-		updateCSSPropertiesPanel(degenerationsList.get(listPanel.getSelectedIndex()));
+    // ----------------------------------------------------------------------
 
-		return propertiesPanel;
-	}
+    setDegenerationTypeToShow(degenerationsList.get(listPanel.getSelectedIndex()));
 
+    // ----------------------------------------------------------------------
 
+    JPanel materialPanel = new JPanel();
+    materialPanel.setLayout(new BoxLayout(materialPanel, BoxLayout.Y_AXIS));
+    this.setDimensionComponent(materialPanel, dimMaterialPanel);
 
-	/**
-	 * @return panelButtons
-	 */
-	private JPanel getButtonsPanel() {
-		JPanel panelButtons = new JPanel();
-		panelButtons.setLayout(new BoxLayout(panelButtons, BoxLayout.Y_AXIS));
-		this.setDimensionComponent(panelButtons, new Dimension(w, 100));
+    materialPanel.add(panel);
+    materialPanel.add(panel2);
 
-		// ----------------------------------------------------------------------
-		Dimension dimButtons = new Dimension(100, 25);
+    return materialPanel;
+  }
 
-		btnAdd = new JButton(bundle.getString("btnAdd"));
-		this.setDimensionComponent(btnAdd, dimButtons);
-		btnAdd.addActionListener(this);
+  /**
+   * @return propertiesPanel
+   */
+  private JPanel getPropertiesPanel() {
+    Dimension dimPanelC2 = new Dimension(290, 340);
 
-		btnRemove = new JButton(bundle.getString("btnRemove"));
-		this.setDimensionComponent(btnRemove, dimButtons);
-		btnRemove.addActionListener(this);
+    propertiesPanel = new JPanel();
+    propertiesPanel
+        .setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
+    propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.Y_AXIS));
+    this.setDimensionComponent(propertiesPanel, dimPanelC2);
 
-		btnModify = new JButton(bundle.getString("btnModify"));
-		this.setDimensionComponent(btnModify, dimButtons);
-		btnModify.addActionListener(this);
+    ArrayList<String> list = new ArrayList<String>();
+    for (int i = 0; i < 8; i++) {
+      list.add(" ");
+    }
 
-		JPanel panelButtons1 = new JPanel();
-		panelButtons1.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg4")));
-		panelButtons1.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 0));
-		this.setDimensionComponent(panelButtons1, new Dimension(w, 60));
+    table = new TwoPanelsTable(propertiesPanel, list, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+    table.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+    table.setColors(Color.BLACK, Color.GREEN);
+    table.enable();
+    table.setEnabled(false);
 
-		btnApply = new JButton(bundle.getString("btnApply"));
-		this.setDimensionComponent(btnApply, dimButtons);
-		btnApply.addActionListener(this);
-		getRootPane().setDefaultButton(btnApply);
+    for (int i = 0; i < list.size(); i++) {
+      table.setComponentValue(i, list.get(i));
+    }
 
-		panelButtons1.add(btnAdd);
-		panelButtons1.add(btnRemove);
-		panelButtons1.add(btnModify);
-		panelButtons1.add(btnApply);
+    Dimension dimPanelCombo = new Dimension(270, 60);
+    Dimension dimComboBox = new Dimension(160, 25);
+    panel1 = new JPanel();
+    panel1.setBorder(BorderFactory.createTitledBorder("Material"));
+    panel1.setLayout(new BoxLayout(panel1, BoxLayout.X_AXIS));
 
-		btnApply.setEnabled(false);
-		btnAdd.setEnabled(true);
-		btnRemove.setEnabled(true);
-		btnModify.setEnabled(true);
+    this.setDimensionComponent(panel1, dimPanelCombo);
 
-		btnClose = new JButton(bundle.getString("btnClose"));
-		this.setDimensionComponent(btnClose, dimButtons);
-		btnClose.addActionListener(this);
-		getRootPane().setDefaultButton(btnClose);
-				
-		JPanel panelButtons2 = new JPanel();
-		this.setDimensionComponent(panelButtons2, new Dimension(w, 35));
-		panelButtons2.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 5));
+    // ComboBox
+    ArrayList<String> idMaterialList = combinable.getMaterialsKeys();
 
-		panelButtons2.add(btnClose);
-		panelButtons.add(panelButtons1);
-		panelButtons.add(panelButtons2);
+    cmbMatMedia = new JComboBox<String>();
+    for (int i = 0; i < idMaterialList.size(); i++) {
+      cmbMatMedia.addItem(idMaterialList.get(i));
+    }
+    this.setDimensionComponent(cmbMatMedia, dimComboBox);
+    cmbMatMedia.setEnabled(false);
+    panel1.add(cmbMatMedia);
 
-		return panelButtons;
-	}
+    // btn add new material
+    Dimension dimButtons = new Dimension(100, 25);
 
-	/** Updates the material names.
-	 * @return degenerationNames
-	 */
-	private String[] updatesDegenerationNames() {
-		degenerationsList = combinable.getDegenerationsKeys();
+    btnAddMat = new JButton("New Mat");
+    this.setDimensionComponent(btnAddMat, dimButtons);
+    btnAddMat.addActionListener(this);
+    btnAddMat.setEnabled(false);
+    panel1.add(btnAddMat);
 
-		int nCSS = degenerationsList.size();
-		degenerationNames = new String[nCSS];
+    propertiesPanel.add(panel1);
 
-		for (int i = 0; i < nCSS; i++) {
-			degenerationNames[i] = degenerationsList.get(i);
-		}
+    updateCSSPropertiesPanel(degenerationsList.get(listPanel.getSelectedIndex()));
 
-		return degenerationNames;
-		
-	}
+    return propertiesPanel;
+  }
 
-	/** 
-	 * Updates the names CrossSections. 
-	 * @param css the degeneration name
-	 */
-	private void updateCSSPropertiesPanel(String css) {
-			HashMap<String, Double> matValues = combinable.getDegenerationValues(css);
-						
-			ArrayList<String> keys = new ArrayList<String>();
+  /**
+   * @return panelButtons
+   */
+  private JPanel getButtonsPanel() {
+    JPanel panelButtons = new JPanel();
+    panelButtons.setLayout(new BoxLayout(panelButtons, BoxLayout.Y_AXIS));
+    this.setDimensionComponent(panelButtons, new Dimension(w, 100));
 
-			Iterator<String> itr = matValues.keySet().iterator();
-			while (itr.hasNext()) {
-				String st = itr.next();
-				keys.add(st);
-			}
-			
-			Collections.sort(keys);
-			
-			this.clearTableValues();
-		
-			for (int i = 0; i < keys.size(); i++) {
-				table.setComponentValue(i, matValues.get(keys.get(i)));
-			}
-			
-			for (int i = 0; i < keys.size(); i++) {
-				table.setComponentValueL(i, keys.get(i));
-			}
-			
-			cmbMatMedia.setSelectedItem(combinable.getMaterialOfDegeneration((String) listPanel.getSelectedValue()));
-	}
-	
-	/**
-	 * Clear table.
-	 */
-	private void clearTableValues() {
-		ArrayList<String> list = new ArrayList<String>();
-		for (int i = 0; i < 8; i++) {
-			list.add(" ");
-		}
-		
-		for (int i = 0; i < list.size(); i++) {
-			table.setComponentValueL(i, list.get(i));
-		}
-		
-		for (int i = 0; i < list.size(); i++) {
-			table.setComponentValue(i, list.get(i));
-		}
-		
-		
-	}
-	
-	/**
-	 * Adds a new material.
-	 */
-	private void addDegeneration() {
-		String currentCSSMedia = (String) (cmbDegMedia.getSelectedItem());
-		CrossSectionNameDialog dlg = new CrossSectionNameDialog(frame, this, degenerationsList);
+    // ----------------------------------------------------------------------
+    Dimension dimButtons = new Dimension(100, 25);
 
-		if (dlg.getOptionButton() == 0) {
-			
-			String newName = dlg.getName();
-			if (currentCSSMedia.equals("CrossSection")) {
-								
-				InternalInterfaceCrossSection newIntFrame = new InternalInterfaceCrossSection();
-				newIntFrame.setCombinable(combinable);
-				intFrame.getOwner().addInternalFrame(newIntFrame);
-				newIntFrame.setModelName(newName);
-				newIntFrame.setPath(((InsaneInternalInterface) intFrame).getPath());
-				dispose();
-							
-			} else {
-				combinable.addDegeneration(newName, currentCSSMedia, combinable.getValidDegenerationMap(currentCSSMedia));
-			}
-					
-			listPanel.setListData(this.updatesDegenerationNames());
-			listPanel.repaint();
-			listPanel.setSelectedValue(newName, true);
-			matIndex = listPanel.getSelectedIndex();
+    btnAdd = new JButton(bundle.getString("btnAdd"));
+    this.setDimensionComponent(btnAdd, dimButtons);
+    btnAdd.addActionListener(this);
 
-			table.setEnabled(true);
-					
-			btnApply.setEnabled(true);
-			btnAdd.setEnabled(false);
-			btnRemove.setEnabled(false);
-			btnModify.setEnabled(false);
-			cmbDegMedia.setEnabled(false);
-			listPanel.setEnabled(false);
-			
-			cmbMatMedia.setEnabled(true);
-			btnAddMat.setEnabled(true);
+    btnRemove = new JButton(bundle.getString("btnRemove"));
+    this.setDimensionComponent(btnRemove, dimButtons);
+    btnRemove.addActionListener(this);
 
-		}
+    btnModify = new JButton(bundle.getString("btnModify"));
+    this.setDimensionComponent(btnModify, dimButtons);
+    btnModify.addActionListener(this);
 
-	}	
+    JPanel panelButtons1 = new JPanel();
+    panelButtons1.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg4")));
+    panelButtons1.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 0));
+    this.setDimensionComponent(panelButtons1, new Dimension(w, 60));
 
-	/**
-	 * Removes a material from the list, as long as it's not used.
-	 */
-	@SuppressWarnings("deprecation")
-	private void removeDegeneration() {
-		LinkedList<Edge> edgesList = ((IView) intFrame.getView()).getController().getModel().getEdgesList();
-		LinkedList<Face> facesList = ((IView) intFrame.getView()).getController().getModel().getFacesList();
-		
-		if (combinable.getAnalysisModel() instanceof FrameElmAnalysis) {
-			if (listPanel.getSelectedValues().length != 0) {
-				String matName = degenerationsList.get(matIndex);
-				int value;
-				value = JOptionPane.showConfirmDialog(this, bundle.getString("dlgCrossSec_msg6") + matName, bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+    btnApply = new JButton(bundle.getString("btnApply"));
+    this.setDimensionComponent(btnApply, dimButtons);
+    btnApply.addActionListener(this);
+    getRootPane().setDefaultButton(btnApply);
 
-				if (value == JOptionPane.YES_OPTION) {
-					int total = 0;		
-					if (!edgesList.isEmpty()) {
-						for (int j = 0; j < edgesList.size(); j++) {
-							if (edgesList.get(j).getValues().containsKey("DEGENERATION")) {
-								if (edgesList.get(j).getValues().get("DEGENERATION").equals(degenerationsList.get(matIndex))) {
-									total++;
-									j = edgesList.size();
-								}
-							}								
-						}
-								
-						if ((total != 0) || (degenerationsList.size() == 1.0)) {
-							String msg = bundle.getString("dlgCrossSec_msg31");
-							frame.getStatusBar().addText(msg);
-							JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-						} else {
-							combinable.getDegenerationsMap().remove(degenerationsList.get(matIndex));
-							degenerationsList.remove(matIndex);
-							listPanel.setListData(this.updatesDegenerationNames());
-							listPanel.repaint();
-							listPanel.setSelectedIndex(0);
-						}
-					} else {
-						combinable.getDegenerationsMap().remove(degenerationsList.get(matIndex));
-						degenerationsList.remove(matIndex);
-						listPanel.setListData(this.updatesDegenerationNames());
-						listPanel.repaint();
-						listPanel.setSelectedIndex(0);
-					}
-				}
-			}			
-		} else {
-			if (listPanel.getSelectedValues().length != 0) {
-				String matName = degenerationsList.get(matIndex);
-				int value;
-				value = JOptionPane.showConfirmDialog(this, bundle.getString("dlgCrossSec_msg6") + matName, bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+    panelButtons1.add(btnAdd);
+    panelButtons1.add(btnRemove);
+    panelButtons1.add(btnModify);
+    panelButtons1.add(btnApply);
 
-				if (value == JOptionPane.YES_OPTION) {
-					int total = 0;
-					if (!facesList.isEmpty()) {
-						for (int j = 0; j < facesList.size(); j++) {
-							if (facesList.get(j).getValues().containsKey("DEGENERATION")) {
-								if (facesList.get(j).getValues().get("DEGENERATION").equals(degenerationsList.get(matIndex))) {
-									total++;
-									j = facesList.size();
-								}
-							}								
-						}
-								
-						if ((total != 0) || (degenerationsList.size() == 1.0)) {
-							String msg = bundle.getString("dlgCrossSec_msg31");
-							frame.getStatusBar().addText(msg);
-							JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-						} else {
-							combinable.getDegenerationsMap().remove(degenerationsList.get(matIndex));
-							degenerationsList.remove(matIndex);
-							listPanel.setListData(this.updatesDegenerationNames());
-							listPanel.repaint();
-							listPanel.setSelectedIndex(0);
-						}
-					} else {
-						combinable.getDegenerationsMap().remove(degenerationsList.get(matIndex));
-						degenerationsList.remove(matIndex);
-						listPanel.setListData(this.updatesDegenerationNames());
-						listPanel.repaint();
-						listPanel.setSelectedIndex(0);
-					}
-				}
-			}			
-		}
-	}	
+    btnApply.setEnabled(false);
+    btnAdd.setEnabled(true);
+    btnRemove.setEnabled(true);
+    btnModify.setEnabled(true);
 
-	/** 
-	 * Modifies a cross section from a FEM Model.
-	 */
-	@SuppressWarnings("deprecation")
-	private void modifyMaterial() {
-		if (listPanel.getSelectedValues().length != 0) {
-			matIndex = listPanel.getSelectedIndex();
+    btnClose = new JButton(bundle.getString("btnClose"));
+    this.setDimensionComponent(btnClose, dimButtons);
+    btnClose.addActionListener(this);
+    getRootPane().setDefaultButton(btnClose);
 
-			table.setEnabled(true);
-			cmbMatMedia.setEnabled(true);
-			btnAddMat.setEnabled(true);
-			btnApply.setEnabled(true);
-			btnAdd.setEnabled(false);
-			btnRemove.setEnabled(false);
-			btnModify.setEnabled(false);
-			cmbDegMedia.setEnabled(false);
-			listPanel.setEnabled(false);
-		}
+    JPanel panelButtons2 = new JPanel();
+    this.setDimensionComponent(panelButtons2, new Dimension(w, 35));
+    panelButtons2.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 5));
 
-	}
+    panelButtons2.add(btnClose);
+    panelButtons.add(panelButtons1);
+    panelButtons.add(panelButtons2);
 
-	/** 
-	 * Sets the dimensions for the components. 
-	 * @param comp The Component
-	 * @param dim The Dimension
-	 */
-	private void setDimensionComponent(Component comp, Dimension dim) {
-		comp.setSize(dim);
-		comp.setPreferredSize(dim);
-		comp.setMinimumSize(dim);
-		comp.setMaximumSize(dim);
-	}
+    return panelButtons;
+  }
 
-	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent e) {
+  /**
+   * Updates the material names.
+   * 
+   * @return degenerationNames
+   */
+  private String[] updatesDegenerationNames() {
+    degenerationsList = combinable.getDegenerationsKeys();
 
-		if (e.getSource() == btnApply) {
-			String mat = degenerationsList.get(this.matIndex);
+    int nCSS = degenerationsList.size();
+    degenerationNames = new String[nCSS];
 
-			ArrayList<String> keys = new ArrayList<String>();
-			Iterator<String> itr = combinable.getDegenerationValues(mat).keySet().iterator();
-			while (itr.hasNext()) {
-				keys.add(itr.next());
-			}
-			Collections.sort(keys);
+    for (int i = 0; i < nCSS; i++) {
+      degenerationNames[i] = degenerationsList.get(i);
+    }
 
-			int cont = combinable.getDegenerationValues(mat).keySet().size();
-					
-			for (int i = 0; i < cont; i++) {
-				Double value = ((Double) table.getComponentValue(i));
-				combinable.setDegenerationValues(mat, keys.get(i), value);
-//				combinable.getDegenerationValues(mat).put(keys.get(i), value);
-			}
-		
-			combinable.setMaterialAtDegeneration(mat, "PrescribedDegeneration", cmbMatMedia.getSelectedItem() + "");
-			
-			table.setEnabled(false);
-	
-			btnApply.setEnabled(false);
-			btnAdd.setEnabled(true);
-			btnRemove.setEnabled(true);
-			btnModify.setEnabled(true);
-			cmbDegMedia.setEnabled(true);
-			listPanel.setEnabled(true);			
-			cmbMatMedia.setEnabled(false);
-			btnAddMat.setEnabled(false);
+    return degenerationNames;
 
-			this.setVisible(true);
-		} else if (e.getSource() == btnAdd) {
-			this.addDegeneration();
-		} else if (e.getSource() == btnRemove) {
-			this.removeDegeneration();
-		} else if (e.getSource() == btnModify) {
-			this.modifyMaterial();
-		} else if (e.getSource() == btnAddMat) {
-			CreateMaterialCommand mat = new CreateMaterialCommand(intFrame);
-			mat.execute();
-		
-			// ComboBox			
-			ArrayList<String> idMaterialList = combinable.getMaterialsKeys();
-			cmbMatMedia.removeAllItems();
-			
-			for (int i = 0; i < idMaterialList.size(); i++) {
-				cmbMatMedia.addItem(idMaterialList.get(i));
-			}
-			
-			panel1.repaint();
-			cmbMatMedia.repaint();
-			
-		} else {
-			this.setVisible(false);
-			this.dispose();
-		}
-	}
-	
-	/** 
-	 * Sets a degeneration type to show. 
-	 * @param css The degeneration
-	 */			
-	private void setDegenerationTypeToShow(String css) {
-		for (int i = 0; i < cmbDegMedia.getItemCount(); i++) {
-			if (cmbDegMedia.getItemAt(i).equals(Degeneration.getNameOfInstance(combinable.getDegenerationsMap().get(css)))) {
-				cmbDegMedia.setSelectedIndex(i);
-				i = cmbDegMedia.getItemCount();
-			}
-		}
-	}
-	
+  }
+
+  /**
+   * Updates the names CrossSections.
+   * 
+   * @param css the degeneration name
+   */
+  private void updateCSSPropertiesPanel(String css) {
+    HashMap<String, Double> matValues = combinable.getDegenerationValues(css);
+
+    ArrayList<String> keys = new ArrayList<String>();
+
+    Iterator<String> itr = matValues.keySet().iterator();
+    while (itr.hasNext()) {
+      String st = itr.next();
+      keys.add(st);
+    }
+
+    Collections.sort(keys);
+
+    this.clearTableValues();
+
+    for (int i = 0; i < keys.size(); i++) {
+      table.setComponentValue(i, matValues.get(keys.get(i)));
+    }
+
+    for (int i = 0; i < keys.size(); i++) {
+      table.setComponentValueL(i, keys.get(i));
+    }
+
+    cmbMatMedia.setSelectedItem(
+        combinable.getMaterialOfDegeneration((String) listPanel.getSelectedValue()));
+  }
+
+  /**
+   * Clear table.
+   */
+  private void clearTableValues() {
+    ArrayList<String> list = new ArrayList<String>();
+    for (int i = 0; i < 8; i++) {
+      list.add(" ");
+    }
+
+    for (int i = 0; i < list.size(); i++) {
+      table.setComponentValueL(i, list.get(i));
+    }
+
+    for (int i = 0; i < list.size(); i++) {
+      table.setComponentValue(i, list.get(i));
+    }
+
+  }
+
+  /**
+   * Adds a new material.
+   */
+  private void addDegeneration() {
+    String currentCSSMedia = (String) (cmbDegMedia.getSelectedItem());
+    CrossSectionNameDialog dlg = new CrossSectionNameDialog(frame, this, degenerationsList);
+
+    if (dlg.getOptionButton() == 0) {
+
+      String newName = dlg.getName();
+      if (currentCSSMedia.equals("CrossSection")) {
+
+        InternalInterfaceCrossSection newIntFrame = new InternalInterfaceCrossSection();
+        newIntFrame.setCombinable(combinable);
+        intFrame.getOwner().addInternalFrame(newIntFrame);
+        newIntFrame.setModelName(newName);
+        newIntFrame.setPath(((InsaneInternalInterface) intFrame).getPath());
+        dispose();
+
+      } else {
+        combinable.addDegeneration(newName, currentCSSMedia,
+            combinable.getValidDegenerationMap(currentCSSMedia));
+      }
+
+      listPanel.setListData(this.updatesDegenerationNames());
+      listPanel.repaint();
+      listPanel.setSelectedValue(newName, true);
+      matIndex = listPanel.getSelectedIndex();
+
+      table.setEnabled(true);
+
+      btnApply.setEnabled(true);
+      btnAdd.setEnabled(false);
+      btnRemove.setEnabled(false);
+      btnModify.setEnabled(false);
+      cmbDegMedia.setEnabled(false);
+      listPanel.setEnabled(false);
+
+      cmbMatMedia.setEnabled(true);
+      btnAddMat.setEnabled(true);
+
+    }
+
+  }
+
+  /**
+   * Removes a material from the list, as long as it's not used.
+   */
+  @SuppressWarnings("deprecation")
+  private void removeDegeneration() {
+    LinkedList<Edge> edgesList = ((IView) intFrame.getView()).getController().getModel()
+        .getEdgesList();
+    LinkedList<Face> facesList = ((IView) intFrame.getView()).getController().getModel()
+        .getFacesList();
+
+    if (combinable.getAnalysisModel() instanceof FrameElmAnalysis) {
+      if (listPanel.getSelectedValues().length != 0) {
+        String matName = degenerationsList.get(matIndex);
+        int value;
+        value = JOptionPane.showConfirmDialog(this, bundle.getString("dlgCrossSec_msg6") + matName,
+            bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION,
+            JOptionPane.WARNING_MESSAGE);
+
+        if (value == JOptionPane.YES_OPTION) {
+          int total = 0;
+          if (!edgesList.isEmpty()) {
+            for (int j = 0; j < edgesList.size(); j++) {
+              if (edgesList.get(j).getValues().containsKey("DEGENERATION")) {
+                if (edgesList.get(j).getValues().get("DEGENERATION")
+                    .equals(degenerationsList.get(matIndex))) {
+                  total++;
+                  j = edgesList.size();
+                }
+              }
+            }
+
+            if ((total != 0) || (degenerationsList.size() == 1.0)) {
+              String msg = bundle.getString("dlgCrossSec_msg31");
+              frame.getStatusBar().addText(msg);
+              JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"),
+                  JOptionPane.WARNING_MESSAGE);
+            } else {
+              combinable.getDegenerationsMap().remove(degenerationsList.get(matIndex));
+              degenerationsList.remove(matIndex);
+              listPanel.setListData(this.updatesDegenerationNames());
+              listPanel.repaint();
+              listPanel.setSelectedIndex(0);
+            }
+          } else {
+            combinable.getDegenerationsMap().remove(degenerationsList.get(matIndex));
+            degenerationsList.remove(matIndex);
+            listPanel.setListData(this.updatesDegenerationNames());
+            listPanel.repaint();
+            listPanel.setSelectedIndex(0);
+          }
+        }
+      }
+    } else {
+      if (listPanel.getSelectedValues().length != 0) {
+        String matName = degenerationsList.get(matIndex);
+        int value;
+        value = JOptionPane.showConfirmDialog(this, bundle.getString("dlgCrossSec_msg6") + matName,
+            bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION,
+            JOptionPane.WARNING_MESSAGE);
+
+        if (value == JOptionPane.YES_OPTION) {
+          int total = 0;
+          if (!facesList.isEmpty()) {
+            for (int j = 0; j < facesList.size(); j++) {
+              if (facesList.get(j).getValues().containsKey("DEGENERATION")) {
+                if (facesList.get(j).getValues().get("DEGENERATION")
+                    .equals(degenerationsList.get(matIndex))) {
+                  total++;
+                  j = facesList.size();
+                }
+              }
+            }
+
+            if ((total != 0) || (degenerationsList.size() == 1.0)) {
+              String msg = bundle.getString("dlgCrossSec_msg31");
+              frame.getStatusBar().addText(msg);
+              JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"),
+                  JOptionPane.WARNING_MESSAGE);
+            } else {
+              combinable.getDegenerationsMap().remove(degenerationsList.get(matIndex));
+              degenerationsList.remove(matIndex);
+              listPanel.setListData(this.updatesDegenerationNames());
+              listPanel.repaint();
+              listPanel.setSelectedIndex(0);
+            }
+          } else {
+            combinable.getDegenerationsMap().remove(degenerationsList.get(matIndex));
+            degenerationsList.remove(matIndex);
+            listPanel.setListData(this.updatesDegenerationNames());
+            listPanel.repaint();
+            listPanel.setSelectedIndex(0);
+          }
+        }
+      }
+    }
+  }
+
+  /**
+   * Modifies a cross section from a FEM Model.
+   */
+  @SuppressWarnings("deprecation")
+  private void modifyMaterial() {
+    if (listPanel.getSelectedValues().length != 0) {
+      matIndex = listPanel.getSelectedIndex();
+
+      table.setEnabled(true);
+      cmbMatMedia.setEnabled(true);
+      btnAddMat.setEnabled(true);
+      btnApply.setEnabled(true);
+      btnAdd.setEnabled(false);
+      btnRemove.setEnabled(false);
+      btnModify.setEnabled(false);
+      cmbDegMedia.setEnabled(false);
+      listPanel.setEnabled(false);
+    }
+
+  }
+
+  /**
+   * Sets the dimensions for the components.
+   * 
+   * @param comp The Component
+   * @param dim The Dimension
+   */
+  private void setDimensionComponent(Component comp, Dimension dim) {
+    comp.setSize(dim);
+    comp.setPreferredSize(dim);
+    comp.setMinimumSize(dim);
+    comp.setMaximumSize(dim);
+  }
+
+  /** {@inheritDoc} */
+  public void actionPerformed(ActionEvent e) {
+
+    if (e.getSource() == btnApply) {
+      String mat = degenerationsList.get(this.matIndex);
+
+      ArrayList<String> keys = new ArrayList<String>();
+      Iterator<String> itr = combinable.getDegenerationValues(mat).keySet().iterator();
+      while (itr.hasNext()) {
+        keys.add(itr.next());
+      }
+      Collections.sort(keys);
+
+      int cont = combinable.getDegenerationValues(mat).keySet().size();
+
+      for (int i = 0; i < cont; i++) {
+        Double value = ((Double) table.getComponentValue(i));
+        combinable.setDegenerationValues(mat, keys.get(i), value);
+        // combinable.getDegenerationValues(mat).put(keys.get(i), value);
+      }
+
+      combinable.setMaterialAtDegeneration(mat, "PrescribedDegeneration",
+          cmbMatMedia.getSelectedItem() + "");
+
+      table.setEnabled(false);
+
+      btnApply.setEnabled(false);
+      btnAdd.setEnabled(true);
+      btnRemove.setEnabled(true);
+      btnModify.setEnabled(true);
+      cmbDegMedia.setEnabled(true);
+      listPanel.setEnabled(true);
+      cmbMatMedia.setEnabled(false);
+      btnAddMat.setEnabled(false);
+
+      this.setVisible(true);
+    } else if (e.getSource() == btnAdd) {
+      this.addDegeneration();
+    } else if (e.getSource() == btnRemove) {
+      this.removeDegeneration();
+    } else if (e.getSource() == btnModify) {
+      this.modifyMaterial();
+    } else if (e.getSource() == btnAddMat) {
+      CreateMaterialCommand mat = new CreateMaterialCommand(intFrame);
+      mat.execute();
+
+      // ComboBox
+      ArrayList<String> idMaterialList = combinable.getMaterialsKeys();
+      cmbMatMedia.removeAllItems();
+
+      for (int i = 0; i < idMaterialList.size(); i++) {
+        cmbMatMedia.addItem(idMaterialList.get(i));
+      }
+
+      panel1.repaint();
+      cmbMatMedia.repaint();
+
+    } else {
+      this.setVisible(false);
+      this.dispose();
+    }
+  }
+
+  /**
+   * Sets a degeneration type to show.
+   * 
+   * @param css The degeneration
+   */
+  private void setDegenerationTypeToShow(String css) {
+    for (int i = 0; i < cmbDegMedia.getItemCount(); i++) {
+      if (cmbDegMedia.getItemAt(i)
+          .equals(Degeneration.getNameOfInstance(combinable.getDegenerationsMap().get(css)))) {
+        cmbDegMedia.setSelectedIndex(i);
+        i = cmbDegMedia.getItemCount();
+      }
+    }
+  }
+
 }

@@ -25,6 +25,11 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Container;
@@ -44,11 +49,6 @@ import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-
-import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.util.loads.LoadCase;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 /**
  * A dialog to create a new loading. <br>
@@ -91,8 +91,8 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 			this.combinationsNames = new ArrayList<String>();
 		}
 
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
-		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", intFrame.getLocale());
+		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
 		this.setTitle(bundle2.getString("dlgCNLCTitle"));
 		initialize();
 

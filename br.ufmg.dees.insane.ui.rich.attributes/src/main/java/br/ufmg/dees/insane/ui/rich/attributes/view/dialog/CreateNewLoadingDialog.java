@@ -25,6 +25,14 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
+
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Container;
@@ -44,14 +52,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
-import br.ufmg.dees.insane.util.loads.LoadCase;
-import br.ufmg.dees.insane.util.loads.Loading;
-import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 
 /**
  * A dialog to create a new loading. <br>
@@ -81,8 +81,8 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 		this.combinable = intFrame.getCombinable();
 		this.loadingNames = combinable.getLoadingsLabels();
 		this.loadings = loadings;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
-		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", intFrame.getLocale());
+		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
 		this.setTitle(bundle2.getString("loading"));
 		initialize();
 		this.setLocationRelativeTo(intFrame);

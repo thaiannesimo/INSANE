@@ -26,18 +26,18 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
+import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
+import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
+import br.ufmg.dees.insane.ui.rich.attributes.GFEMInternalInterfaceAttributes;
+
 import java.io.File;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
-
-import br.ufmg.dees.insane.commons.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
-import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
-import br.ufmg.dees.insane.ui.rich.attributes.GFEMInternalInterfaceAttributes;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its

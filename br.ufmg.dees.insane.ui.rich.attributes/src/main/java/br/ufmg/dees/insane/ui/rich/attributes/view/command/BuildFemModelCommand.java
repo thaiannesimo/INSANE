@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -31,33 +32,35 @@ import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 
 /**
  * A command to call the combinable's method that generates the FemModel.
+ * 
  * @author Carlos Henrique Belem Vilela & Debora Coelho Cordeiro
  * @since 8 January 2009
  */
 public class BuildFemModelCommand implements Command {
 
-	private InternalInterfaceAttributes intFrame;
+  private InternalInterfaceAttributes intFrame;
 
-	/**
-	 * @param parent The parent InternalInterface
-	 */
-	public BuildFemModelCommand(InternalInterfaceAttributes parent) {
-		this.intFrame = parent;
+  /**
+   * @param parent The parent InternalInterface
+   */
+  public BuildFemModelCommand(InternalInterfaceAttributes parent) {
+    this.intFrame = parent;
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		intFrame.getBtnExportXMLFem().setEnabled(true);
-		intFrame.getItemExportFEM().setEnabled(true);
-		intFrame.setFemModel(intFrame.getCombinable().buildFemModel(((IView) intFrame.getView()).getController().getModel()));		
-	}
+  /** {@inheritDoc} */
+  public void execute() {
+    intFrame.getBtnExportXMLFem().setEnabled(true);
+    intFrame.getItemExportFEM().setEnabled(true);
+    intFrame.setFemModel(intFrame.getCombinable()
+        .buildFemModel(((IView) intFrame.getView()).getController().getModel()));
+  }
 
-	/** Impossible to redo - Not implemented. */
-	public void redo() {
-	}
+  /** Impossible to redo - Not implemented. */
+  public void redo() {
+  }
 
-	/** Impossible to undo - Not implemented. */
-	public void undo() {
-	}
+  /** Impossible to undo - Not implemented. */
+  public void undo() {
+  }
 }

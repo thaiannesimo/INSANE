@@ -25,83 +25,85 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.LoadingNodesDialog;
 
+import java.util.ArrayList;
+
 /**
  * This command sets the loads to selected nodes.
+ * 
  * @author Vilela, Carlos & Pitangueira, Roque
  * @since 17 August 2009
  */
 public class NodalLoadsCommand implements Command, Cloneable {
 
-	private /*General*/InternalInterfaceAttributes	intFrame;
-	private AttributesController			controller;
+  private /* General */InternalInterfaceAttributes intFrame;
+  private AttributesController controller;
 
-// *****************************************************************************
+  // *****************************************************************************
 
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterfaceAttributes
-	 */
-	public NodalLoadsCommand(/*General*/InternalInterfaceAttributes parent) {
-		this.intFrame = parent;
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceAttributes
+   */
+  public NodalLoadsCommand(/* General */InternalInterfaceAttributes parent) {
+    this.intFrame = parent;
+  }
 
-// ****************************************************************************
+  // ****************************************************************************
 
-	/** Execute method. */
-	public void execute() {		
-		this.controller = (AttributesController) ((IView) this.intFrame.getView()).getController();
-		
-		ArrayList<Vertex> selected = new ArrayList<Vertex>();
-		selected.addAll(controller.getSelectedVerticesList());
-	
-		ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
-		verticesList.addAll(controller.getModel().getVerticesList());
-	
-		if (!selected.isEmpty()) {
-			new LoadingNodesDialog(intFrame, selected);			
-		} else {
-			controller.getSelectedVerticesList().addAll(verticesList);
-			((IView) intFrame.getView()).getDrawingArea().recompose();
-			((IView) intFrame.getView()).getDrawingArea().display();
-			
-			new LoadingNodesDialog(intFrame, verticesList);		
-		}
-		
-		controller.deSelectAll();
-	}
-	
-// ****************************************************************************
+  /** Execute method. */
+  public void execute() {
+    this.controller = (AttributesController) ((IView) this.intFrame.getView()).getController();
 
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
+    ArrayList<Vertex> selected = new ArrayList<Vertex>();
+    selected.addAll(controller.getSelectedVerticesList());
 
-// ****************************************************************************
+    ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
+    verticesList.addAll(controller.getModel().getVerticesList());
 
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
+    if (!selected.isEmpty()) {
+      new LoadingNodesDialog(intFrame, selected);
+    } else {
+      controller.getSelectedVerticesList().addAll(verticesList);
+      ((IView) intFrame.getView()).getDrawingArea().recompose();
+      ((IView) intFrame.getView()).getDrawingArea().display();
 
-// *****************************************************************************
+      new LoadingNodesDialog(intFrame, verticesList);
+    }
 
-	/** {@inheritDoc} */
-	public Object clone() {
-		try {
-			NodalLoadsCommand cmd = (NodalLoadsCommand) super.clone();
-			return cmd;
-		} catch (CloneNotSupportedException e) {
-			throw new Error("Clonning ERROR - This should never happen!");
-		}
-	}
+    controller.deSelectAll();
+  }
 
-// *****************************************************************************
+  // ****************************************************************************
+
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
+
+  // ****************************************************************************
+
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
+
+  // *****************************************************************************
+
+  /** {@inheritDoc} */
+  public Object clone() {
+    try {
+      NodalLoadsCommand cmd = (NodalLoadsCommand) super.clone();
+      return cmd;
+    } catch (CloneNotSupportedException e) {
+      throw new Error("Clonning ERROR - This should never happen!");
+    }
+  }
+
+  // *****************************************************************************
 }

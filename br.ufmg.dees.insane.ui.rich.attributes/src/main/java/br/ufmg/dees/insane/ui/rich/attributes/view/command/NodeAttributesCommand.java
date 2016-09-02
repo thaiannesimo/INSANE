@@ -25,86 +25,91 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
+import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.NodeAttributesDialog;
+
 import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
-import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.NodeAttributesDialog;
-
 /**
  * This command sets the attributes of the selected nodes.
- * @author Vilela, Carlos &  Pitangueira, Roque
+ * 
+ * @author Vilela, Carlos & Pitangueira, Roque
  * @since 20/02/2009
  */
 public class NodeAttributesCommand implements Command, Cloneable {
 
-	private /*General*/InternalInterfaceAttributes	intFrame;
-	private int							pane;
-	private ResourceBundle				bundle;
+  private /* General */InternalInterfaceAttributes intFrame;
+  private int pane;
+  private ResourceBundle bundle;
 
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterfaceAttributes
-	 * @param pane the number of the pane to open
-	 */
-	public NodeAttributesCommand(InternalInterfaceAttributes parent, int pane) {
-		this.intFrame = parent;
-		this.pane = pane;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getLocale());
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceAttributes
+   * @param pane the number of the pane to open
+   */
+  public NodeAttributesCommand(InternalInterfaceAttributes parent, int pane) {
+    this.intFrame = parent;
+    this.pane = pane;
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL",
+        intFrame.getLocale());
+  }
 
-	/** Execute method. */
-	public void execute() {
-		AttributesController controller = (AttributesController) ((IView) this.intFrame.getView()).getController();
-		LinkedList<Vertex> selected = new LinkedList<Vertex>();
-		
-		for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
-			selected.add(controller.getSelectedVerticesList().get(i));
-		}
+  /** Execute method. */
+  public void execute() {
+    AttributesController controller = (AttributesController) ((IView) this.intFrame.getView())
+        .getController();
+    LinkedList<Vertex> selected = new LinkedList<Vertex>();
 
-		if (selected.isEmpty()) {
-			controller.getSelectedVerticesList().addAll(controller.getModel().getVerticesList());
-			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
-				selected.add(controller.getSelectedVerticesList().get(i));
-			}
-			
-			((IView) intFrame.getView()).getDrawingArea().recompose();
-			((IView) intFrame.getView()).getDrawingArea().display();
-		}
+    for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
+      selected.add(controller.getSelectedVerticesList().get(i));
+    }
 
-		if (!selected.isEmpty()) {
-			NodeAttributesDialog dlg = new NodeAttributesDialog(intFrame, selected);
-			dlg.getTabbedPane().setSelectedIndex(pane);
-			dlg.setVisible(true);
-		} else {
-			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdNodeAtt"), bundle.getString("warning"), JOptionPane.WARNING_MESSAGE);
-		}
-		
-		controller.deSelectAll();
-	}
-	
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
+    if (selected.isEmpty()) {
+      controller.getSelectedVerticesList().addAll(controller.getModel().getVerticesList());
+      for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
+        selected.add(controller.getSelectedVerticesList().get(i));
+      }
 
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
+      ((IView) intFrame.getView()).getDrawingArea().recompose();
+      ((IView) intFrame.getView()).getDrawingArea().display();
+    }
 
-	/** {@inheritDoc} */
-	public Object clone() {
-		try {
-			NodeAttributesCommand cmd = (NodeAttributesCommand) super.clone();
-			return cmd;
-		} catch (CloneNotSupportedException e) {
-			throw new Error("Clonning ERROR - This should never happen!");
-		}
-	}
+    if (!selected.isEmpty()) {
+      NodeAttributesDialog dlg = new NodeAttributesDialog(intFrame, selected);
+      dlg.getTabbedPane().setSelectedIndex(pane);
+      dlg.setVisible(true);
+    } else {
+      JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdNodeAtt"),
+          bundle.getString("warning"), JOptionPane.WARNING_MESSAGE);
+    }
+
+    controller.deSelectAll();
+  }
+
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
+
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
+
+  /** {@inheritDoc} */
+  public Object clone() {
+    try {
+      NodeAttributesCommand cmd = (NodeAttributesCommand) super.clone();
+      return cmd;
+    } catch (CloneNotSupportedException e) {
+      throw new Error("Clonning ERROR - This should never happen!");
+    }
+  }
 
 }

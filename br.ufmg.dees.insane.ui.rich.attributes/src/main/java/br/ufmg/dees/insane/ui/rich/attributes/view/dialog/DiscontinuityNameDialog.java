@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Container;
@@ -40,8 +42,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
  * A dialog to read the material name. <br>
@@ -73,7 +73,7 @@ public class DiscontinuityNameDialog extends JDialog implements ActionListener {
 		super(dlg, null, true);
 		this.discontinuityNames = discontinuityNames;
 //		this.currentDiscType = discType;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", frame.getLocale());
 		this.setTitle("New Discontinuity");
 		initialize();
 		this.setDimensionComponent(this, new Dimension(290, 100));

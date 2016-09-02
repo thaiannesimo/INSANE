@@ -25,6 +25,14 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
+import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.ModelList;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesJOGLFile;
+
 import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileInputStream;
@@ -34,134 +42,145 @@ import java.util.ResourceBundle;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
-import br.ufmg.dees.insane.commons.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesJOGLFile;
-
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
- * "execute" opens a stored model calling a file chooser to get the file.
- * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira, Carlos Belem, Debora Cordeiro
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo. Its "execute" opens a stored model calling a file chooser to
+ * get the file.
+ * 
+ * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira, Carlos Belem, Debora
+ *         Cordeiro
  * @since 5 August 2009
  */
 public class OpenAttributesCommand implements Command {
 
-	private /*General*/InternalInterfaceAttributes parent;
-	private JFileChooser fileChooser = new JFileChooser();
-	private ExtensionFileFilter filter = new ExtensionFileFilter("iatt", "INSANE-ATTRIBUTES Files");
-	private boolean validFile;
-	private ResourceBundle bundle;
+  private /* General */InternalInterfaceAttributes parent;
+  private JFileChooser fileChooser = new JFileChooser();
+  private ExtensionFileFilter filter = new ExtensionFileFilter("iatt", "INSANE-ATTRIBUTES Files");
+  private boolean validFile;
+  private ResourceBundle bundle;
 
-	/**
-	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
-	 * @param parent The JFrame parent.
-	 */
-	public OpenAttributesCommand(/*General*/InternalInterfaceAttributes parent) {
-		this.parent = parent;
-		fileChooser.setFileFilter(filter);
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
-	}
+  /**
+   * Creates new OpenCommand and sets the FileFilter do FileChooser.
+   * 
+   * @param parent The JFrame parent.
+   */
+  public OpenAttributesCommand(/* General */InternalInterfaceAttributes parent) {
+    this.parent = parent;
+    fileChooser.setFileFilter(filter);
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL",
+        parent.getLocale());
+  }
 
-	/**
-	 * Calls the file chooser and opens a stored model.
-	 * @see gui.command.Command#execute()
-	 */
-	public void execute() {
-		validFile = false;
-		while (!validFile) {
-			int retVal = fileChooser.showOpenDialog(parent);
-			if (retVal == JFileChooser.APPROVE_OPTION) {
-				// Checks if the file exists and is readable
-				File file = fileChooser.getSelectedFile();
-				if (file.exists() && file.isFile() && file.canRead()) {
-					validFile = true;
-				} else {
-					JOptionPane.showMessageDialog(parent, bundle.getString("file") + " \"" + fileChooser.getSelectedFile().getPath() + "\" " + bundle.getString("doesntExist") + ".", bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
-				}
-			} else {
-				return;
-			}
-		}
-		Object objAux = new Object();
-		try {
-			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
-			objAux = stream.readObject();
-			stream.close();
-		} catch (Exception exc) {
-			Toolkit.getDefaultToolkit().beep();
-			JOptionPane.showMessageDialog(parent, bundle.getString("openError"), bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
-		}
+  /**
+   * Calls the file chooser and opens a stored model.
+   * 
+   * @see gui.command.Command#execute()
+   */
+  public void execute() {
+    validFile = false;
+    while (!validFile) {
+      int retVal = fileChooser.showOpenDialog(parent);
+      if (retVal == JFileChooser.APPROVE_OPTION) {
+        // Checks if the file exists and is readable
+        File file = fileChooser.getSelectedFile();
+        if (file.exists() && file.isFile() && file.canRead()) {
+          validFile = true;
+        } else {
+          JOptionPane.showMessageDialog(parent,
+              bundle.getString("file") + " \"" + fileChooser.getSelectedFile().getPath() + "\" "
+                  + bundle.getString("doesntExist") + ".",
+              bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
+        }
+      } else {
+        return;
+      }
+    }
+    Object objAux = new Object();
+    try {
+      ObjectInputStream stream = new ObjectInputStream(
+          new FileInputStream(fileChooser.getSelectedFile()));
+      objAux = stream.readObject();
+      stream.close();
+    } catch (Exception exc) {
+      Toolkit.getDefaultToolkit().beep();
+      JOptionPane.showMessageDialog(parent, bundle.getString("openError"),
+          bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
+    }
 
-		if (objAux instanceof AttributesJOGLFile) {
-			AttributesJOGLFile file = (AttributesJOGLFile) objAux;
+    if (objAux instanceof AttributesJOGLFile) {
+      AttributesJOGLFile file = (AttributesJOGLFile) objAux;
 
-			HalfEdgeDataStructure dataStructure = file.getDataStructure();
-			
-			dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".iatt", ""));
-			
-			if (ModelList.getModelList().containsKey(dataStructure.getId())) {
-				ModelList.getModelList().remove(dataStructure.getId());
-				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				InternalInterfaceAttributes intFrame = InternalInterfaceAttributes.createInstance(file.getCombinable());
-				intFrame.setInitialInterface();
-				intFrame.validate();
-				intFrame.setCombinable(file.getCombinable());
-				((IView) intFrame.getView()).setViewState(file.getViewState());
-				((IView) intFrame.getView()).getController().setModel(dataStructure);
-			
-//				for (int i = 0; i < file.getCombinable().getLoadCombinations().size(); i++) {
-//					ArrayList<String> list = new ArrayList<String>();
-//					for (int j = 0; j < file.getCombinable().getLoadCombinations().get(i).getLoadCasesList().size(); j++) {
-//						list.add(file.getCombinable().getLoadCombinations().get(i).getLoadCasesList().get(j).getLabel());
-//					}
-//					
-//					((AttributesViewState)((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getVisibleLoads().put(file.getCombinable().getLoadCombinations().get(i).getLabel(), list);
-//				}
-				
-				
-				
-				(((IView) (/*(GeneralInternalInterfaceAttributes)*/ intFrame).getView()).getController()).init();
-				parent.getOwner().addInternalFrame(intFrame);
-				intFrame.toFront();
-				//((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+      HalfEdgeDataStructure dataStructure = file.getDataStructure();
 
-				String message = bundle.getString("fileOverrided");
-				JOptionPane.showMessageDialog(intFrame.getOwner(), message, bundle.getString("warning"), JOptionPane.INFORMATION_MESSAGE);
+      dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".iatt", ""));
 
-			} else {
-				dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".iatt", ""));
-				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				InternalInterfaceAttributes intFrame = InternalInterfaceAttributes.createInstance(file.getCombinable());
-				intFrame.setInitialInterface();
-				intFrame.validate();
-				intFrame.setCombinable(file.getCombinable());
-				((IView) intFrame.getView()).setViewState(file.getViewState());
-				((IView) intFrame.getView()).getController().setModel(dataStructure);
-								
-				(((IView) (/*(GeneralInternalInterfaceAttributes)*/ intFrame).getView()).getController()).init();
-				intFrame.setTitle(dataStructure.getId());
-				parent.getOwner().addInternalFrame(intFrame);
-				intFrame.toFront();
-				//intFrame.getView().getController().fit();
-			}
+      if (ModelList.getModelList().containsKey(dataStructure.getId())) {
+        ModelList.getModelList().remove(dataStructure.getId());
+        ModelList.getModelList().put(dataStructure.getId(), dataStructure);
+        InternalInterfaceAttributes intFrame = InternalInterfaceAttributes
+            .createInstance(file.getCombinable());
+        intFrame.setInitialInterface();
+        intFrame.validate();
+        intFrame.setCombinable(file.getCombinable());
+        ((IView) intFrame.getView()).setViewState(file.getViewState());
+        ((IView) intFrame.getView()).getController().setModel(dataStructure);
 
-		}
-	}
+        // for (int i = 0; i <
+        // file.getCombinable().getLoadCombinations().size(); i++) {
+        // ArrayList<String> list = new ArrayList<String>();
+        // for (int j = 0; j <
+        // file.getCombinable().getLoadCombinations().get(i).getLoadCasesList().size();
+        // j++) {
+        // list.add(file.getCombinable().getLoadCombinations().get(i).getLoadCasesList().get(j).getLabel());
+        // }
+        //
+        // ((AttributesViewState)((IViewJOGL)
+        // intFrame.getView()).getViewStateJOGL()).getVisibleLoads().put(file.getCombinable().getLoadCombinations().get(i).getLabel(),
+        // list);
+        // }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+        (((IView) (/* (GeneralInternalInterfaceAttributes) */ intFrame).getView()).getController())
+            .init();
+        parent.getOwner().addInternalFrame(intFrame);
+        intFrame.toFront();
+        // ((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+        String message = bundle.getString("fileOverrided");
+        JOptionPane.showMessageDialog(intFrame.getOwner(), message, bundle.getString("warning"),
+            JOptionPane.INFORMATION_MESSAGE);
+
+      } else {
+        dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".iatt", ""));
+        ModelList.getModelList().put(dataStructure.getId(), dataStructure);
+        InternalInterfaceAttributes intFrame = InternalInterfaceAttributes
+            .createInstance(file.getCombinable());
+        intFrame.setInitialInterface();
+        intFrame.validate();
+        intFrame.setCombinable(file.getCombinable());
+        ((IView) intFrame.getView()).setViewState(file.getViewState());
+        ((IView) intFrame.getView()).getController().setModel(dataStructure);
+
+        (((IView) (/* (GeneralInternalInterfaceAttributes) */ intFrame).getView()).getController())
+            .init();
+        intFrame.setTitle(dataStructure.getId());
+        parent.getOwner().addInternalFrame(intFrame);
+        intFrame.toFront();
+        // intFrame.getView().getController().fit();
+      }
+
+    }
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

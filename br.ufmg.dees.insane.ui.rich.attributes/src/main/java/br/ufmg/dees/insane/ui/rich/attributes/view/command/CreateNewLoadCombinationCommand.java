@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
-import javax.swing.JList;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.CreateNewLoadCombinationDialog;
+
+import javax.swing.JList;
 
 /**
  * A command to open the CreateNewLoadingDialog.

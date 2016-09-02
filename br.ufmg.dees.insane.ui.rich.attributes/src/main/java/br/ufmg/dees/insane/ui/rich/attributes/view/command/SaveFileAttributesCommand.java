@@ -25,6 +25,18 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
+import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.InsaneProperties;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesJOGLFile;
+import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
+
 import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -33,18 +45,6 @@ import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
-
-import br.ufmg.dees.insane.commons.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.InsaneProperties;
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesJOGLFile;
-import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 
 /**
  * This class is a implementation of the interface Command.
@@ -66,7 +66,7 @@ public class SaveFileAttributesCommand implements Command {
 	public SaveFileAttributesCommand(InternalInterface parent) {
 		this.parent = (InsaneInternalInterface) parent;
 		fileChooser.setFileFilter(filter);
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL", parent.getLocale());
 	}
 
 	/**

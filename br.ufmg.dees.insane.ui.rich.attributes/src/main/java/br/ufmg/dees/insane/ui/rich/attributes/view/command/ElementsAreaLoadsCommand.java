@@ -25,68 +25,70 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.LoadingElementsAreaDialog;
 
+import java.util.ArrayList;
+
 /**
  * This command sets the area loads to selected faces.
+ * 
  * @author Debora Cordeiro
  * @since 27 Oct 2009
  */
 public class ElementsAreaLoadsCommand implements Command, Cloneable {
 
-	private /*General*/InternalInterfaceAttributes	intFrame;
-	private AttributesController		controller;
-	private ArrayList<Face>			selected;
+  private /* General */InternalInterfaceAttributes intFrame;
+  private AttributesController controller;
+  private ArrayList<Face> selected;
 
-// *****************************************************************************
+  // *****************************************************************************
 
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterfaceAttributes
-	 */
-	public ElementsAreaLoadsCommand(/*General*/InternalInterfaceAttributes parent) {
-		this.intFrame = parent;
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceAttributes
+   */
+  public ElementsAreaLoadsCommand(/* General */InternalInterfaceAttributes parent) {
+    this.intFrame = parent;
+  }
 
-// ****************************************************************************
+  // ****************************************************************************
 
-	/** Execute method. */
-	public void execute() {	
-		this.controller = (AttributesController) ((IView) this.intFrame.getView()).getController();
-		this.selected = controller.getSelectedFacesList();
-	
-		ArrayList<Face> facesList = new ArrayList<Face>();
-		facesList.addAll(controller.getModel().getFacesList());
-	
-		if (!selected.isEmpty()) {
-			new LoadingElementsAreaDialog(intFrame, selected);
-		} else {
-			controller.getSelectedFacesList().addAll(facesList);
-			((IView) intFrame.getView()).getDrawingArea().recompose();
-			((IView) intFrame.getView()).getDrawingArea().display();
-			
-			new LoadingElementsAreaDialog(intFrame, facesList);
-		}
-		
-		controller.deSelectAll();
-	}
-	
-// ****************************************************************************
+  /** Execute method. */
+  public void execute() {
+    this.controller = (AttributesController) ((IView) this.intFrame.getView()).getController();
+    this.selected = controller.getSelectedFacesList();
 
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
+    ArrayList<Face> facesList = new ArrayList<Face>();
+    facesList.addAll(controller.getModel().getFacesList());
 
-// ****************************************************************************
+    if (!selected.isEmpty()) {
+      new LoadingElementsAreaDialog(intFrame, selected);
+    } else {
+      controller.getSelectedFacesList().addAll(facesList);
+      ((IView) intFrame.getView()).getDrawingArea().recompose();
+      ((IView) intFrame.getView()).getDrawingArea().display();
 
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
+      new LoadingElementsAreaDialog(intFrame, facesList);
+    }
+
+    controller.deSelectAll();
+  }
+
+  // ****************************************************************************
+
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
+
+  // ****************************************************************************
+
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
 }

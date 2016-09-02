@@ -25,6 +25,14 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.RedrawCommand;
+import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
+import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
@@ -33,14 +41,6 @@ import java.awt.event.MouseListener;
 
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
-
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.RedrawCommand;
-import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
-import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 
 /**
  * Command to initialialize This class is a implementation of the interface Command.

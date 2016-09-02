@@ -26,13 +26,13 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
-import java.io.File;
-import java.io.IOException;
-
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionAbaqusToModelData;
 import br.ufmg.dees.insane.parser.transcriptor.XMLWritterAbaqusToFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
+
+import java.io.File;
+import java.io.IOException;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its

@@ -25,6 +25,29 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.model.femmodel.shape.L2;
+import br.ufmg.dees.insane.model.femmodel.shape.NCSQuadrilateral;
+import br.ufmg.dees.insane.model.femmodel.shape.NCSTriangular;
+import br.ufmg.dees.insane.model.femmodel.shape.NCSUnidimensional;
+import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
+import br.ufmg.dees.insane.model.femmodel.shape.Q12;
+import br.ufmg.dees.insane.model.femmodel.shape.Q16;
+import br.ufmg.dees.insane.model.femmodel.shape.Q4;
+import br.ufmg.dees.insane.model.femmodel.shape.Q8;
+import br.ufmg.dees.insane.model.femmodel.shape.Q9;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.femmodel.shape.T10;
+import br.ufmg.dees.insane.model.femmodel.shape.T3;
+import br.ufmg.dees.insane.model.femmodel.shape.T6;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
@@ -44,29 +67,6 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
-
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
-import br.ufmg.dees.insane.model.femModel.shape.L2;
-import br.ufmg.dees.insane.model.femModel.shape.NCSQuadrilateral;
-import br.ufmg.dees.insane.model.femModel.shape.NCSTriangular;
-import br.ufmg.dees.insane.model.femModel.shape.NCSUnidimensional;
-import br.ufmg.dees.insane.model.femModel.shape.NaturalCoordsShape;
-import br.ufmg.dees.insane.model.femModel.shape.Q12;
-import br.ufmg.dees.insane.model.femModel.shape.Q16;
-import br.ufmg.dees.insane.model.femModel.shape.Q4;
-import br.ufmg.dees.insane.model.femModel.shape.Q8;
-import br.ufmg.dees.insane.model.femModel.shape.Q9;
-import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.model.femModel.shape.T10;
-import br.ufmg.dees.insane.model.femModel.shape.T3;
-import br.ufmg.dees.insane.model.femModel.shape.T6;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * This class represents a dialog to set the two-dimensional elements (shapes).
@@ -113,7 +113,7 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
 	public SetsTwoDimensionalElementsDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.oldDataStructure = this.intFrame.getView().getController().getModel();
 		this.setsCombination();
 		this.initComponents();

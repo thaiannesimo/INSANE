@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Container;
@@ -41,8 +43,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
  * A dialog to read a cross section name. <br>
@@ -69,7 +69,7 @@ public class CrossSectionNameDialog extends JDialog implements ActionListener {
 	public CrossSectionNameDialog(InsaneInterface frame, JDialog dlg, ArrayList<String> listNames) {
 		super(dlg, null, true);
 		this.listNames = listNames;
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", frame.getLocale());
 		this.setTitle(bundle.getString("dlgCrossSec_msg7"));
 		initialize();
 		this.setDimensionComponent(this, new Dimension(240, 100));

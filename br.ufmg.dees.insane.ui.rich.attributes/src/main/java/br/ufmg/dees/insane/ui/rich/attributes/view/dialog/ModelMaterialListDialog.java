@@ -25,6 +25,15 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
+import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.VolumetricDeviatoricMaterial;
+import br.ufmg.dees.insane.materialMedia.material.VolumetricMaterial;
+import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -56,15 +65,6 @@ import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
-
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.VolumetricDeviatoricMaterial;
-import br.ufmg.dees.insane.materialMedia.material.VolumetricMaterial;
-import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
 
 /**
  * This class allows the user to create new materials.
@@ -116,7 +116,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		this.combinable = intFrame.getCombinable();
 		this.materialsList = combinable.getMaterialsKeys();
 		this.sectionsList = combinable.getDegenerationsKeys();				
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 500;
 		columnName = new String[2];
 		columnName[0] = bundle.getString("dlgMaterial_msg5");

@@ -23,7 +23,20 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
+
+import br.ufmg.dees.insane.commons.view.GeneralPanelsTable;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeI;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -56,18 +69,6 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
-
-import br.ufmg.dees.insane.commons.view.GeneralPanelsTable;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichmentModeI;
-import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
-import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
-import br.ufmg.dees.insane.model.gfemModel.enrichmentType.TrigonometricEnrichment;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
 
 /**
  * This class allows the user to create new enrichments.
@@ -124,7 +125,7 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 		this.coordsLabel.add(" X ");
 		this.coordsLabel.add(" Y ");
 		this.coordsLabel.add(" Z ");		
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 500;
 		init();
 		this.setTitle(bundle.getString("dlgEnrichment_msg3"));

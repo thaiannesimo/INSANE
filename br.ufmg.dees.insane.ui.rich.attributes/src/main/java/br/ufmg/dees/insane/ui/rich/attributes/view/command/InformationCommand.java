@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.InformationDialog;
+
+import java.util.ArrayList;
 
 /**
  * Load the information dialog.

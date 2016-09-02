@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Container;
@@ -44,8 +46,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-
-import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * A dialog to create a new concentrated load on the element. <br>
@@ -76,8 +76,8 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 		dlg.updateConcLoadsID();
 		this.concLoadNames = dlg.getAllConcLoadID();
 		this.allLoadNames = dlg.getAllLoadID();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
-		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", intFrame.getLocale());
+		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
 		this.setTitle(bundle2.getString("dlgCNCLTitle"));
 		initialize();
 		this.setLocationRelativeTo(intFrame);

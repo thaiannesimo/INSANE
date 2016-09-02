@@ -25,6 +25,13 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
+import br.ufmg.dees.insane.commons.view.GeneralPanelsTable;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -55,510 +62,517 @@ import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
-import br.ufmg.dees.insane.commons.view.GeneralPanelsTable;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
-
 /**
  * This class allows the user to create new discontinuities.
+ * 
  * @author Leandro Lopes, Roque Pitangueira
  * @since May 2015
  */
 public class SettingDiscontinuityDialog extends JDialog implements ActionListener {
 
-	private static final long serialVersionUID = 1L;
-	public static final int OK_OPTION = 0;
-	public static final int CANCEL_OPTION = 1;
-	private JButton btnClose;
-	private JButton btnAdd, btnRemove, btnModify, btnApply;
+  private static final long serialVersionUID = 1L;
+  public static final int OK_OPTION = 0;
+  public static final int CANCEL_OPTION = 1;
+  private JButton btnClose;
+  private JButton btnAdd, btnRemove, btnModify, btnApply;
 
-	private JPanel propertiesPanel;
-	private JPanel sectionPanel;
+  private JPanel propertiesPanel;
+  private JPanel sectionPanel;
 
-	private JList<String> listPanel;
-	private GeneralPanelsTable table;
-	private InternalInterface intFrame;
-	private InsaneInterface frame;
-	private Combinable combinable;
-	private int w;
-	private Container container;
-	private NumberFormat nf;
-	private ResourceBundle bundle;
-	private ArrayList<String> discontinuityList;
-	private int discIndex;
-	private String[] discontinuitiesNames;
-	private JComboBox<String> cmbDiscontType;
-	private ArrayList<String> header;
-	private int dominion;
-	private ArrayList<String> coordsLabel = new ArrayList<String>();
-	private int dimColumn = 290;
+  private JList<String> listPanel;
+  private GeneralPanelsTable table;
+  private InternalInterface intFrame;
+  private InsaneInterface frame;
+  private Combinable combinable;
+  private int w;
+  private Container container;
+  private NumberFormat nf;
+  private ResourceBundle bundle;
+  private ArrayList<String> discontinuityList;
+  private int discIndex;
+  private String[] discontinuitiesNames;
+  private JComboBox<String> cmbDiscontType;
+  private ArrayList<String> header;
+  private int dominion;
+  private ArrayList<String> coordsLabel = new ArrayList<String>();
+  private int dimColumn = 290;
 
-	/**
-	 * Default constructor.
-	 * @param parent The GeneralInternalInterfaceAttributes
-	 */
-	public SettingDiscontinuityDialog(InternalInterface parent) {
-		this.intFrame = parent;
-		this.frame = (InsaneInterface) intFrame.getOwner();
-		this.combinable = intFrame.getCombinable();
-		this.discontinuityList = combinable.getDiscontinuitiesKeys();
-		this.dominion = combinable.getAnalysisModel().getDominion();
-		this.coordsLabel.add(" X ");
-		this.coordsLabel.add(" Y ");
-		this.coordsLabel.add(" Z ");		
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-		this.w = 500;
-		init();
-		this.setTitle("Set discontinuity");
-		this.setDimensionComponent(this, new Dimension(w, 355));
-		this.setLocationRelativeTo(frame);
-		this.setResizable(false);
-		this.setModal(true);
-		this.validate();
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The GeneralInternalInterfaceAttributes
+   */
+  public SettingDiscontinuityDialog(InternalInterface parent) {
+    this.intFrame = parent;
+    this.frame = (InsaneInterface) intFrame.getOwner();
+    this.combinable = intFrame.getCombinable();
+    this.discontinuityList = combinable.getDiscontinuitiesKeys();
+    this.dominion = combinable.getAnalysisModel().getDominion();
+    this.coordsLabel.add(" X ");
+    this.coordsLabel.add(" Y ");
+    this.coordsLabel.add(" Z ");
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
+        intFrame.getOwner().getLocale());
+    this.w = 500;
+    init();
+    this.setTitle("Set discontinuity");
+    this.setDimensionComponent(this, new Dimension(w, 355));
+    this.setLocationRelativeTo(frame);
+    this.setResizable(false);
+    this.setModal(true);
+    this.validate();
+  }
 
-	/** Initializes the components of the dialog. */
-	public void init() {
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
-		nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
-		nf.setMaximumFractionDigits(3);
-		nf.setMinimumFractionDigits(3);
-		this.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-		
-		// ......................................................................
-		
-		container = getContentPane();
-		container.add(BorderLayout.NORTH, getDiscontinuityPanel());
-		container.add(BorderLayout.SOUTH, getButtonsPanel());
-	}
+  /** Initializes the components of the dialog. */
+  public void init() {
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
+    nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
+    nf.setMaximumFractionDigits(3);
+    nf.setMinimumFractionDigits(3);
+    this.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
 
-	/**
-	 * Return the tab sectionPanel.
-	 * @return sectionPanel
-	 */
-	private JPanel getDiscontinuityPanel() {
-		sectionPanel = new JPanel();
+    // ......................................................................
 
-		this.setDimensionComponent(sectionPanel, new Dimension(w, 220));
-		sectionPanel.setLayout(new BoxLayout(sectionPanel, BoxLayout.X_AXIS));
-		sectionPanel.add(getDiscontinuityListPanel());
-		sectionPanel.add(getPropertiesPanel());
+    container = getContentPane();
+    container.add(BorderLayout.NORTH, getDiscontinuityPanel());
+    container.add(BorderLayout.SOUTH, getButtonsPanel());
+  }
 
-		return sectionPanel;
-	}
+  /**
+   * Return the tab sectionPanel.
+   * 
+   * @return sectionPanel
+   */
+  private JPanel getDiscontinuityPanel() {
+    sectionPanel = new JPanel();
 
-	/**
-	 * @return discontinuityPanel
-	 */
-	private JPanel getDiscontinuityListPanel() {
-		Dimension dimMaterialPanel = new Dimension(200, 220);
-		Dimension dimPanelCombo = new Dimension(200, 60);
-		Dimension dimComboBox = new Dimension(180, 25);
-		Dimension dimPanelList = new Dimension(200, 160);
-		Dimension dimScrollPanel = new Dimension(180, 125);
+    this.setDimensionComponent(sectionPanel, new Dimension(w, 220));
+    sectionPanel.setLayout(new BoxLayout(sectionPanel, BoxLayout.X_AXIS));
+    sectionPanel.add(getDiscontinuityListPanel());
+    sectionPanel.add(getPropertiesPanel());
 
-		// ---------------------------------------------------------------------
+    return sectionPanel;
+  }
 
-		JPanel panel1 = new JPanel();
-		panel1.setBorder(BorderFactory.createTitledBorder("Types of discontinuity"));
-		panel1.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
-		this.setDimensionComponent(panel1, dimPanelCombo);
+  /**
+   * @return discontinuityPanel
+   */
+  private JPanel getDiscontinuityListPanel() {
+    Dimension dimMaterialPanel = new Dimension(200, 220);
+    Dimension dimPanelCombo = new Dimension(200, 60);
+    Dimension dimComboBox = new Dimension(180, 25);
+    Dimension dimPanelList = new Dimension(200, 160);
+    Dimension dimScrollPanel = new Dimension(180, 125);
 
-		// ComboBox
-		ArrayList<String> idDiscontinuityList = new ArrayList<String>();
-		idDiscontinuityList.add("DiscontinuityByGFEM");
-		
-		cmbDiscontType = new JComboBox<String>();
-		for (int i = 0; i < idDiscontinuityList.size(); i++) {
-			cmbDiscontType.addItem(idDiscontinuityList.get(i));
-		}
-		cmbDiscontType.setPreferredSize(dimComboBox);
+    // ---------------------------------------------------------------------
 
-		panel1.add(cmbDiscontType);
+    JPanel panel1 = new JPanel();
+    panel1.setBorder(BorderFactory.createTitledBorder("Types of discontinuity"));
+    panel1.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+    this.setDimensionComponent(panel1, dimPanelCombo);
 
-		// ----------------------------------------------------------------------
+    // ComboBox
+    ArrayList<String> idDiscontinuityList = new ArrayList<String>();
+    idDiscontinuityList.add("DiscontinuityByGFEM");
 
-		JPanel panel2 = new JPanel();
-		panel2.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg2")));
-		panel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
-		this.setDimensionComponent(panel2, dimPanelList);
+    cmbDiscontType = new JComboBox<String>();
+    for (int i = 0; i < idDiscontinuityList.size(); i++) {
+      cmbDiscontType.addItem(idDiscontinuityList.get(i));
+    }
+    cmbDiscontType.setPreferredSize(dimComboBox);
 
-		listPanel = new JList<String>(updatesDiscontinuitiesNames());
-		listPanel.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-		listPanel.setSelectedIndex(0);
-		listPanel.setVisibleRowCount(10);
-		listPanel.setFixedCellHeight(20);
-		listPanel.setAutoscrolls(true);
-		listPanel.addListSelectionListener(new ListSelectionListener() {
-			@SuppressWarnings("deprecation")
-			public void valueChanged(ListSelectionEvent e) {
-				if (listPanel.getSelectedValues().length != 0) {
-					btnApply.setEnabled(false);
-					btnAdd.setEnabled(true);
-					btnRemove.setEnabled(true);
-					btnModify.setEnabled(true);
+    panel1.add(cmbDiscontType);
 
-					discIndex = listPanel.getSelectedIndex();
+    // ----------------------------------------------------------------------
 
-					ArrayList<String> discontList = discontinuityList;
-					String discontinuity = discontList.get(discIndex);
-					updateDiscontinuityPropertiesPanel(discontinuity);
-				}
-			}
-		});
+    JPanel panel2 = new JPanel();
+    panel2.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg2")));
+    panel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+    this.setDimensionComponent(panel2, dimPanelList);
 
-		JScrollPane scrollPanel = new JScrollPane(listPanel);
-		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
-		listPanel.setForeground(new Color(0, 255, 0));
-		listPanel.setBackground(new Color(0, 0, 0));
-		this.setDimensionComponent(scrollPanel, dimScrollPanel);
+    listPanel = new JList<String>(updatesDiscontinuitiesNames());
+    listPanel.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    listPanel.setSelectedIndex(0);
+    listPanel.setVisibleRowCount(10);
+    listPanel.setFixedCellHeight(20);
+    listPanel.setAutoscrolls(true);
+    listPanel.addListSelectionListener(new ListSelectionListener() {
+      @SuppressWarnings("deprecation")
+      public void valueChanged(ListSelectionEvent e) {
+        if (listPanel.getSelectedValues().length != 0) {
+          btnApply.setEnabled(false);
+          btnAdd.setEnabled(true);
+          btnRemove.setEnabled(true);
+          btnModify.setEnabled(true);
 
-		panel2.add(scrollPanel);
-		
-		// ----------------------------------------------------------------------
+          discIndex = listPanel.getSelectedIndex();
 
-		JPanel discontinuityPanel = new JPanel();
-		discontinuityPanel.setLayout(new BoxLayout(discontinuityPanel, BoxLayout.Y_AXIS));
-		this.setDimensionComponent(discontinuityPanel, dimMaterialPanel);
+          ArrayList<String> discontList = discontinuityList;
+          String discontinuity = discontList.get(discIndex);
+          updateDiscontinuityPropertiesPanel(discontinuity);
+        }
+      }
+    });
 
-		discontinuityPanel.add(panel1);
-		discontinuityPanel.add(panel2);
+    JScrollPane scrollPanel = new JScrollPane(listPanel);
+    scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
+    listPanel.setForeground(new Color(0, 255, 0));
+    listPanel.setBackground(new Color(0, 0, 0));
+    this.setDimensionComponent(scrollPanel, dimScrollPanel);
 
-		return discontinuityPanel;
-	}
+    panel2.add(scrollPanel);
 
-	/**
-	 * @return propertiesPanel
-	 */
-	private JPanel getPropertiesPanel() {
-		Dimension dimPanelC2 = new Dimension(290, 220);
+    // ----------------------------------------------------------------------
 
-		propertiesPanel = new JPanel();
-		propertiesPanel.setBorder(BorderFactory.createTitledBorder("First and Last Point - Coordinates"));
-		propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.X_AXIS));
-		this.setDimensionComponent(propertiesPanel, dimPanelC2);
-	
-		LinkedList<Vertex> vertices;
-		if (discontinuityList.size() == 0) {
-			vertices = null;			
-		} else {
-			vertices = combinable.getDiscontinuityMap().get(discontinuityList.get(discIndex));			
-		}
-		
-		table = new GeneralPanelsTable(propertiesPanel, GeneralPanelsTable.COMPONENT_JTEXTFIELD, dimColumn, 2, dominion);
-		header = new ArrayList<String>();
-		for (int i = 0; i < dominion; i++) {
-			header.add(coordsLabel.get(i));
-		}
-		table.setHeader(header);
-		table.setColors(Color.BLACK, Color.GREEN);
-		table.enable();
-		table.setEnabled(false);		
-		
-		if (vertices == null) {
-			for (int i = 0; i < dominion; i++) {
-				table.setComponentValue(0, i, "");
-				table.setComponentValue(1, i, "");
-			}				
-		} else {	
-			for (int i = 0; i < dominion; i++) {
-				table.setComponentValue(0, i, vertices.get(0).getCoords().getCoords()[i]);
-				table.setComponentValue(1, i, vertices.get(vertices.size() - 1).getCoords().getCoords()[i]);
-			}		
-		}
+    JPanel discontinuityPanel = new JPanel();
+    discontinuityPanel.setLayout(new BoxLayout(discontinuityPanel, BoxLayout.Y_AXIS));
+    this.setDimensionComponent(discontinuityPanel, dimMaterialPanel);
 
-		return propertiesPanel;
-	}
+    discontinuityPanel.add(panel1);
+    discontinuityPanel.add(panel2);
 
-	/**
-	 * @return panelButtons
-	 */
-	private JPanel getButtonsPanel() {
-		JPanel panelButtons = new JPanel();
-		panelButtons.setLayout(new BoxLayout(panelButtons, BoxLayout.Y_AXIS));
-		this.setDimensionComponent(panelButtons, new Dimension(w, 100));
+    return discontinuityPanel;
+  }
 
-		// ----------------------------------------------------------------------
-		Dimension dimButtons = new Dimension(100, 25);
+  /**
+   * @return propertiesPanel
+   */
+  private JPanel getPropertiesPanel() {
+    Dimension dimPanelC2 = new Dimension(290, 220);
 
-		btnAdd = new JButton(bundle.getString("btnAdd"));
-		this.setDimensionComponent(btnAdd, dimButtons);
-		btnAdd.addActionListener(this);
+    propertiesPanel = new JPanel();
+    propertiesPanel
+        .setBorder(BorderFactory.createTitledBorder("First and Last Point - Coordinates"));
+    propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.X_AXIS));
+    this.setDimensionComponent(propertiesPanel, dimPanelC2);
 
-		btnRemove = new JButton(bundle.getString("btnRemove"));
-		this.setDimensionComponent(btnRemove, dimButtons);
-		btnRemove.addActionListener(this);
+    LinkedList<Vertex> vertices;
+    if (discontinuityList.size() == 0) {
+      vertices = null;
+    } else {
+      vertices = combinable.getDiscontinuityMap().get(discontinuityList.get(discIndex));
+    }
 
-		btnModify = new JButton(bundle.getString("btnModify"));
-		this.setDimensionComponent(btnModify, dimButtons);
-		btnModify.addActionListener(this);
+    table = new GeneralPanelsTable(propertiesPanel, GeneralPanelsTable.COMPONENT_JTEXTFIELD,
+        dimColumn, 2, dominion);
+    header = new ArrayList<String>();
+    for (int i = 0; i < dominion; i++) {
+      header.add(coordsLabel.get(i));
+    }
+    table.setHeader(header);
+    table.setColors(Color.BLACK, Color.GREEN);
+    table.enable();
+    table.setEnabled(false);
 
-		JPanel panelButtons1 = new JPanel();
-		panelButtons1.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg4")));
-		panelButtons1.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 0));
-		this.setDimensionComponent(panelButtons1, new Dimension(w, 60));
+    if (vertices == null) {
+      for (int i = 0; i < dominion; i++) {
+        table.setComponentValue(0, i, "");
+        table.setComponentValue(1, i, "");
+      }
+    } else {
+      for (int i = 0; i < dominion; i++) {
+        table.setComponentValue(0, i, vertices.get(0).getCoords().getCoords()[i]);
+        table.setComponentValue(1, i, vertices.get(vertices.size() - 1).getCoords().getCoords()[i]);
+      }
+    }
 
-		btnApply = new JButton(bundle.getString("btnApply"));
-		this.setDimensionComponent(btnApply, dimButtons);
-		btnApply.addActionListener(this);
-		getRootPane().setDefaultButton(btnApply);
+    return propertiesPanel;
+  }
 
-		panelButtons1.add(btnAdd);
-		panelButtons1.add(btnRemove);
-		panelButtons1.add(btnModify);
-		panelButtons1.add(btnApply);
+  /**
+   * @return panelButtons
+   */
+  private JPanel getButtonsPanel() {
+    JPanel panelButtons = new JPanel();
+    panelButtons.setLayout(new BoxLayout(panelButtons, BoxLayout.Y_AXIS));
+    this.setDimensionComponent(panelButtons, new Dimension(w, 100));
 
-		btnApply.setEnabled(false);
-		btnAdd.setEnabled(true);
-		if (discontinuityList.size() == 0) {
-			btnRemove.setEnabled(false);
-			btnModify.setEnabled(false);				
-		} else {
-			btnRemove.setEnabled(true);
-			btnModify.setEnabled(true);			
-		}
+    // ----------------------------------------------------------------------
+    Dimension dimButtons = new Dimension(100, 25);
 
-		btnClose = new JButton(bundle.getString("btnClose"));
-		this.setDimensionComponent(btnClose, dimButtons);
-		btnClose.addActionListener(this);
-		getRootPane().setDefaultButton(btnClose);
+    btnAdd = new JButton(bundle.getString("btnAdd"));
+    this.setDimensionComponent(btnAdd, dimButtons);
+    btnAdd.addActionListener(this);
 
-		JPanel panelButtons2 = new JPanel();
-		this.setDimensionComponent(panelButtons2, new Dimension(w, 35));
-		panelButtons2.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 5));
+    btnRemove = new JButton(bundle.getString("btnRemove"));
+    this.setDimensionComponent(btnRemove, dimButtons);
+    btnRemove.addActionListener(this);
 
-		panelButtons2.add(btnClose);
-		panelButtons.add(panelButtons1);
-		panelButtons.add(panelButtons2);
+    btnModify = new JButton(bundle.getString("btnModify"));
+    this.setDimensionComponent(btnModify, dimButtons);
+    btnModify.addActionListener(this);
 
-		return panelButtons;
-	}
+    JPanel panelButtons1 = new JPanel();
+    panelButtons1.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg4")));
+    panelButtons1.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 0));
+    this.setDimensionComponent(panelButtons1, new Dimension(w, 60));
 
-	/**
-	 * Updates the discontinuities names.
-	 * @return discontinuitiesNames
-	 */
-	private String[] updatesDiscontinuitiesNames() {
-		discontinuityList = combinable.getDiscontinuitiesKeys();
-		
-		int nDiscont = discontinuityList.size();
-		discontinuitiesNames = new String[nDiscont];
+    btnApply = new JButton(bundle.getString("btnApply"));
+    this.setDimensionComponent(btnApply, dimButtons);
+    btnApply.addActionListener(this);
+    getRootPane().setDefaultButton(btnApply);
 
-		for (int i = 0; i < nDiscont; i++) {
-			discontinuitiesNames[i] = discontinuityList.get(i);
-		}
-		
-		return discontinuitiesNames;
-	}
+    panelButtons1.add(btnAdd);
+    panelButtons1.add(btnRemove);
+    panelButtons1.add(btnModify);
+    panelButtons1.add(btnApply);
 
-	/**
-	 * Updates the Discontinuity properties.
-	 * @param discontinuityName The MeshMaterial
-	 */
-	private void updateDiscontinuityPropertiesPanel(String discontinuityName) {
-		LinkedList<Vertex> vertices;
-		if (discontinuityList.size() == 0) {
-			vertices = null;			
-		} else {
-			vertices = combinable.getDiscontinuityMap().get(discontinuityList.get(discIndex));			
-		}
-		
-		if (vertices == null) {
-			for (int i = 0; i < dominion; i++) {
-				table.setComponentValue(0, i, "");
-				table.setComponentValue(1, i, "");
-			}				
-		} else {	
-			for (int i = 0; i < dominion; i++) {
-				table.setComponentValue(0, i, vertices.get(0).getCoords().getCoords()[i]);
-				table.setComponentValue(1, i, vertices.get(vertices.size() - 1).getCoords().getCoords()[i]);
-			}		
-		}
-		
-		table.setEnabled(false);
-		table.setForeground(new Color(0, 255, 0));
-		table.setBackground(new Color(0, 0, 0));
-		
-		table.repaint();
-	}
+    btnApply.setEnabled(false);
+    btnAdd.setEnabled(true);
+    if (discontinuityList.size() == 0) {
+      btnRemove.setEnabled(false);
+      btnModify.setEnabled(false);
+    } else {
+      btnRemove.setEnabled(true);
+      btnModify.setEnabled(true);
+    }
 
-	/**
-	 * Adds a new discontinuity.
-	 */
-	private void addDiscontinuity() {
-		String currentDiscontType = (String) (cmbDiscontType.getSelectedItem());
-		
-		DiscontinuityNameDialog dlg = new DiscontinuityNameDialog(frame, this, this.discontinuitiesNames, currentDiscontType);
+    btnClose = new JButton(bundle.getString("btnClose"));
+    this.setDimensionComponent(btnClose, dimButtons);
+    btnClose.addActionListener(this);
+    getRootPane().setDefaultButton(btnClose);
 
-		if (dlg.getOptionButton() == 0) {
-			
-			String newName = dlg.getName();
+    JPanel panelButtons2 = new JPanel();
+    this.setDimensionComponent(panelButtons2, new Dimension(w, 35));
+    panelButtons2.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 5));
 
-			combinable.addDiscontinuity(newName, currentDiscontType);
+    panelButtons2.add(btnClose);
+    panelButtons.add(panelButtons1);
+    panelButtons.add(panelButtons2);
 
-			listPanel.setListData(this.updatesDiscontinuitiesNames());	
-			listPanel.repaint();
-			listPanel.setSelectedValue(newName, true);
-			discIndex = listPanel.getSelectedIndex();
-			
-			table.setEnabled(true);
-			table.setForeground(new Color(0, 0, 0));
-			table.setBackground(Color.WHITE);
+    return panelButtons;
+  }
 
-			btnApply.setEnabled(true);
-			btnAdd.setEnabled(false);
-			btnRemove.setEnabled(false);
-			btnModify.setEnabled(false);
-			cmbDiscontType.setEnabled(false);
-			listPanel.setEnabled(false);
-					
-		}
-	}
+  /**
+   * Updates the discontinuities names.
+   * 
+   * @return discontinuitiesNames
+   */
+  private String[] updatesDiscontinuitiesNames() {
+    discontinuityList = combinable.getDiscontinuitiesKeys();
 
-	/**
-	 * Removes a discontinuity from the list.
-	 */
-	@SuppressWarnings("deprecation")
-	private void removeDiscontinuity() {
-		if (listPanel.getSelectedValues().length != 0) {
-			String discName = discontinuityList.get(discIndex);
-			int value;
-			value = JOptionPane.showConfirmDialog(this, "Remove the discontinuity: " + discName, bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+    int nDiscont = discontinuityList.size();
+    discontinuitiesNames = new String[nDiscont];
 
-			if (value == JOptionPane.YES_OPTION) {
-				combinable.removeDiscontinuity(discontinuityList.get(discIndex));
-				discontinuityList = combinable.getDiscontinuitiesKeys();
-				listPanel.setListData(this.updatesDiscontinuitiesNames());
-				listPanel.repaint();
-				listPanel.setSelectedIndex(0);
-				
-				((IView) intFrame.getView()).getDrawingArea().recompose();
-				((IView) intFrame.getView()).getDrawingArea().display();
-				
-				if (discontinuityList.size() == 0) {
-					updateDiscontinuityPropertiesPanel(listPanel.getSelectedValue());
-					btnRemove.setEnabled(false);
-					btnModify.setEnabled(false);
-				}			
-			}
-		}
-	}
+    for (int i = 0; i < nDiscont; i++) {
+      discontinuitiesNames[i] = discontinuityList.get(i);
+    }
 
-	/**
-	 * Modifies a discontinuity.
-	 */
-	@SuppressWarnings("deprecation")
-	private void modifyDiscontinuity() {
-		if (listPanel.getSelectedValues().length != 0) {
-			discIndex = listPanel.getSelectedIndex();
+    return discontinuitiesNames;
+  }
 
-			table.setEnabled(true);
-			table.setForeground(new Color(0, 0, 0));
-			table.setBackground(Color.WHITE);
-			btnApply.setEnabled(true);
-			btnAdd.setEnabled(false);
-			btnRemove.setEnabled(false);
-			btnModify.setEnabled(false);
-			cmbDiscontType.setEnabled(false);
-			listPanel.setEnabled(false);
-		}
-	}
+  /**
+   * Updates the Discontinuity properties.
+   * 
+   * @param discontinuityName The MeshMaterial
+   */
+  private void updateDiscontinuityPropertiesPanel(String discontinuityName) {
+    LinkedList<Vertex> vertices;
+    if (discontinuityList.size() == 0) {
+      vertices = null;
+    } else {
+      vertices = combinable.getDiscontinuityMap().get(discontinuityList.get(discIndex));
+    }
 
-	/**
-	 * Sets the dimensions for the components.
-	 * @param comp The Component
-	 * @param dim The Dimension
-	 */
-	private void setDimensionComponent(Component comp, Dimension dim) {
-		comp.setSize(dim);
-		comp.setPreferredSize(dim);
-		comp.setMinimumSize(dim);
-		comp.setMaximumSize(dim);
-	}
+    if (vertices == null) {
+      for (int i = 0; i < dominion; i++) {
+        table.setComponentValue(0, i, "");
+        table.setComponentValue(1, i, "");
+      }
+    } else {
+      for (int i = 0; i < dominion; i++) {
+        table.setComponentValue(0, i, vertices.get(0).getCoords().getCoords()[i]);
+        table.setComponentValue(1, i, vertices.get(vertices.size() - 1).getCoords().getCoords()[i]);
+      }
+    }
 
-	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent e) {
+    table.setEnabled(false);
+    table.setForeground(new Color(0, 255, 0));
+    table.setBackground(new Color(0, 0, 0));
 
-		if (e.getSource() == btnApply) {
-			try {
-				double xi = 0.0;
-				double yi = 0.0;				
-				double zi = 0.0;
-				
-				double xf = 0.0;
-				double yf = 0.0;
-				double zf = 0.0;
-				
-				xi = (Double) table.getComponentValue(0, 0);
-				xf = (Double) table.getComponentValue(1, 0);				
-				
-				if (dominion >= 2) {
-					yi = (Double) table.getComponentValue(0, 1);	
-					yf = (Double) table.getComponentValue(1, 1);
-				}
-				
-				if (dominion == 3) {
-					zi = (Double) table.getComponentValue(0, 2);
-					zf = (Double) table.getComponentValue(1, 2);	
-				}
-				
-				boolean isPoint = false;
-				if (dominion == 1 && xi == xf) {
-					isPoint = true;						
-				}
-				if (dominion == 2 && xi == xf && yi == yf) {
-					isPoint = true;
-				}
-				if (dominion == 3 && xi == xf && yi == yf && zi == zf) {
-					isPoint = true;
-				}
-				
-				if (!isPoint) {
-					LinkedList<Vertex> vertices = combinable.getDiscontinuityMap().get(discontinuityList.get(discIndex));
-					
-					vertices.get(0).getCoords().setX(xi);
-					vertices.get(0).getCoords().setY(yi);					
-					vertices.get(0).getCoords().setZ(zi);
-					
-					vertices.get(vertices.size() - 1).getCoords().setX(xf);
-					vertices.get(vertices.size() - 1).getCoords().setY(yf);
-					vertices.get(vertices.size() - 1).getCoords().setZ(zf);						
-				
-					table.setEnabled(false);
+    table.repaint();
+  }
 
-					btnApply.setEnabled(false);
-					btnAdd.setEnabled(true);
-					btnRemove.setEnabled(true);
-					btnModify.setEnabled(true);
-					cmbDiscontType.setEnabled(true);
-					listPanel.setEnabled(true);
-					
-					((IView) intFrame.getView()).getDrawingArea().recompose();
-					((IView) intFrame.getView()).getDrawingArea().display();					
-				} else {
-					JOptionPane.showMessageDialog(propertiesPanel, "The first point may not be equal to the last.");
-				}
-			} catch (Exception f) {
-				JOptionPane.showMessageDialog(propertiesPanel, bundle.getString("dlgEnrichment_msg7"));
-			}
-			
-		} else if (e.getSource() == btnAdd) {
-			this.addDiscontinuity();
-			
-		} else if (e.getSource() == btnRemove) {
-			this.removeDiscontinuity();
-			
-		} else if (e.getSource() == btnModify) {
-			this.modifyDiscontinuity();
-			
-		} else {
-			this.setVisible(false);
-			this.dispose();
-		}
-	}
-	
+  /**
+   * Adds a new discontinuity.
+   */
+  private void addDiscontinuity() {
+    String currentDiscontType = (String) (cmbDiscontType.getSelectedItem());
+
+    DiscontinuityNameDialog dlg = new DiscontinuityNameDialog(frame, this,
+        this.discontinuitiesNames, currentDiscontType);
+
+    if (dlg.getOptionButton() == 0) {
+
+      String newName = dlg.getName();
+
+      combinable.addDiscontinuity(newName, currentDiscontType);
+
+      listPanel.setListData(this.updatesDiscontinuitiesNames());
+      listPanel.repaint();
+      listPanel.setSelectedValue(newName, true);
+      discIndex = listPanel.getSelectedIndex();
+
+      table.setEnabled(true);
+      table.setForeground(new Color(0, 0, 0));
+      table.setBackground(Color.WHITE);
+
+      btnApply.setEnabled(true);
+      btnAdd.setEnabled(false);
+      btnRemove.setEnabled(false);
+      btnModify.setEnabled(false);
+      cmbDiscontType.setEnabled(false);
+      listPanel.setEnabled(false);
+
+    }
+  }
+
+  /**
+   * Removes a discontinuity from the list.
+   */
+  @SuppressWarnings("deprecation")
+  private void removeDiscontinuity() {
+    if (listPanel.getSelectedValues().length != 0) {
+      String discName = discontinuityList.get(discIndex);
+      int value;
+      value = JOptionPane.showConfirmDialog(this, "Remove the discontinuity: " + discName,
+          bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+
+      if (value == JOptionPane.YES_OPTION) {
+        combinable.removeDiscontinuity(discontinuityList.get(discIndex));
+        discontinuityList = combinable.getDiscontinuitiesKeys();
+        listPanel.setListData(this.updatesDiscontinuitiesNames());
+        listPanel.repaint();
+        listPanel.setSelectedIndex(0);
+
+        ((IView) intFrame.getView()).getDrawingArea().recompose();
+        ((IView) intFrame.getView()).getDrawingArea().display();
+
+        if (discontinuityList.size() == 0) {
+          updateDiscontinuityPropertiesPanel(listPanel.getSelectedValue());
+          btnRemove.setEnabled(false);
+          btnModify.setEnabled(false);
+        }
+      }
+    }
+  }
+
+  /**
+   * Modifies a discontinuity.
+   */
+  @SuppressWarnings("deprecation")
+  private void modifyDiscontinuity() {
+    if (listPanel.getSelectedValues().length != 0) {
+      discIndex = listPanel.getSelectedIndex();
+
+      table.setEnabled(true);
+      table.setForeground(new Color(0, 0, 0));
+      table.setBackground(Color.WHITE);
+      btnApply.setEnabled(true);
+      btnAdd.setEnabled(false);
+      btnRemove.setEnabled(false);
+      btnModify.setEnabled(false);
+      cmbDiscontType.setEnabled(false);
+      listPanel.setEnabled(false);
+    }
+  }
+
+  /**
+   * Sets the dimensions for the components.
+   * 
+   * @param comp The Component
+   * @param dim The Dimension
+   */
+  private void setDimensionComponent(Component comp, Dimension dim) {
+    comp.setSize(dim);
+    comp.setPreferredSize(dim);
+    comp.setMinimumSize(dim);
+    comp.setMaximumSize(dim);
+  }
+
+  /** {@inheritDoc} */
+  public void actionPerformed(ActionEvent e) {
+
+    if (e.getSource() == btnApply) {
+      try {
+        double xi = 0.0;
+        double yi = 0.0;
+        double zi = 0.0;
+
+        double xf = 0.0;
+        double yf = 0.0;
+        double zf = 0.0;
+
+        xi = (Double) table.getComponentValue(0, 0);
+        xf = (Double) table.getComponentValue(1, 0);
+
+        if (dominion >= 2) {
+          yi = (Double) table.getComponentValue(0, 1);
+          yf = (Double) table.getComponentValue(1, 1);
+        }
+
+        if (dominion == 3) {
+          zi = (Double) table.getComponentValue(0, 2);
+          zf = (Double) table.getComponentValue(1, 2);
+        }
+
+        boolean isPoint = false;
+        if (dominion == 1 && xi == xf) {
+          isPoint = true;
+        }
+        if (dominion == 2 && xi == xf && yi == yf) {
+          isPoint = true;
+        }
+        if (dominion == 3 && xi == xf && yi == yf && zi == zf) {
+          isPoint = true;
+        }
+
+        if (!isPoint) {
+          LinkedList<Vertex> vertices = combinable.getDiscontinuityMap()
+              .get(discontinuityList.get(discIndex));
+
+          vertices.get(0).getCoords().setX(xi);
+          vertices.get(0).getCoords().setY(yi);
+          vertices.get(0).getCoords().setZ(zi);
+
+          vertices.get(vertices.size() - 1).getCoords().setX(xf);
+          vertices.get(vertices.size() - 1).getCoords().setY(yf);
+          vertices.get(vertices.size() - 1).getCoords().setZ(zf);
+
+          table.setEnabled(false);
+
+          btnApply.setEnabled(false);
+          btnAdd.setEnabled(true);
+          btnRemove.setEnabled(true);
+          btnModify.setEnabled(true);
+          cmbDiscontType.setEnabled(true);
+          listPanel.setEnabled(true);
+
+          ((IView) intFrame.getView()).getDrawingArea().recompose();
+          ((IView) intFrame.getView()).getDrawingArea().display();
+        } else {
+          JOptionPane.showMessageDialog(propertiesPanel,
+              "The first point may not be equal to the last.");
+        }
+      } catch (Exception f) {
+        JOptionPane.showMessageDialog(propertiesPanel, bundle.getString("dlgEnrichment_msg7"));
+      }
+
+    } else if (e.getSource() == btnAdd) {
+      this.addDiscontinuity();
+
+    } else if (e.getSource() == btnRemove) {
+      this.removeDiscontinuity();
+
+    } else if (e.getSource() == btnModify) {
+      this.modifyDiscontinuity();
+
+    } else {
+      this.setVisible(false);
+      this.dispose();
+    }
+  }
+
 }

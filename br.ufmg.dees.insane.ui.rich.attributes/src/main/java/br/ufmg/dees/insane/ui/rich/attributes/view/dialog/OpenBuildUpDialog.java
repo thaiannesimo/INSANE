@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
+import br.ufmg.dees.insane.commons.CmdButton;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -34,9 +37,6 @@ import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JDialog;
 import javax.swing.JPanel;
-
-import br.ufmg.dees.insane.commons.CmdButton;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
  * A dialog to choose a predefined framed structure.

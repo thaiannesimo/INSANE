@@ -26,6 +26,24 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
+import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.PreDisplacementsVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.ReleasesVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.SelectionVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
+
+import com.jogamp.opengl.util.gl2.GLUT;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -49,24 +67,6 @@ import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
-
-import com.jogamp.opengl.util.gl2.GLUT;
-
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.commons.view.jogl.ViewState;
-import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
-import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
-import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
-import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
-import br.ufmg.dees.insane.commons.visualizable.PreDisplacementsVisualizable;
-import br.ufmg.dees.insane.commons.visualizable.ReleasesVisualizable;
-import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
-import br.ufmg.dees.insane.commons.visualizable.SelectionVisualizable;
-import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
-import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 
 /**
  * A dialog to manage the settings (attributes).
@@ -128,7 +128,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
 		this.intFrame = parent;
 		this.state = (ViewState) ((IView) this.intFrame.getView()).getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 
 		this.vertexVisualizable = state.getVertexVisualizable();
 		this.edgeVisualizable = state.getEdgeVisualizable();
