@@ -25,17 +25,17 @@
  */
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
-import br.ufmg.dees.insane.analysisModel.Micromorphic;
-import br.ufmg.dees.insane.continuousPointModel.MicroplanePoint;
-import br.ufmg.dees.insane.continuousPointModel.MicroplanePointMicrostretch;
+import br.ufmg.dees.insane.analysismodel.Micromorphic;
+import br.ufmg.dees.insane.continuouspointmodel.MicroplanePoint;
+import br.ufmg.dees.insane.continuouspointmodel.MicroplanePointMicrostretch;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicrostretch;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicrostretchSimo;
 import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialMedia.material.StretchPolarMicroplaneDamage;
-import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+import br.ufmg.dees.insane.materialMedia.materialpoint.MicroplaneMaterialPoint;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 /**
  * @author Jamile Fuina

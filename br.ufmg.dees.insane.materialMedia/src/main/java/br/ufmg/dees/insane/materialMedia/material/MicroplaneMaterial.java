@@ -25,7 +25,7 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * A class representing MicroplaneMaterial.

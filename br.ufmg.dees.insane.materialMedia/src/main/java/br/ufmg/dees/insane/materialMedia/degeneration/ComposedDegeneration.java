@@ -25,15 +25,15 @@
  */
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
+import br.ufmg.dees.insane.util.geometricproperties.PrescribedGeometricProperties;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import java.util.ArrayList;
 import java.util.HashMap;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
-import br.ufmg.dees.insane.util.geometricProperties.PrescribedGeometricProperties;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class representing a cross section whose properties are given by the user.

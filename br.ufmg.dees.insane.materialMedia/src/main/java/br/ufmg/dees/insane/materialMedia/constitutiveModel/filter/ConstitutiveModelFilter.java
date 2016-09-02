@@ -26,12 +26,12 @@
 
 package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
 import java.io.Serializable;
 import java.util.HashMap;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * This class represents a filter of the constitutive model. It can be applied to select the correct characteristic of the respective constitutive model.

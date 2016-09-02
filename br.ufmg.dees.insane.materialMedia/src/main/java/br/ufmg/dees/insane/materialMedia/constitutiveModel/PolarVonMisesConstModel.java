@@ -25,18 +25,18 @@
  */
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
-import java.io.Serializable;
-import java.util.HashMap;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Micromorphic;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.Micromorphic;
+import br.ufmg.dees.insane.analysismodel.PolarPlaneStrain;
+import br.ufmg.dees.insane.analysismodel.PolarPlaneStress;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.io.Serializable;
+import java.util.HashMap;
 
 /** 
  * A class representing a PolarVonMisesConstMod.

@@ -25,20 +25,20 @@
  */
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
-import java.io.Serializable;
-import java.util.HashMap;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Axisymmetric;
-import br.ufmg.dees.insane.analysisModel.PlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.Axisymmetric;
+import br.ufmg.dees.insane.analysismodel.PlaneStrain;
+import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SOFixedDamageFilter;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * This class represents a damage constitutive model.

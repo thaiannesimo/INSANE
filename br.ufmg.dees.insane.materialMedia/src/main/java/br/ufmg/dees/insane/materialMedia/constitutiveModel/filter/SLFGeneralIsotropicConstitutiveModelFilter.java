@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
 
-import java.util.HashMap;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
+import java.util.HashMap;
 
 /**
  * A class representing a general isotropic constitutive model, where the secant constitutive operator 

@@ -25,18 +25,18 @@
  */
 package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
 
-import java.io.Serializable;
-import java.util.HashMap;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.returnMapping.ReturnMappingAlgorithm;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.returnmapping.ReturnMappingAlgorithm;
 //import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Hardenable;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.Hardenable;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
+import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * This class represents a unified constitutive model filter.

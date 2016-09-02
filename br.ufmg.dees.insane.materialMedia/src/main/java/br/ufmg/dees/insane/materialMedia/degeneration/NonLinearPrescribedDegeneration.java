@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
-import java.util.HashMap;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import java.util.HashMap;
 
 /**
  * A class representing a cross section whose properties are given by the user.

@@ -25,16 +25,16 @@
  */
 package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
 
-import java.io.Serializable;
-import java.util.HashMap;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.DeVreeMaterial;
 import br.ufmg.dees.insane.materialMedia.material.DeVreeMicropolarMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
+import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * A class representing a "de Vree" isotropic damage 

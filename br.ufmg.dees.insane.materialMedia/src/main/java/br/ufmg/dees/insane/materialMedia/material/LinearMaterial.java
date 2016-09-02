@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import java.util.ArrayList;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
+
+import java.util.ArrayList;
 
 
 /**

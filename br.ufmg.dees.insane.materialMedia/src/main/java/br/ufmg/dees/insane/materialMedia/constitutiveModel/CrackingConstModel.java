@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
-import java.util.HashMap;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.HashMap;
 
 /**
  * @author Kelson Wolff
@@ -42,7 +42,7 @@ public abstract class CrackingConstModel extends ConstitutiveModel implements ja
 
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysismodel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
@@ -55,7 +55,7 @@ public abstract class CrackingConstModel extends ConstitutiveModel implements ja
 
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysismodel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
@@ -68,7 +68,7 @@ public abstract class CrackingConstModel extends ConstitutiveModel implements ja
 
 	
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysismodel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
@@ -81,7 +81,7 @@ public abstract class CrackingConstModel extends ConstitutiveModel implements ja
 
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.linearAlgebra.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.linearalgebra.IVector, br.ufmg.dees.insane.analysismodel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
 	 * @param e vector
 	 * @param am am
 	 * @param mat mat
@@ -95,7 +95,7 @@ public abstract class CrackingConstModel extends ConstitutiveModel implements ja
 	}
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.analysisModel.AnalysisModel)
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.analysismodel.AnalysisModel)
 	 * @param am am.
 	 * @throws AnalysisModelNotValid exception.
 	 */
@@ -134,7 +134,7 @@ public abstract class CrackingConstModel extends ConstitutiveModel implements ja
 	
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysismodel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
 	 * @param previous pr
 	 * @param cv cv
 	 * @param am am

@@ -25,10 +25,10 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
 import java.io.Serializable;
 import java.util.HashMap;
-
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
  * A class representing ConcreteCarreira.

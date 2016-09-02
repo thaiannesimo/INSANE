@@ -25,18 +25,18 @@
  */
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
+import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.materialpoint.MaterialPoint;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.ListIterator;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
-import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
  * A class representing CrossSection Degeneration.

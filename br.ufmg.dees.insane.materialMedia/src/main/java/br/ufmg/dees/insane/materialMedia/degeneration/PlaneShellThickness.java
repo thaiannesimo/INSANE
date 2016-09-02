@@ -25,23 +25,23 @@
  */
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.KirchhoffPlate;
+import br.ufmg.dees.insane.analysismodel.PlaneStrain;
+import br.ufmg.dees.insane.analysismodel.PlaneStress;
+import br.ufmg.dees.insane.analysismodel.PolarPlane;
+import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.materialpoint.MaterialPoint;
+import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
+import br.ufmg.dees.insane.util.geometricproperties.PrescribedGeometricProperties;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
-import br.ufmg.dees.insane.analysisModel.PlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PlaneStress;
-import br.ufmg.dees.insane.analysisModel.PolarPlane;
-import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
-import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
-import br.ufmg.dees.insane.util.geometricProperties.PrescribedGeometricProperties;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
  * A class representing Thickness Degeneration.

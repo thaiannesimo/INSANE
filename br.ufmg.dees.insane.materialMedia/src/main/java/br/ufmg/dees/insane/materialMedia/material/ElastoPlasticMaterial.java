@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel;
-import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Hardenable;
-import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.Hardenable;
+import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 
 

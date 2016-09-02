@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 
 /**
  * @author Kelson Wolff

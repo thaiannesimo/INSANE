@@ -25,8 +25,8 @@
  */
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * @author Kelson Wolff

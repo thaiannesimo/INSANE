@@ -25,9 +25,7 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import java.util.ArrayList;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
@@ -35,7 +33,9 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticC
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.IsotropicConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankine;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
-import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
+import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.Damageable;
+
+import java.util.ArrayList;
 
 /**
  * A class representing MicroplaneMaterial.

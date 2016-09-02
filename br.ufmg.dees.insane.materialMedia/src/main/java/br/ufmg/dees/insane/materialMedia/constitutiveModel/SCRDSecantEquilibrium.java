@@ -25,13 +25,13 @@
  */
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
-import java.io.Serializable;
-import java.util.HashMap;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.RotationalSmearedCrackingModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
+import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * This class represents a seared constitutive model. 

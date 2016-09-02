@@ -25,16 +25,13 @@
  */
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
-import java.io.Serializable;
-import java.util.HashMap;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.continuousPointModel.EulerPoint;
-import br.ufmg.dees.insane.continuousPointModel.KirchhoffPlatePoint;
-import br.ufmg.dees.insane.continuousPointModel.MicroplanePoint;
-import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
-import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
+import br.ufmg.dees.insane.continuouspointmodel.EulerPoint;
+import br.ufmg.dees.insane.continuouspointmodel.KirchhoffPlatePoint;
+import br.ufmg.dees.insane.continuouspointmodel.MicroplanePoint;
+import br.ufmg.dees.insane.continuouspointmodel.ReissnerMindlinPlatePoint;
+import br.ufmg.dees.insane.continuouspointmodel.TimoPoint;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MicromorphicElastoPlasticConstitutiveModelFilter;
@@ -53,13 +50,16 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCM_Unidim
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFMMLeukartRamm;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSpaceFrameFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.MLFICM_NonLocal_VolumetricDamageModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonlocal.MLFICM_NonLocal_VolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
+import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * This class represents a unified constitutive model.

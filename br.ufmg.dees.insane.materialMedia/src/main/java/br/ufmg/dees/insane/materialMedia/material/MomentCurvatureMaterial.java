@@ -25,14 +25,14 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureLaw;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * A class representing moment curvature material.

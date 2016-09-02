@@ -25,17 +25,17 @@
  */
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.continuouspointmodel.MicroplanePointLeukart;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukart;
+import br.ufmg.dees.insane.materialMedia.materialpoint.MaterialPoint;
+import br.ufmg.dees.insane.materialMedia.materialpoint.MicroplaneMaterialPoint;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
 import java.util.HashMap;
 import java.util.ListIterator;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.continuousPointModel.MicroplanePointLeukart;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukart;
-import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
-import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * @author Jamile Fuina, Roque Pitangueira

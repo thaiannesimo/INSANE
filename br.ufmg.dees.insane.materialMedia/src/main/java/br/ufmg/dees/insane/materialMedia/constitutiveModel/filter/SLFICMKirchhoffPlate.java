@@ -25,14 +25,14 @@
  */
 package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
+import br.ufmg.dees.insane.continuouspointmodel.KirchhoffPlatePoint;
+import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
 import java.io.Serializable;
 import java.util.HashMap;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.continuousPointModel.KirchhoffPlatePoint;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents a standard isotropic damage Mazars constitutive model.

@@ -25,14 +25,14 @@
  */
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
-import java.util.HashMap;
-
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.continuousPointModel.MicroplanePointMicropolar;
+import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
+import br.ufmg.dees.insane.continuouspointmodel.MicroplanePointMicropolar;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.PolarMicroplaneDamage;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
+import java.util.HashMap;
 
 /** A class representing a MicroplaneConstModel.
  * @author Jamile Fuina

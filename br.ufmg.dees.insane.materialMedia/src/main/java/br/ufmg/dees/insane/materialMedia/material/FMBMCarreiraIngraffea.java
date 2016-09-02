@@ -25,10 +25,10 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import br.ufmg.dees.insane.util.documentation.Documentable;
+
 import java.io.Serializable;
 import java.util.HashMap;
-
-import br.ufmg.dees.insane.util.documentation.Documentable;
 
 /**
  * A class representing Concrete with Ingrafea tension law and Carreira

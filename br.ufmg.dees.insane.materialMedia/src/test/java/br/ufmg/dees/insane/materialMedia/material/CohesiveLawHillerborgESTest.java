@@ -25,7 +25,8 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import junit.framework.TestCase;
 
 /**

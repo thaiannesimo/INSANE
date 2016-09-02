@@ -25,19 +25,19 @@
  */
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
-import java.util.HashMap;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.LineStretch;
-import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStrainMicroplane;
-import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStressMicroplane;
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.continuousPointModel.MicroplanePointMicrostretch;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.LineStretch;
+import br.ufmg.dees.insane.analysismodel.StretchPolarPlaneStrainMicroplane;
+import br.ufmg.dees.insane.analysismodel.StretchPolarPlaneStressMicroplane;
+import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
+import br.ufmg.dees.insane.continuouspointmodel.MicroplanePointMicrostretch;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.StretchPolarMicroplaneDamage;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
+import java.util.HashMap;
 
 /** A class representing a MicroplaneConstModel.
  * @author Jamile Fuina

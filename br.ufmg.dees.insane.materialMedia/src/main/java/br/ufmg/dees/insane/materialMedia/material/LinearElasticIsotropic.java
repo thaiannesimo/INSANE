@@ -25,22 +25,22 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.Axisymmetric;
+import br.ufmg.dees.insane.analysismodel.Beam;
+import br.ufmg.dees.insane.analysismodel.Grid;
+import br.ufmg.dees.insane.analysismodel.PlaneFrame;
+import br.ufmg.dees.insane.analysismodel.PlaneStrain;
+import br.ufmg.dees.insane.analysismodel.PlaneStress;
+import br.ufmg.dees.insane.analysismodel.PlaneTruss;
+import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
+import br.ufmg.dees.insane.analysismodel.SpaceFrame;
+import br.ufmg.dees.insane.analysismodel.SpaceTruss;
+import br.ufmg.dees.insane.util.documentation.Documentable;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
 import java.io.Serializable;
 import java.util.HashMap;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Axisymmetric;
-import br.ufmg.dees.insane.analysisModel.Beam;
-import br.ufmg.dees.insane.analysisModel.Grid;
-import br.ufmg.dees.insane.analysisModel.PlaneFrame;
-import br.ufmg.dees.insane.analysisModel.PlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PlaneStress;
-import br.ufmg.dees.insane.analysisModel.PlaneTruss;
-import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
-import br.ufmg.dees.insane.analysisModel.SpaceFrame;
-import br.ufmg.dees.insane.analysisModel.SpaceTruss;
-import br.ufmg.dees.insane.util.documentation.Documentable;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * A class representing LinearElasticIsotropic.

@@ -25,11 +25,8 @@
  */
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMBiDissipativeDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDamageKirchhoffPlateFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDamageModelFilter;
@@ -82,27 +79,30 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFMMLeukartRa
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankine;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSpaceFrameFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.MLFICM_NonLocal_VolumetricDamageModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.MLFOCM_NonLocal_RotationalSCPlaneStressFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.SLFICM_NonLocal_DeVree;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.SLFICM_NonLocal_Ju;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.SLFICM_NonLocal_LemaitreChaboche;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.SLFICM_NonLocal_Mazars;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.SLFICM_NonLocal_MazarsLemaitre;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.SLFICM_NonLocal_SIDamageMazars;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.SLFICM_NonLocal_SimoJu;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.SLFOCM_NonLocal_SODamageDeBorst_Filter;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.EquivalentStrain;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.JuVDEquivStrain;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.LemaitreVDEquivStrain;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.MazarsVDEquivStrain;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.SimoJuVDEquivStrain;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.ThermodynamicVDEquivStrain;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.VreeVDEquivStrain;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonlocal.MLFICM_NonLocal_VolumetricDamageModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonlocal.MLFOCM_NonLocal_RotationalSCPlaneStressFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonlocal.SLFICM_NonLocal_DeVree;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonlocal.SLFICM_NonLocal_Ju;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonlocal.SLFICM_NonLocal_LemaitreChaboche;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonlocal.SLFICM_NonLocal_Mazars;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonlocal.SLFICM_NonLocal_MazarsLemaitre;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonlocal.SLFICM_NonLocal_SIDamageMazars;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonlocal.SLFICM_NonLocal_SimoJu;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonlocal.SLFOCM_NonLocal_SODamageDeBorst_Filter;
+import br.ufmg.dees.insane.materialMedia.equivalentstrain.EquivalentStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentstrain.JuVDEquivStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentstrain.LemaitreVDEquivStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentstrain.MazarsVDEquivStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentstrain.SimoJuVDEquivStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentstrain.ThermodynamicVDEquivStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentstrain.VreeVDEquivStrain;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
+import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * A class representing a Constitutive Model.

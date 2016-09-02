@@ -25,18 +25,17 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropolarLemaitreChaboche;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropolarMazarsLemaitre;
-import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
-import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.Damageable;
+import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * A class representing a Lemaitre-Chaboche model for
@@ -280,7 +279,7 @@ public class LemaitreChabocheMicropolarMaterial extends Material implements Micr
 	}
 	
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel, br.ufmg.dees.insane.analysisModel.AnalysisModel)
+	 * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel, br.ufmg.dees.insane.analysismodel.AnalysisModel)
 	 * @param constModel const model
 	 * @param am am.
 	 * @return true or false
