@@ -124,7 +124,7 @@ public class NewStartMenuDialog extends JFrame {
 
     // Frames
     ImageIcon img11 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/frames.gif")));
+        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/initialdialog/frames.gif")));
     this.toolLinearFrameModels.setIcon(img11);
     this.toolLinearFrameModels.setToolTipText("Frame");
     this.toolLinearFrameModels.setBounds(30, 30, 70, 70);
@@ -143,7 +143,7 @@ public class NewStartMenuDialog extends JFrame {
 
     // Planes
     ImageIcon img13 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/Planes.gif")));
+        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/initialdialog/Planes.gif")));
     this.toolLinearPlaneModels.setIcon(img13);
     this.toolLinearPlaneModels.setToolTipText("Plane");
     this.toolLinearPlaneModels.setBounds(145, 30, 70, 70);
@@ -190,7 +190,7 @@ public class NewStartMenuDialog extends JFrame {
 
     // Solver from File
     ImageIcon img53 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader
-        .getSystemResource("br/ufmg/dees/insane/images/InitialDialog/ConsoleSolver.gif")));
+        .getSystemResource("br/ufmg/dees/insane/images/initialdialog/ConsoleSolver.gif")));
     this.toolSolverFromFile.setIcon(img53);
     this.toolSolverFromFile.setToolTipText("Solver by file");
     this.toolSolverFromFile.setBounds(30, 170, 70, 70);
@@ -210,7 +210,7 @@ public class NewStartMenuDialog extends JFrame {
 
     // Post Processor from File
     ImageIcon img54 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/ViewRes.gif")));
+        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/initialdialog/ViewRes.gif")));
     this.toolPosFromFile.setIcon(img54);
     this.toolPosFromFile.setToolTipText("View results");
     this.toolPosFromFile.setBounds(145, 170, 70, 70);
@@ -230,7 +230,7 @@ public class NewStartMenuDialog extends JFrame {
 
     // XYZPlot
     ImageIcon img55 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/XYZPlotTool.gif")));
+        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/initialdialog/XYZPlotTool.gif")));
     this.toolXYZPlot.setIcon(img55);
     this.toolXYZPlot.setToolTipText("XYZPlot");
     this.toolXYZPlot.setBounds(260, 170, 70, 70);
@@ -277,7 +277,7 @@ public class NewStartMenuDialog extends JFrame {
     // this.panel.add(lb7);
 
     ImageIcon img56 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/logoInit.gif")));
+        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/initialdialog/logoInit.gif")));
     this.logoAbout.setIcon(img56);
     // this.logoAbout.setToolTipText("About");
     this.logoAbout.setBounds(375, 30, 90, 90);
