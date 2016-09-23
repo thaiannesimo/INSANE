@@ -56,7 +56,7 @@
   <!-- More Project Information -->
   <name>Draw</name>
   <description>Insane Draw</description>
-  <url>http://www.dees.ufmg.br/insane</url>
+  <url>http://www.insane.dees.ufmg.br</url>
   <inceptionYear>2004</inceptionYear>
   <licenses>
   	<license>
@@ -66,4 +66,7 @@
   	</license>
   </licenses>
   
+  <properties>
+  	<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
 </project>

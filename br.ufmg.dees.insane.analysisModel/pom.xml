@@ -28,7 +28,7 @@
   <!-- More Project Information -->
   <name>AnalysisModel</name>
   <description>Insane Analysis Models</description>
-  <url>http://www.insane.dees.ufmg.br/insane</url>
+  <url>http://www.insane.dees.ufmg.br</url>
   <inceptionYear>2004</inceptionYear>
   <licenses>
   	<license>
@@ -38,4 +38,7 @@
   	</license>
   </licenses>
   
+  <properties>
+  	<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
 </project>
