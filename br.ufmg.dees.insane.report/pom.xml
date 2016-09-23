@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <parent>
     <groupId>br.ufmg.dees.insane</groupId>
-    <artifactId>Insane</artifactId>
+    <artifactId>insane</artifactId>
     <version>1.0-SNAPSHOT</version>
   </parent>
   
@@ -31,15 +31,13 @@
     </dependency>
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>materialMedia</artifactId>
+      <artifactId>materialmedia</artifactId>
       <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
     </dependency>
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>analysisModel</artifactId>
+      <artifactId>analysismodel</artifactId>
       <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
     </dependency>
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
