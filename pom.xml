@@ -6,20 +6,19 @@
     <!-- Basic project properties -->
     <groupId>br.ufmg.dees.insane</groupId>
     <version>1.0-SNAPSHOT</version>
-    <artifactId>Insane</artifactId>
+    <artifactId>insane</artifactId>
     <packaging>pom</packaging>
 
     <!-- Add new modules here-->
     <modules>
-        <module>br.ufmg.dees.insane.analysisModel</module>
+        <module>br.ufmg.dees.insane.analysismodel</module>
         <module>br.ufmg.dees.insane.assembler</module>
         <module>br.ufmg.dees.insane.commons</module>
-        <module>br.ufmg.dees.insane.continuousPointModel</module>
+        <module>br.ufmg.dees.insane.continuouspointmodel</module>
         <module>br.ufmg.dees.insane.geometry</module>
-        <!--<module>br.ufmg.dees.insane.help</module>-->
         <module>br.ufmg.dees.insane.images</module>
-        <module>br.ufmg.dees.insane.langPack</module>
-        <module>br.ufmg.dees.insane.materialMedia</module>
+        <module>br.ufmg.dees.insane.langpack</module>
+        <module>br.ufmg.dees.insane.materialmedia</module>
         <module>br.ufmg.dees.insane.model</module>
         <module>br.ufmg.dees.insane.model.mesh</module>
         <module>br.ufmg.dees.insane.model.postp</module>
@@ -27,16 +26,16 @@
         <module>br.ufmg.dees.insane.persistence</module>
         <module>br.ufmg.dees.insane.report</module>
         <module>br.ufmg.dees.insane.solution</module>
-        <module>br.ufmg.dees.insane.preDefinedModels</module>
+        <module>br.ufmg.dees.insane.predefinedmodels</module>
         <module>br.ufmg.dees.insane.ui.rich.full</module>
         <module>br.ufmg.dees.insane.ui.rich.solution</module>
         <module>br.ufmg.dees.insane.ui.rich.mesh</module>
         <module>br.ufmg.dees.insane.ui.rich.attributes</module>
         <module>br.ufmg.dees.insane.ui.rich.geo</module>
         <module>br.ufmg.dees.insane.util</module>
-        <module>br.ufmg.dees.insane.xyzPlot</module>
+        <module>br.ufmg.dees.insane.xyzplot</module>
         <module>br.ufmg.dees.insane.draw</module>
-        <module>br.ufmg.dees.insane.ui.rich.crossSection</module>
+        <module>br.ufmg.dees.insane.ui.rich.crosssection</module>
         <module>br.ufmg.dees.insane.ui.rich.postp</module>
     </modules>
 
@@ -138,12 +137,14 @@
     </build>
 
     <!-- Distribution Management Properties -->
+    <!-- 
     <distributionManagement>
         <site>
             <id>website</id>
             <url>scp://150.164.42.123/var/www/html/dees/insane/proj/</url>
         </site>
     </distributionManagement>
+    -->
 
     <!-- Reporting properties -->
     <reporting>
