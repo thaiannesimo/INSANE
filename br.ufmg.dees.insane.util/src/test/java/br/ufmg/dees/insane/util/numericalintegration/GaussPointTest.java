@@ -31,7 +31,7 @@ import junit.framework.TestCase;
 /** 
  * A class representing a GaussPointTest.
  * @author Jamile Fuina
- * 29/08/2005
+ * @since 29/08/2005
  */
 public class GaussPointTest extends TestCase {
 
