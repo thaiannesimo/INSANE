@@ -43,7 +43,7 @@
     <build>
         <directory>target</directory>
         <outputDirectory>target/classes</outputDirectory>
-        <finalName>${artifactId}-${version}</finalName>
+        <finalName>${project.artifactId}-${project.version}</finalName>
         <testOutputDirectory>target/test-classes</testOutputDirectory>
         <sourceDirectory>src/main/java</sourceDirectory>
         <scriptSourceDirectory>src/main/scripts</scriptSourceDirectory>
@@ -114,13 +114,15 @@
                     </execution>
                 </executions>
             </plugin>
-            <plugin>
+            <!--
+                <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-site-plugin</artifactId>
                 <configuration>
                     <locales>en,pt</locales>
                 </configuration>
             </plugin>
+            -->
             <!--
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -232,12 +234,14 @@
             <url>https://mvnrepository.com/artifact/com.itextpdf/itextpdf</url>
             <layout>default</layout>
         </repository>
+        <!--
         <repository>
             <id>insane-repo</id>
             <name>Insane Maven2 Repository</name>
             <layout>default</layout>
             <url>http://www.insane.dees.ufmg.br/maven-repo</url>
         </repository>
+        -->
         <!--
         <repository>
             <id>agilejava</id>
