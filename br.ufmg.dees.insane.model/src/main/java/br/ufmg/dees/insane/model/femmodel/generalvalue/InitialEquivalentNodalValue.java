@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 /**
  * A class representing an initial equivalent nodal value	.
- * @author Felício Barros, Phillipe Alves, Roque Pitangueira
+ * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since  May 2011
  */
 public class InitialEquivalentNodalValue implements java.io.Serializable {

@@ -93,8 +93,8 @@ public class StepDistribution extends DistributionFunction {
     this.setConstant(parameters[0]);
     this.setDiml(parameters[1]);
     System.out.println(this.getClass().getSimpleName());
-    System.out.println(" a constante é " + parameters[0]);
-    System.out.println(" o L  é " + parameters[1]);
+    System.out.println(" a constante Ã© " + parameters[0]);
+    System.out.println(" o L  Ã© " + parameters[1]);
 
   }
 }

@@ -191,12 +191,12 @@ public abstract class BemPlaneElasticity extends BemPlane {
   public abstract double getYoungModulus(double dE, double dNu);
 
   /**
-   * Gets the altered Lamé Parameter \lambda due to plane stress state or plane strain state
+   * Gets the altered LamÃ© Parameter \lambda due to plane stress state or plane strain state
    * analysis.
    * 
    * @param dE The unaltered Young's modulus.
    * @param dNu The unaltered Poisson's coefficient.
-   * @return The altered Lamé Parameter \lambda as a double.
+   * @return The altered LamÃ© Parameter \lambda as a double.
    */
   public abstract double getLambda(double dE, double dNu);
 

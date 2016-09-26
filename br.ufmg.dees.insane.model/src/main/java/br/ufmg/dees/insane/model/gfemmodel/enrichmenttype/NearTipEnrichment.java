@@ -42,7 +42,7 @@ import java.util.ArrayList;
  * 
  * @author Mohammad Malekan, Felicio Barros
  * @since June 2016
- * @see Enriched element-free galerkin methods for crack tip fields, Fleming  et al., Int. J. Numer. Meth. Engng, 40(8):1483—1504, 1997.
+ * @see Enriched element-free galerkin methods for crack tip fields, Fleming  et al., Int. J. Numer. Meth. Engng, 40(8):1483-1504, 1997.
  */
 public class NearTipEnrichment extends EnrichmentType {
 	

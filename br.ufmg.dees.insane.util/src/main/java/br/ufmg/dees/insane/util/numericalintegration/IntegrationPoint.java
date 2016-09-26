@@ -31,7 +31,7 @@ import java.util.ArrayList;
 /**
  * A class representing a IntegrationPoint.
  * 
- * @author Marcelo Lucas, Roque Pitangueira, Jo„o Felipe Melo
+ * @author Marcelo Lucas, Roque Pitangueira, Jo√£o Felipe Melo
  * @since May 2004
  */
 public class IntegrationPoint {

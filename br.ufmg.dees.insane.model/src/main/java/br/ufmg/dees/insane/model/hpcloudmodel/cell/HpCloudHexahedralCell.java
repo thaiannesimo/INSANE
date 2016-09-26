@@ -54,7 +54,7 @@ import java.util.TreeSet;
 /**
  * A class representing a Mesh Free Hexahedral cell for Hp Cloud method.
  * 
- * @author Hudson C. Reis Pereira, Felício Bruzzi Barros
+ * @author Hudson C. Reis Pereira, Felicio Bruzzi Barros
  * @since September 2014
  **/
 public class HpCloudHexahedralCell extends HexahedralCell {

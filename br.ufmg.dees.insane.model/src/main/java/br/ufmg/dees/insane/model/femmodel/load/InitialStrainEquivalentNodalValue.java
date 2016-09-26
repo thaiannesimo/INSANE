@@ -83,10 +83,10 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue{
 			double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 			double [] rst = getParentElementNaturalCoords(naturalCoords); //natural coordinates in the parent element system			
 			IVector elementShapeFunction = e.getShape().getShapeFunction(rst, cartesianNodalCoordsMatrix);
-			IMatrix matrixB = super.getInternalVariableOperatorFunctionMatrix(rst); //Está utilizando a Degeneração 0 para obter a matriz B também. //TODO: Avaliar a aplicação de carregamentos na degeneração
+			IMatrix matrixB = super.getInternalVariableOperatorFunctionMatrix(rst); //EstÃ¡ utilizando a DegeneraÃ§Ã£o0 para obter a matriz B tambÃ©m. //TODO: Avaliar a aplicaÃ§Ã£o de carregamentos na degeneraÃ§Ã£o
 			IMatrix matrixC;
 			try {
-				matrixC = e.getDegenerations().get(0).mountC(); //TODO: Avaliar a aplicação de carregamentos na degeneração
+				matrixC = e.getDegenerations().get(0).mountC(); //TODO: Avaliar a aplicaÃ§Ã£o de carregamentos na degeneraÃ§Ã£o
 				IMatrix matrizBtransposeC = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
 				matrizBtransposeC.mulTransposeLeft(matrixB, matrixC);				
 				//Calculate the initial strain at the active Gauss Point:							
@@ -123,7 +123,7 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue{
  * @return
  */
 	public IVector getInitialStrainAtElementNaturalCoordinate(double[] elementNaturalCoords){		
-		//The source code was commented because this implementation can´t deal with
+		//The source code was commented because this implementation canï¿½t deal with
 		//initial strain loads applied in a region of the element.
 		
 		//Check if the load contain the natural coordinate:

@@ -209,7 +209,7 @@ public class LoadCaseIncDialog extends JDialog implements ActionListener {
 				for (int i = 0; i < loadCases.size(); i++) {
 					loadCases.get(i).setScalarFunction(new ConstantFunction());
 					loadCases.get(i).getScalarFunction().setAmplitude(Double.parseDouble("" + ((FourPanelsTableLLRR) tableLoadCases).getComponentValueCol1(i)));
-					loadCases.get(i).getScalarFunction().setLabel("Function-" + loadCases.get(i).getScalarFunction().getAmplitude()); //REVISÃO: "Function-" + loadCases.get(i).getScalarFunction().getAmplitude()					
+					loadCases.get(i).getScalarFunction().setLabel("Function-" + loadCases.get(i).getScalarFunction().getAmplitude()); //REVISÃƒO: "Function-" + loadCases.get(i).getScalarFunction().getAmplitude()					
 					loadCases.get(i).setIsIncremental((Boolean) ((FourPanelsTableLLRR) tableLoadCases).getComponentValueCol2(i));
 				}
 				dispose();

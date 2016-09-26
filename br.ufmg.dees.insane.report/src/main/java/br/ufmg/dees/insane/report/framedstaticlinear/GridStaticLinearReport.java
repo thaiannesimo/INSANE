@@ -141,7 +141,7 @@ public class GridStaticLinearReport extends Report {
   // tableCSs.addCell(getCell("Seção Transversal", true));
   // tableCSs.addCell(getCell("Ix", true));
   // tableCSs.addCell(getCell("Iy", true));
-  // tableCSs.addCell(getCell("�?rea", true));
+  // tableCSs.addCell(getCell("Área", true));
   // tableCSs.addCell(getCell("Material", true));
   // tableCSs.setHorizontalAlignment(Element.ALIGN_LEFT);
   // tableCSs.setWidthPercentage(5 * 16);

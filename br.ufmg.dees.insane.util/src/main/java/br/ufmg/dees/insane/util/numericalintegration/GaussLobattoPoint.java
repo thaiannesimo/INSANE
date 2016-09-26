@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.util.numericalintegration;
 /**
  * A class representing a Gauss Lobatto Point.
  * 
- * @author Jo„o Felipe Melo, Roque Pitangueira
+ * @author Jo√£o Felipe Melo, Roque Pitangueira
  * @since Abr 2015
  */
 public class GaussLobattoPoint extends IntegrationPoint {

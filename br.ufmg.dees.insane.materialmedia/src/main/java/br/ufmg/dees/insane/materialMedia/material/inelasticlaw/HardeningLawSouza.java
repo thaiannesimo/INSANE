@@ -30,7 +30,7 @@ import java.util.HashMap;
 
 /**
  * A class representing the hardening function of the AISI 1010 low carbon steel, derivative of the hardening curve with respect to e. This curve is shown 
- * in the paper "An one-dimensional implementation of a coupled elasto-plastic model for ductile damage" (Esmaeili and Öchsner, 2011) and in the book
+ * in the paper "An one-dimensional implementation of a coupled elasto-plastic model for ductile damage" (Esmaeili and Ã–chsner, 2011) and in the book
  * "Computational Methods for Plasticity: Theory and Applications"(de Souza Neto et al., 2008) 
  * @author Samuel Silva Penna, Anelize Borges Monteiro, Roque Pitangueira
  * @since 05/03/2013

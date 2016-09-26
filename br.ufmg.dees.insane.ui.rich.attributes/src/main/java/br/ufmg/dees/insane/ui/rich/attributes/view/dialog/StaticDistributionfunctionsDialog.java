@@ -354,18 +354,18 @@ public class StaticDistributionfunctionsDialog extends JDialog implements Action
 
 		if (aux == "Linear Distribution" || aux == "Gaussian Distribution" || aux == "Bell Distribution") {
 			pDefaultValues.put(" Parametro beta", (double) 10);
-			pDefaultValues.put(" Domínio de Influência", (double) 30);
+			pDefaultValues.put(" DomÃ­nio de InfluÃªncia", (double) 30);
 
 		} else if (cmbNonLocalMedia.getSelectedItem() == "Step distribution") {
 
 			pDefaultValues.put(" Step", (double) 0);
-			pDefaultValues.put(" Domínio de Influência", (double) 0);
-			pDefaultValues.put(" Número de intervalos", (double) 0);
+			pDefaultValues.put(" DomÃ­nio de InfluÃªncia", (double) 0);
+			pDefaultValues.put(" NÃºmero de intervalos", (double) 0);
 
 		} else {
 			
 			pDefaultValues.put(" Parametro beta", (double) 0);
-			pDefaultValues.put(" Domínio de Influência", (double) 0);
+			pDefaultValues.put(" DomÃ­nio de InfluÃªncia", (double) 0);
 			
 		}
 	}

@@ -40,7 +40,7 @@ import java.util.ListIterator;
  * @author Mohammad Malekan, Felicio Barros
  * @since June 2016
  * @see A comparison of stress intensity factors obtained through crack closure integral
- * and other approaches using eXtended EFGM, Muthu et al, Comput Mech (2013) 52:587–605
+ * and other approaches using eXtended EFGM, Muthu et al, Comput Mech (2013) 52:587-605
  */
 public class stressMethod {
 	private Model model;

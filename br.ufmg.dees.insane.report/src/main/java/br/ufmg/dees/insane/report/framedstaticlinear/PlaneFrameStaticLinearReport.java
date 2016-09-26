@@ -158,7 +158,7 @@ public class PlaneFrameStaticLinearReport extends Report {
       PdfPTable tableCSs = new PdfPTable(4);
       tableCSs.addCell(getCell("Seção Transversal", true));
       tableCSs.addCell(getCell("Iz", true));
-      tableCSs.addCell(getCell("�?rea", true));
+      tableCSs.addCell(getCell("Área", true));
       tableCSs.addCell(getCell("Material", true));
       tableCSs.setHorizontalAlignment(Element.ALIGN_LEFT);
       tableCSs.setWidthPercentage(4 * 16);

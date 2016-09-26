@@ -39,7 +39,7 @@ import java.util.ListIterator;
  * A class representing a stress method to calculate SIF for LEFM. Ref. A
  * comparison of stress intensity factors obtained through crack closure
  * integral and other approaches using eXtended EFGM, Muthu et al, Comput Mech
- * (2013) 52:587–605
+ * (2013) 52:587-605
  * 
  * @author Mohammad Malekan, Felicio Barros
  * @since June 2016

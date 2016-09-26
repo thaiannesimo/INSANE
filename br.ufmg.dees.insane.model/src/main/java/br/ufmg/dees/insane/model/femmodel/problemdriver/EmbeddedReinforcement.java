@@ -620,26 +620,26 @@ public class EmbeddedReinforcement extends Parametric {
     int nlayers = ((ReinforcedElement) (el)).getLayers().size();
     int j = 0;
 
-    // Locação das matrizes Kss
+    // LocaÃ§Ã£o das matrizes Kss
     for (int i = 0; i < nlayers; i++) {
       stiffnessMatrix.add(this.getTotalKss(el, i), 0, 0);
     }
 
-    // Locação das matrizes Ksb
+    // LocaÃ§Ã£o das matrizes Ksb
     j = parentNDF;
     for (int i = 0; i < nlayers; i++) {
       stiffnessMatrix.add(this.getTotalKbs(el, i).transpose3(), 0, j);
       j = j + ((ReinforcedElement) (el)).getLayerNDOF(i);
     }
 
-    // Locação das matrizes Kbs
+    // LocaÃ§Ã£o das matrizes Kbs
     j = 0;
     for (int i = 0; i < nlayers; i++) {
       stiffnessMatrix.add(this.getTotalKbs(el, i), parentNDF + j, 0);
       j = j + ((ReinforcedElement) (el)).getLayerNDOF(i);
     }
 
-    // Locação das matrizes Kbb
+    // LocaÃ§Ã£o das matrizes Kbb
     j = 0;
     for (int i = 0; i < nlayers; i++) {
       stiffnessMatrix.add(this.getTotalKbb(el, i), parentNDF + j, parentNDF + j);
@@ -664,19 +664,19 @@ public class EmbeddedReinforcement extends Parametric {
     int nlayers = ((ReinforcedElement) (el)).getLayers().size();
     int j = 0;
 
-    // Locação das matrizes Kss
+    // LocaÃ§Ã£o das matrizes Kss
     for (int i = 0; i < nlayers; i++) {
       stiffnessMatrix.add(this.getIncrementalKss(el, i), 0, 0);
     }
 
-    // Locação das matrizes Ksb
+    // LocaÃ§Ã£o das matrizes Ksb
     j = parentNDF;
     for (int i = 0; i < nlayers; i++) {
       stiffnessMatrix.add(this.getIncrementalKbs(el, i).transpose3(), 0, j);
       j = j + ((ReinforcedElement) (el)).getLayerNDOF(i);
     }
 
-    // Locação das matrizes Kbs
+    // LocaÃ§Ã£o das matrizes Kbs
     j = 0;
 
     for (int i = 0; i < nlayers; i++) {
@@ -684,7 +684,7 @@ public class EmbeddedReinforcement extends Parametric {
       j = j + ((ReinforcedElement) (el)).getLayerNDOF(i);
     }
 
-    // Locação das matrizes Kbb
+    // LocaÃ§Ã£o das matrizes Kbb
     j = 0;
     for (int i = 0; i < nlayers; i++) {
       stiffnessMatrix.add(this.getIncrementalKbb(el, i), parentNDF + j, parentNDF + j);
