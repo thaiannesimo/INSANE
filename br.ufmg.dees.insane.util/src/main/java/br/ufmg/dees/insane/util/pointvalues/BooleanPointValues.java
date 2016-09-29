@@ -52,7 +52,8 @@ public class BooleanPointValues extends PointValues implements Serializable {
   /**
    * Constructs a BooleanPointValues as a copy of the given one.
    * 
-   * @param pv The BooleanPointValues to be copied.
+   * @param pv
+   *          The BooleanPointValues to be copied.
    */
   public BooleanPointValues(BooleanPointValues pv) {
     ArrayList<Boolean> aux = new ArrayList<Boolean>();

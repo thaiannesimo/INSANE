@@ -69,7 +69,8 @@ public abstract class ScalarFunction implements java.io.Serializable {
   /**
    * Sets the label of this function.
    * 
-   * @param aux the set label.
+   * @param aux
+   *          the set label.
    */
   public void setLabel(String aux) {
     label = aux;
@@ -87,7 +88,8 @@ public abstract class ScalarFunction implements java.io.Serializable {
   /**
    * Sets the phase Angle of this function.
    * 
-   * @param aux the value to the phase angle
+   * @param aux
+   *          the value to the phase angle
    */
   public void setPhaseAngle(double aux) {
     phaseAngle = aux;
@@ -105,7 +107,8 @@ public abstract class ScalarFunction implements java.io.Serializable {
   /**
    * Sets the amplitude of this function.
    * 
-   * @param aux the value to the amplitude.
+   * @param aux
+   *          the value to the amplitude.
    */
   public void setAmplitude(double aux) {
     amplitude = aux;
@@ -123,7 +126,8 @@ public abstract class ScalarFunction implements java.io.Serializable {
   /**
    * Sets the end period of this function.
    * 
-   * @param aux the value for period.
+   * @param aux
+   *          the value for period.
    */
   public void setPeriod(double aux) {
     period = aux;
@@ -132,7 +136,8 @@ public abstract class ScalarFunction implements java.io.Serializable {
   /**
    * Calculates the function at the given point.
    * 
-   * @param time the time in which the function must be evaluated
+   * @param time
+   *          the time in which the function must be evaluated
    * @return the values of this function in the specified time
    */
   public abstract double getValue(double time);
@@ -145,7 +150,8 @@ public abstract class ScalarFunction implements java.io.Serializable {
   }
 
   /**
-   * @param start the start to set
+   * @param start
+   *          the start to set
    */
   public void setStart(double start) {
     this.start = start;
@@ -159,7 +165,8 @@ public abstract class ScalarFunction implements java.io.Serializable {
   }
 
   /**
-   * @param end the end to set
+   * @param end
+   *          the end to set
    */
   public void setEnd(double end) {
     this.end = end;

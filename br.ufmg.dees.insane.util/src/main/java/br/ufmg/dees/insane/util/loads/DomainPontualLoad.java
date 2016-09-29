@@ -50,7 +50,8 @@ public class DomainPontualLoad extends DomainLoad implements Serializable {
   }
 
   /**
-   * @param id the label
+   * @param id
+   *          the label
    */
   public DomainPontualLoad(String id) {
     super.setList(new ArrayList<PointLoad>());

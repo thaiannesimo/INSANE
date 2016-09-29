@@ -50,7 +50,8 @@ public class DomainPontualValue extends DomainValue implements Serializable {
   }
 
   /**
-   * @param id the label
+   * @param id
+   *          the label
    */
   public DomainPontualValue(String id) {
     super.setList(new ArrayList<PointValue>());

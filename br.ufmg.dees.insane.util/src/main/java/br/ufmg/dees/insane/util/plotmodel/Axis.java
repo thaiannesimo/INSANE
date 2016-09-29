@@ -72,9 +72,12 @@ public class Axis implements Serializable {
    * Constructs an Axis, sets its label to aLabel and its origin to pi and end
    * to pf.
    * 
-   * @param aLabel label
-   * @param pi origin point
-   * @param pf end point
+   * @param aLabel
+   *          label
+   * @param pi
+   *          origin point
+   * @param pf
+   *          end point
    */
   public Axis(String aLabel, IPoint3d pi, IPoint3d pf) {
 
@@ -104,7 +107,8 @@ public class Axis implements Serializable {
   /**
    * Sets the inicial point of this Axis.
    * 
-   * @param newP The inicial point of this Axis.
+   * @param newP
+   *          The inicial point of this Axis.
    */
   public void setP1(IPoint3d newP) {
     p1 = newP;
@@ -122,7 +126,8 @@ public class Axis implements Serializable {
   /**
    * Sets the final point of this Axis.
    * 
-   * @param newP The final point of this Axis.
+   * @param newP
+   *          The final point of this Axis.
    */
   public void setP2(IPoint3d newP) {
     p2 = newP;
@@ -140,7 +145,8 @@ public class Axis implements Serializable {
   /**
    * Sets the label of this Axis.
    * 
-   * @param newLabel The Label of this Axis.
+   * @param newLabel
+   *          The Label of this Axis.
    */
   public void setLabel(String newLabel) {
     label = newLabel;
@@ -158,7 +164,8 @@ public class Axis implements Serializable {
   /**
    * Sets the origin of this Axis.
    * 
-   * @param newOrigin The origin of this Axis.
+   * @param newOrigin
+   *          The origin of this Axis.
    */
   public void setOrigin(IPoint3d newOrigin) {
     origin = newOrigin;
@@ -176,7 +183,8 @@ public class Axis implements Serializable {
   /**
    * Sets the scaleType of this Axis.
    * 
-   * @param newScale The scaleType of this Axis.
+   * @param newScale
+   *          The scaleType of this Axis.
    */
   public void setScaleType(String newScale) {
     scaleType = newScale;
@@ -194,7 +202,8 @@ public class Axis implements Serializable {
   /**
    * Sets the mainMark of this Axis.
    * 
-   * @param newMainMark The mainMark of this Axis.
+   * @param newMainMark
+   *          The mainMark of this Axis.
    */
   public void setMainMark(double newMainMark) {
     mainMark = newMainMark;
@@ -212,7 +221,8 @@ public class Axis implements Serializable {
   /**
    * Sets the secondaryMark of this Axis.
    * 
-   * @param newSecondaryMark The secondaryMark of this Axis.
+   * @param newSecondaryMark
+   *          The secondaryMark of this Axis.
    */
   public void setSecondaryMark(double newSecondaryMark) {
     secondaryMark = newSecondaryMark;
@@ -230,7 +240,8 @@ public class Axis implements Serializable {
   /**
    * Sets the size of this Axis.
    * 
-   * @param newSize The size of this Axis.
+   * @param newSize
+   *          The size of this Axis.
    */
   public void setSize(double newSize) {
     size = newSize;
@@ -248,7 +259,8 @@ public class Axis implements Serializable {
   /**
    * Sets the numberFormat of this Axis.
    * 
-   * @param newFormat The numberFormat of this Axis.
+   * @param newFormat
+   *          The numberFormat of this Axis.
    */
   public void setNumberFormat(Format newFormat) {
     numberFormat = newFormat;
@@ -266,7 +278,8 @@ public class Axis implements Serializable {
   /**
    * Returns the diretion at the specified position.
    * 
-   * @param i The position of this direction.
+   * @param i
+   *          The position of this direction.
    * @return The direction at the specified position.
    */
   public double getDirection(int i) {
@@ -276,7 +289,8 @@ public class Axis implements Serializable {
   /**
    * Sets the diretion of this Axis.
    * 
-   * @param newDirection The diretion of this Axis.
+   * @param newDirection
+   *          The diretion of this Axis.
    */
   public void setDirection(double[] newDirection) {
     direction = newDirection;
@@ -285,8 +299,10 @@ public class Axis implements Serializable {
   /**
    * Sets direction.
    * 
-   * @param i position
-   * @param newDirection newDirection
+   * @param i
+   *          position
+   * @param newDirection
+   *          newDirection
    */
   public void setDirection(int i, double newDirection) {
     direction[i] = newDirection;

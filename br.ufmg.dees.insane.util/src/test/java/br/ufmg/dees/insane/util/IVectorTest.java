@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.util;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -37,33 +38,33 @@ import junit.framework.TestCase;
  */
 public class IVectorTest extends TestCase {
 
-	/** {@inheritDoc} */
-	@Override
-	protected void setUp() throws Exception {
-		super.setUp();
-	}
+  /** {@inheritDoc} */
+  @Override
+  protected void setUp() throws Exception {
+    super.setUp();
+  }
 
-	/**
-	 * Test method for 'br.ufmg.dees.insane.util.IVector.mul(IMatrix, IVector)'.
-	 */
-	public void testMul() {
-		IMatrix a = new IMatrix(3, 3);
-		a.setZero();
-		a.setElement(0, 0, .6);
-		a.setElement(0, 1, .8);
-		a.setElement(1, 1, .6);
-		a.setElement(1, 0, -.8);
-		a.setElement(2, 2, 1.0);
-		IVector b = new IVector(3);
-		b.zero();
-		b.setElement(0, 7);
-		b.setElement(1, -5);
-		IVector resp = new IVector(3);
-		resp.zero();
-		resp.mul(a, b);
-		assertEquals("error", 0.2, resp.getElement(0), 0.00000000000001);
-		assertEquals("error", -8.6, resp.getElement(1), 0.00000000000001);
-		assertEquals("error", 0.0, resp.getElement(2), 0.0);
-	}
-	
+  /**
+   * Test method for 'br.ufmg.dees.insane.util.IVector.mul(IMatrix, IVector)'.
+   */
+  public void testMul() {
+    IMatrix a = new IMatrix(3, 3);
+    a.setZero();
+    a.setElement(0, 0, .6);
+    a.setElement(0, 1, .8);
+    a.setElement(1, 1, .6);
+    a.setElement(1, 0, -.8);
+    a.setElement(2, 2, 1.0);
+    IVector b = new IVector(3);
+    b.zero();
+    b.setElement(0, 7);
+    b.setElement(1, -5);
+    IVector resp = new IVector(3);
+    resp.zero();
+    resp.mul(a, b);
+    assertEquals("error", 0.2, resp.getElement(0), 0.00000000000001);
+    assertEquals("error", -8.6, resp.getElement(1), 0.00000000000001);
+    assertEquals("error", 0.0, resp.getElement(2), 0.0);
+  }
+
 }

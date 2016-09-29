@@ -50,7 +50,8 @@ public class DomainLineValue extends DomainValue implements Serializable {
   }
 
   /**
-   * @param id the label
+   * @param id
+   *          the label
    */
   public DomainLineValue(String id) {
     super.setList(new ArrayList<PointValue>());

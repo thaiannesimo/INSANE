@@ -48,7 +48,8 @@ public class TruncatedGauss extends WeightFunction implements java.io.Serializab
   /**
    * Constructor.
    * 
-   * @param betaR ray
+   * @param betaR
+   *          ray
    */
   public TruncatedGauss(double betaR) {
     if (betaR != 0) {

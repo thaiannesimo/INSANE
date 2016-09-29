@@ -55,9 +55,12 @@ public class Increment implements Serializable {
   /**
    * Constructs a deformed data structure.
    * 
-   * @param aLabel label
-   * @param points sequence points
-   * @param deltaList delta values
+   * @param aLabel
+   *          label
+   * @param points
+   *          sequence points
+   * @param deltaList
+   *          delta values
    */
   public Increment(String aLabel, ArrayList<IPoint3d> points, ArrayList<IPoint3d> deltaList) {
     this.label = aLabel;
@@ -84,7 +87,8 @@ public class Increment implements Serializable {
   /**
    * Set the label to label.
    * 
-   * @param label the label to set
+   * @param label
+   *          the label to set
    */
   public void setLabel(String label) {
     this.label = label;
@@ -102,7 +106,8 @@ public class Increment implements Serializable {
   /**
    * Set the pointsList to pointsList.
    * 
-   * @param pointsList the pointsList to set
+   * @param pointsList
+   *          the pointsList to set
    */
   public void setPointsList(ArrayList<IPoint3d> pointsList) {
     this.pointsList = pointsList;
@@ -120,7 +125,8 @@ public class Increment implements Serializable {
   /**
    * Set the deltaList to deltaList.
    * 
-   * @param deltaList the deltaList to set
+   * @param deltaList
+   *          the deltaList to set
    */
   public void setDeltaList(ArrayList<IPoint3d> deltaList) {
     this.deltaList = deltaList;
