@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+<<<<<<< HEAD
 package br.ufmg.dees.insane.util.diagrams;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -39,6 +40,24 @@ import java.util.HashMap;
 
 /**
  * 
+=======
+
+package br.ufmg.dees.insane.util.diagrams;
+
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.plotmodel.ISequence;
+import br.ufmg.dees.insane.util.pointvalues.PointValueArray;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarfunction.Increment;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+
+/**
+>>>>>>> refs/heads/style
  * A class to evaluate force and displacement diagrams in a given plane truss
  * bar.
  * 

@@ -38,6 +38,10 @@ import junit.framework.TestCase;
  */
 public class TensorTest extends TestCase {
 
+<<<<<<< HEAD
+=======
+  /** {@inheritDoc} */
+>>>>>>> refs/heads/style
   @Override
   protected void setUp() throws Exception {
     super.setUp();

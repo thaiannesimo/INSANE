@@ -277,6 +277,7 @@ public class LinearEquationSystems implements Serializable {
    *          matrix
    * @param v
    *          vector
+<<<<<<< HEAD
    * @return unknown vector
    * 
    * @param l
@@ -287,7 +288,14 @@ public class LinearEquationSystems implements Serializable {
     x.choleskyDBackSolve(l, v);
     return x;
   }
+=======
+   * @param l
+   *          given matrix L
+   * @return unknown vector
+   * 
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
   /**
    * Solves the system for the variable B.<br>
    * Calculates the the product A*X=B<br>
@@ -296,9 +304,17 @@ public class LinearEquationSystems implements Serializable {
   public void solverB() {
     b.setSize(a.getNumRow());
     b.mul(a, x);
+=======
+   */
+  public IVector choleskySolver(IMatrix m, IVector v, IMatrix l) {
+    x = new IVector(m.getNumRow());
+    x.choleskyDBackSolve(l, v);
+    return x;
+>>>>>>> refs/heads/style
   }
 
   /**
+<<<<<<< HEAD
    * Solves the system for the variable X.<br>
    * Solves the linear equations system <i>M*X=V</i>
    * 
@@ -315,6 +331,46 @@ public class LinearEquationSystems implements Serializable {
     m.lud(cho, permutation);
     x.ludBackSolve(cho, v, permutation);
     return x;
+=======
+   * Solves the system for the variable B.<br>
+   * Calculates the the product A*X=B<br>
+   * A and X must have been previously set.
+   */
+  public void solverB() {
+    b.setSize(a.getNumRow());
+    b.mul(a, x);
+>>>>>>> refs/heads/style
+  }
+
+  /**
+   * Solves the system for the variable X.<br>
+   * Solves the linear equations system <i>M*X=V</i>
+   * 
+   * @param m
+   *          matrix
+   * @param v
+   *          vector
+<<<<<<< HEAD
+   * @param lu
+   *          Given matrix LU
+   * @param permutation
+   *          Vector permutation
+   * @return unknown vector
+   */
+  public IVector croutSolver(IMatrix m, IVector v, IMatrix lu, IVector permutation) {
+    x = new IVector(m.getNumRow());
+    x.ludBackSolve(lu, v, permutation);
+=======
+   * @return unknown vector
+   */
+  public IVector croutSolver(IMatrix m, IVector v) {
+    x = new IVector(m.getNumRow());
+    IMatrix cho = new IMatrix(m.getNumRow(), m.getNumCol());
+    IVector permutation = new IVector(m.getNumRow());
+    m.lud(cho, permutation);
+    x.ludBackSolve(cho, v, permutation);
+>>>>>>> refs/heads/style
+    return x;
   }
 
   /**
@@ -326,6 +382,16 @@ public class LinearEquationSystems implements Serializable {
    * @param v
    *          vector
    * @param lu
+<<<<<<< HEAD
+   *          returns the LU matrix
+   * @param permutation
+   *          returns the permutation vector
+   * @return unknown vector
+   */
+  public IVector croutSolver2(IMatrix m, IVector v, IMatrix lu, IVector permutation) {
+    x = new IVector(m.getNumRow());
+    m.lud(lu, permutation);
+=======
    *          Given matrix LU
    * @param permutation
    *          Vector permutation
@@ -333,11 +399,26 @@ public class LinearEquationSystems implements Serializable {
    */
   public IVector croutSolver(IMatrix m, IVector v, IMatrix lu, IVector permutation) {
     x = new IVector(m.getNumRow());
+>>>>>>> refs/heads/style
     x.ludBackSolve(lu, v, permutation);
     return x;
   }
 
   /**
+<<<<<<< HEAD
+   * This method solves a linear system by the Pre-Conditioned Conjugate
+   * Gradients. The preconditioner used is the Jacobi (or diagonal)
+   * preconditioner Ax = b. The A matrix must be symmetric.
+   * 
+   * @param a
+   *          Matrix a
+   * @param b
+   *          Matrix b
+   * @return Vector x, the result
+   */
+  public IVector preconditionedConjugateGradientsSolver(IMatrix a, IVector b) {
+    IVector x = new IVector(b);
+=======
    * Solves the system for the variable X.<br>
    * Solves the linear equations system <i>M*X=V</i>
    * 
@@ -357,7 +438,10 @@ public class LinearEquationSystems implements Serializable {
     x.ludBackSolve(lu, v, permutation);
     return x;
   }
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
+=======
   /**
    * This method solves a linear system by the Pre-Conditioned Conjugate
    * Gradients. The preconditioner used is the Jacobi (or diagonal)
@@ -372,6 +456,7 @@ public class LinearEquationSystems implements Serializable {
   public IVector preconditionedConjugateGradientsSolver(IMatrix a, IVector b) {
     IVector x = new IVector(b);
 
+>>>>>>> refs/heads/style
     int k = 0;
     IVector x1 = new IVector(b.getSize());
     IVector r = new IVector(b.getSize());

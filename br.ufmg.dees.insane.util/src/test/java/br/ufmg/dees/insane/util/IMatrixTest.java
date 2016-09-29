@@ -33,12 +33,20 @@ import no.uib.cipr.matrix.DenseMatrix;
 
 /**
  * A class representing IMatrixTest.
+<<<<<<< HEAD
  *
+=======
+ * 
+>>>>>>> refs/heads/style
  * @author Marcos Fonseca
  * @since 30/09/2005
  */
 public class IMatrixTest extends TestCase {
 
+<<<<<<< HEAD
+=======
+  /** {@inheritDoc} */
+>>>>>>> refs/heads/style
   @Override
   protected void setUp() throws Exception {
     super.setUp();

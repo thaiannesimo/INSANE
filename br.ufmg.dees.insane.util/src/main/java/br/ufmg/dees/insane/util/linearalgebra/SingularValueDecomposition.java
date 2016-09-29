@@ -41,14 +41,32 @@ public class SingularValueDecomposition implements java.io.Serializable {
   private static final long serialVersionUID = 1L;
 
   /**
+<<<<<<< HEAD
    * Arrays for internal storage of U and V.
    * 
    * @serial internal storage of U.
    * @serial internal storage of V.
    */
   private double[][] U, V;
+=======
+   * Arrays for internal storage of U.
+   * 
+   * @serial internal storage of U.
+   */
+  private double[][] U;
+>>>>>>> refs/heads/style
 
   /**
+<<<<<<< HEAD
+=======
+   * Arrays for internal storage of V.
+   * 
+   * @serial internal storage of V.
+   */
+  private double[][] V;
+  
+  /**
+>>>>>>> refs/heads/style
    * Array for internal storage of singular values.
    * 
    * @serial internal storage of singular values.
@@ -56,12 +74,27 @@ public class SingularValueDecomposition implements java.io.Serializable {
   private double[] s;
 
   /**
+<<<<<<< HEAD
    * Row and column dimensions.
    * 
    * @serial row dimension.
    * @serial column dimension.
    */
   private int m, n;
+=======
+   * Row dimension.
+   * 
+   * @serial row dimension.
+   */
+  private int m;
+  
+  /**
+   * Column dimension.
+   * 
+   * @serial column dimension.
+   */
+  private int n;
+>>>>>>> refs/heads/style
 
   /**
    * Construct the singular value decomposition

@@ -73,63 +73,154 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
   private boolean issymmetric;
 
   /**
+<<<<<<< HEAD
    * Arrays for internal storage of eigenvalues.
    * 
    * @serial internal storage of eigenvalues.
    */
   private double[] d, e;
+=======
+   * Array for internal storage of eigenvalues.
+   * 
+   * @serial internal storage of eigenvalues.
+   */
+  private double[] d;
+  
+  /**
+   * Array for internal storage of eigenvalues.
+   * 
+   * @serial internal storage of eigenvalues.
+   */
+  private double[] e;
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
   /**
    * Array for internal storage of eigenvectors.
    * 
    * @serial internal storage of eigenvectors.
    */
   private double[][] v;
+=======
+>>>>>>> refs/heads/style
 
   /**
+<<<<<<< HEAD
    * Array for internal storage of nonsymmetric Hessenberg form.
    * 
    * @serial internal storage of nonsymmetric Hessenberg form.
    */
   private double[][] hss;
+=======
+   * Array for internal storage of eigenvectors.
+   * 
+   * @serial internal storage of eigenvectors.
+   */
+  private double[][] v;
+>>>>>>> refs/heads/style
 
+  /**
+<<<<<<< HEAD
+   * Working storage for nonsymmetric algorithm.
+   * 
+   * @serial working storage for nonsymmetric algorithm.
+   */
+  private double[] ort;
+=======
+   * Array for internal storage of nonsymmetric Hessenberg form.
+   * 
+   * @serial internal storage of nonsymmetric Hessenberg form.
+   */
+  private double[][] hss;
+>>>>>>> refs/heads/style
+
+<<<<<<< HEAD
+  // Complex scalar division.
+=======
   /**
    * Working storage for nonsymmetric algorithm.
    * 
    * @serial working storage for nonsymmetric algorithm.
    */
   private double[] ort;
+>>>>>>> refs/heads/style
 
-  // Complex scalar division.
-
+<<<<<<< HEAD
   private transient double cdivr, cdivi;
+=======
+  // Complex scalar division.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
   /*
    * ------------------------ Private Methods ------------------------
    */
+=======
+  private transient double cdivr;
+  private transient double cdivi;
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
   // Symmetric Householder reduction to tridiagonal form.
+=======
+  /*
+   * ------------------------ Private Methods ------------------------
+   */
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
   /**
    * Tred2.
    */
   private void tred2() {
+=======
+  // Symmetric Householder reduction to tridiagonal form.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     // This is derived from the Algol procedures tred2 by
     // Bowdler, Martin, Reinsch, and Wilkinson, Handbook for
     // Auto. Comp., Vol.ii-Linear Algebra, and the corresponding
     // Fortran subroutine in EISPACK.
+=======
+  /**
+   * Tred2.
+   */
+  private void tred2() {
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     for (int j = 0; j < n; j++) {
       d[j] = v[n - 1][j];
     }
+=======
+    // This is derived from the Algol procedures tred2 by
+    // Bowdler, Martin, Reinsch, and Wilkinson, Handbook for
+    // Auto. Comp., Vol.ii-Linear Algebra, and the corresponding
+    // Fortran subroutine in EISPACK.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     // Householder reduction to tridiagonal form.
+=======
+    for (int j = 0; j < n; j++) {
+      d[j] = v[n - 1][j];
+    }
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     for (int i = n - 1; i > 0; i--) {
+=======
+    // Householder reduction to tridiagonal form.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
       // Scale to avoid under/overflow.
+=======
+    for (int i = n - 1; i > 0; i--) {
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
       double scale = 0.0;
       double h = 0.0;
       for (int k = 0; k < i; k++) {
@@ -143,9 +234,29 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
           v[j][i] = 0.0;
         }
       } else {
+=======
+      // Scale to avoid under/overflow.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
         // Generate Householder vector.
+=======
+      double scale = 0.0;
+      double h = 0.0;
+      for (int k = 0; k < i; k++) {
+        scale = scale + Math.abs(d[k]);
+      }
+      if (scale == 0.0) {
+        e[i] = d[i - 1];
+        for (int j = 0; j < i; j++) {
+          d[j] = v[i - 1][j];
+          v[i][j] = 0.0;
+          v[j][i] = 0.0;
+        }
+      } else {
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
         for (int k = 0; k < i; k++) {
           d[k] /= scale;
           h += d[k] * d[k];
@@ -161,9 +272,31 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
         for (int j = 0; j < i; j++) {
           e[j] = 0.0;
         }
+=======
+        // Generate Householder vector.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
         // Apply similarity transformation to remaining columns.
+=======
+        for (int k = 0; k < i; k++) {
+          d[k] /= scale;
+          h += d[k] * d[k];
+        }
+        double f = d[i - 1];
+        double g = Math.sqrt(h);
+        if (f > 0) {
+          g = -g;
+        }
+        e[i] = scale * g;
+        h = h - f * g;
+        d[i - 1] = f - g;
+        for (int j = 0; j < i; j++) {
+          e[j] = 0.0;
+        }
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
         for (int j = 0; j < i; j++) {
           f = d[j];
           v[j][i] = f;
@@ -195,9 +328,47 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
       }
       d[i] = h;
     }
+=======
+        // Apply similarity transformation to remaining columns.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     // Accumulate transformations.
+=======
+        for (int j = 0; j < i; j++) {
+          f = d[j];
+          v[j][i] = f;
+          g = e[j] + v[j][j] * f;
+          for (int k = j + 1; k <= i - 1; k++) {
+            g += v[k][j] * d[k];
+            e[k] += v[k][j] * f;
+          }
+          e[j] = g;
+        }
+        f = 0.0;
+        for (int j = 0; j < i; j++) {
+          e[j] /= h;
+          f += e[j] * d[j];
+        }
+        double hh = f / (h + h);
+        for (int j = 0; j < i; j++) {
+          e[j] -= hh * d[j];
+        }
+        for (int j = 0; j < i; j++) {
+          f = d[j];
+          g = e[j];
+          for (int k = j; k <= i - 1; k++) {
+            v[k][j] -= (f * e[k] + g * d[k]);
+          }
+          d[j] = v[i - 1][j];
+          v[i][j] = 0.0;
+        }
+      }
+      d[i] = h;
+    }
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     for (int i = 0; i < n - 1; i++) {
       v[n - 1][i] = v[i][i];
       v[i][i] = 1.0;
@@ -227,31 +398,99 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
     v[n - 1][n - 1] = 1.0;
     e[0] = 0.0;
   }
+=======
+    // Accumulate transformations.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
   // Symmetric tridiagonal QL algorithm.
+=======
+    for (int i = 0; i < n - 1; i++) {
+      v[n - 1][i] = v[i][i];
+      v[i][i] = 1.0;
+      double h = d[i + 1];
+      if (h != 0.0) {
+        for (int k = 0; k <= i; k++) {
+          d[k] = v[k][i + 1] / h;
+        }
+        for (int j = 0; j <= i; j++) {
+          double g = 0.0;
+          for (int k = 0; k <= i; k++) {
+            g += v[k][i + 1] * v[k][j];
+          }
+          for (int k = 0; k <= i; k++) {
+            v[k][j] -= g * d[k];
+          }
+        }
+      }
+      for (int k = 0; k <= i; k++) {
+        v[k][i + 1] = 0.0;
+      }
+    }
+    for (int j = 0; j < n; j++) {
+      d[j] = v[n - 1][j];
+      v[n - 1][j] = 0.0;
+    }
+    v[n - 1][n - 1] = 1.0;
+    e[0] = 0.0;
+  }
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
   /**
    * Tq12.
    */
   private void tql2() {
+=======
+  // Symmetric tridiagonal QL algorithm.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     // This is derived from the Algol procedures tql2, by
     // Bowdler, Martin, Reinsch, and Wilkinson, Handbook for
     // Auto. Comp., Vol.ii-Linear Algebra, and the corresponding
     // Fortran subroutine in EISPACK.
+=======
+  /**
+   * Tq12.
+   */
+  private void tql2() {
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     for (int i = 1; i < n; i++) {
       e[i - 1] = e[i];
     }
     e[n - 1] = 0.0;
+=======
+    // This is derived from the Algol procedures tql2, by
+    // Bowdler, Martin, Reinsch, and Wilkinson, Handbook for
+    // Auto. Comp., Vol.ii-Linear Algebra, and the corresponding
+    // Fortran subroutine in EISPACK.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     double f = 0.0;
     double tst1 = 0.0;
     double eps = Math.pow(2.0, -52.0);
     for (int l = 0; l < n; l++) {
+=======
+    for (int i = 1; i < n; i++) {
+      e[i - 1] = e[i];
+    }
+    e[n - 1] = 0.0;
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
       // Find small subdiagonal element
+=======
+    double f = 0.0;
+    double tst1 = 0.0;
+    double eps = Math.pow(2.0, -52.0);
+    for (int l = 0; l < n; l++) {
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
       tst1 = Math.max(tst1, Math.abs(d[l]) + Math.abs(e[l]));
       int m = l;
       while (m < n) {
@@ -260,17 +499,44 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
         }
         m++;
       }
+=======
+      // Find small subdiagonal element
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
       // If m == l, d[l] is an eigenvalue,
       // otherwise, iterate.
+=======
+      tst1 = Math.max(tst1, Math.abs(d[l]) + Math.abs(e[l]));
+      int m = l;
+      while (m < n) {
+        if (Math.abs(e[m]) <= eps * tst1) {
+          break;
+        }
+        m++;
+      }
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
       if (m > l) {
         int iter = 0;
         do {
           iter = iter + 1; // (Could check iteration count here.)
+=======
+      // If m == l, d[l] is an eigenvalue,
+      // otherwise, iterate.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
           // Compute implicit shift
+=======
+      if (m > l) {
+        int iter = 0;
+        do {
+          iter = iter + 1; // (Could check iteration count here.)
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
           double g = d[l];
           double p = (d[l + 1] - g) / (2.0 * e[l]);
           double r = this.hypot(p, 1.0);
@@ -285,9 +551,30 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
             d[i] -= h;
           }
           f = f + h;
+=======
+          // Compute implicit shift
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
           // Implicit QL transformation.
+=======
+          double g = d[l];
+          double p = (d[l + 1] - g) / (2.0 * e[l]);
+          double r = this.hypot(p, 1.0);
+          if (p < 0) {
+            r = -r;
+          }
+          d[l] = e[l] / (p + r);
+          d[l + 1] = e[l] * (p + r);
+          double dl1 = d[l + 1];
+          double h = g - d[l];
+          for (int i = l + 2; i < n; i++) {
+            d[i] -= h;
+          }
+          f = f + h;
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
           p = d[m];
           double c = 1.0;
           double c2 = c;
@@ -307,9 +594,35 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
             c = p / r;
             p = c * d[i] - s * g;
             d[i + 1] = h + s * (c * g + s * d[i]);
+=======
+          // Implicit QL transformation.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
             // Accumulate transformation.
+=======
+          p = d[m];
+          double c = 1.0;
+          double c2 = c;
+          double c3 = c;
+          double el1 = e[l + 1];
+          double s = 0.0;
+          double s2 = 0.0;
+          for (int i = m - 1; i >= l; i--) {
+            c3 = c2;
+            c2 = c;
+            s2 = s;
+            g = c * e[i];
+            h = c * p;
+            r = this.hypot(p, e[i]);
+            e[i + 1] = s * r;
+            s = e[i] / r;
+            c = p / r;
+            p = c * d[i] - s * g;
+            d[i + 1] = h + s * (c * g + s * d[i]);
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
             for (int k = 0; k < n; k++) {
               h = v[k][i + 1];
               v[k][i + 1] = s * v[k][i] + c * h;
@@ -319,17 +632,75 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
           p = -s * s2 * c3 * el1 * e[l] / dl1;
           e[l] = s * p;
           d[l] = c * p;
+=======
+            // Accumulate transformation.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
           // Check for convergence.
+=======
+            for (int k = 0; k < n; k++) {
+              h = v[k][i + 1];
+              v[k][i + 1] = s * v[k][i] + c * h;
+              v[k][i] = c * v[k][i] - s * h;
+            }
+          }
+          p = -s * s2 * c3 * el1 * e[l] / dl1;
+          e[l] = s * p;
+          d[l] = c * p;
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
         } while (Math.abs(e[l]) > eps * tst1);
       }
       d[l] = d[l] + f;
       e[l] = 0.0;
     }
+=======
+          // Check for convergence.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
+  }
+=======
+        } while (Math.abs(e[l]) > eps * tst1);
+      }
+      d[l] = d[l] + f;
+      e[l] = 0.0;
+    }
+>>>>>>> refs/heads/style
+
+<<<<<<< HEAD
+  /**
+   * Sort eigenvalues and corresponding vectors.
+   */
+  public void sort() {
+    for (int i = 0; i < n - 1; i++) {
+      int k = i;
+      double p = d[i];
+      for (int j = i + 1; j < n; j++) {
+        if (d[j] < p) {
+          k = j;
+          p = d[j];
+        }
+      }
+      if (k != i) {
+        d[k] = d[i];
+        d[i] = p;
+        for (int j = 0; j < n; j++) {
+          p = v[j][i];
+          v[j][i] = v[j][k];
+          v[j][k] = p;
+        }
+      }
+    }
+=======
+>>>>>>> refs/heads/style
   }
 
+<<<<<<< HEAD
+  // Nonsymmetric reduction to Hessenberg form.
+=======
   /**
    * Sort eigenvalues and corresponding vectors.
    */
@@ -354,34 +725,73 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
       }
     }
   }
+>>>>>>> refs/heads/style
 
-  // Nonsymmetric reduction to Hessenberg form.
-
+<<<<<<< HEAD
   /**
    * Orthes.
    */
   private void orthes() {
+=======
+  // Nonsymmetric reduction to Hessenberg form.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     // This is derived from the Algol procedures orthes and ortran,
     // by Martin and Wilkinson, Handbook for Auto. Comp.,
     // Vol.ii-Linear Algebra, and the corresponding
     // Fortran subroutines in EISPACK.
+=======
+  /**
+   * Orthes.
+   */
+  private void orthes() {
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     int low = 0;
     int high = n - 1;
+=======
+    // This is derived from the Algol procedures orthes and ortran,
+    // by Martin and Wilkinson, Handbook for Auto. Comp.,
+    // Vol.ii-Linear Algebra, and the corresponding
+    // Fortran subroutines in EISPACK.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     for (int m = low + 1; m <= high - 1; m++) {
+=======
+    int low = 0;
+    int high = n - 1;
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
       // Scale column.
+=======
+    for (int m = low + 1; m <= high - 1; m++) {
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
       double scale = 0.0;
       for (int i = m; i <= high; i++) {
         scale = scale + Math.abs(hss[i][m - 1]);
       }
       if (scale != 0.0) {
+=======
+      // Scale column.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
         // Compute Householder transformation.
+=======
+      double scale = 0.0;
+      for (int i = m; i <= high; i++) {
+        scale = scale + Math.abs(hss[i][m - 1]);
+      }
+      if (scale != 0.0) {
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
         double h = 0.0;
         for (int i = high; i >= m; i--) {
           ort[i] = hss[i][m - 1] / scale;
@@ -393,10 +803,28 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
         }
         h = h - ort[m] * g;
         ort[m] = ort[m] - g;
+=======
+        // Compute Householder transformation.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
         // Apply Householder similarity transformation
         // H = (I-u*u'/h)*H*(I-u*u')/h)
+=======
+        double h = 0.0;
+        for (int i = high; i >= m; i--) {
+          ort[i] = hss[i][m - 1] / scale;
+          h += ort[i] * ort[i];
+        }
+        double g = Math.sqrt(h);
+        if (ort[m] > 0) {
+          g = -g;
+        }
+        h = h - ort[m] * g;
+        ort[m] = ort[m] - g;
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
         for (int j = m; j < n; j++) {
           double f = 0.0;
           for (int i = high; i >= m; i--) {
@@ -407,7 +835,12 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
             hss[i][j] -= f * ort[i];
           }
         }
+=======
+        // Apply Householder similarity transformation
+        // H = (I-u*u'/h)*H*(I-u*u')/h)
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
         for (int i = 0; i <= high; i++) {
           double f = 0.0;
           for (int j = high; j >= m; j--) {
@@ -422,9 +855,39 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
         hss[m][m - 1] = scale * g;
       }
     }
+=======
+        for (int j = m; j < n; j++) {
+          double f = 0.0;
+          for (int i = high; i >= m; i--) {
+            f += ort[i] * hss[i][j];
+          }
+          f = f / h;
+          for (int i = m; i <= high; i++) {
+            hss[i][j] -= f * ort[i];
+          }
+        }
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     // Accumulate transformations (Algol's ortran).
+=======
+        for (int i = 0; i <= high; i++) {
+          double f = 0.0;
+          for (int j = high; j >= m; j--) {
+            f += ort[j] * hss[i][j];
+          }
+          f = f / h;
+          for (int j = m; j <= high; j++) {
+            hss[i][j] -= f * ort[j];
+          }
+        }
+        ort[m] = scale * ort[m];
+        hss[m][m - 1] = scale * g;
+      }
+    }
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     for (int i = 0; i < n; i++) {
       for (int j = 0; j < n; j++) {
         if (i == j) {
@@ -435,7 +898,11 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
         // v[i][j] = (i == j ? 1.0 : 0.0);
       }
     }
+=======
+    // Accumulate transformations (Algol's ortran).
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     for (int m = high - 1; m >= low + 1; m--) {
       if (hss[m][m - 1] != 0.0) {
         for (int i = m + 1; i <= high; i++) {
@@ -455,7 +922,67 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
       }
     }
   }
+=======
+    for (int i = 0; i < n; i++) {
+      for (int j = 0; j < n; j++) {
+        if (i == j) {
+          v[i][j] = 1.0;
+        } else {
+          v[i][j] = 0.0;
+        }
+        // v[i][j] = (i == j ? 1.0 : 0.0);
+      }
+    }
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
+  /**
+   * @param xr
+   *          xr.
+   * @param xi
+   *          xi.
+   * @param yr
+   *          yr.
+   * @param yi
+   *          yi.
+   */
+  private void cdiv(double xr, double xi, double yr, double yi) {
+    double r, d;
+    if (Math.abs(yr) > Math.abs(yi)) {
+      r = yi / yr;
+      d = yr + r * yi;
+      cdivr = (xr + r * xi) / d;
+      cdivi = (xi - r * xr) / d;
+    } else {
+      r = yr / yi;
+      d = yi + r * yr;
+      cdivr = (r * xr + xi) / d;
+      cdivi = (r * xi - xr) / d;
+=======
+    for (int m = high - 1; m >= low + 1; m--) {
+      if (hss[m][m - 1] != 0.0) {
+        for (int i = m + 1; i <= high; i++) {
+          ort[i] = hss[i][m - 1];
+        }
+        for (int j = m; j <= high; j++) {
+          double g = 0.0;
+          for (int i = m; i <= high; i++) {
+            g += ort[i] * v[i][j];
+          }
+          // Double division avoids possible underflow
+          g = (g / ort[m]) / hss[m][m - 1];
+          for (int i = m; i <= high; i++) {
+            v[i][j] += g * ort[i];
+          }
+        }
+      }
+>>>>>>> refs/heads/style
+    }
+  }
+
+<<<<<<< HEAD
+  // Nonsymmetric reduction from Hessenberg to real Schur form.
+=======
   /**
    * @param xr
    *          xr.
@@ -480,21 +1007,39 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
       cdivi = (r * xi - xr) / d;
     }
   }
+>>>>>>> refs/heads/style
 
-  // Nonsymmetric reduction from Hessenberg to real Schur form.
-
+<<<<<<< HEAD
   /**
    * HQR2.
    */
   private void hqr2() {
+=======
+  // Nonsymmetric reduction from Hessenberg to real Schur form.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     // This is derived from the Algol procedure hqr2,
     // by Martin and Wilkinson, Handbook for Auto. Comp.,
     // Vol.ii-Linear Algebra, and the corresponding
     // Fortran subroutine in EISPACK.
+=======
+  /**
+   * HQR2.
+   */
+  private void hqr2() {
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     // Initialize
+=======
+    // This is derived from the Algol procedure hqr2,
+    // by Martin and Wilkinson, Handbook for Auto. Comp.,
+    // Vol.ii-Linear Algebra, and the corresponding
+    // Fortran subroutine in EISPACK.
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     int nn = this.n;
     int n = nn - 1;
     int low = 0;
@@ -502,9 +1047,23 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
     double eps = Math.pow(2.0, -52.0);
     double exshift = 0.0;
     double p = 0, q = 0, r = 0, s = 0, z = 0, t, w, x, y;
+=======
+    // Initialize
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     // Store roots isolated by balanc and compute matrix norm
+=======
+    int nn = this.n;
+    int n = nn - 1;
+    int low = 0;
+    int high = nn - 1;
+    double eps = Math.pow(2.0, -52.0);
+    double exshift = 0.0;
+    double p = 0, q = 0, r = 0, s = 0, z = 0, t, w, x, y;
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     double norm = 0.0;
     for (int i = 0; i < nn; i++) {
       if (i < low | i > high) {
@@ -515,14 +1074,40 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
         norm = norm + Math.abs(hss[i][j]);
       }
     }
+=======
+    // Store roots isolated by balanc and compute matrix norm
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     // Outer loop over eigenvalue index
+=======
+    double norm = 0.0;
+    for (int i = 0; i < nn; i++) {
+      if (i < low | i > high) {
+        d[i] = hss[i][i];
+        e[i] = 0.0;
+      }
+      for (int j = Math.max(i - 1, 0); j < nn; j++) {
+        norm = norm + Math.abs(hss[i][j]);
+      }
+    }
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
     int iter = 0;
     while (n >= low) {
+=======
+    // Outer loop over eigenvalue index
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
       // Look for single small sub-diagonal element
+=======
+    int iter = 0;
+    while (n >= low) {
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
       int l = n;
       while (l > low) {
         s = Math.abs(hss[l - 1][l - 1]) + Math.abs(hss[l][l]);
@@ -534,19 +1119,51 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
         }
         l--;
       }
+=======
+      // Look for single small sub-diagonal element
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
       // Check for convergence
       // One root found
+=======
+      int l = n;
+      while (l > low) {
+        s = Math.abs(hss[l - 1][l - 1]) + Math.abs(hss[l][l]);
+        if (s == 0.0) {
+          s = norm;
+        }
+        if (Math.abs(hss[l][l - 1]) < eps * s) {
+          break;
+        }
+        l--;
+      }
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
       if (l == n) {
         hss[n][n] = hss[n][n] + exshift;
         d[n] = hss[n][n];
         e[n] = 0.0;
         n--;
         iter = 0;
+=======
+      // Check for convergence
+      // One root found
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
         // Two roots found
+=======
+      if (l == n) {
+        hss[n][n] = hss[n][n] + exshift;
+        d[n] = hss[n][n];
+        e[n] = 0.0;
+        n--;
+        iter = 0;
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
       } else if (l == n - 1) {
         w = hss[n][n - 1] * hss[n - 1][n];
         p = (hss[n - 1][n - 1] - hss[n][n]) / 2.0;
@@ -555,9 +1172,28 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
         hss[n][n] = hss[n][n] + exshift;
         hss[n - 1][n - 1] = hss[n - 1][n - 1] + exshift;
         x = hss[n][n];
+=======
+        // Two roots found
+>>>>>>> refs/heads/style
 
+<<<<<<< HEAD
+        // Real pair
+=======
+      } else if (l == n - 1) {
+        w = hss[n][n - 1] * hss[n - 1][n];
+        p = (hss[n - 1][n - 1] - hss[n][n]) / 2.0;
+        q = p * p + w;
+        z = Math.sqrt(Math.abs(q));
+        hss[n][n] = hss[n][n] + exshift;
+        hss[n - 1][n - 1] = hss[n - 1][n - 1] + exshift;
+        x = hss[n][n];
+>>>>>>> refs/heads/style
+
+<<<<<<< HEAD
+=======
         // Real pair
 
+>>>>>>> refs/heads/style
         if (q >= 0) {
           if (p >= 0) {
             z = p + z;

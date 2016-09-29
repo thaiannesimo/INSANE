@@ -36,7 +36,12 @@ import junit.framework.TestCase;
  */
 public class ProtectedSegmentTest extends TestCase {
 
+<<<<<<< HEAD
   private Segment s1, s2;
+=======
+  private Segment s1;
+  private Segment s2;
+>>>>>>> refs/heads/style
 
   // private Line l1;
   // private IPoint3d intersectionPoint1;

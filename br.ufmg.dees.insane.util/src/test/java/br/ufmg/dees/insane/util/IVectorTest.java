@@ -38,6 +38,10 @@ import junit.framework.TestCase;
  */
 public class IVectorTest extends TestCase {
 
+<<<<<<< HEAD
+=======
+  /** {@inheritDoc} */
+>>>>>>> refs/heads/style
   @Override
   protected void setUp() throws Exception {
     super.setUp();

@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 /**
  * 
  */
@@ -168,6 +169,8 @@ public class TensorTestConstructor extends TestCase {
 
 }
 =======
+=======
+>>>>>>> refs/heads/style
 package br.ufmg.dees.insane.util;
 
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
