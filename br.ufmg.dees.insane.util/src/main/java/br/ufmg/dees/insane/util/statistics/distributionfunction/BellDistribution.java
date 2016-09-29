@@ -54,7 +54,8 @@ public class BellDistribution extends DistributionFunction {
   /**
    * The method returns the alpha value.
    * 
-   * @param point point.
+   * @param point
+   *          point.
    * @return the alhpa value.
    */
   public double getValue(IPoint3d point) {

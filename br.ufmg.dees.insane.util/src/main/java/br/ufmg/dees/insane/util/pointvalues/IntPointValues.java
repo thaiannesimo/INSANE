@@ -31,174 +31,178 @@ import java.util.ArrayList;
 
 /**
  * Class representing DoublePointValues.
- * @author Roque Pitangueira, Samir Saliba, Flavio Fonseca, Jamile Fuina, Marcos Fonseca
+ * 
+ * @author Roque Pitangueira, Samir Saliba, Flavio Fonseca, Jamile Fuina, Marcos
+ *         Fonseca
  * @since August 2005, last modified October 2007
  */
 public class IntPointValues extends PointValues implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private ArrayList<Integer> intPointValue;
+  private ArrayList<Integer> intPointValue;
 
-	/**
-	 * Constructs a IntPointValues.
-	 */
-	public IntPointValues() {
-		intPointValue = new ArrayList<Integer>();
-	}
+  /**
+   * Constructs a IntPointValues.
+   */
+  public IntPointValues() {
+    intPointValue = new ArrayList<Integer>();
+  }
 
-	/**
-	 * Constructs a IntPointValues as a copy of the given one.
-	 * @param pv The IntPointValues to be copied.
-	 */
-	public IntPointValues(IntPointValues pv) {
-		ArrayList<Integer> aux = new ArrayList<Integer>();
-		for (int i = 0; i < pv.getPointValue().size(); i++) {
-			aux.add(i, pv.getIntPointValue(i));
-		}
-		intPointValue = aux;
-	}
+  /**
+   * Constructs a IntPointValues as a copy of the given one.
+   * 
+   * @param pv
+   *          The IntPointValues to be copied.
+   */
+  public IntPointValues(IntPointValues pv) {
+    ArrayList<Integer> aux = new ArrayList<Integer>();
+    for (int i = 0; i < pv.getPointValue().size(); i++) {
+      aux.add(i, pv.getIntPointValue(i));
+    }
+    intPointValue = aux;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<Integer> getPointValue() {
-		return this.intPointValue;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public ArrayList<Integer> getPointValue() {
+    return this.intPointValue;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<Double> getDoublePointValue() {
-		ArrayList<Double> aux = new ArrayList<Double>();
-		for (int i = 0; i < intPointValue.size(); i++) {
-			aux.set(i, this.getDoublePointValue(i));
-		}
-		return aux;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public ArrayList<Double> getDoublePointValue() {
+    ArrayList<Double> aux = new ArrayList<Double>();
+    for (int i = 0; i < intPointValue.size(); i++) {
+      aux.set(i, this.getDoublePointValue(i));
+    }
+    return aux;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<Integer> getIntPointValue() {
-		return this.intPointValue;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public ArrayList<Integer> getIntPointValue() {
+    return this.intPointValue;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<Boolean> getBooleanPointValue() {
-		return null;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public ArrayList<Boolean> getBooleanPointValue() {
+    return null;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public Integer getPointValue(int i) {
-		return this.intPointValue.get(i);
-	}
+  /** {@inheritDoc} */
+  @Override
+  public Integer getPointValue(int i) {
+    return this.intPointValue.get(i);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public double getDoublePointValue(int i) {
-		return this.intPointValue.get(i);
-	}
+  /** {@inheritDoc} */
+  @Override
+  public double getDoublePointValue(int i) {
+    return this.intPointValue.get(i);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getIntPointValue(int i) {
-		return intPointValue.get(i);
-	}
+  /** {@inheritDoc} */
+  @Override
+  public int getIntPointValue(int i) {
+    return intPointValue.get(i);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public boolean getBooleanPointValue(int i) {
-		return false;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public boolean getBooleanPointValue(int i) {
+    return false;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setPointValueAsDouble(ArrayList<Double> dpv) {
-		ArrayList<Integer> aux = new ArrayList<Integer>();
-		for (int i = 0; i < intPointValue.size(); i++) {
-			aux.set(i, dpv.get(i).intValue());
-		}
-		this.intPointValue = aux;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void setPointValueAsDouble(ArrayList<Double> dpv) {
+    ArrayList<Integer> aux = new ArrayList<Integer>();
+    for (int i = 0; i < intPointValue.size(); i++) {
+      aux.set(i, dpv.get(i).intValue());
+    }
+    this.intPointValue = aux;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setPointValueAsInt(ArrayList<Integer> ipv) {
-		this.intPointValue = ipv;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void setPointValueAsInt(ArrayList<Integer> ipv) {
+    this.intPointValue = ipv;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setPointValueAsBoolean(ArrayList<Boolean> bpv) {
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void setPointValueAsBoolean(ArrayList<Boolean> bpv) {
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setPointValueAsDouble(int i, double d) {
-		this.intPointValue.set(i, (int) d);
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void setPointValueAsDouble(int i, double d) {
+    this.intPointValue.set(i, (int) d);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setPointValueAsInt(int i, int integer) {
-		this.intPointValue.set(i, integer);
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void setPointValueAsInt(int i, int integer) {
+    this.intPointValue.set(i, integer);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setPointValueAsBoolean(int i, boolean b) {
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void setPointValueAsBoolean(int i, boolean b) {
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<String> getStringPointValue() {
-		return null;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public ArrayList<String> getStringPointValue() {
+    return null;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public String getStringPointValue(int i) {
-		return null;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public String getStringPointValue(int i) {
+    return null;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setPointValueAsString(ArrayList<String> spv) {
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void setPointValueAsString(ArrayList<String> spv) {
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setPointValueAsString(int i, String s) {
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void setPointValueAsString(int i, String s) {
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void addPointValue(double d) {
-		this.intPointValue.add((int) d);
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void addPointValue(double d) {
+    this.intPointValue.add((int) d);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void addPointValue(int integer) {
-		this.intPointValue.add(integer);
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void addPointValue(int integer) {
+    this.intPointValue.add(integer);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void addPointValue(boolean b) {
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void addPointValue(boolean b) {
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void addPointValue(String s) {
-		Integer aux = Integer.parseInt(s);
-		this.intPointValue.add(aux);
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void addPointValue(String s) {
+    Integer aux = Integer.parseInt(s);
+    this.intPointValue.add(aux);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getSize() {
-		return this.intPointValue.size();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public int getSize() {
+    return this.intPointValue.size();
+  }
 
 }

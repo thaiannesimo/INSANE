@@ -34,115 +34,122 @@ import java.io.Serializable;
  */
 public class LinearCurve extends Curve implements Serializable, Cloneable {
 
-	private static final long serialVersionUID = 1L;
-	private IPoint3d pIni;
-	private IPoint3d pEnd;
+  private static final long serialVersionUID = 1L;
+  private IPoint3d pIni;
+  private IPoint3d pEnd;
 
-	/** 
-	 * The default constructor. 
-	 */
-	public LinearCurve() {
-	}
+  /**
+   * The default constructor.
+   */
+  public LinearCurve() {
+  }
 
-	/** 
-	 * This constructor receives four points.
-	 * @param p1 point 1
-	 * @param p2 point 2
-	 */
-	public LinearCurve(IPoint3d p1, IPoint3d p2) {
-		this.pIni = p1;
-		this.pEnd = p2;
-	}
+  /**
+   * This constructor receives four points.
+   * 
+   * @param p1
+   *          point 1
+   * @param p2
+   *          point 2
+   */
+  public LinearCurve(IPoint3d p1, IPoint3d p2) {
+    this.pIni = p1;
+    this.pEnd = p2;
+  }
 
-	/** 
-	 * Returns the initial point of the curve.
-	 * @return the initial point of the curve
-	 */
-	public IPoint3d getPIni() {
-		return pIni;
-	}
+  /**
+   * Returns the initial point of the curve.
+   * 
+   * @return the initial point of the curve
+   */
+  public IPoint3d getPIni() {
+    return pIni;
+  }
 
-	/** 
-	 * Returns the end point of the curve.
-	 * @return the end point of the curve
-	 */
-	public IPoint3d getPEnd() {
-		return pEnd;
-	}
+  /**
+   * Returns the end point of the curve.
+   * 
+   * @return the end point of the curve
+   */
+  public IPoint3d getPEnd() {
+    return pEnd;
+  }
 
+  /** {@inheritDoc} */
+  @Override
+  public void setNParts(int np) {
+    super.setNParts(np);
+    this.discrete();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setNParts(int np) {
-		super.setNParts(np);
-		this.discrete();
-	}
+  /**
+   * Discretizes this curve.
+   */
+  public void discrete() {
+    double nx, ny, t1, t2;
+    double p1x, p1y, p2x, p2y;
+    p1x = pIni.getX();
+    p1y = pIni.getY();
+    p2x = pEnd.getX();
+    p2y = pEnd.getY();
+    IPoint3d[] mapping = new IPoint3d[this.getNParts() + 1];
+    for (int count = 0; count <= this.getNParts(); count++) {
+      t1 = (double) count / this.getNParts();
+      t2 = 1.0 - t1;
+      nx = t1 * p2x + t2 * p1x;
+      ny = t1 * p2y + t2 * p1y;
+      mapping[count] = new IPoint3d(nx, ny, pIni.getZ());
+    }
+    this.setDiscrete(mapping);
+  }
 
-	/** 
-	 * Discretizes this curve. 
-	 */
-	public void discrete() {
-		double nx, ny, t1, t2;
-		double p1x, p1y, p2x, p2y;
-		p1x = pIni.getX();
-		p1y = pIni.getY();
-		p2x = pEnd.getX();
-		p2y = pEnd.getY();
-		IPoint3d[] mapping = new IPoint3d[this.getNParts() + 1];
-		for (int count = 0; count <= this.getNParts(); count++) {
-			t1 = (double) count / this.getNParts();
-			t2 = 1.0 - t1;
-			nx = t1 * p2x + t2 * p1x;
-			ny = t1 * p2y + t2 * p1y;
-			mapping[count] = new IPoint3d(nx, ny, pIni.getZ());
-		}
-		this.setDiscrete(mapping);
-	}
+  /**
+   * Returns a point in the curve given the parameter 0 <= t <= 1.
+   * 
+   * @param t
+   *          the parameterized variable.
+   * @return an array of IPoint3d with the discrete points of this curve
+   */
+  public IPoint3d getPoint(double t) {
+    double nx, ny, t1, t2;
+    double p1x, p1y, p2x, p2y;
+    t1 = t;
+    t2 = 1.0 - t;
+    p1x = pIni.getX();
+    p1y = pIni.getY();
+    p2x = pEnd.getX();
+    p2y = pEnd.getY();
+    nx = t1 * p2x + t2 * p1x;
+    ny = t1 * p2y + t2 * p1y;
+    IPoint3d[] mapping = new IPoint3d[1];
+    mapping[0] = new IPoint3d(nx, ny, pIni.getZ());
+    this.setDiscrete(mapping);
+    return this.getDiscrete()[0];
+  }
 
-	/** 
-	 * Returns a point in the curve given the parameter 0 <= t <= 1.
-	 * @param t the parameterized variable.
-	 * @return an array of IPoint3d with the discrete points of this curve
-	 */
-	public IPoint3d getPoint(double t) {
-		double nx, ny, t1, t2;
-		double p1x, p1y, p2x, p2y;
-		t1 = t;
-		t2 = 1.0 - t;
-		p1x = pIni.getX();
-		p1y = pIni.getY();
-		p2x = pEnd.getX();
-		p2y = pEnd.getY();		
-		nx = t1 * p2x + t2 * p1x;
-		ny = t1 * p2y + t2 * p1y;
-		IPoint3d[] mapping = new IPoint3d[1];
-		mapping[0] = new IPoint3d(nx, ny, pIni.getZ());
-		this.setDiscrete(mapping);
-		return this.getDiscrete()[0];		
-	} 
+  /**
+   * @param ini
+   *          the pIni to set
+   */
+  public void setPIni(IPoint3d ini) {
+    pIni = ini;
+  }
 
-	/**
-	 * @param ini the pIni to set
-	 */
-	public void setPIni(IPoint3d ini) {
-		pIni = ini;
-	}
+  /**
+   * @param end
+   *          the pEnd to set
+   */
+  public void setPEnd(IPoint3d end) {
+    pEnd = end;
+  }
 
-	/**
-	 * @param end the pEnd to set
-	 */
-	public void setPEnd(IPoint3d end) {
-		pEnd = end;
-	}
-
-	/**
-	 *  A method that inverts the curve.
-	 */
-	public void invert() {
-		IPoint3d aux = (IPoint3d) pIni.clone();
-		pIni = (IPoint3d) pEnd.clone();
-		pEnd = (IPoint3d) aux;
-	}
-
+  /**
+   * A method that inverts the curve.
+   */
+  public void invert() {
+    IPoint3d aux = (IPoint3d) pIni.clone();
+    pIni = (IPoint3d) pEnd.clone();
+    pEnd = (IPoint3d) aux;
+  }
 
 }

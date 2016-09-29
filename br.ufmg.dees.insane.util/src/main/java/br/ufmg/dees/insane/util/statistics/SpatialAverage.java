@@ -124,7 +124,8 @@ public class SpatialAverage {
   /**
    * Set the IPoint3d to origin.
    * 
-   * @param origin the origin to set
+   * @param origin
+   *          the origin to set
    */
   public void setOrigin(IPoint3d origin) {
     this.origin = origin;
@@ -142,7 +143,8 @@ public class SpatialAverage {
   /**
    * Set the Alpha to distributionFunction.
    * 
-   * @param distributionFunction the distributionFunction to set
+   * @param distributionFunction
+   *          the distributionFunction to set
    */
   public void setDistributionFunction(DistributionFunction distributionFunction) {
     this.distributionFunction = distributionFunction;
@@ -156,7 +158,8 @@ public class SpatialAverage {
   }
 
   /**
-   * @param points the points to set
+   * @param points
+   *          the points to set
    */
   public void setPoints(ArrayList<IPoint3d> points) {
     this.points = points;
@@ -170,7 +173,8 @@ public class SpatialAverage {
   }
 
   /**
-   * @param values the values to set
+   * @param values
+   *          the values to set
    */
   public void setValues(ArrayList<Object> values) {
     this.values = values;
@@ -184,7 +188,8 @@ public class SpatialAverage {
   }
 
   /**
-   * @param weight the weight to set
+   * @param weight
+   *          the weight to set
    */
   public void setWeight(ArrayList<Object> weight) {
     this.weight = weight;

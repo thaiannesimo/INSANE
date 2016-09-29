@@ -23,11 +23,11 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.util.geometry;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-
 
 /**
  *
@@ -36,65 +36,69 @@ import java.util.ArrayList;
  */
 public class IPolygon implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private ArrayList<IPoint3d> pointsList;
-	private String label;
+  private ArrayList<IPoint3d> pointsList;
+  private String label;
 
-	
+  /**
+   * Default Constructs.
+   */
+  public IPolygon() {
 
-	/**
-	 * Default Constructs.
-	 */
-	public IPolygon() {
-	
-	}
+  }
 
-	/**
-	 * Constructs and initializes a IPolygon from the array of ipont3d.
-	 * @param pointsList the array of ipoint3d.
-	 */
-	public IPolygon(ArrayList<IPoint3d> pointsList) {
-		this.pointsList = pointsList;
-	}
-	
-	/**
-	 * Constructs and initializes a IPolygon from the array of IPoint3d.
-	 * @param pointsList the array of ipoint3d.
-	 * @param label the polygons label.
-	 */
-	public IPolygon(ArrayList<IPoint3d> pointsList, String label) {
-		this.pointsList = pointsList;
-		this.label = label;
-	}
+  /**
+   * Constructs and initializes a IPolygon from the array of ipont3d.
+   * 
+   * @param pointsList
+   *          the array of ipoint3d.
+   */
+  public IPolygon(ArrayList<IPoint3d> pointsList) {
+    this.pointsList = pointsList;
+  }
 
-	/**
-	 * @return the pointsList
-	 */
-	public ArrayList<IPoint3d> getPointsList() {
-		return pointsList;
-	}
+  /**
+   * Constructs and initializes a IPolygon from the array of IPoint3d.
+   * 
+   * @param pointsList
+   *          the array of ipoint3d.
+   * @param label
+   *          the polygons label.
+   */
+  public IPolygon(ArrayList<IPoint3d> pointsList, String label) {
+    this.pointsList = pointsList;
+    this.label = label;
+  }
 
-	/**
-	 * @param pointsList the pointsList to set
-	 */
-	public void setPointsList(ArrayList<IPoint3d> pointsList) {
-		this.pointsList = pointsList;
-	}
+  /**
+   * @return the pointsList
+   */
+  public ArrayList<IPoint3d> getPointsList() {
+    return pointsList;
+  }
 
-	/**
-	 * @return the label
-	 */
-	public String getLabel() {
-		return label;
-	}
+  /**
+   * @param pointsList
+   *          the pointsList to set
+   */
+  public void setPointsList(ArrayList<IPoint3d> pointsList) {
+    this.pointsList = pointsList;
+  }
 
-	/**
-	 * @param label the label to set
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
-	
-	
+  /**
+   * @return the label
+   */
+  public String getLabel() {
+    return label;
+  }
+
+  /**
+   * @param label
+   *          the label to set
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
+
 }

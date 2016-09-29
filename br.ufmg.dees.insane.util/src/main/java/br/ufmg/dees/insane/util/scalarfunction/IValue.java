@@ -45,9 +45,12 @@ public class IValue implements Serializable {
   /**
    * Constructor.
    * 
-   * @param label label
-   * @param points points
-   * @param values values
+   * @param label
+   *          label
+   * @param points
+   *          points
+   * @param values
+   *          values
    */
   public IValue(String label, ArrayList<IPoint3d> points, ArrayList<Double> values) {
     this.label = label;
@@ -69,7 +72,8 @@ public class IValue implements Serializable {
   }
 
   /**
-   * @param label the label to set
+   * @param label
+   *          the label to set
    */
   public void setLabel(String label) {
     this.label = label;
@@ -83,7 +87,8 @@ public class IValue implements Serializable {
   }
 
   /**
-   * @param points the points to set
+   * @param points
+   *          the points to set
    */
   public void setPoints(ArrayList<IPoint3d> points) {
     this.points = points;
@@ -97,7 +102,8 @@ public class IValue implements Serializable {
   }
 
   /**
-   * @param values the values to set
+   * @param values
+   *          the values to set
    */
   public void setValues(ArrayList<Double> values) {
     this.values = values;
@@ -117,9 +123,12 @@ public class IValue implements Serializable {
     /**
      * Constructor.
      * 
-     * @param label label
-     * @param point point
-     * @param value value
+     * @param label
+     *          label
+     * @param point
+     *          point
+     * @param value
+     *          value
      */
     public PontualValue(String label, IPoint3d point, double value) {
       this.label = label;
@@ -151,7 +160,8 @@ public class IValue implements Serializable {
     /**
      * Sets point.
      * 
-     * @param point point
+     * @param point
+     *          point
      */
     public void setPoint(IPoint3d point) {
       this.point = point;
@@ -169,7 +179,8 @@ public class IValue implements Serializable {
     /**
      * Sets value.
      * 
-     * @param value values
+     * @param value
+     *          values
      */
     public void setValue(double value) {
       this.value = value;

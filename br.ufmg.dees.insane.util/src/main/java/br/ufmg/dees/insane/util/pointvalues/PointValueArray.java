@@ -46,7 +46,8 @@ public class PointValueArray {
   }
 
   /**
-   * @param pointValuesArray the pointValuesArray to set
+   * @param pointValuesArray
+   *          the pointValuesArray to set
    */
   public void setPointValuesArray(ArrayList<PointValues> pointValuesArray) {
     this.pointValuesArray = pointValuesArray;

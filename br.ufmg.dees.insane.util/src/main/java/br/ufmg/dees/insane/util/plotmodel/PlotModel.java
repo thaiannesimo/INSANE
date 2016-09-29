@@ -52,13 +52,16 @@ public class PlotModel implements Serializable {
   /**
    * Constructs a XYZPlot, sets its title to oneTitle.
    * 
-   * @param parentModelTitle parentModelTitle
-   * @param oneTitle title
-   * @param axs axis list
-   * @param seq sequences list
+   * @param parentModelTitle
+   *          parentModelTitle
+   * @param oneTitle
+   *          title
+   * @param axs
+   *          axis list
+   * @param seq
+   *          sequences list
    */
-  public PlotModel(String parentModelTitle, String oneTitle, ArrayList<Axis> axs,
-      ArrayList<ISequence> seq) {
+  public PlotModel(String parentModelTitle, String oneTitle, ArrayList<Axis> axs, ArrayList<ISequence> seq) {
     this.parentModelTitle = parentModelTitle;
     title = oneTitle;
     axisList = axs;
@@ -68,9 +71,12 @@ public class PlotModel implements Serializable {
   /**
    * Constructs a XYZPlot, sets its title to oneTitle.
    * 
-   * @param oneTitle title
-   * @param axs axis list
-   * @param seq sequences list
+   * @param oneTitle
+   *          title
+   * @param axs
+   *          axis list
+   * @param seq
+   *          sequences list
    */
   public PlotModel(String oneTitle, ArrayList<Axis> axs, ArrayList<ISequence> seq) {
     this.parentModelTitle = oneTitle;
@@ -97,7 +103,8 @@ public class PlotModel implements Serializable {
   /**
    * Sets the title of this graphic.
    * 
-   * @param newTitle The title of this graphic.
+   * @param newTitle
+   *          The title of this graphic.
    */
   public void setTitle(String newTitle) {
     title = newTitle;
@@ -115,7 +122,8 @@ public class PlotModel implements Serializable {
   /**
    * Sets the sequencesList of this graphic.
    * 
-   * @param newSequencesList The sequncesList of this graphic.
+   * @param newSequencesList
+   *          The sequncesList of this graphic.
    */
   public void setSequencesList(ArrayList<ISequence> newSequencesList) {
     sequencesList = newSequencesList;
@@ -124,7 +132,8 @@ public class PlotModel implements Serializable {
   /**
    * Adds a sequnce in this graphic.
    * 
-   * @param newSequence The Sequence which will be add in this graphic.
+   * @param newSequence
+   *          The Sequence which will be add in this graphic.
    */
   public void add(ISequence newSequence) {
     sequencesList.add(newSequence);
@@ -133,7 +142,8 @@ public class PlotModel implements Serializable {
   /**
    * Removes a sequence of this graphic.
    * 
-   * @param sequence The Sequence which will be removed.
+   * @param sequence
+   *          The Sequence which will be removed.
    */
   public void remove(ISequence sequence) {
     ISequence sqc;
@@ -149,7 +159,8 @@ public class PlotModel implements Serializable {
   /**
    * Removes a sequence at the specified position in this graphic.
    * 
-   * @param index The position of the sequence which will be removed.
+   * @param index
+   *          The position of the sequence which will be removed.
    */
   public void remove(int index) {
     sequencesList.remove(index);
@@ -158,7 +169,8 @@ public class PlotModel implements Serializable {
   /**
    * Returns the sequence at the specified position in this sequencesList.
    * 
-   * @param index index
+   * @param index
+   *          index
    * @return The sequence specified.
    */
   public ISequence getSequence(int index) {
@@ -168,8 +180,10 @@ public class PlotModel implements Serializable {
   /**
    * Sets the sequence at the specified position in this sequencesList.
    * 
-   * @param index The position of the sequence which will be set.
-   * @param seq The sequence of this Sequences list.
+   * @param index
+   *          The position of the sequence which will be set.
+   * @param seq
+   *          The sequence of this Sequences list.
    */
   public void setSequence(int index, ISequence seq) {
     sequencesList.set(index, seq);
@@ -178,7 +192,8 @@ public class PlotModel implements Serializable {
   /**
    * Returns the position of a specified sequence in this sequencesList.
    * 
-   * @param aSeq The sequence of this sequencesList.
+   * @param aSeq
+   *          The sequence of this sequencesList.
    * @return the position of a specified sequence in this sequencesList
    */
   public int indexOf(ISequence aSeq) {
@@ -213,7 +228,8 @@ public class PlotModel implements Serializable {
   /**
    * Sets the AxisList of this graphic.
    * 
-   * @param newAxisList The axisList of this graphic.
+   * @param newAxisList
+   *          The axisList of this graphic.
    */
   public void setAxisList(ArrayList<Axis> newAxisList) {
     axisList = newAxisList;
@@ -222,7 +238,8 @@ public class PlotModel implements Serializable {
   /**
    * Adds an axis in this graphic.
    * 
-   * @param newAxis The axis which will be add in this graphic.
+   * @param newAxis
+   *          The axis which will be add in this graphic.
    */
   public void add(Axis newAxis) {
     axisList.add(newAxis);
@@ -231,7 +248,8 @@ public class PlotModel implements Serializable {
   /**
    * Removes a axis of this graphic.
    * 
-   * @param aAxis The Axis which will be removed.
+   * @param aAxis
+   *          The Axis which will be removed.
    */
   public void remove(Axis aAxis) {
     Axis xyz;
@@ -247,7 +265,8 @@ public class PlotModel implements Serializable {
   /**
    * Returns the axis at the specified position in this axisList.
    * 
-   * @param index index
+   * @param index
+   *          index
    * @return The axis specified.
    */
   public Axis getAxis(int index) {
@@ -257,8 +276,10 @@ public class PlotModel implements Serializable {
   /**
    * Sets the axis at the specified position in this axisList.
    * 
-   * @param index The position of the axis which will be set.
-   * @param axs The axis of this axis list.
+   * @param index
+   *          The position of the axis which will be set.
+   * @param axs
+   *          The axis of this axis list.
    */
   public void setAxis(int index, Axis axs) {
     axisList.set(index, axs);
@@ -279,7 +300,8 @@ public class PlotModel implements Serializable {
   }
 
   /**
-   * @param parentModelTitle the parentModelTitle to set
+   * @param parentModelTitle
+   *          the parentModelTitle to set
    */
   public void setParentModelTitle(String parentModelTitle) {
     this.parentModelTitle = parentModelTitle;

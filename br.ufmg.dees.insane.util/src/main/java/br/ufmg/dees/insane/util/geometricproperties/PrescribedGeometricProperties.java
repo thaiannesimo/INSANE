@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.util.geometricproperties;
 
 import java.util.ArrayList;
@@ -35,68 +36,71 @@ import java.util.ArrayList;
  */
 public class PrescribedGeometricProperties implements GeometricProperties {
 
-	private ArrayList<Double> properties;
+  private ArrayList<Double> properties;
 
-	/**
-	 * Constructor.
-	 */
-	public PrescribedGeometricProperties() {
-	}
+  /**
+   * Constructor.
+   */
+  public PrescribedGeometricProperties() {
+  }
 
-	/**
-	 * Constructor.
-	 * @param a properties
-	 */
-	public PrescribedGeometricProperties(ArrayList<Double> a) {
-		this.properties = a;
-	}
+  /**
+   * Constructor.
+   * 
+   * @param a
+   *          properties
+   */
+  public PrescribedGeometricProperties(ArrayList<Double> a) {
+    this.properties = a;
+  }
 
-	/**
-	 * @return Returns the properties.
-	 */
-	public ArrayList<Double> getProperties() {
-		return properties;
-	}
+  /**
+   * @return Returns the properties.
+   */
+  public ArrayList<Double> getProperties() {
+    return properties;
+  }
 
-	/**
-	 * @param properties The properties to set.
-	 */
-	public void setProperties(ArrayList<Double> properties) {
-		this.properties = properties;
-	}
+  /**
+   * @param properties
+   *          The properties to set.
+   */
+  public void setProperties(ArrayList<Double> properties) {
+    this.properties = properties;
+  }
 
-	/** {@inheritDoc} */
-	public double getArea() {
-		return properties.get(0);
-	}
+  /** {@inheritDoc} */
+  public double getArea() {
+    return properties.get(0);
+  }
 
-	/** {@inheritDoc} */
-	public double getInertiaX() {
-		return properties.get(1);
-	}
+  /** {@inheritDoc} */
+  public double getInertiaX() {
+    return properties.get(1);
+  }
 
-	/** {@inheritDoc} */
-	public double getInertiaY() {
-		return properties.get(2);
-	}
+  /** {@inheritDoc} */
+  public double getInertiaY() {
+    return properties.get(2);
+  }
 
-	/** {@inheritDoc} */
-	public double getInertiaZ() {
-		return properties.get(3);
-	}
+  /** {@inheritDoc} */
+  public double getInertiaZ() {
+    return properties.get(3);
+  }
 
-	/** {@inheritDoc} */
-	public double getThickness() {
-		return properties.get(4);
-	}
+  /** {@inheritDoc} */
+  public double getThickness() {
+    return properties.get(4);
+  }
 
-	/** {@inheritDoc} */
-	public double getFormFactorY() {
-		return properties.get(5);
-	}
+  /** {@inheritDoc} */
+  public double getFormFactorY() {
+    return properties.get(5);
+  }
 
-	/** {@inheritDoc} */
-	public double getFormFactorZ() {
-		return properties.get(6);
-	}
+  /** {@inheritDoc} */
+  public double getFormFactorZ() {
+    return properties.get(6);
+  }
 }

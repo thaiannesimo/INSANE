@@ -1,6 +1,3 @@
-/**
- * 
- */
 package br.ufmg.dees.insane.util.linearalgebra;
 
 import static org.junit.Assert.assertEquals;

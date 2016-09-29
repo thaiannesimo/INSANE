@@ -50,7 +50,8 @@ public class DomainAreaLoad extends DomainLoad implements Serializable {
   }
 
   /**
-   * @param id the label
+   * @param id
+   *          the label
    */
   public DomainAreaLoad(String id) {
     super.setList(new ArrayList<PointLoad>());
