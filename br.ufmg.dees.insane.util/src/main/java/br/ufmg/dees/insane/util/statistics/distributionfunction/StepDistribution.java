@@ -53,7 +53,8 @@ public class StepDistribution extends DistributionFunction {
   /**
    * The method returns the alpha value.
    * 
-   * @param point the parameter distance from the "origin" point.
+   * @param point
+   *          the parameter distance from the "origin" point.
    * @return the alhpa value.
    */
   public double getValue(IPoint3d point) {

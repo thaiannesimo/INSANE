@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.util.io;
 
 import java.awt.BorderLayout;
@@ -46,121 +47,127 @@ import javax.swing.border.EmptyBorder;
  */
 public class IConsole extends JFrame {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private JPanel contentPane;
-	private static JTextArea textPane = new JTextArea();
-	private static IConsole console;
+  private JPanel contentPane;
+  private static JTextArea textPane = new JTextArea();
+  private static IConsole console;
 
-	private static boolean isShow = false;
+  private static boolean isShow = false;
 
-	/**
-	 * Create the frame.
-	 */
-	public IConsole() {
-		init();
-	}
+  /**
+   * Create the frame.
+   */
+  public IConsole() {
+    init();
+  }
 
-	/**
-	 * Initializing the IConsole.
-	 */
-	public void init() {
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
-		this.setTitle("Insane Console Log");
+  /**
+   * Initializing the IConsole.
+   */
+  public void init() {
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
+    this.setTitle("Insane Console Log");
 
-		Dimension dim = new Dimension(603, 378);
-		this.setSize(dim);
-		this.setPreferredSize(dim);
-		this.setMaximumSize(dim);
-		this.setMinimumSize(dim);
+    Dimension dim = new Dimension(603, 378);
+    this.setSize(dim);
+    this.setPreferredSize(dim);
+    this.setMaximumSize(dim);
+    this.setMinimumSize(dim);
 
-		setBounds(100, 100, 603, 378);
-		contentPane = new JPanel();
-		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-		setContentPane(contentPane);
-		contentPane.setLayout(new BorderLayout(0, 0));
+    setBounds(100, 100, 603, 378);
+    contentPane = new JPanel();
+    contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+    setContentPane(contentPane);
+    contentPane.setLayout(new BorderLayout(0, 0));
 
-		JScrollPane scrollPane = new JScrollPane();
-		contentPane.add(scrollPane, BorderLayout.CENTER);
+    JScrollPane scrollPane = new JScrollPane();
+    contentPane.add(scrollPane, BorderLayout.CENTER);
 
-		//		textPane.setCaretColor(new Color(240, 230, 140));
-		//		textPane.setForeground(new Color(245, 222, 179));
-		//		textPane.setBackground(new Color(30, 22, 5));
+    // textPane.setCaretColor(new Color(240, 230, 140));
+    // textPane.setForeground(new Color(245, 222, 179));
+    // textPane.setBackground(new Color(30, 22, 5));
 
-		textPane.setCaretColor(Color.white);
-		textPane.setForeground(Color.white);
-		textPane.setBackground(Color.black);
+    textPane.setCaretColor(Color.white);
+    textPane.setForeground(Color.white);
+    textPane.setBackground(Color.black);
 
-		this.setAlwaysOnTop(false);
-		this.setFocusable(false);
+    this.setAlwaysOnTop(false);
+    this.setFocusable(false);
 
-		scrollPane.setViewportView(textPane);
-	}
+    scrollPane.setViewportView(textPane);
+  }
 
-	/**
-	 * Initializing the console.
-	 */
-	public static void initIConsole() {
-		if (console == null) {
-			console = new IConsole();
-			console.setAlwaysOnTop(false);
-			console.setFocusable(false);
-		}
-	}
+  /**
+   * Initializing the console.
+   */
+  public static void initIConsole() {
+    if (console == null) {
+      console = new IConsole();
+      console.setAlwaysOnTop(false);
+      console.setFocusable(false);
+    }
+  }
 
-	/**
-	 * @param text text to be printed
-	 */
-	public static void println(String text) {
-		initIConsole();
-		textPane.append(text + "\n");
-	}
+  /**
+   * @param text
+   *          text to be printed
+   */
+  public static void println(String text) {
+    initIConsole();
+    textPane.append(text + "\n");
+  }
 
-	/**
-	 * @param text text to be printed
-	 */
-	public static void print(String text) {
-		initIConsole();
-		textPane.append(text);
-	}
+  /**
+   * @param text
+   *          text to be printed
+   */
+  public static void print(String text) {
+    initIConsole();
+    textPane.append(text);
+  }
 
-	/**
-	 * Launch the application.
-	 * @param args args.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					IConsole frame = new IConsole();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
+  /**
+   * Launch the application.
+   * 
+   * @param args
+   *          args.
+   */
+  public static void main(String[] args) {
+    EventQueue.invokeLater(new Runnable() {
+      public void run() {
+        try {
+          IConsole frame = new IConsole();
+          frame.setVisible(true);
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
+      }
+    });
+  }
 
-	/**
-	 * @return true or false
-	 */
-	public static boolean isShow() {
-		return isShow;
-	}
+  /**
+   * @return true or false
+   */
+  public static boolean isShow() {
+    return isShow;
+  }
 
-	/**
-	 * @param isShow true or false
-	 */
-	public static void setShow(boolean isShow) {
-		IConsole.isShow = isShow;
-	}
+  /**
+   * @param isShow
+   *          true or false
+   */
+  public static void setShow(boolean isShow) {
+    IConsole.isShow = isShow;
+  }
 
-	/**
-	 * @return current console
-	 */
-	public static IConsole getConsole() {
-		return console;
-	}
+  /**
+   * @return current console
+   */
+  public static IConsole getConsole() {
+    return console;
+  }
 
 }

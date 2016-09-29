@@ -23,87 +23,94 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.util.geometricproperties;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IVolume;
 
 /**
- * A class representing IGeometricPoint A Geometric Point that is represented by its
- * IPoint3d and its infinitesimal Volume (sides dx,dy,dz).
+ * A class representing IGeometricPoint A Geometric Point that is represented by
+ * its IPoint3d and its infinitesimal Volume (sides dx,dy,dz).
+ * 
  * @author Marcos Fonseca
  * @since 20/11/2005
  */
 public class IGeometricPoint extends IPoint3d {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** The IPoint3d of this IGeometricPoint. */
-	private IPoint3d point;
+  /** The IPoint3d of this IGeometricPoint. */
+  private IPoint3d point;
 
-	/** The Volume of this IGeometricPoint. */
-	private IVolume volume;
+  /** The Volume of this IGeometricPoint. */
+  private IVolume volume;
 
-	/**
-	 * Constructor.
-	 * @param p point
-	 * @param v volume
-	 */
-	public IGeometricPoint(IPoint3d p, IVolume v) {
-		this.point = p;
-		this.volume = v;
-	}
+  /**
+   * Constructor.
+   * 
+   * @param p
+   *          point
+   * @param v
+   *          volume
+   */
+  public IGeometricPoint(IPoint3d p, IVolume v) {
+    this.point = p;
+    this.volume = v;
+  }
 
-	/**
-	 * @return Returns the point.
-	 */
-	public IPoint3d getPoint() {
-		return point;
-	}
+  /**
+   * @return Returns the point.
+   */
+  public IPoint3d getPoint() {
+    return point;
+  }
 
-	/**
-	 * @param point The point to set.
-	 */
-	public void setPoint(IPoint3d point) {
-		this.point = point;
-	}
+  /**
+   * @param point
+   *          The point to set.
+   */
+  public void setPoint(IPoint3d point) {
+    this.point = point;
+  }
 
-	/**
-	 * @return Returns the volume.
-	 */
-	public IVolume getVolume() {
-		return volume;
-	}
+  /**
+   * @return Returns the volume.
+   */
+  public IVolume getVolume() {
+    return volume;
+  }
 
-	/**
-	 * @param volume The volume to set.
-	 */
-	public void setVolume(IVolume volume) {
-		this.volume = volume;
-	}
+  /**
+   * @param volume
+   *          The volume to set.
+   */
+  public void setVolume(IVolume volume) {
+    this.volume = volume;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public double[] getCoords() {
-		return this.getPoint().getCoords();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public double[] getCoords() {
+    return this.getPoint().getCoords();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public double getX() {
-		return this.getPoint().getX();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public double getX() {
+    return this.getPoint().getX();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public double getY() {
-		return this.getPoint().getY();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public double getY() {
+    return this.getPoint().getY();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public double getZ() {
-		return this.getPoint().getZ();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public double getZ() {
+    return this.getPoint().getZ();
+  }
 
 }

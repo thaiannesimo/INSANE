@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.util.eigenvaluesolver;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -33,320 +34,350 @@ import java.io.Serializable;
 
 /**
  * A class for modal analysis.
+ * 
  * @author Leibnitz Germanio, Roque Pitangueira
  * @since February 2005, last modified April 2014
  */
 public abstract class EigenvalueSolver implements Serializable, Cloneable {
-	
-	private static final long serialVersionUID = 1L;
 
-	/** A vector to store the eigenvalues. */
-	private IVector lambda;
+  private static final long serialVersionUID = 1L;
 
-	/** A matrix to store the eigenvectors. */
-	private IMatrix phi;
+  /** A vector to store the eigenvalues. */
+  private IVector lambda;
 
-	/** The first matrix of the modal system A*FI = LAMBDA*B*PHI. */
-	private IMatrix a;
+  /** A matrix to store the eigenvectors. */
+  private IMatrix phi;
 
-	/** The second matrix of the modal system A*FI = LAMBDA*B*PHI. */
-	private IMatrix b;
+  /** The first matrix of the modal system A*FI = LAMBDA*B*PHI. */
+  private IMatrix a;
 
-	/** The number of eigenvalues to be find. */
-	private int numOfModes;
+  /** The second matrix of the modal system A*FI = LAMBDA*B*PHI. */
+  private IMatrix b;
 
-	/** The precision in solving the eigenproblem. */
-	private double precision;
+  /** The number of eigenvalues to be find. */
+  private int numOfModes;
 
-	/** The number of null eigen values. */
-	private int numOfNullEigenValues;
+  /** The precision in solving the eigenproblem. */
+  private double precision;
 
-	/** The deflated matrix. */
-	private IMatrix dynamicMatrix;
+  /** The number of null eigen values. */
+  private int numOfNullEigenValues;
 
-	/** The truncation value below which the matrix A will be assumed singular. */
-	private final double truncationValue = 1e-06;
+  /** The deflated matrix. */
+  private IMatrix dynamicMatrix;
 
-	/** The standart spectral shift for symetric matrixes. */
-	private byte spectralShift = 0;
+  /** The truncation value below which the matrix A will be assumed singular. */
+  private final double truncationValue = 1e-06;
 
-	/** The Rayleigh norm to eigenvectors normalization. */
-	private double rayleighNorm;
-	
-	/** The linear equations system solver type.<br>
-	 * 1: Cholesky method<br>
-	 * 2: Crout method<br>
-	 * 3: Pre-Conditioned Conjugated Gradients method<br>
-	 * 4: Babuska method */	
-	private int solverType;
-	
-	/** A LinearEquationSystems instance. */
-	private final LinearEquationSystems sel = new LinearEquationSystems();	
+  /** The standart spectral shift for symetric matrixes. */
+  private byte spectralShift = 0;
 
-	/**
-	 * Obtains the solution of this modal problem.
-	 */
-	public abstract void modalSolver();
-	
-	/**
-	 * Obtains the number of null eigenvalues for this modal problem.
-	 */
-	protected void numOfNullEigenValues() {
-		int i = 0;
-		while (lambda.getElement(i) == 0) {
-			i++;
-			numOfNullEigenValues++;
-		}
-	}
+  /** The Rayleigh norm to eigenvectors normalization. */
+  private double rayleighNorm;
 
-	/**
-	 * Gets the number of null eigenvalues of this modal problem.
-	 * @return the number of null eigenvalues of this modal problem
-	 */
-	public int getNumOfNullEigenValues() {
-		return numOfNullEigenValues;
-	}
+  /**
+   * The linear equations system solver type.<br>
+   * 1: Cholesky method<br>
+   * 2: Crout method<br>
+   * 3: Pre-Conditioned Conjugated Gradients method<br>
+   * 4: Babuska method
+   */
+  private int solverType;
 
-	/**
-	 * Deflates this matrix from the vector aux.<br>
-	 * @param v is the eigenvector to be extracted from this.
-	 * @param m the matrix to be deflated.
-	 * @return the matrix deflated from the given vector.
-	 */
-	public static IMatrix matrixDeflator(IVector v, IMatrix m) {
-		IMatrix dm = new IMatrix(m);
-		IMatrix s = new IMatrix(m.getNumRow(), m.getNumCol());
-		s.setIdentity();
-		IVector aux = new IVector(v.getSize());
-		aux.mul(v, m);
-		m.mul(v, aux);
-		m.scale(1 / v.dot(aux));
-		s.sub(m);
-		dm.mul(s);
-		return dm;
-	}
+  /** A LinearEquationSystems instance. */
+  private final LinearEquationSystems sel = new LinearEquationSystems();
 
-	/** 
-	 * Calculates the rayleigh ratio.<br>
-	 * A and M must have been previously set.
-	 * @param v1 the non normalized updated eigenvector.
-	 * @param v2 the last step normalized eigenvector.
-	 * @return the updated normalized eigenvector.
-	 */
-	public double rayleighRatio(IVector v1, IVector v2)	{
-		IVector aux = new IVector(v1.getSize());
-		aux.mul(v1, b);
-		rayleighNorm = Math.sqrt(aux.dot(v1));
+  /**
+   * Obtains the solution of this modal problem.
+   */
+  public abstract void modalSolver();
 
-		return v2.dot(aux) / aux.dot(v1);
-	}
+  /**
+   * Obtains the number of null eigenvalues for this modal problem.
+   */
+  protected void numOfNullEigenValues() {
+    int i = 0;
+    while (lambda.getElement(i) == 0) {
+      i++;
+      numOfNullEigenValues++;
+    }
+  }
 
-	/**
-	 * Gets the eigenvectors matrix.<br>
-	 * @return fi the eigenvectos for the eigenproplem
-	 * */
-	public IMatrix getEigenVectors() {
-		return phi;
-	}
+  /**
+   * Gets the number of null eigenvalues of this modal problem.
+   * 
+   * @return the number of null eigenvalues of this modal problem
+   */
+  public int getNumOfNullEigenValues() {
+    return numOfNullEigenValues;
+  }
 
-	/**
-	 * Gets the eigenvalues vector.
-	 * @return lambda the eigenvalues of the eigenproplem
-	 */
-	public IVector getEigenValues() {
-		return lambda;
-	}
+  /**
+   * Deflates this matrix from the vector aux.<br>
+   * 
+   * @param v
+   *          is the eigenvector to be extracted from this.
+   * @param m
+   *          the matrix to be deflated.
+   * @return the matrix deflated from the given vector.
+   */
+  public static IMatrix matrixDeflator(IVector v, IMatrix m) {
+    IMatrix dm = new IMatrix(m);
+    IMatrix s = new IMatrix(m.getNumRow(), m.getNumCol());
+    s.setIdentity();
+    IVector aux = new IVector(v.getSize());
+    aux.mul(v, m);
+    m.mul(v, aux);
+    m.scale(1 / v.dot(aux));
+    s.sub(m);
+    dm.mul(s);
+    return dm;
+  }
 
-	/**
-	 * Sets the modal problem.
-	 * @param aux1 the matrix to be assigned to a.
-	 * @param aux2 the matrix to be assigned to b.
-	 */
-	public void setModalProblem(IMatrix aux1, IMatrix aux2) {
-		a = new IMatrix(aux1);
-		b = new IMatrix(aux2);
-		if (Math.abs(aux1.determinantLU()) < truncationValue) {
-			a.add(b);
-			spectralShift = -1;
-		}
-		dynamicMatrix = new IMatrix(b);		
-	}
+  /**
+   * Calculates the rayleigh ratio.<br>
+   * A and M must have been previously set.
+   * 
+   * @param v1
+   *          the non normalized updated eigenvector.
+   * @param v2
+   *          the last step normalized eigenvector.
+   * @return the updated normalized eigenvector.
+   */
+  public double rayleighRatio(IVector v1, IVector v2) {
+    IVector aux = new IVector(v1.getSize());
+    aux.mul(v1, b);
+    rayleighNorm = Math.sqrt(aux.dot(v1));
 
-	/**
-	 * Sets the numer of eigenvalues.
-	 * @param aux the number of eigenvalues.
-	 */
-	public void setNumOfModes(int aux) {
-		this.numOfModes = aux;
-	}
+    return v2.dot(aux) / aux.dot(v1);
+  }
 
-	/**
-	 * Gets the number of modes.
-	 * @return the number of modes.
-	 */
-	public int getNumOfModes() {
-		return this.numOfModes;
-	}
+  /**
+   * Gets the eigenvectors matrix.<br>
+   * 
+   * @return fi the eigenvectos for the eigenproplem
+   */
+  public IMatrix getEigenVectors() {
+    return phi;
+  }
 
-	/**
-	 * Sets the precision of this modal solution.
-	 * @param aux the precision of this modal solution..
-	 */
-	public void setPrecision(double aux) {
-		this.precision = aux;
-	}
+  /**
+   * Gets the eigenvalues vector.
+   * 
+   * @return lambda the eigenvalues of the eigenproplem
+   */
+  public IVector getEigenValues() {
+    return lambda;
+  }
 
-	/**
-	 * Gets the precision of this modal solution.
-	 * @return the precision of this modal solution.
-	 */
-	public double getPrecision() {
-		return this.precision;
-	}
+  /**
+   * Sets the modal problem.
+   * 
+   * @param aux1
+   *          the matrix to be assigned to a.
+   * @param aux2
+   *          the matrix to be assigned to b.
+   */
+  public void setModalProblem(IMatrix aux1, IMatrix aux2) {
+    a = new IMatrix(aux1);
+    b = new IMatrix(aux2);
+    if (Math.abs(aux1.determinantLU()) < truncationValue) {
+      a.add(b);
+      spectralShift = -1;
+    }
+    dynamicMatrix = new IMatrix(b);
+  }
 
-	/**
-	 * Randomicaly generates the matrix phi.
-	 */
-	public void randomPhiGenerator() {
-		phi = new IMatrix(a.getNumRow(), numOfModes);
-		for (int i = 0; i < a.getNumRow(); i++) {
-			for (int j = 0; j < numOfModes; j++) {
-				phi.setElement(i, j, Math.random());
-			}
-		}
-	}
+  /**
+   * Sets the numer of eigenvalues.
+   * 
+   * @param aux
+   *          the number of eigenvalues.
+   */
+  public void setNumOfModes(int aux) {
+    this.numOfModes = aux;
+  }
 
-	/**
-	 * @return the lambda
-	 */
-	public IVector getLambda() {
-		return lambda;
-	}
+  /**
+   * Gets the number of modes.
+   * 
+   * @return the number of modes.
+   */
+  public int getNumOfModes() {
+    return this.numOfModes;
+  }
 
-	/**
-	 * @param lambda the lambda to set
-	 */
-	public void setLambda(IVector lambda) {
-		this.lambda = lambda;
-	}
+  /**
+   * Sets the precision of this modal solution.
+   * 
+   * @param aux
+   *          the precision of this modal solution..
+   */
+  public void setPrecision(double aux) {
+    this.precision = aux;
+  }
 
-	/**
-	 * @return the phi
-	 */
-	public IMatrix getPhi() {
-		return phi;
-	}
+  /**
+   * Gets the precision of this modal solution.
+   * 
+   * @return the precision of this modal solution.
+   */
+  public double getPrecision() {
+    return this.precision;
+  }
 
-	/**
-	 * @param phi the phi to set
-	 */
-	public void setPhi(IMatrix phi) {
-		this.phi = phi;
-	}
+  /**
+   * Randomicaly generates the matrix phi.
+   */
+  public void randomPhiGenerator() {
+    phi = new IMatrix(a.getNumRow(), numOfModes);
+    for (int i = 0; i < a.getNumRow(); i++) {
+      for (int j = 0; j < numOfModes; j++) {
+        phi.setElement(i, j, Math.random());
+      }
+    }
+  }
 
-	/**
-	 * @return the a
-	 */
-	public IMatrix getA() {
-		return a;
-	}
+  /**
+   * @return the lambda
+   */
+  public IVector getLambda() {
+    return lambda;
+  }
 
-	/**
-	 * @param a the a to set
-	 */
-	public void setA(IMatrix a) {
-		this.a = a;
-	}
+  /**
+   * @param lambda
+   *          the lambda to set
+   */
+  public void setLambda(IVector lambda) {
+    this.lambda = lambda;
+  }
 
-	/**
-	 * @return the b
-	 */
-	public IMatrix getB() {
-		return b;
-	}
+  /**
+   * @return the phi
+   */
+  public IMatrix getPhi() {
+    return phi;
+  }
 
-	/**
-	 * @param b the b to set
-	 */
-	public void setB(IMatrix b) {
-		this.b = b;
-	}
+  /**
+   * @param phi
+   *          the phi to set
+   */
+  public void setPhi(IMatrix phi) {
+    this.phi = phi;
+  }
 
-	/**
-	 * @return the dynamicMatrix
-	 */
-	public IMatrix getDynamicMatrix() {
-		return dynamicMatrix;
-	}
+  /**
+   * @return the a
+   */
+  public IMatrix getA() {
+    return a;
+  }
 
-	/**
-	 * @param dynamicMatrix the dynamicMatrix to set
-	 */
-	public void setDynamicMatrix(IMatrix dynamicMatrix) {
-		this.dynamicMatrix = dynamicMatrix;
-	}
+  /**
+   * @param a
+   *          the a to set
+   */
+  public void setA(IMatrix a) {
+    this.a = a;
+  }
 
-	/**
-	 * @return the spectralShift
-	 */
-	public byte getSpectralShift() {
-		return spectralShift;
-	}
+  /**
+   * @return the b
+   */
+  public IMatrix getB() {
+    return b;
+  }
 
-	/**
-	 * @param spectralShift the spectralShift to set
-	 */
-	public void setSpectralShift(byte spectralShift) {
-		this.spectralShift = spectralShift;
-	}
+  /**
+   * @param b
+   *          the b to set
+   */
+  public void setB(IMatrix b) {
+    this.b = b;
+  }
 
-	/**
-	 * @return the rayleighNorm
-	 */
-	public double getRayleighNorm() {
-		return rayleighNorm;
-	}
+  /**
+   * @return the dynamicMatrix
+   */
+  public IMatrix getDynamicMatrix() {
+    return dynamicMatrix;
+  }
 
-	/**
-	 * @param rayleighNorm the rayleighNorm to set
-	 */
-	public void setRayleighNorm(double rayleighNorm) {
-		this.rayleighNorm = rayleighNorm;
-	}
+  /**
+   * @param dynamicMatrix
+   *          the dynamicMatrix to set
+   */
+  public void setDynamicMatrix(IMatrix dynamicMatrix) {
+    this.dynamicMatrix = dynamicMatrix;
+  }
 
-	/**
-	 * @return the truncationValue
-	 */
-	public double getTruncationValue() {
-		return truncationValue;
-	}
+  /**
+   * @return the spectralShift
+   */
+  public byte getSpectralShift() {
+    return spectralShift;
+  }
 
-	/**
-	 * @param numOfNullEigenValues the numOfNullEigenValues to set
-	 */
-	public void setNumOfNullEigenValues(int numOfNullEigenValues) {
-		this.numOfNullEigenValues = numOfNullEigenValues;
-	}
+  /**
+   * @param spectralShift
+   *          the spectralShift to set
+   */
+  public void setSpectralShift(byte spectralShift) {
+    this.spectralShift = spectralShift;
+  }
 
-	/**
-	 * @return the solverType
-	 */
-	public int getSolverType() {
-		return solverType;
-	}
+  /**
+   * @return the rayleighNorm
+   */
+  public double getRayleighNorm() {
+    return rayleighNorm;
+  }
 
-	/**
-	 * @param solverType the int related to the solver type
-	 */
-	public void setSolverType(int solverType) {
-		this.solverType = solverType;
-	}
-	
-	/**
-	 * @return the sel
-	 */
-	public LinearEquationSystems getSel() {
-		return sel;
-	}		
+  /**
+   * @param rayleighNorm
+   *          the rayleighNorm to set
+   */
+  public void setRayleighNorm(double rayleighNorm) {
+    this.rayleighNorm = rayleighNorm;
+  }
+
+  /**
+   * @return the truncationValue
+   */
+  public double getTruncationValue() {
+    return truncationValue;
+  }
+
+  /**
+   * @param numOfNullEigenValues
+   *          the numOfNullEigenValues to set
+   */
+  public void setNumOfNullEigenValues(int numOfNullEigenValues) {
+    this.numOfNullEigenValues = numOfNullEigenValues;
+  }
+
+  /**
+   * @return the solverType
+   */
+  public int getSolverType() {
+    return solverType;
+  }
+
+  /**
+   * @param solverType
+   *          the int related to the solver type
+   */
+  public void setSolverType(int solverType) {
+    this.solverType = solverType;
+  }
+
+  /**
+   * @return the sel
+   */
+  public LinearEquationSystems getSel() {
+    return sel;
+  }
 
 }

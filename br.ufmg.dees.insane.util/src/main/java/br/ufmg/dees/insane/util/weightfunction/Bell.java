@@ -48,7 +48,8 @@ public class Bell extends WeightFunction implements java.io.Serializable {
   /**
    * Constructor.
    * 
-   * @param betaR ray
+   * @param betaR
+   *          ray
    */
   public Bell(double betaR) {
     if (betaR != 0) {

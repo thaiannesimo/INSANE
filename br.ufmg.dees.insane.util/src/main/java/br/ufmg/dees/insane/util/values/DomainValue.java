@@ -53,7 +53,8 @@ public class DomainValue implements Serializable {
   }
 
   /**
-   * @param list the list to set
+   * @param list
+   *          the list to set
    */
   public void setList(ArrayList<PointValue> list) {
     this.list = list;
@@ -67,7 +68,8 @@ public class DomainValue implements Serializable {
   }
 
   /**
-   * @param id the id to set
+   * @param id
+   *          the id to set
    */
   public void setId(String id) {
     this.id = id;

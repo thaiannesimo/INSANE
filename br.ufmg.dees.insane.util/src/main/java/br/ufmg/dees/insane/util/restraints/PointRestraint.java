@@ -58,7 +58,8 @@ public class PointRestraint implements java.io.Serializable {
   /**
    * Constructs a new PointRestraint as a copy of the given one.
    * 
-   * @param rest the PointRestraint to be copied
+   * @param rest
+   *          the PointRestraint to be copied
    */
   public PointRestraint(PointRestraint rest) {
     this.setCoord(rest.getCoord().getX(), rest.getCoord().getY(), rest.getCoord().getZ());
@@ -78,7 +79,8 @@ public class PointRestraint implements java.io.Serializable {
    * Returns the prescribed value of this PointRestraint at the specified
    * position.
    * 
-   * @param a The position of the restraint.
+   * @param a
+   *          The position of the restraint.
    * @return The prescribed value at the specified position.
    */
   public double getPrescribedValue(int a) {
@@ -97,8 +99,10 @@ public class PointRestraint implements java.io.Serializable {
   /**
    * Sets the prescribed value of this PointRestraint at the specified position.
    * 
-   * @param a The position of the prescribed value.
-   * @param b The prescribed value at the specified position.
+   * @param a
+   *          The position of the prescribed value.
+   * @param b
+   *          The prescribed value at the specified position.
    */
   public void setRestraint(int a, double b) {
     restraint.setPointValueAsDouble(a, b);
@@ -107,7 +111,8 @@ public class PointRestraint implements java.io.Serializable {
   /**
    * Set the prescribed value of this PointRestraint.
    * 
-   * @param a The DoublePointValues with all possible forces of this
+   * @param a
+   *          The DoublePointValues with all possible forces of this
    *          PointRestraint.
    */
   public void setRestraint(DoublePointValues a) {
@@ -117,7 +122,8 @@ public class PointRestraint implements java.io.Serializable {
   /**
    * Set the value of prescribed value to the sum of itself and a.
    * 
-   * @param a The IVector that will be added.
+   * @param a
+   *          The IVector that will be added.
    */
   public void addRestraint(DoublePointValues a) {
     restraint.add(a);
@@ -135,7 +141,8 @@ public class PointRestraint implements java.io.Serializable {
   /**
    * Sets the application point of this PointRestraint.
    * 
-   * @param a The application point of this PointRestraint.
+   * @param a
+   *          The application point of this PointRestraint.
    */
   public void setCoord(IPoint3d a) {
     coord = a;
@@ -144,9 +151,12 @@ public class PointRestraint implements java.io.Serializable {
   /**
    * Sets the application point of this PointRestraint.
    * 
-   * @param x The coord X of the application point of this PointRestraint.
-   * @param y The coord Y of the application point of this PointRestraint.
-   * @param z The coord Z of the application point of this PointRestraint.
+   * @param x
+   *          The coord X of the application point of this PointRestraint.
+   * @param y
+   *          The coord Y of the application point of this PointRestraint.
+   * @param z
+   *          The coord Z of the application point of this PointRestraint.
    */
   public void setCoord(double x, double y, double z) {
     IPoint3d aux = new IPoint3d(x, y, z);
@@ -156,7 +166,8 @@ public class PointRestraint implements java.io.Serializable {
   /**
    * Scales the load value of this PointRestraint.
    * 
-   * @param factor The scaling factor.
+   * @param factor
+   *          The scaling factor.
    */
   public void scale(double factor) {
     restraint.scale(factor);

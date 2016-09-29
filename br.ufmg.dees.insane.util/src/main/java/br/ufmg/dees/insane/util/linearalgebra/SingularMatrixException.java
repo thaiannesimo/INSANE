@@ -23,32 +23,37 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.util.linearalgebra;
 
 import java.io.Serializable;
 
 /**
- * Indicates that an operation cannot be completed properly because of a mismatch in the sizes of object attributes.
+ * Indicates that an operation cannot be completed properly because of a
+ * mismatch in the sizes of object attributes.
+ * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since May 2004
  */
 public class SingularMatrixException extends RuntimeException implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Creates the exception object with default values.
-	 */
-	public SingularMatrixException() {
-		super();
-	}
+  /**
+   * Creates the exception object with default values.
+   */
+  public SingularMatrixException() {
+    super();
+  }
 
-	/**
-	 * Creates the exception object that outputs a message.
-	 * @param str the message string to be output.
-	 */
-	public SingularMatrixException(String str) {
-		super(str);
-	}
+  /**
+   * Creates the exception object that outputs a message.
+   * 
+   * @param str
+   *          the message string to be output.
+   */
+  public SingularMatrixException(String str) {
+    super(str);
+  }
 
 }

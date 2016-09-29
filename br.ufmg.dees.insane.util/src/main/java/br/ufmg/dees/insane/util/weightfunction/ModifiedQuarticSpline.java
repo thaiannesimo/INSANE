@@ -42,8 +42,7 @@ public class ModifiedQuarticSpline extends WeightFunction implements java.io.Ser
   @Override
   public double getValue(double r) {
     if (r < 1.0) {
-      return (2.0 / 3.0 - 9.0 / 2.0 * Math.pow(r, 2) + 19.0 / 3.0 * Math.pow(r, 3)
-          - 5.0 / 2.0 * Math.pow(r, 4));
+      return (2.0 / 3.0 - 9.0 / 2.0 * Math.pow(r, 2) + 19.0 / 3.0 * Math.pow(r, 3) - 5.0 / 2.0 * Math.pow(r, 4));
     } else {
       return 0.0;
     }

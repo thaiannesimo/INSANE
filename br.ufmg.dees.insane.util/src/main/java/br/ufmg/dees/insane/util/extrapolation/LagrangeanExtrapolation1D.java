@@ -32,43 +32,47 @@ import java.util.ArrayList;
 
 /**
  * The class represents an extrapolation of values in one dimension.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since novenber 2006
  */
 public class LagrangeanExtrapolation1D extends LagrangeanExtrapolation {
 
-	/**
-	 * The default's constructor.
-	 */
-	public LagrangeanExtrapolation1D() {
+  /**
+   * The default's constructor.
+   */
+  public LagrangeanExtrapolation1D() {
 
-	}
+  }
 
-	/**
-	 * Initializes the lagrangean extrapolation to it values and it coords.
-	 * @param natCoords natural coords
-	 * @param values values
-	 */
-	public LagrangeanExtrapolation1D(ArrayList<INaturalCoords> natCoords, ArrayList<Double> values) {
-		super(natCoords, values);
-	}
+  /**
+   * Initializes the lagrangean extrapolation to it values and it coords.
+   * 
+   * @param natCoords
+   *          natural coords
+   * @param values
+   *          values
+   */
+  public LagrangeanExtrapolation1D(ArrayList<INaturalCoords> natCoords, ArrayList<Double> values) {
+    super(natCoords, values);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	protected IMatrix fiQsi(INaturalCoords p) {
-		int num = this.getNaturalCoords().size();
-		IMatrix fiQsi = new IMatrix(1, num);
-		for (int i = 0; i < num; i++) {
-			fiQsi.setElement(0, i, Math.pow(p.getCsi1(), i));
-		}
-		return fiQsi;
-	}
+  /** {@inheritDoc} */
+  @Override
+  protected IMatrix fiQsi(INaturalCoords p) {
+    int num = this.getNaturalCoords().size();
+    IMatrix fiQsi = new IMatrix(1, num);
+    for (int i = 0; i < num; i++) {
+      fiQsi.setElement(0, i, Math.pow(p.getCsi1(), i));
+    }
+    return fiQsi;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	protected IMatrix fi(INaturalCoords p) {
-		IMatrix fi = fiQsi(p);
-		return fi;
-	}
+  /** {@inheritDoc} */
+  @Override
+  protected IMatrix fi(INaturalCoords p) {
+    IMatrix fi = fiQsi(p);
+    return fi;
+  }
 
 }

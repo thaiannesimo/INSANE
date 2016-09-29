@@ -34,89 +34,97 @@ import java.io.PrintStream;
 
 /**
  * Class for manage i/o files.
+ * 
  * @author Samuel
  *
  */
 public class InputOutputFiles {
-	
-	/**
-	 * @param file file to be read
-	 * @return reader
-	 */
-	public static FileReader getReader(String file) {
-		FileReader reader = null;
-		try {
-			reader = new FileReader(file);
-		} catch (Exception e) {
-										
-		}
-		return reader;
-	}
-	
-	/**
-	 * @param fi file reader
-	 * @return line
-	 * @throws Exception e
-	 */
-	public static String readLine(FileReader fi) throws Exception {
-		try {
-			String temp = "";
-			int ret = 0;
-			char tc;
-			boolean found = false;
-			while ((!found) && (ret != -1)) {
-				ret = fi.read();
-				if (ret != -1) {
-					tc = (char) ret;
-					if (tc == '\n') {
-						found = true;
-					} else {
-						temp += tc;
-					}
-				}
-			}
-			return temp;
-		} catch (Exception e) {
-			String msg = "ERROR IN READING DATA: class: ReadDataFileCommad.java project:xyzPlot\n" + e.getMessage();
-			throw new Exception(msg);
-		}
-	} 
 
-	/**
-	 * @param fi file reader
-	 * @param s tag ex: %BEGIN_DATA or %END_DATA ...
-	 * @return the line
-	 */
-	public static String findLineStartingWithString(FileReader fi, String s) {
-		String temp = "";
-		do {
-			try {
-				temp = readLine(fi);
-			} catch (Exception e) {
-				return null;
-			}
-		} while (!temp.startsWith(s));
-		return temp;
-	}
-	
-	/**
-	 * @param file output file (parentPath + File.separator + fileName + extension)
-	 * @param extension extension
-	 * @return printer
-	 */
-	public static PrintStream getPrinter(String file, String extension) {
-		File outputFile = new File(file + extension);
-		// Creation of output data stream
-		DataOutputStream fo = null;
-		try {
-			fo = new DataOutputStream(new FileOutputStream(outputFile));
-		} catch (FileNotFoundException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		// Creation of the output print stream
-		PrintStream printer = new PrintStream(fo);
-		return printer;
-	}
-	
+  /**
+   * @param file
+   *          file to be read
+   * @return reader
+   */
+  public static FileReader getReader(String file) {
+    FileReader reader = null;
+    try {
+      reader = new FileReader(file);
+    } catch (Exception e) {
+
+    }
+    return reader;
+  }
+
+  /**
+   * @param fi
+   *          file reader
+   * @return line
+   * @throws Exception
+   *           e
+   */
+  public static String readLine(FileReader fi) throws Exception {
+    try {
+      String temp = "";
+      int ret = 0;
+      char tc;
+      boolean found = false;
+      while ((!found) && (ret != -1)) {
+        ret = fi.read();
+        if (ret != -1) {
+          tc = (char) ret;
+          if (tc == '\n') {
+            found = true;
+          } else {
+            temp += tc;
+          }
+        }
+      }
+      return temp;
+    } catch (Exception e) {
+      String msg = "ERROR IN READING DATA: class: ReadDataFileCommad.java project:xyzPlot\n" + e.getMessage();
+      throw new Exception(msg);
+    }
+  }
+
+  /**
+   * @param fi
+   *          file reader
+   * @param s
+   *          tag ex: %BEGIN_DATA or %END_DATA ...
+   * @return the line
+   */
+  public static String findLineStartingWithString(FileReader fi, String s) {
+    String temp = "";
+    do {
+      try {
+        temp = readLine(fi);
+      } catch (Exception e) {
+        return null;
+      }
+    } while (!temp.startsWith(s));
+    return temp;
+  }
+
+  /**
+   * @param file
+   *          output file (parentPath + File.separator + fileName + extension)
+   * @param extension
+   *          extension
+   * @return printer
+   */
+  public static PrintStream getPrinter(String file, String extension) {
+    File outputFile = new File(file + extension);
+    // Creation of output data stream
+    DataOutputStream fo = null;
+    try {
+      fo = new DataOutputStream(new FileOutputStream(outputFile));
+    } catch (FileNotFoundException e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+    // Creation of the output print stream
+    PrintStream printer = new PrintStream(fo);
+    return printer;
+  }
+
 }

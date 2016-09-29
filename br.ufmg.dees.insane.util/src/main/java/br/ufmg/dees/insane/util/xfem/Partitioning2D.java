@@ -117,17 +117,25 @@ public class Partitioning2D implements java.io.Serializable {
   /**
    * The constructor of this class.
    * 
-   * @param nodIncid string[]
-   * @param nodCoords double[][]
-   * @param facIncid string[][]
-   * @param nNodes int
-   * @param nFaces int
-   * @param nNodesFace int
-   * @param point double
-   * @param normal double.
+   * @param nodIncid
+   *          string[]
+   * @param nodCoords
+   *          double[][]
+   * @param facIncid
+   *          string[][]
+   * @param nNodes
+   *          int
+   * @param nFaces
+   *          int
+   * @param nNodesFace
+   *          int
+   * @param point
+   *          double
+   * @param normal
+   *          double.
    */
-  public Partitioning2D(String[] nodIncid, double[][] nodCoords, String[][] facIncid, int nNodes,
-      int nFaces, int nNodesFace, double[] point, double[] normal) {
+  public Partitioning2D(String[] nodIncid, double[][] nodCoords, String[][] facIncid, int nNodes, int nFaces,
+      int nNodesFace, double[] point, double[] normal) {
     int nbNodes = nNodes; // no of nodes for the (XFEMElement) element
 
     int nbFaces = nFaces; // no of faces (edges) of the XFEMElement
@@ -300,13 +308,11 @@ public class Partitioning2D implements java.io.Serializable {
           pointY = 0.0;
           pointZ = 0.0;
 
-          double[] xyzvec1 = (double[]) coord
-              .get(((Integer) connect.get(initiFaceNode)).intValue());
+          double[] xyzvec1 = (double[]) coord.get(((Integer) connect.get(initiFaceNode)).intValue());
           p1x = xyzvec1[0];
           p1y = xyzvec1[1];
           p1z = xyzvec1[2];
-          double[] xyzvec2 = (double[]) coord
-              .get(((Integer) connect.get(finalFaceNode)).intValue());
+          double[] xyzvec2 = (double[]) coord.get(((Integer) connect.get(finalFaceNode)).intValue());
           p2x = xyzvec2[0];
           p2y = xyzvec2[1];
           p2z = xyzvec2[2];
@@ -393,17 +399,16 @@ public class Partitioning2D implements java.io.Serializable {
       while (itN.hasNext()) {
         String[] actualFaceConnect = (String[]) itN.next();
         for (i = 0; i < actualFaceConnect.length; i++) {
-          String orientationN = (String) abo
-              .get(((Integer) connect.get(actualFaceConnect[i])).intValue());
-          if (orientationN.equals("below") || orientationN.equals("on")
-              || orientationN.equals("belowEdge") || orientationN.equals("aboveEdge")) {
+          String orientationN = (String) abo.get(((Integer) connect.get(actualFaceConnect[i])).intValue());
+          if (orientationN.equals("below") || orientationN.equals("on") || orientationN.equals("belowEdge")
+              || orientationN.equals("aboveEdge")) {
             // node/point of the edge is below the (crack) segment
             String belowNode = new String();
             belowNode = actualFaceConnect[i];
             below.add(belowNode);
           }
-          if (orientationN.equals("above") || orientationN.equals("on")
-              || orientationN.equals("belowEdge") || orientationN.equals("aboveEdge")) {
+          if (orientationN.equals("above") || orientationN.equals("on") || orientationN.equals("belowEdge")
+              || orientationN.equals("aboveEdge")) {
             // node/point of the edge is above the (crack) segment
             String aboveNode = new String();
             aboveNode = actualFaceConnect[i];
@@ -443,8 +448,7 @@ public class Partitioning2D implements java.io.Serializable {
 
       while (itO.hasNext()) {
         String orientationN = (String) itO.next();
-        if (orientationN.equals("on") || orientationN.equals("belowEdge")
-            || orientationN.equals("aboveEdge")) {
+        if (orientationN.equals("on") || orientationN.equals("belowEdge") || orientationN.equals("aboveEdge")) {
           unsorted.add(connectMirror.get(counter));
         }
         counter++;
@@ -530,14 +534,12 @@ public class Partitioning2D implements java.io.Serializable {
         xyzVector = (double[]) coord.get(counter);
         String nodeCon = connectMirror.get(counter);
         if (centroidConnect.contains(nodeCon)) {
-          if (ori.equals("below") || ori.equals("on") || ori.equals("belowEdge")
-              || ori.equals("aboveEdge")) {
+          if (ori.equals("below") || ori.equals("on") || ori.equals("belowEdge") || ori.equals("aboveEdge")) {
             for (i = 0, nbbelow++; i < 3; i++) {
               belowCentroid[i] += xyzVector[i];
             }
           }
-          if (ori.equals("above") || ori.equals("on") || ori.equals("aboveEdge")
-              || ori.equals("belowEdge")) {
+          if (ori.equals("above") || ori.equals("on") || ori.equals("aboveEdge") || ori.equals("belowEdge")) {
             for (i = 0, nbabove++; i < 3; i++) {
               aboveCentroid[i] += xyzVector[i];
             }
@@ -650,8 +652,10 @@ public class Partitioning2D implements java.io.Serializable {
   // double vecdotvec(double vec1[3], double vec2[3]);
   //
   /**
-   * @param vec1 double[]
-   * @param vec2 double[]
+   * @param vec1
+   *          double[]
+   * @param vec2
+   *          double[]
    * @return dot product
    */
   protected double vecdotvec(double[] vec1, double[] vec2) {
@@ -667,11 +671,16 @@ public class Partitioning2D implements java.io.Serializable {
   // m[3]);
   //
   /**
-   * @param px double
-   * @param py double
-   * @param pz double
-   * @param p double[]
-   * @param m double[]
+   * @param px
+   *          double
+   * @param py
+   *          double
+   * @param pz
+   *          double
+   * @param p
+   *          double[]
+   * @param m
+   *          double[]
    * @return String
    */
   protected String onAboveOrBelow(double px, double py, double pz, double[] p, double[] m) {
@@ -695,18 +704,26 @@ public class Partitioning2D implements java.io.Serializable {
   // double p0[3], double m[3]);
   //
   /**
-   * @param p1x double
-   * @param p1y double
-   * @param p1z double
-   * @param p2x double
-   * @param p2y double
-   * @param p2z double
-   * @param p0 double[]
-   * @param m double~[]
+   * @param p1x
+   *          double
+   * @param p1y
+   *          double
+   * @param p1z
+   *          double
+   * @param p2x
+   *          double
+   * @param p2y
+   *          double
+   * @param p2z
+   *          double
+   * @param p0
+   *          double[]
+   * @param m
+   *          double~[]
    * @return true or false
    */
-  protected boolean lineIntersection(double p1x, double p1y, double p1z, double p2x, double p2y,
-      double p2z, double[] p0, double[] m) {
+  protected boolean lineIntersection(double p1x, double p1y, double p1z, double p2x, double p2y, double p2z,
+      double[] p0, double[] m) {
 
     // point of intersection of a line (p1,p2) and a GxElement_c
     // parametric representation of a line: p1 + t*(p2 - p1), where t = [0,1] if
@@ -838,7 +855,8 @@ public class Partitioning2D implements java.io.Serializable {
   }
 
   /**
-   * @param partitioned the partitioned to set
+   * @param partitioned
+   *          the partitioned to set
    */
   public void setPartitioned(boolean partitioned) {
     this.partitioned = partitioned;
@@ -856,7 +874,8 @@ public class Partitioning2D implements java.io.Serializable {
   /**
    * Set the double to pointX.
    * 
-   * @param pointX the pointX to set
+   * @param pointX
+   *          the pointX to set
    */
   public void setPointX(double pointX) {
     this.pointX = pointX;
@@ -874,7 +893,8 @@ public class Partitioning2D implements java.io.Serializable {
   /**
    * Set the double to pointY.
    * 
-   * @param pointY the pointY to set
+   * @param pointY
+   *          the pointY to set
    */
   public void setPointY(double pointY) {
     this.pointY = pointY;
@@ -892,7 +912,8 @@ public class Partitioning2D implements java.io.Serializable {
   /**
    * Set the double to pointZ.
    * 
-   * @param pointZ the pointZ to set
+   * @param pointZ
+   *          the pointZ to set
    */
   public void setPointZ(double pointZ) {
     this.pointZ = pointZ;
@@ -901,7 +922,8 @@ public class Partitioning2D implements java.io.Serializable {
   /**
    * Set the List<List<String>> to subElementsConnectAboveCrack.
    * 
-   * @param subElementsConnectAboveCrack the subElementsConnectAboveCrack to set
+   * @param subElementsConnectAboveCrack
+   *          the subElementsConnectAboveCrack to set
    */
   public void setSubElementsConnectAboveCrack(List<List<String>> subElementsConnectAboveCrack) {
     this.subElementsConnectAboveCrack = subElementsConnectAboveCrack;
@@ -910,7 +932,8 @@ public class Partitioning2D implements java.io.Serializable {
   /**
    * Set the List<List<String>> to subElementsConnectBelowCrack.
    * 
-   * @param subElementsConnectBelowCrack the subElementsConnectBelowCrack to set
+   * @param subElementsConnectBelowCrack
+   *          the subElementsConnectBelowCrack to set
    */
   public void setSubElementsConnectBelowCrack(List<List<String>> subElementsConnectBelowCrack) {
     this.subElementsConnectBelowCrack = subElementsConnectBelowCrack;
@@ -919,7 +942,8 @@ public class Partitioning2D implements java.io.Serializable {
   /**
    * Set the List<List<double[]>> to subElementsCoordsAboveCrack.
    * 
-   * @param subElementsCoordsAboveCrack the subElementsCoordsAboveCrack to set
+   * @param subElementsCoordsAboveCrack
+   *          the subElementsCoordsAboveCrack to set
    */
   public void setSubElementsCoordsAboveCrack(List<List<double[]>> subElementsCoordsAboveCrack) {
     this.subElementsCoordsAboveCrack = subElementsCoordsAboveCrack;
@@ -928,7 +952,8 @@ public class Partitioning2D implements java.io.Serializable {
   /**
    * Set the List<List<double[]>> to subElementsCoordsBelowCrack.
    * 
-   * @param subElementsCoordsBelowCrack the subElementsCoordsBelowCrack to set
+   * @param subElementsCoordsBelowCrack
+   *          the subElementsCoordsBelowCrack to set
    */
   public void setSubElementsCoordsBelowCrack(List<List<double[]>> subElementsCoordsBelowCrack) {
     this.subElementsCoordsBelowCrack = subElementsCoordsBelowCrack;
