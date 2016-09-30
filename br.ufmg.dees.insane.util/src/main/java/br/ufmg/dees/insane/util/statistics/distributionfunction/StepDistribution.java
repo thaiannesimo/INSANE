@@ -53,7 +53,8 @@ public class StepDistribution extends DistributionFunction {
   /**
    * The method returns the alpha value.
    * 
-   * @param point the parameter distance from the "origin" point.
+   * @param point
+   *          the parameter distance from the "origin" point.
    * @return the alhpa value.
    */
   public double getValue(IPoint3d point) {
@@ -93,8 +94,8 @@ public class StepDistribution extends DistributionFunction {
     this.setConstant(parameters[0]);
     this.setDiml(parameters[1]);
     System.out.println(this.getClass().getSimpleName());
-    System.out.println(" a constante é " + parameters[0]);
-    System.out.println(" o L  é " + parameters[1]);
+    System.out.println(" a constante Ã© " + parameters[0]);
+    System.out.println(" o L  Ã© " + parameters[1]);
 
   }
 }

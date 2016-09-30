@@ -31,7 +31,7 @@ import java.util.ArrayList;
 /**
  * A class representing a IntegrationPoint.
  * 
- * @author Marcelo Lucas, Roque Pitangueira, Jo„o Felipe Melo
+ * @author Marcelo Lucas, Roque Pitangueira, Jo√£o Felipe Melo
  * @since May 2004
  */
 public class IntegrationPoint {
@@ -58,8 +58,10 @@ public class IntegrationPoint {
   /**
    * Returns the gaussCoord of this IntegrationPoint.
    * 
-   * @param a The integration order which this IntegrationPoint will be used.
-   * @param b The number of AreaGaussPoint.
+   * @param a
+   *          The integration order which this IntegrationPoint will be used.
+   * @param b
+   *          The number of AreaGaussPoint.
    * @return the gaussCoord of this IntegrationPoint.
    */
   public double getCoord(int a, int b) {
@@ -69,8 +71,10 @@ public class IntegrationPoint {
   /**
    * Returns the weight of this IntegrationPoint.
    * 
-   * @param a The integration order which this IntegrationPoint will be used.
-   * @param b The number of AreaGaussPoint.
+   * @param a
+   *          The integration order which this IntegrationPoint will be used.
+   * @param b
+   *          The number of AreaGaussPoint.
    * @return the weight of this IntegrationPoint.
    */
   public double getWeight(int a, int b) {
@@ -85,7 +89,8 @@ public class IntegrationPoint {
   }
 
   /**
-   * @param gaussCoords the gaussCoords to set
+   * @param gaussCoords
+   *          the gaussCoords to set
    */
   public void setGaussCoords(double[][] gaussCoords) {
     this.gaussCoords = gaussCoords;
@@ -99,14 +104,16 @@ public class IntegrationPoint {
   }
 
   /**
-   * @param gaussWeights the gaussWeights to set
+   * @param gaussWeights
+   *          the gaussWeights to set
    */
   public void setGaussWeights(double[][] gaussWeights) {
     this.gaussWeights = gaussWeights;
   }
 
   /**
-   * @param type The type instance to create.
+   * @param type
+   *          The type instance to create.
    * @return The instance asked.
    */
   public static IntegrationPoint createInstance(int type) {
@@ -147,7 +154,8 @@ public class IntegrationPoint {
    * Returns an object GaussPoint or GaussLobattoPoint for ParametricElement.Bar
    * Elements.
    * 
-   * @param integrationPointType 0 for GaussPoint, 2 for GaussLobattoPoint.
+   * @param integrationPointType
+   *          0 for GaussPoint, 2 for GaussLobattoPoint.
    * @return GaussPoint or GaussLobattoPoint object.
    */
   public static IntegrationPoint createBarIntegrationPoints(int integrationPointType) {
@@ -169,11 +177,16 @@ public class IntegrationPoint {
   /**
    * Fills ArrayLists with integration points and weights.
    * 
-   * @param iNumberNaturalCoords The number of natural coordinates.
-   * @param integrationOrder The integration order to be used.
-   * @param integrationPointType The type of integration point to be used.
-   * @param gaussPoints An arraylist with the integration points.
-   * @param gaussWeights An arraylist with the integration weights.
+   * @param iNumberNaturalCoords
+   *          The number of natural coordinates.
+   * @param integrationOrder
+   *          The integration order to be used.
+   * @param integrationPointType
+   *          The type of integration point to be used.
+   * @param gaussPoints
+   *          An arraylist with the integration points.
+   * @param gaussWeights
+   *          An arraylist with the integration weights.
    */
   public static void fillArrayWithIntegrationPoints(int iNumberNaturalCoords, int integrationOrder,
       int integrationPointType, ArrayList<double[]> gaussPoints, ArrayList<Double> gaussWeights) {

@@ -62,8 +62,10 @@ public class Segment implements java.io.Serializable {
   /**
    * The constructor of this Line with parameters.
    * 
-   * @param firstPoint The first point of this Segment.
-   * @param secondPoint The second point of this Segment.
+   * @param firstPoint
+   *          The first point of this Segment.
+   * @param secondPoint
+   *          The second point of this Segment.
    */
   public Segment(IPoint3d firstPoint, IPoint3d secondPoint) {
     this.firstPoint = firstPoint;
@@ -91,7 +93,8 @@ public class Segment implements java.io.Serializable {
   }
 
   /**
-   * @param firstPoint The firstPoint to set.
+   * @param firstPoint
+   *          The firstPoint to set.
    */
   public void setFirstPoint(IPoint3d firstPoint) {
     this.firstPoint = firstPoint;
@@ -105,7 +108,8 @@ public class Segment implements java.io.Serializable {
   }
 
   /**
-   * @param secondPoint The secondPoint to set.
+   * @param secondPoint
+   *          The secondPoint to set.
    */
   public void setSecondPoint(IPoint3d secondPoint) {
     this.secondPoint = secondPoint;
@@ -119,7 +123,8 @@ public class Segment implements java.io.Serializable {
   }
 
   /**
-   * @param vector The vector to set.
+   * @param vector
+   *          The vector to set.
    */
   public void setVector(IPoint3d vector) {
     this.vector = vector;
@@ -129,7 +134,8 @@ public class Segment implements java.io.Serializable {
    * Returns True if there is intersection between provided Line l and this
    * Segment or False if there isn't intersection.
    * 
-   * @param l The provided Line for test intersection with this Segment.
+   * @param l
+   *          The provided Line for test intersection with this Segment.
    * @return True if there is intersection between provided Line l and this
    *         Segment or False if there isn't intersection.
    */
@@ -172,13 +178,13 @@ public class Segment implements java.io.Serializable {
    * Returns True if there is intersection between provided Segment s and this
    * Segment or False if there isn't intersection.
    * 
-   * @param s The provided Segment for test intersection with this Segment.
+   * @param s
+   *          The provided Segment for test intersection with this Segment.
    * @return True if there is intersection between provided Segment s and this
    *         Segment or False if there isn't intersection.
    */
   public boolean intersects(Segment s) {
-    if ((this.getVector().getX() * s.getVector().getY())
-        - (s.getVector().getX() * this.getVector().getY()) == 0) {
+    if ((this.getVector().getX() * s.getVector().getY()) - (s.getVector().getX() * this.getVector().getY()) == 0) {
       return false;
     } else {
       IMatrix m = new IMatrix(2, 2);
@@ -199,8 +205,7 @@ public class Segment implements java.io.Serializable {
       // IVector fac = m.inverse().mul(v);
 
       boolean res = false;
-      if (((fac.getElement(0) < 1 && fac.getElement(0) > 0)
-          && (fac.getElement(1) < 1 && fac.getElement(1) > 0))) {
+      if (((fac.getElement(0) < 1 && fac.getElement(0) > 0) && (fac.getElement(1) < 1 && fac.getElement(1) > 0))) {
         res = true;
       } else {
         res = false;
@@ -214,7 +219,8 @@ public class Segment implements java.io.Serializable {
    * Returns True if the provided point p is on this Segment or False if it
    * isn't.
    * 
-   * @param p The provided point for positioning test with this Segment.
+   * @param p
+   *          The provided point for positioning test with this Segment.
    * @return True if the provided point p is on this Segment or False if it
    *         isn't.
    */
@@ -239,7 +245,8 @@ public class Segment implements java.io.Serializable {
    * Returns the intersection point between provided Line l and this Segment if
    * exists intersection between them.
    * 
-   * @param l The provided Line that intersects this Segment.
+   * @param l
+   *          The provided Line that intersects this Segment.
    * @return The intersection point between provided Line l and this Segment if
    *         exists intersection between them.
    */
@@ -273,7 +280,8 @@ public class Segment implements java.io.Serializable {
    * Returns the intersection point between provided Segment s and this Segment
    * if exists intersection between them.
    * 
-   * @param s The provided Segment that intersects this Segment.
+   * @param s
+   *          The provided Segment that intersects this Segment.
    * @return The intersection point between provided Segment s and this Segment
    *         if exists intersection between them.
    */
@@ -310,9 +318,12 @@ public class Segment implements java.io.Serializable {
    * Returns True if the provided IPoint3d test is aligned with segment formed
    * by IPoint3d p0 and IPoint3d p1 and False if it isn't.
    * 
-   * @param test The provided point for alignment test.
-   * @param p0 The first point of provided segment.
-   * @param p1 The second point of provided segment.
+   * @param test
+   *          The provided point for alignment test.
+   * @param p0
+   *          The first point of provided segment.
+   * @param p1
+   *          The second point of provided segment.
    * @return True if the provided IPoint3d test is aligned with segment formed
    *         by IPoint3d p0 and IPoint3d p1 and False if it isn't.
    */
@@ -330,7 +341,8 @@ public class Segment implements java.io.Serializable {
   /**
    * Returns True if the input segment in on this segment, false otherwise.
    * 
-   * @param s The segment to be tested.
+   * @param s
+   *          The segment to be tested.
    * @return Whether the input segment is on this segment.
    */
   public boolean isOn(Segment s) {
@@ -344,7 +356,8 @@ public class Segment implements java.io.Serializable {
    * Returns true if this Segment is coincidental with provided Segment s and
    * false if it isn't.
    * 
-   * @param s The provided Segment for coincidence test with this Segment.
+   * @param s
+   *          The provided Segment for coincidence test with this Segment.
    * @return True if this Segment is coincidental with provided Segment s and
    *         false if it isn't.
    */
@@ -376,8 +389,7 @@ public class Segment implements java.io.Serializable {
    */
   public IVector getUnitaryVector() {
     double norm = this.firstPoint.distance(this.secondPoint);
-    IPoint3d uVector = new IPoint3d(this.vector.getX() / norm, this.vector.getY() / norm,
-        this.vector.getZ() / norm);
+    IPoint3d uVector = new IPoint3d(this.vector.getX() / norm, this.vector.getY() / norm, this.vector.getZ() / norm);
     IVector unitaryVector = uVector.toVector();
     return unitaryVector;
   }
@@ -436,9 +448,12 @@ public class Segment implements java.io.Serializable {
    * defined by (a,b). Reference: Computational Geometry in C by J. O'Rourke
    * 1993 (pp. 31)
    * 
-   * @param a the points to be tested.
-   * @param b the points to be tested.
-   * @param c the points to be tested.
+   * @param a
+   *          the points to be tested.
+   * @param b
+   *          the points to be tested.
+   * @param c
+   *          the points to be tested.
    * @return true if strictly ccw.
    */
   public boolean left(IPoint3d a, IPoint3d b, IPoint3d c) {
@@ -451,8 +466,10 @@ public class Segment implements java.io.Serializable {
    * defined by (a,b). Reference: Computational Geometry in C by J. O'Rourke
    * 1993 (pp. 31)
    * 
-   * @param ab a segment
-   * @param c the point to be tested.
+   * @param ab
+   *          a segment
+   * @param c
+   *          the point to be tested.
    * @return true if strictly ccw.
    */
   public boolean left(Segment ab, IPoint3d c) {
@@ -465,7 +482,8 @@ public class Segment implements java.io.Serializable {
    * defined by (a,b). Reference: Computational Geometry in C by J. O'Rourke
    * 1993 (pp. 31)
    * 
-   * @param c the point to be tested.
+   * @param c
+   *          the point to be tested.
    * @return true if strictly ccw.
    */
   public boolean left(IPoint3d c) {
@@ -478,9 +496,12 @@ public class Segment implements java.io.Serializable {
    * defined by (a,b). Reference: Computational Geometry in C by J. O'Rourke
    * 1993 (pp. 31) WARNING: floating-point arithmetic could be a headache here.
    * 
-   * @param a the points to be tested.
-   * @param b the points to be tested.
-   * @param c the points to be tested.
+   * @param a
+   *          the points to be tested.
+   * @param b
+   *          the points to be tested.
+   * @param c
+   *          the points to be tested.
    * @return true if ccw or c is on ab.
    */
   public boolean leftOn(IPoint3d a, IPoint3d b, IPoint3d c) {
@@ -493,8 +514,10 @@ public class Segment implements java.io.Serializable {
    * defined by (a,b). Reference: Computational Geometry in C by J. O'Rourke
    * 1993 (pp. 31) WARNING: floating-point arithmetic could be a headache here.
    * 
-   * @param ab a segment
-   * @param c the point to be tested.
+   * @param ab
+   *          a segment
+   * @param c
+   *          the point to be tested.
    * @return true if ccw or c is on ab.
    */
   public boolean leftOn(Segment ab, IPoint3d c) {
@@ -507,7 +530,8 @@ public class Segment implements java.io.Serializable {
    * defined by (a,b). Reference: Computational Geometry in C by J. O'Rourke
    * 1993 (pp. 31) WARNING: floating-point arithmetic could be a headache here.
    * 
-   * @param c the point to be tested.
+   * @param c
+   *          the point to be tested.
    * @return true if ccw or c is on ab.
    */
   public boolean leftOn(IPoint3d c) {
@@ -519,9 +543,12 @@ public class Segment implements java.io.Serializable {
    * Computational Geometry in C by J. O'Rourke 1993 (pp. 31) WARNING:
    * floating-point arithmetic could be a headache here.
    * 
-   * @param a the points to be tested.
-   * @param b the points to be tested.
-   * @param c the points to be tested.
+   * @param a
+   *          the points to be tested.
+   * @param b
+   *          the points to be tested.
+   * @param c
+   *          the points to be tested.
    * @return true if c is on ab.
    */
   public boolean collinear(IPoint3d a, IPoint3d b, IPoint3d c) {
@@ -533,8 +560,10 @@ public class Segment implements java.io.Serializable {
    * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 31)
    * WARNING: floating-point arithmetic could be a headache here.
    * 
-   * @param ab a segment
-   * @param c the point to be tested.
+   * @param ab
+   *          a segment
+   * @param c
+   *          the point to be tested.
    * @return true if c is on ab.
    */
   public boolean collinear(Segment ab, IPoint3d c) {
@@ -546,7 +575,8 @@ public class Segment implements java.io.Serializable {
    * collinear. Reference: Computational Geometry in C by J. O'Rourke 1993 (pp.
    * 31) WARNING: floating-point arithmetic could be a headache here.
    * 
-   * @param c the point to be tested.
+   * @param c
+   *          the point to be tested.
    * @return true if c is on this segment.
    */
   public boolean collinear(IPoint3d c) {
@@ -558,9 +588,12 @@ public class Segment implements java.io.Serializable {
    * Computational Geometry in C by J. O'Rourke 1993 (pp. 26) WARNING:
    * floating-point arithmetic could be a headache here.
    * 
-   * @param a the points to be tested.
-   * @param b the points to be tested.
-   * @param c the points to be tested.
+   * @param a
+   *          the points to be tested.
+   * @param b
+   *          the points to be tested.
+   * @param c
+   *          the points to be tested.
    * @return Twice the area of triangle (a,b,c). Positive if (a,b,c) is ccw
    *         oriented; Negative if (a,b,c) is cw oriented.
    */
@@ -593,8 +626,10 @@ public class Segment implements java.io.Serializable {
    * Computational Geometry in C by J. O'Rourke 1993 (pp. 26) WARNING:
    * floating-point arithmetic could be a headache here.
    * 
-   * @param ab a segment
-   * @param c the third point
+   * @param ab
+   *          a segment
+   * @param c
+   *          the third point
    * @return Twice the area of triangle (a,b,c). Positive if (a,b,c) is ccw
    *         oriented; Negative if (a,b,c) is cw oriented.
    */
@@ -607,7 +642,8 @@ public class Segment implements java.io.Serializable {
    * Computational Geometry in C by J. O'Rourke 1993 (pp. 26) WARNING:
    * floating-point arithmetic could be a headache here.
    * 
-   * @param c the third point
+   * @param c
+   *          the third point
    * @return Twice the area of triangle (a,b,c). Positive if (a,b,c) is ccw
    *         oriented; Negative if (a,b,c) is cw oriented.
    */
@@ -621,10 +657,14 @@ public class Segment implements java.io.Serializable {
    * using strict leftness. Reference: Computational Geometry in C by J.
    * O'Rourke 1993 (pp. 32)
    * 
-   * @param a the initial point of ab segment.
-   * @param b the final points of ab segment.
-   * @param c the initial point of cd segment.
-   * @param d the final points of cd segment.
+   * @param a
+   *          the initial point of ab segment.
+   * @param b
+   *          the final points of ab segment.
+   * @param c
+   *          the initial point of cd segment.
+   * @param d
+   *          the final points of cd segment.
    * @return true iff ab properly intesects cd
    */
   public boolean properIntersection(IPoint3d a, IPoint3d b, IPoint3d c, IPoint3d d) {
@@ -642,13 +682,14 @@ public class Segment implements java.io.Serializable {
    * using strict leftness. Reference: Computational Geometry in C by J.
    * O'Rourke 1993 (pp. 32)
    * 
-   * @param ab segment
-   * @param cd segment
+   * @param ab
+   *          segment
+   * @param cd
+   *          segment
    * @return true iff ab properly intesects cd
    */
   public boolean properIntersection(Segment ab, Segment cd) {
-    return properIntersection(ab.getFirstPoint(), ab.getSecondPoint(), cd.getFirstPoint(),
-        cd.getSecondPoint());
+    return properIntersection(ab.getFirstPoint(), ab.getSecondPoint(), cd.getFirstPoint(), cd.getSecondPoint());
   }
 
   /**
@@ -657,12 +698,12 @@ public class Segment implements java.io.Serializable {
    * intersection is ensured by using strict leftness. Reference: Computational
    * Geometry in C by J. O'Rourke 1993 (pp. 32)
    * 
-   * @param cd segment
+   * @param cd
+   *          segment
    * @return true iff this segment properly intesects segment cd.
    */
   public boolean properIntersection(Segment cd) {
-    return properIntersection(this.getFirstPoint(), this.getSecondPoint(), cd.getFirstPoint(),
-        cd.getSecondPoint());
+    return properIntersection(this.getFirstPoint(), this.getSecondPoint(), cd.getFirstPoint(), cd.getSecondPoint());
   }
 
   /**
@@ -670,8 +711,10 @@ public class Segment implements java.io.Serializable {
    * negated to ensure that they are 0/1 values. Reference: Computational
    * Geometry in C by J. O'Rourke 1993 (pp. 49)
    * 
-   * @param x first boolean argument
-   * @param y second boolean argument
+   * @param x
+   *          first boolean argument
+   * @param y
+   *          second boolean argument
    * @return true iff exactly one argument is true
    */
   public boolean xor(boolean x, boolean y) {
@@ -683,9 +726,12 @@ public class Segment implements java.io.Serializable {
    * segment (ab). Reference: Computational Geometry in C by J. O'Rourke 1993
    * (pp. 34)
    * 
-   * @param a the points to be tested.
-   * @param b the points to be tested.
-   * @param c the points to be tested.
+   * @param a
+   *          the points to be tested.
+   * @param b
+   *          the points to be tested.
+   * @param c
+   *          the points to be tested.
    * @return true iff (a,b,c) are collinear and point c lies on the closed
    *         segment (ab).
    */
@@ -695,11 +741,9 @@ public class Segment implements java.io.Serializable {
     }
 
     if (a.getX() != b.getX()) {
-      return ((a.getX() <= c.getX()) && (c.getX() <= b.getX())
-          || (a.getX() >= c.getX()) && (c.getX() >= b.getX()));
+      return ((a.getX() <= c.getX()) && (c.getX() <= b.getX()) || (a.getX() >= c.getX()) && (c.getX() >= b.getX()));
     } else {
-      return ((a.getY() <= c.getY()) && (c.getY() <= b.getY())
-          || (a.getY() >= c.getY()) && (c.getY() >= b.getY()));
+      return ((a.getY() <= c.getY()) && (c.getY() <= b.getY()) || (a.getY() >= c.getY()) && (c.getY() >= b.getY()));
     }
     // if ab is not vrtical, check betweenness
   }
@@ -709,8 +753,10 @@ public class Segment implements java.io.Serializable {
    * segment (ab). Reference: Computational Geometry in C by J. O'Rourke 1993
    * (pp. 34)
    * 
-   * @param ab segment ab
-   * @param c point c
+   * @param ab
+   *          segment ab
+   * @param c
+   *          point c
    * @return true iff (a,b,c) are collinear and point c lies on the closed
    *         segment (ab).
    */
@@ -723,7 +769,8 @@ public class Segment implements java.io.Serializable {
    * segment (ab). Reference: Computational Geometry in C by J. O'Rourke 1993
    * (pp. 34)
    * 
-   * @param c point c
+   * @param c
+   *          point c
    * @return true iff (a,b,c) are collinear and point c lies on the closed
    *         segment (ab).
    */
@@ -735,10 +782,14 @@ public class Segment implements java.io.Serializable {
    * Returns true iff segments ab and cd intersect, properly or improperly.
    * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 35)
    * 
-   * @param a the initial point of ab segment.
-   * @param b the final points of ab segment.
-   * @param c the initial point of cd segment.
-   * @param d the final points of cd segment.
+   * @param a
+   *          the initial point of ab segment.
+   * @param b
+   *          the final points of ab segment.
+   * @param c
+   *          the initial point of cd segment.
+   * @param d
+   *          the final points of cd segment.
    * 
    * @return true iff segments ab and cd intersect, properly or improperly
    */
@@ -758,9 +809,12 @@ public class Segment implements java.io.Serializable {
    * Returns true iff segments ab and cd intersect, properly or improperly.
    * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 35)
    * 
-   * @param ab segment ab
-   * @param c points c
-   * @param d points d
+   * @param ab
+   *          segment ab
+   * @param c
+   *          points c
+   * @param d
+   *          points d
    * @return true iff segments ab and cd intersect, properly or improperly
    */
   public boolean intersect(Segment ab, IPoint3d c, IPoint3d d) {
@@ -771,13 +825,14 @@ public class Segment implements java.io.Serializable {
    * Returns true iff segments ab and cd intersect, properly or improperly.
    * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 35)
    * 
-   * @param ab segment ab
-   * @param cd segment cd
+   * @param ab
+   *          segment ab
+   * @param cd
+   *          segment cd
    * @return true iff segments ab and cd intersect, properly or improperly
    */
   public boolean intersect(Segment ab, Segment cd) {
-    return intersect(ab.getFirstPoint(), ab.getSecondPoint(), cd.getFirstPoint(),
-        cd.getSecondPoint());
+    return intersect(ab.getFirstPoint(), ab.getSecondPoint(), cd.getFirstPoint(), cd.getSecondPoint());
   }
 
   /**
@@ -785,7 +840,8 @@ public class Segment implements java.io.Serializable {
    * improperly. Reference: Computational Geometry in C by J. O'Rourke 1993 (pp.
    * 35)
    * 
-   * @param cd segment cd
+   * @param cd
+   *          segment cd
    * @return true iff segments ab and cd intersect, properly or improperly
    */
   public boolean intersect(Segment cd) {

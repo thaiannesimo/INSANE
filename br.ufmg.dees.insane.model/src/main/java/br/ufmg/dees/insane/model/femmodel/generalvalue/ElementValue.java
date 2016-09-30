@@ -35,7 +35,7 @@ import java.util.ListIterator;
 
 /**
  * A class representing a distributed restraint.<br>
- * @author  Felício Barros, Phillipe Alves, Roque Pitangueira
+ * @author  Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since  May 2011
  */
 public abstract class ElementValue implements java.io.Serializable {

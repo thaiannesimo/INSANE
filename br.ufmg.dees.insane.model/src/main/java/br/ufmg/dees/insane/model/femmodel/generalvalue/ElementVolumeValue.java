@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Tetra4;
 
 /**
  * A class representing a distributed value.<br>
- * @author Felício Barros, Phillipe Alves, Roque Pitangueira
+ * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since  May 2011
  */
 public class ElementVolumeValue extends ElementValue implements java.io.Serializable {

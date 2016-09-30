@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 /**
  * A class representing Plane Strain for hp Cloud method.
  * 
- * @author Hudson C. Reis Pereira, Felício Bruzzi Barros, Roque L S Pitangueira
+ * @author Hudson C. Reis Pereira, Felicio Bruzzi Barros, Roque L S Pitangueira
  * @since 10/01/2015
  * @version 10/01/2015, last modified 01 de 2015
  */

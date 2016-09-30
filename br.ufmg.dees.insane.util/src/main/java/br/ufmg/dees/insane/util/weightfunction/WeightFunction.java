@@ -54,7 +54,8 @@ public abstract class WeightFunction implements Serializable {
   /**
    * Sets the label of this function.
    * 
-   * @param aux the set label.
+   * @param aux
+   *          the set label.
    */
   public void setLabel(String aux) {
     label = aux;
@@ -76,7 +77,8 @@ public abstract class WeightFunction implements Serializable {
   /**
    * Sets alpha, the scaling parameter.
    * 
-   * @param alpha the scaling parameter.
+   * @param alpha
+   *          the scaling parameter.
    */
 
   public void setAlpha(double alpha) {
@@ -99,7 +101,8 @@ public abstract class WeightFunction implements Serializable {
   /**
    * Sets beta, the shape parameter.
    * 
-   * @param betaR the ray parameter.
+   * @param betaR
+   *          the ray parameter.
    */
 
   public void setBeta(double betaR) {
@@ -109,7 +112,8 @@ public abstract class WeightFunction implements Serializable {
   /**
    * Calculates the weight function value at the given point r.
    * 
-   * @param r r=abs(x-xI)/ds, where ds = alpha * dmax.
+   * @param r
+   *          r=abs(x-xI)/ds, where ds = alpha * dmax.
    * @return the value w(r)
    */
   public abstract double getValue(double r);
@@ -117,7 +121,8 @@ public abstract class WeightFunction implements Serializable {
   /**
    * Calculates the first derivative at the given point r.
    * 
-   * @param r r=abs(x-xI)/ds, where ds = alpha * dmax.
+   * @param r
+   *          r=abs(x-xI)/ds, where ds = alpha * dmax.
    * @return the value of dwdr(r)
    */
   public abstract double getFirstDerivativeValue(double r);

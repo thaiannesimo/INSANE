@@ -23,21 +23,24 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.util.documentation;
 
 import java.util.HashMap;
 
 /**
  * An interface for the documentation of a Class in the INSANE system.
+ * 
  * @author Pitangueira, Roque Luiz
  * @since 21.05.2011
  *
  */
 public interface Documentable {
-	
-	/**
-	 * @return a map of strings with the description of each input parameter of the class, as in file insane.dtd.
-	 * The key DESCRIPTION refers to the description of the class itself.
-	 */
-	HashMap<String, String> getDocument();
+
+  /**
+   * @return a map of strings with the description of each input parameter of
+   *         the class, as in file insane.dtd. The key DESCRIPTION refers to the
+   *         description of the class itself.
+   */
+  HashMap<String, String> getDocument();
 }

@@ -69,7 +69,7 @@ public abstract class CompositeElement extends ParametricElement {
 	/** The Integration Order of this Element. */
 	private int[] integrationOrder;
 	
-	/**construtor sem par‚metros. */
+	/**construtor sem par√¢metros. */
 	public CompositeElement() {
 		
 	integrationOrder = new int[3];

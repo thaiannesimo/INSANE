@@ -17,12 +17,6 @@
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
     </dependency>
-	<dependency>
-      <groupId>javahelp</groupId>
-      <artifactId>jh</artifactId>
-      <version>2.0_02</version>
-      <type>jar</type>
-    </dependency>
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
       <artifactId>commons</artifactId>

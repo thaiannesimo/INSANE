@@ -176,7 +176,10 @@ public class StatusBar extends JPanel implements InterfaceComponent {
     // this.add(BorderLayout.NORTH, textArea);
   }
 
-  /** {@inheritDoc} */
+  /*
+   * @inheritDoc(non-Javadoc)
+   * @see br.ufmg.dees.insane.commons.view.InterfaceComponent#setAllLabels(java.util.Locale)
+   */
   public void setAllLabels(Locale currentLocale) {
     ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichFull",
         currentLocale);
@@ -195,6 +198,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
   }
 
   /**
+   * getTextArea().
    * @return the TextArea;
    */
   public TextAreaPanel getTextArea() {
@@ -323,8 +327,8 @@ public class StatusBar extends JPanel implements InterfaceComponent {
       this.mesh.setSelected(true);
       this.attb.setEnabled(true);
       this.attb.setSelected(false);
-      this.proc.setEnabled(false); // REVISﾃO: true --> false
-      this.proc.setSelected(false); // REVISﾃO: true --> false
+      this.proc.setEnabled(false); // REVISﾃグ: true --> false
+      this.proc.setSelected(false); // REVISﾃグ: true --> false
       this.post.setEnabled(false);
       this.post.setSelected(false);
     } else if (module == InsaneConstants.MODULE_ATTRIBUTES) {
@@ -358,8 +362,8 @@ public class StatusBar extends JPanel implements InterfaceComponent {
       this.attb.setSelected(false);
       this.proc.setEnabled(false);
       this.proc.setSelected(false);
-      this.post.setEnabled(false); // REVISﾃO: true --> false
-      this.post.setSelected(false); // REVISﾃO: true --> false
+      this.post.setEnabled(false); // REVISﾃグ: true --> false
+      this.post.setSelected(false); // REVISﾃグ: true --> false
     }
 
   }

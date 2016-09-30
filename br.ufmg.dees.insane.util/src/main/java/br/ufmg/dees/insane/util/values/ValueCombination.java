@@ -53,7 +53,8 @@ public class ValueCombination implements Serializable {
   /**
    * This constructor.
    * 
-   * @param label the value combination label
+   * @param label
+   *          the value combination label
    */
   public ValueCombination(String label) {
     this.label = label;
@@ -67,7 +68,8 @@ public class ValueCombination implements Serializable {
   }
 
   /**
-   * @param label The label to set.
+   * @param label
+   *          The label to set.
    */
   public void setLabel(String label) {
     this.label = label;
@@ -88,7 +90,8 @@ public class ValueCombination implements Serializable {
   }
 
   /**
-   * @param a ValueCase label
+   * @param a
+   *          ValueCase label
    * @return value case with specified label
    */
   public ValueCase getValueCase(String a) {
@@ -104,14 +107,16 @@ public class ValueCombination implements Serializable {
   }
 
   /**
-   * @param lc ValueCase to add
+   * @param lc
+   *          ValueCase to add
    */
   public void add(ValueCase lc) {
     valueCases.add(lc);
   }
 
   /**
-   * @param l ValueCase to remove
+   * @param l
+   *          ValueCase to remove
    */
   public void remove(ValueCase l) {
     ValueCase lc;

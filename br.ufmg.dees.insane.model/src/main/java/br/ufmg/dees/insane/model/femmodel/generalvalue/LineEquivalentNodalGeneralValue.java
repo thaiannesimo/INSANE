@@ -34,7 +34,7 @@ import java.util.ListIterator;
 
 /**
  * A class to obtain the equivalente nodal values associated with a dual value prescribed in a line of an element.
- * @author Felício Barros, Phillipe Alves, Roque Pitangueira
+ * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since May 2011
  *
  */

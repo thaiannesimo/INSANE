@@ -31,7 +31,7 @@ import java.util.HashMap;
 /**
  * A class representing Damage Material.
  * See article: "Non-local damage mechanics with application to concrete" by Milan Jirasek (2004)
- *              in RFGC – 8/2004. Failure, Degradation and Instabilities, pages 683 to 707
+ *              in RFGC 8/2004. Failure, Degradation and Instabilities, pages 683 to 707
  * 
  * @author Samuel Silva Penna
  * @since 11/11/2015

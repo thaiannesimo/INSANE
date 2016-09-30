@@ -52,7 +52,8 @@ public class StringPointValues extends PointValues implements Serializable {
   /**
    * Constructs a StringPointValues as a copy of the given one.
    * 
-   * @param pv The StringPointValues to be copied.
+   * @param pv
+   *          The StringPointValues to be copied.
    */
   public StringPointValues(StringPointValues pv) {
     ArrayList<String> aux = new ArrayList<String>();

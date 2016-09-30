@@ -74,7 +74,7 @@ import java.util.TreeSet;
  * A class representing a Mesh Free Nodal Integration Cell, which is the 
  * integration domain of a node in nodal integration schemes.
  * 
- * @author  Breno Faria, Roque Pitangueira adapted by Hudson C. R. Pereira, Felício B. Barros. 
+ * @author  Breno Faria, Roque Pitangueira adapted by Hudson C. R. Pereira, Felicio B. Barros. 
  * @since jan 2015
  **/
 public class HpCloudNodalIntegrationCell extends  NodalIntegrationCell {
@@ -453,7 +453,7 @@ public class HpCloudNodalIntegrationCell extends  NodalIntegrationCell {
 		int ndf = 0;
 		while (nds.hasNext()) {
 			MfreeNode mfNode = (MfreeNode) nds.next();
-			ndf += mfNode.getNumberOfDegreesOfFreedom(); // retorna o numero de graus de liberdade dentro do domínio de suporte do nó
+			ndf += mfNode.getNumberOfDegreesOfFreedom(); // retorna o numero de graus de liberdade dentro do domÃ­nio de suporte do nÃ³
 		}					
 		//return this.getAnalysisModel().getNumberOfDOF(this.getSupportDomain().size());
 		return ndf;

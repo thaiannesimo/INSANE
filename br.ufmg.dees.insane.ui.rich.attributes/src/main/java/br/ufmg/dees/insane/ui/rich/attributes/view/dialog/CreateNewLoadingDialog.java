@@ -129,7 +129,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 
 					ConstantFunction function = new ConstantFunction();
 					function.setAmplitude(1.0);				
-					function.setLabel("Function-" + function.getAmplitude());	//REVIS√O: "Function-" + function.getAmplitude()
+					function.setLabel("Function-" + function.getAmplitude());	//REVIS√ÉO: "Function-" + function.getAmplitude()
 
 					loadCase.setScalarFunction(function);
 					

@@ -23,55 +23,68 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.util.geometricproperties;
 
-/** 
+/**
  * A interface representing GeometricProperties.
+ * 
  * @author Marcos Fonseca, Roque Pitangueira, Jamile Fuina
  * @since 22/11/2006
  */
 public interface GeometricProperties {
 
-	/** 
-	 * Returns the area of this Degeneration.
-	 * @return the area of this Degeneration.
-	 */
-	public double getArea();
+  /**
+   * Returns the area of this Degeneration.
+   * 
+   * @return the area of this Degeneration.
+   */
+  public double getArea();
 
-	/** 
-	 * Returns the inertia y of this Degeneration.
-	 * @return the inertia y of this Degeneration.
-	 */
-	public double getInertiaY();
+  /**
+   * Returns the inertia y of this Degeneration.
+   * 
+   * @return the inertia y of this Degeneration.
+   */
+  public double getInertiaY();
 
-	/** 
-	 * Returns the inertia z of this Degeneration.
-	 * @return the inertia z of this Degeneration.
-	 */
-	public double getInertiaZ();
+  /**
+   * Returns the inertia z of this Degeneration.
+   * 
+   * @return the inertia z of this Degeneration.
+   */
+  public double getInertiaZ();
 
-	/** 
-	 * Returns the inertia x of this Degeneration.
-	 * @return the inertia x of this Degeneration.
-	 */
-	public double getInertiaX();
+  /**
+   * Returns the inertia x of this Degeneration.
+   * 
+   * @return the inertia x of this Degeneration.
+   */
+  public double getInertiaX();
 
-	/** 
-	 * Returns the thickness of this Degeneration.
-	 * @return the thickness of this Degeneration.
-	 */
-	public double getThickness();
+  /**
+   * Returns the thickness of this Degeneration.
+   * 
+   * @return the thickness of this Degeneration.
+   */
+  public double getThickness();
 
-	/** 
-	 * Returns the form factor related to displament in y direction of this Degeneration.
-	 * @return the form factor related to displament in y direction of this Degeneration.
-	 */
-	public double getFormFactorY();
+  /**
+   * Returns the form factor related to displament in y direction of this
+   * Degeneration.
+   * 
+   * @return the form factor related to displament in y direction of this
+   *         Degeneration.
+   */
+  public double getFormFactorY();
 
-	/** 
-	 * Returns the form factor related to displament in z direction of this Degeneration.
-	 * @return the form factor related to displament in z direction of this Degeneration.
-	 */
-	public double getFormFactorZ();
+  /**
+   * Returns the form factor related to displament in z direction of this
+   * Degeneration.
+   * 
+   * @return the form factor related to displament in z direction of this
+   *         Degeneration.
+   */
+  public double getFormFactorZ();
 
 }

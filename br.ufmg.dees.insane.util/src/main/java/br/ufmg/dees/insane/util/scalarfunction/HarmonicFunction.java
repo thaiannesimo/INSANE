@@ -42,8 +42,7 @@ public class HarmonicFunction extends ScalarFunction implements java.io.Serializ
   /** {@inheritDoc} */
   @Override
   public double getValue(double aux) {
-    boolean isInValidInterval = (aux >= this.getStart()
-        && (aux <= this.getEnd() || this.getEnd() == 0));
+    boolean isInValidInterval = (aux >= this.getStart() && (aux <= this.getEnd() || this.getEnd() == 0));
     if (isInValidInterval) {
       return (this.getAmplitude() * Math.sin(frequency * aux + this.getPhaseAngle()));
     } else {
@@ -63,7 +62,8 @@ public class HarmonicFunction extends ScalarFunction implements java.io.Serializ
   /**
    * Sets the frequency of this function.
    * 
-   * @param aux the value to the frequency.
+   * @param aux
+   *          the value to the frequency.
    */
   public void setFrequency(double aux) {
     frequency = aux;

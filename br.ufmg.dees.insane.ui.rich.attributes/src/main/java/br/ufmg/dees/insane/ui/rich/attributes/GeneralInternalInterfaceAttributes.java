@@ -1955,7 +1955,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
       btnDiscontinuityList.setCommand(cmdDiscontinuityList);
       btnDiscontinuityList.addActionListener(this);
 
-      // Adiconando o bot„o F
+      // Adicionando o bot√£o F
       secmatToolBar.add(btnfunctions);
       setDimensionButtons(btnfunctions);
       btnfunctions.removeListeners();

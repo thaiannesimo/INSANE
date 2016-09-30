@@ -59,7 +59,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	private HashMap<String, Double> degenerationValues;
 
 	/**Constructs a Prescribed Degeneration. */
-	public PrescribedDegeneration() {									// Default: Secao (0.2 x 0.4)m²
+	public PrescribedDegeneration() {									// Default: Secao (0.2 x 0.4)m
 		this.degenerationValues = new HashMap<String, Double>(8);		// Default: espessura 1m
 		this.setDegenerationValues(Degeneration.AREA, 8e-2);
 		this.setDegenerationValues(Degeneration.FORM_FACTOR_Y, 0.0);

@@ -40,7 +40,7 @@ import java.util.ListIterator;
 /**
  * Class representing a GFEM model.
  * 
- * @author Felício Barros, Phillipe Alves, Roque Pitangueira
+ * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since March 2011
  */
 public class GFemModel extends FemModel {

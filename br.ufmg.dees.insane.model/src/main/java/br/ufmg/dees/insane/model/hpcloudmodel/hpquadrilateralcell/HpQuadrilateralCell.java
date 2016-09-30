@@ -60,7 +60,7 @@ import java.util.TreeSet;
 /**
  * A class representing a H-p Cloud Quadrilateral cell.
  * 
- * @author Hudson C. Reis Pereira, Felício Bruzzi Barros, Roque Pitangueira
+ * @author Hudson C. Reis Pereira, Felicio Bruzzi Barros, Roque Pitangueira
  * @since Jun 2014
  **/
 
@@ -745,7 +745,7 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
 				representation.setNaturalcoords(nc);
 				representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i) * ip.getWeight(this.getIntegrationOrder()[0] - 1, j));
 				
-				//Aqui é setado o analysis model da representation - Débora 11/08/2015 
+				//Aqui Ã© setado o analysis model da representation - DÃ©bora 11/08/2015 
 				representation.setAnalysisModel(this.getAnalysisModel());
 				
 				representation.setCm(this.getConstitutiveModel());

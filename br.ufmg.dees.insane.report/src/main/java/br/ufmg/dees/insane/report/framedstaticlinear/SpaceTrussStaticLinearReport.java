@@ -143,7 +143,7 @@ public class SpaceTrussStaticLinearReport extends Report {
   // tableCSs.addCell(getCell("Ix", true));
   // tableCSs.addCell(getCell("Iy", true));
   // tableCSs.addCell(getCell("Iz", true));
-  // tableCSs.addCell(getCell("√?rea", true));
+  // tableCSs.addCell(getCell("√Årea", true));
   // tableCSs.addCell(getCell("Material", true));
   // tableCSs.setHorizontalAlignment(Element.ALIGN_LEFT);
   // tableCSs.setWidthPercentage(6 * 16);

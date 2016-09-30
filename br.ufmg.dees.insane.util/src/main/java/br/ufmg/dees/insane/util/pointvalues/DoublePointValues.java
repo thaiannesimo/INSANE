@@ -52,7 +52,8 @@ public class DoublePointValues extends PointValues implements Serializable {
   /**
    * Constructs a DoublePointValues as a copy of the given one.
    * 
-   * @param pv The DoublePointValues to be copied.
+   * @param pv
+   *          The DoublePointValues to be copied.
    */
   public DoublePointValues(DoublePointValues pv) {
     ArrayList<Double> aux = new ArrayList<Double>();
@@ -157,8 +158,10 @@ public class DoublePointValues extends PointValues implements Serializable {
   /**
    * Adds a double at position i of the double[] of Point Values.
    * 
-   * @param i position
-   * @param d The double to add.
+   * @param i
+   *          position
+   * @param d
+   *          The double to add.
    */
   public void addDoublePointValue(int i, double d) {
     this.doublePointValue.add(i, d);
@@ -232,7 +235,8 @@ public class DoublePointValues extends PointValues implements Serializable {
   /**
    * Sums this DoublePointValues to the given one.
    * 
-   * @param dpv the DoublePointValues to be added.
+   * @param dpv
+   *          the DoublePointValues to be added.
    */
   public void add(DoublePointValues dpv) {
     for (int i = 0; i < this.getDoublePointValue().size(); i++) {
@@ -245,7 +249,8 @@ public class DoublePointValues extends PointValues implements Serializable {
   /**
    * Sets the values of this DoublePointValues.
    * 
-   * @param dpv the DoublePointValues containing the values to set.
+   * @param dpv
+   *          the DoublePointValues containing the values to set.
    */
   public void set(DoublePointValues dpv) {
     for (int i = 0; i < this.getDoublePointValue().size(); i++) {
@@ -257,7 +262,8 @@ public class DoublePointValues extends PointValues implements Serializable {
   /**
    * Scales this DoublePointValues.
    * 
-   * @param a the scaling factor
+   * @param a
+   *          the scaling factor
    */
   public void scale(double a) {
     for (int i = 0; i < this.getDoublePointValue().size(); i++) {

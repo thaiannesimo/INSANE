@@ -272,8 +272,8 @@ public class FillHEDSFromNodesData {
                   }
                 } // end of Read "<Displacements ...>"
 
-                // Tentativa de ler valores nodais para o método sem malha com
-                // integração nodal SCNI. Código incompleto.
+                // Tentativa de ler valores nodais para o mÃ©todo sem malha com
+                // integraÃ§Ã£o nodal SCNI. CÃ³digo incompleto.
                 // Read "<Strain ...>"
                 // xmlElement = nodeValuesElement.getFirstChildWithName(new
                 // QName(ns, prbDriver.getMPInternalVariableLabel()));

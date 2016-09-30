@@ -48,7 +48,7 @@ import java.util.ListIterator;
  * based solid mechanic problem driver.
  * 
  * @author Breno Faria, Roque Pitangueira, modification Hudson C. R. Pereira,
- *         Felício B. Barros
+ *         Felicio B. Barros
  * @since September 2013, last modofication 29/01/2015
  */
 public class HpCloudParametricSCNI extends HpCloudParametric {
@@ -253,7 +253,7 @@ public class HpCloudParametricSCNI extends HpCloudParametric {
     // b.setElement(1, 2 * nNode + 1, by2.getElement(nNode));
     // b.setElement(2, 2 * nNode, by2.getElement(nNode));
     // }
-    // Teste de consistência (restrições de integração)
+    // Teste de consistÃªncia (restriÃ§Ãµes de integraÃ§Ã£o)
     IVector mTeste = new IVector(b.getNumRow());
     Double valor = 0.0;
     for (int j = 0; j < b.getNumRow(); j++) {

@@ -43,16 +43,21 @@ public abstract class DistributionFunction {
   private double diml;
   private double constant;
 
-  /** Chave relativa ao valor do raio de influencia da funcao */
+  /** 
+   * Chave relativa ao valor do raio de influencia da funcao.
+   */
   public static final String L = "L";
 
-  /** Chave relativa ao valor da constante que muda a suavidade da curva */
+  /** 
+   * Chave relativa ao valor da constante que muda a suavidade da curva. 
+   */
   public static final String K = "K";
 
   /**
    * The method returns the alpha value.
    * 
-   * @param dist the parameter distance from the "origin" point.
+   * @param dist
+   *          the parameter distance from the "origin" point.
    * @return the alhpa value.
    */
   public abstract double getValue(IPoint3d dist);
@@ -69,7 +74,8 @@ public abstract class DistributionFunction {
   /**
    * Set the IPoint3d to origin.
    * 
-   * @param origin the origin to set
+   * @param origin
+   *          the origin to set
    */
   public void setOrigin(IPoint3d origin) {
     this.origin = origin;
@@ -87,7 +93,8 @@ public abstract class DistributionFunction {
   /**
    * Set the double to diml.
    * 
-   * @param diml the diml to set
+   * @param diml
+   *          the diml to set
    */
   public void setDiml(double diml) {
     this.diml = diml;
@@ -105,7 +112,8 @@ public abstract class DistributionFunction {
   /**
    * Set the double to cstk.
    * 
-   * @param cstk the cstk to set
+   * @param cstk
+   *          the cstk to set
    */
   public void setConstant(double cstk) {
     this.constant = cstk;

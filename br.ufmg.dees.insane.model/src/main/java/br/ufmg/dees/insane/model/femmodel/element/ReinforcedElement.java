@@ -84,7 +84,7 @@ public class ReinforcedElement extends CompositeElement {
 	}
 
 	/**
-	 * returna o n˙mero de graus de liberdade de cada camada. 
+	 * returna o n√∫mero de graus de liberdade de cada camada. 
 	 * @param i index of layer
 	 * @return nDOF DnOF
 	 */
@@ -187,7 +187,7 @@ public class ReinforcedElement extends CompositeElement {
 	
 	/**
 	 * Retona as coordenadas de de um ponto sobre a camaada de armadura no sistema local do elemento pai.
-	 * @param layerId identificaÁ„o da camada
+	 * @param layerId identifica√ß√£o da camada
 	 * @param embeddedNaturalCoords coordenadas do ponto no sistema local da camada
 	 * @return parentNaturalCoords
 	 */
@@ -444,7 +444,7 @@ public class ReinforcedElement extends CompositeElement {
 		return values;
 	}
 
-	/** inicializa o modelo de an·lise composto. */
+	/** inicializa o modelo de an√°lise composto. */
 	public void initAnalysisModel() {
 
 		ListIterator<Layer> layers = this.getLayers().listIterator();
@@ -630,7 +630,7 @@ public class ReinforcedElement extends CompositeElement {
 	
 		
 	/**
-	 * MÈtodo que converte as coordenadas naturais no sistema de coordenadas da layer para o sistema de coordenadas do elemento m„e.
+	 * M√©todo que converte as coordenadas naturais no sistema de coordenadas da layer para o sistema de coordenadas do elemento m√£e.
 	 * 
 	 * @param i Index of Layer
 	 * @param embeddedNaturalCoords coordenadas naturais no layer
