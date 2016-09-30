@@ -111,6 +111,7 @@ public class XyzPlotController extends Controller {
     drawPoints(dr);
     drawMainMarks(dr);
     drawSeondaryMarks(dr);
+    drawAxis(dr);
     drawData(dr);
     gl.glEndList();
 
@@ -225,6 +226,7 @@ public class XyzPlotController extends Controller {
 
   /**
    * Background.
+   * 
    * @param dr dr gl
    */
   public void drawBackground(GLAutoDrawable dr) {
@@ -233,7 +235,6 @@ public class XyzPlotController extends Controller {
     gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
     gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
     gl.glPolygonOffset(1f, 1f);
-
 
     Color color = new Color(31, 31, 31);
     float[] colors = new float[3];
@@ -271,7 +272,7 @@ public class XyzPlotController extends Controller {
     float[] colors = new float[3];
     color.getRGBColorComponents(colors);
     gl.glColor4f(colors[0], colors[1], colors[2], 0.25f);
-    
+
     double xgridInc = Math.abs(xmax - xmin) / 20.0;
     int cont = 0;
     for (double xmn = this.xmin; (xmn + xgridInc * cont) < this.xmax; xmn = xmn + xgridInc) {
@@ -301,7 +302,7 @@ public class XyzPlotController extends Controller {
     colors = new float[3];
     color.getRGBColorComponents(colors);
     gl.glColor4f(colors[0], colors[1], colors[2], 0.25f);
-    
+
     double ygridInc = Math.abs(ymax - ymin) / 20.0;
     cont = 0;
     for (double ymn = this.ymin; (ymn + ygridInc * cont) < this.ymax; ymn = ymn + ygridInc) {
@@ -330,7 +331,7 @@ public class XyzPlotController extends Controller {
   }
 
   /**
-   * @param dr gl.
+   * @param dr gl operator.
    */
   public void drawSecondaryGrid(GLAutoDrawable dr) {
     GL2 gl = dr.getGL().getGL2();
@@ -347,7 +348,7 @@ public class XyzPlotController extends Controller {
     float[] colors = new float[3];
     color.getRGBColorComponents(colors);
     gl.glColor4f(colors[0], colors[1], colors[2], 0.25f);
-    
+
     double xgridInc = Math.abs(xmax - xmin) / 20.0;
     int cont = 0;
     for (double xmn = this.xmin + xgridInc; (xmn + xgridInc * cont) < this.xmax; xmn = xmn
@@ -378,7 +379,7 @@ public class XyzPlotController extends Controller {
     colors = new float[3];
     color.getRGBColorComponents(colors);
     gl.glColor4f(colors[0], colors[1], colors[2], 0.25f);
-    
+
     double ygridInc = Math.abs(ymax - ymin) / 20.0;
     cont = 0;
     for (double ymn = this.ymin + ygridInc; (ymn + ygridInc * cont) < this.ymax; ymn = ymn
@@ -420,7 +421,7 @@ public class XyzPlotController extends Controller {
 
     Color color = new Color(30, 30, 30);
     color = Color.lightGray;
-    
+
     double dx = Math.abs(xmax - xmin) / 200.0;
     double dy = Math.abs(ymax - ymin) / 200.0;
 
@@ -429,7 +430,7 @@ public class XyzPlotController extends Controller {
     float[] colors = new float[3];
     color.getRGBColorComponents(colors);
     gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
-    
+
     double xgridInc = Math.abs(xmax - xmin) / 20.0;
     int cont = 1;
     for (double xmn = this.xmin + xgridInc; (xmn + xgridInc * cont) < this.xmax; xmn = xmn
@@ -459,7 +460,7 @@ public class XyzPlotController extends Controller {
     colors = new float[3];
     (Color.lightGray).getRGBColorComponents(colors);
     gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
-    
+
     double ygridInc = Math.abs(ymax - ymin) / 20.0;
     cont = 1;
     for (double ymn = this.ymin + ygridInc; (ymn + ygridInc * cont) < this.ymax; ymn = ymn
@@ -510,7 +511,7 @@ public class XyzPlotController extends Controller {
     float[] colors = new float[3];
     color.getRGBColorComponents(colors);
     gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
-    
+
     double xgridInc = Math.abs(xmax - xmin) / 20.0;
     int cont = 0;
     for (double xmn = this.xmin + xgridInc; (xmn + xgridInc * cont) < this.xmax; xmn = xmn
@@ -536,7 +537,7 @@ public class XyzPlotController extends Controller {
     colors = new float[3];
     color.getRGBColorComponents(colors);
     gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
-    
+
     double ygridInc = Math.abs(ymax - ymin) / 20.0;
     cont = 0;
     for (double ymn = this.ymin + ygridInc; (ymn + ygridInc * cont) < this.ymax; ymn = ymn
@@ -577,7 +578,7 @@ public class XyzPlotController extends Controller {
       }
       (ColorSelection.colorList()[cont]).getRGBColorComponents(colors);
       gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
-      
+
       ISequence seq = model.getSequencesList().get(i);
       List<IPoint3d> points = seq.getPointsList();
       for (int j = 0; j < points.size() - 1; j++) {
@@ -618,7 +619,7 @@ public class XyzPlotController extends Controller {
       }
       (ColorSelection.colorList()[cont]).getRGBColorComponents(colors);
       gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
-      
+
       ISequence seq = model.getSequencesList().get(i);
       List<IPoint3d> points = seq.getPointsList();
       for (int j = 0; j < points.size(); j++) {
@@ -631,6 +632,53 @@ public class XyzPlotController extends Controller {
       cont++;
       mark++;
     }
+  }
+
+  /**
+   * @param dr gl.
+   */
+  public void drawAxis(GLAutoDrawable dr) {
+    GL2 gl = dr.getGL().getGL2();
+
+    // gl.glEnable(GL2.GL_BLEND);
+    // gl.glBlendFunc(GL2.GL_SRC_ALPHA, GL2.GL_ONE_MINUS_SRC_ALPHA);
+    gl.glHint(GL2.GL_LINE_SMOOTH_HINT, GL2.GL_DONT_CARE);
+    gl.glLineWidth(1.0f);
+
+    Color color = new Color(255, 255, 255);
+    float[] colors = new float[3];
+    color.getRGBColorComponents(colors);
+
+    // Drawing x-axis
+    gl.glBegin(GL2.GL_LINES);
+
+    gl.glColor4f(colors[0], colors[1], colors[2], 0.25f);
+
+    IPoint3d pix = new IPoint3d(this.xmin, 0.0, 0.0);
+    IPoint3d pfx = new IPoint3d(this.xmax, 0.0, 0.0);
+
+    IPoint3d paux = toView(pix);
+    gl.glVertex3d(paux.getX(), paux.getY(), paux.getZ());
+    paux = toView(pfx);
+    gl.glVertex3d(paux.getX(), paux.getY(), paux.getZ());
+
+    gl.glEnd();
+
+    // Drawing y-axis
+    gl.glBegin(GL2.GL_LINES);
+
+    gl.glColor4f(colors[0], colors[1], colors[2], 0.25f);
+
+    IPoint3d piy = new IPoint3d(0.0, this.ymin, 0.0);
+    IPoint3d pfy = new IPoint3d(0.0, this.ymax, 0.0);
+
+    paux = toView(piy);
+    gl.glVertex3d(paux.getX(), paux.getY(), paux.getZ());
+    paux = toView(pfy);
+    gl.glVertex3d(paux.getX(), paux.getY(), paux.getZ());
+
+    gl.glEnd();
+    // gl.glDisable(GL2.GL_BLEND);
   }
 
   /**
@@ -741,6 +789,7 @@ public class XyzPlotController extends Controller {
 
   /**
    * Plot Model.
+   * 
    * @return the xyPlotModel
    */
   public PlotModel getXyPlotModel() {
@@ -756,6 +805,7 @@ public class XyzPlotController extends Controller {
 
   /**
    * View.
+   * 
    * @return the view
    */
   public IView getView() {
@@ -764,6 +814,7 @@ public class XyzPlotController extends Controller {
 
   /**
    * Set view.
+   * 
    * @param view the view to set
    */
   public void setView(IView view) {
