@@ -31,7 +31,7 @@ import junit.framework.TestCase;
 /**
  * A unit test of the class LogarithmicGaussPoint.
  * 
- * @author Filipe Emanuel 
+ * @author Filipe Emanuel
  * @since June/2011
  */
 

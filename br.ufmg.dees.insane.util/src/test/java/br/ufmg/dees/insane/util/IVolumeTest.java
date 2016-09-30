@@ -51,10 +51,7 @@ public class IVolumeTest extends TestCase {
     super(arg0);
   }
 
-<<<<<<< HEAD
-=======
   /** {@inheritDoc} */
->>>>>>> refs/heads/style
   @Override
   protected void setUp() throws Exception {
     vol = new IVolume(2, 3, 4);
