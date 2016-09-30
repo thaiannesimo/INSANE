@@ -37,11 +37,6 @@ import junit.framework.TestCase;
  */
 public class IEigenvalueDecompositionTest extends TestCase {
 
-<<<<<<< HEAD
-  private IMatrix matA, eigenvaluesA, eigenvaluesAa, eigenvectorsA, eigenvectorsAa;
-  private IMatrix matB, eigenvaluesB, eigenvaluesBb, eigenvectorsB, eigenvectorsBb;
-  private IMatrix matC, eigenvaluesC, eigenvaluesCc, eigenvectorsC, eigenvectorsCc;
-=======
   private IMatrix matA;
   private IMatrix eigenvaluesA;
   private IMatrix eigenvaluesAa;
@@ -57,7 +52,6 @@ public class IEigenvalueDecompositionTest extends TestCase {
   private IMatrix eigenvaluesCc;
   private IMatrix eigenvectorsC;
   private IMatrix eigenvectorsCc;
->>>>>>> refs/heads/style
 
   /**
    * (non-Javadoc).
