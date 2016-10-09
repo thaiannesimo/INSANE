@@ -67,7 +67,8 @@ public class SaveAsGeoCommand implements Command {
   /**
    * Creates new SaveAsFileCommand and sets the FileFilter to FileChooser.
    * 
-   * @param parent The JFrame parent.
+   * @param parent
+   *          The JFrame parent.
    */
   public SaveAsGeoCommand(InternalInterface parent) {
     this.parent = parent;
@@ -81,15 +82,11 @@ public class SaveAsGeoCommand implements Command {
    * @see gui.command.Command#execute()
    */
   public void execute() {
-    if (ModelList.getModelList()
-        .containsKey(this.parent.getView().getController().getModel().getId())) {
-      bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
-          parent.getLocale());
-      this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop())
-          .getSelectedFrame());
+    if (ModelList.getModelList().containsKey(this.parent.getView().getController().getModel().getId())) {
+      bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", parent.getLocale());
+      this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
       if (this.parent instanceof GeneralInternalInterfaceGeoJOGL) {
-        if (((IView) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getController()
-            .getModel() != null) {
+        if (((IView) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getController().getModel() != null) {
           validFile = false;
           while (!validFile) {
             // fileChooser.setCurrentDirectory(new
@@ -122,8 +119,7 @@ public class SaveAsGeoCommand implements Command {
                 } else {
                   int value = 10;
                   value = JOptionPane.showConfirmDialog(parent,
-                      "File \"" + fileChooser.getSelectedFile().getPath()
-                          + "\" exists.\nDo you want to replace it?",
+                      "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?",
                       "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                   if (value == JOptionPane.YES_OPTION) {
                     validFile = true;
@@ -144,8 +140,8 @@ public class SaveAsGeoCommand implements Command {
         }
       }
       if (this.parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
-        if (((IView) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView())
-            .getController().getModel() != null) {
+        if (((IView) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getController()
+            .getModel() != null) {
           validFile = false;
           while (!validFile) {
             // fileChooser.setCurrentDirectory(new
@@ -178,12 +174,9 @@ public class SaveAsGeoCommand implements Command {
                 } else {
                   int value = 10;
                   value = JOptionPane.showConfirmDialog(parent,
-                      bundle.getString("cmdSaveAsWarning1")
-                          + fileChooser.getSelectedFile().getPath()
-                          + bundle.getString("cmdSaveAsWarning2")
-                          + bundle.getString("cmdSaveAsWarning3"),
-                      bundle.getString("cmdSaveAsWarning"), JOptionPane.YES_NO_OPTION,
-                      JOptionPane.WARNING_MESSAGE);
+                      bundle.getString("cmdSaveAsWarning1") + fileChooser.getSelectedFile().getPath()
+                          + bundle.getString("cmdSaveAsWarning2") + bundle.getString("cmdSaveAsWarning3"),
+                      bundle.getString("cmdSaveAsWarning"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                   if (value == JOptionPane.YES_OPTION) {
                     validFile = true;
                   }
@@ -214,8 +207,8 @@ public class SaveAsGeoCommand implements Command {
         FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
         ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-        HalfEdgeDataStructure dataStructure = ((IView) ((GeneralInternalInterfaceGeoJOGL) this.parent)
-            .getView()).getController().getModel();
+        HalfEdgeDataStructure dataStructure = ((IView) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView())
+            .getController().getModel();
         GeoJOGLViewState viewState = (GeoJOGLViewState) ((IView) ((GeneralInternalInterfaceGeoJOGL) this.parent)
             .getView()).getViewState();
         GeoJOGLFile file = new GeoJOGLFile(dataStructure, viewState);
@@ -226,8 +219,7 @@ public class SaveAsGeoCommand implements Command {
         stream.close();
       } catch (Exception exc) {
         Toolkit.getDefaultToolkit().beep();
-        JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message",
-            JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
       }
     } else if (this.parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
       try {
@@ -247,8 +239,7 @@ public class SaveAsGeoCommand implements Command {
         stream.close();
       } catch (Exception exc) {
         Toolkit.getDefaultToolkit().beep();
-        JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message",
-            JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
       }
     }
   }

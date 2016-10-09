@@ -51,15 +51,15 @@ public class SaveGeoCommand implements Command {
   private InsaneInternalInterface parent;
 
   private JFileChooser chooser = new JFileChooser();
-  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "igeo" },
-      "XML Files");
+  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "igeo" }, "XML Files");
   private String fileName;
   private String parentPath;
 
   /**
    * Creates new SaveFileCommand and sets the FileFilter do FileChooser.
    * 
-   * @param parent The JFrame parent.
+   * @param parent
+   *          The JFrame parent.
    */
   public SaveGeoCommand(InsaneInternalInterface parent) {
     this.parent = parent;
@@ -81,10 +81,10 @@ public class SaveGeoCommand implements Command {
         parentPath = chooser.getSelectedFile().getParent();
         fileName = chooser.getSelectedFile().getName();
 
-        boolean extentionDEG = fileName.endsWith("-DEG.xml");
+        boolean extentionDeg = fileName.endsWith("-DEG.xml");
         boolean extension = fileName.endsWith(".igeo");
 
-        if (extentionDEG) {
+        if (extentionDeg) {
           int i = fileName.lastIndexOf('-');
 
           if (i > 0 && i < fileName.length() - 1) {
@@ -107,11 +107,10 @@ public class SaveGeoCommand implements Command {
         p.setName(fileName);
         p.setExtension(".igeo");
 
-        boolean ifFileExistsDEG = Files.exists(path, LinkOption.NOFOLLOW_LINKS);
+        boolean ifFileExistsDeg = Files.exists(path, LinkOption.NOFOLLOW_LINKS);
 
-        if (!ifFileExistsDEG) {
-          Path auxPath = FileSystems.getDefault()
-              .getPath(parentPath + File.separator + fileName + ".igeo");
+        if (!ifFileExistsDeg) {
+          Path auxPath = FileSystems.getDefault().getPath(parentPath + File.separator + fileName + ".igeo");
           boolean ifFileExists = Files.exists(auxPath, LinkOption.NOFOLLOW_LINKS);
 
           if (!ifFileExists) {
@@ -119,10 +118,9 @@ public class SaveGeoCommand implements Command {
             aux = true;
           } else {
             Object[] options = { "Yes", "No" };
-            int answer = JOptionPane.showOptionDialog(null,
-                "The file already exists, do you wish to overwrite it?",
-                "Warning Message - File already exists", JOptionPane.YES_NO_OPTION,
-                JOptionPane.PLAIN_MESSAGE, null, options, null);
+            int answer = JOptionPane.showOptionDialog(null, "The file already exists, do you wish to overwrite it?",
+                "Warning Message - File already exists", JOptionPane.YES_NO_OPTION, JOptionPane.PLAIN_MESSAGE, null,
+                options, null);
 
             if (answer == 0) {
               p.fillFile();
@@ -134,10 +132,9 @@ public class SaveGeoCommand implements Command {
           }
         } else {
           Object[] options = { "Yes", "No" };
-          int answer = JOptionPane.showOptionDialog(null,
-              "The file already exists, do you wish to overwrite it?",
-              "Warning Message - File already exists", JOptionPane.YES_NO_OPTION,
-              JOptionPane.PLAIN_MESSAGE, null, options, null);
+          int answer = JOptionPane.showOptionDialog(null, "The file already exists, do you wish to overwrite it?",
+              "Warning Message - File already exists", JOptionPane.YES_NO_OPTION, JOptionPane.PLAIN_MESSAGE, null,
+              options, null);
 
           if (answer == 0) {
             p.fillFile();

@@ -53,14 +53,14 @@ public class OpenGeoCommand implements Command {
   private InsaneInterface owner;
   private InsaneInternalInterface parent;
   private JFileChooser fileChooser = new JFileChooser();
-  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "igeo" },
-      "XML Files");
+  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "igeo" }, "XML Files");
   private HalfEdgeDataStructure heds;
 
   /**
    * Creates new OpenCommand and sets the FileFilter do FileChooser.
    * 
-   * @param parent The JFrame parent.
+   * @param parent
+   *          The JFrame parent.
    */
   public OpenGeoCommand(InsaneInternalInterface parent) {
     this.parent = parent;
@@ -69,7 +69,10 @@ public class OpenGeoCommand implements Command {
   }
 
   /**
-   * @param owner insane interface
+   * Opens geo command.
+   * 
+   * @param owner
+   *          insane interface
    */
   public OpenGeoCommand(InsaneInterface owner) {
     this.owner = owner;

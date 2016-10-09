@@ -64,7 +64,8 @@ public class OpenFrameGeoCommand implements Command {
   /**
    * Creates new OpenCommand and sets the FileFilter do FileChooser.
    * 
-   * @param parent The JFrame parent.
+   * @param parent
+   *          The JFrame parent.
    */
   public OpenFrameGeoCommand(FramedStaticLinearInternalInterfaceGeoJOGL parent) {
     this.parent = parent;
@@ -77,8 +78,7 @@ public class OpenFrameGeoCommand implements Command {
    * @see gui.command.Command#execute()
    */
   public void execute() {
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
-        parent.getLocale());
+    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", parent.getLocale());
     validFile = false;
     while (!validFile) {
       int retVal = fileChooser.showOpenDialog(parent);
@@ -88,9 +88,8 @@ public class OpenFrameGeoCommand implements Command {
         if (file.exists() && file.isFile() && file.canRead()) {
           validFile = true;
         } else {
-          JOptionPane.showMessageDialog(parent,
-              bundle.getString("cmdOpenFrameWarning1") + fileChooser.getSelectedFile().getPath()
-                  + bundle.getString("cmdOpenFrameWarning2"),
+          JOptionPane.showMessageDialog(parent, bundle.getString("cmdOpenFrameWarning1")
+              + fileChooser.getSelectedFile().getPath() + bundle.getString("cmdOpenFrameWarning2"),
               bundle.getString("cmdOpenFrameWarning"), 2);
         }
       } else {
@@ -99,8 +98,7 @@ public class OpenFrameGeoCommand implements Command {
     }
     Object objAux = new Object();
     try {
-      ObjectInputStream stream = new ObjectInputStream(
-          new FileInputStream(fileChooser.getSelectedFile()));
+      ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
       objAux = stream.readObject();
       stream.close();
     } catch (Exception exc) {
@@ -115,8 +113,8 @@ public class OpenFrameGeoCommand implements Command {
       HalfEdgeDataStructure dataStructure = file.getDataStructure();
 
       dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".igeo", ""));
-      if ((dataStructure.getFacesList().size() == 0) || ((dataStructure.getFacesList().size() == 1)
-          & dataStructure.getFacesList().get(0) == null)) {
+      if ((dataStructure.getFacesList().size() == 0)
+          || ((dataStructure.getFacesList().size() == 1) & dataStructure.getFacesList().get(0) == null)) {
 
         if (ModelList.getModelList().containsKey(dataStructure.getId())) {
 
@@ -136,8 +134,7 @@ public class OpenFrameGeoCommand implements Command {
           ((IView) intFrame.getView()).getController().setModel(dataStructure);
           // ((IViewJOGL)
           // intFrame.getView()).setViewStateJOGL(file.getViewState());
-          intFrame
-              .setTitle("INSANE " + InsaneProperties.getVersion() + " - " + dataStructure.getId());
+          intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + dataStructure.getId());
           parent.getOwner().addInternalFrame(intFrame);
           intFrame.toFront();
           ((IView) intFrame.getView()).getController().fit();

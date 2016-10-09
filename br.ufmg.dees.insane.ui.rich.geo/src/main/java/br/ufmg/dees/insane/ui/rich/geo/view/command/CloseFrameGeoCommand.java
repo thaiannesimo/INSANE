@@ -54,7 +54,10 @@ public class CloseFrameGeoCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  /**
+   * {@inheritDoc}
+   **/
+  @Override
   public void execute() {
     ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
         parent.getLocale());

@@ -34,7 +34,7 @@ import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to
+ * This class is an implementation of the interface Command. It's unable to 
  * undo or redo. Its "execute" opens a stored model calling a file chooser to
  * get the file.
  * 
@@ -48,16 +48,19 @@ public class ExitGeoFrameCommand implements Command {
   /**
    * The constructor.
    * 
-   * @param parent The JFrame parent.
+   * @param parent
+   *          The JFrame parent.
    */
   public ExitGeoFrameCommand(FramedStaticLinearInternalInterfaceGeoJOGL parent) {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  /**
+   * {@inheritDoc} 
+   **/
+  @Override
   public void execute() {
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
-        parent.getLocale());
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", parent.getLocale());
     int result = JOptionPane.showConfirmDialog(null, bundle.getString("cmdExitGeoFrameMessage"),
         bundle.getString("cmdExitGeoFrameTitle"), JOptionPane.YES_NO_CANCEL_OPTION);
     if (result == JOptionPane.YES_OPTION) {
