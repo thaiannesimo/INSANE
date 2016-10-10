@@ -23,271 +23,390 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.langpack;
 
 import java.util.ListResourceBundle;
 
 /**
- * Class containig localized settings for package
+ * Class containing localized settings for package
  * br.dees.ufmg.insane.ui.rich.crossSection<br>
- * Default (english) version.
+ * Default (English) version.
  * 
  * @author Debora Cordeiro
  * @since November 2008
  */
 public class UiRichCrossSection_pt extends ListResourceBundle {
 
-	/** {@inheritDoc} */
-	@Override
-	protected Object[][] getContents() {
-		return CONTENTS;
-	}
+  /**
+   * {@inheritDoc}.
+   **/
+  @Override
+  protected Object[][] getContents() {
+    return CONTENTS;
+  }
 
-	static final Object[][] CONTENTS = {
+  static final Object[][] CONTENTS = {
 
-			// Insert key/value pairs here
-			{ "INSANECrossSectionTitle", "INSANE Se\u00e7\u00e3o Transversal " },
-			{ "INSANEDiscreteCrossSectionTitle", "INSANE Se\u00e7\u00e3o Transversal Discretizada " },
+      // Insert key/value pairs here
+      { "INSANECrossSectionTitle", "INSANE seção transversal " },
+      { "INSANEDiscreteCrossSectionTitle", "INSANE seção transversal discretizada " },
 
-			// Interface Buttons
+      // Interface Buttons
 
-			// Menu File
-			{ "uiMenuFile", "Arquivo" },
-			{ "uiItemNew", "Novo" },
-			{ "uiItemOpen", "Abrir" },
-			{ "uiItemSave", "Salvar" },
-			{ "uiItemSave As", "Salvar Como" },
-			{ "uiItemClose", "Fechar" },
-			{ "uiItemExit", "Sair" },
+      // Menu File
+      { "uiMenuFile", "Arquivo" },
+      { "uiItemNew", "Novo" },
+      { "uiItemOpen", "Abrir" },
+      { "uiItemSave", "Salvar" },
+      { "uiItemSaveAs", "Salvar como" },
+      { "uiItemClose", "Fechar" },
+      { "uiItemExit", "Sair" },
 
-			// Menus
-			// Menu Draw
-			{ "menuDraw", "Desenhar" },
-			{ "textDrawRectangleM", "Desenhar Rect\u00e2ngulo" },
-			{ "textDrawPolygonM", "Desenhar Pol\u00edgono" },
-			{ "textDrawCircleM", "Desenhar C\u00edrculo" },
-			{ "textDrawUniversalBeamM", "Desenhar Perfil I" },
-			{ "textDrawTBeamM", "Desenhar Perfil T " },
-			{ "textDrawLBeamM", "Desenhar Perfil L " },
-			{ "textDrawCBeamM", "Desenhar Perfil C " },
-			{ "textDrawPolygonMCommandM", "Desenhar Pol\u00edgono" },
-			{ "textDrawCircleMCommandM", "Desenhar C\u00edrculo" },
-			{ "textDrawRectangleMCommandM", "Desenhar Rect\u00e2ngulo" },
-			{ "textBtnVertexM", "Desenhar V\u00e9rtice" },
-			{ "textBtnEdgeM", "Desenhar Aresta" },
-			{ "textBtnMultilineM", "Desenhar arestas" },
-			{ "textBtnQuadCurveM", "Desenhar Curve Quadr\u00e1tica" },
-			{ "textBtnCubicCurveM", "Desenhar Curva C\u00fabica" },
-			{ "textBtnArcM", "Desenhar Arco" },
-			{ "textBtnMakeCrossSectionM", "Desenhar Face" },
+      // Menus
+      // Menu Draw
+      { "menuDraw", "Desenhar" },
+      { "textDrawRectangleM", "Desenhar retângulo" },
+      { "textDrawPolygonM", "Desenhar polígono" },
+      { "textDrawCircleM", "Desenhar círculo" },
+      { "textDrawUniversalBeamM", "Desenhar perfil I" },
+      { "textDrawTBeamM", "Desenhar perfil T " },
+      { "textDrawLBeamM", "Desenhar perfil L " }, { "textDrawCBeamM", "Desenhar perfil C " },
+      { "textDrawPolygonMCommandM", "Desenhar polígono" },
+      { "textDrawCircleMCommandM", "Desenhar círculo" },
+      { "textDrawRectangleMCommandM", "Desenhar retângulo" },
+      { "textBtnVertexM", "Desenhar vértice" },
+      { "textBtnEdgeM", "Desenhar aresta" },
+      { "textBtnMultilineM", "Desenhar arestas" },
+      { "textBtnQuadCurveM", "Desenhar curva quadrática" },
+      { "textBtnCubicCurveM", "Desenhar curva cúbica" },
+      { "textBtnArcM", "Desenhar arco" },
+      { "textBtnMakeCrossSectionM", "Desenhar face" },
 
-			// Menu Cross Section
-			{ "menuCrossSection", "Se\u00e7\u00e3o Tranversal" },
-			{ "textSetLimitsM", "Definir Limites" },
-			{ "textFitLimitsM", "Enquadrar Limites" },
-			{ "textDiscretizeCrossSectionM", "Discretizar" },
-			{ "textCrossSectionpropertiesM", "Propiedades" },
-			{ "textChangeColorM", "Configurar Cor" },
-			{ "textCreateMaterial", "Criar material" },
-			{ "textVerifyCS", "Verificar modelo" },
-			{ "textExport", "Exportar modelo" },
+      // Menu Cross Section
+      { "menuCrossSection", "Seção tranversal" },
+      { "textSetLimitsM", "Definir limites" },
+      { "textFitLimitsM", "Enquadrar limites" },
+      { "textDiscretizeCrossSectionM", "Discretizar" },
+      { "textCrossSectionpropertiesM", "Propiedades" },
+      { "textChangeColorM", "Configurar cor" },
+      { "textCreateMaterial", "Criar material" },
+      { "textVerifyCS", "Verificar modelo" },
+      { "textExport", "Exportar modelo" },
 
-			// Menu Discrete Cross Section
-			{ "menuDiscreteCrossSection", "Se\u00e7\u00e3o Tranversal Discretizada" },
-			{ "textDiscreteCrossSectionPropertiesM", "Propriedades" },
-			{ "textChooseCrossSectionMaterialsM", "Escolher Material" },
+      // Menu Discrete Cross Section
+      { "menuDiscreteCrossSection", "Seção tranversal discretizada" },
+      { "textDiscreteCrossSectionPropertiesM", "Propriedades" },
+      { "textChooseCrossSectionMaterialsM", "Escolher material" },
 
-			// Menu View
-			{ "uiMenuView", "Vista" },
-			{ "uiItemModelSelection", "Sele\u00e7\u00e3o de Modelo" },
-			{ "uiItemDisplay", "Visualizar" },
+      // Menu View
+      { "uiMenuView", "Vista" },
+      { "uiItemModelSelection", "Seleção de modelo" },
+      { "uiItemDisplay", "Visualizar" },
 
-			{ "uiMenuZoom", "Aproximar" },
-			{ "uiItemWindow", "Aproximar com janela" },
-			{ "uiItemZoomIn", "Aproximar" },
-			{ "uiItemZoomOut", "Afastar" },
-			{ "uiItemZoomExtends", "Enquadrar nos extremos" },
-			{ "uiItemZoomAll", "Enquadrar nos limites" },
-			{ "uiItemLastZoom", "\u00daltima aproxima\u00e7\u00e3o" },
-			{ "uiItemRedraw", "Redesenhar" },
+      { "uiMenuZoom", "Aproximar" },
+      { "uiItemWindow", "Aproximar com janela" },
+      { "uiItemZoomIn", "Aproximar" },
+      { "uiItemZoomOut", "Afastar" },
+      { "uiItemZoomExtends", "Enquadrar nos extremos" },
+      { "uiItemZoomAll", "Enquadrar nos limites" },
+      { "uiItemLastZoom", "Última aproximação" },
+      { "uiItemRedraw", "Redesenhar" },
 
-			{ "uiItemProjectionXY", "Proje\u00e7\u00e3o no plano XY" },
-			{ "uiItemProjectionYZ", "Proje\u00e7\u00e3o no plano YZ" },
-			{ "uiItemProjectionXZ", "Proje\u00e7\u00e3o no plano XZ" },
-			{ "uiItemPerspectiveSE", "Perspectiva SE" },
-			{ "uiItemPerspectiveSW", "Perspectiva SW" },
-			{ "uiItemPerspective", "Perspectiva" },
-			{ "uiItemRotationX", "Rota\u00e7\u00e3o no eixo X" },
-			{ "uiItemRotationY", "Rota\u00e7\u00e3o no eixo Y" },
-			{ "uiItemRotationZ", "Rota\u00e7\u00e3o no eixoZ" },
+      { "uiItemProjectionXY", "Projeção no plano XY" },
+      { "uiItemProjectionYZ", "Projeção no plano YZ" },
+      { "uiItemProjectionXZ", "Projeção no plano XZ" },
+      { "uiItemPerspectiveSE", "Perspectiva SE" },
+      { "uiItemPerspectiveSW", "Perspectiva SW" },
+      { "uiItemPerspective", "Perspectiva" },
+      { "uiItemRotationX", "Rotação no eixo X" },
+      { "uiItemRotationY", "Rotação no eixo Y" },
+      { "uiItemRotationZ", "Rotação no eixoZ" },
 
-			{ "uiItemMove", "Mover" },
-			{ "uiItemGlobalAxis", "Visualizar Eixos Globais" },
-			{ "uiItemLocalAxis", "Visualizar Eixos Locais" },
+      { "uiItemMove", "Mover" },
+      { "uiItemGlobalAxis", "Visualizar eixos globais" },
+      { "uiItemLocalAxis", "Visualizar eixos locais" },
 
-			// Menu Settings
-			{ "uiMenuSettings", "Configurar" },
-			{ "uiItemGenSettings", "Configura\u00e7\u00f5es Gerais" },
-			{ "uiItemLimitsSettings", "Configurar limites" },
-			{ "uiItemFaceSettings", "Configura\u00e7\u00f5es de Faces" },
-			{ "uiItemEdgeSettings", "Configura\u00e7\u00f5es de Arestas" },
-			{ "uiItemVertexSettings", "Configura\u00e7\u00f5es de Vertices" },
-			{ "uiItemColorsSettings", "Configura\u00e7\u00f5es de Cores" },
-			{ "lockZ", "Fixar coordenada Z" },
+      // Menu Settings
+      { "uiMenuSettings", "Configurar" },
+      { "uiItemGenSettings", "Configurações gerais" },
+      { "uiItemLimitsSettings", "Configurar limites" },
+      { "uiItemFaceSettings", "Configurações de faces" },
+      { "uiItemEdgeSettings", "Configurações de arestas" },
+      { "uiItemVertexSettings", "Configurações de vértices" },
+      { "uiItemColorsSettings", "Configurações de cores" },
+      { "lockZ", "Fixar coordenada Z" },
 
-			// Tool bars
-			// NorthToollBar
+      // Tool bars
+      // NorthToollBar
 
-			// file tool bar
-			{ "toolTipOpen", "Abrir" },
-			{ "toolTipSave", "Salvar" },
-			{ "toolTipSaveAs", "Salvar Como" },
-			{ "toolTipModelselection", "Selecionar Modelo" },
+      // file tool bar
+      { "toolTipOpen", "Abrir" },
+      { "toolTipSave", "Salvar" },
+      { "toolTipSaveAs", "Salvar como" },
+      { "toolTipModelselection", "Selecionar modelo" },
 
-			// Setting file tool bar
-			{ "fileToolBarName", "Arquivo" },
-			{ "toolTipOpen", "Abrir" },
-			{ "toolTipSave", "Salvar" },
-			{ "toolTipSaveAs", "Salvar como" },
-			{ "toolTipModelselection", "Sele\u00e7\u00e3o de Modelos" },
+      // Setting file tool bar
+      { "fileToolBarName", "Arquivo" },
+      { "toolTipOpen", "Abrir" },
+      { "toolTipSave", "Salvar" },
+      { "toolTipSaveAs", "Salvar como" },
+      { "toolTipModelselection", "Seleção de modelos" },
 
-			// Setting tool bar
-			{ "settingsToolBarName", "Atribui\u00e7\u00f5es" },
-			{ "toolTipGenSettings", "Atribui\u00e7\u00f5es gerais" },
-			{ "toolTipFaceSettings", "Atribui\u00e7\u00f5es de faces" },
-			{ "toolTipEdgesSettings", "Atribui\u00e7\u00f5es de arestas" },
-			{ "toolTipVertexSettings", "Atribui\u00e7\u00f5es de vertices" },
-			{ "toolTipScaleColorsSettings", "Atribui\u00e7\u00f5es de escala de cores" },
-			{ "toolTipLimitsSettings", "Configurar Limites" },
+      // Setting tool bar
+      { "settingsToolBarName", "Atribuições" },
+      { "toolTipGenSettings", "Atribuições gerais" },
+      { "toolTipFaceSettings", "Atribuições de faces" },
+      { "toolTipEdgesSettings", "Atribuições de arestas" },
+      { "toolTipVertexSettings", "Atribuições de vértices" },
+      { "toolTipScaleColorsSettings", "Atribuições de escala de cores" },
+      { "toolTipLimitsSettings", "Configurar limites" },
 
-			// North tool bar
-			{ "toolTipSetLimits", "Definir Limites" },
-			{ "toolTipFitLimits", "Enquadrar Limites" },
-			{ "toolTipCrossSectionproperties", "Propriedades" },
-			{ "toolTipDiscretizeCrossSection", "Discretizar" },
-			{ "toolTipChangeColor", "Mudar Cor" },
-			{ "toolTipChooseFacesMaterial", "Escolher Material" },
-			{ "tooltipVerifyCS", "Verificar se o modelo \u00e9 v\u00e1lido" },
+      // North tool bar
+      { "toolTipSetLimits", "Definir limites" },
+      { "toolTipFitLimits", "Enquadrar limites" },
+      { "toolTipCrossSectionproperties", "Propriedades" },
+      { "toolTipDiscretizeCrossSection", "Discretizar" },
+      { "toolTipChangeColor", "Mudar cor" },
+      { "toolTipChooseFacesMaterial", "Escolher material" },
+      { "tooltipVerifyCS", "Verificar se o modelo é válido" },
 
-			// draw Tool Bar
-			{ "toolTipDrawRectangle", "Desenhar Ret\u00e2ngulo" }, { "toolTipDrawPolygon", "Desenhar Pol\u00edgono" }, { "toolTipDrawCircle", "Desenhar C\u00edrculo" }, { "toolTipDrawUniversalBeam", "Desenhar Perfil I" }, { "toolTipDrawTBeam", "Desenhar Perfil T " }, { "toolTipDrawLBeam", "Desenhar Perfil L " },
-			{ "toolTipDrawCBeam", "Desenhar Perfil C " },
-			{ "toolTipDrawPolygonMCommand", "Desenhar Pol\u00edgono" },
-			{ "toolTipDrawCircleMCommand", "Desenhar C\u00edrculo" },
-			{ "toolTipDrawRectangleMCommand", "Desenhar Rect\u00e2ngulo" },
-			{ "toolTipBtnVertex", "Desenhar V\u00e9rtice" },
-			{ "toolTipBtnEdge", "Desenhar Aresta" },
-			{ "toolTipBtnMultiline", "Desenhar arestas" },
-			{ "toolTipBtnQuadCurve", "Desenhar Curve Quadr\u00e1tica" },
-			{ "toolTipBtnCubicCurve", "Desenhar Curva C\u00fabica" },
-			{ "toolTipBtnArc", "Desenhar Arco" },
-			{ "toolTipBtnMakeCrossSection", "Desenhar Face" },
-			{ "makeHole", "Desenhar Buraco" },
-			{ "makeCircularHole", "Desenhar Buraco Circular" },
-			{ "makeRectangularHole", "Desenhar Buraco Retangular" },
-			{ "removeHole", "Remover Buraco" },
+      // draw Tool Bar
+      { "toolTipDrawRectangle", "Desenhar retângulo" },
+      { "toolTipDrawPolygon", "Desenhar polígono" },
+      { "toolTipDrawCircle", "Desenhar círculo" },
+      { "toolTipDrawUniversalBeam", "Desenhar perfil I" },
+      { "toolTipDrawTBeam", "Desenhar perfil T " },
+      { "toolTipDrawLBeam", "Desenhar perfil L " },
+      { "toolTipDrawCBeam", "Desenhar perfil C " },
+      { "toolTipDrawPolygonMCommand", "Desenhar polígono" },
+      { "toolTipDrawCircleMCommand", "Desenhar círculo" },
+      { "toolTipDrawRectangleMCommand", "Desenhar retângulo" },
+      { "toolTipBtnVertex", "Desenhar vértice" },
+      { "toolTipBtnEdge", "Desenhar aresta" },
+      { "toolTipBtnMultiline", "Desenhar arestas" },
+      { "toolTipBtnQuadCurve", "Desenhar curva quadrática" },
+      { "toolTipBtnCubicCurve", "Desenhar curva cúbica" },
+      { "toolTipBtnArc", "Desenhar arco" },
+      { "toolTipBtnMakeCrossSection", "Desenhar face" },
+      { "makeHole", "Desenhar buraco" },
+      { "makeCircularHole", "Desenhar buraco circular" },
+      { "makeRectangularHole", "Desenhar buraco retangular" },
+      { "removeHole", "Remover buraco" },
 
-			// North tool bar (DiscreteCrossSectionInterface)
-			{ "toolTipDiscreteCrossSectionproperties", "Propriedades" },
-			{ "toolTipChooseCrossSectionMaterials", "Escolher Material" },
-			{ "toolTipShowMaterialInfo", "Mostrar informa\u00e7\u00f5es dos materiais" },
-			{ "toolTipShowMaterialPointsLabel", "Mostrar nome dos pontos materiais" },
+      // North tool bar (DiscreteCrossSectionInterface)
+      { "toolTipDiscreteCrossSectionproperties", "Propriedades" },
+      { "toolTipChooseCrossSectionMaterials", "Escolher material" },
+      { "toolTipShowMaterialInfo", "Mostrar informações dos materiais" },
+      { "toolTipShowMaterialPointsLabel", "Mostrar nome dos pontos materiais" },
 
-			// WestToolBar
+      // WestToolBar
 
-			// Select Tool Bar /menuSelect
-			{ "selectToolBarName", "Selecionar" }, { "toolTipSelect", "Selecionar" }, { "toolTipSelectWindow", "Selecionar por janela" }, { "toolTipSelectVertex", "Selecionar apenas v\u00e9rtices" }, { "toolTipSelectEdge", "Selecionar apenas arestas" }, { "toolTipSelectFace", "Selecionar apenas faces" }, { "toolTipAllVerticesSelect", "Selecionar V\u00e9rtices" },
-			{ "toolTipAllEdgesSelect", "Selecionar Arestas" },
-			{ "toolTipAllFacesSelect", "Selecionar Faces" },
-			{ "toolTipSelectAll", "Selecionar Tudo" },
-			{ "toolTipClearSelection", "Limpar Sele\u00e7\u00e3o" },
-			{ "toolTipDelete", "Apagar" },
+      // Select Tool Bar /menuSelect
+      { "selectToolBarName", "Selecionar" },
+      { "toolTipSelect", "Selecionar" },
+      { "toolTipSelectWindow", "Selecionar por janela" },
+      { "toolTipSelectVertex", "Selecionar apenas vértices" },
+      { "toolTipSelectEdge", "Selecionar apenas arestas" },
+      { "toolTipSelectFace", "Selecionar apenas faces" },
+      { "toolTipAllVerticesSelect", "Selecionar vértices" },
+      { "toolTipAllEdgesSelect", "Selecionar arestas" },
+      { "toolTipAllFacesSelect", "Selecionar faces" },
+      { "toolTipSelectAll", "Selecionar tudo" },
+      { "toolTipClearSelection", "Limpar seleção" },
+      { "toolTipDelete", "Apagar" },
 
-			// Show toolbar/ menuShowHide
-			{ "showToolBarName", "" }, { "menuShowHideName", "Mostrar/ Esconder" }, { "toolTipShowVertices", "Mostrar v\u00e9rtices" }, { "toolTipShowEdges", "Mostrar arestas" }, { "toolTipShowFaces", "Mostrar faces" }, { "toolTipShowVerticesCoords", "Mostrar Coordenadas dos v\u00e9rtices" }, { "toolTipShowVerticesLabel", "Mostrar nome dos v\u00e9rtices" },
-			{ "toolTipShowEdgesLabel", "Mostrar nome das arestas" }, { "toolTipShowFacesLabel", "Mostrar nome das faces" },
-			{ "toolTipShowSelection", "Mostrar Sele\u00e7\u00e3o" },
-			{ "toolTipHideSelection", "Esconder Sele\u00e7\u00e3o" },
-			{ "toolTipShowAll", "Mostrar todos" },
-			{ "toolTipShowDefaut", "Mostrar Defaut" },
-			{ "toolTipShowMatPointsCoords", "Mostrar Coordenadas dos Pontos Materiais" },
-			{ "toolTipShowMatPointsLabel", "Mostrar Nome dos Pontos Materiais" },
+      // Show toolbar/ menuShowHide
+      { "showToolBarName", "" },
+      { "menuShowHideName", "Mostrar / esconder" },
+      { "toolTipShowVertices", "Mostrar vértices" },
+      { "toolTipShowEdges", "Mostrar arestas" },
+      { "toolTipShowFaces", "Mostrar faces" },
+      { "toolTipShowVerticesCoords", "Mostrar coordenadas dos vértices" },
+      { "toolTipShowVerticesLabel", "Mostrar nome dos vértices" },
+      { "toolTipShowEdgesLabel", "Mostrar nome das arestas" },
+      { "toolTipShowFacesLabel", "Mostrar nome das faces" },
+      { "toolTipShowSelection", "Mostrar seleção" },
+      { "toolTipHideSelection", "Esconder seleção" },
+      { "toolTipShowAll", "Mostrar todos" },
+      { "toolTipShowDefaut", "Mostrar default" },
+      { "toolTipShowMatPointsCoords", "Mostrar coordenadas dos pontos materiais" },
+      { "toolTipShowMatPointsLabel", "Mostrar nomes dos pontos materiais" },
 
-			// EastToolBar
+      // EastToolBar
 
-			// Zoom Tool Bar
-			{ "zoomToolBarName", "" }, { "toolTipRedraw", "Redesenhar" }, { "toolTipZoomWindow", "Aproximar com janela" }, { "toolTipZoomIn", "Aproximar mais" }, { "toolTipZoomOut", "Afastar" }, { "toolTipZoomAll", "Enquadrar nos limites" },
-			{ "toolTipFit", "Enquadrar nos extremos" },
-			{ "toolTipZoomPrevious", "\u00daltima aproxima\u00e7\u00e3o" },
+      // Zoom Tool Bar
+      { "zoomToolBarName", "" }, { "toolTipRedraw", "Redesenhar" },
+      { "toolTipZoomWindow", "Aproximar com janela" },
+      { "toolTipZoomIn", "Aproximar mais" },
+      { "toolTipZoomOut", "Afastar" },
+      { "toolTipZoomAll", "Enquadrar nos limites" },
+      { "toolTipFit", "Enquadrar nos extremos" },
+      { "toolTipZoomPrevious", "Última aproximação" },
 
-			// Setting the PlanBar
-			{ "viewToolBarName", "" }, { "toolTipXYPlane", "Proje\u00e7\u00e3o no plano XY" }, { "toolTipXZPlane", "Proje\u00e7\u00e3o no plano XZ" }, { "toolTipYZPlane", "Proje\u00e7\u00e3o no plano YZ" }, { "toolTipPerspectiveSE", "Perspective SE" }, { "toolTipPerspectiveSW", "Perspectiva SW" }, { "toolTipPerspective", "Perspectiva" }, { "toolTipRotationX", "Rota\u00e7\u00e3o no eixo X" },
-			{ "toolTipRotationY", "Rota\u00e7\u00e3o no eixo Y" }, { "toolTipRotationZ", "Rota\u00e7\u00e3o no eixo Z" }, { "angleJLabel", "Angulo:" },
-			{ "toolTipAngleStep", "Incremento do \u00e2ngulo" },
+      // Setting the PlanBar
+      { "viewToolBarName", "" },
+      { "toolTipXYPlane", "Projeção no plano XY" },
+      { "toolTipXZPlane", "Projeção no plano XZ" },
+      { "toolTipYZPlane", "Projeção no plano YZ" },
+      { "toolTipPerspectiveSE", "Perspective SE" },
+      { "toolTipPerspectiveSW", "Perspectiva SW" },
+      { "toolTipPerspective", "Perspectiva" },
+      { "toolTipRotationX", "Rotação no eixo X" },
+      { "toolTipRotationY", "Rotação no eixo Y" },
+      { "toolTipRotationZ", "Rotação no eixo Z" },
+      { "angleJLabel", "Ângulo:" },
+      { "toolTipAngleStep", "Incremento do ângulo" },
 
-			// Setting tool bar
+      // Setting tool bar
 
-			{ "mouseToolBar", "" }, { "toolTipScale", "Escala" },
-			{ "toolTipSpin", "Girar" },
-			{ "toolTipRotate", "Rotacionar" },
-			{ "toolTipMove", "Mover" },
+      { "mouseToolBar", "" },
+      { "toolTipScale", "Escala" },
+      { "toolTipSpin", "Girar" },
+      { "toolTipRotate", "Rotacionar" },
+      { "toolTipMove", "Mover" },
 
-			// Dialogs
-			// ChangeColorDialog
-			{ "dlgCCTitle", "Color Settings" }, { "dlgCCPanel", "Elementos" }, { "dlgCCLabelLine", "Linha" },
-			{ "dlgCCLabelBody", "Corpo" },
+      // Dialogs
+      // ChangeColorDialog
+      { "dlgCCTitle", "Definições de cor" },
+      { "dlgCCPanel", "Elementos" },
+      { "dlgCCLabelLine", "Linha" },
+      { "dlgCCLabelBody", "Corpo" },
 
-			// ChooseFacesMaterialDialog
-			{ "dlgCFMTitle", "Escolher Material" }, { "dlgCFMPFaces", "Faces" }, { "dlgCFMBtnSelect", "Selecionar" }, { "dlgCFMPMaterials", "Materiais" }, { "dlgCFMBtnApply", "Aplicar" }, { "dlgCFMBtnOk", "OK" }, { "dlgCFMBtnCancel", "Cancelar" }, { "dlgCFMBtbCreateMaterial", "Novo" },
-			{ "dlgCFMBtbColor", "Cor" },
+      // ChooseFacesMaterialDialog
+      { "dlgCFMTitle", "Escolher Material" },
+      { "dlgCFMPFaces", "Faces" },
+      { "dlgCFMBtnSelect", "Selecionar" },
+      { "dlgCFMPMaterials", "Materiais" },
+      { "dlgCFMBtnApply", "Aplicar" },
+      { "dlgCFMBtnOk", "OK" },
+      { "dlgCFMBtnCancel", "Cancelar" },
+      { "dlgCFMBtbCreateMaterial", "Novo" },
+      { "dlgCFMBtbColor", "Cor" },
 
-			// ChooseCrossSectionMaterialDialog
-			{ "dlgCCSMTitle", "Escolher Material" }, { "dlgCCSMPPoints", "Pontos" }, { "dlgCCSMBtnSelect", "Selecionar" }, { "dlgCCSMPMaterials", "Materiais" }, { "dlgCCSMBPP", "Escolher Pontos" }, { "dlgCCSMBtnApply", "Aplicar" }, { "dlgCCSMBtnOk", "OK" }, { "dlgCCSMBtnCancel", "Cancelar" }, { "dlgCSPCentroid", "Centr\u00f3ide: " }, { "dlgCSPCentroidals", "II) centroidais" },
-			{ "dlgCSPInertia", "Momentos de In\u00e9rcia em rela\u00e7\u00e3o aos eixos:" },
+      // ChooseCrossSectionMaterialDialog
+      { "dlgCCSMTitle", "Escolher material" },
+      { "dlgCCSMPPoints", "Pontos" },
+      { "dlgCCSMBtnSelect", "Selecionar" },
+      { "dlgCCSMPMaterials", "Materiais" },
+      { "dlgCCSMBPP", "Escolher pontos" },
+      { "dlgCCSMBtnApply", "Aplicar" },
+      { "dlgCCSMBtnOk", "OK" },
+      { "dlgCCSMBtnCancel", "Cancelar" },
+      { "dlgCSPCentroid", "Centroide: " },
+      { "dlgCSPCentroidals", "II) centroidais" },
+      { "dlgCSPInertia", "Momentos de inércia em relação aos eixos:" },
 
-			// CrossSectionPropertiesDialog
-			{ "dlgCSPTitle", "Propriedades" }, { "dlgCSPPPanelArea", "\u00c1rea" }, { "dlgCSPPPanelInertia", "Momentos de In\u00e9rcia" }, { "dlgCSPPPanelFormFactors", "Fatores de Forma" }, { "dlgCSPLLabelArea", "\u00e1rea: " }, { "dlgCSPBtnOk", "OK" }, { "dlgShowMatInfoTitle", "Informa\u00e7\u00f5es" }, { "dlgShowMatInfo", "Pontos com o material:" }, { "dlgShowMatInfoSee", "Ver Info" },
+      // CrossSectionPropertiesDialog
+      { "dlgCSPTitle", "Propriedades" },
+      { "dlgCSPPPanelArea", "Área" },
+      { "dlgCSPPPanelInertia", "Momentos de inércia" },
+      { "dlgCSPPPanelFormFactors", "Fatores de forma" },
+      { "dlgCSPLLabelArea", "Área: " },
+      { "dlgCSPBtnOk", "OK" },
+      { "dlgShowMatInfoTitle", "Informações" },
+      { "dlgShowMatInfo", "Pontos com o material:" },
+      { "dlgShowMatInfoSee", "Ver info" },
 
-			// DiscreteCrossSectionPropertiesDialog
-			{ "dlgDCSPTitle", "Propriedades" }, { "dlgDCSPPPanelArea", "\u00c1rea" }, { "dlgDCSPPPanelInertia", "Momentos de In\u00e9rcia" }, { "dlgDCSPPPanelFormFactors", "Fatores de Forma" }, { "dlgDCSPLLabelArea", "\u00e1rea: " }, { "dlgDCSPBtnOk", "OK" },
+      // DiscreteCrossSectionPropertiesDialog
+      { "dlgDCSPTitle", "Propriedades" },
+      { "dlgDCSPPPanelArea", "Área" },
+      { "dlgDCSPPPanelInertia", "Momentos de inércia" },
+      { "dlgDCSPPPanelFormFactors", "Fatores de forma" },
+      { "dlgDCSPLLabelArea", "Área: " },
+      { "dlgDCSPBtnOk", "OK" },
 
-			// DiscretizeCrossSectionDialog
-			{ "dlgDCSTitle", "Discretizar Se\u00e7\u00e3o" }, { "dlgDCSPPanel", "N\u00famero de Divis\u00f5es" }, { "dlgDCSLLabelX", "Divis\u00f5es do eixo x: " }, { "dlgDCSLLabelY", "Divis\u00f5es do eixo y: " }, { "dlgDCSLLabelZ", "Divis\u00f5es do eixo z: " }, { "dlgDCSMBtnOk", "OK" }, { "dlgDCSBtnCancel", "Cancel" },
+      // DiscretizeCrossSectionDialog
+      { "dlgDCSTitle", "Discretizar seção" },
+      { "dlgDCSPPanel", "Número de divisões" },
+      { "dlgDCSLLabelX", "Divisões do eixo x: " },
+      { "dlgDCSLLabelY", "Divisões do eixo y: " },
+      { "dlgDCSLLabelZ", "Divisões do eixo z: " },
+      { "dlgDCSMBtnOk", "OK" }, { "dlgDCSBtnCancel", "Cancelar" },
 
-			// DrawCBeamDialog
-			{ "dlgDCBTitle", "Desenhar Perfil C " }, { "dlgDCBPPanel1", "Espessura" }, { "dlgDCBPPanel2", "Comprimento" }, { "dlgDCBLLabelFlangeThickness", "Mesa" }, { "dlgDCBLLabelWebThickness", "Alma" }, { "dlgDCBLLabelFlangeLength", "Mesa" }, { "dlgDCBLLabelWebLength", "Alma" }, { "dlgDCBBtnOk", "OK" }, { "dlgDCBBtnCancel", "Cancel" },
+      // DrawCBeamDialog
+      { "dlgDCBTitle", "Desenhar perfil C " },
+      { "dlgDCBPPanel1", "Espessura" },
+      { "dlgDCBPPanel2", "Comprimento" },
+      { "dlgDCBLLabelFlangeThickness", "Mesa" },
+      { "dlgDCBLLabelWebThickness", "Alma" },
+      { "dlgDCBLLabelFlangeLength", "Mesa" },
+      { "dlgDCBLLabelWebLength", "Alma" },
+      { "dlgDCBBtnOk", "OK" },
+      { "dlgDCBBtnCancel", "Cancelar" },
 
-			// DrawCircleDialog
-			{ "dlgDCTitle", "Desenhar C\u00edrculo" }, { "dlgDCPPanel1", "Ponto Central" }, { "dlgDCLLabelRay", "Raio" }, { "dlgDCBtnOk", "OK" }, { "dlgDCBtnCancel", "Cancelar" },
+      // DrawCircleDialog
+      { "dlgDCTitle", "Desenhar círculo" },
+      { "dlgDCPPanel1", "Ponto central" },
+      { "dlgDCLLabelRay", "Raio" },
+      { "dlgDCBtnOk", "OK" },
+      { "dlgDCBtnCancel", "Cancelar" },
 
-			// DrawLBeamDialog
-			{ "dlgDLBTitle", "Desenhar Perfil L " }, { "dlgDLBPPanel1", "Espessura" }, { "dlgDLBPPanel2", "Comprimento" }, { "dlgDLBLLabelFlangeThickness", "Mesa" }, { "dlgDLBLLabelWebThickness", "Alma" }, { "dlgDLBLLabelFlangeLength", "Mesa" }, { "dlgDLBLLabelWebLength", "Alma" }, { "dlgDLBBtnOk", "OK" }, { "dlgDLBBtnCancel", "Cancelar" },
+      // DrawLBeamDialog
+      { "dlgDLBTitle", "Desenhar perfil L " },
+      { "dlgDLBPPanel1", "Espessura" },
+      { "dlgDLBPPanel2", "Comprimento" },
+      { "dlgDLBLLabelFlangeThickness", "Mesa" },
+      { "dlgDLBLLabelWebThickness", "Alma" },
+      { "dlgDLBLLabelFlangeLength", "Mesa" },
+      { "dlgDLBLLabelWebLength", "Alma" },
+      { "dlgDLBBtnOk", "OK" },
+      { "dlgDLBBtnCancel", "Cancelar" },
 
-			// DrawPolygonDialog
-			{ "dlgDPTitle", "Desenhar Pol\u00edgono" }, { "dlgDPPPanel", "Coordenadas do ponto:" }, { "dlgDPBtnAddPoint", "Adicionar Ponto" }, { "dlgDPBtnOk", "OK" }, { "dlgDPBtnCancel", "Cancelar" },
+      // DrawPolygonDialog
+      { "dlgDPTitle", "Desenhar polígono" },
+      { "dlgDPPPanel", "Coordenadas do ponto:" },
+      { "dlgDPBtnAddPoint", "Adicionar Ponto" },
+      { "dlgDPBtnOk", "OK" },
+      { "dlgDPBtnCancel", "Cancelar" },
 
-			// DrawRetangleDialog
-			{ "dlgDRTitle", "Draw Retangle" }, { "dlgDRLLabelBase", "Base: " }, { "dlgDRLLabelHeight", "Altura: " }, { "dlgDRBtnOk", "OK" }, { "dlgDRBtnCancel", "Cancelar" },
+      // DrawRetangleDialog
+      { "dlgDRTitle", "Desenhar retângulo" },
+      { "dlgDRLLabelBase", "Base: " },
+      { "dlgDRLLabelHeight", "Altura: " },
+      { "dlgDRBtnOk", "OK" },
+      { "dlgDRBtnCancel", "Cancelar" },
 
-			// DrawTBeamDialog
-			{ "dlgDTBTitle", "Desenhar Perfil T " }, { "dlgDTBPPanel1", "Espessura" }, { "dlgDTBPPanel2", "Comprimento" }, { "dlgDTBLLabelFlangeThickness", "Mesa" }, { "dlgDTBLLabelWebThickness", "Alma" }, { "dlgDTBLLabelFlangeLength", "Mesa" }, { "dlgDTBLLabelWebLength", "Alma" }, { "dlgDTBBtnOk", "OK" }, { "dlgDTBBtnCancel", "Cancelar" },
+      // DrawTBeamDialog
+      { "dlgDTBTitle", "Desenhar perfil T " },
+      { "dlgDTBPPanel1", "Espessura" },
+      { "dlgDTBPPanel2", "Comprimento" },
+      { "dlgDTBLLabelFlangeThickness", "Mesa" },
+      { "dlgDTBLLabelWebThickness", "Alma" },
+      { "dlgDTBLLabelFlangeLength", "Mesa" },
+      { "dlgDTBLLabelWebLength", "Alma" },
+      { "dlgDTBBtnOk", "OK" },
+      { "dlgDTBBtnCancel", "Cancelar" },
 
-			// DrawUniversalBeamDialog
-			{ "dlgDUBTitle", "Desenhar Perfil I " }, { "dlgDUBPPanel1", "Espessura" }, { "dlgDUBPPanel2", "Comprimento" }, { "dlgDUBLLabelFlangeThickness", "Mesa" }, { "dlgDUBLLabelWebThickness", "Alma" }, { "dlgDUBLLabelFlangeLength", "Mesa" }, { "dlgDUBLLabelWebLength", "Alma" }, { "dlgDUBBtnOk", "OK" }, { "dlgDUBBtnCancel", "Cancelar" },
+      // DrawUniversalBeamDialog
+      { "dlgDUBTitle", "Desenhar perfil I " },
+      { "dlgDUBPPanel1", "Espessura" },
+      { "dlgDUBPPanel2", "Comprimento" },
+      { "dlgDUBLLabelFlangeThickness", "Mesa" },
+      { "dlgDUBLLabelWebThickness", "Alma" },
+      { "dlgDUBLLabelFlangeLength", "Mesa" },
+      { "dlgDUBLLabelWebLength", "Alma" },
+      { "dlgDUBBtnOk", "OK" },
+      { "dlgDUBBtnCancel", "Cancelar" },
 
-			// SetLimitsDialog
-			{ "dlgSLTitle", "Configurar Limites" }, { "dlgSLPPanel", "Novos Limites" }, { "dlgSLLLabelX", "Limite x: " }, { "dlgSLLLabelY", "Limite y: " }, { "dlgSLLLabelZ", "Limite z: " }, { "dlgSLBtnOk", "OK" }, { "dlgSLBtnCancel", "Cancelar" },
+      // SetLimitsDialog
+      { "dlgSLTitle", "Configurar limites" },
+      { "dlgSLPPanel", "Novos limites" },
+      { "dlgSLLLabelX", "Limite x: " },
+      { "dlgSLLLabelY", "Limite y: " },
+      { "dlgSLLLabelZ", "Limite z: " },
+      { "dlgSLBtnOk", "OK" },
+      { "dlgSLBtnCancel", "Cancelar" },
 
-			// Warnings
-			{ "discretizeWarning", "O modelo n\u00e3o cont\u00e9m uma face." + "\n"}, 
-			{ "discretizeWarningTitle", "Modelo Inv\u00e1lido" }, 
-			{ "discretizeWarningTitle2", "Modelo V\u00e1lido" }, 
-			{ "intersectionWarning1", "O modelo possui \u00e1reas que se intersectam." + "\n"},
-			{ "intersectionWarning2", "O modelo n\u00e3o possui \u00e1reas que se intersectam." + "\n" },
-			{ "intersectionWarning3", "As faces dessa se\u00e7\u00e3o n\u00e3o possuem v\u00e9rtices em comum." + "\n"}, 
-			{ "intersectionWarning4", "As faces dessa se\u00e7\u00e3o possuem v\u00e9rtices em comum." + "\n" },
+      // Warnings
+      { "discretizeWarning", "O modelo não contém uma face." + "\n" },
+      { "discretizeWarningTitle", "Modelo inválido" },
+      { "discretizeWarningTitle2", "Modelo válido" },
+      { "intersectionWarning1", "O modelo possui áreas que se intersectam." + "\n" },
+      { "intersectionWarning2", "O modelo não possui áreas que se intersectam." + "\n" },
+      { "intersectionWarning3", "As faces dessa seção não possuem vértices em comum." + "\n" },
+      { "intersectionWarning4", "As faces dessa seção possuem vértices em comum." + "\n" },
 
-	};
+  };
 
 }
-

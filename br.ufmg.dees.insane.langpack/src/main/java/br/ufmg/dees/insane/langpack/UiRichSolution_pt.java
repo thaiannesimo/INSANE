@@ -23,12 +23,14 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.langpack;
 
 import java.util.ListResourceBundle;
 
 /**
- * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.full<br>
+ * Class containing localized settings for package
+ * br.dees.ufmg.insane.ui.rich.full<br>
  * Portuguese version.
  * 
  * @author Flavio Fonseca
@@ -36,68 +38,70 @@ import java.util.ListResourceBundle;
  */
 public class UiRichSolution_pt extends ListResourceBundle {
 
-	/** {@inheritDoc} */
-	@Override
-	protected Object[][] getContents() {
-		return CONTENTS;
-	}
+  /**
+   * {@inheritDoc}.
+   **/
+  @Override
+  protected Object[][] getContents() {
+    return CONTENTS;
+  }
 
-	static final Object[][] CONTENTS = {
+  static final Object[][] CONTENTS = {
 
-		// Insert key/value pairs here
+      // Insert key/value pairs here
 
-		//General messages
-		{"gmException", "Uma exce\u00e7\u00e3o ocorreu durente a an\u00e1lise do modelo."},
-		{"gmFile", "O arquivo"},
-		{"gmDoesntExist", "n\u00e3o existe."},
-		{"gmError", "Erro"},
-		{"gmErrorOpen", "N\u00e3o foi poss\u00edvel abrir o arquivo."},
-		{"gmThreadError", "Erro de Thread"},
-		
-		// Solver interface
-		{"siSolverTitle", "PROCESSADOR INSANE"},
-		{"siLoad", "Carregar"},
-		{"siLoadFile", "Carregar Arquivo"},
-		{"siSave", "Salvar"},
-		{"siSaveTo", "Salvar em"},
-		{"siSetFile", "Definir Arquivo"},
-		{"siSetPersistence", "Definir Persist\u00eancia"},
-		{"siBinary", "Como Objeto Bin\u00e1rio"},
-		{"siXML", "Persist\u00eancia XML"},
-		{"siSolve", "Processar"},
-		{"siClose", "Fechar"},
-		{"siStartSolve", "Processamento iniciado."},
-		{"siSolvedIn", "Processado em"},
-		{"siSeconds", "segundos."},
-		{"siEndSolve", "Processamento finalizado."},
-		{"siMustSetFile", "Voc\u00ea deve definir um arquivo!"},
-		
-		//Step Writer
-		{"swConsoleWriter", "Console"},
-		{"swConsole", "Console"},
-		{"swStepWriter", "Console Insane"},
-		{"swStaticEqPath", "Trajet\u00f3ria de Equil\u00edbrio Est\u00e1tica"},
-		{"swSuccessSaved", "foi salvo com sucesso."},
-		{"swStep", "PASSO"},
-		{"swLoadFactor", "FATOR DE CARGA"},
-		{"swIteration", "ITERA\u00c7\u00c3O"},
-		{"swError", "ERRO"},
-		{"swConvergence", "CONVERG\u00caNCIA"},
-		{"swDynamicEqPath", "Trajet\u00f3ria de Equil\u00edbrio Din\u00e2mica"},
-		{"swNonLinearDynamicEqPath", "Trajet\u00f3ria de Equil\u00edbrio Din\u00e2mica N\u00e3o-Linear"},
-		{"swLoadComb", "Combina\u00e7\u00e3o de Carga"},
-		{"swNo", "N\u00ba"},
-		{"swModalVibration", "Vibra\u00e7\u00e3o Modal"},
-		{"swSolvingFor", "Processando para"},
-		{"swVibrationModes", "modos de vibra\u00e7\u00e3o."},
-		{"swSteadyState", "Estado Estacion\u00e1rio"},
-		
-		//Menu Solution
-		{"uiMenuSolution", "Solu\u00e7\u00e3o"},
-		{"uiOpenLearn", "Abrir Solu\u00e7\u00e3o Interativa"},
-		{"uiLoadSolver", "Abrir Processador"}
-		
-		// END OF LOCALIZED KEY/VALUE PAIRS
-	};
+      // General messages
+      { "gmException", "Uma exceção ocorreu durente a análise do modelo." },
+      { "gmFile", "O arquivo" },
+      { "gmDoesntExist", "não existe." },
+      { "gmError", "Erro" },
+      { "gmErrorOpen", "Não foi possével abrir o arquivo." },
+      { "gmThreadError", "Erro de thread" },
+
+      // Solver interface
+      { "siSolverTitle", "PROCESSADOR INSANE" },
+      { "siLoad", "Carregar" },
+      { "siLoadFile", "Carregar arquivo" },
+      { "siSave", "Salvar" },
+      { "siSaveTo", "Salvar em" },
+      { "siSetFile", "Definir arquivo" },
+      { "siSetPersistence", "Definir persistência" },
+      { "siBinary", "como objeto binário" },
+      { "siXML", "Persistência XML" },
+      { "siSolve", "Processar" },
+      { "siClose", "Fechar" },
+      { "siStartSolve", "Processamento iniciado." },
+      { "siSolvedIn", "Processado em" },
+      { "siSeconds", "segundos." },
+      { "siEndSolve", "Processamento finalizado." },
+      { "siMustSetFile", "Você deve definir um arquivo!" },
+
+      // Step Writer
+      { "swConsoleWriter", "Console" },
+      { "swConsole", "Console" },
+      { "swStepWriter", "Console Insane" },
+      { "swStaticEqPath", "Trajetéria de equilíbrio estática" },
+      { "swSuccessSaved", "foi salvo com sucesso." },
+      { "swStep", "PASSO" },
+      { "swLoadFactor", "FATOR DE CARGA" },
+      { "swIteration", "ITERAÇÃO" },
+      { "swError", "ERRO" },
+      { "swConvergence", "CONVERGÊNCIA" },
+      { "swDynamicEqPath", "Trajetória de equilíbrio dinâmica" },
+      { "swNonLinearDynamicEqPath", "Trajetória de equilíbrio dinâmica não-linear" },
+      { "swLoadComb", "Combinação de carga" },
+      { "swNo", "Nó" },
+      { "swModalVibration", "Vibração modal" },
+      { "swSolvingFor", "Processando para" },
+      { "swVibrationModes", "modos de vibração." },
+      { "swSteadyState", "Estado estacionário" },
+
+      // Menu Solution
+      { "uiMenuSolution", "Solução" },
+      { "uiOpenLearn", "Abrir solução interativa" },
+      { "uiLoadSolver", "Abrir processador" }
+
+      // END OF LOCALIZED KEY/VALUE PAIRS
+  };
 
 }

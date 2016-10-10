@@ -23,176 +23,180 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.langpack;
 
 import java.util.ListResourceBundle;
 
 /**
- * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.meshJOGL<br>
- * Default (english) version.
+ * Class containing localized settings for package
+ * br.dees.ufmg.insane.ui.rich.meshJOGL<br>
+ * Default (English) version.
  * 
- * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
- * @since 13 jan 10
+ * @author Carlos Henrique Belem Vilela & Debora Coelho Cordeiro
+ * @since 13 January 10
  */
 public class UiRichMeshJOGL extends ListResourceBundle {
 
-	/** {@inheritDoc} */
-	@Override
-	protected Object[][] getContents() {
-		return CONTENTS;
-	}
+  /**
+   * {@inheritDoc}.
+   **/
+  @Override
+  protected Object[][] getContents() {
+    return CONTENTS;
+  }
 
-	static final Object[][] CONTENTS = {
+  static final Object[][] CONTENTS = {
 
-		// Commands
-		
-		//ElementsAttributesCommand
-		{"cmdElementAtt", "There are no edges to select!"},
-					
-		//NodeAttributesCommand
-		{"cmdNodeAtt", "There are no vertices to select!"},
-		
-		//VerifyDataConsistence
-		{"cmdVerifyDataOk", "The data is OK!"},
-		{"cmdVerifyDataProblem", "There's a problem with the data!"},
+      // Commands
 
-		//Dialogs
-		//ChooseCombinableDialog
-		{"dlgCombinableWarning", "Choose another combinable type, the chosen one is not valid!"},
-		
-		//CreateNewConcLoadDialog
-		{"dlgCNCLTitle", "Concentrated Load"},
-		{"dlgCNCLWarning", "There is already another concentrated load with this name!"},
-		
-		//CreateNewLineLoadDialog
-		{"dlgCNLLTitle", "Line Load"},
-		{"dlgCNLLWarning", "There is already another line load with this name!"},
-		
-		//CreateNewAreaLoadDialog
-		{"dlgCNALTitle", "Area Load"},
-		{"dlgCNALWarning", "There is already another area load with this name!"},		
-		
-		//CreateNewLoadCombinationDialog
-		{"dlgCNLCTitle", "Load Combination"},
-		{"dlgCNLCNewCombination", "< New Combination >"},
-		{"dlgCNLCNoLoadCasesToShow", "No load cases to show!"},
-		{"dlgCNLCWarning", "There is already another combination with this name!"},
+      // ElementsAttributesCommand
+      { "cmdElementAtt", "There are no edges to select!" },
 
-		//CreateNewLoadingAndLoadCaseDialog
-		{"dlgCNLATitle", "Loading & Load Case"},
-		{"dlgCNLANewLoadCase", "New Load Case:"},
-		{"dlgCNLANoLoadCasesToShow", "No load cases to show!"},
-		{"dlgCNLAScaleFactor", "Scale Factor"},		
-		{"dlgCNLAWarning", "There is already another loading / load case with this name!"},
-		
-		//CreateNewLoadingDialog
-		{"dlgCNLWarning", "There is already another loading with this name!"},
-		
-		//ElementsAttibutesDialog
-		{"dlgElementAttTitle", "Element Attributes"},
-		{"dlgElementAttDegeneration", "Degeneration"},
-		{"dlgElementAttTemperature", "Temperature Changes"},
-		{"dlgElementAttReleases", "Releases"},
-		{"dlgElementAttPreStrains", "Pre-strains"},
-		{"dlgElementAttInitial", "Initial Equivalent Nodal Forces"},
-		{"dlgElementAttChooseDegeneration", "Choose the element's degeneration:"},
-		{"dlgElementAttNoDegenerationsToSelect", "No degenerations to select!"},
-		{"dlgElementAttTemperaturePosition", "Temperature Position"},
-		{"dlgElementAttReleaseDirection", "Release Direction"},
-		{"dlgElementAttPreStrainDirection", "Pre-strain Direction"},
-		{"dlgElementAttInitialEquivalentLoads", "Initial Equivalent Loads"},
-		{"dlgElementAttChooseCurrentLoading", "Choose the current loading"},
-		{"dlgElementAttWarning", "Some values weren't correctly typed"},
-		
-		//LoadCaseDialog
-		{"dlgLCAddLoading", "Add Loading"},
-		{"dlgLCRemoveLoading", "Remove Loading"},
-		{"dlgLCNoLoadCasesToShow", "No load cases to show!"},
-		{"dlgLCScaleFactor", "Scale Factor"},
+      // NodeAttributesCommand
+      { "cmdNodeAtt", "There are no vertices to select!" },
 
-		//LoadCombinationDialog
-		{"dlgLCombLoadCombination", "Load Combination"},
-		{"dlgLCombCombinations", "Combinations"},
-		{"dlgLCombLoadCasesInUse", "Load Cases in use"},
-		{"dlgLCombLoadCasesNotInUse", "Load Cases not in use"},
-		{"dlgLCombNewCombination", "< New Combination >"},
-		{"dlgLCombNoLoadCasesToShow", "No loads cases to show"},
-		
-		//LoadingElementsConcentratedDialog
-		{"dlgLECTitle", "Elements Concentrated Loads"},
-		{"dlgLECChooseLoading", "Choose the current Loading"},
-		{"dlgLECChooseConcLoad", "Choose the current concentrated load"},
-		{"dlgLECWarning", "The distances entered are invalid!"},
-		
-		//LoadingElementsDistributedDialog
-		{"dlgLEDTitle", "Elements Line Loads"},
-		{"dlgLEDChooseLoading", "Choose the current Loading"},
-		{"dlgLEDChooseLineLoad", "Choose the current line load"},
-		{"dlgLEDWarning", "The distances entered are invalid!"},
-		{"dlgLEDWarning2", "Some values weren't correctly entered!"},
+      // VerifyDataConsistence
+      { "cmdVerifyDataOk", "The data is OK!" },
+      { "cmdVerifyDataProblem", "There's a problem with the data!" },
 
-		//LoadingElementsAreaDialog
-		{"dlgLEATitle", "Elements Area Loads"},
-		{"dlgLEAChooseLoading", "Choose the current Loading"},
-		{"dlgLEAChooseAreaLoad", "Choose the current area load"},
-		{"dlgLEAWarning", "The distances entered are invalid!"},		
-		
-		//LoadingNodesDialog
-		{"dlgLNTitle", "Nodal Loads"},
-		{"dlgLNChooseLoading", "Choose the current Loading"},
-		{"dlgLNWarning", "Some values weren't correctly entered!"},
-		
-		//LoadNameDialog
-		{"dlgLNameNewLoad", "New Load"},
-		
-		//ModelCrossSectionList
-		{"dlgMCSLTitle", "Degeneration"},
-		
-		//NodeAttributesDialog
-		{"dlgNodeAttTitle", "Node Attributes"},
-		{"dlgNodeAttRestraintDirection", "Restraint Direction"},
-		{"dlgNodeAttSpringDirection", "Spring Direction"},
-		{"dlgNodeAttPreDispDirection", "Pre-displacement Direction"},
-		{"dlgNodeAttMassDirection", "Mass Direction"},
-		{"dlgNodeAttConstraintDirection", "Constraint Direction"},
-		{"dlgNodeAttAngleDirection", "Angle Direction"},
-		{"dlgNodeAttWarning", "Some values weren't correctly entered!"},
-		{"dlgNodeAttEnrichmentType", "Enrichment Type"},	
-		
-		//Commons
-		{"warning", "Warning"},
-		{"file", "File"},
-		{"doesntExist", "doesn't exist"},
-		{"errorMessage", "Error Message"},
-		{"openError", "Couldn't open file!"},
-		{"fileOverrided", "A model with the same name was found and overrided!"},
-		{"saveAs", "Save as"},
-		{"exists", "exists"},
-		{"replaceFile", "Do you want to replace it?"},
-		{"saveError", "Couldn't save file!"},
-		{"newLoading", "New Loading:"},
-		{"loading", "Loading"},
-		{"loadCase", "Load Case"},
-		{"noLoadingsToShow", "No loadings to show!"},
-		{"modify", "Modify"},
-		{"accept", "Accept"},
-		{"value", "Value"},
-		{"valueI", "Value (Initial)"},
-		{"valueF", "Value (Final)"},
-		{"new", "new"},
-		{"select", "Select"},
-		{"update", "Update"},
-		{"remove", "Remove"},
-		{"add", "Add"},		
-		{"length", "Length:"},
-		{"dist", "Dist:"},
-		{"loadDirection", "Load Direction"},
-		{"distA", "Dist (A):"},
-		{"distB", "Dist (B):"},
-		{"valueA", "Value (A)"},
-		{"valueB", "Value (B)"},
-		{"close", "Close"}
+      // Dialogs
+      // ChooseCombinableDialog
+      { "dlgCombinableWarning", "Choose another combinable type, the chosen one is not valid!" },
 
-	};
+      // CreateNewConcLoadDialog
+      { "dlgCNCLTitle", "Concentrated Load" },
+      { "dlgCNCLWarning", "There is already another concentrated load with this name!" },
+
+      // CreateNewLineLoadDialog
+      { "dlgCNLLTitle", "Line Load" },
+      { "dlgCNLLWarning", "There is already another line load with this name!" },
+
+      // CreateNewAreaLoadDialog
+      { "dlgCNALTitle", "Area Load" },
+      { "dlgCNALWarning", "There is already another area load with this name!" },
+
+      // CreateNewLoadCombinationDialog
+      { "dlgCNLCTitle", "Load Combination" },
+      { "dlgCNLCNewCombination", "< New combination >" },
+      { "dlgCNLCNoLoadCasesToShow", "No load cases to show!" },
+      { "dlgCNLCWarning", "There is already another combination with this name!" },
+
+      // CreateNewLoadingAndLoadCaseDialog
+      { "dlgCNLATitle", "Loading & load case" },
+      { "dlgCNLANewLoadCase", "New load case:" },
+      { "dlgCNLANoLoadCasesToShow", "No load cases to show!" },
+      { "dlgCNLAScaleFactor", "Scale factor" },
+      { "dlgCNLAWarning", "There is already another loading / load case with this name!" },
+
+      // CreateNewLoadingDialog
+      { "dlgCNLWarning", "There is already another loading with this name!" },
+
+      // ElementsAttibutesDialog
+      { "dlgElementAttTitle", "Element attributes" },
+      { "dlgElementAttDegeneration", "Degeneration" },
+      { "dlgElementAttTemperature", "Temperature changes" },
+      { "dlgElementAttReleases", "Releases" },
+      { "dlgElementAttPreStrains", "Pre-strains" },
+      { "dlgElementAttInitial", "Initial equivalent nodal forces" },
+      { "dlgElementAttChooseDegeneration", "Choose the element's degeneration:" },
+      { "dlgElementAttNoDegenerationsToSelect", "No degenerations to select!" },
+      { "dlgElementAttTemperaturePosition", "Temperature position" },
+      { "dlgElementAttReleaseDirection", "Release direction" },
+      { "dlgElementAttPreStrainDirection", "Pre-strain direction" },
+      { "dlgElementAttInitialEquivalentLoads", "Initial equivalent loads" },
+      { "dlgElementAttChooseCurrentLoading", "Choose the current loading" },
+      { "dlgElementAttWarning", "Some values weren't correctly typed" },
+
+      // LoadCaseDialog
+      { "dlgLCAddLoading", "Add loading" },
+      { "dlgLCRemoveLoading", "Remove loading" },
+      { "dlgLCNoLoadCasesToShow", "No load cases to show!" },
+      { "dlgLCScaleFactor", "Scale factor" },
+
+      // LoadCombinationDialog
+      { "dlgLCombLoadCombination", "Load combination" },
+      { "dlgLCombCombinations", "Combinations" },
+      { "dlgLCombLoadCasesInUse", "Load cases in use" },
+      { "dlgLCombLoadCasesNotInUse", "Load cases not in use" },
+      { "dlgLCombNewCombination", "< New combination >" },
+      { "dlgLCombNoLoadCasesToShow", "No loads cases to show" },
+
+      // LoadingElementsConcentratedDialog
+      { "dlgLECTitle", "Elements concentrated loads" },
+      { "dlgLECChooseLoading", "Choose the current loading" },
+      { "dlgLECChooseConcLoad", "Choose the current concentrated load" },
+      { "dlgLECWarning", "The distances entered are invalid!" },
+
+      // LoadingElementsDistributedDialog
+      { "dlgLEDTitle", "Elements line loads" },
+      { "dlgLEDChooseLoading", "Choose the current Loading" },
+      { "dlgLEDChooseLineLoad", "Choose the current line load" },
+      { "dlgLEDWarning", "The distances entered are invalid!" },
+      { "dlgLEDWarning2", "Some values weren't correctly entered!" },
+
+      // LoadingElementsAreaDialog
+      { "dlgLEATitle", "Elements area loads" },
+      { "dlgLEAChooseLoading", "Choose the current Loading" },
+      { "dlgLEAChooseAreaLoad", "Choose the current area load" },
+      { "dlgLEAWarning", "The distances entered are invalid!" },
+
+      // LoadingNodesDialog
+      { "dlgLNTitle", "Nodal loads" },
+      { "dlgLNChooseLoading", "Choose the current Loading" },
+      { "dlgLNWarning", "Some values weren't correctly entered!" },
+
+      // LoadNameDialog
+      { "dlgLNameNewLoad", "New load" },
+
+      // ModelCrossSectionList
+      { "dlgMCSLTitle", "Degeneration" },
+
+      // NodeAttributesDialog
+      { "dlgNodeAttTitle", "Node attributes" },
+      { "dlgNodeAttRestraintDirection", "Restraint direction" },
+      { "dlgNodeAttSpringDirection", "Spring direction" },
+      { "dlgNodeAttPreDispDirection", "Pre-displacement direction" },
+      { "dlgNodeAttMassDirection", "Mass direction" },
+      { "dlgNodeAttConstraintDirection", "Constraint direction" },
+      { "dlgNodeAttAngleDirection", "Angle direction" },
+      { "dlgNodeAttWarning", "Some values weren't correctly entered!" },
+      { "dlgNodeAttEnrichmentType", "Enrichment Type" },
+
+      // Commons
+      { "warning", "Warning" },
+      { "file", "File" },
+      { "doesntExist", "doesn't exist" },
+      { "errorMessage", "Error message" },
+      { "openError", "Couldn't open file!" },
+      { "fileOverrided", "A model with the same name was found and override!" },
+      { "saveAs", "Save as" },
+      { "exists", "exists" },
+      { "replaceFile", "Do you want to replace it?" },
+      { "saveError", "Couldn't save file!" },
+      { "newLoading", "New loading:" },
+      { "loading", "Loading" },
+      { "loadCase", "Load case" },
+      { "noLoadingsToShow", "No loadings to show!" },
+      { "modify", "Modify" },
+      { "accept", "Accept" },
+      { "value", "Value" },
+      { "valueI", "Value (initial)" },
+      { "valueF", "Value (final)" },
+      { "new", "new" },
+      { "select", "Select" },
+      { "update", "Update" },
+      { "remove", "Remove" },
+      { "add", "Add" },
+      { "length", "Length:" },
+      { "dist", "Dist:" },
+      { "loadDirection", "Load direction" },
+      { "distA", "Dist (A):" },
+      { "distB", "Dist (B):" },
+      { "valueA", "Value (A)" },
+      { "valueB", "Value (B)" },
+      { "close", "Close" }
+
+  };
 
 }
