@@ -23,81 +23,85 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.langpack;
 
 import java.util.ListResourceBundle;
 
 /**
- * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.full<br>
- * Default (english) version.
+ * Class containing localized settings for package
+ * br.dees.ufmg.insane.ui.rich.full<br>
+ * Default (English) version.
  * 
  * @author Flavio Fonseca
  * @since April 2008
  */
 public class UiRichSolution extends ListResourceBundle {
 
-	/** {@inheritDoc} */
-	@Override
-	protected Object[][] getContents() {
-		return CONTENTS;
-	}
+  /**
+   * {@inheritDoc}.
+   **/
+  @Override
+  protected Object[][] getContents() {
+    return CONTENTS;
+  }
 
-	static final Object[][] CONTENTS = {
+  static final Object[][] CONTENTS = {
 
-		// Insert key/value pairs here
+      // Insert key/value pairs here
 
-		//General messages
-		{"gmException", "An exception occurred during model analysis."},
-		{"gmFile", "File"},
-		{"gmDoesntExist", "doesn't exist."},
-		{"gmError", "Error"},
-		{"gmErrorOpen", "Couldn't open file."},
-		{"gmThreadError", "Thread error"},
-		
-		// Solver interface
-		{"siSolverTitle", "INSANE SOLVER"},
-		{"siLoad", "Load"},
-		{"siLoadFile", "Load File"},
-		{"siSave", "Save"},
-		{"siSaveTo", "Save To"},
-		{"siSetFile", "Set File"},
-		{"siSetPersistence", "Set Persistence"},
-		{"siBinary", "as Binary Object"},
-		{"siXML", "XML persistence"},
-		{"siSolve", "Solve"},
-		{"siClose", "Close"},
-		{"siStartSolve", "Start solve."},
-		{"siSolvedIn", "Solved in"},
-		{"siSeconds", "seconds."},
-		{"siEndSolve", "End solve."},
-		{"siMustSetFile", "You must set a file!"},
-		
-		//Step Writer
-		{"swConsoleWriter", "Console Writer"},
-		{"swConsole", "Console"},
-		{"swStepWriter", "Insane Console Step Writer"},
-		{"swStaticEqPath", "Static Equilibrium Path"},
-		{"swSuccessSaved", "successfully saved."},
-		{"swStep", "STEP"},
-		{"swLoadFactor", "LOAD FACTOR"},
-		{"swIteration", "ITERATION"},
-		{"swError", "ERROR"},
-		{"swConvergence", "CONVERGENCE"},
-		{"swDynamicEqPath", "Dynamic Equilibrium Path"},
-		{"swNonLinearDynamicEqPath", "Non-Linear Dynamic Equilibrium Path"},
-		{"swLoadComb", "Load Combination"},
-		{"swNo", "N\u00ba"},
-		{"swModalVibration", "Modal Vibration"},
-		{"swSolvingFor", "Solving for"},
-		{"swVibrationModes", "vibration modes."},
-		{"swSteadyState", "Steady State"},
-		
-		//Menu Solution
-		{"uiMenuSolution", "Solution"},
-		{"uiOpenLearn", "Open Learn"},
-		{"uiLoadSolver", "Load Solver"},
-				
-		// END OF LOCALIZED KEY/VALUE PAIRS
-	};
+      // General messages
+      { "gmException", "An exception occurred during model analysis." },
+      { "gmFile", "File" },
+      { "gmDoesntExist", "doesn't exist." },
+      { "gmError", "Error" },
+      { "gmErrorOpen", "Couldn't open file." },
+      { "gmThreadError", "Thread error" },
+
+      // Solver interface
+      { "siSolverTitle", "INSANE SOLVER" },
+      { "siLoad", "Load" },
+      { "siLoadFile", "Load file" },
+      { "siSave", "Save" },
+      { "siSaveTo", "Save to" },
+      { "siSetFile", "Set file" },
+      { "siSetPersistence", "Set persistence" },
+      { "siBinary", "as binary object" },
+      { "siXML", "XML persistence" },
+      { "siSolve", "Solve" },
+      { "siClose", "Close" },
+      { "siStartSolve", "Start solve." },
+      { "siSolvedIn", "Solved in" },
+      { "siSeconds", "seconds." },
+      { "siEndSolve", "End solve." },
+      { "siMustSetFile", "You must set a file!" },
+
+      // Step Writer
+      { "swConsoleWriter", "Console writer" },
+      { "swConsole", "Console" },
+      { "swStepWriter", "Insane console step writer" },
+      { "swStaticEqPath", "Static equilibrium path" },
+      { "swSuccessSaved", "successfully saved." },
+      { "swStep", "STEP" },
+      { "swLoadFactor", "LOAD FACTOR" },
+      { "swIteration", "ITERATION" },
+      { "swError", "ERROR" },
+      { "swConvergence", "CONVERGENCE" },
+      { "swDynamicEqPath", "Dynamic equilibrium path" },
+      { "swNonLinearDynamicEqPath", "Non-linear dynamic equilibrium path" },
+      { "swLoadComb", "Load combination" },
+      { "swNo", "Node" },
+      { "swModalVibration", "Modal vibration" },
+      { "swSolvingFor", "Solving for" },
+      { "swVibrationModes", "vibration modes." },
+      { "swSteadyState", "Steady state" },
+
+      // Menu Solution
+      { "uiMenuSolution", "Solution" },
+      { "uiOpenLearn", "Open learn" },
+      { "uiLoadSolver", "Load solver" },
+
+      // END OF LOCALIZED KEY/VALUE PAIRS
+  };
 
 }

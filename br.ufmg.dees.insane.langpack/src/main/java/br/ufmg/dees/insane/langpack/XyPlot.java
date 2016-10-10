@@ -23,32 +23,34 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.langpack;
 
 import java.util.ListResourceBundle;
 
 /**
- * Class containig localized settings for package br.dees.ufmg.insane.xyplot<br>
- * Default (english) version.
+ * Class containing localized settings for package br.dees.ufmg.insane.xyplot<br>
+ * Default (English) version.
  * 
  * @author Flavio Fonseca
  * @since May 2008
  */
 public class XyPlot extends ListResourceBundle {
 
-	/** {@inheritDoc} */
-	@Override
-	protected Object[][] getContents() {
-		return CONTENTS;
-	}
+  /**
+   * {@inheritDoc}.
+   **/
+  @Override
+  protected Object[][] getContents() {
+    return CONTENTS;
+  }
 
-	static final Object[][] CONTENTS = {
+  static final Object[][] CONTENTS = {
 
-		// Insert key/value pairs here
-		
-		{"graphic", "Graphic"},
-		
-		
-		// END OF LOCALIZED KEY/VALUE PAIRS
-	};
+      // Insert key/value pairs here
+
+      { "graphic", "Graphic" },
+
+      // END OF LOCALIZED KEY/VALUE PAIRS
+  };
 }

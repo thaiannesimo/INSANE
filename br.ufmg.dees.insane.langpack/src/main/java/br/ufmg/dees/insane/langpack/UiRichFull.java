@@ -23,114 +23,118 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.langpack;
 
 import java.util.ListResourceBundle;
 
 /**
- * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.full<br>
- * Default (english) version.
+ * Class containing localized settings for package
+ * br.dees.ufmg.insane.ui.rich.full<br>
+ * Default (English) version.
  * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since April 2007
  */
 public class UiRichFull extends ListResourceBundle {
 
-	/** {@inheritDoc} */
-	@Override
-	protected Object[][] getContents() {
-		return CONTENTS;
-	}
+  /**
+   * {@inheritDoc}.
+   **/
+  @Override
+  protected Object[][] getContents() {
+    return CONTENTS;
+  }
 
-	static final Object[][] CONTENTS = {
+  static final Object[][] CONTENTS = {
 
-		// Insert key/value pairs here
+      // Insert key/value pairs here
 
-		//Menu File
-		{"mFile", "File"},
-		{"itmNew", "New"},
-		{"mOpen", "Open"},
-		{"itmOpen", "Open..."},
-		{"itmOpenGeometry", "Open Geometry"},
-		{"itmOpenMesh", "Open Mesh"},
-		{"itmOpenSolution", "Open Solution"},
-		{"itmOpenAttributes", "Open Attributes"},
-		{"itmResults", "Open Results"},
-		{"itmSave", "Save"},
-		{"itmSaveAs", "Save as"},
-		{"mImport", "Import"},
-		{"itmLearnSolutionXMLFiles", "Import Learn Solution XML"},
-		{"itmFemBinFiles", "Import FEM File"},
-		{"itmPostpXMLFiles", "Import Postp XML"},
-		{"mLoad", "Load"},
-		{"itmLoadFemBinFiles", "Load FEM Files"},
-		{"itmLoadPostpXMLFiles", "Load Postp XML"},
-		{"itmGfemXMLFiles", "Import attributes"},
-                {"itmOpenLinearAnalysisResults", "Linear Analysis"},
-		{"itmOpenNonLinearAnalysisResults", "Non-Linear Analysis"},
-		{"itmOpenInfluenceLine", "Influence Line"},
-		{"itmOpenModalAnalysisResults", "Modal Analysis"},
-		{"itemAnsysToInsaneFiles", "Import ANSYS files"},
-		{"itemAbaqusToInsaneFiles", "Import ABAQUS files"},
-        {"itemMeshlessnodes", "Import NASTRAN to Meshless"},
-		{"itmImportSettings", "Import Settings"},
-		{"itmPostpModelList", "Postp Models"},
-		{"itmClose", "Close"},
-		{"itmExits", "Exit"},
+      // Menu File
+      { "mFile", "File" },
+      { "itmNew", "New" },
+      { "mOpen", "Open" },
+      { "itmOpen", "Open..." },
+      { "itmOpenGeometry", "Open geometry" },
+      { "itmOpenMesh", "Open mesh" },
+      { "itmOpenSolution", "Open solution" },
+      { "itmOpenAttributes", "Open attributes" },
+      { "itmResults", "Open results" },
+      { "itmSave", "Save" },
+      { "itmSaveAs", "Save as" },
+      { "mImport", "Import" },
+      { "itmLearnSolutionXMLFiles", "Import learn solution XML" },
+      { "itmFemBinFiles", "Import FEM file" },
+      { "itmPostpXMLFiles", "Import postp XML" },
+      { "mLoad", "Load" },
+      { "itmLoadFemBinFiles", "Load FEM files" },
+      { "itmLoadPostpXMLFiles", "Load postp XML" },
+      { "itmGfemXMLFiles", "Import attributes" },
+      { "itmOpenLinearAnalysisResults", "Linear analysis" },
+      { "itmOpenNonLinearAnalysisResults", "Non-linear analysis" },
+      { "itmOpenInfluenceLine", "Influence line" },
+      { "itmOpenModalAnalysisResults", "Modal analysis" },
+      { "itemAnsysToInsaneFiles", "Import ANSYS files" },
+      { "itemAbaqusToInsaneFiles", "Import ABAQUS files" },
+      { "itemMeshlessnodes", "Import NASTRAN to meshless" },
+      { "itmImportSettings", "Import settings" },
+      { "itmPostpModelList", "Postp models" },
+      { "itmClose", "Close" },
+      { "itmExits", "Exit" },
 
-		//Menu File mnemonics
+      // Menu File mnemonics
 
-		//Menu Help
-		{"mHelp", "Help"},
-		{"mHelpTopics", "Help Topics"},
-		{"mLanguageS", "Language"},
-		{"mBugReport", "Bug Report"},
-		{"mAbout", "About"},
+      // Menu Help
+      { "mHelp", "Help" },
+      { "mHelpTopics", "Help topics" },
+      { "mLanguageS", "Language" },
+      { "mBugReport", "Bug report" },
+      { "mAbout", "About" },
 
-		//Menu Help mnemonics
-		{"mneHelp", "72"},
-		{"mneHelpTopics", "72"},
-		{"mneLanguageS", "76"},
-		{"mneBugReport", "66"},
-		{"mneAbout", "65"},
+      // Menu Help mnemonics
+      { "mneHelp", "72" },
+      { "mneHelpTopics", "72" },
+      { "mneLanguageS", "76" },
+      { "mneBugReport", "66" },
+      { "mneAbout", "65" },
 
-		//GUI
-		{"gCoords", "Coordinates"},
-		{"gGrid", "Grid"},
-		{"gSnap", "Snap"},
-		{"gKeyboard", "Keyboard"},
-		{"gNotFound", "not found."},
+      // GUI
+      { "gCoords", "Coordinates" },
+      { "gGrid", "Grid" },
+      { "gSnap", "Snap" },
+      { "gKeyboard", "Keyboard" },
+      { "gNotFound", "not found." },
 
-		//Menu View
-		{"cmdZoomIn", "Zoom In executed."},
-		{"cmdZoomOut", "Zoom Out executed."},
+      // Menu View
+      { "cmdZoomIn", "Zoom in executed." },
+      { "cmdZoomOut", "Zoom out executed." },
 
-		//Modules buttons
-		{"modGeometry", "Geometry"},
-		{"modMesh", "Mesh"},
-		{"modProcessor", "Processor"},
-		{"modPostProcessor", "Post-Processor"},
+      // Modules buttons
+      { "modGeometry", "Geometry" },
+      { "modMesh", "Mesh" },
+      { "modProcessor", "Processor" },
+      { "modPostProcessor", "Post-processor" },
 
-		//Bug report dialog
-		{"bug1", "For comments, feedback and bug reports, please send a mail to:"},
-		{"bug2", "INSANE Bug Report"},
+      // Bug report dialog
+      { "bug1", "For comments, feedback and bug reports, please send a mail to:" },
+      { "bug2", "INSANE bug report" },
 
-		//Save properties file
-		{"cmSavingFile", "Error saving file"},
+      // Save properties file
+      { "cmSavingFile", "Error saving file" },
 
-		// Grid, Snap and Keyboard state buttons
-		{"cmGrid1", "Grid off."},
-		{"cmGrid2", "Grid on."},
-		{"cmSnap1", "Snap off."},
-		{"cmSnap2", "Snap on."},
-		{"cmKeyboard1", "Keyboard off."},
-		{"cmKeyboard2", "Keyboard on."},
+      // Grid, Snap and Keyboard state buttons
+      { "cmGrid1", "Grid off." },
+      { "cmGrid2", "Grid on." },
+      { "cmSnap1", "Snap off." },
+      { "cmSnap2", "Snap on." },
+      { "cmKeyboard1", "Keyboard off." },
+      { "cmKeyboard2", "Keyboard on." },
 
-		//AboutDialog
-		{"aboutClose", "Close"},
-		{"aboutTitle", "About INSANE"},
+      // AboutDialog
+      { "aboutClose", "Close" },
+      { "aboutTitle", "About INSANE" },
 
-		// END OF LOCALIZED KEY/VALUE PAIRS
-	};
+      // END OF LOCALIZED KEY/VALUE PAIRS
+  };
 
 }
