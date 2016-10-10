@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.commons.CmdButton;
@@ -51,258 +52,289 @@ import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
 /**
+ * .
  * @author Samuel Penna
  * @since 29/05/2007
  */
 public class InternalInterfaceSolution extends InsaneInternalInterface {
 
-	private static final long serialVersionUID = 1L;
-	private IView view = new SolutionView(this);
-	private Locale currentLocale;
+  private static final long serialVersionUID = 1L;
+  private IView view = new SolutionView(this);
+  private Locale currentLocale;
 
-	// Commands
-	private final Command loadSolverCmd = new LoadSolverCommand(null);
+  // Commands
+  private final Command loadSolverCmd = new LoadSolverCommand(null);
 
-	// Menu Solution
-	private static JMenu menuSolution = new JMenu();
-	private static CmdMenu itemOpenLearn = new CmdMenu();
-	private static CmdMenu itemLoadSolver = new CmdMenu();
+  // Menu Solution
+  private static JMenu menuSolution = new JMenu();
+  private static CmdMenu itemOpenLearn = new CmdMenu();
+  private static CmdMenu itemLoadSolver = new CmdMenu();
 
-	// Toolbar Solution
-	private static JToolBar solverBar = new JToolBar();
-	private static CmdButton loadSolverButton = new CmdButton();
-	private static CmdButton openLearnButton = new CmdButton();
-	private String currentPath;
+  // Toolbar Solution
+  private static JToolBar solverBar = new JToolBar();
+  private static CmdButton loadSolverButton = new CmdButton();
+  private static CmdButton openLearnButton = new CmdButton();
+  private String currentPath;
 
-	/**
-	 * Constructor method.
-	 */
-	public InternalInterfaceSolution() {
-		try {
-			init();
-			this.setGhost(true);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
+  /**
+   * Constructor method.
+   */
+  public InternalInterfaceSolution() {
+    try {
+      init();
+      this.setGhost(true);
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+  }
 
-	/**
-	 * It's called by the constructor. <br>
-	 * Sets Panels, components and provides a window listener.
-	 * 
-	 * @throws Exception An Exception can be thrown
-	 */
-	private void init() throws Exception {
-		this.setFonts();
-		this.setSize(new Dimension(800, 640));
-		this.setMaximizable(true);
-		this.setClosable(true);
-		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-		this.getContentPane().setLayout(new BorderLayout());
-		this.setInitialInterface();
-	}
+  /**
+   * It's called by the constructor. <br>
+   * Sets Panels, components and provides a window listener.
+   * 
+   * @throws Exception
+   *           An Exception can be thrown
+   */
+  private void init() throws Exception {
+    this.setFonts();
+    this.setSize(new Dimension(800, 640));
+    this.setMaximizable(true);
+    this.setClosable(true);
+    this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    this.getContentPane().setLayout(new BorderLayout());
+    this.setInitialInterface();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getModule() {
-		return InsaneConstants.MODULE_PROCESSOR;
-	}
+  /**
+   * {@inheritDoc}.
+   **/
+  @Override
+  public int getModule() {
+    return InsaneConstants.MODULE_PROCESSOR;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<JMenu> getMenuList() {
-		ArrayList<JMenu> menus = new ArrayList<JMenu>();
+  /**
+   * {@inheritDoc}.
+   **/
+  @Override
+  public ArrayList<JMenu> getMenuList() {
 
-		// Setting menu Solution
-		menuSolution.removeAll();
-		menuSolution.setMnemonic(KeyEvent.VK_M);
+    // Setting menu Solution
+    menuSolution.removeAll();
+    menuSolution.setMnemonic(KeyEvent.VK_M);
 
-		menuSolution.addSeparator();
+    menuSolution.addSeparator();
 
-		menuSolution.add(itemLoadSolver);
-		itemLoadSolver.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solve16.gif")));
-		itemLoadSolver.setCommand(loadSolverCmd);
-		itemLoadSolver.setMnemonic(KeyEvent.VK_S);
-		itemLoadSolver.removeListeners();
-		itemLoadSolver.addActionListener(this);
+    menuSolution.add(itemLoadSolver);
+    itemLoadSolver.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solve16.gif")));
+    itemLoadSolver.setCommand(loadSolverCmd);
+    itemLoadSolver.setMnemonic(KeyEvent.VK_S);
+    itemLoadSolver.removeListeners();
+    itemLoadSolver.addActionListener(this);
 
-		menus.add(menuSolution);
-		return menus;
-	}
+    ArrayList<JMenu> menus = new ArrayList<JMenu>();
+    menus.add(menuSolution);
+    return menus;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<JToolBar> getNorthToolBarList() {
-		// Setting tools
-		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+  /**
+   * {@inheritDoc}.
+   **/
+  @Override
+  public ArrayList<JToolBar> getNorthToolBarList() {
 
-		// Setting settings bar
-		solverBar.removeAll();
+    // Setting settings bar
+    solverBar.removeAll();
 
-		solverBar.add(loadSolverButton);
-		loadSolverButton.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solve16.gif")));
-		loadSolverButton.setCommand(loadSolverCmd);
-		loadSolverButton.removeListeners();
-		loadSolverButton.addActionListener(this);
+    solverBar.add(loadSolverButton);
+    loadSolverButton.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solve16.gif")));
+    loadSolverButton.setCommand(loadSolverCmd);
+    loadSolverButton.removeListeners();
+    loadSolverButton.addActionListener(this);
 
-		tbs.add(solverBar);
+    //  Setting tools
+    ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+    tbs.add(solverBar);
 
-		return tbs;
-	}
+    return tbs;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<JToolBar> getEastToolBarList() {
-		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+  /**
+   * {@inheritDoc}.
+   **/
+  @Override
+  public ArrayList<JToolBar> getEastToolBarList() {
+    ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
-		return tbs;
-	}
+    return tbs;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<JToolBar> getWestToolBarList() {
-		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+  /**
+   * {@inheritDoc}.
+   **/
+  @Override
+  public ArrayList<JToolBar> getWestToolBarList() {
+    ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
-		return tbs;
-	}
+    return tbs;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setInitialInterface() {
+  /**
+   * {@inheritDoc}.
+   **/
+  @Override
+  public void setInitialInterface() {
 
-	}
+  }
 
-	/**
-	 * Adds a Command to the undoList.
-	 * 
-	 * @param cmd a the desired command
-	 */
-	public void addToUndo(Command cmd) {
+  /**
+   * Adds a Command to the undoList.
+   * 
+   * @param cmd a the desired command
+   */
+  public void addToUndo(Command cmd) {
 
-	}
+  }
 
-	/**
-	 * Adds a Command to the redoList.
-	 * 
-	 * @param cmd a the desired command
-	 */
-	public void addToRedo(Command cmd) {
+  /**
+   * Adds a Command to the redoList.
+   * 
+   * @param cmd
+   *          a the desired command
+   */
+  public void addToRedo(Command cmd) {
 
-	}
+  }
 
-	/** Disables the redo command. */
-	public void nothingToRedo() {
+  /** Disables the redo command. */
+  public void nothingToRedo() {
 
-	}
+  }
 
-	/** Disables the undo command. */
-	public void nothingToUndo() {
+  /** Disables the undo command. */
+  public void nothingToUndo() {
 
-	}
+  }
 
-	/**
-	 * Sets the Status Bar coord text.
-	 * 
-	 * @param x The first "X" coordinate.
-	 * @param y The second "Y" coordinate.
-	 */
-	public void setCoord(String x, String y) {
-		InsaneInterface owner = ((InsaneInterface) this.getOwner());
-		owner.setCoord("", "", "");
-	}
+  /**
+   * Sets the Status Bar coord text.
+   * 
+   * @param x
+   *          The first "X" coordinate.
+   * @param y
+   *          The second "Y" coordinate.
+   */
+  public void setCoord(String x, String y) {
+    InsaneInterface owner = ((InsaneInterface) this.getOwner());
+    owner.setCoord("", "", "");
+  }
 
-	/**
-	 * Sets the Status Bar message.
-	 * 
-	 * @param str The text to be shown
-	 */
-	public void setMessage(String str) {
-	}
+  /**
+   * Sets the Status Bar message.
+   * 
+   * @param str
+   *          The text to be shown
+   */
+  public void setMessage(String str) {
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void actionPerformed(ActionEvent evt) {
-		this.setInterfaceCommands();
-		CommandHolder obj = (CommandHolder) evt.getSource();
-		obj.getCommand().execute();
-	}
+  /**
+   * {@inheritDoc}.
+   **/
+  @Override
+  public void actionPerformed(ActionEvent evt) {
+    this.setInterfaceCommands();
+    CommandHolder obj = (CommandHolder) evt.getSource();
+    obj.getCommand().execute();
+  }
 
-	/**
-	 * The method sets the Interface in use.
-	 */
-	public void setInterfaceCommands() {
-		((LoadSolverCommand) this.loadSolverCmd).setParent((InsaneInterface) this.getOwner());
-	}
+  /**
+   * The method sets the Interface in use.
+   */
+  public void setInterfaceCommands() {
+    ((LoadSolverCommand) this.loadSolverCmd).setParent((InsaneInterface) this.getOwner());
+  }
 
-	/** Sets the StateButtons of this Interface. */
-	public void setStateButtons() {
+  /** Sets the StateButtons of this Interface. */
+  public void setStateButtons() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IView getView() {
-		return view;
-	}
+  /** 
+   * {@inheritDoc}.
+   **/
+  @Override
+  public IView getView() {
+    return view;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setView(IView view) {
-		this.view = view;
-	}
+  /**
+   * {@inheritDoc}.
+   **/
+  @Override
+  public void setView(IView view) {
+    this.view = view;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setStateUndoRedo() {
+  /**
+   * {@inheritDoc}.
+   **/
+  @Override
+  public void setStateUndoRedo() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void setAllLabels(Locale currentLoc) {
-		this.currentLocale = currentLoc;
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichSolution", currentLocale);
+  /**
+   * {@inheritDoc}.
+   **/
+  public void setAllLabels(Locale currentLoc) {
+    this.currentLocale = currentLoc;
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichSolution", currentLocale);
 
-		menuSolution.setText(bundle.getString("uiMenuSolution"));
-		itemOpenLearn.setText(bundle.getString("uiOpenLearn"));
-		itemLoadSolver.setText(bundle.getString("uiLoadSolver"));
+    menuSolution.setText(bundle.getString("uiMenuSolution"));
+    itemOpenLearn.setText(bundle.getString("uiOpenLearn"));
+    itemLoadSolver.setText(bundle.getString("uiLoadSolver"));
 
-		openLearnButton.setToolTipText(bundle.getString("uiOpenLearn"));
-		loadSolverButton.setToolTipText(bundle.getString("uiLoadSolver"));
+    openLearnButton.setToolTipText(bundle.getString("uiOpenLearn"));
+    loadSolverButton.setToolTipText(bundle.getString("uiLoadSolver"));
 
-	}
+  }
 
-	/**
-	 * The method return the getCurrentPath.
-	 * 
-	 * @return the currentPath
-	 */
-	public String getCurrentPath() {
-		return currentPath;
-	}
+  /**
+   * The method return the getCurrentPath.
+   * 
+   * @return the currentPath
+   */
+  public String getCurrentPath() {
+    return currentPath;
+  }
 
-	/**
-	 * The method sets the String.
-	 * 
-	 * @param currentPath the currentPath to set
-	 */
-	public void setCurrentPath(String currentPath) {
-		this.currentPath = currentPath;
-	}
+  /**
+   * The method sets the String.
+   * 
+   * @param currentPath
+   *          the currentPath to set
+   */
+  public void setCurrentPath(String currentPath) {
+    this.currentPath = currentPath;
+  }
 
-	@Override
-	public void setModel(HalfEdgeDataStructure model) {
-		// TODO Auto-generated method stub
+  @Override
+  public void setModel(HalfEdgeDataStructure model) {
+    // TODO Auto-generated method stub
 
-	}
+  }
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.view.InternalInterface#getModel()
-	 * @return
-	 */
-	@Override
-	public HalfEdgeDataStructure getModel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  /**
+   * (non-Javadoc).
+   * 
+   * @see br.ufmg.dees.insane.commons.view.InternalInterface#getModel()
+   * @return a HalfEdgeDataStructure
+   */
+  @Override
+  public HalfEdgeDataStructure getModel() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
 }

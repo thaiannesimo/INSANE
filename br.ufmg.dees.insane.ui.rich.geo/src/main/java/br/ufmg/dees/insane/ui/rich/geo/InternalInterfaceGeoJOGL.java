@@ -37,34 +37,38 @@ import javax.swing.event.InternalFrameListener;
  */
 public abstract class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements InternalFrameListener {
 
-	/**
-	 * The default serial version ID.
-	 */
-	private static final long serialVersionUID = 1L;
+  /**
+   * The default serial version ID.
+   */
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * A method to return an instance of the InternalInterfaceMeshJOGL according to the Combinable type.
-	 * @param combinable The Combinable instance
-	 * @return the InternalInterfaceMeshJOGL instance
-	 */
-	public static InternalInterfaceGeoJOGL createInstance(Combinable combinable) {
-		InternalInterfaceGeoJOGL in = null;
-		
-//		if (combinable instanceof FramedStaticLinearAnalysis) {
-//			 in = new FramedStaticLinearInternalInterfaceGeoJOGL();
-//		} else if (combinable instanceof FramedStaticPhisicallyNonLinearAnalysis) {
-//
-//		} else if (combinable instanceof FramedDynamicLinearModalAnalysis) {
-//		
-//		} else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
-//
-//		} else {
-//			 in =  new FramedStaticLinearInternalInterfaceGeoJOGL()/*GeneralInternalInterfaceGeoJOGL()*/;
-			 in =  new GeneralInternalInterfaceGeoJOGL();
-//		}
-		
-		return in;
-	}
+  /**
+   * A method to return an instance of the InternalInterfaceMeshJOGL according
+   * to the Combinable type.
+   * 
+   * @param combinable The Combinable instance
+   * @return the InternalInterfaceMeshJOGL instance
+   */
+  public static InternalInterfaceGeoJOGL createInstance(Combinable combinable) {
+    InternalInterfaceGeoJOGL in = null;
 
-	
+    // if (combinable instanceof FramedStaticLinearAnalysis) {
+    // in = new FramedStaticLinearInternalInterfaceGeoJOGL();
+    // } else if (combinable instanceof FramedStaticPhisicallyNonLinearAnalysis)
+    // {
+    //
+    // } else if (combinable instanceof FramedDynamicLinearModalAnalysis) {
+    //
+    // } else if (combinable instanceof
+    // FramedStaticGeometricallyNonLinearAnalysis) {
+    //
+    // } else {
+    // in = new
+    // FramedStaticLinearInternalInterfaceGeoJOGL()/*GeneralInternalInterfaceGeoJOGL()*/;
+    in = new GeneralInternalInterfaceGeoJOGL();
+    // }
+
+    return in;
+  }
+
 } // end of this class

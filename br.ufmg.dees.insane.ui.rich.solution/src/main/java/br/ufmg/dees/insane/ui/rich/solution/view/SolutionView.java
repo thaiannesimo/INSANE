@@ -23,52 +23,58 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.solution.view;
 
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.solution.InternalInterfaceSolution;
 
 /**
+ * .
  * @author Samuel Penna, Roque Pitangueira
  */
 public class SolutionView extends IView {
 
-	private InternalInterfaceSolution parent;
+  private InternalInterfaceSolution parent;
 
-	/**
-	 * Constructor method.
-	 * @param parent InternalInterfaceSolution
-	 */
-	public SolutionView(InternalInterfaceSolution parent) {
-		this.parent = parent;
-		super.setViewState(new SolutionViewState());
-		super.setDrawingArea(this.getDrawingArea());
-		super.setController(null);
-	}
+  /**
+   * Constructor method.
+   * 
+   * @param parent InternalInterfaceSolution
+   */
+  public SolutionView(InternalInterfaceSolution parent) {
+    this.parent = parent;
+    super.setViewState(new SolutionViewState());
+    super.setDrawingArea(this.getDrawingArea());
+    super.setController(null);
+  }
 
-	/**
-	 * @param x coord x
-	 * @param y coord y
-	 * @param z coord z
-	 */
-	public void setCoord(String x, String y, String z) {
-		this.parent.setCoord(x, y, z);
-	}
+  /**
+   * .
+   * @param x coord x
+   * @param y coord y
+   * @param z coord z
+   */
+  public void setCoord(String x, String y, String z) {
+    this.parent.setCoord(x, y, z);
+  }
 
-	/**
-	 * Returns parent interface.
-	 * @return parent interface
-	 */
-	public InternalInterfaceSolution getParent() {
-		return parent;
-	}
+  /**
+   * Returns parent interface.
+   * 
+   * @return parent interface
+   */
+  public InternalInterfaceSolution getParent() {
+    return parent;
+  }
 
-	/**
-	 * Sets parent. 
-	 * @param parent Parent interface.
-	 */
-	public void internalInterfaceSolution(InternalInterfaceSolution parent) {
-		this.parent = parent;
-	}
+  /**
+   * Sets parent.
+   * 
+   * @param parent Parent interface.
+   */
+  public void internalInterfaceSolution(InternalInterfaceSolution parent) {
+    this.parent = parent;
+  }
 
 }

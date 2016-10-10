@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.solution.view;
 
 import br.ufmg.dees.insane.commons.view.jogl.ViewState;
@@ -32,6 +33,7 @@ import java.io.Serializable;
 
 /**
  * A class representing the state of the model.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @see postp.DesktopPostp
  * @see postp.DrawingArea
@@ -39,17 +41,17 @@ import java.io.Serializable;
  */
 public class SolutionViewState extends ViewState implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * The class constructor.
-	 */
-	public SolutionViewState() {
-		super.setBgcolor(Color.BLACK);
-		super.setGridColor(Color.GRAY);
-		super.setGridIncrements(0.5, 0.5, 0.5);
-		super.setSnap(false);
-		super.setGrid(false);
-	}
+  /**
+   * The class constructor.
+   */
+  public SolutionViewState() {
+    super.setBgcolor(Color.BLACK);
+    super.setGridColor(Color.GRAY);
+    super.setGridIncrements(0.5, 0.5, 0.5);
+    super.setSnap(false);
+    super.setGrid(false);
+  }
 
 }

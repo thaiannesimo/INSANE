@@ -35,75 +35,76 @@ import java.io.Serializable;
 
 /**
  * A class representing the state of the model.
- * @author Vilela, Carlos Henrique Belem
+ * 
+ * @author Carlos Henrique Belem Vilela
  * @see postp.DesktopPostp
  * @see postp.DrawingArea
  * @since 17 October 2008
  */
 public class GeoJOGLViewState extends ViewState implements Serializable {
 
-	private VertexVisualizable vertexVisualizable = new VertexVisualizable();
-	private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();
-	private FaceVisualizable faceVisualizable = new FaceVisualizable();
- 
-	/**
-	 * Comment for <code>serialVersionUID</code>.
-	 */
-	private static final long serialVersionUID = 1L;
-	
-    /**
-     * The class constructor.
-     */
-    public GeoJOGLViewState() {
-        setSnap(false);
-        setGrid(false);
-		super.setAxisMarkSize(0.5);
-		super.setAxisAtBaricenter(true);
-		super.setAxisXPosition(0.0);
-		super.setAxisYPosition(0.0);
-		super.setAxisZPosition(0.0);
-    }
+  private VertexVisualizable vertexVisualizable = new VertexVisualizable();
+  private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();
+  private FaceVisualizable faceVisualizable = new FaceVisualizable();
 
-	/**
-	 * @return the vertexVisualizable
-	 */
-	public VertexVisualizable getVertexVisualizable() {
-		return vertexVisualizable;
-	}
+  /**
+   * Comment for <code>serialVersionUID</code>.
+   */
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * @param vertexVisualizable the vertexVisualizable to set
-	 */
-	public void setVertexVisualizable(VertexVisualizable vertexVisualizable) {
-		this.vertexVisualizable = vertexVisualizable;
-	}
+  /**
+   * The class constructor.
+   */
+  public GeoJOGLViewState() {
+    setSnap(false);
+    setGrid(false);
+    super.setAxisMarkSize(0.5);
+    super.setAxisAtBaricenter(true);
+    super.setAxisXPosition(0.0);
+    super.setAxisYPosition(0.0);
+    super.setAxisZPosition(0.0);
+  }
 
-	/**
-	 * @return the edgeVisualizable
-	 */
-	public EdgeVisualizable getEdgeVisualizable() {
-		return edgeVisualizable;
-	}
+  /**
+   * @return the vertexVisualizable
+   */
+  public VertexVisualizable getVertexVisualizable() {
+    return vertexVisualizable;
+  }
 
-	/**
-	 * @param edgeVisualizable the edgeVisualizable to set
-	 */
-	public void setEdgeVisualizable(EdgeVisualizable edgeVisualizable) {
-		this.edgeVisualizable = edgeVisualizable;
-	}
-	
-	/**
-	 * @return the faceVisualizable
-	 */
-	public FaceVisualizable getFaceVisualizable() {
-		return faceVisualizable;
-	}
+  /**
+   * @param vertexVisualizable the vertexVisualizable to set
+   */
+  public void setVertexVisualizable(VertexVisualizable vertexVisualizable) {
+    this.vertexVisualizable = vertexVisualizable;
+  }
 
-	/**
-	 * @param faceVisualizable the faceVisualizable to set
-	 */
-	public void setFaceVisualizable(FaceVisualizable faceVisualizable) {
-		this.faceVisualizable = faceVisualizable;
-	}
-	
+  /**
+   * @return the edgeVisualizable
+   */
+  public EdgeVisualizable getEdgeVisualizable() {
+    return edgeVisualizable;
+  }
+
+  /**
+   * @param edgeVisualizable the edgeVisualizable to set
+   */
+  public void setEdgeVisualizable(EdgeVisualizable edgeVisualizable) {
+    this.edgeVisualizable = edgeVisualizable;
+  }
+
+  /**
+   * @return the faceVisualizable
+   */
+  public FaceVisualizable getFaceVisualizable() {
+    return faceVisualizable;
+  }
+
+  /**
+   * @param faceVisualizable the faceVisualizable to set
+   */
+  public void setFaceVisualizable(FaceVisualizable faceVisualizable) {
+    this.faceVisualizable = faceVisualizable;
+  }
+
 }

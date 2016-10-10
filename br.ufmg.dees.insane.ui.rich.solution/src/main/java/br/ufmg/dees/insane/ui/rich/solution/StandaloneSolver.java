@@ -197,8 +197,7 @@ public class StandaloneSolver {
         String s = globalPath.replace(".xml", "");
 
         for (int i = 0; i < ((GlobalLocal) p.getSolution()).getLocalPath().size(); i++) {
-          String currentLocalPath = s + ((GlobalLocal) p.getSolution()).getLocalPath().get(i)
-              + ".xml";
+          String currentLocalPath = s + ((GlobalLocal) p.getSolution()).getLocalPath().get(i) + ".xml";
 
           File file = new File(currentLocalPath);
 
@@ -244,10 +243,8 @@ public class StandaloneSolver {
 
             // adding restraints (related with penalty method)
             if ((pl.getModel() instanceof GFemModel)
-                && (!((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList()
-                    .isEmpty())) {
-              ite = ((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList()
-                  .iterator();
+                && (!((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().isEmpty())) {
+              ite = ((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().iterator();
               restraintCombination = ite.next();
             } else {
               restraintCombination = null;
@@ -268,8 +265,7 @@ public class StandaloneSolver {
         // applying penalty method (only in GFemModel)
         if ((p.getModel() instanceof GFemModel)
             && (!((GFemModel) a.getModel()).getRestraintCombinationsList().isEmpty())) {
-          Iterator<ValueCombination> ite = ((GFemModel) a.getModel()).getRestraintCombinationsList()
-              .iterator();
+          Iterator<ValueCombination> ite = ((GFemModel) a.getModel()).getRestraintCombinationsList().iterator();
           ValueCombination restraintCombination = ite.next();
           p.getSolution().setRestraintCombination(restraintCombination);
         }
@@ -290,6 +286,7 @@ public class StandaloneSolver {
   }
 
   /**
+   * .
    * @return true or false
    */
   public boolean isSynchSolver() {
@@ -297,6 +294,7 @@ public class StandaloneSolver {
   }
 
   /**
+   * .
    * @param isSynchSolver true or false
    */
   public void setSynchSolver(boolean isSynchSolver) {

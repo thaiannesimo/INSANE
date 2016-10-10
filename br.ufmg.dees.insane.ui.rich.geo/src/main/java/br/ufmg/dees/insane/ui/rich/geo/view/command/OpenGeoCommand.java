@@ -59,8 +59,7 @@ public class OpenGeoCommand implements Command {
   /**
    * Creates new OpenCommand and sets the FileFilter do FileChooser.
    * 
-   * @param parent
-   *          The JFrame parent.
+   * @param parent The JFrame parent.
    */
   public OpenGeoCommand(InsaneInternalInterface parent) {
     this.parent = parent;
@@ -71,8 +70,7 @@ public class OpenGeoCommand implements Command {
   /**
    * Opens geo command.
    * 
-   * @param owner
-   *          insane interface
+   * @param owner insane interface
    */
   public OpenGeoCommand(InsaneInterface owner) {
     this.owner = owner;

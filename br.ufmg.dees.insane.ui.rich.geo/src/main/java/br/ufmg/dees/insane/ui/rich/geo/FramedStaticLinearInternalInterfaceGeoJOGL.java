@@ -314,8 +314,8 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
   private static CmdMenu itemToolBars = new CmdMenu();
   private static CmdMenu itemShowAxis = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AxisXYZ.gif")));
-  private static CmdMenu itemGrid = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LimitsSettings.gif")));
+  private static CmdMenu itemGrid = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LimitsSettings.gif")));
   private static CmdMenu itemLimits = new CmdMenu();
   private static CmdMenu itemVEF = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
@@ -353,16 +353,16 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VigaCont16.gif")));
   private static CmdMenu itemDrawPrattTruss = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PrattTruss.png")));
-  private static CmdMenu itemDrawRPrattTruss = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RectangularPrattTruss1.png")));
+  private static CmdMenu itemDrawRPrattTruss = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RectangularPrattTruss1.png")));
   private static CmdMenu itemDrawHoweTruss = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HoweTruss.png")));
-  private static CmdMenu itemDrawRHoweTruss = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RectangularHoweTruss1.png")));
+  private static CmdMenu itemDrawRHoweTruss = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RectangularHoweTruss1.png")));
   private static CmdMenu itemDrawFSphericalDome = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SphericalDome.gif")));
-  private static CmdMenu itemDrawFCyShell = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FrameCylindricalShell.gif")));
+  private static CmdMenu itemDrawFCyShell = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FrameCylindricalShell.gif")));
 
   // Menu Edit
   private static JMenu menuEdit = new JMenu();
@@ -383,17 +383,17 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
   private static CmdMenu itemSelect = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
   private static CmdMenu itemSelectByLine = new CmdMenu();
-  private static CmdMenu itemSelectByWindow = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
-  private static CmdMenu itemSelectByName = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAllText16.gif")));
-  private static CmdMenu itemSelAllEdges = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
-  private static CmdMenu itemSelAllVertex = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
+  private static CmdMenu itemSelectByWindow = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
+  private static CmdMenu itemSelectByName = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAllText16.gif")));
+  private static CmdMenu itemSelAllEdges = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
+  private static CmdMenu itemSelAllVertex = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
   private static CmdMenu itemSelectAll = new CmdMenu();
-  private static CmdMenu itemDeSelectAll = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+  private static CmdMenu itemDeSelectAll = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
   // Menu View
   private static JMenu menuView = new JMenu();
@@ -418,8 +418,8 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
   private static CmdMenu itemAll = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
-  private static CmdMenu itemLastZoom = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+  private static CmdMenu itemLastZoom = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
   private static CmdMenu itemRedraw = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
   private static CmdMenu itemPan = new CmdMenu(
@@ -474,8 +474,8 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
   private static CmdButton btnZoomAll = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
-  private static CmdButton btnZoomPrevious = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+  private static CmdButton btnZoomPrevious = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
   private static CmdButton btnRedraw = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 
@@ -540,8 +540,8 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
   private static CmdButton btnSelectFace = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
-  private static CmdButton btnSelectClear = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+  private static CmdButton btnSelectClear = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
   // ToolBar Modify
   private static JToolBar modifyToolBar = new JToolBar();
@@ -618,16 +618,16 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VigaCont16.gif")));
   private static CmdButton btnPrattTruss = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PrattTruss.png")));
-  private static CmdButton btnRPrattTruss = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RectangularPrattTruss1.png")));
+  private static CmdButton btnRPrattTruss = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RectangularPrattTruss1.png")));
   private static CmdButton btnHoweTruss = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HoweTruss.png")));
-  private static CmdButton btnRHoweTruss = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RectangularHoweTruss1.png")));
+  private static CmdButton btnRHoweTruss = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RectangularHoweTruss1.png")));
   private static CmdButton btnFSphericalDome = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SphericalDome.gif")));
-  private static CmdButton btnFCylindricalShell = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FrameCylindricalShell.gif")));
+  private static CmdButton btnFCylindricalShell = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FrameCylindricalShell.gif")));
 
   // private static CmdButton cut = new CmdButton(new
   // ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
@@ -708,10 +708,8 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
     this.setInitialInterface();
 
     ((GeoJOGLPrepController) ((GeoJOGLView) this.view).getController()).init();
-    ((GeoJOGLView) this.view).getViewState().setLimits(
-        ((GeoJOGLView) this.view).getViewState().getWidth(),
-        ((GeoJOGLView) this.view).getViewState().getHeight(),
-        ((GeoJOGLView) this.view).getViewState().getWidth() * 9);
+    ((GeoJOGLView) this.view).getViewState().setLimits(((GeoJOGLView) this.view).getViewState().getWidth(),
+        ((GeoJOGLView) this.view).getViewState().getHeight(), ((GeoJOGLView) this.view).getViewState().getWidth() * 9);
 
     double[] initialLimits = new double[6];
 
@@ -727,18 +725,14 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
     ((GeoJOGLView) this.view).getViewState().getPreviousLimits().add(initialLimits);
 
     ((GeoJOGLView) this.view).getDrawingArea().setView((GeoJOGLView) view);
-    ((GeoJOGLView) this.view).getDrawingArea().setLimits(
-        ((GeoJOGLView) this.view).getViewState().getWidth(),
-        ((GeoJOGLView) this.view).getViewState().getHeight(),
-        ((GeoJOGLView) this.view).getViewState().getWidth() * 2);
+    ((GeoJOGLView) this.view).getDrawingArea().setLimits(((GeoJOGLView) this.view).getViewState().getWidth(),
+        ((GeoJOGLView) this.view).getViewState().getHeight(), ((GeoJOGLView) this.view).getViewState().getWidth() * 2);
 
     ((GeoJOGLView) this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
-    ((GeoJOGLView) this.view).getDrawingArea()
-        .setWheelMousePressedCommand(new SetMoveWheelCommand(this));
+    ((GeoJOGLView) this.view).getDrawingArea().setWheelMousePressedCommand(new SetMoveWheelCommand(this));
     // ((GeoJOGLView) this.view).getDrawingAreaJOGL().setGridOn(true);
     // ((GeoJOGLView) this.view).getDrawingAreaJOGL().setSnapOn(true);
-    ((GeoJOGLView) this.view).getController()
-        .setVertices(this.view.getController().getModel().getVerticesList());
+    ((GeoJOGLView) this.view).getController().setVertices(this.view.getController().getModel().getVerticesList());
 
   }
 
@@ -839,8 +833,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
   /** {@inheritDoc} */
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
-        currentLocale);
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", currentLocale);
 
     this.setTitle(bundle.getString("geometry") + ": " + this.getModelName());
 
@@ -1694,8 +1687,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
     zLockField.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
         try {
-          ((ViewState) ((IView) view).getViewState())
-              .setZ(Double.parseDouble(zLockField.getText()));
+          ((ViewState) ((IView) view).getViewState()).setZ(Double.parseDouble(zLockField.getText()));
         } catch (NumberFormatException ex) {
           Toolkit.getDefaultToolkit().beep();
           zLockField.setText(String.valueOf(((ViewState) ((IView) view).getViewState()).getZ()));

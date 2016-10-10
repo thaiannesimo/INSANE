@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.solution.view;
 
 import br.ufmg.dees.insane.commons.view.Interface;
@@ -34,75 +35,84 @@ import java.util.ResourceBundle;
 
 /**
  * This Class starts the console writer in case of non-synchronized process.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since 14/12/2006
  */
 public class ShowConsoleWriter implements Runnable {
-	private final PersistenceAsXML p;
-	private final Interface parent;
-	private InsaneStepConsoleWriter console;
-	private Thread currentThread;
+  private final PersistenceAsXML p;
+  private final Interface parent;
+  private InsaneStepConsoleWriter console;
+  private Thread currentThread;
 
-	/**
-	 * Constructor method.
-	 * @param parent Parent frame
-	 * @param p PersistenceAsXML
-	 */
-	public ShowConsoleWriter(Interface parent, PersistenceAsXML p) {
-		this.p = p;
-		this.parent = parent;
-		this.console = new InsaneStepConsoleWriter(parent);
-	}
+  /**
+   * Constructor method.
+   * 
+   * @param parent Parent frame
+   * @param p PersistenceAsXML
+   */
+  public ShowConsoleWriter(Interface parent, PersistenceAsXML p) {
+    this.p = p;
+    this.parent = parent;
+    this.console = new InsaneStepConsoleWriter(parent);
+  }
 
-	/**
-	 * Runs class.
-	 */
-	public void run() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichSolution", parent.getCurrentLocale());
-		try {
-			console.setLocationRelativeTo(parent);
-			//parent.addInternalFrame(console);
-			console.validate();
-			console.setVisible(true);
-			if ((this.p.getSolution() instanceof EquilibriumPath) || (this.p.getSolution() instanceof ModalVibration)) {
-				this.p.getSolution().addObserver(console);
-			} else {
-				this.p.getModel().addObserver(console);
-			}
-			console.setCurrentThread(currentThread);
-			console.toFront();
+  /**
+   * Runs class.
+   */
+  public void run() {
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichSolution",
+        parent.getCurrentLocale());
+    try {
+      console.setLocationRelativeTo(parent);
+      // parent.addInternalFrame(console);
+      console.validate();
+      console.setVisible(true);
+      if ((this.p.getSolution() instanceof EquilibriumPath) || (this.p.getSolution() instanceof ModalVibration)) {
+        this.p.getSolution().addObserver(console);
+      } else {
+        this.p.getModel().addObserver(console);
+      }
+      console.setCurrentThread(currentThread);
+      console.toFront();
 
-		} catch (Exception e) {
-			System.out.println(bundle.getString("gmThreadError") + " Show Console Writer");
-		}
-	}
+    } catch (Exception e) {
+      System.out.println(bundle.getString("gmThreadError") + " Show Console Writer");
+    }
+  }
 
-	/**
-	 * @return the console
-	 */
-	public InsaneStepConsoleWriter getConsole() {
-		return console;
-	}
+  /**
+   * .
+   * @return the console
+   */
+  public InsaneStepConsoleWriter getConsole() {
+    return console;
+  }
 
-	/**
-	 * @param console the console to set
-	 */
-	public void setConsole(InsaneStepConsoleWriter console) {
-		this.console = console;
-	}
+  /**
+   * .
+   * @param console the console to set
+   */
+  public void setConsole(InsaneStepConsoleWriter console) {
+    this.console = console;
+  }
 
-	/**The method return the getCurrentThread.
-	 * @return the currentThread
-	 */
-	public Thread getCurrentThread() {
-		return currentThread;
-	}
+  /**
+   * The method return the getCurrentThread.
+   * 
+   * @return the currentThread
+   */
+  public Thread getCurrentThread() {
+    return currentThread;
+  }
 
-	/**The method sets the Thread.
-	 * @param currentThread the currentThread to set
-	 */
-	public void setCurrentThread(Thread currentThread) {
-		this.currentThread = currentThread;
-	}
+  /**
+   * The method sets the Thread.
+   * 
+   * @param currentThread the currentThread to set
+   */
+  public void setCurrentThread(Thread currentThread) {
+    this.currentThread = currentThread;
+  }
 
 }

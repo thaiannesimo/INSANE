@@ -58,8 +58,7 @@ public class SaveGeoCommand implements Command {
   /**
    * Creates new SaveFileCommand and sets the FileFilter do FileChooser.
    * 
-   * @param parent
-   *          The JFrame parent.
+   * @param parent The JFrame parent.
    */
   public SaveGeoCommand(InsaneInternalInterface parent) {
     this.parent = parent;

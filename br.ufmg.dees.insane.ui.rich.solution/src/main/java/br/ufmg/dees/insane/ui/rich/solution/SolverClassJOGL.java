@@ -40,81 +40,89 @@ import javax.swing.JOptionPane;
 
 /**
  * This Class starts the solver in case of non-synchronized process.
+ * 
  * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro, Carlos Belem
  * @since 13/01/2010
  */
 public class SolverClassJOGL implements Runnable {
-	private FemModel model;
-	private boolean isXML = true;
-	private boolean isBinObj = true;
-	private final Interface parent;
+  private FemModel model;
+  private boolean isXml = true;
+  private boolean isBinObj = true;
+  private final Interface parent;
 
-	/**
-	 * The constructor of this class.
-	 * @param parent interface.
-	 * @param model femmodel.
-	 */
-	public SolverClassJOGL(Interface parent, FemModel model) {
-		this.parent = parent;
-		this.model = model;
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param parent interface.
+   * @param model femmodel.
+   */
+  public SolverClassJOGL(Interface parent, FemModel model) {
+    this.parent = parent;
+    this.model = model;
+  }
 
-	/**
-	 * Runs the solver.
-	 */
-	public void run() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichSolution", parent.getCurrentLocale());
-		try {
-			Thread.sleep(500);
-			Assembler a = new FemAssembler();
-				
-			a.setModel(model);
+  /**
+   * Runs the solver.
+   */
+  public void run() {
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichSolution",
+        parent.getCurrentLocale());
+    try {
+      Thread.sleep(500);
+      Assembler a = new FemAssembler();
 
-			Iterator<LoadCombination> it = model.getLoadCombinationsList().iterator();
-			while (it.hasNext()) {
-				a.assignInitialState();
-				//LoadCombination loadCombination = it.next();
-				//PersistenceAsXML p = new PersistenceAsXML();
-				//p.getSolution().setLoadCombination(loadCombination);
-				//p.getSolution().execute();
-			}
+      a.setModel(model);
 
-		} catch (Exception e) {
-			Toolkit.getDefaultToolkit().beep();
-			JOptionPane.showMessageDialog(null, bundle.getString("gmException") + "\n" + e.getClass(), bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);
-		}
-	}
+      Iterator<LoadCombination> it = model.getLoadCombinationsList().iterator();
+      while (it.hasNext()) {
+        a.assignInitialState();
+        // LoadCombination loadCombination = it.next();
+        // PersistenceAsXML p = new PersistenceAsXML();
+        // p.getSolution().setLoadCombination(loadCombination);
+        // p.getSolution().execute();
+      }
 
-	/**
-	 * The method returns the isBinObj.
-	 * @return Returns The isBinObj.
-	 */
-	public boolean isBinObj() {
-		return isBinObj;
-	}
+    } catch (Exception e) {
+      Toolkit.getDefaultToolkit().beep();
+      JOptionPane.showMessageDialog(null, bundle.getString("gmException") + "\n" + e.getClass(),
+          bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);
+    }
+  }
 
-	/**
-	 * The method sets the field isBinObj from the parameter isBinObj.
-	 * @param isBinObj The isBinObj to set.
-	 */
-	public void setBinObj(boolean isBinObj) {
-		this.isBinObj = isBinObj;
-	}
+  /**
+   * The method returns the isBinObj.
+   * 
+   * @return Returns The isBinObj.
+   */
+  public boolean isBinObj() {
+    return isBinObj;
+  }
 
-	/**
-	 * The method retursn the isXML.
-	 * @return Returns The isXML.
-	 */
-	public boolean isXML() {
-		return isXML;
-	}
+  /**
+   * The method sets the field isBinObj from the parameter isBinObj.
+   * 
+   * @param isBinObj The isBinObj to set.
+   */
+  public void setBinObj(boolean isBinObj) {
+    this.isBinObj = isBinObj;
+  }
 
-	/**
-	 * The method sets the field isXML from the parameter isXML.
-	 * @param isXML The isXML to set.
-	 */
-	public void setXML(boolean isXML) {
-		this.isXML = isXML;
-	}
+  /**
+   * The method returns the isXML.
+   * 
+   * @return Returns The isXML.
+   */
+  public boolean isXml() {
+    return isXml;
+  }
+
+  /**
+   * The method sets the field isXML from the parameter isXML.
+   * 
+   * @param isXml The isXML to set.
+   */
+  public void setXml(boolean isXml) {
+    this.isXml = isXml;
+  }
 
 }

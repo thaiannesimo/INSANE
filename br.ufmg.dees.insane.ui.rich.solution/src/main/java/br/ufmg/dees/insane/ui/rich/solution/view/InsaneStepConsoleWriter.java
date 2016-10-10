@@ -110,8 +110,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
    */
   private void initComponents() {
 
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichSolution",
-        parent.getCurrentLocale());
+    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichSolution", parent.getCurrentLocale());
 
     this.setTitle(bundle.getString("swConsoleWriter"));
     Image ico = Toolkit.getDefaultToolkit()
@@ -179,7 +178,9 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
     this.dispose();
   }
 
-  /** {@inheritDoc} */
+  /**
+   * {@inheritDoc}.
+   **/
 
   public void update(Observable o, Object arg) {
     DecimalFormat fmt = new DecimalFormat();
@@ -193,8 +194,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
     String s = "";
 
     if (arg instanceof StaticEquilibriumPath) {
-      String nbStep = String
-          .valueOf(fmt2.format(((StaticEquilibriumPath) arg).getStep().getLabel()));
+      String nbStep = String.valueOf(fmt2.format(((StaticEquilibriumPath) arg).getStep().getLabel()));
 
       s = "";
       // double startStepTime = 0.0;
@@ -204,8 +204,8 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
       }
 
       if (((StaticEquilibriumPath) arg).getStep().getLabel() == 0) {
-        s += bundle.getString("gmFile") + " \"" + "-STEP-" + nbStep + "\" "
-            + bundle.getString("swSuccessSaved") + "\n\n";
+        s += bundle.getString("gmFile") + " \"" + "-STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved")
+            + "\n\n";
 
         // s += bundle.getString("gmFile") + " \"" +
         // PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" " +
@@ -213,10 +213,10 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
       }
 
       s += bundle.getString("swStep") + "-" + nbStep;
-      s += "     " + bundle.getString("swLoadFactor") + "=" + String
-          .valueOf(fmt.format(((StaticEquilibriumPath) arg).getStep().getLoadFactorTotal()));
-      s += "     " + bundle.getString("swIteration") + "-" + String
-          .valueOf(fmt2.format(((StaticEquilibriumPath) arg).getStep().getCurrentIteration()));
+      s += "     " + bundle.getString("swLoadFactor") + "="
+          + String.valueOf(fmt.format(((StaticEquilibriumPath) arg).getStep().getLoadFactorTotal()));
+      s += "     " + bundle.getString("swIteration") + "-"
+          + String.valueOf(fmt2.format(((StaticEquilibriumPath) arg).getStep().getCurrentIteration()));
       s += "     " + bundle.getString("swError") + "="
           + String.valueOf(fmt.format(((StaticEquilibriumPath) arg).getStep().getCurrentError()));
       s += "\n";
@@ -225,8 +225,8 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
         // double endStepTime = System.currentTimeMillis();
         // double stepTime = endStepTime-startStepTime;
         s += "*** " + bundle.getString("swConvergence") + " ***\n";
-        s += bundle.getString("gmFile") + " \"" + "STEP-" + nbStep + "\" "
-            + bundle.getString("swSuccessSaved") + "\n\n";
+        s += bundle.getString("gmFile") + " \"" + "STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved")
+            + "\n\n";
         // + " Time: "+stepTime+"\n\n";
         // s += bundle.getString("gmFile") + " \"" +
         // PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" " +
@@ -253,8 +253,8 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
       }
 
       if (((DynamicEquilibriumPath) arg).getCurrentStep() == 0) {
-        s += bundle.getString("gmFile") + " \"" + "STEP-" + nbStep + "\" "
-            + bundle.getString("swSuccessSaved") + "\n\n";
+        s += bundle.getString("gmFile") + " \"" + "STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved")
+            + "\n\n";
 
         // s += bundle.getString("gmFile") + " \"" +
         // PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" " +
@@ -278,8 +278,8 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
       if (((DynamicNonLinearSolution) arg).getConvergence()
           && ((DynamicNonLinearSolution) arg).getCurrentIteration() == 0) {
         s += "*** " + bundle.getString("swConvergence") + " ***\n";
-        s += bundle.getString("gmFile") + " \"" + "-STEP-" + nbStep + "\" "
-            + bundle.getString("swSuccessSaved") + "\n\n";
+        s += bundle.getString("gmFile") + " \"" + "-STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved")
+            + "\n\n";
 
         // s += bundle.getString("gmFile") + " \"" +
         // PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" " +
@@ -291,7 +291,6 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
       cont++;
 
     } else if (arg instanceof DynamicEquilibriumPath) {
-      String nbStep = String.valueOf(fmt2.format(((DynamicEquilibriumPath) arg).getCurrentStep()));
       String nbLc = ((DynamicEquilibriumPath) arg).getLoadCombination().getLabel();
 
       s = "";
@@ -300,10 +299,11 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
       }
 
       s += bundle.getString("swLoadComb") + " " + bundle.getString("swNo") + " " + nbLc;
+      
+      String nbStep = String.valueOf(fmt2.format(((DynamicEquilibriumPath) arg).getCurrentStep()));
       s += "\t" + bundle.getString("swStep") + "-" + nbStep;
       s += "\n";
-      s += bundle.getString("gmFile") + " \"" + "STEP-" + nbStep + "\" "
-          + bundle.getString("swSuccessSaved") + "\n\n";
+      s += bundle.getString("gmFile") + " \"" + "STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
 
       this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight() + 50);
       this.textArea.append(s);
@@ -313,11 +313,10 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
       s = "";
       if (cont == 0) {
         s += bundle.getString("swModalVibration") + " \n";
-        s += bundle.getString("swSolvingFor") + " " + ((ModalVibration) arg).getNumberOfModes()
-            + " " + bundle.getString("swVibrationModes") + "\n";
+        s += bundle.getString("swSolvingFor") + " " + ((ModalVibration) arg).getNumberOfModes() + " "
+            + bundle.getString("swVibrationModes") + "\n";
       }
-      s += bundle.getString("gmFile") + "\"" + "MODE-"
-          + fmt2.format(((ModalVibration) arg).getCurrentMode()) + "\" "
+      s += bundle.getString("gmFile") + "\"" + "MODE-" + fmt2.format(((ModalVibration) arg).getCurrentMode()) + "\" "
           + bundle.getString("swSuccessSaved") + "\n";
 
       this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight() + 50);
@@ -331,12 +330,10 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
       cont++;
     } else {
       s = bundle.getString("swSteadyState") + " \n";
-      s += bundle.getString("swSolvingFor") + " " + bundle.getString("swLoadComb") + " "
-          + bundle.getString("swNo") + " "
-          + ((Model) o).getLoadCombinationsList().get(cont).getLabel() + "\n";
-      s += bundle.getString("gmFile") + " \"" + "LoadComb"
-          + ((Model) o).getLoadCombinationsList().get(cont).getLabel() + "\" "
-          + bundle.getString("swSuccessSaved") + "\n\n";
+      s += bundle.getString("swSolvingFor") + " " + bundle.getString("swLoadComb") + " " + bundle.getString("swNo")
+          + " " + ((Model) o).getLoadCombinationsList().get(cont).getLabel() + "\n";
+      s += bundle.getString("gmFile") + " \"" + "LoadComb" + ((Model) o).getLoadCombinationsList().get(cont).getLabel()
+          + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
 
       this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight() + 50);
       this.textArea.append(s);
@@ -345,6 +342,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
   }
 
   /**
+   * .
    * @return the textAreaScrollPane
    */
   public JScrollPane getTextAreaScrollPane() {
@@ -352,6 +350,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
   }
 
   /**
+   * .
    * @param textAreaScrollPane the textAreaScrollPane to set
    */
   public void setTextAreaScrollPane(JScrollPane textAreaScrollPane) {
@@ -359,6 +358,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
   }
 
   /**
+   * .
    * @return the textArea
    */
   public JTextArea getTextArea() {
@@ -366,6 +366,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
   }
 
   /**
+   * .
    * @param textArea the textArea to set
    */
   public void setTextArea(JTextArea textArea) {

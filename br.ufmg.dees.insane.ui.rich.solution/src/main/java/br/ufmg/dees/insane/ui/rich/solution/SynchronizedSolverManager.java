@@ -23,29 +23,33 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import java.util.Observable;
 import java.util.Observer;
 
 /**
+ * .
  * @author Samuel Silva Penna
  * @since 12/04/2013
  */
 public class SynchronizedSolverManager implements Observer {
-	
-	/**
-	 * The constructor of this class.
-	 */
-	public SynchronizedSolverManager() {
-		
-	}
-		
-	/** {@inheritDoc} */
-	public void update(Observable o, Object arg) {
-		System.out.println(o);
-		System.out.println(arg);
-		System.out.println("Observado!");
-	}
-	
+
+  /**
+   * The constructor of this class.
+   */
+  public SynchronizedSolverManager() {
+
+  }
+
+  /**
+   * {@inheritDoc}.
+   **/
+  public void update(Observable o, Object arg) {
+    System.out.println(o);
+    System.out.println(arg);
+    System.out.println("Observado!");
+  }
+
 }

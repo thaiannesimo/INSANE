@@ -64,8 +64,7 @@ public class OpenFrameGeoCommand implements Command {
   /**
    * Creates new OpenCommand and sets the FileFilter do FileChooser.
    * 
-   * @param parent
-   *          The JFrame parent.
+   * @param parent The JFrame parent.
    */
   public OpenFrameGeoCommand(FramedStaticLinearInternalInterfaceGeoJOGL parent) {
     this.parent = parent;

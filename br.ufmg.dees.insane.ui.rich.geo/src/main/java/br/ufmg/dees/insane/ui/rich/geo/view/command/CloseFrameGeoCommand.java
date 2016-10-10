@@ -55,12 +55,11 @@ public class CloseFrameGeoCommand implements Command {
   }
 
   /**
-   * {@inheritDoc}
+   * {@inheritDoc}.
    **/
   @Override
   public void execute() {
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
-        parent.getLocale());
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", parent.getLocale());
     int result = JOptionPane.showConfirmDialog(null, bundle.getString("cmdCloseFrameGeoMessage"),
         bundle.getString("cmdCloseFrameGeoTitle"), JOptionPane.YES_NO_CANCEL_OPTION);
     if (result == JOptionPane.YES_OPTION) {

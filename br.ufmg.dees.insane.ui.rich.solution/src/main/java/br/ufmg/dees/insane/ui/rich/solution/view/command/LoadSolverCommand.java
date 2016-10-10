@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.solution.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -30,10 +31,9 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.solution.view.SolverInterface;
 
 /**
- * This class is an implementation of the interface Command.
- * It's unabled to undo or redo.
- * Its "execute" opens a stored model calling
- * a file chooser to get the file.
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo. Its "execute" opens a stored model calling a file chooser to
+ * get the file.
  *
  * @author Samuel Penna
  * @since 29/05/2007
@@ -41,53 +41,59 @@ import br.ufmg.dees.insane.ui.rich.solution.view.SolverInterface;
  */
 public class LoadSolverCommand implements Command {
 
-	private InsaneInterface parent;
+  private InsaneInterface parent;
 
-	/**
-	 * @param frame A parent interface 
-	 */
-	public LoadSolverCommand(InsaneInterface frame) {
-		super();
-		this.parent = frame;
-	}
+  /**
+   * .
+   * @param frame A parent interface
+   */
+  public LoadSolverCommand(InsaneInterface frame) {
+    super();
+    this.parent = frame;
+  }
 
-	/** {@inheritDoc} */
-	
-	public void execute() {
-		SolverInterface dlg = new SolverInterface(this.parent);
-		dlg.setVisible(true);
-		dlg.setLocationRelativeTo(this.parent);
-	}
+  /**
+   * {@inheritDoc}.
+   **/
 
-	/** {@inheritDoc} */
-	
-	public void redo() {
+  public void execute() {
+    SolverInterface dlg = new SolverInterface(this.parent);
+    dlg.setVisible(true);
+    dlg.setLocationRelativeTo(this.parent);
+  }
 
-	}
+  /**
+   * {@inheritDoc}.
+   **/
 
-	/** {@inheritDoc} */
-	
-	public void undo() {
+  public void redo() {
 
-	}
+  }
 
-	/**
-	 * Return the InsaneInterface.
-	 * @return the parent the InsaneInterface.
-	 */
-	public InsaneInterface getParent() {
-		return parent;
-	}
+  /**
+   * {@inheritDoc}.
+   **/
 
-	/**
-	 * Set the InsaneInterface to parent.
-	 * @param parent the parent to set
-	 */
-	public void setParent(InsaneInterface parent) {
-		this.parent = parent;
-	}
+  public void undo() {
 
-	
+  }
+
+  /**
+   * Return the InsaneInterface.
+   * 
+   * @return the parent the InsaneInterface.
+   */
+  public InsaneInterface getParent() {
+    return parent;
+  }
+
+  /**
+   * Set the InsaneInterface to parent.
+   * 
+   * @param parent the parent to set
+   */
+  public void setParent(InsaneInterface parent) {
+    this.parent = parent;
+  }
 
 }
-

@@ -26,59 +26,62 @@
 
 package br.ufmg.dees.insane.ui.rich.geo.view;
 
-
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 
 import java.io.Serializable;
 
 /**
- * This class is used to store the data structure and the view state necessary for its visualization.
+ * This class is used to store the data structure and the view state necessary
+ * for its visualization.
+ * 
  * @author Carlos Belem
  * @since 23 July 2009
  */
 public class GeoJOGLFile implements Serializable {
-	
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
-	private HalfEdgeDataStructure dataStructure;
-	//private GeoJOGLViewState viewState;
-	
-	/**
-	 * The constructor.
-	 * @param dataStructure the data structure
-	 * @param viewState the view state
-	 */
-	public GeoJOGLFile(HalfEdgeDataStructure dataStructure, GeoJOGLViewState viewState) {
-		this.dataStructure = dataStructure;
-		//this.viewState = viewState;
-	}
-	
-	/**
-	 * @return the model
-	 */
-	public HalfEdgeDataStructure getDataStructure() {
-		return dataStructure;
-	}
-	/**
-	 * @param dataStructure the data structure to set
-	 */
-	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-		this.dataStructure = dataStructure;
-	}
-	
-//	/**
-//	 * @return the viewState
-//	 */
-//	public GeoJOGLViewState getViewState() {
-//		return viewState;
-//	}
-//	/**
-//	 * @param viewState the viewState to set
-//	 */
-//	public void setViewState(GeoJOGLViewState viewState) {
-//		this.viewState = viewState;
-//	}
+
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
+  private HalfEdgeDataStructure dataStructure;
+  // private GeoJOGLViewState viewState;
+
+  /**
+   * The constructor.
+   * 
+   * @param dataStructure the data structure
+   * @param viewState the view state
+   */
+  public GeoJOGLFile(HalfEdgeDataStructure dataStructure, GeoJOGLViewState viewState) {
+    this.dataStructure = dataStructure;
+    // this.viewState = viewState;
+  }
+
+  /**
+   * @return the model
+   */
+  public HalfEdgeDataStructure getDataStructure() {
+    return dataStructure;
+  }
+
+  /**
+   * @param dataStructure the data structure to set
+   */
+  public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+    this.dataStructure = dataStructure;
+  }
+
+  // /**
+  // * @return the viewState
+  // */
+  // public GeoJOGLViewState getViewState() {
+  // return viewState;
+  // }
+  // /**
+  // * @param viewState the viewState to set
+  // */
+  // public void setViewState(GeoJOGLViewState viewState) {
+  // this.viewState = viewState;
+  // }
 
 }

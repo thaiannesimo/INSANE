@@ -111,10 +111,8 @@ public class SolverClass implements Runnable {
         }
       } else if (p.getModel() instanceof GFemModel) {
         if (p.getSolution() instanceof GlobalLocal) {
-          if (p.getSolution().getGlobalSolverType() == 200
-              || p.getSolution().getGlobalSolverType() == 201
-              || p.getSolution().getLocalSolverType() == 200
-              || p.getSolution().getLocalSolverType() == 201
+          if (p.getSolution().getGlobalSolverType() == 200 || p.getSolution().getGlobalSolverType() == 201
+              || p.getSolution().getLocalSolverType() == 200 || p.getSolution().getLocalSolverType() == 201
               || p.getSolution().getGlobalLocalSolverType() == 200
               || p.getSolution().getGlobalLocalSolverType() == 201) {
             a = new GFemAssemblerSparse();
@@ -126,8 +124,7 @@ public class SolverClass implements Runnable {
             a = new GFemAssemblerFlameMatrix();
           } else if (p.getSolution().getSolverType() == 9) {
             a = new GFemAssemblerSkyline();
-          } else if (p.getSolution().getSolverType() == 200
-              || p.getSolution().getSolverType() == 201) {
+          } else if (p.getSolution().getSolverType() == 200 || p.getSolution().getSolverType() == 201) {
             a = new GFemAssemblerSparse();
           } else {
             a = new GFemAssembler();
@@ -183,8 +180,7 @@ public class SolverClass implements Runnable {
         String s = globalPath.replace(".xml", "");
 
         for (int i = 0; i < ((GlobalLocal) p.getSolution()).getLocalPath().size(); i++) {
-          String currentLocalPath = s + ((GlobalLocal) p.getSolution()).getLocalPath().get(i)
-              + ".xml";
+          String currentLocalPath = s + ((GlobalLocal) p.getSolution()).getLocalPath().get(i) + ".xml";
 
           File file = new File(currentLocalPath);
 
@@ -203,8 +199,7 @@ public class SolverClass implements Runnable {
           } else if (pl.getModel() instanceof NonLocalFemModel) {
             currentLocalAssembler = new NonLocalFemAssembler();
           } else if (pl.getModel() instanceof GFemModel) {
-            if (p.getSolution().getLocalSolverType() == 200
-                || p.getSolution().getLocalSolverType() == 201) {
+            if (p.getSolution().getLocalSolverType() == 200 || p.getSolution().getLocalSolverType() == 201) {
               currentLocalAssembler = new GFemAssemblerSparse();
             } else {
               currentLocalAssembler = new GFemAssembler();
@@ -233,10 +228,8 @@ public class SolverClass implements Runnable {
 
             // adding restraints (related with penalty method)
             if ((pl.getModel() instanceof GFemModel)
-                && (!((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList()
-                    .isEmpty())) {
-              ite = ((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList()
-                  .iterator();
+                && (!((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().isEmpty())) {
+              ite = ((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().iterator();
               restraintCombination = ite.next();
             } else {
               restraintCombination = null;
@@ -257,8 +250,7 @@ public class SolverClass implements Runnable {
         // applying penalty method (only in GFemModel)
         if ((p.getModel() instanceof GFemModel)
             && (!((GFemModel) a.getModel()).getRestraintCombinationsList().isEmpty())) {
-          Iterator<ValueCombination> ite = ((GFemModel) a.getModel()).getRestraintCombinationsList()
-              .iterator();
+          Iterator<ValueCombination> ite = ((GFemModel) a.getModel()).getRestraintCombinationsList().iterator();
           ValueCombination restraintCombination = ite.next();
           p.getSolution().setRestraintCombination(restraintCombination);
         }
@@ -278,6 +270,7 @@ public class SolverClass implements Runnable {
   }
 
   /**
+   * .
    * @return true or false
    */
   public boolean isSynchSolver() {
@@ -285,6 +278,7 @@ public class SolverClass implements Runnable {
   }
 
   /**
+   * .
    * @param isSynchSolver true or false
    */
   public void setSynchSolver(boolean isSynchSolver) {

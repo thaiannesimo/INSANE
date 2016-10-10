@@ -62,7 +62,7 @@ import java.util.Locale;
 /**
  * The geometric controller for the Data Structure.
  * 
- * @author Vilela, Carlos Henrique Belem
+ * @author Carlos Henrique Belem Vilela
  * @since 21 out 2008
  */
 
@@ -354,8 +354,7 @@ public class GeoJOGLPrepController extends Controller {
     ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
     for (int i = 0; i < this.getModel().getFacesList().size(); i++) {
       // gets the first loop's points and adds them to the points list;
-      ArrayList<IPoint3d> auxPoints = this.getPointsFromLoop(this.getModel().getFacesList().get(i))
-          .get(0);
+      ArrayList<IPoint3d> auxPoints = this.getPointsFromLoop(this.getModel().getFacesList().get(i)).get(0);
       pointsList.addAll(auxPoints);
 
     }
