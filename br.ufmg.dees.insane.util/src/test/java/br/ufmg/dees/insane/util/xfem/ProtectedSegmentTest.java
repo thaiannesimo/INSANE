@@ -112,37 +112,37 @@ public class ProtectedSegmentTest extends TestCase {
 
     IPoint3d pA = new IPoint3d(281.25, 218.75); // node 92
     IPoint3d pB = new IPoint3d(125.00, 281.25); // node 61
-    Segment sAB = new Segment(pA, pB);
+    Segment sab = new Segment(pA, pB);
     // assertTrue("s1 intersect test failed", this.s1.intersect(sAB));
     // assertTrue("s2 intersect test failed", this.s2.intersect(sAB));
-    System.out.println("s1 intersect sAB? " + s1.intersect(sAB));
-    System.out.println("s1 intersects sAB? " + s1.intersects(sAB));
+    System.out.println("s1 intersect sAB? " + s1.intersect(sab));
+    System.out.println("s1 intersects sAB? " + s1.intersects(sab));
 
-    System.out.println("s2 intersect sAB? " + s2.intersect(sAB));
-    System.out.println("s2 intersects sAB? " + s2.intersects(sAB));
+    System.out.println("s2 intersect sAB? " + s2.intersect(sab));
+    System.out.println("s2 intersects sAB? " + s2.intersects(sab));
 
-    System.out.println("sAB intersect s1? " + sAB.intersect(s1));
-    System.out.println("sAB intersects s1? " + sAB.intersects(s1));
+    System.out.println("sAB intersect s1? " + sab.intersect(s1));
+    System.out.println("sAB intersects s1? " + sab.intersects(s1));
 
-    System.out.println("sAB intersect s2? " + sAB.intersect(s2));
-    System.out.println("sAB intersects s2? " + sAB.intersects(s2));
+    System.out.println("sAB intersect s2? " + sab.intersect(s2));
+    System.out.println("sAB intersects s2? " + sab.intersects(s2));
     // assertTrue("s1 intersect test failed", this.s1.intersect(sAB));
     // assertTrue("s2 intersect test failed", this.s2.intersect(sAB));
 
     // Reversed direction
-    sAB = new Segment(pB, pA);
+    sab = new Segment(pB, pA);
     System.out.println("\n Reversed direction");
-    System.out.println("s1 intersect sBA? " + s1.intersect(sAB));
-    System.out.println("s1 intersects sBA? " + s1.intersects(sAB));
+    System.out.println("s1 intersect sBA? " + s1.intersect(sab));
+    System.out.println("s1 intersects sBA? " + s1.intersects(sab));
 
-    System.out.println("s2 intersect sBA? " + s2.intersect(sAB));
-    System.out.println("s2 intersects sBA? " + s2.intersects(sAB));
+    System.out.println("s2 intersect sBA? " + s2.intersect(sab));
+    System.out.println("s2 intersects sBA? " + s2.intersects(sab));
 
-    System.out.println("sBA intersect s1? " + sAB.intersect(s1));
-    System.out.println("sBA intersects s1? " + sAB.intersects(s1));
+    System.out.println("sBA intersect s1? " + sab.intersect(s1));
+    System.out.println("sBA intersects s1? " + sab.intersects(s1));
 
-    System.out.println("sBA intersect s2? " + sAB.intersect(s2));
-    System.out.println("sBA intersects s2? " + sAB.intersects(s2) + "\n");
+    System.out.println("sBA intersect s2? " + sab.intersect(s2));
+    System.out.println("sBA intersects s2? " + sab.intersects(s2) + "\n");
 
     // Test on s1
     IPoint3d pC = new IPoint3d(31.25, 250.0); // node 75
@@ -379,26 +379,26 @@ public class ProtectedSegmentTest extends TestCase {
     System.out.println("s2 intersects sA1B2? " + s2.intersects(sA1B2));
     System.out.println();
 
-    Segment sAB = new Segment(p143, p154);
-    Segment sCD = new Segment(p143, p155);
+    Segment sab = new Segment(p143, p154);
+    Segment scd = new Segment(p143, p155);
 
     // assertTrue("s1 intersect test failed", this.s1.intersects(sAB));
     // assertTrue("s2 intersect test failed", this.s2.intersects(sAB));
-    System.out.println("s1 intersects sAB? " + s1.intersects(sAB));
-    System.out.println("s2 intersects sAB? " + s2.intersects(sCD));
-    System.out.println("sAB intersects s1? " + sAB.intersects(s1));
-    System.out.println("sAB intersects s2? " + sAB.intersects(s2));
-    System.out.println("A is on s1?  " + s1.on(sAB.getFirstPoint()));
-    System.out.println("A is on s2?  " + s2.on(sAB.getFirstPoint()));
-    System.out.println("B is on s1?  " + s1.on(sAB.getSecondPoint()));
-    System.out.println("B is on s2?  " + s2.on(sAB.getSecondPoint()));
+    System.out.println("s1 intersects sAB? " + s1.intersects(sab));
+    System.out.println("s2 intersects sAB? " + s2.intersects(scd));
+    System.out.println("sAB intersects s1? " + sab.intersects(s1));
+    System.out.println("sAB intersects s2? " + sab.intersects(s2));
+    System.out.println("A is on s1?  " + s1.on(sab.getFirstPoint()));
+    System.out.println("A is on s2?  " + s2.on(sab.getFirstPoint()));
+    System.out.println("B is on s1?  " + s1.on(sab.getSecondPoint()));
+    System.out.println("B is on s2?  " + s2.on(sab.getSecondPoint()));
     System.out.println();
 
-    sAB = new Segment(p143, p163);
-    System.out.println("s1 intersects sAB? " + s1.intersects(sAB));
-    System.out.println("s2 intersects sAB? " + s2.intersects(sAB));
-    System.out.println("sAB intersects s1? " + sAB.intersects(s1));
-    System.out.println("sAB intersects s2? " + sAB.intersects(s2));
+    sab = new Segment(p143, p163);
+    System.out.println("s1 intersects sAB? " + s1.intersects(sab));
+    System.out.println("s2 intersects sAB? " + s2.intersects(sab));
+    System.out.println("sAB intersects s1? " + sab.intersects(s1));
+    System.out.println("sAB intersects s2? " + sab.intersects(s2));
     System.out.println();
 
   }

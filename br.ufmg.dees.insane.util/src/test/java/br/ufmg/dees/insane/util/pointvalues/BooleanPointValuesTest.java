@@ -41,7 +41,9 @@ public class BooleanPointValuesTest extends TestCase {
   private BooleanPointValues bpv;
   private ArrayList<Boolean> b;
 
-  /** {@inheritDoc} */
+  /**
+   * {@inheritDoc}.
+   **/
   @Override
   protected void setUp() throws Exception {
     bpv = new BooleanPointValues();

@@ -46,16 +46,14 @@ public class DistributionFunctionTest extends TestCase {
    * (non-Javadoc).
    * 
    * @see junit.framework.TestCase#setUp()
-   * @throws Exception
-   *           exception
+   * @throws Exception exception
    */
   protected void setUp() throws Exception {
     super.setUp();
   }
 
   /**
-   * @throws Exception
-   *           exception.
+   * @throws Exception exception.
    */
   public void testGaussianDistribution() throws Exception {
     GaussianDistribution gd = new GaussianDistribution();
@@ -66,13 +64,15 @@ public class DistributionFunctionTest extends TestCase {
     gd.setOrigin(new IPoint3d(3.2, 0.0, 0.0));
 
     double gd1 = gd.getValue(new IPoint3d(3.2, 0.0, 0.0));
-    double gd2 = gd.getValue(new IPoint3d(5.4, 0.0, 0.0));
-    double gd3 = gd.getValue(new IPoint3d(9.1, 0.0, 0.0));
-    double gd4 = gd.getValue(new IPoint3d(13.2, 0.0, 0.0));
-
     assertEquals("error", 1.00000000, gd1, 0.00000001);
+    
+    double gd2 = gd.getValue(new IPoint3d(5.4, 0.0, 0.0));
     assertEquals("error", 0.85894268, gd2, 0.00000001);
+    
+    double gd3 = gd.getValue(new IPoint3d(9.1, 0.0, 0.0));
     assertEquals("error", 0.33501218, gd3, 0.00000001);
+    
+    double gd4 = gd.getValue(new IPoint3d(13.2, 0.0, 0.0));
     assertEquals("error", 0.04321392, gd4, 0.00000001);
 
     // Bidimensional case
@@ -107,8 +107,8 @@ public class DistributionFunctionTest extends TestCase {
   }
 
   /**
-   * @throws Exception
-   *           exception
+   * .
+   * @throws Exception exception
    */
   public void testLinearDistribution() throws Exception {
     LinearDistribution ld = new LinearDistribution();
@@ -118,13 +118,15 @@ public class DistributionFunctionTest extends TestCase {
     ld.setOrigin(new IPoint3d(3.2, 0.0, 0.0));
 
     double ld1 = ld.getValue(new IPoint3d(3.2, 0.0, 0.0));
-    double ld2 = ld.getValue(new IPoint3d(5.4, 0.0, 0.0));
-    double ld3 = ld.getValue(new IPoint3d(9.1, 0.0, 0.0));
-    double ld4 = ld.getValue(new IPoint3d(13.2, 0.0, 0.0));
-
     assertEquals("error", 1.00000000, ld1, 0.00000001);
+
+    double ld2 = ld.getValue(new IPoint3d(5.4, 0.0, 0.0));
     assertEquals("error", 0.78000000, ld2, 0.00000001);
+    
+    double ld3 = ld.getValue(new IPoint3d(9.1, 0.0, 0.0));
     assertEquals("error", 0.41000000, ld3, 0.00000001);
+    
+    double ld4 = ld.getValue(new IPoint3d(13.2, 0.0, 0.0));
     assertEquals("error", 0.00000000, ld4, 0.00000001);
 
     // Second case
@@ -157,8 +159,8 @@ public class DistributionFunctionTest extends TestCase {
   }
 
   /**
-   * @throws Exception
-   *           exception
+   * .
+   * @throws Exception exception
    */
   public void testStepDistribution() throws Exception {
     StepDistribution sd = new StepDistribution();
@@ -169,13 +171,15 @@ public class DistributionFunctionTest extends TestCase {
     sd.setOrigin(new IPoint3d(3.2, 0.0, 0.0));
 
     double sd1 = sd.getValue(new IPoint3d(3.2, 0.0, 0.0));
-    double sd2 = sd.getValue(new IPoint3d(5.4, 0.0, 0.0));
-    double sd3 = sd.getValue(new IPoint3d(9.1, 0.0, 0.0));
-    double sd4 = sd.getValue(new IPoint3d(13.2, 0.0, 0.0));
-
     assertEquals("error", 1.00000000, sd1, 0.00000001);
+    
+    double sd2 = sd.getValue(new IPoint3d(5.4, 0.0, 0.0));
     assertEquals("error", 0.80000000, sd2, 0.00000001);
+    
+    double sd3 = sd.getValue(new IPoint3d(9.1, 0.0, 0.0));
     assertEquals("error", 0.50000000, sd3, 0.00000001);
+    
+    double sd4 = sd.getValue(new IPoint3d(13.2, 0.0, 0.0));
     assertEquals("error", 0.00000000, sd4, 0.00000001);
 
     // Second case
@@ -210,8 +214,8 @@ public class DistributionFunctionTest extends TestCase {
   }
 
   /**
-   * @throws Exception
-   *           exception
+   * .
+   * @throws Exception exception
    */
   public void testBellDistribution() throws Exception {
     BellDistribution bd = new BellDistribution();
@@ -222,13 +226,15 @@ public class DistributionFunctionTest extends TestCase {
     bd.setOrigin(new IPoint3d(3.2, 0.0, 0.0));
 
     double bd1 = bd.getValue(new IPoint3d(3.2, 0.0, 0.0));
-    double bd2 = bd.getValue(new IPoint3d(5.4, 0.0, 0.0));
-    double bd3 = bd.getValue(new IPoint3d(9.1, 0.0, 0.0));
-    double bd4 = bd.getValue(new IPoint3d(13.2, 0.0, 0.0));
-
     assertEquals("error", 1.00000000, bd1, 0.00000001);
+    
+    double bd2 = bd.getValue(new IPoint3d(5.4, 0.0, 0.0));
     assertEquals("error", 0.89289564, bd2, 0.00000001);
+    
+    double bd3 = bd.getValue(new IPoint3d(9.1, 0.0, 0.0));
     assertEquals("error", 0.36474299, bd3, 0.00000001);
+    
+    double bd4 = bd.getValue(new IPoint3d(13.2, 0.0, 0.0));
     assertEquals("error", 0.01898272, bd4, 0.00000001);
 
     // Bidimensional case

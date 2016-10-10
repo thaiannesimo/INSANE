@@ -12,7 +12,7 @@ public class TensorTestVecProduct {
   }
 
   @Test
-  public void testIjVECkl() {
+  public void testIjVecKl() {
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: Tensor Product ijVECkl");
 
@@ -57,7 +57,7 @@ public class TensorTestVecProduct {
   }
 
   @Test
-  public void testMijVECnkl() {
+  public void testMijVecNkl() {
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: Tensor Product mijVECnkl");
 

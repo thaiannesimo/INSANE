@@ -94,11 +94,11 @@ public class SegmentTest extends TestCase {
 
     IPoint3d pA = new IPoint3d(1.0, 1.0);
     IPoint3d pB = new IPoint3d(3.0, 1.0);
-    Segment sAB = new Segment(pA, pB);
+    Segment sab = new Segment(pA, pB);
     IPoint3d pC = new IPoint3d(2.0, 1.0);
     IPoint3d pD = new IPoint3d(2.0, 3.0);
-    Segment sCD = new Segment(pC, pD);
-    assertFalse("IntersectsSegment TEST B failed!!!", sAB.intersects(sCD));
+    Segment scd = new Segment(pC, pD);
+    assertFalse("IntersectsSegment TEST B failed!!!", sab.intersects(scd));
   }
 
   /**

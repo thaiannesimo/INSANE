@@ -32,13 +32,15 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import junit.framework.TestCase;
 
 /**
- * 
+ * .
  * @author Roque Pitangueira
  *
  */
 public class IVectorTest extends TestCase {
 
-  /** {@inheritDoc} */
+  /**
+   * {@inheritDoc}.
+   **/
   @Override
   protected void setUp() throws Exception {
     super.setUp();

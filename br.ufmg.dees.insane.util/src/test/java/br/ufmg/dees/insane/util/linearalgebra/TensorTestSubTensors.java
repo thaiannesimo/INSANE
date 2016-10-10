@@ -6,13 +6,15 @@ import org.junit.Before;
 import org.junit.Test;
 
 /**
+ * .
  * @author lapo
  *
  */
 public class TensorTestSubTensors {
 
   /**
-   * @throws java.lang.Exception
+   * .
+   * @throws java.lang.Exception exception
    */
   @Before
   public void setUp() throws Exception {

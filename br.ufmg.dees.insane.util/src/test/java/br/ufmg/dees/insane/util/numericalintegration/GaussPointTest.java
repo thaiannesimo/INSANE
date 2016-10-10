@@ -39,7 +39,9 @@ public class GaussPointTest extends TestCase {
   private double analyticalvalue;
   private double testvalue;
 
-  /** {@inheritDoc} */
+  /**
+   * {@inheritDoc}.
+   **/
   @Override
   protected void setUp() throws Exception {
     gp = new GaussPoint();
@@ -67,7 +69,7 @@ public class GaussPointTest extends TestCase {
     assertEquals("ERROR!!", 0.3626837834, gp.getWeight(7, 4), 0.0000000001);
   }
 
-  /** 	 */
+  /**. */
   public void testWith4Points() {
     testvalue = 0;
     for (int i = 0; i < 4; i++) {
@@ -78,7 +80,7 @@ public class GaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-4);
   }
 
-  /** 	 */
+  /** . */
   public void testWith5Points() {
     testvalue = 0;
     for (int i = 0; i < 5; i++) {
@@ -89,7 +91,7 @@ public class GaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-5);
   }
 
-  /** 	 */
+  /** . */
   public void testWith6Points() {
     testvalue = 0;
     for (int i = 0; i < 6; i++) {
@@ -100,7 +102,7 @@ public class GaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-6);
   }
 
-  /** 	 */
+  /**. */
   public void testWith7Points() {
     testvalue = 0;
     for (int i = 0; i < 7; i++) {
@@ -111,7 +113,7 @@ public class GaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-7);
   }
 
-  /** 	 */
+  /**. */
   public void testWith8Points() {
     testvalue = 0;
     for (int i = 0; i < 8; i++) {
@@ -122,7 +124,7 @@ public class GaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-8);
   }
 
-  /** 	 */
+  /**. */
   public void testWith9Points() {
     testvalue = 0;
     for (int i = 0; i < 9; i++) {
@@ -133,7 +135,7 @@ public class GaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-9);
   }
 
-  /** 	 */
+  /**. */
   public void testWith10Points() {
     testvalue = 0;
     for (int i = 0; i < 10; i++) {
@@ -144,7 +146,7 @@ public class GaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-10);
   }
 
-  /** 	 */
+  /**. */
   public void testWith11Points() {
     testvalue = 0;
     for (int i = 0; i < 11; i++) {
@@ -155,7 +157,7 @@ public class GaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-12);
   }
 
-  /** 	 */
+  /**. */
   public void testWith12Points() {
     testvalue = 0;
     for (int i = 0; i < 12; i++) {
@@ -166,7 +168,7 @@ public class GaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-13);
   }
 
-  /** 	 */
+  /**.*/
   public void testWith13to25Points() {
     for (int io = 13; io <= 25; io++) {
       testvalue = 0;

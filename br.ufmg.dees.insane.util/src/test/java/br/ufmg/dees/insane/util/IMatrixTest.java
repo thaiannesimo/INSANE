@@ -41,7 +41,9 @@ import no.uib.cipr.matrix.DenseMatrix;
  */
 public class IMatrixTest extends TestCase {
 
-  /** {@inheritDoc} */
+  /**
+   * {@inheritDoc}.
+   * */
   @Override
   protected void setUp() throws Exception {
     super.setUp();
@@ -162,14 +164,14 @@ public class IMatrixTest extends TestCase {
   /**
    * Test method.
    */
-  public void testDeterminantLU() {
+  public void testDeterminantLu() {
     // TODO Implement determinantLU().
   }
 
   /**
    * Test method.
    */
-  public void testLUD() {
+  public void testLud() {
     // TODO Implement LUD().
   }
 
@@ -645,7 +647,6 @@ public class IMatrixTest extends TestCase {
     m.setElement(1, 0, 4);
     m.setElement(1, 1, 5);
     m.setElement(1, 2, 6);
-    IMatrix m1 = new IMatrix(4, 4);
     IMatrix resp = new IMatrix(3, 2);
     resp.setElement(0, 0, 1);
     resp.setElement(1, 0, 2);
@@ -653,6 +654,7 @@ public class IMatrixTest extends TestCase {
     resp.setElement(0, 1, 4);
     resp.setElement(1, 1, 5);
     resp.setElement(2, 1, 6);
+    IMatrix m1 = new IMatrix(4, 4);
     m1.transpose(m);
     assertEquals("error", 1.0, m1.getElement(0, 0), 0.1);
     assertEquals("error", 2.0, m1.getElement(1, 0), 0.1);
@@ -792,7 +794,7 @@ public class IMatrixTest extends TestCase {
   /**
    * Test method.
    */
-  public void testMTJ() {
+  public void testMtj() {
     IMatrix m = new IMatrix(3, 3);
     m.setElement(0, 0, 1);
     m.setElement(0, 1, 2);
@@ -804,10 +806,10 @@ public class IMatrixTest extends TestCase {
     m.setElement(2, 1, 8);
     m.setElement(2, 2, 9);
 
-    DenseMatrix A = new DenseMatrix(m.getNumRow(), m.getNumCol());
+    DenseMatrix a = new DenseMatrix(m.getNumRow(), m.getNumCol());
     for (int j = 0; j < m.getNumCol(); j++) {
       for (int i = 0; i < m.getNumRow(); i++) {
-        A.set(i, j, m.getElement(i, j));
+        a.set(i, j, m.getElement(i, j));
       }
     }
 
@@ -822,10 +824,9 @@ public class IMatrixTest extends TestCase {
   /**
    * Test LUDowr.
    */
-  public void testLUDowr() {
+  public void testLuDowr() {
     int n = 5;
     IMatrix m = new IMatrix(n, n);
-    IVector b = new IVector(n);
 
     m.setElement(0, 0, 2);
     m.setElement(1, 0, 3);
@@ -844,6 +845,7 @@ public class IMatrixTest extends TestCase {
     m.setElement(1, 4, 6);
     m.setElement(4, 4, 1);
 
+    IVector b = new IVector(n);
     b.setElement(0, 8);
     b.setElement(1, 45);
     b.setElement(2, -3);
@@ -872,7 +874,7 @@ public class IMatrixTest extends TestCase {
   /**
    * Test LUDowr2.
    */
-  public void testLUDowr2() {
+  public void testLuDowr2() {
     int n = 10;
 
     IVector b = new IVector(n);

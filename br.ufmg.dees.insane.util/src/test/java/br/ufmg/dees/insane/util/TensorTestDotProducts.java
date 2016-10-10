@@ -9,12 +9,13 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import junit.framework.TestCase;
 
 /**
+ * .
  * @author lapo
  *
  */
 public class TensorTestDotProducts extends TestCase {
 
-  /*
+  /**
    * (non-Javadoc)
    * 
    * @see junit.framework.TestCase#setUp()
@@ -27,7 +28,7 @@ public class TensorTestDotProducts extends TestCase {
    * Test method for
    * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#iDOTi(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
-  public void testIDOTiTensor() {
+  public void testIdoTiTensor() {
 
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: iDOTi");
@@ -56,7 +57,7 @@ public class TensorTestDotProducts extends TestCase {
    * Test method for
    * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#iDOTij(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
-  public void testIDOTijTensor() {
+  public void testIdoTijTensor() {
 
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: iDOTij");
@@ -93,7 +94,7 @@ public class TensorTestDotProducts extends TestCase {
    * Test method for
    * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#iDOTijk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
-  public void testIDOTijkTensor() {
+  public void testIdoTijkTensor() {
 
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: iDOTijk");
@@ -144,7 +145,7 @@ public class TensorTestDotProducts extends TestCase {
    * Test method for
    * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#iDOTijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
-  public void testIDOTijklTensor() {
+  public void testIdoTijklTensor() {
 
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: iDOTijkl");
@@ -212,7 +213,7 @@ public class TensorTestDotProducts extends TestCase {
    * Test method for
    * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijDOTj(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
-  public void testIjDOTjTensor() {
+  public void testIjDoTjTensor() {
 
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: ijDOTj");
@@ -248,7 +249,7 @@ public class TensorTestDotProducts extends TestCase {
    * Test method for
    * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijDOTij(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
-  public void testIjDOTijTensor() {
+  public void testIjDoTijTensor() {
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: ijDOTij");
 
@@ -278,7 +279,7 @@ public class TensorTestDotProducts extends TestCase {
    * Test method for
    * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijDOTijk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
-  public void testIjDOTijkTensor() {
+  public void testIjDoTijkTensor() {
 
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: ijDOTijk");
@@ -330,7 +331,7 @@ public class TensorTestDotProducts extends TestCase {
    * Test method for
    * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijDOTijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
-  public void testIjDOTijklTensor() {
+  public void testIjDoTijklTensor() {
 
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: ijDOTijkl");
@@ -367,7 +368,7 @@ public class TensorTestDotProducts extends TestCase {
    * Test method for
    * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#nmDOTnmijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
-  public void testNmDOTnmijklTensor() {
+  public void testNmDoTnmijklTensor() {
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: nmDOTnmijkl");
 
@@ -542,7 +543,7 @@ public class TensorTestDotProducts extends TestCase {
    * Test method for
    * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkDOTk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
-  public void testIjkDOTkTensor() {
+  public void testIjkDoTkTensor() {
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: ijkDOTk");
 
@@ -590,7 +591,7 @@ public class TensorTestDotProducts extends TestCase {
    * Test method for
    * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkDOTjk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
-  public void testIjkDOTjkTensor() {
+  public void testIjkDoTjkTensor() {
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: ijkDOTjk");
 
@@ -641,7 +642,7 @@ public class TensorTestDotProducts extends TestCase {
    * Test method for
    * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkDOTijk(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
-  public void testIjkDOTijkTensor() {
+  public void testIjkDoTijkTensor() {
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: ijkDOTijk");
 
@@ -682,7 +683,7 @@ public class TensorTestDotProducts extends TestCase {
    * Test method for
    * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijkDOTijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
-  public void testIjkDOTijklTensor() {
+  public void testIjkDoTijklTensor() {
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: ijkDOTijkl");
 
@@ -721,7 +722,7 @@ public class TensorTestDotProducts extends TestCase {
    * Test method for
    * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijklDOT2l(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
-  public void testIjklDOTlTensor() {
+  public void testIjklDoTlTensor() {
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: ijklDOTl");
 
@@ -787,7 +788,7 @@ public class TensorTestDotProducts extends TestCase {
    * Test method for
    * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijklDOTkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
-  public void testIjklDOTklTensor() {
+  public void testIjklDoTklTensor() {
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: ijklDOTkl");
 
@@ -848,7 +849,7 @@ public class TensorTestDotProducts extends TestCase {
    * Test method for
    * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijklDOTjkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
-  public void testIjklDOTjklTensor() {
+  public void testIjklDoTjklTensor() {
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: ijklDOTjkl");
 
@@ -916,7 +917,7 @@ public class TensorTestDotProducts extends TestCase {
    * Test method for
    * {@link br.ufmg.dees.insane.util.linearalgebra.Tensor#ijklDOTijkl(br.ufmg.dees.insane.util.linearalgebra.Tensor)}.
    */
-  public void testIjklDOTijklTensor() {
+  public void testIjklDoTijklTensor() {
 
     System.out.println("-------------------------------------------------");
     System.out.println("TEST: ijklDOTijkl");

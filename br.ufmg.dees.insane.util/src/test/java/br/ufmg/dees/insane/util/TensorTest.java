@@ -38,7 +38,9 @@ import junit.framework.TestCase;
  */
 public class TensorTest extends TestCase {
 
-  /** {@inheritDoc} */
+  /**
+   * {@inheritDoc}.
+   **/
   @Override
   protected void setUp() throws Exception {
     super.setUp();
@@ -47,7 +49,7 @@ public class TensorTest extends TestCase {
   /**
    * Class under test for IVector mul(IVector).
    */
-  public void testijkTransposeDOTi() {
+  public void testijkTransposeDoTi() {
     Tensor dev = new Tensor(3);
     dev.setElement(0, 0, 0.12506164939);
     dev.setElement(0, 1, -0.425325404176);

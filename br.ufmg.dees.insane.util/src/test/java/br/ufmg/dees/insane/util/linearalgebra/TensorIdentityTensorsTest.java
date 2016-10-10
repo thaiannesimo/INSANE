@@ -36,11 +36,11 @@ import org.junit.Test;
  * second-order identity tensor. For example, for a plane stress problem, the
  * second-order identity tensor is given by
  * 
- * id = | 1 0 0 |
- *      | 0 1 0 |
- *      | 0 0 0 |
+ * <p>id = | 1 0 0 |<br>
+ * | 0 1 0 |<br>
+ * | 0 0 0 |<br>
  * 
- * Such fourth-order tensors are compatible with the use of active components.
+ * <p>Such fourth-order tensors are compatible with the use of active components.
  * 
  * @author Lapo Gori
  * 
@@ -50,8 +50,7 @@ public class TensorIdentityTensorsTest {
   /**
    * .
    * 
-   * @throws Exception
-   *           exception
+   * @throws Exception exception
    */
   @Before
   public void setUp() throws Exception {
@@ -60,8 +59,7 @@ public class TensorIdentityTensorsTest {
   /**
    * Test for the fourth-order identity tensor
    * 
-   * ID_ijkl = id_ik id_jl
-   * 
+   * <p>ID_ijkl = id_ik id_jl
    * .
    * 
    */
@@ -89,8 +87,7 @@ public class TensorIdentityTensorsTest {
   /**
    * Test for the fourth-order transposed identity tensor
    * 
-   * ID_ijkl = id_il id_jk
-   * 
+   * <p>ID_ijkl = id_il id_jk
    * .
    * 
    */
@@ -117,8 +114,7 @@ public class TensorIdentityTensorsTest {
   /**
    * Test for the fourth-order symmetric identity tensor
    * 
-   * ID_ijkl = 1/2 ( id_ik id_jl + id_il id_jk )
-   * 
+   * <p>ID_ijkl = 1/2 ( id_ik id_jl + id_il id_jk )
    * .
    * 
    */
@@ -148,8 +144,7 @@ public class TensorIdentityTensorsTest {
   /**
    * Test for the fourth-order skew-symmetric identity tensor
    * 
-   * ID_ijkl = 1/2 ( id_ik id_jl - id_il id_jk )
-   * 
+   * <p>ID_ijkl = 1/2 ( id_ik id_jl - id_il id_jk )
    * .
    * 
    */

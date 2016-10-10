@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.util;
 import junit.framework.TestCase;
 
 /**
- * A class representing sparse data structure test
+ * A class representing sparse data structure test.
  * 
  * @author Ramon P Silva
  * @since July, 2015
@@ -148,6 +148,9 @@ public class SparseDataStructureTest extends TestCase {
     return binarySearch(i, j, ap[j], ap[j + 1] - 1);
   }
 
+  /**
+   * Test Locate.
+   */
   public void testLocate() {
 
     int n = ap.length - 1;
@@ -159,6 +162,9 @@ public class SparseDataStructureTest extends TestCase {
     }
   }
 
+  /**
+   * Test Locate 2.
+   */
   public void testLocate2() {
 
     int n = ap.length - 1;
@@ -170,6 +176,9 @@ public class SparseDataStructureTest extends TestCase {
     }
   }
 
+  /**
+   * Test Locate 3.
+   */
   public void testLocate3() {
 
     int n = ap.length - 1;

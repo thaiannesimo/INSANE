@@ -44,14 +44,13 @@ public class LogarithmicGaussPointTest extends TestCase {
   @Override
   protected void setUp() throws Exception {
 
-    analyticalvalue = 0.18304321793086714; // integration from 0 to 1 of
-                                           // ((3*(x*x)*Math.cos(x))/(1+x))
-                                           // multiplied by ln(1/x)dx
+    // integration from 0 to 1 of ((3*(x*x)*Math.cos(x))/(1+x)) multiplied by ln(1/x)dx
+    analyticalvalue = 0.18304321793086714; 
     gp = new LogarithmicGaussPoint();
 
   }
 
-  /** 	 */
+  /**. */
   public void testWith1Points() {
     testvalue = 0;
     for (int i = 0; i < 1; i++) {
@@ -62,7 +61,7 @@ public class LogarithmicGaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-1);
   }
 
-  /** 	 */
+  /**. */
   public void testWith2Points() {
     testvalue = 0;
     for (int i = 0; i < 2; i++) {
@@ -73,7 +72,7 @@ public class LogarithmicGaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-2);
   }
 
-  /** 	 */
+  /**. */
 
   public void testWith3Points() {
     testvalue = 0;
@@ -85,7 +84,7 @@ public class LogarithmicGaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-4);
   }
 
-  /** 	 */
+  /**. */
   public void testWith4Points() {
     testvalue = 0;
     for (int i = 0; i < 4; i++) {
@@ -96,7 +95,7 @@ public class LogarithmicGaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-5);
   }
 
-  /** 	 */
+  /**. */
   public void testWith5Points() {
     testvalue = 0;
     for (int i = 0; i < 5; i++) {
@@ -107,7 +106,7 @@ public class LogarithmicGaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-6);
   }
 
-  /** 	 */
+  /**. */
   public void testWith6Points() {
     testvalue = 0;
     for (int i = 0; i < 6; i++) {
@@ -118,7 +117,7 @@ public class LogarithmicGaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-9);
   }
 
-  /** 	 */
+  /**. */
   public void testWith7Points() {
     testvalue = 0;
     for (int i = 0; i < 7; i++) {
@@ -129,7 +128,7 @@ public class LogarithmicGaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-10);
   }
 
-  /** 	 */
+  /**. */
   public void testWith8Points() {
     testvalue = 0;
     for (int i = 0; i < 8; i++) {
@@ -140,7 +139,7 @@ public class LogarithmicGaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-10);
   }
 
-  /** 	 */
+  /**. */
   public void testWith9Points() {
     testvalue = 0;
     for (int i = 0; i < 9; i++) {
@@ -151,7 +150,7 @@ public class LogarithmicGaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-10);
   }
 
-  /** 	 */
+  /**. */
   public void testWith10Points() {
     testvalue = 0;
     for (int i = 0; i < 10; i++) {
@@ -162,7 +161,7 @@ public class LogarithmicGaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-10);
   }
 
-  /** 	 */
+  /**. */
   public void testWith11Points() {
     testvalue = 0;
     for (int i = 0; i < 11; i++) {
@@ -173,7 +172,7 @@ public class LogarithmicGaussPointTest extends TestCase {
     assertEquals("error", analyticalvalue, testvalue, 1e-10);
   }
 
-  /** 	 */
+  /**. */
   public void testWith12Points() {
     testvalue = 0;
     for (int i = 0; i < 12; i++) {
