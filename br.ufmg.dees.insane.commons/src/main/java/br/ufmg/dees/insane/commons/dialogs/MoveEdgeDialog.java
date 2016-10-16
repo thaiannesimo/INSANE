@@ -104,7 +104,7 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
 		this.controller = (Controller) ((IView) parent.getView()).getController();
 		this.dataStructure = controller.getModel();
 		this.da = (DrawingArea) ((IView) parent.getView()).getDrawingArea();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		eList = controller.getSelectedEdgesList();
 		vList = dataStructure.getVerticesList(eList);
 		initComponents();

@@ -123,9 +123,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     this.dataStructure = ((IView) intFrame.getView()).getController().getModel();
     this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
 
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
         intFrame.getOwner().getLocale());
-    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL",
+    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJOGL",
         intFrame.getOwner().getLocale());
     this.w = 575;
     init();

@@ -100,7 +100,7 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 		this.keysList[keysList.length - 1] = "";
 		this.intFrame = parent;
 		this.state = (PostpViewState) ((IView) this.intFrame.getView()).getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPostp", parent.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp", parent.getOwner().getLocale());
 
 		new Thread(new Runnable() {
 

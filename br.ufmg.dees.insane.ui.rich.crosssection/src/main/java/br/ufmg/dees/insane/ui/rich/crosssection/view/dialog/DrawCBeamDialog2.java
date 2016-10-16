@@ -101,7 +101,7 @@ public class DrawCBeamDialog2 extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (GeoJOGLViewState) ((IView) intFrame.getView()).getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichCrossSection", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 

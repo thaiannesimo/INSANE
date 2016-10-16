@@ -61,7 +61,7 @@ public class ZoomAllCommand implements Command {
 		((IView) intFrame.getView()).getViewState().setTranslationY(0.0);
 		((IView) intFrame.getView()).getViewState().setTranslationZ(0.0);
 		
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", intFrame.getOwner().getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", intFrame.getOwner().getLocale());
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomAll"));
 		
 		((IView) intFrame.getView()).getViewState().setLimits(((IView) intFrame.getView()).getViewState().getFirstLimits()[3], ((IView) intFrame.getView()).getViewState().getFirstLimits()[4], ((IView) intFrame.getView()).getViewState().getFirstLimits()[5]);

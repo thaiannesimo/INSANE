@@ -143,7 +143,7 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener 
 		this.da = ((IView) intFrame.getView()).getDrawingArea();
 		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
 		this.state = ((IView) this.intFrame.getView()).getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getOwner().getLocale());
 		cmdExtents = new ZoomExtentsCommand(parent);
 		initComponents();
 	}
@@ -161,7 +161,7 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener 
 		this.controller = ((IView) intFrame.getView()).getController();
 		this.dataStructure = ((Controller) ((IView) intFrame.getView()).getController()).getModel();
 		this.state = ((IView) this.intFrame.getView()).getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", frame.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
 		initComponents();
 		this.setLocationRelativeTo(frame);
 		this.setResizable(true);

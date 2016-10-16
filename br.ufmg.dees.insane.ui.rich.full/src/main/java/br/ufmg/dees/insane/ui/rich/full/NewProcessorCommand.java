@@ -73,7 +73,7 @@ public class NewProcessorCommand implements Command {
   /** {@inheritDoc} */
   public void execute() {
     this.intFrame = (InternalInterfaceAttributes) this.frame.getActiveInternalFrame();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
         frame.getLocale());
 
     String msg = intFrame.getCombinable()

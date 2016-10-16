@@ -59,7 +59,7 @@ public class ZoomCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", intFrame.getOwner().getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", intFrame.getOwner().getLocale());
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
 	
 		((IView) intFrame.getView()).getDrawingArea().setClickedCommand(new SetZoomCommand(intFrame));

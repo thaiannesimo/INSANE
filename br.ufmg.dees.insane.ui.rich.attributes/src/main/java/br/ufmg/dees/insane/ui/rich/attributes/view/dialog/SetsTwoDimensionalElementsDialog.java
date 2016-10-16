@@ -113,7 +113,7 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
 	public SetsTwoDimensionalElementsDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.oldDataStructure = this.intFrame.getView().getController().getModel();
 		this.setsCombination();
 		this.initComponents();

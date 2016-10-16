@@ -100,8 +100,8 @@ public class CreateNewLoadingAndLoadCaseIncDialog extends JDialog implements Act
 			this.loadCasesNames = new ArrayList<String>();
 		}
 		
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", intFrame.getLocale());
-		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getLocale());
+		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
 		this.setTitle(bundle2.getString("dlgCNLATitle"));
 		initialize();
 		

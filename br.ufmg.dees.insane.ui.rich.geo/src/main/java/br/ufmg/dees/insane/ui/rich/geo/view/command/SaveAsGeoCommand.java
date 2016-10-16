@@ -82,7 +82,7 @@ public class SaveAsGeoCommand implements Command {
    */
   public void execute() {
     if (ModelList.getModelList().containsKey(this.parent.getView().getController().getModel().getId())) {
-      bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", parent.getLocale());
+      bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", parent.getLocale());
       this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
       if (this.parent instanceof GeneralInternalInterfaceGeoJOGL) {
         if (((IView) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getController().getModel() != null) {

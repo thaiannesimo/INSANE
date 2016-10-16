@@ -55,7 +55,7 @@ public class OffsetObjectCommand2D implements Command {
 		this.intFrame = parent;
 		this.controller = (Controller) ((IView) parent.getView()).getController();
 		this.da = ((IView) intFrame.getView()).getDrawingArea();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL", intFrame.getLocale());
 	}
 
 	/**

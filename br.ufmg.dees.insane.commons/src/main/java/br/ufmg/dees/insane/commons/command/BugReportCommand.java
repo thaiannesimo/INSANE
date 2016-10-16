@@ -52,7 +52,7 @@ public class BugReportCommand implements Command {
 	
     /** {@inheritDoc} */
     public void execute() {
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichFull", parent.getLocale());
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull", parent.getLocale());
     	JOptionPane.showMessageDialog(parent,
     			bundle.getString("bug1") + "\n<html><a href:=\"insane@dees.ufmg.br\">insane@dees.ufmg.br</a></html>",
     			bundle.getString("bug2"), JOptionPane.INFORMATION_MESSAGE);

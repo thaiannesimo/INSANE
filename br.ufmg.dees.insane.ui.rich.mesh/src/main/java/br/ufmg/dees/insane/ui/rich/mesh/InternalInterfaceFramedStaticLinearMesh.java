@@ -792,7 +792,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   /** {@inheritDoc} */
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
         currentLocale);
 
     this.setTitle(bundle.getString("mesh") + ": " + this.getModelName());

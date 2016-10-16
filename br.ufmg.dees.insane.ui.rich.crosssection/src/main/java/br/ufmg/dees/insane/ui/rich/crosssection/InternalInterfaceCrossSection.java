@@ -1634,9 +1634,9 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface
   /** {@inheritDoc} */
   public void setAllLabels(Locale currrentLoc) {
     this.currentLocale = currrentLoc;
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichCrossSection",
+    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
         currentLocale);
-    ResourceBundle bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
+    ResourceBundle bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
         currentLocale);
     this.setTitle(bundle.getString("INSANECrossSectionTitle") + InsaneProperties.getVersion());
 

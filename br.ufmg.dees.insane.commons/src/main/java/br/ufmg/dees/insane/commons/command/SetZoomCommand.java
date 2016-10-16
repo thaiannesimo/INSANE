@@ -58,7 +58,7 @@ public class SetZoomCommand implements Command {
 	 * 
 	 */
 	public void execute() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", intFrame.getOwner().getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", intFrame.getOwner().getLocale());
 		IPoint3d point = new IPoint3d(((IView) intFrame.getView()).getDrawingArea().getZoomCoord());
 		click++;
 				

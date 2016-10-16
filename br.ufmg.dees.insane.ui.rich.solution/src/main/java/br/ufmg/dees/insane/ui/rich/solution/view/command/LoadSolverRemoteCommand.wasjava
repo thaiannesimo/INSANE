@@ -67,7 +67,7 @@ public class LoadSolverRemoteCommand implements Command {
 	/** {@inheritDoc} */
 	
 	public void execute() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", intFrame.getOwner().getCurrentLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.solution.langpack.UiRichSolution", intFrame.getOwner().getCurrentLocale());
 		validFile = false;
 		while (!validFile) {
 			int retVal = fileChooser.showOpenDialog(parent);

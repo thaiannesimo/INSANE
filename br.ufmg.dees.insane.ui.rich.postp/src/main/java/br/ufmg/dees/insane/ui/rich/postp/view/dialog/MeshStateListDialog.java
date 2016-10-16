@@ -110,7 +110,7 @@ public class MeshStateListDialog extends JDialog {
 		this.keysList = keys;
 		this.keysList[keysList.length - 1] = "";
 		this.state = (PostpViewState) ((PostpView) ((IView) this.intFrame.getView())).getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPostp", parent.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp", parent.getLocale());
 		new Thread(new Runnable() {
 			public void run() {
 				init();

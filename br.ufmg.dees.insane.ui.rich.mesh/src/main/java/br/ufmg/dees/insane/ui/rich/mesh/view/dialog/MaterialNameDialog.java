@@ -72,7 +72,7 @@ public class MaterialNameDialog extends JDialog implements ActionListener {
 		super(dlg, null, true);
 		this.materialNames = materialNames;
 		this.currentMatMedia = matType;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", frame.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
 		this.setTitle(bundle.getString("dlgMaterial_msg8"));
 		initialize();
 		this.setDimensionComponent(this, new Dimension(290, 100));

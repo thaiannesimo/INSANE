@@ -85,7 +85,7 @@ public class CavendishDialog extends JDialog implements ActionListener {
     clearAll();
     this.intFrame = parent;
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
         intFrame.getOwner().getLocale());
     initComponents();
   }

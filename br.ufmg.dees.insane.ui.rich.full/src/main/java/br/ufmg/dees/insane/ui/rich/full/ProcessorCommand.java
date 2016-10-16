@@ -64,7 +64,7 @@ public class ProcessorCommand implements Command {
   /** {@inheritDoc} */
   public void execute() {
     this.intFrame = (GeneralInternalInterfaceAttributes) this.frame.getActiveInternalFrame();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
         frame.getLocale());
 
     FemModel femModel = intFrame.getFemModel();

@@ -65,7 +65,7 @@ public class OpenNewFrameGeoModelCommand implements Command {
 	 */
 	public OpenNewFrameGeoModelCommand(InsaneInterface parent) {
 		this.frame = parent;
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", frame.getLocale());
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
 	}
 
 	/**
@@ -74,7 +74,7 @@ public class OpenNewFrameGeoModelCommand implements Command {
 	 */
 	public OpenNewFrameGeoModelCommand(InsaneInterface parent, NewStartMenuDialog dialog) {
 		this.frame = parent;
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", frame.getLocale());
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
 		this.dialog = dialog;
 		this.hasDialog = true;
 	}

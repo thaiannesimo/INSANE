@@ -49,7 +49,7 @@ public class KeyboardCommand implements Command {
 	/** {@inheritDoc} */
     public void execute() {
 
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichFull", parent.getLocale());
+    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull", parent.getLocale());
     	intFrame = parent.getActiveInternalFrame();
 
 		if (intFrame != null) {

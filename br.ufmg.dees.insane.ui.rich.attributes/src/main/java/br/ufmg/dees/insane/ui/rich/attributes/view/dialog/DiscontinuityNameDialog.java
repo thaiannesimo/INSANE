@@ -73,7 +73,7 @@ public class DiscontinuityNameDialog extends JDialog implements ActionListener {
 		super(dlg, null, true);
 		this.discontinuityNames = discontinuityNames;
 //		this.currentDiscType = discType;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", frame.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
 		this.setTitle("New Discontinuity");
 		initialize();
 		this.setDimensionComponent(this, new Dimension(290, 100));

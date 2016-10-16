@@ -79,7 +79,7 @@ public class MoveObjectsSelectedCommand implements Command {
 		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
 		this.verticesList = controller.getSelectedVerticesList();
 		this.edgesList = controller.getSelectedEdgesList();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMOMsg1"));
 	}
 

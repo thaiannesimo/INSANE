@@ -58,7 +58,7 @@ public class ExitAndSaveCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", parent.getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", parent.getLocale());
 		int result = JOptionPane.showConfirmDialog(null, bundle.getString("cmdExitGeoFrameMessage"), bundle.getString("cmdExitGeoFrameTitle"), JOptionPane.YES_NO_CANCEL_OPTION);
 		if (result == JOptionPane.YES_OPTION) {
 			SaveXmlCommand saveFile = new SaveXmlCommand(parent, extension);

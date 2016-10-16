@@ -144,7 +144,7 @@ public class SetToPortugueseCommand implements Command {
 			File propertiesFile = new File(insanePath, "Insane.properties");
 			properties.store(new FileOutputStream(propertiesFile), "#Insane properties file");
 		} catch (IOException e) {
-			ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichFull", parent.getLocale());
+			ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull", parent.getLocale());
 			parent.addOutputText(bundle.getString("cmSavingFile"));
 		}
 	}

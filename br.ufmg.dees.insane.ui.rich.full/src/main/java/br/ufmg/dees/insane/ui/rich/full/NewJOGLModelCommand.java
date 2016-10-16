@@ -65,7 +65,7 @@ public class NewJOGLModelCommand implements Command {
 	 * Makes the model.
 	 */
 	public void execute() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", frame.getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
 
 		if (ModelList.getModelList().size() == 0) {
 			fileChooser = new JFileChooser();

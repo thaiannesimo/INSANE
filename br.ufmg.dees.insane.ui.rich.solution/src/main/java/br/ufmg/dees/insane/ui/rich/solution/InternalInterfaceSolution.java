@@ -289,7 +289,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
    **/
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichSolution", currentLocale);
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.solution.langpack.UiRichSolution", currentLocale);
 
     menuSolution.setText(bundle.getString("uiMenuSolution"));
     itemOpenLearn.setText(bundle.getString("uiOpenLearn"));

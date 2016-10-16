@@ -112,7 +112,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
     this.intFrame = parent;
     this.state = (PostpViewState) ((IView) parent.getView()).getViewState();
     // this.bundle =
-    // ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPostp",
+    // ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
     // parent.getOwner().getLocale());
     new Thread(new Runnable() {
       public void run() {

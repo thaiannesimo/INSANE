@@ -69,7 +69,7 @@ public final class ImportSettingsDialog extends JDialog {
 	 */
 	public ImportSettingsDialog(InsaneInterface parent) {
 		this.owner = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPostp", owner.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp", owner.getLocale());
 		initComponents();
 	}
 
