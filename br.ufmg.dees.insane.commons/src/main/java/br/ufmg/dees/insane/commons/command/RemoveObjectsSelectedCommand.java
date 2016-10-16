@@ -65,7 +65,7 @@ public class RemoveObjectsSelectedCommand implements Command {
 		this.intFrame = parent;
 		this.controller = (Controller) ((IView) intFrame.getView()).getController();
 		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		this.execute();
 	}
 

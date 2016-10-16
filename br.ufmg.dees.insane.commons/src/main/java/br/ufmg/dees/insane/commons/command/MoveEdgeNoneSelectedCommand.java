@@ -47,7 +47,7 @@ public class MoveEdgeNoneSelectedCommand implements Command {
 	 */
 	public MoveEdgeNoneSelectedCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 	}
 
 	/**

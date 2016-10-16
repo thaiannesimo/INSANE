@@ -75,7 +75,7 @@ public class ColorsPalette8ChooserDialog extends JDialog {
 	public ColorsPalette8ChooserDialog(GeneralInternalInterfacePostp parent, ViewState vs) {
 		this.parent = parent;
 		this.state = vs;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPostp", parent.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp", parent.getOwner().getLocale());
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		this.setSize(new Dimension(500, 500));

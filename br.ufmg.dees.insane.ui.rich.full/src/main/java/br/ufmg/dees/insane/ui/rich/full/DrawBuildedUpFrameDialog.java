@@ -144,7 +144,7 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener 
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
     this.state = ((IView) this.intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
         intFrame.getOwner().getLocale());
     cmdExtents = new ZoomExtentsCommand(parent);
     initComponents();

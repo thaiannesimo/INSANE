@@ -61,7 +61,7 @@ public class SetSelectLineCommand implements Command {
 	
 		click++;
 		
-		//ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", parent.getOwner().getLocale());
+		//ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", parent.getOwner().getLocale());
 		IPoint3d point = ((IView) parent.getView()).getDrawingArea().getWorldPoint();
 		IPoint3d[] shp = new IPoint3d[4];
 		

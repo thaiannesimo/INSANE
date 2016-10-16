@@ -81,7 +81,7 @@ public class InformationDialog extends JDialog {
   public InformationDialog(InternalInterfaceAttributes parent, ArrayList<Object> selection) {
     this.intFrame = parent;
     this.selection = selection;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPostp",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
         parent.getLocale());
     this.setTitle(bundle.getString("dlgInformationTitle"));
     init();

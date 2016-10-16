@@ -81,7 +81,7 @@ public final class DeformedShapeScalesDialog extends JDialog {
 	 * @param vs The view state
 	 */
 	public DeformedShapeScalesDialog(InsaneInterface parent, ViewState vs) {
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPostp", parent.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp", parent.getLocale());
 		this.setTitle(bundle.getString("dlgMeshStateScaleTitle"));
 
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));

@@ -61,7 +61,7 @@ public class ShowConsoleWriter implements Runnable {
    * Runs class.
    */
   public void run() {
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichSolution",
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.solution.langpack.UiRichSolution",
         parent.getCurrentLocale());
     try {
       console.setLocationRelativeTo(parent);

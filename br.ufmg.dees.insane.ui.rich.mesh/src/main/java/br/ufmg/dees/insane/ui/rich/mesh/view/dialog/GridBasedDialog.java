@@ -83,7 +83,7 @@ public class GridBasedDialog extends JDialog implements ActionListener {
 //		this.controller = (Controller) ((IView) intFrame.getView()).getController();
 //		this.da = ((IView) intFrame.getView()).getDrawingArea();
 //		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-//		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+//		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 //		thisObject = this;
 		initComponents();
 	}

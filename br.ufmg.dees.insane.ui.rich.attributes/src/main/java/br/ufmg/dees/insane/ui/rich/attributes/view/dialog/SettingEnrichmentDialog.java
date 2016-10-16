@@ -125,7 +125,7 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 		this.coordsLabel.add(" X ");
 		this.coordsLabel.add(" Y ");
 		this.coordsLabel.add(" Z ");		
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 500;
 		init();
 		this.setTitle(bundle.getString("dlgEnrichment_msg3"));

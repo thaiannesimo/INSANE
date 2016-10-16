@@ -96,7 +96,7 @@ public class SolverClass implements Runnable {
    * Runs the solver.
    */
   public void run() {
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichSolution",
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.solution.langpack.UiRichSolution",
         parent.getCurrentLocale());
     try {
       Assembler a = null;

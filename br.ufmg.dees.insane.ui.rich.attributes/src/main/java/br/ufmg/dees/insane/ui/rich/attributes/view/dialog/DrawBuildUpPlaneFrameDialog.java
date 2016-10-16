@@ -113,7 +113,7 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
   public DrawBuildUpPlaneFrameDialog(InsaneInterface parent) {
     this.owner = parent;
     this.dataStructure = new HalfEdgeDataStructure();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL");
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL");
     initComponents();
   }
 

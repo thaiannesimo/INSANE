@@ -1976,7 +1976,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp
   /** {@inheritDoc} */
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPostp",
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
         currentLocale);
 
     this.setTitle(bundle.getString("postProcessor") + ": " + postpModel.getLabel());

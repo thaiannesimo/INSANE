@@ -115,7 +115,7 @@ public class DrawRectangularHoweTrussDialog extends JDialog implements ActionLis
 		this.da = ((IView) intFrame.getView()).getDrawingArea();
 		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
 		((IView) this.intFrame.getView()).getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 

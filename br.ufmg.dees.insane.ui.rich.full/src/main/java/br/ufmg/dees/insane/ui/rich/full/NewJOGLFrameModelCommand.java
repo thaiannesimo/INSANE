@@ -63,7 +63,7 @@ public class NewJOGLFrameModelCommand implements Command {
    */
   public NewJOGLFrameModelCommand(InsaneInterface parent) {
     this.parent = parent;
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
+    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
         parent.getLocale());
   }
 
@@ -75,7 +75,7 @@ public class NewJOGLFrameModelCommand implements Command {
     this.parent = parent;
     this.frame = frame;
     this.hasDialog = true;
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", frame.getLocale());
+    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
   }
 
   /**

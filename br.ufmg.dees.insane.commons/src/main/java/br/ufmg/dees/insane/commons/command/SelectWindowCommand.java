@@ -58,7 +58,7 @@ public class SelectWindowCommand implements Command {
 
 	/** Execute method. */
 	public void execute() {
-		//ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", parent.getOwner().getLocale());
+		//ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", parent.getOwner().getLocale());
 		//((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
 		((IView) parent.getView()).getDrawingArea().setClickedCommand(new SetSelectWindowCommand(parent));
 		((IView) parent.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(parent));

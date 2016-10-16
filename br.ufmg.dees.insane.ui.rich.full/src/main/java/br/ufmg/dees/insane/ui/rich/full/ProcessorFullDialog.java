@@ -159,7 +159,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
    */
   public ProcessorFullDialog(GeneralInternalInterfaceAttributes parent) {
     this.intFrame = parent;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
         intFrame.getOwner().getLocale());
     this.w = 700;
     this.h = 555;

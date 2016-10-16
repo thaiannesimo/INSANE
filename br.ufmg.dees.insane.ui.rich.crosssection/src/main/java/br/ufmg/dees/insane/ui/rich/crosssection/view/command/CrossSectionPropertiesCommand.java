@@ -55,7 +55,7 @@ public class CrossSectionPropertiesCommand implements Command {
 	/** {@inheritDoc} */
 	public void execute() {
 		String msg1 = "";
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichCrossSection", parent.getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection", parent.getLocale());
 					
 		int size = ((CrossSectionController) ((IView) parent.getView()).getController()).getCrossSection().getDataStructure().getFacesList().size();
 		if (size != 0) {

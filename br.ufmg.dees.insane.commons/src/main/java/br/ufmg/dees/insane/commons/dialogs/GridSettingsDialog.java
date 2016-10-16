@@ -95,7 +95,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 		this.intFrame = (InternalInterface) parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.state = ((IView) this.intFrame.getView()).getViewState();
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", frame.getLocale());
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", frame.getLocale());
 		this.setTitle("Grid");
 
 		setUpFormat();

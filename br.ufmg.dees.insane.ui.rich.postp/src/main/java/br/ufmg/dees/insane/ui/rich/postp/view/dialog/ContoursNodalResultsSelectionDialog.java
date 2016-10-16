@@ -108,7 +108,7 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
     }
     this.keysList[keysList.length - 1] = "";
     this.state = (PostpViewState) ((IView) ((IView) this.intFrame.getView())).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPostp",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
         parent.getOwner().getLocale());
     new Thread(new Runnable() {
 

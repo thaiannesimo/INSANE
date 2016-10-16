@@ -805,7 +805,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
   /** {@inheritDoc} */
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", currentLocale);
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", currentLocale);
 
     this.setTitle(bundle.getString("geometry") + ": " + this.getModelName());
 

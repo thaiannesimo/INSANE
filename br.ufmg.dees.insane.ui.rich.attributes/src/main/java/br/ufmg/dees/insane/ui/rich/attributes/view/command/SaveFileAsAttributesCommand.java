@@ -72,7 +72,7 @@ public class SaveFileAsAttributesCommand implements Command {
   public SaveFileAsAttributesCommand(InternalInterface parent) {
     this.parent = parent;
     fileChooser.setFileFilter(filter);
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJOGL",
         parent.getLocale());
   }
 
