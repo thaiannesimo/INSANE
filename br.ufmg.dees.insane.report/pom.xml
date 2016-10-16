@@ -6,7 +6,7 @@
     <artifactId>insane</artifactId>
     <version>1.0-SNAPSHOT</version>
   </parent>
-  
+
   <!-- The Basics -->
   <groupId>br.ufmg.dees.insane</groupId>
   <artifactId>report</artifactId>
@@ -58,28 +58,24 @@
       <version>5.0.6</version>
     </dependency>
 
-	<!--   <dependency>
-      	<groupId>iText</groupId>
-      	<artifactId>iText</artifactId>
-      	<version>5.0.1</version>
-      	<type>jar</type>
-   	  </dependency>-->
+    <!-- <dependency> <groupId>iText</groupId> <artifactId>iText</artifactId> 
+      <version>5.0.1</version> <type>jar</type> </dependency> -->
   </dependencies>
-  
+
   <!-- More Project Information -->
   <name>Report</name>
   <description>Insane Report</description>
   <url>http://www.insane.dees.ufmg.br</url>
   <inceptionYear>2004</inceptionYear>
   <licenses>
-  	<license>
-		<name>GPL</name>
-    	<url>http://www.gnu.org/licenses/gpl.txt</url>
-    	<distribution>repo</distribution>
-  	</license>
+    <license>
+      <name>GPL</name>
+      <url>http://www.gnu.org/licenses/gpl.txt</url>
+      <distribution>repo</distribution>
+    </license>
   </licenses>
-  
+
   <properties>
-  	<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 </project>

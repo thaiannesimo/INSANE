@@ -6,7 +6,7 @@
     <artifactId>insane</artifactId>
     <version>1.0-SNAPSHOT</version>
   </parent>
-  
+
   <!-- The Basics -->
   <groupId>br.ufmg.dees.insane</groupId>
   <artifactId>ui.rich.crosssection</artifactId>
@@ -40,7 +40,7 @@
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>
     </dependency>
-       <dependency>
+    <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
       <artifactId>geometry</artifactId>
       <version>1.0-SNAPSHOT</version>
@@ -58,37 +58,37 @@
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>
     </dependency>
-	
-    
-   <!-- JOGL dependencies -->
-   <dependency>
-     <groupId>org.jogamp.gluegen</groupId>
-     <artifactId>gluegen-rt-main</artifactId>
-     <version>2.3.0</version>
-   </dependency>
-   <dependency>
-     <groupId>org.jogamp.jogl</groupId>
-     <artifactId>jogl-all-main</artifactId>
-     <version>2.3.0</version>
-   </dependency>
-   <!-- JOGL dependencies -->
-	
+
+
+    <!-- JOGL dependencies -->
+    <dependency>
+      <groupId>org.jogamp.gluegen</groupId>
+      <artifactId>gluegen-rt-main</artifactId>
+      <version>2.3.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.jogamp.jogl</groupId>
+      <artifactId>jogl-all-main</artifactId>
+      <version>2.3.0</version>
+    </dependency>
+    <!-- JOGL dependencies -->
+
   </dependencies>
-  
+
   <!-- More Project Information -->
   <name>Ui.Rich.CrossSection</name>
   <description>Insane Rich Interface Cross Section</description>
   <url>http://www.insane.dees.ufmg.br</url>
   <inceptionYear>2004</inceptionYear>
   <licenses>
-  	<license>
-		<name>GPL</name>
-    	<url>http://www.gnu.org/licenses/gpl.txt</url>
-    	<distribution>repo</distribution>
-  	</license>
+    <license>
+      <name>GPL</name>
+      <url>http://www.gnu.org/licenses/gpl.txt</url>
+      <distribution>repo</distribution>
+    </license>
   </licenses>
-  
+
   <properties>
-  	<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 </project>
