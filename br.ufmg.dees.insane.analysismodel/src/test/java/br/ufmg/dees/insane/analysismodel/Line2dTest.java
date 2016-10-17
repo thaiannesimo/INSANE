@@ -37,7 +37,7 @@ import junit.framework.TestCase;
  * @author Flavio Fonseca
  * @since November 2007
  */
-public class Line_2DTest extends TestCase {
+public class Line2dTest extends TestCase {
 
   private Line_2D line;
   private IMatrix cN;
