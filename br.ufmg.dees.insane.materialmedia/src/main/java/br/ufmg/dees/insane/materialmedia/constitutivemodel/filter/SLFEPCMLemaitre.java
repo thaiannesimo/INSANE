@@ -493,7 +493,6 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
   // Hardening/softening potential H
   // 05/09/2012
-  /** {@inheritDoc} */
   @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor m = this.getStressBasedInelasticPotential(am, mat, cv);
@@ -547,13 +546,11 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfPreviousVariables() {
     return 20;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfVariables() {
     return 20;
@@ -579,7 +576,6 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
     return labels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     previous.put(SLFEPCMLemaitre.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
@@ -610,7 +606,6 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFEPCMLemaitre.TOTAL_STRAIN_VECTOR,

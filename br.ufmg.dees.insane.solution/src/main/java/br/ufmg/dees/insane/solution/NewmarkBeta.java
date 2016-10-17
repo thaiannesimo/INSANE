@@ -91,7 +91,6 @@ public class NewmarkBeta extends DirectIntegration {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void execute() throws Exception {
     if (this.getAssembler().getSizeOfXu() != 0) {

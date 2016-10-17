@@ -51,13 +51,11 @@ public class HpCloudSolid extends Solid {
     // TODO Auto-generated constructor stub
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "HpCloudSolid";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c) {
     int nGL = dG.getNumCol();
@@ -76,7 +74,6 @@ public class HpCloudSolid extends Solid {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
     IMatrix matrixN = new IMatrix(3, 3 * (n.getNumCol()));

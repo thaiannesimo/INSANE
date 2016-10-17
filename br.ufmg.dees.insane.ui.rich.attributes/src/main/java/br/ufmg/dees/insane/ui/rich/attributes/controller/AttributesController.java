@@ -339,7 +339,6 @@ public class AttributesController extends Controller {
     this.intFrame = intFrame;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Vertex computeBarycenter() {
     this.setBarycenter(ComputationalGeometry.barycentre(this.getModel().getVerticesList()));

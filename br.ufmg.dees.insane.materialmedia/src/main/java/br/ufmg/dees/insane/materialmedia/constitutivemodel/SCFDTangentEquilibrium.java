@@ -50,25 +50,21 @@ public class SCFDTangentEquilibrium extends SCFixedDirectionConstitutiveModel im
     this.setFilter(filter);
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfPreviousVariables() {
     return 4;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfVariables() {
     return 8;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "SCFDTangentEquilibrium";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);

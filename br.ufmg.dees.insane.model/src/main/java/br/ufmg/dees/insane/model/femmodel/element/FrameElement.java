@@ -86,25 +86,21 @@ public class FrameElement extends Element {
   public FrameElement() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getElmCoefficient() {
     return 1;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
     this.addDegeneration(this.getDegenerations().get(0));
     super.init();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addDegeneration(Degeneration dg) {
     if (dg instanceof PrescribedDegeneration) {
@@ -128,7 +124,6 @@ public class FrameElement extends Element {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initDegenerations() {
 
@@ -476,7 +471,6 @@ public class FrameElement extends Element {
     return prop;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d) {
     // TODO
@@ -491,7 +485,6 @@ public class FrameElement extends Element {
     return values;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getCartesianPointCoords(double[] point) {
     IVector pointCoords = new IVector(3);
@@ -524,7 +517,6 @@ public class FrameElement extends Element {
     return (new IPoint3d(ksi, 0.0, 0.0));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCartesianNodalCoordsMatrix() {
     IMatrix cN = new IMatrix(this.getIncidence().size(), 3);
@@ -540,7 +532,6 @@ public class FrameElement extends Element {
     return (cN);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getUpdatedCartesianNodalCoordsMatrix() {
     IMatrix cN = new IMatrix(this.getIncidence().size(), 3);
@@ -582,7 +573,6 @@ public class FrameElement extends Element {
     return (cN);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getUpdatedCartesianNodalCoordsVector() {
     IVector elmNodeCoords = new IVector(3 * this.getIncidence().size());
@@ -645,7 +635,6 @@ public class FrameElement extends Element {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setIterationEnd() {
     this.setActionsAtExtremitiesPreviousIteration();
@@ -673,7 +662,6 @@ public class FrameElement extends Element {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof FrameElmAnalysis) {
@@ -902,7 +890,6 @@ public class FrameElement extends Element {
     return (new IPoint3d(pVector.getElement(0), pVector.getElement(1), pVector.getElement(2)));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getNodalPointDualInternalVariables() throws Exception {
     // get the element nodal internal forces

@@ -47,7 +47,6 @@ import java.util.ArrayList;
 public class NodeTest extends TestCase {
   private ArrayList<MfreeNode> nodes; // a list of nodes
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     super.setUp();

@@ -48,7 +48,6 @@ public class FrameGeometricallyNonLinear extends Frame {
     return "FrameGeometricallyNonLinear";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
     FrameElement e1 = (FrameElement) e;
@@ -73,7 +72,6 @@ public class FrameGeometricallyNonLinear extends Frame {
     return (aux2);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getE(Element e) {
 
@@ -98,7 +96,6 @@ public class FrameGeometricallyNonLinear extends Frame {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getF(Element e) throws Exception {
     FrameElement e1 = (FrameElement) e;

@@ -52,7 +52,6 @@ public class LineTemperatureVariationEquivalentNodalValue extends TemperatureVar
     super(element, load);
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getTransformationFactor(double[] naturalCoords) {
 

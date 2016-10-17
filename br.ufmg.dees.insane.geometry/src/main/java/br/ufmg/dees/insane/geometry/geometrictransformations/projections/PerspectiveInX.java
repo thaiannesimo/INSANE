@@ -51,7 +51,6 @@ public class PerspectiveInX extends Perspective implements Serializable {
     this.fx = fx;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getMatrix() {
     IMatrix t = new IMatrix(4, 4);

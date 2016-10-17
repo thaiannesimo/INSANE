@@ -57,7 +57,6 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
   public UCMSingleLoadingFunction() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     Tensor tangentOperator;
@@ -104,7 +103,6 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
@@ -136,7 +134,6 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor mountCtTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(cpm, mat);
@@ -152,13 +149,11 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
     return tangentOperator;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(AnalysisModel am) throws AnalysisModelNotValid {
     throw new UnsupportedOperationException("This is not a valid parameter!");
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     throw new UnsupportedOperationException("This is not a valid parameter!");

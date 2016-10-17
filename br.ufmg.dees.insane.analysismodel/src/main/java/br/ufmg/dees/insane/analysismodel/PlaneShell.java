@@ -53,7 +53,6 @@ public abstract class PlaneShell extends AnalysisModel {
    */
   private AnalysisModel plateAnalysisModel = null;
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     int i = 0;
@@ -173,7 +172,6 @@ public abstract class PlaneShell extends AnalysisModel {
     this.plateAnalysisModel = plateAnalysisModel;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 
@@ -188,7 +186,6 @@ public abstract class PlaneShell extends AnalysisModel {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 
@@ -204,14 +201,12 @@ public abstract class PlaneShell extends AnalysisModel {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix cl = this.getLocalCoords(this.getRotationMatrix(dl, cN), cN);
     return this.getPlaneAnalysisModel().getJacobianTransformation(dl, cl);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix cl = this.getLocalCoords(this.getRotationMatrix(d, c), c);
@@ -270,14 +265,12 @@ public abstract class PlaneShell extends AnalysisModel {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     return (this.getPlaneAnalysisModel().containsDOFlabel(s) || this.getPlateAnalysisModel().containsDOFlabel(s));
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -291,7 +284,6 @@ public abstract class PlaneShell extends AnalysisModel {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -302,7 +294,6 @@ public abstract class PlaneShell extends AnalysisModel {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("Dx")) {
@@ -322,13 +313,11 @@ public abstract class PlaneShell extends AnalysisModel {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
 
@@ -348,21 +337,18 @@ public abstract class PlaneShell extends AnalysisModel {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return this.getPlaneAnalysisModel().getNumberOfDualInternalVariables()
         + this.getPlateAnalysisModel().getNumberOfDualInternalVariables();
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return this.getPlaneAnalysisModel().getNumberOfInternalVariables()
         + this.getPlateAnalysisModel().getNumberOfInternalVariables();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 
@@ -385,7 +371,6 @@ public abstract class PlaneShell extends AnalysisModel {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     double t = gps.getThickness();
@@ -403,25 +388,21 @@ public abstract class PlaneShell extends AnalysisModel {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getGeometricOperator(IVector n1) {
     return this.getPlateAnalysisModel().getGeometricOperator(n1);
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cn, GeometricProperties gps) {
     return gps.getThickness();
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return 6 * n;

@@ -453,7 +453,6 @@ public class BemSolidElasticity extends BemSolid {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCompliance(IMatrix e) {
     IMatrix c = new IMatrix(6, 6);
@@ -494,7 +493,6 @@ public class BemSolidElasticity extends BemSolid {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reduceToMatrix(Tensor tensor) {
 
@@ -546,7 +544,6 @@ public class BemSolidElasticity extends BemSolid {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(6, 6);
@@ -603,7 +600,6 @@ public class BemSolidElasticity extends BemSolid {
     return (d);
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getComplianceTensor(IMatrix e) {
     Tensor c = new Tensor(4);
@@ -655,7 +651,6 @@ public class BemSolidElasticity extends BemSolid {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
     Tensor s = new Tensor(4);
@@ -708,14 +703,12 @@ public class BemSolidElasticity extends BemSolid {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     // TODO Auto-generated method stub
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
     // TODO Auto-generated method stub

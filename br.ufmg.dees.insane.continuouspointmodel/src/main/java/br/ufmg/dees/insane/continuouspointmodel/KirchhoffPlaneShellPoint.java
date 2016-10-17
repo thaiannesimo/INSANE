@@ -48,7 +48,6 @@ public class KirchhoffPlaneShellPoint extends KirchhoffPlatePoint implements Ser
   public KirchhoffPlaneShellPoint() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix l = new IMatrix(3, 6);
@@ -73,7 +72,6 @@ public class KirchhoffPlaneShellPoint extends KirchhoffPlatePoint implements Ser
     return aux;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "KirchhoffPlaneShellPoint";

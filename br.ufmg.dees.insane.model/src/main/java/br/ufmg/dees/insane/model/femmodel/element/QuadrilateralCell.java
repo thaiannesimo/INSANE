@@ -195,7 +195,6 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
     return dn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public TreeSet<MfreeNode> findCellSupportDomain(TreeSet<MfreeNode> domainNodes) {
     ArrayList<ElementNode> incidence = getIncidence(); // this cell's incidence
@@ -219,7 +218,6 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
     return sn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> cellSupportNodes) {
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making
@@ -319,7 +317,6 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
     return dn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public TreeSet<MfreeNode> findPointSupportDomain(IPoint3d x, TreeSet<MfreeNode> cellSupportNodes) {
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making
@@ -339,7 +336,6 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
     return sn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int[] getCellLocalEquationsNumber() {
     // TreeSet<MfreeNode> csd = getSupportDomain();
@@ -363,7 +359,6 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
     return localEquations;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDegreesOfFreedom() {
     return this.getAnalysisModel().getNumberOfDOF(this.getSupportDomain().size());
@@ -505,7 +500,6 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
     this.couplingElement = couplingElement;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initDegenerations() {
     // A new set of this element support domain will be build from its

@@ -77,7 +77,6 @@ public class FMBMCarreiraBilinear extends FractureMechanicsBasedMaterials implem
     this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
   }
 
-  /** {@inheritDoc} */
   @Override
   protected double getPt(double e11) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
@@ -176,7 +175,6 @@ public class FMBMCarreiraBilinear extends FractureMechanicsBasedMaterials implem
     return x;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected double getPs(double e11) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();

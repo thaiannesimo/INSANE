@@ -55,7 +55,6 @@ public class PointEquivalentNodalGeneralValue extends EquivalentNodalGeneralValu
     this.value = value;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getEquivalentNodalValues() {
     double[] rst = this.getElement().getNaturalCoords(value.getCoord()).getCoords(); // natural

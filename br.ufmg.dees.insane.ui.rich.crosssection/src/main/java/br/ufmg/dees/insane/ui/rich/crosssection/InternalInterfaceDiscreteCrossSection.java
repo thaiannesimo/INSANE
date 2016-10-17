@@ -321,14 +321,12 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
     return model;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getModule() {
     // TODO Auto-generated method stub
     return 0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<JToolBar> getEastToolBarList() {
     ArrayList<JToolBar> toolBars = new ArrayList<JToolBar>();
@@ -429,7 +427,6 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
     return toolBars;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<JMenu> getMenuList() {
     ArrayList<JMenu> menus = new ArrayList<JMenu>();
@@ -551,7 +548,6 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
     return menus;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<JToolBar> getNorthToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
@@ -620,7 +616,6 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
     return tbs;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<JToolBar> getWestToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
@@ -734,14 +729,12 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
     this.view = view;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setInitialInterface() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setStateUndoRedo() {
     // TODO Auto-generated method stub

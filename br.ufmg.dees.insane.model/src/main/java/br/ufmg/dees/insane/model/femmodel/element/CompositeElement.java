@@ -457,7 +457,6 @@ public abstract class CompositeElement extends ParametricElement {
     return values;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getCartesianPointCoords(double[] point) {
     IMatrix matrixN = ((CompositAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel()

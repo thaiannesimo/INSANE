@@ -56,7 +56,6 @@ public class CuttingPlane extends ReturnMappingAlgorithm {
   public CuttingPlane() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, AnalysisModel am,
       Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {

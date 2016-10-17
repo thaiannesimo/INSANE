@@ -186,7 +186,6 @@ public class DiagramDraw extends Draw {
     return (new IPoint3d(temp.getElement(0), temp.getElement(1), temp.getElement(2)));
   }
 
-  /** {@inheritDoc} */
   @Override
   public Rectangle getBounds() {
     return null;

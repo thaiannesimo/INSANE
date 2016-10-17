@@ -123,7 +123,6 @@ public class HpBarCell extends Bar {
     this.listOfSegments = listOfSegments;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
 
@@ -276,7 +275,6 @@ public class HpBarCell extends Bar {
     return dn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
     ArrayList<ElementNode> incidence = getIncidence();
@@ -321,7 +319,6 @@ public class HpBarCell extends Bar {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public TreeSet<MfreeNode> findCellSupportDomain(TreeSet<MfreeNode> domainNodes) {
     ArrayList<ElementNode> incidence = getIncidence();
@@ -341,7 +338,6 @@ public class HpBarCell extends Bar {
     return sn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> cellSupportNodes) {
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();
@@ -409,7 +405,6 @@ public class HpBarCell extends Bar {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public TreeSet<MfreeNode> findPointSupportDomain(IPoint3d x, TreeSet<MfreeNode> cellSupportNodes) {
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();
@@ -425,7 +420,6 @@ public class HpBarCell extends Bar {
     return sn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int[] getCellLocalEquationsNumber() {
     ArrayList<MfreeNode> csd = getSupportDomain();
@@ -448,7 +442,6 @@ public class HpBarCell extends Bar {
     return localEquations;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDegreesOfFreedom() {
     ListIterator<MfreeNode> nds = this.getSupportDomain().listIterator();
@@ -576,7 +569,6 @@ public class HpBarCell extends Bar {
     this.couplingElement = couplingElement;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initDegenerations() {
     // MfreeShape mfShape = this.getMfreeShape();

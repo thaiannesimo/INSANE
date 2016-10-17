@@ -51,7 +51,6 @@ public class VolumeTemperatureVariationEquivalentNodalValue extends TemperatureV
     super(element, load);
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getTransformationFactor(double[] naturalCoords) {
 

@@ -44,7 +44,6 @@ public class IDPlaneFrame extends IDiagrams {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs,
       ArrayList<PointValueArray> lfs) {
@@ -100,7 +99,6 @@ public class IDPlaneFrame extends IDiagrams {
     return f;
   }
 
-  /** {@inheritDoc} */
   @Override
   public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da,
       double[] ps) {
@@ -135,7 +133,6 @@ public class IDPlaneFrame extends IDiagrams {
     return dB;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
     ArrayList<IPoint3d> dx = displacementDiagrams.get("Dx");

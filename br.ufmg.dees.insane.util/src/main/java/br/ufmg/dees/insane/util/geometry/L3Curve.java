@@ -99,7 +99,6 @@ public class L3Curve extends Curve implements Serializable, Cloneable {
     return p2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setNParts(int np) {
     super.setNParts(np);
@@ -186,7 +185,6 @@ public class L3Curve extends Curve implements Serializable, Cloneable {
     p3 = (IPoint3d) aux;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isSimilar(Curve curve) {
     boolean isSimilar;

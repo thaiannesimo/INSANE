@@ -54,7 +54,6 @@ public class MicroplaneDegenerationMicrostretchVree extends MicroplaneDegenerati
     this.setMicroplanePM(new MicroplanePointMicrostretch());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {
     IVector mpintvar = new IVector(16);
@@ -160,7 +159,6 @@ public class MicroplaneDegenerationMicrostretchVree extends MicroplaneDegenerati
     return mpintvar;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Object clone() throws CloneNotSupportedException {
     MicroplaneDegenerationMicrostretch mpdg = new MicroplaneDegenerationMicrostretchVree();

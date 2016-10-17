@@ -49,7 +49,6 @@ public class ReissnerMindlinPlaneShellTest extends TestCase {
   private IMatrix cN;
   private IMatrix dl;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     rmps = new ReissnerMindlinPlaneShell();

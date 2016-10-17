@@ -46,7 +46,6 @@ public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "GFemPlaneStress";
@@ -76,7 +75,6 @@ public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c) {
     int nGL = dG.getNumCol();
@@ -90,7 +88,6 @@ public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
     IMatrix matrixN = new IMatrix(2, 2 * (n.getNumCol()));

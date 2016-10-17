@@ -769,7 +769,6 @@ public class MLFOCMFixedSCSolidFilter extends MLFConstitutiveModelFilter impleme
     return 15;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     cv.put(MLFOCMFixedSCSolidFilter.W_1, 0.0);
@@ -814,7 +813,6 @@ public class MLFOCMFixedSCSolidFilter extends MLFConstitutiveModelFilter impleme
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(MLFOCMFixedSCSolidFilter.W_1, cv.get(MLFOCMFixedSCSolidFilter.W_1));

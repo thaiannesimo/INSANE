@@ -83,7 +83,6 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
     this.setMaterialValues(new HashMap<String, Double>());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     IMatrix pt = new IMatrix(6, 6);
@@ -108,7 +107,6 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
     return pt;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     IMatrix pt = new IMatrix(6, 6);
@@ -133,7 +131,6 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
     return pt;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs() {
     IMatrix ps = new IMatrix(6, 6);
@@ -159,7 +156,6 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
     return ps;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     IMatrix ps = new IMatrix(6, 6);

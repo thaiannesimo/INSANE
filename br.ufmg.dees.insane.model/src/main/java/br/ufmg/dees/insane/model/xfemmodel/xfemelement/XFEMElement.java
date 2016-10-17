@@ -2259,7 +2259,6 @@ public abstract class XFEMElement extends ParametricElement {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue,
       double infValue) {

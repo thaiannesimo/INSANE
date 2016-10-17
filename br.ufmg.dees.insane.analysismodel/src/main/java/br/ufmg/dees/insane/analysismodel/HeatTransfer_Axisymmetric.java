@@ -40,39 +40,33 @@ public class HeatTransfer_Axisymmetric extends HeatTransferAM {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "HeatTransfer_Axisymmetric";
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     String[] dLabels = { "dT/dr", "dT/dz" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     String[] dLabels = { "qr\"", "qz\"" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     int n = this.getDominion();
@@ -83,13 +77,11 @@ public class HeatTransfer_Axisymmetric extends HeatTransferAM {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix invertJacobian(IMatrix jac) {
     IMatrix b = new IMatrix(2, 2);
@@ -102,7 +94,6 @@ public class HeatTransfer_Axisymmetric extends HeatTransferAM {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     int nNos = n.getSize();

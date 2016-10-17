@@ -43,7 +43,6 @@ public class IDSpaceTruss extends IDiagrams {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs,
       ArrayList<PointValueArray> lfs) {
@@ -93,7 +92,6 @@ public class IDSpaceTruss extends IDiagrams {
     return f;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
     ArrayList<IPoint3d> dx = displacementDiagrams.get("Dx");

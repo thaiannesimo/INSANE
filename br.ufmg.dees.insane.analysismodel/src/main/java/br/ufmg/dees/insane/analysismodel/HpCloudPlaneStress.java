@@ -47,7 +47,6 @@ public class HpCloudPlaneStress extends PlaneStressMfree {
     // TODO Auto-generated constructor stub
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "HpCloudPlaneStress";
@@ -88,7 +87,6 @@ public class HpCloudPlaneStress extends PlaneStressMfree {
   // }
   // return matrixN;
   // }
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
     IMatrix matrixN = new IMatrix(2, 2 * (n.getNumCol()));

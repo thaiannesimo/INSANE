@@ -170,7 +170,6 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
     this.maxKapa = maxKapa;
   }
 
-  /** {@inheritDoc} */
   @Override
   public HashMap<String, Double> getMaterialValues(AnalysisModel am) {
     return super.getMaterialValues();

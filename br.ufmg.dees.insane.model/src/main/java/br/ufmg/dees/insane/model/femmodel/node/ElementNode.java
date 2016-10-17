@@ -121,85 +121,71 @@ public class ElementNode extends Node implements java.io.Serializable {
     mFreeNode = a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void cleanResults() {
     this.getNode().cleanResults();
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getAngle() {
     return this.getNode().getAngle();
   }
 
-  /** {@inheritDoc} */
   @Override
   public double[] getCoords() {
     return this.getNode().getCoords();
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return this.getNode().getLabel();
   }
 
-  /** {@inheritDoc} */
   @Override
   public PointValues getNodeValues(String key) {
     return this.getNode().getNodeValues(key);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IPoint3d getPoint() {
     return this.getNode().getPoint();
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getX() {
     return this.getNode().getX();
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getY() {
     return this.getNode().getY();
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getZ() {
     return this.getNode().getZ();
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean nodeValuesContainsKey(String key) {
     return this.getNode().nodeValuesContainsKey(key);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setAngle(double a) {
     this.getNode().setAngle(a);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setLabel(String a) {
     this.getNode().setLabel(a);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setNodeValues(String key, PointValues pv) {
     this.getNode().setNodeValues(key, pv);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setPoint(IPoint3d a) {
     this.getNode().setPoint(a);

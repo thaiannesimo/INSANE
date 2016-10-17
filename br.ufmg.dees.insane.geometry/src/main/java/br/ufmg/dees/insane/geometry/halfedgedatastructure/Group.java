@@ -288,7 +288,6 @@ public class Group extends Curve implements Serializable {
     this.values.put(key, value);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setNParts(int np) {
     super.setNParts(np);

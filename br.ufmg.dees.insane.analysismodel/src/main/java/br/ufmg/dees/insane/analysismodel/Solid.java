@@ -55,13 +55,11 @@ public class Solid extends AnalysisModel implements Serializable {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "Solid";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
@@ -86,7 +84,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 
@@ -126,7 +123,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCompliance(IMatrix e) {
     IMatrix c = new IMatrix(6, 6);
@@ -167,7 +163,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getComplianceTensor(IMatrix e) {
     Tensor c = new Tensor(4);
@@ -219,7 +214,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(6, 6);
@@ -276,7 +270,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return (d);
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
     Tensor s = new Tensor(4);
@@ -329,7 +322,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reduceToMatrix(Tensor tensor) {
     IMatrix s = new IMatrix(6, 6);
@@ -379,7 +371,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor expandToTensor(IMatrix a) {
     Tensor s = new Tensor(4);
@@ -429,7 +420,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
     IMatrix matrixN = new IMatrix(3, (3 * (n.getSize())));
@@ -441,19 +431,16 @@ public class Solid extends AnalysisModel implements Serializable {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // "sigmaXX", "sigmaYY", "sigmaZZ", "tauXY", "tauXZ", "tauYZ"
@@ -463,7 +450,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // "epsilonXX", "epsilonYY", "epsilonZZ", "gammaXY", "gammaXZ", "gammaYZ"
@@ -474,7 +460,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
@@ -524,25 +509,21 @@ public class Solid extends AnalysisModel implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getGeometricOperator(IVector n) {
     IMatrix matrixN = new IMatrix(3, (3 * (n.getSize())));
@@ -554,25 +535,21 @@ public class Solid extends AnalysisModel implements Serializable {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
     return getActiveInternalVariablesTensor(a);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
     return getActiveDualInternalVariablesTensor(a);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector expandVector(IVector a) {
     return a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -591,7 +568,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(6);
@@ -604,7 +580,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -623,7 +598,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveDualInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(6);
@@ -636,13 +610,11 @@ public class Solid extends AnalysisModel implements Serializable {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector reducedVector(IVector a) {
     return a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getInternalVariablesVector(IMatrix a, IMatrix b) {
     IVector vector = new IVector(6);
@@ -655,7 +627,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getDualInternalVariablesVector(IMatrix a, IMatrix b) {
     IVector vector = new IVector(6);
@@ -668,19 +639,16 @@ public class Solid extends AnalysisModel implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     return 1.0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix transf = new IMatrix(dl.getNumCol() * 3, dl.getNumCol() * 3);
@@ -688,7 +656,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return transf;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
 
@@ -758,7 +725,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return te;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
@@ -766,14 +732,12 @@ public class Solid extends AnalysisModel implements Serializable {
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
     double[] angles = { 0, 0, 0 };
@@ -822,7 +786,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return k;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJ2(IVector s) {
     IVector dev = this.getDeviatoricDualInternalVariable(s);
@@ -835,7 +798,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return (-(s1 * s2 - s5 * s5) - (s0 * s2 - s4 * s4) - (s0 * s1 - s3 * s3));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getdJ2dSIG(IVector s) {
     IVector derivate = new IVector(6);
@@ -855,7 +817,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJ3(IVector s) {
     IVector dev = this.getDeviatoricDualInternalVariable(s);
@@ -868,7 +829,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return (s0 * (s1 * s2 - s5 * s5) - s3 * (s3 * s2 - s5 * s4) + s4 * (s3 * s5 - s1 * s4));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getdJ3dSIG(IVector s) {
     IVector derivate = new IVector(6);
@@ -898,13 +858,11 @@ public class Solid extends AnalysisModel implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getI1(IVector s) {
     return (s.getElement(0) + s.getElement(1) + s.getElement(2));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getdI1dSIG(IVector s) {
     IVector derivate = new IVector(3);
@@ -914,7 +872,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getI2(IVector s) {
     double s0 = s.getElement(0);
@@ -926,7 +883,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return ((s1 * s2 - s5 * s5) + (s0 * s2 - s4 * s4) + (s0 * s1 - s3 * s3));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getdI2dSIG(IVector s) {
     IVector derivate = new IVector(6);
@@ -946,7 +902,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getI3(IVector s) {
     double s0 = s.getElement(0);
@@ -958,7 +913,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return (s0 * (s1 * s2 - s5 * s5) - s3 * (s3 * s2 - s5 * s4) + s4 * (s3 * s5 - s1 * s4));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getdI3dSIG(IVector s) {
     IVector derivate = new IVector(6);
@@ -978,7 +932,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -989,7 +942,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -1000,7 +952,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("Dx")) {
@@ -1014,7 +965,6 @@ public class Solid extends AnalysisModel implements Serializable {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
@@ -1024,37 +974,31 @@ public class Solid extends AnalysisModel implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return 3 * n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix expandDualInternalVariablesOperator(IMatrix a) {
     return a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
     return a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix expandMatrix(IMatrix a) {
     return a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reducedMatrix(IMatrix a) {
     return a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
@@ -1080,13 +1024,11 @@ public class Solid extends AnalysisModel implements Serializable {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
 
@@ -1110,7 +1052,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return mat;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IMatrix ucn = new IMatrix(c.getNumRow(), c.getNumCol());
@@ -1141,7 +1082,6 @@ public class Solid extends AnalysisModel implements Serializable {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IVector displ = new IVector(u.getNumRow() * u.getNumCol());
@@ -1170,7 +1110,6 @@ public class Solid extends AnalysisModel implements Serializable {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getPrincipalDualInternalVariables(IVector s) {
     double a = -this.getI1(s);

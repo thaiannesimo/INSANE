@@ -456,7 +456,6 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
     return 14;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     Tensor t = new Tensor(2);
@@ -498,7 +497,6 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_1,

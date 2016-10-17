@@ -45,7 +45,6 @@ public class MicroplanePointLeukartTest extends TestCase {
   private IVector v3;
   private Tensor t4;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
 

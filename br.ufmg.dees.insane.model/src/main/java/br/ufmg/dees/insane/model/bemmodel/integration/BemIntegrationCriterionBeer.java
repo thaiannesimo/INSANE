@@ -94,7 +94,6 @@ public class BemIntegrationCriterionBeer extends BemIntegrationCriteria {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfGaussPoints(BemElement be, BemNode cp, FundamentalSolution fs) {
 

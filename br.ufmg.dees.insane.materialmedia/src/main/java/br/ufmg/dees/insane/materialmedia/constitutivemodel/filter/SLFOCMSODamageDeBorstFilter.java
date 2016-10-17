@@ -299,7 +299,6 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
     return 9;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     int nIV = am.getNumberOfInternalVariables();
@@ -339,7 +338,6 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
     cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFOCMSODamageDeBorstFilter.STRAIN_EIGENVALUES,

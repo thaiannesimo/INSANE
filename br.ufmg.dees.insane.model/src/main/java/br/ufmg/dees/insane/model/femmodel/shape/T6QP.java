@@ -39,7 +39,6 @@ public class T6QP extends NCSTriangular {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IVector getShapeFunction(double[] g, IMatrix cN) {
     double a = g[0];
@@ -63,7 +62,6 @@ public class T6QP extends NCSTriangular {
     return (n);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
     double a = g[0];
@@ -104,7 +102,6 @@ public class T6QP extends NCSTriangular {
     return (dl);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getNaturalNodalCoords() {
     IMatrix natCoords = new IMatrix(2, 6);
@@ -127,44 +124,37 @@ public class T6QP extends NCSTriangular {
     return natCoords;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getType() {
     return "T6QP";
   }
 
-  /** {@inheritDoc} */
   @Override
   public NaturalCoordsShape getLineShape() {
     return new L3();
   }
 
-  /** {@inheritDoc} */
   @Override
   public NaturalCoordsShape getAreaShape() {
     return new T6QP();
   }
 
-  /** {@inheritDoc} */
   @Override
   public NaturalCoordsShape getVolumeShape() {
     return new T6QP();
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getIntegrationOrder() {
     return 6;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int[] getDerivedIntegrationOrder() {
     int[] a = { 6 };
     return a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfNodes() {
     return 6;

@@ -42,34 +42,29 @@ public class Solid extends Degeneration {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
     // TODO
     super.init();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC() throws Exception {
     // TODO
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt() throws Exception {
     // TODO
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector v) throws Exception {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update() {
     // TODO
@@ -84,14 +79,12 @@ public class Solid extends Degeneration {
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public HashMap<String, Double> getDegenerationValues() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setDegenerationValues(String key, double d) {
     // TODO Auto-generated method stub

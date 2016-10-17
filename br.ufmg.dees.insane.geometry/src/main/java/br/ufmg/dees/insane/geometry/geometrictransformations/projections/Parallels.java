@@ -40,7 +40,6 @@ public abstract class Parallels extends Projection implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public abstract IMatrix getMatrix();
 

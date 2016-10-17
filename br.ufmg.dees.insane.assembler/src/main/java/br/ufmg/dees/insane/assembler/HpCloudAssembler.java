@@ -171,7 +171,6 @@ public class HpCloudAssembler extends MfreeAssembler {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initLoading() {
     Iterator<MfreeNode> iterator = ((HpCloudModel) this.getModel()).getMfreeNodesList().iterator();
@@ -310,7 +309,6 @@ public class HpCloudAssembler extends MfreeAssembler {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getEp() {
     IVector efv = new IVector(this.getSizeOfXu());
@@ -355,7 +353,6 @@ public class HpCloudAssembler extends MfreeAssembler {
     return (efv);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCpu() throws Exception {
     if (this.getSizeOfXp() == 0) {
@@ -389,7 +386,6 @@ public class HpCloudAssembler extends MfreeAssembler {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCup() throws Exception {
     if (this.getSizeOfXp() == 0) {
@@ -423,7 +419,6 @@ public class HpCloudAssembler extends MfreeAssembler {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCpp() throws Exception {
     if (this.getSizeOfXp() == 0) {
@@ -458,7 +453,6 @@ public class HpCloudAssembler extends MfreeAssembler {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setXp() {
     if (this.getSizeOfXp() != 0) {
@@ -478,7 +472,6 @@ public class HpCloudAssembler extends MfreeAssembler {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getXp() {
     IVector pdv;
@@ -1344,7 +1337,6 @@ public class HpCloudAssembler extends MfreeAssembler {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getNp() {
     IVector pr = new IVector(this.getSizeOfXu());

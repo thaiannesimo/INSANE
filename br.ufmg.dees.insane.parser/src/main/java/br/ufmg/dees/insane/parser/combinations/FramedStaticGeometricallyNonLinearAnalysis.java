@@ -243,7 +243,6 @@ public class FramedStaticGeometricallyNonLinearAnalysis extends Combinable imple
     return "StaticEquilibriumPath";
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<Degeneration> getValidDegenerationsFromINSANE() {
     ArrayList<Degeneration> degenerationsList = Degeneration.getCombinables(this.getAnalysisModel());
@@ -468,7 +467,6 @@ public class FramedStaticGeometricallyNonLinearAnalysis extends Combinable imple
     this.getMaterialsMap().get(label).setMaterialValues(key, value);
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<String> getUsedMaterialsList() {
     ArrayList<String> usedMat = new ArrayList<String>();

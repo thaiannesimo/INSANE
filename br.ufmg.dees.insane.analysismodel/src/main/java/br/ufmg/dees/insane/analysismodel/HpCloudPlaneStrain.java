@@ -48,7 +48,6 @@ public class HpCloudPlaneStrain extends PlaneStrainMfree {
     // TODO Auto-generated constructor stub
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "HpCloudPlaneStrain";
@@ -79,7 +78,6 @@ public class HpCloudPlaneStrain extends PlaneStrainMfree {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
     IMatrix matrixN = new IMatrix(2, 2 * (n.getNumCol()));
@@ -147,7 +145,6 @@ public class HpCloudPlaneStrain extends PlaneStrainMfree {
   //
   // return (d);
   // }
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     IMatrix a = new IMatrix(4, e.getNumCol());

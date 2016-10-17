@@ -157,7 +157,6 @@ public class LinearElasticOrthotropic extends LinearMaterial implements Serializ
     this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     IMatrix pt = new IMatrix(6, 6);
@@ -196,7 +195,6 @@ public class LinearElasticOrthotropic extends LinearMaterial implements Serializ
     return pt;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     IMatrix pt = new IMatrix(6, 6);
@@ -235,7 +233,6 @@ public class LinearElasticOrthotropic extends LinearMaterial implements Serializ
     return pt;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     IMatrix pt = new IMatrix(6, 6);
@@ -274,7 +271,6 @@ public class LinearElasticOrthotropic extends LinearMaterial implements Serializ
     return pt;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(ConstitutiveModel cm, AnalysisModel am) {
     if (cm instanceof LinearElasticConstModel && am instanceof Plane) {

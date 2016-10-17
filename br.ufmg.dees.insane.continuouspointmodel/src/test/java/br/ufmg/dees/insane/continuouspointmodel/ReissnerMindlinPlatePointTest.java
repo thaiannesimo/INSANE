@@ -47,7 +47,6 @@ public class ReissnerMindlinPlatePointTest extends TestCase {
   private final IVector a = new IVector(6);
   private IMatrix a1;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     rMPP = new ReissnerMindlinPlatePoint();

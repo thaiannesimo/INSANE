@@ -45,7 +45,6 @@ public class HeterosisTest extends TestCase {
   private IVector n;
   private IMatrix c;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     het = new Heterosis();

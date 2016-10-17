@@ -42,19 +42,16 @@ public class Line_1D extends Line {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   protected int getNdf() {
     return 1;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "Line_1D";
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -63,7 +60,6 @@ public class Line_1D extends Line {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -74,7 +70,6 @@ public class Line_1D extends Line {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
@@ -84,7 +79,6 @@ public class Line_1D extends Line {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("Dx")) {
@@ -94,19 +88,16 @@ public class Line_1D extends Line {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 1;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
     IMatrix t = new IMatrix(this.getNdf() * cn.getNumRow(), this.getNdf() * cn.getNumRow());
@@ -114,7 +105,6 @@ public class Line_1D extends Line {
     return t;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix b = new IMatrix(1, d.getNumCol());

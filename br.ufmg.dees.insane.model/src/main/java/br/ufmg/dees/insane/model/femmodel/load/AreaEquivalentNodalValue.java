@@ -55,7 +55,6 @@ public class AreaEquivalentNodalValue extends EquivalentNodalValue {
     super(element, load);
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getTransformationFactor(double[] naturalCoords) {
 

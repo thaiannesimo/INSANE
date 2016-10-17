@@ -59,7 +59,6 @@ public class Gauss extends WeightFunction implements java.io.Serializable {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getValue(double r) {
     if (r > 1.0) {
@@ -69,7 +68,6 @@ public class Gauss extends WeightFunction implements java.io.Serializable {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getFirstDerivativeValue(double r) {
     if (r > 1.0) {

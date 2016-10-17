@@ -44,7 +44,6 @@ public class EligehausenBondLawTest extends TestCase {
   private IVector tagMod;
   private IVector secMod;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() {
 

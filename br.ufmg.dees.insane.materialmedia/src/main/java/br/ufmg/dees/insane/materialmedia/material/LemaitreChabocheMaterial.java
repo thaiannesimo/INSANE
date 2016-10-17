@@ -71,7 +71,6 @@ public class LemaitreChabocheMaterial extends Material implements Damageable, Se
     this.setMaterialValues(Material.POISSON, ni);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs() {
     double elasticity = 0;
@@ -114,19 +113,16 @@ public class LemaitreChabocheMaterial extends Material implements Damageable, Se
     return ps;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     return this.getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     return this.getPt();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     return this.getPs();

@@ -72,7 +72,6 @@ public class DeBorstMaterial extends DamageableMaterial implements Damageable, S
     this.setMaterialValues(DeBorstMaterial.BTH, bth);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs() {
     double elasticity = 0;
@@ -108,19 +107,16 @@ public class DeBorstMaterial extends DamageableMaterial implements Damageable, S
     return ps;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     return this.getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     return this.getPt();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     return this.getPs();

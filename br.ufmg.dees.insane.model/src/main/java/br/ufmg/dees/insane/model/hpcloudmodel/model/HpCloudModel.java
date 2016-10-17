@@ -821,7 +821,6 @@ public class HpCloudModel extends MfreeModel {
   // Driver.
   // */
 
-  /** {@inheritDoc} */
   @Override
   public void initKeys() {
     MfreeNode.setNodeLabels(MfreeNode.STATE_VARIABLE, this.getProblemDriver().getStateVariableLabel());
@@ -865,7 +864,6 @@ public class HpCloudModel extends MfreeModel {
     this.hpCloudEnrichedShape = hpCloudEnrichedShape;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update() throws Exception {
     this.setChanged();

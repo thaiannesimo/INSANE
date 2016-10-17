@@ -370,7 +370,6 @@ public class BEMDegenerationForCSDA extends PrescribedDegeneration {
 
   // (* Stresses and Tangent Operator. *)
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector v) throws Exception {
 
@@ -401,7 +400,6 @@ public class BEMDegenerationForCSDA extends PrescribedDegeneration {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt() throws Exception {
 

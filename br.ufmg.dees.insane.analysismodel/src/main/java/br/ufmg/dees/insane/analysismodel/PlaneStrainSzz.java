@@ -50,13 +50,11 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "PlaneStrainSzz";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCompliance(IMatrix e) {
     IMatrix c = new IMatrix(4, 4);
@@ -95,7 +93,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getComplianceTensor(IMatrix e) {
     Tensor c = new Tensor(4);
@@ -136,7 +133,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(4, 4);
@@ -194,7 +190,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return (d);
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
     Tensor s = new Tensor(4);
@@ -247,7 +242,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStrainTransformationMatrix(double angle) {
 
@@ -283,7 +277,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return te;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
 
@@ -321,7 +314,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return te;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reduceToMatrix(Tensor tensor) {
     IMatrix s = new IMatrix(4, 4);
@@ -349,13 +341,11 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
     return getActiveInternalVariablesTensor(a);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -367,7 +357,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector expandVector(IVector a) {
     IVector vector = new IVector(6);
@@ -378,7 +367,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -390,7 +378,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(4);
@@ -401,7 +388,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -413,7 +399,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveDualInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(4);
@@ -424,7 +409,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector reducedVector(IVector a) {
     IVector vector = new IVector(4);
@@ -435,7 +419,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getInternalVariablesVector(IMatrix a, IMatrix b) {
     IVector vector = new IVector(6);
@@ -446,7 +429,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getDualInternalVariablesVector(IMatrix a, IMatrix b) {
     IVector vector = new IVector(6);
@@ -457,7 +439,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix expandMatrix(IMatrix a) {
     IMatrix tensor = new IMatrix(6, 6);
@@ -480,7 +461,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reducedMatrix(IMatrix a) {
     IMatrix tensor = new IMatrix(4, 4);
@@ -503,7 +483,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix expandDualInternalVariablesOperator(IMatrix a) {
     IMatrix tensor = new IMatrix(6, 6);
@@ -520,7 +499,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
     IMatrix tensor = new IMatrix(4, 4);
@@ -537,7 +515,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getDeviatoricDualInternalVariable(IVector s) {
     IVector deviatoric = new IVector(4);
@@ -549,7 +526,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return deviatoric;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getDeviatoricInternalVariables(IVector e, IMatrix b) {
     IVector deviatoric = new IVector(4);
@@ -573,7 +549,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return k;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJ2(IVector s) {
     IVector dev = this.getDeviatoricDualInternalVariable(s);
@@ -582,7 +557,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return j2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getdJ2dSIG(IVector s) {
     IVector derivate = new IVector(4);
@@ -593,7 +567,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJ3(IVector s) {
     IVector dev = this.getDeviatoricDualInternalVariable(s);
@@ -602,7 +575,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return j3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getdJ3dSIG(IVector s) {
     IVector derivate = new IVector(4);
@@ -627,13 +599,11 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getI1(IVector s) {
     return (s.getElement(0) + s.getElement(1) + s.getElement(3));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getdI1dSIG(IVector s) {
     IVector derivate = new IVector(4);
@@ -644,14 +614,12 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getI2(IVector s) {
     return (s.getElement(0) * s.getElement(1) + s.getElement(0) * s.getElement(3) + s.getElement(1) * s.getElement(3)
         - s.getElement(2) * s.getElement(2));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getdI2dSIG(IVector s) {
     IVector derivate = new IVector(4);
@@ -662,13 +630,11 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getI3(IVector s) {
     return (s.getElement(0) * s.getElement(1) * s.getElement(3) - s.getElement(3) * s.getElement(2) * s.getElement(2));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getdI3dSIG(IVector s) {
     IVector derivate = new IVector(4);
@@ -679,19 +645,16 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 4;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 4;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
@@ -708,7 +671,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // EPSILONxx, EPSILONyy, GAMMAxy, EPSILONzz
@@ -717,7 +679,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAxx, SIGMAyy, TAUxy, SIGMAzz
@@ -726,7 +687,6 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     int nNos = d.getNumCol();

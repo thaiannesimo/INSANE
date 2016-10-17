@@ -68,7 +68,6 @@ public class LineEquivalentNodalValueTest extends TestCase {
 
   private EquivalentNodalValue eqNodalvalue;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     element = new Quadrilateral();

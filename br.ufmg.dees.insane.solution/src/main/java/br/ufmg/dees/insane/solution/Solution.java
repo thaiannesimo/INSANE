@@ -71,7 +71,6 @@ public abstract class Solution extends Observable {
    */
   public abstract void setAssembler(Assembler assembler);
 
-  /** {@inheritDoc} */
   @Override
   public synchronized void addObserver(Observer arg0) {
     super.addObserver(arg0);

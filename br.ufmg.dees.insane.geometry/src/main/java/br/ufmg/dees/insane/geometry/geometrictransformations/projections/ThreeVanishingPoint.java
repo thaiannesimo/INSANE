@@ -67,7 +67,6 @@ public class ThreeVanishingPoint extends Perspective implements Serializable {
     this.fz = fz;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getMatrix() {
     IMatrix t = new IMatrix(4, 4);

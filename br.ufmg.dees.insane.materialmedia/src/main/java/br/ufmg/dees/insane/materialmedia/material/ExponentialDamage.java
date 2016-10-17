@@ -125,19 +125,16 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
     this.setMaterialValues(ExponentialDamage.BETHA, betha);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     return getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix mat) {
     return getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs() {
     IMatrix ps = new IMatrix(6, 6);
@@ -166,7 +163,6 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
     return ps;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix mat) {
     IMatrix ps = new IMatrix(6, 6);
@@ -309,7 +305,6 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
     return w;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     return null;

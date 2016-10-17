@@ -137,7 +137,6 @@ public class PolarLinearElasticIsotropic extends Material implements Micromorphi
     this.setMaterialValues(MicromorphicMaterial.LENGTH_TORSION, lt);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
 
@@ -227,21 +226,18 @@ public class PolarLinearElasticIsotropic extends Material implements Micromorphi
     return pt;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     IMatrix pt = this.getPt();
     return pt;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     IMatrix pt = this.getPt();
     return pt;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
@@ -249,7 +245,6 @@ public class PolarLinearElasticIsotropic extends Material implements Micromorphi
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(ConstitutiveModel cm, AnalysisModel am) {
     if (cm instanceof LinearElasticConstModel && am instanceof PolarPlane) {

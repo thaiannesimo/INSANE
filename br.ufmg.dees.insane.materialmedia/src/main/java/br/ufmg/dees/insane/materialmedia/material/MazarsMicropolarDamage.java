@@ -133,19 +133,16 @@ public class MazarsMicropolarDamage extends Material implements MicromorphicMate
     this.setMaterialValues(MazarsMicropolarDamage.KAPPA_0, ko);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     return getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix mat) {
     return getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs() {
 
@@ -366,7 +363,6 @@ public class MazarsMicropolarDamage extends Material implements MicromorphicMate
     return w;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     return null;

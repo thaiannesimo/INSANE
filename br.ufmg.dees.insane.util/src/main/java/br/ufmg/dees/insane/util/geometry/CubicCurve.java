@@ -102,7 +102,6 @@ public class CubicCurve extends Curve implements Serializable, Cloneable {
     return ctrl2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setNParts(int np) {
     super.setNParts(np);
@@ -229,7 +228,6 @@ public class CubicCurve extends Curve implements Serializable, Cloneable {
     ctrl1 = aux2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isSimilar(Curve curve) {
     boolean isSimilar;

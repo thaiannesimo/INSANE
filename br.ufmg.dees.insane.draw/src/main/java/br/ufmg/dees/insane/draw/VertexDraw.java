@@ -111,7 +111,6 @@ public class VertexDraw extends Draw {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean contains(Point p) {
     shape = new Polygon();

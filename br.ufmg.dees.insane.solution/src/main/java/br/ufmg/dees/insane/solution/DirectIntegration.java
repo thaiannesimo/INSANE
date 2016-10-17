@@ -37,7 +37,6 @@ public abstract class DirectIntegration extends DynamicEquilibriumPath {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   protected IMatrix getRayleighDampingMatrix() {
     IMatrix aux = new IMatrix(this.getAuu());

@@ -1066,7 +1066,6 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
     return finalForce;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Line || am instanceof Plane

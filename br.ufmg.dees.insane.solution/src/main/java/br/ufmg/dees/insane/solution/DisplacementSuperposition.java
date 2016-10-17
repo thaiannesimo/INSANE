@@ -77,7 +77,6 @@ public class DisplacementSuperposition extends ModeSuperposition {
     return keys;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void kinematicSolver() {
 

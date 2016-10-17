@@ -64,7 +64,6 @@ public class TrilinearProjector extends Projector {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IPoint3d project(int i, int j) {
     int k = d - i - j;

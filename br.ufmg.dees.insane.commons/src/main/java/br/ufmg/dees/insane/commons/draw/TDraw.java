@@ -123,7 +123,6 @@ public class TDraw extends CrossSectionDraw {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean contains(Point p) {
     DrawingArea da = ((IView) this.getView()).getDrawingArea();

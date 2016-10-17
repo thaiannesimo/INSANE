@@ -43,7 +43,6 @@ public class LineContact_PlaneTest extends TestCase {
   private IVector nL;
   private IMatrix cN;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     contact = new ContactLinePlane();

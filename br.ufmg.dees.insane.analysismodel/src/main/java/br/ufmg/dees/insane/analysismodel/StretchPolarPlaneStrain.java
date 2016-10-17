@@ -48,7 +48,6 @@ public class StretchPolarPlaneStrain extends StretchPolarPlane implements Serial
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
@@ -72,7 +71,6 @@ public class StretchPolarPlaneStrain extends StretchPolarPlane implements Serial
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     double lf = p.getElement(3, 0);
@@ -87,7 +85,6 @@ public class StretchPolarPlaneStrain extends StretchPolarPlane implements Serial
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(10, 10);
@@ -126,19 +123,16 @@ public class StretchPolarPlaneStrain extends StretchPolarPlane implements Serial
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 10;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 10;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // GAMMAxx, GAMMAxy, GAMMAyx, GAMMAyy, GAMMAzz, PHI, PHIx*La, PHIy*La,
@@ -151,7 +145,6 @@ public class StretchPolarPlaneStrain extends StretchPolarPlane implements Serial
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAxx, SIGMAxy, SIGMAyx, SIGMAyy, SIGMAzz, PSI, LAMBDAx/La, LAMBDAy/La,
@@ -164,7 +157,6 @@ public class StretchPolarPlaneStrain extends StretchPolarPlane implements Serial
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector expandVector(IVector a) {
     IVector vector = new IVector(22);
@@ -181,7 +173,6 @@ public class StretchPolarPlaneStrain extends StretchPolarPlane implements Serial
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector reducedVector(IVector a) {
     IVector vector = new IVector(10);
@@ -198,13 +189,11 @@ public class StretchPolarPlaneStrain extends StretchPolarPlane implements Serial
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "StretchPolarPlaneStrain";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
     IMatrix m = new IMatrix(10, 10);

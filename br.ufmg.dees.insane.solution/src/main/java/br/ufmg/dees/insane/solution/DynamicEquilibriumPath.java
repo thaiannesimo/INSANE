@@ -147,13 +147,11 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
     this.timeVector = timeVector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Assembler getAssembler() {
     return assembler;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setAssembler(Assembler assembler) {
     this.assembler = assembler;
@@ -317,13 +315,11 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
     assembler.setNu(f);
   }
 
-  /** {@inheritDoc} */
   @Override
   public LoadCombination getLoadCombination() {
     return loadCombination;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setLoadCombination(LoadCombination loadCombination) {
     this.getAssembler().getModel().setCurrentLoadCombination(loadCombination.getLabel());
@@ -474,7 +470,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
     this.forces = forces;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BFSKirchhoffPlate

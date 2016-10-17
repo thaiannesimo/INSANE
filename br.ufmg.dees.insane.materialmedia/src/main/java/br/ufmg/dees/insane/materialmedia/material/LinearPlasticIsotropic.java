@@ -125,7 +125,6 @@ public class LinearPlasticIsotropic extends Steel implements Serializable {
     this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     IMatrix pt = new IMatrix(6, 6);
@@ -150,7 +149,6 @@ public class LinearPlasticIsotropic extends Steel implements Serializable {
     return pt;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     IMatrix pt = new IMatrix(6, 6);
@@ -199,7 +197,6 @@ public class LinearPlasticIsotropic extends Steel implements Serializable {
     return x;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     IMatrix pt = new IMatrix(6, 6);

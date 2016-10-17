@@ -51,13 +51,11 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
   public ReissnerMindlinPlate() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "ReissnerMindlinPlate";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
@@ -83,7 +81,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     int nNos = d.getNumCol();
@@ -109,7 +106,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
     int nNos = n.getSize();
@@ -122,25 +118,21 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     return gps.getThickness();
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getGeometricDominion() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getGeometricOperator(IVector n1) {
     IMatrix n = new IMatrix(3, 3 * n1.getSize());
@@ -152,7 +144,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(5, 5);
@@ -176,7 +167,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
     double t = gps.getThickness();
@@ -189,7 +179,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     double t = gps.getThickness();
@@ -200,31 +189,26 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 5;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 5;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
     return getActiveInternalVariablesTensor(a);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
     return getActiveDualInternalVariablesTensor(a);
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     String[] dLabels = { "GeneralizedStrains_kxx", "GeneralizedStrains_kyy", "GeneralizedStrains_2kxy",
@@ -234,7 +218,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     String[] dLabels = { "GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy",
@@ -242,7 +225,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector expandVector(IVector a) {
     IVector vector = new IVector(6);
@@ -254,7 +236,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -269,7 +250,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(5);
@@ -281,7 +261,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -296,7 +275,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveDualInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(5);
@@ -308,7 +286,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector reducedVector(IVector a) {
     IVector vector = new IVector(5);
@@ -320,7 +297,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getInternalVariablesVector(IMatrix a, IMatrix b) {
     IVector vector = new IVector(6);
@@ -332,7 +308,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getDualInternalVariablesVector(IMatrix a, IMatrix b) {
     IVector vector = new IVector(6);
@@ -344,7 +319,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
@@ -353,7 +327,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return detJ;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix transf = new IMatrix(dl.getNumCol() * 3, dl.getNumCol() * 3);
@@ -361,7 +334,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return transf;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
@@ -369,14 +341,12 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
     double[] angles = { 0, 0, 0 };
@@ -413,13 +383,11 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return (b);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -430,7 +398,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -441,7 +408,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("Dz")) {
@@ -455,7 +421,6 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
@@ -465,13 +430,11 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return 3 * n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalCartesianNodalCoordsMatrix(IMatrix cn) {
     int nNos = cn.getNumRow();

@@ -47,7 +47,6 @@ public class MicroPolarPlaneStressMfree extends MicroPolarPlaneStress {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "MicroPolarPlaneStressMfree";

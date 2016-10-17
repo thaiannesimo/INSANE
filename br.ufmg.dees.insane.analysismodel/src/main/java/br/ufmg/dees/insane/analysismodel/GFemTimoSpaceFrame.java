@@ -46,13 +46,11 @@ public class GFemTimoSpaceFrame extends TimoshenkoSpaceFrame implements GFemAnal
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "GFemTimoSpaceFrame";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix b = new IMatrix(6, 6 * d.getNumCol());
@@ -85,7 +83,6 @@ public class GFemTimoSpaceFrame extends TimoshenkoSpaceFrame implements GFemAnal
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix t = new IMatrix(dl.getNumCol() * 6, dl.getNumCol() * 6);
@@ -93,7 +90,6 @@ public class GFemTimoSpaceFrame extends TimoshenkoSpaceFrame implements GFemAnal
     return t;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
     IMatrix n1 = new IMatrix(6, 6 * (n.getNumCol()));

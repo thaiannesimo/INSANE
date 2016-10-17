@@ -59,7 +59,6 @@ public abstract class MicroplaneDegenerationMicropolar extends MicroplaneDegener
   /** The secant constitutive modulus related with the micropolar rotations. */
   public static final String EPHI_SECANT = "EPHI_SECANT";
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector v) throws Exception {
     for (int i = 0; i < v.getSize(); i++) {
@@ -113,7 +112,6 @@ public abstract class MicroplaneDegenerationMicropolar extends MicroplaneDegener
     return stress;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC() throws Exception {
     Representation repr = this.getRepresentation();
@@ -121,7 +119,6 @@ public abstract class MicroplaneDegenerationMicropolar extends MicroplaneDegener
     return ((MicroplaneConstModelMicropolar) this.getMaterialPoint(0).getCm()).mountC(am, this.getMaterial(), null);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt() throws Exception {
     if (this.iterationFirst != 1) {
@@ -237,7 +234,6 @@ public abstract class MicroplaneDegenerationMicropolar extends MicroplaneDegener
     this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationMicropolar.EPHI_SECANT, aux9);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
     this.iterationFirst = 1;
@@ -257,7 +253,6 @@ public abstract class MicroplaneDegenerationMicropolar extends MicroplaneDegener
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update() {
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
@@ -295,11 +290,9 @@ public abstract class MicroplaneDegenerationMicropolar extends MicroplaneDegener
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public abstract IVector getMPInternalVariables(String mplabel, IVector dgintvar);
 
-  /** {@inheritDoc} */
   @Override
   public abstract Object clone() throws CloneNotSupportedException;
 

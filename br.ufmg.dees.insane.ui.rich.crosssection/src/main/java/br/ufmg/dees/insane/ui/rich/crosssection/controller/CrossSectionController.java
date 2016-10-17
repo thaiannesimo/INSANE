@@ -98,7 +98,6 @@ public class CrossSectionController extends Controller {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public synchronized void init() {
     this.clearComposers();
@@ -135,7 +134,6 @@ public class CrossSectionController extends Controller {
     removeAll();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IView getView() {
     return this.view;
@@ -150,7 +148,6 @@ public class CrossSectionController extends Controller {
     this.view = newView;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void add(Object arg0) {
     // TODO Auto-generated method stub
@@ -165,7 +162,6 @@ public class CrossSectionController extends Controller {
     numberFormat.setMaximumFractionDigits(10);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void compose() {
 
@@ -179,14 +175,12 @@ public class CrossSectionController extends Controller {
 
   } // end of compose
 
-  /** {@inheritDoc} */
   @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void display(GLAutoDrawable drawable) {
     this.drawable = drawable;
@@ -217,35 +211,30 @@ public class CrossSectionController extends Controller {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Object get(Point2D arg0) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isSelected() {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Point pick(Point arg0) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void remove(Object arg0) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void removeAll() {
     Iterator<Composable> it = this.getComposers().iterator();
@@ -255,14 +244,12 @@ public class CrossSectionController extends Controller {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public List<ArrayList<Object>> removeSelection() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void selectAll() {
     Iterator<Composable> it = this.getComposers().iterator();
@@ -271,7 +258,6 @@ public class CrossSectionController extends Controller {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setView(IView view) {
     this.view = (CrossSectionView) view;
@@ -329,7 +315,6 @@ public class CrossSectionController extends Controller {
     this.drawable = drawable;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Vertex computeBarycenter() {
     ArrayList<Vertex> vList = new ArrayList<Vertex>();

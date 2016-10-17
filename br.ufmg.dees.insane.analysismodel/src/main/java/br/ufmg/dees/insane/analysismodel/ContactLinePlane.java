@@ -214,7 +214,6 @@ public class ContactLinePlane extends ContactAnalysisModel {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     String[] dLabels = { "Strain_exx", "Strain_eyy" };

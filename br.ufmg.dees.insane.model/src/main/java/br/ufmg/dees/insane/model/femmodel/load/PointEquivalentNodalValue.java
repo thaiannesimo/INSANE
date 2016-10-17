@@ -56,7 +56,6 @@ public class PointEquivalentNodalValue extends EquivalentNodalValue {
     this.load = load;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getEquivalentNodalValues() {
     double[] rst = this.getElement().getNaturalCoords(load.getCoord()).getCoords(); // natural

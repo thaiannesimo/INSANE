@@ -89,7 +89,6 @@ public class QuadraticCurve extends Curve implements Serializable, Cloneable {
     return ctrl;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setNParts(int np) {
     super.setNParts(np);
@@ -181,7 +180,6 @@ public class QuadraticCurve extends Curve implements Serializable, Cloneable {
     pEnd = (IPoint3d) aux;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isSimilar(Curve curve) {
     boolean isSimilar;

@@ -41,7 +41,6 @@ public abstract class Transformation extends GeoTransform implements Serializabl
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public abstract IMatrix getMatrix();
 

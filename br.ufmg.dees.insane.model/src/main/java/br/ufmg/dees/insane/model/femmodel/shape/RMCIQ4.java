@@ -41,7 +41,6 @@ public class RMCIQ4 extends Q4 implements Colocation, Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public String getType() {
     return "RMCIQ4";

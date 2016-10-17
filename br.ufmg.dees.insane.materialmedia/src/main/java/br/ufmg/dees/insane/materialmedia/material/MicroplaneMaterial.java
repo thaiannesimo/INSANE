@@ -127,13 +127,11 @@ public abstract class MicroplaneMaterial extends Material {
    */
   public static final String RATIO = "ratio";
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     return this.getPt();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     return this.getPs();

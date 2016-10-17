@@ -43,19 +43,16 @@ public class Line_2D extends Line {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   protected int getNdf() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "Line_2D";
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -65,7 +62,6 @@ public class Line_2D extends Line {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -76,7 +72,6 @@ public class Line_2D extends Line {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
@@ -86,7 +81,6 @@ public class Line_2D extends Line {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("Dx")) {
@@ -98,19 +92,16 @@ public class Line_2D extends Line {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return 2 * n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
     IMatrix t = new IMatrix(2 * cn.getNumRow(), 2 * cn.getNumRow());
@@ -149,7 +140,6 @@ public class Line_2D extends Line {
     return t;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix b = new IMatrix(1, 2 * d.getNumCol());
@@ -163,7 +153,6 @@ public class Line_2D extends Line {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IMatrix b = new IMatrix(1, 2 * d.getNumCol());
@@ -194,7 +183,6 @@ public class Line_2D extends Line {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
     IMatrix mat = new IMatrix(2, 2);
@@ -203,7 +191,6 @@ public class Line_2D extends Line {
     return mat;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix b = new IMatrix(2, 2 * d.getNumCol());
@@ -217,7 +204,6 @@ public class Line_2D extends Line {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IMatrix ucn = new IMatrix(c.getNumRow(), c.getNumCol());
@@ -248,7 +234,6 @@ public class Line_2D extends Line {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IVector displ = new IVector(u.getNumRow() * u.getNumCol());

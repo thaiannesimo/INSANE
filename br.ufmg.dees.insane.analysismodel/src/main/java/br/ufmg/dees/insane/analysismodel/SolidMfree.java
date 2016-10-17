@@ -44,7 +44,6 @@ public class SolidMfree extends Solid {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "SolidMfree";

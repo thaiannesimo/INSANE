@@ -231,13 +231,11 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
     obj.getCommand().execute();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setLocale(Locale loc) {
     currentLocale = loc;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Locale getLocale() {
     return currentLocale;
@@ -438,7 +436,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
     f.updateOwner();
   }
 
-  /** {@inheritDoc} */
   @Override
   public JMenuBar getJMenuBar() {
     JPopupMenu.setDefaultLightWeightPopupEnabled(false);

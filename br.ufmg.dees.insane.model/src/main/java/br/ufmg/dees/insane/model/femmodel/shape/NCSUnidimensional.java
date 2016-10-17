@@ -52,13 +52,11 @@ public abstract class NCSUnidimensional extends NaturalCoordsShape implements Se
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIntegrationPointsNaturalCoords() {
 
@@ -71,7 +69,6 @@ public abstract class NCSUnidimensional extends NaturalCoordsShape implements Se
     return ipMatrix;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIntegrationPointsNaturalCoords(int intOrder) {
 
@@ -84,7 +81,6 @@ public abstract class NCSUnidimensional extends NaturalCoordsShape implements Se
     return ipMatrix;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getIntegrationPointsWeights() {
     IntegrationPoint ip = new GaussPoint();
@@ -95,7 +91,6 @@ public abstract class NCSUnidimensional extends NaturalCoordsShape implements Se
     return weight;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getIntegrationPointsWeights(int intOrder) {
     IntegrationPoint ip = new GaussPoint();
@@ -106,13 +101,11 @@ public abstract class NCSUnidimensional extends NaturalCoordsShape implements Se
     return weight;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ElementArea> getAreas(ArrayList<ElementNode> incidence) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
     ArrayList<ElementLine> lines = new ArrayList<ElementLine>();
@@ -123,19 +116,16 @@ public abstract class NCSUnidimensional extends NaturalCoordsShape implements Se
     return lines;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ElementVolume> getVolumes(ArrayList<ElementNode> incidence) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Element getElement() {
     return new Bar();
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(Element elm) {
     if (elm instanceof Bar) {

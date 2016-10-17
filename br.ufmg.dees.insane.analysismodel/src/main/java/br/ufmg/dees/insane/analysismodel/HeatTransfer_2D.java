@@ -40,13 +40,11 @@ public class HeatTransfer_2D extends HeatTransferAM {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "HeatTransfer_2D";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix invertJacobian(IMatrix a) {
     IMatrix b = new IMatrix(2, 2);
@@ -61,33 +59,28 @@ public class HeatTransfer_2D extends HeatTransferAM {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     String[] dLabels = { "dT/dx", "dT/dy" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     String[] dLabels = { "qx", "qy" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     int n = this.getDominion();
@@ -102,13 +95,11 @@ public class HeatTransfer_2D extends HeatTransferAM {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     return (gps.getThickness());

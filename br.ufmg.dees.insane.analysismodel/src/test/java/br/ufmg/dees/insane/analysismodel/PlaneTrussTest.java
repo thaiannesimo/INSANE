@@ -44,7 +44,6 @@ public class PlaneTrussTest extends TestCase {
   private IMatrix cN;
   private IVector u;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     // ptruss = new PlaneTruss();

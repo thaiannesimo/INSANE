@@ -51,7 +51,6 @@ public class VolumeInitialStrainEquivalentNodalValue extends InitialStrainEquiva
     super(element, load);
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getTransformationFactor(double[] naturalCoords) {
 

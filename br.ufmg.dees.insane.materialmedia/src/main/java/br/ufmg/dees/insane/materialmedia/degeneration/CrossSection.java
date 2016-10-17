@@ -52,7 +52,6 @@ public class CrossSection extends Degeneration implements Serializable {
   /** The generalized strain of the CrossSection. */
   public static final String GENERALIZED_STRAINS = "GENERALIZED_STRAINS";
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC() throws Exception {
     IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(),
@@ -71,7 +70,6 @@ public class CrossSection extends Degeneration implements Serializable {
     return aux;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt() throws Exception {
     IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(),
@@ -87,7 +85,6 @@ public class CrossSection extends Degeneration implements Serializable {
     return aux;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCs() throws Exception {
     IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(),
@@ -103,7 +100,6 @@ public class CrossSection extends Degeneration implements Serializable {
     return aux;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector v) throws Exception {
     this.getRepresentation().getConstitutiveVariables().put(CrossSection.GENERALIZED_STRAINS, v);
@@ -126,7 +122,6 @@ public class CrossSection extends Degeneration implements Serializable {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update() {
     this.getRepresentation().getPreviousVariables().put(CrossSection.GENERALIZED_STRAINS,
@@ -138,7 +133,6 @@ public class CrossSection extends Degeneration implements Serializable {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
     this.getRepresentation().setConstitutiveVariables(new HashMap<Object, Object>(1));
@@ -168,14 +162,12 @@ public class CrossSection extends Degeneration implements Serializable {
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public HashMap<String, Double> getDegenerationValues() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setDegenerationValues(String key, double d) {
     // TODO Auto-generated method stub

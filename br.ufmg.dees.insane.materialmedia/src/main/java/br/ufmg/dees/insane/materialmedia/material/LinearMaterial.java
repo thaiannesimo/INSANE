@@ -43,7 +43,6 @@ public class LinearMaterial extends Material {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
@@ -52,7 +51,6 @@ public class LinearMaterial extends Material {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(ConstitutiveModel cm, AnalysisModel am) {
     if (cm instanceof LinearElasticConstModel) {

@@ -99,19 +99,16 @@ public class PseudoRankineDamage extends Material implements Damageable, Seriali
     this.setMaterialValues(FractureMechanicsBasedMaterials.GF, gf);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     return getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix mat) {
     return getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs() {
     double st = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
@@ -143,7 +140,6 @@ public class PseudoRankineDamage extends Material implements Damageable, Seriali
     return ps;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix mat) {
     IMatrix ps = new IMatrix(6, 6);
@@ -252,7 +248,6 @@ public class PseudoRankineDamage extends Material implements Damageable, Seriali
     return 0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     return null;

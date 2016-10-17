@@ -41,7 +41,6 @@ public class ContactL2 extends L2 implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IVector getShapeFunction(double[] g, IMatrix cN) {
     double a = g[0];
@@ -59,7 +58,6 @@ public class ContactL2 extends L2 implements Serializable {
     return (n);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
     IMatrix dl = new IMatrix(1, 4);
@@ -77,7 +75,6 @@ public class ContactL2 extends L2 implements Serializable {
     return (dl);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getNaturalNodalCoords() {
     IMatrix natCoords = new IMatrix(1, 4);
@@ -93,25 +90,21 @@ public class ContactL2 extends L2 implements Serializable {
     return natCoords;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getType() {
     return "ContactL2";
   }
 
-  /** {@inheritDoc} */
   @Override
   public NaturalCoordsShape getLineShape() {
     return new ContactL2();
   }
 
-  /** {@inheritDoc} */
   @Override
   public NaturalCoordsShape getAreaShape() {
     return new ContactL2();
   }
 
-  /** {@inheritDoc} */
   @Override
   public NaturalCoordsShape getVolumeShape() {
     return new ContactL2();

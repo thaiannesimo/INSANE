@@ -54,13 +54,11 @@ public class PlaneTruss extends FrameElmAnalysis {
   public PlaneTruss() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix b = new IMatrix(2, 4);
@@ -71,7 +69,6 @@ public class PlaneTruss extends FrameElmAnalysis {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(2, 2);
@@ -80,7 +77,6 @@ public class PlaneTruss extends FrameElmAnalysis {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
     e.setElement(0, 0, e.getElement(0, 0) * gps.getArea());
@@ -88,7 +84,6 @@ public class PlaneTruss extends FrameElmAnalysis {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     s.setElement(0, s.getElement(0) * gps.getArea());
@@ -96,7 +91,6 @@ public class PlaneTruss extends FrameElmAnalysis {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix n2, IVector n1, IMatrix c) {
     if (n2 == null) {
@@ -111,19 +105,16 @@ public class PlaneTruss extends FrameElmAnalysis {
     return (n);
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // EPSILONa, GAMAy
@@ -132,7 +123,6 @@ public class PlaneTruss extends FrameElmAnalysis {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     String[] dLabels = { "GeneralizedStress_Nx", "GeneralizedStress_Vy" };
@@ -140,13 +130,11 @@ public class PlaneTruss extends FrameElmAnalysis {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "PlaneTruss";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 
@@ -171,7 +159,6 @@ public class PlaneTruss extends FrameElmAnalysis {
     return t;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
     // Calculating element length, cos and sin
@@ -192,7 +179,6 @@ public class PlaneTruss extends FrameElmAnalysis {
     return t;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
     double[] angles = { 0, 0, 0 };
@@ -238,7 +224,6 @@ public class PlaneTruss extends FrameElmAnalysis {
     return angles;
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -247,7 +232,6 @@ public class PlaneTruss extends FrameElmAnalysis {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -258,7 +242,6 @@ public class PlaneTruss extends FrameElmAnalysis {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("Dx")) {
@@ -270,7 +253,6 @@ public class PlaneTruss extends FrameElmAnalysis {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
@@ -280,13 +262,11 @@ public class PlaneTruss extends FrameElmAnalysis {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return 2 * n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalStiffnessMatrix(double[] properties) {
     IMatrix mat = new IMatrix(4, 4);
@@ -307,7 +287,6 @@ public class PlaneTruss extends FrameElmAnalysis {
     return (mat);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalMassMatrix(double[] properties) {
     IMatrix mat = new IMatrix(4, 4);
@@ -333,7 +312,6 @@ public class PlaneTruss extends FrameElmAnalysis {
     return (mat);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalDampingMatrix(double[] properties) {
     IMatrix mat = new IMatrix(4, 4);
@@ -359,7 +337,6 @@ public class PlaneTruss extends FrameElmAnalysis {
     return (mat);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix nodalRotationMatrix(double angle1, double angle2) {
     IMatrix mat = new IMatrix(4, 4);
@@ -376,7 +353,6 @@ public class PlaneTruss extends FrameElmAnalysis {
     return (mat);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u, IVector f) {
 
@@ -475,7 +451,6 @@ public class PlaneTruss extends FrameElmAnalysis {
     return mat;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
 
@@ -506,7 +481,6 @@ public class PlaneTruss extends FrameElmAnalysis {
      */
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs,
       ArrayList<PointValueArray> lfs) {
@@ -551,7 +525,6 @@ public class PlaneTruss extends FrameElmAnalysis {
     return f;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
     ArrayList<IPoint3d> dx = displacementDiagrams.get("Dx");

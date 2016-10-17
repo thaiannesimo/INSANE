@@ -341,7 +341,6 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
     this.setConstitutiveVariablesMap(new HashMap<Object, Object>(this.getCm().getNumberOfVariables()));
@@ -351,7 +350,6 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
         this.getContinuousPointModel(), this.getMaterial());
   }
 
-  /** {@inheritDoc} */
   @Override
   public Object clone() throws CloneNotSupportedException {
     MicroplaneMaterialPoint mp = new MicroplaneMaterialPoint();

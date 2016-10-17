@@ -38,7 +38,6 @@ public class QuarticSpline extends WeightFunction implements java.io.Serializabl
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public double getValue(double r) {
     if (r < 1.0) {
@@ -48,7 +47,6 @@ public class QuarticSpline extends WeightFunction implements java.io.Serializabl
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getFirstDerivativeValue(double r) {
     if (r < 1.0) {

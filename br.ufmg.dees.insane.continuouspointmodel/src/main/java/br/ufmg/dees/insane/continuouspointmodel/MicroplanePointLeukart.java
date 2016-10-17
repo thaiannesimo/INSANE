@@ -49,19 +49,16 @@ public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da
   public MicroplanePointLeukart() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 4;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 4;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // EPSILONvol, EPSILONdev1, EPSILONdev2, EPSILONdev3
@@ -69,7 +66,6 @@ public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da
     return dlabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAvol, SIGMAdev1, SIGMAdev2, SIGMAdev3
@@ -77,7 +73,6 @@ public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da
     return tlabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "MicroplanePointModelLeukart";
@@ -161,7 +156,6 @@ public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da
     return productVol;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reduceToMatrix(Tensor tensor) {
     return null;

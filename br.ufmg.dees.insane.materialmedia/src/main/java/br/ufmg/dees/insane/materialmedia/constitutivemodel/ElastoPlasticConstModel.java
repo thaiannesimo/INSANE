@@ -97,7 +97,6 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
   public ElastoPlasticConstModel() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
     this.check(am, mat);
@@ -120,14 +119,12 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
     return ct;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
     this.check(am, mat);
     return (am.getDualInternalVariablesOperator(mat.getPs()));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp,
       HashMap<Object, Object> previous) throws Exception {
@@ -150,14 +147,12 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
     return stress;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> mp) throws Exception {
     this.check(am, mat);
     return (am.getDualInternalVariablesOperator(mat.getPs()));
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(AnalysisModel am) throws AnalysisModelNotValid {
     if (!(this.isCombinable(am))) {
@@ -165,7 +160,6 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof Axisymmetric || am instanceof Line_1D
@@ -175,7 +169,6 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof VonMises)) {

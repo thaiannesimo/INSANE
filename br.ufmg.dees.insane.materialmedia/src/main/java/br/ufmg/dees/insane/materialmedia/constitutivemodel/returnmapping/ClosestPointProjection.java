@@ -55,7 +55,6 @@ public class ClosestPointProjection extends ReturnMappingAlgorithm {
   public ClosestPointProjection() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, AnalysisModel am,
       Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {

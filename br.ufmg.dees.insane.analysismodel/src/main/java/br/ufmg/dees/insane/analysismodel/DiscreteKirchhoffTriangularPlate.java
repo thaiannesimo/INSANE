@@ -43,7 +43,6 @@ public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements 
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 
@@ -167,7 +166,6 @@ public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements 
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
     IMatrix matrixN = new IMatrix(3, 9);
@@ -181,7 +179,6 @@ public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements 
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
@@ -203,25 +200,21 @@ public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements 
     return detJ;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDampingMatrix(IMatrix cn, double[] properties) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getMassMatrix(IMatrix cn, double[] properties) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStiffnessMatrix(IMatrix cn, double[] properties) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
@@ -231,7 +224,6 @@ public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements 
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -241,7 +233,6 @@ public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements 
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -252,7 +243,6 @@ public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements 
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("Dz")) {
@@ -266,19 +256,16 @@ public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements 
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "DiscreteKirchhoffTriangularPlate";
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return 3 * n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix transf = new IMatrix(9, 9);
@@ -286,7 +273,6 @@ public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements 
     return transf;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getGeometricOperator(IVector n1) {
     IMatrix n = new IMatrix(3, 9);

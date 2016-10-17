@@ -524,7 +524,6 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends MLFConstitutive
     return 8;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     Tensor t = new Tensor(2);
@@ -566,7 +565,6 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends MLFConstitutive
     cv.put(Degeneration.DAMAGE_VALUES, new IVector(3));
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(MLFICMVolumetricDeviatoricDamageModelFilter.KAPPA_VP,

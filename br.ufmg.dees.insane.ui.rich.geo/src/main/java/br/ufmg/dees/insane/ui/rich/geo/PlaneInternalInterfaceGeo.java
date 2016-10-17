@@ -2292,7 +2292,6 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
   }
 
   /** Method which executes the desired action to each command. */
-  /** {@inheritDoc} */
   @Override
   public void actionPerformed(ActionEvent evt) {
     CommandHolder obj = (CommandHolder) evt.getSource();

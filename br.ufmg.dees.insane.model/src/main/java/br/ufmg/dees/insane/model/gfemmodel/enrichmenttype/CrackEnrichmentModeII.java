@@ -682,7 +682,6 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfParameters() {
     // TODO Auto-generated method stub

@@ -87,7 +87,6 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
     this.setMaterialValues(Material.DENSITY, density);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     // Checking if the values are set
@@ -136,19 +135,16 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
     return pt;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     return this.getPt();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     return this.getPt();
   }
 
-  /** {@inheritDoc} */
   @Override
   public HashMap<String, Double> getMaterialValues(AnalysisModel am) {
     HashMap<String, Double> materialValues = new HashMap<String, Double>();

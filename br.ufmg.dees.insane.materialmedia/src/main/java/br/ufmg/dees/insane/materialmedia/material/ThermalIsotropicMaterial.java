@@ -74,13 +74,11 @@ public class ThermalIsotropicMaterial extends Material implements Serializable {
     this.setMaterialValues(Material.EMISSIVITY, emissivity);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     return this.getPt();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     return this.getPt();

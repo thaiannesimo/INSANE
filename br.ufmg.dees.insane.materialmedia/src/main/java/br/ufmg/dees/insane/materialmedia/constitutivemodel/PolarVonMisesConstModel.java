@@ -71,13 +71,11 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
   public PolarVonMisesConstModel() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "PolarVonMisesConstModel";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
     this.check(am, mat);
@@ -114,14 +112,12 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
     return ct;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
     this.check(am, mat);
     return (am.getDualInternalVariablesOperator(mat.getPs()));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector et, AnalysisModel am, Material mat, HashMap<Object, Object> mp,
       HashMap<Object, Object> previous) throws Exception {
@@ -164,14 +160,12 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
     return stress;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
     this.check(am, mat);
     return (am.getDualInternalVariablesOperator(mat.getPs()));
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(AnalysisModel am) throws AnalysisModelNotValid {
     if (!(this.isCombinable(am))) {
@@ -179,7 +173,6 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress) {
@@ -188,7 +181,6 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof PolarVonMises)) {
@@ -196,7 +188,6 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     try {
@@ -215,7 +206,6 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
     cv.put(PolarVonMisesConstModel.DF_DSIG, new IVector(am.getNumberOfInternalVariables()));
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     cv.put(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER, 0.0);
@@ -223,13 +213,11 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
     previous.put(PolarVonMisesConstModel.PLASTIC_MULTIPLIER, cv.get(PolarVonMisesConstModel.PLASTIC_MULTIPLIER));
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfVariables() {
     return 4;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfPreviousVariables() {
     return 2;

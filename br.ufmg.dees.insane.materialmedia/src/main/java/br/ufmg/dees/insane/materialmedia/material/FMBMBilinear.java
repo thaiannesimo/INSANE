@@ -72,7 +72,6 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
     this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
   }
 
-  /** {@inheritDoc} */
   @Override
   protected double getPt(double e11) {
     double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
@@ -182,7 +181,6 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
     return x;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected double getPs(double e11) {
     double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();

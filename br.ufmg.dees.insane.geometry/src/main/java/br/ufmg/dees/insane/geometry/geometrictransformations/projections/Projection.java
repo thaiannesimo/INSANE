@@ -41,7 +41,6 @@ public abstract class Projection extends GeoTransform implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public abstract IMatrix getMatrix();
 

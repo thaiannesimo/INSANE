@@ -122,7 +122,6 @@ public class PostpController extends Controller {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public synchronized void init() {
     this.clearComposers();
@@ -196,13 +195,11 @@ public class PostpController extends Controller {
     this.addComposer(crackPathComposer);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IView getView() {
     return this.view;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void add(Object arg0) {
     // TODO Auto-generated method stub
@@ -217,7 +214,6 @@ public class PostpController extends Controller {
     numberFormat.setMaximumFractionDigits(10);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void compose() {
 
@@ -244,7 +240,6 @@ public class PostpController extends Controller {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public synchronized void display(GLAutoDrawable drawable) {
     boolean temp = true;
@@ -271,7 +266,6 @@ public class PostpController extends Controller {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void fit() {
     Rectangle2D.Double limits = findMinMax();
@@ -298,7 +292,6 @@ public class PostpController extends Controller {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public synchronized Rectangle2D.Double findMinMax() {
     IMatrix pt = new IMatrix(1, 4);
@@ -336,42 +329,36 @@ public class PostpController extends Controller {
     return limits;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Object get(Point2D arg0) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isSelected() {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Point pick(Point arg0) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void remove(Object arg0) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void removeAll() {
     // TODO Auto-generated method stub
@@ -387,14 +374,12 @@ public class PostpController extends Controller {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void selectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setView(IView view) {
     this.view = (PostpView) view;
@@ -450,19 +435,16 @@ public class PostpController extends Controller {
     this.intFrame = intFrame;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void clearComposers() {
     this.getComposers().clear();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addComposer(Composable c) {
     this.getComposers().add(c);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void removeComposer(String label) {
     Iterator<Composable> it = this.getComposers().iterator();
@@ -589,14 +571,12 @@ public class PostpController extends Controller {
     this.keyDiagram = keyDiagram;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Vertex computeBarycenter() {
     this.setBarycenter(ComputationalGeometry.barycentre(this.vertices));
     return this.getBarycenter();
   }
 
-  /** {@inheritDoc} */
   @Override
   public List<ArrayList<Object>> removeSelection() {
     // TODO Auto-generated method stub

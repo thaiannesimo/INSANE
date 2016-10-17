@@ -41,7 +41,6 @@ public class ReissnerMindlinPlaneShellPoint extends ReissnerMindlinPlatePoint im
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix l = new IMatrix(5, 8);
@@ -56,7 +55,6 @@ public class ReissnerMindlinPlaneShellPoint extends ReissnerMindlinPlatePoint im
     return l;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getMaterialDirectionMatrix(double angle) {
 
@@ -109,7 +107,6 @@ public class ReissnerMindlinPlaneShellPoint extends ReissnerMindlinPlatePoint im
     return aux;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "ReissnerMindlinPlaneShellPoint";

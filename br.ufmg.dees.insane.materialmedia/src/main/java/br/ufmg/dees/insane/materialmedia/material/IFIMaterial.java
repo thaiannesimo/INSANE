@@ -70,7 +70,6 @@ public class IFIMaterial extends Material implements Damageable, Serializable {
     this.setMaterialValues(Material.POISSON, ni);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs() {
     double elasticity = 0;
@@ -113,19 +112,16 @@ public class IFIMaterial extends Material implements Damageable, Serializable {
     return ps;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     return this.getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     return this.getPt();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     return this.getPs();

@@ -51,7 +51,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
   public EulerSpaceFrame() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     double jac = this.getJacobianTransformation(d, c);
@@ -67,7 +66,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     double jac = this.getJacobianTransformation(d, c);
@@ -83,7 +81,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(4, 4);
@@ -99,7 +96,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
     e.setElement(0, 0, e.getElement(0, 0) * gps.getArea());
@@ -109,7 +105,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     s.setElement(0, s.getElement(0) * gps.getArea());
@@ -119,7 +114,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
     double jac = this.getJacobianTransformation(d, c);
@@ -139,7 +133,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return n1;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getGeometricOperator(IVector n1) {
     IMatrix g = new IMatrix(3, n1.getSize());
@@ -151,19 +144,16 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return g;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 4;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 4;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
     IMatrix chiTensor = new IMatrix(3, 3);
@@ -175,13 +165,11 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return chiTensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
     return getActiveDualInternalVariablesTensor(a);
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     String[] dLabels = { "GeneralizedStrain_ea", "GeneralizedStrain_kx", "GeneralizedStrain_ky",
@@ -190,7 +178,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     String[] dLabels = { "GeneralizedStress_Nx", "GeneralizedStress_Tx", "GeneralizedStress_My",
@@ -198,7 +185,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector expandVector(IVector a) {
     IVector vector = new IVector(6);
@@ -212,7 +198,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -228,7 +213,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(4);
@@ -239,7 +223,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -255,7 +238,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveDualInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(4);
@@ -266,7 +248,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector reducedVector(IVector a) {
     IVector vector = new IVector(4);
@@ -278,7 +259,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getInternalVariablesVector(IMatrix a, IMatrix b) {
     IVector vector = new IVector(6);
@@ -290,7 +270,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getDualInternalVariablesVector(IMatrix a, IMatrix b) {
     IVector vector = new IVector(6);
@@ -302,25 +281,21 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "EulerSpaceFrame";
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     return 1.0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix aux = new IMatrix(1, 3);
@@ -333,7 +308,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
         + Math.pow(aux.getElement(0, 2), 2.0));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix transf = new IMatrix((dl.getNumCol() / 3) * 6, (dl.getNumCol() / 3) * 6);
@@ -397,7 +371,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return (transf);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
@@ -405,21 +378,18 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
     double[] angles = { 0, 0, 0 };
     return angles;
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -432,7 +402,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -443,7 +412,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("Dx")) {
@@ -463,7 +431,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
@@ -474,7 +441,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return 6 * n;

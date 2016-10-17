@@ -202,7 +202,6 @@ public class MfreeAssemblerFlameMatrix extends MfreeAssembler {
     return (kr);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTotalCuu() throws Exception {
     IMatrix kr = new FlameMatrix(this.getSizeOfXu(), this.getSizeOfXu());

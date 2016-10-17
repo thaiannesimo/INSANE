@@ -152,7 +152,6 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
     return anlModelList;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<Degeneration> getValidDegenerationsFromINSANE() {
     ArrayList<Degeneration> degenerationsList = Degeneration.getCombinables(this.getAnalysisModel());
@@ -446,7 +445,6 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<String> getUsedMaterialsList() {
     ArrayList<String> keysDegenerations = new ArrayList<String>();

@@ -59,7 +59,6 @@ public class SpaceFrameDiagrams extends BarDiagrams {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   protected IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs,
       ArrayList<PointValueArray> lfs) {
@@ -135,14 +134,12 @@ public class SpaceFrameDiagrams extends BarDiagrams {
     return f;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected String[] getForceLabels() {
     String[] dLabels = { "Nx", "Vy", "Vz", "Tx", "My", "Mz" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, PointValues da,
       SectionProperties cs) {
@@ -193,7 +190,6 @@ public class SpaceFrameDiagrams extends BarDiagrams {
     return dB;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected StringPointValues getDisplacementLabels() {
     StringPointValues spv = new StringPointValues();
@@ -206,7 +202,6 @@ public class SpaceFrameDiagrams extends BarDiagrams {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected IVector getLocalDisplacements(IVector globalDisplacements) {
     IMatrix mat = new IMatrix(12, 12);
@@ -275,7 +270,6 @@ public class SpaceFrameDiagrams extends BarDiagrams {
     return mat.mul(globalDisplacements);
   }
 
-  /** {@inheritDoc} */
   @Override
   public Increment getDeformedShape(HashMap<String, ISequence> displacementDiagrams) {
     ISequence dx = displacementDiagrams.get("Dx");

@@ -378,43 +378,36 @@ public class Node extends IPoint3d implements java.io.Serializable {
     nodeLabels.put(key, label);
   }
 
-  /** {@inheritDoc} */
   @Override
   public double[] getCoords() {
     return this.getPoint().getCoords();
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getX() {
     return this.getPoint().getX();
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getY() {
     return this.getPoint().getY();
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getZ() {
     return this.getPoint().getZ();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setX(double x) {
     this.getPoint().setX(x);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setY(double y) {
     this.getPoint().setY(y);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setZ(double z) {
     this.getPoint().setZ(z);

@@ -48,7 +48,6 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
   private double error = 0.0;
   private IMatrix cuut;
 
-  /** {@inheritDoc} */
   @Override
   protected void kinematicSolver() throws Exception {
     double deltaT = (this.getTimeVector()[1] - this.getTimeVector()[0]);
@@ -221,7 +220,6 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   protected IMatrix kTilde(double thetaDeltaT) {
     IMatrix kTilde = new IMatrix(this.getCuut());

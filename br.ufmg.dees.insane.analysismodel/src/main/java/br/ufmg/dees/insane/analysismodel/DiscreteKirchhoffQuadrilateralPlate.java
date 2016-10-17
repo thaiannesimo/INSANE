@@ -43,7 +43,6 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 
@@ -207,7 +206,6 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
     IMatrix matrixN = new IMatrix(3, 12);
@@ -221,7 +219,6 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 
@@ -281,7 +278,6 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
     return jac;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
@@ -291,7 +287,6 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -301,7 +296,6 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -312,7 +306,6 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("Dz")) {
@@ -326,19 +319,16 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "DiscreteKirchhoffQuadrilateralPlate";
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return 3 * n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix transf = new IMatrix(12, 12);
@@ -346,28 +336,24 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
     return transf;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDampingMatrix(IMatrix cn, double[] properties) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getMassMatrix(IMatrix cn, double[] properties) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStiffnessMatrix(IMatrix cn, double[] properties) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getGeometricOperator(IVector n1) {
     IMatrix n = new IMatrix(3, 12);

@@ -57,7 +57,6 @@ public class ScaleTransform extends Transformation implements Serializable {
     this.sz = sz;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getMatrix() {
     IMatrix p = new IMatrix(4, 4);

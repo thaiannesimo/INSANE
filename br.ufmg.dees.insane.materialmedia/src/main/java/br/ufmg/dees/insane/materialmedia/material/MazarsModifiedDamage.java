@@ -82,19 +82,16 @@ public class MazarsModifiedDamage extends MazarsDamage implements Damageable, Se
     this.setMaterialValues(MazarsModifiedDamage.BETHA_C, bC);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     return getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix mat) {
     return getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs() {
     IMatrix ps = new IMatrix(6, 6);
@@ -123,7 +120,6 @@ public class MazarsModifiedDamage extends MazarsDamage implements Damageable, Se
     return ps;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix mat) {
     IMatrix ps = new IMatrix(6, 6);

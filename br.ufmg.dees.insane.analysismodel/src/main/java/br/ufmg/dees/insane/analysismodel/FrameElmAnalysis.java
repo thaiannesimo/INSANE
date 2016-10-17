@@ -120,7 +120,6 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements Serializ
    */
   public abstract IMatrix getRotationMatrix(IMatrix dl, IMatrix cN);
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
     IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
@@ -142,20 +141,17 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements Serializ
    */
   public abstract IMatrix nodalRotationMatrix(double angle1, double angle2);
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     // Does not modify the specified IMatrix
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     return this.getInternalVariablesOperator(d, d2, n, c);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getGeometricOperator(IVector n1) {
     IMatrix geoOp = new IMatrix(3, 6);

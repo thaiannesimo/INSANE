@@ -258,21 +258,18 @@ public class Ozbolt extends MicroplaneMaterial {
     return shearGrad;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getEvo() {
     double evo = this.getMaterialValues(Material.ELASTICITY) / (1.0 - 2.0 * this.getMaterialValues(Material.POISSON));
     return evo;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getEdo() {
     double edo = this.getMaterialValues(MicroplaneMaterial.ETAO) * this.getEvo();
     return edo;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getEto() {
     double eto = 1.0 / 3.0 * this.getEvo()
@@ -282,7 +279,6 @@ public class Ozbolt extends MicroplaneMaterial {
     return eto;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     IMatrix pt = new IMatrix(6, 6);
@@ -324,7 +320,6 @@ public class Ozbolt extends MicroplaneMaterial {
     return pt;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
@@ -332,7 +327,6 @@ public class Ozbolt extends MicroplaneMaterial {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
     if (a instanceof MicroplaneConstModelOzbolt) {

@@ -48,7 +48,6 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
   private double error = 0.0;
   private IMatrix cuut;
 
-  /** {@inheritDoc} */
   @Override
   protected void kinematicSolver() throws Exception {
     double deltaT = this.getTimeVector()[1] - this.getTimeVector()[0];
@@ -243,7 +242,6 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
     return (error < this.getTolerance());
   }
 
-  /** {@inheritDoc} */
   @Override
   protected IMatrix kTilde(double deltaT) {
     IMatrix kTilde = new IMatrix(this.getCuut());
@@ -257,7 +255,6 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
     return kTilde;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected IVector deltaFTilde(IVector deltaF, double deltaT) {
     IVector aux = new IVector(deltaF.getSize());

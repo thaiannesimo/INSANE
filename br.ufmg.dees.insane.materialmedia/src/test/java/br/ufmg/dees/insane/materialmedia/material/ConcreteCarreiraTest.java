@@ -45,7 +45,6 @@ public class ConcreteCarreiraTest extends TestCase {
   private IMatrix ep5;
   private IMatrix ep6;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() {
     mat = new ConcreteCarreira();

@@ -51,13 +51,11 @@ public abstract class NCSTetrahedral extends NaturalCoordsShape implements Seria
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIntegrationPointsNaturalCoords() {
 
@@ -72,7 +70,6 @@ public abstract class NCSTetrahedral extends NaturalCoordsShape implements Seria
     return ipMatrix;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIntegrationPointsNaturalCoords(int intOrder) {
 
@@ -87,7 +84,6 @@ public abstract class NCSTetrahedral extends NaturalCoordsShape implements Seria
     return ipMatrix;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getIntegrationPointsWeights() {
     IntegrationPoint ip = new VolumeGaussPoint();
@@ -98,7 +94,6 @@ public abstract class NCSTetrahedral extends NaturalCoordsShape implements Seria
     return weight;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getIntegrationPointsWeights(int intOrder) {
     IntegrationPoint ip = new VolumeGaussPoint();
@@ -109,7 +104,6 @@ public abstract class NCSTetrahedral extends NaturalCoordsShape implements Seria
     return weight;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ElementVolume> getVolumes(ArrayList<ElementNode> incidence) {
     ArrayList<ElementVolume> volume = new ArrayList<ElementVolume>();
@@ -120,7 +114,6 @@ public abstract class NCSTetrahedral extends NaturalCoordsShape implements Seria
     return volume;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ElementArea> getAreas(ArrayList<ElementNode> incidence) {
     ArrayList<ElementArea> areas = new ArrayList<ElementArea>(4);
@@ -141,7 +134,6 @@ public abstract class NCSTetrahedral extends NaturalCoordsShape implements Seria
     return areas;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
     ArrayList<ElementLine> lines = new ArrayList<ElementLine>(6);
@@ -234,13 +226,11 @@ public abstract class NCSTetrahedral extends NaturalCoordsShape implements Seria
    */
   protected abstract ArrayList<ElementNode> getNodesOfL6(ArrayList<ElementNode> incidence);
 
-  /** {@inheritDoc} */
   @Override
   public Element getElement() {
     return new Tetrahedral();
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(Element elm) {
     if (elm instanceof Tetrahedral) {

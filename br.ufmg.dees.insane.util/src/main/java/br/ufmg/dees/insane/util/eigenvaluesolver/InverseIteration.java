@@ -39,7 +39,6 @@ public class InverseIteration extends EigenvalueSolver implements java.io.Serial
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public void modalSolver() {
     this.setLambda(new IVector(this.getNumOfModes()));

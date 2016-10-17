@@ -43,7 +43,6 @@ public abstract class HeatTransferAM extends AnalysisModel {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
@@ -91,13 +90,11 @@ public abstract class HeatTransferAM extends AnalysisModel {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("T")) {
@@ -108,7 +105,6 @@ public abstract class HeatTransferAM extends AnalysisModel {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -116,7 +112,6 @@ public abstract class HeatTransferAM extends AnalysisModel {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -127,7 +122,6 @@ public abstract class HeatTransferAM extends AnalysisModel {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
@@ -137,7 +131,6 @@ public abstract class HeatTransferAM extends AnalysisModel {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix transf = new IMatrix(cN.getNumRow(), cN.getNumRow());
@@ -145,13 +138,11 @@ public abstract class HeatTransferAM extends AnalysisModel {
     return transf;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
 
@@ -159,20 +150,17 @@ public abstract class HeatTransferAM extends AnalysisModel {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     String[] dLabels = { "qx", "qy" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     int n = this.getDominion();
@@ -187,7 +175,6 @@ public abstract class HeatTransferAM extends AnalysisModel {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
     IMatrix matrixN = new IMatrix(1, (n.getSize()));
@@ -198,7 +185,6 @@ public abstract class HeatTransferAM extends AnalysisModel {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     return e;
@@ -209,7 +195,6 @@ public abstract class HeatTransferAM extends AnalysisModel {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(dl.getNumRow(), dl.getNumRow());
@@ -218,7 +203,6 @@ public abstract class HeatTransferAM extends AnalysisModel {
     return detJ;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     return 1.0;

@@ -147,7 +147,6 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
     return anlModelList;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<Degeneration> getValidDegenerationsFromINSANE() {
     ArrayList<Degeneration> degenerationsList = Degeneration.getCombinables(this.getAnalysisModel());
@@ -283,7 +282,6 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<String> getUsedMaterialsList() {
     ArrayList<String> keysDegenerations = new ArrayList<String>();

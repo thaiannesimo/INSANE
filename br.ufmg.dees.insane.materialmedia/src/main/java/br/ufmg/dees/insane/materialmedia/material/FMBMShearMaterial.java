@@ -75,7 +75,6 @@ public class FMBMShearMaterial extends FractureMechanicsBasedMaterials implement
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
   }
 
-  /** {@inheritDoc} */
   @Override
   protected double getPt(double e11) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
@@ -143,7 +142,6 @@ public class FMBMShearMaterial extends FractureMechanicsBasedMaterials implement
     return x;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected double getPs(double e11) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();

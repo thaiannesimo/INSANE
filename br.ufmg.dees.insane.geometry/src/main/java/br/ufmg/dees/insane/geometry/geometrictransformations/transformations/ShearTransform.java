@@ -51,7 +51,6 @@ public class ShearTransform extends Transformation implements Serializable {
     this.sy = sy;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getMatrix() {
     IMatrix d = new IMatrix(4, 4);

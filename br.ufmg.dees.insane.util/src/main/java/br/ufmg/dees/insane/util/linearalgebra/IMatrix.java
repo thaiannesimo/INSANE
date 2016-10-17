@@ -301,7 +301,6 @@ public class IMatrix implements Serializable, Cloneable {
     return ident;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Object clone() {
     IMatrix aux = new IMatrix(this);
@@ -342,7 +341,6 @@ public class IMatrix implements Serializable, Cloneable {
     return true;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int hashCode() {
     int hash = 9;
@@ -1911,7 +1909,6 @@ public class IMatrix implements Serializable, Cloneable {
     return kP;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String toString() {
     DecimalFormat exp = new DecimalFormat("0.00E00");

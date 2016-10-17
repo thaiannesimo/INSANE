@@ -96,7 +96,6 @@ public class HpCloudHexahedralCell extends HexahedralCell {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initDegenerations() {
     // A new set of this element support domain will be build from its
@@ -170,7 +169,6 @@ public class HpCloudHexahedralCell extends HexahedralCell {
     this.setSupportDomain(dn);
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDegreesOfFreedom() {
 

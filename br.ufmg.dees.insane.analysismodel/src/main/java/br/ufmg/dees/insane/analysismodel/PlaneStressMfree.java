@@ -44,7 +44,6 @@ public class PlaneStressMfree extends PlaneStress {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "PlaneStressMfree";

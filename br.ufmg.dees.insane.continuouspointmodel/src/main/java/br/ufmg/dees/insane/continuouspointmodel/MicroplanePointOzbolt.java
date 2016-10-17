@@ -46,19 +46,16 @@ public class MicroplanePointOzbolt extends MicroplanePoint {
   public MicroplanePointOzbolt() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 4;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 4;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // EPSILONvol, EPSILONdev, EPSILONtan1, EPSILONtan2, EPSILONtan3
@@ -66,7 +63,6 @@ public class MicroplanePointOzbolt extends MicroplanePoint {
     return dlabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAvol, SIGMAdev, SIGMAtan1, SIGMAtan2, SIGMAtan3
@@ -74,7 +70,6 @@ public class MicroplanePointOzbolt extends MicroplanePoint {
     return tlabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "MicroplanePointModelOzbolt";
@@ -110,7 +105,6 @@ public class MicroplanePointOzbolt extends MicroplanePoint {
     return v;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reduceToMatrix(Tensor tensor) {
     return null;

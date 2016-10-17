@@ -54,7 +54,6 @@ public class ParserElementAreaValue extends ParserElementValue {
     this.setElementValues(Element.AREA_DUAL_VARIABLE);
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<Double> getValues(Shape shape, IVector values) {
     ArrayList<Double> result = new ArrayList<Double>();

@@ -42,7 +42,6 @@ public class Q9H extends Q9 implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IVector getShapeFunction(double[] g, IMatrix cN) {
     double a = g[0];
@@ -93,7 +92,6 @@ public class Q9H extends Q9 implements Serializable {
     return (n);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
     double a = g[0]; // g[0] refere-se a coordenada xi
@@ -182,7 +180,6 @@ public class Q9H extends Q9 implements Serializable {
     return (dl);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getNaturalNodalCoords() {
     IMatrix natCoords = new IMatrix(2, 9);
@@ -212,7 +209,6 @@ public class Q9H extends Q9 implements Serializable {
     return natCoords;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getType() {
     return "Q9H";

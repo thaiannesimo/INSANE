@@ -54,7 +54,6 @@ public class OnePointConstModelTest extends TestCase {
   private HashMap<Object, Object> pr;
   private IVector e;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     am = new TimoPoint();

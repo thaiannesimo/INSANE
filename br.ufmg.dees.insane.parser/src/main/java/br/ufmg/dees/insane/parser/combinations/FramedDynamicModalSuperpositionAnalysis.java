@@ -258,7 +258,6 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
     super.getMaterialsMap().put(label, mat);
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<Degeneration> getValidDegenerationsFromINSANE() {
     ArrayList<Degeneration> degenerationsList = new ArrayList<Degeneration>();
@@ -491,7 +490,6 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
     this.getMaterialsMap().get(label).setMaterialValues(key, value);
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<String> getUsedMaterialsList() {
     ArrayList<String> usedMat = new ArrayList<String>();

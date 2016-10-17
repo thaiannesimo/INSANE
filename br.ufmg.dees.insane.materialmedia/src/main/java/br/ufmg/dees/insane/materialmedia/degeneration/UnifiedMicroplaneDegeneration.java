@@ -159,7 +159,6 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
     numMaxMicroplanes = a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfPoints() {
     return this.numMaxMicroplanes;
@@ -171,7 +170,6 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
   public UnifiedMicroplaneDegeneration() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC() throws Exception {
     Representation repr = this.getRepresentation();
@@ -180,7 +178,6 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
     return am.modifyDualInternalVariablesOperator(c, this.getGeometricProperties());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCs() throws Exception {
     Representation repr = this.getRepresentation();
@@ -203,7 +200,6 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
     return cs;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt() throws Exception {
     Representation repr = this.getRepresentation();
@@ -226,7 +222,6 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
     return ct;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector e) throws Exception {
     Representation repr = this.getRepresentation();
@@ -260,7 +255,6 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
     return stressVector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
     Representation repr = this.getRepresentation();
@@ -279,7 +273,6 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update() {
     ListIterator<MaterialPoint> materialPointList = this.getMaterialPoints().listIterator();
@@ -289,7 +282,6 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public Object clone() throws CloneNotSupportedException {
     UnifiedMicroplaneDegeneration mpdg = new UnifiedMicroplaneDegeneration();
@@ -320,13 +312,11 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
     return gp;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isSymmetricMicroplanes() {
     return this.symmetric;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof Solid || am instanceof Axisymmetric) {
@@ -335,7 +325,6 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getMPInternalVariables(String mplabel, IVector eMac) {
     MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);

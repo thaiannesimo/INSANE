@@ -144,7 +144,6 @@ public class BemPlaneStress extends BemPlaneElasticity {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getComplianceTensor(IMatrix e) {
     Tensor c = new Tensor(4);
@@ -198,7 +197,6 @@ public class BemPlaneStress extends BemPlaneElasticity {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -219,7 +217,6 @@ public class BemPlaneStress extends BemPlaneElasticity {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -230,7 +227,6 @@ public class BemPlaneStress extends BemPlaneElasticity {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveDualInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(3);
@@ -240,7 +236,6 @@ public class BemPlaneStress extends BemPlaneElasticity {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector reduceToVector(Tensor tensor) {
     IVector vector = new IVector(3);

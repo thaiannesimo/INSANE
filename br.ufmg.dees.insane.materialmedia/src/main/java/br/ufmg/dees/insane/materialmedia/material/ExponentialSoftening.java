@@ -116,19 +116,16 @@ public class ExponentialSoftening extends Material implements Damageable, Serial
     this.setMaterialValues(Material.POISSON, ni);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     return getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix mat) {
     return getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs() {
     IMatrix ps = new IMatrix(6, 6);
@@ -157,7 +154,6 @@ public class ExponentialSoftening extends Material implements Damageable, Serial
     return ps;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix mat) {
     IMatrix ps = new IMatrix(6, 6);
@@ -298,7 +294,6 @@ public class ExponentialSoftening extends Material implements Damageable, Serial
     return w;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     return null;

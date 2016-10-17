@@ -54,7 +54,6 @@ public class GeometricallyNonLinearUl extends Parametric {
     return "GeometricallyNonLinearUL";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
     IMatrix cLinear = this.getLinearIncrementalC(e);
@@ -154,7 +153,6 @@ public class GeometricallyNonLinearUl extends Parametric {
     return finalStiffnessMatrix;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getF(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -191,7 +189,6 @@ public class GeometricallyNonLinearUl extends Parametric {
     return internalForce;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof FrameElmAnalysis || am instanceof Plane) {

@@ -45,7 +45,6 @@ public class Line_2DTest extends TestCase {
   private IVector n;
   private IMatrix u;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     line = new Line_2D();

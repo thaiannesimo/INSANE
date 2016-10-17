@@ -109,7 +109,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     return keys;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void execute() throws Exception {
     int cont = 0;
@@ -213,32 +212,27 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     this.step = sp;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Assembler getAssembler() {
     return this.step.getAssembler();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setAssembler(Assembler assembler) {
     this.step.setAssembler(assembler);
   }
 
-  /** {@inheritDoc} */
   @Override
   public LoadCombination getLoadCombination() {
     return loadCombination;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setLoadCombination(LoadCombination loadCombination) {
     this.getAssembler().getModel().setCurrentLoadCombination(loadCombination.getLabel());
     this.loadCombination = loadCombination;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof Axisymmetric

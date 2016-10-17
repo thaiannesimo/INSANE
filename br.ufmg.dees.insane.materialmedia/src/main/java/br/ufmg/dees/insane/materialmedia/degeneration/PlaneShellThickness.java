@@ -57,7 +57,6 @@ public class PlaneShellThickness extends Degeneration {
   /** The generalized strain of the CrossSection. */
   public static final String GENERALIZED_STRAINS = "GENERALIZED_STRAINS";
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC() throws Exception {
     IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(),
@@ -77,7 +76,6 @@ public class PlaneShellThickness extends Degeneration {
     return aux;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt() throws Exception {
     IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(),
@@ -93,7 +91,6 @@ public class PlaneShellThickness extends Degeneration {
     return aux;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCs() throws Exception {
     IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(),
@@ -109,7 +106,6 @@ public class PlaneShellThickness extends Degeneration {
     return aux;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector v) throws Exception {
     this.getRepresentation().getConstitutiveVariables().put(PlaneShellThickness.GENERALIZED_STRAINS, v);
@@ -150,7 +146,6 @@ public class PlaneShellThickness extends Degeneration {
     return gp;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update() {
     this.getRepresentation().getPreviousVariables().put(PlaneShellThickness.GENERALIZED_STRAINS,
@@ -162,7 +157,6 @@ public class PlaneShellThickness extends Degeneration {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
     this.getRepresentation().setConstitutiveVariables(new HashMap<Object, Object>(1));
@@ -191,14 +185,12 @@ public class PlaneShellThickness extends Degeneration {
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public HashMap<String, Double> getDegenerationValues() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setDegenerationValues(String key, double d) {
     // TODO Auto-generated method stub

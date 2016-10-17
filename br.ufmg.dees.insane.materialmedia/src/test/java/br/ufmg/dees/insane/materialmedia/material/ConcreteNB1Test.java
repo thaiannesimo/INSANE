@@ -46,7 +46,6 @@ public class ConcreteNB1Test extends TestCase {
   private IMatrix ep5;
   private IMatrix ep6;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() {
     mat = new ConcreteNB1();

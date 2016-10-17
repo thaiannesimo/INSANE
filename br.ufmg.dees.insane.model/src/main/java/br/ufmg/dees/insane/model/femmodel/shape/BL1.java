@@ -106,7 +106,6 @@ public class BL1 extends L2 implements Serializable {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfNodes() {
     return 1;

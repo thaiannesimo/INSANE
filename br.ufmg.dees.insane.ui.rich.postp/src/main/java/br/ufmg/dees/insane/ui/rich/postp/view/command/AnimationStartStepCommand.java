@@ -438,7 +438,6 @@ class StartModalVibration extends Thread {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
   @Override
   public synchronized void run() {
     while (((PostpViewState) ((IView) this.parent.getView()).getViewState()).isAnimationActiveted()) {
@@ -455,7 +454,6 @@ class StartModalVibration extends Thread {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void start() {
     super.start();
@@ -516,7 +514,6 @@ class StartNonLinearAnalysis extends Thread {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
   @Override
   public synchronized void run() {
     while (((PostpViewState) ((IView) this.parent.getView()).getViewState()).isAnimationActiveted()) {
@@ -533,7 +530,6 @@ class StartNonLinearAnalysis extends Thread {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void start() {
     super.start();

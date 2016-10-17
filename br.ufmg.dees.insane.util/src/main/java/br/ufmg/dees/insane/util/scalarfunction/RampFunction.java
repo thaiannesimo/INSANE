@@ -42,7 +42,6 @@ public class RampFunction extends ScalarFunction implements java.io.Serializable
   /** The amplitude of this function. */
   private double duration;
 
-  /** {@inheritDoc} */
   @Override
   public double getValue(double aux) {
     boolean isInValidInterval = (aux >= this.getStart() && (aux <= this.getEnd() || this.getEnd() == 0));

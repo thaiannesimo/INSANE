@@ -240,7 +240,6 @@ public class InsaneInterface extends Interface {
     ToolTipManager.sharedInstance().setEnabled(true);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initDesktopPane() {
     this.setDesktop(desktopPane);
@@ -297,7 +296,6 @@ public class InsaneInterface extends Interface {
     this.repaint();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addInternalFrame(JInternalFrame intFrame) {
     if (!initialized) {
@@ -354,25 +352,21 @@ public class InsaneInterface extends Interface {
     return this.cmdUndo.getLast();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addToUndo(Command cmd) {
     cmdUndo.add(cmd);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addToRedo(Command cmd) {
     cmdRedo.add(cmd);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void nothingToRedo() {
     cmdRedo.clear();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void nothingToUndo() {
     cmdUndo.clear();
@@ -389,7 +383,6 @@ public class InsaneInterface extends Interface {
     this.status.setCoord(x, y, z);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addOutputText(String str) {
     this.status.addText(str);
@@ -404,7 +397,6 @@ public class InsaneInterface extends Interface {
     return this.status;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addMenu(ArrayList<JMenu> menus) {
     this.getJMenuBar().setBackground(Color.WHITE);
@@ -420,7 +412,6 @@ public class InsaneInterface extends Interface {
     this.repaint();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addMenu(JMenu menu) {
     this.getJMenuBar().add(menu);
@@ -428,7 +419,6 @@ public class InsaneInterface extends Interface {
     this.repaint();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addToolbar(ArrayList<JToolBar> tbs) {
     this.getToolPanelN().removeAll();
@@ -442,7 +432,6 @@ public class InsaneInterface extends Interface {
     this.repaint();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addToolbar(JToolBar tb) {
     tb.setOrientation(SwingConstants.HORIZONTAL);
@@ -450,7 +439,6 @@ public class InsaneInterface extends Interface {
     this.repaint();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addToolbar(ArrayList<JToolBar> tbs, int position) {
     if (position == InsaneConstants.TOOLBAR_NORTH) {
@@ -478,7 +466,6 @@ public class InsaneInterface extends Interface {
     this.repaint();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addToolbar(JToolBar tb, int position) {
     if (position == InsaneConstants.TOOLBAR_NORTH) {
@@ -493,7 +480,6 @@ public class InsaneInterface extends Interface {
     this.repaint();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setAllLabels() {
 

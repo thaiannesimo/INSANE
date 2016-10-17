@@ -70,26 +70,22 @@ public class DamageableMaterial extends Material implements Damageable, Serializ
     this.setMaterialValues(Material.POISSON, ni);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs() {
 
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     return this.getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     return this.getPt();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     return this.getPs();

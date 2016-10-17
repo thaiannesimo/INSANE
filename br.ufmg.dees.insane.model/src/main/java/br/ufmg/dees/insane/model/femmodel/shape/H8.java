@@ -43,7 +43,6 @@ public class H8 extends NCSHexahedral implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IVector getShapeFunction(double[] g, IMatrix cN) {
     double a = g[0];
@@ -73,7 +72,6 @@ public class H8 extends NCSHexahedral implements Serializable {
     return (n);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
     double a = g[0];
@@ -141,7 +139,6 @@ public class H8 extends NCSHexahedral implements Serializable {
     return (dl);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getNaturalNodalCoords() {
     IMatrix natCoords = new IMatrix(3, 8);
@@ -179,44 +176,37 @@ public class H8 extends NCSHexahedral implements Serializable {
     return (natCoords);
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getType() {
     return "H8";
   }
 
-  /** {@inheritDoc} */
   @Override
   public NaturalCoordsShape getLineShape() {
     return new L2();
   }
 
-  /** {@inheritDoc} */
   @Override
   public NaturalCoordsShape getAreaShape() {
     return new Q4();
   }
 
-  /** {@inheritDoc} */
   @Override
   public NaturalCoordsShape getVolumeShape() {
     return this;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getIntegrationOrder() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int[] getDerivedIntegrationOrder() {
     int[] a = { 2, 2, 2 };
     return a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfNodes() {
     return 8;
@@ -230,7 +220,6 @@ public class H8 extends NCSHexahedral implements Serializable {
   // The following private methods generate the twelve lines of this H8
   // hexahedral shape
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<ElementNode> getNodesOfL1(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(2);
@@ -239,7 +228,6 @@ public class H8 extends NCSHexahedral implements Serializable {
     return nodes;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<ElementNode> getNodesOfL2(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(2);
@@ -248,7 +236,6 @@ public class H8 extends NCSHexahedral implements Serializable {
     return nodes;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<ElementNode> getNodesOfL3(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(2);
@@ -257,7 +244,6 @@ public class H8 extends NCSHexahedral implements Serializable {
     return nodes;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<ElementNode> getNodesOfL4(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(2);
@@ -266,7 +252,6 @@ public class H8 extends NCSHexahedral implements Serializable {
     return nodes;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<ElementNode> getNodesOfL5(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(2);
@@ -275,7 +260,6 @@ public class H8 extends NCSHexahedral implements Serializable {
     return nodes;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<ElementNode> getNodesOfL6(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(2);
@@ -284,7 +268,6 @@ public class H8 extends NCSHexahedral implements Serializable {
     return nodes;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<ElementNode> getNodesOfL7(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(2);
@@ -293,7 +276,6 @@ public class H8 extends NCSHexahedral implements Serializable {
     return nodes;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<ElementNode> getNodesOfL8(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(2);
@@ -302,7 +284,6 @@ public class H8 extends NCSHexahedral implements Serializable {
     return nodes;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<ElementNode> getNodesOfL9(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(2);
@@ -311,7 +292,6 @@ public class H8 extends NCSHexahedral implements Serializable {
     return nodes;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<ElementNode> getNodesOfL10(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(2);
@@ -320,7 +300,6 @@ public class H8 extends NCSHexahedral implements Serializable {
     return nodes;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<ElementNode> getNodesOfL11(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(2);
@@ -329,7 +308,6 @@ public class H8 extends NCSHexahedral implements Serializable {
     return nodes;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<ElementNode> getNodesOfL12(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(2);
@@ -341,7 +319,6 @@ public class H8 extends NCSHexahedral implements Serializable {
   // The following private methods generate the six areas of this H8 hexahedral
   // shape
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<ElementNode> getNodesOfA1(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(4);
@@ -352,7 +329,6 @@ public class H8 extends NCSHexahedral implements Serializable {
     return nodes;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<ElementNode> getNodesOfA2(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(4);
@@ -363,7 +339,6 @@ public class H8 extends NCSHexahedral implements Serializable {
     return nodes;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<ElementNode> getNodesOfA3(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(4);
@@ -376,7 +351,6 @@ public class H8 extends NCSHexahedral implements Serializable {
     return nodes;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<ElementNode> getNodesOfA4(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(4);
@@ -387,7 +361,6 @@ public class H8 extends NCSHexahedral implements Serializable {
     return nodes;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<ElementNode> getNodesOfA5(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(4);
@@ -398,7 +371,6 @@ public class H8 extends NCSHexahedral implements Serializable {
     return nodes;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<ElementNode> getNodesOfA6(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(4);

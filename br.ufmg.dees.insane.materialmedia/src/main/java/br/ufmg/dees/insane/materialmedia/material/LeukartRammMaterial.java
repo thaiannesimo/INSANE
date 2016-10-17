@@ -132,7 +132,6 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
     this.setMaterialValues(MicroplaneMaterial.RATIO, ratio);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     return this.getPt();
@@ -156,13 +155,11 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
     return 0.0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
@@ -170,7 +167,6 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
     if (a instanceof UCMMLFBiDissipativeModel) {

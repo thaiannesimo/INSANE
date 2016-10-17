@@ -54,13 +54,11 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
   public CowperKirchhoffPlate() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "CowperKirchhoffPlate";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getGeometricOperator(IVector n1) {
     IMatrix n = new IMatrix(3, 9);
@@ -88,7 +86,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     return n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix transf = new IMatrix(18, 18);
@@ -96,7 +93,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     return transf;
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -109,7 +105,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -120,7 +115,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("Dz")) {
@@ -140,7 +134,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
@@ -151,13 +144,11 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return 6 * n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStiffnessMatrix(IMatrix cN, double[] properties) {
     int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize() * cN.getNumRow();
@@ -200,7 +191,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     return (finalStiffnessMatrix);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getMassMatrix(IMatrix cN, double[] properties) {
     int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize() * cN.getNumRow();
@@ -248,7 +238,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     return (massMatrix);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDampingMatrix(IMatrix cN, double[] properties) {
     int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize();

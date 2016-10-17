@@ -42,7 +42,6 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix l = new IMatrix(5, 5);
@@ -54,13 +53,11 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
     return l;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix m) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCompliance(IMatrix e) {
     IMatrix c = new IMatrix(5, 5);
@@ -87,7 +84,6 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariableOperator(IMatrix e) {
     IMatrix d = new IMatrix(5, 5);
@@ -111,25 +107,21 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
     return (d);
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 5;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 5;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
     return toTensor(a);
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // EPSILONxx, EPSILONyy, EPSILONxy, GAMAxz, GAMAyz
@@ -137,7 +129,6 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAxx, SIGMAyy, TAUxy, TAUxz, TAUyz
@@ -145,7 +136,6 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector expandVector(IVector a) {
     IVector vector = new IVector(6);
@@ -157,7 +147,6 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix toTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -172,7 +161,6 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector reducedVector(IVector a) {
     IVector vector = new IVector(5);
@@ -184,7 +172,6 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector toVector(IMatrix a) {
     IVector vector = new IVector(5);
@@ -196,13 +183,11 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "ReissnerMindlinPlatePoint";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -217,7 +202,6 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
 
@@ -251,7 +235,6 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
     return te;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reduceToMatrix(Tensor tensor) {
     IMatrix s = new IMatrix(5, 5);

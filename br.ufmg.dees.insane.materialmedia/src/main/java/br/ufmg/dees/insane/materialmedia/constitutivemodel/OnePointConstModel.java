@@ -70,13 +70,11 @@ public class OnePointConstModel extends ConstitutiveModel implements Serializabl
   public OnePointConstModel() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "OnePointConstModel";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
@@ -95,7 +93,6 @@ public class OnePointConstModel extends ConstitutiveModel implements Serializabl
     return ct;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
@@ -113,7 +110,6 @@ public class OnePointConstModel extends ConstitutiveModel implements Serializabl
     return cs;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat,
       HashMap<Object, Object> cv, HashMap<Object, Object> pr) throws Exception {
@@ -122,7 +118,6 @@ public class OnePointConstModel extends ConstitutiveModel implements Serializabl
     return aux.mul(e);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
     if (!(am instanceof ContinuousPointModel)) {
@@ -138,7 +133,6 @@ public class OnePointConstModel extends ConstitutiveModel implements Serializabl
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof LinearElasticIsotropic || mat instanceof LinearElasticOrthotropic
@@ -150,7 +144,6 @@ public class OnePointConstModel extends ConstitutiveModel implements Serializabl
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
@@ -168,13 +161,11 @@ public class OnePointConstModel extends ConstitutiveModel implements Serializabl
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(OnePointConstModel.STRAINS, cv.get(OnePointConstModel.STRAINS));
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am,
       Material mat) {
@@ -183,13 +174,11 @@ public class OnePointConstModel extends ConstitutiveModel implements Serializabl
     cv.put(OnePointConstModel.COORDS, new IPoint3d());
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfVariables() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfPreviousVariables() {
     return 1;

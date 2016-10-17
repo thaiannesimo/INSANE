@@ -79,7 +79,6 @@ public class BilinearProjector extends Projector {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IPoint3d project(int i, int j) {
     double u = ((double) i) / h;

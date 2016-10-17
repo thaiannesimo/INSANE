@@ -46,13 +46,11 @@ public class GFemLine_1D extends Line_1D implements GFemAnalysisModel {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "GFemLine_1D";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix b = new IMatrix(1, d.getNumCol());
@@ -63,7 +61,6 @@ public class GFemLine_1D extends Line_1D implements GFemAnalysisModel {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
     IMatrix t = new IMatrix(dl.getNumCol(), dl.getNumCol());

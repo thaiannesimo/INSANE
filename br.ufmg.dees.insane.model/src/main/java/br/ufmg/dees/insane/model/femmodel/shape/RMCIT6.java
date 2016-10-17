@@ -57,7 +57,6 @@ public class RMCIT6 extends T6 implements Colocation, Serializable {
   private final double n5 = c2;
   private final double n6 = c1;
 
-  /** {@inheritDoc} */
   @Override
   public String getType() {
     return "RMCIT6";

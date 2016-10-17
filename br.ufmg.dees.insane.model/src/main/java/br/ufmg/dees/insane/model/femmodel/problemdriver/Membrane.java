@@ -57,7 +57,6 @@ public class Membrane extends Parametric {
     return "Membrane";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getC(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();

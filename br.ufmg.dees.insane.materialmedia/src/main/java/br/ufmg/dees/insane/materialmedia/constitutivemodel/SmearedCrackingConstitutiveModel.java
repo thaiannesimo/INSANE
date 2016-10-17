@@ -98,32 +98,27 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "SmearedCrackingConstitutiveModel";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> mp) throws Exception {
     this.check(am, mat);
     return (am.getDualInternalVariablesOperator(mat.getPs()));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     throw new UnsupportedOperationException("Constituive model not valid!");
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     throw new UnsupportedOperationException("Constituive model not valid!");
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
@@ -519,7 +514,6 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(AnalysisModel am) throws AnalysisModelNotValid {
     if (!(this.isCombinable(am))) {
@@ -527,7 +521,6 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof FractureMechanicsBasedMaterials)) {
@@ -535,7 +528,6 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof PlaneStrainSmearedCracking || am instanceof PlaneStrain || am instanceof PlaneStress
@@ -545,26 +537,22 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     throw new UnsupportedOperationException("Constituive model not valid!");
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     throw new UnsupportedOperationException("Constituive model not valid!");
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfPreviousVariables() {
     // TODO Auto-generated method stub
     return 0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfVariables() {
     // TODO Auto-generated method stub

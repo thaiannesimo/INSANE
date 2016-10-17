@@ -50,13 +50,11 @@ public class LineStretch extends Micromorphic {
   public LineStretch() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "LineStretch";
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -65,7 +63,6 @@ public class LineStretch extends Micromorphic {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -76,7 +73,6 @@ public class LineStretch extends Micromorphic {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
@@ -86,7 +82,6 @@ public class LineStretch extends Micromorphic {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("Dx")) {
@@ -98,19 +93,16 @@ public class LineStretch extends Micromorphic {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return 2 * n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 1;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
     IMatrix t = new IMatrix(this.getNumberOfDOF(cn.getNumRow()), this.getNumberOfDOF(cn.getNumRow()));
@@ -118,7 +110,6 @@ public class LineStretch extends Micromorphic {
     return t;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
@@ -134,7 +125,6 @@ public class LineStretch extends Micromorphic {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(3, 3);
@@ -152,7 +142,6 @@ public class LineStretch extends Micromorphic {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     double la = p.getElement(4, 5);
@@ -163,19 +152,16 @@ public class LineStretch extends Micromorphic {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
     IMatrix matrixN = new IMatrix(2, 2 * (n.getSize()));
@@ -187,19 +173,16 @@ public class LineStretch extends Micromorphic {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // GAMMAxx, PHI, PHIx*La
@@ -208,7 +191,6 @@ public class LineStretch extends Micromorphic {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAxx, PSI, LAMBDAx/La
@@ -217,7 +199,6 @@ public class LineStretch extends Micromorphic {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol());
@@ -255,13 +236,11 @@ public class LineStretch extends Micromorphic {
     return (b);
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cn, GeometricProperties gps) {
     return 1.0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
     double[] angles = { 0, 0, 0 };

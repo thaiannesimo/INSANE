@@ -133,7 +133,6 @@ public class LineDraw extends Draw {
     gl.glDisable(GL2.GL_LINE_STIPPLE);
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean contains(Point p) {
     boolean control = false;

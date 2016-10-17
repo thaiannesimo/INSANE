@@ -113,7 +113,6 @@ public class SimoJuMicropolarMaterial extends Material implements MicromorphicMa
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs() {
 
@@ -203,19 +202,16 @@ public class SimoJuMicropolarMaterial extends Material implements MicromorphicMa
     return ps;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     return this.getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     return this.getPt();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     return this.getPs();

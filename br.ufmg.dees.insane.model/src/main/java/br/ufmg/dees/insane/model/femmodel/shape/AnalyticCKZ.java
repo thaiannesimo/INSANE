@@ -41,7 +41,6 @@ public class AnalyticCKZ extends CKZ {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public Element getElement() {
     return new ThinPlateElementTriangular();

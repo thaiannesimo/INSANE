@@ -63,7 +63,6 @@ public class Frame extends SolidMech {
     return "Frame";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getC(Element e) throws Exception {
 
@@ -88,14 +87,12 @@ public class Frame extends SolidMech {
     return (aux2);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalC(Element e) {
     return this.localCorrectedStiffnessMatrix((FrameElement) e);
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getF(Element e) throws Exception {
     IMatrix k = this.getC(e);
@@ -140,7 +137,6 @@ public class Frame extends SolidMech {
     return (aux1);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getE(Element e) {
 
@@ -435,7 +431,6 @@ public class Frame extends SolidMech {
     return (vec);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getA(Element e) {
 
@@ -455,7 +450,6 @@ public class Frame extends SolidMech {
     return (aux2);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getB(Element e) {
 
@@ -475,41 +469,35 @@ public class Frame extends SolidMech {
     return (aux2);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalA(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalB(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
     return this.getC(e);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTotalA(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTotalB(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTotalC(Element e) {
     // TODO Auto-generated method stub
@@ -540,7 +528,6 @@ public class Frame extends SolidMech {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof FrameElmAnalysis) {

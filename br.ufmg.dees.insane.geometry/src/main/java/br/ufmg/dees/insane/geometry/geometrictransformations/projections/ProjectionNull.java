@@ -43,7 +43,6 @@ public class ProjectionNull extends Projection implements Serializable {
    */
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getMatrix() {
     IMatrix t = new IMatrix(4, 4);

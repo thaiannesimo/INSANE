@@ -64,7 +64,6 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
     this.setMaterialValues(new HashMap<String, Double>(3));
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getBulkModulus() { // Bulk Modulus - M�dulo Volum�trico
     double bulkModulus = this.getMaterialValues(Material.ELASTICITY)
@@ -97,7 +96,6 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     IMatrix pt = new IMatrix(6, 6);
@@ -269,7 +267,6 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
     return this.getShearModulus();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     IMatrix pt = new IMatrix(6, 6);
@@ -438,7 +435,6 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
     return x;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
@@ -447,7 +443,6 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
     if (a instanceof VonMisesConstModel) {

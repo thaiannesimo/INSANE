@@ -61,7 +61,6 @@ public class PhysicallyNonLinear extends Parametric {
     return "PhysicallyNonLinear";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -104,7 +103,6 @@ public class PhysicallyNonLinear extends Parametric {
     return (finalStiffnessMatrix);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTotalC(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -147,7 +145,6 @@ public class PhysicallyNonLinear extends Parametric {
     return (finalStiffnessMatrix);
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Line || am instanceof Plane || am instanceof PolarPlane || am instanceof TimoshenkoSpaceFrame

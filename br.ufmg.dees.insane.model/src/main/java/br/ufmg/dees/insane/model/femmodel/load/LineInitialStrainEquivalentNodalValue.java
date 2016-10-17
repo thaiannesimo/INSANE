@@ -52,7 +52,6 @@ public class LineInitialStrainEquivalentNodalValue extends InitialStrainEquivale
     super(element, load);
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getTransformationFactor(double[] naturalCoords) {
 

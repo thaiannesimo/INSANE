@@ -59,7 +59,6 @@ public class TruncatedGauss extends WeightFunction implements java.io.Serializab
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getValue(double r) {
     if (r >= 1.0) {
@@ -71,7 +70,6 @@ public class TruncatedGauss extends WeightFunction implements java.io.Serializab
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getFirstDerivativeValue(double r) {
     if (r >= 1.0) {

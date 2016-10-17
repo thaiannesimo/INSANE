@@ -70,7 +70,6 @@ public class StableCrackEnrichmentModeI extends EnrichmentType {
     this.label = label;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfParameters() {
     // TODO Auto-generated method stub

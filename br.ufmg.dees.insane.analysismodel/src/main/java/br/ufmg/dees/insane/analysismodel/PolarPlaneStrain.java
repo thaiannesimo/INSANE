@@ -42,7 +42,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
@@ -63,7 +62,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     double lf = p.getElement(3, 0);
@@ -75,7 +73,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(7, 7);
@@ -100,19 +97,16 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 7;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 7;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy",
@@ -123,7 +117,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy",
@@ -134,7 +127,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector expandVector(IVector a) {
     IVector vector = new IVector(18);
@@ -148,7 +140,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector reducedVector(IVector a) {
     IVector vector = new IVector(7);
@@ -162,13 +153,11 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "PolarPlaneStrain";
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJ2(IVector s) {
     double j2 = 0.0;
@@ -182,7 +171,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
     return j2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPMatrix() {
     IMatrix p = new IMatrix(7, 7);
@@ -204,7 +192,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
     return p;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
     IMatrix m = new IMatrix(7, 7);
@@ -229,7 +216,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
   // ------------------------------------------------------------------------
   // New methods that extends the compatibility with the filters
   // ------------------------------------------------------------------------
-  /** {@inheritDoc} */
   @Override
   public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
 
@@ -285,7 +271,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCompliance(IMatrix e) {
     /*
@@ -330,7 +315,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getComplianceTensor(IMatrix e) {
 
@@ -388,7 +372,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
 
@@ -415,7 +398,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
     return tn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveInternalVariablesTensor(IVector a, int n) {
 
@@ -466,7 +448,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
     return getActiveInternalVariablesTensor(a);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveDualInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(7);
@@ -483,7 +464,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reduceToMatrix(Tensor tn) {
     /*
@@ -551,7 +531,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveInternalVariablesVector(IMatrix a) {
 
@@ -578,7 +557,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveInternalVariablesVector(IMatrix a, int n) {
 

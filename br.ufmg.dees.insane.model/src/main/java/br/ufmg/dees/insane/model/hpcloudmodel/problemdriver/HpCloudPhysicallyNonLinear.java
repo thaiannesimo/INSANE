@@ -63,7 +63,6 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
     return "HpCloudPhysicallyNonLinear";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
 
@@ -225,7 +224,6 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
     return (finalStiffnessMatrix);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTotalC(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -469,7 +467,6 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
     return (finalStiffnessMatrix);
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Line || am instanceof Plane || am instanceof PolarPlane || am instanceof TimoshenkoSpaceFrame

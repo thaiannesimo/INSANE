@@ -51,7 +51,6 @@ public abstract class VDTSplitToMicroplaneModelFilter extends MicroplaneConstitu
   public VDTSplitToMicroplaneModelFilter() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getSplitStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv)
       throws Exception {

@@ -454,7 +454,6 @@ public class EmbeddedReinforcement extends Parametric {
 
   };
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
 
@@ -714,7 +713,6 @@ public class EmbeddedReinforcement extends Parametric {
     return internalForce;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getF(Element e) throws Exception {
 
@@ -746,7 +744,6 @@ public class EmbeddedReinforcement extends Parametric {
     return internalForce;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Line || am instanceof Plane || am instanceof PolarPlane || am instanceof TimoshenkoSpaceFrame

@@ -41,7 +41,6 @@ public class ContactQ8 extends Q8 implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IVector getShapeFunction(double[] g, IMatrix cN) {
     double a = g[0];
@@ -81,7 +80,6 @@ public class ContactQ8 extends Q8 implements Serializable {
     return (n);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
     double a = g[0];
@@ -154,7 +152,6 @@ public class ContactQ8 extends Q8 implements Serializable {
     return (dl);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getNaturalNodalCoords() {
     IMatrix natCoords = new IMatrix(2, 16);
@@ -204,31 +201,26 @@ public class ContactQ8 extends Q8 implements Serializable {
     return natCoords;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getType() {
     return "ContactQ8";
   }
 
-  /** {@inheritDoc} */
   @Override
   public NaturalCoordsShape getLineShape() {
     return new ContactL3();
   }
 
-  /** {@inheritDoc} */
   @Override
   public NaturalCoordsShape getAreaShape() {
     return new ContactQ8();
   }
 
-  /** {@inheritDoc} */
   @Override
   public NaturalCoordsShape getVolumeShape() {
     return new ContactQ8();
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfNodes() {
     return 16;

@@ -66,19 +66,16 @@ public abstract class MicroPolarPlane extends MicroPolar {
     return (b);
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     return (gps.getThickness());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
     IMatrix matrixN = new IMatrix(3, (3 * (n.getSize())));
@@ -90,7 +87,6 @@ public abstract class MicroPolarPlane extends MicroPolar {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix transf = new IMatrix(dl.getNumCol() * 3, dl.getNumCol() * 3);
@@ -98,7 +94,6 @@ public abstract class MicroPolarPlane extends MicroPolar {
     return transf;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
@@ -106,14 +101,12 @@ public abstract class MicroPolarPlane extends MicroPolar {
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -123,7 +116,6 @@ public abstract class MicroPolarPlane extends MicroPolar {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("Dx")) {
@@ -137,7 +129,6 @@ public abstract class MicroPolarPlane extends MicroPolar {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
@@ -147,7 +138,6 @@ public abstract class MicroPolarPlane extends MicroPolar {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return 3 * n;

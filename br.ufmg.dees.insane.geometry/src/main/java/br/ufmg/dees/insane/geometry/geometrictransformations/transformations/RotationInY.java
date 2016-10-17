@@ -51,7 +51,6 @@ public class RotationInY extends Transformation implements Serializable {
     this.angle = angle;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getMatrix() {
     IMatrix t = new IMatrix(4, 4);

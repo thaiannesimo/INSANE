@@ -216,7 +216,6 @@ public class Arc extends Curve implements Serializable, Cloneable {
     this.angStart = angStart;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setNParts(int np) {
     super.setNParts(np);
@@ -350,7 +349,6 @@ public class Arc extends Curve implements Serializable, Cloneable {
     invert = !invert;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isSimilar(Curve curve) {
     boolean isSimilar;

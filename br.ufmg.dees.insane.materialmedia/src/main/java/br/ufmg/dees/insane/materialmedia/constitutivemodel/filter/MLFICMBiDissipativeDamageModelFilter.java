@@ -625,7 +625,6 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
     return 4;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     Tensor t = new Tensor(2);
@@ -655,7 +654,6 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES,

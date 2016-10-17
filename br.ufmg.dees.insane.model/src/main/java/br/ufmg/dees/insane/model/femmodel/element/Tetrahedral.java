@@ -51,7 +51,6 @@ public class Tetrahedral extends ParametricElement {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public void addDegeneration(Degeneration dg) {
     if (dg instanceof PrescribedDegeneration) {
@@ -75,7 +74,6 @@ public class Tetrahedral extends ParametricElement {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initDegenerations() {
     int k = 1;
@@ -97,20 +95,17 @@ public class Tetrahedral extends ParametricElement {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getElmCoefficient() {
     return (0.16666666666666667);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof br.ufmg.dees.insane.analysismodel.Solid) {

@@ -100,7 +100,6 @@ public class PointDraw extends Draw {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean contains(Point p) {
     shape = new Polygon();

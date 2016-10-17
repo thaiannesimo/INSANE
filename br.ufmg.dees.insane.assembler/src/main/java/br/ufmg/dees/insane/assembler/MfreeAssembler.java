@@ -178,7 +178,6 @@ public class MfreeAssembler extends FemAssembler {
     return kr;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void numberEquations() {
     initEquations();
@@ -216,7 +215,6 @@ public class MfreeAssembler extends FemAssembler {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initEquations() {
     this.setSizeOfX(0);
@@ -347,7 +345,6 @@ public class MfreeAssembler extends FemAssembler {
     return equations;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initLoading() {
     Iterator<MfreeNode> iterator = ((MfreeModel) this.getModel()).getMfreeNodesList().iterator();
@@ -400,7 +397,6 @@ public class MfreeAssembler extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void assignInitialState() {
 
@@ -452,7 +448,6 @@ public class MfreeAssembler extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getEp() {
     IVector efv = new IVector(this.getSizeOfXu());
@@ -495,7 +490,6 @@ public class MfreeAssembler extends FemAssembler {
     return (efv);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCpu() throws Exception {
     if (this.getSizeOfXp() == 0) {
@@ -528,7 +522,6 @@ public class MfreeAssembler extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCup() throws Exception {
     if (this.getSizeOfXp() == 0) {
@@ -561,7 +554,6 @@ public class MfreeAssembler extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCpp() throws Exception {
     if (this.getSizeOfXp() == 0) {
@@ -594,7 +586,6 @@ public class MfreeAssembler extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setXp() {
     if (this.getSizeOfXp() != 0) {
@@ -612,7 +603,6 @@ public class MfreeAssembler extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getXp() {
     IVector pdv;
@@ -803,7 +793,6 @@ public class MfreeAssembler extends FemAssembler {
     System.out.println("Norma do erro relativo no contorno = " + (num / xu.norm()));
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setXu(IVector xu) {
     IVector u = this.getXuFromMLS(xu);
@@ -1100,7 +1089,6 @@ public class MfreeAssembler extends FemAssembler {
     return (efv);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getNp() {
     IVector pr = new IVector(this.getSizeOfXu());

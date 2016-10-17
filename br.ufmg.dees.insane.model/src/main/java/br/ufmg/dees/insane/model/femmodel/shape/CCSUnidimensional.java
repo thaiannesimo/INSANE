@@ -63,7 +63,6 @@ public abstract class CCSUnidimensional extends CartesianCoordsShape implements 
     return length;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getNaturalNodalCoords() {
     IMatrix natCoords = new IMatrix(1, 2);
@@ -87,47 +86,40 @@ public abstract class CCSUnidimensional extends CartesianCoordsShape implements 
     return cc;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getShapeFunction(double[] g, IMatrix cn) {
     IPoint3d pt = this.getCartesianCoords(g, cn);
     return this.getShapeFunction(pt, cn);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cn) {
     IPoint3d pt = this.getCartesianCoords(g, cn);
     return this.getDerivedShapeFunction(pt, cn);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cn) {
     IPoint3d pt = this.getCartesianCoords(g, cn);
     return this.getSecondDerivedShapeFunction(pt, cn);
   }
 
-  /** {@inheritDoc} */
   @Override
   public int[] getDerivedIntegrationOrder() {
     int[] a = { 2 };
     return a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getIntegrationOrder() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ElementArea> getAreas(ArrayList<ElementNode> incidence) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
     ArrayList<ElementLine> lines = new ArrayList<ElementLine>();
@@ -138,19 +130,16 @@ public abstract class CCSUnidimensional extends CartesianCoordsShape implements 
     return lines;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ElementVolume> getVolumes(ArrayList<ElementNode> incidence) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Element getElement() {
     return new FrameElement();
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(Element elm) {
     if (elm instanceof FrameElement) {

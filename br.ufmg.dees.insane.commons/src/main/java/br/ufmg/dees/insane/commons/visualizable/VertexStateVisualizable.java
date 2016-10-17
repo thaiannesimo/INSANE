@@ -48,7 +48,6 @@ public class VertexStateVisualizable extends VertexVisualizable implements Visua
     setDefault();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setDefault() {
     this.setLabel("");

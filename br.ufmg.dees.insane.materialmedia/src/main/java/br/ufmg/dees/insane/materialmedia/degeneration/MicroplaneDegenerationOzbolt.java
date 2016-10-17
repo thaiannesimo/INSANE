@@ -65,7 +65,6 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
     this.setMicroplanePM(new MicroplanePointOzbolt());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector v) throws Exception {
 
@@ -140,7 +139,6 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
     return stress;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC() throws Exception {
     Representation repr = this.getRepresentation();
@@ -148,7 +146,6 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
     return ((MicroplaneConstModelOzbolt) this.getMaterialPoint(0).getCm()).mountC(am, this.getMaterial(), null);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt() throws Exception {
     if (this.iterationFirst != 1) {
@@ -175,7 +172,6 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
     this.iterationFirst = 1;
@@ -202,7 +198,6 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update() {
     this.getRepresentation().getPreviousVariables().put(MicroplaneDegenerationOzbolt.GENERALIZED_STRAINS,
@@ -216,7 +211,6 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {
     IVector mpintvar = new IVector(4);
@@ -252,7 +246,6 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
     return mpintvar;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Object clone() throws CloneNotSupportedException {
     MicroplaneDegenerationOzbolt mpdg = new MicroplaneDegenerationOzbolt();

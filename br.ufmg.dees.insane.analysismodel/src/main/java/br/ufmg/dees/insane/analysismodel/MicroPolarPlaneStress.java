@@ -49,25 +49,21 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "MicroPolarPlaneStress";
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy",
@@ -77,7 +73,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy",
@@ -87,7 +82,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
@@ -108,7 +102,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     double lf = p.getElement(3, 0);
@@ -120,7 +113,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(6, 6);
@@ -150,7 +142,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 
   // Constitutive Operators
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
 
@@ -191,7 +182,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getDualInternalVariablesOperatorTensor(IMatrix e, int n) {
 
@@ -251,7 +241,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     return tn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCompliance(IMatrix e) {
 
@@ -287,7 +276,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCompliance(IMatrix e, int n) {
 
@@ -404,7 +392,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 
   // Tensors and Vectors of Internal Variables
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
 
@@ -431,7 +418,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveInternalVariablesTensor(IVector a, int n) {
 
@@ -468,7 +454,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveInternalVariablesVector(IMatrix a) {
 
@@ -494,7 +479,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveInternalVariablesVector(IMatrix a, int n) {
     /*
@@ -535,7 +519,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 
@@ -567,7 +550,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesTensor(IVector a, IMatrix b, int n) {
 
@@ -611,7 +593,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveDualInternalVariablesVector(IMatrix a) {
 
@@ -637,7 +618,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reduceToMatrix(Tensor tn) {
     /*
@@ -701,7 +681,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reduceToMatrix(Tensor tn, int n) {
 
@@ -715,7 +694,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
    */
   //////////////////////////////////////////////////////////////////////////////////////
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getGeneralizedStressTransformationMatrix(IMatrix rotationVectors) {
 
@@ -728,7 +706,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     return te;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getGeneralizedStressTransformationMatrix(IMatrix rotationVectors, int n) {
 
@@ -741,7 +718,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     return te;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getGeneralizedStrainTransformationMatrix(IMatrix rotationVectors) {
 
@@ -872,7 +848,6 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     return te;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getGeneralizedStrainTransformationMatrix(IMatrix rotationVectors, int n) {
 

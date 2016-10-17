@@ -45,13 +45,11 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "GFemReissnerMindlinPlate";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c) {
     int nNos = dG.getNumCol();
@@ -74,7 +72,6 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     int nNos = dG.getNumCol();
@@ -119,7 +116,6 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
     int nDoF = n.getNumCol();

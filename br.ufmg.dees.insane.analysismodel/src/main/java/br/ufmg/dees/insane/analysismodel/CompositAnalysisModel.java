@@ -491,7 +491,6 @@ public class CompositAnalysisModel extends AnalysisModel {
     return this.getBondAnalysisModel(bondAnalysisModel).getStateVariablesOperator(d, n, c);
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
 
@@ -499,14 +498,12 @@ public class CompositAnalysisModel extends AnalysisModel {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
 
     return 5;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
 
@@ -515,7 +512,6 @@ public class CompositAnalysisModel extends AnalysisModel {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
 
@@ -524,21 +520,18 @@ public class CompositAnalysisModel extends AnalysisModel {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
 
     return label;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
 
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -548,7 +541,6 @@ public class CompositAnalysisModel extends AnalysisModel {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
 
@@ -560,14 +552,12 @@ public class CompositAnalysisModel extends AnalysisModel {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
 
     return this.getDominion() * n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
 
@@ -583,7 +573,6 @@ public class CompositAnalysisModel extends AnalysisModel {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
 
@@ -594,42 +583,36 @@ public class CompositAnalysisModel extends AnalysisModel {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 

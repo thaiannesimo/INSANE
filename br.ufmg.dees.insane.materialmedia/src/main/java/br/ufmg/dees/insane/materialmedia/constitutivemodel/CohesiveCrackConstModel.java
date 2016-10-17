@@ -451,19 +451,16 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     this.setPreviousKapa(currentKapa, vm);
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfPreviousVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfVariables() {
     return 5;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(AnalysisModel am) throws AnalysisModelNotValid {
     if (!(am instanceof PlaneStrain || am instanceof PlaneStress)) {
@@ -471,7 +468,6 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof ConcreteCohesiveCrack)) {

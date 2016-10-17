@@ -51,7 +51,6 @@ public abstract class MicroplaneDegenerationLeukart extends MicroplaneDegenerati
    */
   private int iterationFirst;
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector v) throws Exception {
     IVector stress = new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables());
@@ -76,7 +75,6 @@ public abstract class MicroplaneDegenerationLeukart extends MicroplaneDegenerati
     return stress;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC() throws Exception {
     Representation repr = this.getRepresentation();
@@ -84,7 +82,6 @@ public abstract class MicroplaneDegenerationLeukart extends MicroplaneDegenerati
     return ((MicroplaneConstModelLeukart) this.getMaterialPoint(0).getCm()).mountC(am, this.getMaterial(), null);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt() throws Exception {
     if (this.iterationFirst != 1) {
@@ -113,7 +110,6 @@ public abstract class MicroplaneDegenerationLeukart extends MicroplaneDegenerati
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCs() throws Exception {
     IMatrix cs = new IMatrix(9, 9);
@@ -134,7 +130,6 @@ public abstract class MicroplaneDegenerationLeukart extends MicroplaneDegenerati
     return cs;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
     this.iterationFirst = 1;
@@ -151,7 +146,6 @@ public abstract class MicroplaneDegenerationLeukart extends MicroplaneDegenerati
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update() {
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
@@ -179,11 +173,9 @@ public abstract class MicroplaneDegenerationLeukart extends MicroplaneDegenerati
     mp.setConstitutiveVariables(MicroplaneConstModelLeukart.KMIC, kmic);
   }
 
-  /** {@inheritDoc} */
   @Override
   public abstract IVector getMPInternalVariables(String mplabel, IVector dgintvar);
 
-  /** {@inheritDoc} */
   @Override
   public abstract Object clone() throws CloneNotSupportedException;
 

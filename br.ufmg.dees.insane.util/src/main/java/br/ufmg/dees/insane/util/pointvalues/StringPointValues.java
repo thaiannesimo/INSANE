@@ -63,136 +63,113 @@ public class StringPointValues extends PointValues implements Serializable {
     stringPointValue = aux;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<String> getPointValue() {
     return this.stringPointValue;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<Double> getDoublePointValue() {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<Integer> getIntPointValue() {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<Boolean> getBooleanPointValue() {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<String> getStringPointValue() {
     return this.stringPointValue;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getPointValue(int i) {
     return this.stringPointValue.get(i);
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getDoublePointValue(int i) {
     return 0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getIntPointValue(int i) {
     return 0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean getBooleanPointValue(int i) {
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getStringPointValue(int i) {
     return this.stringPointValue.get(i);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setPointValueAsDouble(ArrayList<Double> dpv) {
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setPointValueAsInt(ArrayList<Integer> ipv) {
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setPointValueAsBoolean(ArrayList<Boolean> bpv) {
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setPointValueAsString(ArrayList<String> spv) {
     this.stringPointValue.addAll(spv);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setPointValueAsDouble(int i, double d) {
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setPointValueAsInt(int i, int integer) {
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setPointValueAsBoolean(int i, boolean b) {
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setPointValueAsString(int i, String s) {
     this.stringPointValue.set(i, s);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addPointValue(double d) {
     Double aux = d;
     this.stringPointValue.add(aux.toString());
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addPointValue(int integer) {
     Integer aux = integer;
     this.stringPointValue.add(aux.toString());
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addPointValue(boolean b) {
     Boolean aux = b;
     this.stringPointValue.add(aux.toString());
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addPointValue(String s) {
     this.stringPointValue.add(s);
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getSize() {
     return this.stringPointValue.size();

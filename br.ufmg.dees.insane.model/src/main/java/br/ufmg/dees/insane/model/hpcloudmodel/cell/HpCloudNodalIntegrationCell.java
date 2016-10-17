@@ -345,7 +345,6 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
     return dn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
     List<Degeneration> incidence = this.getBoundariesIntegrationPoints();
@@ -383,7 +382,6 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
     return dn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public TreeSet<MfreeNode> findCellSupportDomain(TreeSet<MfreeNode> domainNodes) {
     List<Degeneration> incidence = this.getBoundariesIntegrationPoints();
@@ -403,7 +401,6 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
     return sn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> domainNodes) {
     return findCellSupportDomain(domainNodes);
@@ -420,13 +417,11 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
     return findCellSupportDomain(domainNodes, listOfSegments);
   }
 
-  /** {@inheritDoc} */
   @Override
   public TreeSet<MfreeNode> findPointSupportDomain(IPoint3d x, TreeSet<MfreeNode> domainNodes) {
     return findCellSupportDomain(domainNodes);
   }
 
-  /** {@inheritDoc} */
   @Override
   public int[] getCellLocalEquationsNumber() {
     ArrayList<MfreeNode> csd = getSupportDomain();
@@ -455,7 +450,6 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   // return
   // this.getAnalysisModel().getNumberOfDOF(this.getSupportDomain().size());
   // }
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDegreesOfFreedom() {
     ListIterator<MfreeNode> nds = this.getSupportDomain().listIterator();
@@ -608,7 +602,6 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
     ListIterator<Degeneration> boudariesDgs = this.getBoundariesIntegrationPoints().listIterator();
@@ -649,7 +642,6 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initDegenerations() {
     MfreeShape mfShape = this.getMfreeShape();
@@ -1067,13 +1059,11 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getElmCoefficient() {
     return 1.0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Plane || am instanceof PolarPlane || am instanceof KirchhoffPlate
@@ -1083,7 +1073,6 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addDegeneration(Degeneration dg) {
     if (dg instanceof PrescribedDegeneration) {

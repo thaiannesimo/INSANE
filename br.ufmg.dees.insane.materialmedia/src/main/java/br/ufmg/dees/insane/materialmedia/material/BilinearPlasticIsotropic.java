@@ -94,7 +94,6 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
     this.setMaterialValues(Material.THERMAL_COEFF, thermalcoeff);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     IMatrix pt = new IMatrix(6, 6);
@@ -113,7 +112,6 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
     return pt;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     IMatrix pt = new IMatrix(6, 6);
@@ -285,7 +283,6 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
     return this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     IMatrix pt = new IMatrix(6, 6);

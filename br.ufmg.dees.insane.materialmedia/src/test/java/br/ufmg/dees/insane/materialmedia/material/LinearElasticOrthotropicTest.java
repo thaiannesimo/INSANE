@@ -40,7 +40,6 @@ public class LinearElasticOrthotropicTest extends TestCase {
 
   private IMatrix ep;
 
-  /** {@inheritDoc} */
   @Override
   public void setUp() {
     ep = new IMatrix(6, 6);

@@ -52,7 +52,6 @@ public class UCMMLFBiDissipativeModel extends UnifiedConstitutiveModel implement
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     // int jact = (Integer)cv.get(MLFICMBiDissipativeDamageModelFilter.J_ACT);
@@ -90,7 +89,6 @@ public class UCMMLFBiDissipativeModel extends UnifiedConstitutiveModel implement
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
@@ -100,19 +98,16 @@ public class UCMMLFBiDissipativeModel extends UnifiedConstitutiveModel implement
     return stress;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(AnalysisModel am) throws AnalysisModelNotValid {
     throw new UnsupportedOperationException("This is not a valid parameter!");
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(Material mat) throws MaterialNotValid {
     throw new UnsupportedOperationException("This is not a valid parameter!");
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     throw new UnsupportedOperationException("This is not a valid parameter!");

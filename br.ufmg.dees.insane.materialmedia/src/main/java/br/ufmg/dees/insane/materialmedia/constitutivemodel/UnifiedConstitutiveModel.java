@@ -80,7 +80,6 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
   public UnifiedConstitutiveModel() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return label;
@@ -93,14 +92,12 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
     this.label = label;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     Tensor elasticTensor = this.filter.getElasticTensor(am, mat, cv);
     return am.reduceToMatrix(elasticTensor);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
     IMatrix pointCoords = new IMatrix(3, 1);
@@ -119,7 +116,6 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     Tensor secantOperator = this.getFilter().getSecantTensor(am, mat, cv);
@@ -135,7 +131,6 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCs(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
     Tensor secantTensor = this.filter.getSecantTensor(cpm, mat, cv);
@@ -157,26 +152,22 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
     return cs;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor mountCtTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
@@ -242,7 +233,6 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
     return stress;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat,
       HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
@@ -270,38 +260,32 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
     return stress;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     this.getFilter().update(previous, cv);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     this.getFilter().init(previous, cv, am, mat);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm,
       Material mat) {
     this.getFilter().init(previous, cv, cpm, mat);
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfPreviousVariables() {
     return this.getFilter().getNumberOfPreviousVariables();
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfVariables() {
     return this.getFilter().getNumberOfVariables();
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     throw new UnsupportedOperationException("This is not a valid parameter!");
@@ -330,7 +314,6 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
     return this.filter.getConstitutiveVariablesLabels();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(AnalysisModel am) throws AnalysisModelNotValid {
     throw new UnsupportedOperationException("This is not a valid parameter!");
@@ -357,7 +340,6 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(ContinuousPointModel cpm) throws ContinuousPointModelNotValid {
     if (!(cpm instanceof EulerPoint || cpm instanceof KirchhoffPlatePoint || cpm instanceof MicroplanePoint
@@ -368,7 +350,6 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof Material

@@ -109,7 +109,6 @@ public class DeVreeMicropolarMaterial extends DeVreeMaterial implements Micromor
     this.setMaterialValues(DeVreeMaterial.K_R, kr);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs() {
 
@@ -199,19 +198,16 @@ public class DeVreeMicropolarMaterial extends DeVreeMaterial implements Micromor
     return ps;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     return this.getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     return this.getPt();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     return this.getPs();

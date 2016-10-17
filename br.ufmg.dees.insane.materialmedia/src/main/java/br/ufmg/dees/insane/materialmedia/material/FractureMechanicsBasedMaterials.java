@@ -137,7 +137,6 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   /** The parameter of shear strength of material. */
   private FMBMShearMaterial shearProperties;
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     double et;
@@ -160,7 +159,6 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
     return getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     IMatrix pt = new IMatrix(6, 6);
@@ -208,7 +206,6 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
     return pt;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs() {
     double et;
@@ -255,7 +252,6 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
     return ps;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     IMatrix ps = new IMatrix(6, 6);
@@ -446,7 +442,6 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
     return ZERO;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
     if (a instanceof SmearedCrackingConstitutiveModel) {
@@ -464,7 +459,6 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     ArrayList<ConstitutiveModel> constModels = new ArrayList<ConstitutiveModel>();

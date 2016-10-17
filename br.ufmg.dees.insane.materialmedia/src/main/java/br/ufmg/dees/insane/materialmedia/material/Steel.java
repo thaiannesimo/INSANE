@@ -56,7 +56,6 @@ public abstract class Steel extends Material implements Damageable {
   /** {@inheritDoc} */
   public abstract double getInelasticModulus(double eps);
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
@@ -64,7 +63,6 @@ public abstract class Steel extends Material implements Damageable {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
     if (a instanceof OnePointConstModel) {

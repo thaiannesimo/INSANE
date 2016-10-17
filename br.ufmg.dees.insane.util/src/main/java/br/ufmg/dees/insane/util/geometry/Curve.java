@@ -186,7 +186,6 @@ public class Curve implements Serializable, Cloneable {
     return true;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Object clone() {
     try {

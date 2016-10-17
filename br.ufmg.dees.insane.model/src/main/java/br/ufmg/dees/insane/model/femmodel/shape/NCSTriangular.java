@@ -50,13 +50,11 @@ public abstract class NCSTriangular extends NaturalCoordsShape implements Serial
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIntegrationPointsNaturalCoords() {
 
@@ -69,7 +67,6 @@ public abstract class NCSTriangular extends NaturalCoordsShape implements Serial
     return ipMatrix;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIntegrationPointsNaturalCoords(int intOrder) {
 
@@ -82,7 +79,6 @@ public abstract class NCSTriangular extends NaturalCoordsShape implements Serial
     return ipMatrix;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getIntegrationPointsWeights() {
     IntegrationPoint ip = new AreaGaussPoint();
@@ -93,7 +89,6 @@ public abstract class NCSTriangular extends NaturalCoordsShape implements Serial
     return weight;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getIntegrationPointsWeights(int intOrder) {
     IntegrationPoint ip = new AreaGaussPoint();
@@ -104,7 +99,6 @@ public abstract class NCSTriangular extends NaturalCoordsShape implements Serial
     return weight;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ElementArea> getAreas(ArrayList<ElementNode> incidence) {
     ArrayList<ElementArea> areas = new ArrayList<ElementArea>();
@@ -115,7 +109,6 @@ public abstract class NCSTriangular extends NaturalCoordsShape implements Serial
     return areas;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
     ArrayList<ElementLine> lines = new ArrayList<ElementLine>(3);
@@ -142,19 +135,16 @@ public abstract class NCSTriangular extends NaturalCoordsShape implements Serial
     return lines;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ElementVolume> getVolumes(ArrayList<ElementNode> incidence) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Element getElement() {
     return new Triangular();
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(Element elm) {
     if (elm instanceof Triangular) {

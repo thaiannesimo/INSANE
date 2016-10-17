@@ -68,7 +68,6 @@ public class AccelerationSuperposition extends ModeSuperposition {
     return keys;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void kinematicSolver() {
 

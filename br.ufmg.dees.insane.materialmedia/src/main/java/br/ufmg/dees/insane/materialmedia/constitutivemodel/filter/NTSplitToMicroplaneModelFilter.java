@@ -50,7 +50,6 @@ public abstract class NTSplitToMicroplaneModelFilter extends MicroplaneConstitut
   public NTSplitToMicroplaneModelFilter() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getSplitStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv)
       throws Exception {

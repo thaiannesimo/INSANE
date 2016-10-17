@@ -47,19 +47,16 @@ public class MicroplanePointMicrostretch extends MicroplanePoint {
   public MicroplanePointMicrostretch() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 16;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 16;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // GAMMAv, GAMMAd1, GAMMAd2, GAMMAd3, GAMMAtskw1, GAMMAtskw2, GAMMAtskw3,
@@ -71,7 +68,6 @@ public class MicroplanePointMicrostretch extends MicroplanePoint {
     return dlabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAv, SIGMAd1, SIGMAd2, SIGMAd3, SIGMAtskw1, SIGMAtskw2, SIGMAtskw3,
@@ -83,7 +79,6 @@ public class MicroplanePointMicrostretch extends MicroplanePoint {
     return tlabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "MicroplanePointMicrostretch";
@@ -188,7 +183,6 @@ public class MicroplanePointMicrostretch extends MicroplanePoint {
     return devt;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reduceToMatrix(Tensor tensor) {
     return null;

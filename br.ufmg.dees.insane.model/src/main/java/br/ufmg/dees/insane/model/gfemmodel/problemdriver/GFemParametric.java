@@ -771,7 +771,6 @@ public class GFemParametric extends SolidMech {
     return e1;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getF(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -907,7 +906,6 @@ public class GFemParametric extends SolidMech {
     return internalForce;
   }
 
-  /** {@inheritDoc} */
   @Override
   @SuppressWarnings("unchecked")
   public IMatrix getA(Element e) {
@@ -1002,7 +1000,6 @@ public class GFemParametric extends SolidMech {
   // return (finalMassMatrix);
   // }
 
-  /** {@inheritDoc} */
   @Override
   @SuppressWarnings("unchecked")
   public IMatrix getB(Element e) {
@@ -1097,43 +1094,36 @@ public class GFemParametric extends SolidMech {
   // return finalDampMatrix;
   // }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalA(Element e) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalB(Element e) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTotalA(Element e) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTotalB(Element e) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTotalC(Element e) throws Exception {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Line || am instanceof Plane || am instanceof PolarPlane || am instanceof KirchhoffPlate

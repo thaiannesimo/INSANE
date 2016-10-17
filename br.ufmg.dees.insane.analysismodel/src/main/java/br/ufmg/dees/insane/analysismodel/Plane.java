@@ -53,7 +53,6 @@ public abstract class Plane extends AnalysisModel {
   public Plane() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
     IMatrix matrixN = new IMatrix(2, 2 * (n.getSize()));
@@ -65,31 +64,26 @@ public abstract class Plane extends AnalysisModel {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     return (gps.getThickness());
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     return e;
@@ -106,7 +100,6 @@ public abstract class Plane extends AnalysisModel {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(2, 2);
@@ -145,7 +138,6 @@ public abstract class Plane extends AnalysisModel {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix transf = new IMatrix(cN.getNumRow() * 2, cN.getNumRow() * 2);
@@ -153,7 +145,6 @@ public abstract class Plane extends AnalysisModel {
     return transf;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getPrincipalValues(IVector s) {
     double ex = s.getElement(0);
@@ -178,7 +169,6 @@ public abstract class Plane extends AnalysisModel {
     return res;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getPrincipalDirection(IVector s) {
     double ex = s.getElement(0);
@@ -215,7 +205,6 @@ public abstract class Plane extends AnalysisModel {
     return angle;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
 
@@ -244,7 +233,6 @@ public abstract class Plane extends AnalysisModel {
     return te;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStressTransformationMatrix(IMatrix eigenVectors) {
 
@@ -270,7 +258,6 @@ public abstract class Plane extends AnalysisModel {
     return ts;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
@@ -302,21 +289,18 @@ public abstract class Plane extends AnalysisModel {
     return t;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
     double[] angles = { 0, 0, 0 };
     return angles;
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -325,7 +309,6 @@ public abstract class Plane extends AnalysisModel {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -336,7 +319,6 @@ public abstract class Plane extends AnalysisModel {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("Dx")) {
@@ -348,7 +330,6 @@ public abstract class Plane extends AnalysisModel {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
@@ -358,13 +339,11 @@ public abstract class Plane extends AnalysisModel {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return 2 * n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
@@ -381,13 +360,11 @@ public abstract class Plane extends AnalysisModel {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IMatrix ucn = new IMatrix(c.getNumRow(), c.getNumCol());
@@ -418,7 +395,6 @@ public abstract class Plane extends AnalysisModel {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IVector displ = new IVector(u.getNumRow() * u.getNumCol());
@@ -447,7 +423,6 @@ public abstract class Plane extends AnalysisModel {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getPrincipalDualInternalVariables(IVector s) {
     IVector principalStress = new IVector(3);
@@ -462,7 +437,6 @@ public abstract class Plane extends AnalysisModel {
     return principalStress;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean checksStrainLocalization(IMatrix ct) {
     double tolerance = 1.0e-6;

@@ -48,7 +48,6 @@ public class TimoPoint extends ContinuousPointModel implements Serializable {
   public TimoPoint() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix l = new IMatrix(3, 6);
@@ -62,7 +61,6 @@ public class TimoPoint extends ContinuousPointModel implements Serializable {
     return l;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix m) {
     double shearFactor = m.getElement(3, 4);
@@ -71,7 +69,6 @@ public class TimoPoint extends ContinuousPointModel implements Serializable {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariableOperator(IMatrix e) {
     IMatrix d = new IMatrix(3, 3);
@@ -81,19 +78,16 @@ public class TimoPoint extends ContinuousPointModel implements Serializable {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
     IMatrix epsilonTensor = new IMatrix(3, 3);
@@ -105,7 +99,6 @@ public class TimoPoint extends ContinuousPointModel implements Serializable {
     return epsilonTensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // EPSILONxx, GAMAxy, GAMAxz
@@ -113,7 +106,6 @@ public class TimoPoint extends ContinuousPointModel implements Serializable {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAxx, TAUxy, TAUxz
@@ -121,7 +113,6 @@ public class TimoPoint extends ContinuousPointModel implements Serializable {
     return tLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector expandVector(IVector a) {
     IVector vector = new IVector(6);
@@ -132,7 +123,6 @@ public class TimoPoint extends ContinuousPointModel implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix toTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -144,7 +134,6 @@ public class TimoPoint extends ContinuousPointModel implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector reducedVector(IVector a) {
     IVector vector = new IVector(3);
@@ -155,7 +144,6 @@ public class TimoPoint extends ContinuousPointModel implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector toVector(IMatrix a) {
     IVector vector = new IVector(3);
@@ -166,13 +154,11 @@ public class TimoPoint extends ContinuousPointModel implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "TimoshenkoPoint";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reduceToMatrix(Tensor tensor) {
     IMatrix r = new IMatrix(3, 3);

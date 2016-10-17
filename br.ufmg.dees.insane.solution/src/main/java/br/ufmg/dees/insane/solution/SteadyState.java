@@ -91,13 +91,11 @@ public class SteadyState extends Solution implements Observer, Serializable {
   private LoadCombination loadCombination;
   private ValueCombination restraintCombination;
 
-  /** {@inheritDoc} */
   @Override
   public Assembler getAssembler() {
     return this.assembler;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setAssembler(Assembler asb) {
     this.assembler = asb;
@@ -121,7 +119,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
     this.notifyObservers(this);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void execute() throws Exception {
     if (assembler.getSizeOfXu() != 0) {
@@ -353,38 +350,32 @@ public class SteadyState extends Solution implements Observer, Serializable {
     return (fed);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addObserver(Observer arg0) {
   }
 
-  /** {@inheritDoc} */
   @Override
   public LoadCombination getLoadCombination() {
     return loadCombination;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ValueCombination getRestraintCombination() {
     return restraintCombination;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setLoadCombination(LoadCombination lc) {
     this.getAssembler().getModel().setCurrentLoadCombination(lc.getLabel());
     this.loadCombination = lc;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setRestraintCombination(ValueCombination lc) {
     ((GFemModel) this.getAssembler().getModel()).setCurrentRestraintCombination(lc.getLabel());
     this.restraintCombination = lc;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BFSKirchhoffPlate

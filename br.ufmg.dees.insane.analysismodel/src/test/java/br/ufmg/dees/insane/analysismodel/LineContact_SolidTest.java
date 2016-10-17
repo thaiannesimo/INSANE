@@ -43,7 +43,6 @@ public class LineContact_SolidTest extends TestCase {
   private IVector nL;
   private IMatrix cN;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     contact = new ContactLineSolid();

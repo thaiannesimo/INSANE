@@ -57,7 +57,6 @@ public class ThinPlateElementQuadrilateral extends ThinPlateElement {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initDegenerations() {
     int k = 1;
@@ -80,7 +79,6 @@ public class ThinPlateElementQuadrilateral extends ThinPlateElement {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getCartesianPointCoords(double[] point) {
     IMatrix matrixN = this.getAnalysisModel()
@@ -90,7 +88,6 @@ public class ThinPlateElementQuadrilateral extends ThinPlateElement {
     return pointCoords;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
     LagrangeanExtrapolation2D extra = new LagrangeanExtrapolation2D(natCoords, value);

@@ -42,7 +42,6 @@ public class L2 extends NCSUnidimensional implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IVector getShapeFunction(double[] g, IMatrix cN) {
     double a = g[0];
@@ -58,7 +57,6 @@ public class L2 extends NCSUnidimensional implements Serializable {
     return (n);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
     IMatrix dl = new IMatrix(1, 2);
@@ -74,7 +72,6 @@ public class L2 extends NCSUnidimensional implements Serializable {
     return (dl);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getNaturalNodalCoords() {
     IMatrix natCoords = new IMatrix(1, 2);
@@ -86,44 +83,37 @@ public class L2 extends NCSUnidimensional implements Serializable {
     return natCoords;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getType() {
     return "L2";
   }
 
-  /** {@inheritDoc} */
   @Override
   public NaturalCoordsShape getLineShape() {
     return new L2();
   }
 
-  /** {@inheritDoc} */
   @Override
   public NaturalCoordsShape getAreaShape() {
     return new L2();
   }
 
-  /** {@inheritDoc} */
   @Override
   public NaturalCoordsShape getVolumeShape() {
     return new L2();
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getIntegrationOrder() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int[] getDerivedIntegrationOrder() {
     int[] a = { 2 };
     return a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfNodes() {
     return 2;
@@ -134,7 +124,6 @@ public class L2 extends NCSUnidimensional implements Serializable {
     return 1;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<Double> getNodeIntegrationWeigths(double l) {
     ArrayList<Double> weigths = new ArrayList<Double>();

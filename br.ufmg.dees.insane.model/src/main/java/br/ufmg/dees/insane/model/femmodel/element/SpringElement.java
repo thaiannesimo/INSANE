@@ -73,29 +73,24 @@ public class SpringElement extends Element {
   public SpringElement() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getElmCoefficient() {
     return 0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addDegeneration(Degeneration dg) {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initDegenerations() {
   }
@@ -152,7 +147,6 @@ public class SpringElement extends Element {
     return prop;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getCartesianPointCoords(double[] point) {
     IVector pointCoords = new IVector(3);
@@ -166,7 +160,6 @@ public class SpringElement extends Element {
     return pointCoords;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCartesianNodalCoordsMatrix() {
     IMatrix cN = new IMatrix(this.getIncidence().size(), 3);
@@ -182,7 +175,6 @@ public class SpringElement extends Element {
     return (cN);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getUpdatedCartesianNodalCoordsMatrix() {
     IMatrix cN = new IMatrix(this.getIncidence().size(), 3);
@@ -224,7 +216,6 @@ public class SpringElement extends Element {
     return (cN);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getUpdatedCartesianNodalCoordsVector() {
     IVector elmNodeCoords = new IVector(3 * this.getIncidence().size());
@@ -287,7 +278,6 @@ public class SpringElement extends Element {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setIterationEnd() {
     this.setActionsAtExtremitiesPreviousIteration();
@@ -349,7 +339,6 @@ public class SpringElement extends Element {
     return (new IPoint3d(pVector.getElement(0), pVector.getElement(1), pVector.getElement(2)));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getNodalPointDualInternalVariables() throws Exception {
     // get the element nodal internal forces

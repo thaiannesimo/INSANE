@@ -90,19 +90,16 @@ public class VolumetricDamage extends Material implements Damageable, Serializab
     this.setMaterialValues(MicroplaneMaterial.Q, q);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     return getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix mat) {
     return getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs() {
     IMatrix ps = new IMatrix(6, 6);
@@ -131,7 +128,6 @@ public class VolumetricDamage extends Material implements Damageable, Serializab
     return ps;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix mat) {
     return getPs();
@@ -207,7 +203,6 @@ public class VolumetricDamage extends Material implements Damageable, Serializab
     return 0.0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     return null;

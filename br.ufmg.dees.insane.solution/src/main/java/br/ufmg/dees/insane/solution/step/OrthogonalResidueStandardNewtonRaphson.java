@@ -63,7 +63,6 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
     this.dXmax = dXmax;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void assignStepState(double lambda) {
     this.dIncFactor = lambda;
@@ -83,7 +82,6 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
     this.getAssembler().setXu(this.getX());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getXQ() throws Exception {
     this.setF(this.getAssembler().getFp());
@@ -138,7 +136,6 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
     return this.dIncFactor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void execute() throws Exception {
     this.setNumEq(this.getAssembler().getSizeOfXu());

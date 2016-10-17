@@ -263,7 +263,6 @@ public class IVector implements Serializable, Cloneable {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public Object clone() {
     IVector ivec = new IVector(this);
@@ -286,7 +285,6 @@ public class IVector implements Serializable, Cloneable {
     return (dot);
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean equals(Object obj) {
     if (this == obj) {
@@ -308,7 +306,6 @@ public class IVector implements Serializable, Cloneable {
     return true;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int hashCode() {
     int hash = 8;
@@ -1063,7 +1060,6 @@ public class IVector implements Serializable, Cloneable {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public String toString() {
     DecimalFormat exp = new DecimalFormat("0.00E00");

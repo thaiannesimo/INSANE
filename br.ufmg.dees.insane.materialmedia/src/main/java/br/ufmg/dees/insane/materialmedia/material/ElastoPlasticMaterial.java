@@ -55,7 +55,6 @@ public abstract class ElastoPlasticMaterial extends Material implements Hardenab
 
   private InelasticLaw inelasticLaw;
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     IMatrix pt = new IMatrix(6, 6);
@@ -74,7 +73,6 @@ public abstract class ElastoPlasticMaterial extends Material implements Hardenab
     return pt;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
     if (a instanceof ElastoPlasticConstModel) {

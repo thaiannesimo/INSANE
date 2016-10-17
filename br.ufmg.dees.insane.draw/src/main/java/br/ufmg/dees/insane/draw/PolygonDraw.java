@@ -153,7 +153,6 @@ public class PolygonDraw extends CrossSectionDraw {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean contains(Point p) {
     shape = new Polygon();

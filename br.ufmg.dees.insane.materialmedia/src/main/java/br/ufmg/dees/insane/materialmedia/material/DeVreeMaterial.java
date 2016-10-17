@@ -75,7 +75,6 @@ public class DeVreeMaterial extends Material implements Serializable, Damageable
     this.setMaterialValues(DeVreeMaterial.K_R, kr);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs() {
     double elasticity = 0;
@@ -111,19 +110,16 @@ public class DeVreeMaterial extends Material implements Serializable, Damageable
     return ps;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     return this.getPs();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     return this.getPt();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     return this.getPs();

@@ -51,13 +51,11 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
   public CKZKirchhoffPlate() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "CKZKirchhoffPlate";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getGeometricOperator(IVector n1) {
     IMatrix n = new IMatrix(3, 9);
@@ -85,14 +83,12 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
     return n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix transf = new IMatrix(9, 9);
     return transf;
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -102,7 +98,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -113,7 +108,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("Dz")) {
@@ -127,7 +121,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
@@ -137,13 +130,11 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return 3 * n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStiffnessMatrix(IMatrix cN, double[] properties) {
     int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize() * cN.getNumRow();
@@ -181,7 +172,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
     return (this.signal(this.adjustMatrix(finalStiffnessMatrix)));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getMassMatrix(IMatrix cN, double[] properties) {
     IVector centroid = this.getCentroid(cN);
@@ -267,7 +257,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
     return m;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDampingMatrix(IMatrix cN, double[] properties) {
     IVector centroid = this.getCentroid(cN);

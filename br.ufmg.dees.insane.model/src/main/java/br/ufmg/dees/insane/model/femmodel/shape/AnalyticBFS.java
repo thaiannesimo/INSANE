@@ -41,7 +41,6 @@ public class AnalyticBFS extends BFS {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public Element getElement() {
     return new ThinPlateElementQuadrilateral();

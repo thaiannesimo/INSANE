@@ -47,7 +47,6 @@ public class ConcreteSun1993Test extends TestCase {
   private IMatrix ep5;
   private IMatrix ep6;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     mat = new ConcreteSun1993();

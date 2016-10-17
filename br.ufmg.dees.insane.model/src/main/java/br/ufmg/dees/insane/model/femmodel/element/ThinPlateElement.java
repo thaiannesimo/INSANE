@@ -51,7 +51,6 @@ public abstract class ThinPlateElement extends Element {
   public ThinPlateElement() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update() {
     ListIterator<Degeneration> mps = getDegenerations().listIterator();
@@ -61,13 +60,11 @@ public abstract class ThinPlateElement extends Element {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getElmCoefficient() {
     return 1;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
     // creating correct number of degenerations
@@ -83,7 +80,6 @@ public abstract class ThinPlateElement extends Element {
     super.init();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addDegeneration(Degeneration dg) {
     try {
@@ -159,7 +155,6 @@ public abstract class ThinPlateElement extends Element {
     return prop;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof KirchhoffPlate) {

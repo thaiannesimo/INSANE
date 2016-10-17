@@ -70,7 +70,6 @@ public abstract class ParametricElement extends Element {
     this.integrationOrder = io;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getDegenerationInternalVariables(Degeneration dg) {
     return this.getPointInternalVariables(dg);
@@ -113,13 +112,11 @@ public abstract class ParametricElement extends Element {
     return dg.mountDualInternalVariableVector(this.getPointGreenInternalVariables(dg));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getMPInternalVariables(Degeneration dg, String mplabel) {
     return dg.getMPInternalVariables(mplabel, this.getDegenerationInternalVariables(dg));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
     return dg.getMPDualInternalVariables(mplabel, this.getMPInternalVariables(dg, mplabel));
@@ -148,7 +145,6 @@ public abstract class ParametricElement extends Element {
     return dgDualInternalVariables;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update() {
     ListIterator<Degeneration> mps = getDegenerations().listIterator();
@@ -158,7 +154,6 @@ public abstract class ParametricElement extends Element {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getCartesianPointCoords(double[] point) {
     IMatrix matrixN = this.getAnalysisModel()
@@ -169,7 +164,6 @@ public abstract class ParametricElement extends Element {
     return pointCoords;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
     // initializing integration order
@@ -206,7 +200,6 @@ public abstract class ParametricElement extends Element {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setIterationEnd() {
     ListIterator<Degeneration> mps = getDegenerations().listIterator();

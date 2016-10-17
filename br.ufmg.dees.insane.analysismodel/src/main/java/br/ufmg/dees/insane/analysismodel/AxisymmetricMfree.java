@@ -45,7 +45,6 @@ public class AxisymmetricMfree extends Axisymmetric {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "AxisymmetricMfree";

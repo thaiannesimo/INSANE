@@ -48,7 +48,6 @@ public class StretchPolarPlaneStrainMicroplane extends StretchPolarPlane impleme
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
@@ -74,7 +73,6 @@ public class StretchPolarPlaneStrainMicroplane extends StretchPolarPlane impleme
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     double lf = p.getElement(3, 0);
@@ -95,7 +93,6 @@ public class StretchPolarPlaneStrainMicroplane extends StretchPolarPlane impleme
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "StretchPolarPlaneStrainMicroplane";

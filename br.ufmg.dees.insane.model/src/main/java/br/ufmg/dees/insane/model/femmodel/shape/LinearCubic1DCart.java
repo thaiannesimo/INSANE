@@ -51,7 +51,6 @@ public class LinearCubic1DCart extends CCSUnidimensional implements Serializable
   public LinearCubic1DCart() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getShapeFunction(IPoint3d pt, IMatrix cN) {
     double l = this.getLenght(cN);
@@ -72,7 +71,6 @@ public class LinearCubic1DCart extends CCSUnidimensional implements Serializable
     return (n);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDerivedShapeFunction(IPoint3d pt, IMatrix cN) {
     double l = this.getLenght(cN);
@@ -93,7 +91,6 @@ public class LinearCubic1DCart extends CCSUnidimensional implements Serializable
     return (n);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getSecondDerivedShapeFunction(IPoint3d pt, IMatrix cN) {
     double l = this.getLenght(cN);
@@ -115,7 +112,6 @@ public class LinearCubic1DCart extends CCSUnidimensional implements Serializable
     return (n);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getThirdDerivedShapeFunction(IPoint3d pt, IMatrix cN) {
     double l = this.getLenght(cN);
@@ -136,7 +132,6 @@ public class LinearCubic1DCart extends CCSUnidimensional implements Serializable
     return (n);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getIntegratedShapeFunction(IPoint3d a, IPoint3d b, IMatrix cN) {
     double l = this.getLenght(cN);
@@ -162,7 +157,6 @@ public class LinearCubic1DCart extends CCSUnidimensional implements Serializable
     return (n);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getIntegratedShapeFunctionTimesX(IPoint3d a, IPoint3d b, IMatrix cN) {
     double l = this.getLenght(cN);
@@ -189,31 +183,26 @@ public class LinearCubic1DCart extends CCSUnidimensional implements Serializable
     return (n);
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfNodes() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getType() {
     return "LinearCubic1DCart";
   }
 
-  /** {@inheritDoc} */
   @Override
   public Shape getAreaShape() {
     return this;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Shape getLineShape() {
     return this;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Shape getVolumeShape() {
     return this;

@@ -58,7 +58,6 @@ public class Hexahedral extends ParametricElement {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public void addDegeneration(Degeneration dg) {
     if (dg instanceof PrescribedDegeneration) {
@@ -127,7 +126,6 @@ public class Hexahedral extends ParametricElement {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initDegenerations() {
     int k = 1;
@@ -154,13 +152,11 @@ public class Hexahedral extends ParametricElement {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getElmCoefficient() {
     return (1.0);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
     LagrangeanExtrapolation3D extra = new LagrangeanExtrapolation3D(natCoords, value);
@@ -174,7 +170,6 @@ public class Hexahedral extends ParametricElement {
     return values;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof br.ufmg.dees.insane.analysismodel.Solid) {

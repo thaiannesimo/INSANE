@@ -59,7 +59,6 @@ public class ReissnerMindlinThinPlate extends Parametric {
     return "ReissnerMindlinThinPlate";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getC(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -181,7 +180,6 @@ public class ReissnerMindlinThinPlate extends Parametric {
     return bShear;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof ReissnerMindlinPlate) {

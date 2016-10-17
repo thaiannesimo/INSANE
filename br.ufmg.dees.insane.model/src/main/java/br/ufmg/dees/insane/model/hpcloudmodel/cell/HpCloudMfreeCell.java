@@ -478,7 +478,6 @@ public class HpCloudMfreeCell extends ParametricElement {
   // return (matrixB.mul(displ));
   // return (matrixB.mul(t.mul(displ)));
   // }
-  /** {@inheritDoc} */
   @Override
   public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> cellSupportNodes) {
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes

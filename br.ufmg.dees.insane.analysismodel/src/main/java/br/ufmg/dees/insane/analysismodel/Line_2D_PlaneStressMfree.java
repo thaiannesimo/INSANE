@@ -47,13 +47,11 @@ public class Line_2D_PlaneStressMfree extends PlaneStressMfree {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "Line2DPlaneStressMfree";
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol());
@@ -93,7 +91,6 @@ public class Line_2D_PlaneStressMfree extends PlaneStressMfree {
     return (b);
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     // used in Plane Stress, but here it is a line 2D being used.

@@ -89,25 +89,21 @@ public class IGeometricPoint extends IPoint3d {
     this.volume = volume;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double[] getCoords() {
     return this.getPoint().getCoords();
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getX() {
     return this.getPoint().getX();
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getY() {
     return this.getPoint().getY();
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getZ() {
     return this.getPoint().getZ();

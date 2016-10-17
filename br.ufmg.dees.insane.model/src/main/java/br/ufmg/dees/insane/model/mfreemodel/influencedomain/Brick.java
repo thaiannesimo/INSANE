@@ -61,13 +61,11 @@ public class Brick extends Tensorial {
     setDomain(3);
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getSideZ() {
     return getSide(2);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setSideZ(double sideZ) {
     setSide(2, sideZ);

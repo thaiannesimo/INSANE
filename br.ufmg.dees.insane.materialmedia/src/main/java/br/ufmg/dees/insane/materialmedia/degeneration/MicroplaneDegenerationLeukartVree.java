@@ -50,7 +50,6 @@ public class MicroplaneDegenerationLeukartVree extends MicroplaneDegenerationLeu
     this.setMicroplanePM(new MicroplanePointLeukart());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {
     IVector mpintvar = new IVector(4);
@@ -76,7 +75,6 @@ public class MicroplaneDegenerationLeukartVree extends MicroplaneDegenerationLeu
     return mpintvar;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Object clone() throws CloneNotSupportedException {
     MicroplaneDegenerationLeukart mpdg = new MicroplaneDegenerationLeukartVree();

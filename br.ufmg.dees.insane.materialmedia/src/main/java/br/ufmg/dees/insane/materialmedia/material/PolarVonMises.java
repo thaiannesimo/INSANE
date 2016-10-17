@@ -85,7 +85,6 @@ public class PolarVonMises extends ElastoPlasticMaterial implements Micromorphic
     this.setMaterialValues(MicromorphicMaterial.LENGTH_TORSION, lt);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     /*
@@ -174,7 +173,6 @@ public class PolarVonMises extends ElastoPlasticMaterial implements Micromorphic
     return pt;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
@@ -183,7 +181,6 @@ public class PolarVonMises extends ElastoPlasticMaterial implements Micromorphic
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
     if (a instanceof PolarVonMisesConstModel) {
@@ -196,7 +193,6 @@ public class PolarVonMises extends ElastoPlasticMaterial implements Micromorphic
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getBulkModulus() {
     return 0;

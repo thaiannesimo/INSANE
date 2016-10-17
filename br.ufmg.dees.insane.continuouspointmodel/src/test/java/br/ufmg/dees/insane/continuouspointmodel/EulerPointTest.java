@@ -46,7 +46,6 @@ public class EulerPointTest extends TestCase {
   private IMatrix tensor;
   private IVector v6;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     tp = new EulerPoint();

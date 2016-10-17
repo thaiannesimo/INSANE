@@ -49,7 +49,6 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix l = new IMatrix(3, 3);
@@ -59,7 +58,6 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
     return l;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCompliance(IMatrix e) {
     IMatrix c = new IMatrix(3, 3);
@@ -81,7 +79,6 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariableOperator(IMatrix e) {
     IMatrix d = new IMatrix(3, 3);
@@ -100,7 +97,6 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
     return (d);
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
     Tensor s = new Tensor(4);
@@ -123,7 +119,6 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getComplianceTensor(IMatrix e) {
     Tensor c = new Tensor(4);
@@ -148,7 +143,6 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getMaterialDirectionMatrix(double angle) {
 
@@ -182,25 +176,21 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
     return te;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
     return toTensor(a);
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // EPSILONxx, EPSILONyy, GAMAxy
@@ -208,7 +198,6 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAxx, SIGMAyy, TAUxy
@@ -216,7 +205,6 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector expandVector(IVector a) {
     IVector vector = new IVector(6);
@@ -226,7 +214,6 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix toTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -237,7 +224,6 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector reducedVector(IVector a) {
     IVector vector = new IVector(3);
@@ -247,7 +233,6 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector toVector(IMatrix a) {
     IVector vector = new IVector(3);
@@ -257,13 +242,11 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "MembranePoint";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -274,7 +257,6 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(3);
@@ -284,7 +266,6 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -295,7 +276,6 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveDualInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(3);
@@ -305,7 +285,6 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
 
@@ -335,7 +314,6 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
     return te;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reduceToMatrix(Tensor tensor) {
     IMatrix s = new IMatrix(3, 3);
@@ -355,7 +333,6 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
     return e;

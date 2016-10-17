@@ -91,7 +91,6 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   /** The number of integration points. */
   private int numOfIntegrationPoints;
 
-  /** {@inheritDoc} */
   @Override
   public void execute() throws Exception {
     if (this.getAssembler().getSizeOfXu() != 0) {
@@ -215,7 +214,6 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   protected IMatrix getRayleighDampingMatrix() {
     IMatrix aux = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());

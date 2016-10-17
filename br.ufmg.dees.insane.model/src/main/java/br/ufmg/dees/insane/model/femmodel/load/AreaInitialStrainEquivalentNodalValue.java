@@ -55,7 +55,6 @@ public class AreaInitialStrainEquivalentNodalValue extends InitialStrainEquivale
     super(element, load);
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getTransformationFactor(double[] naturalCoords) {
 

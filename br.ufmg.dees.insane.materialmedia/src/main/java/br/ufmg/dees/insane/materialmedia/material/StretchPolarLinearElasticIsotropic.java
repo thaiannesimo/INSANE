@@ -140,7 +140,6 @@ public class StretchPolarLinearElasticIsotropic extends PolarLinearElasticIsotro
     this.setMaterialValues(MicromorphicMaterial.LENGTH_TENSION, la);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     IMatrix pt = new IMatrix(6, 6);
@@ -183,7 +182,6 @@ public class StretchPolarLinearElasticIsotropic extends PolarLinearElasticIsotro
     return pt;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
     if (a instanceof LinearElasticConstModel) {

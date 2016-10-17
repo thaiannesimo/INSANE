@@ -229,7 +229,6 @@ public class MfreeAssemblerSkyline extends MfreeAssembler {
     return adjacency;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void numberEquations() {
     initEquations();
@@ -370,7 +369,6 @@ public class MfreeAssemblerSkyline extends MfreeAssembler {
     return maxa;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initEquations() {
     this.setSizeOfX(0);

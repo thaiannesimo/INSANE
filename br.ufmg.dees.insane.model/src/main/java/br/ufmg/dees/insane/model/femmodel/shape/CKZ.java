@@ -43,7 +43,6 @@ public class CKZ extends NCSTriangular implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IVector getShapeFunction(double[] g, IMatrix cN) {
     double a = g[0];
@@ -93,7 +92,6 @@ public class CKZ extends NCSTriangular implements Serializable {
     return (n);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
     // Utilizado as 1as. derivadas do elemento T3.
@@ -122,7 +120,6 @@ public class CKZ extends NCSTriangular implements Serializable {
     return (dl);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
     double a = g[0];
@@ -269,7 +266,6 @@ public class CKZ extends NCSTriangular implements Serializable {
     return (dll);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getNaturalNodalCoords() {
     IMatrix natCoords = new IMatrix(2, 3);
@@ -287,44 +283,37 @@ public class CKZ extends NCSTriangular implements Serializable {
     return natCoords;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getType() {
     return "CKZ";
   }
 
-  /** {@inheritDoc} */
   @Override
   public NaturalCoordsShape getLineShape() {
     return new L2();
   }
 
-  /** {@inheritDoc} */
   @Override
   public NaturalCoordsShape getAreaShape() {
     return new T3();
   }
 
-  /** {@inheritDoc} */
   @Override
   public NaturalCoordsShape getVolumeShape() {
     return new T3();
   }
 
-  /** {@inheritDoc} */
   @Override
   public int[] getDerivedIntegrationOrder() {
     int[] a = { 3 };
     return a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getIntegrationOrder() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfNodes() {
     return 3;

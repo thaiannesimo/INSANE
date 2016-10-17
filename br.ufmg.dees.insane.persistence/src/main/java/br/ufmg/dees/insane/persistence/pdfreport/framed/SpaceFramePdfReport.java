@@ -109,7 +109,6 @@ public class SpaceFramePdfReport extends FramedModelPdfReport {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   @SuppressWarnings("rawtypes")
   protected void printForces() {

@@ -251,7 +251,6 @@ public class ComposedDegeneration extends Degeneration implements java.io.Serial
     this.setDegenerationValues(Degeneration.FORM_FACTOR_Z, a);
   }
 
-  /** {@inheritDoc} */
   @Override
   public Material getMaterial() {
     return (material);
@@ -285,7 +284,6 @@ public class ComposedDegeneration extends Degeneration implements java.io.Serial
     this.setDegenerationValues(Degeneration.THICKNESS, thickness);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector v) throws Exception {
     Representation repr = this.getRepresentation();
@@ -298,7 +296,6 @@ public class ComposedDegeneration extends Degeneration implements java.io.Serial
     return stress;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC() throws Exception {
     Representation repr = this.getRepresentation();
@@ -307,7 +304,6 @@ public class ComposedDegeneration extends Degeneration implements java.io.Serial
         repr.getCm().mountC(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCs() throws Exception {
     Representation repr = this.getRepresentation();
@@ -316,7 +312,6 @@ public class ComposedDegeneration extends Degeneration implements java.io.Serial
         repr.getCm().mountCs(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt() throws Exception {
     Representation repr = this.getRepresentation();
@@ -351,20 +346,17 @@ public class ComposedDegeneration extends Degeneration implements java.io.Serial
         repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix internalVariableOperatorModifier(IMatrix b) {
     return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, this.getMaterial().getPt());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix nonLinearInternalVariableOperatorModifier(IMatrix b) {
     return this.getRepresentation().getAnalysisModel().modifyNonLinearInternalVariablesOperator(b,
         this.getMaterial().getPt());
   }
 
-  /** {@inheritDoc} */
   @Override
   public GeometricProperties getGeometricProperties() {
     ArrayList<Double> properties = new ArrayList<Double>();
@@ -379,7 +371,6 @@ public class ComposedDegeneration extends Degeneration implements java.io.Serial
     return gp;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Object clone() throws CloneNotSupportedException {
     ComposedDegeneration pdg = new ComposedDegeneration();
@@ -399,7 +390,6 @@ public class ComposedDegeneration extends Degeneration implements java.io.Serial
     return pdg;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
     Representation repr = this.getRepresentation();
@@ -418,7 +408,6 @@ public class ComposedDegeneration extends Degeneration implements java.io.Serial
     // IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables()));
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update() {
     Representation repr = this.getRepresentation();
@@ -430,13 +419,11 @@ public class ComposedDegeneration extends Degeneration implements java.io.Serial
     return true;
   }
 
-  /** {@inheritDoc} */
   @Override
   public HashMap<String, Double> getDegenerationValues() {
     return this.degenerationValues;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setDegenerationValues(String key, double d) {
     Double od = new Double(d);

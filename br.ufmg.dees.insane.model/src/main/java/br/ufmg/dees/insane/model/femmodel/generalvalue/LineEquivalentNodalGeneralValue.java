@@ -53,7 +53,6 @@ public class LineEquivalentNodalGeneralValue extends EquivalentNodalGeneralValue
     super(element, load);
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getTransformationFactor(double[] naturalCoords) {
 

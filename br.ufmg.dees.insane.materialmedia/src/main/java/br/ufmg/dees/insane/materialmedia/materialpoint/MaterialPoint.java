@@ -492,7 +492,6 @@ public class MaterialPoint implements Cloneable, Serializable {
     this.cm.update(this.previousVariables, this.constitutiveVariables);
   }
 
-  /** {@inheritDoc} */
   @Override
   public Object clone() throws CloneNotSupportedException {
     MaterialPoint mp = new MaterialPoint();

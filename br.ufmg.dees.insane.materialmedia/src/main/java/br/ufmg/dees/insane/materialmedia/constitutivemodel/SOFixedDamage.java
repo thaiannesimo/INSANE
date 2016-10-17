@@ -60,13 +60,11 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
     filter = new SOFixedDamageFilter();
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "SOFixedDamage";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     IMatrix dSL = this.filter.getConstitutiveMatrix(am, mat, cv);
@@ -90,7 +88,6 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
     return temp;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     // Local secant matrix
@@ -114,7 +111,6 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
     return temp;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
@@ -211,19 +207,16 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
     return es;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfPreviousVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     int nIV = am.getNumberOfInternalVariables();
@@ -261,7 +254,6 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
     cv.put(ScalarDamageConstitutiveModel.KAPPA, k0);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES,
@@ -302,7 +294,6 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(AnalysisModel am) throws AnalysisModelNotValid {
     if (!(this.isCombinable(am))) {
@@ -310,7 +301,6 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof ExponentialDamage)) {
@@ -318,7 +308,6 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof Axisymmetric) {

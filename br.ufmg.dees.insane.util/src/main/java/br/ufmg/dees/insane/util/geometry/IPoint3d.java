@@ -235,7 +235,6 @@ public class IPoint3d implements Serializable, Cloneable {
     return sum;
   }
 
-  /** {@inheritDoc} */
   @Override
   public final boolean equals(Object obj) {
     if (this == obj) {
@@ -248,7 +247,6 @@ public class IPoint3d implements Serializable, Cloneable {
     return (this.getX() == p.getX() && this.getY() == p.getY() && this.getZ() == p.getZ());
   }
 
-  /** {@inheritDoc} */
   @Override
   public int hashCode() {
     int hash = 7;
@@ -258,7 +256,6 @@ public class IPoint3d implements Serializable, Cloneable {
     return hash;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Object clone() {
     try {

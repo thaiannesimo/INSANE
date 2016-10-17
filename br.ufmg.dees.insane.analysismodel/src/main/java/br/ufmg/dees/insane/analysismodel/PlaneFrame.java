@@ -55,13 +55,11 @@ public class PlaneFrame extends FrameElmAnalysis {
   public PlaneFrame() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix b = new IMatrix(3, 6);
@@ -81,7 +79,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(3, 3);
@@ -90,7 +87,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
     e.setElement(0, 0, e.getElement(0, 0) * gps.getArea());
@@ -98,7 +94,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     s.setElement(0, s.getElement(0) * gps.getArea());
@@ -107,7 +102,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix n2, IVector n1, IMatrix c) {
     IMatrix n = new IMatrix(3, 6);
@@ -124,19 +118,16 @@ public class PlaneFrame extends FrameElmAnalysis {
     return (n);
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // EPSILONa, GAMAy, GAMAz
@@ -145,20 +136,17 @@ public class PlaneFrame extends FrameElmAnalysis {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     String[] dLabels = { "GeneralizeedStress_Nx", "GeneralizeedStress_Vy", "GeneralizeedStress_Mz" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "PlaneFrame";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 
@@ -185,7 +173,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     return t;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
     // Calculating element length, cos and sin
@@ -205,7 +192,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     return t;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
     double[] angles = { 0, 0, 0 };
@@ -251,7 +237,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     return angles;
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -261,7 +246,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -272,7 +256,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("Dx")) {
@@ -286,7 +269,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
@@ -296,13 +278,11 @@ public class PlaneFrame extends FrameElmAnalysis {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return 3 * n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalStiffnessMatrix(double[] properties) {
     IMatrix mat = new IMatrix(6, 6);
@@ -345,7 +325,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     return (mat);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalMassMatrix(double[] properties) {
     IMatrix mat = new IMatrix(6, 6);
@@ -389,7 +368,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     return (mat);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalDampingMatrix(double[] properties) {
     IMatrix mat = new IMatrix(6, 6);
@@ -433,7 +411,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     return (mat);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix nodalRotationMatrix(double angle1, double angle2) {
     IMatrix mat = new IMatrix(6, 6);
@@ -451,7 +428,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     return (mat);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u, IVector f) {
     IMatrix mat = new IMatrix(6, 6);
@@ -509,7 +485,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     return mat;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
     // External stiffness approach
@@ -583,7 +558,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     return f1;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs,
       ArrayList<PointValueArray> lfs) {
@@ -639,7 +613,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     return f;
   }
 
-  /** {@inheritDoc} */
   @Override
   public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da,
       double[] ps) {
@@ -674,7 +647,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     return dB;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
     ArrayList<IPoint3d> dx = displacementDiagrams.get("Dx");

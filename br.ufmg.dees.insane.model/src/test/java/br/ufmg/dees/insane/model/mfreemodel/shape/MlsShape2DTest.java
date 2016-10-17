@@ -60,7 +60,6 @@ public class MlsShape2DTest extends TestCase {
   private IPoint3d xI; // field node Cartesian coordinates
   private ArrayList<MfreeNode> nodes; // a list of nodes
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     super.setUp();

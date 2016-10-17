@@ -47,7 +47,6 @@ public class NonLinearPrescribedDegeneration extends PrescribedDegeneration impl
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector v) throws Exception {
     Representation repr = this.getRepresentation();
@@ -61,7 +60,6 @@ public class NonLinearPrescribedDegeneration extends PrescribedDegeneration impl
     return moment;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC() throws Exception {
     Representation repr = this.getRepresentation();
@@ -69,7 +67,6 @@ public class NonLinearPrescribedDegeneration extends PrescribedDegeneration impl
     return repr.getCm().mountC(am, this.getMaterial(), repr.getConstitutiveVariables());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCs() throws Exception {
     Representation repr = this.getRepresentation();
@@ -77,7 +74,6 @@ public class NonLinearPrescribedDegeneration extends PrescribedDegeneration impl
     return repr.getCm().mountCs(am, this.getMaterial(), repr.getConstitutiveVariables());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt() throws Exception {
     Representation repr = this.getRepresentation();
@@ -85,19 +81,16 @@ public class NonLinearPrescribedDegeneration extends PrescribedDegeneration impl
     return repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix internalVariableOperatorModifier(IMatrix b) {
     return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, null);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix nonLinearInternalVariableOperatorModifier(IMatrix b) {
     return this.getRepresentation().getAnalysisModel().modifyNonLinearInternalVariablesOperator(b, null);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
     Representation repr = this.getRepresentation();
@@ -120,7 +113,6 @@ public class NonLinearPrescribedDegeneration extends PrescribedDegeneration impl
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public Object clone() throws CloneNotSupportedException {
     NonLinearPrescribedDegeneration pdg = new NonLinearPrescribedDegeneration();

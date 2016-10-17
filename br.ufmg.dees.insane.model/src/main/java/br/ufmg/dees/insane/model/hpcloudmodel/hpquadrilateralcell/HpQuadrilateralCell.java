@@ -311,7 +311,6 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
     return dn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public TreeSet<MfreeNode> findCellSupportDomain(TreeSet<MfreeNode> domainNodes) {
     ArrayList<ElementNode> incidence = getIncidence(); // this cell's
@@ -363,7 +362,6 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
     return sn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> cellSupportNodes) {
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes
@@ -483,7 +481,6 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
     return dn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public TreeSet<MfreeNode> findPointSupportDomain(IPoint3d x, TreeSet<MfreeNode> cellSupportNodes) {
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes
@@ -516,7 +513,6 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
     return sn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int[] getCellLocalEquationsNumber() {
     // TreeSet<MfreeNode> csd = getSupportDomain();
@@ -540,7 +536,6 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
     return localEquations;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDegreesOfFreedom() {
 
@@ -713,7 +708,6 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
     this.couplingElement = couplingElement;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initDegenerations() {
     // begin debug

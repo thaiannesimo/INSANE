@@ -71,7 +71,6 @@ public class ConcreteSun1993 extends Concrete implements Serializable {
     this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     IMatrix pt = new IMatrix(6, 6);
@@ -99,7 +98,6 @@ public class ConcreteSun1993 extends Concrete implements Serializable {
     return pt;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     IMatrix pt = new IMatrix(6, 6);
@@ -161,7 +159,6 @@ public class ConcreteSun1993 extends Concrete implements Serializable {
     return x;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     IMatrix ps = new IMatrix(6, 6);

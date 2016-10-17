@@ -52,7 +52,6 @@ public class VolumeEquivalentNodalGeneralValue extends EquivalentNodalGeneralVal
     super(element, load);
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getTransformationFactor(double[] naturalCoords) {
 

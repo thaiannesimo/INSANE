@@ -40,19 +40,16 @@ public class Membrane extends PlaneStress {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getGeometricDominion() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalCartesianNodalCoordsMatrix(IMatrix cn) {
     int nNos = cn.getNumRow();
@@ -151,7 +148,6 @@ public class Membrane extends PlaneStress {
     return l;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // EPSILONxx, EPSILONyy, GAMMAxy, EPSILONzz
@@ -160,7 +156,6 @@ public class Membrane extends PlaneStress {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAxx, SIGMAyy, TAUxy, SIGMAzz

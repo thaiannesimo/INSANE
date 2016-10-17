@@ -103,7 +103,6 @@ public class MfreeDisplacementControl extends DisplacementControl implements Ite
     setDirectionControl(directionControl);
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getPredictor() {
     int eqCtrl = getStep().getAssembler().getModel().getNode(getNodeControl()).getNodeValues(Node.EQUATIONS)
@@ -116,7 +115,6 @@ public class MfreeDisplacementControl extends DisplacementControl implements Ite
     return lambda;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getCorrector() throws Exception {
     int eqCtrl = getStep().getAssembler().getModel().getNode(getNodeControl()).getNodeValues(Node.EQUATIONS)

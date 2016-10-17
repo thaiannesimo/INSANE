@@ -61,7 +61,6 @@ public class ReissnerMindlinThinPlateTest extends TestCase {
    * private ArrayList inc;
    */
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     /*

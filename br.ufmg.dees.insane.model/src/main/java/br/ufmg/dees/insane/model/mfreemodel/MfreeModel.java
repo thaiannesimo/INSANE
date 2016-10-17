@@ -704,7 +704,6 @@ public class MfreeModel extends FemModel {
   // * Inits the static variables of the node, according the Model Problem
   // Driver.
   // */
-  /** {@inheritDoc} */
   @Override
   public void initKeys() {
     MfreeNode.setNodeLabels(MfreeNode.STATE_VARIABLE, this.getProblemDriver().getStateVariableLabel());
@@ -730,7 +729,6 @@ public class MfreeModel extends FemModel {
     MfreeNode.setNodeLabels(MfreeNode.MFREE_NODAL_STRESSES, "MFREE_NODAL_STRESSES");
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
     this.initKeys();
@@ -926,7 +924,6 @@ public class MfreeModel extends FemModel {
 
   } // end init()
 
-  /** {@inheritDoc} */
   @Override
   public void update() throws Exception {
     this.setChanged();

@@ -68,7 +68,6 @@ public class Quadrilateral extends ParametricElement {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public void addDegeneration(Degeneration dg) {
     if (dg instanceof PrescribedDegeneration) {
@@ -180,7 +179,6 @@ public class Quadrilateral extends ParametricElement {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initDegenerations() {
     int k = 1;
@@ -203,13 +201,11 @@ public class Quadrilateral extends ParametricElement {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getElmCoefficient() {
     return 1.0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
     LagrangeanExtrapolation2D extra = new LagrangeanExtrapolation2D(natCoords, value);
@@ -222,7 +218,6 @@ public class Quadrilateral extends ParametricElement {
     return values;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Plane || am instanceof PolarPlane || am instanceof KirchhoffPlate

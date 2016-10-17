@@ -42,7 +42,6 @@ public class HermiteL2Test extends TestCase {
   private HermiteL2 hl2;
   private double[] a;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     hl2 = new HermiteL2();

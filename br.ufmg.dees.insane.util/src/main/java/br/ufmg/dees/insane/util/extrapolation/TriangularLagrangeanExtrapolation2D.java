@@ -126,13 +126,11 @@ public class TriangularLagrangeanExtrapolation2D extends LagrangeanExtrapolation
     return fiQsi;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected IMatrix fi(INaturalCoords p) {
     return fiQsi(p);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountG() {
     int num = this.getNaturalCoords().size();
@@ -147,14 +145,12 @@ public class TriangularLagrangeanExtrapolation2D extends LagrangeanExtrapolation
     return g;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix invG() {
     IMatrix invG = this.mountG().pseudoInverse();
     return invG;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double extrapolateTo(IPoint3d p) {
     INaturalCoords in = new INaturalCoords();
@@ -172,7 +168,6 @@ public class TriangularLagrangeanExtrapolation2D extends LagrangeanExtrapolation
     return value;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix valuesMatrix() {
     int num = this.getValues().size();

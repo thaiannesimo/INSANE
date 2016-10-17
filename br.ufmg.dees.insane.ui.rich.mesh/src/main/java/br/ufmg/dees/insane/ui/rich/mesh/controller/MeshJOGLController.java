@@ -557,7 +557,6 @@ public class MeshJOGLController extends Controller {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
   @Override
   public Vertex computeBarycenter() {
     ArrayList<Vertex> vList = new ArrayList<Vertex>();

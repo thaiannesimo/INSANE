@@ -67,7 +67,6 @@ public class Triangular extends ParametricElement {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public void addDegeneration(Degeneration dg) {
     if (dg instanceof PrescribedDegeneration) {
@@ -178,7 +177,6 @@ public class Triangular extends ParametricElement {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initDegenerations() {
     int k = 1;
@@ -199,13 +197,11 @@ public class Triangular extends ParametricElement {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getElmCoefficient() {
     return 0.5;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
     TriangularLagrangeanExtrapolation2D extra = new TriangularLagrangeanExtrapolation2D(natCoords, value);
@@ -218,7 +214,6 @@ public class Triangular extends ParametricElement {
     return values;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Plane || am instanceof PolarPlane || am instanceof KirchhoffPlate

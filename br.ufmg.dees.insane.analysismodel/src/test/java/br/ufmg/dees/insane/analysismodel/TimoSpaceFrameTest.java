@@ -50,7 +50,6 @@ public class TimoSpaceFrameTest extends TestCase {
   private IMatrix cN3;
   private IMatrix cN4;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     timo = new TimoshenkoSpaceFrame();

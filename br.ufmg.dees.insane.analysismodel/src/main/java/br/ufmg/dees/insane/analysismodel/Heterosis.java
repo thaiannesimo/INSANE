@@ -51,13 +51,11 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
   public Heterosis() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "Heterosis";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix dG = new IMatrix(2, d.getNumCol());
@@ -106,7 +104,6 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
     return (b);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IMatrix dG = new IMatrix(2, d.getNumCol());
@@ -155,7 +152,6 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
     return (b);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
     IMatrix matrixN = new IMatrix(3, 26);
@@ -169,7 +165,6 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getGeometricOperator(IVector n1) {
     IMatrix n = new IMatrix(3, 27);
@@ -181,7 +176,6 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
     return n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(2, 2);
@@ -190,7 +184,6 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
     return (detJ);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix transf = new IMatrix(26, 26);
@@ -243,7 +236,6 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
     return auxCN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -266,7 +258,6 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (nDOF == 3) {
@@ -292,7 +283,6 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return 3 * (n - 1) + 2;

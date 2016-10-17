@@ -453,7 +453,6 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
     return 13;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     cv.put(MLFOCMRotationalSCPlaneStressFilter.W_1, 0.0);
@@ -494,7 +493,6 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
     cv.put(Degeneration.DAMAGE_VALUES, new IVector(2));
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(MLFOCMRotationalSCPlaneStressFilter.W_1, cv.get(MLFOCMRotationalSCPlaneStressFilter.W_1));

@@ -230,7 +230,6 @@ public class FaceDraw extends Draw {
   // buffer = (Buffer) td.getBuffer();
   // }
 
-  /** {@inheritDoc} */
   @Override
   public boolean contains(Point p) {
     shape = new Polygon();

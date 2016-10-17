@@ -179,7 +179,6 @@ public abstract class MicroplaneDegeneration extends Degeneration {
     thickness = a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Material getMaterial() {
     return material;
@@ -192,13 +191,11 @@ public abstract class MicroplaneDegeneration extends Degeneration {
     this.material = material;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfPoints() {
     return this.numMaxMicroplanes;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix internalVariableOperatorModifier(IMatrix b) {
     return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, this.getMaterial().getPt());

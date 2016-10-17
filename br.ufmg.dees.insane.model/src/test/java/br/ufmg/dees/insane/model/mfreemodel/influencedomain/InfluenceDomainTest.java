@@ -40,7 +40,6 @@ import junit.framework.TestCase;
 
 public class InfluenceDomainTest extends TestCase {
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     super.setUp();

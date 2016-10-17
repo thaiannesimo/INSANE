@@ -768,7 +768,6 @@ public class MLFOCMFixedSCAxisymmetricFilter extends MLFConstitutiveModelFilter 
     return 15;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     cv.put(MLFOCMFixedSCAxisymmetricFilter.W_1, 0.0);
@@ -814,7 +813,6 @@ public class MLFOCMFixedSCAxisymmetricFilter extends MLFConstitutiveModelFilter 
     cv.put(Degeneration.DAMAGE_VALUES, new IVector(3));
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(MLFOCMFixedSCAxisymmetricFilter.W_1, cv.get(MLFOCMFixedSCAxisymmetricFilter.W_1));

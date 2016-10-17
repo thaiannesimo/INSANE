@@ -78,7 +78,6 @@ public class Bar extends ParametricElement {
     this.orientation = orientation;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addDegeneration(Degeneration dg) {
     if (dg instanceof PrescribedDegeneration) {
@@ -102,7 +101,6 @@ public class Bar extends ParametricElement {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initDegenerations() {
     int k = 1;
@@ -126,13 +124,11 @@ public class Bar extends ParametricElement {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getElmCoefficient() {
     return 1.0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
     LagrangeanExtrapolation1D extra = new LagrangeanExtrapolation1D(natCoords, value);
@@ -197,7 +193,6 @@ public class Bar extends ParametricElement {
     return dV / v < tol;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Line || am instanceof TimoshenkoSpaceFrame || am instanceof ContactLinePlane

@@ -51,7 +51,6 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
   public MZCKirchhoffPlate() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix b = new IMatrix(3, n.getSize());
@@ -63,7 +62,6 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IMatrix b = new IMatrix(3, n.getSize());
@@ -75,13 +73,11 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "MZCKirchhoffPlate";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix transf = new IMatrix(12, 12);
@@ -89,7 +85,6 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
     return transf;
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -99,7 +94,6 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -110,7 +104,6 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("Dz")) {
@@ -124,7 +117,6 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
@@ -134,13 +126,11 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return 3 * n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getGeometricOperator(IVector n1) {
     IMatrix n = new IMatrix(3, 12);
@@ -152,7 +142,6 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
     return n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStiffnessMatrix(IMatrix cN, double[] properties) {
     int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize() * cN.getNumRow();
@@ -191,7 +180,6 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
     return (finalStiffnessMatrix);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getMassMatrix(IMatrix cN, double[] properties) {
     double a1 = (Math.abs(cN.getElement(1, 0) - cN.getElement(0, 0))
@@ -302,7 +290,6 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
     return m;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDampingMatrix(IMatrix cN, double[] properties) {
     double a1 = (Math.abs(cN.getElement(1, 0) - cN.getElement(0, 0))

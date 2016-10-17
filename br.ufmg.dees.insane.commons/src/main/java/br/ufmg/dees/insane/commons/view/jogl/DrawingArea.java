@@ -341,7 +341,6 @@ public class DrawingArea extends PrintableGridCanvas {
     this.setCursor(userCursor);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void recompose() {
     // long startTime = System.currentTimeMillis();

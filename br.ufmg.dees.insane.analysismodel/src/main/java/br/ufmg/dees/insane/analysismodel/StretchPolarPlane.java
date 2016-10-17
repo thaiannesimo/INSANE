@@ -47,7 +47,6 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
     IMatrix matrixN = new IMatrix(4, (4 * (n.getSize())));
@@ -59,7 +58,6 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix transf = new IMatrix(cN.getNumRow() * 4, cN.getNumRow() * 4);
@@ -67,7 +65,6 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
     return transf;
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -78,7 +75,6 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("Dx")) {
@@ -94,7 +90,6 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
@@ -104,7 +99,6 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return 4 * n;
@@ -115,7 +109,6 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
   // Those that is common to the too much children of StretchPolarPlane are
   // override for them.
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(12, 12);
@@ -165,19 +158,16 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 12;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 12;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // GAMMAxx, GAMMAxy, GAMMAyx, GAMMAyy, GAMMAzz, PHI, PHIx*La, PHIy*La,
@@ -191,7 +181,6 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAxx, SIGMAxy, SIGMAyx, SIGMAyy, SIGMAzz, PSI, LAMBDAx/La, LAMBDAy/La,
@@ -205,7 +194,6 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector expandVector(IVector a) {
     IVector vector = new IVector(22);
@@ -224,7 +212,6 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector reducedVector(IVector a) {
     IVector vector = new IVector(12);

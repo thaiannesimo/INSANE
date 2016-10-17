@@ -49,7 +49,6 @@ public class Grid extends FrameElmAnalysis {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 3;
@@ -61,7 +60,6 @@ public class Grid extends FrameElmAnalysis {
   public Grid() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix b = new IMatrix(3, 6);
@@ -80,7 +78,6 @@ public class Grid extends FrameElmAnalysis {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(3, 3);
@@ -89,7 +86,6 @@ public class Grid extends FrameElmAnalysis {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
     e.setElement(1, 1, e.getElement(1, 1) * gps.getInertiaX());
@@ -97,7 +93,6 @@ public class Grid extends FrameElmAnalysis {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     s.setElement(0, 0);
@@ -106,7 +101,6 @@ public class Grid extends FrameElmAnalysis {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix n2, IVector n1, IMatrix c) {
     IMatrix n = new IMatrix(3, 6);
@@ -123,19 +117,16 @@ public class Grid extends FrameElmAnalysis {
     return (n);
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // GAMAy, PSIx, KAPAz
@@ -144,20 +135,17 @@ public class Grid extends FrameElmAnalysis {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     String[] dLabels = { "GeneralizedStress_Vy", "GeneralizedStress_Tx", "GeneralizedStress_Mz" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "Grid";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 
@@ -184,7 +172,6 @@ public class Grid extends FrameElmAnalysis {
     return t;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
     // Calculating element length, cx, cy, cz and cxz
@@ -242,7 +229,6 @@ public class Grid extends FrameElmAnalysis {
   // return t;
   // }
 
-  /** {@inheritDoc} */
   @Override
   public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
     double[] angles = { 0, 0, 0 };
@@ -288,7 +274,6 @@ public class Grid extends FrameElmAnalysis {
     return angles;
   }
 
-  /** {@inheritDoc} */
   @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
@@ -299,7 +284,6 @@ public class Grid extends FrameElmAnalysis {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -310,7 +294,6 @@ public class Grid extends FrameElmAnalysis {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("Dy")) {
@@ -324,7 +307,6 @@ public class Grid extends FrameElmAnalysis {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
@@ -334,13 +316,11 @@ public class Grid extends FrameElmAnalysis {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDOF(int n) {
     return 3 * n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalStiffnessMatrix(double[] properties) {
     IMatrix mat = new IMatrix(6, 6);
@@ -384,7 +364,6 @@ public class Grid extends FrameElmAnalysis {
     return (mat);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalMassMatrix(double[] properties) {
     IMatrix mat = new IMatrix(6, 6);
@@ -436,7 +415,6 @@ public class Grid extends FrameElmAnalysis {
     return (mat);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalDampingMatrix(double[] properties) {
     IMatrix mat = new IMatrix(6, 6);
@@ -488,7 +466,6 @@ public class Grid extends FrameElmAnalysis {
     return (mat);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix nodalRotationMatrix(double angle1, double angle2) {
     IMatrix mat = new IMatrix(6, 6);
@@ -506,7 +483,6 @@ public class Grid extends FrameElmAnalysis {
     return (mat);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs,
       ArrayList<PointValueArray> lfs) {
@@ -562,7 +538,6 @@ public class Grid extends FrameElmAnalysis {
     return f;
   }
 
-  /** {@inheritDoc} */
   @Override
   public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da,
       double[] ps) {
@@ -598,7 +573,6 @@ public class Grid extends FrameElmAnalysis {
     return dB;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
     ArrayList<IPoint3d> dy = (ArrayList<IPoint3d>) displacementDiagrams.get("Dy");

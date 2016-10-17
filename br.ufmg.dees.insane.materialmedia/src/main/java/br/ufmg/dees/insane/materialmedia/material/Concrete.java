@@ -122,7 +122,6 @@ public abstract class Concrete extends Material implements Damageable {
     throw new UnsupportedOperationException("This is not a valid parameter!");
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
     if (a instanceof OnePointConstModel) {
@@ -139,7 +138,6 @@ public abstract class Concrete extends Material implements Damageable {
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();

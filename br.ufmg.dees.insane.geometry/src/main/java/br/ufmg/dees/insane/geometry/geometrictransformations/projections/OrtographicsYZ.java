@@ -51,7 +51,6 @@ public class OrtographicsYZ extends Orthographics implements Serializable {
     this.tx = tx;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getMatrix() {
     IMatrix t = new IMatrix(4, 4);

@@ -50,13 +50,11 @@ public class SCFDSecantEquilibrium extends SCFixedDirectionConstitutiveModel imp
     this.setFilter(filter);
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "SCFDSecantEquilibrium";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);

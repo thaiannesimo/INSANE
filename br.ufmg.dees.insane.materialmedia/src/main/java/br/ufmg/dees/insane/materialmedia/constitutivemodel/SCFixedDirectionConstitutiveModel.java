@@ -51,19 +51,16 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfPreviousVariables() {
     return 4;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfVariables() {
     return 8;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
@@ -89,7 +86,6 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
     return temp;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
@@ -158,7 +154,6 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
     return res;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     int nIV = am.getNumberOfInternalVariables();
@@ -189,7 +184,6 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
     cv.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_2, 0.0);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES,

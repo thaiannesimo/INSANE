@@ -433,7 +433,6 @@ public class MLFOCMThemodynamicalForceEPTFilter extends MLFConstitutiveModelFilt
     return 13;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     Tensor t = new Tensor(2);
@@ -471,7 +470,6 @@ public class MLFOCMThemodynamicalForceEPTFilter extends MLFConstitutiveModelFilt
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(MLFOCMThemodynamicalForceEPTFilter.KAPPA_1, cv.get(MLFOCMThemodynamicalForceEPTFilter.KAPPA_1));

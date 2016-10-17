@@ -375,7 +375,6 @@ public class ReinforcedElement extends CompositeElement {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Line || am instanceof TimoshenkoSpaceFrame || am instanceof ContactLinePlane

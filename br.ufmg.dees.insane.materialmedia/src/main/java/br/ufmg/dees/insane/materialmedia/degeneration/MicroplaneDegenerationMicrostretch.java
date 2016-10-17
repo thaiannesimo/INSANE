@@ -76,7 +76,6 @@ public abstract class MicroplaneDegenerationMicrostretch extends MicroplaneDegen
    */
   public static final String EMICROFORCE_SECANT = "EMICROFORCE_SECANT";
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector v) throws Exception {
     IVector stress = new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables());
@@ -133,7 +132,6 @@ public abstract class MicroplaneDegenerationMicrostretch extends MicroplaneDegen
     return stress;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC() throws Exception {
     Representation repr = this.getRepresentation();
@@ -141,7 +139,6 @@ public abstract class MicroplaneDegenerationMicrostretch extends MicroplaneDegen
     return ((MicroplaneConstModelMicrostretch) this.getMaterialPoint(0).getCm()).mountC(am, this.getMaterial(), null);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt() throws Exception {
     if (this.iterationFirst != 1) {
@@ -407,7 +404,6 @@ public abstract class MicroplaneDegenerationMicrostretch extends MicroplaneDegen
         aux15);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
     this.iterationFirst = 1;
@@ -434,7 +430,6 @@ public abstract class MicroplaneDegenerationMicrostretch extends MicroplaneDegen
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update() {
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
@@ -483,11 +478,9 @@ public abstract class MicroplaneDegenerationMicrostretch extends MicroplaneDegen
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public abstract IVector getMPInternalVariables(String mplabel, IVector dgintvar);
 
-  /** {@inheritDoc} */
   @Override
   public abstract Object clone() throws CloneNotSupportedException;
 

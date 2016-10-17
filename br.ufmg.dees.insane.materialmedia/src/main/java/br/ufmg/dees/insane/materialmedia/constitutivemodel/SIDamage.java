@@ -54,13 +54,11 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "SIDamage";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> mp) throws Exception {
     this.check(am, mat);
@@ -68,7 +66,6 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
     return ds;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     IMatrix dS = mountCs(am, mat, cv);
@@ -108,7 +105,6 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
     return dS;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     // Local secant matrix
@@ -117,7 +113,6 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
     return dSL;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
@@ -220,19 +215,16 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
     return es;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfPreviousVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     int nIV = am.getNumberOfInternalVariables();
@@ -260,7 +252,6 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
     cv.put(ScalarDamageConstitutiveModel.KAPPA, k0);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES,
@@ -299,7 +290,6 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(AnalysisModel am) throws AnalysisModelNotValid {
     if (!(this.isCombinable(am))) {
@@ -307,7 +297,6 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof ExponentialDamage)) {
@@ -315,7 +304,6 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof Axisymmetric) {

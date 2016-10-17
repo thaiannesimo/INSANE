@@ -46,13 +46,11 @@ public class ReissnerMindlinPlaneShell extends PlaneShell implements Serializabl
     super.setPlateAnalysisModel(new ReissnerMindlinPlate());
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "ReissnerMindlinPlaneShell";
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     String[] dLabels = { "GeneralizedStress_Nxx", "GeneralizedStress_Nyy", "GeneralizedStress_Nxy",

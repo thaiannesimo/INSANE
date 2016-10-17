@@ -48,7 +48,6 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
   public EulerPoint() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix le = new IMatrix(3, 4);
@@ -60,13 +59,11 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
     return le;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix m) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariableOperator(IMatrix e) {
     IMatrix d = new IMatrix(3, 3);
@@ -76,19 +73,16 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
     IMatrix epsilonTensor = new IMatrix(3, 3);
@@ -100,7 +94,6 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
     return epsilonTensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // EPSILONxx, GAMAxy, GAMAxz
@@ -108,7 +101,6 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAxx, TAUxy, TAUxz
@@ -116,7 +108,6 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
     return tLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveDualInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(3);
@@ -126,7 +117,6 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector expandVector(IVector a) {
     IVector vector = new IVector(6);
@@ -137,7 +127,6 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix toTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -149,7 +138,6 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector reducedVector(IVector a) {
     IVector vector = new IVector(3);
@@ -160,7 +148,6 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector toVector(IMatrix a) {
     IVector vector = new IVector(3);
@@ -171,13 +158,11 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "EulerPoint";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reduceToMatrix(Tensor tensor) {
     IMatrix r = new IMatrix(3, 3);

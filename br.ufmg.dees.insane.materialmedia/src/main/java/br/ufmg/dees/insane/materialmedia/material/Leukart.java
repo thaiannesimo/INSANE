@@ -78,21 +78,18 @@ public class Leukart extends MicroplaneMaterial {
     this.setMaterialValues(MicroplaneMaterial.RATIO, ratio);
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getEvo() {
     double k = this.getMaterialValues(Material.ELASTICITY) / (1.0 - 2.0 * this.getMaterialValues(Material.POISSON));
     return k;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getEdo() {
     double edo = this.getMaterialValues(Material.ELASTICITY) / (1.0 + this.getMaterialValues(Material.POISSON));
     return edo;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     IMatrix pt = new IMatrix(6, 6);
@@ -146,7 +143,6 @@ public class Leukart extends MicroplaneMaterial {
     return k2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
@@ -155,7 +151,6 @@ public class Leukart extends MicroplaneMaterial {
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
     if (a instanceof MicroplaneConstModelLeukartSimo || a instanceof MicroplaneConstModelLeukartVree) {

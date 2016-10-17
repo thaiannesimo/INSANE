@@ -61,7 +61,6 @@ public class BT3 extends NCSTriangular implements SubElementable, Serializable {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getShapeFunction(double[] g, IMatrix cN) {
     double a = g[0];

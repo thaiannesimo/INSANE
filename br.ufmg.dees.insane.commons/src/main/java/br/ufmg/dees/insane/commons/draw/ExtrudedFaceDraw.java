@@ -443,7 +443,6 @@ public class ExtrudedFaceDraw extends Draw {
     // }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean contains(Point p) {
     shape = new Polygon();

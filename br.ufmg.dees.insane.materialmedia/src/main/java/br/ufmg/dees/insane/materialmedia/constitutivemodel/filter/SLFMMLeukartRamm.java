@@ -91,7 +91,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
   public SLFMMLeukartRamm() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public void updateConstitutivesVariables(IVector splitStrain, ContinuousPointModel cpm, Material mat,
       HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
@@ -199,7 +198,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
     cv.put(SLFMMLeukartRamm.TDAMAGE, tDAMAGEcv);
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     AnalysisModel anl = (AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL);
@@ -231,7 +229,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
     return m;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getLoadingFunctionPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     // Parcel Volumetric
@@ -249,7 +246,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
     return n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getHardeningSofteningPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(0);
@@ -264,7 +260,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
     return h;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     AnalysisModel anl = (AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL);
@@ -292,7 +287,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     double e = mat.getMaterialValues(Material.ELASTICITY);
@@ -325,19 +319,16 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
     return "SLFMMLeukartRamm";
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfVariables() {
     return 14;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfPreviousVariables() {
     return 5;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm,
       Material mat) {
@@ -358,7 +349,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
     cv.put(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED, new Tensor(1));
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFMMLeukartRamm.EQUIVALENT_STRAIN, cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN));

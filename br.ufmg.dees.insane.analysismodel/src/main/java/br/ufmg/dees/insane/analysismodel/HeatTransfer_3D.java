@@ -38,39 +38,33 @@ public class HeatTransfer_3D extends HeatTransferAM {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "HeatTransfer_3D";
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     String[] dLabels = { "dT/dx", "dT/dy", "dT/dz" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     String[] dLabels = { "qx", "qy", "qz" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     int n = this.getDominion();
@@ -84,13 +78,11 @@ public class HeatTransfer_3D extends HeatTransferAM {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix invertJacobian(IMatrix jac) {
     IMatrix cof = new IMatrix(jac.getNumRow(), jac.getNumCol());

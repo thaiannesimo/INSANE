@@ -73,7 +73,6 @@ public class XMarkDraw extends Draw {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void draw(GL2 gl) {
 
@@ -106,7 +105,6 @@ public class XMarkDraw extends Draw {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Rectangle getBounds() {
     return null;

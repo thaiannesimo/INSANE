@@ -41,7 +41,6 @@ public class RMCIQ8 extends Q8 implements Colocation, Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public String getType() {
     return "RMCIQ8";

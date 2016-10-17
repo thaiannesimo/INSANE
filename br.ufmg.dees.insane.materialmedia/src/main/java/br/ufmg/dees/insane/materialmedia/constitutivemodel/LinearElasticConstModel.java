@@ -54,34 +54,29 @@ public class LinearElasticConstModel extends ConstitutiveModel implements Serial
   public LinearElasticConstModel() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "LinearElasticConstModel";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
     return am.getDualInternalVariablesOperator(mat.getPs());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
     return am.getDualInternalVariablesOperator(mat.getPs());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
     return am.getDualInternalVariablesOperator(mat.getPs());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> pr) throws Exception {
@@ -91,7 +86,6 @@ public class LinearElasticConstModel extends ConstitutiveModel implements Serial
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(AnalysisModel am) throws AnalysisModelNotValid {
     if (!(this.isCombinable(am))) {
@@ -99,13 +93,11 @@ public class LinearElasticConstModel extends ConstitutiveModel implements Serial
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     return true;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof LinearElasticIsotropic || mat instanceof LinearElasticOrthotropic
@@ -114,25 +106,21 @@ public class LinearElasticConstModel extends ConstitutiveModel implements Serial
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> vm) {
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfVariables() {
     return 1;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfPreviousVariables() {
     return 0;

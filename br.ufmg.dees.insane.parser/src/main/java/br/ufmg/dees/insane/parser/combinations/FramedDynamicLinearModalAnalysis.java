@@ -151,7 +151,6 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
     return anlModelList;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<Degeneration> getValidDegenerationsFromINSANE() {
     ArrayList<Degeneration> degenerationsList = Degeneration.getCombinables(this.getAnalysisModel());
@@ -320,7 +319,6 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<String> getUsedMaterialsList() {
     ArrayList<String> usedMat = new ArrayList<String>();

@@ -367,7 +367,6 @@ public class StretchPolarMicroplaneDamage extends Material implements Micromorph
     return (2.0 * g);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt() {
     IMatrix pt = new IMatrix(6, 6);
@@ -430,7 +429,6 @@ public class StretchPolarMicroplaneDamage extends Material implements Micromorph
     return k2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
     if (a instanceof MicroplaneConstModelMicrostretch) {
@@ -439,7 +437,6 @@ public class StretchPolarMicroplaneDamage extends Material implements Micromorph
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();

@@ -70,7 +70,6 @@ public class InsaneDesktopPane extends JDesktopPane {
     this.positionY = positionY;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void paintComponent(Graphics g) {
     super.paintComponent(g);

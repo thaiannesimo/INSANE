@@ -58,14 +58,12 @@ public class GridDiagrams extends BarDiagrams {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   protected String[] getForceLabels() {
     String[] dLabels = { "Vy", "Tx", "Mz" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs,
       ArrayList<PointValueArray> lfs) {
@@ -121,7 +119,6 @@ public class GridDiagrams extends BarDiagrams {
     return f;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, PointValues da,
       SectionProperties cs) {
@@ -157,7 +154,6 @@ public class GridDiagrams extends BarDiagrams {
     return dB;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected StringPointValues getDisplacementLabels() {
     StringPointValues spv = new StringPointValues();
@@ -168,7 +164,6 @@ public class GridDiagrams extends BarDiagrams {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected IVector getLocalDisplacements(IVector globalDisplacements) {
     double l = this.getLength();
@@ -190,7 +185,6 @@ public class GridDiagrams extends BarDiagrams {
     return t.mul(globalDisplacements);
   }
 
-  /** {@inheritDoc} */
   @Override
   public Increment getDeformedShape(HashMap<String, ISequence> displacementDiagrams) {
     ISequence dy = displacementDiagrams.get("Dy");
@@ -207,7 +201,6 @@ public class GridDiagrams extends BarDiagrams {
     return deform;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getRotationMatrix() {
     double l = this.getLength();

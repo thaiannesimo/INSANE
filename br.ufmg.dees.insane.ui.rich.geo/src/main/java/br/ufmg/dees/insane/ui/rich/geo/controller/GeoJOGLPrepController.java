@@ -446,7 +446,6 @@ public class GeoJOGLPrepController extends Controller {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void selectAll() {
     Iterator<Composable> it = this.getComposers().iterator();
@@ -554,7 +553,6 @@ public class GeoJOGLPrepController extends Controller {
     this.drawable = drawable;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Vertex computeBarycenter() {
     // ArrayList<Vertex> vList = new ArrayList<Vertex>();

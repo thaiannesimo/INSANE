@@ -115,7 +115,6 @@ public class BarCell extends Bar {
     return dn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
     ArrayList<ElementNode> incidence = getIncidence();
@@ -171,7 +170,6 @@ public class BarCell extends Bar {
     return dn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public TreeSet<MfreeNode> findCellSupportDomain(TreeSet<MfreeNode> domainNodes) {
     ArrayList<ElementNode> incidence = getIncidence();
@@ -199,7 +197,6 @@ public class BarCell extends Bar {
     return sn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> cellSupportNodes) {
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();
@@ -259,7 +256,6 @@ public class BarCell extends Bar {
     return dn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public TreeSet<MfreeNode> findPointSupportDomain(IPoint3d x, TreeSet<MfreeNode> cellSupportNodes) {
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();
@@ -275,7 +271,6 @@ public class BarCell extends Bar {
     return sn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int[] getCellLocalEquationsNumber() {
     ArrayList<MfreeNode> csd = getSupportDomain();
@@ -298,7 +293,6 @@ public class BarCell extends Bar {
     return localEquations;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDegreesOfFreedom() {
     return this.getAnalysisModel().getNumberOfDOF(this.getSupportDomain().size());
@@ -467,7 +461,6 @@ public class BarCell extends Bar {
     this.couplingElement = couplingElement;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initDegenerations() {
     MfreeShape mfShape = this.getMfreeShape();
@@ -492,7 +485,6 @@ public class BarCell extends Bar {
     initNodalIntegrationWeight();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
     this.initDegenerations();

@@ -492,7 +492,6 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     this.kCache = -1;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Object clone() {
     SparseMatrix aux = new SparseMatrix(this);

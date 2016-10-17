@@ -77,7 +77,6 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
     this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
   }
 
-  /** {@inheritDoc} */
   @Override
   protected double getPt(double e11) {
     double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
@@ -182,7 +181,6 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
     return x;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected double getPs(double e11) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();

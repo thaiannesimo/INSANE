@@ -37,7 +37,6 @@ public class ModifiedCubicSpline extends WeightFunction implements java.io.Seria
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public double getValue(double r) {
     if (r >= 1.0) {
@@ -49,7 +48,6 @@ public class ModifiedCubicSpline extends WeightFunction implements java.io.Seria
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getFirstDerivativeValue(double r) {
     if (r >= 1.0) {

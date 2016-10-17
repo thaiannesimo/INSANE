@@ -58,13 +58,11 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
   public VonMisesConstModel() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "VonMisesConstModel";
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumInternalVar(Material mat) {
     double h = (mat.getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue());
@@ -75,7 +73,6 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix yieldHessian(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm, Material mat) {
     double j2 = am.getJ2(s);
@@ -137,7 +134,6 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     return h;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void yieldGradStress(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm) {
     IVector dJ2dSIG = am.getdJ2dSIG(s);
@@ -147,7 +143,6 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     hm.put(ElastoPlasticConstModel.DFDSIG, dJ2dSIG);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void yieldGradIntVar(IVector s, IVector q, Material mat, HashMap<Object, Object> hm) {
     if (this.getNumInternalVar(mat) > 0) {
@@ -155,19 +150,16 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfVariables() {
     return 9;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfPreviousVariables() {
     return 4;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     cv.put(ElastoPlasticConstModel.DIMA,
@@ -188,7 +180,6 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     cv.put(Degeneration.DIVAR, new IVector(am.getDualInternalVariablesLabels().length));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getInternalVar(Material mat, HashMap<Object, Object> previous, HashMap<Object, Object> hm) {
     if (this.getNumInternalVar(mat) == 0) {
@@ -198,7 +189,6 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     return ((IVector) previous.get(VonMisesConstModel.ALPHA));
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector internalVarStress(IVector alpha, Material mat, HashMap<Object, Object> hm) {
     if (this.getNumInternalVar(mat) == 0) {
@@ -210,7 +200,6 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     return q;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double yieldFunction(IVector s, IVector q, AnalysisModel am, Material mat) {
     double j2 = am.getJ2(s);
@@ -222,7 +211,6 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     return f;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix plasticModuli(IVector alpha, Material mat, HashMap<Object, Object> hm) {
     if (this.getNumInternalVar(mat) == 0) {
@@ -237,7 +225,6 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setPlasticVar(IVector ep, IVector alpha, Material mat, HashMap<Object, Object> hm) {
     hm.put(ElastoPlasticConstModel.ITE_PLASTIC_DEFORM, ep);
@@ -247,7 +234,6 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
     hm.put(VonMisesConstModel.ITE_ALPHA, alpha);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     cv.put(ElastoPlasticConstModel.PLASTIC_MULTIPLIER, 0.0);

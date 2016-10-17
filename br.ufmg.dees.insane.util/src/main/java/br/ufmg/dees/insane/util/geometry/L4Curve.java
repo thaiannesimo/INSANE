@@ -112,7 +112,6 @@ public class L4Curve extends Curve implements Serializable, Cloneable {
     return p3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setNParts(int np) {
     super.setNParts(np);
@@ -212,7 +211,6 @@ public class L4Curve extends Curve implements Serializable, Cloneable {
     p2 = aux2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isSimilar(Curve curve) {
     boolean isSimilar;

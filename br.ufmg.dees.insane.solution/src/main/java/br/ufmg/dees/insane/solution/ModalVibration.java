@@ -119,7 +119,6 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
     return keys;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void execute() throws Exception {
     currentMode = 0;
@@ -148,13 +147,11 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public Assembler getAssembler() {
     return this.assembler;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setAssembler(Assembler asb) {
     this.assembler = asb;
@@ -256,19 +253,16 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
     this.currentMode = cm;
   }
 
-  /** {@inheritDoc} */
   @Override
   public LoadCombination getLoadCombination() {
     return loadCombination;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setLoadCombination(LoadCombination loadCombination) {
     this.getAssembler().getModel().setCurrentLoadCombination(loadCombination.getLabel());
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BFSKirchhoffPlate

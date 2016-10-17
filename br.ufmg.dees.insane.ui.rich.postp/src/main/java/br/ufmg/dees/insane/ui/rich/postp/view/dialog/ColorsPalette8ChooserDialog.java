@@ -239,7 +239,6 @@ public class ColorsPalette8ChooserDialog extends JDialog {
 class ColorsPalete8Panel extends JPanel {
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public void paintComponent(Graphics g) {
     LinkedList<Color> palete = ColorsPalette.colorsPaletteFull8();
@@ -278,7 +277,6 @@ class ColorsPalete8Panel extends JPanel {
 class Line8ColorsPanel extends JPanel {
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public void paintComponent(Graphics g) {
     g.setColor(Color.GRAY);

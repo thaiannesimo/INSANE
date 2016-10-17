@@ -114,7 +114,6 @@ public class DruckerPrager extends ElastoPlasticMaterial {
     this.setMaterialValues(ElastoPlasticMaterial.YIELDING, fy);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPt(IMatrix e) {
     IMatrix pt = new IMatrix(6, 6);
@@ -286,7 +285,6 @@ public class DruckerPrager extends ElastoPlasticMaterial {
     return this.getShearModulus();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPs(IMatrix e) {
     IMatrix pt = new IMatrix(6, 6);
@@ -455,7 +453,6 @@ public class DruckerPrager extends ElastoPlasticMaterial {
     return x;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
@@ -464,7 +461,6 @@ public class DruckerPrager extends ElastoPlasticMaterial {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
     if (a instanceof VonMisesConstModel) {
@@ -477,7 +473,6 @@ public class DruckerPrager extends ElastoPlasticMaterial {
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getBulkModulus() { // Bulk Modulus - M�dulo Volum�trico
     return 0;

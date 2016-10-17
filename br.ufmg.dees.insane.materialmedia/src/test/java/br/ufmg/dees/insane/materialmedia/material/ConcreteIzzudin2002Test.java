@@ -43,7 +43,6 @@ public class ConcreteIzzudin2002Test extends TestCase {
   private IMatrix ep1;
   private IMatrix ep2;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     mat = new ConcreteIzzudin2002();

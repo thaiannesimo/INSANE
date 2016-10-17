@@ -461,7 +461,6 @@ public class MfreeParametric extends SolidMech {
     return e1;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getQlm(Element e) {
     AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
@@ -719,62 +718,52 @@ public class MfreeParametric extends SolidMech {
     return internalForce;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getA(Element e) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getB(Element e) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalA(Element e) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalB(Element e) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTotalA(Element e) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTotalB(Element e) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTotalC(Element e) throws Exception {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getRpmCauchy(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   @SuppressWarnings("unchecked")
   public IMatrix getCpn(Element e) throws Exception {
@@ -873,7 +862,6 @@ public class MfreeParametric extends SolidMech {
     return finalKPM;
   }
 
-  /** {@inheritDoc} */
   @Override
   @SuppressWarnings("unchecked")
   public IMatrix getCpm(Element e) throws Exception {
@@ -1117,7 +1105,6 @@ public class MfreeParametric extends SolidMech {
     return (finalCompCpm);
   }
 
-  /** {@inheritDoc} */
   @Override
   @SuppressWarnings("unchecked")
   public IMatrix getGlm(Element e) throws Exception {
@@ -1327,14 +1314,12 @@ public class MfreeParametric extends SolidMech {
     return (finalCompGlm);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCpmCauchy(Element e) throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Line || am instanceof Plane

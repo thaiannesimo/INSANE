@@ -58,7 +58,6 @@ public class Thickness extends Degeneration {
   /** The generalized strain of the CrossSection. */
   public static final String GENERALIZED_STRAINS = "GENERALIZED_STRAINS";
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountC() throws Exception {
     IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(),
@@ -83,7 +82,6 @@ public class Thickness extends Degeneration {
     return aux;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCt() throws Exception {
     IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(),
@@ -103,7 +101,6 @@ public class Thickness extends Degeneration {
     return aux;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountCs() throws Exception {
     IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(),
@@ -123,7 +120,6 @@ public class Thickness extends Degeneration {
     return aux;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector mountDualInternalVariableVector(IVector v) throws Exception {
     IVector generalizedStress = null;
@@ -172,7 +168,6 @@ public class Thickness extends Degeneration {
     return gp;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void update() {
     this.getRepresentation().getPreviousVariables().put(Thickness.GENERALIZED_STRAINS,
@@ -184,7 +179,6 @@ public class Thickness extends Degeneration {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public void init() {
     this.getRepresentation().setConstitutiveVariables(new HashMap<Object, Object>(1));
@@ -213,13 +207,11 @@ public class Thickness extends Degeneration {
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public HashMap<String, Double> getDegenerationValues() {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setDegenerationValues(String key, double d) {
 

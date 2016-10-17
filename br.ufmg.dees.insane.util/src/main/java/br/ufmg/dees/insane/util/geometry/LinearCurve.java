@@ -75,7 +75,6 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
     return pEnd;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setNParts(int np) {
     super.setNParts(np);

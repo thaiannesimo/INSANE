@@ -44,7 +44,6 @@ public class DiscreteKirchhoffQuadrilateralShell extends PlaneShell {
     super.setPlateAnalysisModel(new DiscreteKirchhoffQuadrilateralPlate());
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     String[] dLabels = { "GeneralizedStress_Nxx", "GeneralizedStress_Nyy", "GeneralizedStress_Nxy",
@@ -52,7 +51,6 @@ public class DiscreteKirchhoffQuadrilateralShell extends PlaneShell {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "DiscreteKirchhoffQuadrilateralShell";

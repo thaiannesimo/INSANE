@@ -48,7 +48,6 @@ public class EdgeStateVisualizable extends EdgeVisualizable implements Visualiza
     setDefault();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setDefault() {
     this.setColor(Color.RED);

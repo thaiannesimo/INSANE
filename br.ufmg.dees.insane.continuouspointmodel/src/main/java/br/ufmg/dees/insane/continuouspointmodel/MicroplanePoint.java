@@ -49,25 +49,21 @@ public abstract class MicroplanePoint extends ContinuousPointModel implements Se
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix m) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
     return this.toTensor(a);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector expandVector(IVector a) {
     return a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector reducedVector(IVector a) {
     return a;
@@ -125,23 +121,18 @@ public abstract class MicroplanePoint extends ContinuousPointModel implements Se
     return t;
   }
 
-  /** {@inheritDoc} */
   @Override
   public abstract int getNumberOfInternalVariables();
 
-  /** {@inheritDoc} */
   @Override
   public abstract int getNumberOfDualInternalVariables();
 
-  /** {@inheritDoc} */
   @Override
   public abstract String[] getInternalVariablesLabels();
 
-  /** {@inheritDoc} */
   @Override
   public abstract String[] getDualInternalVariablesLabels();
 
-  /** {@inheritDoc} */
   @Override
   public abstract String getLabel();
 }

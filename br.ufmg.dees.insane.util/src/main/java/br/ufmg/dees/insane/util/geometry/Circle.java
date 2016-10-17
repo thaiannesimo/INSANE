@@ -111,7 +111,6 @@ public class Circle extends Curve implements Serializable {
     pStart = start;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setNParts(int np) {
     super.setNParts(np);

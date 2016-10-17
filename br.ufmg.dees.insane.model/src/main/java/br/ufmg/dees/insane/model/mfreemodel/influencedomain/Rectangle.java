@@ -94,13 +94,11 @@ public class Rectangle extends Tensorial {
   // side.setElement(1, sideY);
   // }
 
-  /** {@inheritDoc} */
   @Override
   public double getSideZ() {
     return 0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setSideZ(double sideZ) {
 

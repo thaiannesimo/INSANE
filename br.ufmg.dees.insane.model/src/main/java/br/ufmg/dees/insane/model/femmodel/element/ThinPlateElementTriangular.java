@@ -52,7 +52,6 @@ public class ThinPlateElementTriangular extends ThinPlateElement {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public void initDegenerations() {
     int k = 1;
@@ -73,7 +72,6 @@ public class ThinPlateElementTriangular extends ThinPlateElement {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getCartesianPointCoords(double[] point) {
     Shape shp = new T3();
@@ -84,7 +82,6 @@ public class ThinPlateElementTriangular extends ThinPlateElement {
     return pointCoords;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
     TriangularLagrangeanExtrapolation2D extra = new TriangularLagrangeanExtrapolation2D(natCoords, value);

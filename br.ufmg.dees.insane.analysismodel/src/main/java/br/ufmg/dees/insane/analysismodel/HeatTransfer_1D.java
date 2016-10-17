@@ -40,39 +40,33 @@ public class HeatTransfer_1D extends HeatTransferAM {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "HeatTransfer_1D";
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 1;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 1;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     String[] dLabels = { "dT/dx" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     String[] dLabels = { "qx" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     int n = this.getDominion();
@@ -82,13 +76,11 @@ public class HeatTransfer_1D extends HeatTransferAM {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 1;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix invertJacobian(IMatrix jac) {
     IMatrix b = new IMatrix(1, 1);
@@ -96,7 +88,6 @@ public class HeatTransfer_1D extends HeatTransferAM {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     return (gps.getArea());

@@ -401,7 +401,6 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   protected ArrayList<Degeneration> getValidDegenerationsFromINSANE() {
     ArrayList<Degeneration> degenerationsList = Degeneration.getCombinables(this.getAnalysisModel());
@@ -526,7 +525,6 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<String> getUsedMaterialsList() {
     ArrayList<String> keysDegenerations = new ArrayList<String>();

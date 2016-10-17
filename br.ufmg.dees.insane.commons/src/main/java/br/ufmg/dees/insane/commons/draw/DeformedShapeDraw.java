@@ -73,7 +73,6 @@ public class DeformedShapeDraw extends Draw {
     this.vf = vf;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void draw(GL2 gl) {
     // ArrayList<Point> pointsView = this.toView(computeDeformedDraw());
@@ -147,7 +146,6 @@ public class DeformedShapeDraw extends Draw {
   // return pointsView;
   // }
 
-  /** {@inheritDoc} */
   @Override
   public Rectangle getBounds() {
     return null;

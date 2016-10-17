@@ -69,7 +69,6 @@ public class HpCloudParametricSCNI extends HpCloudParametric {
     // TODO Auto-generated constructor stub
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getC(Element e) throws Exception {
     IMatrix b = (IMatrix) e.getDegenerations().get(0).getMeshFreeValues().get(Degeneration.INTERNAL_VAR_OPERATOR);
@@ -131,7 +130,6 @@ public class HpCloudParametricSCNI extends HpCloudParametric {
     return aux;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getE(Element e) {
     IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
