@@ -80,13 +80,11 @@ public class NodalContourSelectionCommand implements Command {
         keysString[k] = keys.get(k);
       }
 
-      ContoursNodalResultsSelectionDialog dlg = new ContoursNodalResultsSelectionDialog(parent,
-          keysString);
+      ContoursNodalResultsSelectionDialog dlg = new ContoursNodalResultsSelectionDialog(parent, keysString);
       dlg.setPostpModel(this.postpModel);
     } else {
       String message = "Select a Frame!";
-      JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message",
-          JOptionPane.ERROR_MESSAGE);
+      JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
     }
   }
 

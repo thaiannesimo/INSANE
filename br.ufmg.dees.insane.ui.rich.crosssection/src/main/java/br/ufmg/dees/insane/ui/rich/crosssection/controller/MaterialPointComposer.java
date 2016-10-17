@@ -48,194 +48,200 @@ import java.util.Locale;
 
 /**
  * This is the material point composer.
+ * 
  * @author Débora Cordeiro
  * @since 2008
  */
 public class MaterialPointComposer implements Composable {
 
-	private ArrayList<PointDraw> pointDrawList;
-	private MaterialPointVisualizable materialPointVisualizable;
-	private DiscreteCrossSectionModel model;
-	private IView view;
-	private GLUT glut = new GLUT();
+  private ArrayList<PointDraw> pointDrawList;
+  private MaterialPointVisualizable materialPointVisualizable;
+  private DiscreteCrossSectionModel model;
+  private IView view;
+  private GLUT glut = new GLUT();
 
-	/**
-	 * The Constructor method for this class.
-	 * @param view the view
-	 * @param model the discrete model
-	 */
-	public MaterialPointComposer(DiscreteCrossSectionView view, DiscreteCrossSectionModel model) {
-		this.view = view;
-		this.materialPointVisualizable = ((DiscreteCrossSectionViewState) view.getViewState()).getMaterialPointVisualizable();
-		this.model = model;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param view the view
+   * @param model the discrete model
+   */
+  public MaterialPointComposer(DiscreteCrossSectionView view, DiscreteCrossSectionModel model) {
+    this.view = view;
+    this.materialPointVisualizable = ((DiscreteCrossSectionViewState) view.getViewState())
+        .getMaterialPointVisualizable();
+    this.model = model;
+  }
 
-	/** {@inheritDoc} */
-	public void compose() {
+  /** {@inheritDoc} */
+  public void compose() {
 
-		pointDrawList = new ArrayList<PointDraw>();
+    pointDrawList = new ArrayList<PointDraw>();
 
-		int size = model.getDiscreteDataStructure().getFacesList().size();
+    int size = model.getDiscreteDataStructure().getFacesList().size();
 
-		for (int i = 0; i < size; i++) {
-			IPoint3d p = (IPoint3d) model.getDiscreteDataStructure().getFacesList().get(i).getValue("point");
-			PointDraw pD = new PointDraw(p);
-			pD.setRepresents(p);
-			pointDrawList.add(pD);
-		}
-	}
+    for (int i = 0; i < size; i++) {
+      IPoint3d p = (IPoint3d) model.getDiscreteDataStructure().getFacesList().get(i).getValue("point");
+      PointDraw pD = new PointDraw(p);
+      pD.setRepresents(p);
+      pointDrawList.add(pD);
+    }
+  }
 
-	/** {@inheritDoc} */
-	public boolean contains(IPoint3d arg0) {
-		// TODO Auto-generated method stub
-		return false;
-	}
+  /** {@inheritDoc} */
+  public boolean contains(IPoint3d arg0) {
+    // TODO Auto-generated method stub
+    return false;
+  }
 
-	/** {@inheritDoc} */
-	public String getLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  /** {@inheritDoc} */
+  public String getLabel() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	/** {@inheritDoc} */
-	public void select(Point arg0) {
-		// TODO Auto-generated method stub
+  /** {@inheritDoc} */
+  public void select(Point arg0) {
+    // TODO Auto-generated method stub
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void select(IPoint3d arg0) {
-		// TODO Auto-generated method stub
+  /** {@inheritDoc} */
+  public void select(IPoint3d arg0) {
+    // TODO Auto-generated method stub
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void selectAll() {
-		// TODO Auto-generated method stub
+  /** {@inheritDoc} */
+  public void selectAll() {
+    // TODO Auto-generated method stub
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void display(GLAutoDrawable drawable) {
-		GL2 gl = drawable.getGL().getGL2();
-		double dx = (Double) model.getDiscreteDataStructure().getFacesList().get(0).getValue("dx");
-		double dy = (Double) model.getDiscreteDataStructure().getFacesList().get(0).getValue("dy");
+  /** {@inheritDoc} */
+  public void display(GLAutoDrawable drawable) {
+    GL2 gl = drawable.getGL().getGL2();
+    double dx = (Double) model.getDiscreteDataStructure().getFacesList().get(0).getValue("dx");
+    double dy = (Double) model.getDiscreteDataStructure().getFacesList().get(0).getValue("dy");
 
-		for (int i = 0; i < pointDrawList.size(); i++) {
-			PointDraw pD = pointDrawList.get(i);
-			pD.setColor(materialPointVisualizable.getColor());
-			pD.setSize(1);
-			pD.draw(gl);
+    for (int i = 0; i < pointDrawList.size(); i++) {
+      PointDraw pD = pointDrawList.get(i);
+      pD.setColor(materialPointVisualizable.getColor());
+      pD.setSize(1);
+      pD.draw(gl);
 
-			if (materialPointVisualizable.isLabelOn()) {
-				double x = ((IPoint3d) model.getDiscreteDataStructure().getFacesList().get(i).getValue("point")).getX();
-				double y = ((IPoint3d) model.getDiscreteDataStructure().getFacesList().get(i).getValue("point")).getY();
-				double z = ((IPoint3d) model.getDiscreteDataStructure().getFacesList().get(i).getValue("point")).getZ();
-				gl.glRasterPos3d(x - dx / 3, y - dy / 3, z);
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + (i + 1));
-			}
+      if (materialPointVisualizable.isLabelOn()) {
+        double x = ((IPoint3d) model.getDiscreteDataStructure().getFacesList().get(i).getValue("point")).getX();
+        double y = ((IPoint3d) model.getDiscreteDataStructure().getFacesList().get(i).getValue("point")).getY();
+        double z = ((IPoint3d) model.getDiscreteDataStructure().getFacesList().get(i).getValue("point")).getZ();
+        gl.glRasterPos3d(x - dx / 3, y - dy / 3, z);
+        glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + (i + 1));
+      }
 
-		}
+    }
 
-		if (materialPointVisualizable.isCoordsOn()) {
-			for (int j = 0; j < pointDrawList.size(); j++) {
+    if (materialPointVisualizable.isCoordsOn()) {
+      for (int j = 0; j < pointDrawList.size(); j++) {
 
-				double x = ((IPoint3d) model.getDiscreteDataStructure().getFacesList().get(j).getValue("point")).getX();
-				double y = ((IPoint3d) model.getDiscreteDataStructure().getFacesList().get(j).getValue("point")).getY();
-				double z = ((IPoint3d) model.getDiscreteDataStructure().getFacesList().get(j).getValue("point")).getZ();
+        double x = ((IPoint3d) model.getDiscreteDataStructure().getFacesList().get(j).getValue("point")).getX();
+        double y = ((IPoint3d) model.getDiscreteDataStructure().getFacesList().get(j).getValue("point")).getY();
+        double z = ((IPoint3d) model.getDiscreteDataStructure().getFacesList().get(j).getValue("point")).getZ();
 
-				NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-				numberFormat.setMaximumFractionDigits(3);
+        NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+        numberFormat.setMaximumFractionDigits(3);
 
-				gl.glRasterPos3f((float) (x - dx / 3), (float) (y + dy / 3), (float) z);
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
-			}
-		}
+        gl.glRasterPos3f((float) (x - dx / 3), (float) (y + dy / 3), (float) z);
+        glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10,
+            "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
+      }
+    }
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void setIsOn(boolean arg0) {
-		// TODO Auto-generated method stub
+  /** {@inheritDoc} */
+  public void setIsOn(boolean arg0) {
+    // TODO Auto-generated method stub
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void unSelectAll() {
-		// TODO Auto-generated method stub
+  /** {@inheritDoc} */
+  public void unSelectAll() {
+    // TODO Auto-generated method stub
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void setVisualizable(Visualizable arg0) {
+  /** {@inheritDoc} */
+  public void setVisualizable(Visualizable arg0) {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public Visualizable getVisualizable() {
-		return materialPointVisualizable;
-	}
+  /** {@inheritDoc} */
+  public Visualizable getVisualizable() {
+    return materialPointVisualizable;
+  }
 
-	/** {@inheritDoc} */
-	public boolean isOn() {
-		// TODO Auto-generated method stub
-		return false;
-	}
+  /** {@inheritDoc} */
+  public boolean isOn() {
+    // TODO Auto-generated method stub
+    return false;
+  }
 
-	/**
-	 * @return the model
-	 */
-	public DiscreteCrossSectionModel getModel() {
-		return model;
-	}
+  /**
+   * @return the model
+   */
+  public DiscreteCrossSectionModel getModel() {
+    return model;
+  }
 
-	/**
-	 * @param model the model to set
-	 */
-	public void setModel(DiscreteCrossSectionModel model) {
-		this.model = model;
-	}
+  /**
+   * @param model the model to set
+   */
+  public void setModel(DiscreteCrossSectionModel model) {
+    this.model = model;
+  }
 
-	/** {@inheritDoc} */
-	public void deSelectAll() {
-		// TODO Auto-generated method stub
+  /** {@inheritDoc} */
+  public void deSelectAll() {
+    // TODO Auto-generated method stub
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void removeAll() {
-		pointDrawList = new ArrayList<PointDraw>();
+  /** {@inheritDoc} */
+  public void removeAll() {
+    pointDrawList = new ArrayList<PointDraw>();
 
-	}
+  }
 
-	/**
-	 * Sets the crossSection's data structure.
-	 * @param dataStructure the {@link HalfEdgeDataStructure}
-	 */
-	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+  /**
+   * Sets the crossSection's data structure.
+   * 
+   * @param dataStructure the {@link HalfEdgeDataStructure}
+   */
+  public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 
-	}
+  }
 
-	/**
-	 * Gets the crossSection's data structure.
-	 * @return this.crossSection.getDataStructure()
-	 */
-	public HalfEdgeDataStructure getDataStructure() {
-		return this.model.getDiscreteDataStructure();
-	}
+  /**
+   * Gets the crossSection's data structure.
+   * 
+   * @return this.crossSection.getDataStructure()
+   */
+  public HalfEdgeDataStructure getDataStructure() {
+    return this.model.getDiscreteDataStructure();
+  }
 
-	/**
-	 * @return the view
-	 */
-	public IView getView() {
-		return view;
-	}
+  /**
+   * @return the view
+   */
+  public IView getView() {
+    return view;
+  }
 
-	/**
-	 * @param view the view to set
-	 */
-	public void setView(IView view) {
-		this.view = view;
-	}
+  /**
+   * @param view the view to set
+   */
+  public void setView(IView view) {
+    this.view = view;
+  }
 
 }

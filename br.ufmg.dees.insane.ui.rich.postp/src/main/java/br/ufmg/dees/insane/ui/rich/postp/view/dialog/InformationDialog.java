@@ -174,15 +174,14 @@ public class InformationDialog extends JDialog {
       text += "  " + "Node: " + vertex.getId() + "\n";
       text += "\n";
       text += "  " + "Coords: \n";
-      text += "  " + "X: " + vertex.getCoords().getX() + "\n" + "  " + "Y: "
-          + vertex.getCoords().getY() + "\n" + "  " + "Z: " + vertex.getCoords().getZ() + "\n";
+      text += "  " + "X: " + vertex.getCoords().getX() + "\n" + "  " + "Y: " + vertex.getCoords().getY() + "\n" + "  "
+          + "Z: " + vertex.getCoords().getZ() + "\n";
       text += "\n";
       text += "  " + "Values:\n";
       text += "  " + "Number of Values: " + (vertex.getKeys().size()) + "\n";
 
       for (int i = 0; i < vertex.getKeys().size(); i++) {
-        text += "  " + vertex.getKeys().get(i) + ": " + vertex.getValue(vertex.getKeys().get(i))
-            + "\n";
+        text += "  " + vertex.getKeys().get(i) + ": " + vertex.getValue(vertex.getKeys().get(i)) + "\n";
       }
 
       textArea.setText(text);

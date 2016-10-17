@@ -40,8 +40,7 @@ import java.io.Serializable;
  * 
  * @author Debora Cordeiro
  */
-public class CircularCrossSectionGeometricModel extends CrossSectionGeometricModel
-    implements Serializable {
+public class CircularCrossSectionGeometricModel extends CrossSectionGeometricModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
 

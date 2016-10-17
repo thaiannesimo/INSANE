@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -31,52 +32,51 @@ import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceDiscreteCrossSe
 
 import javax.swing.JInternalFrame;
 
-/** 
+/**
  * @author Débora Cordeiro
  *
  */
 public class ExportCrossSectionCommand implements Command {
-	
-	private InternalInterfaceDiscreteCrossSection intFrame;
-	
-	
-	/**
-	 * The constructor.
-	 * @param intFrame the intFrame the InternalInterfaceDiscreteCrossSection
-	 */
-	public ExportCrossSectionCommand(InternalInterfaceDiscreteCrossSection intFrame) {
-		this.intFrame = intFrame;
-	}   
 
-	/**
-	 * 
-	 */
-	public void execute() {
-		
-		intFrame.getModelCrossSection().getDiscreteDataStructure();
-		intFrame.getCombinable().addDegeneration(intFrame.getModelName(), "CrossSection", intFrame.getModelCrossSection().getTranslatedDataStructure());
-		
-		try {
-			JInternalFrame auxFrame = ((InsaneInterface) intFrame.getOwner()).getInternalFrame("InternalInterfaceAttributes");
-			auxFrame.toFront();
-		} catch (Exception e) {
-			
-		}
-		
-	}
-	
+  private InternalInterfaceDiscreteCrossSection intFrame;
 
-	/** {@inheritDoc} */
-	public void redo() {
-		// TODO Auto-generated method stub
-		
-	}
+  /**
+   * The constructor.
+   * 
+   * @param intFrame the intFrame the InternalInterfaceDiscreteCrossSection
+   */
+  public ExportCrossSectionCommand(InternalInterfaceDiscreteCrossSection intFrame) {
+    this.intFrame = intFrame;
+  }
 
+  /**
+   * 
+   */
+  public void execute() {
 
-	/** {@inheritDoc} */
-	public void undo() {
-		// TODO Auto-generated method stub
-		
-	}
+    intFrame.getModelCrossSection().getDiscreteDataStructure();
+    intFrame.getCombinable().addDegeneration(intFrame.getModelName(), "CrossSection",
+        intFrame.getModelCrossSection().getTranslatedDataStructure());
+
+    try {
+      JInternalFrame auxFrame = ((InsaneInterface) intFrame.getOwner()).getInternalFrame("InternalInterfaceAttributes");
+      auxFrame.toFront();
+    } catch (Exception e) {
+
+    }
+
+  }
+
+  /** {@inheritDoc} */
+  public void redo() {
+    // TODO Auto-generated method stub
+
+  }
+
+  /** {@inheritDoc} */
+  public void undo() {
+    // TODO Auto-generated method stub
+
+  }
 
 }

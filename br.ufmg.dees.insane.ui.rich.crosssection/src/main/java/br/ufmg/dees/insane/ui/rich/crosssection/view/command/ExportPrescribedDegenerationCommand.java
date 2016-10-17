@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -36,71 +37,74 @@ import java.util.HashMap;
 
 import javax.swing.JInternalFrame;
 
-/** 
+/**
  * @author Débora Cordeiro
  *
  */
 public class ExportPrescribedDegenerationCommand implements Command {
-	
-	private InternalInterfaceCrossSection intFrame;
-	
-	
-	/**
-	 * The constructor.
-	 * @param intFrame the intFrame the InternalInterfaceDiscreteCrossSection
-	 */
-	public ExportPrescribedDegenerationCommand(InternalInterfaceCrossSection intFrame) {
-		this.intFrame = intFrame;
-	}   
 
-	/**
-	 * 
-	 */
-	@SuppressWarnings("unchecked")
-	public void execute() {
-		
-		HashMap<String, Object> map = (HashMap<String, Object>) intFrame.getCombinable().getValidDegenerationMap("PrescribedDegeneration");
-					
-		HashMap<String, Double> degValues = ((CrossSectionController) ((IView) intFrame.getView()).getController()).getCrossSection().calculateProperties();
-		
-		map.put("AREA", degValues.get("AREA"));
-		map.put("INERTIA_X", degValues.get("Icz"));
-		map.put("INERTIA_y", degValues.get("Icy"));
-		map.put("INERTIA_Z", degValues.get("Icx"));
-		map.put("HEIGHT", 0.0);
-		map.put("THICKNESS", 0.0);
-		map.put("FORM_FACTOR_Y", degValues.get("FormFactorY"));
-		map.put("FORM_FACTOR_Z", 0.0);		
-		map.put("PRODUCT_OF_INERTIA_YZ", degValues.get("Icxy"));
-		map.put("MATERIAL", ((CrossSectionController) ((IView) intFrame.getView()).getController()).getCrossSection().getDataStructure().getFacesList().getFirst().getValue("materialLabel"));		
-		map.put("DiscreteDataStructure", ((CrossSectionController) ((IView) intFrame.getView()).getController()).getCrossSection().discretize(30, 30));
-		map.put("Centroid", new IPoint3d(degValues.get("xc"), degValues.get("yc"), 0.0));
-		intFrame.getCombinable().addDegeneration(intFrame.getModelName(), "PrescribedDegenerationWithEditor", map);
-		
-		intFrame.getCombinable().setMaterialAtDegeneration(intFrame.getModelName(), "PrescribedDegeneration", (String) ((CrossSectionController) ((IView) intFrame.getView()).getController()).getCrossSection().getDataStructure().getFacesList().getFirst().getValue("materialLabel"));
-		
-		try {
-			JInternalFrame auxFrame = ((InsaneInterface) intFrame.getOwner()).getInternalFrame("InternalInterfaceAttributes");
-			auxFrame.toFront();
-		} catch (Exception e) {
-			
-		}
-		
-		
-	}
-	
+  private InternalInterfaceCrossSection intFrame;
 
-	/** {@inheritDoc} */
-	public void redo() {
-		// TODO Auto-generated method stub
-		
-	}
+  /**
+   * The constructor.
+   * 
+   * @param intFrame the intFrame the InternalInterfaceDiscreteCrossSection
+   */
+  public ExportPrescribedDegenerationCommand(InternalInterfaceCrossSection intFrame) {
+    this.intFrame = intFrame;
+  }
 
+  /**
+   * 
+   */
+  @SuppressWarnings("unchecked")
+  public void execute() {
 
-	/** {@inheritDoc} */
-	public void undo() {
-		// TODO Auto-generated method stub
-		
-	}
+    HashMap<String, Object> map = (HashMap<String, Object>) intFrame.getCombinable()
+        .getValidDegenerationMap("PrescribedDegeneration");
+
+    HashMap<String, Double> degValues = ((CrossSectionController) ((IView) intFrame.getView()).getController())
+        .getCrossSection().calculateProperties();
+
+    map.put("AREA", degValues.get("AREA"));
+    map.put("INERTIA_X", degValues.get("Icz"));
+    map.put("INERTIA_y", degValues.get("Icy"));
+    map.put("INERTIA_Z", degValues.get("Icx"));
+    map.put("HEIGHT", 0.0);
+    map.put("THICKNESS", 0.0);
+    map.put("FORM_FACTOR_Y", degValues.get("FormFactorY"));
+    map.put("FORM_FACTOR_Z", 0.0);
+    map.put("PRODUCT_OF_INERTIA_YZ", degValues.get("Icxy"));
+    map.put("MATERIAL", ((CrossSectionController) ((IView) intFrame.getView()).getController()).getCrossSection()
+        .getDataStructure().getFacesList().getFirst().getValue("materialLabel"));
+    map.put("DiscreteDataStructure",
+        ((CrossSectionController) ((IView) intFrame.getView()).getController()).getCrossSection().discretize(30, 30));
+    map.put("Centroid", new IPoint3d(degValues.get("xc"), degValues.get("yc"), 0.0));
+    intFrame.getCombinable().addDegeneration(intFrame.getModelName(), "PrescribedDegenerationWithEditor", map);
+
+    intFrame.getCombinable().setMaterialAtDegeneration(intFrame.getModelName(), "PrescribedDegeneration",
+        (String) ((CrossSectionController) ((IView) intFrame.getView()).getController()).getCrossSection()
+            .getDataStructure().getFacesList().getFirst().getValue("materialLabel"));
+
+    try {
+      JInternalFrame auxFrame = ((InsaneInterface) intFrame.getOwner()).getInternalFrame("InternalInterfaceAttributes");
+      auxFrame.toFront();
+    } catch (Exception e) {
+
+    }
+
+  }
+
+  /** {@inheritDoc} */
+  public void redo() {
+    // TODO Auto-generated method stub
+
+  }
+
+  /** {@inheritDoc} */
+  public void undo() {
+    // TODO Auto-generated method stub
+
+  }
 
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -115,8 +116,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
    * @param parent The InternalInterfaceAttributes
    * @param vertexList ArrayList of Vertex
    */
-  public NodeAttributesDialog(/* General */InternalInterfaceAttributes parent,
-      LinkedList<Vertex> vertexList) {
+  public NodeAttributesDialog(/* General */InternalInterfaceAttributes parent, LinkedList<Vertex> vertexList) {
     this.intFrame = parent;
     this.vertexList = vertexList;
     this.combinable = intFrame.getCombinable();
@@ -150,8 +150,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     this.setDimensionComponent(tabbedPane, new Dimension(480, 215));
     tabbedPane.add(bundle.getString("dlgNodeAttr_msg1"), getTabRestraints());
     tabbedPane.add(bundle.getString("dlgNodeAttr_msg2"), getTabSprings());
-    if (!(combinable instanceof FramedStaticLinearAnalysis)
-        && !(combinable instanceof PlaneStaticAnalysis)
+    if (!(combinable instanceof FramedStaticLinearAnalysis) && !(combinable instanceof PlaneStaticAnalysis)
         && !(combinable instanceof PlateStaticLinearAnalysis)) {
       tabbedPane.add(bundle.getString("dlgNodeAttr_msg3"), getTabMass());
       tabbedPane.add(bundle.getString("dlgNodeAttr_msg4"), getTabConstraints());
@@ -162,8 +161,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
       tabbedPane.add(bundle.getString("dlgNodeAttr_msg6"), getTabAngle());
     }
 
-    if (!(combinable instanceof FramedStaticLinearAnalysis)
-        && !(combinable instanceof PlaneStaticAnalysis)
+    if (!(combinable instanceof FramedStaticLinearAnalysis) && !(combinable instanceof PlaneStaticAnalysis)
         && !(combinable instanceof PlateStaticLinearAnalysis)) {
       tabbedPane.add(bundle.getString("dlgNodeAttr_msg44"), getTabEnrichment());
     }
@@ -192,8 +190,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
     JPanel elemAnalysisPanel = new JPanel();
     elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    elemAnalysisPanel
-        .setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
+    elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
     this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
 
     JLabel label = new JLabel(combinable.getAnalysisModelLabel());
@@ -216,21 +213,17 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     panelRestraints.setLayout(new BoxLayout(panelRestraints, BoxLayout.X_AXIS));
     this.setDimensionComponent(panelRestraints, new Dimension(w, 190));
 
-    ImageIcon img = new ImageIcon(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
+    ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
     panelRestraints.add(getImagePanel(img));
 
-    tableRestraints = new TwoPanelsTable(panelRestraints, leftList,
-        TwoPanelsTable.COMPONENT_JCHECKBOX, 200);
-    tableRestraints.setHeader(bundle2.getString("dlgNodeAttRestraintDirection"),
-        bundle2.getString("value"));
+    tableRestraints = new TwoPanelsTable(panelRestraints, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX, 200);
+    tableRestraints.setHeader(bundle2.getString("dlgNodeAttRestraintDirection"), bundle2.getString("value"));
     tableRestraints.setColors(Color.BLACK, Color.GREEN);
     tableRestraints.enable();
 
     for (int i = 0; i < leftList.size(); i++) {
       try {
-        if ((Boolean) dataStructure.getVertex(vertexList.get(0).getId())
-            .getValue("RESTRAINTS-" + leftList.get(i))) {
+        if ((Boolean) dataStructure.getVertex(vertexList.get(0).getId()).getValue("RESTRAINTS-" + leftList.get(i))) {
           tableRestraints.setComponentValue(i, true);
         } else {
           tableRestraints.setComponentValue(i, false);
@@ -255,24 +248,21 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     panelSprings.setLayout(new BoxLayout(panelSprings, BoxLayout.X_AXIS));
     this.setDimensionComponent(panelSprings, new Dimension(w, 190));
 
-    ImageIcon img = new ImageIcon(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeSpringIcon1.gif"));
+    ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeSpringIcon1.gif"));
     panelSprings.add(getImagePanel(img));
 
-    tableSprings = new TwoPanelsTable(panelSprings, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD,
-        200);
-    tableSprings.setHeader(bundle2.getString("dlgNodeAttSpringDirection"),
-        bundle2.getString("value"));
+    tableSprings = new TwoPanelsTable(panelSprings, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD, 200);
+    tableSprings.setHeader(bundle2.getString("dlgNodeAttSpringDirection"), bundle2.getString("value"));
     tableSprings.setColors(Color.BLACK, Color.GREEN);
     tableSprings.enable();
 
     for (int i = 0; i < leftList.size(); i++) {
-      if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("SPRING-" + leftList.get(i))
-          + "").equals("null")) {
+      if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("SPRING-" + leftList.get(i)) + "")
+          .equals("null")) {
         tableSprings.setComponentValue(i, "0.0");
       } else {
-        tableSprings.setComponentValue(i, (dataStructure.getVertex(vertexList.get(0).getId())
-            .getValue("SPRING-" + leftList.get(i))));
+        tableSprings.setComponentValue(i,
+            (dataStructure.getVertex(vertexList.get(0).getId()).getValue("SPRING-" + leftList.get(i))));
       }
     }
 
@@ -291,8 +281,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     panelPreDisp.setLayout(new BoxLayout(panelPreDisp, BoxLayout.X_AXIS));
     this.setDimensionComponent(panelPreDisp, new Dimension(w, 190));
 
-    ImageIcon img = new ImageIcon(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PreDisp-NOVO.gif"));
+    ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PreDisp-NOVO.gif"));
     panelPreDisp.add(getImagePanel(img));
 
     tablePre = new TwoPanelsTable(panelPreDisp, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD, 200);
@@ -301,12 +290,12 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     tablePre.enable();
 
     for (int i = 0; i < leftList.size(); i++) {
-      if ((dataStructure.getVertex(vertexList.get(0).getId())
-          .getValue("PREDISPLACEMENT-" + leftList.get(i)) + "").equals("null")) {
+      if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("PREDISPLACEMENT-" + leftList.get(i)) + "")
+          .equals("null")) {
         tablePre.setComponentValue(i, "0.0");
       } else {
-        tablePre.setComponentValue(i, (dataStructure.getVertex(vertexList.get(0).getId())
-            .getValue("PREDISPLACEMENT-" + leftList.get(i))));
+        tablePre.setComponentValue(i,
+            (dataStructure.getVertex(vertexList.get(0).getId()).getValue("PREDISPLACEMENT-" + leftList.get(i))));
       }
     }
 
@@ -325,8 +314,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     panelMass.setLayout(new BoxLayout(panelMass, BoxLayout.X_AXIS));
     this.setDimensionComponent(panelMass, new Dimension(w, 190));
 
-    ImageIcon img = new ImageIcon(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     panelMass.add(getImagePanel(img));
 
     tableMass = new TwoPanelsTable(panelMass, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD, 200);
@@ -335,12 +323,12 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     tableMass.enable();
 
     for (int i = 0; i < leftList.size(); i++) {
-      if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("MASS-" + leftList.get(i))
-          + "").equals("null")) {
+      if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("MASS-" + leftList.get(i)) + "")
+          .equals("null")) {
         tableMass.setComponentValue(i, "0.0");
       } else {
-        tableMass.setComponentValue(i, (dataStructure.getVertex(vertexList.get(0).getId())
-            .getValue("MASS-" + leftList.get(i))));
+        tableMass.setComponentValue(i,
+            (dataStructure.getVertex(vertexList.get(0).getId()).getValue("MASS-" + leftList.get(i))));
       }
     }
 
@@ -359,24 +347,21 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     panelConstraints.setLayout(new BoxLayout(panelConstraints, BoxLayout.X_AXIS));
     this.setDimensionComponent(panelConstraints, new Dimension(w, 190));
 
-    ImageIcon img = new ImageIcon(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     panelConstraints.add(getImagePanel(img));
 
-    tableConstraints = new TwoPanelsTable(panelConstraints, leftList,
-        TwoPanelsTable.COMPONENT_JTEXTFIELD, 200);
-    tableConstraints.setHeader(bundle2.getString("dlgNodeAttConstraintDirection"),
-        bundle2.getString("value"));
+    tableConstraints = new TwoPanelsTable(panelConstraints, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD, 200);
+    tableConstraints.setHeader(bundle2.getString("dlgNodeAttConstraintDirection"), bundle2.getString("value"));
     tableConstraints.setColors(Color.BLACK, Color.GREEN);
     tableConstraints.enable();
 
     for (int i = 0; i < leftList.size(); i++) {
-      if ((dataStructure.getVertex(vertexList.get(0).getId())
-          .getValue("CONSTRAINT-" + leftList.get(i)) + "").equals("null")) {
+      if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("CONSTRAINT-" + leftList.get(i)) + "")
+          .equals("null")) {
         tableConstraints.setComponentValue(i, "0.0");
       } else {
-        tableConstraints.setComponentValue(i, (dataStructure.getVertex(vertexList.get(0).getId())
-            .getValue("CONSTRAINT-" + leftList.get(i))));
+        tableConstraints.setComponentValue(i,
+            (dataStructure.getVertex(vertexList.get(0).getId()).getValue("CONSTRAINT-" + leftList.get(i))));
       }
     }
 
@@ -395,8 +380,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     panelAngle.setLayout(new BoxLayout(panelAngle, BoxLayout.X_AXIS));
     this.setDimensionComponent(panelAngle, new Dimension(w, 190));
 
-    ImageIcon img = new ImageIcon(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAngle64-NOVO.gif"));
+    ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAngle64-NOVO.gif"));
     panelAngle.add(getImagePanel(img));
 
     ArrayList<String> list = new ArrayList<String>();
@@ -405,33 +389,26 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     list.add("z / Z");
 
     tableAngles = new TwoPanelsTable(panelAngle, list, TwoPanelsTable.COMPONENT_JTEXTFIELD, 200);
-    tableAngles.setHeader(bundle2.getString("dlgNodeAttAngleDirection"),
-        bundle2.getString("value"));
+    tableAngles.setHeader(bundle2.getString("dlgNodeAttAngleDirection"), bundle2.getString("value"));
     tableAngles.setColors(Color.BLACK, Color.GREEN);
     tableAngles.enable();
 
-    if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-X") + "")
-        .equals("null")) {
+    if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-X") + "").equals("null")) {
       tableAngles.setComponentValue(0, "0.0");
     } else {
-      tableAngles.setComponentValue(0,
-          (dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-X")));
+      tableAngles.setComponentValue(0, (dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-X")));
     }
 
-    if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y") + "")
-        .equals("null")) {
+    if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y") + "").equals("null")) {
       tableAngles.setComponentValue(1, "0.0");
     } else {
-      tableAngles.setComponentValue(1,
-          (dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y")));
+      tableAngles.setComponentValue(1, (dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y")));
     }
 
-    if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Z") + "")
-        .equals("null")) {
+    if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Z") + "").equals("null")) {
       tableAngles.setComponentValue(2, "0.0");
     } else {
-      tableAngles.setComponentValue(2,
-          (dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Z")));
+      tableAngles.setComponentValue(2, (dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Z")));
     }
 
     return panelAngle;
@@ -449,21 +426,17 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     panelEnrichment.setLayout(new BoxLayout(panelEnrichment, BoxLayout.X_AXIS));
     this.setDimensionComponent(panelEnrichment, new Dimension(w, 190));
 
-    ImageIcon img = new ImageIcon(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
+    ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
     panelEnrichment.add(getImagePanel(img));
 
-    tableEnrichment = new TwoPanelsTable(panelEnrichment, leftList,
-        TwoPanelsTable.COMPONENT_JCHECKBOX, 200);
-    tableEnrichment.setHeader(bundle2.getString("dlgNodeAttEnrichmentType"),
-        bundle2.getString("value"));
+    tableEnrichment = new TwoPanelsTable(panelEnrichment, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX, 200);
+    tableEnrichment.setHeader(bundle2.getString("dlgNodeAttEnrichmentType"), bundle2.getString("value"));
     tableEnrichment.setColors(Color.BLACK, Color.GREEN);
     tableEnrichment.enable();
 
     for (int i = 0; i < leftList.size(); i++) {
       try {
-        if ((Boolean) dataStructure.getVertex(vertexList.get(0).getId())
-            .getValue("ENRICHMENT-" + leftList.get(i))) {
+        if ((Boolean) dataStructure.getVertex(vertexList.get(0).getId()).getValue("ENRICHMENT-" + leftList.get(i))) {
           tableEnrichment.setComponentValue(i, true);
         } else {
           tableEnrichment.setComponentValue(i, false);
@@ -490,8 +463,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     this.setDimensionComponent(panelGFEMEnrichment, new Dimension(w, 190));
     ArrayList<String> idEnrichmentsList = combinable.getEnrichmentsKeys();
 
-    ImageIcon img = new ImageIcon(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     panelGFEMEnrichment.add(getImagePanel(img));
 
     JPanel panelC1 = new JPanel();
@@ -516,8 +488,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
       comboCS.setSelectedIndex(0);
     } else {
       if (vertexList.get(0).getValues().containsKey("ENRICHMENT_TYPE")) {
-        comboCS.setSelectedItem(
-            ((EnrichmentType) vertexList.get(0).getValues().get("ENRICHMENT_TYPE")).getLabel());
+        comboCS.setSelectedItem(((EnrichmentType) vertexList.get(0).getValues().get("ENRICHMENT_TYPE")).getLabel());
       } else {
         comboCS.setSelectedItem(0);
       }
@@ -663,8 +634,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
             Double valueP = (Double) tablePre.getComponentValue(j);
             this.vertexList.get(i).setValue("PREDISPLACEMENT-" + direction, valueP);
 
-            if (!(combinable instanceof FramedStaticLinearAnalysis)
-                && !(combinable instanceof PlaneStaticAnalysis)
+            if (!(combinable instanceof FramedStaticLinearAnalysis) && !(combinable instanceof PlaneStaticAnalysis)
                 && !(combinable instanceof PlateStaticLinearAnalysis)) {
               Double valueM = (Double) tableMass.getComponentValue(j);
               this.vertexList.get(i).setValue("MASS-" + direction, valueM);
@@ -696,8 +666,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
         this.dispose();
 
       } catch (NumberFormatException exc) {
-        JOptionPane.showMessageDialog(this, bundle2.getString("dlgNodeAttWarning"),
-            bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this, bundle2.getString("dlgNodeAttWarning"), bundle2.getString("errorMessage"),
+            JOptionPane.ERROR_MESSAGE);
       }
 
     } else if (e.getSource() == btnCancel) {
@@ -718,8 +688,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
         String enrichmentName = (String) this.comboCS.getSelectedItem();
         for (int i = 0; i < vertexList.size(); i++) {
           if (!enrichmentName.equals("No enrichment.")) {
-            this.vertexList.get(i).setValue("ENRICHMENT_TYPE",
-                combinable.getEnrichmentMap().get(enrichmentName));
+            this.vertexList.get(i).setValue("ENRICHMENT_TYPE", combinable.getEnrichmentMap().get(enrichmentName));
           } else {
             if (this.vertexList.get(i).getValues().containsKey("ENRICHMENT_TYPE")) {
               this.vertexList.get(i).getValues().remove("ENRICHMENT_TYPE");

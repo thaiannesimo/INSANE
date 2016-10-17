@@ -65,8 +65,7 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
    * @param elementSize The average size of the sides of the triangular
    *          elements.
    */
-  public DefineGridGenerateMeshDialog(InternalInterfacePlaneMesh parent, boolean modal,
-      double elementSize) {
+  public DefineGridGenerateMeshDialog(InternalInterfacePlaneMesh parent, boolean modal, double elementSize) {
     super(parent.getOwner(), modal);
     clearAll();
     this.intFrame = parent;
@@ -115,8 +114,7 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
     panelCenterDecision = new JPanel();
     panelCenterDecision.setLayout(null);
     panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Refining algorithms",
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelCenterDecision.setBounds(5, 5, 275, 80);
     getContentPane().add(panelCenterDecision);
 
@@ -175,8 +173,7 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
         HalfEdgeDataStructure original = new HalfEdgeDataStructure();
 
         if (controller.getModel().getValues().containsKey("originalDataStructure")) {
-          original = (HalfEdgeDataStructure) controller.getModel()
-              .getValue("originalDataStructure");
+          original = (HalfEdgeDataStructure) controller.getModel().getValue("originalDataStructure");
         } else {
           original = controller.getModel();
         }
@@ -184,8 +181,8 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
         // intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
         controller.deSelectAll();
 
-        GridBasedMeshConstructor meshConstructor = new GridBasedMeshConstructor(controller,
-            original, original.getFacesList().getFirst(), elementSize, hex.isSelected());
+        GridBasedMeshConstructor meshConstructor = new GridBasedMeshConstructor(controller, original,
+            original.getFacesList().getFirst(), elementSize, hex.isSelected());
         Thread threadMesh = new Thread(meshConstructor);
 
         GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);

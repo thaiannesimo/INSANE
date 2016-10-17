@@ -173,8 +173,7 @@ public class MaterialsComposer implements Composable {
 
           this.facesDraw.add(draw);
         } else {
-          LineDraw line = new LineDraw(verticesList.get(0).getCoords(),
-              verticesList.get(1).getCoords());
+          LineDraw line = new LineDraw(verticesList.get(0).getCoords(), verticesList.get(1).getCoords());
           line.setColor(new Color(0, 0, 255));
           this.facesDraw2.add(line);
         }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.controller;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
@@ -76,8 +77,7 @@ public class ElementValuesComposer implements Composable {
 
   /** {@inheritDoc} */
   public void compose() {
-    if (this.view.getViewState().getElementLoadVisualizable().isOn()
-        && !this.view.getViewState().isInAction()) {
+    if (this.view.getViewState().getElementLoadVisualizable().isOn() && !this.view.getViewState().isInAction()) {
       elementValueCompose();
     }
   }
@@ -96,8 +96,7 @@ public class ElementValuesComposer implements Composable {
       // Run trough the elm dual point variable
 
       if (face.getValues().containsKey("POINT_DUAL_VARIABLE-Keys")) {
-        for (int j = 0; j < ((ArrayList<String>) face.getValue("POINT_DUAL_VARIABLE-Keys"))
-            .size(); j++) {
+        for (int j = 0; j < ((ArrayList<String>) face.getValue("POINT_DUAL_VARIABLE-Keys")).size(); j++) {
           String lcKey = ((ArrayList<String>) face.getValue("POINT_DUAL_VARIABLE-Keys")).get(j);
 
           if (face.getKeys().contains(lcKey)) {
@@ -116,8 +115,7 @@ public class ElementValuesComposer implements Composable {
 
       if (face.getValues().containsKey("LINE_DUAL_VARIABLE-Keys")) {
         // Run trough the elm dual line variable
-        for (int j = 0; j < ((ArrayList<String>) face.getValue("LINE_DUAL_VARIABLE-Keys"))
-            .size(); j++) {
+        for (int j = 0; j < ((ArrayList<String>) face.getValue("LINE_DUAL_VARIABLE-Keys")).size(); j++) {
           String lcKey = ((ArrayList<String>) face.getValue("LINE_DUAL_VARIABLE-Keys")).get(j);
 
           if (face.getKeys().contains(lcKey)) {
@@ -135,8 +133,7 @@ public class ElementValuesComposer implements Composable {
 
       if (face.getValues().containsKey("AREA_DUAL_VARIABLE-Keys")) {
         // Run trough the elm dual area variable
-        for (int j = 0; j < ((ArrayList<String>) face.getValue("AREA_DUAL_VARIABLE-Keys"))
-            .size(); j++) {
+        for (int j = 0; j < ((ArrayList<String>) face.getValue("AREA_DUAL_VARIABLE-Keys")).size(); j++) {
           String lcKey = ((ArrayList<String>) face.getValue("AREA_DUAL_VARIABLE-Keys")).get(j);
 
           if (face.getKeys().contains(lcKey)) {
@@ -154,8 +151,7 @@ public class ElementValuesComposer implements Composable {
 
       if (face.getValues().containsKey("VOLUME_DUAL_VARIABLE-Keys")) {
         // Run trough the elm dual volume variable
-        for (int j = 0; j < ((ArrayList<String>) face.getValue("VOLUME_DUAL_VARIABLE-Keys"))
-            .size(); j++) {
+        for (int j = 0; j < ((ArrayList<String>) face.getValue("VOLUME_DUAL_VARIABLE-Keys")).size(); j++) {
           String lcKey = ((ArrayList<String>) face.getValue("VOLUME_DUAL_VARIABLE-Keys")).get(j);
 
           if (face.getKeys().contains(lcKey)) {
@@ -231,8 +227,7 @@ public class ElementValuesComposer implements Composable {
    * @param drawable The jogl drawable.
    */
   private void elementValuesDraw(GLAutoDrawable drawable) {
-    if (this.view.getViewState().getElementLoadVisualizable().isOn()
-        && !this.view.getViewState().isInAction()) {
+    if (this.view.getViewState().getElementLoadVisualizable().isOn() && !this.view.getViewState().isInAction()) {
       // Draw draw;
       for (int k = 0; k < this.elementValuesDraw.size(); k++) {
         // draw = (ElementLoadDraw) elementValuesDraw.get(k);

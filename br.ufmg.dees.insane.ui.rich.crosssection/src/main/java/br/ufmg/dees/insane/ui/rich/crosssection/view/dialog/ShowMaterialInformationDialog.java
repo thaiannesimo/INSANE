@@ -102,8 +102,7 @@ public class ShowMaterialInformationDialog extends JDialog {
    * @param parent the parent interface
    * @param modal the modal
    */
-  public ShowMaterialInformationDialog(InternalInterfaceDiscreteCrossSection parent,
-      boolean modal) {
+  public ShowMaterialInformationDialog(InternalInterfaceDiscreteCrossSection parent, boolean modal) {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.state = (DiscreteCrossSectionViewState) ((IView) intFrame.getView()).getViewState();
@@ -124,8 +123,8 @@ public class ShowMaterialInformationDialog extends JDialog {
     DiscreteCrossSectionModel model = intFrame.getModelCrossSection();
     state.getMaterialPointVisualizable().setIsOn(true);
     state.getMaterialPointVisualizable().setLabelOn(true);
-    ((DiscreteCrossSectionController) ((IView) intFrame.getView()).getController())
-        .getMaterialPointComposer().setModel(model);
+    ((DiscreteCrossSectionController) ((IView) intFrame.getView()).getController()).getMaterialPointComposer()
+        .setModel(model);
 
     ((IView) intFrame.getView()).getDrawingArea().recompose();
 
@@ -161,8 +160,7 @@ public class ShowMaterialInformationDialog extends JDialog {
     points = new JPanel();
     points.setLayout(null);
     points.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgShowMatInfo"),
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     points.setBounds(220, 10, 170, 270);
     getContentPane().add(points);
 
@@ -176,9 +174,8 @@ public class ShowMaterialInformationDialog extends JDialog {
     // SelectedPointsPanel
     selectedPointsPanel = new JPanel();
     selectedPointsPanel.setLayout(new GridLayout());
-    selectedPointsPanel
-        .setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION,
-            TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    selectedPointsPanel.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION,
+        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     selectedPointsPanel.setBounds(20, 20, 100, 230);
     points.add(selectedPointsPanel);
 
@@ -194,18 +191,16 @@ public class ShowMaterialInformationDialog extends JDialog {
     // materials
     materials = new JPanel();
     materials.setLayout(null);
-    materials.setBorder(BorderFactory.createTitledBorder(null,
-        bundle.getString("dlgCCSMPMaterials"), TitledBorder.DEFAULT_JUSTIFICATION,
-        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    materials.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCCSMPMaterials"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     materials.setBounds(10, 10, 200, 350);
     getContentPane().add(materials);
 
     // materialsPanel
     materialsPanel = new JPanel();
     materialsPanel.setLayout(new GridLayout());
-    materialsPanel
-        .setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION,
-            TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    materialsPanel.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION,
+        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     materialsPanel.setBounds(10, 20, 180, 280);
     materials.add(materialsPanel);
 
@@ -221,8 +216,7 @@ public class ShowMaterialInformationDialog extends JDialog {
 
     // Color
     btnColorBody = new JButton();
-    btnColorBody.setBackground(
-        state.getDiscretizationVisualizable().getColorBodyList().get("colorCrossSection"));
+    btnColorBody.setBackground(state.getDiscretizationVisualizable().getColorBodyList().get("colorCrossSection"));
     btnColorBody.setBounds(10, 310, 180, 25);
     btnColorBody.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
@@ -283,8 +277,7 @@ public class ShowMaterialInformationDialog extends JDialog {
     int index = materialsList.getSelectedIndex();
 
     String material = instanciables.get(index);
-    btnColorBody
-        .setBackground(state.getDiscretizationVisualizable().getColorBodyList().get(material));
+    btnColorBody.setBackground(state.getDiscretizationVisualizable().getColorBodyList().get(material));
 
     ArrayList<Face> faces = new ArrayList<Face>();
     for (int i = 0; i < dataStructure.getFacesList().size(); i++) {

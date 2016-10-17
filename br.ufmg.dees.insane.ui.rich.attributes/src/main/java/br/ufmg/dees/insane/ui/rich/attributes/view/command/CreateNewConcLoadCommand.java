@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -32,34 +33,35 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.LoadingElementsConcent
 
 /**
  * A command to open the CreateNewConcLoadDialog.
+ * 
  * @author Debora Cordeiro
  * @since 28 oct 2009
  */
 public class CreateNewConcLoadCommand implements Command {
-	
-	private InternalInterface intFrame;
-	private LoadingElementsConcentratedDialog auxDlg;
-	
-	/**   
-	 * @param parent The parent InternalInterface
-	 * @param auxDlg The dialog LoadingElementsConcentratedDialog
-	 */
-	public CreateNewConcLoadCommand(InternalInterface parent, LoadingElementsConcentratedDialog auxDlg) {
-		this.intFrame = parent;
-		this.auxDlg = auxDlg;
-	}  
 
-	/** {@inheritDoc} */
-	public void execute() {
-		CreateNewConcLoadDialog dlg = new CreateNewConcLoadDialog(intFrame, auxDlg);
-		dlg.setVisible(true);
-	}
+  private InternalInterface intFrame;
+  private LoadingElementsConcentratedDialog auxDlg;
 
-	/** Impossible to redo - Not implemented. */
-    public void redo() {
-    }
-    
-	/** Impossible to undo - Not implemented. */
-    public void undo() {
-    }
+  /**
+   * @param parent The parent InternalInterface
+   * @param auxDlg The dialog LoadingElementsConcentratedDialog
+   */
+  public CreateNewConcLoadCommand(InternalInterface parent, LoadingElementsConcentratedDialog auxDlg) {
+    this.intFrame = parent;
+    this.auxDlg = auxDlg;
+  }
+
+  /** {@inheritDoc} */
+  public void execute() {
+    CreateNewConcLoadDialog dlg = new CreateNewConcLoadDialog(intFrame, auxDlg);
+    dlg.setVisible(true);
+  }
+
+  /** Impossible to redo - Not implemented. */
+  public void redo() {
+  }
+
+  /** Impossible to undo - Not implemented. */
+  public void undo() {
+  }
 }

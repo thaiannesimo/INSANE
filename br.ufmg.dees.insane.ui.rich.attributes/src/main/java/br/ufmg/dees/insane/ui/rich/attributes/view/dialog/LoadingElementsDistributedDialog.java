@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -75,8 +76,7 @@ import javax.swing.event.ChangeListener;
  * @author Cordeiro, Debora; Lopes, Leandro
  * @since 21 Oct 2009
  */
-public class LoadingElementsDistributedDialog extends JDialog
-    implements ActionListener, ChangeListener {
+public class LoadingElementsDistributedDialog extends JDialog implements ActionListener, ChangeListener {
 
   private static final long serialVersionUID = 1L;
 
@@ -116,8 +116,7 @@ public class LoadingElementsDistributedDialog extends JDialog
    * @param parent The InternalInterfaceAttributes
    * @param edgeList ArrayList of edges
    */
-  public LoadingElementsDistributedDialog(InternalInterfaceAttributes parent,
-      ArrayList<Edge> edgeList) {
+  public LoadingElementsDistributedDialog(InternalInterfaceAttributes parent, ArrayList<Edge> edgeList) {
     this.intFrame = parent;
     this.edgeList = edgeList;
     this.combinable = intFrame.getCombinable();
@@ -186,8 +185,7 @@ public class LoadingElementsDistributedDialog extends JDialog
 
     JPanel loadingPanel = new JPanel();
     loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    loadingPanel
-        .setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLEDChooseLoading")));
+    loadingPanel.setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLEDChooseLoading")));
     this.setDimensionComponent(loadingPanel, dimLoadingPanel);
 
     Dimension dimComboBox = new Dimension(180, 25);
@@ -224,8 +222,7 @@ public class LoadingElementsDistributedDialog extends JDialog
 
     JPanel loadingPanel = new JPanel();
     loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    loadingPanel
-        .setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLEDChooseLineLoad")));
+    loadingPanel.setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLEDChooseLineLoad")));
     this.setDimensionComponent(loadingPanel, dimLoadingPanel);
 
     Dimension dimComboBox = new Dimension(180, 25);
@@ -323,8 +320,7 @@ public class LoadingElementsDistributedDialog extends JDialog
 
     JPanel elemAnalysisPanel = new JPanel();
     elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    elemAnalysisPanel
-        .setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
+    elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
     this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
 
     JLabel label = new JLabel(combinable.getAnalysisModelLabel());
@@ -349,10 +345,8 @@ public class LoadingElementsDistributedDialog extends JDialog
         ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElementDistributedLoad.gif"));
     panelLoads.add(getImagePanel(img));
 
-    tableLoads = new ThreePanelsTableLRR(panelLoads, leftList,
-        ThreePanelsTableLRR.COMPONENT_JTEXTFIELD, 108);
-    tableLoads.setHeader(bundle2.getString("loadDirection"), bundle2.getString("valueA"),
-        bundle2.getString("valueB"));
+    tableLoads = new ThreePanelsTableLRR(panelLoads, leftList, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD, 108);
+    tableLoads.setHeader(bundle2.getString("loadDirection"), bundle2.getString("valueA"), bundle2.getString("valueB"));
     tableLoads.setColors(Color.BLACK, Color.GREEN);
     tableLoads.enable();
     tableLoads.setEnabled(false);
@@ -447,8 +441,8 @@ public class LoadingElementsDistributedDialog extends JDialog
 
       if (loadings.getSelectedItem() != null) {
         if (edgeList.size() == 1) {
-          lineLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem())
-              .getElementLoads().get(edgeList.get(0).getId());
+          lineLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads()
+              .get(edgeList.get(0).getId());
         }
 
       }
@@ -507,23 +501,21 @@ public class LoadingElementsDistributedDialog extends JDialog
       for (int i = 0; i < l.getElementLoads().get(edgeList.get(0).getId()).size(); i++) {
         if (l.getElementLoads().get(edgeList.get(0).getId()).get(i).getId()
             .equals((String) lineLoads.getSelectedItem())) {
-          valuesA = l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0)
-              .getLoads();
-          valuesB = l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(1)
-              .getLoads();
+          valuesA = l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getLoads();
+          valuesB = l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(1).getLoads();
 
           if (fieldDistA != null) {
-            fieldDistA.setText("" + l.getElementLoads().get(edgeList.get(0).getId()).get(i)
-                .getList().get(0).getCoord().getX());
-            if (edgeList.get(0).getLength() == l.getElementLoads().get(edgeList.get(0).getId())
-                .get(i).getList().get(1).getCoord().getX()) {
+            fieldDistA.setText(
+                "" + l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getCoord().getX());
+            if (edgeList.get(0).getLength() == l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(1)
+                .getCoord().getX()) {
               NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
               numberFormat.setMaximumFractionDigits(3);
               String length = numberFormat.format(edgeList.get(0).getLength());
               fieldDistB.setText("" + length);
             } else {
-              fieldDistB.setText("" + l.getElementLoads().get(edgeList.get(0).getId()).get(i)
-                  .getList().get(1).getCoord().getX());
+              fieldDistB.setText(
+                  "" + l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(1).getCoord().getX());
             }
           }
 
@@ -649,8 +641,7 @@ public class LoadingElementsDistributedDialog extends JDialog
 
             try {
               this.combinable.getLoading((String) loadings.getSelectedItem())
-                  .getDomainLoad(edgeList.get(i).getId(), (String) lineLoads.getSelectedItem())
-                  .setList(pl);
+                  .getDomainLoad(edgeList.get(i).getId(), (String) lineLoads.getSelectedItem()).setList(pl);
             } catch (NullPointerException n) {
               try {
                 this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads()
@@ -685,8 +676,8 @@ public class LoadingElementsDistributedDialog extends JDialog
           String length = numberFormat.format(edgeList.get(0).getLength());
 
           if (Double.parseDouble(fieldDistA.getText()) >= 0
-              && Double.parseDouble(fieldDistB.getText()) <= Double.parseDouble(length) && Double
-                  .parseDouble(fieldDistA.getText()) < Double.parseDouble(fieldDistB.getText())) {
+              && Double.parseDouble(fieldDistB.getText()) <= Double.parseDouble(length)
+              && Double.parseDouble(fieldDistA.getText()) < Double.parseDouble(fieldDistB.getText())) {
             control = true;
           } else {
             control = false;
@@ -729,8 +720,7 @@ public class LoadingElementsDistributedDialog extends JDialog
 
             try {
               this.combinable.getLoading((String) loadings.getSelectedItem())
-                  .getDomainLoad(edgeList.get(0).getId(), (String) lineLoads.getSelectedItem())
-                  .setList(pl);
+                  .getDomainLoad(edgeList.get(0).getId(), (String) lineLoads.getSelectedItem()).setList(pl);
             } catch (NullPointerException n) {
               try {
                 this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads()
@@ -760,13 +750,13 @@ public class LoadingElementsDistributedDialog extends JDialog
             fieldDistA.setText("0.0");
             fieldDistB.setText("" + length);
 
-            JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning"),
-                bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning"), bundle2.getString("errorMessage"),
+                JOptionPane.ERROR_MESSAGE);
           }
         }
       } catch (NumberFormatException exc) {
-        JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning2"),
-            bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning2"), bundle2.getString("errorMessage"),
+            JOptionPane.ERROR_MESSAGE);
       }
     }
   }
@@ -820,8 +810,7 @@ public class LoadingElementsDistributedDialog extends JDialog
     for (int i = 0; i < keys.size(); i++) {
       ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
       for (int j = 0; j < values.size(); j++) {
-        if (values.get(j) instanceof DomainLineLoad
-            && !allLineLoadsID.contains(values.get(j).getId())) {
+        if (values.get(j) instanceof DomainLineLoad && !allLineLoadsID.contains(values.get(j).getId())) {
           allLineLoadsID.add(values.get(j).getId());
         }
       }

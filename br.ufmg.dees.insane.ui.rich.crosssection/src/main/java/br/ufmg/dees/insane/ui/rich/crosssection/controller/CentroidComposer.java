@@ -90,8 +90,7 @@ public class CentroidComposer implements Composable {
    */
   public CentroidComposer(IView view, DiscreteCrossSectionModel discreteCrossSection) {
     this.view = view;
-    this.visualizable = ((DiscreteCrossSectionViewState) view.getViewState())
-        .getCentroidVisualizable();
+    this.visualizable = ((DiscreteCrossSectionViewState) view.getViewState()).getCentroidVisualizable();
     this.controller = ((IView) this.view).getController();
     this.discreteCrossSection = discreteCrossSection;
     this.control = 2;
@@ -104,8 +103,8 @@ public class CentroidComposer implements Composable {
 
     if (control == 1) {
       if (crossSection.getCentroid() != null) {
-        PointDraw pD = new PointDraw(new IPoint3d(crossSection.getCentroid().getX(),
-            crossSection.getCentroid().getY(), crossSection.getCentroid().getZ()));
+        PointDraw pD = new PointDraw(new IPoint3d(crossSection.getCentroid().getX(), crossSection.getCentroid().getY(),
+            crossSection.getCentroid().getZ()));
         pList.add(pD);
       }
     }
@@ -160,12 +159,10 @@ public class CentroidComposer implements Composable {
       pD.setColor(visualizable.getColor());
       pD.setSize(5);
       pD.draw(gl);
-      gl.glRasterPos3f((float) (pD.getPoint().getX() + delta),
-          (float) (pD.getPoint().getY() + delta), (float) pD.getPoint().getZ());
-      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10,
-          "" + "(" + numberFormat.format(pD.getPoint().getX()) + ", "
-              + numberFormat.format(pD.getPoint().getY()) + ", "
-              + numberFormat.format(pD.getPoint().getZ()) + ")");
+      gl.glRasterPos3f((float) (pD.getPoint().getX() + delta), (float) (pD.getPoint().getY() + delta),
+          (float) pD.getPoint().getZ());
+      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + "(" + numberFormat.format(pD.getPoint().getX()) + ", "
+          + numberFormat.format(pD.getPoint().getY()) + ", " + numberFormat.format(pD.getPoint().getZ()) + ")");
 
     }
 

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -34,65 +35,69 @@ import java.util.ArrayList;
 
 /**
  * Command to select a modelo to show.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since January 2005
  */
 public class ModelSelectionCommand implements Command {
 
-	private InsaneInterface parent;
-	private InternalInterface intFrame;
+  private InsaneInterface parent;
+  private InternalInterface intFrame;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param intFrame The parent internal interface.
-	 */
-	public ModelSelectionCommand(InternalInterface intFrame) {
-		this.intFrame = intFrame;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param intFrame The parent internal interface.
+   */
+  public ModelSelectionCommand(InternalInterface intFrame) {
+    this.intFrame = intFrame;
+  }
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent The parent interface.
-	 */
-	public ModelSelectionCommand(InsaneInterface parent) {
-		this.parent = parent;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface.
+   */
+  public ModelSelectionCommand(InsaneInterface parent) {
+    this.parent = parent;
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		if (parent != null) {
-			ModelSelectionDialog dlg = new ModelSelectionDialog(parent);
-			dlg.setVisible(true);
-		}
-		if (intFrame != null) {
-			ModelSelectionDialog dlg = new ModelSelectionDialog((InsaneInterface) intFrame.getOwner());
-			dlg.setVisible(true);
-		}
-	}
+  /** {@inheritDoc} */
+  public void execute() {
+    if (parent != null) {
+      ModelSelectionDialog dlg = new ModelSelectionDialog(parent);
+      dlg.setVisible(true);
+    }
+    if (intFrame != null) {
+      ModelSelectionDialog dlg = new ModelSelectionDialog((InsaneInterface) intFrame.getOwner());
+      dlg.setVisible(true);
+    }
+  }
 
-	/**
-	 * Check if a key is in an specified list.
-	 * @param list The list.
-	 * @param s The specified key.
-	 * @return true or false.
-	 */
-	public boolean checkKey(ArrayList<String> list, String s) {
-		for (int i = 0; i < list.size(); i++) {
-			if ((list.get(i)).equals(s)) {
-				return true;
-			}
-		}
-		return false;
-	}
+  /**
+   * Check if a key is in an specified list.
+   * 
+   * @param list The list.
+   * @param s The specified key.
+   * @return true or false.
+   */
+  public boolean checkKey(ArrayList<String> list, String s) {
+    for (int i = 0; i < list.size(); i++) {
+      if ((list.get(i)).equals(s)) {
+        return true;
+      }
+    }
+    return false;
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
-		
-	}
+  /** {@inheritDoc} */
+  public void undo() {
 
-	/** {@inheritDoc} */
-	public void redo() {
-		
-	}
+  }
+
+  /** {@inheritDoc} */
+  public void redo() {
+
+  }
 
 }

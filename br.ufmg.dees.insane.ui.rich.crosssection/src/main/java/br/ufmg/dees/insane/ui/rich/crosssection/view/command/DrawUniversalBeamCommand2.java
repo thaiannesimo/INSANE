@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -31,45 +32,49 @@ import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceDegeneration;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.dialog.DrawUniversalBeamDialog2;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- * @author Carlos Henrique Belem Vilela & Debora Coelho cordeiro; Edited: Procopio, Carlos & Amorim, Maria & Sales, Gabriel (02/07/2015).
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo.
+ * 
+ * @author Carlos Henrique Belem Vilela & Debora Coelho cordeiro; Edited:
+ *         Procopio, Carlos & Amorim, Maria & Sales, Gabriel (02/07/2015).
  * @since 2008
  */
 public class DrawUniversalBeamCommand2 implements Command {
 
-	private InternalInterfaceDegeneration parent;
+  private InternalInterfaceDegeneration parent;
 
-	/**
-	 * the {@link Constructor#}.
-	 * @param parent the internal interface
-	 */
-	public DrawUniversalBeamCommand2(InternalInterfaceDegeneration parent) {
-		this.parent = parent;
-	
-	}
+  /**
+   * the {@link Constructor#}.
+   * 
+   * @param parent the internal interface
+   */
+  public DrawUniversalBeamCommand2(InternalInterfaceDegeneration parent) {
+    this.parent = parent;
 
-	/**
-	 * 	Calls the dialog to draw the I beam.
-	 */
-	public void execute() {
-		((IView) parent.getView()).getDrawingArea().removeAllCommands();
-				
-		DrawUniversalBeamDialog2 dlg = new DrawUniversalBeamDialog2(parent, false);
-		dlg.setVisible(true);
-		
-	}
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-		
-	}
+  /**
+   * Calls the dialog to draw the I beam.
+   */
+  public void execute() {
+    ((IView) parent.getView()).getDrawingArea().removeAllCommands();
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+    DrawUniversalBeamDialog2 dlg = new DrawUniversalBeamDialog2(parent, false);
+    dlg.setVisible(true);
+
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
 import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
@@ -46,120 +47,122 @@ import javax.swing.JTextArea;
 
 /**
  * A class representing creation dialog on screen.<br>
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since september 2004
  */
 public class MessageModelListDialog extends JDialog {
 
-	private static final long serialVersionUID = 1L;
-	private final GeneralInternalInterfacePostp parent;
-	private JTextArea messageField = new JTextArea();
-	private final JButton yesButton;
-	private final JButton noButton;
-	private final JPanel messagePane;
-	private final JPanel buttonsPane;
-	private final String message = "\n\nA model with a same name already exist!" + "\n" + " Would you like to override?";
+  private static final long serialVersionUID = 1L;
+  private final GeneralInternalInterfacePostp parent;
+  private JTextArea messageField = new JTextArea();
+  private final JButton yesButton;
+  private final JButton noButton;
+  private final JPanel messagePane;
+  private final JPanel buttonsPane;
+  private final String message = "\n\nA model with a same name already exist!" + "\n" + " Would you like to override?";
 
-	/**
-	 * Constructor method, calling super with the especific title.
-	 * @param parent The parent of the class.
-	 * @see gui.Interface
-	 */
-	public MessageModelListDialog(GeneralInternalInterfacePostp parent) {
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
-		this.parent = parent;
+  /**
+   * Constructor method, calling super with the especific title.
+   * 
+   * @param parent The parent of the class.
+   * @see gui.Interface
+   */
+  public MessageModelListDialog(GeneralInternalInterfacePostp parent) {
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
+    this.parent = parent;
 
-		// Sets up the main panel
-		JPanel mainPane = new JPanel();
-		mainPane.setLayout(new GridLayout(2, 2, 2, 2));
-		mainPane.setPreferredSize(new Dimension(350, 200));
-		mainPane.setMaximumSize(new Dimension(350, 200));
-		mainPane.setLayout(new BoxLayout(mainPane, BoxLayout.Y_AXIS));
-		// mainPane.setAlignmentX((float)SwingConstants.CENTER);
+    // Sets up the main panel
+    JPanel mainPane = new JPanel();
+    mainPane.setLayout(new GridLayout(2, 2, 2, 2));
+    mainPane.setPreferredSize(new Dimension(350, 200));
+    mainPane.setMaximumSize(new Dimension(350, 200));
+    mainPane.setLayout(new BoxLayout(mainPane, BoxLayout.Y_AXIS));
+    // mainPane.setAlignmentX((float)SwingConstants.CENTER);
 
-		messagePane = new JPanel();
-		messagePane.setLayout(new GridLayout(1, 2, 2, 2));
-		messagePane.setPreferredSize(new Dimension(350, 150));
-		messagePane.setLayout(new BoxLayout(messagePane, BoxLayout.X_AXIS));
-		messagePane.add(new JLabel("         "));
-		Icon icon = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Information24.gif"));
-		messagePane.add(new JLabel(icon));
-		messagePane.add(new JLabel("         "));
+    messagePane = new JPanel();
+    messagePane.setLayout(new GridLayout(1, 2, 2, 2));
+    messagePane.setPreferredSize(new Dimension(350, 150));
+    messagePane.setLayout(new BoxLayout(messagePane, BoxLayout.X_AXIS));
+    messagePane.add(new JLabel("         "));
+    Icon icon = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Information24.gif"));
+    messagePane.add(new JLabel(icon));
+    messagePane.add(new JLabel("         "));
 
-		messageField = new JTextArea();
-		messageField.setEditable(false);
-		messageField.setBackground(mainPane.getBackground());
-		messageField.setFont(new Font("Arial", Font.BOLD, 12));
+    messageField = new JTextArea();
+    messageField.setEditable(false);
+    messageField.setBackground(mainPane.getBackground());
+    messageField.setFont(new Font("Arial", Font.BOLD, 12));
 
-		messageField.append(message);
+    messageField.append(message);
 
-		messagePane.add(messageField);
+    messagePane.add(messageField);
 
-		buttonsPane = new JPanel();
-		buttonsPane.setLayout(new GridLayout(1, 3, 2, 2));
-		buttonsPane.setPreferredSize(new Dimension(125, 100));
-		buttonsPane.setMaximumSize(new Dimension(125, 100));
-		buttonsPane.setLayout(new BoxLayout(buttonsPane, BoxLayout.LINE_AXIS));
+    buttonsPane = new JPanel();
+    buttonsPane.setLayout(new GridLayout(1, 3, 2, 2));
+    buttonsPane.setPreferredSize(new Dimension(125, 100));
+    buttonsPane.setMaximumSize(new Dimension(125, 100));
+    buttonsPane.setLayout(new BoxLayout(buttonsPane, BoxLayout.LINE_AXIS));
 
-		yesButton = new JButton("Yes");
-		noButton = new JButton("No");
+    yesButton = new JButton("Yes");
+    noButton = new JButton("No");
 
-		// buttonsPane.add(new JLabel(" "));
-		buttonsPane.add(yesButton);
-		buttonsPane.add(new JLabel("      "));
-		buttonsPane.add(noButton);
-		// buttonsPane.add(new JLabel(" "));
+    // buttonsPane.add(new JLabel(" "));
+    buttonsPane.add(yesButton);
+    buttonsPane.add(new JLabel("      "));
+    buttonsPane.add(noButton);
+    // buttonsPane.add(new JLabel(" "));
 
-		yesButton.addActionListener(new ActionListener() {
+    yesButton.addActionListener(new ActionListener() {
 
-			public void actionPerformed(ActionEvent event) {
-				approvedPerform();
-				close();
+      public void actionPerformed(ActionEvent event) {
+        approvedPerform();
+        close();
 
-			}
-		});
+      }
+    });
 
-		noButton.addActionListener(new ActionListener() {
+    noButton.addActionListener(new ActionListener() {
 
-			public void actionPerformed(ActionEvent event) {
-				close();
-			}
-		});
+      public void actionPerformed(ActionEvent event) {
+        close();
+      }
+    });
 
-		mainPane.add(messagePane);
-		mainPane.add(buttonsPane);
+    mainPane.add(messagePane);
+    mainPane.add(buttonsPane);
 
-		this.add(mainPane);
+    this.add(mainPane);
 
-		this.setSize(new Dimension(350, 175));
-		this.setTitle("Warning!");
-		this.setAlwaysOnTop(true);
-		this.setResizable(false);
-		this.setLocationRelativeTo(this.parent.getOwner());
-		this.setVisible(true);
-	}
+    this.setSize(new Dimension(350, 175));
+    this.setTitle("Warning!");
+    this.setAlwaysOnTop(true);
+    this.setResizable(false);
+    this.setLocationRelativeTo(this.parent.getOwner());
+    this.setVisible(true);
+  }
 
-	/**
-	 * Close the dialog.
-	 */
-	public void close() {
-		this.dispose();
-	}
+  /**
+   * Close the dialog.
+   */
+  public void close() {
+    this.dispose();
+  }
 
-	/**
-	 * This method is executed on OK button click.
-	 */
-	public void approvedPerform() {
-		try {
+  /**
+   * This method is executed on OK button click.
+   */
+  public void approvedPerform() {
+    try {
 
-			this.setVisible(false);
+      this.setVisible(false);
 
-		} catch (Exception err) {
-			Toolkit.getDefaultToolkit().beep();
-			this.setVisible(false);
-		}
-	}
+    } catch (Exception err) {
+      Toolkit.getDefaultToolkit().beep();
+      this.setVisible(false);
+    }
+  }
 
 }
-

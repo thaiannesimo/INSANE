@@ -55,8 +55,7 @@ public class ImportAbaqusFilesCommand implements Command {
 
   private InsaneInterface owner;
   private JFileChooser fileChooser = new JFileChooser();
-  private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" },
-      "INSANE Files");
+  private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "INSANE Files");
   // private PostpModel postpModelMesh;
   private boolean validFile;
 
@@ -111,8 +110,8 @@ public class ImportAbaqusFilesCommand implements Command {
           if (file.exists() && file.isFile() && file.canRead()) {
             validFile = true;
           } else {
-            JOptionPane.showMessageDialog(owner, "File \"" + file.getPath() + "\" doesn't exist.",
-                "Error Message", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(owner, "File \"" + file.getPath() + "\" doesn't exist.", "Error Message",
+                JOptionPane.ERROR_MESSAGE);
           }
         }
       } else {

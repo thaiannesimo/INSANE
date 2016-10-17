@@ -102,8 +102,7 @@ public class IsoParametricMeshConstructor {
     for (int i = 0; i < initial.getFacesList().size(); i++) {
       if ((initial.getFacesList().get(i).getLoopList().size() == 1)
           && ((initial.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().size() == 3)
-              || (initial.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList()
-                  .size() == 4))) {
+              || (initial.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().size() == 4))) {
       } else {
         ok = false;
       }
@@ -119,8 +118,7 @@ public class IsoParametricMeshConstructor {
 
           Triangular constructor = new Triangular(this);
 
-          int d = Divisions.getNumberOfDivisions(
-              face.getLoopList().getFirst().getHalfEdgeList().get(0).getEdge());
+          int d = Divisions.getNumberOfDivisions(face.getLoopList().getFirst().getHalfEdgeList().get(0).getEdge());
 
           constructor.generateTriangularMesh(face, d);
 
@@ -147,10 +145,8 @@ public class IsoParametricMeshConstructor {
 
           Face faceAux = new Face("", loop);
 
-          int h = Divisions.getNumberOfDivisions(
-              faceAux.getLoopList().getFirst().getHalfEdgeList().get(0).getEdge());
-          int v = Divisions.getNumberOfDivisions(
-              faceAux.getLoopList().getFirst().getHalfEdgeList().get(1).getEdge());
+          int h = Divisions.getNumberOfDivisions(faceAux.getLoopList().getFirst().getHalfEdgeList().get(0).getEdge());
+          int v = Divisions.getNumberOfDivisions(faceAux.getLoopList().getFirst().getHalfEdgeList().get(1).getEdge());
 
           constructor.generateQuadrilateralMesh(faceAux, h, v);
 

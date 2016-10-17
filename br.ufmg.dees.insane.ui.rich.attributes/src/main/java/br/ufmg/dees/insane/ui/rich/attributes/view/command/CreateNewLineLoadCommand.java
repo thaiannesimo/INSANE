@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -32,36 +33,37 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.LoadingElementsDistrib
 
 /**
  * A command to open the CreateNewLineLoadDialog.
+ * 
  * @author Debora Cordeiro
  * @since 28 oct 2009
  */
 public class CreateNewLineLoadCommand implements Command {
-	
-	private InternalInterface intFrame;
-	private LoadingElementsDistributedDialog dlg;
 
-	/**
-	 * @param parent The parent InternalInterface
-	 * @param dlg the dialog
-	 */
-	public CreateNewLineLoadCommand(InternalInterface parent, LoadingElementsDistributedDialog dlg) {
-		this.intFrame = parent;
-		this.dlg = dlg;
-	}
+  private InternalInterface intFrame;
+  private LoadingElementsDistributedDialog dlg;
 
-	/** {@inheritDoc} */
-	public void execute() {
-		CreateNewLineLoadDialog dlg1 = new CreateNewLineLoadDialog(intFrame, dlg);
-		dlg1.setVisible(true);
-	}
+  /**
+   * @param parent The parent InternalInterface
+   * @param dlg the dialog
+   */
+  public CreateNewLineLoadCommand(InternalInterface parent, LoadingElementsDistributedDialog dlg) {
+    this.intFrame = parent;
+    this.dlg = dlg;
+  }
 
-	/** Impossible to redo - Not implemented. */
-    public void redo() {
-    	
-    }
-    
-	/** Impossible to undo - Not implemented. */
-    public void undo() {
-    	
-    }
+  /** {@inheritDoc} */
+  public void execute() {
+    CreateNewLineLoadDialog dlg1 = new CreateNewLineLoadDialog(intFrame, dlg);
+    dlg1.setVisible(true);
+  }
+
+  /** Impossible to redo - Not implemented. */
+  public void redo() {
+
+  }
+
+  /** Impossible to undo - Not implemented. */
+  public void undo() {
+
+  }
 }

@@ -162,8 +162,7 @@ public class CavendishDialog extends JDialog implements ActionListener {
           HalfEdgeDataStructure original = new HalfEdgeDataStructure();
 
           if (controller.getModel().getValues().containsKey("originalDataStructure")) {
-            original = (HalfEdgeDataStructure) controller.getModel()
-                .getValue("originalDataStructure");
+            original = (HalfEdgeDataStructure) controller.getModel().getValue("originalDataStructure");
           } else {
             original = controller.getModel();
           }
@@ -171,8 +170,7 @@ public class CavendishDialog extends JDialog implements ActionListener {
           // intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(true);
           controller.deSelectAll();
 
-          RandomMeshConstructor meshConstructor = new RandomMeshConstructor(controller, original,
-              elementSize);
+          RandomMeshConstructor meshConstructor = new RandomMeshConstructor(controller, original, elementSize);
           Thread threadMesh = new Thread(meshConstructor);
 
           GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);

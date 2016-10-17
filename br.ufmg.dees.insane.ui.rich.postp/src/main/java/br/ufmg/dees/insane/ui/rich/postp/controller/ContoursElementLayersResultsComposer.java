@@ -85,15 +85,13 @@ public class ContoursElementLayersResultsComposer implements Composable {
     this.view = view;
     // this.postpViewState = ((PostpViewStateJOGL) view.getViewStateJOGL());
     this.scaleColorsVisualizable = ((PostpViewState) view.getViewState()).getScaleColorsViewState();
-    this.elementsPlotContoursVisualizable = ((PostpViewState) view.getViewState())
-        .getElementsPlotContoursViewState();
+    this.elementsPlotContoursVisualizable = ((PostpViewState) view.getViewState()).getElementsPlotContoursViewState();
     this.modelFemMesh = modelFemMesh;
   }
 
   /** {@inheritDoc} */
   public void compose() {
-    if (this.elementsPlotContoursVisualizable.isContourOnOff()
-        && !this.view.getViewState().isInAction()) {
+    if (this.elementsPlotContoursVisualizable.isContourOnOff() && !this.view.getViewState().isInAction()) {
       if (this.elementsPlotContoursVisualizable.isOn()) {
         this.key = this.elementsPlotContoursVisualizable.getKeyValue();
         contourElementsDiscontinuousCompose();
@@ -187,10 +185,9 @@ public class ContoursElementLayersResultsComposer implements Composable {
             }
 
             Loop loop = t.getLoopList().get(0);
-            ContourCalculator
-                .setDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
-            ContourCalculator calc = new ContourCalculator(
-                this.scaleColorsVisualizable.getColorsPalette(), max, min, isLine);
+            ContourCalculator.setDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
+            ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min,
+                isLine);
             resLimits = calc.getRespLimits();
             for (int l = 0; l < loop.getHalfEdgeList().size(); l++) {
               HalfEdge he = loop.getHalfEdgeList().get(l);
@@ -295,8 +292,7 @@ public class ContoursElementLayersResultsComposer implements Composable {
     for (int m = 0; m < solids.size(); m++) {
       Solid solidAux = solids.get(m);
       if (solidAux.getValues().containsKey("LayersList")) {
-        LinkedList<Solid> solidsList = ((HalfEdgeDataStructure) solidAux.getValue("LayersList"))
-            .getSolidsList();
+        LinkedList<Solid> solidsList = ((HalfEdgeDataStructure) solidAux.getValue("LayersList")).getSolidsList();
 
         // inicializando o vMin com o primeiro valor existente na lista.
         for (int i = 0; i < solidsList.size(); i++) {
@@ -344,8 +340,7 @@ public class ContoursElementLayersResultsComposer implements Composable {
     for (int m = 0; m < solids.size(); m++) {
       Solid solidAux = solids.get(m);
       if (solidAux.getValues().containsKey("LayersList")) {
-        LinkedList<Solid> solidsList = ((HalfEdgeDataStructure) solidAux.getValue("LayersList"))
-            .getSolidsList();
+        LinkedList<Solid> solidsList = ((HalfEdgeDataStructure) solidAux.getValue("LayersList")).getSolidsList();
 
         // inicializando o vMax com o primeiro valor existente na lista.
         for (int i = 0; i < solidsList.size(); i++) {

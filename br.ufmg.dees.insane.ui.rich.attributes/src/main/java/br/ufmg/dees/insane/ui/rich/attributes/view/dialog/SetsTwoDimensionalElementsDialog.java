@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -70,289 +71,296 @@ import javax.swing.border.TitledBorder;
 
 /**
  * This class represents a dialog to set the two-dimensional elements (shapes).
- * @author Leandro Lopes, Roque Pitangueira 
+ * 
+ * @author Leandro Lopes, Roque Pitangueira
  * @since 02 June 2015
  */
 public class SetsTwoDimensionalElementsDialog extends JDialog {
 
-	private static final long serialVersionUID = 1L;
-	
-	private InternalInterface intFrame;
-	
-	private ResourceBundle bundle;
-	
-	private HalfEdgeDataStructure oldDataStructure;
-	private HalfEdgeDataStructure newDataStructure = null;
-	
-	private NCSUnidimensional lineAux = new L2();
-	private NaturalCoordsShape planeAux;
-	private NCSTriangular tAux = new T3();
-	private NCSQuadrilateral qAux = new Q4();
-	
-	private NCSUnidimensional lineShape;
-	private NaturalCoordsShape planeShape;
-	private NCSTriangular tShape;
-	private NCSQuadrilateral qShape;
-	private ArrayList<Shape> shapesList = new ArrayList<Shape>(2);
-	
-	private ArrayList<String> combinations = new ArrayList<String>();	
-	
-	// panels
-	private JPanel panelCenterDecision;
-	
-	// buttons
-	private ArrayList<JRadioButton> btnTandQ = new ArrayList<JRadioButton>();
-	private JButton btnOK;
-	private JButton btnCancel;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterface
-	 * @param modal the modal
-	 */
-	public SetsTwoDimensionalElementsDialog(InternalInterface parent, boolean modal) {
-		super(parent.getOwner(), modal);
-		this.intFrame = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getOwner().getLocale());
-		this.oldDataStructure = this.intFrame.getView().getController().getModel();
-		this.setsCombination();
-		this.initComponents();
-	}
-	
-	/**
-	 * Sets the combination of two-dimensional elements respecting the criterion of continuity.
-	 * */
-	private void setsCombination() {
-		ArrayList<NCSTriangular> validNCSTriangular = this.getValidNCSTriangular();
-		ArrayList<NCSQuadrilateral> validNCSQuadrilateral = this.getValidNCSQuadrilateral();
-		
-		for (int i = 0; i < validNCSTriangular.size(); i++) {
-			for (int j = 0; j < validNCSQuadrilateral.size(); j++) {
-				if (validNCSTriangular.get(i).getLineShape().getNumberOfNodes() == validNCSQuadrilateral.get(j).getLineShape().getNumberOfNodes()) {
-					combinations.add(validNCSTriangular.get(i).getType() + " and " + validNCSQuadrilateral.get(j).getType());
-				}
-			}
-		}	
-	}
-	
-	/** Initializes the components of the dialog. */
-	private void initComponents() { 
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
+  private InternalInterface intFrame;
 
-		Dimension dim = new Dimension(300, (120 + (combinations.size() - 1) * 30));
-		this.setSize(dim);
-		this.setPreferredSize(dim);
-		this.setMaximumSize(dim);
-		this.setMinimumSize(dim);
+  private ResourceBundle bundle;
 
-		this.setResizable(false);
-		this.setTitle("Select Elements");
-		this.setLocationRelativeTo(this.intFrame.getOwner());
-		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+  private HalfEdgeDataStructure oldDataStructure;
+  private HalfEdgeDataStructure newDataStructure = null;
 
-		getContentPane().setLayout(null);
+  private NCSUnidimensional lineAux = new L2();
+  private NaturalCoordsShape planeAux;
+  private NCSTriangular tAux = new T3();
+  private NCSQuadrilateral qAux = new Q4();
 
-		// panel center decision
-		panelCenterDecision = new JPanel();
-		panelCenterDecision.setLayout(null);
-		panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Combination of elements", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelCenterDecision.setBounds(9, 5, 275, (50 + (combinations.size() - 1) * 30));
-		getContentPane().add(panelCenterDecision);
+  private NCSUnidimensional lineShape;
+  private NaturalCoordsShape planeShape;
+  private NCSTriangular tShape;
+  private NCSQuadrilateral qShape;
+  private ArrayList<Shape> shapesList = new ArrayList<Shape>(2);
 
-		// TandQ radio button
-		for (int i = 0; i < combinations.size(); i++) {
-			btnTandQ.add(new JRadioButton());
-			btnTandQ.get(i).setText(combinations.get(i));
-			btnTandQ.get(i).setFont(new Font("Arial", Font.PLAIN, 11));
-			btnTandQ.get(i).setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-			btnTandQ.get(i).setMargin(new Insets(0, 0, 0, 0));
-			panelCenterDecision.add(btnTandQ.get(i));
-			btnTandQ.get(i).setBounds(20, (20 + i * 30), 235, 20);
-			if (i == 0) {
-				btnTandQ.get(i).setSelected(true);				
-			}
-			btnTandQ.get(i).addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					JRadioButton obj = (JRadioButton) e.getSource();
-					obj.setSelected(true);
-					for (int i = 0; i < btnTandQ.size(); i++) {
-						if (!obj.equals(btnTandQ.get(i))) {
-							btnTandQ.get(i).setSelected(false);
-						}
-					}
-				}		
-			});
-		}
-		
-		// ok button
-		btnOK = new JButton();
-		btnOK.setText(bundle.getString("btnOk"));
-		btnOK.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(btnOK);
-		btnOK.setBounds(35, (60 + (combinations.size() - 1) * 30), 80, 25);
-		btnOK.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent event) {
-				for (int i = 0; i < btnTandQ.size(); i++) {
-					if (btnTandQ.get(i).isSelected()) {
-						int beginIndex = btnTandQ.get(i).getText().lastIndexOf(" ");
-						int endIndex = btnTandQ.get(i).getText().length();
-						String tShapeLabel = btnTandQ.get(i).getText().substring(0, beginIndex - 4);
-						String qShapeLabel = btnTandQ.get(i).getText().substring(beginIndex + 1, endIndex);
-						tShape = (NCSTriangular) Shape.createInstance(tShapeLabel);
-						qShape = (NCSQuadrilateral) Shape.createInstance(qShapeLabel);
-						shapesList.add(tShape);
-						shapesList.add(qShape);
-						lineShape = (NCSUnidimensional) Shape.createInstance(tShape.getLineShape().getType());
-						break;
-					}
-				}
-				setsNewDataStructure();
-				dispose();
-			}
-		});
+  private ArrayList<String> combinations = new ArrayList<String>();
 
-		// cancel button
-		btnCancel = new JButton();
-		btnCancel.setText(bundle.getString("btnCancel"));
-		btnCancel.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(btnCancel);
-		btnCancel.setBounds(180, (60 + (combinations.size() - 1) * 30), 80, 25);
-		btnCancel.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent event) {
-				((InsaneInterface) intFrame.getOwner()).getStatusBar().getAttributesBtn().setSelected(false);
-				dispose();
-			}
-		});
-	}
-	
-	/**
-	 * @return the validNCSTriangular
-	 */
-	private ArrayList<NCSTriangular> getValidNCSTriangular() {
-		ArrayList<NCSTriangular> validNCSTriangular = new ArrayList<NCSTriangular>();
-		validNCSTriangular.add(new T3());
-		validNCSTriangular.add(new T6());
-		validNCSTriangular.add(new T10());
-		return validNCSTriangular;
-	}
-	
-	/**
-	 * @return the validNCSQuadrilateral
-	 */
-	private ArrayList<NCSQuadrilateral> getValidNCSQuadrilateral() {
-		ArrayList<NCSQuadrilateral> validNCSQuadrilateral = new ArrayList<NCSQuadrilateral>();
-		validNCSQuadrilateral.add(new Q4());
-		validNCSQuadrilateral.add(new Q8());
-		validNCSQuadrilateral.add(new Q9());
-		validNCSQuadrilateral.add(new Q12());
-		validNCSQuadrilateral.add(new Q16());
-		return validNCSQuadrilateral;
-	}
+  // panels
+  private JPanel panelCenterDecision;
 
-	/**
-	 * Sets the newDataStructure.
-	 * */	
-	private void setsNewDataStructure() {		
-		if (oldDataStructure.getFacesList().size() <= 500) {
-			newDataStructure = oldDataStructure.clone();			
-		} else {
-			newDataStructure = oldDataStructure;			
-		}
-	
-		if (!(lineShape instanceof L2)) {
-			ConstructVertex opMV;
-			double[] g = new double[2];
-			IVector n;
-			IPoint3d coords;
-			LinkedList<Vertex> internalVertices = new LinkedList<Vertex>();
-			
-			Vertex vStart;
-			Vertex vEnd;
-			HalfEdge rightHalfEdge;
-			HalfEdge leftHalfEdge;		
-			for (int i = 0; i < newDataStructure.getEdgesList().size(); i++) {
-				vStart = newDataStructure.getEdgesList().get(i).getVStart();
-				vEnd = newDataStructure.getEdgesList().get(i).getVEnd();
-				rightHalfEdge = newDataStructure.getEdgesList().get(i).getRightHalfEdge();
-				leftHalfEdge = newDataStructure.getEdgesList().get(i).getLeftHalfEdge();
-				
-				internalVertices.clear();
-				
-				for (int j = 1; j < (lineShape.getNumberOfNodes() - 1); j++) {
-					opMV = new ConstructVertex(newDataStructure);
-					
-					g[0] = lineShape.getNaturalNodalCoords().getElement(0, j);
-					
-					n = lineAux.getShapeFunction(g, null);
-					
-					coords = new IPoint3d();
-					coords.setX(n.getElement(0) * vStart.getCoords().getX() + n.getElement(1) * vEnd.getCoords().getX());
-					coords.setY(n.getElement(0) * vStart.getCoords().getY() + n.getElement(1) * vEnd.getCoords().getY());
-					coords.setZ(n.getElement(0) * vStart.getCoords().getZ() + n.getElement(1) * vEnd.getCoords().getZ());
-					
-					opMV.addVertex(coords);
-					
-					internalVertices.add(opMV.getVertex());				
-				}
-				rightHalfEdge.getInternalVertices().addAll(internalVertices);
-				Collections.reverse(internalVertices);
-				leftHalfEdge.getInternalVertices().addAll(internalVertices);
-			}
-			
-			ArrayList<Vertex> vertices = new ArrayList<Vertex>();
-			for (int i = 0; i < newDataStructure.getFacesList().size(); i++) {
-				vertices.clear();
-				for (int j = 0; j < newDataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size(); j++) {
-					vertices.add(newDataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().get(j).getVertex());
-				}
-				if (vertices.size() == 3) {
-					planeAux = tAux;
-					planeShape = tShape;			
-				} else {
-					planeAux = qAux;
-					planeShape = qShape;
-				}
-			
-				internalVertices.clear();
-				
-				for (int j = (vertices.size() * (lineShape.getNumberOfNodes() - 1)); j < planeShape.getNumberOfNodes(); j++) {
-					opMV = new ConstructVertex(newDataStructure);
-					
-					g[0] = planeShape.getNaturalNodalCoords().getElement(0, j);
-					g[1] = planeShape.getNaturalNodalCoords().getElement(1, j);
-					
-					n = planeAux.getShapeFunction(g, null);
-					
-					coords = new IPoint3d();
-					for (int k = 0; k < n.getSize(); k++) {
-						coords.setX(coords.getX() + n.getElement(k) * vertices.get(k).getCoords().getX());
-						coords.setY(coords.getY() + n.getElement(k) * vertices.get(k).getCoords().getY());
-						coords.setZ(coords.getZ() + n.getElement(k) * vertices.get(k).getCoords().getZ());				
-					}
-					
-					opMV.addVertex(coords);
-					
-					internalVertices.add(opMV.getVertex());
-				}
-				newDataStructure.getFacesList().get(i).getInternalVertices().addAll(internalVertices);
-			}
-		}	
-	}
-	
-	
-	/**
-	 * @return the newDataStructure
-	 */
-	public HalfEdgeDataStructure getNewDataStructure() {
-		return newDataStructure;
-	}
+  // buttons
+  private ArrayList<JRadioButton> btnTandQ = new ArrayList<JRadioButton>();
+  private JButton btnOK;
+  private JButton btnCancel;
 
-	/**
-	 * @return the shapesList
-	 */
-	public ArrayList<Shape> getShapesList() {
-		return shapesList;
-	}
-	
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterface
+   * @param modal the modal
+   */
+  public SetsTwoDimensionalElementsDialog(InternalInterface parent, boolean modal) {
+    super(parent.getOwner(), modal);
+    this.intFrame = parent;
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+        intFrame.getOwner().getLocale());
+    this.oldDataStructure = this.intFrame.getView().getController().getModel();
+    this.setsCombination();
+    this.initComponents();
+  }
+
+  /**
+   * Sets the combination of two-dimensional elements respecting the criterion
+   * of continuity.
+   */
+  private void setsCombination() {
+    ArrayList<NCSTriangular> validNCSTriangular = this.getValidNCSTriangular();
+    ArrayList<NCSQuadrilateral> validNCSQuadrilateral = this.getValidNCSQuadrilateral();
+
+    for (int i = 0; i < validNCSTriangular.size(); i++) {
+      for (int j = 0; j < validNCSQuadrilateral.size(); j++) {
+        if (validNCSTriangular.get(i).getLineShape().getNumberOfNodes() == validNCSQuadrilateral.get(j).getLineShape()
+            .getNumberOfNodes()) {
+          combinations.add(validNCSTriangular.get(i).getType() + " and " + validNCSQuadrilateral.get(j).getType());
+        }
+      }
+    }
+  }
+
+  /** Initializes the components of the dialog. */
+  private void initComponents() {
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
+
+    Dimension dim = new Dimension(300, (120 + (combinations.size() - 1) * 30));
+    this.setSize(dim);
+    this.setPreferredSize(dim);
+    this.setMaximumSize(dim);
+    this.setMinimumSize(dim);
+
+    this.setResizable(false);
+    this.setTitle("Select Elements");
+    this.setLocationRelativeTo(this.intFrame.getOwner());
+    setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+    getContentPane().setLayout(null);
+
+    // panel center decision
+    panelCenterDecision = new JPanel();
+    panelCenterDecision.setLayout(null);
+    panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Combination of elements",
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panelCenterDecision.setBounds(9, 5, 275, (50 + (combinations.size() - 1) * 30));
+    getContentPane().add(panelCenterDecision);
+
+    // TandQ radio button
+    for (int i = 0; i < combinations.size(); i++) {
+      btnTandQ.add(new JRadioButton());
+      btnTandQ.get(i).setText(combinations.get(i));
+      btnTandQ.get(i).setFont(new Font("Arial", Font.PLAIN, 11));
+      btnTandQ.get(i).setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+      btnTandQ.get(i).setMargin(new Insets(0, 0, 0, 0));
+      panelCenterDecision.add(btnTandQ.get(i));
+      btnTandQ.get(i).setBounds(20, (20 + i * 30), 235, 20);
+      if (i == 0) {
+        btnTandQ.get(i).setSelected(true);
+      }
+      btnTandQ.get(i).addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          JRadioButton obj = (JRadioButton) e.getSource();
+          obj.setSelected(true);
+          for (int i = 0; i < btnTandQ.size(); i++) {
+            if (!obj.equals(btnTandQ.get(i))) {
+              btnTandQ.get(i).setSelected(false);
+            }
+          }
+        }
+      });
+    }
+
+    // ok button
+    btnOK = new JButton();
+    btnOK.setText(bundle.getString("btnOk"));
+    btnOK.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(btnOK);
+    btnOK.setBounds(35, (60 + (combinations.size() - 1) * 30), 80, 25);
+    btnOK.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
+        for (int i = 0; i < btnTandQ.size(); i++) {
+          if (btnTandQ.get(i).isSelected()) {
+            int beginIndex = btnTandQ.get(i).getText().lastIndexOf(" ");
+            int endIndex = btnTandQ.get(i).getText().length();
+            String tShapeLabel = btnTandQ.get(i).getText().substring(0, beginIndex - 4);
+            String qShapeLabel = btnTandQ.get(i).getText().substring(beginIndex + 1, endIndex);
+            tShape = (NCSTriangular) Shape.createInstance(tShapeLabel);
+            qShape = (NCSQuadrilateral) Shape.createInstance(qShapeLabel);
+            shapesList.add(tShape);
+            shapesList.add(qShape);
+            lineShape = (NCSUnidimensional) Shape.createInstance(tShape.getLineShape().getType());
+            break;
+          }
+        }
+        setsNewDataStructure();
+        dispose();
+      }
+    });
+
+    // cancel button
+    btnCancel = new JButton();
+    btnCancel.setText(bundle.getString("btnCancel"));
+    btnCancel.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(btnCancel);
+    btnCancel.setBounds(180, (60 + (combinations.size() - 1) * 30), 80, 25);
+    btnCancel.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
+        ((InsaneInterface) intFrame.getOwner()).getStatusBar().getAttributesBtn().setSelected(false);
+        dispose();
+      }
+    });
+  }
+
+  /**
+   * @return the validNCSTriangular
+   */
+  private ArrayList<NCSTriangular> getValidNCSTriangular() {
+    ArrayList<NCSTriangular> validNCSTriangular = new ArrayList<NCSTriangular>();
+    validNCSTriangular.add(new T3());
+    validNCSTriangular.add(new T6());
+    validNCSTriangular.add(new T10());
+    return validNCSTriangular;
+  }
+
+  /**
+   * @return the validNCSQuadrilateral
+   */
+  private ArrayList<NCSQuadrilateral> getValidNCSQuadrilateral() {
+    ArrayList<NCSQuadrilateral> validNCSQuadrilateral = new ArrayList<NCSQuadrilateral>();
+    validNCSQuadrilateral.add(new Q4());
+    validNCSQuadrilateral.add(new Q8());
+    validNCSQuadrilateral.add(new Q9());
+    validNCSQuadrilateral.add(new Q12());
+    validNCSQuadrilateral.add(new Q16());
+    return validNCSQuadrilateral;
+  }
+
+  /**
+   * Sets the newDataStructure.
+   */
+  private void setsNewDataStructure() {
+    if (oldDataStructure.getFacesList().size() <= 500) {
+      newDataStructure = oldDataStructure.clone();
+    } else {
+      newDataStructure = oldDataStructure;
+    }
+
+    if (!(lineShape instanceof L2)) {
+      ConstructVertex opMV;
+      double[] g = new double[2];
+      IVector n;
+      IPoint3d coords;
+      LinkedList<Vertex> internalVertices = new LinkedList<Vertex>();
+
+      Vertex vStart;
+      Vertex vEnd;
+      HalfEdge rightHalfEdge;
+      HalfEdge leftHalfEdge;
+      for (int i = 0; i < newDataStructure.getEdgesList().size(); i++) {
+        vStart = newDataStructure.getEdgesList().get(i).getVStart();
+        vEnd = newDataStructure.getEdgesList().get(i).getVEnd();
+        rightHalfEdge = newDataStructure.getEdgesList().get(i).getRightHalfEdge();
+        leftHalfEdge = newDataStructure.getEdgesList().get(i).getLeftHalfEdge();
+
+        internalVertices.clear();
+
+        for (int j = 1; j < (lineShape.getNumberOfNodes() - 1); j++) {
+          opMV = new ConstructVertex(newDataStructure);
+
+          g[0] = lineShape.getNaturalNodalCoords().getElement(0, j);
+
+          n = lineAux.getShapeFunction(g, null);
+
+          coords = new IPoint3d();
+          coords.setX(n.getElement(0) * vStart.getCoords().getX() + n.getElement(1) * vEnd.getCoords().getX());
+          coords.setY(n.getElement(0) * vStart.getCoords().getY() + n.getElement(1) * vEnd.getCoords().getY());
+          coords.setZ(n.getElement(0) * vStart.getCoords().getZ() + n.getElement(1) * vEnd.getCoords().getZ());
+
+          opMV.addVertex(coords);
+
+          internalVertices.add(opMV.getVertex());
+        }
+        rightHalfEdge.getInternalVertices().addAll(internalVertices);
+        Collections.reverse(internalVertices);
+        leftHalfEdge.getInternalVertices().addAll(internalVertices);
+      }
+
+      ArrayList<Vertex> vertices = new ArrayList<Vertex>();
+      for (int i = 0; i < newDataStructure.getFacesList().size(); i++) {
+        vertices.clear();
+        for (int j = 0; j < newDataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size(); j++) {
+          vertices
+              .add(newDataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().get(j).getVertex());
+        }
+        if (vertices.size() == 3) {
+          planeAux = tAux;
+          planeShape = tShape;
+        } else {
+          planeAux = qAux;
+          planeShape = qShape;
+        }
+
+        internalVertices.clear();
+
+        for (int j = (vertices.size() * (lineShape.getNumberOfNodes() - 1)); j < planeShape.getNumberOfNodes(); j++) {
+          opMV = new ConstructVertex(newDataStructure);
+
+          g[0] = planeShape.getNaturalNodalCoords().getElement(0, j);
+          g[1] = planeShape.getNaturalNodalCoords().getElement(1, j);
+
+          n = planeAux.getShapeFunction(g, null);
+
+          coords = new IPoint3d();
+          for (int k = 0; k < n.getSize(); k++) {
+            coords.setX(coords.getX() + n.getElement(k) * vertices.get(k).getCoords().getX());
+            coords.setY(coords.getY() + n.getElement(k) * vertices.get(k).getCoords().getY());
+            coords.setZ(coords.getZ() + n.getElement(k) * vertices.get(k).getCoords().getZ());
+          }
+
+          opMV.addVertex(coords);
+
+          internalVertices.add(opMV.getVertex());
+        }
+        newDataStructure.getFacesList().get(i).getInternalVertices().addAll(internalVertices);
+      }
+    }
+  }
+
+  /**
+   * @return the newDataStructure
+   */
+  public HalfEdgeDataStructure getNewDataStructure() {
+    return newDataStructure;
+  }
+
+  /**
+   * @return the shapesList
+   */
+  public ArrayList<Shape> getShapesList() {
+    return shapesList;
+  }
+
 }

@@ -82,11 +82,9 @@ public class SaveFileAsMeshCommand implements Command {
    * @see gui.command.Command#execute()
    */
   public void execute() {
-    this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop())
-        .getSelectedFrame());
+    this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
     if (this.parent instanceof InternalInterfaceUnidimensionalMesh) {
-      if (((IView) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getController()
-          .getModel() != null) {
+      if (((IView) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getController().getModel() != null) {
         validFile = false;
         while (!validFile) {
           // fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
@@ -117,11 +115,9 @@ public class SaveFileAsMeshCommand implements Command {
               } else {
                 int value = 10;
                 value = JOptionPane.showConfirmDialog(parent,
-                    bundle.getString("file") + " \"" + fileChooser.getSelectedFile().getPath()
-                        + "\" " + bundle.getString("exists") + ".\n"
-                        + bundle.getString("replaceFile"),
-                    bundle.getString("warning"), JOptionPane.YES_NO_OPTION,
-                    JOptionPane.WARNING_MESSAGE);
+                    bundle.getString("file") + " \"" + fileChooser.getSelectedFile().getPath() + "\" "
+                        + bundle.getString("exists") + ".\n" + bundle.getString("replaceFile"),
+                    bundle.getString("warning"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                 if (value == JOptionPane.YES_OPTION) {
                   validFile = true;
                 }
@@ -151,8 +147,8 @@ public class SaveFileAsMeshCommand implements Command {
         FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
         ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-        HalfEdgeDataStructure dataStructure = ((IView) ((InternalInterfaceUnidimensionalMesh) this.parent)
-            .getView()).getController().getModel();
+        HalfEdgeDataStructure dataStructure = ((IView) ((InternalInterfaceUnidimensionalMesh) this.parent).getView())
+            .getController().getModel();
         MeshJOGLViewState viewState = (MeshJOGLViewState) ((IView) ((InternalInterfaceUnidimensionalMesh) this.parent)
             .getView()).getViewState();
         Combinable combinable = ((InternalInterfaceUnidimensionalMesh) this.parent).getCombinable();

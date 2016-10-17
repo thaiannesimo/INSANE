@@ -40,42 +40,41 @@ import br.ufmg.dees.insane.ui.rich.crosssection.view.dialog.CavendishDialogDegen
 
 public class MeshGeneratingCommand implements Command {
 
-	private InternalInterface parent;
+  private InternalInterface parent;
 
-	/**
-	 * @param parent the Internal Interface
-	 */
-	public MeshGeneratingCommand(InternalInterface parent) {
-		this.parent = parent;
-	}
+  /**
+   * @param parent the Internal Interface
+   */
+  public MeshGeneratingCommand(InternalInterface parent) {
+    this.parent = parent;
+  }
 
+  /**
+   * Generates the mesh.
+   */
+  public void execute() {
 
-	/**
-	 *  Generates the mesh.
-	 */
-	public void execute() {
+    ((IView) parent.getView()).getDrawingArea().removeAllCommands();
 
-		((IView) parent.getView()).getDrawingArea().removeAllCommands();
+    CavendishDialogDegeneration dlg = new CavendishDialogDegeneration(parent, false);
+    dlg.setVisible(true);
 
-		CavendishDialogDegeneration dlg = new CavendishDialogDegeneration(parent, false);
-		dlg.setVisible(true);	
+  }
 
-	}
+  /**
+   * Undo.
+   */
+  public void undo() {
+    // TODO Auto-generated method stub
 
-	/**
-	 * 	Undo.
-	 */
-	public void undo() {
-		// TODO Auto-generated method stub
+  }
 
-	}
+  /**
+   * Redo.
+   */
+  public void redo() {
+    // TODO Auto-generated method stub
 
-	/**
-	 * 	Redo.
-	 */
-	public void redo() {
-		// TODO Auto-generated method stub
-
-	}
+  }
 
 }

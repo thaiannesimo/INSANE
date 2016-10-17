@@ -80,8 +80,7 @@ public class RestraintsStateComposer implements Composable {
   public RestraintsStateComposer(IView view, HalfEdgeDataStructure model) {
     this.view = view;
     this.postpViewState = ((PostpViewState) view.getViewState());
-    this.restraintsStateVisualizable = ((PostpViewState) view.getViewState())
-        .getRestraintsStateVisualizable();
+    this.restraintsStateVisualizable = ((PostpViewState) view.getViewState()).getRestraintsStateVisualizable();
     this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
     this.vertices = model.getVerticesList();
   }
@@ -147,16 +146,13 @@ public class RestraintsStateComposer implements Composable {
         double zv = 0.0;
 
         if (vertex.getKeys().contains(meshVisualizable.getXKey())) {
-          dxv = ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue()
-              * meshVisualizable.getXScale();
+          dxv = ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
         }
         if (vertex.getKeys().contains(meshVisualizable.getYKey())) {
-          dyv = ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue()
-              * meshVisualizable.getYScale();
+          dyv = ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
         }
         if (vertex.getKeys().contains(meshVisualizable.getZKey())) {
-          dzv = ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue()
-              * meshVisualizable.getZScale();
+          dzv = ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
         }
 
         xv = vertex.getCoords().getX() + dxv;
@@ -216,8 +212,7 @@ public class RestraintsStateComposer implements Composable {
   private void restraintsOnMeshStateComposeSelection() {
     restraintsOnMeshStateDraw = new ArrayList<Draw>();
     Vertex vertex = new Vertex();
-    if (((PostpController) ((IView) view).getController()).getVisibleVerticesList()
-        .contains(vertex)) {
+    if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().contains(vertex)) {
       Iterator<Vertex> itr = this.vertices.iterator();
       while (itr.hasNext()) {
         vertex = itr.next();
@@ -259,16 +254,13 @@ public class RestraintsStateComposer implements Composable {
         double zv = 0.0;
 
         if (vertex.getKeys().contains(meshVisualizable.getXKey())) {
-          dxv = ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue()
-              * meshVisualizable.getXScale();
+          dxv = ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
         }
         if (vertex.getKeys().contains(meshVisualizable.getYKey())) {
-          dyv = ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue()
-              * meshVisualizable.getYScale();
+          dyv = ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
         }
         if (vertex.getKeys().contains(meshVisualizable.getZKey())) {
-          dzv = ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue()
-              * meshVisualizable.getZScale();
+          dzv = ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
         }
 
         xv = vertex.getCoords().getX() + dxv;

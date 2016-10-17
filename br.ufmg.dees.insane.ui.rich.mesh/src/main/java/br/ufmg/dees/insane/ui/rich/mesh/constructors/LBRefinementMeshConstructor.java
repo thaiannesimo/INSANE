@@ -69,8 +69,7 @@ public class LBRefinementMeshConstructor implements Runnable {
     this.controller = controller;
     this.originalMesh = originalMesh;
     if (originalMesh.getValues().containsKey("originalDataStructure")) {
-      originalDataStructure = (HalfEdgeDataStructure) originalMesh
-          .getValue("originalDataStructure");
+      originalDataStructure = (HalfEdgeDataStructure) originalMesh.getValue("originalDataStructure");
     } else {
       originalDataStructure = originalMesh;
     }

@@ -113,8 +113,7 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
    * @param parent the parent
    * @param modal the modal
    */
-  public DiscreteCrossSectionPropertiesDialog(InternalInterfaceDiscreteCrossSection parent,
-      boolean modal) {
+  public DiscreteCrossSectionPropertiesDialog(InternalInterfaceDiscreteCrossSection parent, boolean modal) {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.state = (DiscreteCrossSectionViewState) ((IView) intFrame.getView()).getViewState();
@@ -128,8 +127,8 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
    */
   private void initComponents() {
 
-    DiscreteCrossSectionModel model = ((DiscreteCrossSectionController) ((IView) intFrame.getView())
-        .getController()).getDiscreteCrossSectionModel();
+    DiscreteCrossSectionModel model = ((DiscreteCrossSectionController) ((IView) intFrame.getView()).getController())
+        .getDiscreteCrossSectionModel();
 
     HalfEdgeDataStructure data = model.getDiscreteDataStructure();
 
@@ -159,8 +158,7 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
     double fy = domainDiscretizedGeoProp.getFormFactorY();
     double fx = domainDiscretizedGeoProp.getFormFactorZ();
 
-    double dA = (Double) data.getFacesList().get(0).getValue("dx")
-        * (Double) data.getFacesList().get(0).getValue("dy");
+    double dA = (Double) data.getFacesList().get(0).getValue("dx") * (Double) data.getFacesList().get(0).getValue("dy");
     double auxQy = 0.0;
     double auxQx = 0.0;
 
@@ -201,9 +199,8 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
     // panel area
     panelArea = new JPanel();
     panelArea.setLayout(null);
-    panelArea.setBorder(BorderFactory.createTitledBorder(null,
-        bundle.getString("dlgDCSPPPanelArea"), TitledBorder.DEFAULT_JUSTIFICATION,
-        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panelArea.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDCSPPPanelArea"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelArea.setBounds(5, 5, 230, 60);
     getContentPane().add(panelArea);
 
@@ -211,17 +208,15 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
     panelInertia = new JPanel();
     panelInertia.setLayout(null);
     panelInertia.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCSPInertia"),
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelInertia.setBounds(5, 70, 230, 240);
     getContentPane().add(panelInertia);
 
     // panel form factors
     panelFormFactors = new JPanel();
     panelFormFactors.setLayout(null);
-    panelFormFactors.setBorder(BorderFactory.createTitledBorder(null,
-        bundle.getString("dlgDCSPPPanelFormFactors"), TitledBorder.DEFAULT_JUSTIFICATION,
-        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panelFormFactors.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDCSPPPanelFormFactors"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelFormFactors.setBounds(5, 315, 230, 90);
     getContentPane().add(panelFormFactors);
 
@@ -340,10 +335,9 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
     numberFormat.setMaximumFractionDigits(3);
 
     labelCentroid2 = new JLabel();
-    labelCentroid2.setText(
-        bundle.getString("dlgCSPCentroid") + "(" + numberFormat.format(model.getCentroid().getX())
-            + ", " + numberFormat.format(model.getCentroid().getY()) + ", "
-            + numberFormat.format(model.getCentroid().getZ()) + ")");
+    labelCentroid2.setText(bundle.getString("dlgCSPCentroid") + "(" + numberFormat.format(model.getCentroid().getX())
+        + ", " + numberFormat.format(model.getCentroid().getY()) + ", "
+        + numberFormat.format(model.getCentroid().getZ()) + ")");
     labelCentroid2.setFont(new Font("Arial", Font.PLAIN, 11));
     panelInertia.add(labelCentroid2);
     labelCentroid2.setBounds(10, 220, 230, 25);

@@ -85,8 +85,7 @@ public class DegenerationComposer implements Composable {
     da = this.view.getDrawingArea();
     controller = (PostpController) this.view.getController();
     this.solidsList = model.getSolidsList();
-    this.degenerationVisualizable = ((PostpViewState) view.getViewState())
-        .getDegenerationVisualizable();
+    this.degenerationVisualizable = ((PostpViewState) view.getViewState()).getDegenerationVisualizable();
   }
 
   /** {@inheritDoc} */
@@ -128,8 +127,7 @@ public class DegenerationComposer implements Composable {
       LinkedList<Vertex> vList = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");
       for (int j = 0; j < vList.size(); j++) {
         Vertex v = vList.get(j);
-        if (((PostpController) ((IView) view).getController()).getVisibleVerticesList()
-            .contains(v)) {
+        if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().contains(v)) {
           VertexDraw point = new VertexDraw(v.getCoords(), this.view, v);
           degenerationDraw.add(point);
         }
@@ -167,8 +165,8 @@ public class DegenerationComposer implements Composable {
       }
 
       if (this.getVisualizable().isLabelOn()) {
-        gl.glRasterPos3f((float) (v.getCoords().getX() - delta),
-            (float) (v.getCoords().getY() - delta), (float) (v.getCoords().getZ()));
+        gl.glRasterPos3f((float) (v.getCoords().getX() - delta), (float) (v.getCoords().getY() - delta),
+            (float) (v.getCoords().getZ()));
         glut.glutBitmapString(degenerationVisualizable.getFontOpenGL(),
             ((Vertex) degenerationDraw.get(i).getRepresents()).getId());
       }
@@ -183,8 +181,7 @@ public class DegenerationComposer implements Composable {
 
         gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
         glut.glutBitmapString(degenerationVisualizable.getFontOpenGL(),
-            "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", "
-                + numberFormat.format(z) + ")");
+            "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
       }
     }
   }
@@ -194,12 +191,10 @@ public class DegenerationComposer implements Composable {
     if (degenerationVisualizable.isSelectable()) {
       for (int i = 0; i < degenerationDraw.size(); i++) {
         VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
-        if (draw.contains(p)
-            && !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+        if (draw.contains(p) && !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
           controller.getSelections().add((Vertex) draw.getRepresents());
-        } else if (draw.contains(p)
-            && controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+        } else if (draw.contains(p) && controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().remove((Vertex) draw.getRepresents());
           controller.getSelections().remove((Vertex) draw.getRepresents());
         }
@@ -213,8 +208,7 @@ public class DegenerationComposer implements Composable {
     if (degenerationVisualizable.isSelectable()) {
       for (int i = 0; i < degenerationDraw.size(); i++) {
         VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
-        if (draw.contains(p)
-            & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+        if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
         } // end of "if"
       } // end of "for"

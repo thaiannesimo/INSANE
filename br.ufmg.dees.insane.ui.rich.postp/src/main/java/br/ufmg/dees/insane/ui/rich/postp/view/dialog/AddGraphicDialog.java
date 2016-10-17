@@ -135,8 +135,7 @@ public class AddGraphicDialog extends JDialog {
    */
   @SuppressWarnings({ "unchecked", "rawtypes" })
   public void init() {
-    this.setTitle(
-        bundle.getString("dlgAddGraphicTitle") + " - " + this.intFrame.getPostpModel().getLabel());
+    this.setTitle(bundle.getString("dlgAddGraphicTitle") + " - " + this.intFrame.getPostpModel().getLabel());
     Image ico = Toolkit.getDefaultToolkit()
         .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
@@ -147,9 +146,9 @@ public class AddGraphicDialog extends JDialog {
     sPane.add(createPane);
     createPane.setLayout(new GridLayout(5, 2, 2, 2));
     createPane.setMaximumSize(new Dimension(400, 125));
-    createPane.setBorder(BorderFactory.createCompoundBorder(
-        BorderFactory.createTitledBorder(bundle.getString("dlgCreateSequence")),
-        BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+    createPane.setBorder(
+        BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCreateSequence")),
+            BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 
     createPane.add(new JLabel(bundle.getString("dlgNodeLabel")));
     nodeLabelField = new JTextField();
@@ -227,9 +226,9 @@ public class AddGraphicDialog extends JDialog {
     // setting the createdSequencesPane
     JPanel createdSequencesPane = new JPanel();
     createdSequencesPane.setSize(new Dimension(500, 500));
-    createdSequencesPane.setBorder(BorderFactory.createCompoundBorder(
-        BorderFactory.createTitledBorder(bundle.getString("dlgSequencesList")),
-        BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+    createdSequencesPane.setBorder(
+        BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(bundle.getString("dlgSequencesList")),
+            BorderFactory.createEmptyBorder(2, 2, 2, 2)));
     createdSequencesPane.setLayout(new BoxLayout(createdSequencesPane, BoxLayout.Y_AXIS));
     createdSequencesList = new JList<String>();
     createdSequencesList.setBackground(Color.BLACK);
@@ -409,8 +408,8 @@ public class AddGraphicDialog extends JDialog {
    * Err message.
    */
   public void modifyErrMessage() {
-    JOptionPane.showMessageDialog(this, bundle.getString("dlgError1"),
-        bundle.getString("dlgErrorMessage1"), JOptionPane.ERROR_MESSAGE);
+    JOptionPane.showMessageDialog(this, bundle.getString("dlgError1"), bundle.getString("dlgErrorMessage1"),
+        JOptionPane.ERROR_MESSAGE);
   }
 
   /**
@@ -436,10 +435,10 @@ public class AddGraphicDialog extends JDialog {
   @SuppressWarnings("unchecked")
   public boolean createSequence() {
 
-    ini = this.intFrame.getPostpModel().getModelList().indexOf(
-        this.intFrame.getPostpModel().getModelList().get(initialStepField.getSelectedIndex()));
-    fin = this.intFrame.getPostpModel().getModelList().indexOf(
-        this.intFrame.getPostpModel().getModelList().get(finalStepField.getSelectedIndex()));
+    ini = this.intFrame.getPostpModel().getModelList()
+        .indexOf(this.intFrame.getPostpModel().getModelList().get(initialStepField.getSelectedIndex()));
+    fin = this.intFrame.getPostpModel().getModelList()
+        .indexOf(this.intFrame.getPostpModel().getModelList().get(finalStepField.getSelectedIndex()));
 
     HalfEdgeDataStructure step = new HalfEdgeDataStructure();
     Vertex pointModel;
@@ -461,20 +460,16 @@ public class AddGraphicDialog extends JDialog {
 
           // Check if pointModel contains the respective value
           if (pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
-            if ((pointModel
-                .getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-              double n = (Double) (pointModel
-                  .getValue((String) this.xAxisValuesCombo.getSelectedItem()));
+            if ((pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
+              double n = (Double) (pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
               seqPoint.setX(n);
             } else {
               seqPoint.setX(0.0);
             }
           }
           if (pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
-            if ((pointModel
-                .getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-              double n = (Double) (pointModel
-                  .getValue((String) this.yAxisValuesCombo.getSelectedItem()));
+            if ((pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
+              double n = (Double) (pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
               seqPoint.setY(n);
             } else {
               seqPoint.setY(0.0);
@@ -482,8 +477,7 @@ public class AddGraphicDialog extends JDialog {
           }
 
           if (step.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
-            if ((step
-                .getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
+            if ((step.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
               double n = ((Double) step.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
               seqPoint.setX(n);
             } else {
@@ -491,8 +485,7 @@ public class AddGraphicDialog extends JDialog {
             }
           }
           if (step.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
-            if ((step
-                .getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
+            if ((step.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
               double n = ((Double) step.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
               seqPoint.setY(n);
             } else {
@@ -506,8 +499,7 @@ public class AddGraphicDialog extends JDialog {
         LinkedList<Solid> fList = step.getSolidsList();
         for (int k = 0; k < fList.size(); k++) {
           Solid solid = fList.get(k);
-          LinkedList<Vertex> gaussPoints = (LinkedList<Vertex>) solid
-              .getValue("DegenerationsPoints");
+          LinkedList<Vertex> gaussPoints = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");
           for (int m = 0; m < gaussPoints.size(); m++) {
             Vertex v = gaussPoints.get(m);
             if (v.getId().equals(nid)) {
@@ -516,19 +508,15 @@ public class AddGraphicDialog extends JDialog {
 
               // Check if pointModel contains the respective value
               if (pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
-                if ((pointModel.getValue(
-                    (String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-                  seqPoint.setX((Double) pointModel
-                      .getValue((String) this.xAxisValuesCombo.getSelectedItem()));
+                if ((pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
+                  seqPoint.setX((Double) pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
                 } else {
                   seqPoint.setX(0.0);
                 }
               }
               if (pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
-                if ((pointModel.getValue(
-                    (String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-                  seqPoint.setY((Double) pointModel
-                      .getValue((String) this.yAxisValuesCombo.getSelectedItem()));
+                if ((pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
+                  seqPoint.setY((Double) pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
                 } else {
                   seqPoint.setY(0.0);
                 }
@@ -536,20 +524,16 @@ public class AddGraphicDialog extends JDialog {
 
               if (step.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
 
-                if ((step.getValue(
-                    (String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-                  seqPoint.setX(
-                      (Double) step.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
+                if ((step.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
+                  seqPoint.setX((Double) step.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
                 } else {
                   seqPoint.setX(0.0);
                 }
               }
               if (step.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
 
-                if ((step.getValue(
-                    (String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-                  seqPoint.setY(
-                      (Double) step.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
+                if ((step.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
+                  seqPoint.setY((Double) step.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
                 } else {
                   seqPoint.setY(0.0);
                 }
@@ -565,13 +549,13 @@ public class AddGraphicDialog extends JDialog {
     }
 
     if (pointList.size() == 0) {
-      JOptionPane.showMessageDialog(this, bundle.getString("dlgError2"),
-          bundle.getString("dlgErrorMessage2"), JOptionPane.ERROR_MESSAGE);
+      JOptionPane.showMessageDialog(this, bundle.getString("dlgError2"), bundle.getString("dlgErrorMessage2"),
+          JOptionPane.ERROR_MESSAGE);
       pointExist = false;
     }
     if (sequenceTitleField.getText().equals(" ") || sequenceTitleField.getText().equals("")) {
-      JOptionPane.showMessageDialog(this, bundle.getString("dlgError5"),
-          bundle.getString("dlgErrorMessage2"), JOptionPane.ERROR_MESSAGE);
+      JOptionPane.showMessageDialog(this, bundle.getString("dlgError5"), bundle.getString("dlgErrorMessage2"),
+          JOptionPane.ERROR_MESSAGE);
       sequenceNameOk = false;
     }
 
@@ -616,12 +600,11 @@ public class AddGraphicDialog extends JDialog {
     double yMax = (sequencesSelection.get(0)).getPointsList().get(0).getY();
 
     if (createdSequencesList.getSelectedValues().length == 0) {
-      JOptionPane.showMessageDialog(this, bundle.getString("dlgError3"),
-          bundle.getString("dlgErrorMessage3"), JOptionPane.ERROR_MESSAGE);
+      JOptionPane.showMessageDialog(this, bundle.getString("dlgError3"), bundle.getString("dlgErrorMessage3"),
+          JOptionPane.ERROR_MESSAGE);
     } else {
       for (int i = 0; i < sequencesSelection.size(); i++) {
-        Rectangle2D.Double minMax = findMinMax(
-            (ArrayList<IPoint3d>) (sequencesSelection.get(i)).getPointsList());
+        Rectangle2D.Double minMax = findMinMax((ArrayList<IPoint3d>) (sequencesSelection.get(i)).getPointsList());
         if (minMax.x <= xMin) {
           xMin = minMax.x;
         }
@@ -657,8 +640,8 @@ public class AddGraphicDialog extends JDialog {
 
       // Creating a XYPLot
       PlotModel graphicTest = new PlotModel(postpModel.getLabel(),
-          (yAxisValuesCombo.getSelectedItem() + "_x_" + xAxisValuesCombo.getSelectedItem()).trim(),
-          axis, sequencesSelection);
+          (yAxisValuesCombo.getSelectedItem() + "_x_" + xAxisValuesCombo.getSelectedItem()).trim(), axis,
+          sequencesSelection);
       InternalInterfaceXyzPlot xyPlotIntFrame = new InternalInterfaceXyzPlot();
       xyPlotIntFrame.setPlotModel(graphicTest);
       xyPlotIntFrame.validate();
@@ -685,8 +668,7 @@ public class AddGraphicDialog extends JDialog {
     double yMax = 0.0;
 
     for (int i = 0; i < sequences.size(); i++) {
-      Rectangle2D.Double minMax = findMinMax(
-          (ArrayList<IPoint3d>) (sequences.get(i)).getPointsList());
+      Rectangle2D.Double minMax = findMinMax((ArrayList<IPoint3d>) (sequences.get(i)).getPointsList());
       if (minMax.getMinX() <= xMin) {
         xMin = minMax.getMinX();
       }
@@ -722,8 +704,7 @@ public class AddGraphicDialog extends JDialog {
 
     // Creating a XYPLot
     PlotModel graphicTest = new PlotModel(postpModel.getLabel(),
-        (xAxisValuesCombo.getSelectedItem() + " - " + yAxisValuesCombo.getSelectedItem()).trim(),
-        axis, sequences);
+        (xAxisValuesCombo.getSelectedItem() + " - " + yAxisValuesCombo.getSelectedItem()).trim(), axis, sequences);
     InternalInterfaceXyzPlot xyPlotIntFrame = new InternalInterfaceXyzPlot();
     xyPlotIntFrame.validate();
     xyPlotIntFrame.show();

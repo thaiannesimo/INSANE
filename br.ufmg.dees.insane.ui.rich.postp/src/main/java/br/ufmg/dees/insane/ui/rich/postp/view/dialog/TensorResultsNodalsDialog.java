@@ -380,8 +380,7 @@ public class TensorResultsNodalsDialog extends JDialog {
           addValues();
         } else {
           String message = "You must fill the values!";
-          JOptionPane.showMessageDialog(thisDlg, message, "Warning",
-              JOptionPane.INFORMATION_MESSAGE);
+          JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
         }
       }
     });
@@ -415,8 +414,7 @@ public class TensorResultsNodalsDialog extends JDialog {
           view();
         } else {
           String message = "Select a value!";
-          JOptionPane.showMessageDialog(thisDlg, message, "Warning",
-              JOptionPane.INFORMATION_MESSAGE);
+          JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
         }
 
       }
@@ -549,8 +547,7 @@ public class TensorResultsNodalsDialog extends JDialog {
       this.state.getNodalsPlotContoursViewState().setIsOn(true);
       this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
 
-      this.state.getNodalsPlotContoursViewState()
-          .setKeyValue((String) this.tensorList.getSelectedValue());
+      this.state.getNodalsPlotContoursViewState().setKeyValue((String) this.tensorList.getSelectedValue());
       this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
       ((IView) intFrame.getView()).getDrawingArea().recompose();
     } else {
@@ -563,8 +560,7 @@ public class TensorResultsNodalsDialog extends JDialog {
       this.state.getNodalsPlotContoursViewState().setIsOn(true);
       this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
 
-      this.state.getNodalsPlotContoursViewState()
-          .setKeyValue((String) this.tensorList.getSelectedValue());
+      this.state.getNodalsPlotContoursViewState().setKeyValue((String) this.tensorList.getSelectedValue());
       this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
       ((IView) intFrame.getView()).getDrawingArea().recompose();
     }

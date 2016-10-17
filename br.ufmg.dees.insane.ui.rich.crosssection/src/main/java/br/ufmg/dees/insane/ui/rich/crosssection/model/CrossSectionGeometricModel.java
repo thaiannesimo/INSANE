@@ -85,11 +85,9 @@ public abstract class CrossSectionGeometricModel implements Serializable {
     // Creates the edges.
     ConstructEdge me = new ConstructEdge(dataStructure);
     for (int i = 0; i < (dataStructure.getVerticesList().size() - 1); i++) {
-      me.addEdge(dataStructure.getVerticesList().get(i),
-          dataStructure.getVerticesList().get(i + 1));
+      me.addEdge(dataStructure.getVerticesList().get(i), dataStructure.getVerticesList().get(i + 1));
     }
-    me.addEdge(dataStructure.getVerticesList().getLast(),
-        dataStructure.getVerticesList().getFirst());
+    me.addEdge(dataStructure.getVerticesList().getLast(), dataStructure.getVerticesList().getFirst());
   }
 
   /**
@@ -122,8 +120,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 
     for (int i = 0; i < this.getDataStructure().getFacesList().size(); i++) {
       // gets the first loop's points and adds them to the points list;
-      ArrayList<IPoint3d> auxPoints = this
-          .getPointsFromLoop(this.getDataStructure().getFacesList().get(i)).get(0);
+      ArrayList<IPoint3d> auxPoints = this.getPointsFromLoop(this.getDataStructure().getFacesList().get(i)).get(0);
       pointsList.addAll(auxPoints);
 
     }
@@ -308,8 +305,8 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 
       ArrayList<GeneralPath> gPs = this.getGeneralPathsForFace(f);
 
-      double z = this.getDataStructure().getFacesList().get(g).getLoopList().getFirst()
-          .getHalfEdgeList().get(0).getVertex().getCoords().getZ();
+      double z = this.getDataStructure().getFacesList().get(g).getLoopList().getFirst().getHalfEdgeList().get(0)
+          .getVertex().getCoords().getZ();
 
       // Vertices
       LinkedList<Vertex> vList = new LinkedList<Vertex>();
@@ -443,8 +440,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
       for (int i = 0; i < fList.size(); i++) {
         // fList.get(i).setValue("material", ((Material)
         // crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
-        fList.get(i).setValue("materialLabel",
-            this.getDataStructure().getFacesList().get(g).getValue("materialLabel"));
+        fList.get(i).setValue("materialLabel", this.getDataStructure().getFacesList().get(g).getValue("materialLabel"));
       }
 
       dataStructure.getFacesList().addAll(fList);
@@ -470,8 +466,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 
       for (int j = 0; j < dataStructure.getFacesList().size(); j++) {
         if (i != j) {
-          Area b = new Area(
-              this.getGeneralPathsForFace(dataStructure.getFacesList().get(j)).get(0));
+          Area b = new Area(this.getGeneralPathsForFace(dataStructure.getFacesList().get(j)).get(0));
           a.intersect(b);
           if (!a.isEmpty()) {
             control = false;
@@ -507,8 +502,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 
             for (int k = 0; k < dataStructure.getVertices(a).size(); k++) {
               for (int k2 = 0; k2 < dataStructure.getVertices(b).size(); k2++) {
-                if (dataStructure.getVertices(a).get(k)
-                    .equals(dataStructure.getVertices(b).get(k2))) {
+                if (dataStructure.getVertices(a).get(k).equals(dataStructure.getVertices(b).get(k2))) {
                   control++;
                   k = dataStructure.getVertices(a).size();
                   k2 = k;
@@ -704,9 +698,8 @@ public abstract class CrossSectionGeometricModel implements Serializable {
           // double xy = (yf - yi) * (xf * xf * yf * yf - xi * xi *
           // yi* yi) / 4.0;
 
-          double xy = (yf - yi) / 2.0
-              * (yi * (xi * xi + xi * (xf - xi) + (xf - xi) * (xf - xi) / 3.0) + (yf - yi)
-                  * (xi * xi / 2.0 + 2.0 * xi * (xf - xi) / 3.0 + (xf - xi) * (xf - xi) / 4.0));
+          double xy = (yf - yi) / 2.0 * (yi * (xi * xi + xi * (xf - xi) + (xf - xi) * (xf - xi) / 3.0)
+              + (yf - yi) * (xi * xi / 2.0 + 2.0 * xi * (xf - xi) / 3.0 + (xf - xi) * (xf - xi) / 4.0));
 
           auxIxy += xy;
 

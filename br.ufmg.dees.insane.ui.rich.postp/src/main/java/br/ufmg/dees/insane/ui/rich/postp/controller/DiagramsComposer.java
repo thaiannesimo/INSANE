@@ -121,8 +121,8 @@ public class DiagramsComposer implements Composable {
           Vertex vi = solid.getVerticesList().getFirst();
           Vertex vf = solid.getVerticesList().getLast();
           ISequence diagram = ((ISequence) solid.getValue(key));
-          DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) diagram.getPointsList(),
-              vi.getCoords(), vf.getCoords(), this.view);
+          DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) diagram.getPointsList(), vi.getCoords(),
+              vf.getCoords(), this.view);
 
           IPoint3d pmax = diagram.computeMaxY();
           draw.getValues().add(pmax);
@@ -145,8 +145,8 @@ public class DiagramsComposer implements Composable {
           Vertex vi = solid.getVerticesList().getFirst();
           Vertex vf = solid.getVerticesList().getLast();
           Increment deformedShape = ((Increment) solid.getValue(key));
-          DeformedShapeDraw draw = new DeformedShapeDraw(deformedShape.getPointsList(),
-              deformedShape.getDeltaList(), vi.getCoords(), vf.getCoords(), this.view);
+          DeformedShapeDraw draw = new DeformedShapeDraw(deformedShape.getPointsList(), deformedShape.getDeltaList(),
+              vi.getCoords(), vf.getCoords(), this.view);
           draw.setWidth(diagramVisualizable.getWidth());
           draw.setColor(color);
           draw.setDeformedScale(diagramVisualizable.getDeformedScale());
@@ -166,8 +166,7 @@ public class DiagramsComposer implements Composable {
    */
   private double findMaxAbsValue(String key) {
     double maxAbsValue = 0.0;
-    double max = Math
-        .abs(((ISequence) this.modelFemMesh.getSolidsList().get(0).getValue(key)).getMax());
+    double max = Math.abs(((ISequence) this.modelFemMesh.getSolidsList().get(0).getValue(key)).getMax());
 
     Iterator<Solid> it = this.modelFemMesh.getSolidsList().iterator();
     while (it.hasNext()) {

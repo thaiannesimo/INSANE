@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -34,107 +35,113 @@ import java.awt.Color;
 
 /**
  * Command to show or ride the nodes.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since January 2004
  */
 public class ShowAllCommand implements Command {
 
-	private GeneralInternalInterfacePostp parent;
-	private PostpViewState state;
+  private GeneralInternalInterfacePostp parent;
+  private PostpViewState state;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent The parent interface.
-	 */
-	public ShowAllCommand(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface.
+   */
+  public ShowAllCommand(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+  }
 
-	/**
-	 * The Constructor method for this class.
-	 */
-	public ShowAllCommand() {
+  /**
+   * The Constructor method for this class.
+   */
+  public ShowAllCommand() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		Color c = new Color(238, 238, 238);
-		this.state = (PostpViewState) (((IView) this.parent.getView()).getViewState());
+  /** {@inheritDoc} */
+  public void execute() {
+    Color c = new Color(238, 238, 238);
+    this.state = (PostpViewState) (((IView) this.parent.getView()).getViewState());
 
-		this.state.getVertexVisualizable().setIsOn(true);
-		GeneralInternalInterfacePostp.getShowNodesButton().setBackground(Color.CYAN);
+    this.state.getVertexVisualizable().setIsOn(true);
+    GeneralInternalInterfacePostp.getShowNodesButton().setBackground(Color.CYAN);
 
-		this.state.getFaceVisualizable().setFillType("Transparent");
-		GeneralInternalInterfacePostp.getShowElementsButton().setBackground(Color.CYAN);
+    this.state.getFaceVisualizable().setFillType("Transparent");
+    GeneralInternalInterfacePostp.getShowElementsButton().setBackground(Color.CYAN);
 
-		this.state.getDegenerationVisualizable().setIsOn(true);
-		GeneralInternalInterfacePostp.getShowDegenerationsButton().setBackground(Color.CYAN);
+    this.state.getDegenerationVisualizable().setIsOn(true);
+    GeneralInternalInterfacePostp.getShowDegenerationsButton().setBackground(Color.CYAN);
 
-		this.state.getMeshVisualizable().setMeshOnOff(true);
-		GeneralInternalInterfacePostp.getShowMeshButton().setBackground(Color.CYAN);
+    this.state.getMeshVisualizable().setMeshOnOff(true);
+    GeneralInternalInterfacePostp.getShowMeshButton().setBackground(Color.CYAN);
 
-		this.state.getRestraintsVisualizable().setIsOn(true);
-		GeneralInternalInterfacePostp.getShowRestraintsButton().setBackground(Color.CYAN);
+    this.state.getRestraintsVisualizable().setIsOn(true);
+    GeneralInternalInterfacePostp.getShowRestraintsButton().setBackground(Color.CYAN);
 
-		this.state.getNodalLoadVisualizable().setIsOn(true);
-		GeneralInternalInterfacePostp.getShowNodalLoadsButton().setBackground(Color.CYAN);
+    this.state.getNodalLoadVisualizable().setIsOn(true);
+    GeneralInternalInterfacePostp.getShowNodalLoadsButton().setBackground(Color.CYAN);
 
-		this.state.getElementLoadVisualizable().setIsOn(true);
-		GeneralInternalInterfacePostp.getShowElementLoadsButton().setBackground(Color.CYAN);
+    this.state.getElementLoadVisualizable().setIsOn(true);
+    GeneralInternalInterfacePostp.getShowElementLoadsButton().setBackground(Color.CYAN);
 
-		this.state.getVertexVisualizable().setLabelOn(false);
-		GeneralInternalInterfacePostp.getShowNodesLabelButton().setBackground(c);
+    this.state.getVertexVisualizable().setLabelOn(false);
+    GeneralInternalInterfacePostp.getShowNodesLabelButton().setBackground(c);
 
-		this.state.getVertexVisualizable().setCoordsOn(false);
-		GeneralInternalInterfacePostp.getShowNodesCoordsButton().setBackground(c);
+    this.state.getVertexVisualizable().setCoordsOn(false);
+    GeneralInternalInterfacePostp.getShowNodesCoordsButton().setBackground(c);
 
-		this.state.getFaceVisualizable().setLabelOn(false);
-		GeneralInternalInterfacePostp.getShowElementsLabelsButton().setBackground(c);
+    this.state.getFaceVisualizable().setLabelOn(false);
+    GeneralInternalInterfacePostp.getShowElementsLabelsButton().setBackground(c);
 
-		((IView) this.parent.getView()).getDrawingArea().recompose();
-	}
+    ((IView) this.parent.getView()).getDrawingArea().recompose();
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
+  /** {@inheritDoc} */
+  public void undo() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void redo() {
+  /** {@inheritDoc} */
+  public void redo() {
 
-	}
+  }
 
-	/**
-	 * The method return the getParent.
-	 * @return the parent
-	 */
-	public GeneralInternalInterfacePostp getParent() {
-		return parent;
-	}
+  /**
+   * The method return the getParent.
+   * 
+   * @return the parent
+   */
+  public GeneralInternalInterfacePostp getParent() {
+    return parent;
+  }
 
-	/**
-	 * The method sets the InternalInterfacePostp.
-	 * @param parent the parent to set
-	 */
-	public void setParent(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-	}
+  /**
+   * The method sets the InternalInterfacePostp.
+   * 
+   * @param parent the parent to set
+   */
+  public void setParent(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+  }
 
-	/**
-	 * The method return the getState.
-	 * @return the state
-	 */
-	public PostpViewState getState() {
-		return state;
-	}
+  /**
+   * The method return the getState.
+   * 
+   * @return the state
+   */
+  public PostpViewState getState() {
+    return state;
+  }
 
-	/**
-	 * The method sets the PostpViewStateJOGL.
-	 * @param state the state to set
-	 */
-	public void setState(PostpViewState state) {
-		this.state = state;
-	}
+  /**
+   * The method sets the PostpViewStateJOGL.
+   * 
+   * @param state the state to set
+   */
+  public void setState(PostpViewState state) {
+    this.state = state;
+  }
 
 }

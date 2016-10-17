@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.controller;
 
 import br.ufmg.dees.insane.analysismodel.Plate;
@@ -77,8 +78,7 @@ public class RestraintsComposer implements Composable {
   public RestraintsComposer(IView view, HalfEdgeDataStructure model) {
     this.view = view;
     this.attributesViewState = ((AttributesViewState) view.getViewState());
-    this.restraintsVisualizable = ((AttributesViewState) view.getViewState())
-        .getRestraintsVisualizable();
+    this.restraintsVisualizable = ((AttributesViewState) view.getViewState()).getRestraintsVisualizable();
     this.vertices = model.getVerticesList();
   }
 

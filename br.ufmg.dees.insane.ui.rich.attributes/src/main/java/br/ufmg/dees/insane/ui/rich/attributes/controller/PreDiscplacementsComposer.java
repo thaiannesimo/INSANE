@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.controller;
 
 import br.ufmg.dees.insane.analysismodel.Plate;
@@ -154,45 +155,39 @@ public class PreDiscplacementsComposer implements Composable {
 
       // PREDISPLACEMENT DX
       if (rdx > 0.0) {
-        PreDisplacementDraw draw = new PreDisplacementDraw.DXP(vertex.getCoords(), this.view,
-            vertex);
+        PreDisplacementDraw draw = new PreDisplacementDraw.DXP(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
       }
 
       if (rdx < 0.0) {
-        PreDisplacementDraw draw = new PreDisplacementDraw.DXN(vertex.getCoords(), this.view,
-            vertex);
+        PreDisplacementDraw draw = new PreDisplacementDraw.DXN(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
       }
 
       // PREDISPLACEMENT DY
       if (rdy > 0.0) {
-        PreDisplacementDraw draw = new PreDisplacementDraw.DYP(vertex.getCoords(), this.view,
-            vertex);
+        PreDisplacementDraw draw = new PreDisplacementDraw.DYP(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
       }
 
       if (rdy < 0.0) {
-        PreDisplacementDraw draw = new PreDisplacementDraw.DYN(vertex.getCoords(), this.view,
-            vertex);
+        PreDisplacementDraw draw = new PreDisplacementDraw.DYN(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
       }
 
       // PREDISPLACEMENT DZ
       if (rdz > 0.0) {
-        PreDisplacementDraw draw = new PreDisplacementDraw.DZP(vertex.getCoords(), this.view,
-            vertex);
+        PreDisplacementDraw draw = new PreDisplacementDraw.DZP(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
       }
 
       if (rdz < 0.0) {
-        PreDisplacementDraw draw = new PreDisplacementDraw.DZN(vertex.getCoords(), this.view,
-            vertex);
+        PreDisplacementDraw draw = new PreDisplacementDraw.DZN(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
       }
@@ -249,15 +244,13 @@ public class PreDiscplacementsComposer implements Composable {
 
       // PREDISPLACEMENT RZ
       if (rrz > 0.0) {
-        PreDisplacementDraw draw = new PreDisplacementDraw.RZP(vertex.getCoords(), this.view,
-            vertex);
+        PreDisplacementDraw draw = new PreDisplacementDraw.RZP(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
       }
 
       if (rrz < 0.0) {
-        PreDisplacementDraw draw = new PreDisplacementDraw.RZN(vertex.getCoords(), this.view,
-            vertex);
+        PreDisplacementDraw draw = new PreDisplacementDraw.RZN(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
       }

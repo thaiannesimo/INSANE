@@ -140,11 +140,10 @@ import javax.swing.event.InternalFrameListener;
  * @author Penna, Samuel & Cordeiro, Debora
  * @since 29/05/2007
  */
-public class InternalInterfaceCrossSection extends InsaneInternalInterface
-    implements InternalFrameListener {
+public class InternalInterfaceCrossSection extends InsaneInternalInterface implements InternalFrameListener {
 
   private static final long serialVersionUID = 1L;
-  private CrossSectionGeometricModel model =    new GenericPolygonCrossSectionGeometricModel();
+  private CrossSectionGeometricModel model = new GenericPolygonCrossSectionGeometricModel();
   private Locale currentLocale;
   private ResourceBundle bundle;
   private IView view = new CrossSectionView(this);
@@ -168,8 +167,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
   private static CmdMenu itemAll = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
-  private static CmdMenu itemLastZoom = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+  private static CmdMenu itemLastZoom = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
   private static CmdMenu itemRedraw = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
   private static CmdMenu itemMoveDialog = new CmdMenu("Move");
@@ -199,8 +198,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
   private static CmdMenu drawPolygonM = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
-  private static CmdMenu drawUniversalBeamM = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+  private static CmdMenu drawUniversalBeamM = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
   private static CmdMenu drawTBeamM = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionT.gif")));
   private static CmdMenu drawLBeamM = new CmdMenu(
@@ -262,8 +261,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface
 
   // Menu Selection
   private static JMenu menuSelect = new JMenu("Select");
-  private static CmdMenu selectWindowButtonM = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
+  private static CmdMenu selectWindowButtonM = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
   private static CmdMenu selectButtonM = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
   private static CmdMenu vertexSelectButtonM = new CmdMenu(
@@ -272,15 +271,15 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
   private static CmdMenu faceSelectButtonM = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
-  private static CmdMenu allVerticesSelectButtonM = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
-  private static CmdMenu allEdgesSelectButtonM = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
-  private static CmdMenu allFacesSelectButtonM = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllF16.gif")));
+  private static CmdMenu allVerticesSelectButtonM = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
+  private static CmdMenu allEdgesSelectButtonM = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
+  private static CmdMenu allFacesSelectButtonM = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllF16.gif")));
   private static CmdMenu selectAllM = new CmdMenu();
-  private static CmdMenu clearSelectionButtonM = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+  private static CmdMenu clearSelectionButtonM = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
   private static CmdMenu btnDeleteM = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
 
@@ -288,8 +287,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface
   // private static CmdMenu itemToolBars = new CmdMenu();
   private static CmdMenu itemShowAxis = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AxisXYZ.gif")));
-  private static CmdMenu itemGrid = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LimitsSettings.gif")));
+  private static CmdMenu itemGrid = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LimitsSettings.gif")));
   private static CmdMenu itemLimits = new CmdMenu();
   private static CmdMenu itemVEF = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
@@ -311,8 +310,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface
 
   // Select ToolBar
   private static JToolBar selectToolBar = new JToolBar();
-  private static CmdButton selectWindowButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
+  private static CmdButton selectWindowButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
   private static CmdButton selectButton = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
   private static CmdButton vertexSelectButton = new CmdButton(
@@ -321,14 +320,14 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
   private static CmdButton faceSelectButton = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
-  private static CmdButton allVerticesSelectButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
-  private static CmdButton allEdgesSelectButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
-  private static CmdButton allFacesSelectButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllF16.gif")));
-  private static CmdButton clearSelectionButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+  private static CmdButton allVerticesSelectButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
+  private static CmdButton allEdgesSelectButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
+  private static CmdButton allFacesSelectButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllF16.gif")));
+  private static CmdButton clearSelectionButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
   private static CmdButton btnDelete = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
 
@@ -340,14 +339,14 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowEdge.gif")));
   private static CmdButton showFacesButton = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElement.gif")));
-  private static CmdButton showVerticesCoordsButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoordG.gif")));
-  private static CmdButton showVerticesLabelButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabelG.gif")));
+  private static CmdButton showVerticesCoordsButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoordG.gif")));
+  private static CmdButton showVerticesLabelButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabelG.gif")));
   private static CmdButton showEdgesLabelButton = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowEdgeLabel.gif")));
-  private static CmdButton showFacesLabelButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLabel.gif")));
+  private static CmdButton showFacesLabelButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLabel.gif")));
   private static CmdButton showAllButton = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
   private static CmdButton showDefaultButton = new CmdButton(
@@ -370,8 +369,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
   private static CmdButton zoomAll = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
-  private static CmdButton zoomPrevious = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+  private static CmdButton zoomPrevious = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
   private static CmdButton redraw = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 
@@ -415,8 +414,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface
   private static JToolBar settingsToolBar = new JToolBar();
   private static CmdButton changeColor = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
-  private static CmdButton setLimitsCommand = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+  private static CmdButton setLimitsCommand = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
   private static CmdButton btnGeneralSettings = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
   private static CmdButton lockZ = new CmdButton(
@@ -428,8 +427,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
   private static CmdButton drawPolygonCommand = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
-  private static CmdButton drawUniversalBeamCommand = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+  private static CmdButton drawUniversalBeamCommand = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
   private static CmdButton drawTBeamCommand = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionT.gif")));
   private static CmdButton drawLBeamCommand = new CmdButton(
@@ -640,8 +639,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface
 
     // Setting the initial limits to use at the zoom commands...
     ((IView) this.view).getViewState().setLimits(((IView) this.view).getViewState().getWidth(),
-        ((IView) this.view).getViewState().getHeight(),
-        ((IView) this.view).getViewState().getWidth() * 3.0);
+        ((IView) this.view).getViewState().getHeight(), ((IView) this.view).getViewState().getWidth() * 3.0);
 
     double[] initialLimits = new double[6];
 
@@ -658,8 +656,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface
 
     ((IView) this.view).getDrawingArea().setView((IView) view);
     ((IView) this.view).getDrawingArea().setLimits(((IView) this.view).getViewState().getWidth(),
-        ((IView) this.view).getViewState().getHeight(),
-        ((IView) this.view).getViewState().getWidth() * 2);
+        ((IView) this.view).getViewState().getHeight(), ((IView) this.view).getViewState().getWidth() * 2);
 
   }
 
@@ -1636,8 +1633,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface
     this.currentLocale = currrentLoc;
     bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
         currentLocale);
-    ResourceBundle bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
-        currentLocale);
+    ResourceBundle bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", currentLocale);
     this.setTitle(bundle.getString("INSANECrossSectionTitle") + InsaneProperties.getVersion());
 
     // menu draw

@@ -134,8 +134,7 @@ public class FacesComposer implements Composable {
 
       for (int i = 0; i < facesList.size(); i++) {
         FaceDraw draw = facesList.get(i);
-        if (draw.contains(p)
-            & !controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
+        if (draw.contains(p) & !controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
           controller.getSelectedFacesList().add((Face) draw.getRepresents());
         } // end of "if (draw.contains(p))"
       } // end of "for i"
@@ -157,11 +156,9 @@ public class FacesComposer implements Composable {
 
       for (int i = 0; i < facesList.size(); i++) {
         FaceDraw draw = facesList.get(i);
-        if (draw.contains(p)
-            & !controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
+        if (draw.contains(p) & !controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
           controller.getSelectedFacesList().add((Face) draw.getRepresents());
-        } else if (draw.contains(p)
-            & controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
+        } else if (draw.contains(p) & controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
           controller.getSelectedFacesList().remove((Face) draw.getRepresents());
         }
       } // end of "for i"
@@ -504,8 +501,7 @@ public class FacesComposer implements Composable {
      * @param outData Object[] outData
      * @param polygonData the polygonData
      */
-    public void combineData(double[] coords, Object[] data, float[] weight, Object[] outData,
-        Object polygonData) {
+    public void combineData(double[] coords, Object[] data, float[] weight, Object[] outData, Object polygonData) {
 
     }
 

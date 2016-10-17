@@ -66,8 +66,7 @@ public class DivideAndCreateMeshCommand implements Command {
 
     controller.deSelectAll();
 
-    TransfiniteMeshConstructor meshConstructor = new TransfiniteMeshConstructor(controller,
-        original);
+    TransfiniteMeshConstructor meshConstructor = new TransfiniteMeshConstructor(controller, original);
     Thread threadMesh = new Thread(meshConstructor);
 
     GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -33,40 +34,46 @@ import javax.swing.JList;
 
 /**
  * A command to open the CreateNewLoadingDialog.
+ * 
  * @author Carlos Belem
  * @since 10 November 2009
  */
 public class CreateNewLoadCombinationCommand implements Command {
 
-	private InternalInterfaceAttributes intFrame;
-	private JList<String> combinationsList;
-	private JList<String> usedLoadCasesList;
-	private JList<String> notUsedLoadCasesList;
+  private InternalInterfaceAttributes intFrame;
+  private JList<String> combinationsList;
+  private JList<String> usedLoadCasesList;
+  private JList<String> notUsedLoadCasesList;
 
-	/**
-	 * @param parent The parent InternalInterfaceAttributes
-	 * @param combinationsList The list of LoadCombinations of the "Set Combinations" dialog
-	 * @param usedLoadCasesList The list of used LoadCases of the "Set Combinations" dialog
-	 * @param notUsedLoadCasesList The list of not used LoadCases of the "Set Combinations" dialog
-	 */
-	public CreateNewLoadCombinationCommand(InternalInterfaceAttributes parent, JList<String> combinationsList, JList<String> usedLoadCasesList, JList<String> notUsedLoadCasesList) {
-		this.intFrame = parent;
-		this.combinationsList = combinationsList;
-		this.usedLoadCasesList = usedLoadCasesList;
-		this.notUsedLoadCasesList = notUsedLoadCasesList;
-	}
+  /**
+   * @param parent The parent InternalInterfaceAttributes
+   * @param combinationsList The list of LoadCombinations of the "Set
+   *          Combinations" dialog
+   * @param usedLoadCasesList The list of used LoadCases of the "Set
+   *          Combinations" dialog
+   * @param notUsedLoadCasesList The list of not used LoadCases of the "Set
+   *          Combinations" dialog
+   */
+  public CreateNewLoadCombinationCommand(InternalInterfaceAttributes parent, JList<String> combinationsList,
+      JList<String> usedLoadCasesList, JList<String> notUsedLoadCasesList) {
+    this.intFrame = parent;
+    this.combinationsList = combinationsList;
+    this.usedLoadCasesList = usedLoadCasesList;
+    this.notUsedLoadCasesList = notUsedLoadCasesList;
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		CreateNewLoadCombinationDialog dlg = new CreateNewLoadCombinationDialog(intFrame, combinationsList, usedLoadCasesList, notUsedLoadCasesList);
-		dlg.setVisible(true);
-	}
+  /** {@inheritDoc} */
+  public void execute() {
+    CreateNewLoadCombinationDialog dlg = new CreateNewLoadCombinationDialog(intFrame, combinationsList,
+        usedLoadCasesList, notUsedLoadCasesList);
+    dlg.setVisible(true);
+  }
 
-	/** Impossible to redo - Not implemented. */
-	public void redo() {
-	}
+  /** Impossible to redo - Not implemented. */
+  public void redo() {
+  }
 
-	/** Impossible to undo - Not implemented. */
-	public void undo() {
-	}
+  /** Impossible to undo - Not implemented. */
+  public void undo() {
+  }
 }

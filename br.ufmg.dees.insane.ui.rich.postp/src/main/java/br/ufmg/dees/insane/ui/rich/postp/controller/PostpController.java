@@ -145,12 +145,10 @@ public class PostpController extends Controller {
     contoursNodalResultsComposer = new ContoursNodalResultsComposer(this.view, this.model);
     this.addComposer(contoursNodalResultsComposer);
 
-    contoursNodalLayersResultsComposer = new ContoursNodalLayersResultsComposer(this.view,
-        this.model);
+    contoursNodalLayersResultsComposer = new ContoursNodalLayersResultsComposer(this.view, this.model);
     this.addComposer(contoursNodalLayersResultsComposer);
 
-    contoursElementsLayersResultsComposer = new ContoursElementLayersResultsComposer(this.view,
-        this.model);
+    contoursElementsLayersResultsComposer = new ContoursElementLayersResultsComposer(this.view, this.model);
     this.addComposer(contoursElementsLayersResultsComposer);
 
     contoursElementsResultsComposer = new ContoursElementResultsComposer(this.view, this.model);

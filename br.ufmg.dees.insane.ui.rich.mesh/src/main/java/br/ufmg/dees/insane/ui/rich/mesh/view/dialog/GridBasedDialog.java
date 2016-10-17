@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
@@ -44,180 +45,186 @@ import javax.swing.JLabel;
 import javax.swing.WindowConstants;
 
 /**
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
+ *         Silva Penna.
  * @since April, 2015.
  */
 public class GridBasedDialog extends JDialog implements ActionListener {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	// labels
-	private JLabel label1;
-//	private JLabel label2;
+  // labels
+  private JLabel label1;
+  // private JLabel label2;
 
-	// fields
-	private DecimalField fieldElementSize;
+  // fields
+  private DecimalField fieldElementSize;
 
-	// buttons
-	private JButton okButton;
-	private JButton closeButton;
+  // buttons
+  private JButton okButton;
+  private JButton closeButton;
 
-	private InternalInterface intFrame;
-//	private HalfEdgeDataStructure dataStructure;
-//	private Controller controller;
-//	private DrawingArea da;
-//	private ResourceBundle bundle;
-	private double elementSize;
-//	private GridBasedDialog thisObject;
+  private InternalInterface intFrame;
+  // private HalfEdgeDataStructure dataStructure;
+  // private Controller controller;
+  // private DrawingArea da;
+  // private ResourceBundle bundle;
+  private double elementSize;
+  // private GridBasedDialog thisObject;
 
+  /**
+   * The default constructor.
+   * 
+   * @param parent The parent to be set.
+   * @param modal The modal to be set.
+   */
+  public GridBasedDialog(InternalInterface parent, boolean modal) {
+    super(parent.getOwner(), modal);
+    clearAll();
+    this.intFrame = parent;
+    // this.controller = (Controller) ((IView)
+    // intFrame.getView()).getController();
+    // this.da = ((IView) intFrame.getView()).getDrawingArea();
+    // this.dataStructure = ((Controller) ((IView)
+    // parent.getView()).getController()).getModel();
+    // this.bundle =
+    // ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langPack.UiRichPrep",
+    // intFrame.getOwner().getLocale());
+    // thisObject = this;
+    initComponents();
+  }
 
-	/**
-	 * The default constructor.
-	 * @param parent The parent to be set.
-	 * @param modal The modal to be set.
-	 */
-	public GridBasedDialog(InternalInterface parent, boolean modal) {
-		super(parent.getOwner(), modal);
-		clearAll();
-		this.intFrame = parent;
-//		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-//		this.da = ((IView) intFrame.getView()).getDrawingArea();
-//		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-//		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-//		thisObject = this;
-		initComponents();
-	}
+  /**
+   * 
+   */
+  public void initComponents() {
 
-	/**
-	 * 
-	 */
-	public void initComponents() {
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
 
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
+    Dimension dim = new Dimension(300, 175);
+    this.setSize(dim);
+    this.setPreferredSize(dim);
+    this.setMaximumSize(dim);
+    this.setMinimumSize(dim);
+    this.setAlwaysOnTop(true);
 
-		Dimension dim = new Dimension(300, 175);
-		this.setSize(dim);
-		this.setPreferredSize(dim);
-		this.setMaximumSize(dim);
-		this.setMinimumSize(dim);
-		this.setAlwaysOnTop(true);
+    this.setResizable(false);
+    this.setTitle("Grid Based Node Generation");
+    this.setLocationRelativeTo(this.intFrame.getOwner());
+    setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
-		this.setResizable(false);
-		this.setTitle("Grid Based Node Generation");
-		this.setLocationRelativeTo(this.intFrame.getOwner());
-		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    getContentPane().setLayout(null);
 
-		getContentPane().setLayout(null);
+    // label 1
+    label1 = new JLabel();
+    label1.setText("Average element size: ");
+    label1.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(label1);
+    label1.setBounds(20, 30, 150, 25);
 
-		// label 1
-		label1 = new JLabel();
-		label1.setText("Average element size: ");
-		label1.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(label1);
-		label1.setBounds(20, 30, 150, 25);
+    // field number of divisions
+    fieldElementSize = new DecimalField();
+    fieldElementSize.setText("1.0");
+    fieldElementSize.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(fieldElementSize);
+    fieldElementSize.setBounds(120, 55, 100, 25);
+    fieldElementSize.addFocusListener(new FocusListener() {
 
-		// field number of divisions
-		fieldElementSize = new DecimalField();
-		fieldElementSize.setText("1.0");
-		fieldElementSize.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(fieldElementSize);
-		fieldElementSize.setBounds(120, 55, 100, 25);
-		fieldElementSize.addFocusListener(new FocusListener() {
+      public void focusGained(FocusEvent e) {
+        fieldElementSize.setSelectionStart(0);
+        fieldElementSize.setSelectionEnd(fieldElementSize.getText().length());
+      }
 
-			public void focusGained(FocusEvent e) {
-				fieldElementSize.setSelectionStart(0);
-				fieldElementSize.setSelectionEnd(fieldElementSize.getText().length());
-			}
+      public void focusLost(FocusEvent e) {
+        // TODO Auto-generated method stub
+      }
 
-			public void focusLost(FocusEvent e) {
-				// TODO Auto-generated method stub
-			}
+    });
 
-		});
+    // ok button
+    okButton = new JButton();
+    okButton.setText("OK");
+    okButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(okButton);
+    okButton.setBounds(35, 105, 80, 25);
+    okButton.addActionListener(new ActionListener() {
 
-		// ok button
-		okButton = new JButton();
-		okButton.setText("OK");
-		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(okButton);
-		okButton.setBounds(35, 105, 80, 25);
-		okButton.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
 
+        boolean ok = true;
+        try {
+          elementSize = Double.parseDouble(fieldElementSize.getText());
+        } catch (Exception e) {
+          elementSize = 0;
+          ok = false;
+        }
 
-			public void actionPerformed(ActionEvent event) {
+        if (ok) {
 
-				boolean ok = true;
-				try {
-					elementSize = Double.parseDouble(fieldElementSize.getText());
-				} catch (Exception e) {
-					elementSize = 0;
-					ok = false;
-				}
+          setVisible(false);
 
-				if (ok) {
-					
-					setVisible(false);
+          DefineGridGenerateMeshDialog dlg = new DefineGridGenerateMeshDialog((InternalInterfacePlaneMesh) intFrame,
+              false, elementSize);
+          dlg.setVisible(true);
 
-					DefineGridGenerateMeshDialog dlg = new DefineGridGenerateMeshDialog((InternalInterfacePlaneMesh) intFrame, false, elementSize);
-					dlg.setVisible(true);
-					
-					close();
+          close();
 
-				}
+        }
 
-			}
-		});
+      }
+    });
 
-		// close button
-		closeButton = new JButton();
-		closeButton.setText("Cancel");
-		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(closeButton);
-		closeButton.setBounds(180, 105, 80, 25);
-		closeButton.addActionListener(new ActionListener() {
+    // close button
+    closeButton = new JButton();
+    closeButton.setText("Cancel");
+    closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(closeButton);
+    closeButton.setBounds(180, 105, 80, 25);
+    closeButton.addActionListener(new ActionListener() {
 
-			public void actionPerformed(ActionEvent event) {
-				clearAll();
-				close();
-			}
-		});
-	}
+      public void actionPerformed(ActionEvent event) {
+        clearAll();
+        close();
+      }
+    });
+  }
 
-	/**
-	 * The method disposes this dialog.
-	 */
-	private void close() {
-		this.dispose();
-	}
+  /**
+   * The method disposes this dialog.
+   */
+  private void close() {
+    this.dispose();
+  }
 
-	/**
-	 * Clears the initial variables.
-	 */
-	private void clearAll() {
-		intFrame = null;
-//		dataStructure = null;
-//		controller = null;
-//		da = null;
-//		bundle = null;
-		elementSize = 0;
+  /**
+   * Clears the initial variables.
+   */
+  private void clearAll() {
+    intFrame = null;
+    // dataStructure = null;
+    // controller = null;
+    // da = null;
+    // bundle = null;
+    elementSize = 0;
 
-	}
+  }
 
-	/**
-	 * Cancel the dialog.
-	 */
-	public void cancel() {
-		clearAll();
-		close();
-	}
+  /**
+   * Cancel the dialog.
+   */
+  public void cancel() {
+    clearAll();
+    close();
+  }
 
-	/**
-	 *@param e 
-	 */	
-	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
+  /**
+   * @param e
+   */
+  public void actionPerformed(ActionEvent e) {
+    // TODO Auto-generated method stub
 
-	}
+  }
 
 }

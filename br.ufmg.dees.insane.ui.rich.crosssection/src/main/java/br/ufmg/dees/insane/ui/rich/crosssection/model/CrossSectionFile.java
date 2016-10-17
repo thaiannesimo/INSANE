@@ -31,68 +31,75 @@ import br.ufmg.dees.insane.ui.rich.crosssection.view.CrossSectionViewState;
 
 import java.io.Serializable;
 
-
-
 /**
- * This class is used to store a model an the viewstate necessary for its visualization.
+ * This class is used to store a model an the viewstate necessary for its
+ * visualization.
+ * 
  * @author Debora Cordeiro
  */
 public class CrossSectionFile implements Serializable {
-	
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
-	private CrossSectionGeometricModel model;
-	private CrossSectionViewState viewState;
-	private Combinable combinable;
-	
-	/**
-	 * The constructor.
-	 * @param model the model
-	 * @param viewState the view state
-	 * @param combinable the Combinable
-	 */
-	public CrossSectionFile(CrossSectionGeometricModel model, CrossSectionViewState viewState, Combinable combinable) {
-		this.model = model;
-		this.viewState = viewState;
-		this.combinable = combinable;
-	}
-	/**
-	 * @return the model
-	 */
-	public CrossSectionGeometricModel getModel() {
-		return model;
-	}
-	/**
-	 * @param model the model to set
-	 */
-	public void setModel(CrossSectionGeometricModel model) {
-		this.model = model;
-	}
-	/**
-	 * @return the viewState
-	 */
-	public CrossSectionViewState getViewState() {
-		return viewState;
-	}
-	/**
-	 * @param viewState the viewState to set
-	 */
-	public void setViewState(CrossSectionViewState viewState) {
-		this.viewState = viewState;
-	}
-	/**
-	 * @return the combinable
-	 */
-	public Combinable getCombinable() {
-		return combinable;
-	}
-	/**
-	 * @param combinable the combinable to set
-	 */
-	public void setCombinable(Combinable combinable) {
-		this.combinable = combinable;
-	}
-	
+
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
+  private CrossSectionGeometricModel model;
+  private CrossSectionViewState viewState;
+  private Combinable combinable;
+
+  /**
+   * The constructor.
+   * 
+   * @param model the model
+   * @param viewState the view state
+   * @param combinable the Combinable
+   */
+  public CrossSectionFile(CrossSectionGeometricModel model, CrossSectionViewState viewState, Combinable combinable) {
+    this.model = model;
+    this.viewState = viewState;
+    this.combinable = combinable;
+  }
+
+  /**
+   * @return the model
+   */
+  public CrossSectionGeometricModel getModel() {
+    return model;
+  }
+
+  /**
+   * @param model the model to set
+   */
+  public void setModel(CrossSectionGeometricModel model) {
+    this.model = model;
+  }
+
+  /**
+   * @return the viewState
+   */
+  public CrossSectionViewState getViewState() {
+    return viewState;
+  }
+
+  /**
+   * @param viewState the viewState to set
+   */
+  public void setViewState(CrossSectionViewState viewState) {
+    this.viewState = viewState;
+  }
+
+  /**
+   * @return the combinable
+   */
+  public Combinable getCombinable() {
+    return combinable;
+  }
+
+  /**
+   * @param combinable the combinable to set
+   */
+  public void setCombinable(Combinable combinable) {
+    this.combinable = combinable;
+  }
+
 }

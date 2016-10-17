@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.full;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
@@ -43,117 +44,120 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
- * "execute" opens a mesh model calling a file chooser to get the file.
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo. Its "execute" opens a mesh model calling a file chooser to get
+ * the file.
+ * 
  * @author Jale Nassrrlh
  * @since 20/11/2011
  * @see gui.command.Command
  */
 public class OpenMeshCommand implements Command {
 
-	private InsaneInterface parent;
-	private JFileChooser fileChooser = new JFileChooser();
-	private final ExtensionFileFilter filter = new ExtensionFileFilter("imesh", "INSANE-MESH Files");
-	private boolean validFile;
+  private InsaneInterface parent;
+  private JFileChooser fileChooser = new JFileChooser();
+  private final ExtensionFileFilter filter = new ExtensionFileFilter("imesh", "INSANE-MESH Files");
+  private boolean validFile;
 
-	/**
-	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
-	 * @param parent The JFrame parent.
-	 */
-	public OpenMeshCommand(InsaneInterface parent) {
-		this.parent = parent;
-		fileChooser.setFileFilter(filter);
-	}
+  /**
+   * Creates new OpenCommand and sets the FileFilter do FileChooser.
+   * 
+   * @param parent The JFrame parent.
+   */
+  public OpenMeshCommand(InsaneInterface parent) {
+    this.parent = parent;
+    fileChooser.setFileFilter(filter);
+  }
 
-	/**
-	 * Calls the file chooser and opens a stored model.
-	 * @see gui.command.Command#execute()
-	 */
-	public void execute() {
-		validFile = false;
-		while (!validFile) {
-			int retVal = fileChooser.showOpenDialog(parent);
-			if (retVal == JFileChooser.APPROVE_OPTION) {
-				// Checks if the file exists and is readable
-				File file = fileChooser.getSelectedFile();
-				if (file.exists() && file.isFile() && file.canRead()) {
-					validFile = true;
-				} else {
-					JOptionPane.showMessageDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message", JOptionPane.ERROR_MESSAGE);
-				}
-			} else {
-				return;
-			}
-		}
-		String modelName = fileChooser.getSelectedFile().getName();
-		String path = fileChooser.getSelectedFile().getParent();
-		Object objAux = new Object();
-		try {
-			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
-			objAux = stream.readObject();
-			stream.close();
-		} catch (Exception exc) {
-			Toolkit.getDefaultToolkit().beep();
-			JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
-		}
+  /**
+   * Calls the file chooser and opens a stored model.
+   * 
+   * @see gui.command.Command#execute()
+   */
+  public void execute() {
+    validFile = false;
+    while (!validFile) {
+      int retVal = fileChooser.showOpenDialog(parent);
+      if (retVal == JFileChooser.APPROVE_OPTION) {
+        // Checks if the file exists and is readable
+        File file = fileChooser.getSelectedFile();
+        if (file.exists() && file.isFile() && file.canRead()) {
+          validFile = true;
+        } else {
+          JOptionPane.showMessageDialog(parent,
+              "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message",
+              JOptionPane.ERROR_MESSAGE);
+        }
+      } else {
+        return;
+      }
+    }
+    String modelName = fileChooser.getSelectedFile().getName();
+    String path = fileChooser.getSelectedFile().getParent();
+    Object objAux = new Object();
+    try {
+      ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
+      objAux = stream.readObject();
+      stream.close();
+    } catch (Exception exc) {
+      Toolkit.getDefaultToolkit().beep();
+      JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+    }
 
-		if (objAux instanceof MeshJOGLFile) {
-			MeshJOGLFile file = (MeshJOGLFile) objAux;
+    if (objAux instanceof MeshJOGLFile) {
+      MeshJOGLFile file = (MeshJOGLFile) objAux;
 
-			HalfEdgeDataStructure dataStructure = file.getDataStructure();
+      HalfEdgeDataStructure dataStructure = file.getDataStructure();
 
-			dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".imesh", ""));
+      dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".imesh", ""));
 
-			if (ModelList.getModelList().containsKey(dataStructure.getId())) {
-				ModelList.getModelList().remove(dataStructure.getId());
-				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				InternalInterfaceUnidimensionalMesh intFrame = new InternalInterfaceUnidimensionalMesh();
-				intFrame.setPath(path);
-				intFrame.setModelName(modelName);
-				intFrame.validate();
-				((IView) intFrame.getView()).getController().setModel(dataStructure);
-				((IView) intFrame.getView()).setViewState(file.getViewState());
-				intFrame.setCombinable(file.getCombinable());
-				parent.addInternalFrame(intFrame);
-				parent.getItemSave().setVisible(true);
-				parent.getItemSaveAs().setVisible(true);
-				intFrame.toFront();
+      if (ModelList.getModelList().containsKey(dataStructure.getId())) {
+        ModelList.getModelList().remove(dataStructure.getId());
+        ModelList.getModelList().put(dataStructure.getId(), dataStructure);
+        InternalInterfaceUnidimensionalMesh intFrame = new InternalInterfaceUnidimensionalMesh();
+        intFrame.setPath(path);
+        intFrame.setModelName(modelName);
+        intFrame.validate();
+        ((IView) intFrame.getView()).getController().setModel(dataStructure);
+        ((IView) intFrame.getView()).setViewState(file.getViewState());
+        intFrame.setCombinable(file.getCombinable());
+        parent.addInternalFrame(intFrame);
+        parent.getItemSave().setVisible(true);
+        parent.getItemSaveAs().setVisible(true);
+        intFrame.toFront();
 
-				String message = "A model with same name was found and overrided!";
-				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+        String message = "A model with same name was found and overrided!";
+        JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
 
-			} else {
-				dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".imesh", ""));
-				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				InternalInterfaceUnidimensionalMesh intFrame = new InternalInterfaceUnidimensionalMesh();
-				intFrame.setPath(path);
-				intFrame.setModelName(modelName);
-				intFrame.validate();
-				((IView) intFrame.getView()).getController().setModel(dataStructure);
-				((IView) intFrame.getView()).setViewState(file.getViewState());
-				intFrame.setCombinable(file.getCombinable());
-				intFrame.setTitle(dataStructure.getId());
-				parent.addInternalFrame(intFrame);
-				parent.getItemSave().setVisible(true);
-				parent.getItemSaveAs().setVisible(true);
-				intFrame.toFront();
-			}
-		}
-	}
+      } else {
+        dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".imesh", ""));
+        ModelList.getModelList().put(dataStructure.getId(), dataStructure);
+        InternalInterfaceUnidimensionalMesh intFrame = new InternalInterfaceUnidimensionalMesh();
+        intFrame.setPath(path);
+        intFrame.setModelName(modelName);
+        intFrame.validate();
+        ((IView) intFrame.getView()).getController().setModel(dataStructure);
+        ((IView) intFrame.getView()).setViewState(file.getViewState());
+        intFrame.setCombinable(file.getCombinable());
+        intFrame.setTitle(dataStructure.getId());
+        parent.addInternalFrame(intFrame);
+        parent.getItemSave().setVisible(true);
+        parent.getItemSaveAs().setVisible(true);
+        intFrame.toFront();
+      }
+    }
+  }
 
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
 
-
-
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
-
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

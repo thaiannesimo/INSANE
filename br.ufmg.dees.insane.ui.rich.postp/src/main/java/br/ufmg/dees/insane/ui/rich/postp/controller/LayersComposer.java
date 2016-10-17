@@ -128,8 +128,7 @@ public class LayersComposer implements Composable {
     for (int k = 0; k < faces.size(); k++) {
       Face face = faces.get(k);
       if (face.getPlanarSubdivision().getValues().containsKey("LayersList")) {
-        HalfEdgeDataStructure model = (HalfEdgeDataStructure) face.getPlanarSubdivision()
-            .getValue("LayersList");
+        HalfEdgeDataStructure model = (HalfEdgeDataStructure) face.getPlanarSubdivision().getValue("LayersList");
         LinkedList<Face> layersList = model.getFacesList();
         for (int i = 0; i < layersList.size(); i++) {
           Face layer = layersList.get(i);
@@ -178,16 +177,14 @@ public class LayersComposer implements Composable {
               }
             } else {
               if (verticesList.size() == 2) {
-                LineDraw line = new LineDraw(verticesList.get(0).getCoords(),
-                    verticesList.get(1).getCoords());
+                LineDraw line = new LineDraw(verticesList.get(0).getCoords(), verticesList.get(1).getCoords());
                 ((LineDraw) line).setWidth(1.0f);
                 line.setStippled(true);
                 line.setColor(new Color(0, 0, 255));
                 this.facesDraw2.add(line);
               }
               if (verticesList.size() == 3) {
-                LineDraw line = new LineDraw(verticesList.get(0).getCoords(),
-                    verticesList.get(2).getCoords());
+                LineDraw line = new LineDraw(verticesList.get(0).getCoords(), verticesList.get(2).getCoords());
                 ((LineDraw) line).setWidth(1.0f);
                 line.setStippled(true);
                 line.setColor(new Color(0, 0, 255));

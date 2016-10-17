@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view;
 
 import java.util.ArrayList;
@@ -32,61 +33,64 @@ import java.util.ArrayList;
  */
 public class ModelKeys {
 
-//	private final Object isnFile;
-	private final ArrayList<String> keys;
+  // private final Object isnFile;
+  private final ArrayList<String> keys;
 
-	/**
-	 * The constructor of this class.
-     * Creates new MeshStateListCommand.
-	 * @param isnFile The object file.
-	 */
-	public ModelKeys(Object isnFile) {
-//		this.isnFile = isnFile;
-		keys = new ArrayList<String>();
-	}
+  /**
+   * The constructor of this class. Creates new MeshStateListCommand.
+   * 
+   * @param isnFile The object file.
+   */
+  public ModelKeys(Object isnFile) {
+    // this.isnFile = isnFile;
+    keys = new ArrayList<String>();
+  }
 
-	/**
-	 * @return The keys of this model.
-	 */
-	public ArrayList<String> getKeys() {
-//		FemModel femModel = (FemModel) ((StepModel) isnFile).getModel();
-//		FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
-//
-//		PostpModel postpModel = new PostpModel();
-//		try {
-//			postpModel.addStep(parserPostpModel.getStepPostp());
-//		} catch (Exception e) {
-//
-//		}
-//
-//		ArrayList<PointModel> points = postpModel.getStepList().get(0).getGeoPostpModelList().get(0).getPoints();
-//		for (int i = 0; i < points.size(); i++) {
-//			PointModel p = points.get(i);
-//			for (int j = 0; j < p.getKeys().size(); j++) {
-//				String key = (p).getKeys().get(j);
-//				if (p.getValue(key) instanceof Double) {
-//					if (!this.checkKey(keys, key)) {
-//						keys.add(key);
-//					}
-//				}
-//			}
-//		}
-		return keys;
-	}
+  /**
+   * @return The keys of this model.
+   */
+  public ArrayList<String> getKeys() {
+    // FemModel femModel = (FemModel) ((StepModel) isnFile).getModel();
+    // FemModelToPostpModel parserPostpModel = new
+    // FemModelToPostpModel(femModel);
+    //
+    // PostpModel postpModel = new PostpModel();
+    // try {
+    // postpModel.addStep(parserPostpModel.getStepPostp());
+    // } catch (Exception e) {
+    //
+    // }
+    //
+    // ArrayList<PointModel> points =
+    // postpModel.getStepList().get(0).getGeoPostpModelList().get(0).getPoints();
+    // for (int i = 0; i < points.size(); i++) {
+    // PointModel p = points.get(i);
+    // for (int j = 0; j < p.getKeys().size(); j++) {
+    // String key = (p).getKeys().get(j);
+    // if (p.getValue(key) instanceof Double) {
+    // if (!this.checkKey(keys, key)) {
+    // keys.add(key);
+    // }
+    // }
+    // }
+    // }
+    return keys;
+  }
 
-	/**
-	 * The method check if an specified key is a list.
-	 * @param list The list.
-	 * @param key The key. 
-	 * @return true or false.
-	 */
-	public boolean checkKey(ArrayList<String> list, String key) {
-		for (int i = 0; i < list.size(); i++) {
-			if ((list.get(i)).equals(key)) {
-				return true;
-			}
-		}
-		return false;
-	}
+  /**
+   * The method check if an specified key is a list.
+   * 
+   * @param list The list.
+   * @param key The key.
+   * @return true or false.
+   */
+  public boolean checkKey(ArrayList<String> list, String key) {
+    for (int i = 0; i < list.size(); i++) {
+      if ((list.get(i)).equals(key)) {
+        return true;
+      }
+    }
+    return false;
+  }
 
 }

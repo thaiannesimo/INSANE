@@ -249,8 +249,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
     Dimension dimPanelC2 = new Dimension(290, 340);
 
     propertiesPanel = new JPanel();
-    propertiesPanel
-        .setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
+    propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
     propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.Y_AXIS));
     this.setDimensionComponent(propertiesPanel, dimPanelC2);
 
@@ -409,8 +408,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
       table.setComponentValueL(i, keys.get(i));
     }
 
-    cmbMatMedia.setSelectedItem(
-        combinable.getMaterialOfDegeneration((String) listPanel.getSelectedValue()));
+    cmbMatMedia.setSelectedItem(combinable.getMaterialOfDegeneration((String) listPanel.getSelectedValue()));
   }
 
   /**
@@ -452,8 +450,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
         dispose();
 
       } else {
-        combinable.addDegeneration(newName, currentCSSMedia,
-            combinable.getValidDegenerationMap(currentCSSMedia));
+        combinable.addDegeneration(newName, currentCSSMedia, combinable.getValidDegenerationMap(currentCSSMedia));
       }
 
       listPanel.setListData(this.updatesDegenerationNames());
@@ -480,8 +477,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
    */
   @SuppressWarnings("deprecation")
   private void removeDegeneration() {
-    LinkedList<Edge> edgesList = ((IView) intFrame.getView()).getController().getModel()
-        .getEdgesList();
+    LinkedList<Edge> edgesList = ((IView) intFrame.getView()).getController().getModel().getEdgesList();
     if (listPanel.getSelectedValues().length != 0) {
       String matName = degenerationsList.get(matIndex);
 
@@ -496,8 +492,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 
           for (int j = 0; j < edgesList.size(); j++) {
             if (edgesList.get(j).getValues().containsKey("DEGENERATION")) {
-              if (edgesList.get(j).getValues().get("DEGENERATION")
-                  .equals(degenerationsList.get(matIndex))) {
+              if (edgesList.get(j).getValues().get("DEGENERATION").equals(degenerationsList.get(matIndex))) {
                 total++;
                 j = edgesList.size();
               }
@@ -507,8 +502,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
           if ((total != 0) || (degenerationsList.size() == 1.0)) {
             String msg = bundle.getString("dlgMaterial_msg14");
             frame.getStatusBar().addText(msg);
-            JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"),
-                JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
           } else {
             degenerationsList.remove(matIndex);
             listPanel.setListData(this.updatesDegenerationNames());
@@ -580,8 +574,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
         // combinable.getDegenerationValues(mat).put(keys.get(i), value);
       }
 
-      combinable.setMaterialAtDegeneration(mat, "PrescribedDegeneration",
-          cmbMatMedia.getSelectedItem() + "");
+      combinable.setMaterialAtDegeneration(mat, "PrescribedDegeneration", cmbMatMedia.getSelectedItem() + "");
 
       table.setEnabled(false);
 

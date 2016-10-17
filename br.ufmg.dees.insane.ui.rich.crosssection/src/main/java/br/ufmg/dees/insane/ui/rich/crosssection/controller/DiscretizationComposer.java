@@ -85,8 +85,7 @@ public class DiscretizationComposer implements Composable {
     faceList = new ArrayList<FaceDraw>();
 
     for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
-      LinkedList<Vertex> verticesList = dataStructure
-          .getVertices(dataStructure.getFacesList().get(i));
+      LinkedList<Vertex> verticesList = dataStructure.getVertices(dataStructure.getFacesList().get(i));
       FaceDraw fD = new FaceDraw(verticesList, view, dataStructure.getFacesList().get(i));
       faceList.add(fD);
       Vertex v1 = verticesList.get(0);
@@ -131,14 +130,12 @@ public class DiscretizationComposer implements Composable {
     for (int l = 0; l < faceList.size(); l++) {
       FaceDraw fD = faceList.get(l);
       Face face = (Face) fD.getRepresents();
-      if (((DiscreteCrossSectionController) this.view.getController()).getSelectedFacesList()
-          .contains(face)) {
+      if (((DiscreteCrossSectionController) this.view.getController()).getSelectedFacesList().contains(face)) {
         fD.setColor(view.getViewState().getSelectionVisualizable().getFaceSelectedColor());
         fD.draw(gl);
       } else {
         if (face.getValue("materialLabel") != null) {
-          fD.setColor(
-              discretizationVisualizable.getColorBodyList().get(face.getValue("materialLabel")));
+          fD.setColor(discretizationVisualizable.getColorBodyList().get(face.getValue("materialLabel")));
           fD.draw(gl);
         } else {
           fD.setColor(discretizationVisualizable.getColorBodyList().get("colorCrossSection"));
@@ -146,20 +143,18 @@ public class DiscretizationComposer implements Composable {
         }
       }
 
-      double dx = (Double) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l)
-          .getValue("dx");
-      double dy = (Double) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l)
-          .getValue("dy");
+      double dx = (Double) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l).getValue("dx");
+      double dy = (Double) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l).getValue("dy");
 
       IPoint3d p = da.getWorldPoint();
       if (fD.contains(p)) {
         gl.glColor3f(0.0f, 0.0f, 0.0f);
-        double x = ((IPoint3d) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l)
-            .getValue("point")).getX();
-        double y = ((IPoint3d) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l)
-            .getValue("point")).getY();
-        double z = ((IPoint3d) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l)
-            .getValue("point")).getZ();
+        double x = ((IPoint3d) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l).getValue("point"))
+            .getX();
+        double y = ((IPoint3d) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l).getValue("point"))
+            .getY();
+        double z = ((IPoint3d) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l).getValue("point"))
+            .getZ();
         gl.glRasterPos3d(x - dx / 3, y - dy / 3, z);
         glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + (l + 1));
       }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.command;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
@@ -57,113 +58,120 @@ import javax.swing.JOptionPane;
  */
 public class SaveFileAsCommand implements Command {
 
-	private InternalInterface parent;
-	private final JFileChooser fileChooser = new JFileChooser();
-	private final ExtensionFileFilter filter = new ExtensionFileFilter("icss", "INSANE-CROSSECTION Files");
-	private boolean validFile;
+  private InternalInterface parent;
+  private final JFileChooser fileChooser = new JFileChooser();
+  private final ExtensionFileFilter filter = new ExtensionFileFilter("icss", "INSANE-CROSSECTION Files");
+  private boolean validFile;
 
-	/**
-	 * Creates new SaveAsFileCommand and sets the FileFilter to FileChooser.
-	 * 
-	 * @param parent The JFrame parent.
-	 */
-	public SaveFileAsCommand(InternalInterface parent) {
-		this.parent = parent;
-		fileChooser.setFileFilter(filter);
-	}
+  /**
+   * Creates new SaveAsFileCommand and sets the FileFilter to FileChooser.
+   * 
+   * @param parent The JFrame parent.
+   */
+  public SaveFileAsCommand(InternalInterface parent) {
+    this.parent = parent;
+    fileChooser.setFileFilter(filter);
+  }
 
-	/**
-	 * Saves the current model accordding to ModelState name. Prompts a dialog
-	 * to choose another model name.
-	 * 
-	 * @see gui.command.Command#execute()
-	 */
-	public void execute() {
-		this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
-		if (this.parent instanceof InternalInterfaceCrossSection) {
-			if (((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) parent).getView()).getController()).getCrossSection() != null) {
-				validFile = false;
-				while (!validFile) {
-					fileChooser.setDialogTitle("Save as");
-					int retVal = fileChooser.showSaveDialog(parent);
-					if (retVal == JFileChooser.APPROVE_OPTION) {
-						// Getting the file name
-						String s = fileChooser.getSelectedFile().getName();
-						// Getting the file extension
-						String ext = new String();
-						int i = s.lastIndexOf('.');
-						if (i > 0 && i < s.length() - 1) {
-							ext = s.substring(i + 1).toLowerCase();
-						}
-						// Comparing the extension
-						if (!ext.equals("icss")) {
-							s = s + ".icss";
-							File file = fileChooser.getSelectedFile();
-							// Changing the file in case of no good extensions
-							fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
-						}
-						// Checks if the file exists
-						if (fileChooser.getSelectedFile().exists()) {
-							if (((InternalInterfaceCrossSection) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
-								validFile = true;
-							} else {
-								int value = 10;
-								value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-								if (value == JOptionPane.YES_OPTION) {
-									validFile = true;
-								}
-							}
-						} else {
-							validFile = true;
-						}
-					} else {
-						return;
-					}
-				}
+  /**
+   * Saves the current model accordding to ModelState name. Prompts a dialog to
+   * choose another model name.
+   * 
+   * @see gui.command.Command#execute()
+   */
+  public void execute() {
+    this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
+    if (this.parent instanceof InternalInterfaceCrossSection) {
+      if (((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) parent).getView()).getController())
+          .getCrossSection() != null) {
+        validFile = false;
+        while (!validFile) {
+          fileChooser.setDialogTitle("Save as");
+          int retVal = fileChooser.showSaveDialog(parent);
+          if (retVal == JFileChooser.APPROVE_OPTION) {
+            // Getting the file name
+            String s = fileChooser.getSelectedFile().getName();
+            // Getting the file extension
+            String ext = new String();
+            int i = s.lastIndexOf('.');
+            if (i > 0 && i < s.length() - 1) {
+              ext = s.substring(i + 1).toLowerCase();
+            }
+            // Comparing the extension
+            if (!ext.equals("icss")) {
+              s = s + ".icss";
+              File file = fileChooser.getSelectedFile();
+              // Changing the file in case of no good extensions
+              fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+            }
+            // Checks if the file exists
+            if (fileChooser.getSelectedFile().exists()) {
+              if (((InternalInterfaceCrossSection) this.parent).getPath()
+                  .equals(fileChooser.getSelectedFile().getPath())) {
+                validFile = true;
+              } else {
+                int value = 10;
+                value = JOptionPane.showConfirmDialog(parent,
+                    "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?",
+                    "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+                if (value == JOptionPane.YES_OPTION) {
+                  validFile = true;
+                }
+              }
+            } else {
+              validFile = true;
+            }
+          } else {
+            return;
+          }
+        }
 
-				String modelName = fileChooser.getSelectedFile().getName();
-				String path = fileChooser.getSelectedFile().getPath();
-				((InternalInterfaceCrossSection) this.parent).setModelName(modelName);
-				((InternalInterfaceCrossSection) this.parent).setPath(path);
-				save();
-			}
-		}
-	}
+        String modelName = fileChooser.getSelectedFile().getName();
+        String path = fileChooser.getSelectedFile().getPath();
+        ((InternalInterfaceCrossSection) this.parent).setModelName(modelName);
+        ((InternalInterfaceCrossSection) this.parent).setPath(path);
+        save();
+      }
+    }
+  }
 
-	/**
-	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
-	 */
-	private void save() {
-		if (this.parent instanceof InternalInterfaceCrossSection) {
-			try {
-				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
-				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
+  /**
+   * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
+   */
+  private void save() {
+    if (this.parent instanceof InternalInterfaceCrossSection) {
+      try {
+        FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
+        ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-				CrossSectionGeometricModel model = ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) parent).getView()).getController()).getCrossSection();
-				CrossSectionViewState viewState = ((CrossSectionViewState) ((IView) ((InternalInterfaceCrossSection) parent).getView()).getViewState());
-				CrossSectionFile file = new CrossSectionFile(model, viewState, parent.getCombinable());
+        CrossSectionGeometricModel model = ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) parent)
+            .getView()).getController()).getCrossSection();
+        CrossSectionViewState viewState = ((CrossSectionViewState) ((IView) ((InternalInterfaceCrossSection) parent)
+            .getView()).getViewState());
+        CrossSectionFile file = new CrossSectionFile(model, viewState, parent.getCombinable());
 
-				stream.writeObject(file);
-				serialStream.flush();
-				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceCrossSection) this.parent).getModelName());
-				stream.close();
-			} catch (Exception exc) {
-				Toolkit.getDefaultToolkit().beep();
-				JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
-			}
-		}
-	}
+        stream.writeObject(file);
+        serialStream.flush();
+        parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - "
+            + ((InternalInterfaceCrossSection) this.parent).getModelName());
+        stream.close();
+      } catch (Exception exc) {
+        Toolkit.getDefaultToolkit().beep();
+        JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
+      }
+    }
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

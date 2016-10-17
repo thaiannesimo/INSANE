@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -55,197 +56,206 @@ import javax.swing.JTextField;
 
 /**
  * A dialog to create a new loading. <br>
+ * 
  * @author Cordeiro, Debora
  */
 public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 
-	private static final long serialVersionUID = 1L;
-	private JButton btnOk, btnCancel;
-	private boolean existName;
-	private JTextField txtfName;
-	private Container container;
-	private ResourceBundle bundle;
-	private ResourceBundle bundle2;
-	private ArrayList<String> loadingNames;
-	private Combinable combinable;
-	private JComboBox<String>[] loadings;
-	private InternalInterface intFrame;
+  private static final long serialVersionUID = 1L;
+  private JButton btnOk, btnCancel;
+  private boolean existName;
+  private JTextField txtfName;
+  private Container container;
+  private ResourceBundle bundle;
+  private ResourceBundle bundle2;
+  private ArrayList<String> loadingNames;
+  private Combinable combinable;
+  private JComboBox<String>[] loadings;
+  private InternalInterface intFrame;
 
-	/**
-	 * Default constructor.
-	 * @param intFrame The InsaneInterface
-	 * @param loadings the JCombobox
-	 */
-	public CreateNewLoadingDialog(InternalInterface intFrame, JComboBox<String>[] loadings) {
-		this.intFrame = intFrame;
-		this.combinable = intFrame.getCombinable();
-		this.loadingNames = combinable.getLoadingsLabels();
-		this.loadings = loadings;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getLocale());
-		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
-		this.setTitle(bundle2.getString("loading"));
-		initialize();
-		this.setLocationRelativeTo(intFrame);
-		this.setDimensionComponent(this, new Dimension(290, 100));
-		this.setModal(true);
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param intFrame The InsaneInterface
+   * @param loadings the JCombobox
+   */
+  public CreateNewLoadingDialog(InternalInterface intFrame, JComboBox<String>[] loadings) {
+    this.intFrame = intFrame;
+    this.combinable = intFrame.getCombinable();
+    this.loadingNames = combinable.getLoadingsLabels();
+    this.loadings = loadings;
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getLocale());
+    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJOGL",
+        intFrame.getOwner().getLocale());
+    this.setTitle(bundle2.getString("loading"));
+    initialize();
+    this.setLocationRelativeTo(intFrame);
+    this.setDimensionComponent(this, new Dimension(290, 100));
+    this.setModal(true);
+  }
 
-	/** Initializes the components of the dialog. */
-	public void initialize() {
-		Dimension dimPanel = new Dimension(290, 35);
-		Dimension dimButtons = new Dimension(85, 25);
-		Dimension dimTxtFields = new Dimension(200, 20);
-		Dimension dimLabels = new Dimension(50, 20);
+  /** Initializes the components of the dialog. */
+  public void initialize() {
+    Dimension dimPanel = new Dimension(290, 35);
+    Dimension dimButtons = new Dimension(85, 25);
+    Dimension dimTxtFields = new Dimension(200, 20);
+    Dimension dimLabels = new Dimension(50, 20);
 
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
 
-		// ----------------------------------------------------------------------
-		// Labels
-		JLabel lblName = new JLabel(bundle.getString("dlgMaterial_msg9"));
-		this.setDimensionComponent(lblName, dimLabels);
+    // ----------------------------------------------------------------------
+    // Labels
+    JLabel lblName = new JLabel(bundle.getString("dlgMaterial_msg9"));
+    this.setDimensionComponent(lblName, dimLabels);
 
-		// ----------------------------------------------------------------------
-		// TextFields
-		int next = (loadingNames.size() + 1);
-		txtfName = new JTextField(bundle2.getString("loading") + " " + next);
-		this.setDimensionComponent(txtfName, dimTxtFields);
+    // ----------------------------------------------------------------------
+    // TextFields
+    int next = (loadingNames.size() + 1);
+    txtfName = new JTextField(bundle2.getString("loading") + " " + next);
+    this.setDimensionComponent(txtfName, dimTxtFields);
 
-		// ----------------------------------------------------------------------
-		// Buttons
-		btnOk = new JButton(bundle.getString("btnOk"));
-		this.setDimensionComponent(btnOk, dimButtons);
-		btnOk.addActionListener(new ActionListener() {
+    // ----------------------------------------------------------------------
+    // Buttons
+    btnOk = new JButton(bundle.getString("btnOk"));
+    this.setDimensionComponent(btnOk, dimButtons);
+    btnOk.addActionListener(new ActionListener() {
 
-			public void actionPerformed(ActionEvent event) {
-				if (!nameExist()) {
-					Loading loading = new Loading(txtfName.getText());
-					combinable.getLoadings().add(loading);
+      public void actionPerformed(ActionEvent event) {
+        if (!nameExist()) {
+          Loading loading = new Loading(txtfName.getText());
+          combinable.getLoadings().add(loading);
 
-					int x = loadingNames.size() + 1;
+          int x = loadingNames.size() + 1;
 
-					LoadCase loadCase = new LoadCase(bundle2.getString("loadCase") + " " + x);
-					loadCase.setLoading(loading);
+          LoadCase loadCase = new LoadCase(bundle2.getString("loadCase") + " " + x);
+          loadCase.setLoading(loading);
 
-					ConstantFunction function = new ConstantFunction();
-					function.setAmplitude(1.0);				
-					function.setLabel("Function-" + function.getAmplitude());	//REVISÃO: "Function-" + function.getAmplitude()
+          ConstantFunction function = new ConstantFunction();
+          function.setAmplitude(1.0);
+          function.setLabel("Function-" + function.getAmplitude()); // REVISÃO:
+                                                                    // "Function-"
+                                                                    // +
+                                                                    // function.getAmplitude()
 
-					loadCase.setScalarFunction(function);
-					
-					if (!combinable.getValidStepsFromINSANE()[0].equals("Not Supported")) {
-						loadCase.setIsIncremental(true);
-					}
+          loadCase.setScalarFunction(function);
 
-					combinable.getLoadCases().add(loadCase);
+          if (!combinable.getValidStepsFromINSANE()[0].equals("Not Supported")) {
+            loadCase.setIsIncremental(true);
+          }
 
-					combinable.getLoadCombination("LoadCombination1").add(loadCase);
-					((AttributesViewState) ((IView) intFrame.getView()).getViewState()).getVisibleLoads().get("LoadCombination1").add(loadCase.getLabel());
-					((IView) intFrame.getView()).getDrawingArea().recompose();
-					for (int i = 0; i < loadings.length; i++) {
+          combinable.getLoadCases().add(loadCase);
 
-						loadings[i].removeAllItems();
-						loadings[i].repaint();
+          combinable.getLoadCombination("LoadCombination1").add(loadCase);
+          ((AttributesViewState) ((IView) intFrame.getView()).getViewState()).getVisibleLoads().get("LoadCombination1")
+              .add(loadCase.getLabel());
+          ((IView) intFrame.getView()).getDrawingArea().recompose();
+          for (int i = 0; i < loadings.length; i++) {
 
-						for (int j = 0; j < combinable.getLoadingsLabels().size(); j++) {
-							loadings[i].addItem(combinable.getLoadingsLabels().get(j));
-						}
+            loadings[i].removeAllItems();
+            loadings[i].repaint();
 
-						loadings[i].setSelectedItem(txtfName.getText());
+            for (int j = 0; j < combinable.getLoadingsLabels().size(); j++) {
+              loadings[i].addItem(combinable.getLoadingsLabels().get(j));
+            }
 
-					}
+            loadings[i].setSelectedItem(txtfName.getText());
 
-					dispose();
-				}
-			}
-		});
+          }
 
-		btnCancel = new JButton(bundle.getString("btnCancel"));
-		this.setDimensionComponent(btnCancel, dimButtons);
-		btnCancel.addActionListener(new ActionListener() {
+          dispose();
+        }
+      }
+    });
 
-			public void actionPerformed(ActionEvent event) {
-				dispose();
-			}
-		});
-		getRootPane().setDefaultButton(btnCancel);
+    btnCancel = new JButton(bundle.getString("btnCancel"));
+    this.setDimensionComponent(btnCancel, dimButtons);
+    btnCancel.addActionListener(new ActionListener() {
 
-		// ----------------------------------------------------------------------
-		// Panels
-		JPanel panel1 = new JPanel();
-		panel1.setLayout(new FlowLayout(FlowLayout.LEFT));
-		this.setDimensionComponent(panel1, dimPanel);
-		panel1.add(lblName);
-		panel1.add(txtfName);
+      public void actionPerformed(ActionEvent event) {
+        dispose();
+      }
+    });
+    getRootPane().setDefaultButton(btnCancel);
 
-		JPanel panelButtons = new JPanel();
-		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 0));
-		this.setDimensionComponent(panelButtons, dimPanel);
-		panelButtons.add(btnOk);
-		panelButtons.add(btnCancel);
+    // ----------------------------------------------------------------------
+    // Panels
+    JPanel panel1 = new JPanel();
+    panel1.setLayout(new FlowLayout(FlowLayout.LEFT));
+    this.setDimensionComponent(panel1, dimPanel);
+    panel1.add(lblName);
+    panel1.add(txtfName);
 
-		// ----------------------------------------------------------------------
-		// The Container
-		container = getContentPane();
-		container.setLayout(new BorderLayout());
-		container.add(BorderLayout.CENTER, panel1);
-		container.add(BorderLayout.SOUTH, panelButtons);
-	}
+    JPanel panelButtons = new JPanel();
+    panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 0));
+    this.setDimensionComponent(panelButtons, dimPanel);
+    panelButtons.add(btnOk);
+    panelButtons.add(btnCancel);
 
-	// ****************************************************************************
+    // ----------------------------------------------------------------------
+    // The Container
+    container = getContentPane();
+    container.setLayout(new BorderLayout());
+    container.add(BorderLayout.CENTER, panel1);
+    container.add(BorderLayout.SOUTH, panelButtons);
+  }
 
-	/**
-	 * Sets the dimensions for the components.
-	 * @param comp The Component
-	 * @param dim The Dimension
-	 */
-	private void setDimensionComponent(Component comp, Dimension dim) {
-		comp.setSize(dim);
-		comp.setPreferredSize(dim);
-		comp.setMinimumSize(dim);
-		comp.setMaximumSize(dim);
-	}
+  // ****************************************************************************
 
-	// ****************************************************************************
+  /**
+   * Sets the dimensions for the components.
+   * 
+   * @param comp The Component
+   * @param dim The Dimension
+   */
+  private void setDimensionComponent(Component comp, Dimension dim) {
+    comp.setSize(dim);
+    comp.setPreferredSize(dim);
+    comp.setMinimumSize(dim);
+    comp.setMaximumSize(dim);
+  }
 
-	/** {@inheritDoc} */
-	public String getName() {
-		return this.txtfName.getText();
-	}
+  // ****************************************************************************
 
-	// ****************************************************************************
+  /** {@inheritDoc} */
+  public String getName() {
+    return this.txtfName.getText();
+  }
 
-	/**
-	 * Verify if the name of the model already exist.
-	 * @return existName
-	 */
-	private boolean nameExist() {
-		this.existName = false;
+  // ****************************************************************************
 
-		if (loadingNames.size() != 0) {
-			for (int i = 0; i < loadingNames.size(); i++) {
-				String name = loadingNames.get(i);
+  /**
+   * Verify if the name of the model already exist.
+   * 
+   * @return existName
+   */
+  private boolean nameExist() {
+    this.existName = false;
 
-				if (name.equalsIgnoreCase(txtfName.getText())) {
+    if (loadingNames.size() != 0) {
+      for (int i = 0; i < loadingNames.size(); i++) {
+        String name = loadingNames.get(i);
 
-					String message = bundle2.getString("dlgCNLWarning");
-					JOptionPane.showMessageDialog(this, message, bundle2.getString("warning"), JOptionPane.INFORMATION_MESSAGE);
-					existName = true;
-				}
-			} // end for
-		}
-		return this.existName;
+        if (name.equalsIgnoreCase(txtfName.getText())) {
 
-	}
+          String message = bundle2.getString("dlgCNLWarning");
+          JOptionPane.showMessageDialog(this, message, bundle2.getString("warning"), JOptionPane.INFORMATION_MESSAGE);
+          existName = true;
+        }
+      } // end for
+    }
+    return this.existName;
 
-	/**
-	 * 
-	 * @param e the event
-	 */
-	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
+  }
 
-	}
+  /**
+   * 
+   * @param e the event
+   */
+  public void actionPerformed(ActionEvent e) {
+    // TODO Auto-generated method stub
+
+  }
 
 } // end
-

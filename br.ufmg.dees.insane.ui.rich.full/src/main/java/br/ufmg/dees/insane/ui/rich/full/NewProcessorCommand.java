@@ -73,8 +73,7 @@ public class NewProcessorCommand implements Command {
   /** {@inheritDoc} */
   public void execute() {
     this.intFrame = (InternalInterfaceAttributes) this.frame.getActiveInternalFrame();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
-        frame.getLocale());
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
 
     String msg = intFrame.getCombinable()
         .verifyDataConsistency(((IView) intFrame.getView()).getController().getModel());
@@ -88,8 +87,7 @@ public class NewProcessorCommand implements Command {
       if (dlg.isOk()) {
         q++;
         this.intFrame.setCurrentProcessing(q);
-        newdirPath = new File(
-            this.intFrame.getPath() + File.separator + "Processing-" + fmt.format(q));
+        newdirPath = new File(this.intFrame.getPath() + File.separator + "Processing-" + fmt.format(q));
         if (newdirPath.mkdir()) {
         }
 
@@ -103,8 +101,7 @@ public class NewProcessorCommand implements Command {
         persistence.setSolution(solution);
         persistence.init();
         String path = newdirPath.getAbsolutePath();
-        String modelName = this.intFrame.getModelName() + "-Processing-"
-            + String.valueOf(fmt.format(q));
+        String modelName = this.intFrame.getModelName() + "-Processing-" + String.valueOf(fmt.format(q));
         persistence.setPath(path);
         path += File.separator + modelName + ".xml";
         persistence.fillFileFromModelInputData();
@@ -113,9 +110,8 @@ public class NewProcessorCommand implements Command {
         this.solver((FemModel) femModel, solution, (FemAssembler) solution.getAssembler());
       }
     } else {
-      JOptionPane.showMessageDialog(intFrame,
-          bundle.getString("cmdVerifyDataProblem") + "\n\n" + msg, bundle.getString("warning"),
-          JOptionPane.ERROR_MESSAGE);
+      JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdVerifyDataProblem") + "\n\n" + msg,
+          bundle.getString("warning"), JOptionPane.ERROR_MESSAGE);
     }
   }
 
@@ -170,8 +166,8 @@ public class NewProcessorCommand implements Command {
         double dif = (endTime - startTime) / 1000.0;
         console.getConsole().getTextArea().append("\nSolved in " + dif + " seconds.");
         console.getConsole().getTextArea().append("\nEnd solve.");
-        console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(
-            console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
+        console.getConsole().getTextAreaScrollPane().getVerticalScrollBar()
+            .setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
       }
     };
     n.start();

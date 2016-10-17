@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -34,39 +35,45 @@ import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 
 /**
- * A command to call the combinable's method that verifies the DataStructure's consistency.
+ * A command to call the combinable's method that verifies the DataStructure's
+ * consistency.
+ * 
  * @author Carlos Henrique Belem Vilela & Debora Coelho Cordeiro
  * @since 8 January 2009
  */
 public class VerifyDataConsistenceCommand implements Command {
 
-	private InternalInterfaceAttributes intFrame;
-	private ResourceBundle bundle;
+  private InternalInterfaceAttributes intFrame;
+  private ResourceBundle bundle;
 
-	/**
-	 * @param parent The parent InternalInterface
-	 */
-	public VerifyDataConsistenceCommand(InternalInterfaceAttributes parent) {
-		this.intFrame = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJOGL", intFrame.getLocale());
-	}
+  /**
+   * @param parent The parent InternalInterface
+   */
+  public VerifyDataConsistenceCommand(InternalInterfaceAttributes parent) {
+    this.intFrame = parent;
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJOGL",
+        intFrame.getLocale());
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		String msg = intFrame.getCombinable().verifyDataConsistency(((IView) intFrame.getView()).getController().getModel());
-		
-		if (msg.equals(""))	{
-			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdVerifyDataOk"), "Ok!", JOptionPane.INFORMATION_MESSAGE);
-		} else {
-			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdVerifyDataProblem") + "\n\n" + msg, bundle.getString("warning"), JOptionPane.ERROR_MESSAGE);			
-		}
-	}
+  /** {@inheritDoc} */
+  public void execute() {
+    String msg = intFrame.getCombinable()
+        .verifyDataConsistency(((IView) intFrame.getView()).getController().getModel());
 
-	/** Impossible to redo - Not implemented. */
-	public void redo() {
-	}
+    if (msg.equals("")) {
+      JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdVerifyDataOk"), "Ok!",
+          JOptionPane.INFORMATION_MESSAGE);
+    } else {
+      JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdVerifyDataProblem") + "\n\n" + msg,
+          bundle.getString("warning"), JOptionPane.ERROR_MESSAGE);
+    }
+  }
 
-	/** Impossible to undo - Not implemented. */
-	public void undo() {
-	}
+  /** Impossible to redo - Not implemented. */
+  public void redo() {
+  }
+
+  /** Impossible to undo - Not implemented. */
+  public void undo() {
+  }
 }

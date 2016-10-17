@@ -34,50 +34,53 @@ import javax.swing.JFrame;
 
 /**
  * A command to open the OpenBuildUpDialog.
+ * 
  * @author Rodrigo Aragao
  * @since 10 October 2012
  */
 public class OpenBuildUpCommand implements Command {
-	
-	private JFrame frame;
-	private InsaneInterface parent;
 
-	/** This Constructor default.
-	 *  @param parent the parent
-	 *  @param frame the frame
-	 */
-	public OpenBuildUpCommand(InsaneInterface parent, JFrame frame) {
-		this.parent = parent;
-		this.frame = frame;
-	}
-	
-	/** {@inheritDoc} */
-	public void execute() {
-		OpenBuildUpDialog dlg = new OpenBuildUpDialog(parent);
-		dlg.setVisible(true);
-	}
+  private JFrame frame;
+  private InsaneInterface parent;
 
-	/** {@inheritDoc} */
-	public void undo() {
-		// TODO Auto-generated method stub
-	}
+  /**
+   * This Constructor default.
+   * 
+   * @param parent the parent
+   * @param frame the frame
+   */
+  public OpenBuildUpCommand(InsaneInterface parent, JFrame frame) {
+    this.parent = parent;
+    this.frame = frame;
+  }
 
-	/** {@inheritDoc} */
-	public void redo() {
-		// TODO Auto-generated method stub
-	}
+  /** {@inheritDoc} */
+  public void execute() {
+    OpenBuildUpDialog dlg = new OpenBuildUpDialog(parent);
+    dlg.setVisible(true);
+  }
 
-	/**
-	 * @return return parent frame
-	 */
-	public JFrame getFrame() {
-		return frame;
-	}
+  /** {@inheritDoc} */
+  public void undo() {
+    // TODO Auto-generated method stub
+  }
 
-	/**
-	 * @param frame sets the parent frame
-	 */
-	public void setFrame(JFrame frame) {
-		this.frame = frame;
-	}
+  /** {@inheritDoc} */
+  public void redo() {
+    // TODO Auto-generated method stub
+  }
+
+  /**
+   * @return return parent frame
+   */
+  public JFrame getFrame() {
+    return frame;
+  }
+
+  /**
+   * @param frame sets the parent frame
+   */
+  public void setFrame(JFrame frame) {
+    this.frame = frame;
+  }
 }

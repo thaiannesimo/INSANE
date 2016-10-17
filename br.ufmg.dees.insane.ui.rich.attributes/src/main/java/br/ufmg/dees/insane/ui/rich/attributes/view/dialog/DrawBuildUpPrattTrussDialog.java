@@ -138,8 +138,7 @@ public class DrawBuildUpPrattTrussDialog extends JDialog implements ActionListen
     panelVertex = new JPanel();
     panelVertex.setLayout(null);
     panelVertex.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDPTVertex"),
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelVertex.setBounds(5, 5, 140, 100);
     getContentPane().add(panelVertex);
 
@@ -188,9 +187,8 @@ public class DrawBuildUpPrattTrussDialog extends JDialog implements ActionListen
     // panel details
     panelDetails = new JPanel();
     panelDetails.setLayout(null);
-    panelDetails.setBorder(BorderFactory.createTitledBorder(null,
-        bundle.getString("dlgDPTPanelDetails"), TitledBorder.DEFAULT_JUSTIFICATION,
-        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panelDetails.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDPTPanelDetails"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelDetails.setBounds(150, 5, 160, 100);
     getContentPane().add(panelDetails);
 
@@ -265,8 +263,8 @@ public class DrawBuildUpPrattTrussDialog extends JDialog implements ActionListen
           create();
           initAttributtes();
         } else {
-          JOptionPane.showMessageDialog(owner, bundle.getString("dlgDPTError1")
-              + bundle.getString("dlgDPTError2") + bundle.getString("dlgDPTError3"),
+          JOptionPane.showMessageDialog(owner,
+              bundle.getString("dlgDPTError1") + bundle.getString("dlgDPTError2") + bundle.getString("dlgDPTError3"),
               bundle.getString("dlgDPTError"), 2);
         }
       }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -33,87 +34,97 @@ import br.ufmg.dees.insane.ui.rich.postp.view.dialog.VerticesSettingsDialog;
 
 /**
  * Creates and load the vetices settings dialog.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @see br.ufmg.dees.insane.commons.command.Command
  * @since December 2006.
  */
 public class VerticesSettingsCommand implements Command {
 
-	private GeneralInternalInterfacePostp intFrame;
-	private StepPostp model;
-	private PostpModel postpModel;
+  private GeneralInternalInterfacePostp intFrame;
+  private StepPostp model;
+  private PostpModel postpModel;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent The parent interface
-	 */
-	public VerticesSettingsCommand(GeneralInternalInterfacePostp parent) {
-		this.intFrame = parent;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface
+   */
+  public VerticesSettingsCommand(GeneralInternalInterfacePostp parent) {
+    this.intFrame = parent;
+  }
 
-	/** {@inheritDoc} */
-	
-	public void execute() {
-		VerticesSettingsDialog dlg = new VerticesSettingsDialog(intFrame, true);
-		dlg.setVisible(true);
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
-	
-	public void undo() {
-	
-	}
+  public void execute() {
+    VerticesSettingsDialog dlg = new VerticesSettingsDialog(intFrame, true);
+    dlg.setVisible(true);
+  }
 
-	/** {@inheritDoc} */
-	
-	public void redo() {
+  /** {@inheritDoc} */
 
-	}
+  public void undo() {
 
-	/**
-	 * The method return the model.
-	 * @return Returns The model.
-	 */
-	public StepPostp getModel() {
-		return model;
-	}
+  }
 
-	/**
-	 * The method set the field model from the parameter model.
-	 * @param model The model to set.
-	 */
-	public void setModel(StepPostp model) {
-		this.model = model;
-	}
+  /** {@inheritDoc} */
 
-	/**
-	 * The method return the postpModel.
-	 * @return Returns The postpModel.
-	 */
-	public PostpModel getPostpModel() {
-		return postpModel;
-	}
+  public void redo() {
 
-	/**
-	 * The method set the field postpModel from the parameter postpModel.
-	 * @param postpModel The postpModel to set.
-	 */
-	public void setPostpModel(PostpModel postpModel) {
-		this.postpModel = postpModel;
-	}
+  }
 
-	/**The method return the getIntFrame.
-	 * @return the intFrame
-	 */
-	public GeneralInternalInterfacePostp getIntFrame() {
-		return intFrame;
-	}
+  /**
+   * The method return the model.
+   * 
+   * @return Returns The model.
+   */
+  public StepPostp getModel() {
+    return model;
+  }
 
-	/**The method sets the InternalInterfacePostp.
-	 * @param intFrame the intFrame to set
-	 */
-	public void setIntFrame(GeneralInternalInterfacePostp intFrame) {
-		this.intFrame = intFrame;
-	}
+  /**
+   * The method set the field model from the parameter model.
+   * 
+   * @param model The model to set.
+   */
+  public void setModel(StepPostp model) {
+    this.model = model;
+  }
+
+  /**
+   * The method return the postpModel.
+   * 
+   * @return Returns The postpModel.
+   */
+  public PostpModel getPostpModel() {
+    return postpModel;
+  }
+
+  /**
+   * The method set the field postpModel from the parameter postpModel.
+   * 
+   * @param postpModel The postpModel to set.
+   */
+  public void setPostpModel(PostpModel postpModel) {
+    this.postpModel = postpModel;
+  }
+
+  /**
+   * The method return the getIntFrame.
+   * 
+   * @return the intFrame
+   */
+  public GeneralInternalInterfacePostp getIntFrame() {
+    return intFrame;
+  }
+
+  /**
+   * The method sets the InternalInterfacePostp.
+   * 
+   * @param intFrame the intFrame to set
+   */
+  public void setIntFrame(GeneralInternalInterfacePostp intFrame) {
+    this.intFrame = intFrame;
+  }
 
 }

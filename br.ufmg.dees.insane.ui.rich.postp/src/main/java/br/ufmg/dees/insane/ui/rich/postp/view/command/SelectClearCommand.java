@@ -70,13 +70,11 @@ public class SelectClearCommand implements Command {
     ((IView) this.parent.getView()).getViewState().getFaceVisualizable().setSelectable(false);
     ((IView) this.parent.getView()).getViewState().getEdgeVisualizable().setSelectable(false);
     ((IView) this.parent.getView()).getViewState().getVertexVisualizable().setSelectable(false);
-    ((IView) this.parent.getView()).getViewState().getDegenerationVisualizable()
-        .setSelectable(false);
+    ((IView) this.parent.getView()).getViewState().getDegenerationVisualizable().setSelectable(false);
 
     ((IView) this.parent.getView()).getController().setSelectedEdgesList(new ArrayList<Edge>());
     ((IView) this.parent.getView()).getController().setSelectedFacesList(new ArrayList<Face>());
-    ((IView) this.parent.getView()).getController()
-        .setSelectedVerticesList(new ArrayList<Vertex>());
+    ((IView) this.parent.getView()).getController().setSelectedVerticesList(new ArrayList<Vertex>());
 
     ((IView) this.parent.getView()).getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 

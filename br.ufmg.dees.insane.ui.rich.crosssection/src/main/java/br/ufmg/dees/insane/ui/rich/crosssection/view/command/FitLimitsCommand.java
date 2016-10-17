@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -35,40 +36,37 @@ import br.ufmg.dees.insane.ui.rich.crosssection.controller.CrossSectionControlle
  *
  */
 public class FitLimitsCommand implements Command {
-	
-	private InternalInterfaceCrossSection intFrame;
-	
-	
-	/**
-	 * The constructor.
-	 * @param intFrame the intFrame the InternalInterfaceCrossSection
-	 */
-	public FitLimitsCommand(InternalInterfaceCrossSection intFrame) {
-		this.intFrame = intFrame;
-	}
 
+  private InternalInterfaceCrossSection intFrame;
 
-	/**
-	 * Calls the constroler's fit method.
-	 */
-	public void execute() {
-		
-		((CrossSectionController) ((IView) intFrame.getView()).getController()).fit();
-		
-	}
-	
+  /**
+   * The constructor.
+   * 
+   * @param intFrame the intFrame the InternalInterfaceCrossSection
+   */
+  public FitLimitsCommand(InternalInterfaceCrossSection intFrame) {
+    this.intFrame = intFrame;
+  }
 
-	/** {@inheritDoc} */
-	public void redo() {
-		// TODO Auto-generated method stub
-		
-	}
+  /**
+   * Calls the constroler's fit method.
+   */
+  public void execute() {
 
+    ((CrossSectionController) ((IView) intFrame.getView()).getController()).fit();
 
-	/** {@inheritDoc} */
-	public void undo() {
-		// TODO Auto-generated method stub
-		
-	}
+  }
+
+  /** {@inheritDoc} */
+  public void redo() {
+    // TODO Auto-generated method stub
+
+  }
+
+  /** {@inheritDoc} */
+  public void undo() {
+    // TODO Auto-generated method stub
+
+  }
 
 }

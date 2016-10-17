@@ -187,8 +187,7 @@ public class EdgesComposerCS implements Composable {
       for (int i = 0; i < edgesList.size(); i++) {
         LineDraw draw = edgesList.get(i);
 
-        if (draw.contains(p)
-            & !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+        if (draw.contains(p) & !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
           controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
         } // end of "if"
       } // end of "for"
@@ -203,8 +202,7 @@ public class EdgesComposerCS implements Composable {
       for (int i = 0; i < edgesList.size(); i++) {
         LineDraw draw = edgesList.get(i);
 
-        if (draw.contains(p)
-            & !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+        if (draw.contains(p) & !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
           controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
         } // end of "if"
       } // end of "for"
@@ -253,14 +251,10 @@ public class EdgesComposerCS implements Composable {
         Curve curve = edge.getShapeCurve();
 
         if (curve == null) {
-          gl.glRasterPos3f(
-              (float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2)
-                  + delta),
-              (float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2)
-                  + delta),
+          gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) + delta),
+              (float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) + delta),
               (float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2)));
-          glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10,
-              ((Edge) edgesList.get(i).getRepresents()).getId());
+          glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(i).getRepresents()).getId());
         } else if (curve instanceof Circle) {
           int pos = Math.abs(((Circle) curve).getAuxiliarPoints().length / 2);
           gl.glRasterPos3f((float) ((((Circle) curve).getAuxiliarPoints()[pos]).getX() + delta),
@@ -289,12 +283,9 @@ public class EdgesComposerCS implements Composable {
           glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, edge.getId());
         } else {
           gl.glRasterPos3f(
-              (float) ((((edge.getVStart().getCoords().getX() + edge.getVEnd().getCoords().getX())
-                  / 2) + delta)),
-              (float) ((((edge.getVStart().getCoords().getY() + edge.getVEnd().getCoords().getY())
-                  / 2) + delta)),
-              (float) (((edge.getVStart().getCoords().getZ() + edge.getVEnd().getCoords().getZ())
-                  / 2)));
+              (float) ((((edge.getVStart().getCoords().getX() + edge.getVEnd().getCoords().getX()) / 2) + delta)),
+              (float) ((((edge.getVStart().getCoords().getY() + edge.getVEnd().getCoords().getY()) / 2) + delta)),
+              (float) (((edge.getVStart().getCoords().getZ() + edge.getVEnd().getCoords().getZ()) / 2)));
           glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, edge.getId());
         }
       }

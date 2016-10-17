@@ -40,8 +40,7 @@ import java.util.LinkedList;
  * @author Débora Cordeiro
  * @since 2008
  */
-public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeometricModel
-    implements Serializable {
+public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeometricModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
 

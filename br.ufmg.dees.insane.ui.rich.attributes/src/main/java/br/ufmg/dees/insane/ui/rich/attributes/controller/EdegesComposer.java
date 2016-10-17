@@ -109,8 +109,7 @@ public class EdegesComposer implements Composable {
       for (int i = 0; i < edgesList.size(); i++) {
         LineDraw draw = edgesList.get(i);
 
-        if (draw.contains(p)
-            & !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+        if (draw.contains(p) & !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
           controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
         } // end of "if"
       } // end of "for"
@@ -125,11 +124,9 @@ public class EdegesComposer implements Composable {
       for (int i = 0; i < edgesList.size(); i++) {
         LineDraw draw = edgesList.get(i);
 
-        if (draw.contains(p)
-            & !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+        if (draw.contains(p) & !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
           controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
-        } else if (draw.contains(p)
-            & controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+        } else if (draw.contains(p) & controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
           controller.getSelectedEdgesList().remove((Edge) draw.getRepresents());
         }
       } // end of "for"
@@ -176,14 +173,10 @@ public class EdegesComposer implements Composable {
       lD.draw(gl);
 
       if (this.getVisualizable().isLabelOn()) {
-        gl.glRasterPos3f(
-            (float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2)
-                - delta),
-            (float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2)
-                - delta),
+        gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - delta),
+            (float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - delta),
             (float) (((edgesList.get(i).getPi().getZ()) + edgesList.get(i).getPf().getZ()) / 2));
-        glut.glutBitmapString(edgeVisualizable.getFontOpenGL(),
-            ((Edge) edgesList.get(i).getRepresents()).getId());
+        glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
       }
 
       // if (((EdgeVisualizable) this.getVisualizable()).isTemperatureOn()) {

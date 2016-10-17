@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
@@ -47,122 +48,121 @@ import javax.swing.JOptionPane;
  */
 public class ImportMeshlessnodesCommand implements Command {
 
-	private InsaneInterface owner;
-	private JFileChooser fileChooser = new JFileChooser();
-	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "nas" }, "Nastran Files");
-	private boolean validFile;
-	
-	
-	/**
-	 * @param parent parentinterface
-	 */
-	public ImportMeshlessnodesCommand(InsaneInterface parent) {
-		this.owner = parent;
-		fileChooser.setFileFilter(filter);
-	}
+  private InsaneInterface owner;
+  private JFileChooser fileChooser = new JFileChooser();
+  private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "nas" }, "Nastran Files");
+  private boolean validFile;
 
-	/**
-	 * The constructor of this class.
-	 * @param parent prent
-	 * @param path path
-	 * @param modelName model label.
-	 */
-	public ImportMeshlessnodesCommand(InsaneInterface parent, String path, String modelName) {
-		this.owner = parent;
-		this.fileChooser.setFileFilter(filter);
-	}
+  /**
+   * @param parent parentinterface
+   */
+  public ImportMeshlessnodesCommand(InsaneInterface parent) {
+    this.owner = parent;
+    fileChooser.setFileFilter(filter);
+  }
 
-	/**
-	 * The choose file be imported.
-	 * 
-	 */
-	public void execute() {
-		// TODO Auto-generated method stub
-		File infile = null;
-		String path = "";
-		validFile = false;
-		while (!validFile) {
-			fileChooser.setFileSelectionMode(JFileChooser.FILES_AND_DIRECTORIES);
-			int retVal = fileChooser.showOpenDialog(owner);
-			if (retVal == JFileChooser.APPROVE_OPTION) {
-				// Checks if the file exists and is readable
-				path = fileChooser.getCurrentDirectory().getPath();
-				infile = new File(fileChooser.getSelectedFile().getPath());
-								
-					if (infile.exists() && infile.isFile() && infile.canRead()) {
-						validFile = true;
-					} else {
-						JOptionPane.showMessageDialog(owner, "File \"" + infile.getPath() + "\" doesn't exist.", "Error Message", JOptionPane.ERROR_MESSAGE);
-					}
-				
-			} else {
-				return;
-			}
-		}
-		String name = "Nastran-Insane";
-		String fileName = path + File.separator + name + ".xml";
-		String infilename = infile.getPath();
-				
-		TranscriptionNastranToModelData transcriptor = new TranscriptionNastranToModelData();
+  /**
+   * The constructor of this class.
+   * 
+   * @param parent prent
+   * @param path path
+   * @param modelName model label.
+   */
+  public ImportMeshlessnodesCommand(InsaneInterface parent, String path, String modelName) {
+    this.owner = parent;
+    this.fileChooser.setFileFilter(filter);
+  }
 
-		try {
-			transcriptor.fillModelFromNastran(infilename);
-		} catch (IOException e1) {
-			e1.printStackTrace();
-		}
+  /**
+   * The choose file be imported.
+   * 
+   */
+  public void execute() {
+    // TODO Auto-generated method stub
+    File infile = null;
+    String path = "";
+    validFile = false;
+    while (!validFile) {
+      fileChooser.setFileSelectionMode(JFileChooser.FILES_AND_DIRECTORIES);
+      int retVal = fileChooser.showOpenDialog(owner);
+      if (retVal == JFileChooser.APPROVE_OPTION) {
+        // Checks if the file exists and is readable
+        path = fileChooser.getCurrentDirectory().getPath();
+        infile = new File(fileChooser.getSelectedFile().getPath());
 
-		XMLWritterNastranToMeshlessModel writter = new XMLWritterNastranToMeshlessModel(fileName);
-		writter.setModel(transcriptor.getModel());
-		try {
-			writter.fillXMLFromModelData();
-		} catch (IOException e1) {
-			e1.printStackTrace();
-		}
+        if (infile.exists() && infile.isFile() && infile.canRead()) {
+          validFile = true;
+        } else {
+          JOptionPane.showMessageDialog(owner, "File \"" + infile.getPath() + "\" doesn't exist.", "Error Message",
+              JOptionPane.ERROR_MESSAGE);
+        }
 
-		PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
-		HalfEdgeDataStructure hemodel = new HalfEdgeDataStructure();
-		try {
-			p.fillInsaneFromFile(fileName);
-			hemodel = p.getHeModel();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+      } else {
+        return;
+      }
+    }
+    String name = "Nastran-Insane";
+    String fileName = path + File.separator + name + ".xml";
+    String infilename = infile.getPath();
 
-		GFEMInternalInterfaceAttributes intFrame = new GFEMInternalInterfaceAttributes();
-		intFrame.setPath(path);
-		intFrame.setModelName(name);
-		intFrame.validate();
+    TranscriptionNastranToModelData transcriptor = new TranscriptionNastranToModelData();
 
-		PlaneStaticAnalysis combinable = new PlaneStaticAnalysis();
-		combinable.setAnalysisModel("PlaneStress");
-		intFrame.setCombinable(combinable);
+    try {
+      transcriptor.fillModelFromNastran(infilename);
+    } catch (IOException e1) {
+      e1.printStackTrace();
+    }
 
-		intFrame.setModel(hemodel);
-		intFrame.setInitialInterface();
-		intFrame.setTitle(intFrame.getLabel() + "-" + hemodel.getId());
-		this.owner.addInternalFrame(intFrame);
-		this.owner.getItemSave().setVisible(true);
-		this.owner.getItemSaveAs().setVisible(true);
-		intFrame.toFront();
+    XMLWritterNastranToMeshlessModel writter = new XMLWritterNastranToMeshlessModel(fileName);
+    writter.setModel(transcriptor.getModel());
+    try {
+      writter.fillXMLFromModelData();
+    } catch (IOException e1) {
+      e1.printStackTrace();
+    }
 
-		
-	}
+    PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
+    HalfEdgeDataStructure hemodel = new HalfEdgeDataStructure();
+    try {
+      p.fillInsaneFromFile(fileName);
+      hemodel = p.getHeModel();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
 
-	/** 
-	 * @see br.ufmg.dees.insane.commons.command.Command#undo()
-	 */
-	public void undo() {
-		// TODO Auto-generated method stub
-		
-	}
+    GFEMInternalInterfaceAttributes intFrame = new GFEMInternalInterfaceAttributes();
+    intFrame.setPath(path);
+    intFrame.setModelName(name);
+    intFrame.validate();
 
-	/** 
-	 * @see br.ufmg.dees.insane.commons.command.Command#redo()
-	 */
-	public void redo() {
-		// TODO Auto-generated method stub
-		
-	}
-	
-	
+    PlaneStaticAnalysis combinable = new PlaneStaticAnalysis();
+    combinable.setAnalysisModel("PlaneStress");
+    intFrame.setCombinable(combinable);
+
+    intFrame.setModel(hemodel);
+    intFrame.setInitialInterface();
+    intFrame.setTitle(intFrame.getLabel() + "-" + hemodel.getId());
+    this.owner.addInternalFrame(intFrame);
+    this.owner.getItemSave().setVisible(true);
+    this.owner.getItemSaveAs().setVisible(true);
+    intFrame.toFront();
+
+  }
+
+  /**
+   * @see br.ufmg.dees.insane.commons.command.Command#undo()
+   */
+  public void undo() {
+    // TODO Auto-generated method stub
+
+  }
+
+  /**
+   * @see br.ufmg.dees.insane.commons.command.Command#redo()
+   */
+  public void redo() {
+    // TODO Auto-generated method stub
+
+  }
+
 }

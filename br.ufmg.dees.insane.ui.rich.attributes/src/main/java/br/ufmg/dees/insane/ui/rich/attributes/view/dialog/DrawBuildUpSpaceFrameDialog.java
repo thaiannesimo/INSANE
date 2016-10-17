@@ -149,8 +149,7 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
     panelVertex = new JPanel();
     panelVertex.setLayout(null);
     panelVertex.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDPFVertex"),
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelVertex.setBounds(5, 5, 150, 100);
     getContentPane().add(panelVertex);
 
@@ -199,9 +198,8 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
     // panel distances
     panelDistances = new JPanel();
     panelDistances.setLayout(null);
-    panelDistances.setBorder(BorderFactory.createTitledBorder(null,
-        bundle.getString("dlgPSPanelDist"), TitledBorder.DEFAULT_JUSTIFICATION,
-        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panelDistances.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgPSPanelDist"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelDistances.setBounds(160, 5, 245, 50);
     getContentPane().add(panelDistances);
 
@@ -251,8 +249,7 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
     panelSubdivisions = new JPanel();
     panelSubdivisions.setLayout(null);
     panelSubdivisions.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSFSub"),
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelSubdivisions.setBounds(160, 55, 245, 50);
     getContentPane().add(panelSubdivisions);
 
@@ -340,13 +337,12 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
           subZ = 0;
         }
 
-        if ((vCoords != null) & (dx > 0) & (dy > 0) & (dz > 0) & (subZ > 0) & (subHorizontal > 0)
-            & (subVertical > 0)) {
+        if ((vCoords != null) & (dx > 0) & (dy > 0) & (dz > 0) & (subZ > 0) & (subHorizontal > 0) & (subVertical > 0)) {
           create();
           initAttributtes();
         } else {
-          JOptionPane.showMessageDialog(owner, bundle.getString("dlgPFError1")
-              + bundle.getString("dlgPFError2") + bundle.getString("dlgPFError3"),
+          JOptionPane.showMessageDialog(owner,
+              bundle.getString("dlgPFError1") + bundle.getString("dlgPFError2") + bundle.getString("dlgPFError3"),
               bundle.getString("dlgPFError"), 2);
         }
 

@@ -124,8 +124,7 @@ public class VertexComposerCS implements Composable {
 
       for (int i = 0; i < vertexList.size(); i++) {
         PointDraw draw = vertexList.get(i);
-        if (draw.contains(p)
-            & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+        if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
         } // end of "if"
       } // end of "for"
@@ -139,8 +138,7 @@ public class VertexComposerCS implements Composable {
 
       for (int i = 0; i < vertexList.size(); i++) {
         PointDraw draw = vertexList.get(i);
-        if (draw.contains(p)
-            & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+        if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
         } // end of "if"
       } // end of "for"
@@ -202,10 +200,8 @@ public class VertexComposerCS implements Composable {
       if (this.getVisualizable().isLabelOn()) {
 
         gl.glRasterPos3f((float) (vertexList.get(i).getPoint().getX() - delta),
-            (float) (vertexList.get(i).getPoint().getY() - delta),
-            (float) (vertexList.get(i).getPoint().getZ()));
-        glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10,
-            ((Vertex) vertexList.get(i).getRepresents()).getId());
+            (float) (vertexList.get(i).getPoint().getY() - delta), (float) (vertexList.get(i).getPoint().getZ()));
+        glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Vertex) vertexList.get(i).getRepresents()).getId());
       }
 
       if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
@@ -217,8 +213,8 @@ public class VertexComposerCS implements Composable {
         numberFormat.setMaximumFractionDigits(3);
 
         gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-        glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + "(" + numberFormat.format(x) + ", "
-            + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
+        glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10,
+            "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
 
       }
 

@@ -77,10 +77,9 @@ public class TriangulateCommand implements Command {
    */
   public void execute() {
     check = true;
-    Face face = ((PostpController) ((IView) this.intFrame.getView()).getController())
-        .getFacesComposer().getSelectedFaces().get(0);
-    faces = ((PostpController) ((IView) this.intFrame.getView()).getController()).getFacesComposer()
-        .getSelectedFaces();
+    Face face = ((PostpController) ((IView) this.intFrame.getView()).getController()).getFacesComposer()
+        .getSelectedFaces().get(0);
+    faces = ((PostpController) ((IView) this.intFrame.getView()).getController()).getFacesComposer().getSelectedFaces();
 
     Iterator<Face> it = faces.iterator();
     while (it.hasNext()) {

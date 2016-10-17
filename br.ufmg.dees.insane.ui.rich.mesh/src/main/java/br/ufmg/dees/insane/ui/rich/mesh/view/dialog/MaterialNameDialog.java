@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -48,164 +49,155 @@ import javax.swing.JTextField;
  */
 public class MaterialNameDialog extends JDialog implements ActionListener {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	public static final int OK_OPTION = 0;
-	public static final int CANCEL_OPTION = 1;
-	private JButton btnOk, btnCancel;
-	private boolean existName;
-	private int optionButton = CANCEL_OPTION;
-	private JTextField txtfName;
-	private Container container;
-	private ResourceBundle bundle;
-	private String[] materialNames;
-	private String currentMatMedia;
+  public static final int OK_OPTION = 0;
+  public static final int CANCEL_OPTION = 1;
+  private JButton btnOk, btnCancel;
+  private boolean existName;
+  private int optionButton = CANCEL_OPTION;
+  private JTextField txtfName;
+  private Container container;
+  private ResourceBundle bundle;
+  private String[] materialNames;
+  private String currentMatMedia;
 
-	/**
-	 * Default constructor.
-	 * @param frame The InsaneInterface
-	 * @param dlg The JDialog
-	 * @param materialNames The vector of String
-	 * @param matType The String
-	 */
-	public MaterialNameDialog(InsaneInterface frame, JDialog dlg, String[] materialNames, String matType) {
-		super(dlg, null, true);
-		this.materialNames = materialNames;
-		this.currentMatMedia = matType;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
-		this.setTitle(bundle.getString("dlgMaterial_msg8"));
-		initialize();
-		this.setDimensionComponent(this, new Dimension(290, 100));
-		this.setLocationRelativeTo(dlg);
-		this.setVisible(true);
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param frame The InsaneInterface
+   * @param dlg The JDialog
+   * @param materialNames The vector of String
+   * @param matType The String
+   */
+  public MaterialNameDialog(InsaneInterface frame, JDialog dlg, String[] materialNames, String matType) {
+    super(dlg, null, true);
+    this.materialNames = materialNames;
+    this.currentMatMedia = matType;
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
+    this.setTitle(bundle.getString("dlgMaterial_msg8"));
+    initialize();
+    this.setDimensionComponent(this, new Dimension(290, 100));
+    this.setLocationRelativeTo(dlg);
+    this.setVisible(true);
+  }
 
-	
+  /** Initializes the components of the dialog. */
+  public void initialize() {
+    Dimension dimPanel = new Dimension(290, 35);
+    Dimension dimButtons = new Dimension(85, 25);
+    Dimension dimTxtFields = new Dimension(200, 20);
+    Dimension dimLabels = new Dimension(50, 20);
 
-	/** Initializes the components of the dialog. */
-	public void initialize() {
-		Dimension dimPanel = new Dimension(290, 35);
-		Dimension dimButtons = new Dimension(85, 25);
-		Dimension dimTxtFields = new Dimension(200, 20);
-		Dimension dimLabels = new Dimension(50, 20);
+    // ----------------------------------------------------------------------
+    // Labels
+    JLabel lblName = new JLabel(bundle.getString("dlgMaterial_msg9"));
+    this.setDimensionComponent(lblName, dimLabels);
 
-		// ----------------------------------------------------------------------
-		// Labels
-		JLabel lblName = new JLabel(bundle.getString("dlgMaterial_msg9"));
-		this.setDimensionComponent(lblName, dimLabels);
+    // ----------------------------------------------------------------------
+    // TextFields
+    int next = (materialNames.length + 1);
+    txtfName = new JTextField("M" + next + "-" + currentMatMedia);
+    this.setDimensionComponent(txtfName, dimTxtFields);
 
-		// ----------------------------------------------------------------------
-		// TextFields
-		int next = (materialNames.length + 1);
-		txtfName = new JTextField("M" + next + "-" + currentMatMedia);
-		this.setDimensionComponent(txtfName, dimTxtFields);
+    // ----------------------------------------------------------------------
+    // Buttons
+    btnOk = new JButton(bundle.getString("btnOk"));
+    this.setDimensionComponent(btnOk, dimButtons);
+    btnOk.addActionListener(this);
 
-		// ----------------------------------------------------------------------
-		// Buttons
-		btnOk = new JButton(bundle.getString("btnOk"));
-		this.setDimensionComponent(btnOk, dimButtons);
-		btnOk.addActionListener(this);
+    btnCancel = new JButton(bundle.getString("btnCancel"));
+    this.setDimensionComponent(btnCancel, dimButtons);
+    btnCancel.addActionListener(this);
+    getRootPane().setDefaultButton(btnCancel);
 
-		btnCancel = new JButton(bundle.getString("btnCancel"));
-		this.setDimensionComponent(btnCancel, dimButtons);
-		btnCancel.addActionListener(this);
-		getRootPane().setDefaultButton(btnCancel);
+    // ----------------------------------------------------------------------
+    // Panels
+    JPanel panel1 = new JPanel();
+    panel1.setLayout(new FlowLayout(FlowLayout.LEFT));
+    this.setDimensionComponent(panel1, dimPanel);
+    panel1.add(lblName);
+    panel1.add(txtfName);
 
-		// ----------------------------------------------------------------------
-		// Panels
-		JPanel panel1 = new JPanel();
-		panel1.setLayout(new FlowLayout(FlowLayout.LEFT));
-		this.setDimensionComponent(panel1, dimPanel);
-		panel1.add(lblName);
-		panel1.add(txtfName);
+    JPanel panelButtons = new JPanel();
+    panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 0));
+    this.setDimensionComponent(panelButtons, dimPanel);
+    panelButtons.add(btnOk);
+    panelButtons.add(btnCancel);
 
-		JPanel panelButtons = new JPanel();
-		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 0));
-		this.setDimensionComponent(panelButtons, dimPanel);
-		panelButtons.add(btnOk);
-		panelButtons.add(btnCancel);
+    // ----------------------------------------------------------------------
+    // The Container
+    container = getContentPane();
+    container.setLayout(new BorderLayout());
+    container.add(BorderLayout.CENTER, panel1);
+    container.add(BorderLayout.SOUTH, panelButtons);
+  }
 
-		// ----------------------------------------------------------------------
-		// The Container
-		container = getContentPane();
-		container.setLayout(new BorderLayout());
-		container.add(BorderLayout.CENTER, panel1);
-		container.add(BorderLayout.SOUTH, panelButtons);
-	}
+  /**
+   * Sets the dimensions for the components.
+   * 
+   * @param comp The Component
+   * @param dim The Dimension
+   */
+  private void setDimensionComponent(Component comp, Dimension dim) {
+    comp.setSize(dim);
+    comp.setPreferredSize(dim);
+    comp.setMinimumSize(dim);
+    comp.setMaximumSize(dim);
+  }
 
-	
+  /** {@inheritDoc} */
+  public String getName() {
+    return this.txtfName.getText();
+  }
 
-	/**
-	 * Sets the dimensions for the components.
-	 * @param comp The Component
-	 * @param dim The Dimension
-	 */
-	private void setDimensionComponent(Component comp, Dimension dim) {
-		comp.setSize(dim);
-		comp.setPreferredSize(dim);
-		comp.setMinimumSize(dim);
-		comp.setMaximumSize(dim);
-	}
+  /**
+   * Returns the option_button.
+   * 
+   * @return optionButton
+   */
+  public int getOptionButton() {
+    return this.optionButton;
+  }
 
-	
+  /** {@inheritDoc} */
+  public void actionPerformed(ActionEvent e) {
 
-	/** {@inheritDoc} */
-	public String getName() {
-		return this.txtfName.getText();
-	}
+    if (e.getSource() == btnOk) {
+      if (!nameExist()) {
+        this.setVisible(false);
+        this.optionButton = OK_OPTION;
+      } else {
+        this.setVisible(true);
+      }
+    } else {
+      this.setVisible(false);
+      this.optionButton = CANCEL_OPTION;
+    }
+  }
 
-	
+  /**
+   * Verify if the name of the model already exist.
+   * 
+   * @return existName
+   */
+  private boolean nameExist() {
+    this.existName = false;
 
-	/**
-	 * Returns the option_button.
-	 * @return optionButton
-	 */
-	public int getOptionButton() {
-		return this.optionButton;
-	}
+    if (materialNames.length != 0) {
+      for (int i = 0; i < materialNames.length; i++) {
+        String name = materialNames[i];
 
-	
+        if (name.equalsIgnoreCase(txtfName.getText())) {
 
-	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent e) {
+          String message = bundle.getString("dlgMaterial_msg10");
+          JOptionPane.showMessageDialog(this, message, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+          existName = true;
+        }
+      } // end for
+    }
+    return this.existName;
 
-		if (e.getSource() == btnOk) {
-			if (!nameExist()) {
-				this.setVisible(false);
-				this.optionButton = OK_OPTION;
-			} else {
-				this.setVisible(true);
-			}
-		} else {
-			this.setVisible(false);
-			this.optionButton = CANCEL_OPTION;
-		}
-	}
-
-	
-
-	/**
-	 * Verify if the name of the model already exist.
-	 * @return existName
-	 */
-	private boolean nameExist() {
-		this.existName = false;
-
-		if (materialNames.length != 0) {
-			for (int i = 0; i < materialNames.length; i++) {
-				String name = materialNames[i];
-
-				if (name.equalsIgnoreCase(txtfName.getText())) {
-
-					String message = bundle.getString("dlgMaterial_msg10");
-					JOptionPane.showMessageDialog(this, message, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
-					existName = true;
-				}
-			} // end for
-		}
-		return this.existName;
-
-	}
+  }
 
 } // end
-

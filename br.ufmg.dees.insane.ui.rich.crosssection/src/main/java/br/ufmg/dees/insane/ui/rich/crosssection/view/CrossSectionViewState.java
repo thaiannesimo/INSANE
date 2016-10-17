@@ -30,41 +30,40 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 
 import java.io.Serializable;
 
-
 /**
  * A class representing the state of the model.
+ * 
  * @author Penna, Samuel & Pitangueira, Roque
  * @since april 2005
  */
 public class CrossSectionViewState extends ViewState implements Serializable {
-	
-	private CentroidVisualizable centroidVisualizable = new CentroidVisualizable(); 
-	/**
-	 * Comment for <code>serialVersionUID</code>.
-	 */
-	private static final long serialVersionUID = 1L;
-	
-    /**
-     * The class constructor.
-     */
-    public CrossSectionViewState() {
-        setSnap(false);
-        setGrid(false);
-    }
 
-	/**
-	 * @return the centroidVisualizable
-	 */
-	public CentroidVisualizable getCentroidVisualizable() {
-		return centroidVisualizable;
-	}
+  private CentroidVisualizable centroidVisualizable = new CentroidVisualizable();
+  /**
+   * Comment for <code>serialVersionUID</code>.
+   */
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * @param centroidVisualizable the centroidVisualizable to set
-	 */
-	public void setCentroidVisualizable(CentroidVisualizable centroidVisualizable) {
-		this.centroidVisualizable = centroidVisualizable;
-	}
-	
+  /**
+   * The class constructor.
+   */
+  public CrossSectionViewState() {
+    setSnap(false);
+    setGrid(false);
+  }
+
+  /**
+   * @return the centroidVisualizable
+   */
+  public CentroidVisualizable getCentroidVisualizable() {
+    return centroidVisualizable;
+  }
+
+  /**
+   * @param centroidVisualizable the centroidVisualizable to set
+   */
+  public void setCentroidVisualizable(CentroidVisualizable centroidVisualizable) {
+    this.centroidVisualizable = centroidVisualizable;
+  }
 
 }

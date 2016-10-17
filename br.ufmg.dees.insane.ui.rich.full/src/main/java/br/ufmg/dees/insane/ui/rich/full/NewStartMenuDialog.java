@@ -81,8 +81,7 @@ public class NewStartMenuDialog extends JFrame {
   public NewStartMenuDialog(InsaneInterface frame) {
     this.frame = frame;
     this.setResizable(true);
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
-        frame.getLocale());
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
     initComponents();
   }
 
@@ -123,8 +122,8 @@ public class NewStartMenuDialog extends JFrame {
     panel.add(title1);
 
     // Frames
-    ImageIcon img11 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/initialdialog/frames.gif")));
+    ImageIcon img11 = new ImageIcon(Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/initialdialog/frames.gif")));
     this.toolLinearFrameModels.setIcon(img11);
     this.toolLinearFrameModels.setToolTipText("Frame");
     this.toolLinearFrameModels.setBounds(30, 30, 70, 70);
@@ -142,8 +141,8 @@ public class NewStartMenuDialog extends JFrame {
     this.panel.add(lb1);
 
     // Planes
-    ImageIcon img13 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/initialdialog/Planes.gif")));
+    ImageIcon img13 = new ImageIcon(Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/initialdialog/Planes.gif")));
     this.toolLinearPlaneModels.setIcon(img13);
     this.toolLinearPlaneModels.setToolTipText("Plane");
     this.toolLinearPlaneModels.setBounds(145, 30, 70, 70);
@@ -189,8 +188,8 @@ public class NewStartMenuDialog extends JFrame {
     this.panel.add(title5);
 
     // Solver from File
-    ImageIcon img53 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader
-        .getSystemResource("br/ufmg/dees/insane/images/initialdialog/ConsoleSolver.gif")));
+    ImageIcon img53 = new ImageIcon(Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/initialdialog/ConsoleSolver.gif")));
     this.toolSolverFromFile.setIcon(img53);
     this.toolSolverFromFile.setToolTipText("Solver by file");
     this.toolSolverFromFile.setBounds(30, 170, 70, 70);
@@ -209,8 +208,8 @@ public class NewStartMenuDialog extends JFrame {
     this.panel.add(lb4);
 
     // Post Processor from File
-    ImageIcon img54 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/initialdialog/ViewRes.gif")));
+    ImageIcon img54 = new ImageIcon(Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/initialdialog/ViewRes.gif")));
     this.toolPosFromFile.setIcon(img54);
     this.toolPosFromFile.setToolTipText("View results");
     this.toolPosFromFile.setBounds(145, 170, 70, 70);
@@ -229,8 +228,8 @@ public class NewStartMenuDialog extends JFrame {
     this.panel.add(lb5);
 
     // XYZPlot
-    ImageIcon img55 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/initialdialog/XYZPlotTool.gif")));
+    ImageIcon img55 = new ImageIcon(Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/initialdialog/XYZPlotTool.gif")));
     this.toolXYZPlot.setIcon(img55);
     this.toolXYZPlot.setToolTipText("XYZPlot");
     this.toolXYZPlot.setBounds(260, 170, 70, 70);
@@ -249,8 +248,8 @@ public class NewStartMenuDialog extends JFrame {
     this.panel.add(lb6);
 
     // Degeneration Models
-    ImageIcon img16 = new ImageIcon(Toolkit.getDefaultToolkit()
-        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DEGicon.gif")));
+    ImageIcon img16 = new ImageIcon(
+        Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DEGicon.gif")));
     // ImageIcon img16 = new
     // ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Degeneration.gif")));
     this.toolLinarDegenerationModels.setIcon(img16);
@@ -276,8 +275,8 @@ public class NewStartMenuDialog extends JFrame {
     // lb7.setBounds(340, 15, 250, 70);
     // this.panel.add(lb7);
 
-    ImageIcon img56 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/initialdialog/logoInit.gif")));
+    ImageIcon img56 = new ImageIcon(Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/initialdialog/logoInit.gif")));
     this.logoAbout.setIcon(img56);
     // this.logoAbout.setToolTipText("About");
     this.logoAbout.setBounds(375, 30, 90, 90);

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -30,44 +31,47 @@ import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.dialog.DrawCBeamDialog;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo.
+ * 
  * @author Carlos Henrique Belém Vilela
  * @since 2008
  */
 public class DrawCBeamCommand implements Command {
 
-	private InternalInterfaceCrossSection parent;
+  private InternalInterfaceCrossSection parent;
 
-	/**
-	 * the {@link Constructor#}.
-	 * @param parent the internal interface
-	 */
-	public DrawCBeamCommand(InternalInterfaceCrossSection parent) {
-		this.parent = parent;
+  /**
+   * the {@link Constructor#}.
+   * 
+   * @param parent the internal interface
+   */
+  public DrawCBeamCommand(InternalInterfaceCrossSection parent) {
+    this.parent = parent;
 
-	}
+  }
 
-	/**
-	 * 
-	 */
-	public void execute() {
-			
-		DrawCBeamDialog dlg = new DrawCBeamDialog(parent, false);
-		dlg.setVisible(true);
-	
-	}
+  /**
+   * 
+   */
+  public void execute() {
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-		
-	}
+    DrawCBeamDialog dlg = new DrawCBeamDialog(parent, false);
+    dlg.setVisible(true);
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

@@ -203,8 +203,7 @@ public class DiscreteCrossSectionModel implements Serializable {
         newGeoPoints);
 
     double a = domainDiscretizedGeoProp.getArea();
-    double dA = (Double) data.getFacesList().get(0).getValue("dx")
-        * (Double) data.getFacesList().get(0).getValue("dy");
+    double dA = (Double) data.getFacesList().get(0).getValue("dx") * (Double) data.getFacesList().get(0).getValue("dy");
     double auxQy = 0.0;
     double auxQx = 0.0;
 

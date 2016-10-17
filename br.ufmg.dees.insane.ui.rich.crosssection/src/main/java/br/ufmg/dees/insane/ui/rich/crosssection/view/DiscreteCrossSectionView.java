@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view;
 
 import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
@@ -35,51 +36,54 @@ import com.jogamp.opengl.GLProfile;
 
 /**
  * The view.
+ * 
  * @author Debora Cordeiro
  *
  */
 public class DiscreteCrossSectionView extends IView {
 
-	private InternalInterfaceDiscreteCrossSection parent;
-	
-	/**
-	 * The constructor of this class.
-	 * @param parent the interface
-	 */
-	public DiscreteCrossSectionView(InternalInterfaceDiscreteCrossSection parent) {
-		this.parent = parent;
-		super.setViewState(new DiscreteCrossSectionViewState());
+  private InternalInterfaceDiscreteCrossSection parent;
 
-		// Get the default OpenGL profile, reflecting the best for your running platform
-		GLProfile glp = GLProfile.getDefault();
-		// Specifies a set of OpenGL capabilities, based on your profile.
-		GLCapabilities caps = new GLCapabilities(glp);
-		caps.setDoubleBuffered(true);
-		caps.setPBuffer(true);
-		caps.setHardwareAccelerated(true);
-		caps.setPBuffer(true);
+  /**
+   * The constructor of this class.
+   * 
+   * @param parent the interface
+   */
+  public DiscreteCrossSectionView(InternalInterfaceDiscreteCrossSection parent) {
+    this.parent = parent;
+    super.setViewState(new DiscreteCrossSectionViewState());
 
-		DrawingArea canvas = new DrawingArea(this, caps);
+    // Get the default OpenGL profile, reflecting the best for your running
+    // platform
+    GLProfile glp = GLProfile.getDefault();
+    // Specifies a set of OpenGL capabilities, based on your profile.
+    GLCapabilities caps = new GLCapabilities(glp);
+    caps.setDoubleBuffered(true);
+    caps.setPBuffer(true);
+    caps.setHardwareAccelerated(true);
+    caps.setPBuffer(true);
 
-		super.setDrawingArea(canvas);
-		super.setController(new DiscreteCrossSectionController(this));
-				
-	}
+    DrawingArea canvas = new DrawingArea(this, caps);
 
-	/**
-	 * @return the parent
-	 */
-	public InternalInterfaceDiscreteCrossSection getParent() {
-		return parent;
-	}
-	
-	/**
-	 * @param x coord x
-	 * @param y coord y
-	 * @param z coord z
-	 */
-	public void setCoord(String x, String y, String z) {
-		this.parent.setCoord(x, y, z);
-	}
+    super.setDrawingArea(canvas);
+    super.setController(new DiscreteCrossSectionController(this));
+
+  }
+
+  /**
+   * @return the parent
+   */
+  public InternalInterfaceDiscreteCrossSection getParent() {
+    return parent;
+  }
+
+  /**
+   * @param x coord x
+   * @param y coord y
+   * @param z coord z
+   */
+  public void setCoord(String x, String y, String z) {
+    this.parent.setCoord(x, y, z);
+  }
 
 }

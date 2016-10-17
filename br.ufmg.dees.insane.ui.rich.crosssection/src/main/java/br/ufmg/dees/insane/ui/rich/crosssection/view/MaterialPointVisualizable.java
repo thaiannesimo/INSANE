@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -32,166 +33,172 @@ import java.io.Serializable;
 
 /**
  * The material point visualizable.
+ * 
  * @author Debora Cordeiro
  *
  */
 public class MaterialPointVisualizable implements Visualizable, Serializable {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
 
-	private Color colorPoint = new Color(0, 0, 0);
-		
-	private boolean isOn = false;
+  private Color colorPoint = new Color(0, 0, 0);
 
-	private boolean selectable = true;
-	
-	private boolean isCoordsOn = false;
+  private boolean isOn = false;
 
-	private boolean isLabelOn = false;
-	/** 
-	 * The constructor. 
-	 *  
-	 **/
-	public MaterialPointVisualizable() {
+  private boolean selectable = true;
 
-	}
-	
-	/** {@inheritDoc} */
-	public Color getColor() {
-		return colorPoint;
-	}
-	
-	/** {@inheritDoc} */
-	public String getLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/** {@inheritDoc} */
-	public Color getLabelColor() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/** {@inheritDoc} */
-	public String getLabelFontType() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  private boolean isCoordsOn = false;
 
-	/** {@inheritDoc} */
-	public int getLabelSize() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-	
-	/** {@inheritDoc} */
-	public byte getLabelStyle() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-	
-	/** {@inheritDoc} */
-	public boolean isLabelOn() {
-		return isLabelOn;
-	}
-	
-	/** {@inheritDoc} */
-	public boolean isOn() {
-		return isOn;
-	}
-	
-	/** {@inheritDoc} */
-	public void setColor(Color color) {
-		this.colorPoint = color;
+  private boolean isLabelOn = false;
 
-	}
-	
-	/** {@inheritDoc} */
-	public void setDefault() {
-		// TODO Auto-generated method stub
+  /**
+   * The constructor.
+   * 
+   **/
+  public MaterialPointVisualizable() {
 
-	}
-	
-	/** {@inheritDoc} */
-	public void setIsOn(boolean isOn) {
-		this.isOn = isOn;
+  }
 
-	}
-	
-	/** {@inheritDoc} */
-	public void setLabel(String arg0) {
-		// TODO Auto-generated method stub
+  /** {@inheritDoc} */
+  public Color getColor() {
+    return colorPoint;
+  }
 
-	}
-	/** {@inheritDoc} */
-	public void setLabelColor(Color arg0) {
-		// TODO Auto-generated method stub
+  /** {@inheritDoc} */
+  public String getLabel() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	}
-	/** {@inheritDoc} */
-	public void setLabelFontType(String arg0) {
-		// TODO Auto-generated method stub
+  /** {@inheritDoc} */
+  public Color getLabelColor() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	}
-	/** {@inheritDoc} */
-	public void setLabelOn(boolean arg0) {
-		this.isLabelOn = arg0;
-	}
-	
-	/** {@inheritDoc} */
-	public void setLabelSize(int arg0) {
-		// TODO Auto-generated method stub
+  /** {@inheritDoc} */
+  public String getLabelFontType() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	}
-	/** {@inheritDoc} */
-	public void setLabelStyle(byte arg0) {
-		// TODO Auto-generated method stub
+  /** {@inheritDoc} */
+  public int getLabelSize() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
 
-	}
+  /** {@inheritDoc} */
+  public byte getLabelStyle() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
 
-	/**
-	 * @return the colorPoint
-	 */
-	public Color getColorPoint() {
-		return colorPoint;
-	}
+  /** {@inheritDoc} */
+  public boolean isLabelOn() {
+    return isLabelOn;
+  }
 
-	/**
-	 * @param colorPoint the colorPoint to set
-	 */
-	public void setColorPoint(Color colorPoint) {
-		this.colorPoint = colorPoint;
-	}
+  /** {@inheritDoc} */
+  public boolean isOn() {
+    return isOn;
+  }
 
-	/**
-	 * @return the selectable
-	 */
-	public boolean isSelectable() {
-		return selectable;
-	}
+  /** {@inheritDoc} */
+  public void setColor(Color color) {
+    this.colorPoint = color;
 
-	/**
-	 * @param selectable the selectable to set
-	 */
-	public void setSelectable(boolean selectable) {
-		this.selectable = selectable;
-	}
+  }
 
-	/**
-	 * @return the isCoordsOn
-	 */
-	public boolean isCoordsOn() {
-		return isCoordsOn;
-	}
+  /** {@inheritDoc} */
+  public void setDefault() {
+    // TODO Auto-generated method stub
 
-	/**
-	 * @param isCoordsOn the isCoordsOn to set
-	 */
-	public void setCoordsOn(boolean isCoordsOn) {
-		this.isCoordsOn = isCoordsOn;
-	}
+  }
+
+  /** {@inheritDoc} */
+  public void setIsOn(boolean isOn) {
+    this.isOn = isOn;
+
+  }
+
+  /** {@inheritDoc} */
+  public void setLabel(String arg0) {
+    // TODO Auto-generated method stub
+
+  }
+
+  /** {@inheritDoc} */
+  public void setLabelColor(Color arg0) {
+    // TODO Auto-generated method stub
+
+  }
+
+  /** {@inheritDoc} */
+  public void setLabelFontType(String arg0) {
+    // TODO Auto-generated method stub
+
+  }
+
+  /** {@inheritDoc} */
+  public void setLabelOn(boolean arg0) {
+    this.isLabelOn = arg0;
+  }
+
+  /** {@inheritDoc} */
+  public void setLabelSize(int arg0) {
+    // TODO Auto-generated method stub
+
+  }
+
+  /** {@inheritDoc} */
+  public void setLabelStyle(byte arg0) {
+    // TODO Auto-generated method stub
+
+  }
+
+  /**
+   * @return the colorPoint
+   */
+  public Color getColorPoint() {
+    return colorPoint;
+  }
+
+  /**
+   * @param colorPoint the colorPoint to set
+   */
+  public void setColorPoint(Color colorPoint) {
+    this.colorPoint = colorPoint;
+  }
+
+  /**
+   * @return the selectable
+   */
+  public boolean isSelectable() {
+    return selectable;
+  }
+
+  /**
+   * @param selectable the selectable to set
+   */
+  public void setSelectable(boolean selectable) {
+    this.selectable = selectable;
+  }
+
+  /**
+   * @return the isCoordsOn
+   */
+  public boolean isCoordsOn() {
+    return isCoordsOn;
+  }
+
+  /**
+   * @param isCoordsOn the isCoordsOn to set
+   */
+  public void setCoordsOn(boolean isCoordsOn) {
+    this.isCoordsOn = isCoordsOn;
+  }
 }

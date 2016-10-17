@@ -200,8 +200,8 @@ public class InfluenceLineSelectionDialog extends JFrame {
     panel.add(btnView);
 
     JPanel panel1 = new JPanel();
-    panel1.setBorder(new TitledBorder(new LineBorder(new Color(184, 207, 229)), "Values",
-        TitledBorder.LEADING, TitledBorder.TOP, null, null));
+    panel1.setBorder(new TitledBorder(new LineBorder(new Color(184, 207, 229)), "Values", TitledBorder.LEADING,
+        TitledBorder.TOP, null, null));
     panel1.setBounds(8, 12, 180, 195);
     panel.add(panel1);
     panel1.setLayout(new BorderLayout(0, 0));
@@ -214,8 +214,8 @@ public class InfluenceLineSelectionDialog extends JFrame {
     panel1.add(valueListScrollPane, BorderLayout.CENTER);
 
     JPanel panel2 = new JPanel();
-    panel2.setBorder(new TitledBorder(new LineBorder(new Color(184, 207, 229)), "Selected",
-        TitledBorder.LEADING, TitledBorder.TOP, null, null));
+    panel2.setBorder(new TitledBorder(new LineBorder(new Color(184, 207, 229)), "Selected", TitledBorder.LEADING,
+        TitledBorder.TOP, null, null));
     panel2.setBounds(327, 12, 180, 195);
     panel.add(panel2);
     panel2.setLayout(new GridLayout(1, 0, 0, 0));
@@ -254,8 +254,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
     comboBox3.setFont(new Font("Dialog", Font.PLAIN, 12));
     comboBox3.setBounds(101, 34, 73, 24);
     comboBox4.setSelectedIndex(0);
-    comboBox3
-        .setModel(new DefaultComboBoxModel(sectionsMap.get((String) comboBox4.getSelectedItem())));
+    comboBox3.setModel(new DefaultComboBoxModel(sectionsMap.get((String) comboBox4.getSelectedItem())));
     panel3.add(comboBox3);
 
     JCheckBox checkBox = new JCheckBox("Internal Values");
@@ -280,8 +279,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
     panel4.add(chckbxNodalValues);
 
     JPanel panel5 = new JPanel();
-    panel5.setBorder(
-        new TitledBorder(null, "Scale", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+    panel5.setBorder(new TitledBorder(null, "Scale", TitledBorder.LEADING, TitledBorder.TOP, null, null));
     panel5.setBounds(335, 215, 173, 62);
     panel.add(panel5);
     panel5.setLayout(null);
@@ -385,8 +383,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
     for (int i = 0; i < selectedValues.size(); i++) {
       choices[i] = (String) selectedValues.get(i);
     }
-    InnerListInfluenceLineModel temp = (InnerListInfluenceLineModel) this.selectedValuesList
-        .getModel();
+    InnerListInfluenceLineModel temp = (InnerListInfluenceLineModel) this.selectedValuesList.getModel();
     temp.remove(choices);
     listModel = new InnerListInfluenceLineModel(temp.getStrings());
     selectedValuesList.setModel(listModel);

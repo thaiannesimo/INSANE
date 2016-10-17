@@ -37,8 +37,7 @@ import java.io.Serializable;
  * @author Debora Cordeiro
  * @since 2008
  */
-public class TCrossSectionGeometricModel extends CrossSectionGeometricModel
-    implements Serializable {
+public class TCrossSectionGeometricModel extends CrossSectionGeometricModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
   // web thickness

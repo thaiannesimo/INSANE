@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -55,216 +56,229 @@ import javax.swing.ListSelectionModel;
 
 /**
  * A class representing creation dialog on screen.<br>
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since september 2004
  */
 public class ModelSelectionDialog extends JDialog {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private final ResourceBundle bundle;
-	private final InsaneInterface owner;
-	private final JPanel modelPane = new JPanel();
-	private final JPanel buttonPane = new JPanel();
-	private final JPanel okButtonPane = new JPanel();
-	private final ModelSelectionDialog thisDialog = this;
-	private JList<String> panelList;
-	private JButton viewButton;
-	private JButton closeButton;
-	private JButton delButton;
-	private JButton okButton;
-	private JScrollPane scroll;
-	private String[] keysList;
-	private PostpModel postpModel;
+  private final ResourceBundle bundle;
+  private final InsaneInterface owner;
+  private final JPanel modelPane = new JPanel();
+  private final JPanel buttonPane = new JPanel();
+  private final JPanel okButtonPane = new JPanel();
+  private final ModelSelectionDialog thisDialog = this;
+  private JList<String> panelList;
+  private JButton viewButton;
+  private JButton closeButton;
+  private JButton delButton;
+  private JButton okButton;
+  private JScrollPane scroll;
+  private String[] keysList;
+  private PostpModel postpModel;
 
-	/**
-	 * Constructor method, calling super with the specific title.
-	 * @param parent The parent of the class.
-	 * @see gui.Interface
-	 */
-	public ModelSelectionDialog(InsaneInterface parent) {
-		this.owner = parent;
-		keysList = new String[ModelList.getModelList().size()];
-		for (int i = 0; i < keysList.length; i++) {
-			keysList[i] = (String) (ModelList.getModelList().keySet().toArray()[i]);
-		}
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp", owner.getLocale());
-		this.init();
-	}
+  /**
+   * Constructor method, calling super with the specific title.
+   * 
+   * @param parent The parent of the class.
+   * @see gui.Interface
+   */
+  public ModelSelectionDialog(InsaneInterface parent) {
+    this.owner = parent;
+    keysList = new String[ModelList.getModelList().size()];
+    for (int i = 0; i < keysList.length; i++) {
+      keysList[i] = (String) (ModelList.getModelList().keySet().toArray()[i]);
+    }
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp", owner.getLocale());
+    this.init();
+  }
 
-	/**
-	 * Initializes the dialog.
-	 */
-	public void init() {
-		
-		this.setTitle(bundle.getString("dlgModelSelectionTitle"));
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
+  /**
+   * Initializes the dialog.
+   */
+  public void init() {
 
-		// Sets up the grid panel
-		JPanel mainPane = new JPanel();
-		mainPane.setLayout(new BoxLayout(mainPane, BoxLayout.Y_AXIS));
-		mainPane.add(modelPane);
-		modelPane.setLayout(new GridLayout(1, 2, 2, 2));
-		modelPane.setPreferredSize(new Dimension(300, 300));
-		modelPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(bundle.getString("dlgModelSelectionBorder")), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+    this.setTitle(bundle.getString("dlgModelSelectionTitle"));
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
 
-		panelList = new JList<String>(keysList);
-		panelList.setSize(200, 300);
-		panelList.setBackground(Color.BLACK);
-		panelList.setForeground(Color.GREEN);
-		panelList.setVisibleRowCount(5);
-		panelList.setFixedCellHeight(20);
-		panelList.setFixedCellWidth(300);
-		panelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-		panelList.setAutoscrolls(true);
+    // Sets up the grid panel
+    JPanel mainPane = new JPanel();
+    mainPane.setLayout(new BoxLayout(mainPane, BoxLayout.Y_AXIS));
+    mainPane.add(modelPane);
+    modelPane.setLayout(new GridLayout(1, 2, 2, 2));
+    modelPane.setPreferredSize(new Dimension(300, 300));
+    modelPane.setBorder(BorderFactory.createCompoundBorder(
+        BorderFactory.createTitledBorder(bundle.getString("dlgModelSelectionBorder")),
+        BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 
-		scroll = new JScrollPane(panelList);
+    panelList = new JList<String>(keysList);
+    panelList.setSize(200, 300);
+    panelList.setBackground(Color.BLACK);
+    panelList.setForeground(Color.GREEN);
+    panelList.setVisibleRowCount(5);
+    panelList.setFixedCellHeight(20);
+    panelList.setFixedCellWidth(300);
+    panelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    panelList.setAutoscrolls(true);
 
-		modelPane.add(scroll);
+    scroll = new JScrollPane(panelList);
 
-		mainPane.add(buttonPane);
-		buttonPane.setLayout(new GridLayout(1, 3, 1, 1));
-		buttonPane.setPreferredSize(new Dimension(300, 30));
-		viewButton = new JButton(bundle.getString("dlgModelSelectionView"));
-		closeButton = new JButton(bundle.getString("dlgModelSelectionClose"));
-		delButton = new JButton(bundle.getString("dlgModelSelectionDelete"));
-		viewButton.setSize(new Dimension(100, 30));
-		closeButton.setSize(new Dimension(100, 30));
-		delButton.setSize(new Dimension(100, 30));
-		buttonPane.add(viewButton);
-		buttonPane.add(closeButton);
-		buttonPane.add(delButton);
+    modelPane.add(scroll);
 
-		JPanel emptyPane = new JPanel();
-		emptyPane.setSize(new Dimension(300, 10));
-		emptyPane.setPreferredSize(new Dimension(300, 10));
-		mainPane.add(emptyPane);
+    mainPane.add(buttonPane);
+    buttonPane.setLayout(new GridLayout(1, 3, 1, 1));
+    buttonPane.setPreferredSize(new Dimension(300, 30));
+    viewButton = new JButton(bundle.getString("dlgModelSelectionView"));
+    closeButton = new JButton(bundle.getString("dlgModelSelectionClose"));
+    delButton = new JButton(bundle.getString("dlgModelSelectionDelete"));
+    viewButton.setSize(new Dimension(100, 30));
+    closeButton.setSize(new Dimension(100, 30));
+    delButton.setSize(new Dimension(100, 30));
+    buttonPane.add(viewButton);
+    buttonPane.add(closeButton);
+    buttonPane.add(delButton);
 
-		mainPane.add(okButtonPane);
-		okButtonPane.setLayout(new BoxLayout(okButtonPane, BoxLayout.X_AXIS));
-		okButtonPane.setPreferredSize(new Dimension(10, 30));
-		okButton = new JButton(bundle.getString("dlgOK1"));
-		okButton.setPreferredSize(new Dimension(100, 30));
-		okButton.setSize(new Dimension(100, 30));
-		okButtonPane.add(okButton);
+    JPanel emptyPane = new JPanel();
+    emptyPane.setSize(new Dimension(300, 10));
+    emptyPane.setPreferredSize(new Dimension(300, 10));
+    mainPane.add(emptyPane);
 
-		getContentPane().add(mainPane);
+    mainPane.add(okButtonPane);
+    okButtonPane.setLayout(new BoxLayout(okButtonPane, BoxLayout.X_AXIS));
+    okButtonPane.setPreferredSize(new Dimension(10, 30));
+    okButton = new JButton(bundle.getString("dlgOK1"));
+    okButton.setPreferredSize(new Dimension(100, 30));
+    okButton.setSize(new Dimension(100, 30));
+    okButtonPane.add(okButton);
 
-		viewButton.addActionListener(new ActionListener() {
-			@SuppressWarnings("deprecation")
-			public void actionPerformed(ActionEvent event) {
-				if (panelList.getSelectedValues().length != 0) {
-					postpModel = (PostpModel) (ModelList.getModelList().get(panelList.getSelectedValues()[0]));
-					GeneralInternalInterfacePostp newIntFrame = new GeneralInternalInterfacePostp();
-					newIntFrame.validate();
-					newIntFrame.setPostpModel(postpModel);
-					newIntFrame.setModel(((StepPostp) postpModel.getModelList().get(0)).getModel());
-					newIntFrame.setTitle(postpModel.getLabel());
-					owner.addInternalFrame(newIntFrame);
-					newIntFrame.toFront();
-					((IView) newIntFrame.getView()).getController().fit();
-				} else {
-					String message = bundle.getString("dlgError4");
-					JOptionPane.showMessageDialog(owner, message, bundle.getString("dlgErrorMessage4"), JOptionPane.ERROR_MESSAGE);
-				}
-			}
-		});
+    getContentPane().add(mainPane);
 
-		closeButton.addActionListener(new ActionListener() {
+    viewButton.addActionListener(new ActionListener() {
+      @SuppressWarnings("deprecation")
+      public void actionPerformed(ActionEvent event) {
+        if (panelList.getSelectedValues().length != 0) {
+          postpModel = (PostpModel) (ModelList.getModelList().get(panelList.getSelectedValues()[0]));
+          GeneralInternalInterfacePostp newIntFrame = new GeneralInternalInterfacePostp();
+          newIntFrame.validate();
+          newIntFrame.setPostpModel(postpModel);
+          newIntFrame.setModel(((StepPostp) postpModel.getModelList().get(0)).getModel());
+          newIntFrame.setTitle(postpModel.getLabel());
+          owner.addInternalFrame(newIntFrame);
+          newIntFrame.toFront();
+          ((IView) newIntFrame.getView()).getController().fit();
+        } else {
+          String message = bundle.getString("dlgError4");
+          JOptionPane.showMessageDialog(owner, message, bundle.getString("dlgErrorMessage4"),
+              JOptionPane.ERROR_MESSAGE);
+        }
+      }
+    });
 
-			@SuppressWarnings("deprecation")
-			public void actionPerformed(ActionEvent event) {
-				if (panelList.getSelectedValues().length != 0) {
-					ArrayList<JInternalFrame> intFramesTemp = new ArrayList<JInternalFrame>();
-					for (int i = 0; i < owner.getDesktop().getAllFrames().length; i++) {
-						if (!((GeneralInternalInterfacePostp) owner.getDesktop().getAllFrames()[i]).getPostpModel().getLabel().equals(panelList.getSelectedValues()[0])) {
-							intFramesTemp.add(owner.getDesktop().getAllFrames()[i]);
-						}
-					}
-					owner.getDesktop().removeAll();
-					for (int i = 0; i < intFramesTemp.size(); i++) {
-						owner.getDesktop().add(intFramesTemp.get(i));
-					}
-					owner.getDesktop().repaint();
-				} else {
-					String message = bundle.getString("dlgError4");
-					JOptionPane.showMessageDialog(owner, message, bundle.getString("dlgErrorMessage4"), JOptionPane.ERROR_MESSAGE);
-				}
-			}
-		});
+    closeButton.addActionListener(new ActionListener() {
 
-		delButton.addActionListener(new ActionListener() {
+      @SuppressWarnings("deprecation")
+      public void actionPerformed(ActionEvent event) {
+        if (panelList.getSelectedValues().length != 0) {
+          ArrayList<JInternalFrame> intFramesTemp = new ArrayList<JInternalFrame>();
+          for (int i = 0; i < owner.getDesktop().getAllFrames().length; i++) {
+            if (!((GeneralInternalInterfacePostp) owner.getDesktop().getAllFrames()[i]).getPostpModel().getLabel()
+                .equals(panelList.getSelectedValues()[0])) {
+              intFramesTemp.add(owner.getDesktop().getAllFrames()[i]);
+            }
+          }
+          owner.getDesktop().removeAll();
+          for (int i = 0; i < intFramesTemp.size(); i++) {
+            owner.getDesktop().add(intFramesTemp.get(i));
+          }
+          owner.getDesktop().repaint();
+        } else {
+          String message = bundle.getString("dlgError4");
+          JOptionPane.showMessageDialog(owner, message, bundle.getString("dlgErrorMessage4"),
+              JOptionPane.ERROR_MESSAGE);
+        }
+      }
+    });
 
-			@SuppressWarnings("deprecation")
-			public void actionPerformed(ActionEvent event) {
-				if (panelList.getSelectedValues().length != 0) {
-					ArrayList<JInternalFrame> intFramesTemp = new ArrayList<JInternalFrame>();
-					for (int i = 0; i < owner.getDesktop().getAllFrames().length; i++) {
-						System.out.println(((GeneralInternalInterfacePostp) owner.getDesktop().getAllFrames()[0]).getPostpModel().getLabel());
-						System.out.println(((String) panelList.getSelectedValues()[0]));
-						if (!((GeneralInternalInterfacePostp) owner.getDesktop().getAllFrames()[i]).getPostpModel().getLabel().equals(panelList.getSelectedValues()[0])) {
-							intFramesTemp.add(owner.getDesktop().getAllFrames()[i]);
-						}
-					}
-					owner.getDesktop().removeAll();
-					for (int i = 0; i < intFramesTemp.size(); i++) {
-						owner.getDesktop().add(intFramesTemp.get(i));
-					}
-					owner.getDesktop().repaint();
+    delButton.addActionListener(new ActionListener() {
 
-					ModelList.getModelList().remove(panelList.getSelectedValues()[0]);
-					keysList = new String[ModelList.getModelList().size()];
-					for (int i = 0; i < keysList.length; i++) {
-						keysList[i] = (String) (ModelList.getModelList().keySet().toArray()[i]);
-					}
-					panelList.setListData(keysList);
-					panelList.repaint();
-				} else {
-//					String message = bundle.getString("dlgError4");
-//					JOptionPane.showMessageDialog(owner, message, bundle.getString("dlgErrorMessage4"), JOptionPane.ERROR_MESSAGE);
-					JOptionPane.showMessageDialog(thisDialog, "Selecionar um modelo", "Erro", JOptionPane.ERROR_MESSAGE);
-				}
-			}
-		});
+      @SuppressWarnings("deprecation")
+      public void actionPerformed(ActionEvent event) {
+        if (panelList.getSelectedValues().length != 0) {
+          ArrayList<JInternalFrame> intFramesTemp = new ArrayList<JInternalFrame>();
+          for (int i = 0; i < owner.getDesktop().getAllFrames().length; i++) {
+            System.out.println(
+                ((GeneralInternalInterfacePostp) owner.getDesktop().getAllFrames()[0]).getPostpModel().getLabel());
+            System.out.println(((String) panelList.getSelectedValues()[0]));
+            if (!((GeneralInternalInterfacePostp) owner.getDesktop().getAllFrames()[i]).getPostpModel().getLabel()
+                .equals(panelList.getSelectedValues()[0])) {
+              intFramesTemp.add(owner.getDesktop().getAllFrames()[i]);
+            }
+          }
+          owner.getDesktop().removeAll();
+          for (int i = 0; i < intFramesTemp.size(); i++) {
+            owner.getDesktop().add(intFramesTemp.get(i));
+          }
+          owner.getDesktop().repaint();
 
-		okButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent event) {
-				close();
-			}
-		});
+          ModelList.getModelList().remove(panelList.getSelectedValues()[0]);
+          keysList = new String[ModelList.getModelList().size()];
+          for (int i = 0; i < keysList.length; i++) {
+            keysList[i] = (String) (ModelList.getModelList().keySet().toArray()[i]);
+          }
+          panelList.setListData(keysList);
+          panelList.repaint();
+        } else {
+          // String message = bundle.getString("dlgError4");
+          // JOptionPane.showMessageDialog(owner, message,
+          // bundle.getString("dlgErrorMessage4"), JOptionPane.ERROR_MESSAGE);
+          JOptionPane.showMessageDialog(thisDialog, "Selecionar um modelo", "Erro", JOptionPane.ERROR_MESSAGE);
+        }
+      }
+    });
 
-		this.setSize(new Dimension(300, 370));
-		this.setLocationRelativeTo(this.owner);
-		this.setResizable(false);
-	//	this.setAlwaysOnTop(true);
-		this.setVisible(true);
+    okButton.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
+        close();
+      }
+    });
 
-	}
+    this.setSize(new Dimension(300, 370));
+    this.setLocationRelativeTo(this.owner);
+    this.setResizable(false);
+    // this.setAlwaysOnTop(true);
+    this.setVisible(true);
 
-	/**
-	 * Closes the dialog.
-	 */
-	public void close() {
-		this.dispose();
-	}
+  }
 
-	/**
-	 * Show the dialog.
-	 * @return An integer.
-	 */
-	/*
-	 * public int showDialog() { return super.showDialog(owner,
-	 * bundle.getString("dlgModelSelectionTitle")); }
-	 */
+  /**
+   * Closes the dialog.
+   */
+  public void close() {
+    this.dispose();
+  }
 
-	/**
-	 * This method is executed on OK button click.
-	 */
-	/*
-	 * @Override public void approvedPerform() { try {
-	 * 
-	 * } catch (Exception err) { Toolkit.getDefaultToolkit().beep(); this.setVisible(false); } }
-	 */
+  /**
+   * Show the dialog.
+   * 
+   * @return An integer.
+   */
+  /*
+   * public int showDialog() { return super.showDialog(owner,
+   * bundle.getString("dlgModelSelectionTitle")); }
+   */
+
+  /**
+   * This method is executed on OK button click.
+   */
+  /*
+   * @Override public void approvedPerform() { try {
+   * 
+   * } catch (Exception err) { Toolkit.getDefaultToolkit().beep();
+   * this.setVisible(false); } }
+   */
 
 }

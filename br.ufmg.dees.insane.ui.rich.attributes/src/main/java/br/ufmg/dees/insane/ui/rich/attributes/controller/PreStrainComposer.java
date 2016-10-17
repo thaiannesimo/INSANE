@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.controller;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
@@ -109,8 +110,7 @@ public class PreStrainComposer implements Composable {
       double[][] m = {
           { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(),
               edge.getVStart().getCoords().getZ() },
-          { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(),
-              edge.getVEnd().getCoords().getZ() } };
+          { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ() } };
       IMatrix matrix = new IMatrix(m);
       // if
       // (!attributesViewState.getVertexVisualizable().getInvisibleList().contains(vertices))

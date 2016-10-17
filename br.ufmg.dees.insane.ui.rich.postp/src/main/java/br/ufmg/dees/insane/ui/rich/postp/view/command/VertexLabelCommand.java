@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -32,59 +33,63 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * Show the vertices labels.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @see br.ufmg.dees.insane.commons.command.Command
  * @since December 2006.
  */
 public class VertexLabelCommand implements Command {
 
-	private GeneralInternalInterfacePostp parent;
+  private GeneralInternalInterfacePostp parent;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent The parent interface.
-	 */
-	public VertexLabelCommand(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface.
+   */
+  public VertexLabelCommand(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+  }
 
-	/** {@inheritDoc} */
+  /** {@inheritDoc} */
 
-	public void execute() {
-		if (((PostpViewState) ((IView) this.parent.getView()).getViewState()).getVertexVisualizable().isLabelOn()) {
-			((PostpViewState) ((IView) this.parent.getView()).getViewState()).getVertexVisualizable().setLabelOn(false);
-		} else {
-			((PostpViewState) ((IView) this.parent.getView()).getViewState()).getVertexVisualizable().setLabelOn(true);
-		}
-		((IView) this.parent.getView()).getDrawingArea().recompose();
-	}
+  public void execute() {
+    if (((PostpViewState) ((IView) this.parent.getView()).getViewState()).getVertexVisualizable().isLabelOn()) {
+      ((PostpViewState) ((IView) this.parent.getView()).getViewState()).getVertexVisualizable().setLabelOn(false);
+    } else {
+      ((PostpViewState) ((IView) this.parent.getView()).getViewState()).getVertexVisualizable().setLabelOn(true);
+    }
+    ((IView) this.parent.getView()).getDrawingArea().recompose();
+  }
 
-	/** {@inheritDoc} */
+  /** {@inheritDoc} */
 
-	public void undo() {
+  public void undo() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
+  /** {@inheritDoc} */
 
-	public void redo() {
+  public void redo() {
 
-	}
+  }
 
-	/**
-	 * The method return the getParent.
-	 * @return the parent
-	 */
-	public GeneralInternalInterfacePostp getParent() {
-		return parent;
-	}
+  /**
+   * The method return the getParent.
+   * 
+   * @return the parent
+   */
+  public GeneralInternalInterfacePostp getParent() {
+    return parent;
+  }
 
-	/**
-	 * The method sets the InternalInterfacePostp.
-	 * @param parent the parent to set
-	 */
-	public void setParent(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-	}
+  /**
+   * The method sets the InternalInterfacePostp.
+   * 
+   * @param parent the parent to set
+   */
+  public void setParent(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+  }
 
 }

@@ -55,8 +55,7 @@ public class TransfiniteMeshConstructor implements Runnable {
    * @param originalDataStructure The originalDataStructure to be set.
    * @param controller The controller to be set.
    */
-  public TransfiniteMeshConstructor(Controller controller,
-      HalfEdgeDataStructure originalDataStructure) {
+  public TransfiniteMeshConstructor(Controller controller, HalfEdgeDataStructure originalDataStructure) {
     super();
     this.controller = controller;
     this.newDataStructure = new HalfEdgeDataStructure();

@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * 
+ * .
  * 
  * @author Debora Coelho Cordeiro & Samuel Silva Penna
  * @since march 2010
@@ -54,6 +54,7 @@ public final class DegenerationPostP {
   private double iyz;
 
   /**
+   * .
    * @param n n
    * @param vy vy
    * @param vz vz
@@ -115,6 +116,7 @@ public final class DegenerationPostP {
   }
 
   /**
+   * .
    * @return the vy
    */
   public double getVy() {
@@ -122,6 +124,7 @@ public final class DegenerationPostP {
   }
 
   /**
+   * .
    * @param vy the vy to set
    */
   public void setVy(double vy) {
@@ -129,6 +132,7 @@ public final class DegenerationPostP {
   }
 
   /**
+   * .
    * @return the vz
    */
   public double getVz() {
@@ -136,6 +140,7 @@ public final class DegenerationPostP {
   }
 
   /**
+   * .
    * @param vz the vz to set
    */
   public void setVz(double vz) {
@@ -143,6 +148,7 @@ public final class DegenerationPostP {
   }
 
   /**
+   * .
    * @return the t
    */
   public double getT() {
@@ -150,6 +156,7 @@ public final class DegenerationPostP {
   }
 
   /**
+   * .
    * @param t the t to set
    */
   public void setT(double t) {
@@ -157,6 +164,7 @@ public final class DegenerationPostP {
   }
 
   /**
+   * .
    * @return the n
    */
   public double getN() {
@@ -164,6 +172,7 @@ public final class DegenerationPostP {
   }
 
   /**
+   * .
    * @param n the n to set
    */
   public void setN(double n) {
@@ -171,6 +180,7 @@ public final class DegenerationPostP {
   }
 
   /**
+   * .
    * @return the my
    */
   public double getMy() {
@@ -178,6 +188,7 @@ public final class DegenerationPostP {
   }
 
   /**
+   * .
    * @param my the my to set
    */
   public void setMy(double my) {
@@ -185,6 +196,7 @@ public final class DegenerationPostP {
   }
 
   /**
+   * .
    * @return the mz
    */
   public double getMz() {
@@ -192,6 +204,7 @@ public final class DegenerationPostP {
   }
 
   /**
+   * .
    * @param mz the mz to set
    */
   public void setMz(double mz) {
@@ -199,6 +212,7 @@ public final class DegenerationPostP {
   }
 
   /**
+   * .
    * @return the centroid
    */
   public IPoint3d getCentroid() {
@@ -206,6 +220,7 @@ public final class DegenerationPostP {
   }
 
   /**
+   * .
    * @param centroid the centroid to set
    */
   public void setCentroid(IPoint3d centroid) {
@@ -213,6 +228,7 @@ public final class DegenerationPostP {
   }
 
   /**
+   * .
    * @return the dataStructure
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -220,6 +236,7 @@ public final class DegenerationPostP {
   }
 
   /**
+   * .
    * @param dataStructure the dataStructure to set
    */
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {

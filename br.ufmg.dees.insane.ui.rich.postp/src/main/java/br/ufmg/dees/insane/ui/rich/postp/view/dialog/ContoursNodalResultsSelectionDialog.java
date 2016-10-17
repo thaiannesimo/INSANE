@@ -77,9 +77,8 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
   private HalfEdgeDataStructure model;
   private JList<String> panelList;
   private JPanel contentPane;
-  private final String[] precisionStr = { "0", "0.0", "0.00", "0.000", "0.0000", "0.00000",
-      "0.000000", "0.0000000", "0.00000000", "0.000000000", "0.0000000000", "0.00000000000",
-      "0.000000000000" };
+  private final String[] precisionStr = { "0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000",
+      "0.00000000", "0.000000000", "0.0000000000", "0.00000000000", "0.000000000000" };
   private final JComboBox<String> precision = new JComboBox<String>(precisionStr);
   private JButton copyButton1;
   private JButton setColorsButton;
@@ -124,8 +123,7 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
   public void init() {
     thisDlg = this;
     this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-    this.setTitle(bundle.getString("dlgNodalResultsTitle") + " - "
-        + this.intFrame.getPostpModel().getLabel());
+    this.setTitle(bundle.getString("dlgNodalResultsTitle") + " - " + this.intFrame.getPostpModel().getLabel());
     Image ico = Toolkit.getDefaultToolkit()
         .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
@@ -188,8 +186,8 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
       public void actionPerformed(ActionEvent event) {
         if (textField1.getText().equals("")) {
           String message = bundle.getString("dlgNodalResultsMessage");
-          JOptionPane.showMessageDialog(thisDlg, message,
-              bundle.getString("dlgNodalResultsWarning"), JOptionPane.INFORMATION_MESSAGE);
+          JOptionPane.showMessageDialog(thisDlg, message, bundle.getString("dlgNodalResultsWarning"),
+              JOptionPane.INFORMATION_MESSAGE);
         } else {
           view();
         }
@@ -201,8 +199,8 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
       public void actionPerformed(ActionEvent event) {
         if (textField1.getText().equals("")) {
           String message = bundle.getString("dlgNodalResultsMessage");
-          JOptionPane.showMessageDialog(thisDlg, message,
-              bundle.getString("dlgNodalResultsWarning"), JOptionPane.INFORMATION_MESSAGE);
+          JOptionPane.showMessageDialog(thisDlg, message, bundle.getString("dlgNodalResultsWarning"),
+              JOptionPane.INFORMATION_MESSAGE);
         } else {
           view();
           close();
@@ -223,14 +221,12 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
     // Adding components in the contentPane
     contentPane.setLayout(null);
     addComponent(contentPane, listPane, 5, 5, 240, 240);
-    addComponent(contentPane, new JLabel(bundle.getString("dlgNodalResultsValue")), 365, 15, 50,
-        25);
+    addComponent(contentPane, new JLabel(bundle.getString("dlgNodalResultsValue")), 365, 15, 50, 25);
     addComponent(contentPane, copyButton1, 255, 45, 115, 25);
     addComponent(contentPane, textField1, 380, 41, 115, 33);
     addComponent(contentPane, setColorsButton, 255, 100, 115, 25);
     addComponent(contentPane, viewButton, 380, 100, 115, 25);
-    addComponent(contentPane, new JLabel(bundle.getString("dlgNodalResultsPrecision")), 255, 140,
-        75, 25);
+    addComponent(contentPane, new JLabel(bundle.getString("dlgNodalResultsPrecision")), 255, 140, 75, 25);
     addComponent(contentPane, precision, 350, 140, 120, 25);
     addComponent(contentPane, openNewWindowCheckBox, 255, 190, 200, 20);
     addComponent(contentPane, okButton, 280, 220, 100, 25);
@@ -311,8 +307,7 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
       }
       this.state.getGeneralVisualizable().setKeyValue(this.textField1.getText());
       this.state.getNodalsPlotContoursViewState().setKeyValue(this.textField1.getText());
-      ((PostpController) ((IView) intFrame.getView()).getController())
-          .setKey(this.textField1.getText());
+      ((PostpController) ((IView) intFrame.getView()).getController()).setKey(this.textField1.getText());
 
       this.state.setFracDigits(this.precision.getSelectedIndex());
       this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
@@ -338,8 +333,7 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
       }
       this.state.getGeneralVisualizable().setKeyValue(this.textField1.getText());
       this.state.getNodalsPlotContoursViewState().setKeyValue(this.textField1.getText());
-      ((PostpController) ((IView) intFrame.getView()).getController())
-          .setKey(this.textField1.getText());
+      ((PostpController) ((IView) intFrame.getView()).getController()).setKey(this.textField1.getText());
 
       this.state.setFracDigits(this.precision.getSelectedIndex());
       this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
@@ -355,8 +349,7 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
    * Err message.
    */
   public void showErrMessage() {
-    JOptionPane.showMessageDialog(this, "Set the X and Y fields at least!", "Error Message",
-        JOptionPane.ERROR_MESSAGE);
+    JOptionPane.showMessageDialog(this, "Set the X and Y fields at least!", "Error Message", JOptionPane.ERROR_MESSAGE);
   }
 
   /**

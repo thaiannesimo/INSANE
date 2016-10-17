@@ -282,8 +282,7 @@ public class VectorResultsElementsDialog extends JDialog {
           view();
         } else {
           String message = "Select a value!";
-          JOptionPane.showMessageDialog(thisDlg, message, "Warning",
-              JOptionPane.INFORMATION_MESSAGE);
+          JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
         }
 
       }
@@ -311,8 +310,7 @@ public class VectorResultsElementsDialog extends JDialog {
           addValues();
         } else {
           String message = "You must fill the values!";
-          JOptionPane.showMessageDialog(thisDlg, message, "Warning",
-              JOptionPane.INFORMATION_MESSAGE);
+          JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
         }
       }
     });
@@ -400,8 +398,7 @@ public class VectorResultsElementsDialog extends JDialog {
         double v1 = Math.sqrt(Math.pow(s1, 2) + Math.pow(s2, 2));
         if (labelTextField.getText().equals("")) {
           point.getValues().put(vectoV1TextField.getText() + "X" + vectoV2TextField.getText(), v1);
-          if (!vectorDataValues
-              .contains(vectoV1TextField.getText() + "X" + vectoV2TextField.getText())) {
+          if (!vectorDataValues.contains(vectoV1TextField.getText() + "X" + vectoV2TextField.getText())) {
             vectorDataValues.add(vectoV1TextField.getText() + "X" + vectoV2TextField.getText());
           }
         } else {
@@ -442,8 +439,7 @@ public class VectorResultsElementsDialog extends JDialog {
       this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
       this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
 
-      this.state.getElementsPlotContoursViewState()
-          .setKeyValue((String) this.vectorValuesList.getSelectedValue());
+      this.state.getElementsPlotContoursViewState().setKeyValue((String) this.vectorValuesList.getSelectedValue());
       if (onGaussCheckBox.isSelected()) {
         this.state.getElementsPlotContoursViewState().setTriangulateOnOff(true);
         this.state.getElementsPlotContoursViewState().setTriangulateWithNodesOnOff(false);
@@ -474,8 +470,7 @@ public class VectorResultsElementsDialog extends JDialog {
       this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
       this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
 
-      this.state.getElementsPlotContoursViewState()
-          .setKeyValue((String) this.vectorValuesList.getSelectedValue());
+      this.state.getElementsPlotContoursViewState().setKeyValue((String) this.vectorValuesList.getSelectedValue());
       if (onGaussCheckBox.isSelected()) {
         this.state.getElementsPlotContoursViewState().setTriangulateOnOff(true);
         this.state.getElementsPlotContoursViewState().setTriangulateWithNodesOnOff(false);

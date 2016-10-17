@@ -124,8 +124,7 @@ public class VerticesComposer implements Composable {
     ArrayList<Vertex> visibleVerticesList = controller.getVisibleVerticesList();
     for (int i = 0; i < visibleVerticesList.size(); i++) {
       Vertex vertex = visibleVerticesList.get(i);
-      if (((PostpController) ((IView) view).getController()).getVisibleVerticesList()
-          .contains(vertex)) {
+      if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().contains(vertex)) {
         IPoint3d coords = vertex.getCoords();
         PointDraw pD = new PointDraw(coords, (IView) this.view, vertex);
         pD.setSize(this.view.getViewState().getVertexVisualizable().getMarkSize());
@@ -147,8 +146,7 @@ public class VerticesComposer implements Composable {
    * @param dr drawable.
    */
   private void drawVertices(GLAutoDrawable dr) {
-    double delta = ((IView) this.view).getViewState().getGeneralVisualizable().getDrawUnit()
-        / 200.0;
+    double delta = ((IView) this.view).getViewState().getGeneralVisualizable().getDrawUnit() / 200.0;
     GL2 gl = dr.getGL().getGL2();
     for (int i = 0; i < verticesDraw.size(); i++) {
       PointDraw pD = (PointDraw) verticesDraw.get(i);
@@ -164,31 +162,14 @@ public class VerticesComposer implements Composable {
         pD.draw(gl);
       }
 
-      if (this.getVisualizable().isLabelOn()
-          && !((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
-        gl.glRasterPos3f((float) (v.getCoords().getX() - delta),
-            (float) (v.getCoords().getY() - delta), (float) (v.getCoords().getZ()));
+      if (this.getVisualizable().isLabelOn() && !((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
+        gl.glRasterPos3f((float) (v.getCoords().getX() - delta), (float) (v.getCoords().getY() - delta),
+            (float) (v.getCoords().getZ()));
         glut.glutBitmapString(vertexVisualizable.getFontOpenGL(),
             ((Vertex) verticesDraw.get(i).getRepresents()).getId());
       }
 
-      if (!this.getVisualizable().isLabelOn()
-          && ((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
-        float x = (float) (v.getCoords().getX());
-        float y = (float) (v.getCoords().getY());
-        float z = (float) (v.getCoords().getZ());
-
-        NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-        numberFormat.setMaximumFractionDigits(3);
-
-        gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-        glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), "" + "(" + numberFormat.format(x)
-            + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
-
-      }
-
-      if (this.getVisualizable().isLabelOn()
-          && ((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
+      if (!this.getVisualizable().isLabelOn() && ((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
         float x = (float) (v.getCoords().getX());
         float y = (float) (v.getCoords().getY());
         float z = (float) (v.getCoords().getZ());
@@ -198,9 +179,22 @@ public class VerticesComposer implements Composable {
 
         gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
         glut.glutBitmapString(vertexVisualizable.getFontOpenGL(),
-            ((Vertex) verticesDraw.get(i).getRepresents()).getId() + "" + "-" + "("
-                + numberFormat.format(x) + ", " + numberFormat.format(y) + ", "
-                + numberFormat.format(z) + ")");
+            "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
+
+      }
+
+      if (this.getVisualizable().isLabelOn() && ((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
+        float x = (float) (v.getCoords().getX());
+        float y = (float) (v.getCoords().getY());
+        float z = (float) (v.getCoords().getZ());
+
+        NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+        numberFormat.setMaximumFractionDigits(3);
+
+        gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
+        glut.glutBitmapString(vertexVisualizable.getFontOpenGL(),
+            ((Vertex) verticesDraw.get(i).getRepresents()).getId() + "" + "-" + "(" + numberFormat.format(x) + ", "
+                + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
       }
     }
   }
@@ -210,8 +204,7 @@ public class VerticesComposer implements Composable {
     if (vertexVisualizable.isSelectable()) {
       for (int i = 0; i < verticesDraw.size(); i++) {
         PointDraw draw = (PointDraw) verticesDraw.get(i);
-        if (draw.contains(p)
-            & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+        if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
         } // end of "if"
       } // end of "for"
@@ -314,12 +307,10 @@ public class VerticesComposer implements Composable {
     if (vertexVisualizable.isSelectable()) {
       for (int i = 0; i < verticesDraw.size(); i++) {
         PointDraw draw = (PointDraw) verticesDraw.get(i);
-        if (draw.contains(p)
-            && !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+        if (draw.contains(p) && !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
           controller.getSelections().add((Vertex) draw.getRepresents());
-        } else if (draw.contains(p)
-            && controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+        } else if (draw.contains(p) && controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().remove((Vertex) draw.getRepresents());
           controller.getSelections().remove((Vertex) draw.getRepresents());
         }

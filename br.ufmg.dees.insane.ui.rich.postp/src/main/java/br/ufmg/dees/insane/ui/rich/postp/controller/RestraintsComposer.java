@@ -78,8 +78,7 @@ public class RestraintsComposer implements Composable {
   public RestraintsComposer(IView view, HalfEdgeDataStructure model) {
     this.view = view;
     this.postpViewState = ((PostpViewState) view.getViewState());
-    this.restraintsVisualizable = ((PostpViewState) view.getViewState())
-        .getRestraintsVisualizable();
+    this.restraintsVisualizable = ((PostpViewState) view.getViewState()).getRestraintsVisualizable();
     this.vertices = model.getVerticesList();
   }
 
@@ -203,8 +202,7 @@ public class RestraintsComposer implements Composable {
     Iterator<Vertex> itr = this.vertices.iterator();
     while (itr.hasNext()) {
       vertex = itr.next();
-      if (((PostpController) ((IView) view).getController()).getVisibleVerticesList()
-          .contains(vertex)) {
+      if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().contains(vertex)) {
         boolean rdx = false;
         boolean rdy = false;
         boolean rdz = false;

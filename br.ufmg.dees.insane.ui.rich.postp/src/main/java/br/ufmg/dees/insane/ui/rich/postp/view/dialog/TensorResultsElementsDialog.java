@@ -388,8 +388,7 @@ public class TensorResultsElementsDialog extends JDialog {
           addValues();
         } else {
           String message = "You must fill the values!";
-          JOptionPane.showMessageDialog(thisDlg, message, "Warning",
-              JOptionPane.INFORMATION_MESSAGE);
+          JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
         }
       }
     });
@@ -423,8 +422,7 @@ public class TensorResultsElementsDialog extends JDialog {
           view();
         } else {
           String message = "Select a value!";
-          JOptionPane.showMessageDialog(thisDlg, message, "Warning",
-              JOptionPane.INFORMATION_MESSAGE);
+          JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
         }
 
       }
@@ -620,8 +618,7 @@ public class TensorResultsElementsDialog extends JDialog {
       this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
       this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
 
-      this.state.getElementsPlotContoursViewState()
-          .setKeyValue((String) this.tensorList.getSelectedValue());
+      this.state.getElementsPlotContoursViewState().setKeyValue((String) this.tensorList.getSelectedValue());
       if (onGaussCheckBox.isSelected()) {
         this.state.getElementsPlotContoursViewState().setTriangulateOnOff(true);
         this.state.getElementsPlotContoursViewState().setTriangulateWithNodesOnOff(false);
@@ -651,8 +648,7 @@ public class TensorResultsElementsDialog extends JDialog {
       this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
       this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
 
-      this.state.getElementsPlotContoursViewState()
-          .setKeyValue((String) this.tensorList.getSelectedValue());
+      this.state.getElementsPlotContoursViewState().setKeyValue((String) this.tensorList.getSelectedValue());
       if (onGaussCheckBox.isSelected()) {
         this.state.getElementsPlotContoursViewState().setTriangulateOnOff(true);
         this.state.getElementsPlotContoursViewState().setTriangulateWithNodesOnOff(false);

@@ -54,8 +54,7 @@ public class RandomMeshConstructor implements Runnable {
    * @param elementSize The average size of the sides of the triangular
    *          elements.
    */
-  public RandomMeshConstructor(Controller controller, HalfEdgeDataStructure originalDataStructure,
-      double elementSize) {
+  public RandomMeshConstructor(Controller controller, HalfEdgeDataStructure originalDataStructure, double elementSize) {
     super();
     this.controller = controller;
     this.originalDataStructure = originalDataStructure;

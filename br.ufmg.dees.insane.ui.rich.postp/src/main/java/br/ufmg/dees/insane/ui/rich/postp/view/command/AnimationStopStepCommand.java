@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -35,59 +36,63 @@ import javax.swing.JInternalFrame;
 
 /**
  * Command to control the animation interaction.
+ * 
  * @author Samuel Silva Penna, Roque Pitangueira
  * @since December 2006
  */
 public class AnimationStopStepCommand implements Command {
 
-	private GeneralInternalInterfacePostp parent;
+  private GeneralInternalInterfacePostp parent;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent The parent interface.
-	 */
-	public AnimationStopStepCommand(JInternalFrame parent) {
-		this.parent = (GeneralInternalInterfacePostp) parent;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface.
+   */
+  public AnimationStopStepCommand(JInternalFrame parent) {
+    this.parent = (GeneralInternalInterfacePostp) parent;
+  }
 
-	/**
-	 * The Constructor method for this class.
-	 */
-	public AnimationStopStepCommand() {
+  /**
+   * The Constructor method for this class.
+   */
+  public AnimationStopStepCommand() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		((PostpController) ((IView) this.parent.getView()).getController()).getModalAnalysisComposer().reset();
-		((PostpViewState) ((IView) this.parent.getView()).getViewState()).setAnimationActiveted(false);
-		((PostpViewState) ((IView) this.parent.getView()).getViewState()).getMeshVisualizable().setMeshStateOnOff(true);
-		((IView) this.parent.getView()).getController().compose();
-		((IView) this.parent.getView()).getDrawingArea().display();
-	}
+  /** {@inheritDoc} */
+  public void execute() {
+    ((PostpController) ((IView) this.parent.getView()).getController()).getModalAnalysisComposer().reset();
+    ((PostpViewState) ((IView) this.parent.getView()).getViewState()).setAnimationActiveted(false);
+    ((PostpViewState) ((IView) this.parent.getView()).getViewState()).getMeshVisualizable().setMeshStateOnOff(true);
+    ((IView) this.parent.getView()).getController().compose();
+    ((IView) this.parent.getView()).getDrawingArea().display();
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
-	}
+  /** {@inheritDoc} */
+  public void undo() {
+  }
 
-	/** {@inheritDoc} */
-	public void redo() {
-	}
+  /** {@inheritDoc} */
+  public void redo() {
+  }
 
-	/**
-	 * The method return the getParent.
-	 * @return the parent
-	 */
-	public GeneralInternalInterfacePostp getParent() {
-		return parent;
-	}
+  /**
+   * The method return the getParent.
+   * 
+   * @return the parent
+   */
+  public GeneralInternalInterfacePostp getParent() {
+    return parent;
+  }
 
-	/**
-	 * The method sets the InternalInterfacePostp.
-	 * @param parent the parent to set
-	 */
-	public void setParent(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-	}
+  /**
+   * The method sets the InternalInterfacePostp.
+   * 
+   * @param parent the parent to set
+   */
+  public void setParent(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+  }
 
 }

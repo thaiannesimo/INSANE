@@ -92,8 +92,7 @@ public class InfluenceLineComposer implements Composable {
   public InfluenceLineComposer(IView view, PostpModel postpModel) {
     this.view = view;
     this.postpModel = postpModel;
-    this.influenceLineVisualizable = ((PostpViewState) view.getViewState())
-        .getInfluenceLineViewState();
+    this.influenceLineVisualizable = ((PostpViewState) view.getViewState()).getInfluenceLineViewState();
   }
 
   /** {@inheritDoc} */
@@ -117,8 +116,7 @@ public class InfluenceLineComposer implements Composable {
 
     String[] loadingPath = (String[]) stepAux.getModel().getValue("LoadingPath");
 
-    influenceLine = new ISequence[loadingPath.length
-        * influenceLineVisualizable.getKeyValues().size()];
+    influenceLine = new ISequence[loadingPath.length * influenceLineVisualizable.getKeyValues().size()];
 
     for (int k = 0; k < influenceLineVisualizable.getKeyValues().size(); k++) {
       String key = influenceLineVisualizable.getKeyValues().get(k);
@@ -210,8 +208,8 @@ public class InfluenceLineComposer implements Composable {
         lineDraw.add(line);
 
         Color color = influenceLineVisualizable.getColorsMap().get(key);
-        DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) influenceLine[i].getPointsList(),
-            vi.getCoords(), vf.getCoords(), this.view);
+        DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) influenceLine[i].getPointsList(), vi.getCoords(),
+            vf.getCoords(), this.view);
 
         IPoint3d pmax = influenceLine[i].computeMaxY();
         draw.getValues().add(pmax);

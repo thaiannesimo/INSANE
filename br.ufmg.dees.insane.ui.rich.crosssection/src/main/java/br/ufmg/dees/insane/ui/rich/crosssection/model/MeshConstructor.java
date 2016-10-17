@@ -62,8 +62,7 @@ public class MeshConstructor implements Runnable {
    * @param elementSize The average size of the sides of the triangular
    *          elements.
    */
-  public MeshConstructor(Controller controller, HalfEdgeDataStructure originalDataStructure,
-      double elementSize) {
+  public MeshConstructor(Controller controller, HalfEdgeDataStructure originalDataStructure, double elementSize) {
     super();
     this.controller = controller;
     this.originalDataStructure = originalDataStructure;

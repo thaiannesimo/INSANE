@@ -80,8 +80,7 @@ public class ScaleColorsComposer implements Composable {
    */
   public ScaleColorsComposer(PostpView view, HalfEdgeDataStructure model) {
     this.view = view;
-    this.scaleColorsVisualizable = ((PostpViewState) ((IView) view).getViewState())
-        .getScaleColorsViewState();
+    this.scaleColorsVisualizable = ((PostpViewState) ((IView) view).getViewState()).getScaleColorsViewState();
   }
 
   /** {@inheritDoc} */
@@ -97,12 +96,9 @@ public class ScaleColorsComposer implements Composable {
   /** {@inheritDoc} */
   public void display(GLAutoDrawable dr) {
     GL2 gl = dr.getGL().getGL2();
-    if (((PostpViewState) this.view.getViewState()).getNodalsPlotContoursViewState()
-        .isContourOnOff()
-        || ((PostpViewState) this.view.getViewState()).getNodalsPlotContoursViewState()
-            .isContourMeshStateOnOff()
-        || ((PostpViewState) this.view.getViewState()).getElementsPlotContoursViewState()
-            .isContourOnOff()) {
+    if (((PostpViewState) this.view.getViewState()).getNodalsPlotContoursViewState().isContourOnOff()
+        || ((PostpViewState) this.view.getViewState()).getNodalsPlotContoursViewState().isContourMeshStateOnOff()
+        || ((PostpViewState) this.view.getViewState()).getElementsPlotContoursViewState().isContourOnOff()) {
       if (!this.view.getViewState().isInAction()) {
 
         gl.glPushMatrix();
@@ -563,25 +559,19 @@ public class ScaleColorsComposer implements Composable {
       glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max.replace(",", ""));
     }
     if (this.scaleColorsVisualizable.getInfoPosition().equals("TR3")) {
-      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.085 * deltaY,
-          positionZ);
+      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.085 * deltaY, positionZ);
       glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Value: " + key);
-      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.055 * deltaY,
-          positionZ);
+      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.055 * deltaY, positionZ);
       glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min.replace(",", ""));
-      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.025 * +deltaY,
-          positionZ);
+      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.025 * +deltaY, positionZ);
       glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max.replace(",", ""));
     }
     if (this.scaleColorsVisualizable.getInfoPosition().equals("BR4")) {
-      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.030 * deltaY,
-          positionZ);
+      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.030 * deltaY, positionZ);
       glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Value: " + key);
-      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.060 * deltaY,
-          positionZ);
+      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.060 * deltaY, positionZ);
       glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min.replace(",", ""));
-      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.090 * +deltaY,
-          positionZ);
+      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.090 * +deltaY, positionZ);
       glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max.replace(",", ""));
     }
 

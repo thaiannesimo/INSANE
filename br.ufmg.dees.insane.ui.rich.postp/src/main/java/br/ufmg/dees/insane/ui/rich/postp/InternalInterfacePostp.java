@@ -40,32 +40,34 @@ import javax.swing.event.InternalFrameListener;
  */
 public abstract class InternalInterfacePostp extends InsaneInternalInterface implements InternalFrameListener {
 
-	/**
-	 * The default serial version ID.
-	 */
-	private static final long serialVersionUID = 1L;
+  /**
+   * The default serial version ID.
+   */
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * A method to return an instance of the InternalInterfaceMeshJOGL according to the Combinable type.
-	 * @param combinable The Combinable instance
-	 * @return the InternalInterfaceMeshJOGL instance
-	 */
-	public static InternalInterfacePostp createInstance(Combinable combinable) {
-		InternalInterfacePostp in = new GeneralInternalInterfacePostp();
-		
-		if (combinable instanceof FramedStaticLinearAnalysis) {
-			
-		} else if (combinable instanceof FramedStaticPhisicallyNonLinearAnalysis) {
-			
-		} else if (combinable instanceof FramedDynamicLinearModalAnalysis) {
-			
-		} else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
-			
-		} else {
-			in = new GeneralInternalInterfacePostp();
-		}
-		
-		return in;
-	}
-	
+  /**
+   * A method to return an instance of the InternalInterfaceMeshJOGL according
+   * to the Combinable type.
+   * 
+   * @param combinable The Combinable instance
+   * @return the InternalInterfaceMeshJOGL instance
+   */
+  public static InternalInterfacePostp createInstance(Combinable combinable) {
+    InternalInterfacePostp in = new GeneralInternalInterfacePostp();
+
+    if (combinable instanceof FramedStaticLinearAnalysis) {
+
+    } else if (combinable instanceof FramedStaticPhisicallyNonLinearAnalysis) {
+
+    } else if (combinable instanceof FramedDynamicLinearModalAnalysis) {
+
+    } else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
+
+    } else {
+      in = new GeneralInternalInterfacePostp();
+    }
+
+    return in;
+  }
+
 } // end of this class

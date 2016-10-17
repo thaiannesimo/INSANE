@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -37,132 +38,143 @@ import java.util.ArrayList;
 
 /**
  * Command to set the mesh state options.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since January 2005
  */
 public class MeshStateOnCommand implements Command {
 
-	private GeneralInternalInterfacePostp parent;
-	private StepPostp model;
-	private PostpModel postpModel;
+  private GeneralInternalInterfacePostp parent;
+  private StepPostp model;
+  private PostpModel postpModel;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent The parent interface.
-	 */
-	public MeshStateOnCommand(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface.
+   */
+  public MeshStateOnCommand(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		PostpViewState state = (PostpViewState) ((PostpView) ((IView) this.parent.getView())).getViewState();
-		if (state.isDeformedOn()) {
-//			state.getMeshVisualizable().setMeshOnOff(true);
-//			state.getVertexVisualizable().setIsOn(true);
-//			state.getEdgeVisualizable().setIsOn(true);
-//			state.getFaceVisualizable().setIsOn(true);
-//			state.getRestraintsVisualizable().setIsOn(true);
-			
-			state.setDeformedOn(false);
-			state.getMeshVisualizable().setMeshStateOnOff(false);
-			state.getVertexStateVisualizable().setIsOn(false);
-			state.getEdgeStateVisualizable().setIsOn(false);
-			state.getFaceStateVisualizable().setIsOn(false);
-			state.getRestraintsStateVisualizable().setIsOn(false);
-			((IView) this.parent.getView()).getController().compose();
-			((IView) this.parent.getView()).getDrawingArea().display();
-		} else {
-			state.setDeformedOn(true);
-			state.getMeshVisualizable().setMeshStateOnOff(true);
-			state.getVertexStateVisualizable().setIsOn(true);
-			state.getEdgeStateVisualizable().setIsOn(true);
-			state.getFaceStateVisualizable().setIsOn(true);
-			state.getRestraintsStateVisualizable().setIsOn(true);
-			
-//			state.getMeshVisualizable().setMeshOnOff(true);
-//			state.getVertexVisualizable().setIsOn(false);
-//			state.getEdgeVisualizable().setIsOn(false);
-//			state.getFaceVisualizable().setIsOn(false);
-//			state.getRestraintsVisualizable().setIsOn(false);
-			
-			state.getMeshVisualizable().setXKey("Displacements-Dx");
-			state.getMeshVisualizable().setYKey("Displacements-Dy");
-			state.getMeshVisualizable().setZKey("Displacements-Dz");
-			((IView) this.parent.getView()).getController().compose();
-			((IView) this.parent.getView()).getDrawingArea().display();
-		}
-	}
+  /** {@inheritDoc} */
+  public void execute() {
+    PostpViewState state = (PostpViewState) ((PostpView) ((IView) this.parent.getView())).getViewState();
+    if (state.isDeformedOn()) {
+      // state.getMeshVisualizable().setMeshOnOff(true);
+      // state.getVertexVisualizable().setIsOn(true);
+      // state.getEdgeVisualizable().setIsOn(true);
+      // state.getFaceVisualizable().setIsOn(true);
+      // state.getRestraintsVisualizable().setIsOn(true);
 
-	/**
-	 * Check if a key is in an specified list.
-	 * @param list The list.
-	 * @param s The specified key.
-	 * @return true or false.
-	 */
-	public boolean checkKey(ArrayList<String> list, String s) {
-		for (int i = 0; i < list.size(); i++) {
-			if ((list.get(i)).equals(s)) {
-				return true;
-			}
-		}
-		return false;
-	}
+      state.setDeformedOn(false);
+      state.getMeshVisualizable().setMeshStateOnOff(false);
+      state.getVertexStateVisualizable().setIsOn(false);
+      state.getEdgeStateVisualizable().setIsOn(false);
+      state.getFaceStateVisualizable().setIsOn(false);
+      state.getRestraintsStateVisualizable().setIsOn(false);
+      ((IView) this.parent.getView()).getController().compose();
+      ((IView) this.parent.getView()).getDrawingArea().display();
+    } else {
+      state.setDeformedOn(true);
+      state.getMeshVisualizable().setMeshStateOnOff(true);
+      state.getVertexStateVisualizable().setIsOn(true);
+      state.getEdgeStateVisualizable().setIsOn(true);
+      state.getFaceStateVisualizable().setIsOn(true);
+      state.getRestraintsStateVisualizable().setIsOn(true);
 
-	/** {@inheritDoc} */
-	public void undo() {
-		
-	}
+      // state.getMeshVisualizable().setMeshOnOff(true);
+      // state.getVertexVisualizable().setIsOn(false);
+      // state.getEdgeVisualizable().setIsOn(false);
+      // state.getFaceVisualizable().setIsOn(false);
+      // state.getRestraintsVisualizable().setIsOn(false);
 
-	/** {@inheritDoc} */
-	public void redo() {
-		
-	}
+      state.getMeshVisualizable().setXKey("Displacements-Dx");
+      state.getMeshVisualizable().setYKey("Displacements-Dy");
+      state.getMeshVisualizable().setZKey("Displacements-Dz");
+      ((IView) this.parent.getView()).getController().compose();
+      ((IView) this.parent.getView()).getDrawingArea().display();
+    }
+  }
 
-	/**
-	 * The method return the model.
-	 * @return Returns The model.
-	 */
-	public StepPostp getModel() {
-		return model;
-	}
+  /**
+   * Check if a key is in an specified list.
+   * 
+   * @param list The list.
+   * @param s The specified key.
+   * @return true or false.
+   */
+  public boolean checkKey(ArrayList<String> list, String s) {
+    for (int i = 0; i < list.size(); i++) {
+      if ((list.get(i)).equals(s)) {
+        return true;
+      }
+    }
+    return false;
+  }
 
-	/**
-	 * The method set the field model from the parameter model.
-	 * @param model The model to set.
-	 */
-	public void setModel(StepPostp model) {
-		this.model = model;
-	}
+  /** {@inheritDoc} */
+  public void undo() {
 
-	/**
-	 * The method return the postpModel.
-	 * @return Returns The postpModel.
-	 */
-	public PostpModel getPostpModel() {
-		return postpModel;
-	}
+  }
 
-	/**
-	 * The method set the field postpModel from the parameter postpModel.
-	 * @param postpModel The postpModel to set.
-	 */
-	public void setPostpModel(PostpModel postpModel) {
-		this.postpModel = postpModel;
-	}
+  /** {@inheritDoc} */
+  public void redo() {
 
-	/**The method return the getParent.
-	 * @return the parent
-	 */
-	public GeneralInternalInterfacePostp getParent() {
-		return parent;
-	}
+  }
 
-	/**The method sets the InternalInterfacePostpJOGL.
-	 * @param parent the parent to set
-	 */
-	public void setParent(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-	}
+  /**
+   * The method return the model.
+   * 
+   * @return Returns The model.
+   */
+  public StepPostp getModel() {
+    return model;
+  }
+
+  /**
+   * The method set the field model from the parameter model.
+   * 
+   * @param model The model to set.
+   */
+  public void setModel(StepPostp model) {
+    this.model = model;
+  }
+
+  /**
+   * The method return the postpModel.
+   * 
+   * @return Returns The postpModel.
+   */
+  public PostpModel getPostpModel() {
+    return postpModel;
+  }
+
+  /**
+   * The method set the field postpModel from the parameter postpModel.
+   * 
+   * @param postpModel The postpModel to set.
+   */
+  public void setPostpModel(PostpModel postpModel) {
+    this.postpModel = postpModel;
+  }
+
+  /**
+   * The method return the getParent.
+   * 
+   * @return the parent
+   */
+  public GeneralInternalInterfacePostp getParent() {
+    return parent;
+  }
+
+  /**
+   * The method sets the InternalInterfacePostpJOGL.
+   * 
+   * @param parent the parent to set
+   */
+  public void setParent(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+  }
 
 }

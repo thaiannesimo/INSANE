@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -37,69 +38,68 @@ import java.util.ArrayList;
 
 /**
  * The command thar refines the mesh.
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * 
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
+ *         Silva Penna.
  * @since July, 2015.
  */
 public class MeshRefinementCommand implements Command {
 
-	private InternalInterfacePlaneMesh intFrame;
-	private Controller controller;
-	private DrawingArea da;
+  private InternalInterfacePlaneMesh intFrame;
+  private Controller controller;
+  private DrawingArea da;
 
+  /**
+   * @param parent
+   */
+  public MeshRefinementCommand(InternalInterfacePlaneMesh parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) intFrame.getView()).getController();
+    da = ((IView) intFrame.getView()).getDrawingArea();
+    controller.deSelectAll();
+  }
 
-	/**
-	 * @param parent 
-	 */
-	public MeshRefinementCommand(InternalInterfacePlaneMesh parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		da = ((IView) intFrame.getView()).getDrawingArea();
-		controller.deSelectAll();
-	}
+  /**
+   * The execute method.
+   */
+  public void execute() {
 
-	/**
-	 * The execute method. 
-	 */
-	public void execute() {
-						
-		ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
-		
-		for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
-			list.add(controller.getSelectedVerticesList().get(i).getCoords());
-		}
-		
-		RefineMeshDialog dlg = new RefineMeshDialog(intFrame, false, list);
-		dlg.setVisible(true);
-		
+    ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
 
-		da.recompose();
-		da.display();
+    for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
+      list.add(controller.getSelectedVerticesList().get(i).getCoords());
+    }
 
-	}
+    RefineMeshDialog dlg = new RefineMeshDialog(intFrame, false, list);
+    dlg.setVisible(true);
 
-	//	/**
-	//	 * Clears the initial variables.
-	//	 */
-	//	private void clearAll() {
-	//		intFrame = null;
-	//		controller = null;
-	//		da = null;
-	//
-	//	}
+    da.recompose();
+    da.display();
 
+  }
 
-	/**
-	 * The undo method. 
-	 */
-	public void undo() {
+  // /**
+  // * Clears the initial variables.
+  // */
+  // private void clearAll() {
+  // intFrame = null;
+  // controller = null;
+  // da = null;
+  //
+  // }
 
-	}
+  /**
+   * The undo method.
+   */
+  public void undo() {
 
-	/**
-	 * The redo method. 
-	 */
-	public void redo() {
+  }
 
-	}
+  /**
+   * The redo method.
+   */
+  public void redo() {
+
+  }
 
 }

@@ -118,8 +118,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
    * @param parent the parent interface
    * @param modal the modal
    */
-  public ChooseCrossSectionMaterialDialog(InternalInterfaceDiscreteCrossSection parent,
-      boolean modal) {
+  public ChooseCrossSectionMaterialDialog(InternalInterfaceDiscreteCrossSection parent, boolean modal) {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.state = (DiscreteCrossSectionViewState) ((IView) intFrame.getView()).getViewState();
@@ -128,8 +127,8 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
     this.instanciables = this.getExistingMaterialsList();
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
         intFrame.getOwner().getLocale());
-    this.selectedFacesList = ((DiscreteCrossSectionController) ((IView) intFrame.getView())
-        .getController()).getSelectedFacesList();
+    this.selectedFacesList = ((DiscreteCrossSectionController) ((IView) intFrame.getView()).getController())
+        .getSelectedFacesList();
 
     initComponents();
   }
@@ -145,8 +144,8 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
     DiscreteCrossSectionModel model = intFrame.getModelCrossSection();
     state.getMaterialPointVisualizable().setIsOn(true);
     state.getMaterialPointVisualizable().setLabelOn(true);
-    ((DiscreteCrossSectionController) ((IView) intFrame.getView()).getController())
-        .getMaterialPointComposer().setModel(model);
+    ((DiscreteCrossSectionController) ((IView) intFrame.getView()).getController()).getMaterialPointComposer()
+        .setModel(model);
 
     ((IView) intFrame.getView()).getDrawingArea().recompose();
 
@@ -184,17 +183,15 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
     points = new JPanel();
     points.setLayout(null);
     points.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCCSMPPoints"),
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     points.setBounds(10, 10, 250, 300);
     getContentPane().add(points);
 
     // pointsPanel
     pointsPanel = new JPanel();
     pointsPanel.setLayout(new GridLayout());
-    pointsPanel
-        .setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION,
-            TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    pointsPanel.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION,
+        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     pointsPanel.setBounds(10, 20, 100, 230);
     points.add(pointsPanel);
 
@@ -210,9 +207,8 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
     // SelectedPointsPanel
     selectedPointsPanel = new JPanel();
     selectedPointsPanel.setLayout(new GridLayout());
-    selectedPointsPanel
-        .setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION,
-            TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    selectedPointsPanel.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION,
+        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     selectedPointsPanel.setBounds(140, 20, 100, 230);
     points.add(selectedPointsPanel);
 
@@ -257,18 +253,16 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
     // materials
     materials = new JPanel();
     materials.setLayout(null);
-    materials.setBorder(BorderFactory.createTitledBorder(null,
-        bundle.getString("dlgCCSMPMaterials"), TitledBorder.DEFAULT_JUSTIFICATION,
-        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    materials.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCCSMPMaterials"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     materials.setBounds(270, 10, 200, 350);
     getContentPane().add(materials);
 
     // materialsPanel
     materialsPanel = new JPanel();
     materialsPanel.setLayout(new GridLayout());
-    materialsPanel
-        .setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION,
-            TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    materialsPanel.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION,
+        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     materialsPanel.setBounds(10, 20, 180, 280);
     materials.add(materialsPanel);
 
@@ -283,14 +277,12 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 
     // Color
     btnColorBody = new JButton();
-    btnColorBody.setBackground(
-        state.getDiscretizationVisualizable().getColorBodyList().get("colorCrossSection"));
+    btnColorBody.setBackground(state.getDiscretizationVisualizable().getColorBodyList().get("colorCrossSection"));
     btnColorBody.setText(bundle.getString("dlgCFMBtbColor"));
     btnColorBody.setBounds(10, 310, 90, 25);
     btnColorBody.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
-        btnColorBody
-            .setBackground(JColorChooser.showDialog(intFrame, "", btnColorBody.getBackground()));
+        btnColorBody.setBackground(JColorChooser.showDialog(intFrame, "", btnColorBody.getBackground()));
         setVisible(true);
       }
     });
@@ -416,8 +408,8 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
     String[] choices = new String[selectedPoints.length];
     for (int i = 0; i < selectedPoints.length; i++) {
       choices[i] = (String) selectedPoints[i];
-      selectedFacesList.add(intFrame.getModelCrossSection().getDiscreteDataStructure()
-          .getFace(((String) selectedPoints[i])));
+      selectedFacesList
+          .add(intFrame.getModelCrossSection().getDiscreteDataStructure().getFace(((String) selectedPoints[i])));
     }
 
     listModel = new InnerListModel();
@@ -460,8 +452,8 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
   private void clearSelection() {
     ClearSelectionCommand clear = new ClearSelectionCommand(intFrame);
     clear.execute();
-    selectedFacesList = ((DiscreteCrossSectionController) ((IView) intFrame.getView())
-        .getController()).getSelectedFacesList();
+    selectedFacesList = ((DiscreteCrossSectionController) ((IView) intFrame.getView()).getController())
+        .getSelectedFacesList();
   }
 
   /**
@@ -477,12 +469,10 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
     for (int i = 0; i < selectedPointsLabelList.length; i++) {
 
       Face f = ((DiscreteCrossSectionController) ((IView) intFrame.getView()).getController())
-          .getDiscreteCrossSectionModel().getDiscreteDataStructure()
-          .getFace(selectedPointsLabelList[i]);
+          .getDiscreteCrossSectionModel().getDiscreteDataStructure().getFace(selectedPointsLabelList[i]);
       f.setValue("materialLabel", materialLabel);
     }
-    state.getDiscretizationVisualizable().getColorBodyList().put(materialLabel,
-        btnColorBody.getBackground());
+    state.getDiscretizationVisualizable().getColorBodyList().put(materialLabel, btnColorBody.getBackground());
 
   }
 

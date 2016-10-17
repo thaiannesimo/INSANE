@@ -44,8 +44,7 @@ import javax.swing.event.InternalFrameListener;
  * @author Samuel Silva Penna
  * @since march 2011 (02/03/2011)
  */
-public abstract class InternalInterfaceAttributes extends InsaneInternalInterface
-    implements InternalFrameListener {
+public abstract class InternalInterfaceAttributes extends InsaneInternalInterface implements InternalFrameListener {
 
   private FemModel femModel;
   private Solution solution;

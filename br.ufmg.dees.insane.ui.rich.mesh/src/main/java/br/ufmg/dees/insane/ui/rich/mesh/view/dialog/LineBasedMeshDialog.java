@@ -72,8 +72,7 @@ public class LineBasedMeshDialog extends JDialog implements ActionListener {
    * @param modal
    * @param list The vertex list.
    */
-  public LineBasedMeshDialog(InternalInterfacePlaneMesh parent, boolean modal,
-      ArrayList<IPoint3d> list) {
+  public LineBasedMeshDialog(InternalInterfacePlaneMesh parent, boolean modal, ArrayList<IPoint3d> list) {
     super(parent.getOwner(), modal);
     clearAll();
     this.intFrame = parent;
@@ -155,8 +154,7 @@ public class LineBasedMeshDialog extends JDialog implements ActionListener {
     panelCenterDecision = new JPanel();
     panelCenterDecision.setLayout(null);
     panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Mesh parameters",
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelCenterDecision.setBounds(5, 5, 460, 120);
     getContentPane().add(panelCenterDecision);
 
@@ -348,11 +346,9 @@ public class LineBasedMeshDialog extends JDialog implements ActionListener {
         LineBasedMeshConstructor meshConstructor;
 
         if (edge == null) {
-          meshConstructor = new LineBasedMeshConstructor(controller, original, list, range, size,
-              rate, sL);
+          meshConstructor = new LineBasedMeshConstructor(controller, original, list, range, size, rate, sL);
         } else {
-          meshConstructor = new LineBasedMeshConstructor(controller, original, edge, range, size,
-              rate, sL);
+          meshConstructor = new LineBasedMeshConstructor(controller, original, edge, range, size, rate, sL);
         }
         Thread threadMesh = new Thread(meshConstructor);
 

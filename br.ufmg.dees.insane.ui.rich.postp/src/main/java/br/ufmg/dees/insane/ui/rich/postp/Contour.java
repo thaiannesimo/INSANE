@@ -31,70 +31,73 @@ import java.util.LinkedList;
 
 /**
  * The class represents a contour.
+ * 
  * @author Samuel Silva Penna
  * @since November 2006
  */
 public class Contour {
 
-	/** List of IPoint3d of this contours. */
-	private LinkedList<IPoint3d> contoursVertices;
-	/** Level of this contours. */
-	private int level;
-	
-	private boolean isLine;
+  /** List of IPoint3d of this contours. */
+  private LinkedList<IPoint3d> contoursVertices;
+  /** Level of this contours. */
+  private int level;
 
-	/**
-	 * Return the boolean.
-	 * @return the isLine the boolean.
-	 */
-	public boolean isLine() {
-		return isLine;
-	}
+  private boolean isLine;
 
-	/**
-	 * Set the boolean to isLine.
-	 * @param isLine the isLine to set
-	 */
-	public void setLine(boolean isLine) {
-		this.isLine = isLine;
-	}
+  /**
+   * Return the boolean.
+   * 
+   * @return the isLine the boolean.
+   */
+  public boolean isLine() {
+    return isLine;
+  }
 
-	/**
-	 * The constructor of this class.
-	 * @param level The specified level.
-	 */
-	public Contour(int level) {
-		this.level = level;
-		this.contoursVertices = new LinkedList<IPoint3d>();
-	}
+  /**
+   * Set the boolean to isLine.
+   * 
+   * @param isLine the isLine to set
+   */
+  public void setLine(boolean isLine) {
+    this.isLine = isLine;
+  }
 
-	/**
-	 * @return The vertices of the contour.
-	 */
-	public LinkedList<IPoint3d> getContoursVertices() {
-		return contoursVertices;
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param level The specified level.
+   */
+  public Contour(int level) {
+    this.level = level;
+    this.contoursVertices = new LinkedList<IPoint3d>();
+  }
 
-	/**
-	 * @param contoursVertices The vertices to be set.
-	 */
-	public void setContoursVertices(LinkedList<IPoint3d> contoursVertices) {
-		this.contoursVertices = contoursVertices;
-	}
+  /**
+   * @return The vertices of the contour.
+   */
+  public LinkedList<IPoint3d> getContoursVertices() {
+    return contoursVertices;
+  }
 
-	/**
-	 * @return The level of the range.
-	 */
-	public int getLevel() {
-		return level;
-	}
+  /**
+   * @param contoursVertices The vertices to be set.
+   */
+  public void setContoursVertices(LinkedList<IPoint3d> contoursVertices) {
+    this.contoursVertices = contoursVertices;
+  }
 
-	/**
-	 * @param level The level to be set.
-	 */
-	public void setLevel(int level) {
-		this.level = level;
-	}
+  /**
+   * @return The level of the range.
+   */
+  public int getLevel() {
+    return level;
+  }
+
+  /**
+   * @param level The level to be set.
+   */
+  public void setLevel(int level) {
+    this.level = level;
+  }
 
 }
-

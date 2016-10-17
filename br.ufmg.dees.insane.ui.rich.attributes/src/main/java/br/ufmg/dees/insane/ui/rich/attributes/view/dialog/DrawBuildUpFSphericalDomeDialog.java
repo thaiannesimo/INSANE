@@ -153,9 +153,8 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
     // panel vertex
     panelVertex = new JPanel();
     panelVertex.setLayout(null);
-    panelVertex.setBorder(BorderFactory.createTitledBorder(null,
-        bundle.getString("dlgDFSDVertexCenter"), TitledBorder.DEFAULT_JUSTIFICATION,
-        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panelVertex.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFSDVertexCenter"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelVertex.setBounds(5, 5, 140, 100);
     getContentPane().add(panelVertex);
 
@@ -205,8 +204,7 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
     panelRay = new JPanel();
     panelRay.setLayout(null);
     panelRay.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFSDRay"),
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelRay.setBounds(150, 5, 140, 50);
     getContentPane().add(panelRay);
 
@@ -227,9 +225,8 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
     // panel orientation
     panelZOrientation = new JPanel();
     panelZOrientation.setLayout(null);
-    panelZOrientation.setBorder(BorderFactory.createTitledBorder(null,
-        bundle.getString("dlgDFSDOrientation"), TitledBorder.DEFAULT_JUSTIFICATION,
-        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panelZOrientation.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFSDOrientation"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelZOrientation.setBounds(150, 55, 140, 60);
     getContentPane().add(panelZOrientation);
 
@@ -279,8 +276,7 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
     panelAngles = new JPanel();
     panelAngles.setLayout(null);
     panelAngles.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFSDDim"),
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelAngles.setBounds(5, 115, 285, 50);
     getContentPane().add(panelAngles);
 
@@ -315,9 +311,8 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
     // panel subdivisions
     panelSubdivisions = new JPanel();
     panelSubdivisions.setLayout(null);
-    panelSubdivisions.setBorder(BorderFactory.createTitledBorder(null,
-        bundle.getString("dlgDFSDSub"), TitledBorder.DEFAULT_JUSTIFICATION,
-        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panelSubdivisions.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFSDSub"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelSubdivisions.setBounds(5, 170, 285, 50);
     getContentPane().add(panelSubdivisions);
 
@@ -376,13 +371,13 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
           ac = false;
         }
 
-        if ((ac) & (subTropic >= 1) & (subMeridian >= 3) & (ray > 0) & (angleHor > 0)
-            & (angleHor <= 360) & (angleVer > 0) & (angleVer <= 90)) {
+        if ((ac) & (subTropic >= 1) & (subMeridian >= 3) & (ray > 0) & (angleHor > 0) & (angleHor <= 360)
+            & (angleVer > 0) & (angleVer <= 90)) {
           create();
           initAttributtes();
         } else {
-          JOptionPane.showMessageDialog(owner,
-              bundle.getString("dlgDFSDError2") + bundle.getString("dlgDFSDError3")
+          JOptionPane.showMessageDialog(
+              owner, bundle.getString("dlgDFSDError2") + bundle.getString("dlgDFSDError3")
                   + bundle.getString("dlgDFSDError4") + bundle.getString("dlgDFSDError5"),
               bundle.getString("dlgDFSDError1"), 2);
         }
@@ -446,15 +441,12 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
       for (int j = 1; j <= subMeridian; j++) {
         ConstructEdge opME = new ConstructEdge(dataStructure);
         IPoint3d p1 = new IPoint3d(x + ray * Math.cos(dangV + auxDangV) * Math.cos(dangH),
-            y + ray * Math.cos(dangV + auxDangV) * Math.sin(dangH),
-            z + coefZ * ray * Math.sin(dangV + auxDangV));
+            y + ray * Math.cos(dangV + auxDangV) * Math.sin(dangH), z + coefZ * ray * Math.sin(dangV + auxDangV));
         IPoint3d p2 = new IPoint3d(x + ray * Math.cos(dangV) * Math.cos(dangH),
             y + ray * Math.cos(dangV) * Math.sin(dangH), z + coefZ * ray * Math.sin(dangV));
         IPoint3d p3 = new IPoint3d(x + ray * Math.cos(dangV) * Math.cos(dangH + auxDangH),
-            y + ray * Math.cos(dangV) * Math.sin(dangH + auxDangH),
-            z + coefZ * ray * Math.sin(dangV));
-        IPoint3d p4 = new IPoint3d(
-            x + ray * Math.cos(dangV + auxDangV) * Math.cos(dangH + auxDangH),
+            y + ray * Math.cos(dangV) * Math.sin(dangH + auxDangH), z + coefZ * ray * Math.sin(dangV));
+        IPoint3d p4 = new IPoint3d(x + ray * Math.cos(dangV + auxDangV) * Math.cos(dangH + auxDangH),
             y + ray * Math.cos(dangV + auxDangV) * Math.sin(dangH + auxDangH),
             z + coefZ * ray * Math.sin(dangV + auxDangV));
 
@@ -468,8 +460,7 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
         if (angleHor == 360) {
           if (j == subMeridian) {
             p3 = new IPoint3d(x + ray * Math.cos(dangV), y, z + coefZ * ray * Math.sin(dangV));
-            p4 = new IPoint3d(x + ray * Math.cos(dangV + auxDangV), y,
-                z + coefZ * ray * Math.sin(dangV + auxDangV));
+            p4 = new IPoint3d(x + ray * Math.cos(dangV + auxDangV), y, z + coefZ * ray * Math.sin(dangV + auxDangV));
           }
         }
 

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -33,56 +34,60 @@ import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.GeneralSettingsDialog;
 
 /**
- * Commad to create and load the general settings dialog..
+ * Command to create and load the general settings dialog..
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since January 2005
  */
 public class GeneralSettingsCommand implements Command {
 
-	private GeneralInternalInterfacePostp parent;
+  private GeneralInternalInterfacePostp parent;
 
-	private ViewState vs;
+  private ViewState vs;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent The parent interface.
-	 */
-	public GeneralSettingsCommand(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-		this.vs = ((IView) this.parent.getView()).getViewState();
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface.
+   */
+  public GeneralSettingsCommand(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+    this.vs = ((IView) this.parent.getView()).getViewState();
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		GeneralSettingsDialog dlg = new GeneralSettingsDialog(this.vs, parent);
-		dlg.setDesktop((InsaneInterface) this.parent.getOwner());
-	}
+  /** {@inheritDoc} */
+  public void execute() {
+    GeneralSettingsDialog dlg = new GeneralSettingsDialog(this.vs, parent);
+    dlg.setDesktop((InsaneInterface) this.parent.getOwner());
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
+  /** {@inheritDoc} */
+  public void undo() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
+  /** {@inheritDoc} */
 
-	public void redo() {
+  public void redo() {
 
-	}
+  }
 
-	/**
-	 * The method return the getParent.
-	 * @return the parent
-	 */
-	public GeneralInternalInterfacePostp getParent() {
-		return parent;
-	}
+  /**
+   * The method return the getParent.
+   * 
+   * @return the parent
+   */
+  public GeneralInternalInterfacePostp getParent() {
+    return parent;
+  }
 
-	/**
-	 * The method sets the InternalInterfacePostp.
-	 * @param parent the parent to set
-	 */
-	public void setParent(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-	}
+  /**
+   * The method sets the InternalInterfacePostp.
+   * 
+   * @param parent the parent to set
+   */
+  public void setParent(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+  }
 
 }

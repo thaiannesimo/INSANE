@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.full;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -82,8 +83,7 @@ public class Insane {
     if (frameSize.width > screenSize.width) {
       frameSize.width = screenSize.width;
     }
-    frame.setLocation((screenSize.width - frameSize.width) / 2,
-        (screenSize.height - frameSize.height) / 2);
+    frame.setLocation((screenSize.width - frameSize.width) / 2, (screenSize.height - frameSize.height) / 2);
     frame.setExtendedState(InsaneInterface.MAXIMIZED_BOTH);
     frame.setVisible(true);
 
@@ -194,8 +194,7 @@ public class Insane {
         // FileChooser
         UIManager.put("FileChooser.acceptAllFileFilterText", "Todos os Arquivos (*.*)");
         UIManager.put("FileChooser.cancelButtonText", "Cancelar");
-        UIManager.put("FileChooser.cancelButtonToolTipText",
-            "Abortar di\u00e1logo de escolha de arquivos");
+        UIManager.put("FileChooser.cancelButtonToolTipText", "Abortar di\u00e1logo de escolha de arquivos");
         UIManager.put("FileChooser.detailsViewButtonAccessibleName", "Detalhes");
         UIManager.put("FileChooser.detailsViewButtonToolTipText", "Detalhes");
         UIManager.put("FileChooser.directoryDescriptionText", "Diret\u00f3rio");
@@ -203,8 +202,7 @@ public class Insane {
         UIManager.put("FileChooser.fileNameLabelText", "Nome do Arquivo:");
         UIManager.put("FileChooser.filesOfTypeLabelText", "Arquivos do tipo:");
         UIManager.put("FileChooser.helpButtonText", "Ajuda");
-        UIManager.put("FileChooser.helpButtonToolTipText",
-            "Ajuda do di\u00e1logo de escolha de arquivo");
+        UIManager.put("FileChooser.helpButtonToolTipText", "Ajuda do di\u00e1logo de escolha de arquivo");
         UIManager.put("FileChooser.homeFolderAccessibleName", "Home");
         UIManager.put("FileChooser.homeFolderToolTipText", "Home");
         UIManager.put("FileChooser.listViewButtonAccessibleName", "Listar");
@@ -274,9 +272,9 @@ public class Insane {
     System.out.println("JAVA SYSTEM INFORMATION PROGRAM");
     System.out.println();
     System.out.println("Java Runtime Information.");
-    System.out.println(System.getProperty("java.runtime.name") + " version "
-        + System.getProperty("java.runtime.version") + System.getProperty("java.vm.version")
-        + " by " + System.getProperty("java.vm.vendor"));
+    System.out
+        .println(System.getProperty("java.runtime.name") + " version " + System.getProperty("java.runtime.version")
+            + System.getProperty("java.vm.version") + " by " + System.getProperty("java.vm.vendor"));
 
     System.out.println(System.getProperty("sun.arch.data.model"));
     System.out.println(System.getProperty("java.home"));
@@ -285,16 +283,14 @@ public class Insane {
     System.out.println();
     System.out.println("OS / Platform Information.");
     System.out.println("OS appears to be: " + System.getProperty("os.name") + " Version "
-        + System.getProperty("os.version") + " on " + System.getProperty("os.arch")
-        + " architechture");
+        + System.getProperty("os.version") + " on " + System.getProperty("os.arch") + " architechture");
     String os = System.getProperty("os.name");
     String arq = System.getProperty("os.arch");
-    System.out.println(
-        "Number of (Logical) CPUs available: " + Runtime.getRuntime().availableProcessors());
+    System.out.println("Number of (Logical) CPUs available: " + Runtime.getRuntime().availableProcessors());
     System.out.println();
     System.out.println("User Information.");
-    System.out.println("User: " + System.getProperty("user.name") + " has a home directory at: "
-        + System.getProperty("user.home"));
+    System.out.println(
+        "User: " + System.getProperty("user.name") + " has a home directory at: " + System.getProperty("user.home"));
     System.out.println("Desktop environment appears to be: " + System.getProperty("sun.desktop"));
     File[] roots = File.listRoots();
     System.out.println("Filesystem Information.");
@@ -324,8 +320,8 @@ public class Insane {
 
       field.set(clazz, null);
       try {
-        System.setProperty("java.library.path", System.getProperty("java.library.path") + ";"
-            + new File("").getAbsolutePath() + File.separator + "lib");
+        System.setProperty("java.library.path",
+            System.getProperty("java.library.path") + ";" + new File("").getAbsolutePath() + File.separator + "lib");
         System.setProperty("java.class.path",
             new File("").getAbsolutePath() + File.separator + "jre8" + File.separator + "bin");
         System.setProperty("java.home", new File("").getAbsolutePath() + File.separator + "jre8");

@@ -127,8 +127,7 @@ public class PostpViewState extends ViewState implements Serializable {
    * 
    * @param nodalsPlotContoursViewState the nodalsPlotContoursViewState to set
    */
-  public void setNodalsPlotContoursViewState(
-      ContoursNodalResultsVisualizable nodalsPlotContoursViewState) {
+  public void setNodalsPlotContoursViewState(ContoursNodalResultsVisualizable nodalsPlotContoursViewState) {
     this.nodalsPlotContoursViewState = nodalsPlotContoursViewState;
   }
 
@@ -469,8 +468,7 @@ public class PostpViewState extends ViewState implements Serializable {
    * @param elementsPlotContoursViewState the elementsPlotContoursViewState to
    *          set
    */
-  public void setElementsPlotContoursViewState(
-      ContoursElementsResultsVisualizable elementsPlotContoursViewState) {
+  public void setElementsPlotContoursViewState(ContoursElementsResultsVisualizable elementsPlotContoursViewState) {
     this.elementsPlotContoursViewState = elementsPlotContoursViewState;
   }
 

@@ -64,8 +64,7 @@ public class ProcessorCommand implements Command {
   /** {@inheritDoc} */
   public void execute() {
     this.intFrame = (GeneralInternalInterfaceAttributes) this.frame.getActiveInternalFrame();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
-        frame.getLocale());
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
 
     FemModel femModel = intFrame.getFemModel();
 
@@ -101,8 +100,7 @@ public class ProcessorCommand implements Command {
       frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
       String msg = bundle.getString("dlgProcessor_msg6");
       frame.getStatusBar().addText(msg);
-      JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"),
-          JOptionPane.WARNING_MESSAGE);
+      JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
     }
   }
 
@@ -162,8 +160,8 @@ public class ProcessorCommand implements Command {
         double dif = (endTime - startTime) / 1000.0;
         console.getConsole().getTextArea().append("\nSolved in " + dif + " seconds.");
         console.getConsole().getTextArea().append("\nEnd solve");
-        console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(
-            console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
+        console.getConsole().getTextAreaScrollPane().getVerticalScrollBar()
+            .setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
       }
     };
     n.start();

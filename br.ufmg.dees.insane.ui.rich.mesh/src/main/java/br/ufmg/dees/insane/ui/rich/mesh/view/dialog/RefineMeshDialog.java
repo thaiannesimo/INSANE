@@ -71,8 +71,7 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
    * @param modal
    * @param list The vertex list.
    */
-  public RefineMeshDialog(InternalInterfacePlaneMesh parent, boolean modal,
-      ArrayList<IPoint3d> list) {
+  public RefineMeshDialog(InternalInterfacePlaneMesh parent, boolean modal, ArrayList<IPoint3d> list) {
     super(parent.getOwner(), modal);
     clearAll();
     this.intFrame = parent;
@@ -135,8 +134,7 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
     panelCenterDecision = new JPanel();
     panelCenterDecision.setLayout(null);
     panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Refining parameters",
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelCenterDecision.setBounds(5, 5, 460, 120);
     getContentPane().add(panelCenterDecision);
 
@@ -298,8 +296,8 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
         // LBRefinementMeshConstructor meshConstructor = new
         // LBRefinementMeshConstructor(controller, original, p1, p2, range,
         // rate, sL);
-        LBRefinementMeshConstructor meshConstructor = new LBRefinementMeshConstructor(controller,
-            original, list, range, rate, sL);
+        LBRefinementMeshConstructor meshConstructor = new LBRefinementMeshConstructor(controller, original, list, range,
+            rate, sL);
         Thread threadMesh = new Thread(meshConstructor);
 
         GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);

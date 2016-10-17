@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -55,209 +56,221 @@ import javax.swing.ListSelectionModel;
 
 /**
  * An abstract class extending JDialog representing a dialog on screen.
+ * 
  * @author Vilela, Carlos Henrique Belem, Leandro Lopes
  * @since 28 July 2009
  */
-public class ChooseConstitutiveModelDialog extends JDialog implements ActionListener { 
+public class ChooseConstitutiveModelDialog extends JDialog implements ActionListener {
 
-	private static final long			serialVersionUID = 1L;
-	public static final int				OK_OPTION = 0;
-    public static final int 			CANCEL_OPTION = 1;
-    private JButton 					btnOk, btnCancel;
-    private Container 					container;
-	private InternalInterfaceAttributes intFrame;
-	private InsaneInterface				frame;
-	private String						constModelChoosed;
-	private JCheckBox 					isWithCrackPropagation;
-	private JCheckBox 					isOnlyOneCrack;	
-	private ResourceBundle				bundle;
-	private final int 					w;
-	private JList<String>				constModelList;
-	private Combinable					combinable;
+  private static final long serialVersionUID = 1L;
+  public static final int OK_OPTION = 0;
+  public static final int CANCEL_OPTION = 1;
+  private JButton btnOk, btnCancel;
+  private Container container;
+  private InternalInterfaceAttributes intFrame;
+  private InsaneInterface frame;
+  private String constModelChoosed;
+  private JCheckBox isWithCrackPropagation;
+  private JCheckBox isOnlyOneCrack;
+  private ResourceBundle bundle;
+  private final int w;
+  private JList<String> constModelList;
+  private Combinable combinable;
 
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterfaceAttributes
-	 */
-	public ChooseConstitutiveModelDialog(InternalInterfaceAttributes parent) {
-		this.intFrame = parent;
-		this.frame = (InsaneInterface) intFrame.getOwner();
-		this.combinable = intFrame.getCombinable();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getOwner().getLocale());
-    	this.w = 450;
-    	this.init();
-    	this.setDimensionComponent(this, new Dimension(w, 310));
-    	this.setLocationRelativeTo(frame); 
-    	this.setResizable(false);
-        this.setModal(true);
-        this.validate();
-	}
-	
-    /** 
-     * Initializes the components of the dialog.
-     */
-    public void init() {    	
-    	this.setTitle(bundle.getString("cmdElemAttributes_msg10"));
-    	Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);		
-    	container = getContentPane();
-        container.add(BorderLayout.NORTH, getConstModelTypePanel());
-        container.add(BorderLayout.CENTER, getCheckCrackPropagation());
-        container.add(BorderLayout.SOUTH, getPanelButtons());
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceAttributes
+   */
+  public ChooseConstitutiveModelDialog(InternalInterfaceAttributes parent) {
+    this.intFrame = parent;
+    this.frame = (InsaneInterface) intFrame.getOwner();
+    this.combinable = intFrame.getCombinable();
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+        intFrame.getOwner().getLocale());
+    this.w = 450;
+    this.init();
+    this.setDimensionComponent(this, new Dimension(w, 310));
+    this.setLocationRelativeTo(frame);
+    this.setResizable(false);
+    this.setModal(true);
+    this.validate();
+  }
+
+  /**
+   * Initializes the components of the dialog.
+   */
+  public void init() {
+    this.setTitle(bundle.getString("cmdElemAttributes_msg10"));
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
+    container = getContentPane();
+    container.add(BorderLayout.NORTH, getConstModelTypePanel());
+    container.add(BorderLayout.CENTER, getCheckCrackPropagation());
+    container.add(BorderLayout.SOUTH, getPanelButtons());
+  }
+
+  /**
+   * Returns the constModelTypePanel.
+   * 
+   * @return constModelTypePanel
+   */
+  private JPanel getConstModelTypePanel() {
+    Dimension dimConstModelPanel = new Dimension(w, 190);
+    Dimension dimScrollPanel = new Dimension(w - 20, 165);
+
+    JPanel constModelTypePanel = new JPanel();
+    constModelTypePanel.setLayout(new BoxLayout(constModelTypePanel, BoxLayout.Y_AXIS));
+    constModelTypePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("cmdElemAttributes_msg10")));
+    this.setDimensionComponent(constModelTypePanel, dimConstModelPanel);
+
+    constModelList = new JList<String>();
+    constModelList.setListData(combinable.getConstitutiveModelTypes());
+    constModelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    if (this.combinable.getConstitutiveModelLabel() != null) {
+      constModelList.setSelectedValue(this.combinable.getConstitutiveModelLabel(), true);
+    } else {
+      constModelList.setSelectedIndex(0);
     }
-    
-    /** 
-     * Returns the constModelTypePanel.
-     * @return constModelTypePanel
-     */
-    private JPanel getConstModelTypePanel() {
-    	Dimension dimConstModelPanel  = new Dimension(w, 190);
-    	Dimension dimScrollPanel    = new Dimension(w - 20, 165);
-    	
-    	JPanel constModelTypePanel = new JPanel();
-    	constModelTypePanel.setLayout(new BoxLayout(constModelTypePanel, BoxLayout.Y_AXIS));
-    	constModelTypePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("cmdElemAttributes_msg10")));
-  		this.setDimensionComponent(constModelTypePanel, dimConstModelPanel);
-  		
-  		constModelList = new JList<String>();
-  		constModelList.setListData(combinable.getConstitutiveModelTypes());
-  		constModelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-  		if (this.combinable.getConstitutiveModelLabel() != null) {
-  			constModelList.setSelectedValue(this.combinable.getConstitutiveModelLabel(), true);  			
-  		} else {
-  	  		constModelList.setSelectedIndex(0);	  			
-  		}
-  		constModelList.setVisibleRowCount(6);
-  		constModelList.setFixedCellHeight(20);
-  		constModelList.setAutoscrolls(true);
-  		constModelList.setForeground(Color.green);
-  		constModelList.setBackground(Color.black);
+    constModelList.setVisibleRowCount(6);
+    constModelList.setFixedCellHeight(20);
+    constModelList.setAutoscrolls(true);
+    constModelList.setForeground(Color.green);
+    constModelList.setBackground(Color.black);
 
-  		JScrollPane scrollPanel = new JScrollPane(constModelList);
-  		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
-  		scrollPanel.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-  		scrollPanel.getVerticalScrollBar().setMaximum(constModelList.getModel().getSize() * constModelList.getFixedCellHeight());
-  		scrollPanel.getVerticalScrollBar().setValue(constModelList.getSelectedIndex() * constModelList.getFixedCellHeight());
-  		this.setDimensionComponent(scrollPanel, dimScrollPanel);
-  			
-  		constModelTypePanel.add(scrollPanel);
-  		
-  		return constModelTypePanel;
-    }  	
-    
-    /** 
-     * Returns the checkCrackPropagationPanel.
-     * @return checkCrackPropagationPanel
-     */
-    private JPanel getCheckCrackPropagation() {
-    	Dimension dimCheckCrackPropagationPanel  = new Dimension(w, 40);
-    	
-    	JPanel checkCrackPropagationPanel = new JPanel();
-    	checkCrackPropagationPanel.setLayout(new BoxLayout(checkCrackPropagationPanel, BoxLayout.X_AXIS));
-    	checkCrackPropagationPanel.setBorder(BorderFactory.createTitledBorder("Nucleation and Cracks Propagation"));
-  		this.setDimensionComponent(checkCrackPropagationPanel, dimCheckCrackPropagationPanel);
-			
-  		isWithCrackPropagation = new JCheckBox();
-  		isWithCrackPropagation.setText("On / Off");
-  		isWithCrackPropagation.setSelected(((PlaneStaticAnalysis) combinable).isWithCrackPropagation());
-  		isWithCrackPropagation.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent event) {
-				if (!isWithCrackPropagation.isSelected()) {
-					isOnlyOneCrack.setSelected(false);
-			  		isOnlyOneCrack.setEnabled(false);
-				} else {
-			  		isOnlyOneCrack.setEnabled(true);
-				}
-			}
-		});
-		
-  		isOnlyOneCrack = new JCheckBox();
-  		isOnlyOneCrack.setText("Only one crack");  		
-  		isOnlyOneCrack.setSelected(((PlaneStaticAnalysis) combinable).isOnlyOneCrack());
-  		if (!isWithCrackPropagation.isSelected()) {
-	  		isOnlyOneCrack.setEnabled(false); 			
-  		} else {
-	  		isOnlyOneCrack.setEnabled(true); 			
-  		}
-  		
-  		checkCrackPropagationPanel.add(isWithCrackPropagation);
-  		checkCrackPropagationPanel.add(isOnlyOneCrack);
-  		
-  		return checkCrackPropagationPanel;
-    }
-    
-    /**
-     * @return panelButtons
-     */
-    private JPanel getPanelButtons() {
-    	Dimension dimButtons = new Dimension(100, 25);
-    	
-        JPanel panelButtons = new JPanel();
-	    this.setDimensionComponent(panelButtons, new Dimension(w, 35));
-        panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
-        
-        btnOk = new JButton(bundle.getString("btnOk"));
-        this.setDimensionComponent(btnOk, dimButtons);
-        btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
-		btnOk.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent event) {
-				String constitutiveModelLabel = constModelList.getSelectedValue();
-				boolean withCrackPropagation = isWithCrackPropagation.isSelected();
-				boolean onlyOneCrack = isOnlyOneCrack.isSelected();
-				
-				boolean hasChanged = false;
-				if (withCrackPropagation != ((PlaneStaticAnalysis) combinable).isWithCrackPropagation()) {
-					hasChanged = true;
-				}
-								
-				((PlaneStaticAnalysis) combinable).setWithCrackPropagation(withCrackPropagation);
-				((PlaneStaticAnalysis) combinable).setOnlyOneCrack(onlyOneCrack);
-				
-				if (!constitutiveModelLabel.equals(combinable.getConstitutiveModelLabel()) || (constitutiveModelLabel.equals(PlaneStaticAnalysis.LINEAR_ANALYSIS) && hasChanged)) {
-					combinable.setConstitutiveModelLabel(constitutiveModelLabel);
-				}
-										
-				dispose();
-			}
-		});
-	
-        btnCancel = new JButton(bundle.getString("btnCancel"));
-        this.setDimensionComponent(btnCancel, dimButtons);
-		btnCancel.setFont(new Font("Arial", Font.PLAIN, 11));
-		btnCancel.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent event) {
-				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("btnCancel"));
-				dispose();
-			}
-		});
+    JScrollPane scrollPanel = new JScrollPane(constModelList);
+    scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
+    scrollPanel.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+    scrollPanel.getVerticalScrollBar()
+        .setMaximum(constModelList.getModel().getSize() * constModelList.getFixedCellHeight());
+    scrollPanel.getVerticalScrollBar()
+        .setValue(constModelList.getSelectedIndex() * constModelList.getFixedCellHeight());
+    this.setDimensionComponent(scrollPanel, dimScrollPanel);
 
-        panelButtons.add(btnOk);
-        panelButtons.add(btnCancel);
-        
-    	return panelButtons;
-    }   
- 	
-    /** {@inheritDoc} */
-    public void actionPerformed(ActionEvent e) { }
-    
-    /** 
-     * Sets the dimensions for the components.
-     * @param comp the component that will be dimensioned.
-     * @param dim the value of dimension.
-     */
-    private void setDimensionComponent(Component comp, Dimension dim) {
-    	comp.setSize(dim);
-    	comp.setPreferredSize(dim);
-    	comp.setMinimumSize(dim);
-    	comp.setMaximumSize(dim);
+    constModelTypePanel.add(scrollPanel);
+
+    return constModelTypePanel;
+  }
+
+  /**
+   * Returns the checkCrackPropagationPanel.
+   * 
+   * @return checkCrackPropagationPanel
+   */
+  private JPanel getCheckCrackPropagation() {
+    Dimension dimCheckCrackPropagationPanel = new Dimension(w, 40);
+
+    JPanel checkCrackPropagationPanel = new JPanel();
+    checkCrackPropagationPanel.setLayout(new BoxLayout(checkCrackPropagationPanel, BoxLayout.X_AXIS));
+    checkCrackPropagationPanel.setBorder(BorderFactory.createTitledBorder("Nucleation and Cracks Propagation"));
+    this.setDimensionComponent(checkCrackPropagationPanel, dimCheckCrackPropagationPanel);
+
+    isWithCrackPropagation = new JCheckBox();
+    isWithCrackPropagation.setText("On / Off");
+    isWithCrackPropagation.setSelected(((PlaneStaticAnalysis) combinable).isWithCrackPropagation());
+    isWithCrackPropagation.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
+        if (!isWithCrackPropagation.isSelected()) {
+          isOnlyOneCrack.setSelected(false);
+          isOnlyOneCrack.setEnabled(false);
+        } else {
+          isOnlyOneCrack.setEnabled(true);
+        }
+      }
+    });
+
+    isOnlyOneCrack = new JCheckBox();
+    isOnlyOneCrack.setText("Only one crack");
+    isOnlyOneCrack.setSelected(((PlaneStaticAnalysis) combinable).isOnlyOneCrack());
+    if (!isWithCrackPropagation.isSelected()) {
+      isOnlyOneCrack.setEnabled(false);
+    } else {
+      isOnlyOneCrack.setEnabled(true);
     }
 
-	/**
-	 * Returns a string to identifies the constitutive model type.
-	 * @return the constModelChoosed
-	 */
-	public String getConstModelTypeId() {
-		return constModelChoosed;
-	}  
+    checkCrackPropagationPanel.add(isWithCrackPropagation);
+    checkCrackPropagationPanel.add(isOnlyOneCrack);
+
+    return checkCrackPropagationPanel;
+  }
+
+  /**
+   * @return panelButtons
+   */
+  private JPanel getPanelButtons() {
+    Dimension dimButtons = new Dimension(100, 25);
+
+    JPanel panelButtons = new JPanel();
+    this.setDimensionComponent(panelButtons, new Dimension(w, 35));
+    panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
+
+    btnOk = new JButton(bundle.getString("btnOk"));
+    this.setDimensionComponent(btnOk, dimButtons);
+    btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
+    btnOk.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
+        String constitutiveModelLabel = constModelList.getSelectedValue();
+        boolean withCrackPropagation = isWithCrackPropagation.isSelected();
+        boolean onlyOneCrack = isOnlyOneCrack.isSelected();
+
+        boolean hasChanged = false;
+        if (withCrackPropagation != ((PlaneStaticAnalysis) combinable).isWithCrackPropagation()) {
+          hasChanged = true;
+        }
+
+        ((PlaneStaticAnalysis) combinable).setWithCrackPropagation(withCrackPropagation);
+        ((PlaneStaticAnalysis) combinable).setOnlyOneCrack(onlyOneCrack);
+
+        if (!constitutiveModelLabel.equals(combinable.getConstitutiveModelLabel())
+            || (constitutiveModelLabel.equals(PlaneStaticAnalysis.LINEAR_ANALYSIS) && hasChanged)) {
+          combinable.setConstitutiveModelLabel(constitutiveModelLabel);
+        }
+
+        dispose();
+      }
+    });
+
+    btnCancel = new JButton(bundle.getString("btnCancel"));
+    this.setDimensionComponent(btnCancel, dimButtons);
+    btnCancel.setFont(new Font("Arial", Font.PLAIN, 11));
+    btnCancel.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
+        ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("btnCancel"));
+        dispose();
+      }
+    });
+
+    panelButtons.add(btnOk);
+    panelButtons.add(btnCancel);
+
+    return panelButtons;
+  }
+
+  /** {@inheritDoc} */
+  public void actionPerformed(ActionEvent e) {
+  }
+
+  /**
+   * Sets the dimensions for the components.
+   * 
+   * @param comp the component that will be dimensioned.
+   * @param dim the value of dimension.
+   */
+  private void setDimensionComponent(Component comp, Dimension dim) {
+    comp.setSize(dim);
+    comp.setPreferredSize(dim);
+    comp.setMinimumSize(dim);
+    comp.setMaximumSize(dim);
+  }
+
+  /**
+   * Returns a string to identifies the constitutive model type.
+   * 
+   * @return the constModelChoosed
+   */
+  public String getConstModelTypeId() {
+    return constModelChoosed;
+  }
 
 }

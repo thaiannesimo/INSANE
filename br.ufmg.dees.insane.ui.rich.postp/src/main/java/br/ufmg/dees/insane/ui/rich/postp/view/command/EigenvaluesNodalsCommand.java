@@ -85,8 +85,7 @@ public class EigenvaluesNodalsCommand implements Command {
       dlg.setVisible(true);
     } else {
       String message = "Select a Frame!";
-      JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message",
-          JOptionPane.ERROR_MESSAGE);
+      JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
     }
   }
 

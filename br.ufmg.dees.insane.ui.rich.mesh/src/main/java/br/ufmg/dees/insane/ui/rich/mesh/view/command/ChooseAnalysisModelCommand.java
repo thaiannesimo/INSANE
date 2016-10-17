@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -31,33 +32,33 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.ChooseAnalysisModelDialog;
 
 /**
  * A command to open the "Choose Analysis Model" dialog.
+ * 
  * @author Carlos Henrique Belem Vilela
  * @since 28 July 2009
  */
 public class ChooseAnalysisModelCommand implements Command {
-	
-	private InternalInterfaceMesh	intFrame;
 
-    
-    /**
-     *  @param parent The parent InternalInterface
-     */
-    public ChooseAnalysisModelCommand(InternalInterfaceMesh parent) {
-    	this.intFrame = parent;
-	
-    }
-    
-    /** {@inheritDoc} */
-    public void execute() {
-    	ChooseAnalysisModelDialog dlg = new ChooseAnalysisModelDialog(intFrame);
-		dlg.setVisible(true);
-	}
-	
-	/** Impossible to redo - Not implemented. */
-    public void redo() {
-    }
-    
-	/** Impossible to undo - Not implemented. */
-    public void undo() {
-    }
+  private InternalInterfaceMesh intFrame;
+
+  /**
+   * @param parent The parent InternalInterface
+   */
+  public ChooseAnalysisModelCommand(InternalInterfaceMesh parent) {
+    this.intFrame = parent;
+
+  }
+
+  /** {@inheritDoc} */
+  public void execute() {
+    ChooseAnalysisModelDialog dlg = new ChooseAnalysisModelDialog(intFrame);
+    dlg.setVisible(true);
+  }
+
+  /** Impossible to redo - Not implemented. */
+  public void redo() {
+  }
+
+  /** Impossible to undo - Not implemented. */
+  public void undo() {
+  }
 }

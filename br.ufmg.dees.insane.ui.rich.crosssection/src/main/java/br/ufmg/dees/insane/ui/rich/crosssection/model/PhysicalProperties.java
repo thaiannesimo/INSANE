@@ -152,24 +152,20 @@ public class PhysicalProperties {
       for (int j = 0; j < triangulo.getLoopList().getFirst().getHalfEdgeList().size(); j++) {
         if ((j == (triangulo.getLoopList().getFirst().getHalfEdgeList().size() - 1))) {
 
-          pontoIni = triangulo.getLoopList().getFirst().getHalfEdgeList().get(j).getVertex()
-              .getCoords();
+          pontoIni = triangulo.getLoopList().getFirst().getHalfEdgeList().get(j).getVertex().getCoords();
           xIni = pontoIni.getX();
           yIni = pontoIni.getY();
 
-          pontoEnd = triangulo.getLoopList().getFirst().getHalfEdgeList().get(0).getVertex()
-              .getCoords();
+          pontoEnd = triangulo.getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords();
           xEnd = pontoEnd.getX();
           yEnd = pontoEnd.getY();
 
         } else {
-          pontoIni = triangulo.getLoopList().getFirst().getHalfEdgeList().get(j).getVertex()
-              .getCoords();
+          pontoIni = triangulo.getLoopList().getFirst().getHalfEdgeList().get(j).getVertex().getCoords();
           xIni = pontoIni.getX();
           yIni = pontoIni.getY();
 
-          pontoEnd = triangulo.getLoopList().getFirst().getHalfEdgeList().get(j + 1).getVertex()
-              .getCoords();
+          pontoEnd = triangulo.getLoopList().getFirst().getHalfEdgeList().get(j + 1).getVertex().getCoords();
           xEnd = pontoEnd.getX();
           yEnd = pontoEnd.getY();
         }

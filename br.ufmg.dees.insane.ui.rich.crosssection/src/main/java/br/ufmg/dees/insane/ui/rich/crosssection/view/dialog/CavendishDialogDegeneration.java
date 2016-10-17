@@ -186,10 +186,10 @@ public class CavendishDialogDegeneration extends JDialog implements ActionListen
             double yMax = original.getVerticesList().getFirst().getCoords().getY();
 
             // For circle faces
-            if (original.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(0)
-                .getEdge().getShapeCurve() instanceof Circle) {
-              xMax = ((Circle) original.getFacesList().getFirst().getLoopList().getFirst()
-                  .getHalfEdgeList().get(0).getEdge().getShapeCurve()).getRadius();
+            if (original.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(0).getEdge()
+                .getShapeCurve() instanceof Circle) {
+              xMax = ((Circle) original.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(0)
+                  .getEdge().getShapeCurve()).getRadius();
 
               // yMax = original.getVerticesList().getLast().getCoords().getY();
 
@@ -226,8 +226,7 @@ public class CavendishDialogDegeneration extends JDialog implements ActionListen
               elementSize = Math.sqrt(area) * sizeCoefficient;
             }
 
-            MeshConstructor meshConstructor = new MeshConstructor(controller, original,
-                elementSize);
+            MeshConstructor meshConstructor = new MeshConstructor(controller, original, elementSize);
             Thread threadMesh = new Thread(meshConstructor);
 
             GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);

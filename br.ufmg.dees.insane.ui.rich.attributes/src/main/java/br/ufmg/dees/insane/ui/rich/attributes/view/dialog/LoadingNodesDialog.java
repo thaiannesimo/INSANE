@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -153,8 +154,7 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
 
     JPanel loadingPanel = new JPanel();
     loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    loadingPanel
-        .setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLNChooseLoading")));
+    loadingPanel.setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLNChooseLoading")));
     this.setDimensionComponent(loadingPanel, dimLoadingPanel);
 
     Dimension dimComboBox = new Dimension(180, 25);
@@ -192,8 +192,7 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
 
     JPanel elemAnalysisPanel = new JPanel();
     elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    elemAnalysisPanel
-        .setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
+    elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
     this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
 
     JLabel label = new JLabel(combinable.getAnalysisModelLabel());
@@ -214,8 +213,7 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
     panelLoads.setLayout(new BoxLayout(panelLoads, BoxLayout.X_AXIS));
     this.setDimensionComponent(panelLoads, new Dimension(w, 190));
 
-    ImageIcon img = new ImageIcon(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodalLoad.gif"));
+    ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodalLoad.gif"));
     panelLoads.add(getImagePanel(img));
 
     tableLoads = new TwoPanelsTable(panelLoads, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD, 165);
@@ -310,8 +308,8 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
   public void updateValues() {
 
     try {
-      DoublePointValues values = combinable.getLoading((String) loadings.getSelectedItem())
-          .getNodalLoads().get(vertexList.get(0).getId());
+      DoublePointValues values = combinable.getLoading((String) loadings.getSelectedItem()).getNodalLoads()
+          .get(vertexList.get(0).getId());
 
       for (int i = 0; i < leftList.size(); i++) {
         tableLoads.setComponentValue(i, values.getDoublePointValue(i));
@@ -359,8 +357,8 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
             ((AttributesViewState) ((IView) this.intFrame.getView()).getViewState())
                 .setLoadValue((Double) tableLoads.getComponentValue(k));
           }
-          this.combinable.getLoading((String) loadings.getSelectedItem()).getNodalLoads()
-              .put(vertexList.get(i).getId(), values);
+          this.combinable.getLoading((String) loadings.getSelectedItem()).getNodalLoads().put(vertexList.get(i).getId(),
+              values);
         }
 
         tableLoads.setEnabled(false);
@@ -373,8 +371,8 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
         ((IView) intFrame.getView()).getDrawingArea().recompose();
         ((IView) intFrame.getView()).getDrawingArea().display();
       } catch (NumberFormatException exc) {
-        JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning2"),
-            bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning2"), bundle2.getString("errorMessage"),
+            JOptionPane.ERROR_MESSAGE);
       }
     } else if (e.getSource() == loadings) {
       updateValues();

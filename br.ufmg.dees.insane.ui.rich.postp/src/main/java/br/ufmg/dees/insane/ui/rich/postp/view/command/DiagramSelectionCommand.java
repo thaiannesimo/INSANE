@@ -72,8 +72,7 @@ public class DiagramSelectionCommand implements Command {
           String key = (String) (solid.getValues()).keySet().toArray()[j];
           // add the keys if only the keys wasn't add yet.
           if (!this.checkKey(keys, key)) {
-            if (solid.getValue(key) instanceof ISequence
-                || solid.getValue(key) instanceof Increment) {
+            if (solid.getValue(key) instanceof ISequence || solid.getValue(key) instanceof Increment) {
               keys.add(key);
             }
           }
@@ -87,8 +86,7 @@ public class DiagramSelectionCommand implements Command {
       dlg.setPostpModel(this.postpModel);
     } else {
       String message = "Select a Frame!";
-      JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message",
-          JOptionPane.ERROR_MESSAGE);
+      JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
     }
   }
 

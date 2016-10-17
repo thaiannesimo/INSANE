@@ -102,14 +102,11 @@ public class EdgesComposer implements Composable {
     for (int i = 0; i < this.edges.size(); i++) {
       Edge edge = this.edges.get(i);
 
-      boolean cntrl = edge.getLeftHalfEdge().getLoop().getFace().getPlanarSubdivision().getValues()
-          .containsKey("info");
+      boolean cntrl = edge.getLeftHalfEdge().getLoop().getFace().getPlanarSubdivision().getValues().containsKey("info");
       if (cntrl) {
-        String info = (String) edge.getLeftHalfEdge().getLoop().getFace().getPlanarSubdivision()
-            .getValue("info");
+        String info = (String) edge.getLeftHalfEdge().getLoop().getFace().getPlanarSubdivision().getValue("info");
         if (info.equals("Reinforcement_Bar")) {
-          LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(),
-              this.view, edge);
+          LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(), this.view, edge);
           line.setWidth(3.0f);
           line.setStippled(true);
           line.setColor(new Color(200, 0, 0));
@@ -117,8 +114,7 @@ public class EdgesComposer implements Composable {
         }
       } else {
         if (!edgeVisualizable.getInvisibleList().contains(edge)) {
-          LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(),
-              this.view, edge);
+          LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(), this.view, edge);
           line.setColor(this.edgeVisualizable.getColor());
           ((LineDraw) line).setWidth(this.edgeVisualizable.getWidth());
           ((LineDraw) line).setIntensity(this.edgeVisualizable.getIntensity());
@@ -174,12 +170,11 @@ public class EdgesComposer implements Composable {
     // if (edgeVisualizable.isSelectable()) {
     for (int i = 0; i < edgesDraw.size(); i++) {
       LineDraw draw = edgesDraw.get(i);
-      if (draw.contains(p) & !this.view.getController().getSelectedEdgesList()
-          .contains((Edge) draw.getRepresents())) {
+      if (draw.contains(p) & !this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
         this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
         this.view.getController().getSelections().add((Edge) draw.getRepresents());
-      } else if (draw.contains(p) & this.view.getController().getSelectedEdgesList()
-          .contains((Edge) draw.getRepresents())) {
+      } else if (draw.contains(p)
+          & this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
         this.view.getController().getSelectedEdgesList().remove((Edge) draw.getRepresents());
         this.view.getController().getSelections().remove((Edge) draw.getRepresents());
       }
@@ -195,12 +190,11 @@ public class EdgesComposer implements Composable {
     for (int i = 0; i < edgesDraw.size(); i++) {
       LineDraw draw = edgesDraw.get(i);
 
-      if (draw.contains(p) & !this.view.getController().getSelectedEdgesList()
-          .contains((Edge) draw.getRepresents())) {
+      if (draw.contains(p) & !this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
         this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
         this.view.getController().getSelections().add((Edge) draw.getRepresents());
-      } else if (draw.contains(p) & this.view.getController().getSelectedEdgesList()
-          .contains((Edge) draw.getRepresents())) {
+      } else if (draw.contains(p)
+          & this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
         this.view.getController().getSelectedEdgesList().remove((Edge) draw.getRepresents());
         this.view.getController().getSelections().remove((Edge) draw.getRepresents());
       }

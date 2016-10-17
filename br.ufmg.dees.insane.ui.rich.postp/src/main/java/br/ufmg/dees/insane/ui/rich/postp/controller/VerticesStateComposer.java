@@ -84,8 +84,7 @@ public class VerticesStateComposer implements Composable {
   public VerticesStateComposer(IView view, HalfEdgeDataStructure model) {
     this.view = view;
     this.vertices = model.getVerticesList();
-    this.vertexStateVisualizable = ((PostpViewState) view.getViewState())
-        .getVertexStateVisualizable();
+    this.vertexStateVisualizable = ((PostpViewState) view.getViewState()).getVertexStateVisualizable();
     this.vertexVisualizable = ((PostpViewState) view.getViewState()).getVertexVisualizable();
     this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
   }
@@ -154,8 +153,7 @@ public class VerticesStateComposer implements Composable {
     verticesStateDraw = new ArrayList<Draw>();
     for (int i = 0; i < vertices.size(); i++) {
       Vertex vertex = this.vertices.get(i);
-      if (((PostpController) ((IView) view).getController()).getVisibleVerticesList()
-          .contains(vertex)) {
+      if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().contains(vertex)) {
         IPoint3d coords = vertex.getCoords();
         if ((Double) vertex.getValue(keyX) == null) {
           vertex.setValue(keyX, new Double(0));
@@ -168,14 +166,11 @@ public class VerticesStateComposer implements Composable {
         }
 
         double x = vertex.getCoords().getX()
-            + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue()
-                * meshVisualizable.getXScale();
+            + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
         double y = vertex.getCoords().getY()
-            + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue()
-                * meshVisualizable.getYScale();
+            + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
         double z = vertex.getCoords().getZ()
-            + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue()
-                * meshVisualizable.getZScale();
+            + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
 
         IPoint3d p = new IPoint3d(x, y, z);
         PointDraw pD = new PointDraw(coords, (IView) this.view, new Vertex(vertex.getId(), p));
@@ -207,8 +202,7 @@ public class VerticesStateComposer implements Composable {
     for (int i = 0; i < verticesStateDraw.size(); i++) {
       PointDraw pD = (PointDraw) verticesStateDraw.get(i);
       Vertex v = (Vertex) pD.getRepresents();
-      if (((PostpController) ((IView) view).getController()).getSelectedVerticesList()
-          .contains(v)) {
+      if (((PostpController) ((IView) view).getController()).getSelectedVerticesList().contains(v)) {
         pD.setSelected(true);
         pD.setSize(5);
         pD.setColor(color);
@@ -220,10 +214,9 @@ public class VerticesStateComposer implements Composable {
       }
 
       if (this.getVisualizable().isLabelOn()) {
-        gl.glRasterPos3f((float) (v.getCoords().getX() - delta),
-            (float) (v.getCoords().getY() - delta), (float) (v.getCoords().getZ()));
-        glut.glutBitmapString(vertexVisualizable.getFontOpenGL(),
-            ((Vertex) pD.getRepresents()).getId());
+        gl.glRasterPos3f((float) (v.getCoords().getX() - delta), (float) (v.getCoords().getY() - delta),
+            (float) (v.getCoords().getZ()));
+        glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), ((Vertex) pD.getRepresents()).getId());
       }
 
       if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
@@ -235,8 +228,8 @@ public class VerticesStateComposer implements Composable {
         numberFormat.setMaximumFractionDigits(3);
 
         gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-        glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), "" + "(" + numberFormat.format(x)
-            + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
+        glut.glutBitmapString(vertexVisualizable.getFontOpenGL(),
+            "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
       }
     }
   }

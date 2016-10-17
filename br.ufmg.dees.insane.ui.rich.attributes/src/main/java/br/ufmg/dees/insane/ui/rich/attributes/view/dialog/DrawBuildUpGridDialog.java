@@ -144,8 +144,7 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
     panelVertex = new JPanel();
     panelVertex.setLayout(null);
     panelVertex.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDGVertex"),
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelVertex.setBounds(5, 5, 150, 100);
     getContentPane().add(panelVertex);
 
@@ -194,9 +193,8 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
     // panel distances
     panelDistances = new JPanel();
     panelDistances.setLayout(null);
-    panelDistances.setBorder(BorderFactory.createTitledBorder(null,
-        bundle.getString("dlgDGPanelDist"), TitledBorder.DEFAULT_JUSTIFICATION,
-        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panelDistances.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDGPanelDist"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelDistances.setBounds(160, 5, 165, 50);
     getContentPane().add(panelDistances);
 
@@ -232,8 +230,7 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
     panelSubdivisions = new JPanel();
     panelSubdivisions.setLayout(null);
     panelSubdivisions.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDGSub"),
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelSubdivisions.setBounds(160, 55, 165, 50);
     getContentPane().add(panelSubdivisions);
 
@@ -307,8 +304,8 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
           create();
           initAttributtes();
         } else {
-          JOptionPane.showMessageDialog(owner, bundle.getString("dlgDGError1")
-              + bundle.getString("dlgDGError2") + bundle.getString("dlgDGError3"),
+          JOptionPane.showMessageDialog(owner,
+              bundle.getString("dlgDGError1") + bundle.getString("dlgDGError2") + bundle.getString("dlgDGError3"),
               bundle.getString("dlgDGError"), 2);
         }
 

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -54,171 +55,180 @@ import javax.swing.ListSelectionModel;
 
 /**
  * An abstract class extending JDialog representing a dialog on screen.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 28 July 2009
  */
-public class ChooseAnalysisModelDialog extends JDialog implements ActionListener { 
+public class ChooseAnalysisModelDialog extends JDialog implements ActionListener {
 
-	private static final long			serialVersionUID = 1L;
-	public static final int				OK_OPTION = 0;
-    public static final int 			CANCEL_OPTION = 1;
-    private JButton 					btnOk, btnCancel;
-    private Container 					container;
-	private /*InternalInterfaceUnidimensionalMesh*/InternalInterfaceMesh	intFrame;
-	private InsaneInterface				frame;
-	private String						gAnModelChoosed;
-	private ResourceBundle				bundle;
-	private final int 					w;
-	private JList<String>				anModelList;
-	private Combinable					combinable;
+  private static final long serialVersionUID = 1L;
+  public static final int OK_OPTION = 0;
+  public static final int CANCEL_OPTION = 1;
+  private JButton btnOk, btnCancel;
+  private Container container;
+  private /* InternalInterfaceUnidimensionalMesh */InternalInterfaceMesh intFrame;
+  private InsaneInterface frame;
+  private String gAnModelChoosed;
+  private ResourceBundle bundle;
+  private final int w;
+  private JList<String> anModelList;
+  private Combinable combinable;
 
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterfaceMesh
-	 */
-	public ChooseAnalysisModelDialog(/*InternalInterfaceUnidimensionalMesh*/InternalInterfaceMesh parent) {
-		this.intFrame = parent;
-		this.frame = (InsaneInterface) intFrame.getOwner();
-		this.combinable = intFrame.getCombinable();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getOwner().getLocale());
-    	this.w = 450;
-    	this.init();
-    	this.setDimensionComponent(this, new Dimension(w, 260));
-    	this.setLocationRelativeTo(frame); 
-    	this.setResizable(false);
-        this.setModal(true);
-        this.validate();
-	}
-	
-	/**
-	 * Default constructor.
-	 * @param intFrame The InternalInterfaceMesh
-	 * @param combinable The combinable
-	 */
-	public ChooseAnalysisModelDialog(InternalInterface intFrame, Combinable combinable) {
-		this.intFrame = (InternalInterfaceMesh) intFrame;
-		this.frame = (InsaneInterface) intFrame.getOwner();
-		this.combinable = combinable;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getOwner().getLocale());
-    	this.w = 450;
-    	this.init();
-    	this.setDimensionComponent(this, new Dimension(w, 260));
-    	this.setLocationRelativeTo(frame); 
-    	this.setResizable(false);
-        this.setModal(true);
-        this.validate();
-	}
-	
-    /** Initializes the components of the dialog. */
-    public void init() {    	
-    	this.setTitle(bundle.getString("dlgAnalysis_msg0"));
-    	Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);		
-    	container = getContentPane();
-        container.add(BorderLayout.CENTER, getAnalysisTypePanel());
-        container.add(BorderLayout.SOUTH, getPanelButtons());
-    }
-    
-    /** 
-     * Returns the loading column 1 panel.
-     * @return loadingColumn1Panel
-     */
-    private JPanel getAnalysisTypePanel() {
-    	Dimension dimAnalysisPanel  = new Dimension(w, 190);
-    	Dimension dimScrollPanel    = new Dimension(w - 20, 170);
-    	
-    	JPanel anTypePanel = new JPanel();
-    	anTypePanel.setLayout(new BoxLayout(anTypePanel, BoxLayout.Y_AXIS));
-    	anTypePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg301")));
-  		this.setDimensionComponent(anTypePanel, dimAnalysisPanel);
-  		
-  		anModelList = new JList<String>();
-  		anModelList.setListData(combinable.getAnalysisModelTypes());
-  		anModelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-  		anModelList.setSelectedIndex(0);
-  		anModelList.setVisibleRowCount(6);
-  		anModelList.setFixedCellHeight(20);
-  		anModelList.setAutoscrolls(true);
-  		anModelList.setForeground(Color.green);
-  		anModelList.setBackground(Color.black);
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceMesh
+   */
+  public ChooseAnalysisModelDialog(/* InternalInterfaceUnidimensionalMesh */InternalInterfaceMesh parent) {
+    this.intFrame = parent;
+    this.frame = (InsaneInterface) intFrame.getOwner();
+    this.combinable = intFrame.getCombinable();
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+        intFrame.getOwner().getLocale());
+    this.w = 450;
+    this.init();
+    this.setDimensionComponent(this, new Dimension(w, 260));
+    this.setLocationRelativeTo(frame);
+    this.setResizable(false);
+    this.setModal(true);
+    this.validate();
+  }
 
-  		JScrollPane scrollPanel = new JScrollPane(anModelList);
-  		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
-  		scrollPanel.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-  		this.setDimensionComponent(scrollPanel, dimScrollPanel);
+  /**
+   * Default constructor.
+   * 
+   * @param intFrame The InternalInterfaceMesh
+   * @param combinable The combinable
+   */
+  public ChooseAnalysisModelDialog(InternalInterface intFrame, Combinable combinable) {
+    this.intFrame = (InternalInterfaceMesh) intFrame;
+    this.frame = (InsaneInterface) intFrame.getOwner();
+    this.combinable = combinable;
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+        intFrame.getOwner().getLocale());
+    this.w = 450;
+    this.init();
+    this.setDimensionComponent(this, new Dimension(w, 260));
+    this.setLocationRelativeTo(frame);
+    this.setResizable(false);
+    this.setModal(true);
+    this.validate();
+  }
 
-  		anTypePanel.add(scrollPanel);
-  		
-  		return anTypePanel;
-    }  	
-    
-    /**
-     * @return panelButtons
-     */
-    private JPanel getPanelButtons() {
-    	Dimension dimButtons = new Dimension(100, 25);
-    	
-        JPanel panelButtons = new JPanel();
-	    this.setDimensionComponent(panelButtons, new Dimension(w, 35));
-        panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
-        
-        btnOk = new JButton(bundle.getString("btnOk"));
-        this.setDimensionComponent(btnOk, dimButtons);
-        btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
-		btnOk.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent event) {
-				combinable.setAnalysisModel((String) anModelList.getSelectedValue());
-				dispose();
-			}
-		});
-	
-        btnCancel = new JButton(bundle.getString("btnCancel"));
-        this.setDimensionComponent(btnCancel, dimButtons);
-		btnCancel.setFont(new Font("Arial", Font.PLAIN, 11));
-		btnCancel.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent event) {
-				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("btnCancel"));
-				dispose();
-			}
-		});
+  /** Initializes the components of the dialog. */
+  public void init() {
+    this.setTitle(bundle.getString("dlgAnalysis_msg0"));
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
+    container = getContentPane();
+    container.add(BorderLayout.CENTER, getAnalysisTypePanel());
+    container.add(BorderLayout.SOUTH, getPanelButtons());
+  }
 
-        panelButtons.add(btnOk);
-        panelButtons.add(btnCancel);
-        
-    	return panelButtons;
-    }   
- 	
-    /** {@inheritDoc} */
-    public void actionPerformed(ActionEvent e) { }
-    
-    /** 
-     * Sets the dimensions for the components.
-     * @param comp the component that will be dimensioned.
-     * @param dim the value of dimension.
-     */
-    private void setDimensionComponent(Component comp, Dimension dim) {
-    	comp.setSize(dim);
-    	comp.setPreferredSize(dim);
-    	comp.setMinimumSize(dim);
-    	comp.setMaximumSize(dim);
-    }
+  /**
+   * Returns the loading column 1 panel.
+   * 
+   * @return loadingColumn1Panel
+   */
+  private JPanel getAnalysisTypePanel() {
+    Dimension dimAnalysisPanel = new Dimension(w, 190);
+    Dimension dimScrollPanel = new Dimension(w - 20, 170);
 
-	/**
-	 * Returns a string to identifies the analysis type.
-	 * @return the globalAnModelType
-	 */
-	public String getAnalysisTypeId() {
-		return gAnModelChoosed;
-	}
-	
-	/**
-	 * Returns the combinable.
-	 * @return the combinable
-	 */
-	public Combinable getCombinable() {
-		return combinable;
-	}
-	
-	
+    JPanel anTypePanel = new JPanel();
+    anTypePanel.setLayout(new BoxLayout(anTypePanel, BoxLayout.Y_AXIS));
+    anTypePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg301")));
+    this.setDimensionComponent(anTypePanel, dimAnalysisPanel);
+
+    anModelList = new JList<String>();
+    anModelList.setListData(combinable.getAnalysisModelTypes());
+    anModelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    anModelList.setSelectedIndex(0);
+    anModelList.setVisibleRowCount(6);
+    anModelList.setFixedCellHeight(20);
+    anModelList.setAutoscrolls(true);
+    anModelList.setForeground(Color.green);
+    anModelList.setBackground(Color.black);
+
+    JScrollPane scrollPanel = new JScrollPane(anModelList);
+    scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
+    scrollPanel.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+    this.setDimensionComponent(scrollPanel, dimScrollPanel);
+
+    anTypePanel.add(scrollPanel);
+
+    return anTypePanel;
+  }
+
+  /**
+   * @return panelButtons
+   */
+  private JPanel getPanelButtons() {
+    Dimension dimButtons = new Dimension(100, 25);
+
+    JPanel panelButtons = new JPanel();
+    this.setDimensionComponent(panelButtons, new Dimension(w, 35));
+    panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
+
+    btnOk = new JButton(bundle.getString("btnOk"));
+    this.setDimensionComponent(btnOk, dimButtons);
+    btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
+    btnOk.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
+        combinable.setAnalysisModel((String) anModelList.getSelectedValue());
+        dispose();
+      }
+    });
+
+    btnCancel = new JButton(bundle.getString("btnCancel"));
+    this.setDimensionComponent(btnCancel, dimButtons);
+    btnCancel.setFont(new Font("Arial", Font.PLAIN, 11));
+    btnCancel.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
+        ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("btnCancel"));
+        dispose();
+      }
+    });
+
+    panelButtons.add(btnOk);
+    panelButtons.add(btnCancel);
+
+    return panelButtons;
+  }
+
+  /** {@inheritDoc} */
+  public void actionPerformed(ActionEvent e) {
+  }
+
+  /**
+   * Sets the dimensions for the components.
+   * 
+   * @param comp the component that will be dimensioned.
+   * @param dim the value of dimension.
+   */
+  private void setDimensionComponent(Component comp, Dimension dim) {
+    comp.setSize(dim);
+    comp.setPreferredSize(dim);
+    comp.setMinimumSize(dim);
+    comp.setMaximumSize(dim);
+  }
+
+  /**
+   * Returns a string to identifies the analysis type.
+   * 
+   * @return the globalAnModelType
+   */
+  public String getAnalysisTypeId() {
+    return gAnModelChoosed;
+  }
+
+  /**
+   * Returns the combinable.
+   * 
+   * @return the combinable
+   */
+  public Combinable getCombinable() {
+    return combinable;
+  }
 
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.controller;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
@@ -114,19 +115,16 @@ public class VerticesComposer implements Composable {
       visiblePointsDrawList = pointsDrawList;
     } else {
       for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
-        if (!vertexVisualizable.getInvisibleList()
-            .contains(controller.getSelectedVerticesList().get(i))) {
+        if (!vertexVisualizable.getInvisibleList().contains(controller.getSelectedVerticesList().get(i))) {
           if (controller.getSelectedVerticesList().get(i).isCtrlVertex()) {
             if (vertexVisualizable.isCtrlPtsOn()) {
               IPoint3d coords = controller.getSelectedVerticesList().get(i).getCoords();
-              PointDraw pD = new PointDraw(coords, this.view,
-                  controller.getSelectedVerticesList().get(i));
+              PointDraw pD = new PointDraw(coords, this.view, controller.getSelectedVerticesList().get(i));
               visiblePointsDrawList.add(pD);
             }
           } else {
             IPoint3d coords = controller.getSelectedVerticesList().get(i).getCoords();
-            PointDraw pD = new PointDraw(coords, this.view,
-                controller.getSelectedVerticesList().get(i));
+            PointDraw pD = new PointDraw(coords, this.view, controller.getSelectedVerticesList().get(i));
             visiblePointsDrawList.add(pD);
           }
         }
@@ -142,8 +140,7 @@ public class VerticesComposer implements Composable {
 
       for (int i = 0; i < pointsDrawList.size(); i++) {
         PointDraw draw = pointsDrawList.get(i);
-        if (draw.contains(p)
-            & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+        if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
         } // end of "if"
       } // end of "for"
@@ -157,11 +154,9 @@ public class VerticesComposer implements Composable {
 
       for (int i = 0; i < pointsDrawList.size(); i++) {
         PointDraw draw = pointsDrawList.get(i);
-        if (draw.contains(p)
-            & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+        if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-        } else if (draw.contains(p)
-            & controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+        } else if (draw.contains(p) & controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().remove((Vertex) draw.getRepresents());
         }
       } // end of "for"
@@ -246,8 +241,7 @@ public class VerticesComposer implements Composable {
 
           gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
           glut.glutBitmapString(vertexVisualizable.getFontOpenGL(),
-              "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", "
-                  + numberFormat.format(z) + ")");
+              "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
 
         }
       }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.full;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
@@ -44,89 +45,91 @@ import java.text.DecimalFormat;
 
 /**
  * This command load the post-processor module.
+ * 
  * @author Samuel Penna & Pitangueira, Roque
  * @since 08/02/2008
  */
 
 public class PostProcessorCommand implements Command {
 
-	private InsaneInterface frame;
-	private DecimalFormat fmt = new DecimalFormat();
+  private InsaneInterface frame;
+  private DecimalFormat fmt = new DecimalFormat();
 
-	/**
-	 * This constructor receives frame.
-	 * @param owner The owner InsaneInterface
-	 */
-	public PostProcessorCommand(InsaneInterface owner) {
-		this.frame = owner;
-		fmt.applyPattern("00");
-	}
+  /**
+   * This constructor receives frame.
+   * 
+   * @param owner The owner InsaneInterface
+   */
+  public PostProcessorCommand(InsaneInterface owner) {
+    this.frame = owner;
+    fmt.applyPattern("00");
+  }
 
-	/**
-	 * Makes the model.
-	 */
-	public void execute() {
-		frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_POSTPROCESSOR);
-		
-		Solution solution = ((InternalInterfaceAttributes) frame.getActiveInternalFrame()).getSolution();
-		
-		String path = ((InsaneInternalInterface) frame.getActiveInternalFrame()).getPath();
-		String modelName = ((InsaneInternalInterface) frame.getActiveInternalFrame()).getModelName();
-		int q = ((InternalInterfaceAttributes) frame.getActiveFrame()).getCurrentProcessing();
+  /**
+   * Makes the model.
+   */
+  public void execute() {
+    frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_POSTPROCESSOR);
 
-		String m = "";
-		if (modelName.contains(".")) {
-			m = modelName.substring(0, modelName.indexOf("."));
-		} else {
-			m = modelName;
-		}
+    Solution solution = ((InternalInterfaceAttributes) frame.getActiveInternalFrame()).getSolution();
 
-		m += "-Processing-" + String.valueOf(fmt.format(q));
-		
-		path += File.separator + "Processing-" + fmt.format(q) + File.separator + "RESULTS";
+    String path = ((InsaneInternalInterface) frame.getActiveInternalFrame()).getPath();
+    String modelName = ((InsaneInternalInterface) frame.getActiveInternalFrame()).getModelName();
+    int q = ((InternalInterfaceAttributes) frame.getActiveFrame()).getCurrentProcessing();
 
-		if (solution instanceof StaticEquilibriumPath) {
-			m = m + "-STEP-000";
-		}
-		if (solution instanceof DynamicEquilibriumPath) {
-			m = m + "-STEP-000";
-		}
-		if (solution instanceof SteadyState || solution instanceof BemSteadyState) {
-			m = m + "-LOAD_COMBINATION-001";
-		}
-		if (solution instanceof ModalVibration) {
-			m = m + "-MODE-001";
-		}
-		if (solution instanceof GlobalLocal) {
-			m = m + "-LOAD_COMBINATION-001";
-		}
-			
-		LoadXMLFileDialog dlg = new LoadXMLFileDialog(this.frame, path, m);
+    String m = "";
+    if (modelName.contains(".")) {
+      m = modelName.substring(0, modelName.indexOf("."));
+    } else {
+      m = modelName;
+    }
 
-		if (solution instanceof StaticEquilibriumPath) {
-			dlg.stepsApprovedPerform();
-		}
-		if (solution instanceof DynamicEquilibriumPath) {
-			dlg.stepsApprovedPerform();
-		}
-		if (solution instanceof SteadyState || solution instanceof BemSteadyState) {
-			dlg.loadCombinationApprovedPerform();
-		}
-		if (solution instanceof ModalVibration) {
-			dlg.modesApprovedPerform();
-		}
-		if (solution instanceof GlobalLocal) {
-			dlg.loadCombinationApprovedPerform();
-		}
+    m += "-Processing-" + String.valueOf(fmt.format(q));
 
-	}
+    path += File.separator + "Processing-" + fmt.format(q) + File.separator + "RESULTS";
 
-	/** {@inheritDoc} */
-	public void undo() {
-	}
+    if (solution instanceof StaticEquilibriumPath) {
+      m = m + "-STEP-000";
+    }
+    if (solution instanceof DynamicEquilibriumPath) {
+      m = m + "-STEP-000";
+    }
+    if (solution instanceof SteadyState || solution instanceof BemSteadyState) {
+      m = m + "-LOAD_COMBINATION-001";
+    }
+    if (solution instanceof ModalVibration) {
+      m = m + "-MODE-001";
+    }
+    if (solution instanceof GlobalLocal) {
+      m = m + "-LOAD_COMBINATION-001";
+    }
 
-	/** {@inheritDoc} */
-	public void redo() {
-	}
+    LoadXMLFileDialog dlg = new LoadXMLFileDialog(this.frame, path, m);
+
+    if (solution instanceof StaticEquilibriumPath) {
+      dlg.stepsApprovedPerform();
+    }
+    if (solution instanceof DynamicEquilibriumPath) {
+      dlg.stepsApprovedPerform();
+    }
+    if (solution instanceof SteadyState || solution instanceof BemSteadyState) {
+      dlg.loadCombinationApprovedPerform();
+    }
+    if (solution instanceof ModalVibration) {
+      dlg.modesApprovedPerform();
+    }
+    if (solution instanceof GlobalLocal) {
+      dlg.loadCombinationApprovedPerform();
+    }
+
+  }
+
+  /** {@inheritDoc} */
+  public void undo() {
+  }
+
+  /** {@inheritDoc} */
+  public void redo() {
+  }
 
 }

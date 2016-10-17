@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.full;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
@@ -63,8 +64,7 @@ public class NewJOGLFrameModelCommand implements Command {
    */
   public NewJOGLFrameModelCommand(InsaneInterface parent) {
     this.parent = parent;
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
-        parent.getLocale());
+    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", parent.getLocale());
   }
 
   /**
@@ -96,8 +96,8 @@ public class NewJOGLFrameModelCommand implements Command {
       if (optionButton == JFileChooser.APPROVE_OPTION) {
         File file = fileChooser.getSelectedFile();
         if (file.exists() && file.isFile() && file.canRead()) {
-          JOptionPane.showMessageDialog(parent, bundle.getString("dlgModelName_msg7"),
-              bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
+          JOptionPane.showMessageDialog(parent, bundle.getString("dlgModelName_msg7"), bundle.getString("dlgErrorMsg"),
+              JOptionPane.ERROR_MESSAGE);
         } else {
           String modelName = fileChooser.getSelectedFile().getName();
           String path = fileChooser.getSelectedFile().getPath();
@@ -140,8 +140,7 @@ public class NewJOGLFrameModelCommand implements Command {
         File modelFile = new File(path);
         modelFile.mkdir();
 
-        FileOutputStream serialStream = new FileOutputStream(
-            path + File.separator + label + ".igeo");
+        FileOutputStream serialStream = new FileOutputStream(path + File.separator + label + ".igeo");
         ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
         HalfEdgeDataStructure dataStructure = ((IView) parent.getView()).getController().getModel();
@@ -154,8 +153,7 @@ public class NewJOGLFrameModelCommand implements Command {
         stream.close();
       } catch (Exception exc) {
         Toolkit.getDefaultToolkit().beep();
-        JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message",
-            JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
       }
     }
   }

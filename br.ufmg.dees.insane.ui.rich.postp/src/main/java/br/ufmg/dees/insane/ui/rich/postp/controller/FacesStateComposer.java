@@ -190,8 +190,7 @@ public class FacesStateComposer implements Composable {
             this.faceOnMeshStateDraw.add(draw);
           }
         } else {
-          LineDraw line = new LineDraw(deformedFacePoints.get(0).getCoords(),
-              deformedFacePoints.get(1).getCoords());
+          LineDraw line = new LineDraw(deformedFacePoints.get(0).getCoords(), deformedFacePoints.get(1).getCoords());
           line.setColor(new Color(0, 0, 255));
           this.faceOnMeshStateDraw2.add(line);
         }
@@ -283,8 +282,7 @@ public class FacesStateComposer implements Composable {
             this.faceOnMeshStateDraw.add(draw);
           }
         } else {
-          LineDraw line = new LineDraw(deformedFacePoints.get(0).getCoords(),
-              deformedFacePoints.get(1).getCoords());
+          LineDraw line = new LineDraw(deformedFacePoints.get(0).getCoords(), deformedFacePoints.get(1).getCoords());
           line.setColor(new Color(0, 0, 255));
           this.faceOnMeshStateDraw2.add(line);
         }
@@ -582,8 +580,7 @@ public class FacesStateComposer implements Composable {
      * @param outData Object[] outData
      * @param polygonData the polygonData
      */
-    public void combineData(double[] coords, Object[] data, float[] weight, Object[] outData,
-        Object polygonData) {
+    public void combineData(double[] coords, Object[] data, float[] weight, Object[] outData, Object polygonData) {
 
     }
 

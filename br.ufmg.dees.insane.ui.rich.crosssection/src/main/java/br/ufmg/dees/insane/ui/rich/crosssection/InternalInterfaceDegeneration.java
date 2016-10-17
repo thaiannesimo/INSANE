@@ -80,8 +80,8 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
   // Menu Draw Beam
   private static JMenu menuDrawB = new JMenu();
 
-  private static CmdMenu drawUniversalBeamM = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+  private static CmdMenu drawUniversalBeamM = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
   private static CmdMenu drawTBeamM = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionT.gif")));
   private static CmdMenu drawLBeamM = new CmdMenu(
@@ -92,8 +92,8 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
   // Draw Tool Bar Beam
   private static JToolBar drawBToolBar = new JToolBar();
 
-  private static CmdButton drawUniversalBeamCommand = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+  private static CmdButton drawUniversalBeamCommand = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
   private static CmdButton drawTBeamCommand = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionT.gif")));
   private static CmdButton drawLBeamCommand = new CmdButton(
@@ -266,8 +266,8 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
   }
 
   /**
-   * Makes the ToolBar Xml with its components.
-   * {@inheritDoc}
+   * Makes the ToolBar Xml with its components. {@inheritDoc}
+   * 
    * @return fileToolBar
    */
   @Override

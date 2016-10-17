@@ -63,10 +63,8 @@ public class ImportDegenerationFromFileCommand implements Command {
 
   private InternalInterface parent;
   private JFileChooser fileChooser = new JFileChooser();
-  private final ExtensionFileFilter filter = new ExtensionFileFilter("icss",
-      "INSANE-CROSSECTION Files");
-  private final ExtensionFileFilter filter2 = new ExtensionFileFilter("idcs",
-      "INSANE-DISCRETECROSSECTION Files");
+  private final ExtensionFileFilter filter = new ExtensionFileFilter("icss", "INSANE-CROSSECTION Files");
+  private final ExtensionFileFilter filter2 = new ExtensionFileFilter("idcs", "INSANE-DISCRETECROSSECTION Files");
   private boolean validFile;
 
   /**
@@ -96,8 +94,8 @@ public class ImportDegenerationFromFileCommand implements Command {
           validFile = true;
         } else {
           JOptionPane.showMessageDialog(parent,
-              "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.",
-              "Error Message", JOptionPane.ERROR_MESSAGE);
+              "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message",
+              JOptionPane.ERROR_MESSAGE);
         }
       } else {
         return;
@@ -105,14 +103,12 @@ public class ImportDegenerationFromFileCommand implements Command {
     }
     Object objAux = new Object();
     try {
-      ObjectInputStream stream = new ObjectInputStream(
-          new FileInputStream(fileChooser.getSelectedFile()));
+      ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
       objAux = stream.readObject();
       stream.close();
     } catch (Exception exc) {
       Toolkit.getDefaultToolkit().beep();
-      JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message",
-          JOptionPane.ERROR_MESSAGE);
+      JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
     }
 
     if (objAux instanceof CrossSectionFile) {
@@ -123,12 +119,10 @@ public class ImportDegenerationFromFileCommand implements Command {
       ModelList.getModelList().put(model.getLabel(), model);
       InternalInterfaceCrossSection intFrame = new InternalInterfaceCrossSection();
       intFrame.validate();
-      ((CrossSectionView) intFrame.getView())
-          .setViewState(((CrossSectionFile) objAux).getViewState());
-      ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView())
-          .getController()).setCrossSection(model);
-      ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView())
-          .getController()).init();
+      ((CrossSectionView) intFrame.getView()).setViewState(((CrossSectionFile) objAux).getViewState());
+      ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController())
+          .setCrossSection(model);
+      ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController()).init();
       intFrame.setTitle(model.getLabel());
       intFrame.setCombinable(parent.getCombinable());
       ArrayList<String> keys = ((CrossSectionFile) objAux).getCombinable().getMaterialsKeys();
@@ -154,13 +148,11 @@ public class ImportDegenerationFromFileCommand implements Command {
       InternalInterfaceDiscreteCrossSection intFrame = new InternalInterfaceDiscreteCrossSection();
       intFrame.validate();
 
-      ((DiscreteCrossSectionView) intFrame.getView())
-          .setViewState(((DiscreteCrossSectionFile) objAux).getViewState());
+      ((DiscreteCrossSectionView) intFrame.getView()).setViewState(((DiscreteCrossSectionFile) objAux).getViewState());
       intFrame.setModel(model);
       intFrame.setTitle(model.getLabel());
       intFrame.setCombinable(((DiscreteCrossSectionFile) objAux).getCombinable());
-      ArrayList<String> keys = ((DiscreteCrossSectionFile) objAux).getCombinable()
-          .getMaterialsKeys();
+      ArrayList<String> keys = ((DiscreteCrossSectionFile) objAux).getCombinable().getMaterialsKeys();
 
       for (int i = 0; i < keys.size(); i++) {
         intFrame.getCombinable().getMaterialsMap().put(keys.get(i),

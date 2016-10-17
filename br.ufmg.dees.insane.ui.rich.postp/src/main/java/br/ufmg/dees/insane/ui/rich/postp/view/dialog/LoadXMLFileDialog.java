@@ -159,9 +159,8 @@ public final class LoadXMLFileDialog extends JDialog {
     // ***StepConut panel***
     JPanel stepCountPane = new JPanel();
     stepCountPane.setLayout(null);
-    stepCountPane.setBorder(
-        BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Step Control"),
-            BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+    stepCountPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Step Control"),
+        BorderFactory.createEmptyBorder(2, 2, 2, 2)));
     stepCountPane.setBounds(0, 0, 355, 90);
     mainPanel.add(stepCountPane);
 
@@ -312,8 +311,7 @@ public final class LoadXMLFileDialog extends JDialog {
             message += "Couldn't open file!\n";
             message += "There are no STPES to load!\n";
             message += "Use ''import command'' or set STEPS files!";
-            JOptionPane.showMessageDialog(owner, message, "Error Message",
-                JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(owner, message, "Error Message", JOptionPane.ERROR_MESSAGE);
             close();
           }
           setPath.setLastFolderPath(path);
@@ -335,8 +333,7 @@ public final class LoadXMLFileDialog extends JDialog {
    * Err Message.
    */
   public void pathErrMessage() {
-    JOptionPane.showMessageDialog(this, "No path was found!", "Error Message",
-        JOptionPane.ERROR_MESSAGE);
+    JOptionPane.showMessageDialog(this, "No path was found!", "Error Message", JOptionPane.ERROR_MESSAGE);
   }
 
   /**
@@ -544,12 +541,12 @@ public final class LoadXMLFileDialog extends JDialog {
       DecimalFormat fmt = new DecimalFormat();
       fmt.applyPattern("000");
 
-      int indexName = Integer.parseInt(name.substring(name.indexOf("LOAD_COMBINATION-") + 17,
-          name.indexOf("LOAD_COMBINATION-") + 20));
-      int cont = Integer.parseInt(name.substring(name.indexOf("LOAD_COMBINATION-") + 17,
-          name.indexOf("LOAD_COMBINATION-") + 20));
-      int loadCont = Integer.parseInt(name.substring(name.indexOf("LOAD_COMBINATION-") + 17,
-          name.indexOf("LOAD_COMBINATION-") + 20));
+      int indexName = Integer
+          .parseInt(name.substring(name.indexOf("LOAD_COMBINATION-") + 17, name.indexOf("LOAD_COMBINATION-") + 20));
+      int cont = Integer
+          .parseInt(name.substring(name.indexOf("LOAD_COMBINATION-") + 17, name.indexOf("LOAD_COMBINATION-") + 20));
+      int loadCont = Integer
+          .parseInt(name.substring(name.indexOf("LOAD_COMBINATION-") + 17, name.indexOf("LOAD_COMBINATION-") + 20));
       postpModel = new PostpModel();
       postpModel.setLabel(name.replaceAll("-LOAD_COMBINATION-" + fmt.format(indexName), ""));
 
@@ -609,8 +606,7 @@ public final class LoadXMLFileDialog extends JDialog {
 
           loadCont = loadCont + PersistenceAsXML.getPrintSteps();
 
-          loadDialog.getScrollPane().getVerticalScrollBar()
-              .setValue(loadDialog.getTextArea().getHeight() - 1);
+          loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
           loadDialog.getTextArea().append("  " + aux + "\n");
           loadDialog.getTextArea().repaint();
         }
@@ -640,15 +636,13 @@ public final class LoadXMLFileDialog extends JDialog {
           loadCont += (int) stepField.getValue();
           // }
 
-          loadDialog.getScrollPane().getVerticalScrollBar()
-              .setValue(loadDialog.getTextArea().getHeight() - 1);
+          loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
           loadDialog.getTextArea().append("  " + aux + "\n");
           loadDialog.getTextArea().repaint();
         }
 
       }
-      postpModel
-          .setLabel(name.replaceAll("-LOAD_COMBINATION-" + fmt.format(indexName) + ".xml", ""));
+      postpModel.setLabel(name.replaceAll("-LOAD_COMBINATION-" + fmt.format(indexName) + ".xml", ""));
 
       LoadingSplashScreen.getInstance().finish();
 
@@ -663,8 +657,7 @@ public final class LoadXMLFileDialog extends JDialog {
 
       loadDialog.dispose();
 
-      ((PostpViewState) intFrame.getView().getViewState())
-          .setPath(fileChooser.getSelectedFile().getPath());
+      ((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
       ((PostpViewState) intFrame.getView().getViewState()).setStepGap((int) stepField.getValue());
 
       // check if exists a model with the same name
@@ -718,12 +711,9 @@ public final class LoadXMLFileDialog extends JDialog {
       DecimalFormat fmt = new DecimalFormat();
       fmt.applyPattern("000");
 
-      int indexName = Integer
-          .parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
-      int cont = Integer
-          .parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
-      int loadCont = Integer
-          .parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
+      int indexName = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
+      int cont = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
+      int loadCont = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
       postpModel = new PostpModel();
       postpModel.setLabel(name.replaceAll("-STEP-" + fmt.format(indexName), ""));
 
@@ -783,8 +773,7 @@ public final class LoadXMLFileDialog extends JDialog {
 
           loadCont = loadCont + PersistenceAsXML.getPrintSteps();
 
-          loadDialog.getScrollPane().getVerticalScrollBar()
-              .setValue(loadDialog.getTextArea().getHeight() - 1);
+          loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
           loadDialog.getTextArea().append("  " + aux + "\n");
           loadDialog.getTextArea().repaint();
         }
@@ -814,8 +803,7 @@ public final class LoadXMLFileDialog extends JDialog {
           loadCont += (int) stepField.getValue();
           // }
 
-          loadDialog.getScrollPane().getVerticalScrollBar()
-              .setValue(loadDialog.getTextArea().getHeight() - 1);
+          loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
           loadDialog.getTextArea().append("  " + aux + "\n");
           loadDialog.getTextArea().repaint();
         }
@@ -837,8 +825,7 @@ public final class LoadXMLFileDialog extends JDialog {
 
       loadDialog.dispose();
 
-      ((PostpViewState) intFrame.getView().getViewState())
-          .setPath(fileChooser.getSelectedFile().getPath());
+      ((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
       ((PostpViewState) intFrame.getView().getViewState()).setStepGap((int) stepField.getValue());
 
       // check if exists a model with the same name
@@ -906,12 +893,9 @@ public final class LoadXMLFileDialog extends JDialog {
       DecimalFormat fmt = new DecimalFormat();
       fmt.applyPattern("000");
 
-      int indexName = Integer
-          .parseInt(name.substring(name.indexOf("MODE-") + 5, name.indexOf("MODE-") + 8));
-      int cont = Integer
-          .parseInt(name.substring(name.indexOf("MODE-") + 5, name.indexOf("MODE-") + 8));
-      int loadCont = Integer
-          .parseInt(name.substring(name.indexOf("MODE-") + 5, name.indexOf("MODE-") + 8));
+      int indexName = Integer.parseInt(name.substring(name.indexOf("MODE-") + 5, name.indexOf("MODE-") + 8));
+      int cont = Integer.parseInt(name.substring(name.indexOf("MODE-") + 5, name.indexOf("MODE-") + 8));
+      int loadCont = Integer.parseInt(name.substring(name.indexOf("MODE-") + 5, name.indexOf("MODE-") + 8));
       postpModel = new PostpModel();
       postpModel.setLabel(name.replaceAll("-MODE-" + fmt.format(indexName), ""));
 
@@ -971,8 +955,7 @@ public final class LoadXMLFileDialog extends JDialog {
 
           loadCont = loadCont + PersistenceAsXML.getPrintSteps();
 
-          loadDialog.getScrollPane().getVerticalScrollBar()
-              .setValue(loadDialog.getTextArea().getHeight() - 1);
+          loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
           loadDialog.getTextArea().append("  " + aux + "\n");
           loadDialog.getTextArea().repaint();
         }
@@ -1002,8 +985,7 @@ public final class LoadXMLFileDialog extends JDialog {
           loadCont += (int) stepField.getValue();
           // }
 
-          loadDialog.getScrollPane().getVerticalScrollBar()
-              .setValue(loadDialog.getTextArea().getHeight() - 1);
+          loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
           loadDialog.getTextArea().append("  " + aux + "\n");
           loadDialog.getTextArea().repaint();
         }
@@ -1025,8 +1007,7 @@ public final class LoadXMLFileDialog extends JDialog {
 
       loadDialog.dispose();
 
-      ((PostpViewState) intFrame.getView().getViewState())
-          .setPath(fileChooser.getSelectedFile().getPath());
+      ((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
       ((PostpViewState) intFrame.getView().getViewState()).setStepGap((int) stepField.getValue());
 
       // check if exists a model with the same name

@@ -55,8 +55,8 @@ public class ConcentratedAsymmetricMeshConstructor implements Runnable {
    * @param exp The boolean to set the refining method.
    * @param smoothLevel The smooth level.
    */
-  public ConcentratedAsymmetricMeshConstructor(Controller controller,
-      HalfEdgeDataStructure originalDataStructure, boolean exp, double smoothLevel) {
+  public ConcentratedAsymmetricMeshConstructor(Controller controller, HalfEdgeDataStructure originalDataStructure,
+      boolean exp, double smoothLevel) {
     super();
     this.controller = controller;
     this.originalDataStructure = originalDataStructure;
@@ -71,8 +71,8 @@ public class ConcentratedAsymmetricMeshConstructor implements Runnable {
    * @param exp The boolean to set the refining method.
    * @param smoothLevel The smooth level.
    */
-  public ConcentratedAsymmetricMeshConstructor(HalfEdgeDataStructure originalDataStructure,
-      boolean exp, double smoothLevel) {
+  public ConcentratedAsymmetricMeshConstructor(HalfEdgeDataStructure originalDataStructure, boolean exp,
+      double smoothLevel) {
     super();
     this.originalDataStructure = originalDataStructure;
     this.exp = exp;
@@ -142,8 +142,7 @@ public class ConcentratedAsymmetricMeshConstructor implements Runnable {
    */
   public void generateMesh() {
 
-    ConcentratedAsymmetricMesh cam = new ConcentratedAsymmetricMesh(originalDataStructure, exp,
-        smoothLevel);
+    ConcentratedAsymmetricMesh cam = new ConcentratedAsymmetricMesh(originalDataStructure, exp, smoothLevel);
     cam.generateMesh();
     newDataStructure = cam.getNewDataStructure();
 

@@ -197,8 +197,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 
     JPanel elemAnalysisPanel = new JPanel();
     elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    elemAnalysisPanel
-        .setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
+    elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
     this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
 
     JLabel label = new JLabel(intFrame.getFemModel().getAnalysisModelsList().get(0).getLabel());
@@ -278,8 +277,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 
     JPanel procModelPanel = new JPanel();
     procModelPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 0));
-    procModelPanel
-        .setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgProcessor_msg2")));
+    procModelPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgProcessor_msg2")));
     this.setDimensionComponent(procModelPanel, dimProcPanel);
 
     rdbAuto = new JRadioButton();
@@ -323,8 +321,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 
     JPanel solutionCasePanel = new JPanel();
     solutionCasePanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    solutionCasePanel
-        .setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgProcessor_msg1")));
+    solutionCasePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgProcessor_msg1")));
     this.setDimensionComponent(solutionCasePanel, dimSolPanel);
 
     cmbSolutionAnalysis = new JComboBox<String>();
@@ -374,8 +371,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 
     JPanel solutionTypePanel = new JPanel();
     solutionTypePanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    solutionTypePanel
-        .setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgSolution_msg0")));
+    solutionTypePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgSolution_msg0")));
     this.setDimensionComponent(solutionTypePanel, dimSolPanel);
 
     cmbSolutionType = new JComboBox<String>();
@@ -545,8 +541,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 
     JPanel parametersPanel = new JPanel();
     parametersPanel.setLayout(new BoxLayout(parametersPanel, BoxLayout.X_AXIS));
-    parametersPanel
-        .setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgSolution_msg104")));
+    parametersPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgSolution_msg104")));
     this.setDimensionComponent(parametersPanel, dimParPanel);
 
     JLabel lbl1 = new JLabel(bundle.getString("dlgSolution_msg201")); // "End
@@ -796,15 +791,13 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
         this.btnOk.setEnabled(true);
         this.enableSolutionParameters((String) cmbSolutionType.getSelectedItem());
         String msg = bundle.getString("dlgSolution_msg302");
-        JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgInfoMsg"),
-            JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
       } else {
         this.enableSolutionParameters(bundle.getString("dlgSolution_msg1"));
         this.btnOk.setEnabled(false);
         Toolkit.getDefaultToolkit().beep();
         String msg = bundle.getString("dlgSolution_msg301");
-        JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"),
-            JOptionPane.WARNING_MESSAGE);
+        JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
       }
 
     } else if (e.getSource() == btnOk) {
@@ -832,8 +825,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
         validValues = false;
         Toolkit.getDefaultToolkit().beep();
         String msg = bundle.getString("dlgAlertMsg2");
-        JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"),
-            JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
         this.setVisible(false);
       }
 
@@ -904,8 +896,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 
       String msg = bundle.getString("dlgSolution_msg305");
       frame.getStatusBar().addText(msg);
-      JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"),
-          JOptionPane.WARNING_MESSAGE);
+      JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 
       // new ModelLoadingListDialog(intFrame);
     }

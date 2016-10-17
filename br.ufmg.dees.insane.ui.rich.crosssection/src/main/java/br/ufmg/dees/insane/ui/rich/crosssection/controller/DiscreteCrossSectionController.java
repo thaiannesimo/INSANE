@@ -289,8 +289,7 @@ public class DiscreteCrossSectionController extends Controller {
   public Vertex computeBarycenter() {
     ArrayList<Vertex> vList = new ArrayList<Vertex>();
     for (int i = 0; i < this.model.getDiscreteDataStructure().getFacesList().size(); i++) {
-      vList.add(new Vertex("",
-          this.model.getDiscreteDataStructure().getFacesList().get(i).getValue("point")));
+      vList.add(new Vertex("", this.model.getDiscreteDataStructure().getFacesList().get(i).getValue("point")));
     }
 
     this.setBarycenter(ComputationalGeometry.barycentre(vList));

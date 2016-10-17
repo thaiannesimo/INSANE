@@ -40,8 +40,9 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
- * "execute" method fills the current fem model with the data from a XML file in a given file.
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo. Its "execute" method fills the current fem model with the data
+ * from a XML file in a given file.
  * 
  * @author Samuel Penna, Roque Pitangueira
  * @since 19/10/2008
@@ -49,98 +50,100 @@ import javax.swing.JOptionPane;
 
 public class ImportGfemXMLCommand implements Command {
 
-	private InsaneInterface owner;
-	private JFileChooser fileChooser = new JFileChooser();
-	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "INSANE Files");
-	// private PostpModel postpModelMesh;
-	private boolean validFile;
+  private InsaneInterface owner;
+  private JFileChooser fileChooser = new JFileChooser();
+  private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "INSANE Files");
+  // private PostpModel postpModelMesh;
+  private boolean validFile;
 
-	/**
-	 * Creates new ImportXMLCommand and sets the FileFilter of FileChooser.
-	 * 
-	 * @param parent The JFrame parent.
-	 */
-	public ImportGfemXMLCommand(InsaneInterface parent) {
-		this.owner = parent;
-		fileChooser.setFileFilter(filter);
-	}
+  /**
+   * Creates new ImportXMLCommand and sets the FileFilter of FileChooser.
+   * 
+   * @param parent The JFrame parent.
+   */
+  public ImportGfemXMLCommand(InsaneInterface parent) {
+    this.owner = parent;
+    fileChooser.setFileFilter(filter);
+  }
 
-	/**
-	 * The constructor of this class.
-	 * @param parent prent
-	 * @param path path
-	 * @param modelName model label.
-	 */
-	public ImportGfemXMLCommand(InsaneInterface parent, String path, String modelName) {
-		this.owner = parent;
-		this.fileChooser.setFileFilter(filter);
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param parent prent
+   * @param path path
+   * @param modelName model label.
+   */
+  public ImportGfemXMLCommand(InsaneInterface parent, String path, String modelName) {
+    this.owner = parent;
+    this.fileChooser.setFileFilter(filter);
+  }
 
-	/**
-	 * Calls the file chooser an encode the fem model as a XML file.
-	 * 
-	 * @throws Exception
-	 */
-	
-	public void execute() {
-		validFile = false;
-		while (!validFile) {
-			int retVal = fileChooser.showOpenDialog(owner);
-			if (retVal == JFileChooser.APPROVE_OPTION) {
-				// Checks if the file exists and is readable
-				File file = fileChooser.getSelectedFile();
-				if (file.exists() && file.isFile() && file.canRead()) {
-					validFile = true;
-				} else {
-					JOptionPane.showMessageDialog(owner, "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message", JOptionPane.ERROR_MESSAGE);
-				}
-			} else {
-				return;
-			}
-		}
+  /**
+   * Calls the file chooser an encode the fem model as a XML file.
+   * 
+   * @throws Exception
+   */
 
-		PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
-		HalfEdgeDataStructure hemodel = new HalfEdgeDataStructure();
-		try {
-			String pathFile = "";
-			pathFile = fileChooser.getSelectedFile().getAbsolutePath();
+  public void execute() {
+    validFile = false;
+    while (!validFile) {
+      int retVal = fileChooser.showOpenDialog(owner);
+      if (retVal == JFileChooser.APPROVE_OPTION) {
+        // Checks if the file exists and is readable
+        File file = fileChooser.getSelectedFile();
+        if (file.exists() && file.isFile() && file.canRead()) {
+          validFile = true;
+        } else {
+          JOptionPane.showMessageDialog(owner,
+              "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message",
+              JOptionPane.ERROR_MESSAGE);
+        }
+      } else {
+        return;
+      }
+    }
 
-			p.fillInsaneFromFile(pathFile);
-			hemodel = p.getHeModel();
-		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+    PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
+    HalfEdgeDataStructure hemodel = new HalfEdgeDataStructure();
+    try {
+      String pathFile = "";
+      pathFile = fileChooser.getSelectedFile().getAbsolutePath();
 
-		GFEMInternalInterfaceAttributes intFrame = new GFEMInternalInterfaceAttributes();
-		intFrame.setPath(fileChooser.getSelectedFile().getPath());
-		intFrame.setModelName(fileChooser.getSelectedFile().getName());
-		intFrame.validate();
-		
-		PlaneStaticAnalysis combinable = new PlaneStaticAnalysis();
-		combinable.setAnalysisModel("PlaneStress");
-		intFrame.setCombinable(combinable);
-		
-		intFrame.setModel(hemodel);
-		intFrame.setInitialInterface();
-		intFrame.setTitle(intFrame.getLabel() + "-" + hemodel.getId());
-		this.owner.addInternalFrame(intFrame);
-		this.owner.getItemSave().setVisible(true);
-		this.owner.getItemSaveAs().setVisible(true);
-		intFrame.toFront();
-	}
+      p.fillInsaneFromFile(pathFile);
+      hemodel = p.getHeModel();
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+    GFEMInternalInterfaceAttributes intFrame = new GFEMInternalInterfaceAttributes();
+    intFrame.setPath(fileChooser.getSelectedFile().getPath());
+    intFrame.setModelName(fileChooser.getSelectedFile().getName());
+    intFrame.validate();
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+    PlaneStaticAnalysis combinable = new PlaneStaticAnalysis();
+    combinable.setAnalysisModel("PlaneStress");
+    intFrame.setCombinable(combinable);
 
-	
+    intFrame.setModel(hemodel);
+    intFrame.setInitialInterface();
+    intFrame.setTitle(intFrame.getLabel() + "-" + hemodel.getId());
+    this.owner.addInternalFrame(intFrame);
+    this.owner.getItemSave().setVisible(true);
+    this.owner.getItemSaveAs().setVisible(true);
+    intFrame.toFront();
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
+
 }

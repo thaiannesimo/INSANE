@@ -127,8 +127,7 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
     panelCenterDecision = new JPanel();
     panelCenterDecision.setLayout(null);
     panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Refining algorithms",
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelCenterDecision.setBounds(5, 5, 510, 120);
     getContentPane().add(panelCenterDecision);
 
@@ -291,8 +290,7 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
         HalfEdgeDataStructure original = new HalfEdgeDataStructure();
 
         if (controller.getModel().getValues().containsKey("originalDataStructure")) {
-          original = (HalfEdgeDataStructure) controller.getModel()
-              .getValue("originalDataStructure");
+          original = (HalfEdgeDataStructure) controller.getModel().getValue("originalDataStructure");
         } else {
           original = controller.getModel();
         }
@@ -308,8 +306,8 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 
         double sL = Double.parseDouble(fieldSL.getText());
 
-        ConcentratedAsymmetricMeshConstructor meshConstructor = new ConcentratedAsymmetricMeshConstructor(
-            controller, original, exp.isSelected(), sL);
+        ConcentratedAsymmetricMeshConstructor meshConstructor = new ConcentratedAsymmetricMeshConstructor(controller,
+            original, exp.isSelected(), sL);
         Thread threadMesh = new Thread(meshConstructor);
 
         GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);

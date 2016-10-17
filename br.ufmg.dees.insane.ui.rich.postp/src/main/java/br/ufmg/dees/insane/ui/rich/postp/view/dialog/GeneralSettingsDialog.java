@@ -170,8 +170,8 @@ public final class GeneralSettingsDialog extends JDialog {
     JPanel edgesPane = new JPanel();
     edgesPane.setLayout(new GridLayout(7, 2, 2, 2));
     edgesPane.setMaximumSize(new Dimension(350, 300));
-    edgesPane.setBorder(BorderFactory.createCompoundBorder(
-        BorderFactory.createTitledBorder("Edges"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+    edgesPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Edges"),
+        BorderFactory.createEmptyBorder(2, 2, 2, 2)));
     // set the title font
     textFontStr = new String[5];
     textFontStr[0] = "Arial";
@@ -257,8 +257,8 @@ public final class GeneralSettingsDialog extends JDialog {
     JPanel verticesPane = new JPanel();
     verticesPane.setLayout(new GridLayout(8, 2, 2, 2));
     verticesPane.setMaximumSize(new Dimension(350, 300));
-    verticesPane.setBorder(BorderFactory.createCompoundBorder(
-        BorderFactory.createTitledBorder("Vertices"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+    verticesPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Vertices"),
+        BorderFactory.createEmptyBorder(2, 2, 2, 2)));
     // set the title font
     verticesLabelsFontCombo = new JComboBox<String>(textFontStr);
     verticesPane.add(new JLabel("Labels font:"));
@@ -359,8 +359,8 @@ public final class GeneralSettingsDialog extends JDialog {
     JPanel facesPane = new JPanel();
     facesPane.setLayout(new GridLayout(7, 2, 2, 2));
     facesPane.setMaximumSize(new Dimension(350, 300));
-    facesPane.setBorder(BorderFactory.createCompoundBorder(
-        BorderFactory.createTitledBorder("Faces"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+    facesPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Faces"),
+        BorderFactory.createEmptyBorder(2, 2, 2, 2)));
     // set the title font
     facesLabelsFontCombo = new JComboBox<String>(textFontStr);
     facesPane.add(new JLabel("Labels font:"));
@@ -475,9 +475,8 @@ public final class GeneralSettingsDialog extends JDialog {
     JPanel backgroundPane = new JPanel();
     backgroundPane.setLayout(new GridLayout(1, 2, 2, 2));
     backgroundPane.setMaximumSize(new Dimension(350, 300));
-    backgroundPane.setBorder(
-        BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Background"),
-            BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+    backgroundPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Background"),
+        BorderFactory.createEmptyBorder(2, 2, 2, 2)));
     backgroundColorField.setEditable(false);
     backgroundColorField.setBackground(backgroundColor);
     backgroundPane.add(backgroundColorField);
@@ -564,8 +563,7 @@ public final class GeneralSettingsDialog extends JDialog {
   private void setUpDialogValues() {
     this.edgesLabelsFontCombo.setSelectedItem(this.state.getEdgeVisualizable().getLabelFontType());
     this.edgesLabelsColorField.setBackground(this.state.getEdgeVisualizable().getLabelColor());
-    this.edgesLabelsFontStyleCombo
-        .setSelectedIndex(this.state.getEdgeVisualizable().getLabelStyle());
+    this.edgesLabelsFontStyleCombo.setSelectedIndex(this.state.getEdgeVisualizable().getLabelStyle());
     this.edgesLabelsFontSizeDecimalField.setValue(this.state.getEdgeVisualizable().getLabelSize());
     this.edgesLabelsOnCheckBox.setSelected(this.state.getEdgeVisualizable().isLabelOn());
     this.edgesLabelsOffCheckBox.setSelected(!this.state.getEdgeVisualizable().isLabelOn());
@@ -573,12 +571,9 @@ public final class GeneralSettingsDialog extends JDialog {
     this.edgesLinesWidthDecimalField
         .setValue(new Double(numberFormat.format(this.state.getEdgeVisualizable().getWidth())));
 
-    this.verticesLabelsFontCombo
-        .setSelectedItem(this.state.getVertexVisualizable().getLabelFontType());
-    this.verticesLabelsFontSizeDecimalField
-        .setValue(this.state.getVertexVisualizable().getLabelSize());
-    this.verticesLabelsFontStyleCombo
-        .setSelectedIndex(this.state.getVertexVisualizable().getLabelStyle());
+    this.verticesLabelsFontCombo.setSelectedItem(this.state.getVertexVisualizable().getLabelFontType());
+    this.verticesLabelsFontSizeDecimalField.setValue(this.state.getVertexVisualizable().getLabelSize());
+    this.verticesLabelsFontStyleCombo.setSelectedIndex(this.state.getVertexVisualizable().getLabelStyle());
     this.verticesLabelsColorField.setBackground(this.state.getVertexVisualizable().getLabelColor());
     this.verticesLabelsOnCheckBox.setSelected(this.state.getVertexVisualizable().isLabelOn());
     this.verticesLabelsOffCheckBox.setSelected(!this.state.getVertexVisualizable().isLabelOn());
@@ -589,8 +584,7 @@ public final class GeneralSettingsDialog extends JDialog {
 
     this.facesLabelsFontCombo.setSelectedItem(this.state.getFaceVisualizable().getLabelFontType());
     this.facesLabelsFontSizeDecimalField.setValue(this.state.getFaceVisualizable().getLabelSize());
-    this.facesLabelsFontStyleCombo
-        .setSelectedIndex(this.state.getFaceVisualizable().getLabelStyle());
+    this.facesLabelsFontStyleCombo.setSelectedIndex(this.state.getFaceVisualizable().getLabelStyle());
     this.facesLabelsColorField.setBackground(this.state.getFaceVisualizable().getLabelColor());
     this.facesLabelsOnCheckBox.setSelected(this.state.getFaceVisualizable().isLabelOn());
     this.facesLabelsOffCheckBox.setSelected(!this.state.getFaceVisualizable().isLabelOn());
@@ -675,69 +669,56 @@ public final class GeneralSettingsDialog extends JDialog {
           faceState.setFillType((String) this.facesFillTypeCombo.getSelectedItem());
           faceState.setColor(this.facesColorField.getBackground());
 
-          PostpViewState vs = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.desktop
-              .getDesktop().getAllFrames()[i]).getView()).getViewState());
+          PostpViewState vs = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.desktop.getDesktop()
+              .getAllFrames()[i]).getView()).getViewState());
           vs.setGridIncrements(this.gridwidthField.getValue(), this.gridheightField.getValue(),
               this.gridheightField.getValue());
           vs.setGridColor(this.gridColorField.getBackground());
           vs.setBgcolor(this.backgroundColorField.getBackground());
-          ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getAllFrames()[i]).getView()
-              .getDrawingArea().setGridColor(this.gridColorField.getBackground());
-          ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getAllFrames()[i]).getView()
-              .getDrawingArea().setGridIncX(this.gridwidthField.getValue());
-          ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getAllFrames()[i]).getView()
-              .getDrawingArea().setGridIncY(this.gridheightField.getValue());
-          ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getAllFrames()[i]).getView()
-              .getDrawingArea().setGridIncZ(0.5);
+          ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingArea()
+              .setGridColor(this.gridColorField.getBackground());
+          ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingArea()
+              .setGridIncX(this.gridwidthField.getValue());
+          ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingArea()
+              .setGridIncY(this.gridheightField.getValue());
+          ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingArea()
+              .setGridIncZ(0.5);
 
           // ((InterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).
           // interfaceSettingsUpdate();
 
-          ((PostpView) ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getAllFrames()[i])
-              .getView()).getDrawingArea().display();
+          ((PostpView) ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getAllFrames()[i]).getView())
+              .getDrawingArea().display();
         }
       }
 
-      this.state.getEdgeVisualizable()
-          .setLabelFontType((String) this.edgesLabelsFontCombo.getSelectedItem());
-      this.state.getEdgeVisualizable()
-          .setLabelSize((int) this.edgesLabelsFontSizeDecimalField.getValue());
-      this.state.getEdgeVisualizable()
-          .setLabelStyle((byte) this.edgesLabelsFontStyleCombo.getSelectedIndex());
+      this.state.getEdgeVisualizable().setLabelFontType((String) this.edgesLabelsFontCombo.getSelectedItem());
+      this.state.getEdgeVisualizable().setLabelSize((int) this.edgesLabelsFontSizeDecimalField.getValue());
+      this.state.getEdgeVisualizable().setLabelStyle((byte) this.edgesLabelsFontStyleCombo.getSelectedIndex());
       this.state.getEdgeVisualizable().setLabelColor(this.edgesLabelsColorField.getBackground());
       this.state.getEdgeVisualizable().setLabelOn(this.edgesLabelsOnCheckBox.isSelected());
       this.state.getEdgeVisualizable().setLabelOn(!this.edgesLabelsOffCheckBox.isSelected());
       this.state.getEdgeVisualizable().setColor(this.edgesLinesColorField.getBackground());
-      this.state.getEdgeVisualizable()
-          .setWidth((float) this.edgesLinesWidthDecimalField.getValue());
+      this.state.getEdgeVisualizable().setWidth((float) this.edgesLinesWidthDecimalField.getValue());
 
-      this.state.getVertexVisualizable()
-          .setLabelFontType((String) this.verticesLabelsFontCombo.getSelectedItem());
-      this.state.getVertexVisualizable()
-          .setLabelSize((int) this.verticesLabelsFontSizeDecimalField.getValue());
-      this.state.getVertexVisualizable()
-          .setLabelStyle((byte) this.verticesLabelsFontStyleCombo.getSelectedIndex());
-      this.state.getVertexVisualizable()
-          .setLabelColor(this.verticesLabelsColorField.getBackground());
+      this.state.getVertexVisualizable().setLabelFontType((String) this.verticesLabelsFontCombo.getSelectedItem());
+      this.state.getVertexVisualizable().setLabelSize((int) this.verticesLabelsFontSizeDecimalField.getValue());
+      this.state.getVertexVisualizable().setLabelStyle((byte) this.verticesLabelsFontStyleCombo.getSelectedIndex());
+      this.state.getVertexVisualizable().setLabelColor(this.verticesLabelsColorField.getBackground());
       this.state.getVertexVisualizable().setLabelOn(this.verticesLabelsOnCheckBox.isSelected());
       this.state.getVertexVisualizable().setLabelOn(!this.verticesLabelsOffCheckBox.isSelected());
       this.state.getVertexVisualizable().setCoordsOn(this.verticesCoordsOnCheckBox.isSelected());
       this.state.getVertexVisualizable().setCoordsOn(!this.verticesCoordsOffCheckBox.isSelected());
       this.state.getVertexVisualizable().setColor(this.verticesMarksColorField.getBackground());
-      this.state.getVertexVisualizable()
-          .setMarkSize((int) this.verticesMarksSizeDecimalField.getValue());
+      this.state.getVertexVisualizable().setMarkSize((int) this.verticesMarksSizeDecimalField.getValue());
 
-      this.state.getFaceVisualizable()
-          .setLabelFontType((String) this.facesLabelsFontCombo.getSelectedItem());
-      this.state.getFaceVisualizable()
-          .setLabelSize((int) this.facesLabelsFontSizeDecimalField.getValue());
-      this.state.getFaceVisualizable()
-          .setLabelStyle((byte) this.facesLabelsFontStyleCombo.getSelectedIndex());
+      this.state.getFaceVisualizable().setLabelFontType((String) this.facesLabelsFontCombo.getSelectedItem());
+      this.state.getFaceVisualizable().setLabelSize((int) this.facesLabelsFontSizeDecimalField.getValue());
+      this.state.getFaceVisualizable().setLabelStyle((byte) this.facesLabelsFontStyleCombo.getSelectedIndex());
       this.state.getFaceVisualizable().setLabelColor(this.facesLabelsColorField.getBackground());
       this.state.getFaceVisualizable().setLabelOn(this.facesLabelsOnCheckBox.isSelected());
       this.state.getFaceVisualizable().setLabelOn(!this.facesLabelsOffCheckBox.isSelected());
-      this.state.getFaceVisualizable()
-          .setFillType((String) this.facesFillTypeCombo.getSelectedItem());
+      this.state.getFaceVisualizable().setFillType((String) this.facesFillTypeCombo.getSelectedItem());
       this.state.getFaceVisualizable().setColor(this.facesColorField.getBackground());
 
       this.state.setGridIncrements(this.gridwidthField.getValue(), this.gridheightField.getValue(),
@@ -748,13 +729,13 @@ public final class GeneralSettingsDialog extends JDialog {
       this.desktop.repaint();
       for (int i = 0; i < this.desktop.getDesktop().getAllFrames().length; i++) {
         if (this.desktop.getDesktop().getAllFrames()[i] instanceof GeneralInternalInterfacePostp) {
-          ((PostpView) ((GeneralInternalInterfacePostp) this.desktop.getDesktop()
-              .getSelectedFrame()).getView()).getDrawingArea().display();
+          ((PostpView) ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getSelectedFrame()).getView())
+              .getDrawingArea().display();
         }
       }
     } else if (selectedFrame.isSelected()) {
-      EdgeVisualizable edgeState = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.desktop
-          .getDesktop().getSelectedFrame()).getView()).getViewState()).getEdgeVisualizable();
+      EdgeVisualizable edgeState = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.desktop.getDesktop()
+          .getSelectedFrame()).getView()).getViewState()).getEdgeVisualizable();
       edgeState.setLabelFontType((String) this.edgesLabelsFontCombo.getSelectedItem());
       edgeState.setLabelSize((int) this.edgesLabelsFontSizeDecimalField.getValue());
       edgeState.setLabelStyle((byte) this.edgesLabelsFontStyleCombo.getSelectedIndex());
@@ -777,8 +758,8 @@ public final class GeneralSettingsDialog extends JDialog {
       vertexState.setColor(this.verticesMarksColorField.getBackground());
       vertexState.setMarkSize((int) this.verticesMarksSizeDecimalField.getValue());
 
-      FaceVisualizable faceState = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.desktop
-          .getDesktop().getSelectedFrame()).getView()).getViewState()).getFaceVisualizable();
+      FaceVisualizable faceState = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.desktop.getDesktop()
+          .getSelectedFrame()).getView()).getViewState()).getFaceVisualizable();
       faceState.setLabelFontType((String) this.facesLabelsFontCombo.getSelectedItem());
       faceState.setLabelSize((int) this.facesLabelsFontSizeDecimalField.getValue());
       faceState.setLabelStyle((byte) this.facesLabelsFontStyleCombo.getSelectedIndex());
@@ -788,63 +769,49 @@ public final class GeneralSettingsDialog extends JDialog {
       faceState.setFillType((String) this.facesFillTypeCombo.getSelectedItem());
       faceState.setColor(this.facesColorField.getBackground());
 
-      PostpViewState vs = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.desktop
-          .getDesktop().getSelectedFrame()).getView()).getViewState());
+      PostpViewState vs = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.desktop.getDesktop()
+          .getSelectedFrame()).getView()).getViewState());
       vs.setGridIncrements(this.gridwidthField.getValue(), this.gridheightField.getValue(),
           this.gridheightField.getValue());
       vs.setGridColor(this.gridColorField.getBackground());
       vs.setBgcolor(this.backgroundColorField.getBackground());
       // ((InterfacePostp)this.desktop.getDesktop().getSelectedFrame()).interfaceSettingsUpdate
       // ();
-      ((PostpView) ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getSelectedFrame())
-          .getView()).getDrawingArea().setGridColor(this.gridColorField.getBackground());
+      ((PostpView) ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getSelectedFrame()).getView())
+          .getDrawingArea().setGridColor(this.gridColorField.getBackground());
       // ((PostpJOGLView)((InternalInterfacePostpJOGL)
       // this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().setGridIncs(this.gridwidthField.getValue(),
       // this.gridheightField.getValue());
-      ((PostpView) ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getSelectedFrame())
-          .getView()).getDrawingArea().repaint();
+      ((PostpView) ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getSelectedFrame()).getView())
+          .getDrawingArea().repaint();
 
-      this.state.getEdgeVisualizable()
-          .setLabelFontType((String) this.edgesLabelsFontCombo.getSelectedItem());
-      this.state.getEdgeVisualizable()
-          .setLabelSize((int) this.edgesLabelsFontSizeDecimalField.getValue());
-      this.state.getEdgeVisualizable()
-          .setLabelStyle((byte) this.edgesLabelsFontStyleCombo.getSelectedIndex());
+      this.state.getEdgeVisualizable().setLabelFontType((String) this.edgesLabelsFontCombo.getSelectedItem());
+      this.state.getEdgeVisualizable().setLabelSize((int) this.edgesLabelsFontSizeDecimalField.getValue());
+      this.state.getEdgeVisualizable().setLabelStyle((byte) this.edgesLabelsFontStyleCombo.getSelectedIndex());
       this.state.getEdgeVisualizable().setLabelColor(this.edgesLabelsColorField.getBackground());
       this.state.getEdgeVisualizable().setLabelOn(this.edgesLabelsOnCheckBox.isSelected());
       this.state.getEdgeVisualizable().setLabelOn(!this.edgesLabelsOffCheckBox.isSelected());
       this.state.getEdgeVisualizable().setColor(this.edgesLinesColorField.getBackground());
-      this.state.getEdgeVisualizable()
-          .setWidth((float) this.edgesLinesWidthDecimalField.getValue());
+      this.state.getEdgeVisualizable().setWidth((float) this.edgesLinesWidthDecimalField.getValue());
 
-      this.state.getVertexVisualizable()
-          .setLabelFontType((String) this.verticesLabelsFontCombo.getSelectedItem());
-      this.state.getVertexVisualizable()
-          .setLabelSize((int) this.verticesLabelsFontSizeDecimalField.getValue());
-      this.state.getVertexVisualizable()
-          .setLabelStyle((byte) this.verticesLabelsFontStyleCombo.getSelectedIndex());
-      this.state.getVertexVisualizable()
-          .setLabelColor(this.verticesLabelsColorField.getBackground());
+      this.state.getVertexVisualizable().setLabelFontType((String) this.verticesLabelsFontCombo.getSelectedItem());
+      this.state.getVertexVisualizable().setLabelSize((int) this.verticesLabelsFontSizeDecimalField.getValue());
+      this.state.getVertexVisualizable().setLabelStyle((byte) this.verticesLabelsFontStyleCombo.getSelectedIndex());
+      this.state.getVertexVisualizable().setLabelColor(this.verticesLabelsColorField.getBackground());
       this.state.getVertexVisualizable().setLabelOn(this.verticesLabelsOnCheckBox.isSelected());
       this.state.getVertexVisualizable().setLabelOn(!this.verticesLabelsOffCheckBox.isSelected());
       this.state.getVertexVisualizable().setCoordsOn(this.verticesCoordsOnCheckBox.isSelected());
       this.state.getVertexVisualizable().setCoordsOn(!this.verticesCoordsOffCheckBox.isSelected());
-      this.state.getVertexVisualizable()
-          .setLabelColor(this.verticesMarksColorField.getBackground());
-      this.state.getVertexVisualizable()
-          .setMarkSize((int) this.verticesMarksSizeDecimalField.getValue());
+      this.state.getVertexVisualizable().setLabelColor(this.verticesMarksColorField.getBackground());
+      this.state.getVertexVisualizable().setMarkSize((int) this.verticesMarksSizeDecimalField.getValue());
 
-      this.state.getFaceVisualizable()
-          .setLabelFontType((String) this.facesLabelsFontCombo.getSelectedItem());
-      this.state.getFaceVisualizable()
-          .setLabelSize((int) this.facesLabelsFontSizeDecimalField.getValue());
-      this.state.getFaceVisualizable()
-          .setLabelStyle((byte) this.facesLabelsFontStyleCombo.getSelectedIndex());
+      this.state.getFaceVisualizable().setLabelFontType((String) this.facesLabelsFontCombo.getSelectedItem());
+      this.state.getFaceVisualizable().setLabelSize((int) this.facesLabelsFontSizeDecimalField.getValue());
+      this.state.getFaceVisualizable().setLabelStyle((byte) this.facesLabelsFontStyleCombo.getSelectedIndex());
       this.state.getFaceVisualizable().setLabelColor(this.facesLabelsColorField.getBackground());
       this.state.getFaceVisualizable().setLabelOn(this.facesLabelsOnCheckBox.isSelected());
       this.state.getFaceVisualizable().setLabelOn(!this.facesLabelsOffCheckBox.isSelected());
-      this.state.getFaceVisualizable()
-          .setFillType((String) this.facesFillTypeCombo.getSelectedItem());
+      this.state.getFaceVisualizable().setFillType((String) this.facesFillTypeCombo.getSelectedItem());
       this.state.getFaceVisualizable().setColor(this.facesColorField.getBackground());
 
       this.state.setGridIncrements(this.gridwidthField.getValue(), this.gridheightField.getValue(),
@@ -853,8 +820,8 @@ public final class GeneralSettingsDialog extends JDialog {
       this.state.setBgcolor(this.backgroundColorField.getBackground());
 
       this.desktop.repaint();
-      ((PostpView) ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getSelectedFrame())
-          .getView()).getDrawingArea().display();
+      ((PostpView) ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getSelectedFrame()).getView())
+          .getDrawingArea().display();
     }
 
   }
@@ -865,8 +832,8 @@ public final class GeneralSettingsDialog extends JDialog {
    * @param e the event.
    */
   private void edgesLabelsColorActionPerformed(ActionEvent e) {
-    edgesLabelsColorField.setBackground(JColorChooser.showDialog(this, "Choose Label Color",
-        edgesLabelsColorField.getBackground()));
+    edgesLabelsColorField
+        .setBackground(JColorChooser.showDialog(this, "Choose Label Color", edgesLabelsColorField.getBackground()));
   }
 
   /**
@@ -875,8 +842,8 @@ public final class GeneralSettingsDialog extends JDialog {
    * @param e the event.
    */
   private void edgesLinesColorActionPerformed(ActionEvent e) {
-    edgesLinesColorField.setBackground(
-        JColorChooser.showDialog(this, "Choose Line Color", edgesLinesColorField.getBackground()));
+    edgesLinesColorField
+        .setBackground(JColorChooser.showDialog(this, "Choose Line Color", edgesLinesColorField.getBackground()));
   }
 
   /**
@@ -885,8 +852,8 @@ public final class GeneralSettingsDialog extends JDialog {
    * @param e the event.
    */
   private void verticesLabelsColorActionPerformed(ActionEvent e) {
-    verticesLabelsColorField.setBackground(JColorChooser.showDialog(this, "Choose Label Color",
-        verticesLabelsColorField.getBackground()));
+    verticesLabelsColorField
+        .setBackground(JColorChooser.showDialog(this, "Choose Label Color", verticesLabelsColorField.getBackground()));
   }
 
   /**
@@ -895,8 +862,8 @@ public final class GeneralSettingsDialog extends JDialog {
    * @param e the event.
    */
   private void verticesMarksColorActionPerformed(ActionEvent e) {
-    verticesMarksColorField.setBackground(JColorChooser.showDialog(this, "Choose Marks Color",
-        verticesMarksColorField.getBackground()));
+    verticesMarksColorField
+        .setBackground(JColorChooser.showDialog(this, "Choose Marks Color", verticesMarksColorField.getBackground()));
   }
 
   /**
@@ -905,8 +872,8 @@ public final class GeneralSettingsDialog extends JDialog {
    * @param e the event.
    */
   private void facesLabelsColorActionPerformed(ActionEvent e) {
-    facesLabelsColorField.setBackground(JColorChooser.showDialog(this, "Choose Label Color",
-        facesLabelsColorField.getBackground()));
+    facesLabelsColorField
+        .setBackground(JColorChooser.showDialog(this, "Choose Label Color", facesLabelsColorField.getBackground()));
   }
 
   /**
@@ -915,8 +882,7 @@ public final class GeneralSettingsDialog extends JDialog {
    * @param e the event.
    */
   private void facesLinesColorActionPerformed(ActionEvent e) {
-    facesColorField.setBackground(
-        JColorChooser.showDialog(this, "Choose Line Color", facesColorField.getBackground()));
+    facesColorField.setBackground(JColorChooser.showDialog(this, "Choose Line Color", facesColorField.getBackground()));
   }
 
   /**
@@ -925,8 +891,7 @@ public final class GeneralSettingsDialog extends JDialog {
    * @param e the event.
    */
   private void gridColorActionPerformed(ActionEvent e) {
-    gridColorField.setBackground(
-        JColorChooser.showDialog(this, "Choose Grid Color", gridColorField.getBackground()));
+    gridColorField.setBackground(JColorChooser.showDialog(this, "Choose Grid Color", gridColorField.getBackground()));
   }
 
   /**
@@ -935,8 +900,8 @@ public final class GeneralSettingsDialog extends JDialog {
    * @param e the event.
    */
   private void backgroundColorActionPerformed(ActionEvent e) {
-    backgroundColorField.setBackground(JColorChooser.showDialog(this, "Choose Background Color",
-        backgroundColorField.getBackground()));
+    backgroundColorField
+        .setBackground(JColorChooser.showDialog(this, "Choose Background Color", backgroundColorField.getBackground()));
   }
 
   /**

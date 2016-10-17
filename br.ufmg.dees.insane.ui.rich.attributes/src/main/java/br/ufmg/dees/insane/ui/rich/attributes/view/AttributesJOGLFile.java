@@ -32,70 +32,75 @@ import br.ufmg.dees.insane.parser.combinations.Combinable;
 import java.io.Serializable;
 
 /**
- * This class is used to store the data structure and the view state necessary for its visualization.
+ * This class is used to store the data structure and the view state necessary
+ * for its visualization.
+ * 
  * @author Carlos Belem
  * @since 5 August 2009
  */
 public class AttributesJOGLFile implements Serializable {
-	
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
-	private HalfEdgeDataStructure dataStructure;
-	private AttributesViewState viewState;
-	private Combinable combinable;
-	
-	/**
-	 * The constructor.
-	 * @param dataStructure the data structure
-	 * @param viewState the view state
-	 * @param combinable the combinable
-	 */
-	public AttributesJOGLFile(HalfEdgeDataStructure dataStructure, AttributesViewState viewState, Combinable combinable) {
-		this.dataStructure = dataStructure;
-		this.viewState = viewState;
-		this.combinable = combinable;
-	}
-	
-	/**
-	 * @return the model
-	 */
-	public HalfEdgeDataStructure getDataStructure() {
-		return dataStructure;
-	}
-	/**
-	 * @param dataStructure the data structure to set
-	 */
-	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-		this.dataStructure = dataStructure;
-	}
-	
-	/**
-	 * @return the viewState
-	 */
-	public AttributesViewState getViewState() {
-		return viewState;
-	}
-	/**
-	 * @param viewState the viewState to set
-	 */
-	public void setViewState(AttributesViewState viewState) {
-		this.viewState = viewState;
-	}
-	
-	/**
-	 * @return the combinable
-	 */
-	public Combinable getCombinable() {
-		return combinable;
-	}
 
-	/**
-	 * @param combinable the combinable to set
-	 */
-	public void setCombinable(Combinable combinable) {
-		this.combinable = combinable;
-	}
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
+  private HalfEdgeDataStructure dataStructure;
+  private AttributesViewState viewState;
+  private Combinable combinable;
+
+  /**
+   * The constructor.
+   * 
+   * @param dataStructure the data structure
+   * @param viewState the view state
+   * @param combinable the combinable
+   */
+  public AttributesJOGLFile(HalfEdgeDataStructure dataStructure, AttributesViewState viewState, Combinable combinable) {
+    this.dataStructure = dataStructure;
+    this.viewState = viewState;
+    this.combinable = combinable;
+  }
+
+  /**
+   * @return the model
+   */
+  public HalfEdgeDataStructure getDataStructure() {
+    return dataStructure;
+  }
+
+  /**
+   * @param dataStructure the data structure to set
+   */
+  public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+    this.dataStructure = dataStructure;
+  }
+
+  /**
+   * @return the viewState
+   */
+  public AttributesViewState getViewState() {
+    return viewState;
+  }
+
+  /**
+   * @param viewState the viewState to set
+   */
+  public void setViewState(AttributesViewState viewState) {
+    this.viewState = viewState;
+  }
+
+  /**
+   * @return the combinable
+   */
+  public Combinable getCombinable() {
+    return combinable;
+  }
+
+  /**
+   * @param combinable the combinable to set
+   */
+  public void setCombinable(Combinable combinable) {
+    this.combinable = combinable;
+  }
 
 }

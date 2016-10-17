@@ -130,8 +130,7 @@ import javax.swing.event.InternalFrameListener;
  * @author Igor
  * @since 10 July 2011
  */
-public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
-    implements InternalFrameListener {
+public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes implements InternalFrameListener {
 
   private static final long serialVersionUID = 1L;
   private Locale currentLocale;
@@ -278,8 +277,8 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
   private static CmdMenu itemToolBars = new CmdMenu();
   private static CmdMenu itemShowAxis = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AxisXYZ.gif")));
-  private static CmdMenu itemGrid = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LimitsSettings.gif")));
+  private static CmdMenu itemGrid = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LimitsSettings.gif")));
   private static CmdMenu itemLimits = new CmdMenu();
   private static CmdMenu itemVEF = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
@@ -306,21 +305,21 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
   private static CmdMenu itemSelect = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
   private static CmdMenu itemSelectByLine = new CmdMenu();
-  private static CmdMenu itemSelectByWindow = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
-  private static CmdMenu itemSelectByName = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAllText16.gif")));
-  private static CmdMenu itemSelAllVertex = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
-  private static CmdMenu itemSelAllEdges = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
-  private static CmdMenu itemSelAllFaces = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllF16.gif")));
-  private static CmdMenu itemSelAllBoundaries = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectBoundary.gif")));
+  private static CmdMenu itemSelectByWindow = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
+  private static CmdMenu itemSelectByName = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAllText16.gif")));
+  private static CmdMenu itemSelAllVertex = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
+  private static CmdMenu itemSelAllEdges = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
+  private static CmdMenu itemSelAllFaces = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllF16.gif")));
+  private static CmdMenu itemSelAllBoundaries = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectBoundary.gif")));
   private static CmdMenu itemSelectAll = new CmdMenu();
-  private static CmdMenu itemDeSelectAll = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+  private static CmdMenu itemDeSelectAll = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
   // Menu View
   private static JMenu menuView = new JMenu();
@@ -335,8 +334,8 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
   private static CmdMenu itemShowAll = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
-  private static CmdMenu itemChooseLoadingToShow = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VisibleLoadComb.gif")));
+  private static CmdMenu itemChooseLoadingToShow = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VisibleLoadComb.gif")));
   private static CmdMenu itemWindow = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
   private static CmdMenu itemZoomIn = new CmdMenu(
@@ -347,8 +346,8 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
   private static CmdMenu itemAll = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
-  private static CmdMenu itemLastZoom = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+  private static CmdMenu itemLastZoom = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
   private static CmdMenu itemRedraw = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
   private static CmdMenu itemPan = new CmdMenu(
@@ -387,8 +386,8 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 
   // Menu Node
   private static JMenu menuNode = new JMenu();
-  private static CmdMenu itemNodeAttributes = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeParameters16.gif")));
+  private static CmdMenu itemNodeAttributes = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeParameters16.gif")));
   private static CmdMenu itemNodeRestraints = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Restraint16.gif")));
   private static CmdMenu itemNodeSprings = new CmdMenu(
@@ -398,8 +397,8 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 
   // Menu Element
   private static JMenu menuElement = new JMenu();
-  private static CmdMenu itemElemAttr = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElmAttributes16.gif")));
+  private static CmdMenu itemElemAttr = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElmAttributes16.gif")));
   private static CmdMenu itemModelMatList = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
   private static CmdMenu itemModelSecList = new CmdMenu(
@@ -457,8 +456,8 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
   private static CmdButton btnZoomAll = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
-  private static CmdButton btnZoomPrevious = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+  private static CmdButton btnZoomPrevious = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
   private static CmdButton btnRedraw = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 
@@ -506,10 +505,10 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
   private static CmdButton btnSelectFace = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
-  private static CmdButton btnSelectBoundary = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectBoundary.gif")));
-  private static CmdButton btnSelectClear = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+  private static CmdButton btnSelectBoundary = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectBoundary.gif")));
+  private static CmdButton btnSelectClear = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
   // ToolBar Inquiry
   private static JToolBar inquiryToolBar = new JToolBar();
@@ -528,8 +527,8 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
 
   private static JToolBar nodeToolBar = new JToolBar();
-  private static CmdButton btnNodeAttributes = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeParameters16.gif")));
+  private static CmdButton btnNodeAttributes = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeParameters16.gif")));
   private static CmdButton btnNodeRestraints = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Restraint16.gif")));
   private static CmdButton btnNodeSprings = new CmdButton(
@@ -538,8 +537,8 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Displace16.gif")));
 
   private static JToolBar elmToolBar = new JToolBar();
-  private static CmdButton btnElmAttributes = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElmAttributes16.gif")));
+  private static CmdButton btnElmAttributes = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElmAttributes16.gif")));
   private static CmdButton btnEndReleases = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Liberation16.gif")));
   private static CmdButton btnTempChanges = new CmdButton(
@@ -577,23 +576,23 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 
   // ToolBar OnOff
   private static JToolBar onOffToolBar = new JToolBar();
-  private static CmdButton showElementLoadsButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLoad.gif")));
+  private static CmdButton showElementLoadsButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLoad.gif")));
   private static CmdButton showNodalLoadsButton = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodalLoad.gif")));
-  private static CmdButton btnChooseLoadingsToShow = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VisibleLoadComb.gif")));
+  private static CmdButton btnChooseLoadingsToShow = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VisibleLoadComb.gif")));
 
   // ToolBar Show
   private static JToolBar showToolBar = new JToolBar();
-  private static CmdButton showNodesLabelButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
-  private static CmdButton showNodesCoordsButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
+  private static CmdButton showNodesLabelButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
+  private static CmdButton showNodesCoordsButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
   private static CmdButton showElementsAxisButton = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AxisXYZ.gif")));
-  private static CmdButton showElementsLabelsButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLabel.gif")));
+  private static CmdButton showElementsLabelsButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLabel.gif")));
   private static CmdButton showElementsSectionButton = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SectionList.gif")));
   private static CmdButton btnShowSelected = new CmdButton(
@@ -658,8 +657,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
     ((AttributesController) ((IView) this.view).getController()).init();
     // Setting the initial limits to use at the zoom commands...
     ((IView) this.view).getViewState().setLimits(((IView) this.view).getViewState().getWidth(),
-        ((IView) this.view).getViewState().getHeight(),
-        ((IView) this.view).getViewState().getWidth() * 9.0);
+        ((IView) this.view).getViewState().getHeight(), ((IView) this.view).getViewState().getWidth() * 9.0);
 
     double[] initialLimits = new double[6];
 
@@ -676,8 +674,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 
     ((IView) this.view).getDrawingArea().setView((IView) view);
     ((IView) this.view).getDrawingArea().setLimits(((IView) this.view).getViewState().getWidth(),
-        ((IView) this.view).getViewState().getHeight(),
-        ((IView) this.view).getViewState().getWidth() * 2);
+        ((IView) this.view).getViewState().getHeight(), ((IView) this.view).getViewState().getWidth() * 2);
 
     double w = ((IView) this.view).getViewState().getWidth();
     double h = ((IView) this.view).getViewState().getHeight();
@@ -691,12 +688,10 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
     ((IView) this.view).getViewState().getGeneralVisualizable().setDrawUnit(d / 100.0);
 
     // Setting visible the defaut load combination
-    if (!((AttributesViewState) ((IView) this.view).getViewState()).getVisibleLoads()
-        .containsKey("LoadCombination1")) {
-      ((AttributesViewState) ((IView) this.view).getViewState()).getVisibleLoads()
-          .put("LoadCombination1", new ArrayList<String>());
-      ((AttributesViewState) ((IView) this.view).getViewState())
-          .setVisibleLoadCombination("LoadCombination1");
+    if (!((AttributesViewState) ((IView) this.view).getViewState()).getVisibleLoads().containsKey("LoadCombination1")) {
+      ((AttributesViewState) ((IView) this.view).getViewState()).getVisibleLoads().put("LoadCombination1",
+          new ArrayList<String>());
+      ((AttributesViewState) ((IView) this.view).getViewState()).setVisibleLoadCombination("LoadCombination1");
     }
 
   }
@@ -727,11 +722,9 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
     this.halfEdgeModelList = new ArrayList<HalfEdgeDataStructure>();
     this.halfEdgeModelList.add(model);
     ((AttributesController) ((AttributesView) this.view).getController()).setModel(model);
-    ((AttributesController) ((AttributesView) this.view).getController())
-        .setVertices(model.getVerticesList());
+    ((AttributesController) ((AttributesView) this.view).getController()).setVertices(model.getVerticesList());
     ((AttributesController) ((AttributesView) this.view).getController()).setIntFrame(this);
-    ((AttributesController) ((AttributesView) this.view).getController())
-        .setView(((AttributesView) this.view));
+    ((AttributesController) ((AttributesView) this.view).getController()).setView(((AttributesView) this.view));
     ((AttributesController) ((AttributesView) this.view).getController()).init();
     setDefault();
 
@@ -785,32 +778,23 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
    * Default.
    */
   public void setDefault() {
-    ((AttributesViewState) ((AttributesView) this.view).getViewState()).getFaceVisualizable()
-        .setIsOn(true);
+    ((AttributesViewState) ((AttributesView) this.view).getViewState()).getFaceVisualizable().setIsOn(true);
 
-    ((AttributesViewState) ((AttributesView) this.view).getViewState()).getVertexVisualizable()
-        .setIsOn(true);
+    ((AttributesViewState) ((AttributesView) this.view).getViewState()).getVertexVisualizable().setIsOn(true);
 
-    ((AttributesViewState) ((AttributesView) this.view).getViewState()).getEdgeVisualizable()
-        .setIsOn(true);
+    ((AttributesViewState) ((AttributesView) this.view).getViewState()).getEdgeVisualizable().setIsOn(true);
 
-    ((AttributesViewState) ((AttributesView) this.view).getViewState()).getVertexVisualizable()
-        .setIsOn(true);
+    ((AttributesViewState) ((AttributesView) this.view).getViewState()).getVertexVisualizable().setIsOn(true);
 
-    ((AttributesViewState) ((AttributesView) this.view).getViewState()).getRestraintsVisualizable()
-        .setIsOn(true);
+    ((AttributesViewState) ((AttributesView) this.view).getViewState()).getRestraintsVisualizable().setIsOn(true);
 
-    ((AttributesViewState) ((AttributesView) this.view).getViewState()).getNodalLoadVisualizable()
-        .setIsOn(true);
+    ((AttributesViewState) ((AttributesView) this.view).getViewState()).getNodalLoadVisualizable().setIsOn(true);
 
-    ((AttributesViewState) ((AttributesView) this.view).getViewState()).getElementLoadVisualizable()
-        .setIsOn(false);
+    ((AttributesViewState) ((AttributesView) this.view).getViewState()).getElementLoadVisualizable().setIsOn(false);
 
-    ((AttributesViewState) ((AttributesView) this.view).getViewState())
-        .getDegenerationVisualizable().setIsOn(false);
+    ((AttributesViewState) ((AttributesView) this.view).getViewState()).getDegenerationVisualizable().setIsOn(false);
 
-    ((AttributesViewState) ((AttributesView) this.view).getViewState()).getMaterialsVisualizable()
-        .setIsOn(false);
+    ((AttributesViewState) ((AttributesView) this.view).getViewState()).getMaterialsVisualizable().setIsOn(false);
   }
 
   /**
@@ -835,8 +819,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
   public void update(Observable arg0, Object arg1) {
     ((IView) this.getView()).getDrawingArea().recompose();
     // this.getModel().setIsModified(true);
-    this.setTitle(
-        "<+>  " + ((IView) this.view).getController().getModel().getId() + " - " + this.getName());
+    this.setTitle("<+>  " + ((IView) this.view).getController().getModel().getId() + " - " + this.getName());
 
   }
 
@@ -955,8 +938,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
   /** {@inheritDoc} */
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
-        currentLocale);
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", currentLocale);
 
     // Menu File
     menuFile.setText(bundle.getString("uiMnuFile"));

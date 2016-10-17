@@ -34,7 +34,6 @@ import java.text.DecimalFormat;
 
 import javax.swing.JOptionPane;
 
-
 /**
  * This class returns the physicals properties of a cross section.
  * 
@@ -43,58 +42,54 @@ import javax.swing.JOptionPane;
  */
 
 public class CalculatePropertiesCommand implements Command {
-	
-	private PhysicalProperties property;
-	private InsaneInternalInterface parent;
-	
-	/**
-	 * A constructor for this class.
-	 * @param parent The interface
-	 */
-	public CalculatePropertiesCommand(InsaneInternalInterface parent) {
-		this.parent = parent;
-	}
-	
-	/**
-	 * Presents the physical properties for the cross section.
-	 */
-	public void execute() {
 
-		property = new PhysicalProperties(parent.getModel());
-		property.calcule();
-		
-		DecimalFormat format = new DecimalFormat("0.000");
-		
-		JOptionPane.showMessageDialog(null, "Area: " + format.format(property.getArea())
-				+ "\nMoment of Inertia - Centroid X: " 
-				+ format.format(property.getMomentOfInertiaCentroidX())
-				+ "\nMoment of Inertia - Centroid Y: "
-				+ format.format(property.getMomentOfInertiaCentroidY())
-				+ "\nPolar Moment of Inertia: "
-				+ format.format(property.getPolarMomentOfInertia())
-				+ "\nMoment of Inertia about the X axis: "
-				+ format.format(property.getMomentOfInertiaX())
-				+ "\nMoment of Inertia about the Y axis: "
-				+ format.format(property.getMomentOfInertiaY()) 
-				+ "\nCoordinates of the centroid: (" + format.format(property.getCentroid().getX())
-				+ "," + format.format(property.getCentroid().getY()) + ")");
+  private PhysicalProperties property;
+  private InsaneInternalInterface parent;
 
-	}
+  /**
+   * A constructor for this class.
+   * 
+   * @param parent The interface
+   */
+  public CalculatePropertiesCommand(InsaneInternalInterface parent) {
+    this.parent = parent;
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-		// TODO Auto-generated method stub
-		
-	}
+  /**
+   * Presents the physical properties for the cross section.
+   */
+  public void execute() {
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-		// TODO Auto-generated method stub
-		
-	}
-		
+    property = new PhysicalProperties(parent.getModel());
+    property.calcule();
+
+    DecimalFormat format = new DecimalFormat("0.000");
+
+    JOptionPane.showMessageDialog(null,
+        "Area: " + format.format(property.getArea()) + "\nMoment of Inertia - Centroid X: "
+            + format.format(property.getMomentOfInertiaCentroidX()) + "\nMoment of Inertia - Centroid Y: "
+            + format.format(property.getMomentOfInertiaCentroidY()) + "\nPolar Moment of Inertia: "
+            + format.format(property.getPolarMomentOfInertia()) + "\nMoment of Inertia about the X axis: "
+            + format.format(property.getMomentOfInertiaX()) + "\nMoment of Inertia about the Y axis: "
+            + format.format(property.getMomentOfInertiaY()) + "\nCoordinates of the centroid: ("
+            + format.format(property.getCentroid().getX()) + "," + format.format(property.getCentroid().getY()) + ")");
+
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+    // TODO Auto-generated method stub
+
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+    // TODO Auto-generated method stub
+
+  }
+
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
@@ -63,8 +64,7 @@ public class SaveFileAsCommand implements Command {
   /**
    * Creates new SaveAsFileCommand and sets the FileFilter to FileChooser.
    * 
-   * @param parent
-   *          The JFrame parent.
+   * @param parent The JFrame parent.
    */
   public SaveFileAsCommand(InternalInterface parent) {
     this.parent = parent;

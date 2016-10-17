@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -110,8 +111,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
    * @param parent The InternalInterfaceAttributes
    * @param faceList ArrayList of faces
    */
-  public LoadingElementsAreaDialog(/* General */InternalInterfaceAttributes parent,
-      ArrayList<Face> faceList) {
+  public LoadingElementsAreaDialog(/* General */InternalInterfaceAttributes parent, ArrayList<Face> faceList) {
     this.intFrame = parent;
     this.faceList = faceList;
     this.combinable = intFrame.getCombinable();
@@ -170,8 +170,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
 
     JPanel loadingPanel = new JPanel();
     loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    loadingPanel
-        .setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLEAChooseLoading")));
+    loadingPanel.setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLEAChooseLoading")));
     this.setDimensionComponent(loadingPanel, dimLoadingPanel);
 
     Dimension dimComboBox = new Dimension(180, 25);
@@ -210,8 +209,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
 
     JPanel loadingPanel2 = new JPanel();
     loadingPanel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    loadingPanel2
-        .setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLEAChooseAreaLoad")));
+    loadingPanel2.setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLEAChooseAreaLoad")));
     this.setDimensionComponent(loadingPanel2, dimLoadingPanel);
 
     Dimension dimComboBox = new Dimension(180, 25);
@@ -247,8 +245,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
 
     JPanel elemAnalysisPanel = new JPanel();
     elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    elemAnalysisPanel
-        .setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
+    elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
     this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
 
     JLabel label = new JLabel(combinable.getAnalysisModelLabel());
@@ -269,8 +266,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
     panelLoads.setLayout(new BoxLayout(panelLoads, BoxLayout.X_AXIS));
     this.setDimensionComponent(panelLoads, new Dimension(w, 190));
 
-    ImageIcon img = new ImageIcon(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElementLoad.gif"));
+    ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElementLoad.gif"));
     panelLoads.add(getImagePanel(img));
 
     tableLoads = new TwoPanelsTable(panelLoads, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
@@ -428,8 +424,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
           for (int j = 0; j < faceList.get(i).getLoopList().get(0).getHalfEdgeList().size(); j++) {
             PointLoad pointLoad = new PointLoad();
             pointLoad.setLoad(values);
-            pointLoad.setCoord(faceList.get(i).getLoopList().get(0).getHalfEdgeList().get(j)
-                .getVertex().getCoords());
+            pointLoad.setCoord(faceList.get(i).getLoopList().get(0).getHalfEdgeList().get(j).getVertex().getCoords());
             list.add(pointLoad);
           }
 
@@ -439,8 +434,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
 
           try {
             this.combinable.getLoading((String) loadings.getSelectedItem())
-                .getDomainLoad(faceList.get(i).getId(), (String) areaLoads.getSelectedItem())
-                .setList(list);
+                .getDomainLoad(faceList.get(i).getId(), (String) areaLoads.getSelectedItem()).setList(list);
           } catch (NullPointerException n) {
             try {
               this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads()
@@ -466,8 +460,8 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
         ((IView) intFrame.getView()).getDrawingArea().recompose();
         ((IView) intFrame.getView()).getDrawingArea().display();
       } catch (NumberFormatException exc) {
-        JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning2"),
-            bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning2"), bundle2.getString("errorMessage"),
+            JOptionPane.ERROR_MESSAGE);
       }
     }
   }
@@ -483,8 +477,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
       for (int i = 0; i < l.getElementLoads().get(faceList.get(0).getId()).size(); i++) {
         if (l.getElementLoads().get(faceList.get(0).getId()).get(i).getId()
             .equals((String) areaLoads.getSelectedItem())) {
-          valuesA = l.getElementLoads().get(faceList.get(0).getId()).get(i).getList().get(0)
-              .getLoads();
+          valuesA = l.getElementLoads().get(faceList.get(0).getId()).get(i).getList().get(0).getLoads();
           i = l.getElementLoads().get(faceList.get(0).getId()).size();
         }
       }
@@ -528,8 +521,8 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
 
       if (loadings.getSelectedItem() != null) {
         if (faceList.size() == 1) {
-          areaLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem())
-              .getElementLoads().get(faceList.get(0).getId());
+          areaLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads()
+              .get(faceList.get(0).getId());
         }
       }
       areaLoads.removeAllItems();
@@ -613,8 +606,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
     for (int i = 0; i < keys.size(); i++) {
       ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
       for (int j = 0; j < values.size(); j++) {
-        if (values.get(j) instanceof DomainAreaLoad
-            && !allAreaLoadsID.contains(values.get(j).getId())) {
+        if (values.get(j) instanceof DomainAreaLoad && !allAreaLoadsID.contains(values.get(j).getId())) {
           allAreaLoadsID.add(values.get(j).getId());
         }
       }

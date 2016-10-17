@@ -140,8 +140,7 @@ public class DrawBuildUpFCylindricalShellDialog extends JDialog implements Actio
     panelVertex = new JPanel();
     panelVertex.setLayout(null);
     panelVertex.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFCYSVertex"),
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelVertex.setBounds(5, 5, 140, 100);
     getContentPane().add(panelVertex);
 
@@ -191,8 +190,7 @@ public class DrawBuildUpFCylindricalShellDialog extends JDialog implements Actio
     panelDim = new JPanel();
     panelDim.setLayout(null);
     panelDim.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFCYSDim"),
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelDim.setBounds(150, 5, 160, 100);
     getContentPane().add(panelDim);
 
@@ -241,9 +239,8 @@ public class DrawBuildUpFCylindricalShellDialog extends JDialog implements Actio
     // panel subdivisions
     panelSubdivisions = new JPanel();
     panelSubdivisions.setLayout(null);
-    panelSubdivisions.setBorder(BorderFactory.createTitledBorder(null,
-        bundle.getString("dlgDFCYSSubdivisions"), TitledBorder.DEFAULT_JUSTIFICATION,
-        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panelSubdivisions.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFCYSSubdivisions"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelSubdivisions.setBounds(5, 105, 305, 50);
     getContentPane().add(panelSubdivisions);
 
@@ -314,9 +311,8 @@ public class DrawBuildUpFCylindricalShellDialog extends JDialog implements Actio
           create();
           initAttributtes();
         } else {
-          JOptionPane.showMessageDialog(owner, bundle.getString("dlgDFCYSError1")
-              + bundle.getString("dlgDFCYSError2") + bundle.getString("dlgDFCYSError3"),
-              bundle.getString("dlgDFCYSError"), 2);
+          JOptionPane.showMessageDialog(owner, bundle.getString("dlgDFCYSError1") + bundle.getString("dlgDFCYSError2")
+              + bundle.getString("dlgDFCYSError3"), bundle.getString("dlgDFCYSError"), 2);
         }
 
       }
@@ -367,10 +363,8 @@ public class DrawBuildUpFCylindricalShellDialog extends JDialog implements Actio
         IPoint3d p4 = new IPoint3d();
 
         // create the vertices
-        p1 = new IPoint3d(x + dy * (i - 1), y + ray * Math.sin(dangle * (j - 1)),
-            z + ray * Math.cos(dangle * (j - 1)));
-        p3 = new IPoint3d(x + dy * (i), y + ray * Math.sin(dangle * (j)),
-            z + ray * Math.cos(dangle * (j)));
+        p1 = new IPoint3d(x + dy * (i - 1), y + ray * Math.sin(dangle * (j - 1)), z + ray * Math.cos(dangle * (j - 1)));
+        p3 = new IPoint3d(x + dy * (i), y + ray * Math.sin(dangle * (j)), z + ray * Math.cos(dangle * (j)));
         p2 = new IPoint3d(p1.getX(), p3.getY(), p3.getZ());
         p4 = new IPoint3d(p3.getX(), p1.getY(), p1.getZ());
 

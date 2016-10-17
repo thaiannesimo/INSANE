@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
@@ -59,8 +60,7 @@ public class SaveFileAsAttributesCommand implements Command {
 
   private InternalInterface parent;
   private final JFileChooser fileChooser = new JFileChooser();
-  private final ExtensionFileFilter filter = new ExtensionFileFilter("iatt",
-      "INSANE-ATTRIBUTES Files");
+  private final ExtensionFileFilter filter = new ExtensionFileFilter("iatt", "INSANE-ATTRIBUTES Files");
   private boolean validFile;
   private ResourceBundle bundle;
 
@@ -83,11 +83,9 @@ public class SaveFileAsAttributesCommand implements Command {
    * @see gui.command.Command#execute()
    */
   public void execute() {
-    this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop())
-        .getSelectedFrame());
+    this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
     if (this.parent instanceof GeneralInternalInterfaceAttributes) {
-      if (((IView) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getController()
-          .getModel() != null) {
+      if (((IView) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getController().getModel() != null) {
         validFile = false;
         while (!validFile) {
           // fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
@@ -118,11 +116,9 @@ public class SaveFileAsAttributesCommand implements Command {
               } else {
                 int value = 10;
                 value = JOptionPane.showConfirmDialog(parent,
-                    bundle.getString("file") + " \"" + fileChooser.getSelectedFile().getPath()
-                        + "\" " + bundle.getString("exists") + ".\n"
-                        + bundle.getString("replaceFile"),
-                    bundle.getString("warning"), JOptionPane.YES_NO_OPTION,
-                    JOptionPane.WARNING_MESSAGE);
+                    bundle.getString("file") + " \"" + fileChooser.getSelectedFile().getPath() + "\" "
+                        + bundle.getString("exists") + ".\n" + bundle.getString("replaceFile"),
+                    bundle.getString("warning"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                 if (value == JOptionPane.YES_OPTION) {
                   validFile = true;
                 }
@@ -152,8 +148,8 @@ public class SaveFileAsAttributesCommand implements Command {
         FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
         ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-        HalfEdgeDataStructure dataStructure = ((IView) ((GeneralInternalInterfaceAttributes) this.parent)
-            .getView()).getController().getModel();
+        HalfEdgeDataStructure dataStructure = ((IView) ((GeneralInternalInterfaceAttributes) this.parent).getView())
+            .getController().getModel();
         AttributesViewState viewState = (AttributesViewState) ((IView) ((GeneralInternalInterfaceAttributes) this.parent)
             .getView()).getViewState();
         Combinable combinable = ((GeneralInternalInterfaceAttributes) this.parent).getCombinable();

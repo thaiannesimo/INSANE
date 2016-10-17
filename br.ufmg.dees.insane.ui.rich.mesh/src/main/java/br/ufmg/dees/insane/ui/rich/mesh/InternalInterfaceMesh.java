@@ -47,8 +47,7 @@ import javax.swing.event.InternalFrameListener;
  * @author Pitangueira, Roque & Vilela, Carlos & Samuel Silva Penna
  * @since 21/05/2010; last modification 08/10/2015
  */
-public abstract class InternalInterfaceMesh extends InsaneInternalInterface
-    implements InternalFrameListener {
+public abstract class InternalInterfaceMesh extends InsaneInternalInterface implements InternalFrameListener {
 
   /**
    * The default serial version ID.

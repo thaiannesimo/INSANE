@@ -35,58 +35,63 @@ import com.jogamp.opengl.GLProfile;
 
 /**
  * This class makes the view for the preprocessor (adapted do JOGL).
+ * 
  * @author Vilela, Carlos & Pitangueira, Roque & Cordeiro, Debora
  * @since 24 July 2009
  */
 public class MeshJOGLView extends IView {
-	
-	private InternalInterfaceMesh parent;
-	
-	/**
-	 * The default constructor.
-	 * @param parent A InternalInterfaceMeshJOGL.
-	 */
-	public MeshJOGLView(InternalInterfaceMesh parent) {
-		this.parent = parent;
-		super.setViewState(new MeshJOGLViewState());
 
-		// Get the default OpenGL profile, reflecting the best for your running platform
-		GLProfile glp = GLProfile.getDefault();
-		// Specifies a set of OpenGL capabilities, based on your profile.
-		GLCapabilities caps = new GLCapabilities(glp);
-		caps.setDoubleBuffered(true);
-		caps.setHardwareAccelerated(true);
+  private InternalInterfaceMesh parent;
 
-		DrawingArea canvas = new DrawingArea(this, caps);
+  /**
+   * The default constructor.
+   * 
+   * @param parent A InternalInterfaceMeshJOGL.
+   */
+  public MeshJOGLView(InternalInterfaceMesh parent) {
+    this.parent = parent;
+    super.setViewState(new MeshJOGLViewState());
 
-		super.setDrawingArea(canvas);
-		super.setController(new MeshJOGLController(this));
-		
-		MeshJOGLViewState meshViewState = new MeshJOGLViewState();
-		//meshViewState.setDistort(false);
-		//meshViewState.initMeshVisualizables;
-		super.setViewState(meshViewState);
-		
-	}
+    // Get the default OpenGL profile, reflecting the best for your running
+    // platform
+    GLProfile glp = GLProfile.getDefault();
+    // Specifies a set of OpenGL capabilities, based on your profile.
+    GLCapabilities caps = new GLCapabilities(glp);
+    caps.setDoubleBuffered(true);
+    caps.setHardwareAccelerated(true);
 
-	/**
-	 * @param x coord x
-	 * @param y coord y
-	 * @param z coord z
-	 */
-	public void setCoord(String x, String y, String z) {
-		this.parent.setCoord(x, y, z);
-	}
+    DrawingArea canvas = new DrawingArea(this, caps);
 
-	/**
-	 * Return the parent.
-	 * @return the parent
-	 */
-	public InternalInterfaceMesh getParent() {
-		return parent;
-	}
+    super.setDrawingArea(canvas);
+    super.setController(new MeshJOGLController(this));
 
-	/*public InternalInterfaceFramedStaticLinearMesh getParent() {
-		return parent;
-	}*/
-}  // end of this class
+    MeshJOGLViewState meshViewState = new MeshJOGLViewState();
+    // meshViewState.setDistort(false);
+    // meshViewState.initMeshVisualizables;
+    super.setViewState(meshViewState);
+
+  }
+
+  /**
+   * @param x coord x
+   * @param y coord y
+   * @param z coord z
+   */
+  public void setCoord(String x, String y, String z) {
+    this.parent.setCoord(x, y, z);
+  }
+
+  /**
+   * Return the parent.
+   * 
+   * @return the parent
+   */
+  public InternalInterfaceMesh getParent() {
+    return parent;
+  }
+
+  /*
+   * public InternalInterfaceFramedStaticLinearMesh getParent() { return parent;
+   * }
+   */
+} // end of this class

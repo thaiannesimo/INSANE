@@ -52,8 +52,7 @@ public class OpenMeshCommand implements Command {
   private InsaneInterface owner;
   private InsaneInternalInterface parent;
   private JFileChooser fileChooser = new JFileChooser();
-  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "imesh" },
-      "XML Files");
+  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "imesh" }, "XML Files");
   private HalfEdgeDataStructure heds;
 
   /**

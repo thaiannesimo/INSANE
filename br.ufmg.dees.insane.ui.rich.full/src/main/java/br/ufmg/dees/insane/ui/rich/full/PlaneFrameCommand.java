@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.full;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -41,48 +42,48 @@ import javax.swing.JFileChooser;
  */
 public class PlaneFrameCommand implements Command {
 
-	private InsaneInterface frame;
+  private InsaneInterface frame;
 
-	/**
-	 * @param parent the parent insane interface
-	 */
-	public PlaneFrameCommand(InsaneInterface parent) {
-		this.frame = parent;
-	}
+  /**
+   * @param parent the parent insane interface
+   */
+  public PlaneFrameCommand(InsaneInterface parent) {
+    this.frame = parent;
+  }
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		JFileChooser fileChooser = new JFileChooser();
-		fileChooser.setSelectedFile(new File("Model"));
-		fileChooser.showDialog(frame, null);
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    JFileChooser fileChooser = new JFileChooser();
+    fileChooser.setSelectedFile(new File("Model"));
+    fileChooser.showDialog(frame, null);
 
-		String modelName = fileChooser.getSelectedFile().getName();
-		String path = fileChooser.getSelectedFile().getParent();
+    String modelName = fileChooser.getSelectedFile().getName();
+    String path = fileChooser.getSelectedFile().getParent();
 
-		GeneralInternalInterfaceAttributes intFrame = new GeneralInternalInterfaceAttributes();
-		intFrame.setPath(path);
-		intFrame.setModelName(modelName);
-		intFrame.setOwner(frame);
-		Combinable comb = Combinable.getInstance("Framed Static Linear Analysis");
-		comb.setAnalysisModel("PlaneFrame");
-		intFrame.setCombinable(comb);
-		DrawBuildedUpFrameDialog dlg = new DrawBuildedUpFrameDialog(intFrame, false);
-		dlg.setVisible(true);
-	}
+    GeneralInternalInterfaceAttributes intFrame = new GeneralInternalInterfaceAttributes();
+    intFrame.setPath(path);
+    intFrame.setModelName(modelName);
+    intFrame.setOwner(frame);
+    Combinable comb = Combinable.getInstance("Framed Static Linear Analysis");
+    comb.setAnalysisModel("PlaneFrame");
+    intFrame.setCombinable(comb);
+    DrawBuildedUpFrameDialog dlg = new DrawBuildedUpFrameDialog(intFrame, false);
+    dlg.setVisible(true);
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
 
-	}
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

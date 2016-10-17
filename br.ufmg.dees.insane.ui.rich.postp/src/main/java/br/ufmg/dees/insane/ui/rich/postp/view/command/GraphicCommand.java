@@ -128,8 +128,8 @@ public class GraphicCommand implements Command {
 
       this.vs = ((IView) this.intFrame.getView()).getViewState();
 
-      ArrayList<Object> aux = ((IView) ((GeneralInternalInterfacePostp) this.intFrame).getView())
-          .getController().getSelections();
+      ArrayList<Object> aux = ((IView) ((GeneralInternalInterfacePostp) this.intFrame).getView()).getController()
+          .getSelections();
       ArrayList<Vertex> selection = new ArrayList<Vertex>();
       for (int i = 0; i < aux.size(); i++) {
         if (aux.get(i) instanceof Vertex) {
@@ -158,8 +158,7 @@ public class GraphicCommand implements Command {
       dlg.setVisible(true);
     } else {
       String message = "Select a Frame!";
-      JOptionPane.showMessageDialog(this.intFrame.getOwner(), message, "Error Message",
-          JOptionPane.ERROR_MESSAGE);
+      JOptionPane.showMessageDialog(this.intFrame.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
     }
 
   }

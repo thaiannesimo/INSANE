@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
 import br.ufmg.dees.insane.commons.view.GeneralPanelsTable;
@@ -243,8 +244,7 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
     Dimension dimPanelC2 = new Dimension(290, 220);
 
     propertiesPanel = new JPanel();
-    propertiesPanel
-        .setBorder(BorderFactory.createTitledBorder("First and Last Point - Coordinates"));
+    propertiesPanel.setBorder(BorderFactory.createTitledBorder("First and Last Point - Coordinates"));
     propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.X_AXIS));
     this.setDimensionComponent(propertiesPanel, dimPanelC2);
 
@@ -255,8 +255,7 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
       vertices = combinable.getDiscontinuityMap().get(discontinuityList.get(discIndex));
     }
 
-    table = new GeneralPanelsTable(propertiesPanel, GeneralPanelsTable.COMPONENT_JTEXTFIELD,
-        dimColumn, 2, dominion);
+    table = new GeneralPanelsTable(propertiesPanel, GeneralPanelsTable.COMPONENT_JTEXTFIELD, dimColumn, 2, dominion);
     header = new ArrayList<String>();
     for (int i = 0; i < dominion; i++) {
       header.add(coordsLabel.get(i));
@@ -401,8 +400,8 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
   private void addDiscontinuity() {
     String currentDiscontType = (String) (cmbDiscontType.getSelectedItem());
 
-    DiscontinuityNameDialog dlg = new DiscontinuityNameDialog(frame, this,
-        this.discontinuitiesNames, currentDiscontType);
+    DiscontinuityNameDialog dlg = new DiscontinuityNameDialog(frame, this, this.discontinuitiesNames,
+        currentDiscontType);
 
     if (dlg.getOptionButton() == 0) {
 
@@ -530,8 +529,7 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
         }
 
         if (!isPoint) {
-          LinkedList<Vertex> vertices = combinable.getDiscontinuityMap()
-              .get(discontinuityList.get(discIndex));
+          LinkedList<Vertex> vertices = combinable.getDiscontinuityMap().get(discontinuityList.get(discIndex));
 
           vertices.get(0).getCoords().setX(xi);
           vertices.get(0).getCoords().setY(yi);
@@ -553,8 +551,7 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
           ((IView) intFrame.getView()).getDrawingArea().recompose();
           ((IView) intFrame.getView()).getDrawingArea().display();
         } else {
-          JOptionPane.showMessageDialog(propertiesPanel,
-              "The first point may not be equal to the last.");
+          JOptionPane.showMessageDialog(propertiesPanel, "The first point may not be equal to the last.");
         }
       } catch (Exception f) {
         JOptionPane.showMessageDialog(propertiesPanel, bundle.getString("dlgEnrichment_msg7"));

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.full;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -33,49 +34,51 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
  */
 public class NewStartMenuCommand implements Command {
 
-	private InsaneInterface frame;
-	private NewStartMenuDialog dlg;
+  private InsaneInterface frame;
+  private NewStartMenuDialog dlg;
 
-	/**
-	 * The constructor of this class.
-	 * @param frame frame.
-	 */
-	public NewStartMenuCommand(InsaneInterface frame) {
-		this.frame = frame;
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param frame frame.
+   */
+  public NewStartMenuCommand(InsaneInterface frame) {
+    this.frame = frame;
+  }
 
-	/**
-	 * open the menu.
-	 */
-	public void execute() {
-		dlg = new NewStartMenuDialog(frame);
-		dlg.setVisible(true);
-	}
+  /**
+   * open the menu.
+   */
+  public void execute() {
+    dlg = new NewStartMenuDialog(frame);
+    dlg.setVisible(true);
+  }
 
-	/**
-	 * @return the dialog.
-	 */
-	public NewStartMenuDialog getDialog() {
-		return dlg;
-	}
+  /**
+   * @return the dialog.
+   */
+  public NewStartMenuDialog getDialog() {
+    return dlg;
+  }
 
-	/**
-	 * set the dialog.
-	 * @param dialog dlg
-	 */
-	public void setDialog(NewStartMenuDialog dialog) {
-		this.dlg = dialog;
-	}
+  /**
+   * set the dialog.
+   * 
+   * @param dialog dlg
+   */
+  public void setDialog(NewStartMenuDialog dialog) {
+    this.dlg = dialog;
+  }
 
-	/**
-	 * Impossible to undo - Not implemented.
-	 */
-	public void undo() {
-	}
+  /**
+   * Impossible to undo - Not implemented.
+   */
+  public void undo() {
+  }
 
-	/**
-	 * Impossible to redo - Not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to redo - Not implemented.
+   */
+  public void redo() {
+  }
 }

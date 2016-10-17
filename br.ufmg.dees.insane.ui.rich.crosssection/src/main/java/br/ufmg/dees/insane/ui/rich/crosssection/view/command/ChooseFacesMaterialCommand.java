@@ -23,57 +23,58 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.dialog.ChooseFacesMaterialDialog;
 
-
 /**
- * This command is used to choose the face's material and the correspondent color. 
+ * This command is used to choose the face's material and the correspondent
+ * color.
+ * 
  * @author deboracordeiro
  * @since 2009
  */
 public class ChooseFacesMaterialCommand implements Command {
-	
-	private InternalInterfaceCrossSection parent;
-	
-	/**
-	 * The Constructor.
-	 * @param parent the {@link InternalInterfaceCrossSection}
-	 */
-	public ChooseFacesMaterialCommand(InternalInterfaceCrossSection parent) {
-		this.parent = parent;
-	}
-	
-	/**
-	 * The execute method.<br>
-	 * Initializes the {@link ChooseFacesMaterialDialog}.
-	 */
-	public void execute() {
 
-		ChooseFacesMaterialDialog dlg = new ChooseFacesMaterialDialog(parent, false);
-		dlg.setVisible(true);	
-		
-	}
-	
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-		// TODO Auto-generated method stub
-		
-	}
-	
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-		// TODO Auto-generated method stub
-		
-	}
+  private InternalInterfaceCrossSection parent;
 
-	
+  /**
+   * The Constructor.
+   * 
+   * @param parent the {@link InternalInterfaceCrossSection}
+   */
+  public ChooseFacesMaterialCommand(InternalInterfaceCrossSection parent) {
+    this.parent = parent;
+  }
+
+  /**
+   * The execute method.<br>
+   * Initializes the {@link ChooseFacesMaterialDialog}.
+   */
+  public void execute() {
+
+    ChooseFacesMaterialDialog dlg = new ChooseFacesMaterialDialog(parent, false);
+    dlg.setVisible(true);
+
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+    // TODO Auto-generated method stub
+
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+    // TODO Auto-generated method stub
+
+  }
 
 }

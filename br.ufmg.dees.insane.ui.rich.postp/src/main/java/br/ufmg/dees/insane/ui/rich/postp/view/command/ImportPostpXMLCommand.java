@@ -55,8 +55,7 @@ public class ImportPostpXMLCommand implements Command {
 
   private InsaneInterface owner;
   private JFileChooser fileChooser = new JFileChooser();
-  private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" },
-      "INSANE Files");
+  private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "INSANE Files");
   // private PostpModel postpModelMesh;
   private boolean validFile;
   private SetPathLoadingFilesCommand setPath;
@@ -102,8 +101,8 @@ public class ImportPostpXMLCommand implements Command {
           validFile = true;
         } else {
           JOptionPane.showMessageDialog(owner,
-              "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.",
-              "Error Message", JOptionPane.ERROR_MESSAGE);
+              "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message",
+              JOptionPane.ERROR_MESSAGE);
         }
       } else {
         return;

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.dialog;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
@@ -48,208 +49,215 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-/** This is the dialog box for the T-Beam Command. 
+/**
+ * This is the dialog box for the T-Beam Command.
+ * 
  * @author Carlos Henrique Belém Vilela & Debora Cordeiro
  * @since 2008
  */
 
 public class DrawTBeamDialog extends JDialog {
-	
-	//Variables declaration
-		
-	private static final long serialVersionUID = 1L;
-	private ResourceBundle bundle;
-	
-	//fields
-	private DecimalField fieldForFlangeThickness;
-	private DecimalField fieldForWebThickness;
-	private DecimalField fieldForFlangeLength;
-	private DecimalField fieldForWebLength;
-	//labels
-	private JLabel labelFlangeThickness;
-	private JLabel labelWebThickness;
-	private JLabel labelFlangeLength;
-	private JLabel labelWebLength;
-	//buttons
-	private JButton okButton;
-	private JButton cancelButton;
-	//panels
-	private JPanel panel1;
-	private JPanel panel2;
-	
-	private InternalInterface intFrame;
-	private GeoJOGLViewState state;
-	
-	/**
-	 * @return the state
-	 */
-	public GeoJOGLViewState getState() {
-		return state;
-	}
 
-	/**
-	 * @param state the state to set
-	 */
-	public void setState(GeoJOGLViewState state) {
-		this.state = state;
-	}
+  // Variables declaration
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent the parent
-	 * @param modal the modal
-	 */
-	public DrawTBeamDialog(InternalInterface parent, boolean modal) {
-		super(parent.getOwner(), modal);
-		this.intFrame = parent;
-		this.state = (GeoJOGLViewState) ((IView) intFrame.getView()).getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection", intFrame.getOwner().getLocale());
-		initComponents();
-	}
-	
-	/**
-	 * This method initializes the dialog.
-	 */
-	private void initComponents() {
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
-		
-		this.setSize(new Dimension(270, 160));
-		this.setPreferredSize(new Dimension(270, 160));
-		this.setMaximumSize(new Dimension(270, 160));
-		this.setMinimumSize(new Dimension(270, 160));
+  private static final long serialVersionUID = 1L;
+  private ResourceBundle bundle;
 
-		this.setResizable(false);
-		this.setTitle(bundle.getString("dlgDTBTitle"));
-		this.setLocationRelativeTo(this.intFrame.getOwner());
-		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-	
-		getContentPane().setLayout(null);
-		
-		panel1 = new JPanel();
-		panel1.setLayout(null);
-		panel1.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDTBPPanel1"),
-				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panel1.setBounds(5, 5, 110, 80);
-		getContentPane().add(panel1);
-		
-		panel2 = new JPanel();
-		panel2.setLayout(null);
-		panel2.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDTBPPanel2"),
-				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panel2.setBounds(125, 5, 110, 80);
-		getContentPane().add(panel2);
-		
-		//labels
-		//flange thickness
-		labelFlangeThickness = new JLabel();
-		labelFlangeThickness.setText(bundle.getString("dlgDTBLLabelFlangeThickness"));
-		labelFlangeThickness.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel1.add(labelFlangeThickness);
-		labelFlangeThickness.setBounds(10, 20, 40, 25);
-		//web thickness
-		labelWebThickness = new JLabel();
-		labelWebThickness.setText(bundle.getString("dlgDTBLLabelWebThickness"));
-		labelWebThickness.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel1.add(labelWebThickness);
-		labelWebThickness.setBounds(10, 50, 40, 25);
-		//flange length
-		labelFlangeLength = new JLabel();
-		labelFlangeLength.setText(bundle.getString("dlgDTBLLabelFlangeLength"));
-		labelFlangeLength.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel2.add(labelFlangeLength);
-		labelFlangeLength.setBounds(10, 20, 40, 25);
-		//web lenth
-		labelWebLength = new JLabel();
-		labelWebLength.setText(bundle.getString("dlgDTBLLabelWebLength"));
-		labelWebLength.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel2.add(labelWebLength);
-		labelWebLength.setBounds(10, 50, 40, 25);
-	
-		//fields
-		fieldForFlangeThickness = new DecimalField();
-		fieldForFlangeThickness.setText("0.0");
-		fieldForFlangeThickness.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel1.add(fieldForFlangeThickness);
-		fieldForFlangeThickness.setBounds(50, 20, 50, 25);
-		
-		fieldForWebThickness = new DecimalField();
-		fieldForWebThickness.setText("0.0");
-		fieldForWebThickness.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel1.add(fieldForWebThickness);
-		fieldForWebThickness.setBounds(50, 50, 50, 25);
-		
-		fieldForFlangeLength = new DecimalField();
-		fieldForFlangeLength.setText("0.0");
-		fieldForFlangeLength.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel2.add(fieldForFlangeLength);
-		fieldForFlangeLength.setBounds(50, 20, 50, 25);
-		
-		fieldForWebLength = new DecimalField();
-		fieldForWebLength.setText("0.0");
-		fieldForWebLength.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel2.add(fieldForWebLength);
-		fieldForWebLength.setBounds(50, 50, 50, 25);
-					
-		// OK button
-		okButton = new JButton();
-		
-		okButton.setText(bundle.getString("dlgDTBBtnOk"));
-		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(okButton);
-		okButton.setBounds(25, 95, 80, 25);
-		okButton.addActionListener(new ActionListener() {
+  // fields
+  private DecimalField fieldForFlangeThickness;
+  private DecimalField fieldForWebThickness;
+  private DecimalField fieldForFlangeLength;
+  private DecimalField fieldForWebLength;
+  // labels
+  private JLabel labelFlangeThickness;
+  private JLabel labelWebThickness;
+  private JLabel labelFlangeLength;
+  private JLabel labelWebLength;
+  // buttons
+  private JButton okButton;
+  private JButton cancelButton;
+  // panels
+  private JPanel panel1;
+  private JPanel panel2;
 
-			public void actionPerformed(ActionEvent event) {
-			
-				double wThic = Double.parseDouble(fieldForWebThickness.getText());
-				double fThic = Double.parseDouble(fieldForFlangeThickness.getText());
-				double wLen = Double.parseDouble(fieldForWebLength.getText());
-				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
-				
-				((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).clearComposers();
-								
-				TCrossSectionGeometricModel cS = new TCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
-				
-				if (state.isZLocked()) {
-					for (int i = 0; i < cS.getDataStructure().getVerticesList().size(); i++) {
-						cS.getDataStructure().getVerticesList().get(i).getCoords().setZ(state.getZ());
-					}					
-				}				
-				
-			((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).setModel(cS.getDataStructure());
-			((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).getEdgesComposer().setDataStructure(cS.getDataStructure());
-			((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).getFacesComposer().setDataStructure(cS.getDataStructure());
-			((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).getVertexComposer().setDataStructure(cS.getDataStructure());			
-			((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).fit();
-			 ((IView) intFrame.getView()).getDrawingArea().recompose();
-						
-			close();
-			
-			
-			}
-		});
-		
-		// Cancel button
-        cancelButton = new JButton();
-		cancelButton.setText(bundle.getString("dlgDTBBtnCancel"));
-		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(cancelButton);
-		cancelButton.setBounds(145, 95, 80, 25);
-		cancelButton.addActionListener(new ActionListener() {
+  private InternalInterface intFrame;
+  private GeoJOGLViewState state;
 
-			public void actionPerformed(ActionEvent event) {
-				close();
-			}
-		});
-				
-	} //end of initComponents
-	
-	/**
-	 * The method disposes this dialog.
-	 */
-	private void close() {
-		this.dispose();
-	}
-	
+  /**
+   * @return the state
+   */
+  public GeoJOGLViewState getState() {
+    return state;
+  }
+
+  /**
+   * @param state the state to set
+   */
+  public void setState(GeoJOGLViewState state) {
+    this.state = state;
+  }
+
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent the parent
+   * @param modal the modal
+   */
+  public DrawTBeamDialog(InternalInterface parent, boolean modal) {
+    super(parent.getOwner(), modal);
+    this.intFrame = parent;
+    this.state = (GeoJOGLViewState) ((IView) intFrame.getView()).getViewState();
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
+        intFrame.getOwner().getLocale());
+    initComponents();
+  }
+
+  /**
+   * This method initializes the dialog.
+   */
+  private void initComponents() {
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
+
+    this.setSize(new Dimension(270, 160));
+    this.setPreferredSize(new Dimension(270, 160));
+    this.setMaximumSize(new Dimension(270, 160));
+    this.setMinimumSize(new Dimension(270, 160));
+
+    this.setResizable(false);
+    this.setTitle(bundle.getString("dlgDTBTitle"));
+    this.setLocationRelativeTo(this.intFrame.getOwner());
+    setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+    getContentPane().setLayout(null);
+
+    panel1 = new JPanel();
+    panel1.setLayout(null);
+    panel1.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDTBPPanel1"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panel1.setBounds(5, 5, 110, 80);
+    getContentPane().add(panel1);
+
+    panel2 = new JPanel();
+    panel2.setLayout(null);
+    panel2.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDTBPPanel2"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panel2.setBounds(125, 5, 110, 80);
+    getContentPane().add(panel2);
+
+    // labels
+    // flange thickness
+    labelFlangeThickness = new JLabel();
+    labelFlangeThickness.setText(bundle.getString("dlgDTBLLabelFlangeThickness"));
+    labelFlangeThickness.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel1.add(labelFlangeThickness);
+    labelFlangeThickness.setBounds(10, 20, 40, 25);
+    // web thickness
+    labelWebThickness = new JLabel();
+    labelWebThickness.setText(bundle.getString("dlgDTBLLabelWebThickness"));
+    labelWebThickness.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel1.add(labelWebThickness);
+    labelWebThickness.setBounds(10, 50, 40, 25);
+    // flange length
+    labelFlangeLength = new JLabel();
+    labelFlangeLength.setText(bundle.getString("dlgDTBLLabelFlangeLength"));
+    labelFlangeLength.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel2.add(labelFlangeLength);
+    labelFlangeLength.setBounds(10, 20, 40, 25);
+    // web lenth
+    labelWebLength = new JLabel();
+    labelWebLength.setText(bundle.getString("dlgDTBLLabelWebLength"));
+    labelWebLength.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel2.add(labelWebLength);
+    labelWebLength.setBounds(10, 50, 40, 25);
+
+    // fields
+    fieldForFlangeThickness = new DecimalField();
+    fieldForFlangeThickness.setText("0.0");
+    fieldForFlangeThickness.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel1.add(fieldForFlangeThickness);
+    fieldForFlangeThickness.setBounds(50, 20, 50, 25);
+
+    fieldForWebThickness = new DecimalField();
+    fieldForWebThickness.setText("0.0");
+    fieldForWebThickness.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel1.add(fieldForWebThickness);
+    fieldForWebThickness.setBounds(50, 50, 50, 25);
+
+    fieldForFlangeLength = new DecimalField();
+    fieldForFlangeLength.setText("0.0");
+    fieldForFlangeLength.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel2.add(fieldForFlangeLength);
+    fieldForFlangeLength.setBounds(50, 20, 50, 25);
+
+    fieldForWebLength = new DecimalField();
+    fieldForWebLength.setText("0.0");
+    fieldForWebLength.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel2.add(fieldForWebLength);
+    fieldForWebLength.setBounds(50, 50, 50, 25);
+
+    // OK button
+    okButton = new JButton();
+
+    okButton.setText(bundle.getString("dlgDTBBtnOk"));
+    okButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(okButton);
+    okButton.setBounds(25, 95, 80, 25);
+    okButton.addActionListener(new ActionListener() {
+
+      public void actionPerformed(ActionEvent event) {
+
+        double wThic = Double.parseDouble(fieldForWebThickness.getText());
+        double fThic = Double.parseDouble(fieldForFlangeThickness.getText());
+        double wLen = Double.parseDouble(fieldForWebLength.getText());
+        double fLen = Double.parseDouble(fieldForFlangeLength.getText());
+
+        ((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).clearComposers();
+
+        TCrossSectionGeometricModel cS = new TCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
+
+        if (state.isZLocked()) {
+          for (int i = 0; i < cS.getDataStructure().getVerticesList().size(); i++) {
+            cS.getDataStructure().getVerticesList().get(i).getCoords().setZ(state.getZ());
+          }
+        }
+
+        ((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).setModel(cS.getDataStructure());
+        ((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).getEdgesComposer()
+            .setDataStructure(cS.getDataStructure());
+        ((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).getFacesComposer()
+            .setDataStructure(cS.getDataStructure());
+        ((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).getVertexComposer()
+            .setDataStructure(cS.getDataStructure());
+        ((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).fit();
+        ((IView) intFrame.getView()).getDrawingArea().recompose();
+
+        close();
+
+      }
+    });
+
+    // Cancel button
+    cancelButton = new JButton();
+    cancelButton.setText(bundle.getString("dlgDTBBtnCancel"));
+    cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(cancelButton);
+    cancelButton.setBounds(145, 95, 80, 25);
+    cancelButton.addActionListener(new ActionListener() {
+
+      public void actionPerformed(ActionEvent event) {
+        close();
+      }
+    });
+
+  } // end of initComponents
+
+  /**
+   * The method disposes this dialog.
+   */
+  private void close() {
+    this.dispose();
+  }
+
 }

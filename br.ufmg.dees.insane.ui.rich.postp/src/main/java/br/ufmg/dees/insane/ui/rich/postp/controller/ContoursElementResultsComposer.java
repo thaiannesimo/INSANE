@@ -85,15 +85,13 @@ public class ContoursElementResultsComposer implements Composable {
     this.view = view;
     this.postpViewState = ((PostpViewState) view.getViewState());
     this.scaleColorsVisualizable = ((PostpViewState) view.getViewState()).getScaleColorsViewState();
-    this.elementsPlotContoursVisualizable = ((PostpViewState) view.getViewState())
-        .getElementsPlotContoursViewState();
+    this.elementsPlotContoursVisualizable = ((PostpViewState) view.getViewState()).getElementsPlotContoursViewState();
     this.modelFemMesh = modelFemMesh;
   }
 
   /** {@inheritDoc} */
   public void compose() {
-    if (this.elementsPlotContoursVisualizable.isContourOnOff()
-        && !this.view.getViewState().isInAction()) {
+    if (this.elementsPlotContoursVisualizable.isContourOnOff() && !this.view.getViewState().isInAction()) {
       if (this.elementsPlotContoursVisualizable.isOn()) {
         this.key = this.elementsPlotContoursVisualizable.getKeyValue();
         contourElementsDiscontinuousCompose();
@@ -192,8 +190,8 @@ public class ContoursElementResultsComposer implements Composable {
 
           Loop loop = t.getLoopList().get(0);
           ContourCalculator.setDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
-          ContourCalculator calc = new ContourCalculator(
-              this.scaleColorsVisualizable.getColorsPalette(), max, min, isLine);
+          ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min,
+              isLine);
           resLimits = calc.getRespLimits();
           for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
             HalfEdge he = loop.getHalfEdgeList().get(j);

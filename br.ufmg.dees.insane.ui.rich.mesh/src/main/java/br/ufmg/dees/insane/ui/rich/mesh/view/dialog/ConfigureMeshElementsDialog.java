@@ -128,10 +128,8 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
     this.da = (DrawingArea) ((IView) parent.getView()).getDrawingArea();
     this.state = (ViewState) ((IView) this.intFrame.getView()).getViewState();
 
-    this.vertexVisualizable = (VertexVisualizable) controller.getComposer("VERTEX_COMPOSER")
-        .getVisualizable();
-    this.edgeVisualizable = (EdgeVisualizable) controller.getComposer("EDGES_COMPOSER")
-        .getVisualizable();
+    this.vertexVisualizable = (VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable();
+    this.edgeVisualizable = (EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable();
     // this.springVisualizable = (SpringsVisualizable)
     // controller.getComposer("SPRINGS_COMPOSER").getVisualizable();
     // this.restraintsVisualizable = (RestraintsVisualizable)
@@ -171,9 +169,8 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
     // panel "vertices"
     verticesPanel = new JPanel();
     verticesPanel.setLayout(null);
-    verticesPanel.setBorder(BorderFactory.createTitledBorder(null,
-        bundle.getString("dlgCEPanelVertices"), TitledBorder.DEFAULT_JUSTIFICATION,
-        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    verticesPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCEPanelVertices"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     verticesPanel.setBounds(5, 5, 160, 230);
     getContentPane().add(verticesPanel);
 
@@ -190,8 +187,7 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
     vColorButton.setBounds(80, 15, 65, 25);
     vColorButton.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
-        vColorButton
-            .setBackground(JColorChooser.showDialog(intFrame, "", vColorButton.getBackground()));
+        vColorButton.setBackground(JColorChooser.showDialog(intFrame, "", vColorButton.getBackground()));
         state.getVertexVisualizable().setColor(vColorButton.getBackground());
         ((IView) intFrame.getView()).getDrawingArea().recompose();
         setVisible(true);
@@ -261,8 +257,7 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
     edgesPanel = new JPanel();
     edgesPanel.setLayout(null);
     edgesPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCEPanelEdges"),
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     edgesPanel.setBounds(170, 5, 160, 230);
     getContentPane().add(edgesPanel);
 
@@ -279,8 +274,7 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
     eColorButton.setBounds(80, 15, 65, 25);
     eColorButton.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
-        eColorButton
-            .setBackground(JColorChooser.showDialog(intFrame, "", eColorButton.getBackground()));
+        eColorButton.setBackground(JColorChooser.showDialog(intFrame, "", eColorButton.getBackground()));
         state.getEdgeVisualizable().setColor(eColorButton.getBackground());
         ((IView) intFrame.getView()).getDrawingArea().recompose();
         setVisible(true);

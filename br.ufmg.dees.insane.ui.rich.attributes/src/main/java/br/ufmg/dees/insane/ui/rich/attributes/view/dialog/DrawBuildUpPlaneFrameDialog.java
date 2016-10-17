@@ -143,8 +143,7 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
     panelVertex = new JPanel();
     panelVertex.setLayout(null);
     panelVertex.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDPFVertex"),
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelVertex.setBounds(5, 5, 150, 100);
     getContentPane().add(panelVertex);
 
@@ -193,9 +192,8 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
     // panel distances
     panelDistances = new JPanel();
     panelDistances.setLayout(null);
-    panelDistances.setBorder(BorderFactory.createTitledBorder(null,
-        bundle.getString("dlgPFPanelDist"), TitledBorder.DEFAULT_JUSTIFICATION,
-        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panelDistances.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgPFPanelDist"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelDistances.setBounds(160, 5, 250, 50);
     getContentPane().add(panelDistances);
 
@@ -231,8 +229,7 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
     panelSubdivisions = new JPanel();
     panelSubdivisions.setLayout(null);
     panelSubdivisions.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgPFSub"),
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelSubdivisions.setBounds(160, 55, 250, 50);
     getContentPane().add(panelSubdivisions);
 
@@ -307,8 +304,8 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
           create();
           initAttributtes();
         } else {
-          JOptionPane.showMessageDialog(owner, bundle.getString("dlgPFError1")
-              + bundle.getString("dlgPFError2") + bundle.getString("dlgPFError3"),
+          JOptionPane.showMessageDialog(owner,
+              bundle.getString("dlgPFError1") + bundle.getString("dlgPFError2") + bundle.getString("dlgPFError3"),
               bundle.getString("dlgPFError"), 2);
         }
 

@@ -148,8 +148,7 @@ public class EdgesStateComposer implements Composable {
         double y2 = v2.getCoords().getY() + value2Y * meshVisualizable.getYScale();
         double z2 = v2.getCoords().getZ() + value2Z * meshVisualizable.getZScale();
 
-        LineDraw line = new LineDraw(new IPoint3d(x1, y1, z1), new IPoint3d(x2, y2, z2), this.view,
-            edge);
+        LineDraw line = new LineDraw(new IPoint3d(x1, y1, z1), new IPoint3d(x2, y2, z2), this.view, edge);
         edgesOnMeshStateDraw.add(line);
       }
     }
@@ -205,8 +204,7 @@ public class EdgesStateComposer implements Composable {
         double y2 = v2.getCoords().getY() + value2Y * meshVisualizable.getYScale();
         double z2 = v2.getCoords().getZ() + value2Z * meshVisualizable.getZScale();
 
-        LineDraw line = new LineDraw(new IPoint3d(x1, y1, z1), new IPoint3d(x2, y2, z2), this.view,
-            edge);
+        LineDraw line = new LineDraw(new IPoint3d(x1, y1, z1), new IPoint3d(x2, y2, z2), this.view, edge);
         edgesOnMeshStateDraw.add(line);
       }
     }

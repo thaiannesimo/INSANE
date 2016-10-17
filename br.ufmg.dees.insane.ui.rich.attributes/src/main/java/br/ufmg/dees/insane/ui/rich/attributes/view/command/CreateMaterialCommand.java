@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -32,49 +33,52 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.ModelMaterialListDialo
 import javax.swing.JOptionPane;
 
 /**
- * This command is used to create a new material. 
+ * This command is used to create a new material.
+ * 
  * @author deboracordeiro
  * @since 2009
  */
 public class CreateMaterialCommand implements Command {
-	
-	private InternalInterface parent;
-	
-	/**
-	 * The Constructor.
-	 * @param parent the {@link InternalInterface}
-	 */
-	public CreateMaterialCommand(InternalInterface parent) {
-		this.parent = parent;
-	}
-	
-	/**
-	 * The execute method.<br>
-	 * Initializes the {@link ModelMaterialListDialog}.
-	 */
-	public void execute() {
-		if (parent.getCombinable().getConstitutiveModel() != null) {
-			ModelMaterialListDialog dlg = new ModelMaterialListDialog(parent);
-			dlg.setVisible(true);				
-		} else {
-			JOptionPane.showMessageDialog(parent, "You have to select the constitutive model first.", "Missing Constitutive Model", JOptionPane.WARNING_MESSAGE);
-		}
-	}
-	
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-		// TODO Auto-generated method stub
-		
-	}
-	
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-		// TODO Auto-generated method stub
-		
-	}
+
+  private InternalInterface parent;
+
+  /**
+   * The Constructor.
+   * 
+   * @param parent the {@link InternalInterface}
+   */
+  public CreateMaterialCommand(InternalInterface parent) {
+    this.parent = parent;
+  }
+
+  /**
+   * The execute method.<br>
+   * Initializes the {@link ModelMaterialListDialog}.
+   */
+  public void execute() {
+    if (parent.getCombinable().getConstitutiveModel() != null) {
+      ModelMaterialListDialog dlg = new ModelMaterialListDialog(parent);
+      dlg.setVisible(true);
+    } else {
+      JOptionPane.showMessageDialog(parent, "You have to select the constitutive model first.",
+          "Missing Constitutive Model", JOptionPane.WARNING_MESSAGE);
+    }
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+    // TODO Auto-generated method stub
+
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+    // TODO Auto-generated method stub
+
+  }
 
 }
