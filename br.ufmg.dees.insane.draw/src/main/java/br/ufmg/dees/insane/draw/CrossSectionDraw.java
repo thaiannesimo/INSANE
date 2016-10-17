@@ -39,142 +39,142 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
- * This class is extended by every draw that represents a cross section. 
+ * This class is extended by every draw that represents a cross section.
+ * 
  * @author Debora Cordeiro
  * @since 2008
  */
 
 public class CrossSectionDraw extends Draw {
-	
-	private Color colorL = new Color(255, 255, 0);
-	private Color colorB = new Color(255, 0, 0);
-	private Color colorSelected = new Color(255, 255, 255);
-	private ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
-	private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
-	
-	/**
-	 * This method obtains a list of points from a vertices list.
-	 * @param verticesList the vertices list.
-	 * @return pointsList the points list.
-	 */
-	public ArrayList<IPoint3d> composePointsList(LinkedList<Vertex> verticesList) {
-		this.verticesList = verticesList;
-		for (int i = 0; i < verticesList.size(); i++) {
-			IPoint3d p = verticesList.get(i).getCoords();	
-			pointsList.add(p);
-		}
-		return pointsList;
-	}
-	
-	/** {@inheritDoc} */
-	public void draw(GL2 gl) {
-			
-	}
-	
-	/** {@inheritDoc} */
-	public Rectangle getBounds() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/** {@inheritDoc} */
-	public Point getLocation() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/** {@inheritDoc} */
-	public int getOrientation() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-	
-	/** {@inheritDoc} */
-	public Shape getRotatedBounds() {
-		// TODO Auto-generated method stub
-		return null;
-	}
 
-	/** {@inheritDoc} */
-	public void setLocation(Point loc) {
-		// TODO Auto-generated method stub
-	}
-	
-	/** {@inheritDoc} */
-	public void setOrientation(int orient) {
-		// TODO Auto-generated method stub
-	}
-	
-	/**
-	 * @return the colorL
-	 */
-	public Color getColorL() {
-		return colorL;
-	}
+  private Color colorL = new Color(255, 255, 0);
+  private Color colorB = new Color(255, 0, 0);
+  private Color colorSelected = new Color(255, 255, 255);
+  private ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
+  private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 
-	/**
-	 * @param colorL the colorL to set
-	 */
-	public void setColorL(Color colorL) {
-		this.colorL = colorL;
-	}
+  /**
+   * This method obtains a list of points from a vertices list.
+   * 
+   * @param verticesList the vertices list.
+   * @return pointsList the points list.
+   */
+  public ArrayList<IPoint3d> composePointsList(LinkedList<Vertex> verticesList) {
+    this.verticesList = verticesList;
+    for (int i = 0; i < verticesList.size(); i++) {
+      IPoint3d p = verticesList.get(i).getCoords();
+      pointsList.add(p);
+    }
+    return pointsList;
+  }
 
-	/**
-	 * @return the colorB
-	 */
-	public Color getColorB() {
-		return colorB;
-	}
+  /** {@inheritDoc} */
+  public void draw(GL2 gl) {
 
-	/**
-	 * @param colorB the colorB to set
-	 */
-	public void setColorB(Color colorB) {
-		this.colorB = colorB;
-	}
+  }
 
-	/**
-	 * @return the pointsList
-	 */
-	public ArrayList<IPoint3d> getPointsList() {
-		return pointsList;
-	}
+  /** {@inheritDoc} */
+  public Rectangle getBounds() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	/**
-	 * @param pointsList the pointsList to set
-	 */
-	public void setPointsList(ArrayList<IPoint3d> pointsList) {
-		this.pointsList = pointsList;
-	}
+  /** {@inheritDoc} */
+  public Point getLocation() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	/**
-	 * @return the verticesList
-	 */
-	public LinkedList<Vertex> getVerticesList() {
-		return verticesList;
-	}
+  /** {@inheritDoc} */
+  public int getOrientation() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
 
-	/**
-	 * @param verticesList the verticesList to set
-	 */
-	public void setVerticesList(LinkedList<Vertex> verticesList) {
-		this.verticesList = verticesList;
-	}
+  /** {@inheritDoc} */
+  public Shape getRotatedBounds() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	/**
-	 * @return the colorSelected
-	 */
-	public Color getColorSelected() {
-		return colorSelected;
-	}
+  /** {@inheritDoc} */
+  public void setLocation(Point loc) {
+    // TODO Auto-generated method stub
+  }
 
-	/**
-	 * @param colorSelected the colorSelected to set
-	 */
-	public void setColorSelected(Color colorSelected) {
-		this.colorSelected = colorSelected;
-	}
+  /** {@inheritDoc} */
+  public void setOrientation(int orient) {
+    // TODO Auto-generated method stub
+  }
 
+  /**
+   * @return the colorL
+   */
+  public Color getColorL() {
+    return colorL;
+  }
 
+  /**
+   * @param colorL the colorL to set
+   */
+  public void setColorL(Color colorL) {
+    this.colorL = colorL;
+  }
+
+  /**
+   * @return the colorB
+   */
+  public Color getColorB() {
+    return colorB;
+  }
+
+  /**
+   * @param colorB the colorB to set
+   */
+  public void setColorB(Color colorB) {
+    this.colorB = colorB;
+  }
+
+  /**
+   * @return the pointsList
+   */
+  public ArrayList<IPoint3d> getPointsList() {
+    return pointsList;
+  }
+
+  /**
+   * @param pointsList the pointsList to set
+   */
+  public void setPointsList(ArrayList<IPoint3d> pointsList) {
+    this.pointsList = pointsList;
+  }
+
+  /**
+   * @return the verticesList
+   */
+  public LinkedList<Vertex> getVerticesList() {
+    return verticesList;
+  }
+
+  /**
+   * @param verticesList the verticesList to set
+   */
+  public void setVerticesList(LinkedList<Vertex> verticesList) {
+    this.verticesList = verticesList;
+  }
+
+  /**
+   * @return the colorSelected
+   */
+  public Color getColorSelected() {
+    return colorSelected;
+  }
+
+  /**
+   * @param colorSelected the colorSelected to set
+   */
+  public void setColorSelected(Color colorSelected) {
+    this.colorSelected = colorSelected;
+  }
 
 }

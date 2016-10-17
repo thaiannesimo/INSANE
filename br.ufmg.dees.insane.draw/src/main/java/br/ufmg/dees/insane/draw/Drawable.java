@@ -1,4 +1,3 @@
-package br.ufmg.dees.insane.draw;
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
@@ -25,6 +24,7 @@ package br.ufmg.dees.insane.draw;
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
+package br.ufmg.dees.insane.draw;
 
 import com.jogamp.opengl.GL2;
 
@@ -40,70 +40,81 @@ import java.awt.Shape;
  */
 public interface Drawable {
 
-	/**
-	 * Draws in a given Graphics.
-	 * @param gl the graphics library to draw
-	 */
-	public void draw(GL2 gl);
+  /**
+   * Draws in a given Graphics.
+   * 
+   * @param gl the graphics library to draw
+   */
+  public void draw(GL2 gl);
 
-	/**
-	 * Sets the orientation. The orientation can be HORIZONTAL or VERTICAL.
-	 * @param orient The orientation.
-	 */
-	public void setOrientation(int orient);
+  /**
+   * Sets the orientation. The orientation can be HORIZONTAL or VERTICAL.
+   * 
+   * @param orient The orientation.
+   */
+  public void setOrientation(int orient);
 
-	/**
-	 * Returns the orientation.
-	 * @return the orientation
-	 */
-	public int getOrientation();
+  /**
+   * Returns the orientation.
+   * 
+   * @return the orientation
+   */
+  public int getOrientation();
 
-	/**
-	 * Sets the draw position in device coordinates.
-	 * @param loc draw position
-	 */
-	public void setLocation(Point loc);
+  /**
+   * Sets the draw position in device coordinates.
+   * 
+   * @param loc draw position
+   */
+  public void setLocation(Point loc);
 
-	/**
-	 * Returns the draw position in device coordinates.
-	 * @return the draw position
-	 */
-	public Point getLocation();
+  /**
+   * Returns the draw position in device coordinates.
+   * 
+   * @return the draw position
+   */
+  public Point getLocation();
 
-	/**
-	 * Returns the draw bounds in device units.
-	 * @return the draw bounds
-	 */
-	public Rectangle getBounds();
+  /**
+   * Returns the draw bounds in device units.
+   * 
+   * @return the draw bounds
+   */
+  public Rectangle getBounds();
 
-	/**
-	 * Returns the draw bounds in device units.
-	 * @return the draw bounds
-	 */
-	public Shape getRotatedBounds();
+  /**
+   * Returns the draw bounds in device units.
+   * 
+   * @return the draw bounds
+   */
+  public Shape getRotatedBounds();
 
-	/**
-	 * Draws at arbitrary rotation.
-	 * @param theta rotation angle
-	 */
-	public void setAngle(double theta);
+  /**
+   * Draws at arbitrary rotation.
+   * 
+   * @param theta rotation angle
+   */
+  public void setAngle(double theta);
 
-	/**
-	 * Returns draw angle.
-	 * @return The angle of rotation.
-	 */
-	public double getAngle();
+  /**
+   * Returns draw angle.
+   * 
+   * @return The angle of rotation.
+   */
+  public double getAngle();
 
-	/**
-	 * Sets the draw scale.
-	 * @param scale the scale
-	 */
-	public void setScale(double scale);
+  /**
+   * Sets the draw scale.
+   * 
+   * @param scale the scale
+   */
+  public void setScale(double scale);
 
-	/**
-	 * Returns the draw scale.
-	 * @return The draw scale.
-	 */
-	public double getScale();
+  /**
+   * Returns the draw scale.
+   * 
+   * @return The draw scale.
+   */
+  public double getScale();
 
 }
