@@ -74,10 +74,8 @@ public class IDPlaneTruss extends IDiagrams {
           dX = x - xA;
         }
 
-        double dfx = (pointForceB.getDoublePointValue(0) - pointForceA.getDoublePointValue(0)) * dX
-            / (xB - xA);
-        double dfy = (pointForceB.getDoublePointValue(1) - pointForceA.getDoublePointValue(1)) * dX
-            / (xB - xA);
+        double dfx = (pointForceB.getDoublePointValue(0) - pointForceA.getDoublePointValue(0)) * dX / (xB - xA);
+        double dfy = (pointForceB.getDoublePointValue(1) - pointForceA.getDoublePointValue(1)) * dX / (xB - xA);
         fx += pointForceA.getDoublePointValue(0) * dX + dfx * dX / 2.0;
         fy += pointForceA.getDoublePointValue(1) * dX + dfy * dX / 2.0;
       }

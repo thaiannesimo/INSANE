@@ -79,12 +79,9 @@ public class IDGrid extends IDiagrams {
           dX = x - xA;
         }
 
-        double dfy = (pointForceB.getDoublePointValue(0) - pointForceA.getDoublePointValue(0)) * dX
-            / (xB - xA);
-        double dmx = (pointForceB.getDoublePointValue(1) - pointForceA.getDoublePointValue(1)) * dX
-            / (xB - xA);
-        double dmz = (pointForceB.getDoublePointValue(2) - pointForceA.getDoublePointValue(2)) * dX
-            / (xB - xA);
+        double dfy = (pointForceB.getDoublePointValue(0) - pointForceA.getDoublePointValue(0)) * dX / (xB - xA);
+        double dmx = (pointForceB.getDoublePointValue(1) - pointForceA.getDoublePointValue(1)) * dX / (xB - xA);
+        double dmz = (pointForceB.getDoublePointValue(2) - pointForceA.getDoublePointValue(2)) * dX / (xB - xA);
         fy += pointForceA.getDoublePointValue(0) * dX + dfy * dX / 2.0;
         mx += pointForceA.getDoublePointValue(1) * dX + dmx * dX / 2.0;
         mz += pointForceA.getDoublePointValue(2) * dX + dmz * dX / 2.0;
@@ -106,8 +103,8 @@ public class IDGrid extends IDiagrams {
 
   /** {@inheritDoc} */
   @Override
-  public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb,
-      IVector dn, PointValues da, double[] ps) {
+  public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da,
+      double[] ps) {
     // forces at section A
     double mxA = fa.getDoublePointValue(1);
     double mzA = -fa.getDoublePointValue(2);

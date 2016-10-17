@@ -87,8 +87,8 @@ public class IDiagrams implements Serializable {
    * @return The displacements at a section B of a bar, given the data at
    *         section A.
    */
-  public PointValues getLocalSectionDisplacements(double dX, PointValues fA, PointValues fB,
-      IVector dN, PointValues dA, double[] ps) {
+  public PointValues getLocalSectionDisplacements(double dX, PointValues fA, PointValues fB, IVector dN, PointValues dA,
+      double[] ps) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
