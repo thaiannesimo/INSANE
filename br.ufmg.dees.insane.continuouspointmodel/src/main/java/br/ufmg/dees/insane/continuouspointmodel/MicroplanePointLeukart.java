@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.continuouspointmodel;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -36,131 +37,133 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
  * @since 15/04/2008
  * @version 05/12/2012, last modified December 2012
  */
-public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da clase para MicroplanePointModelLeukart
+public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da
+                                                              // clase para
+                                                              // MicroplanePointModelLeukart
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs a Analysis Model of the Leukart's Microplane Point Model.
-	 */
-	public MicroplanePointLeukart() {
-	}
+  /**
+   * Constructs a Analysis Model of the Leukart's Microplane Point Model.
+   */
+  public MicroplanePointLeukart() {
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfInternalVariables() {
-		return 4;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public int getNumberOfInternalVariables() {
+    return 4;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfDualInternalVariables() {
-		return 4;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public int getNumberOfDualInternalVariables() {
+    return 4;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public String[] getInternalVariablesLabels() {
-		// EPSILONvol, EPSILONdev1, EPSILONdev2, EPSILONdev3
-		String[] dlabels = { "Strain_Evol", "Strain_Edev1", "Strain_Edev2", "Strain_Edev3" };
-		return dlabels;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public String[] getInternalVariablesLabels() {
+    // EPSILONvol, EPSILONdev1, EPSILONdev2, EPSILONdev3
+    String[] dlabels = { "Strain_Evol", "Strain_Edev1", "Strain_Edev2", "Strain_Edev3" };
+    return dlabels;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public String[] getDualInternalVariablesLabels() {
-		// SIGMAvol, SIGMAdev1, SIGMAdev2, SIGMAdev3
-		String[] tlabels = { "Stress_Svol", "Stress_Sdev1", "Stress_Sdev2", "Stress_Sdev3" };
-		return tlabels;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public String[] getDualInternalVariablesLabels() {
+    // SIGMAvol, SIGMAdev1, SIGMAdev2, SIGMAdev3
+    String[] tlabels = { "Stress_Svol", "Stress_Sdev1", "Stress_Sdev2", "Stress_Sdev3" };
+    return tlabels;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		return "MicroplanePointModelLeukart";
-	}
+  /** {@inheritDoc} */
+  @Override
+  public String getLabel() {
+    return "MicroplanePointModelLeukart";
+  }
 
-	/**
-	 * Returns the deviatoric projection third order tensor.
-	 * 
-	 * The Unit Testing was performed in this method. (OK!)
-	 * 
-	 * @param normal A vector representing the normal of one microplane.
-	 * @return The deviatoric projection third order tensor.
-	 */
-	public Tensor getDevInternalVariableOperator(IVector normal) {
-		Tensor dev = new Tensor(3);
-		Tensor n = new Tensor(1);
-		n.setValue(1, normal.getElement(0));
-		n.setValue(2, normal.getElement(1));
-		n.setValue(3, normal.getElement(2));
-		Tensor iDev = new Tensor(4);
-		iDev = iDev.deviatoricIdentity();
-		dev = n.iDOTijkl(iDev);
-		return dev;
-	}
+  /**
+   * Returns the deviatoric projection third order tensor.
+   * 
+   * The Unit Testing was performed in this method. (OK!)
+   * 
+   * @param normal A vector representing the normal of one microplane.
+   * @return The deviatoric projection third order tensor.
+   */
+  public Tensor getDevInternalVariableOperator(IVector normal) {
+    Tensor dev = new Tensor(3);
+    Tensor n = new Tensor(1);
+    n.setValue(1, normal.getElement(0));
+    n.setValue(2, normal.getElement(1));
+    n.setValue(3, normal.getElement(2));
+    Tensor iDev = new Tensor(4);
+    iDev = iDev.deviatoricIdentity();
+    dev = n.iDOTijkl(iDev);
+    return dev;
+  }
 
-	/**
-	 * Returns the deviatoric projection transpose third order tensor.
-	 * 
-	 * The Unit Testing was performed in this method. (OK!)
-	 * 
-	 * @param normal A vector representing the normal of one microplane.
-	 * @return The deviatoric projection transpose third order tensor.
-	 */
-	public Tensor getDevTransposeInternalVariableOperator(IVector normal) {
-		Tensor devT = new Tensor(3);
-		Tensor n = new Tensor(1);
-		n.setValue(1, normal.getElement(0));
-		n.setValue(2, normal.getElement(1));
-		n.setValue(3, normal.getElement(2));
-		Tensor iDev = new Tensor(4);
-		iDev = iDev.deviatoricIdentity();
-		devT = iDev.ijklDOT2l(n);
-		return devT;
-	}
+  /**
+   * Returns the deviatoric projection transpose third order tensor.
+   * 
+   * The Unit Testing was performed in this method. (OK!)
+   * 
+   * @param normal A vector representing the normal of one microplane.
+   * @return The deviatoric projection transpose third order tensor.
+   */
+  public Tensor getDevTransposeInternalVariableOperator(IVector normal) {
+    Tensor devT = new Tensor(3);
+    Tensor n = new Tensor(1);
+    n.setValue(1, normal.getElement(0));
+    n.setValue(2, normal.getElement(1));
+    n.setValue(3, normal.getElement(2));
+    Tensor iDev = new Tensor(4);
+    iDev = iDev.deviatoricIdentity();
+    devT = iDev.ijklDOT2l(n);
+    return devT;
+  }
 
-	/**
-	 * Returns the volumetric projection tensor.
-	 * 
-	 * The Unit Testing was performed in this method. (OK!)
-	 * 
-	 * @return The volumetric projection tensor.
-	 */
-	public Tensor getVolInternalVariableOperator() {
-		Tensor v = new Tensor(2);
-		v.setZero();
-		v.setValue(1, 1, 1.0 / 3.0);
-		v.setValue(2, 2, 1.0 / 3.0);
-		v.setValue(3, 3, 1.0 / 3.0);
-		return v;
-	}
+  /**
+   * Returns the volumetric projection tensor.
+   * 
+   * The Unit Testing was performed in this method. (OK!)
+   * 
+   * @return The volumetric projection tensor.
+   */
+  public Tensor getVolInternalVariableOperator() {
+    Tensor v = new Tensor(2);
+    v.setZero();
+    v.setValue(1, 1, 1.0 / 3.0);
+    v.setValue(2, 2, 1.0 / 3.0);
+    v.setValue(3, 3, 1.0 / 3.0);
+    return v;
+  }
 
-	/**
-	 * Returns the product between two volumetric projection tensors.
-	 * 
-	 * The Unit Testing was performed in this method. (OK!)
-	 * 
-	 * @return The fourth order volumetric tensor.
-	 */
-	public Tensor getVolFourthOrderInternalVariableOperator() {
-		Tensor productVol = new Tensor(4);
-		productVol.setZero();
-		productVol.setValue(1, 1, 1, 1, 1.0 / 9.0);
-		productVol.setValue(1, 1, 2, 2, 1.0 / 9.0);
-		productVol.setValue(1, 1, 3, 3, 1.0 / 9.0);
-		productVol.setValue(2, 2, 1, 1, 1.0 / 9.0);
-		productVol.setValue(2, 2, 2, 2, 1.0 / 9.0);
-		productVol.setValue(2, 2, 3, 3, 1.0 / 9.0);
-		productVol.setValue(3, 3, 1, 1, 1.0 / 9.0);
-		productVol.setValue(3, 3, 2, 2, 1.0 / 9.0);
-		productVol.setValue(3, 3, 3, 3, 1.0 / 9.0);
-		return productVol;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix reduceToMatrix(Tensor tensor) {
-		return null;
-	}
+  /**
+   * Returns the product between two volumetric projection tensors.
+   * 
+   * The Unit Testing was performed in this method. (OK!)
+   * 
+   * @return The fourth order volumetric tensor.
+   */
+  public Tensor getVolFourthOrderInternalVariableOperator() {
+    Tensor productVol = new Tensor(4);
+    productVol.setZero();
+    productVol.setValue(1, 1, 1, 1, 1.0 / 9.0);
+    productVol.setValue(1, 1, 2, 2, 1.0 / 9.0);
+    productVol.setValue(1, 1, 3, 3, 1.0 / 9.0);
+    productVol.setValue(2, 2, 1, 1, 1.0 / 9.0);
+    productVol.setValue(2, 2, 2, 2, 1.0 / 9.0);
+    productVol.setValue(2, 2, 3, 3, 1.0 / 9.0);
+    productVol.setValue(3, 3, 1, 1, 1.0 / 9.0);
+    productVol.setValue(3, 3, 2, 2, 1.0 / 9.0);
+    productVol.setValue(3, 3, 3, 3, 1.0 / 9.0);
+    return productVol;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix reduceToMatrix(Tensor tensor) {
+    return null;
+  }
 }

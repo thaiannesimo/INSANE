@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.continuouspointmodel;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -30,140 +31,142 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import junit.framework.TestCase;
 
-/** 
+/**
  * A class representing EulerPointTest.
+ * 
  * @author Marcos Fonseca
  * @since 16/01/2006
  */
 public class EulerPointTest extends TestCase {
 
-	private EulerPoint tp;
-	private IVector coord;
-	private IMatrix ep;
-	private IVector v3;
-	private IMatrix tensor;
-	private IVector v6;
+  private EulerPoint tp;
+  private IVector coord;
+  private IMatrix ep;
+  private IVector v3;
+  private IMatrix tensor;
+  private IVector v6;
 
-	/** {@inheritDoc} */
-	@Override
-	protected void setUp() throws Exception {
-		tp = new EulerPoint();
-		coord = new IVector(3);
-		coord.setElement(0, 1.0);
-		coord.setElement(1, 2.0);
-		coord.setElement(2, 3.0);
-		ep = new IMatrix(6, 6);
-		ep.setElement(0, 0, 0.1);
-		ep.setElement(0, 1, 0.1);
-		ep.setElement(0, 2, 0.1);
-		ep.setElement(1, 0, 0.1);
-		ep.setElement(1, 1, 0.2);
-		ep.setElement(1, 2, 0.1);
-		ep.setElement(2, 0, 0.1);
-		ep.setElement(2, 1, 0.1);
-		ep.setElement(2, 2, 0.3);
-		ep.setElement(3, 3, 0.4);
-		ep.setElement(4, 4, 0.5);
-		ep.setElement(5, 5, 0.6);
-		v3 = new IVector(3);
-		v3.setElement(0, 100.0);
-		v3.setElement(1, 200.0);
-		v3.setElement(2, 300.0);
-		tensor = new IMatrix(3, 3);
-		tensor.setElement(0, 0, 100.0);
-		tensor.setElement(0, 1, 200.0);
-		tensor.setElement(0, 2, 300.0);
-		tensor.setElement(1, 0, 200.0);
-		tensor.setElement(2, 0, 300.0);
-		v6 = new IVector(6);
-		v6.setElement(0, 100.0);
-		v6.setElement(1, 0.0);
-		v6.setElement(2, 0.0);
-		v6.setElement(3, 200.0);
-		v6.setElement(4, 300.0);
-		v6.setElement(5, 0.0);
-	}
+  /** {@inheritDoc} */
+  @Override
+  protected void setUp() throws Exception {
+    tp = new EulerPoint();
+    coord = new IVector(3);
+    coord.setElement(0, 1.0);
+    coord.setElement(1, 2.0);
+    coord.setElement(2, 3.0);
+    ep = new IMatrix(6, 6);
+    ep.setElement(0, 0, 0.1);
+    ep.setElement(0, 1, 0.1);
+    ep.setElement(0, 2, 0.1);
+    ep.setElement(1, 0, 0.1);
+    ep.setElement(1, 1, 0.2);
+    ep.setElement(1, 2, 0.1);
+    ep.setElement(2, 0, 0.1);
+    ep.setElement(2, 1, 0.1);
+    ep.setElement(2, 2, 0.3);
+    ep.setElement(3, 3, 0.4);
+    ep.setElement(4, 4, 0.5);
+    ep.setElement(5, 5, 0.6);
+    v3 = new IVector(3);
+    v3.setElement(0, 100.0);
+    v3.setElement(1, 200.0);
+    v3.setElement(2, 300.0);
+    tensor = new IMatrix(3, 3);
+    tensor.setElement(0, 0, 100.0);
+    tensor.setElement(0, 1, 200.0);
+    tensor.setElement(0, 2, 300.0);
+    tensor.setElement(1, 0, 200.0);
+    tensor.setElement(2, 0, 300.0);
+    v6 = new IVector(6);
+    v6.setElement(0, 100.0);
+    v6.setElement(1, 0.0);
+    v6.setElement(2, 0.0);
+    v6.setElement(3, 200.0);
+    v6.setElement(4, 300.0);
+    v6.setElement(5, 0.0);
+  }
 
-	/**
-	 * Class under test for IMatrix getInternalVariableOperator(IMatrix, IMatrix, IVector, IMatrix).
-	 */
-	public void testGetInternalVariableOperatorIMatrixIMatrixIVectorIMatrix() {
-		IMatrix resp = new IMatrix(3, 4);
-		resp.setZero();
-		resp.setElement(0, 0, 1.0);
-		resp.setElement(0, 2, 3.0);
-		resp.setElement(0, 3, -2.0);
-		resp.setElement(1, 1, -3.0);
-		resp.setElement(2, 1, 2.0);
-		assertEquals(resp, tp.getInternalVariableOperator(null, null, null, coord.toMatrix()));
-	}
-	
-	/**
-	 * testGetDualInternalVariableOperator.
-	 */
-	public void testGetDualInternalVariableOperator() {
-		IMatrix c = new IMatrix(3, 3);
-		c.setElement(0, 0, 0.1);
-		c.setElement(1, 1, 0.4);
-		c.setElement(2, 2, 0.5);
-		assertEquals(c, tp.getDualInternalVariableOperator(ep));
-	}
+  /**
+   * Class under test for IMatrix getInternalVariableOperator(IMatrix, IMatrix,
+   * IVector, IMatrix).
+   */
+  public void testGetInternalVariableOperatorIMatrixIMatrixIVectorIMatrix() {
+    IMatrix resp = new IMatrix(3, 4);
+    resp.setZero();
+    resp.setElement(0, 0, 1.0);
+    resp.setElement(0, 2, 3.0);
+    resp.setElement(0, 3, -2.0);
+    resp.setElement(1, 1, -3.0);
+    resp.setElement(2, 1, 2.0);
+    assertEquals(resp, tp.getInternalVariableOperator(null, null, null, coord.toMatrix()));
+  }
 
-	/**
-	 * testGetNumberOfInternalVariables.
-	 */
-	public void testGetNumberOfInternalVariables() {
-		assertEquals("error", 3, tp.getNumberOfInternalVariables(), 0);
-	}
+  /**
+   * testGetDualInternalVariableOperator.
+   */
+  public void testGetDualInternalVariableOperator() {
+    IMatrix c = new IMatrix(3, 3);
+    c.setElement(0, 0, 0.1);
+    c.setElement(1, 1, 0.4);
+    c.setElement(2, 2, 0.5);
+    assertEquals(c, tp.getDualInternalVariableOperator(ep));
+  }
 
-	/**
-	 * testGetNumberOfDualInternalVariables.
-	 */
-	public void testGetNumberOfDualInternalVariables() {
-		assertEquals("error", 3, tp.getNumberOfDualInternalVariables(), 0);
-	}
+  /**
+   * testGetNumberOfInternalVariables.
+   */
+  public void testGetNumberOfInternalVariables() {
+    assertEquals("error", 3, tp.getNumberOfInternalVariables(), 0);
+  }
 
-	/**
-	 * testGetInternalVariablesTensor.
-	 */
-	public void testGetInternalVariablesTensor() {
-		assertEquals("error", 100.0, tp.getInternalVariablesTensor(v3, null).getElement(0, 0), 0);
-		assertEquals("error", 200.0, tp.getInternalVariablesTensor(v3, null).getElement(0, 1), 0);
-		assertEquals("error", 300.0, tp.getInternalVariablesTensor(v3, null).getElement(0, 2), 0);
-		assertEquals("error", 200.0, tp.getInternalVariablesTensor(v3, null).getElement(1, 0), 0);
-		assertEquals("error", 300.0, tp.getInternalVariablesTensor(v3, null).getElement(2, 0), 0);
-	}
+  /**
+   * testGetNumberOfDualInternalVariables.
+   */
+  public void testGetNumberOfDualInternalVariables() {
+    assertEquals("error", 3, tp.getNumberOfDualInternalVariables(), 0);
+  }
 
-	/**
-	 * testExpandVector.
-	 */
-	public void testExpandVector() {
-		assertEquals(v6, tp.expandVector(v3));
-	}
+  /**
+   * testGetInternalVariablesTensor.
+   */
+  public void testGetInternalVariablesTensor() {
+    assertEquals("error", 100.0, tp.getInternalVariablesTensor(v3, null).getElement(0, 0), 0);
+    assertEquals("error", 200.0, tp.getInternalVariablesTensor(v3, null).getElement(0, 1), 0);
+    assertEquals("error", 300.0, tp.getInternalVariablesTensor(v3, null).getElement(0, 2), 0);
+    assertEquals("error", 200.0, tp.getInternalVariablesTensor(v3, null).getElement(1, 0), 0);
+    assertEquals("error", 300.0, tp.getInternalVariablesTensor(v3, null).getElement(2, 0), 0);
+  }
 
-	/**
-	 * testExpandTensor.
-	 */
-	public void testExpandTensor() {
-		assertEquals("error", 100.0, tp.toTensor(v3).getElement(0, 0), 0);
-		assertEquals("error", 200.0, tp.toTensor(v3).getElement(0, 1), 0);
-		assertEquals("error", 300.0, tp.toTensor(v3).getElement(0, 2), 0);
-		assertEquals("error", 200.0, tp.toTensor(v3).getElement(1, 0), 0);
-		assertEquals("error", 300.0, tp.toTensor(v3).getElement(2, 0), 0);
-	}
+  /**
+   * testExpandVector.
+   */
+  public void testExpandVector() {
+    assertEquals(v6, tp.expandVector(v3));
+  }
 
-	/**
-	 * testReduceVector.
-	 */
-	public void testReduceVector() {
-		assertEquals(v3, tp.reducedVector(v6));
-	}
+  /**
+   * testExpandTensor.
+   */
+  public void testExpandTensor() {
+    assertEquals("error", 100.0, tp.toTensor(v3).getElement(0, 0), 0);
+    assertEquals("error", 200.0, tp.toTensor(v3).getElement(0, 1), 0);
+    assertEquals("error", 300.0, tp.toTensor(v3).getElement(0, 2), 0);
+    assertEquals("error", 200.0, tp.toTensor(v3).getElement(1, 0), 0);
+    assertEquals("error", 300.0, tp.toTensor(v3).getElement(2, 0), 0);
+  }
 
-	/**
-	 * testReduceTensor.
-	 */
-	public void testReduceTensor() {
-		assertEquals(v3, tp.toVector(tensor));
-	}
+  /**
+   * testReduceVector.
+   */
+  public void testReduceVector() {
+    assertEquals(v3, tp.reducedVector(v6));
+  }
+
+  /**
+   * testReduceTensor.
+   */
+  public void testReduceTensor() {
+    assertEquals(v3, tp.toVector(tensor));
+  }
 
 }
