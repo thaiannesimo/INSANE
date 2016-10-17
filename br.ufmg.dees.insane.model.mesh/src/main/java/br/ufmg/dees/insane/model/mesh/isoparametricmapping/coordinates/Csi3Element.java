@@ -28,94 +28,99 @@ package br.ufmg.dees.insane.model.mesh.isoparametricmapping.coordinates;
 
 /**
  * A class to represent an element in the local coordinate system for triangles.
- * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira.
+ * 
+ * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz
+ *         da Silva Pitangueira.
  * @since March, 2014.
  */
 public class Csi3Element {
 
-	private Csi3[] knotList = null;
-	private int id = 0;
-	private int nKnots = 0;
+  private Csi3[] knotList = null;
+  private int id = 0;
+  private int nKnots = 0;
 
-	/**
-	 * @return knotList
-	 */
-	public Csi3[] getKnotList() {
-		return knotList;
-	}
+  /**
+   * @return knotList
+   */
+  public Csi3[] getKnotList() {
+    return knotList;
+  }
 
-	/**
-	 * @param k The knotList to be set.
-	 */
-	public void setKnotList(Csi3[] k) {
-		this.knotList = k;
-	}
+  /**
+   * @param k The knotList to be set.
+   */
+  public void setKnotList(Csi3[] k) {
+    this.knotList = k;
+  }
 
-	/**
-	 * @return id
-	 */
-	public int getId() {
-		return id;
-	}
+  /**
+   * @return id
+   */
+  public int getId() {
+    return id;
+  }
 
-	/**
-	 * @param id The id to be set.
-	 */
-	public void setId(int id) {
-		this.id = id;
-	}
+  /**
+   * @param id The id to be set.
+   */
+  public void setId(int id) {
+    this.id = id;
+  }
 
-	/**
-	 * @return nKnots
-	 */
-	public int getnKnots() {
-		return nKnots;
-	}
+  /**
+   * @return nKnots
+   */
+  public int getnKnots() {
+    return nKnots;
+  }
 
-	/**
-	 * @param n The nKnots to be set.
-	 */
-	public void setnKnots(int n) {
-		this.nKnots = n;
-	}
+  /**
+   * @param n The nKnots to be set.
+   */
+  public void setnKnots(int n) {
+    this.nKnots = n;
+  }
 
-	/**
-	 * A method to return the knot at a desired position in the knotList.
-	 * @param k The position of the desired knot to be returned.
-	 * @return The knot at position k.
-	 */
-	public Csi3 getKnot(int k) {
-		return this.knotList[k];
-	}
+  /**
+   * A method to return the knot at a desired position in the knotList.
+   * 
+   * @param k The position of the desired knot to be returned.
+   * @return The knot at position k.
+   */
+  public Csi3 getKnot(int k) {
+    return this.knotList[k];
+  }
 
-	/**
-	 * A method to set a knot at a desired position in the knotList.
-	 * @param n The position at which the desired knot will be set.
-	 * @param p The knot to be set at position n.
-	 */
-	public void setKnot(int n, Csi3 p) {
-		this.knotList[n] = p;
-	}
+  /**
+   * A method to set a knot at a desired position in the knotList.
+   * 
+   * @param n The position at which the desired knot will be set.
+   * @param p The knot to be set at position n.
+   */
+  public void setKnot(int n, Csi3 p) {
+    this.knotList[n] = p;
+  }
 
-	/**
-	 * The default constructor.
-	 * @param k The nKnots to be set.
-	 * @param id The id to be set.
-	 */
-	public Csi3Element(int k, int id) {
-		super();
-		this.knotList = new Csi3[k + 1];
-		this.nKnots = k;
-		this.id = id;
-	}
+  /**
+   * The default constructor.
+   * 
+   * @param k The nKnots to be set.
+   * @param id The id to be set.
+   */
+  public Csi3Element(int k, int id) {
+    super();
+    this.knotList = new Csi3[k + 1];
+    this.nKnots = k;
+    this.id = id;
+  }
 
-	/**
-	 * A method to create the knotList.
-	 * @param n The size of the knotList to be created.
-	 */
-	public void createKnotList(int n) {
-		this.knotList = new Csi3[n + 1];
-	}
+  /**
+   * A method to create the knotList.
+   * 
+   * @param n The size of the knotList to be created.
+   */
+  public void createKnotList(int n) {
+    this.knotList = new Csi3[n + 1];
+  }
 
 }
-

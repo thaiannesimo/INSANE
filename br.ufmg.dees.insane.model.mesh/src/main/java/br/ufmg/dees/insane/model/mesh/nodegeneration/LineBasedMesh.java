@@ -65,8 +65,8 @@ public class LineBasedMesh extends Mesh {
    * @param rate The rate of the refinement.
    * @param smoothLevel The smoothLevel to be set.
    */
-  public LineBasedMesh(HalfEdgeDataStructure originalDataStructure, ArrayList<IPoint3d> list,
-      double range, double size, double rate, double smoothLevel) {
+  public LineBasedMesh(HalfEdgeDataStructure originalDataStructure, ArrayList<IPoint3d> list, double range, double size,
+      double rate, double smoothLevel) {
     super();
     this.originalDataStructure = originalDataStructure;
     this.list = list;
@@ -146,8 +146,8 @@ public class LineBasedMesh extends Mesh {
 
     // double tStart = new Date().getTime();
 
-    VariableDistanceBoundary boundary = new VariableDistanceBoundary(originalDataStructure, list,
-        range, size, rate, smoothLevel);
+    VariableDistanceBoundary boundary = new VariableDistanceBoundary(originalDataStructure, list, range, size, rate,
+        smoothLevel);
     boundary.divideBoundary();
 
     // double tEnd = new Date().getTime();

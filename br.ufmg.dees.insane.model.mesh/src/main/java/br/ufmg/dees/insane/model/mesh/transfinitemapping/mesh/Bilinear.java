@@ -101,8 +101,8 @@ public class Bilinear {
    * @param h The number of horizontal divisions.
    * @param t The number of horizontal divisions.
    */
-  public void generateMesh(Curve c1, double[] d1, Curve c2, double[] d2, Curve c3, double[] d3,
-      Curve c4, double[] d4, int h, int t) {
+  public void generateMesh(Curve c1, double[] d1, Curve c2, double[] d2, Curve c3, double[] d3, Curve c4, double[] d4,
+      int h, int t) {
 
     if (h == 0) {
       h = 1;

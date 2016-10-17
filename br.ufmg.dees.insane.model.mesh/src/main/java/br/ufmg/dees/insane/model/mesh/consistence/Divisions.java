@@ -101,8 +101,7 @@ public class Divisions {
       if (ln == 3) {
         edge.setValue("nDivisions", divisions);
         for (int i = 0; i < ln; i++) {
-          setNumberOfDivisions(edge.getLeftHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge(),
-              divisions);
+          setNumberOfDivisions(edge.getLeftHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge(), divisions);
         }
       }
 
@@ -118,8 +117,7 @@ public class Divisions {
               || (edge.getLeftHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge().getVEnd()
                   .isTheSame(edge.getVEnd()))) {
           } else {
-            setNumberOfDivisions(
-                edge.getLeftHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge(), divisions);
+            setNumberOfDivisions(edge.getLeftHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge(), divisions);
           }
 
         }
@@ -128,8 +126,7 @@ public class Divisions {
       if (rn == 3) {
         edge.setValue("nDivisions", divisions);
         for (int i = 0; i < rn; i++) {
-          setNumberOfDivisions(edge.getRightHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge(),
-              divisions);
+          setNumberOfDivisions(edge.getRightHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge(), divisions);
         }
       }
 
@@ -145,8 +142,7 @@ public class Divisions {
               || (edge.getRightHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge().getVEnd()
                   .isTheSame(edge.getVEnd()))) {
           } else {
-            setNumberOfDivisions(
-                edge.getRightHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge(), divisions);
+            setNumberOfDivisions(edge.getRightHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge(), divisions);
           }
         }
       }

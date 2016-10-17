@@ -59,8 +59,7 @@ public class ConcentratedAsymmetricMesh extends Mesh {
    * @param smoothLevel The smoothness factor present in the nodal distance
    *          distribution function.
    */
-  public ConcentratedAsymmetricMesh(HalfEdgeDataStructure originalDataStructure, boolean exp,
-      double smoothLevel) {
+  public ConcentratedAsymmetricMesh(HalfEdgeDataStructure originalDataStructure, boolean exp, double smoothLevel) {
     super();
     this.newDataStructure = new HalfEdgeDataStructure();
     this.originalDataStructure = originalDataStructure;
@@ -104,8 +103,7 @@ public class ConcentratedAsymmetricMesh extends Mesh {
 
     // double tStart = new Date().getTime();
 
-    VariableDistanceBoundary boundary = new VariableDistanceBoundary(originalDataStructure, exp,
-        smoothLevel);
+    VariableDistanceBoundary boundary = new VariableDistanceBoundary(originalDataStructure, exp, smoothLevel);
     boundary.divideBoundary();
 
     // double tEnd = new Date().getTime();

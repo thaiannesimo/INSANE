@@ -29,26 +29,26 @@ package br.ufmg.dees.insane.model.mesh.transfinitemapping.projectors;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
+ *         Silva Penna.
  * @since September, 2014.
  */
 public abstract class Projector {
 
-	/**
-	 * The default constructor.
-	 */
-	public Projector() {
-	}
+  /**
+   * The default constructor.
+   */
+  public Projector() {
+  }
 
-	/**
-	 * @param u 
-	 * @param v 
-	 * @return node 
-	 */
-	public IPoint3d project(int u, int v) {
-		IPoint3d node = new IPoint3d();
-		return node;
-	}
-
+  /**
+   * @param u
+   * @param v
+   * @return node
+   */
+  public IPoint3d project(int u, int v) {
+    IPoint3d node = new IPoint3d();
+    return node;
+  }
 
 }

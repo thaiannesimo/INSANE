@@ -30,42 +30,43 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
+ *         Silva Penna.
  * @since September, 2014.
  */
 public class LoftingProjector extends Projector {
 
-	private IPoint3d[] psi1;
-	private IPoint3d[] psi2;
-	private int t;
+  private IPoint3d[] psi1;
+  private IPoint3d[] psi2;
+  private int t;
 
-	/**
-	 * @param c1 
-	 * @param c2 
-	 * @param h 
-	 * @param t 
-	 */
-	public LoftingProjector(Curve c1, Curve c2, int h, int t) {
-		super();
-		c1.setNParts(h);
-		c2.setNParts(h);
-		this.t = t;
-		this.psi1 = c1.getDiscrete();
-		this.psi2 = c2.getDiscrete();
+  /**
+   * @param c1
+   * @param c2
+   * @param h
+   * @param t
+   */
+  public LoftingProjector(Curve c1, Curve c2, int h, int t) {
+    super();
+    c1.setNParts(h);
+    c2.setNParts(h);
+    this.t = t;
+    this.psi1 = c1.getDiscrete();
+    this.psi2 = c2.getDiscrete();
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IPoint3d project(int i, int j) {
-		//double u = ((double) i) / h;
-		double v = ((double) j) / t;
-		double x = (1 - v) * psi1[i].getX() + (v) * psi2[i].getX();
-		double y = (1 - v) * psi1[i].getY() + (v) * psi2[i].getY();
-		double z = (1 - v) * psi1[i].getX() + (v) * psi2[i].getX();
+  /** {@inheritDoc} */
+  @Override
+  public IPoint3d project(int i, int j) {
+    // double u = ((double) i) / h;
+    double v = ((double) j) / t;
+    double x = (1 - v) * psi1[i].getX() + (v) * psi2[i].getX();
+    double y = (1 - v) * psi1[i].getY() + (v) * psi2[i].getY();
+    double z = (1 - v) * psi1[i].getX() + (v) * psi2[i].getX();
 
-		IPoint3d node = new IPoint3d(x, y, z);		
-		return node;
-	}
+    IPoint3d node = new IPoint3d(x, y, z);
+    return node;
+  }
 
 }

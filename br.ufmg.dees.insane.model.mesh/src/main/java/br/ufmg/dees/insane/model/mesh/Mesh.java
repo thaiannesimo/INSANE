@@ -28,20 +28,22 @@ package br.ufmg.dees.insane.model.mesh;
 
 /**
  * The mesh superclass.
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * 
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
+ *         Silva Penna.
  * @since July, 2015.
  */
 public abstract class Mesh {
-	
-	/**
-	 * The default constructor.
-	 */
-	public Mesh() {
-	}
-	
-	/**
-	 * The method that generates the mesh.
-	 */
-	public abstract void generateMesh();		
+
+  /**
+   * The default constructor.
+   */
+  public Mesh() {
+  }
+
+  /**
+   * The method that generates the mesh.
+   */
+  public abstract void generateMesh();
 
 }

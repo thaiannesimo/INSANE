@@ -57,8 +57,7 @@ public class GridBasedMesh extends Mesh {
    * @param elementSize The elementSize to be set.
    * @param hex The hex to be set.
    */
-  public GridBasedMesh(HalfEdgeDataStructure originalDataStructure, double elementSize,
-      boolean hex) {
+  public GridBasedMesh(HalfEdgeDataStructure originalDataStructure, double elementSize, boolean hex) {
     super();
     this.newDataStructure = new HalfEdgeDataStructure();
     this.originalDataStructure = originalDataStructure;

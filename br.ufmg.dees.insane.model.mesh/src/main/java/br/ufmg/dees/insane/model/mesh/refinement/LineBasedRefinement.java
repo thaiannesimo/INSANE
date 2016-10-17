@@ -74,8 +74,8 @@ public class LineBasedRefinement {
    * @param rate The rate of the refinement.
    * @param smoothLevel The smoothLevel to be set.
    */
-  public LineBasedRefinement(HalfEdgeDataStructure originalMesh, ArrayList<IPoint3d> list,
-      double range, double rate, double smoothLevel) {
+  public LineBasedRefinement(HalfEdgeDataStructure originalMesh, ArrayList<IPoint3d> list, double range, double rate,
+      double smoothLevel) {
     super();
     this.originalMesh = originalMesh;
     this.list = list;
@@ -137,11 +137,10 @@ public class LineBasedRefinement {
 
       boolean add = false;
 
-      for (int j = 0; j < originalMesh.getFacesList().get(i).getLoopList().getFirst()
-          .getHalfEdgeList().size(); j++) {
+      for (int j = 0; j < originalMesh.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().size(); j++) {
 
-        if (getDistanceToReferenceLine(originalMesh.getFacesList().get(i).getLoopList().getFirst()
-            .getHalfEdgeList().get(j).getVertex().getCoords()) <= range) {
+        if (getDistanceToReferenceLine(originalMesh.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList()
+            .get(j).getVertex().getCoords()) <= range) {
           add = true;
           break;
         }
@@ -150,12 +149,10 @@ public class LineBasedRefinement {
 
       if (add) {
         aux.addFace(originalMesh.getFacesList().get(i));
-        for (int j = 0; j < originalMesh.getFacesList().get(i).getLoopList().getFirst()
-            .getHalfEdgeList().size(); j++) {
-          aux.addEdge(originalMesh.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList()
-              .get(j).getEdge());
-          aux.addVertex(originalMesh.getFacesList().get(i).getLoopList().getFirst()
-              .getHalfEdgeList().get(j).getVertex());
+        for (int j = 0; j < originalMesh.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().size(); j++) {
+          aux.addEdge(originalMesh.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().get(j).getEdge());
+          aux.addVertex(
+              originalMesh.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().get(j).getVertex());
         }
       }
 
@@ -167,11 +164,9 @@ public class LineBasedRefinement {
     ArrayList<Edge> outerEdgesAux = new ArrayList<Edge>();
 
     for (int i = 0; i < aux.getFacesList().size(); i++) {
-      for (int j = 0; j < aux.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList()
-          .size(); j++) {
+      for (int j = 0; j < aux.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().size(); j++) {
 
-        Edge edgeAux = aux.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().get(j)
-            .getEdge();
+        Edge edgeAux = aux.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().get(j).getEdge();
 
         boolean alreadyExists = false;
 
@@ -204,12 +199,9 @@ public class LineBasedRefinement {
 
       for (int i = 0; i < outerEdgesAux.size(); i++) {
 
-        if (outerEdgesInOrder.get(outerEdgesInOrder.size() - 1).getVStart()
-            .isTheSame(outerEdgesAux.get(i).getVStart())
-            || outerEdgesInOrder.get(outerEdgesInOrder.size() - 1).getVStart()
-                .isTheSame(outerEdgesAux.get(i).getVEnd())
-            || outerEdgesInOrder.get(outerEdgesInOrder.size() - 1).getVEnd()
-                .isTheSame(outerEdgesAux.get(i).getVStart())
+        if (outerEdgesInOrder.get(outerEdgesInOrder.size() - 1).getVStart().isTheSame(outerEdgesAux.get(i).getVStart())
+            || outerEdgesInOrder.get(outerEdgesInOrder.size() - 1).getVStart().isTheSame(outerEdgesAux.get(i).getVEnd())
+            || outerEdgesInOrder.get(outerEdgesInOrder.size() - 1).getVEnd().isTheSame(outerEdgesAux.get(i).getVStart())
             || outerEdgesInOrder.get(outerEdgesInOrder.size() - 1).getVEnd()
                 .isTheSame(outerEdgesAux.get(i).getVEnd())) {
 
@@ -267,8 +259,7 @@ public class LineBasedRefinement {
 
     // VariableDistanceBoundary boundary = new VariableDistanceBoundary(domain,
     // pIni, pEnd, range, size, rate, smoothLevel);
-    VariableDistanceBoundary boundary = new VariableDistanceBoundary(domain, list, range, size,
-        rate, smoothLevel);
+    VariableDistanceBoundary boundary = new VariableDistanceBoundary(domain, list, range, size, rate, smoothLevel);
     boundary.createBoundary();
 
     tEnd = new Date().getTime();
@@ -343,10 +334,9 @@ public class LineBasedRefinement {
 
     localBoundary = new ArrayList<IPoint3d>();
 
-    for (int i = 0; i < domain.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList()
-        .size(); i++) {
-      localBoundary.add(domain.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList()
-          .get(i).getVertex().getCoords());
+    for (int i = 0; i < domain.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().size(); i++) {
+      localBoundary.add(
+          domain.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(i).getVertex().getCoords());
     }
 
     newDataStructure = new HalfEdgeDataStructure();
@@ -387,12 +377,12 @@ public class LineBasedRefinement {
         Vertex v3 = face.getLoopList().getFirst().getHalfEdgeList().get(2).getVertex();
         Vertex v4 = face.getLoopList().getFirst().getHalfEdgeList().get(3).getVertex();
 
-        double x = (v1.getCoords().getX() + v2.getCoords().getX() + v3.getCoords().getX()
-            + v4.getCoords().getX()) / 4.0;
-        double y = (v1.getCoords().getY() + v2.getCoords().getY() + v3.getCoords().getY()
-            + v4.getCoords().getY()) / 4.0;
-        double z = (v1.getCoords().getZ() + v2.getCoords().getZ() + v3.getCoords().getZ()
-            + v4.getCoords().getZ()) / 4.0;
+        double x = (v1.getCoords().getX() + v2.getCoords().getX() + v3.getCoords().getX() + v4.getCoords().getX())
+            / 4.0;
+        double y = (v1.getCoords().getY() + v2.getCoords().getY() + v3.getCoords().getY() + v4.getCoords().getY())
+            / 4.0;
+        double z = (v1.getCoords().getZ() + v2.getCoords().getZ() + v3.getCoords().getZ() + v4.getCoords().getZ())
+            / 4.0;
 
         IPoint3d baricenter = new IPoint3d(x, y, z);
 

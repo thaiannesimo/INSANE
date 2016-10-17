@@ -98,8 +98,7 @@ public class Trilinear {
    * @param d3 The values that define the division ratio.
    * @param d The number of divisions.
    */
-  public void generateMesh(Curve c1, double[] d1, Curve c2, double[] d2, Curve c3, double[] d3,
-      int d) {
+  public void generateMesh(Curve c1, double[] d1, Curve c2, double[] d2, Curve c3, double[] d3, int d) {
 
     if (d == 0) {
       d = 1;

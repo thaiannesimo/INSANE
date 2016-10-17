@@ -69,8 +69,7 @@ public class VariableDistanceCavendish {
     }
     initialNodeNumber = boundary.getNewDataStructure().getVerticesList().size();
     for (int i = 0; i < initialNodeNumber; i++) {
-      this.nodes.add(
-          (IPoint3d) boundary.getNewDataStructure().getVerticesList().get(i).getCoords().clone());
+      this.nodes.add((IPoint3d) boundary.getNewDataStructure().getVerticesList().get(i).getCoords().clone());
     }
   }
 
