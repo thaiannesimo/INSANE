@@ -622,25 +622,6 @@ public class MfreeModel extends FemModel {
     }
   }
 
-  // /** {@inheritDoc} */
-  // @Override
-  // public void add(Node a) {
-  // mfNodes.add((MfreeNode) a);
-  // }
-  //
-  // /** {@inheritDoc} */
-  // @Override
-  // public void remove(Node a) {
-  // Node node;
-  // Iterator<MfreeNode> nds = mfNodes.iterator();
-  // while (nds.hasNext()) {
-  // node = nds.next();
-  // if (node.getLabel().equals(a.getLabel())) {
-  // mfNodes.remove(node);
-  // }
-  // }
-  // }
-
   /**
    * Adds a Mesh Free Node to its corresponding list.
    * 
@@ -684,26 +665,10 @@ public class MfreeModel extends FemModel {
     this.mfShape = shp;
   }
 
-  // /**
-  // * Returns the mesh free model's weight.
-  // * @return The weight
-  // */
-  // public MfreeWeight getWeight() {
-  // return this.weight;
-  // }
-  //
-  // /**
-  // * Sets the mesh free model's weight.
-  // * @param w The weight to set.
-  // */
-  // public void setWeight(MfreeWeight w) {
-  // this.weight = w;
-  // }
-
-  // /**
-  // * Inits the static variables of the node, according the Model Problem
-  // Driver.
-  // */
+  /**
+  * Inits the static variables of the node, according the Model Problem
+  * Driver.
+  */
   @Override
   public void initKeys() {
     MfreeNode.setNodeLabels(MfreeNode.STATE_VARIABLE, this.getProblemDriver().getStateVariableLabel());

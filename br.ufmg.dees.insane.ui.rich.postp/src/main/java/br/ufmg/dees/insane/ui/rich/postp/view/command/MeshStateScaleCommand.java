@@ -51,19 +51,19 @@ public class MeshStateScaleCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void execute() {
     MeshStateScalesDialog dlg = new MeshStateScalesDialog((InsaneInterface) parent.getOwner(),
         ((IView) parent.getView()).getViewState());
     dlg.setVisible(true);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

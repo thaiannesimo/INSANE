@@ -53,7 +53,7 @@ public class ListDataCommand implements Command {
     this.intFrame = (GeneralInternalInterfacePostp) parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     Thread r = new Thread() {
       @Override
@@ -116,12 +116,12 @@ public class ListDataCommand implements Command {
   // return data;
   // }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

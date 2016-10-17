@@ -47,16 +47,16 @@ public class GeometryCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     parent.getStatusBar().setModuleButtons(InsaneConstants.MODULE_GEOMETRY);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 

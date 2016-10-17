@@ -74,7 +74,6 @@ public class CrossSectionView extends IView {
     this.parent.setCoord(x, y, z);
   }
 
-  /** {@inheritDoc} */
   public InternalInterfaceCrossSection getParent() {
     return parent;
   }

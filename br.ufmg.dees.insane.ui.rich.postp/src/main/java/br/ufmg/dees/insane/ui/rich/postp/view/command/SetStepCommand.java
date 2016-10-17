@@ -67,7 +67,7 @@ public class SetStepCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     int index = GeneralInternalInterfacePostp.getSetStepField().getSelectedIndex();
     StepPostp current = (this.parent.getPostpModel().getModelList().get(index));
@@ -77,12 +77,12 @@ public class SetStepCommand implements Command {
     ((IView) this.parent.getView()).getDrawingArea().display();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

@@ -103,12 +103,12 @@ public class NonLinearPrescribedDegeneration extends PrescribedDegeneration impl
         new IVector(repr.getAnalysisModel().getNumberOfDualInternalVariables()));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isCombinable(AnalysisModel am) {
     return true;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDegenerationValues(HashMap<String, Double> map) {
 
   }

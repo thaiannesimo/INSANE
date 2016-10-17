@@ -61,7 +61,7 @@ public class ProcessorCommand implements Command {
     this.frame = owner;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     this.intFrame = (GeneralInternalInterfaceAttributes) this.frame.getActiveInternalFrame();
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
@@ -188,11 +188,11 @@ public class ProcessorCommand implements Command {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 

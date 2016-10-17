@@ -92,7 +92,7 @@ public class ReleasesComposer implements Composable {
     this.edges = model.getEdgesList();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void compose() {
     // if (this.releasesVisualizable.isOn() && !this.viewState.isInAction()) {
@@ -304,7 +304,7 @@ public class ReleasesComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable dr) {
     if (!(this.view.getViewState().isInAction())) {
       GL2 gl = dr.getGL().getGL2();
@@ -317,75 +317,74 @@ public class ReleasesComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point arg0) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return ReleasesComposer.RELEASES_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return releasesVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.releasesVisualizable = (ReleasesVisualizable) visualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return this.releasesVisualizable.isOn();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     this.releasesVisualizable.setIsOn(isOn);
   }
 
-  /** {@inheritDoc} */
   public void unSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }

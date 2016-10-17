@@ -66,7 +66,7 @@ public class StepForwardCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void execute() {
     int index = (int) Integer.parseInt(GeneralInternalInterfacePostp.getCurrentStepField().getText());
@@ -87,13 +87,13 @@ public class StepForwardCommand implements Command {
     ((IView) this.parent.getView()).getDrawingArea().display();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void redo() {
 

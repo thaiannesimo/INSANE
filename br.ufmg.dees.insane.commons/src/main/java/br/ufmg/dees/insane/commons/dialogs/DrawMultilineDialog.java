@@ -635,7 +635,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
     this.dispose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
   }
 

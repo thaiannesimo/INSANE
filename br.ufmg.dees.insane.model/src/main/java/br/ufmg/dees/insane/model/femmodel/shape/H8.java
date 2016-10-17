@@ -212,7 +212,7 @@ public class H8 extends NCSHexahedral implements Serializable {
     return 8;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfNaturalCoords() {
     return 3;
   }

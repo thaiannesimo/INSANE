@@ -97,7 +97,7 @@ public class CentroidComposer implements Composable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
     pList = new ArrayList<PointDraw>();
 
@@ -118,29 +118,29 @@ public class CentroidComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
 
     return CENTROID_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
     GL2 gl = drawable.getGL().getGL2();
 
@@ -168,34 +168,33 @@ public class CentroidComposer implements Composable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return true;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean arg0) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
   public void unSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return visualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable arg0) {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
 
   }

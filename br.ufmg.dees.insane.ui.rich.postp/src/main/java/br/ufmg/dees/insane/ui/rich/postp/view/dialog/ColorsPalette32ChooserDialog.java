@@ -191,7 +191,7 @@ public class ColorsPalette32ChooserDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerFullPaletteCheckBoxOn implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       if (full32ColorsPaletteCheckBox.isSelected()) {
         full32ColorsPaletteCheckBox.setSelected(true);
@@ -205,7 +205,7 @@ public class ColorsPalette32ChooserDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerBWRPaletteCheckBoxOn implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       if (bwr32ColorsPaletteCheckBox.isSelected()) {
         full32ColorsPaletteCheckBox.setSelected(false);
@@ -219,7 +219,7 @@ public class ColorsPalette32ChooserDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerGrayScalePaletteCheckBoxOn implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       if (grayScale32ColorsPaletteCheckBox.isSelected()) {
         full32ColorsPaletteCheckBox.setSelected(false);

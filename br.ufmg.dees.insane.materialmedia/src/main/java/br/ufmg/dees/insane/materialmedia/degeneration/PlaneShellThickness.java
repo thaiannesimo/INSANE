@@ -176,7 +176,7 @@ public class PlaneShellThickness extends Degeneration {
         new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables()));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof ReissnerMindlinPlate
         || am instanceof KirchhoffPlate || am instanceof PolarPlane) {

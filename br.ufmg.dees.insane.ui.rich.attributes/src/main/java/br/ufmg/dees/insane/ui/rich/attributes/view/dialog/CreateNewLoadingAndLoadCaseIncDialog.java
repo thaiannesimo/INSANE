@@ -303,7 +303,7 @@ public class CreateNewLoadingAndLoadCaseIncDialog extends JDialog implements Act
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public String getName() {
     return this.txtfLoading.getText();
   }

@@ -45,7 +45,7 @@ public class RestraintsStateVisualizable extends RestraintsVisualizable implemen
     setDefault();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDefault() {
     setIsOn(false);
   }

@@ -53,7 +53,7 @@ public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Seri
   public ThermodynamicVDEquivStrain() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getEquivalentStrain(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
     double e = mat.getMaterialValues(Material.ELASTICITY);
     double v = mat.getMaterialValues(Material.POISSON);
@@ -73,7 +73,7 @@ public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Seri
     return aux2;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
     double e = mat.getMaterialValues(Material.ELASTICITY);
     double v = mat.getMaterialValues(Material.POISSON);
@@ -85,7 +85,7 @@ public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Seri
     return aux0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
     double e = mat.getMaterialValues(Material.ELASTICITY);
     double v = mat.getMaterialValues(Material.POISSON);

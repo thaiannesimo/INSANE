@@ -82,7 +82,7 @@ public class DiagramVisualizable implements Visualizable, Serializable {
     colorsMap.put("DeformedShape", new Color(255, 0, 0));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDefault() {
 
   }
@@ -231,7 +231,7 @@ public class DiagramVisualizable implements Visualizable, Serializable {
     this.isOn = isOn;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     // TODO Auto-generated method stub
 

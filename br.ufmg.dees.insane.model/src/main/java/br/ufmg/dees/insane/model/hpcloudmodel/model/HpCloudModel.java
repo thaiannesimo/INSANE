@@ -214,7 +214,6 @@ public class HpCloudModel extends MfreeModel {
     this.enrich.add(enrich);
   }
 
-  /** {@inheritDoc} */
   public EnrichmentType getEnrichmentType(String label) {
     ListIterator<EnrichmentType> enrich = this.enrich.listIterator();
     while (enrich.hasNext()) {
@@ -226,7 +225,7 @@ public class HpCloudModel extends MfreeModel {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init() {
     this.initKeys();
 
@@ -455,12 +454,12 @@ public class HpCloudModel extends MfreeModel {
 
   } // end init()
 
-  /** {@inheritDoc} */
+  @Override
   public void setMfreeNodesList(ArrayList<MfreeNode> n) {
     this.mfNodes = n;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public MfreeNode getMfreeNode(String a) {
     MfreeNode node;
     ListIterator<MfreeNode> nds = mfNodes.listIterator();
@@ -473,12 +472,12 @@ public class HpCloudModel extends MfreeModel {
     return (null);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void add(MfreeNode node) {
     this.mfNodes.add(node);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void remove(MfreeNode a) {
     // Iterator<MfreeNode> nodeIterator = mfNodes.iterator();
     ListIterator<MfreeNode> nodeIterator = mfNodes.listIterator();
@@ -490,7 +489,7 @@ public class HpCloudModel extends MfreeModel {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfMfreeElements() {
     return (mfElements.size());
   }
@@ -764,14 +763,10 @@ public class HpCloudModel extends MfreeModel {
     }
   }
 
-  // /** {@inheritDoc} */
-  // @Override
   // public void add(Node a) {
   // mfNodes.add((MfreeNode) a);
   // }
   //
-  // /** {@inheritDoc} */
-  // @Override
   // public void remove(Node a) {
   // Node node;
   // Iterator<MfreeNode> nds = mfNodes.iterator();

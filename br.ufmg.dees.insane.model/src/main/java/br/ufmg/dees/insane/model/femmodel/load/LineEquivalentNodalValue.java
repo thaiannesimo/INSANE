@@ -83,7 +83,6 @@ public class LineEquivalentNodalValue extends EquivalentNodalValue {
     return (Math.sqrt((delX * delX) + (delY * delY) + (delZ * delZ)));
   }
 
-  // /** {@inheritDoc} */
   // @Override
   // public double getTransformationFactorFromElement(double[] naturalCoords) {
   //

@@ -383,7 +383,7 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
     da.display();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
   }
 

@@ -89,7 +89,7 @@ public class VerticesComposer implements Composable {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
     pointsDrawList = new ArrayList<PointDraw>();
     visiblePointsDrawList = new ArrayList<PointDraw>();
@@ -134,7 +134,7 @@ public class VerticesComposer implements Composable {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     if (vertexVisualizable.isSelectable()) {
 
@@ -148,7 +148,7 @@ public class VerticesComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     if (vertexVisualizable.isSelectable()) {
 
@@ -166,7 +166,7 @@ public class VerticesComposer implements Composable {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     if (vertexVisualizable.isSelectable()) {
 
@@ -180,7 +180,7 @@ public class VerticesComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     controller.getSelectedVerticesList().clear();
     da.recompose();
@@ -188,7 +188,7 @@ public class VerticesComposer implements Composable {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
     if (!(this.view.getViewState().isInAction())) {
       IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
@@ -250,7 +250,7 @@ public class VerticesComposer implements Composable {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return VerticesComposer.NODES_COMPOSER;
   }
@@ -288,45 +288,44 @@ public class VerticesComposer implements Composable {
     return pointsDrawList;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return vertexVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.vertexVisualizable = (VertexVisualizable) visualizable;
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     return meshModel;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return true;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure meshModel) {
     this.meshModel = meshModel;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
   public void unSelectAll() {
     // TODO Auto-generated method stub
 

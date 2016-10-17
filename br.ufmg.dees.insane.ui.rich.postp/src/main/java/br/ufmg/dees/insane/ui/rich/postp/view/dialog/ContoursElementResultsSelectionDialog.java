@@ -396,7 +396,7 @@ public class ContoursElementResultsSelectionDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerOnGaussMesh implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       onGaussCheckBox.setSelected(true);
       onFullMeshCheckBox.setSelected(false);
@@ -408,7 +408,7 @@ public class ContoursElementResultsSelectionDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerOnFullMesh implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       onGaussCheckBox.setSelected(false);
       onFullMeshCheckBox.setSelected(true);
@@ -420,7 +420,7 @@ public class ContoursElementResultsSelectionDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerOnMesh implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       onGaussCheckBox.setSelected(false);
       onFullMeshCheckBox.setSelected(false);

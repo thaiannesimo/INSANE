@@ -496,7 +496,7 @@ public class BemImplicit extends BemAssembler {
     this.mQif = mQif;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getCuu() {
 
     // TODO
@@ -521,7 +521,7 @@ public class BemImplicit extends BemAssembler {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getCup() {
 
     // TODO
@@ -531,7 +531,7 @@ public class BemImplicit extends BemAssembler {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void evaluateVariables(double f1, double f2) {
 
     // TODO
@@ -546,7 +546,7 @@ public class BemImplicit extends BemAssembler {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getXu() {
 
     // TODO
@@ -557,7 +557,7 @@ public class BemImplicit extends BemAssembler {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setXu(IVector vXu) {
 
     // TODO
@@ -746,7 +746,7 @@ public class BemImplicit extends BemAssembler {
   // -----------------------------------------------------------------------------------------------------------------------------------------------------
   // -----------------------------------------------------------------------------------------------------------------------------------------------------
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCuu() {
 
     BemProblemDriver pd = ((BemProblemDriver) getModel().getProblemDriver());
@@ -791,7 +791,7 @@ public class BemImplicit extends BemAssembler {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getFp() {
 
     BemProblemDriver pd = ((BemProblemDriver) getModel().getProblemDriver());
@@ -1020,7 +1020,7 @@ public class BemImplicit extends BemAssembler {
   // -----------------------------------------------------------------------------------------------------------------------------------------------------
   // -----------------------------------------------------------------------------------------------------------------------------------------------------
 
-  /** {@inheritDoc} */
+  @Override
   public IVector setProportionalLoad() throws Exception {
 
     IVector p = new IVector(getSizeOfS());
@@ -1029,7 +1029,7 @@ public class BemImplicit extends BemAssembler {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector setProportionalLoad(double time) throws Exception {
 
     IVector efv = new IVector(getSizeOfS());
@@ -1039,12 +1039,12 @@ public class BemImplicit extends BemAssembler {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector setConstantLoad() throws Exception {
     return this.setConstantLoad(0.0);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector setConstantLoad(double time) throws Exception {
     IVector efv = new IVector(getSizeOfS());
     efv.zero();
@@ -1055,7 +1055,7 @@ public class BemImplicit extends BemAssembler {
   // -----------------------------------------------------------------------------------------------------------------------------------------------------
   // -----------------------------------------------------------------------------------------------------------------------------------------------------
 
-  /** {@inheritDoc} */
+  @Override
   public HashMap<String, IMatrix> initMatrices() {
 
     HashMap<String, IMatrix> matrices = new HashMap<String, IMatrix>();
@@ -1076,7 +1076,7 @@ public class BemImplicit extends BemAssembler {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void prepareMatrices(HashMap<String, IMatrix> matrices) {
 
     IMatrix mAdisp = matrices.get(this.mAdisp);
@@ -1183,17 +1183,17 @@ public class BemImplicit extends BemAssembler {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfCollocationNodes() {
     return ((BemModel) getModel()).getNumberOfActiveNodes();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean getCollocationPointCondition(BemNode ccp) {
     return (ccp.isActive());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void assembleMatricesRowsForGivenNode(HashMap<String, IMatrix> matrices, BemNode ccp) {
 
     BemModel model = ((BemModel) getModel());
@@ -1814,7 +1814,7 @@ public class BemImplicit extends BemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void numberEquations() {
 
     BemModel model = ((BemModel) getModel());
@@ -1890,7 +1890,7 @@ public class BemImplicit extends BemAssembler {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getNu() {
 
     IVector vNu = new IVector(getSizeOfS());
@@ -1903,7 +1903,7 @@ public class BemImplicit extends BemAssembler {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update() throws Exception {
 
     // ---------------------------------------------------------------------------------------------
@@ -2090,7 +2090,6 @@ public class BemImplicit extends BemAssembler {
 
   }
 
-  /** {@inheritDoc} */
   public void assembleNewElementsForGivenOldOrNewNode(HashMap<String, IMatrix> matrices, BemNode ccp,
       ArrayList<BemElement> newbes) {
 
@@ -2114,7 +2113,6 @@ public class BemImplicit extends BemAssembler {
 
   }
 
-  /** {@inheritDoc} */
   public void assembleOldElementsForGivenNewNode(HashMap<String, IMatrix> matrices, BemNode ccp,
       ArrayList<BemElement> newbes) {
 
@@ -2138,7 +2136,6 @@ public class BemImplicit extends BemAssembler {
 
   }
 
-  /** {@inheritDoc} */
   public HashMap<String, IMatrix> expandMatricesSizesForNewNodes() {
 
     HashMap<String, IMatrix> matrices = new HashMap<String, IMatrix>();
@@ -2206,7 +2203,6 @@ public class BemImplicit extends BemAssembler {
 
   }
 
-  /** {@inheritDoc} */
   public void updateMatrices(HashMap<String, IMatrix> matrices) {
 
     boolean isStrainInitialField = false;

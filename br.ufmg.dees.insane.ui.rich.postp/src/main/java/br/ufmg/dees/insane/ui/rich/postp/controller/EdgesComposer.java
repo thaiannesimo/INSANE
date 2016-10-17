@@ -82,7 +82,7 @@ public class EdgesComposer implements Composable {
     this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public synchronized void compose() {
     if (meshVisualizable.isMeshOnOff()) {
@@ -139,7 +139,7 @@ public class EdgesComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
     GL2 gl = drawable.getGL().getGL2();
     if (this.edgeVisualizable.isOn()) {
@@ -165,7 +165,7 @@ public class EdgesComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     // if (edgeVisualizable.isSelectable()) {
     for (int i = 0; i < edgesDraw.size(); i++) {
@@ -183,7 +183,7 @@ public class EdgesComposer implements Composable {
     // } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     // if (edgeVisualizable.isSelectable()) {
 
@@ -203,7 +203,7 @@ public class EdgesComposer implements Composable {
     // } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     // if (edgeVisualizable.isSelectable()) {
 
@@ -217,63 +217,63 @@ public class EdgesComposer implements Composable {
     // } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public String getLabel() {
     return EdgesComposer.EDGES_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void deSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public Visualizable getVisualizable() {
     // TODO Auto-generated method stub
     return edgeVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setVisualizable(Visualizable visualizable) {
     this.edgeVisualizable = (EdgeVisualizable) visualizable;
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean arg0) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
   }

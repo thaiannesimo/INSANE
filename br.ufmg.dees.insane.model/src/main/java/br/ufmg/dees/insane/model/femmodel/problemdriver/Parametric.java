@@ -126,8 +126,6 @@ public class Parametric extends SolidMech {
     return (finalStiffnessMatrix);
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IVector getE(Element e) {
     IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());

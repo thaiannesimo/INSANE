@@ -50,7 +50,7 @@ public class CreateCrossSectionCommand implements Command {
 
   // *****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     ModelCrossSectionListDialog dlg = new ModelCrossSectionListDialog(intFrame);
     dlg.setVisible(true);
@@ -58,13 +58,13 @@ public class CreateCrossSectionCommand implements Command {
 
   // *****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 
   // *****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 

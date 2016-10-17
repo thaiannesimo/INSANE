@@ -144,7 +144,7 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
     geomPoints.remove(a);
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getArea() {
     IGeometricPoint g;
@@ -157,7 +157,7 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
     return volume;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getInertiaY() {
     IGeometricPoint g;
@@ -171,7 +171,7 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
     return (inertiaY);
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getInertiaZ() {
     IGeometricPoint g;
@@ -185,7 +185,7 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
     return (inertiaZ);
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getInertiaX() {
     double inertiaPolar = 0.0;
@@ -193,7 +193,7 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
     return (inertiaPolar);
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getThickness() {
     IGeometricPoint g;
@@ -206,14 +206,14 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
     return thickness;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getFormFactorY() {
     // TODO Auto-generated method stub
     return 1;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getFormFactorZ() {
     // TODO Auto-generated method stub

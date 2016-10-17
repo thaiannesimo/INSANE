@@ -230,7 +230,7 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
     return vector;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector reducedStressXMicroexpansionOperator(IMatrix a) {
     IVector aux = new IVector(5);
     aux.setElement(0, a.getElement(0, 0));
@@ -239,7 +239,7 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
     return aux;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix reducedMicroStressXGradMicroexpansionOperator(IMatrix a) {
     IMatrix m = new IMatrix(2, 2);
     m.setElement(0, 0, a.getElement(0, 0));
@@ -247,7 +247,7 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector groupVectorMicrostretch(IVector stress, IVector couplestress, double microstress, IVector microforce) {
     IVector group = new IVector(12);
     group.setElement(0, stress.getElement(0));
@@ -266,7 +266,7 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
     return group;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix groupIMatrixMicrostretch(IMatrix ctStress, IVector eSigmaPhiTanV, IMatrix ctCouplestress,
       double eMicrostressTan, IVector eMicrostressGammaTanV, IMatrix eLambdaTanM2) {
     IMatrix group = new IMatrix(12, 12);
@@ -283,7 +283,7 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
     return group;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getMicroforceOrGradMicroexpansionVector(IVector a) {
     IVector aux = new IVector(2);
     aux.setElement(0, a.getElement(19));

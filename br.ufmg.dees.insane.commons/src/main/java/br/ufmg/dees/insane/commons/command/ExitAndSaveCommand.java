@@ -59,7 +59,7 @@ public class ExitAndSaveCommand implements Command {
     this.extension = extension;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
         parent.getLocale());

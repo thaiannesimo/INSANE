@@ -107,7 +107,6 @@ public class BondMaterial extends Material implements Serializable {
     return ps;
   }
 
-  /** {@inheritDoc} */
   public IVector getPs(IVector e) {
     IVector ps = new IVector(e.getSize());
     ps.setElement(0, this.getLawX().getSecantModulus(e.getElement(0)));
@@ -122,7 +121,6 @@ public class BondMaterial extends Material implements Serializable {
     return ps;
   }
 
-  /** {@inheritDoc} */
   public IVector getPt(IVector e) {
     IVector ps = new IVector(e.getSize());
     ps.setElement(0, this.getLawX().getTangentModulus(e.getElement(0)));

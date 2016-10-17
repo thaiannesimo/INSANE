@@ -87,7 +87,7 @@ public class MfreeAssembler extends FemAssembler {
   /** The number of Nitsche dof. */
   private int numNitscheDof;
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getCuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
@@ -247,7 +247,7 @@ public class MfreeAssembler extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init() {
     this.getModel().init();
     this.numberEquations();
@@ -956,7 +956,7 @@ public class MfreeAssembler extends FemAssembler {
     return mlsDisplacement;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getXu() {
     IVector aux = new IVector(this.getSizeOfXu());
     aux.zero();
@@ -1069,7 +1069,7 @@ public class MfreeAssembler extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getFp() throws Exception {
     IVector efv = new IVector(this.getSizeOfXu());
     ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
@@ -1111,7 +1111,7 @@ public class MfreeAssembler extends FemAssembler {
     return pr;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCpu() throws Exception {
     if (this.getSizeOfXp() == 0) {
       IMatrix k0 = new IMatrix(1, this.getSizeOfXu());
@@ -1142,7 +1142,7 @@ public class MfreeAssembler extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCup() throws Exception {
     if (this.getSizeOfXp() == 0) {
       IMatrix k0 = new IMatrix(1, this.getSizeOfXu());
@@ -1173,7 +1173,7 @@ public class MfreeAssembler extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCpp() throws Exception {
     if (this.getSizeOfXp() == 0) {
       IMatrix k0 = new IMatrix(1, 1);
@@ -1204,7 +1204,7 @@ public class MfreeAssembler extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
@@ -1256,7 +1256,7 @@ public class MfreeAssembler extends FemAssembler {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public IMatrix getTotalCpu() throws Exception {
     if (this.getSizeOfXp() == 0) {
@@ -1288,7 +1288,7 @@ public class MfreeAssembler extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalCup() throws Exception {
     if (this.getSizeOfXp() == 0) {
       IMatrix k0 = new IMatrix(1, this.getSizeOfXu());
@@ -1318,7 +1318,7 @@ public class MfreeAssembler extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalCpp() throws Exception {
     if (this.getSizeOfXp() == 0) {
       IMatrix k0 = new IMatrix(1, 1);
@@ -1348,7 +1348,7 @@ public class MfreeAssembler extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalCuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
@@ -1400,7 +1400,7 @@ public class MfreeAssembler extends FemAssembler {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIterationEnd() {
     ListIterator<Element> elements = ((MfreeModel) getModel()).getElementsList().listIterator();
     ((MfreeModel) getModel()).getMfreeElementsList().listIterator();

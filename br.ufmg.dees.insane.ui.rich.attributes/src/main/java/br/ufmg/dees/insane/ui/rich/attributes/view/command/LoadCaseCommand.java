@@ -48,7 +48,7 @@ public class LoadCaseCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
 
     LoadCaseIncDialog dlg = new LoadCaseIncDialog(intFrame);

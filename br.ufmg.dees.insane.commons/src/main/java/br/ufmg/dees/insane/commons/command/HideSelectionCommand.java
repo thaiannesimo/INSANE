@@ -62,7 +62,7 @@ public class HideSelectionCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void execute() {
     HalfEdgeDataStructure dataStructure = ((IView) parent.getView()).getController().getModel();
@@ -100,13 +100,13 @@ public class HideSelectionCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void redo() {
 

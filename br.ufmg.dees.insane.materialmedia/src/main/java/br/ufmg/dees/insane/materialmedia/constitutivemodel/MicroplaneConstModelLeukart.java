@@ -62,28 +62,28 @@ public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
   /** The value of used zero to verify the loading. */
   private final double zero = 1.0e-10;
 
-  /** {@inheritDoc} */
+  @Override
   public abstract String getLabel();
 
-  /** {@inheritDoc} */
+  @Override
   public abstract Tensor mountCtTensor(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv)
       throws Exception;
 
-  /** {@inheritDoc} */
+  @Override
   public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
     if (!(am instanceof MicroplanePointLeukart)) {
       throw new ContinuousPointModelNotValid(this.getLabel() + " and " + am.getLabel());
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof Leukart)) {
       throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector mountDualInternalVariableVector(IVector et, ContinuousPointModel am, Material mat,
       HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.check(am, mat);
@@ -95,7 +95,7 @@ public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
     return ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor mountCsTensor(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
     Tensor cs = new Tensor(4);
@@ -108,13 +108,13 @@ public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
     return cs;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
     this.check(am, mat);
     return (am.getDualInternalVariablesOperator(mat.getPs()));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am,
       Material mat) {
     try {
@@ -137,19 +137,19 @@ public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
     cv.put(MicroplaneConstModelLeukart.DMIC, new Double(0.0));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(MicroplaneConstModelLeukart.STRAINS, cv.get(MicroplaneConstModelLeukart.STRAINS));
     previous.put(MicroplaneConstModelLeukart.KMIC, cv.get(MicroplaneConstModelLeukart.KMIC));
     previous.put(MicroplaneConstModelLeukart.DMIC, cv.get(MicroplaneConstModelLeukart.DMIC));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 10;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 3;
   }

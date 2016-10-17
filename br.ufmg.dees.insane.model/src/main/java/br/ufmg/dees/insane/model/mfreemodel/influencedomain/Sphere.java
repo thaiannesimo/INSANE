@@ -57,7 +57,7 @@ public class Sphere extends Radial {
     setDomain(3);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isInside(IPoint3d x, IPoint3d center) {
     double ax = x.getX() - center.getX();
     double ay = x.getY() - center.getY();

@@ -58,7 +58,7 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor m = this.getInelasticPotentialGrad(am, mat, cv); // m = stress based
     Tensor mb = this.getElasticTensor(am, mat, cv).ijklDOTkl(m); // mb = strain
@@ -67,7 +67,7 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
     return mb;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = this.getLoadingFunctionPotentialGrad(am, mat, cv); // n = stress
                                                                   // based
@@ -76,7 +76,6 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
     return nb;
   }
 
-  /** {@inheritDoc} */
   public Tensor getInelasticPotentialGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor m = new Tensor((Tensor) cv.get(SLFEPCMDruckerPragerMixH.STRESS_TENSOR));
     double trSig = m.getElement(0, 0) + m.getElement(1, 1) + m.getElement(2, 2);
@@ -110,7 +109,6 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
     return m;
   }
 
-  /** {@inheritDoc} */
   public Tensor getLoadingFunctionPotentialGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = new Tensor((Tensor) cv.get(SLFEPCMDruckerPragerMixH.STRESS_TENSOR)); // n
                                                                                     // =
@@ -147,7 +145,7 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
     return n;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     // strain based
@@ -733,8 +731,6 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
@@ -756,12 +752,12 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 6;
   }
@@ -786,7 +782,7 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
     return labels;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     IVector aux = new IVector(getNumHardeningInternalVariables());
     previous.put(SLFEPCMDruckerPragerMixH.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
@@ -814,7 +810,7 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFEPCMDruckerPragerMixH.LOADING_FUNCTION, cv.get(SLFEPCMDruckerPragerMixH.LOADING_FUNCTION));
     previous.put(SLFEPCMDruckerPragerMixH.KAPPA, cv.get(SLFEPCMDruckerPragerMixH.KAPPA));

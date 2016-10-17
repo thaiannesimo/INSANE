@@ -158,13 +158,13 @@ public abstract class InternalInterface extends JInternalFrame implements Action
    */
   public abstract void setInitialInterface();
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent evt) {
     CommandHolder obj = (CommandHolder) evt.getSource();
     obj.getCommand().execute();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(Observable arg0, Object arg1) {
   }
 

@@ -61,14 +61,14 @@ public abstract class MicroplaneConstModel extends ConstitutiveModel implements 
   /** The normal vector of a microplane. */
   public static final String NORMAL = "NORMAL";
 
-  /** {@inheritDoc} */
+  @Override
   public void check(AnalysisModel am) throws AnalysisModelNotValid {
     if (!(this.isCombinable(am))) {
       throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof PlaneStrain || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D
         || am instanceof Solid || am instanceof Axisymmetric || am instanceof PlaneStressMicroplane

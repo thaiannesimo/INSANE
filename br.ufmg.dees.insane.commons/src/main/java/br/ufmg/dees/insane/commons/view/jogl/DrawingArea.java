@@ -884,7 +884,7 @@ public class DrawingArea extends PrintableGridCanvas {
     this.mouseWheelMovedCmd = mouseWheelMovedCmd;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable dr) {
 
     // long startTime = System.currentTimeMillis();
@@ -1012,12 +1012,11 @@ public class DrawingArea extends PrintableGridCanvas {
     // System.out.println("Tempo de da display: " + totalTime / 1000.0);
   }
 
-  /** {@inheritDoc} */
   public void displayChanged(GLAutoDrawable drawable, boolean arg1, boolean arg2) {
     init(drawable);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(GLAutoDrawable dr) {
     gl = dr.getGL().getGL2();
 
@@ -1064,7 +1063,7 @@ public class DrawingArea extends PrintableGridCanvas {
     gl.glLoadIdentity();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void reshape(GLAutoDrawable dr, int arg1, int arg2, int arg3, int arg4) {
     GL2 gl = dr.getGL().getGL2();
 

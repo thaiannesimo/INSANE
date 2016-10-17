@@ -96,7 +96,7 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
     super.setKappa0(kappa);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getDamage(double eps) {
     double w = 0.0;
 
@@ -122,7 +122,7 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
     return w;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getInelasticModulus(double eps) {
     double dw = 0.0;
 

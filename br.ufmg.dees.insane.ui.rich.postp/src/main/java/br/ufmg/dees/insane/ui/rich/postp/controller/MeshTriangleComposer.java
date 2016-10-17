@@ -75,12 +75,12 @@ public class MeshTriangleComposer implements Composable {
     // view.getViewStateJOGL()).getMeshTriangleVisualizable();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
     if (!this.view.getViewState().isInAction()) {
       drawTriangulation(drawable);
@@ -123,39 +123,39 @@ public class MeshTriangleComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point arg0) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return MeshTriangleComposer.CONTOURS_ELMENTS_RESULTS;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     // TODO Auto-generated method stub
     return meshTriangleVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.meshTriangleVisualizable = (MeshTriangleVisualizable) visualizable;
   }
@@ -178,33 +178,33 @@ public class MeshTriangleComposer implements Composable {
     this.trianglesHalfEdgesList = trianglesHalfEdgesList;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
 
   }

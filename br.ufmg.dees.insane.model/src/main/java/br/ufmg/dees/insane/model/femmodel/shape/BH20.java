@@ -46,12 +46,12 @@ public class BH20 extends NCSHexahedral implements SubElementable, Serializable 
 
   private H20 h20 = new H20();
 
-  /** {@inheritDoc} */
+  @Override
   public String getType() {
     return "BH20";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getShapeFunction(double[] g, IMatrix cN) {
 
     IVector temp = h20.getShapeFunction(g, cN);
@@ -83,7 +83,7 @@ public class BH20 extends NCSHexahedral implements SubElementable, Serializable 
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
 
     IMatrix temp = h20.getDerivedShapeFunction(g, cN);
@@ -156,7 +156,7 @@ public class BH20 extends NCSHexahedral implements SubElementable, Serializable 
     return (dl);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getNaturalNodalCoords() {
 
     IMatrix temp = h20.getNaturalNodalCoords();
@@ -230,54 +230,54 @@ public class BH20 extends NCSHexahedral implements SubElementable, Serializable 
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getNaturalNodalCoords(double[] lb) {
 
     return getNaturalNodalCoords();
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getIntegrationOrder() {
     return h20.getIntegrationOrder();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int[] getDerivedIntegrationOrder() {
     return h20.getDerivedIntegrationOrder();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfNodes() {
     return h20.getNumberOfNodes();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfNaturalCoords() {
     return h20.getNumberOfNaturalCoords();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public NaturalCoordsShape getLineShape() {
     return new BL3();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public NaturalCoordsShape getAreaShape() {
     return new BQ8();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public NaturalCoordsShape getVolumeShape() {
     return new BH20();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getSubElementShape() {
     return new BH8();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double[] getNaturalCoordsArrayToMakeSubElements(int n, double[] lb) {
 
     double[] ds = lb.clone();
@@ -288,7 +288,7 @@ public class BH20 extends NCSHexahedral implements SubElementable, Serializable 
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getSubElementsNodesNaturalCoordinates(int n, double[] lb) {
 
     ArrayList<double[][]> elmsNaturalCoords = new ArrayList<double[][]>();
@@ -457,12 +457,12 @@ public class BH20 extends NCSHexahedral implements SubElementable, Serializable 
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getBoundaryShape() {
     return new BQ4();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinates(int n, double[] lb) {
 
     ArrayList<double[][]> oBoundary = new ArrayList<double[][]>();
@@ -586,13 +586,13 @@ public class BH20 extends NCSHexahedral implements SubElementable, Serializable 
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForConstElem() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinatesForConstElem() {
     // TODO Auto-generated method stub
     return null;

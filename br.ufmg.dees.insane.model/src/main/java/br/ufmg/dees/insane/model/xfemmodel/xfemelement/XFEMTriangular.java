@@ -146,7 +146,7 @@ public abstract class XFEMTriangular extends XFEMElement {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void addDegenerations(List<Degeneration> dgs) {
     this.getDegenerations().addAll(dgs);
   }
@@ -225,7 +225,7 @@ public abstract class XFEMTriangular extends XFEMElement {
     return values;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setEnrichmentForMyNodes(EnrichmentItem enrItem, XFemModel model) {
     // TODO Auto-generated method stub
     if (model.getCrackPropagation() instanceof CohesiveCrackPropagation) {
@@ -527,7 +527,7 @@ public abstract class XFEMTriangular extends XFEMElement {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setEnrichmentDelayedForMyNodes(EnrichmentItem enrItem, XFemModel model, XFEMElement currentTipElement) {
     // TODO Auto-generated method stub
     if (model.getCrackPropagation() instanceof CohesiveCrackPropagation) {

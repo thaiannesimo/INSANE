@@ -690,7 +690,7 @@ public abstract class Material implements Serializable, Documentable {
     return dmats;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HashMap<String, String> getDocument() {
     return null;
   }

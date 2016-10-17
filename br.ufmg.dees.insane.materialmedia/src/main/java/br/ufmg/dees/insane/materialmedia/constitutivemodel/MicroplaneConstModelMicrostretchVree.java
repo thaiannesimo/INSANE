@@ -50,12 +50,12 @@ public class MicroplaneConstModelMicrostretchVree extends MicroplaneConstModelMi
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return "MicroplaneConstModelMicrostretchVree";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor mount2TermEuTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     Tensor aux14 = new Tensor(4);
     if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN) < mat
@@ -116,7 +116,7 @@ public class MicroplaneConstModelMicrostretchVree extends MicroplaneConstModelMi
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor mountEstressPhiTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     Tensor aux3 = new Tensor(2);
     if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN) < mat
@@ -161,7 +161,7 @@ public class MicroplaneConstModelMicrostretchVree extends MicroplaneConstModelMi
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor mountEPhiTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     Tensor aux15 = new Tensor(4);
     if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_CURVATURE) < mat
@@ -215,7 +215,7 @@ public class MicroplaneConstModelMicrostretchVree extends MicroplaneConstModelMi
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double mountEMicrostressTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv)
       throws Exception {
     double aux3 = 0.0;
@@ -246,7 +246,7 @@ public class MicroplaneConstModelMicrostretchVree extends MicroplaneConstModelMi
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor mountEmicrostressGammaTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv)
       throws Exception {
     Tensor aux3 = new Tensor(2);
@@ -296,7 +296,7 @@ public class MicroplaneConstModelMicrostretchVree extends MicroplaneConstModelMi
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor mountELambdaTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     Tensor aux4 = new Tensor(2);
     if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION_GRAD) < mat

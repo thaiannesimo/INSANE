@@ -149,7 +149,7 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
     return command;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
     if (e.getSource() == btnOk) {
       command = OK_OPTION;

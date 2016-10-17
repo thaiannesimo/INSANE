@@ -247,7 +247,7 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
     return panelButtons;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
   }
 

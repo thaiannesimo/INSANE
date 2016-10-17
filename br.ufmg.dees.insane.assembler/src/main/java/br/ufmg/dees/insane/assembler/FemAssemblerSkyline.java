@@ -80,7 +80,7 @@ public class FemAssemblerSkyline extends FemAssembler {
     return this.profile;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getCuu() throws Exception {
     IMatrix kr = new SkylineMatrix(this.getSizeOfXu(), this.getProfile());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -116,7 +116,7 @@ public class FemAssemblerSkyline extends FemAssembler {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCuu() throws Exception {
     IMatrix kr = new SkylineMatrix(this.getSizeOfXu(), this.getProfile());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -152,7 +152,7 @@ public class FemAssemblerSkyline extends FemAssembler {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalCuu() throws Exception {
     IMatrix kr = new SkylineMatrix(this.getSizeOfXu(), this.getProfile());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -245,7 +245,7 @@ public class FemAssemblerSkyline extends FemAssembler {
     return adjacency;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void numberEquations() {
     initEquations();
 
@@ -377,7 +377,7 @@ public class FemAssemblerSkyline extends FemAssembler {
     return maxa;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void initEquations() {
     this.setSizeOfX(0);
     this.setSizeOfXu(0);
@@ -394,7 +394,7 @@ public class FemAssemblerSkyline extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init() {
     long startTime = System.currentTimeMillis();
 

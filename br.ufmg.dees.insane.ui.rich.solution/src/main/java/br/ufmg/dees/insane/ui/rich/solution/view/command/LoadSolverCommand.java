@@ -52,28 +52,19 @@ public class LoadSolverCommand implements Command {
     this.parent = frame;
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
-
+  @Override
   public void execute() {
     SolverInterface dlg = new SolverInterface(this.parent);
     dlg.setVisible(true);
     dlg.setLocationRelativeTo(this.parent);
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
-
+  @Override
   public void redo() {
 
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
-
+  @Override
   public void undo() {
 
   }

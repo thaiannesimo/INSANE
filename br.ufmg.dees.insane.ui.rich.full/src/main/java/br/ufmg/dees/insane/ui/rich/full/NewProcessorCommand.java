@@ -70,7 +70,7 @@ public class NewProcessorCommand implements Command {
     fmt.applyPattern("00");
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     this.intFrame = (InternalInterfaceAttributes) this.frame.getActiveInternalFrame();
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
@@ -182,11 +182,11 @@ public class NewProcessorCommand implements Command {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 

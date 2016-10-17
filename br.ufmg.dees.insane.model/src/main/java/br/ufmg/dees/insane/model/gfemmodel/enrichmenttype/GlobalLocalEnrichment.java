@@ -52,12 +52,12 @@ public class GlobalLocalEnrichment extends EnrichmentType {
   private String label;
   private Shape originalShape;
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return this.label;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLabel(String label) {
     this.label = label;
   }

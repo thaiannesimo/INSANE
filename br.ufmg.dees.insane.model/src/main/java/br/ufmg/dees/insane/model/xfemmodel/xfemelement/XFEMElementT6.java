@@ -67,17 +67,17 @@ public class XFEMElementT6 extends XFEMTriangular {
     // TODO Auto-generated constructor stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNbFaces() {
     return 3;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNbNodesFace() {
     return 3;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<ElementNode> getCCWIncidence() {
     // setting aside initial node from XFEMElement incidence. Initial node
     // is picked up
@@ -184,7 +184,7 @@ public class XFEMElementT6 extends XFEMTriangular {
     return ccwIncidence;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String[] getCCWIncidenceString() {
 
     int i = 0;
@@ -201,7 +201,7 @@ public class XFEMElementT6 extends XFEMTriangular {
     return ccwIncid;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String[] getIncidenceString() {
 
     int i = 0;
@@ -218,7 +218,7 @@ public class XFEMElementT6 extends XFEMTriangular {
     return ccwIncid;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setCCWIncidence() {
     ArrayList<ElementNode> inciden = this.getCCWIncidence();
     ArrayList<ElementNode> incid = new ArrayList<ElementNode>();
@@ -389,7 +389,7 @@ public class XFEMElementT6 extends XFEMTriangular {
     return a;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isCombinable(AnalysisModel a) {
     if (a instanceof Plane || a instanceof PolarPlane || a instanceof KirchhoffPlate
         || a instanceof ReissnerMindlinPlate) {

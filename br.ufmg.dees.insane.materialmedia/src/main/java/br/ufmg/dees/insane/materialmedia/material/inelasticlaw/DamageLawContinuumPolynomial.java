@@ -82,7 +82,7 @@ public class DamageLawContinuumPolynomial extends InelasticLaw implements Serial
     return parametersDefault;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getDamage(double e11) {
     double k = 1.0 / (1.0 - (tLim / (eEq * dLim)));
     double w = 0.0;
@@ -102,7 +102,7 @@ public class DamageLawContinuumPolynomial extends InelasticLaw implements Serial
     return w;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getInelasticModulus(double e11) {
     double k = 1.0 / (1.0 - (tLim / (eEq * dLim)));
     double dw = 0.0;

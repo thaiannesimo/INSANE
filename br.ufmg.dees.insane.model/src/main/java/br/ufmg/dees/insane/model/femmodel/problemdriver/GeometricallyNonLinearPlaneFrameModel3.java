@@ -44,14 +44,14 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
     return "GeometricallyNonLinearPlaneFrameModel1";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalC(Element e) {
     IMatrix k = new IMatrix(6, 6);
     k.add(this.getKEFromE1(e), this.getKt2FromE2(e));
     return k;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getF(Element e) {
     IVector f = new IVector(6);
     f.zero();

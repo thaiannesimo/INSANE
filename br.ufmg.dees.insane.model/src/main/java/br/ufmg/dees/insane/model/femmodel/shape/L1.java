@@ -106,7 +106,7 @@ public class L1 extends NCSUnidimensional implements Serializable {
     return 1;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfNaturalCoords() {
     return 1;
   }

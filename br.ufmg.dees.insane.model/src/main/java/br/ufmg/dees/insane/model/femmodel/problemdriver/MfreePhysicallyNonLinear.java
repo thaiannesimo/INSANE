@@ -59,8 +59,6 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
     return "MfreePhysicallyNonLinear";
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -325,8 +323,6 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
     return -1;
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IMatrix getTotalC(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -568,8 +564,6 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
     return (finalStiffnessMatrix);
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IMatrix getIncrementalCnm(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -693,8 +687,6 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
     return (finalStiffnessMatrix);
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IMatrix getTotalCnm(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -818,8 +810,6 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
     return (finalStiffnessMatrix);
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IVector getIncrementalRNmComplementary(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -942,8 +932,6 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
     return finalForce;
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IVector getTotalRNmComplementary(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();

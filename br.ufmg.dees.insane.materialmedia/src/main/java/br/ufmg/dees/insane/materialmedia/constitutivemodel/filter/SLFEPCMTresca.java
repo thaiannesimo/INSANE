@@ -60,7 +60,7 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor m = this.getInelasticGrad(am, mat, cv); // m = stress based
     Tensor mb = this.getElasticTensor(am, mat, cv).ijklDOTkl(m); // mb = strain
@@ -69,7 +69,7 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
     return mb;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = this.getInelasticGrad(am, mat, cv); // n = stress based
     Tensor nb = this.getElasticTensor(am, mat, cv).ijklDOTkl(n); // nb = =
@@ -244,7 +244,7 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
     return trSig;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     // strain based
     Tensor m = this.getInelasticGrad(am, mat, cv);
@@ -767,8 +767,6 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
@@ -790,12 +788,12 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 6;
   }
@@ -820,7 +818,7 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
     return labels;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     IVector aux = new IVector(getNumHardeningInternalVariables());
     previous.put(SLFEPCMTresca.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
@@ -847,7 +845,7 @@ public class SLFEPCMTresca extends ElastoPlasticConstitutiveModelFilter implemen
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFEPCMTresca.LOADING_FUNCTION, cv.get(SLFEPCMTresca.LOADING_FUNCTION));
     previous.put(SLFEPCMTresca.KAPPA, cv.get(SLFEPCMTresca.KAPPA));

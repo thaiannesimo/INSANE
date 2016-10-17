@@ -287,9 +287,6 @@ public class BemElement extends ParametricElement {
 
   }
 
-  // --------------------------------------------------------------------
-
-  /** {@inheritDoc} */
   public void init(AnalysisModel am, Material mat, ConstitutiveModel cm) {
     this.init();
   }

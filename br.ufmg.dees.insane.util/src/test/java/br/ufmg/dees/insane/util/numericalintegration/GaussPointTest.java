@@ -39,9 +39,6 @@ public class GaussPointTest extends TestCase {
   private double analyticalvalue;
   private double testvalue;
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   protected void setUp() throws Exception {
     gp = new GaussPoint();

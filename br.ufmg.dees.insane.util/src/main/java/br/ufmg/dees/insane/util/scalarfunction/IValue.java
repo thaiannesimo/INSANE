@@ -136,13 +136,11 @@ public class IValue implements Serializable {
       this.value = value;
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getLabel() {
       return label;
     }
 
-    /** {@inheritDoc} */
     @Override
     public void setLabel(String label) {
       this.label = label;

@@ -215,7 +215,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     return "Plane Static Analysis";
   }
 
-  /** {@inheritDoc} */
+  @Override
   protected ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE() {
     ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
     anlModelList.add(new PlaneStress());
@@ -224,7 +224,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     return anlModelList;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String[] getConstitutiveModelTypes() {
     String[] types = new String[21];
     types[0] = PlaneStaticAnalysis.LINEAR_ANALYSIS;
@@ -253,7 +253,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     return types;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<String> getValidIterativeStrategyTypes() {
     if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
       ArrayList<String> m = new ArrayList<String>();
@@ -264,7 +264,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String[] getIterativeStrategyKeys(String key) {
     if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
       String[] isKeys = new String[1];
@@ -1547,7 +1547,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     return ((Plane) this.getAnalysisModel()).getEdgeRotationMatrix(cN);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setConstitutiveModelLabel(String constitutiveModelLabel) {
 
     super.setConstitutiveModelLabel(constitutiveModelLabel);

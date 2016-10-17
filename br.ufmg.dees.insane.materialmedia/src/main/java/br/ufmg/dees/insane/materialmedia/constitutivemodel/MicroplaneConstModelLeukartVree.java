@@ -50,12 +50,12 @@ public class MicroplaneConstModelLeukartVree extends MicroplaneConstModelLeukart
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return "MicroplaneConstModelLeukartVree";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor mountCtTensor(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
     Tensor ct = new Tensor(4);

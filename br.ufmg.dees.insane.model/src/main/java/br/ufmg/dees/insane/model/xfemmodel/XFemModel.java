@@ -173,7 +173,7 @@ public class XFemModel extends FemModel {
    * 
    * @see br.ufmg.dees.insane.model.femModel.Model#update()
    */
-  /** {@inheritDoc} */
+  @Override
   public void update() throws Exception {
     if (this.nStep == 0) {
       super.update();

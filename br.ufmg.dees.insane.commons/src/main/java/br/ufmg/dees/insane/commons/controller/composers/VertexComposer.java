@@ -80,7 +80,7 @@ public class VertexComposer implements Composable {
     this.dataStructure = dataStructure;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
     vertexList = new ArrayList<PointDraw>();
     vList = this.dataStructure.getVerticesList();
@@ -101,7 +101,7 @@ public class VertexComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
     if (!(this.view.getViewState().isInAction())) {
       IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
@@ -159,13 +159,13 @@ public class VertexComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     if (vertexVisualizable.isSelectable()) {
       for (int i = 0; i < vertexList.size(); i++) {
@@ -177,7 +177,7 @@ public class VertexComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     if (vertexVisualizable.isSelectable()) {
       for (int i = 0; i < vertexList.size(); i++) {
@@ -191,7 +191,7 @@ public class VertexComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     if (vertexVisualizable.isSelectable()) {
       for (int i = 0; i < vertexList.size(); i++) {
@@ -203,28 +203,28 @@ public class VertexComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return VERTEX_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return this.view.getViewState().getVertexVisualizable().isOn();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     this.view.getViewState().getVertexVisualizable().setIsOn(isOn);
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return vertexVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable arg0) {
 
   }
@@ -243,7 +243,7 @@ public class VertexComposer implements Composable {
     this.dataStructure = dataStructure;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     controller.setSelectedVerticesList(new ArrayList<Vertex>());
   }
@@ -257,7 +257,7 @@ public class VertexComposer implements Composable {
     return vertexList;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }

@@ -180,7 +180,7 @@ public class Q8 extends NCSQuadrilateral implements Serializable {
     return 8;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfNaturalCoords() {
     return 2;
   }

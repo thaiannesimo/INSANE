@@ -60,12 +60,12 @@ public class StableCrackEnrichmentModeII extends EnrichmentType {
   // Analysis B. Szabo and I. Babuska 1991
   private double lambda;
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return this.label;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLabel(String label) {
     this.label = label;
   }
@@ -235,7 +235,7 @@ public class StableCrackEnrichmentModeII extends EnrichmentType {
     return multipliers;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       double[] integPoint, ElementNode currentNode, Element localElement) {
 
@@ -489,7 +489,7 @@ public class StableCrackEnrichmentModeII extends EnrichmentType {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       double[] integPoint, ElementNode currentNode, Element localElement) {
 

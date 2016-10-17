@@ -66,7 +66,7 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     double w = (Double) cv.get(SLFOCMSODamageDeBorstFilter.SDAMAGE);
     double e0 = mat.getMaterialValues(DeBorstMaterial.E0);
@@ -93,7 +93,7 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     double w = (Double) cv.get(SLFOCMSODamageDeBorstFilter.SDAMAGE);
     double e0 = mat.getMaterialValues(DeBorstMaterial.E0);
@@ -137,14 +137,14 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = new Tensor(2);
     n.setElement(0, 0, 1.0);
     return n;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(0);
     double dwdk = ((Double) cv.get(SLFOCMSODamageDeBorstFilter.TDAMAGE));
@@ -169,8 +169,6 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
@@ -289,12 +287,12 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
     cv.put(Degeneration.DAMAGE_VALUES, dam);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 9;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 9;
   }

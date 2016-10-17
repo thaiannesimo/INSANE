@@ -91,7 +91,7 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
     return parametersDefault;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getDamage(double e) {
     double eeq = f0 / k0;
     double w = 0.0;
@@ -130,7 +130,7 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
     return w;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getInelasticModulus(double e) {
     // double eeq = f0 / k0;
     double dw = 0.0;

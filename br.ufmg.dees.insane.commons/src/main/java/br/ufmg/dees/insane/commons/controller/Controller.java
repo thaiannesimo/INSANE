@@ -200,7 +200,6 @@ public abstract class Controller {
     }
   }
 
-  /** {@inheritDoc} */
   public void fit() {
     if (first) {
       first = false;
@@ -229,7 +228,6 @@ public abstract class Controller {
 
   }
 
-  /** {@inheritDoc} */
   public synchronized Rectangle2D.Double findMinMax() {
     IMatrix pt = new IMatrix(1, 4);
 

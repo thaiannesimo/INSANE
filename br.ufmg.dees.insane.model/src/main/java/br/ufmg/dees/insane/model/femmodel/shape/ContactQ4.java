@@ -145,7 +145,7 @@ public class ContactQ4 extends Q4 implements Serializable {
     return new ContactQ4();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public NaturalCoordsShape getVolumeShape() {
     return new ContactQ4();

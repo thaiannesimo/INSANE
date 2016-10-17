@@ -275,7 +275,6 @@ public class NodalIntegrationCell extends ParametricElement {
     this.listOfSegments = listOfSegments;
   }
 
-  /** {@inheritDoc} */
   public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
     List<Degeneration> incidence = this.getBoundariesIntegrationPoints();
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();

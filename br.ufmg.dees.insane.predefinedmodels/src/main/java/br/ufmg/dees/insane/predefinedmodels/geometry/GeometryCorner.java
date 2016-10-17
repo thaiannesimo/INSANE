@@ -80,7 +80,7 @@ public class GeometryCorner extends Geometry {
     this.p = p;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String toString() {
     String s = "\n";
 

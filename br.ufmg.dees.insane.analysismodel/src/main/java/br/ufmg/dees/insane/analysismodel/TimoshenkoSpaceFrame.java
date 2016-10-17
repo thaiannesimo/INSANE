@@ -442,7 +442,7 @@ public class TimoshenkoSpaceFrame extends AnalysisModel implements Serializable 
     return 6 * n;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public BooleanPointValues getTemperatureAffectedInternalVariables() {
     BooleanPointValues temperatureAffectedInternalVariables = new BooleanPointValues();
     temperatureAffectedInternalVariables.addPointValue(true);

@@ -119,7 +119,7 @@ public class AboutDialog extends EnhancedDialog {
    */
   class ActionHandler implements ActionListener {
 
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent evt) {
       dispose();
     }
@@ -175,7 +175,6 @@ public class AboutDialog extends EnhancedDialog {
       thread = new AnimationThread();
     }
 
-    /** {@inheritDoc} */
     @Override
     public void paintComponent(Graphics g) {
       g.setColor(Color.BLACK);
@@ -213,20 +212,17 @@ public class AboutDialog extends EnhancedDialog {
       }
     }
 
-    /** {@inheritDoc} */
     @Override
     public Dimension getPreferredSize() {
       return new Dimension(1 + image.getIconWidth(), 1 + image.getIconHeight());
     }
 
-    /** {@inheritDoc} */
     @Override
     public void addNotify() {
       super.addNotify();
       thread.start();
     }
 
-    /** {@inheritDoc} */
     @Override
     public void removeNotify() {
       super.removeNotify();
@@ -248,12 +244,10 @@ public class AboutDialog extends EnhancedDialog {
         setPriority(Thread.MIN_PRIORITY);
       }
 
-      /** {@inheritDoc} */
       public void kill() {
         running = false;
       }
 
-      /** {@inheritDoc} */
       @Override
       public void run() {
         FontMetrics fm = getFontMetrics(getFont());

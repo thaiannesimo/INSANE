@@ -61,12 +61,12 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
     setDomain(3);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLabel(String label) {
     this.label = label;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return this.label;
   }
@@ -203,27 +203,27 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
     this.side.setElement(2, sideZ);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getRho(int i) {
     return this.getSide(i) * getAlpha();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getRhoX() {
     return this.getSide(0) * getAlpha();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getRhoY() {
     return this.getSide(1) * getAlpha();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getRhoZ() {
     return this.getSide(2) * getAlpha();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isInside(IPoint3d x, IPoint3d center) {
     double[] c = center.getCoords();
     double[] b = x.getCoords();
@@ -238,7 +238,7 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
     return inside;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getPointWeight(IPoint3d x, MfreeNode center) {
     double r;
     double w = 1.0;
@@ -258,7 +258,7 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
     return (w);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getPointWeightFirstDerivative(IPoint3d x, MfreeNode center) {
     double d;
     double ad;
@@ -304,7 +304,7 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
     return (dw);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IPoint3d getPointShift(IPoint3d x, MfreeNode center) {
     double[] b = x.getCoords();
     double[] c = center.getCoords();
@@ -317,7 +317,7 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
     return new IPoint3d(s);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getRho() {
     double sum = 0.0;
     for (int i = 0; i < getDomain(); i++) {

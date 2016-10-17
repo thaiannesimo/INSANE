@@ -51,7 +51,7 @@ public class VertexCoordsCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void execute() {
     if (((PostpViewState) ((IView) this.parent.getView()).getViewState()).getVertexVisualizable().isCoordsOn()) {
@@ -62,13 +62,13 @@ public class VertexCoordsCommand implements Command {
     ((IView) this.parent.getView()).getDrawingArea().recompose();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void redo() {
 

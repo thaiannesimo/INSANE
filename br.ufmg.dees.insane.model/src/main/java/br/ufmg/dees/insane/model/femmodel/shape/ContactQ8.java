@@ -226,7 +226,7 @@ public class ContactQ8 extends Q8 implements Serializable {
     return 16;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfNaturalCoords() {
     return 2;
   }

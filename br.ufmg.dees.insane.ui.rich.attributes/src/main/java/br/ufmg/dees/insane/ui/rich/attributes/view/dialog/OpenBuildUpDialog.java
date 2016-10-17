@@ -162,7 +162,7 @@ public class OpenBuildUpDialog extends JDialog implements ActionListener {
     btnFCylindricalShell.addActionListener(this);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
     if (e.getSource() == btnBeam) {
       DrawBuildUpBeamDialog deg = new DrawBuildUpBeamDialog(parent);

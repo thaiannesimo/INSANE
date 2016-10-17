@@ -74,7 +74,7 @@ public class EdegesComposer implements Composable {
     this.meshModel = meshModel;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
     edgesList = new ArrayList<LineDraw>();
     eList = this.meshModel.getEdgesList();
@@ -91,18 +91,18 @@ public class EdegesComposer implements Composable {
 
   } // end of "compose"
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return ELEMENTS_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     if (edgeVisualizable.isSelectable()) {
 
@@ -117,7 +117,7 @@ public class EdegesComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     if (edgeVisualizable.isSelectable()) {
 
@@ -134,7 +134,7 @@ public class EdegesComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     if (edgeVisualizable.isSelectable()) {
 
@@ -148,7 +148,7 @@ public class EdegesComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
     GL2 gl = drawable.getGL().getGL2();
     IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
@@ -507,29 +507,28 @@ public class EdegesComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return true;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean arg0) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
   public void unSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return edgeVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable arg0) {
 
   }
@@ -548,13 +547,13 @@ public class EdegesComposer implements Composable {
     this.meshModel = meshModel;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     controller.getSelectedEdgesList().clear();
     da.recompose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
 

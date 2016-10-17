@@ -221,12 +221,10 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
     throw new UnsupportedOperationException("Constituive model not valid!");
   }
 
-  /** {@inheritDoc} */
   public int getNumberOfPreviousVariables() {
     throw new UnsupportedOperationException("This is not a valid parameter!");
   }
 
-  /** {@inheritDoc} */
   public int getNumberOfVariables() {
     throw new UnsupportedOperationException("This is not a valid parameter!");
   }

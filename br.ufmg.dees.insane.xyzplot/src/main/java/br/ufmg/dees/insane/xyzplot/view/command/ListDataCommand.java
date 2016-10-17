@@ -56,9 +56,7 @@ public class ListDataCommand implements Command {
     this.intFrame = (InternalInterfaceXyzPlot) parent;
   }
 
-  /**
-   * {@inheritDoc}.
-   */
+  @Override
   public void execute() {
     Thread exec = new Thread() {
       @Override
@@ -120,15 +118,11 @@ public class ListDataCommand implements Command {
     return data;
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public void undo() {
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public void redo() {
   }
 

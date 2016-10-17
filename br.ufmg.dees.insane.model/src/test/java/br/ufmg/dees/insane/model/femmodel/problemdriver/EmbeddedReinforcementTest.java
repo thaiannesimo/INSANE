@@ -81,7 +81,7 @@ public class EmbeddedReinforcementTest extends TestCase {
   private LinearElasticConstModel bondConstModel;
   private ReinforcedLayer layer;
 
-  /** {@inheritDoc} */
+  @Override
   protected void setUp() {
 
     problemDrive = new EmbeddedReinforcement();

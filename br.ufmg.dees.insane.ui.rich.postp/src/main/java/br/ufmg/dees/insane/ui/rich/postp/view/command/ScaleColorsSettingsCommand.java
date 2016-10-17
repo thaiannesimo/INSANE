@@ -49,18 +49,18 @@ public class ScaleColorsSettingsCommand implements Command {
     this.intFrame = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     ScaleColorsSettingsDialog dlg = new ScaleColorsSettingsDialog(this.intFrame);
     dlg.setVisible(true);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

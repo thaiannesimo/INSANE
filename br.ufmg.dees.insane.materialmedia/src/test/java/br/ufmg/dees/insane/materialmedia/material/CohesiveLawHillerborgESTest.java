@@ -44,7 +44,7 @@ public class CohesiveLawHillerborgESTest extends TestCase {
   private IVector tagMod;
   private IVector secMod;
 
-  /** {@inheritDoc} */
+  @Override
   protected void setUp() {
 
     cohesiveLawHillerborgESTest = new CohesiveLawHillerborgES();

@@ -35,9 +35,6 @@ import java.util.ListResourceBundle;
  */
 public class UiRichPrep extends ListResourceBundle {
 
-  /** 
-   * {@inheritDoc}.
-   **/
   @Override
   protected Object[][] getContents() {
     return CONTENTS;

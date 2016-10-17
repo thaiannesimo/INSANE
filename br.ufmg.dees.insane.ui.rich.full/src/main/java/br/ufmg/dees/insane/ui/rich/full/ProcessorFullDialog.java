@@ -746,7 +746,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     return panelButtons;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
 
     if (e.getSource() == rdbAuto) {

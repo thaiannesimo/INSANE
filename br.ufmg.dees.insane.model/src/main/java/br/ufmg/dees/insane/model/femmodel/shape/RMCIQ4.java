@@ -46,7 +46,7 @@ public class RMCIQ4 extends Q4 implements Colocation, Serializable {
     return "RMCIQ4";
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public IMatrix getAPT(double[] g, IMatrix cN) {
     IMatrix apt = new IMatrix(2, 8);
@@ -64,7 +64,7 @@ public class RMCIQ4 extends Q4 implements Colocation, Serializable {
     return apt;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public IMatrix samplingPoints() {
     IMatrix sp = new IMatrix(4, 2);

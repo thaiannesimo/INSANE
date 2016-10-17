@@ -116,32 +116,4 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
     this.r = r;
   }
 
-  // /** {@inheritDoc} */
-  // @Override
-  // public HashMap<String, Double> calculateProperties() {
-  //
-  // double i = 1.0 / 4.0 * Math.PI * r * r;
-  //
-  //// ((PrescribedDegeneration) this.getDegeneration()).setIx(i);
-  //// ((PrescribedDegeneration) this.getDegeneration()).setIy(i);
-  //// ((PrescribedDegeneration) this.getDegeneration()).setIz(2.0 * i);
-  //// ((PrescribedDegeneration) this.getDegeneration()).setFormFactorY(0.0);
-  ////
-  // HashMap<String, Double> map = new HashMap<String, Double>();
-  //
-  // map.put("AREA", Math.abs(Math.PI * r * r));
-  // map.put("Icx", Math.abs(i));
-  // map.put("Icy", Math.abs(i));
-  // map.put("Icz", Math.abs(i * 2));
-  //
-  // map.put("Ix", i);
-  // map.put("Iy", i);
-  // map.put("Iz", (i * 2));
-  //
-  // map.put("FormFactorY", 0.0);
-  //
-  // return map;
-  //
-  // }
-
 }

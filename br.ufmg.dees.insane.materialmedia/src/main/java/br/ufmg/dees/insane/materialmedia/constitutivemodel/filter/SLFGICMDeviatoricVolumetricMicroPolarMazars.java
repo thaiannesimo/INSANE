@@ -88,7 +88,7 @@ public class SLFGICMDeviatoricVolumetricMicroPolarMazars extends SLFGeneralIsotr
     // TODO Auto-generated constructor stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getSecantDegradation(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
     // The elastic initial tensor C^0
@@ -409,12 +409,12 @@ public class SLFGICMDeviatoricVolumetricMicroPolarMazars extends SLFGeneralIsotr
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 6;
   }
@@ -435,7 +435,7 @@ public class SLFGICMDeviatoricVolumetricMicroPolarMazars extends SLFGeneralIsotr
     return labels;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     previous.put(SLFGICMDeviatoricVolumetricMicroPolarMazars.EQUIVALENT_STRAIN, new Double(0.0));
     previous.put(SLFGICMDeviatoricVolumetricMicroPolarMazars.SDAMAGE, new Double(0.0));
@@ -468,7 +468,7 @@ public class SLFGICMDeviatoricVolumetricMicroPolarMazars extends SLFGeneralIsotr
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFGICMDeviatoricVolumetricMicroPolarMazars.EQUIVALENT_STRAIN,
         cv.get(SLFGICMDeviatoricVolumetricMicroPolarMazars.EQUIVALENT_STRAIN));

@@ -67,7 +67,7 @@ public class CreateNewLoadingAndLoadCaseCommand implements Command {
     this.loadCaseIncDialog = loadCaseIncDialog;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     if (loadCaseDialog != null) {
       dlg = new CreateNewLoadingAndLoadCaseDialog(intFrame, loadCaseDialog);

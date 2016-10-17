@@ -58,10 +58,8 @@ public class AddSequencesCommand implements Command {
     this.parent = parent;
     fileChooser.setFileFilter(filter);
   }
-
-  /** 
-   * {@inheritDoc}.
-   */
+  
+  @Override
   public void execute() {
     fileChooser.setFileFilter(filter);
     int returnVal = fileChooser.showOpenDialog(parent);
@@ -101,15 +99,11 @@ public class AddSequencesCommand implements Command {
     ((InternalInterfaceXyzPlot) parent).getView().getDrawingArea().display();
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public void undo() {
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public void redo() {
   }
 

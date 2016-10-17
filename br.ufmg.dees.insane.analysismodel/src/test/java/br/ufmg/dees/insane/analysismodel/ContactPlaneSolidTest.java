@@ -44,7 +44,7 @@ public class ContactPlaneSolidTest extends TestCase {
   private IMatrix cN;
   private IMatrix dL;
 
-  /** {@inheritDoc} */
+  @Override
   protected void setUp() throws Exception {
     contact = new ContactPlaneSolid();
 

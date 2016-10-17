@@ -51,7 +51,7 @@ public class CreateNewAreaLoadCommand implements Command {
     this.auxDlg = auxDlg;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     CreateNewAreaLoadDialog dlg = new CreateNewAreaLoadDialog(intFrame, auxDlg);
     dlg.setVisible(true);

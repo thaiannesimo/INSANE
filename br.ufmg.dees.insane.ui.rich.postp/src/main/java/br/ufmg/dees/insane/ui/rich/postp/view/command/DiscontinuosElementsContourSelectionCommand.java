@@ -58,7 +58,7 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     if (parent != null) {
       ArrayList<String> keys = new ArrayList<String>();
@@ -134,12 +134,12 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

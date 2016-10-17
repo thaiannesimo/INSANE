@@ -58,42 +58,6 @@ public class Rectangle extends Tensorial {
     setDomain(2);
   }
 
-  // /** {@inheritDoc} */
-  // @Override
-  // public double getSide(int i) {
-  // return this.side.getElement(i);
-  // }
-  //
-  // /** {@inheritDoc} */
-  // @Override
-  // public void setSide(int i, double length) {
-  // this.side.setElement(i, length);
-  // }
-  //
-  // /** {@inheritDoc} */
-  // @Override
-  // public double getSideX() {
-  // return this.side.getElement(0);
-  // }
-  //
-  // /** {@inheritDoc} */
-  // @Override
-  // public void setSideX(double sideX) {
-  // side.setElement(0, sideX);
-  // }
-  //
-  // /** {@inheritDoc} */
-  // @Override
-  // public double getSideY() {
-  // return this.side.getElement(1);
-  // }
-  //
-  // /** {@inheritDoc} */
-  // @Override
-  // public void setSideY(double sideY) {
-  // side.setElement(1, sideY);
-  // }
-
   @Override
   public double getSideZ() {
     return 0;
@@ -104,73 +68,4 @@ public class Rectangle extends Tensorial {
 
   }
 
-  // /** {@inheritDoc} */
-  // public boolean isInside(IPoint3d x, IPoint3d xI) {
-  // double [] a = xI.getCoords();
-  // double [] b = x.getCoords();
-  // boolean inside = true;
-  //
-  // // loops over each side
-  // for (int i = 0; i < getDomain(); i++) {
-  // inside = (inside && (Math.abs(b[i] - a[i]) <= getSide(i)));
-  // }
-  // return inside;
-  // }
-  //
-  // /** {@inheritDoc} */
-  // public double getPointWeight(IPoint3d xq, MfreeNode xI) {
-  // double r;
-  // double w = 1.0;
-  // WeightFunction wf = xI.getWeightFunction();
-  // double[] xqCoord = xq.getCoords();
-  // double[] xICoord = xI.getCoords();
-  //
-  // for (int i = 0; i < getDomain(); i++) {
-  // r = Math.abs(xqCoord[i] - xICoord[i]) / getSide(i);
-  // w *= wf.getValue(r);
-  // }
-  // return (w);
-  // }
-  //
-  // /** {@inheritDoc} */
-  // public IVector getPointWeightFirstDerivative(IPoint3d xq, MfreeNode xI) {
-  // double d;
-  // double ad;
-  // double jac;
-  // double r;
-  // WeightFunction wf = xI.getWeightFunction();
-  // int n = getDomain();
-  // IVector w = new IVector(n);
-  // IVector tw = new IVector(n);
-  // IVector dw = new IVector(n);
-  // double[] xqCoord = xq.getCoords();
-  // double[] xICoord = xI.getCoords();
-  //
-  // for (int i = 0; i < n; i++) {
-  // r = Math.abs(xqCoord[i] - xICoord[i]) / getSide(i);
-  // w.setElement(i, wf.getValue(r));
-  // tw.setElement(i, 1.0);
-  // }
-  //
-  // for (int i = 0; i < n; i++) {
-  // for (int j = 0; j < n; j++) {
-  // if (i != j) {
-  // tw.setElement(i, tw.getElement(i) * w.getElement(j));
-  // }
-  // }
-  // }
-  //
-  // for (int i = 0; i < n; i++) {
-  // d = xqCoord[i] - xICoord[i];
-  // ad = Math.abs(d);
-  // if (ad <= ZERO) {
-  // jac = 0.0;
-  // } else {
-  // jac = (d / ad) / getSide(i);
-  // }
-  // r = ad / getSide(i);
-  // dw.setElement(i, tw.getElement(i) * wf.getFirstDerivativeValue(r) * jac);
-  // }
-  // return (dw);
-  // }
 }

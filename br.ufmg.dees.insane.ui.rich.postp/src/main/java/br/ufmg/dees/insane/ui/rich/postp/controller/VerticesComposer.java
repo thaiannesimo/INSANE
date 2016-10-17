@@ -89,7 +89,7 @@ public class VerticesComposer implements Composable {
     this.vertexVisualizable = ((PostpViewState) this.view.getViewState()).getVertexVisualizable();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public synchronized void compose() {
     if (vertexVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
@@ -133,7 +133,7 @@ public class VerticesComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
     if (vertexVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
       drawVertices(drawable);
@@ -199,7 +199,7 @@ public class VerticesComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     if (vertexVisualizable.isSelectable()) {
       for (int i = 0; i < verticesDraw.size(); i++) {
@@ -212,7 +212,7 @@ public class VerticesComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     if (vertexVisualizable.isSelectable()) {
       for (int i = 0; i < verticesDraw.size(); i++) {
@@ -225,18 +225,18 @@ public class VerticesComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return VerticesComposer.VERTICES_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     controller.getSelectedVerticesList().clear();
     da.recompose();
@@ -257,13 +257,13 @@ public class VerticesComposer implements Composable {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     // TODO Auto-generated method stub
     return vertexVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.vertexVisualizable = (VertexVisualizable) visualizable;
   }
@@ -286,23 +286,23 @@ public class VerticesComposer implements Composable {
     this.selectedVertex = selectedVertex;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return this.vertexVisualizable.isOn();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     if (vertexVisualizable.isSelectable()) {
       for (int i = 0; i < verticesDraw.size(); i++) {
@@ -319,12 +319,12 @@ public class VerticesComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     // TODO Auto-generated method stub
   }

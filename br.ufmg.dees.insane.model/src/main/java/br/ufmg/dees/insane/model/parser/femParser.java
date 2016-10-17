@@ -36,8 +36,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.ListIterator;
 
-//import br.ufmg.dees.insane.assembler.Assembler;
-
 /**
  * A class representing a fem parser for LEFM crack propagation process.
  * 
@@ -53,20 +51,6 @@ public class femParser {
   private Polygon outerPoly;
   private Polygon innerPoly;
   private ArrayList<ArrayList<Double>> nodesOnOuterPoly = new ArrayList<ArrayList<Double>>();
-
-  // private Assembler assembler;
-  //
-  //
-  // /** {@inheritDoc} */
-  // public Assembler getAssembler() {
-  // return this.assembler;
-  // }
-  //
-  // /** {@inheritDoc} */
-  // public void setAssembler(Assembler asb) {
-  // this.assembler = asb;
-  // asb.init();
-  // }
 
   public Polygon getOuterPolygon() {
     double radius = pathRadius.getPathOuterRadius();

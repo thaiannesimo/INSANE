@@ -63,7 +63,6 @@ public abstract class PreDisplacementDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       // delta value;
@@ -171,7 +170,6 @@ public abstract class PreDisplacementDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       // delta value;
@@ -279,7 +277,6 @@ public abstract class PreDisplacementDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       // delta value;
@@ -387,7 +384,6 @@ public abstract class PreDisplacementDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       // delta value;
@@ -495,7 +491,6 @@ public abstract class PreDisplacementDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       // delta value;
@@ -603,7 +598,6 @@ public abstract class PreDisplacementDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       // delta value;
@@ -711,7 +705,6 @@ public abstract class PreDisplacementDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
@@ -792,7 +785,6 @@ public abstract class PreDisplacementDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
@@ -872,7 +864,6 @@ public abstract class PreDisplacementDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
@@ -952,7 +943,6 @@ public abstract class PreDisplacementDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
@@ -1033,7 +1023,6 @@ public abstract class PreDisplacementDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
@@ -1114,7 +1103,6 @@ public abstract class PreDisplacementDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
@@ -1194,7 +1182,6 @@ public abstract class PreDisplacementDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
@@ -1275,7 +1262,6 @@ public abstract class PreDisplacementDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
@@ -1355,7 +1341,6 @@ public abstract class PreDisplacementDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
@@ -1436,7 +1421,6 @@ public abstract class PreDisplacementDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
@@ -1513,36 +1497,36 @@ public abstract class PreDisplacementDraw extends Draw {
     this.vo = vo;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Rectangle getBounds() {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Point getLocation() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getOrientation() {
     // TODO Auto-generated method stub
     return 0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getRotatedBounds() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLocation(Point loc) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setOrientation(int orient) {
     // TODO Auto-generated method stub
 

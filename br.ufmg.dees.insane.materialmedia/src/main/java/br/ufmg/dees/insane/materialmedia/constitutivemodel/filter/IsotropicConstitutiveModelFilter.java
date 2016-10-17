@@ -57,7 +57,7 @@ public class IsotropicConstitutiveModelFilter extends UnifiedConstitutiveModelFi
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
     double damage = (Double) cv.get(IsotropicConstitutiveModelFilter.SDAMAGE);
@@ -65,7 +65,7 @@ public class IsotropicConstitutiveModelFilter extends UnifiedConstitutiveModelFi
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(cpm.getDualInternalVariablesOperatorTensor(mat.getPs()));
     double damage = (Double) cv.get(IsotropicConstitutiveModelFilter.SDAMAGE);
@@ -73,7 +73,7 @@ public class IsotropicConstitutiveModelFilter extends UnifiedConstitutiveModelFi
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(cpm.getDualInternalVariablesOperatorTensor(mat.getPs()));
     return elasticTensor;

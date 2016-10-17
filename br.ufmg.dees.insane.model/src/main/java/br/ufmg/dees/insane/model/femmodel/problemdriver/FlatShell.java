@@ -52,19 +52,19 @@ public class FlatShell extends SolidMech {
     return "FlatShell";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getA(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getB(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getC(Element e) throws Exception {
     PlaneShell initialAnalysisModel = (PlaneShell) e.getAnalysisModel();
     ProblemDriver initialProblemDriver = e.getProblemDriver();
@@ -119,49 +119,49 @@ public class FlatShell extends SolidMech {
     return matrixT;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getE(Element e) {
     IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
     return e1;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getF(Element e) throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalA(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalB(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalA(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalB(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalC(Element e) throws Exception {
     // TODO Auto-generated method stub
     return null;
@@ -191,7 +191,7 @@ public class FlatShell extends SolidMech {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isCombinable(AnalysisModel a) {
     // TODO Auto-generated method stub
     return false;

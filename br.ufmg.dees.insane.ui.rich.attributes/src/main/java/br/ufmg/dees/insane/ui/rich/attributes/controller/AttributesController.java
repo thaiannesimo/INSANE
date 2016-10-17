@@ -94,7 +94,7 @@ public class AttributesController extends Controller {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void init() {
     this.clearComposers();
 
@@ -199,11 +199,11 @@ public class AttributesController extends Controller {
     this.setBarycenter(ComputationalGeometry.barycentre(this.vertices));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void add(Object obj) {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void remove(Object obj) {
 
   }
@@ -213,7 +213,7 @@ public class AttributesController extends Controller {
   public void removeAll() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public List<ArrayList<Object>> removeSelection() {
     ArrayList<ArrayList<Object>> sel = new ArrayList<ArrayList<Object>>();
 
@@ -255,12 +255,12 @@ public class AttributesController extends Controller {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Point pick(Point p) {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isSelected() {
     boolean control = false;
 
@@ -298,7 +298,7 @@ public class AttributesController extends Controller {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public Object get(Point2D po) {
     return null;
   }

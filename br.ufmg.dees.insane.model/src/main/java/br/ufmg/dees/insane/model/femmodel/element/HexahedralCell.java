@@ -84,7 +84,6 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
     this.listOfSegments = listOfSegments;
   }
 
-  /** {@inheritDoc} */
   public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
     ArrayList<ElementNode> incidence = getIncidence(); // this cell's incidence
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making

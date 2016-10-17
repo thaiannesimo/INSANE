@@ -67,7 +67,7 @@ public class ShowSelectionCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void execute() {
     state = (PostpViewState) ((IView) this.parent.getView()).getViewState();
@@ -116,13 +116,13 @@ public class ShowSelectionCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void redo() {
 

@@ -65,7 +65,7 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
     Tensor generalizedStrainTensor = new Tensor(
@@ -75,7 +75,7 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor generalizedStrainTensor = new Tensor(
         (Tensor) cv.get(SLFICMMicropolarMazarsLemaitre.GENERALIZED_STRAIN_TENSOR));
@@ -95,7 +95,7 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
     return n;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(0);
     double dwdk = ((Double) cv.get(SLFICMMicropolarMazarsLemaitre.TDAMAGE));
@@ -131,7 +131,7 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
     // return value;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) {
 
@@ -220,12 +220,12 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 6;
   }
@@ -243,7 +243,7 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
     return labels;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     previous.put(SLFICMMicropolarMazarsLemaitre.EQUIVALENT_STRAIN, new Double(0.0));
     previous.put(SLFICMMicropolarMazarsLemaitre.SDAMAGE, new Double(0.0));
@@ -272,7 +272,7 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFICMMicropolarMazarsLemaitre.EQUIVALENT_STRAIN,
         cv.get(SLFICMMicropolarMazarsLemaitre.EQUIVALENT_STRAIN));

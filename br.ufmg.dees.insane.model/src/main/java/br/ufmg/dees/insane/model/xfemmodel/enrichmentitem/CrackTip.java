@@ -416,7 +416,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   // @SuppressWarnings("unchecked")
-  /** {@inheritDoc} */
+  @Override
   public void updateEnrichment(XFemModel model) {
     // TODO Auto-generated method stub
 

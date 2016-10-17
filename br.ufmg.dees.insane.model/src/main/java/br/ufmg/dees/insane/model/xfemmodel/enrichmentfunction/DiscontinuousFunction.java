@@ -159,7 +159,7 @@ public class DiscontinuousFunction extends EnrichmentFunction {
     return answer;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix evaluateYourGradAt(IPoint3d p) {
     IMatrix answer = new IMatrix(2, 1);
     return answer;

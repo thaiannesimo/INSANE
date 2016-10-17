@@ -87,7 +87,7 @@ public class EdgesComposer implements Composable {
     this.dataStructure = dataStructure;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
 
     edgesList = new ArrayList<LineDraw>();
@@ -249,7 +249,7 @@ public class EdgesComposer implements Composable {
 
   } // end of "compose"
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
     GL2 gl = drawable.getGL().getGL2();
     IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
@@ -396,13 +396,13 @@ public class EdgesComposer implements Composable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     if (edgeVisualizable.isSelectable()) {
       for (int i = 0; i < edgesList.size(); i++) {
@@ -423,7 +423,7 @@ public class EdgesComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     if (edgeVisualizable.isSelectable()) {
       for (int i = 0; i < edgesList.size(); i++) {
@@ -455,7 +455,7 @@ public class EdgesComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     if (edgeVisualizable.isSelectable()) {
       for (int i = 0; i < edgesList.size(); i++) {
@@ -467,27 +467,27 @@ public class EdgesComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return EDGES_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return this.view.getViewState().getEdgeVisualizable().isOn();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     this.view.getViewState().getEdgeVisualizable().setIsOn(isOn);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return edgeVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable arg0) {
 
   }
@@ -506,12 +506,12 @@ public class EdgesComposer implements Composable {
     this.dataStructure = dataStructure;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     controller.setSelectedEdgesList(new ArrayList<Edge>());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
 

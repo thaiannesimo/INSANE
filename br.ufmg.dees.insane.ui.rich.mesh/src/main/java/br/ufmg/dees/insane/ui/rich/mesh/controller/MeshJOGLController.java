@@ -100,7 +100,7 @@ public class MeshJOGLController extends Controller {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void init() {
     this.clearComposers();
 
@@ -150,7 +150,7 @@ public class MeshJOGLController extends Controller {
     this.setBarycenter(this.computeBarycenter());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void add(Object obj) {
   }
 
@@ -255,7 +255,7 @@ public class MeshJOGLController extends Controller {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void remove(Object obj) {
     HalfEdgeDataStructure mdlDataStructure = this.getModel();
 
@@ -289,7 +289,7 @@ public class MeshJOGLController extends Controller {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public List<ArrayList<Object>> removeSelection() {
     ArrayList<ArrayList<Object>> sel = new ArrayList<ArrayList<Object>>();
 
@@ -337,14 +337,14 @@ public class MeshJOGLController extends Controller {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public Point pick(Point p) {
     return null;
   }
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isSelected() {
     boolean control = false;
 
@@ -384,7 +384,7 @@ public class MeshJOGLController extends Controller {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public Object get(Point2D po) {
     return null;
   }
@@ -584,7 +584,7 @@ public class MeshJOGLController extends Controller {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized Rectangle2D.Double findMinMax() {
     IMatrix pt = new IMatrix(1, 4);
 

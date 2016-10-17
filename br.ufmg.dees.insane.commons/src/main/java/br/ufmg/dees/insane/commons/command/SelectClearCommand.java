@@ -69,7 +69,7 @@ public class SelectClearCommand implements Command {
 
   // *****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     view.getController().deSelectAll();
     da.recompose();
@@ -92,7 +92,7 @@ public class SelectClearCommand implements Command {
 
   // *****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
     view.getController().selectAll();
     da.recompose();
@@ -101,7 +101,7 @@ public class SelectClearCommand implements Command {
 
   // *****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
     this.execute();
   }

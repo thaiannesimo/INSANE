@@ -65,8 +65,6 @@ public class SLFICM_NonLocal_SimoJu extends SLFICMSimoJu implements NonLocalAppr
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,

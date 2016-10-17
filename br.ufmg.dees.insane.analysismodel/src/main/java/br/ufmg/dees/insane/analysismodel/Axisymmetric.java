@@ -775,7 +775,7 @@ public class Axisymmetric extends Plane implements Serializable {
     return mat;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public BooleanPointValues getTemperatureAffectedInternalVariables() {
     BooleanPointValues temperatureAffectedInternalVariables = new BooleanPointValues();
     temperatureAffectedInternalVariables.addPointValue(true);

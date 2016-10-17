@@ -37,9 +37,6 @@ import java.util.ListResourceBundle;
  */
 public class UiRichFull_pt extends ListResourceBundle {
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   protected Object[][] getContents() {
     return CONTENTS;

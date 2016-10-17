@@ -67,7 +67,7 @@ public class TemperatureVisualizable implements Visualizable, Serializable {
     setDefault();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setDefault() {
     color = Color.BLUE;

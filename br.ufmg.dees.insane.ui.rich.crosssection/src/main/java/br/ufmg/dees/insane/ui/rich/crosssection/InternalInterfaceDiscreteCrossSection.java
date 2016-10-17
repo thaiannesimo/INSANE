@@ -678,37 +678,37 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
    * @since 2008
    */
   class IntFrameListner implements InternalFrameListener {
-    /** {@inheritDoc} */
+    @Override
     public void internalFrameOpened(InternalFrameEvent e) {
 
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void internalFrameClosing(InternalFrameEvent e) {
 
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void internalFrameClosed(InternalFrameEvent e) {
 
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void internalFrameIconified(InternalFrameEvent e) {
 
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void internalFrameDeiconified(InternalFrameEvent e) {
 
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void internalFrameActivated(InternalFrameEvent e) {
 
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void internalFrameDeactivated(InternalFrameEvent e) {
 
     }
@@ -741,7 +741,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
     bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",

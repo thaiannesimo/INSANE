@@ -393,7 +393,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     repr.update();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isCombinable(AnalysisModel am) {
     return true;
   }
@@ -489,7 +489,6 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     degenerationValues.put(key, od);
   }
 
-  /** {@inheritDoc} */
   public void setDegenerationValues(HashMap<String, Double> map) {
     degenerationValues = map;
   }

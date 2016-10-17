@@ -57,7 +57,7 @@ public class ShowVerticesCoordsCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     ((IView) this.parent.getView()).getDrawingArea().recompose();
 
@@ -75,12 +75,12 @@ public class ShowVerticesCoordsCommand implements Command {
     ((IView) this.parent.getView()).getDrawingArea().recompose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

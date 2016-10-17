@@ -102,7 +102,7 @@ public class NodeAttributesCommand implements Command, Cloneable {
   public void redo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Object clone() {
     try {
       NodeAttributesCommand cmd = (NodeAttributesCommand) super.clone();

@@ -68,12 +68,10 @@ public class BEMDegenerationForCSDA extends PrescribedDegeneration {
 
   // --------------------------------------------------------------------
 
-  /** {@inheritDoc} */
   public void setDiscontActiveStatus(boolean active) {
     discontActive = active;
   }
 
-  /** {@inheritDoc} */
   public boolean getDiscontActiveStatus() {
     return discontActive;
   }
@@ -213,7 +211,6 @@ public class BEMDegenerationForCSDA extends PrescribedDegeneration {
 
   // (* Initialization methods. *)
 
-  /** {@inheritDoc} */
   public void init(IVector uJump, IVector dPhi, double k, IVector n) {
     this.setDiscontActiveStatus(true);
     this.setDisplacementJumpVector(uJump);
@@ -223,7 +220,6 @@ public class BEMDegenerationForCSDA extends PrescribedDegeneration {
     super.init();
   }
 
-  /** {@inheritDoc} */
   public void init(IVector dPhi, double k) {
     this.setGeometricGradientVector(dPhi);
     this.setDiscontinuityBandwidth(k);
@@ -232,7 +228,6 @@ public class BEMDegenerationForCSDA extends PrescribedDegeneration {
     super.init();
   }
 
-  /** {@inheritDoc} */
   public void init(double k) {
     this.setGeometricGradientVector(new IVector(this.getRepresentation().getAnalysisModel().getDominion()));
     this.setDiscontinuityBandwidth(k);

@@ -87,7 +87,7 @@ public class SLFOCMSpaceFrameFilter extends MLFConstitutiveModelFilter implement
     return elasticTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor secantTensor = new Tensor(4);
     double w = (Double) cv.get(SLFOCMSpaceFrameFilter.SDAMAGE);
@@ -105,7 +105,7 @@ public class SLFOCMSpaceFrameFilter extends MLFConstitutiveModelFilter implement
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = this.getElasticTensor(cpm, mat, cv);
     elasticTensor.scale(-1.0);
@@ -116,7 +116,7 @@ public class SLFOCMSpaceFrameFilter extends MLFConstitutiveModelFilter implement
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor n = new Tensor(2);
     double curEQVStrain = (Double) cv.get(SLFOCMSpaceFrameFilter.EQUIVALENT_STRAIN);
@@ -125,7 +125,7 @@ public class SLFOCMSpaceFrameFilter extends MLFConstitutiveModelFilter implement
     return n;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(0);
     double dwdk = (Double) cv.get(SLFOCMSpaceFrameFilter.TDAMAGE);
@@ -134,8 +134,6 @@ public class SLFOCMSpaceFrameFilter extends MLFConstitutiveModelFilter implement
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat,
@@ -182,17 +180,17 @@ public class SLFOCMSpaceFrameFilter extends MLFConstitutiveModelFilter implement
     cv.put(SLFOCMSpaceFrameFilter.TDAMAGE, cDW1);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm,
       Material mat) {
     previous.put(SLFOCMSpaceFrameFilter.COORDS, new IPoint3d());
@@ -216,7 +214,7 @@ public class SLFOCMSpaceFrameFilter extends MLFConstitutiveModelFilter implement
     cv.put(SLFOCMSpaceFrameFilter.KAPPA, 0.0);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFOCMSpaceFrameFilter.EQUIVALENT_STRAIN, cv.get(SLFOCMSpaceFrameFilter.EQUIVALENT_STRAIN));
     previous.put(SLFOCMSpaceFrameFilter.SDAMAGE, cv.get(SLFOCMSpaceFrameFilter.SDAMAGE));

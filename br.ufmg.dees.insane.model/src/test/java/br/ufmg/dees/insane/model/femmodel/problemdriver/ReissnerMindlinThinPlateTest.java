@@ -157,7 +157,6 @@ public class ReissnerMindlinThinPlateTest extends TestCase {
      */
   }
 
-  /** {@inheritDoc} */
   public void testGetC() {
     /*
      * IMatrix c = new IMatrix(26,26); c.setZero();

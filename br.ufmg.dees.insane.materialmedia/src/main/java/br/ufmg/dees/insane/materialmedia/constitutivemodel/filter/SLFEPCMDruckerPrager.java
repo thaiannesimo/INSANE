@@ -57,7 +57,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor m = this.getInelasticGrad(am, mat, cv); // m = stress based
     Tensor mb = this.getElasticTensor(am, mat, cv).ijklDOTkl(m); // mb = strain
@@ -66,7 +66,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
     return mb;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = this.getLoadingFunctionPotentialGrad(am, mat, cv); // n = stress
                                                                   // based
@@ -75,7 +75,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
     return nb;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor m = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR));
     double trSig = m.getElement(0, 0) + m.getElement(1, 1) + m.getElement(2, 2);
@@ -103,7 +103,6 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
     return m;
   }
 
-  /** {@inheritDoc} */
   public Tensor getLoadingFunctionPotentialGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR)); // n
                                                                                 // =
@@ -134,7 +133,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
     return n;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     // strain based
@@ -773,8 +772,6 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
@@ -796,12 +793,12 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 6;
   }
@@ -826,7 +823,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
     return labels;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     IVector aux = new IVector(getNumHardeningInternalVariables());
     previous.put(SLFEPCMDruckerPrager.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
@@ -854,7 +851,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFEPCMDruckerPrager.LOADING_FUNCTION, cv.get(SLFEPCMDruckerPrager.LOADING_FUNCTION));
     previous.put(SLFEPCMDruckerPrager.KAPPA, cv.get(SLFEPCMDruckerPrager.KAPPA));

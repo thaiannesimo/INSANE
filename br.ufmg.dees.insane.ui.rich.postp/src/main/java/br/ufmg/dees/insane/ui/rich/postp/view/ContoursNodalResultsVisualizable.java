@@ -62,7 +62,7 @@ public class ContoursNodalResultsVisualizable implements Visualizable, Serializa
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDefault() {
 
   }
@@ -202,7 +202,7 @@ public class ContoursNodalResultsVisualizable implements Visualizable, Serializa
     return isOn;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     this.isOn = isOn;
   }

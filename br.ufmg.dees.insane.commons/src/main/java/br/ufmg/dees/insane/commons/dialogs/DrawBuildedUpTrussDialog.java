@@ -1142,7 +1142,7 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
     this.dispose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
   }

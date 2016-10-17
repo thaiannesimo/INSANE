@@ -63,7 +63,7 @@ public class HideSelectionCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     state = (PostpViewState) ((IView) this.parent.getView()).getViewState();
     ArrayList<Object> selections = ((IView) this.parent.getView()).getController().getSelections();
@@ -109,12 +109,12 @@ public class HideSelectionCommand implements Command {
     ((IView) this.parent.getView()).getDrawingArea().recompose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

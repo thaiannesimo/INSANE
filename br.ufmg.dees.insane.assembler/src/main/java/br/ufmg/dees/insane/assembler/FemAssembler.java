@@ -98,57 +98,57 @@ public class FemAssembler implements Assembler, Serializable {
   /** Indicates if the equation system is singular or not. */
   private boolean isSingular = false;
 
-  /** {@inheritDoc} */
+  @Override
   public Model getModel() {
     return this.femmodel;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setModel(Model a) {
     this.femmodel = a;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getSizeOfX() {
     return this.sizeOfX;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setSizeOfX(int a) {
     this.sizeOfX = a;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getSizeOfXu() {
     return this.sizeOfXu;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setSizeOfXu(int a) {
     this.sizeOfXu = a;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getSizeOfXp() {
     return this.sizeOfXp;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setSizeOfXp(int a) {
     this.sizeOfXp = a;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setSingular(boolean a) {
     isSingular = a;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isSingular() {
     return isSingular;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getC() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
     int row = 0;
@@ -195,7 +195,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getCpu() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -217,7 +217,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getCup() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -239,7 +239,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getCpp() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -261,7 +261,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getCuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -297,7 +297,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getX() {
     IVector aux = new IVector(this.getSizeOfX());
     aux.zero();
@@ -315,7 +315,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (aux);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setXu(IVector xu) {
     Node node;
     ListIterator<Node> nodes = femmodel.getNodesList().listIterator();
@@ -330,7 +330,7 @@ public class FemAssembler implements Assembler, Serializable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getXu() {
     IVector aux = new IVector(this.getSizeOfXu());
     aux.zero();
@@ -355,7 +355,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (aux);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setXp() {
     ListIterator<Node> nodes = femmodel.getNodesList().listIterator();
     while (nodes.hasNext()) {
@@ -370,7 +370,7 @@ public class FemAssembler implements Assembler, Serializable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getXp() {
     IVector pdv = new IVector(this.getSizeOfXp());
     ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
@@ -392,7 +392,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (pdv);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getN() {
     IVector n = new IVector(this.getSizeOfX());
     n.zero();
@@ -410,7 +410,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (n);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getNp() {
     IVector pr = new IVector(this.getSizeOfXu());
     ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
@@ -429,7 +429,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (pr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setNu(IVector ru) {
     Node node;
     ListIterator<Node> nodes = femmodel.getNodesList().listIterator();
@@ -451,7 +451,7 @@ public class FemAssembler implements Assembler, Serializable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getNu() {
     if (this.getSizeOfXp() == 0) {
       IVector pr0 = new IVector(1);
@@ -475,7 +475,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (pr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getE() {
     IVector e = new IVector(this.getSizeOfX());
     e.zero();
@@ -492,7 +492,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (e);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getEp() {
     IVector efv = new IVector(this.getSizeOfXu());
     efv.zero();
@@ -513,7 +513,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (efv);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getEu() {
     if (this.getSizeOfXp() == 0) {
       IVector refv0 = new IVector(1);
@@ -538,7 +538,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (refv);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getFp() throws Exception {
     IVector efv = new IVector(this.getSizeOfXu());
     efv.zero();
@@ -559,7 +559,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (efv);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCpu() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -582,7 +582,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCup() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -605,7 +605,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCpp() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -628,7 +628,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -664,7 +664,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalCpu() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -687,7 +687,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalCup() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -709,7 +709,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalCpp() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -731,7 +731,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalCuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -767,7 +767,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   // public void numberEquations() {
   // initEquations();
   //
@@ -868,7 +868,7 @@ public class FemAssembler implements Assembler, Serializable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void initEquations() {
     this.setSizeOfX(0);
     this.setSizeOfXu(0);
@@ -885,28 +885,28 @@ public class FemAssembler implements Assembler, Serializable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init() {
     this.femmodel.init();
     this.numberEquations();
     this.initLoading();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(Node node) {
     this.femmodel.init();
     this.numberEquations(node);
     this.initLoading();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(ArrayList<Node> nodesList) {
     this.femmodel.init();
     this.numberEquations(nodesList);
     this.initLoading();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void numberEquations(Node node) {
     this.setSizeOfXu(0);
     for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
@@ -921,7 +921,7 @@ public class FemAssembler implements Assembler, Serializable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void numberEquations(ArrayList<Node> nodesList) {
     initEquations();
     Node node;
@@ -958,12 +958,12 @@ public class FemAssembler implements Assembler, Serializable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update() throws Exception {
     this.femmodel.update();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void clean() {
     this.femmodel.clean();
   }
@@ -1003,12 +1003,12 @@ public class FemAssembler implements Assembler, Serializable {
     return equations;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void addLoading(LoadCombination lc) {
     this.addLoading(lc, 0.0);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void addLoading(LoadCombination lc, double time) {
     this.initLoading();
     Iterator<LoadCase> iterator = lc.getLoadCasesList().iterator();
@@ -1221,12 +1221,12 @@ public class FemAssembler implements Assembler, Serializable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLoading(LoadCase lcase) {
     this.setLoading(lcase, 0.0);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLoading(LoadCase lcase, double time) {
     this.initLoading();
     // Setting nodal loads
@@ -1437,7 +1437,7 @@ public class FemAssembler implements Assembler, Serializable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void initLoading() {
     Iterator<Node> iterator = this.getModel().getNodesList().iterator();
     while (iterator.hasNext()) {
@@ -1470,7 +1470,7 @@ public class FemAssembler implements Assembler, Serializable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void assignInitialState() {
     Iterator<Node> iteratorNode = this.getModel().getNodesList().iterator();
     while (iteratorNode.hasNext()) {
@@ -1503,12 +1503,12 @@ public class FemAssembler implements Assembler, Serializable {
     return (fed);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector setProportionalLoad() throws Exception {
     return this.setProportionalLoad(0.0);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector setProportionalLoad(double time) throws Exception {
     IVector efv = new IVector(this.getSizeOfXu());
     efv.zero();
@@ -1527,12 +1527,12 @@ public class FemAssembler implements Assembler, Serializable {
     return efv;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector setConstantLoad() throws Exception {
     return this.setConstantLoad(0.0);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector setConstantLoad(double time) throws Exception {
     IVector efv = new IVector(this.getSizeOfXu());
     efv.zero();
@@ -1551,7 +1551,7 @@ public class FemAssembler implements Assembler, Serializable {
     return efv;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getA() throws Exception {
     IMatrix a = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
     int row = 0;
@@ -1598,7 +1598,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (a);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getApp() throws Exception {
     IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -1636,7 +1636,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (mat);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getApu() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -1658,7 +1658,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getAup() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -1680,7 +1680,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getAuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -1716,7 +1716,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getB() throws Exception {
     IMatrix b = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
     int row = 0;
@@ -1763,7 +1763,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (b);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getBpp() throws Exception {
     IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -1800,7 +1800,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (mat);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getBpu() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -1822,7 +1822,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getBup() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -1844,7 +1844,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getBuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -1880,7 +1880,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getDerivedX() {
     IVector aux = new IVector(this.getSizeOfX());
     aux.zero();
@@ -1898,7 +1898,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (aux);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getDerivedXp() {
     IVector pdv = new IVector(this.getSizeOfXp());
     ListIterator<Node> nodes = femmodel.getNodesList().listIterator();
@@ -1920,7 +1920,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (pdv);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getDerivedXu() {
     IVector aux = new IVector(this.getSizeOfXu());
     aux.zero();
@@ -1940,7 +1940,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (aux);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getSecondDerivedX() {
     IVector aux = new IVector(this.getSizeOfX());
     aux.zero();
@@ -1961,7 +1961,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (aux);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getSecondDerivedXp() {
     IVector pdv = new IVector(this.getSizeOfXp());
     ListIterator<Node> nodes = femmodel.getNodesList().listIterator();
@@ -1979,7 +1979,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (pdv);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getSecondDerivedXu() {
     IVector aux = new IVector(this.getSizeOfXu());
     aux.zero();
@@ -1999,7 +1999,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (aux);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDerivedXp() {
     ListIterator<Node> nodes = femmodel.getNodesList().listIterator();
     while (nodes.hasNext()) {
@@ -2015,7 +2015,7 @@ public class FemAssembler implements Assembler, Serializable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDerivedXu(IVector xu) {
     Node node;
     ListIterator<Node> nodes = femmodel.getNodesList().listIterator();
@@ -2030,7 +2030,7 @@ public class FemAssembler implements Assembler, Serializable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setSecondDerivedXp() {
     ListIterator<Node> nodes = femmodel.getNodesList().listIterator();
     while (nodes.hasNext()) {
@@ -2044,7 +2044,7 @@ public class FemAssembler implements Assembler, Serializable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setSecondDerivedXu(IVector xu) {
     Node node;
     ListIterator<Node> nodes = femmodel.getNodesList().listIterator();
@@ -2059,7 +2059,7 @@ public class FemAssembler implements Assembler, Serializable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalApp() throws Exception {
     IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -2097,7 +2097,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (mat);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalApu() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -2119,7 +2119,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalAup() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -2141,7 +2141,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalAuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -2177,7 +2177,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalBpp() throws Exception {
     IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -2216,7 +2216,7 @@ public class FemAssembler implements Assembler, Serializable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalBpu() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -2238,7 +2238,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalBup() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -2260,7 +2260,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalBuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -2296,7 +2296,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalApp() throws Exception {
     IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -2334,7 +2334,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (mat);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalApu() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -2356,7 +2356,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalAup() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -2378,7 +2378,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalAuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -2414,7 +2414,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalBpp() throws Exception {
     IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -2452,7 +2452,7 @@ public class FemAssembler implements Assembler, Serializable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalBpu() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -2474,7 +2474,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalBup() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
@@ -2496,7 +2496,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public IMatrix getTotalBuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
@@ -2533,7 +2533,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalA() throws Exception {
     IMatrix a = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
 
@@ -2582,7 +2582,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (a);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalB() throws Exception {
     IMatrix b = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
     int row = 0;
@@ -2629,7 +2629,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (b);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalC() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
     int row = 0;
@@ -2676,7 +2676,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalA() throws Exception {
     IMatrix a = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
     int row = 0;
@@ -2723,7 +2723,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (a);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalB() throws Exception {
     IMatrix b = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
     int row = 0;
@@ -2770,7 +2770,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (b);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalC() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
 
@@ -2822,7 +2822,7 @@ public class FemAssembler implements Assembler, Serializable {
     return (k);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIterationEnd() {
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
     while (elements.hasNext()) {

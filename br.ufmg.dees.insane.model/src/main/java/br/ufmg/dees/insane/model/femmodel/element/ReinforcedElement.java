@@ -80,7 +80,7 @@ public class ReinforcedElement extends CompositeElement {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getElmCoefficient() {
     return 1.0;
   }
@@ -135,9 +135,6 @@ public class ReinforcedElement extends CompositeElement {
     return pointCoords;
   }
 
-  /**
-   * {@inheritDoc}
-   */
   public void setDOFLabels() {
 
     ArrayList<ElementNode> incidence = this.getParentIncidence();
@@ -216,7 +213,7 @@ public class ReinforcedElement extends CompositeElement {
     return parentNaturalCoords;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setListOfSegments(List<Segment> listOfSegments) {
 
   }
@@ -230,7 +227,7 @@ public class ReinforcedElement extends CompositeElement {
     ((CompositeReinforcedConcrete) this.getAnalysisModel()).setParentAnalysisModel(f);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init() {
 
     // Ajustando a incidencia
@@ -276,9 +273,6 @@ public class ReinforcedElement extends CompositeElement {
     super.setProblemDriver();
   }
 
-  /**
-   * {@inheritDoc}
-   */
   public void initDegenerations() {
 
     if ((this.getShape()) instanceof H8 || this.getShape() instanceof H20) {
@@ -332,7 +326,7 @@ public class ReinforcedElement extends CompositeElement {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
 
     if (this.getAnalysisModel().getDominion() == 2) {
@@ -385,7 +379,6 @@ public class ReinforcedElement extends CompositeElement {
     return false;
   }
 
-  /** {@inheritDoc} */
   public IVector extrapolatesToLayerNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value, int id) {
 
     Layer layer = this.getLayer(id);

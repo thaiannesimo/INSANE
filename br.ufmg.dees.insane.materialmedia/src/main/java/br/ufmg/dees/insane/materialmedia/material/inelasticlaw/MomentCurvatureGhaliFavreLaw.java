@@ -104,12 +104,12 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
     this.label = label;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getKappa0() {
     return this.kappa0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setKappa0(double kappa0) {
     this.kappa0 = kappa0;
   }

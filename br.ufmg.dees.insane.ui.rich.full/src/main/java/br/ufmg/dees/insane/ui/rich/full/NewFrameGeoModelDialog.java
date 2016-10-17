@@ -334,7 +334,7 @@ public class NewFrameGeoModelDialog extends JDialog implements ActionListener {
   }
 
   /** Method which executes the desired action to each command. */
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent evt) {
     CommandHolder obj = (CommandHolder) evt.getSource();
     obj.getCommand().execute();

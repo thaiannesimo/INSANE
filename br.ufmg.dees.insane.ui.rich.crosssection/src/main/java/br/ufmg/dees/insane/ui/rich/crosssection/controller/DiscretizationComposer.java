@@ -79,7 +79,7 @@ public class DiscretizationComposer implements Composable {
     this.da = view.getDrawingArea();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
     HalfEdgeDataStructure dataStructure = discreteCrossSection.getDiscreteDataStructure();
     faceList = new ArrayList<FaceDraw>();
@@ -114,13 +114,13 @@ public class DiscretizationComposer implements Composable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d p3d) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
     GL2 gl = drawable.getGL().getGL2();
 
@@ -187,23 +187,23 @@ public class DiscretizationComposer implements Composable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return discretizationVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return true;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     if (discretizationVisualizable.isSelectable()) {
 
@@ -219,7 +219,7 @@ public class DiscretizationComposer implements Composable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     if (discretizationVisualizable.isSelectable()) {
 
@@ -234,25 +234,24 @@ public class DiscretizationComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
   public void unSelectAll() {
     // TODO Auto-generated method stub
 
@@ -286,18 +285,18 @@ public class DiscretizationComposer implements Composable {
     this.discreteCrossSection = discreteCrossSection;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     lineList = new ArrayList<LineDraw>();
     faceList = new ArrayList<FaceDraw>();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
 

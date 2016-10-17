@@ -68,8 +68,6 @@ public class SLFICM_NonLocal_MazarsLemaitre extends SLFICMMazarsLemaitre impleme
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,

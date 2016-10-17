@@ -119,7 +119,7 @@ public class L2 extends NCSUnidimensional implements Serializable {
     return 2;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfNaturalCoords() {
     return 1;
   }

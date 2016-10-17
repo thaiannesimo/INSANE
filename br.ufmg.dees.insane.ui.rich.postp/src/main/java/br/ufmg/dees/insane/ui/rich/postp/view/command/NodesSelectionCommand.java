@@ -63,7 +63,7 @@ public class NodesSelectionCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     this.state = (PostpViewState) (((IView) this.parent.getView()).getViewState());
     this.state.getFaceVisualizable().setSelectable(false);
@@ -79,12 +79,12 @@ public class NodesSelectionCommand implements Command {
     ((IView) parent.getView()).getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

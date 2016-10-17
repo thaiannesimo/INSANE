@@ -68,11 +68,11 @@ public class RedrawCommand implements Command {
     ((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdRedraw"));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 

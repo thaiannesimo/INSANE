@@ -52,7 +52,7 @@ public class SelectCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     ((IView) parent.getView()).getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
     ((IView) parent.getView()).getDrawingArea().setPick(true);
@@ -63,12 +63,12 @@ public class SelectCommand implements Command {
     ((IView) parent.getView()).getDrawingArea().display();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

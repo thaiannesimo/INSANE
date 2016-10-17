@@ -128,8 +128,6 @@ public class MfreeParametricSCNI extends MfreeParametric {
     return e1;
   }
 
-  /** {@inheritDoc} */
-  // @SuppressWarnings("unchecked")
   @Override
   public IVector getF(Element e) throws Exception {
     return null;

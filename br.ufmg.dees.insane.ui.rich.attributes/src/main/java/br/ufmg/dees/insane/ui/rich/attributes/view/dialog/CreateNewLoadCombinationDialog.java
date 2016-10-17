@@ -250,7 +250,7 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
     comp.setMaximumSize(dim);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getName() {
     return this.txtfName.getText();
   }

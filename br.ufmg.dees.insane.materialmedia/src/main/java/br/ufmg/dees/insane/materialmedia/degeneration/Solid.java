@@ -71,7 +71,7 @@ public class Solid extends Degeneration {
     super.update();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof br.ufmg.dees.insane.analysismodel.Solid) {
       return true;

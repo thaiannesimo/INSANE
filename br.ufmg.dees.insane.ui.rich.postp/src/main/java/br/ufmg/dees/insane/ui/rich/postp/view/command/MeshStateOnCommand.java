@@ -57,7 +57,7 @@ public class MeshStateOnCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     PostpViewState state = (PostpViewState) ((PostpView) ((IView) this.parent.getView())).getViewState();
     if (state.isDeformedOn()) {
@@ -113,12 +113,12 @@ public class MeshStateOnCommand implements Command {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

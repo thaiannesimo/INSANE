@@ -209,7 +209,7 @@ public abstract class PolarPlane extends MicromorphicPlane {
     return vector;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector groupVectorMicropolar(IVector stress, IVector couplestress) {
     IVector group = new IVector(9);
     group.setElement(0, stress.getElement(0));
@@ -224,7 +224,7 @@ public abstract class PolarPlane extends MicromorphicPlane {
     return group;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix groupIMatrixMicropolar(IMatrix ctStress, IMatrix ctCouplestress) {
     IMatrix group = new IMatrix(9, 9);
     ctStress.copySubMatrix(0, 0, 5, 5, 0, 0, group);

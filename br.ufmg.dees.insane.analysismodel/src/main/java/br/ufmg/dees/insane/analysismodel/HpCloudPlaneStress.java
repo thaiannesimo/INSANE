@@ -53,7 +53,7 @@ public class HpCloudPlaneStress extends PlaneStressMfree {
   }
 
   /** MODIFICADO PARA HP CLOUD */
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c) {
     int nGL = dG.getNumCol();
     IMatrix b = new IMatrix(3, nGL * 2);
@@ -76,7 +76,6 @@ public class HpCloudPlaneStress extends PlaneStressMfree {
     return b;
   }
 
-  // /** {@inheritDoc}*/
   // @Override
   // public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
   // IMatrix matrixN = new IMatrix(2, 2 * (n.getSize()));

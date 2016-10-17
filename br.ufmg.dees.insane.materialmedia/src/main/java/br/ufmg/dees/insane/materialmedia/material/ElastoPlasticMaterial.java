@@ -81,12 +81,11 @@ public abstract class ElastoPlasticMaterial extends Material implements Hardenab
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getInelasticModulus(double eps) {
     return inelasticLaw.getInelasticModulus(eps);
   }
 
-  /** {@inheritDoc} */
   public double getKinematicModulus(double eps) {
     return this.getMaterialValues(VonMises.KINEMATIC_HARDENING_MODULUS);
   }

@@ -51,7 +51,7 @@ public class CohesiveContactConstitutiveModel extends ConstitutiveModel {
   private static final String HISTORY_SLIP = "SLIP_REFERENCE";
   private static final String LOADING_FUNCTION = "LOAD-FUNCTION";
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 
     int nIV = am.getNumberOfInternalVariables();
@@ -111,7 +111,7 @@ public class CohesiveContactConstitutiveModel extends ConstitutiveModel {
 
   };
 
-  /** {@inheritDoc} */
+  @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) {
 
@@ -147,12 +147,12 @@ public class CohesiveContactConstitutiveModel extends ConstitutiveModel {
     return cStress;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return "ContactConstitutiveModel";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 
     previous.put(CohesiveContactConstitutiveModel.HISTORY_STRESS,
@@ -163,7 +163,7 @@ public class CohesiveContactConstitutiveModel extends ConstitutiveModel {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
     ContactAnalysisModel contact = (ContactAnalysisModel) am;
@@ -181,7 +181,7 @@ public class CohesiveContactConstitutiveModel extends ConstitutiveModel {
     return c;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
     ContactAnalysisModel contact = (ContactAnalysisModel) am;
@@ -192,7 +192,7 @@ public class CohesiveContactConstitutiveModel extends ConstitutiveModel {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
     ContactAnalysisModel contact = (ContactAnalysisModel) am;
@@ -211,18 +211,18 @@ public class CohesiveContactConstitutiveModel extends ConstitutiveModel {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
 
     return 1;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 1;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof ContactAnalysisModel) {
       return true;
@@ -230,21 +230,20 @@ public class CohesiveContactConstitutiveModel extends ConstitutiveModel {
     return true;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof BondMaterial)) {
       throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void check(AnalysisModel am) throws AnalysisModelNotValid {
     if (!(this.isCombinable(am))) {
       throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
     }
   }
 
-  /** {@inheritDoc} */
   public void check(AnalysisModel am, Material mat) throws Exception {
     try {
       this.check(am);

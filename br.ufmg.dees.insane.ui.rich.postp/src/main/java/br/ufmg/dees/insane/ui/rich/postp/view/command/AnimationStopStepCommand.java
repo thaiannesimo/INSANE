@@ -60,7 +60,7 @@ public class AnimationStopStepCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     ((PostpController) ((IView) this.parent.getView()).getController()).getModalAnalysisComposer().reset();
     ((PostpViewState) ((IView) this.parent.getView()).getViewState()).setAnimationActiveted(false);
@@ -69,11 +69,11 @@ public class AnimationStopStepCommand implements Command {
     ((IView) this.parent.getView()).getDrawingArea().display();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 

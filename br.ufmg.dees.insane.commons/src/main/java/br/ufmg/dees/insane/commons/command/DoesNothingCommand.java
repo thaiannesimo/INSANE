@@ -41,15 +41,15 @@ public class DoesNothingCommand implements Command {
   public DoesNothingCommand() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 

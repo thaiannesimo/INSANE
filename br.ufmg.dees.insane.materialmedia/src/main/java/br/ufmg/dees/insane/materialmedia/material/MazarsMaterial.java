@@ -246,7 +246,6 @@ public class MazarsMaterial extends Material implements Damageable, Serializable
     return w;
   }
 
-  /** {@inheritDoc} */
   public double getDamageS(double eps, double alpha, double betha, double ko) {
     double w = 0;
 
@@ -269,7 +268,6 @@ public class MazarsMaterial extends Material implements Damageable, Serializable
     return w;
   }
 
-  /** {@inheritDoc} */
   public double getDamageT(double eps, double alpha, double betha, double ko) {
     double w = 0;
 

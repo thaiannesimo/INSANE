@@ -54,7 +54,7 @@ public class CrossSectionPropertiesCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     String msg1 = "";
     ResourceBundle bundle = ResourceBundle

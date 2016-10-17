@@ -81,7 +81,7 @@ public class DiscontinuityComposer implements Composable {
     this.discontinuityVisualizable = view.getViewState().getCrackPathVisualizable();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void compose() {
     if (discontinuityVisualizable.isOn()) {
       discontinuities.clear();
@@ -114,7 +114,7 @@ public class DiscontinuityComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable gl) {
     if (this.discontinuityVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
       LineDraw draw;
@@ -128,7 +128,7 @@ public class DiscontinuityComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     if (discontinuityVisualizable.isSelectable()) {
       for (int i = 0; i < discontinuityDraw.size(); i++) {
@@ -147,7 +147,7 @@ public class DiscontinuityComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     if (discontinuityVisualizable.isSelectable()) {
       for (int i = 0; i < discontinuityDraw.size(); i++) {
@@ -166,7 +166,7 @@ public class DiscontinuityComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     if (discontinuityVisualizable.isSelectable()) {
       for (int i = 0; i < discontinuityDraw.size(); i++) {
@@ -179,63 +179,63 @@ public class DiscontinuityComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public String getLabel() {
     return DiscontinuityComposer.DISCONTINUITY_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void deSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public Visualizable getVisualizable() {
     // TODO Auto-generated method stub
     return discontinuityVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setVisualizable(Visualizable visualizable) {
     this.discontinuityVisualizable = (CrackPathVisualizable) visualizable;
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean arg0) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
   }

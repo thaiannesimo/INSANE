@@ -54,9 +54,6 @@ public class ExitGeoFrameCommand implements Command {
     this.parent = parent;
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public void execute() {
     ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", parent.getLocale());

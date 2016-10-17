@@ -60,7 +60,7 @@ public class SelectionVisualizable implements Visualizable, Serializable {
     setDefault();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setDefault() {
     color = new Color(255, 255, 255);

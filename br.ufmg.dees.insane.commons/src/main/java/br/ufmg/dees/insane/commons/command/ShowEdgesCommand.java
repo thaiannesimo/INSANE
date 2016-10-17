@@ -65,13 +65,13 @@ public class ShowEdgesCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
     // TODO Auto-generated method stub
 

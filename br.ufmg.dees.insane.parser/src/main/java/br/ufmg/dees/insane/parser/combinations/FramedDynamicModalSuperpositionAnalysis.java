@@ -148,7 +148,7 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
     return "Framed Dynamic Time History Analysis \n by Modal Superposition";
   }
 
-  /** {@inheritDoc} */
+  @Override
   protected ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE() {
     ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
     anlModelList.add(new PlaneFrame());
@@ -251,7 +251,7 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
     return "Modal Superposition";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void addMaterial(String label, String instance, HashMap<String, Double> map) {
     Material mat = Material.createInstance(instance);
     mat.setMaterialValues(map);

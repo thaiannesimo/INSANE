@@ -69,37 +69,37 @@ public class PrescribedGeometricProperties implements GeometricProperties {
     this.properties = properties;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getArea() {
     return properties.get(0);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getInertiaX() {
     return properties.get(1);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getInertiaY() {
     return properties.get(2);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getInertiaZ() {
     return properties.get(3);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getThickness() {
     return properties.get(4);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getFormFactorY() {
     return properties.get(5);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getFormFactorZ() {
     return properties.get(6);
   }

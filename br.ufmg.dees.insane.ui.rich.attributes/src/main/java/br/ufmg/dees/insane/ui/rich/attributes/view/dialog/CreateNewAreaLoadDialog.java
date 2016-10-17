@@ -181,7 +181,7 @@ public class CreateNewAreaLoadDialog extends JDialog implements ActionListener {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public String getName() {
     return this.txtfName.getText();
   }

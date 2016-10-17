@@ -635,7 +635,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
     this.dispose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
   }
 

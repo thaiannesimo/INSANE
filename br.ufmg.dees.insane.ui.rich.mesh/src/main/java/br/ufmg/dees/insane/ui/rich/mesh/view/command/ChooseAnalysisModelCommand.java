@@ -48,7 +48,7 @@ public class ChooseAnalysisModelCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     ChooseAnalysisModelDialog dlg = new ChooseAnalysisModelDialog(intFrame);
     dlg.setVisible(true);

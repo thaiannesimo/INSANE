@@ -55,7 +55,7 @@ public class LegendreTensorial2d extends Polynomial {
     // (getNumberOfMonomials() + 1) / 2);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector computeBasis(IPoint3d xq) {
     int m = getNumberOfBasisFunctions();
     // int nm = getNumberOfMonomials();
@@ -91,7 +91,7 @@ public class LegendreTensorial2d extends Polynomial {
     return p;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix computeBasisFirstDerivative(IPoint3d xq) {
     int m = getNumberOfBasisFunctions();
     // int nm = getNumberOfMonomials();

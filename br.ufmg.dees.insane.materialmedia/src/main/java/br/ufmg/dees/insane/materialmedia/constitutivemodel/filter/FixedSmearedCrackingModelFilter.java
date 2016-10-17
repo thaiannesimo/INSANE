@@ -55,7 +55,7 @@ public class FixedSmearedCrackingModelFilter extends ConstitutiveModelFilter imp
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getConstitutiveMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     if (am instanceof PlaneStress) {
       return getEPTSecantMatrix(am, mat, cv);
@@ -72,7 +72,7 @@ public class FixedSmearedCrackingModelFilter extends ConstitutiveModelFilter imp
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTangetOperatorMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     if (am instanceof PlaneStress) {
       return getEPTTangetOperator(am, mat, cv);

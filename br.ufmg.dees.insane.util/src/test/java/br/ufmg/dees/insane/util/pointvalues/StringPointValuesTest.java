@@ -42,9 +42,6 @@ public class StringPointValuesTest extends TestCase {
   private ArrayList<String> s;
   private ArrayList<Boolean> b;
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   protected void setUp() throws Exception {
     spv = new StringPointValues();

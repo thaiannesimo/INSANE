@@ -47,16 +47,16 @@ public class PostProcessorCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     parent.getStatusBar().setModuleButtons(InsaneConstants.MODULE_POSTPROCESSOR);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 

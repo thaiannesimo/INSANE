@@ -50,7 +50,7 @@ public class GaussMarksCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     if (((PostpViewState) ((IView) this.parent.getView()).getViewState()).getDegenerationVisualizable().isOn()) {
       ((PostpViewState) ((IView) this.parent.getView()).getViewState()).getDegenerationVisualizable().setIsOn(false);
@@ -62,12 +62,12 @@ public class GaussMarksCommand implements Command {
     parent.getView().getDrawingArea().display();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

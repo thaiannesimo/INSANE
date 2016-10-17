@@ -125,7 +125,7 @@ public class OnePointConstModel extends ConstitutiveModel implements Serializabl
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame) {
       return true;

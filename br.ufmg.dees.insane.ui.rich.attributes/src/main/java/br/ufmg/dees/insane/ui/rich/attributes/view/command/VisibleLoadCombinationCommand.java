@@ -46,7 +46,7 @@ public class VisibleLoadCombinationCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     VisibleLoadCombinationDialog dlg = new VisibleLoadCombinationDialog(intFrame);
     dlg.setVisible(true);

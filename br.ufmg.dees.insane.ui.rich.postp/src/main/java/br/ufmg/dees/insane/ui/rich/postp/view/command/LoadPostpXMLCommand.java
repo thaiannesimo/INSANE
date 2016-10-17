@@ -77,18 +77,18 @@ public class LoadPostpXMLCommand implements Command {
       this.parent = parent;
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void run() {
       LoadXMLFileDialog dlg = new LoadXMLFileDialog(this.parent);
       dlg.setVisible(true);
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 

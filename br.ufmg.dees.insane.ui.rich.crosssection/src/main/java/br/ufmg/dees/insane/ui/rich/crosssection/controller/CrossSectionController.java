@@ -205,7 +205,7 @@ public class CrossSectionController extends Controller {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized Rectangle2D.Double findMinMax() {
 
     return null;

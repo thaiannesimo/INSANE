@@ -58,7 +58,7 @@ public class SpaceTrussDiagrams extends BarDiagrams {
     super();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HashMap<String, ISequence> getDisplacementDiagrams(HashMap<String, ISequence> forceDiagrams,
       IVector globalDisp, SectionProperties crossSection) {
     IVector localDisp = this.getLocalDisplacements(globalDisp);

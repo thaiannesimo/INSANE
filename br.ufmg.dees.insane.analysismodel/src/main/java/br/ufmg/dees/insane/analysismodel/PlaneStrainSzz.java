@@ -710,7 +710,7 @@ public class PlaneStrainSzz extends PlaneStrain implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public BooleanPointValues getTemperatureAffectedInternalVariables() {
     BooleanPointValues temperatureAffectedInternalVariables = new BooleanPointValues();
     temperatureAffectedInternalVariables.addPointValue(true);

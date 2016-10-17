@@ -84,7 +84,7 @@ public class GFemAssembler extends FemAssembler {
     this.numberEquations();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getXp() {
     IVector pdv = new IVector(this.getSizeOfXp());
     ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
@@ -139,7 +139,7 @@ public class GFemAssembler extends FemAssembler {
     return equations;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getCuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -224,7 +224,7 @@ public class GFemAssembler extends FemAssembler {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -285,7 +285,7 @@ public class GFemAssembler extends FemAssembler {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalCuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -346,7 +346,7 @@ public class GFemAssembler extends FemAssembler {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getFp() throws Exception {
     IVector efv = new IVector(this.getSizeOfXu());
     efv.zero();
@@ -367,7 +367,7 @@ public class GFemAssembler extends FemAssembler {
     return (efv);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getNp() {
     IVector pr = new IVector(this.getSizeOfXu());
     ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
@@ -402,7 +402,7 @@ public class GFemAssembler extends FemAssembler {
     return (pr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getNu() {
     if (this.getSizeOfXp() == 0) {
       IVector pr0 = new IVector(0);
@@ -426,7 +426,7 @@ public class GFemAssembler extends FemAssembler {
     return (pr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getEp() {
     IVector efv = new IVector(this.getSizeOfXu());
     efv.zero();
@@ -493,12 +493,10 @@ public class GFemAssembler extends FemAssembler {
     return (efv);
   }
 
-  /** {@inheritDoc} */
   public void addRestraints(ValueCombination vc) {
     this.addRestraints(vc, 0.0);
   }
 
-  /** {@inheritDoc} */
   public void addRestraints(ValueCombination vc, double time) {
     this.initRestraints();
 
@@ -602,7 +600,6 @@ public class GFemAssembler extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
   public void initRestraints() {
     Iterator<Node> iterator = this.getModel().getNodesList().iterator();
     while (iterator.hasNext()) {
@@ -629,7 +626,7 @@ public class GFemAssembler extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getEu() {
     IVector refv = new IVector(this.getSizeOfXp());
     refv.zero();
@@ -649,13 +646,13 @@ public class GFemAssembler extends FemAssembler {
     return (refv);
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public IVector setProportionalLoad() throws Exception {
     return this.setProportionalLoad(0.0);
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public IVector setProportionalLoad(double time) throws Exception {
     IVector efv = new IVector(this.getSizeOfXu());
@@ -675,13 +672,13 @@ public class GFemAssembler extends FemAssembler {
     return efv;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public IVector setConstantLoad() throws Exception {
     return this.setConstantLoad(0.0);
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public IVector setConstantLoad(double time) throws Exception {
     IVector efv = new IVector(this.getSizeOfXu());
@@ -752,12 +749,12 @@ public class GFemAssembler extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void addLoading(LoadCombination lc) {
     this.addLoading(lc, 0.0);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void addLoading(LoadCombination lc, double time) {
     this.initLoading();
 
@@ -1065,7 +1062,6 @@ public class GFemAssembler extends FemAssembler {
   // return(kr);
   // };
 
-  // /** {@inheritDoc} */
   //
   // public IMatrix getAuu() throws Exception {
   // IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
@@ -1108,7 +1104,6 @@ public class GFemAssembler extends FemAssembler {
   // }
   //
   //
-  // /** {@inheritDoc} */
   //
   // public IMatrix getAup() throws Exception {
   // IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
@@ -1134,7 +1129,6 @@ public class GFemAssembler extends FemAssembler {
   // }
   //
   //
-  // /** {@inheritDoc} */
   //
   // public IMatrix getApu() throws Exception {
   // IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
@@ -1160,7 +1154,6 @@ public class GFemAssembler extends FemAssembler {
   // }
   //
   //
-  // /** {@inheritDoc} */
   //
   // public IMatrix getApp() throws Exception {
   // IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
@@ -1205,7 +1198,6 @@ public class GFemAssembler extends FemAssembler {
   // }
   //
   //
-  // /** {@inheritDoc} */
   //
   // public IMatrix getBuu() throws Exception {
   // IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
@@ -1248,7 +1240,6 @@ public class GFemAssembler extends FemAssembler {
   // }
   //
   //
-  // /** {@inheritDoc} */
   //
   // public IMatrix getBup() throws Exception {
   // IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
@@ -1274,7 +1265,6 @@ public class GFemAssembler extends FemAssembler {
   // }
   //
   //
-  // /** {@inheritDoc} */
   //
   // public IMatrix getBpu() throws Exception {
   // IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
@@ -1300,7 +1290,6 @@ public class GFemAssembler extends FemAssembler {
   // }
   //
   //
-  // /** {@inheritDoc} */
   //
   // public IMatrix getBpp() throws Exception {
   // IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());

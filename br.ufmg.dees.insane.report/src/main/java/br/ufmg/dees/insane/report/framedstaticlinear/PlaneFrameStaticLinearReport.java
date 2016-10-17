@@ -85,9 +85,6 @@ public class PlaneFrameStaticLinearReport extends Report {
     document = super.getDocument();
   }
 
-  /** 
-   * {@inheritDoc}.
-   **/
   @Override
   public boolean composeReport() {
     boolean okay = true;

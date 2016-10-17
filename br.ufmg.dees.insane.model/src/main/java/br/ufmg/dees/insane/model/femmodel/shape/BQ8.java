@@ -50,21 +50,21 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
     return "BQ8";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getShapeFunction(double[] g, IMatrix cN) {
 
     return getShapeFunction(g, cN, new double[] { 1.0, 1.0, 1.0, 1.0 });
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
 
     return getDerivedShapeFunction(g, cN, new double[] { 1.0, 1.0, 1.0, 1.0 });
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb) {
 
     double xi1 = g[0];
@@ -92,7 +92,7 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN, double[] lb) {
 
     double xi1 = g[0];
@@ -131,7 +131,7 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getNaturalNodalCoords() {
 
     IMatrix temp = q8.getNaturalNodalCoords();
@@ -159,7 +159,7 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
     return natCoords;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getNaturalNodalCoords(double[] lb) {
 
     double d1 = lb[0];
@@ -193,12 +193,12 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getSubElementShape() {
     return new BQ4();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double[] getNaturalCoordsArrayToMakeSubElements(int n, double[] lb) {
 
     double[] ds = lb.clone();
@@ -237,7 +237,7 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getSubElementsNodesNaturalCoordinates(int n, double[] lb) {
 
     ArrayList<double[][]> elmsNaturalCoords = new ArrayList<double[][]>();
@@ -548,12 +548,12 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getBoundaryShape() {
     return new BL2();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinates(int n, double[] lb) {
 
     ArrayList<double[][]> oBoundary = new ArrayList<double[][]>();
@@ -603,13 +603,13 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
     return new BQ8();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForConstElem() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinatesForConstElem() {
     // TODO Auto-generated method stub
     return null;

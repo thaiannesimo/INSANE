@@ -716,7 +716,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
     da.display();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
 

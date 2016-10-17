@@ -147,7 +147,7 @@ public class FMBMTrilinear extends FractureMechanicsBasedMaterials implements Se
     return x;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getInelasticModulus(double e11) {
     double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
@@ -289,7 +289,7 @@ public class FMBMTrilinear extends FractureMechanicsBasedMaterials implements Se
     return x;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getDamage(double e11) {
     double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();

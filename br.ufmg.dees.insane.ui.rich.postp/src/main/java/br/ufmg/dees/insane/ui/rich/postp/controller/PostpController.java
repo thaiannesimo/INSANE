@@ -385,13 +385,6 @@ public class PostpController extends Controller {
     this.view = (PostpView) view;
   }
 
-  // /** {@inheritDoc} */
-  // @Override
-  // public void select(Point p) {
-  // // TODO Auto-generated method stub
-  //
-  // }
-
   /**
    * Return the HalfEdgeDataStructure.
    * 

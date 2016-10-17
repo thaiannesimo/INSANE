@@ -193,12 +193,10 @@ public class VolumetricDamage extends Material implements Damageable, Serializab
     return volGrad;
   }
 
-  /** {@inheritDoc} */
   public double getDamageS(double eps, double alpha, double betha, double ko) {
     return 0.0;
   }
 
-  /** {@inheritDoc} */
   public double getDamageT(double eps, double alpha, double betha, double ko) {
     return 0.0;
   }

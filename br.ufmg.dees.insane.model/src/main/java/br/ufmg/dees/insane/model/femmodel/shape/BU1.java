@@ -46,12 +46,12 @@ public class BU1 extends NaturalCoordsShape implements SubElementable, Serializa
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public String getType() {
     return "BU1";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getShapeFunction(double[] g, IMatrix cN) {
 
     IVector n = new IVector(1);
@@ -62,7 +62,7 @@ public class BU1 extends NaturalCoordsShape implements SubElementable, Serializa
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
 
     IMatrix dl = new IMatrix(1, 1);
@@ -73,7 +73,7 @@ public class BU1 extends NaturalCoordsShape implements SubElementable, Serializa
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getNaturalNodalCoords() {
 
     IMatrix natCoords = new IMatrix(1, 1);
@@ -84,64 +84,64 @@ public class BU1 extends NaturalCoordsShape implements SubElementable, Serializa
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getNaturalNodalCoords(double[] lb) {
 
     return getNaturalNodalCoords();
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getSubElementShape() {
     throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double[] getNaturalCoordsArrayToMakeSubElements(int n, double[] lb) {
     throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getSubElementsNodesNaturalCoordinates(int n, double[] lb) {
     throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getBoundaryShape() {
     throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinates(int n, double[] lb) {
     throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public NaturalCoordsShape getLineShape() {
     return new BU1();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public NaturalCoordsShape getAreaShape() {
     return new BU1();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public NaturalCoordsShape getVolumeShape() {
     return new BU1();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfNodes() {
     return 0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getIntegrationOrder() {
     return 0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfNaturalCoords() {
     return 0;
   }
@@ -212,13 +212,13 @@ public class BU1 extends NaturalCoordsShape implements SubElementable, Serializa
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForConstElem() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinatesForConstElem() {
     // TODO Auto-generated method stub
     return null;

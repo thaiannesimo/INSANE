@@ -73,7 +73,7 @@ public class TDraw extends CrossSectionDraw {
     this.setPointsList(composePointsList(verticesList));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void draw(GL2 gl) {
     gl.glPushMatrix();
     gl.glPointSize(5);
@@ -155,36 +155,36 @@ public class TDraw extends CrossSectionDraw {
     return isPointInPolygon;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Rectangle getBounds() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Point getLocation() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getOrientation() {
     // TODO Auto-generated method stub
     return 0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getRotatedBounds() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLocation(Point loc) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setOrientation(int orient) {
     // TODO Auto-generated method stub
   }

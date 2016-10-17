@@ -64,7 +64,7 @@ public class GraphicCommand implements Command {
     this.intFrame = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings({ "unchecked", "rawtypes" })
   public void execute() {
     if (this.intFrame != null) {
@@ -179,12 +179,12 @@ public class GraphicCommand implements Command {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

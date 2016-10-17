@@ -79,7 +79,7 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     double wt = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_P);
     double wc = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_N);
@@ -120,7 +120,7 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     double wt = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_P);
     double wc = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_N);
@@ -162,7 +162,7 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     double tre = (Double) cv.get(MLFICMVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR);
     double hp = this.getHeavyside(tre);
@@ -182,7 +182,7 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
     return n;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(2);
     double dwpdkp = (Double) cv.get(MLFICMVolumetricDamageModelFilter.DW_P);
@@ -246,7 +246,7 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
     return stress;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
     Tensor strain = new Tensor(2);
@@ -436,12 +436,12 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
     return r;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 8;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 9;
   }

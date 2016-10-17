@@ -46,7 +46,7 @@ public class RMCIQ9 extends Q9 implements Colocation, Serializable {
     return "RMCIQ9";
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public IMatrix getAPT(double[] g, IMatrix cN) {
     IMatrix apt = new IMatrix(2, 24);
@@ -100,7 +100,7 @@ public class RMCIQ9 extends Q9 implements Colocation, Serializable {
     return apt;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public IMatrix samplingPoints() {
     IMatrix sp = new IMatrix(12, 2);

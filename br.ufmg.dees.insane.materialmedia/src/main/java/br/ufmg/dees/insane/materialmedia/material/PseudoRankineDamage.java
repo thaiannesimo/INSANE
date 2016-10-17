@@ -238,12 +238,10 @@ public class PseudoRankineDamage extends Material implements Damageable, Seriali
     return dw;
   }
 
-  /** {@inheritDoc} */
   public double getDamageS(double eps, double alpha, double betha, double ko) {
     return 0;
   }
 
-  /** {@inheritDoc} */
   public double getDamageT(double eps, double alpha, double betha, double ko) {
     return 0;
   }
@@ -262,12 +260,10 @@ public class PseudoRankineDamage extends Material implements Damageable, Seriali
     return ZERO;
   }
 
-  /** {@inheritDoc} */
   public HashMap<String, Object> getVariables() {
     return variables;
   }
 
-  /** {@inheritDoc} */
   public void setVariables(HashMap<String, Object> variables) {
     this.variables = variables;
   }

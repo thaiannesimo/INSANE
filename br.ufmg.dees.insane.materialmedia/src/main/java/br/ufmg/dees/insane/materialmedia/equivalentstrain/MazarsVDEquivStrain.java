@@ -54,7 +54,7 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
   public MazarsVDEquivStrain() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getEquivalentStrain(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
     double eV = splitStrain.getElement(0);
     double aux0 = 0.0;
@@ -78,7 +78,7 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
     return aux2;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
     double eV = splitStrain.getElement(0);
     double aux2 = 0.0;
@@ -92,7 +92,7 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
     return aux2;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
     Tensor eD = new Tensor(1);
     eD.setValue(1, splitStrain.getElement(1));

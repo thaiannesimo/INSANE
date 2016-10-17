@@ -85,7 +85,7 @@ public class VertexComposerCS implements Composable {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
     controller.setCrossSection(crossSection);
     vertexList = new ArrayList<PointDraw>();
@@ -102,7 +102,7 @@ public class VertexComposerCS implements Composable {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
@@ -110,7 +110,7 @@ public class VertexComposerCS implements Composable {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
 
     return VERTEX_COMPOSER;
@@ -118,7 +118,7 @@ public class VertexComposerCS implements Composable {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     if (vertexVisualizable.isSelectable()) {
 
@@ -132,7 +132,7 @@ public class VertexComposerCS implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     if (vertexVisualizable.isSelectable()) {
 
@@ -147,7 +147,7 @@ public class VertexComposerCS implements Composable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
 
     for (int i = 0; i < vertexList.size(); i++) {
@@ -162,7 +162,7 @@ public class VertexComposerCS implements Composable {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
     GL2 gl = drawable.getGL().getGL2();
 
@@ -224,14 +224,14 @@ public class VertexComposerCS implements Composable {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return true;
   }
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean arg0) {
     // TODO Auto-generated method stub
 
@@ -239,7 +239,6 @@ public class VertexComposerCS implements Composable {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
   public void unSelectAll() {
     // TODO Auto-generated method stub
 
@@ -247,21 +246,21 @@ public class VertexComposerCS implements Composable {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return vertexVisualizable;
   }
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable arg0) {
 
   }
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     controller.getSelectedVerticesList().clear();
     da.recompose();
@@ -292,7 +291,7 @@ public class VertexComposerCS implements Composable {
     this.crossSection = crossSection;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     vertexList = new ArrayList<PointDraw>();
 

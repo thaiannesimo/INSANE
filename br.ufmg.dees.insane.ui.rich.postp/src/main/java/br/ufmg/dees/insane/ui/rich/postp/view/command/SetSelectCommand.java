@@ -61,7 +61,7 @@ public class SetSelectCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     ((IView) this.parent.getView()).getViewState().getFaceVisualizable().setSelectable(true);
     ((IView) this.parent.getView()).getViewState().getDegenerationVisualizable().setSelectable(true);
@@ -76,11 +76,11 @@ public class SetSelectCommand implements Command {
     ((IView) this.parent.getView()).getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 

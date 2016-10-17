@@ -62,7 +62,7 @@ public class MfreeAssemblerFlameMatrix extends MfreeAssembler {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getCuu() throws Exception {
     IMatrix kr = new FlameMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
@@ -151,7 +151,7 @@ public class MfreeAssemblerFlameMatrix extends MfreeAssembler {
     return kr;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCuu() throws Exception {
     IMatrix kr = new FlameMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();

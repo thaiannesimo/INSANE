@@ -124,7 +124,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
     return function;
   }
 
-  /** {@inheritDoc} */
+  @Override
   protected ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE() {
     ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
     anlModelList.add(new PlaneStress());
@@ -133,7 +133,6 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
     return anlModelList;
   }
 
-  /** {@inheritDoc} */
   // array de strings com os nomes das funcoes
   public String[] getStaticDistributionFunctions() {
     String[] functionslabel = new String[6];
@@ -143,7 +142,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
     return functionslabel;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String[] getConstitutiveModelTypes() {
     // renumerar
     String[] types = new String[9];

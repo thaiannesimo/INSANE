@@ -60,7 +60,7 @@ public class ZoomAllCommand implements Command {
   public ZoomAllCommand() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     ((IView) intFrame.getView()).getViewState().setTranslationX(0.0);
     ((IView) intFrame.getView()).getViewState().setTranslationY(0.0);
@@ -83,11 +83,11 @@ public class ZoomAllCommand implements Command {
     ((IView) intFrame.getView()).getDrawingArea().display();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 

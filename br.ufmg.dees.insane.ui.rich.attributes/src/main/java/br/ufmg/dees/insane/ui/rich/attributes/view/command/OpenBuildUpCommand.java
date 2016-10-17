@@ -54,18 +54,18 @@ public class OpenBuildUpCommand implements Command {
     this.frame = frame;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     OpenBuildUpDialog dlg = new OpenBuildUpDialog(parent);
     dlg.setVisible(true);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
     // TODO Auto-generated method stub
   }

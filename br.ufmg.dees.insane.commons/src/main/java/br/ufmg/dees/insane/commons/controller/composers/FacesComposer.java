@@ -96,7 +96,7 @@ public class FacesComposer implements Composable {
     this.dataStructure = dataStructure;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
     if (dataStructure.getVerticesList().size() != 1) {
       facesDrawList = new ArrayList<FaceDraw>();
@@ -153,7 +153,7 @@ public class FacesComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable dr) {
     if (this.faceVisualizable.getRequiredTesselator()) {
       facesDrawT(dr);
@@ -408,18 +408,18 @@ public class FacesComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return FACES_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     if (faceVisualizable.isSelectable()) {
       for (int i = 0; i < facesDrawList.size(); i++) {
@@ -438,7 +438,7 @@ public class FacesComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     if (faceVisualizable.isSelectable()) {
       for (int i = 0; i < facesDrawList.size(); i++) {
@@ -459,7 +459,7 @@ public class FacesComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     if (faceVisualizable.isSelectable()) {
       for (int i = 0; i < facesDrawList.size(); i++) {
@@ -503,22 +503,22 @@ public class FacesComposer implements Composable {
     return d;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return this.view.getViewState().getFaceVisualizable().isOn();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     this.view.getViewState().getFaceVisualizable().setIsOn(isOn);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return faceVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable arg0) {
 
   }
@@ -537,7 +537,7 @@ public class FacesComposer implements Composable {
     this.dataStructure = dataStructure;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     controller.setSelectedFacesList(new ArrayList<Face>());
   }
@@ -862,7 +862,7 @@ public class FacesComposer implements Composable {
     }
   } // tessellCallBack
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }

@@ -110,7 +110,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends MLFConstitutiveModelFilter
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     double w1 = (Double) cv.get(MLFOCMFixedSCPlaneStressFilter.W_1);
     double w2 = (Double) cv.get(MLFOCMFixedSCPlaneStressFilter.W_2);
@@ -142,7 +142,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends MLFConstitutiveModelFilter
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     double w1 = (Double) cv.get(MLFOCMFixedSCPlaneStressFilter.W_1);
     double w2 = (Double) cv.get(MLFOCMFixedSCPlaneStressFilter.W_2);
@@ -218,7 +218,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends MLFConstitutiveModelFilter
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor n = new Tensor(3);
     // IVector strains = (IVector)cv.get(OnePointConstModel.STRAINS);
@@ -237,7 +237,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends MLFConstitutiveModelFilter
     return n;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(2);
     double dw1dk1 = (Double) cv.get(MLFOCMFixedSCPlaneStressFilter.DW_1);
@@ -249,8 +249,6 @@ public class MLFOCMReissnerMindlinPlateFilter extends MLFConstitutiveModelFilter
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector ge, ContinuousPointModel cpm, Material mat,
@@ -919,17 +917,17 @@ public class MLFOCMReissnerMindlinPlateFilter extends MLFConstitutiveModelFilter
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 11;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 11;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm,
       Material mat) {
     cv.put(MLFOCMFixedSCPlaneStressFilter.W_1, 0.0);
@@ -965,7 +963,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends MLFConstitutiveModelFilter
     previous.put(MLFOCMFixedSCPlaneStressFilter.LOADING_FUNCTION_2, 0.0);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(MLFOCMFixedSCPlaneStressFilter.W_1, cv.get(MLFOCMFixedSCPlaneStressFilter.W_1));
     previous.put(MLFOCMFixedSCPlaneStressFilter.DW_1, cv.get(MLFOCMFixedSCPlaneStressFilter.DW_1));

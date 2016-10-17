@@ -122,12 +122,12 @@ public class DeBorstMaterial extends DamageableMaterial implements Damageable, S
     return this.getPs();
   }
 
-  /** {@inheritDoc} */
+  @Override
   protected double getPt(double e11) {
     return 0.0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   protected double getPs(double e11) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     return e0;

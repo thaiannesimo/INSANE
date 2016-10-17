@@ -50,7 +50,7 @@ public class ViewLocalAxisCommand implements Command {
     this.intFrame = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void execute() {
     PostpViewState state = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState());
@@ -62,13 +62,13 @@ public class ViewLocalAxisCommand implements Command {
     this.intFrame.getView().getDrawingArea().display();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void redo() {
 

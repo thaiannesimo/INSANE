@@ -80,42 +80,42 @@ public class LoadControl implements IterativeStrategy, Serializable {
     this.loadFactor = loadFactor;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getPredictor() {
     return loadFactor;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getCorrector() {
     return 0.0;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getLoadFactor() {
     return loadFactor;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setLoadFactor(double lf) {
     this.loadFactor = lf;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getLambda() {
     return loadFactor;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setStep(Step sp) {
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public Step getStep() {
     return null;

@@ -83,7 +83,6 @@ public abstract class ElementLineLoadDraw extends Draw {
       this.setListLocal(vLocal);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -133,7 +132,6 @@ public abstract class ElementLineLoadDraw extends Draw {
       this.setListLocal(vLocal);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       for (int i = 0; i < this.getList().size(); i++) {
@@ -183,7 +181,6 @@ public abstract class ElementLineLoadDraw extends Draw {
       this.setListLocal(vLocal);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       for (int i = 0; i < this.getList().size(); i++) {
@@ -234,7 +231,6 @@ public abstract class ElementLineLoadDraw extends Draw {
       this.setListLocal(vLocal);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       for (int i = 0; i < this.getList().size(); i++) {
@@ -284,7 +280,6 @@ public abstract class ElementLineLoadDraw extends Draw {
       this.setListLocal(vLocal);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       for (int i = 0; i < this.getList().size(); i++) {
@@ -333,7 +328,6 @@ public abstract class ElementLineLoadDraw extends Draw {
       this.setListLocal(vLocal);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       for (int i = 0; i < this.getList().size(); i++) {
@@ -382,7 +376,6 @@ public abstract class ElementLineLoadDraw extends Draw {
       this.setListLocal(vLocal);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       for (int i = 0; i < this.getList().size(); i++) {
@@ -432,7 +425,6 @@ public abstract class ElementLineLoadDraw extends Draw {
       this.setListLocal(vLocal);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       for (int i = 0; i < this.getList().size(); i++) {
@@ -575,24 +567,24 @@ public abstract class ElementLineLoadDraw extends Draw {
     this.m = m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Rectangle getBounds() {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Point getLocation() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getRotatedBounds() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLocation(Point loc) {
     // TODO Auto-generated method stub
 

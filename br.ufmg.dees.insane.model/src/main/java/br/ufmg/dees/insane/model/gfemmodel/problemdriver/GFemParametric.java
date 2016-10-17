@@ -87,7 +87,7 @@ public class GFemParametric extends SolidMech {
   }
 
   /** MODIFICADO PARA GLOBAL LOCAL */
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings("unchecked")
   public IMatrix getC(Element e) throws Exception {
     ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
@@ -136,7 +136,7 @@ public class GFemParametric extends SolidMech {
     return (finalStiffnessMatrix);
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings("unchecked")
   public IMatrix getCpm(Element e) throws Exception {
 
@@ -221,7 +221,7 @@ public class GFemParametric extends SolidMech {
     return finalStiffnessMatrixPM;
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings("unchecked")
   public IMatrix getCpmCauchy(Element e) throws Exception {
 
@@ -299,7 +299,6 @@ public class GFemParametric extends SolidMech {
   }
 
   // ANTES DE COLOCAR PARA ITERAR NOS ELEMENTOS FILHOS
-  // /** {@inheritDoc} */
   // @SuppressWarnings("unchecked")
   // @Override
   // public IVector getE(Element e) {
@@ -400,8 +399,6 @@ public class GFemParametric extends SolidMech {
   //
   // }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings({ "unchecked", "unused" })
   @Override
   public IVector getE(Element e) {
 
@@ -513,7 +510,6 @@ public class GFemParametric extends SolidMech {
     return e1;
   }
 
-  // /** {@inheritDoc} */
   // @SuppressWarnings("unchecked")
   // @Override
   // public IVector getRpm(Element e) {
@@ -596,8 +592,6 @@ public class GFemParametric extends SolidMech {
   // return e1;
   // }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IVector getRpm(Element elm) {
 
@@ -689,7 +683,7 @@ public class GFemParametric extends SolidMech {
     return e1;
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings("unchecked")
   public IVector getRpmCauchy(Element e) {
 
@@ -952,7 +946,6 @@ public class GFemParametric extends SolidMech {
     return (finalMassMatrix);
   }
 
-  // /** {@inheritDoc} */
   // @Override
   // public IMatrix getA(Element e) {
   // int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -1046,7 +1039,6 @@ public class GFemParametric extends SolidMech {
     return (finalDampingMatrix);
   }
 
-  // /** {@inheritDoc} */
   // @Override
   // public IMatrix getB(Element e) {
   // int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();

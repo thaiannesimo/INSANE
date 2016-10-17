@@ -102,7 +102,7 @@ public class TabbedDialog extends JComponent implements ActionListener {
     return command;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
     JButton btn = (JButton) e.getSource();
     if (btn.getActionCommand() == "OK") {
@@ -114,12 +114,10 @@ public class TabbedDialog extends JComponent implements ActionListener {
     dlg.setVisible(false);
   }
 
-  /** {@inheritDoc} */
   public void approvedPerform() {
 
   }
 
-  /** {@inheritDoc} */
   public void addTab(String title, Component component) {
     tabbedPane.addTab(title, component);
   }
@@ -131,18 +129,15 @@ public class TabbedDialog extends JComponent implements ActionListener {
     command = CANCEL_OPTION;
   }
 
-  /** {@inheritDoc} */
   public void setButtonsEnabled(boolean val) {
     ok.setEnabled(val);
     cancel.setEnabled(val);
   }
 
-  /** {@inheritDoc} */
   public void removeAllTabs() {
     tabbedPane.removeAll();
   }
 
-  /** {@inheritDoc} */
   public JTabbedPane getTablePane() {
     return this.tabbedPane;
   }

@@ -1919,7 +1919,7 @@ public class DrawL4Dialog extends JDialog implements ActionListener {
     this.dispose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
 

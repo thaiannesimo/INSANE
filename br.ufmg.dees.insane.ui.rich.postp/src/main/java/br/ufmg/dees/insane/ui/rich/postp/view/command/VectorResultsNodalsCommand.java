@@ -54,7 +54,7 @@ public class VectorResultsNodalsCommand implements Command {
     // this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void execute() {
     // if (parent != null) {
@@ -107,12 +107,12 @@ public class VectorResultsNodalsCommand implements Command {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void undo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void redo() {
   }

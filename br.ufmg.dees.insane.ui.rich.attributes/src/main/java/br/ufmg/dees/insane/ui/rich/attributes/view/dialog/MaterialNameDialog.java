@@ -145,7 +145,7 @@ public class MaterialNameDialog extends JDialog implements ActionListener {
     comp.setMaximumSize(dim);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getName() {
     return this.txtfName.getText();
   }
@@ -159,7 +159,7 @@ public class MaterialNameDialog extends JDialog implements ActionListener {
     return this.optionButton;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
 
     if (e.getSource() == btnOk) {

@@ -68,7 +68,7 @@ public class CylinderDraw extends Draw {
     this.vo = vo;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void draw(GL2 gl) {
     ArrayList<IPoint3d> list1 = new ArrayList<IPoint3d>();
     ArrayList<IPoint3d> list2 = new ArrayList<IPoint3d>();
@@ -182,25 +182,25 @@ public class CylinderDraw extends Draw {
     return pt;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Rectangle getBounds() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Point getLocation() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getRotatedBounds() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLocation(Point loc) {
     // TODO Auto-generated method stub
   }

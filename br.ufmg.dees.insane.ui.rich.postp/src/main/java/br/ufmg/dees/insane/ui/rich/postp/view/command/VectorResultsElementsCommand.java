@@ -54,7 +54,7 @@ public class VectorResultsElementsCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void execute() {
     // if (parent != null) {
@@ -105,13 +105,13 @@ public class VectorResultsElementsCommand implements Command {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void redo() {
 

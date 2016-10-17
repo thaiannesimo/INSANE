@@ -245,7 +245,6 @@ public class ExponentialSoftening extends Material implements Damageable, Serial
     return w;
   }
 
-  /** {@inheritDoc} */
   public double getDamageS(double eps, double aux, double kf, double ko) {
     double w = 0;
 
@@ -269,7 +268,6 @@ public class ExponentialSoftening extends Material implements Damageable, Serial
     return w;
   }
 
-  /** {@inheritDoc} */
   public double getDamageT(double eps, double aux, double kf, double ko) {
     double w = 0;
 
@@ -308,12 +306,10 @@ public class ExponentialSoftening extends Material implements Damageable, Serial
     return ZERO;
   }
 
-  /** {@inheritDoc} */
   public HashMap<String, Object> getVariables() {
     return variables;
   }
 
-  /** {@inheritDoc} */
   public void setVariables(HashMap<String, Object> variables) {
     this.variables = variables;
   }

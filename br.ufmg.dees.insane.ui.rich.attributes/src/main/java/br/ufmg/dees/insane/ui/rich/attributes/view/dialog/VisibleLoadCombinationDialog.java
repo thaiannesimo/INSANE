@@ -529,7 +529,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
     return panelButtons;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
   }
 

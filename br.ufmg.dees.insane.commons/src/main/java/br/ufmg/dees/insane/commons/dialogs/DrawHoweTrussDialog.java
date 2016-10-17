@@ -438,7 +438,7 @@ public class DrawHoweTrussDialog extends JDialog implements ActionListener {
     da.display();
   } // end of create
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
 

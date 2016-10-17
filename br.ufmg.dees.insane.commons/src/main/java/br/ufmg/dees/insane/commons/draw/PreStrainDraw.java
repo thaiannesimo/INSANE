@@ -68,7 +68,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -179,7 +178,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -290,7 +288,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -401,7 +398,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -512,7 +508,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -623,7 +618,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -734,7 +728,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -807,7 +800,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -879,7 +871,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -951,7 +942,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -1024,7 +1014,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -1097,7 +1086,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -1168,7 +1156,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -1279,7 +1266,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -1390,7 +1376,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -1501,7 +1486,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -1612,7 +1596,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -1723,7 +1706,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -1834,7 +1816,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -1907,7 +1888,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -1979,7 +1959,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -2051,7 +2030,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -2124,7 +2102,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -2197,7 +2174,6 @@ public abstract class PreStrainDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -2293,36 +2269,36 @@ public abstract class PreStrainDraw extends Draw {
     this.e = e;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Rectangle getBounds() {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Point getLocation() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getOrientation() {
     // TODO Auto-generated method stub
     return 0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getRotatedBounds() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLocation(Point loc) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setOrientation(int orient) {
     // TODO Auto-generated method stub
 

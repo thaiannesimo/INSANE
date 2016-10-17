@@ -523,7 +523,6 @@ public class PlaneFrame extends FrameElmAnalysis {
     return f1;
   }
 
-  /** {@inheritDoc} */
   public IVector getLocalInternalForceVector2(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
     // Natural deformation approach
 

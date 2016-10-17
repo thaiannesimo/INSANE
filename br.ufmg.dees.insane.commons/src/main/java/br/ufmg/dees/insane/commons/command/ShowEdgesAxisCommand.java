@@ -55,7 +55,7 @@ public class ShowEdgesAxisCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     if ((((IView) parent.getView()).getViewState()).getElementLoadVisualizable().isAxisOn()) {
       (((IView) parent.getView()).getViewState()).getElementLoadVisualizable().setAxisOn(false);
@@ -65,12 +65,12 @@ public class ShowEdgesAxisCommand implements Command {
     ((IView) parent.getView()).getDrawingArea().recompose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

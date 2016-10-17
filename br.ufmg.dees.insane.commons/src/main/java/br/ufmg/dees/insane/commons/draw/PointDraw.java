@@ -77,7 +77,7 @@ public class PointDraw extends Draw {
     super.setLabel("" + label);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void draw(GL2 gl) {
     if (!isSelected) {
       gl.glEnable(GL2.GL_DEPTH_TEST);
@@ -114,8 +114,6 @@ public class PointDraw extends Draw {
     return shape.contains(p);
   }
 
-  /** {@inheritDoc} */
-
   public boolean contains(IPoint3d p) {
     boolean control = false;
 
@@ -141,36 +139,36 @@ public class PointDraw extends Draw {
     return control;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Rectangle getBounds() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Point getLocation() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getOrientation() {
     // TODO Auto-generated method stub
     return 0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getRotatedBounds() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLocation(Point loc) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setOrientation(int orient) {
     // TODO Auto-generated method stub
   }

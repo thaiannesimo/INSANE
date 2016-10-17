@@ -158,19 +158,19 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
     asb.init();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public EigenvalueSolver getModalSolver() {
     return modalSolver;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setModalSolver(EigenvalueSolver modSolver) {
     this.modalSolver = modSolver;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public IVector getNaturalFrequencies() {
     return naturalFrequencies;
@@ -203,19 +203,19 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
     this.naturalVibrationModes = natVibModes;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public int getNumberOfModes() {
     return numberOfModes;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setNumberOfModes(int numModes) {
     this.numberOfModes = numModes;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void update(Observable o, Object arg) {
     this.hasChanged();
@@ -223,13 +223,13 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
     this.notifyObservers(this);
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getPrecision() {
     return precision;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setPrecision(double prec) {
     this.precision = prec;

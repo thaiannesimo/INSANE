@@ -129,7 +129,7 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
     return colorsPalette;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDefault() {
     // TODO Auto-generated method stub
 

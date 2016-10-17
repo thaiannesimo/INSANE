@@ -59,7 +59,7 @@ public class SLFOCM_NonLocal_SODamageDeBorst_Filter extends SLFOCMSODamageDeBors
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = new Tensor(2);
     n.setElement(0, 0, 1);
@@ -80,8 +80,6 @@ public class SLFOCM_NonLocal_SODamageDeBorst_Filter extends SLFOCMSODamageDeBors
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,

@@ -89,7 +89,7 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
     return elasticOperator;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
     double damage = (Double) cv.get(IsotropicConstitutiveModelFilter.SDAMAGE);
@@ -97,7 +97,7 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor m = new Tensor(2);
     Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
@@ -107,7 +107,7 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMIFIDamage.STRAIN_TENSOR)));
 
@@ -127,7 +127,7 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
     return n;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(0);
     double dwdk = ((Double) cv.get(SLFICMIFIDamage.TDAMAGE));
@@ -147,7 +147,7 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
     return eqv;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) {
     Tensor strainTensor = new Tensor(2);
@@ -226,17 +226,17 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
     cv.put(Degeneration.DAMAGE_VALUES, dam);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     previous.put(SLFICMIFIDamage.SCALAR_VALUE, new Double(0.0));
     previous.put(SLFICMIFIDamage.SDAMAGE, new Double(0.0));
@@ -262,7 +262,7 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
     cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFICMIFIDamage.SCALAR_VALUE, cv.get(SLFICMIFIDamage.SCALAR_VALUE));
     previous.put(SLFICMIFIDamage.SDAMAGE, cv.get(SLFICMIFIDamage.SDAMAGE));

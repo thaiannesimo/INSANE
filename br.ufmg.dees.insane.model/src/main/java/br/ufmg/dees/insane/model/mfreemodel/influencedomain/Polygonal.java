@@ -59,12 +59,12 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLabel(String label) {
     this.label = label;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return this.label;
   }
@@ -1116,7 +1116,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getPointWeight(IPoint3d x, MfreeNode center) {
     // double w = this.wCinf(x.getX(), x.getY(), center);
     double wk = this.wCk(x.getX(), x.getY(), center);
@@ -1130,7 +1130,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
     return wk;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getPointWeightFirstDerivative(IPoint3d x, MfreeNode center) {
     double[] array = new double[3];
 
@@ -1145,7 +1145,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
     return vec;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isInside(IPoint3d x, IPoint3d center) {
     boolean isInside = false;
 
@@ -1210,41 +1210,41 @@ public class Polygonal extends Geometry implements InfluenceDomain {
     return isInside;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IPoint3d getPointShift(IPoint3d x, MfreeNode center) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getRho() {
     // TODO Auto-generated method stub
     System.out.println(" getRho()");
     return 1.0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getRhoX() {
     // TODO Auto-generated method stub
     System.out.println(" getRhoX()");
     return 10;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getRhoY() {
     // TODO Auto-generated method stub
     System.out.println(" getRhoY()");
     return 10;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getRhoZ() {
     // TODO Auto-generated method stub
     System.out.println(" getRhoZ()");
     return 10;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getRho(int dir) {
     // TODO Auto-generated method stub
     System.out.println(" getRho()");

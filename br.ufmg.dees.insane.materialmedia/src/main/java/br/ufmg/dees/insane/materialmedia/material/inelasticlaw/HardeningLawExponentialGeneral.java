@@ -92,7 +92,7 @@ public class HardeningLawExponentialGeneral extends InelasticLaw implements Seri
     return parametersDefault;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getInelasticModulus(double e) {
     double dw = InelasticLaw.ZERO;
     double eps = k0 + e;

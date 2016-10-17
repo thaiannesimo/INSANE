@@ -58,7 +58,7 @@ public class EmbeddedReinforcement extends Parametric {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return "EmbeddedReinforcement";
   }
@@ -472,7 +472,7 @@ public class EmbeddedReinforcement extends Parametric {
     return stiffnessMatrix;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public IMatrix getTotalC(Element e) throws Exception {
 
@@ -492,12 +492,11 @@ public class EmbeddedReinforcement extends Parametric {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getC(Element e) throws Exception {
     return this.getTotalC(e);
   }
 
-  /** {@inheritDoc} */
   public IVector getQs(Element e, int i) throws Exception {
 
     ReinforcedElement el = (ReinforcedElement) e;
@@ -530,7 +529,6 @@ public class EmbeddedReinforcement extends Parametric {
     return finalQs;
   }
 
-  /** {@inheritDoc} */
   public IVector getQb(Element e, int i) throws Exception {
 
     ReinforcedElement el = (ReinforcedElement) e;
@@ -579,7 +577,6 @@ public class EmbeddedReinforcement extends Parametric {
     return finalQb;
   }
 
-  /** {@inheritDoc} */
   public IMatrix getTotalK(Element e) throws Exception {
 
     ReinforcedElement el = (ReinforcedElement) e;
@@ -623,7 +620,6 @@ public class EmbeddedReinforcement extends Parametric {
 
   }
 
-  /** {@inheritDoc} */
   public IMatrix getIncrementalK(Element e) throws Exception {
 
     ReinforcedElement el = (ReinforcedElement) e;

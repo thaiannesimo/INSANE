@@ -61,7 +61,7 @@ public class ShowSelectionCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void execute() {
     HalfEdgeDataStructure dataStructure = ((IView) parent.getView()).getController().getModel();
@@ -113,13 +113,13 @@ public class ShowSelectionCommand implements Command {
     ((IView) parent.getView()).getDrawingArea().recompose();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void redo() {
 

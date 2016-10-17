@@ -55,7 +55,7 @@ public class SLFICMMaterialPointLemaitreChaboche extends IsotropicConstitutiveMo
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(cpm.getDualInternalVariablesOperatorTensor(mat.getPs()));
     Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMMaterialPointLemaitreChaboche.STRAIN_TENSOR)));
@@ -64,7 +64,7 @@ public class SLFICMMaterialPointLemaitreChaboche extends IsotropicConstitutiveMo
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = cpm.getDualInternalVariablesOperatorTensor(mat.getPs());
     Tensor strainTensor = ((Tensor) cv.get(SLFICMMaterialPointLemaitreChaboche.STRAIN_TENSOR));
@@ -81,7 +81,7 @@ public class SLFICMMaterialPointLemaitreChaboche extends IsotropicConstitutiveMo
     return n;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(0);
     double dwdk = ((Double) cv.get(SLFICMMaterialPointLemaitreChaboche.TDAMAGE));
@@ -104,7 +104,7 @@ public class SLFICMMaterialPointLemaitreChaboche extends IsotropicConstitutiveMo
     return value;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat,
       HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     Tensor strainTensor = new Tensor(2);
@@ -181,17 +181,17 @@ public class SLFICMMaterialPointLemaitreChaboche extends IsotropicConstitutiveMo
     cv.put(Degeneration.DAMAGE_VALUES, dam);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm,
       Material mat) {
     previous.put(SLFICMMaterialPointLemaitreChaboche.EQUIVALENT_STRAIN, new Double(0.0));
@@ -218,7 +218,7 @@ public class SLFICMMaterialPointLemaitreChaboche extends IsotropicConstitutiveMo
     cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFICMMaterialPointLemaitreChaboche.EQUIVALENT_STRAIN,
         cv.get(SLFICMMaterialPointLemaitreChaboche.EQUIVALENT_STRAIN));

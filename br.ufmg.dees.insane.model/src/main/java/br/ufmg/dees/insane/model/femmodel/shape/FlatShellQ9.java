@@ -36,7 +36,7 @@ public class FlatShellQ9 extends Q9 implements FlatShellShape {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public String getType() {
     return FlatShellQ9.class.getSimpleName();
   }

@@ -88,7 +88,7 @@ public class ModalAnalysisComposer implements Composable {
     this.meshVisualizable = ((PostpViewState) this.view.getViewState()).getMeshVisualizable();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void compose() {
 
@@ -202,7 +202,7 @@ public class ModalAnalysisComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void display(GLAutoDrawable drawable) {
     if (((PostpViewState) this.view.getViewState()).isAnimationActiveted()) {
@@ -272,45 +272,45 @@ public class ModalAnalysisComposer implements Composable {
     cont = 0;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void select(Point arg0) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void selectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public String getLabel() {
     return ModalAnalysisComposer.EDGES_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void deSelectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public Visualizable getVisualizable() {
     // TODO Auto-generated method stub
     return meshVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setVisualizable(Visualizable visualizable) {
     this.meshVisualizable = (MeshVisualizable) visualizable;

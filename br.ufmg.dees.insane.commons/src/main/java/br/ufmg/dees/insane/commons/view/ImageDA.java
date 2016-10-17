@@ -66,7 +66,7 @@ public class ImageDA extends JComponent {
     image = Toolkit.getDefaultToolkit().getImage(s);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void paintComponent(Graphics g) {
     Rectangle me = new Rectangle();
     me = this.getBounds();

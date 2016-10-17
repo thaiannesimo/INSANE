@@ -297,7 +297,7 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public String getName() {
     return this.txtfLoading.getText();
   }

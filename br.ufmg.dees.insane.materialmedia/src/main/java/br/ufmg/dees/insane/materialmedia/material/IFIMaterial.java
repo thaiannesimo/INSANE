@@ -127,12 +127,10 @@ public class IFIMaterial extends Material implements Damageable, Serializable {
     return this.getPs();
   }
 
-  /** {@inheritDoc} */
   protected double getPt(double e11) {
     return 0.0;
   }
 
-  /** {@inheritDoc} */
   protected double getPs(double e11) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     return e0;

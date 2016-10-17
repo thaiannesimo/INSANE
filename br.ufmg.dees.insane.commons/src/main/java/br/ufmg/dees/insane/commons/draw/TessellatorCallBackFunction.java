@@ -48,12 +48,12 @@ public class TessellatorCallBackFunction implements GLUtessellatorCallback {
     this.gl = gl;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void begin(int type) {
     gl.glBegin(type);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void end() {
     gl.glEnd();
   }

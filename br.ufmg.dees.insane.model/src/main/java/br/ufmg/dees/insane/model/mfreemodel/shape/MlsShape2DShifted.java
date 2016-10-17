@@ -104,7 +104,7 @@ public class MlsShape2DShifted extends MfreeShape {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes, Element el) {
     // get the system environment variables
     Map<String, String> envMap = System.getenv();
@@ -429,7 +429,7 @@ public class MlsShape2DShifted extends MfreeShape {
     return dphiT;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getShapeFunctionOnly(IPoint3d xq, MfreeNode node) {
     int m = ((Polynomial) getBf()).getNumberOfBasisFunctions();
     MfreeNode mfNode;

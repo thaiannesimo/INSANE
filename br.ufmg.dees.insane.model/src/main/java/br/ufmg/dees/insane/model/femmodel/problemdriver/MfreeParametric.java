@@ -71,8 +71,6 @@ public class MfreeParametric extends SolidMech {
     return "MfreeParametric";
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IMatrix getC(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -222,8 +220,6 @@ public class MfreeParametric extends SolidMech {
     return (finalStiffnessMatrix);
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IMatrix getCnm(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -396,8 +392,6 @@ public class MfreeParametric extends SolidMech {
     return -1;
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IVector getE(Element e) {
     // return new IVector(e.getNumberOfDegreesOfFreedom()); //null;
@@ -516,8 +510,6 @@ public class MfreeParametric extends SolidMech {
     return (finalQLM.scale2(-1));
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IVector getF(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -1334,8 +1326,6 @@ public class MfreeParametric extends SolidMech {
     return false;
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IVector getRpm(Element e) {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -1443,9 +1433,6 @@ public class MfreeParametric extends SolidMech {
     return (finalRPM);
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
-  @Override
   public IVector getRNm(Element e) {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
     // numero de deslocamentos possiveis dentro do dominio de suporte do Bar
@@ -1555,8 +1542,6 @@ public class MfreeParametric extends SolidMech {
     return (finalRPM);
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IVector getRNmComplementary(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();

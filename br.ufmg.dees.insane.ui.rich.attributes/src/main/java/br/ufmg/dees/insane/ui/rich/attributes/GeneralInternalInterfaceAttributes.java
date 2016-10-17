@@ -820,7 +820,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     return (AttributesController) ((AttributesView) this.getView()).getController();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(Observable arg0, Object arg1) {
     ((IView) this.getView()).getDrawingArea().recompose();
     // this.getModel().setIsModified(true);
@@ -838,12 +838,12 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     return this.getName();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getModule() {
     return InsaneConstants.MODULE_ATTRIBUTES;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JMenu> getMenuList() {
 
     ArrayList<JMenu> menus = new ArrayList<JMenu>();
@@ -864,7 +864,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     return menus;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getNorthToolBarList() {
 
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
@@ -880,7 +880,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     return tbs;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getEastToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(getToolBarZoom());
@@ -889,7 +889,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     return tbs;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getWestToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(getToolBarSelect());
@@ -909,7 +909,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     frame.getItemOpenMesh().setCommand(cmdOpenMesh);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setStateUndoRedo() {
     InsaneInterface frame = ((InsaneInterface) this.getOwner());
 
@@ -942,7 +942,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     frame.getStatusBar().getKeyBoardButton().setSelected(false);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
     ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", currentLocale);
@@ -1189,7 +1189,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent evt) {
     CommandHolder obj = (CommandHolder) evt.getSource();
     obj.getCommand().execute();
@@ -2595,43 +2595,43 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameActivated(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameClosed(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameClosing(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameDeactivated(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameDeiconified(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameIconified(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameOpened(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 

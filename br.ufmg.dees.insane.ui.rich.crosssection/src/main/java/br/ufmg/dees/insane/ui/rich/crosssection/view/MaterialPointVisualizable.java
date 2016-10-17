@@ -62,99 +62,99 @@ public class MaterialPointVisualizable implements Visualizable, Serializable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Color getColor() {
     return colorPoint;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Color getLabelColor() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabelFontType() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getLabelSize() {
     // TODO Auto-generated method stub
     return 0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public byte getLabelStyle() {
     // TODO Auto-generated method stub
     return 0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isLabelOn() {
     return isLabelOn;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return isOn;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setColor(Color color) {
     this.colorPoint = color;
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDefault() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     this.isOn = isOn;
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLabel(String arg0) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLabelColor(Color arg0) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLabelFontType(String arg0) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLabelOn(boolean arg0) {
     this.isLabelOn = arg0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLabelSize(int arg0) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLabelStyle(byte arg0) {
     // TODO Auto-generated method stub
 

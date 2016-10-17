@@ -49,7 +49,7 @@ public class InitialOrthogonalArcLengthControl extends ArcLengthControl {
     super(loadFactor);
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getCorrector() throws Exception {
     this.setLambda(

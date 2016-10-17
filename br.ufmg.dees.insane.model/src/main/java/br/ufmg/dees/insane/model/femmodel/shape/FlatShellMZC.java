@@ -36,7 +36,7 @@ public class FlatShellMZC extends MZC implements FlatShellShape {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public String getType() {
     return FlatShellMZC.class.getSimpleName();
   }

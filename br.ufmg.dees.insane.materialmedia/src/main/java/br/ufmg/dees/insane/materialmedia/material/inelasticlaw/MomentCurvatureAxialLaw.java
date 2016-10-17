@@ -95,12 +95,12 @@ public class MomentCurvatureAxialLaw implements MomentCurvatureLaw {
     this.ei = ei;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getKappa0() {
     return 0.0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setKappa0(double kappa0) {
 
   }

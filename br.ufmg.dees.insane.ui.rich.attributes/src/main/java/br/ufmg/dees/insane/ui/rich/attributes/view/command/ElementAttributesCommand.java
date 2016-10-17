@@ -161,7 +161,7 @@ public class ElementAttributesCommand implements Command, Cloneable {
   public void redo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Object clone() {
     try {
       ElementAttributesCommand cmd = (ElementAttributesCommand) super.clone();

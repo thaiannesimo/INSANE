@@ -635,7 +635,7 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
     this.dispose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
 

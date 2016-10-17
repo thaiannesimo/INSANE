@@ -50,7 +50,7 @@ public class MeshCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void execute() {
     if (((PostpViewState) ((IView) this.parent.getView()).getViewState()).getMeshVisualizable().isMeshOnOff()) {
       ((PostpViewState) ((IView) this.parent.getView()).getViewState()).getMeshVisualizable().setMeshOnOff(false);
@@ -62,12 +62,12 @@ public class MeshCommand implements Command {
     parent.getView().getDrawingArea().display();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

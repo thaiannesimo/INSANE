@@ -57,7 +57,7 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
   public SimoJuVDEquivStrain() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getEquivalentStrain(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
     AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
     double e = mat.getMaterialValues(Material.ELASTICITY);
@@ -82,7 +82,7 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
     return aux2;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
     AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
     double e = mat.getMaterialValues(Material.ELASTICITY);
@@ -106,7 +106,7 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
     return aux2;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
     AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
     double e = mat.getMaterialValues(Material.ELASTICITY);

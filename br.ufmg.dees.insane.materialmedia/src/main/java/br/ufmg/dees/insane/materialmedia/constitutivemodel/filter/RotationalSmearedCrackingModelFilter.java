@@ -55,7 +55,7 @@ public class RotationalSmearedCrackingModelFilter extends ConstitutiveModelFilte
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getConstitutiveMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
     if (am instanceof PlaneStress) {
@@ -74,7 +74,7 @@ public class RotationalSmearedCrackingModelFilter extends ConstitutiveModelFilte
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTangetOperatorMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
     if (am instanceof PlaneStress) {
@@ -93,7 +93,6 @@ public class RotationalSmearedCrackingModelFilter extends ConstitutiveModelFilte
     return null;
   }
 
-  /** {@inheritDoc} */
   public IMatrix rotationalParcel(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
     if (am instanceof PlaneStress) {

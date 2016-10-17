@@ -928,32 +928,32 @@ public abstract class Model extends Observable {
     this.currentLoadCombination = currentLoadCombination;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void addObserver(Observer arg0) {
     super.addObserver(arg0);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void deleteObserver(Observer arg0) {
     super.deleteObserver(arg0);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void deleteObservers() {
     super.deleteObservers();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized boolean hasChanged() {
     return super.hasChanged();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void setChanged() {
     super.setChanged();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void notifyObservers() {
     super.notifyObservers();
   }

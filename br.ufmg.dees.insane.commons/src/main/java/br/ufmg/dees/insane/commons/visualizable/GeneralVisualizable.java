@@ -80,7 +80,7 @@ public class GeneralVisualizable implements Visualizable, Serializable {
     setDefault();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setDefault() {
     selectColor = Color.YELLOW;

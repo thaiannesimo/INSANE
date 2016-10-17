@@ -908,7 +908,7 @@ public final class GeneralSettingsDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerEdgesLabelOn implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       if (edgesLabelsOnCheckBox.isSelected()) {
         edgesLabelsOnCheckBox.setSelected(true);
@@ -924,7 +924,7 @@ public final class GeneralSettingsDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerEdgesLabelOff implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       if (edgesLabelsOffCheckBox.isSelected()) {
         edgesLabelsOnCheckBox.setSelected(false);
@@ -940,7 +940,7 @@ public final class GeneralSettingsDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerVerticesLabelOn implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       if (verticesLabelsOnCheckBox.isSelected()) {
         verticesLabelsOnCheckBox.setSelected(true);
@@ -956,7 +956,7 @@ public final class GeneralSettingsDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerVerticesLabelOff implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       if (verticesLabelsOffCheckBox.isSelected()) {
         verticesLabelsOnCheckBox.setSelected(false);
@@ -972,7 +972,7 @@ public final class GeneralSettingsDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerVerticesCoordsOn implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       if (verticesCoordsOnCheckBox.isSelected()) {
         verticesCoordsOnCheckBox.setSelected(true);
@@ -988,7 +988,7 @@ public final class GeneralSettingsDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerVerticesCoordsOff implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       if (verticesCoordsOffCheckBox.isSelected()) {
         verticesCoordsOnCheckBox.setSelected(false);
@@ -1004,7 +1004,7 @@ public final class GeneralSettingsDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerFacesLabelOn implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       if (facesLabelsOnCheckBox.isSelected()) {
         facesLabelsOnCheckBox.setSelected(true);
@@ -1020,7 +1020,7 @@ public final class GeneralSettingsDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerFacesLabelOff implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       if (facesLabelsOffCheckBox.isSelected()) {
         facesLabelsOnCheckBox.setSelected(false);
@@ -1036,7 +1036,7 @@ public final class GeneralSettingsDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerAllFrames implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       if (allFrames.isSelected()) {
         allFrames.setSelected(true);
@@ -1052,7 +1052,7 @@ public final class GeneralSettingsDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerSelcetedFrames implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       if (selectedFrame.isSelected()) {
         allFrames.setSelected(false);

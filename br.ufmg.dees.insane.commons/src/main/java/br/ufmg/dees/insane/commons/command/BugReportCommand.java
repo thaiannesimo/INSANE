@@ -52,7 +52,7 @@ public class BugReportCommand implements Command {
     this.parent = (InsaneInterface) parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull",
         parent.getLocale());

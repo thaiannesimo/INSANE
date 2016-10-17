@@ -409,7 +409,7 @@ public class LoadingElementsConcentratedDialog extends JDialog implements Action
     comp.setMaximumSize(dim);
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings({ "rawtypes", "unchecked" })
   public void actionPerformed(ActionEvent e) {
 
@@ -668,7 +668,7 @@ public class LoadingElementsConcentratedDialog extends JDialog implements Action
     this.concLoadID = concLoadID;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void stateChanged(ChangeEvent e) {
   }
 

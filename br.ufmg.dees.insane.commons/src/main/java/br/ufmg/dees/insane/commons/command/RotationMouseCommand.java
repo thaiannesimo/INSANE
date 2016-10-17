@@ -51,7 +51,7 @@ public class RotationMouseCommand implements Command {
     this.intFrame = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     ((IView) intFrame.getView()).getViewState().setInAction(true);
     if (first) {

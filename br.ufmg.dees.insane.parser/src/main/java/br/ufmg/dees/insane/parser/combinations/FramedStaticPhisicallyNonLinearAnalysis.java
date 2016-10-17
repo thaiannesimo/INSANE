@@ -198,7 +198,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   protected ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE() {
     ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
     anlModelList.add(new TimoshenkoSpaceFrame());
@@ -302,7 +302,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     return "StaticEquilibriumPath";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void addMaterial(String label, String instance, HashMap<String, Double> map) {
     Material mat = Material.createInstance(instance);
     mat.setMaterialValues(map);

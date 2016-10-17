@@ -51,7 +51,7 @@ public class CreateNewConcLoadCommand implements Command {
     this.auxDlg = auxDlg;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     CreateNewConcLoadDialog dlg = new CreateNewConcLoadDialog(intFrame, auxDlg);
     dlg.setVisible(true);

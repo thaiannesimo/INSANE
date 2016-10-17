@@ -63,9 +63,7 @@ public class OpenMaxValuesCommand implements Command {
     this.intFrame = (InternalInterfaceXyzPlot) parent;
   }
 
-  /**
-   * . {@inheritDoc}
-   */
+  @Override
   public void execute() {
 
     String filename = File.separator + mainFolderM;
@@ -117,15 +115,11 @@ public class OpenMaxValuesCommand implements Command {
 
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public void undo() {
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public void redo() {
   }
 

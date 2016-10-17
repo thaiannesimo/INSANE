@@ -154,7 +154,6 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
     }
   }
 
-  // /** {@inheritDoc} */
   // @Override
   // public void init() {
   //// initializing integration order
@@ -178,7 +177,7 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
   // super.init();
   // }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
     ArrayList<ElementNode> incidence = getIncidence(); // this cell's
     // incidence
@@ -233,7 +232,7 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
     return dn;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
     ArrayList<ElementNode> incidence = getIncidence(); // this cell's
     // incidence
@@ -1585,12 +1584,12 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
     this.crackTreatment = crackTreatment;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setParametricElm(Element parametricElement) {
     this.parametricElement = ((ParametricElement) parametricElement);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Element getParametricElm() {
     return this.parametricElement;
   }

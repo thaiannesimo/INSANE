@@ -94,7 +94,7 @@ public class StrainControl implements IterativeStrategy, Serializable {
     return keys;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getPredictor() {
 
     IVector ep = ((BEMSolverAdapter) this.step.getSolverAdapter()).getEp();
@@ -110,7 +110,7 @@ public class StrainControl implements IterativeStrategy, Serializable {
     return lambda;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getCorrector() throws Exception {
 
     IVector deq = ((BEMSolverAdapter) this.step.getSolverAdapter()).getdEq();
@@ -127,22 +127,21 @@ public class StrainControl implements IterativeStrategy, Serializable {
     return lambda;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getLoadFactor() {
     return loadFactor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLoadFactor(double lf) {
     this.loadFactor = lf;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getLambda() {
     return lambda;
   }
 
-  /** {@inheritDoc} */
   public void setLambda(double lambda) {
     this.lambda = lambda;
   }
@@ -175,12 +174,12 @@ public class StrainControl implements IterativeStrategy, Serializable {
     this.mC = mC;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setStep(Step sp) {
     this.step = sp;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Step getStep() {
     return step;
   }

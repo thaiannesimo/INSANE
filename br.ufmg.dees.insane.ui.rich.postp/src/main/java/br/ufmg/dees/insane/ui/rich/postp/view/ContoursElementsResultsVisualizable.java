@@ -66,7 +66,7 @@ public class ContoursElementsResultsVisualizable implements Visualizable, Serial
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDefault() {
 
   }
@@ -298,7 +298,7 @@ public class ContoursElementsResultsVisualizable implements Visualizable, Serial
     this.isContourMeshStateOnOff = isContourMeshStateOnOff;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     this.isOn = isOn;
   }

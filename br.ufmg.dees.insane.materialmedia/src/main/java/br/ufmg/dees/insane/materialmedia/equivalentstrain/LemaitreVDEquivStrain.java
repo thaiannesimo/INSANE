@@ -54,7 +54,7 @@ public class LemaitreVDEquivStrain extends VDSplitEqvStrain implements Serializa
   public LemaitreVDEquivStrain() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getEquivalentStrain(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
     double eV = splitStrain.getElement(0);
     double aux0 = (27.0 * eV * eV);
@@ -68,7 +68,7 @@ public class LemaitreVDEquivStrain extends VDSplitEqvStrain implements Serializa
     return aux2;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
     double eV = splitStrain.getElement(0);
     double aux2 = 0.0;
@@ -82,7 +82,7 @@ public class LemaitreVDEquivStrain extends VDSplitEqvStrain implements Serializa
     return aux2;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
     Tensor eD = new Tensor(1);
     eD.setValue(1, splitStrain.getElement(1));

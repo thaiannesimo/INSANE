@@ -63,7 +63,7 @@ public class BQ1 extends BQ4 implements SubElementable, Serializable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForConstElem() {
 
     ArrayList<double[][]> elmsNaturalCoords = new ArrayList<double[][]>();
@@ -86,7 +86,7 @@ public class BQ1 extends BQ4 implements SubElementable, Serializable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinatesForConstElem() {
 
     ArrayList<double[][]> oBoundary = new ArrayList<double[][]>();

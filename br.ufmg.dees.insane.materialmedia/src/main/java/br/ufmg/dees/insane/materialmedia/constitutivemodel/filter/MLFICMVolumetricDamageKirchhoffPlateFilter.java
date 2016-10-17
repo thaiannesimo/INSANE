@@ -99,7 +99,7 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     double wt = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_P);
     double wc = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_N);
@@ -141,7 +141,7 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     double wt = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_P);
     double wc = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_N);
@@ -183,7 +183,7 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor strain = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR);
     double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
@@ -204,7 +204,7 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
     return n;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(2);
     double dwpdkp = (Double) cv.get(MLFICMVolumetricDamageModelFilter.DW_P);
@@ -272,8 +272,6 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat,
@@ -439,17 +437,17 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
     return r;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 9;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 8;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm,
       Material mat) {
     Tensor t = new Tensor(2);
@@ -482,7 +480,7 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
     cv.put(Degeneration.DAMAGE_VALUES, new IVector(2));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(MLFICMVolumetricDamageModelFilter.KAPPA_P, cv.get(MLFICMVolumetricDamageModelFilter.KAPPA_P));
     previous.put(MLFICMVolumetricDamageModelFilter.KAPPA_N, cv.get(MLFICMVolumetricDamageModelFilter.KAPPA_N));

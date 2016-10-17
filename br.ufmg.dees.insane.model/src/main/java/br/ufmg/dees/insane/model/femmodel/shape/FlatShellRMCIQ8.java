@@ -36,7 +36,7 @@ public class FlatShellRMCIQ8 extends Q8 implements FlatShellShape {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public String getType() {
     return FlatShellRMCIQ8.class.getSimpleName();
   }

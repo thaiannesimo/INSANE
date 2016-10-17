@@ -100,7 +100,7 @@ public class GeoJOGLPrepController extends Controller {
     setUpFormat();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void init() {
     this.clearComposers();
 
@@ -140,12 +140,12 @@ public class GeoJOGLPrepController extends Controller {
     this.view = newView;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void add(Object obj) {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void remove(Object obj) {
     // HalfEdgeDataStructure mdlDataStructure = dataStructure;
     //
@@ -306,7 +306,7 @@ public class GeoJOGLPrepController extends Controller {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized Rectangle2D.Double findMinMax() {
     IMatrix pt = new IMatrix(1, 4);
 
@@ -407,31 +407,30 @@ public class GeoJOGLPrepController extends Controller {
     return map;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Object get(Point2D arg0) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   public ArrayList<Object> getSelection() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isSelected() {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Point pick(Point arg0) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     Iterator<Composable> it = this.getComposers().iterator();
     while (it.hasNext()) {
@@ -440,7 +439,7 @@ public class GeoJOGLPrepController extends Controller {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public List<ArrayList<Object>> removeSelection() {
     // TODO Auto-generated method stub
     return null;
@@ -454,7 +453,7 @@ public class GeoJOGLPrepController extends Controller {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setView(IView view) {
     this.view = (GeoJOGLView) view;
   }

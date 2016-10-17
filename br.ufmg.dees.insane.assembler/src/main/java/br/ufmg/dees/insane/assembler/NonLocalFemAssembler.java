@@ -48,7 +48,7 @@ public class NonLocalFemAssembler extends FemAssembler {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getFp() throws Exception {
     this.updateLocalVariables();
     IVector efv = super.getFp();

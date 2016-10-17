@@ -79,12 +79,12 @@ public class HpBarCell extends Bar {
   // // TODO Auto-generated constructor stub
   // }
 
-  /** {@inheritDoc} */
+  @Override
   public void setParametricElm(Element parametricElement) {
     this.parametricElement = ((ParametricElement) parametricElement);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Element getParametricElm() {
     return this.parametricElement;
   }
@@ -250,7 +250,6 @@ public class HpBarCell extends Bar {
     }
   }
 
-  /** {@inheritDoc} */
   public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
     ArrayList<ElementNode> incidence = getIncidence();
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();

@@ -47,51 +47,6 @@ public abstract class MfreeCell extends ParametricElement {
   // public interface MfreeCell { //extends ParametricElement {
   private static final long serialVersionUID = 1L;
 
-  // /** {@inheritDoc} */
-  // @Override
-  // public void addDegeneration(Degeneration dg) {
-  // // TODO Auto-generated constructor stub
-  // }
-  //
-  // /** {@inheritDoc} */
-  // @Override
-  // public void initDegenerations() {
-  // // TODO Auto-generated constructor stub
-  // }
-  //
-  // /** {@inheritDoc} */
-  // @Override
-  // public double getElmCoefficient() {
-  // return 1.0;
-  // }
-  //
-  // /** {@inheritDoc} */
-  // @Override
-  // public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords,
-  // ArrayList<Double> value) {
-  // // TODO Auto-generated constructor stub
-  // return null;
-  // }
-  //
-  // /** {@inheritDoc} */
-  // @Override
-  // public boolean isCombinable(AnalysisModel am) {
-  // if (am instanceof Plane) {
-  // return true;
-  // }
-  // return false;
-  // }
-  //
-  // /** {@inheritDoc} */
-  // @Override
-  // public void update() {
-  // ListIterator<Degeneration> mps = getDegenerations().listIterator();
-  // while (mps.hasNext()) {
-  // Degeneration degeneration = mps.next();
-  // degeneration.update();
-  // }
-  // }
-
   /** The Mesh Free Shape of this Cell. */
   private MfreeShape mfShape;
 
@@ -103,21 +58,6 @@ public abstract class MfreeCell extends ParametricElement {
    * domains touch the cell's interior or boundaries.
    */
   private ArrayList<MfreeNode> sd;
-  // private TreeSet<MfreeNode> sd;
-
-  // /**
-  // * Default Mesh Free Cell constructor.
-  // */
-  // public MfreeCell() {
-  // super();
-  // }
-  //
-  // /**
-  // * Mesh Free Cell constructor from a given Element.
-  // */
-  // public MfreeCell(Element e) {
-  // this.e = e;
-  // }
 
   /**
    * @return the mfShape
@@ -133,31 +73,12 @@ public abstract class MfreeCell extends ParametricElement {
     this.mfShape = mfShape;
   }
 
-  // /**
-  // * Sets this cell's element.
-  // * @param e The Element on which the cell is based on.
-  // */
-  // public void setElement(Element e) {
-  // this.e = e;
-  // }
-  //
-  // /**
-  // * Gets this cell's element.
-  // * @return The element on which this cell is based on.
-  // */
-  // public Element getElement() {
-  // return this.e;
-  // }
-
   /**
    * Sets cell's support domain, which is comprised of all field nodes whose
    * influence domains touch the cell's interior or boundaries.
    * 
    * @param nodes The nodes.
    */
-  // public void setSupportDomain(TreeSet<MfreeNode> nodes) {
-  // this.sd = this.findCellSupportDomain(nodes);
-  // }
   public void setSupportDomain(ArrayList<MfreeNode> nodes) {
     this.sd = this.findCellSupportDomain(nodes);
   }

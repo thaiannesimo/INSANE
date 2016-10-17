@@ -381,7 +381,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
 
     if (e.getSource() == btnOK) {
@@ -442,7 +442,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void stateChanged(ChangeEvent e) {
   }
 

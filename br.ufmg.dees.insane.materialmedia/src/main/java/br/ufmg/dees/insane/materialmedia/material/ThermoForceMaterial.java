@@ -128,12 +128,10 @@ public class ThermoForceMaterial extends Material implements Damageable, Seriali
     return this.getPs();
   }
 
-  /** {@inheritDoc} */
   protected double getPt(double e11) {
     return 0.0;
   }
 
-  /** {@inheritDoc} */
   protected double getPs(double e11) {
     double e0;
     try {

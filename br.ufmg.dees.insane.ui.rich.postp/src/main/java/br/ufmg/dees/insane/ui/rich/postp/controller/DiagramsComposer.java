@@ -91,7 +91,7 @@ public class DiagramsComposer implements Composable {
     this.diagramVisualizable = ((PostpViewState) view.getViewState()).getDiagramViewState();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
     if (diagramVisualizable.isDiagramOnOff() && !this.view.getViewState().isInAction()) {
       diagramCompose();
@@ -185,7 +185,7 @@ public class DiagramsComposer implements Composable {
     return maxAbsValue;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable dr) {
     if (diagramVisualizable.isDiagramOnOff() && !this.view.getViewState().isInAction()) {
       diagramDraw(dr);
@@ -286,72 +286,72 @@ public class DiagramsComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return DiagramsComposer.DIAGRAM_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     // TODO Auto-generated method stub
     return diagramVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.diagramVisualizable = (DiagramVisualizable) visualizable;
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return this.diagramVisualizable.isOn();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     this.diagramVisualizable.setIsOn(isOn);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
   }

@@ -719,17 +719,16 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
     return ((IView) this.getView()).getController().getModel();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getModule() {
     return InsaneConstants.MODULE_GEOMETRY;
   }
 
-  /** {@inheritDoc} */
   public InsaneProperties getProperties() {
     return properties;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JMenu> getMenuList() {
     ArrayList<JMenu> menus = new ArrayList<JMenu>();
     menus.add(getMenuEdit());
@@ -747,7 +746,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
     return menus;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getNorthToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(getToolBarFile());
@@ -757,7 +756,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
     return tbs;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getEastToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(getToolBarZoom());
@@ -766,7 +765,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
     return tbs;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getWestToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(getToolBarSelect());
@@ -786,7 +785,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
     frame.getItemOpenGeometry().setCommand(cmdOpen);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
     ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", currentLocale);
@@ -2256,7 +2255,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
     return modifyToolBar;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setInitialInterface() {
     ((GeoJOGLView) view).getDrawingArea().recompose();
     drawArea.removeAll();
@@ -2485,7 +2484,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameActivated(InternalFrameEvent e) {
     getOwner().getDesktop().setSelectedFrame(e.getInternalFrame());
     setInternalFrame();
@@ -2498,37 +2497,37 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameClosed(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameClosing(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameDeactivated(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameDeiconified(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameIconified(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameOpened(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 

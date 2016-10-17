@@ -46,7 +46,7 @@ public class ZoomInCommand implements Command {
     this.intFrame = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     double[] limits = ((IView) intFrame.getView()).getViewState().getLimits();
     double w = limits[3];

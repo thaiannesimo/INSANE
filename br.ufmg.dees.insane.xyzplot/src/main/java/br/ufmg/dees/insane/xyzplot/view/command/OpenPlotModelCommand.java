@@ -57,9 +57,7 @@ public class OpenPlotModelCommand implements Command {
     fileChooser.setFileFilter(filter);
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public void execute() {
     Thread exec = new Thread() {
       @Override
@@ -87,15 +85,11 @@ public class OpenPlotModelCommand implements Command {
     exec.start();
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public void undo() {
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public void redo() {
   }
 

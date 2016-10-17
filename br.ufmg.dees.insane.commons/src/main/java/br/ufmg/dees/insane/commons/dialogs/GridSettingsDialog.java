@@ -280,7 +280,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
     return this.optionButton;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
     if (e.getSource() == btnOk) {
       this.applySettings();

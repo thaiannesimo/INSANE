@@ -53,7 +53,7 @@ public class CancelCommand implements Command {
     this.da = ((IView) intFrame.getView()).getDrawingArea();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     da.removeAllCommands();
     da.setWheelCommand(new ZoomWheelCommand(intFrame));

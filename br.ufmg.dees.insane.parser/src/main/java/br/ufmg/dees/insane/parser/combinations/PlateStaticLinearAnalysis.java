@@ -140,7 +140,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
     return "Plate Static Linear Analysis";
   }
 
-  /** {@inheritDoc} */
+  @Override
   protected ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE() {
     ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
     anlModelList.add(new ReissnerMindlinPlate());

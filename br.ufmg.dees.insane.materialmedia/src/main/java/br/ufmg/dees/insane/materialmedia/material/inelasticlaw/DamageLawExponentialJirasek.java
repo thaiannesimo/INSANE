@@ -91,7 +91,7 @@ public class DamageLawExponentialJirasek extends InelasticLaw implements Seriali
     super.setKappa0(kappa);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getDamage(double eps) {
     double w = 0.0;
     if (eps > 0.0) {
@@ -115,7 +115,7 @@ public class DamageLawExponentialJirasek extends InelasticLaw implements Seriali
     return w;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getInelasticModulus(double eps) {
     double dw = 0.0;
     if (eps > 0.0) {

@@ -324,7 +324,7 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings({ "rawtypes", "unchecked" })
   public void actionPerformed(ActionEvent e) {
 
@@ -387,7 +387,7 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
     this.intFrame.getView().getDrawingArea().recompose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void stateChanged(ChangeEvent e) {
   }
 

@@ -273,7 +273,7 @@ public abstract class MicroplaneDegeneration extends Degeneration {
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PolarPlaneStress
         || am instanceof PolarPlaneStrain || am instanceof StretchPolarPlaneStress || am instanceof Line_1D
@@ -283,7 +283,7 @@ public abstract class MicroplaneDegeneration extends Degeneration {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isSymmetricMicroplanes() {
     return this.symmetric;
   }

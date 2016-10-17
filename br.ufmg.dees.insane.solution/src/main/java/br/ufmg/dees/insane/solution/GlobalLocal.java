@@ -110,23 +110,21 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   // if information "0" local comes from global element
   private ArrayList<String> localEnricherList;
 
-  /** {@inheritDoc} */
+  @Override
   public Assembler getAssembler() {
     return this.globalAssembler;
   }
 
-  /** {@inheritDoc} */
   public Assembler getLocalAssembler() {
     return this.localAssembler;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setAssembler(Assembler asb) {
     this.globalAssembler = asb;
     asb.init();
   }
 
-  /** {@inheritDoc} */
   public void setLocalAssembler(Assembler asb) {
     this.localAssembler = asb;
     asb.init();
@@ -141,7 +139,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     return keys;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void update(Observable o, Object arg) {
     this.hasChanged();

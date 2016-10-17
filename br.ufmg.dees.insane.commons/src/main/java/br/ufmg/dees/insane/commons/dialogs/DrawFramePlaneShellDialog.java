@@ -657,7 +657,7 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
 

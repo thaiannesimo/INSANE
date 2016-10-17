@@ -49,12 +49,12 @@ public class MicroplaneConstModelLeukartSimo extends MicroplaneConstModelLeukart
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return "MicroplaneConstModelLeukartSimo";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor mountCtTensor(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
     Tensor ct = new Tensor(4);

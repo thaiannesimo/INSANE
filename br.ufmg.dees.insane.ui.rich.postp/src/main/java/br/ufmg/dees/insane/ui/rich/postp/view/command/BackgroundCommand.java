@@ -52,7 +52,7 @@ public class BackgroundCommand implements Command {
     this.intFrame = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void execute() {
     PostpViewState state = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState());
@@ -116,13 +116,13 @@ public class BackgroundCommand implements Command {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void redo() {
 

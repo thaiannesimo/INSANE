@@ -1812,7 +1812,7 @@ public abstract class XFEMElement extends ParametricElement {
     return (matrixB.mul(displ));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getPointInternalVariables(double[] a) {
     IMatrix c = this.getCartesianNodalCoordsMatrix();
     IVector displ = new IVector(this.getStateVariables());

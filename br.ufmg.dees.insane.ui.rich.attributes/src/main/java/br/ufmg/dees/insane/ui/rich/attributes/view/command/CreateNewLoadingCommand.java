@@ -52,7 +52,7 @@ public class CreateNewLoadingCommand implements Command {
     this.loading = loading;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     CreateNewLoadingDialog dlg = new CreateNewLoadingDialog(intFrame, loading);
     dlg.setVisible(true);

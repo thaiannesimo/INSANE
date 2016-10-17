@@ -51,7 +51,7 @@ public class GFemPlaneStrain extends PlaneStrain implements GFemAnalysisModel {
   }
 
   /** MODIFICADO PARA GL */
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
     int nGL = dG.getNumCol();
     IMatrix b = new IMatrix(3, nGL * 2);
@@ -74,7 +74,6 @@ public class GFemPlaneStrain extends PlaneStrain implements GFemAnalysisModel {
     return b;
   }
 
-  // /** {@inheritDoc} */
   // @Override
   // public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector
   // n, IMatrix c) {
@@ -94,7 +93,6 @@ public class GFemPlaneStrain extends PlaneStrain implements GFemAnalysisModel {
   // return b;
   // }
 
-  // /** {@inheritDoc} */
   // @Override
   // public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector
   // n, IMatrix c) {
@@ -120,7 +118,7 @@ public class GFemPlaneStrain extends PlaneStrain implements GFemAnalysisModel {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix matrixT = new IMatrix(dl.getNumCol() * 2, dl.getNumCol() * 2);
     matrixT.setIdentity();

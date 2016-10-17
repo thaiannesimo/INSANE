@@ -54,7 +54,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
     double wt = q.getElement(0);
@@ -196,7 +196,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
     return tangent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
     double wt = q.getElement(0);
@@ -239,7 +239,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
     return ip;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
     double wt = q.getElement(0);
@@ -312,7 +312,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
     return lfp;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
     double wt = q.getElement(0);
@@ -447,7 +447,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
     return stress;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
     Tensor strain = new Tensor(2);
@@ -610,17 +610,17 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
     return e;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfInternalVariables() {
     return 2;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 2;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 4;
   }

@@ -75,7 +75,7 @@ public class VertexDraw extends Draw {
     this.setLabel(((Vertex) represents).getId());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void draw(GL2 gl) {
     gl.glEnable(GL2.GL_DEPTH_TEST);
     gl.glPointSize(size);
@@ -122,8 +122,6 @@ public class VertexDraw extends Draw {
     return shape.contains(p);
   }
 
-  /** {@inheritDoc} */
-
   public boolean contains(IPoint3d p) {
     IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
     Point auxView = ((IView) this.getView()).getDrawingArea().getViewUnity(aux);
@@ -141,36 +139,36 @@ public class VertexDraw extends Draw {
     return gp.contains(p.getX(), p.getY());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Rectangle getBounds() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Point getLocation() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getOrientation() {
     // TODO Auto-generated method stub
     return 0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getRotatedBounds() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLocation(Point loc) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setOrientation(int orient) {
     // TODO Auto-generated method stub
   }

@@ -145,7 +145,7 @@ public class FramedStaticGeometricallyNonLinearAnalysis extends Combinable imple
     return "Framed Static Geometrically Non-Linear Analysis";
   }
 
-  /** {@inheritDoc} */
+  @Override
   protected ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE() {
     ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
     anlModelList.add(new Line_3D());

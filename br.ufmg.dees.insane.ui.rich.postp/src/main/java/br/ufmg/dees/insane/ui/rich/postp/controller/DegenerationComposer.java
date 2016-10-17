@@ -88,7 +88,7 @@ public class DegenerationComposer implements Composable {
     this.degenerationVisualizable = ((PostpViewState) view.getViewState()).getDegenerationVisualizable();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
     if (degenerationVisualizable.isOn()) {
       if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().size() == 0) {
@@ -135,7 +135,7 @@ public class DegenerationComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable dr) {
     if (this.degenerationVisualizable.isOn() && !this.view.getViewState().isInAction()) {
       degenerationsDraw(dr);
@@ -186,7 +186,7 @@ public class DegenerationComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     if (degenerationVisualizable.isSelectable()) {
       for (int i = 0; i < degenerationDraw.size(); i++) {
@@ -203,7 +203,7 @@ public class DegenerationComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     if (degenerationVisualizable.isSelectable()) {
       for (int i = 0; i < degenerationDraw.size(); i++) {
@@ -216,7 +216,7 @@ public class DegenerationComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     if (degenerationVisualizable.isSelectable()) {
       for (int i = 0; i < degenerationDraw.size(); i++) {
@@ -229,18 +229,18 @@ public class DegenerationComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return DegenerationComposer.DEGENERATION_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     ArrayList<Object> selections = ((IView) this.view).getController().getSelections();
     ListIterator<Draw> pts = degenerationDraw.listIterator();
@@ -251,38 +251,38 @@ public class DegenerationComposer implements Composable {
     selections.clear();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return degenerationVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.degenerationVisualizable = (DegenerationVisualizable) visualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return degenerationVisualizable.isOn();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     degenerationVisualizable.setIsOn(isOn);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
   }

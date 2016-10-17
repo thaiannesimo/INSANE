@@ -52,7 +52,7 @@ public class InformationCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     InternalInterfaceAttributes intFrame = parent;
     ArrayList<Object> selection = ((IView) intFrame.getView()).getController().getSelections();
@@ -76,12 +76,12 @@ public class InformationCommand implements Command {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

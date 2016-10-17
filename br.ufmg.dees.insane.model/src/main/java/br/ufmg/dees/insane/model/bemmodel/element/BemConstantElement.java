@@ -201,7 +201,7 @@ public class BemConstantElement extends BemElement {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(AnalysisModel am, Material mat, ConstitutiveModel cm) {
     this.init();
   }

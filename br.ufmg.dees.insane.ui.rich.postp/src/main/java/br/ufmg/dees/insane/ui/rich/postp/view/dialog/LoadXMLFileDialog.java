@@ -426,40 +426,11 @@ public final class LoadXMLFileDialog extends JDialog {
     numberFormat.setMaximumFractionDigits(3);
   }
 
-  // /**
-  // * Auxiliary class.
-  // */
-  // private class ChoiceListenerAllSteps implements ActionListener {
-  // /** {@inheritDoc} */
-  // public void actionPerformed(ActionEvent event) {
-  // if (allStepsCheckBox.isSelected()) {
-  // setStepsCheckBox.setSelected(false);
-  //
-  // stepField.setEnabled(false);
-  // stepField.setEditable(false);
-  // stepField.repaint();
-  //
-  // initialStepField.setEnabled(false);
-  // initialStepField.setEditable(false);
-  // initialStepField.repaint();
-  //
-  // finalStepField.setEnabled(false);
-  // finalStepField.setEditable(false);
-  // finalStepField.repaint();
-  // }
-  // if (!allStepsCheckBox.isSelected()) {
-  // stepField.setEnabled(true);
-  // stepField.setEditable(true);
-  // stepField.repaint();
-  // }
-  // }
-  // }
-
   /**
    * Auxiliary class.
    */
   private class ChoiceListenerSetSteps implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       if (setStepsCheckBox.isSelected()) {
         // allStepsCheckBox.setSelected(false);
@@ -533,7 +504,7 @@ public final class LoadXMLFileDialog extends JDialog {
       this.loadDialog = loadDialog;
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void run() {
       loadDialog = new LoadingDialog(owner);
       loadDialog.setVisible(true);
@@ -703,7 +674,7 @@ public final class LoadXMLFileDialog extends JDialog {
       this.loadDialog = loadDialog;
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void run() {
       loadDialog = new LoadingDialog(owner);
       loadDialog.setVisible(true);
@@ -885,7 +856,7 @@ public final class LoadXMLFileDialog extends JDialog {
       this.loadDialog = loadDialog;
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void run() {
       loadDialog = new LoadingDialog(owner);
       loadDialog.setVisible(true);

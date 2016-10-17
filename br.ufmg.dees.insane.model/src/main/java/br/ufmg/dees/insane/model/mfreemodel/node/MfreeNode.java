@@ -593,7 +593,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
     return this.id.isInside(x, this);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int compareTo(MfreeNode x) { // throws ClassCastException {
     // public int compareTo(Object x) throws ClassCastException {
     // return this.getLabel().compareTo(((MfreeNode) x).getLabel());

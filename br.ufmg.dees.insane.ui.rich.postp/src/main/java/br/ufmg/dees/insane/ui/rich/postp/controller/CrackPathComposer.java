@@ -101,7 +101,7 @@ public class CrackPathComposer implements Composable {
     this.crackPathVisualizable = view.getViewState().getCrackPathVisualizable();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void compose() {
     if (crackPathVisualizable.isOn()) {
       crackPathCompose();
@@ -125,7 +125,7 @@ public class CrackPathComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
     GL2 gl = drawable.getGL().getGL2();
     if (this.crackPathVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
@@ -140,7 +140,7 @@ public class CrackPathComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     if (crackPathVisualizable.isSelectable()) {
       for (int i = 0; i < crackPathDraw.size(); i++) {
@@ -159,7 +159,7 @@ public class CrackPathComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     if (crackPathVisualizable.isSelectable()) {
       for (int i = 0; i < crackPathDraw.size(); i++) {
@@ -178,7 +178,7 @@ public class CrackPathComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     if (crackPathVisualizable.isSelectable()) {
       for (int i = 0; i < crackPathDraw.size(); i++) {
@@ -191,63 +191,63 @@ public class CrackPathComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public String getLabel() {
     return CrackPathComposer.CRACK_PATH_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void deSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public Visualizable getVisualizable() {
     // TODO Auto-generated method stub
     return crackPathVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setVisualizable(Visualizable visualizable) {
     this.crackPathVisualizable = (CrackPathVisualizable) visualizable;
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean arg0) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
   }

@@ -213,7 +213,7 @@ public class Q12 extends NCSQuadrilateral implements Serializable {
     return 12;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfNaturalCoords() {
     return 2;
   }

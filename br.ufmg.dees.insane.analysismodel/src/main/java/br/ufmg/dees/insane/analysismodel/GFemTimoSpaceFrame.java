@@ -67,7 +67,7 @@ public class GFemTimoSpaceFrame extends TimoshenkoSpaceFrame implements GFemAnal
     return b;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IMatrix n, IMatrix c) {
     IMatrix b = new IMatrix(6, 6 * d.getNumCol());
     for (int i = 0; i < d.getNumCol(); i++) {

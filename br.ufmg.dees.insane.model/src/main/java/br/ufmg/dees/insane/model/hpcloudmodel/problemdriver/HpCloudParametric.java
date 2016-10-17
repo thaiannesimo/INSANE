@@ -80,13 +80,11 @@ public class HpCloudParametric extends SolidMech {
   // super();
   // //TODO Auto-generated constructor stub
   // }
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return "HpCloudParametric";
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IMatrix getC(Element e) throws Exception {
 
@@ -374,8 +372,6 @@ public class HpCloudParametric extends SolidMech {
     return -1;
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IVector getE(Element e) {
     // return new IVector(e.getNumberOfDegreesOfFreedom()); //null;
@@ -489,8 +485,6 @@ public class HpCloudParametric extends SolidMech {
     return (finalQLM.scale2(-1));
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IVector getF(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -617,8 +611,6 @@ public class HpCloudParametric extends SolidMech {
     }
     return internalForce;
   }
-
-  /** {@inheritDoc} */
 
   public IVector getFGFEM(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -1413,8 +1405,6 @@ public class HpCloudParametric extends SolidMech {
     return false;
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IVector getRpm(Element e) {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();

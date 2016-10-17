@@ -190,7 +190,7 @@ public class ColorsPalette8ChooserDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerFullPaletteCheckBoxOn implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       if (full8ColorsPaletteCheckBox.isSelected()) {
         full8ColorsPaletteCheckBox.setSelected(true);
@@ -204,7 +204,7 @@ public class ColorsPalette8ChooserDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerBWRPaletteCheckBoxOn implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       if (bwr8ColorsPaletteCheckBox.isSelected()) {
         full8ColorsPaletteCheckBox.setSelected(false);
@@ -218,7 +218,7 @@ public class ColorsPalette8ChooserDialog extends JDialog {
    * Auxiliary class.
    */
   private class ChoiceListenerGrayScalePaletteCheckBoxOn implements ActionListener {
-    /** {@inheritDoc} */
+    @Override
     public void actionPerformed(ActionEvent event) {
       if (grayScale8ColorsPaletteCheckBox.isSelected()) {
         full8ColorsPaletteCheckBox.setSelected(false);

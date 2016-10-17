@@ -539,7 +539,7 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings({ "rawtypes", "unchecked" })
   public void actionPerformed(ActionEvent e) {
 

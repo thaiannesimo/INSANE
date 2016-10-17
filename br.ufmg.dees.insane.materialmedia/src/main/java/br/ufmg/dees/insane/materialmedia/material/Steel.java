@@ -50,10 +50,10 @@ public abstract class Steel extends Material implements Damageable {
   /** The yielding stress of this Material. */
   public static final String YIELDING = "YIELDING";
 
-  /** {@inheritDoc} */
+  @Override
   public abstract double getDamage(double eps);
 
-  /** {@inheritDoc} */
+  @Override
   public abstract double getInelasticModulus(double eps);
 
   @Override

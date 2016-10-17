@@ -111,7 +111,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     loadFactorMultiplier = 1.0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() throws Exception {
     int tempCount = 1;
 
@@ -272,19 +272,19 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getXP() {
     dxp = this.solverAdapter.getXP(this.cuu, this.p);
     return dxp;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getXQ() throws Exception {
     dxq = this.solverAdapter.getXQ(this.cuu, this.q);
     return dxq;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void assignStepState(double lambda) {
     solverAdapter.assignAndUpdateSolverVariables(lambda);
     dx.add(dxp.scale2(lambda), dxq);
@@ -294,12 +294,12 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     loadFactorTotal += lambda;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean getConvergence() {
     return convResult;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setConvergence() {
     Convergence conv = new Convergence(tolerance);
     if (convType == FORCE) {
@@ -312,17 +312,17 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     this.currentError = conv.getError();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getCurrentIteration() {
     return currentIteration;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumMaxIterations() {
     return numMaxIterations;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setNumMaxIterations(int numMI) {
     numMaxIterations = numMI;
   }
@@ -523,109 +523,109 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     this.currentError = currentError;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setAssembler(Assembler assembler) {
     assembler.init();
     this.assembler = assembler;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Assembler getAssembler() {
     return this.assembler;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public LinearEquationSystems getLES() {
     return new LinearEquationSystems();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getTolerance() {
     return tolerance;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setTolerance(double tol) {
     tolerance = tol;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIterativeStrategy(IterativeStrategy itestr) {
     is = itestr;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IterativeStrategy getIterativeStrategy() {
     return this.is;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getLabel() {
     return this.label;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLabel(int lb) {
     this.label = lb;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getLoadFactorTotal() {
     return loadFactorTotal;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public byte getConvType() {
     return convType;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setConvType(byte convType) {
     this.convType = convType;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getCurrentError() {
     return currentError;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getInitialLoadFactor() {
     return initialLoadFactor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setInitialLoadFactor(double initialLoadFactor) {
     this.initialLoadFactor = initialLoadFactor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLoadFactorTotal(double loadFactorTotal) {
     this.loadFactorTotal = loadFactorTotal;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getProportionalLoad() {
     return p;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setProportionalLoad(IVector proportionalLoad) {
     this.p = proportionalLoad;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getConstantLoad() {
     return constantLoad;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setConstantLoad(IVector constantLoad) {
     this.constantLoad = constantLoad;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update() {
     this.hasChanged();
     this.setChanged();
@@ -690,12 +690,12 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     this.solverAdapter = solverAdapter;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getLoadFactorMultiplier() {
     return loadFactorMultiplier;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLoadFactorMultiplier(double loadFactorMultiplier) {
     this.loadFactorMultiplier = loadFactorMultiplier;
   }

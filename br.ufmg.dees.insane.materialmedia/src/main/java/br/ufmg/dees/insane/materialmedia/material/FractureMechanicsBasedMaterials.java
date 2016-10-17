@@ -315,12 +315,12 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
    */
   protected abstract double getPt(double e);
 
-  /** {@inheritDoc} */
+  @Override
   public double getDamage(double eps) {
     throw new UnsupportedOperationException("This is not a valid parameter!");
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getInelasticModulus(double eps) {
     throw new UnsupportedOperationException("This is not a valid parameter!");
   }

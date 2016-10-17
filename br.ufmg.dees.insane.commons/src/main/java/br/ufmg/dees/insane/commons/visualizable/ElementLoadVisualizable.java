@@ -62,7 +62,7 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
     setDefault();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDefault() {
     color = Color.BLUE;
     label = "";

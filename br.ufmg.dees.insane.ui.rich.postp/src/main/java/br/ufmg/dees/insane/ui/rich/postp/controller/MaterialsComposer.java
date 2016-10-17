@@ -105,7 +105,7 @@ public class MaterialsComposer implements Composable {
     this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void compose() {
     if (meshVisualizable.isMeshOnOff() && !(this.view.getViewState().isInAction())) {
       if (((PostpController) view.getController()).getVisibleFacesList().size() == 0) {
@@ -203,7 +203,7 @@ public class MaterialsComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable dr) {
     if (materialsVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
       facesDraw(dr);
@@ -444,7 +444,7 @@ public class MaterialsComposer implements Composable {
     return d;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     Draw draw;
     if (((PostpViewState) view.getViewState()).getFaceVisualizable().isSelectable()) {
@@ -466,7 +466,7 @@ public class MaterialsComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     ListIterator<Face> fcs = modelFemMesh.getFacesList().listIterator();
     while (fcs.hasNext()) {
@@ -476,28 +476,28 @@ public class MaterialsComposer implements Composable {
     this.view.getDrawingArea().recompose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     this.facesDraw = new ArrayList<Draw>();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return materialsVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return MaterialsComposer.MATERIALS_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.materialsVisualizable = (MaterialsVisualizable) visualizable;
   }
@@ -520,32 +520,32 @@ public class MaterialsComposer implements Composable {
     this.selectedFaces = selectedFaces;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return this.materialsVisualizable.isOn();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     this.materialsVisualizable.setIsOn(isOn);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     return this.modelFemMesh;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     this.modelFemMesh = dataStructure;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     // TODO Auto-generated method stub
   }

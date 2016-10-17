@@ -55,7 +55,7 @@ public class Lagrange2d extends Polynomial {
         + getNumberOfBasisFunctions());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector computeBasis(IPoint3d xq) {
     int m = getNumberOfBasisFunctions();
     int nm = getNumberOfMonomials();
@@ -95,7 +95,7 @@ public class Lagrange2d extends Polynomial {
     return p;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix computeBasisFirstDerivative(IPoint3d xq) {
     int m = getNumberOfBasisFunctions();
     int nm = getNumberOfMonomials();

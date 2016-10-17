@@ -36,7 +36,7 @@ public class FlatShellT3 extends T3 implements FlatShellShape {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public String getType() {
     return FlatShellT3.class.getSimpleName();
   }

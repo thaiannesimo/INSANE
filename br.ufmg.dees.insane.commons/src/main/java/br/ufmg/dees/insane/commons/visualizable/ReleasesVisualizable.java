@@ -56,7 +56,7 @@ public class ReleasesVisualizable implements Visualizable, Serializable {
     setDefault();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDefault() {
     color = Color.WHITE;
     label = "";
@@ -203,7 +203,7 @@ public class ReleasesVisualizable implements Visualizable, Serializable {
     return isOn;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setIsOn(boolean isOn) {
     this.isOn = isOn;

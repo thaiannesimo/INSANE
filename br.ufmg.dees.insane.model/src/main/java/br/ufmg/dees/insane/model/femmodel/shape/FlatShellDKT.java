@@ -36,7 +36,7 @@ public class FlatShellDKT extends T6 implements FlatShellShape {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public String getType() {
     return FlatShellDKT.class.getSimpleName();
   }

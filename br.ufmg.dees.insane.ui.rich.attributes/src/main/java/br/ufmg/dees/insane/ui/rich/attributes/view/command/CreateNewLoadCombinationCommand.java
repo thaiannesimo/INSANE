@@ -62,7 +62,7 @@ public class CreateNewLoadCombinationCommand implements Command {
     this.notUsedLoadCasesList = notUsedLoadCasesList;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     CreateNewLoadCombinationDialog dlg = new CreateNewLoadCombinationDialog(intFrame, combinationsList,
         usedLoadCasesList, notUsedLoadCasesList);

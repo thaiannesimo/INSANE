@@ -89,7 +89,7 @@ public class MfreeAssemblerSkyline extends MfreeAssembler {
     return this.profile;
   }
 
-  /** {@inheritDoc} */
+  @Override
   // @Override
   public IMatrix getCuu() throws Exception {
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
@@ -401,7 +401,7 @@ public class MfreeAssemblerSkyline extends MfreeAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init() {
     this.getModel().init();
     this.numberEquations();
@@ -409,7 +409,7 @@ public class MfreeAssemblerSkyline extends MfreeAssembler {
     this.initLoading();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCuu() throws Exception {
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       System.out.println(
@@ -464,7 +464,7 @@ public class MfreeAssemblerSkyline extends MfreeAssembler {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalCuu() throws Exception {
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       System.out.println(

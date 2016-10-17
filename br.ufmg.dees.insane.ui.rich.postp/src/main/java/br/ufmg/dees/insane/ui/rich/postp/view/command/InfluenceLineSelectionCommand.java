@@ -61,7 +61,7 @@ public class InfluenceLineSelectionCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     if (this.parent != null) {
       ArrayList<String> keys = new ArrayList<String>();
@@ -118,12 +118,12 @@ public class InfluenceLineSelectionCommand implements Command {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

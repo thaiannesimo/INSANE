@@ -47,7 +47,7 @@ public class RemoveHoleCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     RemoveHoleDialog dlg = new RemoveHoleDialog(intFrame, false);
     dlg.setVisible(true);

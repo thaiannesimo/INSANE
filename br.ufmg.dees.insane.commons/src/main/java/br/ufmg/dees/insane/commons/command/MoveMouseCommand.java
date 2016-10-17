@@ -55,7 +55,7 @@ public class MoveMouseCommand implements Command {
     this.intFrame = (InternalInterface) parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     ((IView) this.intFrame.getView()).getViewState().setInAction(true);
     IPoint3d p = new IPoint3d();

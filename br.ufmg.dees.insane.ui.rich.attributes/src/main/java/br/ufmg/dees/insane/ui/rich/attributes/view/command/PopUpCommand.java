@@ -66,17 +66,17 @@ public class PopUpCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }
@@ -191,13 +191,11 @@ public class PopUpCommand implements Command {
         popup = popupMenu;
       }
 
-      /** {@inheritDoc} */
       @Override
       public void mousePressed(MouseEvent e) {
         maybeShowPopup(e);
       }
 
-      /** {@inheritDoc} */
       @Override
       public void mouseReleased(MouseEvent e) {
         maybeShowPopup(e);

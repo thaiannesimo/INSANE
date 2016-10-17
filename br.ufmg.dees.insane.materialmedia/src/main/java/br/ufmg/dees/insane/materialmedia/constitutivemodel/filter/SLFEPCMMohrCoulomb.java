@@ -58,18 +58,18 @@ public class SLFEPCMMohrCoulomb extends SLFEPCMDruckerPrager implements Serializ
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     return super.getInelasticPotential(am, mat, cv);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     return super.getLoadingFunctionPotential(am, mat, cv);
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotentialGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMMohrCoulomb.STRESS_TENSOR));
     double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
@@ -122,7 +122,7 @@ public class SLFEPCMMohrCoulomb extends SLFEPCMDruckerPrager implements Serializ
     return sig;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     // strain based
@@ -728,8 +728,6 @@ public class SLFEPCMMohrCoulomb extends SLFEPCMDruckerPrager implements Serializ
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
@@ -751,12 +749,12 @@ public class SLFEPCMMohrCoulomb extends SLFEPCMDruckerPrager implements Serializ
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 6;
   }
@@ -781,7 +779,7 @@ public class SLFEPCMMohrCoulomb extends SLFEPCMDruckerPrager implements Serializ
     return labels;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     IVector aux = new IVector(getNumHardeningInternalVariables());
     previous.put(SLFEPCMMohrCoulomb.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
@@ -809,7 +807,7 @@ public class SLFEPCMMohrCoulomb extends SLFEPCMDruckerPrager implements Serializ
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFEPCMMohrCoulomb.LOADING_FUNCTION, cv.get(SLFEPCMMohrCoulomb.LOADING_FUNCTION));
     previous.put(SLFEPCMMohrCoulomb.KAPPA, cv.get(SLFEPCMMohrCoulomb.KAPPA));

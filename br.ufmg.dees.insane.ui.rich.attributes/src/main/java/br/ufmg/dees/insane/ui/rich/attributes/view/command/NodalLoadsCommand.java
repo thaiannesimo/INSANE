@@ -96,7 +96,7 @@ public class NodalLoadsCommand implements Command, Cloneable {
 
   // *****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public Object clone() {
     try {
       NodalLoadsCommand cmd = (NodalLoadsCommand) super.clone();

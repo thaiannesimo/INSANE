@@ -91,21 +91,21 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
   /** The value of used zero to verify the loading. */
   private final double zero = 1.0e-10;
 
-  /** {@inheritDoc} */
+  @Override
   public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
     if (!(am instanceof MicroplanePointMicropolar)) {
       throw new ContinuousPointModelNotValid(this.getLabel() + " and " + am.getLabel());
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof PolarMicroplaneDamage)) {
       throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector mountDualInternalVariableVector(IVector et, ContinuousPointModel am, Material mat,
       HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.check(am, mat);
@@ -150,13 +150,13 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
     cv.put(MicroplaneConstModelMicropolar.EPHI_SECANT, csPHI);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
     this.check(am, mat);
     return (am.getDualInternalVariablesOperator(mat.getPs()));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am,
       Material mat) {
     try {
@@ -193,7 +193,7 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
     cv.put(Degeneration.DIVAR, cv.get(MicroplaneConstModelMicropolar.STRAINS));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(MicroplaneConstModelMicropolar.STRAINS, cv.get(MicroplaneConstModelMicropolar.STRAINS));
     previous.put(MicroplaneConstModelMicropolar.KMIC_STRAIN, cv.get(MicroplaneConstModelMicropolar.KMIC_STRAIN));
@@ -202,12 +202,12 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
     previous.put(MicroplaneConstModelMicropolar.DMIC_CURVATURE, cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 13;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 5;
   }
@@ -371,7 +371,7 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
     ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(13, coupleStressTanSkewSym3);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof PolarPlaneStrainMicroplane || am instanceof PolarPlaneStressMicroplane) {
       return true;
@@ -379,7 +379,7 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public abstract String getLabel();
 
   /**

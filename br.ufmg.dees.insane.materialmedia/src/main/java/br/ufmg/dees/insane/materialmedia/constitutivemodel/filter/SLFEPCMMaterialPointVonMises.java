@@ -87,12 +87,12 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     return this.getElasticTensor(cpm, mat, cv);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor m = this.getInelasticGrad(cpm, mat, cv); // m = stress based
     Tensor mb = this.getElasticTensor(cpm, mat, cv).ijklDOTkl(m); // mb =
@@ -102,7 +102,7 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
     return mb;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor n = this.getInelasticGrad(cpm, mat, cv); // n = stress based
     Tensor nb = this.getElasticTensor(cpm, mat, cv).ijklDOTkl(n); // nb =
@@ -137,7 +137,7 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
     return sig;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     // strain based
     Tensor m = this.getInelasticGrad(cpm, mat, cv);
@@ -604,8 +604,6 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
@@ -614,8 +612,6 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat,
@@ -637,12 +633,12 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 6;
   }
@@ -667,7 +663,7 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
     return labels;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm,
       Material mat) {
     IVector aux = new IVector(getNumHardeningInternalVariables());
@@ -695,7 +691,7 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFEPCMMaterialPointVonMises.LOADING_FUNCTION, cv.get(SLFEPCMMaterialPointVonMises.LOADING_FUNCTION));
     previous.put(SLFEPCMMaterialPointVonMises.KAPPA, cv.get(SLFEPCMMaterialPointVonMises.KAPPA));

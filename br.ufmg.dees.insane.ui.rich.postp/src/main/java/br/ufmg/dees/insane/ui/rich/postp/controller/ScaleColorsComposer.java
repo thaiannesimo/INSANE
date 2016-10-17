@@ -83,17 +83,16 @@ public class ScaleColorsComposer implements Composable {
     this.scaleColorsVisualizable = ((PostpViewState) ((IView) view).getViewState()).getScaleColorsViewState();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void compose() {
 
   }
 
-  /** {@inheritDoc} */
   public synchronized void draw(Graphics2D g) {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable dr) {
     GL2 gl = dr.getGL().getGL2();
     if (((PostpViewState) this.view.getViewState()).getNodalsPlotContoursViewState().isContourOnOff()
@@ -259,7 +258,6 @@ public class ScaleColorsComposer implements Composable {
     gl.glEnable(GL2.GL_DEPTH_TEST);
   }
 
-  /** {@inheritDoc} */
   public void drawScaleBotton(GLAutoDrawable dr) {
     GL2 gl = dr.getGL().getGL2();
     gl.glDisable(GL2.GL_DEPTH_TEST);
@@ -389,7 +387,6 @@ public class ScaleColorsComposer implements Composable {
     gl.glEnable(GL2.GL_DEPTH_TEST);
   }
 
-  /** {@inheritDoc} */
   public void drawScaleTop(GLAutoDrawable dr) {
     GL2 gl = dr.getGL().getGL2();
     gl.glDisable(GL2.GL_DEPTH_TEST);
@@ -579,77 +576,77 @@ public class ScaleColorsComposer implements Composable {
     gl.glEnable(GL2.GL_DEPTH_TEST);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void selectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public String getLabel() {
     return ScaleColorsComposer.SCALE_COLORS_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void deSelectAll() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public Visualizable getVisualizable() {
     return this.scaleColorsVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setVisualizable(Visualizable visualizable) {
     this.scaleColorsVisualizable = (ScaleColorsVisualizable) visualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     // TODO Auto-generated method stub
   }

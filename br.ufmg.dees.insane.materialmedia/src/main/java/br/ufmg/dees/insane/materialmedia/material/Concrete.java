@@ -112,12 +112,12 @@ public abstract class Concrete extends Material implements Damageable {
   /** The Et of this Material. */
   public static final String E_T = "et";
 
-  /** {@inheritDoc} */
+  @Override
   public double getDamage(double eps) {
     throw new UnsupportedOperationException("This is not a valid parameter!");
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getInelasticModulus(double eps) {
     throw new UnsupportedOperationException("This is not a valid parameter!");
   }

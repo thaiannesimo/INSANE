@@ -244,7 +244,7 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
     return panelButtons;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
   }
 

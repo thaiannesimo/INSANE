@@ -211,13 +211,13 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public String getIterationMethod() {
     return iterationMethod;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setIterationMethod(String iterationMethod) {
     this.iterationMethod = iterationMethod;
@@ -283,61 +283,61 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getTolerance() {
     return tolerance;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setTolerance(double tolerance) {
     this.tolerance = tolerance;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public int getCurrentIteration() {
     return currentIteration;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setCurrentIteration(int currentIteration) {
     this.currentIteration = currentIteration;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public int getNumMaxIterations() {
     return numMaxIterations;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setNumMaxIterations(int numMaxIterations) {
     this.numMaxIterations = numMaxIterations;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public boolean getConvergence() {
     return convergence;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getError() {
     return this.error;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public byte getConvType() {
     return convType;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setConvType(byte convType) {
     this.convType = convType;

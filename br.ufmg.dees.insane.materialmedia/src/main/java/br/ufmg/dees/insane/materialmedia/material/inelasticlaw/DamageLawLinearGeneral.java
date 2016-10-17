@@ -88,7 +88,7 @@ public class DamageLawLinearGeneral extends InelasticLaw implements Serializable
     return parametersDefault;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getDamage(double e11) {
     double eps = Math.abs(e11);
     double w = 0.0;
@@ -104,7 +104,7 @@ public class DamageLawLinearGeneral extends InelasticLaw implements Serializable
     return w;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getInelasticModulus(double e11) {
     double eps = Math.abs(e11);
     double dw = 0.0;

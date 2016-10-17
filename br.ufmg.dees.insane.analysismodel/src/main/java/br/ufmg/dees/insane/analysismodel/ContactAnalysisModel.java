@@ -49,27 +49,27 @@ public abstract class ContactAnalysisModel extends AnalysisModel implements Seri
    */
   public abstract int getNdf();
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     return e;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
     return e;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     return s;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getIntegrationFactor(IVector n, IMatrix cn, GeometricProperties gps) {
     return 1.0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getGeometricOperator(IVector n1) {
     IMatrix geoOp = new IMatrix(3, 3 * n1.getSize());
     for (int i = 0; i < (n1.getSize()); i++) {
@@ -80,7 +80,7 @@ public abstract class ContactAnalysisModel extends AnalysisModel implements Seri
     return geoOp;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
     IMatrix matrixN = new IMatrix(this.getNdf(), this.getNdf() * n.getSize());
     for (int i = 0; i < (n.getSize()); i++) {

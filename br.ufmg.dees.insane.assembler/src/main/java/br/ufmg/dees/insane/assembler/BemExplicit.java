@@ -83,32 +83,32 @@ public class BemExplicit extends BemAssembler {
    */
   private IVector vXu;
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getCuu() {
     return mCuu;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getCup() {
     return mCup;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getXu() {
     return vXu;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setCuu(IMatrix mCuu) {
     this.mCuu = mCuu;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setCup(IMatrix mCup) {
     this.mCup = mCup;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setXu(IVector vXu) {
 
     ((BemModel) getModel()).setBoundarySolutionOnNodes(vXu);
@@ -116,7 +116,7 @@ public class BemExplicit extends BemAssembler {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void evaluateVariables(double f1, double f2) {
 
     BemModel model = ((BemModel) getModel());
@@ -838,28 +838,28 @@ public class BemExplicit extends BemAssembler {
   // -----------------------------------------------------------------------------------------------------------------------------------------------------
   // -----------------------------------------------------------------------------------------------------------------------------------------------------
 
-  /** {@inheritDoc} */
+  @Override
   public HashMap<String, IMatrix> initMatrices() {
     // (* For now only implemented (used) for BemImplicit. *)
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void prepareMatrices(HashMap<String, IMatrix> matrices) {
     // (* For now only implemented (used) for BemImplicit. *)
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfCollocationNodes() {
     return ((BemModel) getModel()).getNumberOfActiveBoundaryNodes();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean getCollocationPointCondition(BemNode ccp) {
     return (!ccp.isInternal() && ccp.isActive());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void assembleMatricesRowsForGivenNode(HashMap<String, IMatrix> matrices, BemNode ccp) {
 
     BemModel model = ((BemModel) getModel());
@@ -905,7 +905,7 @@ public class BemExplicit extends BemAssembler {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void numberEquations() {
 
     BemModel model = ((BemModel) getModel());
@@ -980,7 +980,7 @@ public class BemExplicit extends BemAssembler {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getNu() {
 
     IVector vNu = new IVector(getSizeOfXu());

@@ -55,7 +55,7 @@ public class VerifyDataConsistenceCommand implements Command {
         intFrame.getLocale());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     String msg = intFrame.getCombinable()
         .verifyDataConsistency(((IView) intFrame.getView()).getController().getModel());

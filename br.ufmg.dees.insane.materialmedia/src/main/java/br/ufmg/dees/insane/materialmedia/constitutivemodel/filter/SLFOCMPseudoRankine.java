@@ -77,7 +77,7 @@ public class SLFOCMPseudoRankine extends MLFConstitutiveModelFilter implements S
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor i = (Tensor) cv.get(SLFOCMPseudoRankine.INTEGRITY_TENSOR);
     double fi1 = i.getElement(0, 0);
@@ -129,19 +129,18 @@ public class SLFOCMPseudoRankine extends MLFConstitutiveModelFilter implements S
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor m = this.getStiffnessInelasticGrad(am, mat, cv);
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = this.getStiffnessInelasticGrad(am, mat, cv);
     return n;
   }
 
-  /** {@inheritDoc} */
   public Tensor getStiffnessInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     // gradiente inelastico n, m em tensao.
     double e0 = mat.getMaterialValues(PseudoRankineDamage.ELASTICITY);
@@ -217,12 +216,11 @@ public class SLFOCMPseudoRankine extends MLFConstitutiveModelFilter implements S
     return fGrad;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     return (Tensor) cv.get(SLFOCMPseudoRankine.HARDENING_SOFTENING_MOD);
   }
 
-  /** {@inheritDoc} */
   public Tensor computeHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = this.getFGrad(am, mat, cv);
     Tensor m = this.getFGrad(am, mat, cv);
@@ -405,7 +403,7 @@ public class SLFOCMPseudoRankine extends MLFConstitutiveModelFilter implements S
     return effStrain;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) {
     Tensor strainTensor = new Tensor(2);
@@ -619,17 +617,17 @@ public class SLFOCMPseudoRankine extends MLFConstitutiveModelFilter implements S
     cv.put(SLFOCMPseudoRankine.INTEGRITY_TENSOR, i);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 5;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 9;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     double e0 = mat.getMaterialValues(Material.ELASTICITY);
     double ft = mat.getMaterialValues(FractureMechanicsBasedMaterials.F_T);
@@ -673,7 +671,7 @@ public class SLFOCMPseudoRankine extends MLFConstitutiveModelFilter implements S
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFOCMPseudoRankine.LOADING_FUNCTION, cv.get(SLFOCMPseudoRankine.LOADING_FUNCTION));
     previous.put(SLFOCMPseudoRankine.KAPPA, cv.get(SLFOCMPseudoRankine.KAPPA));

@@ -62,7 +62,7 @@ public class ModelSelectionCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     if (parent != null) {
       ModelSelectionDialog dlg = new ModelSelectionDialog(parent);
@@ -90,12 +90,12 @@ public class ModelSelectionCommand implements Command {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

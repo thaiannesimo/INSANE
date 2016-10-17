@@ -108,72 +108,72 @@ public abstract class BemAssembler implements Assembler {
   /** The vector vXp. */
   private IVector vXp;
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isSingular() {
     return isSingular;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getSizeOfXu() {
     return sizeOfXu;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getSizeOfXp() {
     return sizeOfXp;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setSingular(boolean a) {
     isSingular = a;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setSizeOfXu(int a) {
     sizeOfXu = a;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setSizeOfXp(int a) {
     sizeOfXp = a;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setModel(Model a) {
     bemmodel = (BemModel) a;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Model getModel() {
     return bemmodel;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getCpu() {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getCpp() {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getEp() {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getNp() {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getEu() {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update() throws Exception {
     getModel().update();
   }
@@ -220,7 +220,7 @@ public abstract class BemAssembler implements Assembler {
     this.iSizeExpEqBoundaryElementNodesDoF = iSizeExpEqBoundaryElementNodesDoF;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init() {
 
     bemmodel.init();
@@ -473,7 +473,7 @@ public abstract class BemAssembler implements Assembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getXp() {
     mountXp();
     return vXp;
@@ -703,446 +703,442 @@ public abstract class BemAssembler implements Assembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getSizeOfX() {
     // TODO Auto-generated method stub
     return 0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setSizeOfX(int a) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setXp() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc}. */
   public void setCuu(IMatrix mCuu) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc}. */
   public void setCup(IMatrix mCup) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc}. */
   public void setCpu(IMatrix mCpu) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc}. */
   public void setCpp(IMatrix mCpp) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getA() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getApu() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getAup() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getApp() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getAuu() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getB() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getBpu() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getBup() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getBpp() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getBuu() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getC() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setNu(IVector ru) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getX() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getDerivedX() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDerivedXu(IVector xu) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getDerivedXu() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDerivedXp() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getDerivedXp() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getSecondDerivedX() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setSecondDerivedXu(IVector xu) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getSecondDerivedXu() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setSecondDerivedXp() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getSecondDerivedXp() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getN() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getE() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getFp() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalC() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCpu() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCup() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCpp() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCuu() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalC() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalCpu() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalCup() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalCpp() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalCuu() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalA() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalApu() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalAup() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalApp() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalAuu() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalA() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalApu() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalAup() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalApp() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalAuu() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalB() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalBpu() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalBup() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalBpp() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalBuu() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalB() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalBpu() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalBup() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalBpp() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalBuu() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void initEquations() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(Node node) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(ArrayList<Node> nodesList) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void numberEquations(Node node) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void numberEquations(ArrayList<Node> nodesList) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void assignInitialState() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector setProportionalLoad(double time) throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector setConstantLoad(double time) throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void clean() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIterationEnd() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector setProportionalLoad() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector setConstantLoad() throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void addLoading(LoadCombination lc) {
     this.addLoading(lc, 0.0);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void addLoading(LoadCombination lc, double time) {
 
     initLoading();
@@ -1170,12 +1166,12 @@ public abstract class BemAssembler implements Assembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLoading(LoadCase lcase) {
     this.setLoading(lcase, 0.0);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLoading(LoadCase lcase, double time) {
 
     initLoading();
@@ -1200,7 +1196,7 @@ public abstract class BemAssembler implements Assembler {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void initLoading() {
     Iterator<Node> iterator = getModel().getNodesList().iterator();
     while (iterator.hasNext()) {

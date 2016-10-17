@@ -85,7 +85,7 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
     return k2;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getEquivalentStrain(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
     double k0k1 = this.getk0k1(mat);
     double k2 = this.getk2(mat);
@@ -103,7 +103,7 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
     return aux3;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
     double k0k1 = this.getk0k1(mat);
 
@@ -120,7 +120,7 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
     return aux3;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
     double k0k1 = this.getk0k1(mat);
     double k2 = this.getk2(mat);

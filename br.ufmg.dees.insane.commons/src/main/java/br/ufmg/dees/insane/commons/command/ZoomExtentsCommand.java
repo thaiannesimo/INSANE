@@ -62,12 +62,12 @@ public class ZoomExtentsCommand implements Command {
     ((IView) intFrame.getView()).getDrawingArea().display();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }

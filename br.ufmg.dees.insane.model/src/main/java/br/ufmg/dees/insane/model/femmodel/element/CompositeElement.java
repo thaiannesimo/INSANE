@@ -77,7 +77,7 @@ public abstract class CompositeElement extends ParametricElement {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getElmCoefficient() {
     return 1.0;
   }

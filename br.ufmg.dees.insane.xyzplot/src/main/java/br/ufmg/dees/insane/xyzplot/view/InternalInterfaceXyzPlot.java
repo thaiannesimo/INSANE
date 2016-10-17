@@ -222,16 +222,12 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
     return properties;
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public IView getView() {
     return (XyzPlotView) this.view;
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public void setInitialInterface() {
 
   }
@@ -295,9 +291,6 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
     numberFormat.setMaximumFractionDigits(0);
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
   @Override
   public void actionPerformed(ActionEvent evt) {
     CommandHolder obj = (CommandHolder) evt.getSource();
@@ -312,9 +305,6 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
     frame.getStatusBar().setEnabled(false);
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
   @Override
   public void update(Observable arg0, Object arg1) {
     try {
@@ -333,17 +323,11 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
     return model;
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
   @Override
   public int getModule() {
     return InsaneConstants.MODULE_POSTPROCESSOR;
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
   @Override
   public ArrayList<JToolBar> getEastToolBarList() {
 
@@ -425,9 +409,6 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
     return tbs;
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
   @Override
   public ArrayList<JMenu> getMenuList() {
     // Setting Menus
@@ -436,9 +417,7 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
     return menus;
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public ArrayList<JToolBar> getNorthToolBarList() {
     // Setting settings bar
     settingsBar.removeAll();
@@ -499,9 +478,7 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
     btn.setMaximumSize(dim);
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public ArrayList<JToolBar> getWestToolBarList() {
     // Setting tool bar
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
@@ -517,9 +494,7 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
 
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public void setStateUndoRedo() {
 
   }

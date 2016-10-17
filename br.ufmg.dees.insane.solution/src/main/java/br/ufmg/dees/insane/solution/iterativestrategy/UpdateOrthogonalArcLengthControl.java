@@ -51,7 +51,7 @@ public class UpdateOrthogonalArcLengthControl extends ArcLengthControl {
     super(loadFactor);
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getCorrector() throws Exception {
     IVector xq = this.getStep().getDxq();

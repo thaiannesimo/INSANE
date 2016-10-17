@@ -49,9 +49,6 @@ public class TensorTestNew extends TestCase {
   private Tensor t3Test2;
   private Tensor t4Test;
 
-  /**
-   * {@inheritDoc}.
-   **/
   protected void setUp() throws Exception {
     tensor4Test = new Tensor(4);
 

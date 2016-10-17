@@ -93,7 +93,7 @@ public class MLFOCMFixedSCSolidFilter extends MLFConstitutiveModelFilter impleme
     this.setSymmetrized(true);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     double w1 = (Double) cv.get(MLFOCMFixedSCSolidFilter.W_1);
     double w2 = (Double) cv.get(MLFOCMFixedSCSolidFilter.W_2);
@@ -153,7 +153,7 @@ public class MLFOCMFixedSCSolidFilter extends MLFConstitutiveModelFilter impleme
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     double w1 = (Double) cv.get(MLFOCMFixedSCSolidFilter.W_1);
     double w2 = (Double) cv.get(MLFOCMFixedSCSolidFilter.W_2);
@@ -333,7 +333,7 @@ public class MLFOCMFixedSCSolidFilter extends MLFConstitutiveModelFilter impleme
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = new Tensor(3);
     n.setElement(0, 0, 1.0);
@@ -342,7 +342,7 @@ public class MLFOCMFixedSCSolidFilter extends MLFConstitutiveModelFilter impleme
     return n;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(2);
     double dw1dk1 = (Double) cv.get(MLFOCMFixedSCSolidFilter.DW_1);
@@ -354,7 +354,7 @@ public class MLFOCMFixedSCSolidFilter extends MLFConstitutiveModelFilter impleme
     return h;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
     Tensor strainEigenvalues = new Tensor(2);
@@ -759,12 +759,12 @@ public class MLFOCMFixedSCSolidFilter extends MLFConstitutiveModelFilter impleme
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 15;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 15;
   }

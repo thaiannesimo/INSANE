@@ -225,7 +225,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
    */
   public abstract void addOutputText(String str);
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent evt) {
     CommandHolder obj = (CommandHolder) evt.getSource();
     obj.getCommand().execute();
@@ -429,7 +429,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
    */
   public abstract void addToolbar(JToolBar toolbars, int position);
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameActivated(InternalFrameEvent e) {
     InternalInterface f = (InternalInterface) e.getInternalFrame();
     f.getOwner().setActiveInternalFrame(f);

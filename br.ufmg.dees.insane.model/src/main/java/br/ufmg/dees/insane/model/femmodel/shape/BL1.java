@@ -41,12 +41,12 @@ public class BL1 extends L2 implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public String getType() {
     return "BL1";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getShapeFunction(double[] g, IMatrix cN) {
 
     double[] lb = new double[2];
@@ -57,7 +57,7 @@ public class BL1 extends L2 implements Serializable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
 
     double[] lb = new double[2];
@@ -68,7 +68,7 @@ public class BL1 extends L2 implements Serializable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb) {
 
     IVector n = new IVector(1);
@@ -79,7 +79,7 @@ public class BL1 extends L2 implements Serializable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN, double[] lb) {
 
     double d1 = 1.0;
@@ -94,7 +94,7 @@ public class BL1 extends L2 implements Serializable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getNaturalNodalCoords() {
 
     IMatrix natCoords = new IMatrix(1, 2);
@@ -111,17 +111,17 @@ public class BL1 extends L2 implements Serializable {
     return 1;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public NaturalCoordsShape getLineShape() {
     return new BL2();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public NaturalCoordsShape getAreaShape() {
     return new BL2();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public NaturalCoordsShape getVolumeShape() {
     return new BL2();
   }

@@ -50,7 +50,7 @@ public class SetDistributionFunctionCommand implements Command {
 
   // *****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     StaticDistributionfunctionsDialog dlg = new StaticDistributionfunctionsDialog(intFrame);
     dlg.setVisible(true);
@@ -58,13 +58,13 @@ public class SetDistributionFunctionCommand implements Command {
 
   // *****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 
   // *****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 

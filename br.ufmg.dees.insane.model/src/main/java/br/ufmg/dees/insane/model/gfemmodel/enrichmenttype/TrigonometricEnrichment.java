@@ -75,17 +75,17 @@ public class TrigonometricEnrichment extends EnrichmentType {
     this.associateFrequency.set(n, frequency);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return label;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLabel(String label) {
     this.label = label;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element) {
 
@@ -142,7 +142,7 @@ public class TrigonometricEnrichment extends EnrichmentType {
     return generalMul;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element) {
 
@@ -200,7 +200,7 @@ public class TrigonometricEnrichment extends EnrichmentType {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfParameters() {
     return this.associateFrequency.size();
   }

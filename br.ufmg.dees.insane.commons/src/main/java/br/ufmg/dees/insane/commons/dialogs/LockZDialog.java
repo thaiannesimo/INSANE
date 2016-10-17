@@ -293,7 +293,7 @@ public class LockZDialog extends JDialog implements ActionListener {
     this.dispose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
     if (((IView) controller.getView()).getViewState().isZLocked()) {
       checkBoxLockZ.setSelected(true);

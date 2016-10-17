@@ -51,7 +51,7 @@ public class GFemAssemblerFlameMatrix extends GFemAssembler {
   public GFemAssemblerFlameMatrix() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getCuu() throws Exception {
     IMatrix kr = new FlameMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -136,7 +136,7 @@ public class GFemAssemblerFlameMatrix extends GFemAssembler {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCuu() throws Exception {
     IMatrix kr = new FlameMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -197,7 +197,7 @@ public class GFemAssemblerFlameMatrix extends GFemAssembler {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalCuu() throws Exception {
     IMatrix kr = new FlameMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();

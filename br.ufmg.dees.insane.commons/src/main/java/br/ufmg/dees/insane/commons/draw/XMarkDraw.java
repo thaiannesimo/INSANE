@@ -86,21 +86,18 @@ public class XMarkDraw extends Draw {
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @param loc
    */
-
   public void setLocation(Point loc) {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Point getLocation() {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getRotatedBounds() {
     return null;
   }

@@ -105,7 +105,7 @@ public class ExtrudedFaceDraw extends Draw {
   // buffer = (Buffer) td.getBuffer();
   // }
 
-  /** {@inheritDoc} */
+  @Override
   public void draw(GL2 gl) {
 
     double t = (Double) face.getValue("Thickness") * 20;
@@ -458,7 +458,6 @@ public class ExtrudedFaceDraw extends Draw {
     return ComputationalGeometry.pointInPolygon(p, shape);
   }
 
-  /** {@inheritDoc} */
   public boolean contains(IPoint3d p) {
     GeneralPath gp = new GeneralPath();
     gp.moveTo(verticesList.get(0).getCoords().getX(), verticesList.get(0).getCoords().getY());
@@ -480,30 +479,30 @@ public class ExtrudedFaceDraw extends Draw {
     return new Rectangle();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Point getLocation() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getOrientation() {
     // TODO Auto-generated method stub
     return 0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getRotatedBounds() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLocation(Point loc) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setOrientation(int orient) {
     // TODO Auto-generated method stub
   }

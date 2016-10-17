@@ -48,7 +48,7 @@ public class PivotSignControl implements SignControl {
     this.cuu = cuu;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getSign() {
     IMatrix matL = new IMatrix(cuu.getNumRow(), cuu.getNumCol());

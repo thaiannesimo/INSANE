@@ -85,7 +85,6 @@ public class HpCloudSolid extends Solid {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
     int nGL = dG.getNumCol();
     IMatrix b = new IMatrix(6, (3 * nGL));

@@ -48,7 +48,7 @@ public class ScaleContourCommand implements Command {
     // this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     // if (((PostpViewStateJOGL) ((IViewJOGL)
     // this.parent.getView()).getViewStateJOGL()).getElementsPlotContoursViewState().isContourOnOff()
@@ -77,12 +77,12 @@ public class ScaleContourCommand implements Command {
     // parent.getView().getDrawingArea().repaint();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

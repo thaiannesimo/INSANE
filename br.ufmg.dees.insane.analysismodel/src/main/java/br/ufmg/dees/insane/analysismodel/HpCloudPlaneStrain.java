@@ -54,7 +54,7 @@ public class HpCloudPlaneStrain extends PlaneStrainMfree {
   }
 
   /** MODIFICADO PARA O HP CLOUD */
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c) {
     int nGL = dG.getNumCol();
     IMatrix b = new IMatrix(4, nGL * 2);
@@ -88,7 +88,6 @@ public class HpCloudPlaneStrain extends PlaneStrainMfree {
     return matrixN;
   }
 
-  // /** {@inheritDoc} */
   // @Override
   // public IMatrix getDualInternalVariablesOperator(IMatrix e) {
   // IMatrix d = new IMatrix(3, 3); //adaptado em 21/03/2015

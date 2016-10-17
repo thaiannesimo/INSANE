@@ -48,7 +48,7 @@ public class ChooseConstitutiveModelCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     ChooseConstitutiveModelDialog dlg = new ChooseConstitutiveModelDialog(intFrame);
     dlg.setVisible(true);

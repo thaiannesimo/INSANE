@@ -111,7 +111,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
     return keys;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void update(Observable o, Object arg) {
     this.hasChanged();

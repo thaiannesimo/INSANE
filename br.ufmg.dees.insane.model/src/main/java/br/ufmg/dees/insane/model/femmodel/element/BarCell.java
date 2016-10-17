@@ -84,7 +84,6 @@ public class BarCell extends Bar {
     this.listOfSegments = listOfSegments;
   }
 
-  /** {@inheritDoc} */
   public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
     ArrayList<ElementNode> incidence = getIncidence();
     ArrayList<Degeneration> deg = this.getDegenerations();

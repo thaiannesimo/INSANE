@@ -57,7 +57,7 @@ public class ShowEdgesLabelCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
 
     this.state = (((IView) this.parent.getView()).getViewState());
@@ -71,12 +71,12 @@ public class ShowEdgesLabelCommand implements Command {
     ((IView) this.parent.getView()).getDrawingArea().recompose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

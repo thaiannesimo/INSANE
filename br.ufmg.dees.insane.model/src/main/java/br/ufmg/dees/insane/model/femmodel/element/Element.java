@@ -1926,12 +1926,10 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   // private TreeSet<MfreeNode> sd;
 
-  /** {@inheritDoc} */
   public MfreeShape getMfreeShape() {
     return mfShape;
   }
 
-  /** {@inheritDoc} */
   public void setMfreeShape(MfreeShape mfShape) {
     this.mfShape = mfShape;
   }
@@ -2143,7 +2141,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
     this.sd = (nodes);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int compareTo(Element x) { // throws ClassCastException {
     // public int compareTo(Object x) throws ClassCastException {
     // return this.getLabel().compareTo(((MfreeNode) x).getLabel());

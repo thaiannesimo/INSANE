@@ -63,12 +63,12 @@ public class ShowElementLoadsCommand implements Command {
     ((IView) parent.getView()).getDrawingArea().recompose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
     // TODO Auto-generated method stub
   }

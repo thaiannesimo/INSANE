@@ -60,7 +60,7 @@ public class ShowAllCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     Color c = new Color(238, 238, 238);
     this.state = (PostpViewState) (((IView) this.parent.getView()).getViewState());
@@ -98,12 +98,12 @@ public class ShowAllCommand implements Command {
     ((IView) this.parent.getView()).getDrawingArea().recompose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

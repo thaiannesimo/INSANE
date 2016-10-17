@@ -80,7 +80,7 @@ public class HardeningLawExponential extends InelasticLaw implements Serializabl
     return parametersDefault;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getInelasticModulus(double e) {
     double dw = InelasticLaw.ZERO;
     double eps = kappa + e;

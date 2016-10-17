@@ -420,12 +420,12 @@ public class GFemElement extends ParametricElement {
     return nodalDualInternalVar;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setParametricElm(Element elm) {
     this.elm = ((ParametricElement) elm);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Element getParametricElm() {
     return this.elm;
   }
@@ -962,7 +962,7 @@ public class GFemElement extends ParametricElement {
     return this.elm.getMPDualInternalVariables(dg, mplabel);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getMPDualInternalVariables(Degeneration dg, String mpLabel, MaterialPoint mp) throws Exception {
     return this.elm.getMPDualInternalVariables(dg, mpLabel, mp);
   }

@@ -70,7 +70,6 @@ public abstract class ReleaseDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       // delta value;
@@ -228,7 +227,6 @@ public abstract class ReleaseDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       // delta value;
@@ -386,7 +384,7 @@ public abstract class ReleaseDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void draw(GL2 gl) {
       // delta value;
       double delta = 2 * ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
@@ -543,7 +541,7 @@ public abstract class ReleaseDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void draw(GL2 gl) {
       // delta value;
       double delta = 2 * ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
@@ -700,7 +698,6 @@ public abstract class ReleaseDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       // delta value;
@@ -858,7 +855,6 @@ public abstract class ReleaseDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       // delta value;
@@ -1016,7 +1012,6 @@ public abstract class ReleaseDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       // delta value;
@@ -1092,7 +1087,6 @@ public abstract class ReleaseDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       // delta value;
@@ -1165,7 +1159,6 @@ public abstract class ReleaseDraw extends Draw {
 
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       // delta value;
@@ -1237,7 +1230,6 @@ public abstract class ReleaseDraw extends Draw {
 
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       // delta value;
@@ -1308,7 +1300,6 @@ public abstract class ReleaseDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       // delta value;
@@ -1381,7 +1372,6 @@ public abstract class ReleaseDraw extends Draw {
       this.setRepresents(represents);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       // delta value;
@@ -1449,35 +1439,35 @@ public abstract class ReleaseDraw extends Draw {
     this.e = e;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Rectangle getBounds() {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Point getLocation() {
 
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getOrientation() {
 
     return 0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getRotatedBounds() {
 
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLocation(Point loc) {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setOrientation(int orient) {
 
   }

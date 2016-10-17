@@ -202,7 +202,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
     this.setElements(elements);
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings("rawtypes")
   protected void printMaterials() {
     boolean exists = false;
@@ -249,7 +249,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings("rawtypes")
   protected void printSections() {
     boolean exists = false;
@@ -299,7 +299,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings("rawtypes")
   protected void printNodes() {
     boolean exists = false;
@@ -349,7 +349,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings("rawtypes")
   protected void printElements() {
     boolean exists = false;
@@ -395,7 +395,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings("rawtypes")
   protected void printRestraints() {
     boolean exists = false;
@@ -445,7 +445,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings("rawtypes")
   protected void printDisplacements() {
     boolean exists = false;
@@ -499,7 +499,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings("rawtypes")
   protected void printReactions() {
     boolean exists = false;
@@ -556,7 +556,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings("rawtypes")
   protected void printForces() {
     boolean exists = false;

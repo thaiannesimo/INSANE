@@ -773,7 +773,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
     return (MeshJOGLController) ((MeshJOGLView) this.getView()).getController();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(Observable arg0, Object arg1) {
     this.getView().getDrawingArea().recompose();
     // this.getModel().setIsModified(true);
@@ -789,12 +789,12 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
     return this.getName();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getModule() {
     return InsaneConstants.MODULE_MESH;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JMenu> getMenuList() {
     ArrayList<JMenu> menus = new ArrayList<JMenu>();
     menus.add(getMenuEdit());
@@ -814,7 +814,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
     return menus;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getNorthToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
@@ -828,7 +828,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
     return tbs;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getEastToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(getToolBarZoom());
@@ -837,7 +837,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
     return tbs;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getWestToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(getToolBarSelect());
@@ -859,7 +859,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
     frame.getItemOpenMesh().setCommand(cmdOpenMesh);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setStateUndoRedo() {
     InsaneInterface frame = ((InsaneInterface) this.getOwner());
     int contUndo = frame.getUndoCmd().getUndoList().size();
@@ -890,7 +890,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
     frame.getStatusBar().getKeyBoardButton().setSelected(false);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
     ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", currentLocale);
@@ -1135,7 +1135,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent evt) {
     // ((NewModelMeshCommand)this.cmdNewModel).setFrame((InsaneInterface)this.getOwner());
     CommandHolder obj = (CommandHolder) evt.getSource();
@@ -2375,43 +2375,43 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
     this.view = view;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameActivated(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameClosed(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameClosing(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameDeactivated(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameDeiconified(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameIconified(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameOpened(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 

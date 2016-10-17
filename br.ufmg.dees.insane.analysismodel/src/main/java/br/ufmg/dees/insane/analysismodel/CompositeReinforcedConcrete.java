@@ -203,7 +203,7 @@ public class CompositeReinforcedConcrete extends CompositAnalysisModel {
     return this.getBondAnalysisModel(bondAnalysisModel).getNumberOfDOF(n);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 
     IMatrix jacobian = new IMatrix(2, 2);

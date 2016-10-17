@@ -85,7 +85,7 @@ public class EdgesComposerCS implements Composable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
     controller.setCrossSection(crossSection);
     edgesList = new ArrayList<LineDraw>();
@@ -168,19 +168,19 @@ public class EdgesComposerCS implements Composable {
 
   } // end of "compose"
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
 
     return EDGES_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     if (visualizable.isSelectable()) {
 
@@ -195,7 +195,7 @@ public class EdgesComposerCS implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     if (visualizable.isSelectable()) {
 
@@ -210,7 +210,7 @@ public class EdgesComposerCS implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
 
     for (int i = 0; i < edgesList.size(); i++) {
@@ -223,7 +223,7 @@ public class EdgesComposerCS implements Composable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
     GL2 gl = drawable.getGL().getGL2();
 
@@ -293,34 +293,33 @@ public class EdgesComposerCS implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return true;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean arg0) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
   public void unSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return visualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable arg0) {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     controller.getSelectedEdgesList().clear();
     da.repaint();
@@ -341,7 +340,7 @@ public class EdgesComposerCS implements Composable {
     this.controller.setCrossSection(crossSection);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     edgesList = new ArrayList<LineDraw>();
   }

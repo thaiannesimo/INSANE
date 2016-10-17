@@ -69,7 +69,7 @@ public class MeshTriangleVisualizable implements Visualizable, Serializable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDefault() {
 
   }

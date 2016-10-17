@@ -395,7 +395,7 @@ public class DrawBuildUpPrattTrussDialog extends JDialog implements ActionListen
     }
   } // end of create
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
 

@@ -51,7 +51,7 @@ public class AboutCommand implements Command {
     this.parent = (InsaneInterface) parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     new AboutDialog(parent);
   }

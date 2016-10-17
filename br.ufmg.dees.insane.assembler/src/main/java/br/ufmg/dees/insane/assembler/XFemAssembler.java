@@ -50,13 +50,13 @@ public class XFemAssembler extends FemAssembler {
   public XFemAssembler() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update() throws Exception {
     super.update();
     this.numberEquations();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void numberEquations() {
     this.setSizeOfXu(0);
     this.setSizeOfXp(0);
@@ -111,7 +111,7 @@ public class XFemAssembler extends FemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -267,7 +267,7 @@ public class XFemAssembler extends FemAssembler {
     return (efv);
   };
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getXu() {
     IVector aux = new IVector(this.getSizeOfXu());
     aux.zero();
@@ -315,7 +315,7 @@ public class XFemAssembler extends FemAssembler {
     return (aux);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getXp() {
     IVector pdv = new IVector(this.getSizeOfXp());
     ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
@@ -370,7 +370,7 @@ public class XFemAssembler extends FemAssembler {
     return (pdv);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getCup() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -430,7 +430,7 @@ public class XFemAssembler extends FemAssembler {
     return (k);
   };
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getNp() {
     IVector pr = new IVector(this.getSizeOfXu());
     ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
@@ -477,7 +477,7 @@ public class XFemAssembler extends FemAssembler {
     return (pr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getEp() {
     IVector efv = new IVector(this.getSizeOfXu());
     efv.zero();
@@ -506,12 +506,11 @@ public class XFemAssembler extends FemAssembler {
     return (efv);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setXu(IVector xu) {
     super.setXu(xu);
   }
 
-  /** {@inheritDoc} */
   public IVector reduceVector(IVector v) {
     int nbOfStdDofs = 0;
     Node node;
@@ -539,7 +538,7 @@ public class XFemAssembler extends FemAssembler {
     return vector;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector setProportionalLoad(double time) throws Exception {
     this.numberEquations();
     return super.setProportionalLoad(time);

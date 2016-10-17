@@ -66,7 +66,6 @@ public abstract class NodalLoadDraw extends Draw {
 
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -193,7 +192,6 @@ public abstract class NodalLoadDraw extends Draw {
       this.setColor(Color.RED);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -320,7 +318,6 @@ public abstract class NodalLoadDraw extends Draw {
       this.setColor(Color.GREEN);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -448,7 +445,6 @@ public abstract class NodalLoadDraw extends Draw {
       this.setColor(Color.BLUE);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -618,7 +614,6 @@ public abstract class NodalLoadDraw extends Draw {
       this.setColor(Color.BLUE);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -787,7 +782,6 @@ public abstract class NodalLoadDraw extends Draw {
       this.setColor(Color.RED);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -956,7 +950,6 @@ public abstract class NodalLoadDraw extends Draw {
       this.setColor(Color.RED);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -1126,7 +1119,6 @@ public abstract class NodalLoadDraw extends Draw {
       this.setColor(Color.GREEN);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
 
@@ -1305,24 +1297,24 @@ public abstract class NodalLoadDraw extends Draw {
     this.vo = vo;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Rectangle getBounds() {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Point getLocation() {
 
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getRotatedBounds() {
 
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLocation(Point loc) {
 
   }

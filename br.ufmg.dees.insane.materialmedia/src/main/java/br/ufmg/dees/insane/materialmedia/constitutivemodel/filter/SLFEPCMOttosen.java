@@ -55,7 +55,7 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor m = this.getInelasticGrad(am, mat, cv);
     Tensor mb = this.getElasticTensor(am, mat, cv).ijklDOTkl(m);
@@ -63,7 +63,7 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     return mb;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = this.getInelasticGrad(am, mat, cv);
     Tensor nb = this.getElasticTensor(am, mat, cv).ijklDOTkl(n);
@@ -396,7 +396,7 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     // strain based
     Tensor m = this.getInelasticGrad(am, mat, cv);
@@ -923,8 +923,6 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
@@ -946,12 +944,12 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 6;
   }
@@ -976,7 +974,7 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     return labels;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     IVector aux = new IVector(getNumHardeningInternalVariables());
     previous.put(SLFEPCMOttosen.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
@@ -1003,7 +1001,7 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFEPCMOttosen.LOADING_FUNCTION, cv.get(SLFEPCMOttosen.LOADING_FUNCTION));
     previous.put(SLFEPCMOttosen.KAPPA, cv.get(SLFEPCMOttosen.KAPPA));

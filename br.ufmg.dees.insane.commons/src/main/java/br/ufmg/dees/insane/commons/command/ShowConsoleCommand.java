@@ -42,7 +42,7 @@ public class ShowConsoleCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     IConsole.initIConsole();
     if (InsaneInterface.getItemShowConsole().isSelected()) {
@@ -53,11 +53,11 @@ public class ShowConsoleCommand implements Command {
     IConsole.getConsole().setVisible(IConsole.isShow());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 

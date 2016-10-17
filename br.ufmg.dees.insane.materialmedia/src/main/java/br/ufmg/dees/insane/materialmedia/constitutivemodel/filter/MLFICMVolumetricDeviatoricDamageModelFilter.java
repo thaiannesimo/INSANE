@@ -82,7 +82,7 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends MLFConstitutive
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     double wvp = (Double) cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_VP);
     double wvn = (Double) cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_VN);
@@ -125,7 +125,7 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends MLFConstitutive
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     double e0 = mat.getMaterialValues(Material.ELASTICITY);
     double v = mat.getMaterialValues(Material.POISSON);
@@ -166,7 +166,7 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends MLFConstitutive
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor strain = (Tensor) cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.STRAIN_TENSOR);
     double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
@@ -215,7 +215,7 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends MLFConstitutive
     return n;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(2);
     double dwpdkp = (Double) cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VP);
@@ -281,7 +281,7 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends MLFConstitutive
     return stress;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
     Tensor strain = new Tensor(2);
@@ -514,12 +514,12 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends MLFConstitutive
     return r;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 9;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 8;
   }

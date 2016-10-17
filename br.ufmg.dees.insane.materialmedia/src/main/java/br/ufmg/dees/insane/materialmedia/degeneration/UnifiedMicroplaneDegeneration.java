@@ -75,7 +75,7 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
   /** The Analysis Model of this Degeneration. */
   public static final String ANALYSIS_MODEL = "ANALYSIS_MODEL";
 
-  /** {@inheritDoc} */
+  @Override
   public Material getMaterial() {
     return material;
   }

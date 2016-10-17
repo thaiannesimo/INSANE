@@ -604,7 +604,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
 
     if (e.getSource() == btnOk) {
@@ -712,7 +712,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void stateChanged(ChangeEvent e) {
   }
 

@@ -83,7 +83,7 @@ public class MLFOCMThemodynamicalForceEPTFilter extends MLFConstitutiveModelFilt
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor secantTensor = new Tensor(4);
 
@@ -114,7 +114,7 @@ public class MLFOCMThemodynamicalForceEPTFilter extends MLFConstitutiveModelFilt
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor strain = new Tensor((Tensor) cv.get(MLFOCMThemodynamicalForceEPTFilter.STRAIN_EIGENVALUES));
     if (strain.getValue(1, 1) < 0) {
@@ -193,7 +193,7 @@ public class MLFOCMThemodynamicalForceEPTFilter extends MLFConstitutiveModelFilt
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor stress = (Tensor) cv.get(MLFOCMThemodynamicalForceEPTFilter.STRESS_EIGENVALUES);
 
@@ -221,7 +221,7 @@ public class MLFOCMThemodynamicalForceEPTFilter extends MLFConstitutiveModelFilt
     return n;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(2);
     double dw1dk1 = (Double) cv.get(MLFOCMThemodynamicalForceEPTFilter.DW_1);
@@ -239,7 +239,7 @@ public class MLFOCMThemodynamicalForceEPTFilter extends MLFConstitutiveModelFilt
     return h;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
     Tensor strain = new Tensor(2);
@@ -423,12 +423,12 @@ public class MLFOCMThemodynamicalForceEPTFilter extends MLFConstitutiveModelFilt
     return mY;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 11;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 13;
   }

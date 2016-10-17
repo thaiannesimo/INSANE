@@ -67,7 +67,7 @@ public class PreStrainVisualizable implements Visualizable, Serializable {
     setDefault();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setDefault() {
     color = Color.BLUE;

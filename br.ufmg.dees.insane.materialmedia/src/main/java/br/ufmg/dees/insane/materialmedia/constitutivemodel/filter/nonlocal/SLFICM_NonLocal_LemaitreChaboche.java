@@ -67,8 +67,6 @@ public class SLFICM_NonLocal_LemaitreChaboche extends SLFICMLemaitreChaboche imp
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,

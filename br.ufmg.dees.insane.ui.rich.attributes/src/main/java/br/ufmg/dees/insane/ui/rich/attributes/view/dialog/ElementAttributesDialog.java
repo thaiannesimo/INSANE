@@ -855,7 +855,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
 
     if (e.getSource() == btnOk) {
@@ -1172,7 +1172,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void stateChanged(ChangeEvent event) {
   }
 

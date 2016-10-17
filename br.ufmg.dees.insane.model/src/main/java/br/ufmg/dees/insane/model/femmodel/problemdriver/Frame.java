@@ -104,7 +104,6 @@ public class Frame extends SolidMech {
     return p;
   }
 
-  /** {@inheritDoc} */
   public IVector getLocalF(Element e) throws Exception {
     IVector p = this.getF(e);
     return this.toOriginalLocal((FrameElement) e, p);

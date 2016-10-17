@@ -60,7 +60,7 @@ public class ShowRestraintsCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void execute() {
     Color c = new Color(238, 238, 238);
@@ -75,13 +75,13 @@ public class ShowRestraintsCommand implements Command {
     ((IView) this.parent.getView()).getDrawingArea().recompose();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void redo() {
 

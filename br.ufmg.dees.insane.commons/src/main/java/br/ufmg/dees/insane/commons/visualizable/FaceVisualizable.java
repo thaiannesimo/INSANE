@@ -86,7 +86,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
     setDefault();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setDefault() {
     color = new Color(143, 143, 143);

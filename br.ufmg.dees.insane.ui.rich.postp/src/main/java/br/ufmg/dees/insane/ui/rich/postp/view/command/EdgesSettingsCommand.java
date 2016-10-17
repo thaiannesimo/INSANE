@@ -53,18 +53,18 @@ public class EdgesSettingsCommand implements Command {
     this.intFrame = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     EdgesSettingsDialog dlg = new EdgesSettingsDialog(this.intFrame, true);
     dlg.setVisible(true);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

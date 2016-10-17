@@ -75,8 +75,6 @@ public class MLFOCM_NonLocal_RotationalSCPlaneStressFilter extends MLFOCMRotatio
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
@@ -85,7 +83,6 @@ public class MLFOCM_NonLocal_RotationalSCPlaneStressFilter extends MLFOCMRotatio
     this.unLoadLaw(e, am, mat, cv, previous);
   }
 
-  @SuppressWarnings("unchecked")
   public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
     ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();

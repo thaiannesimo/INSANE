@@ -44,29 +44,28 @@ public class EmbeddedBond extends AnalysisModel {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   public int getNdf() {
     return 1;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfDOF(int n) {
     return n * this.getNdf();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return "EmbeddedBond";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public StringPointValues getDOFLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("w");
     return spv;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<StringPointValues> getDOFLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
     StringPointValues spv = this.getDOFLabels();
@@ -76,7 +75,7 @@ public class EmbeddedBond extends AnalysisModel {
     return al;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean containsDOFlabel(String d) {
     boolean b = false;
     if (d.trim().equals("w")) {
@@ -85,7 +84,7 @@ public class EmbeddedBond extends AnalysisModel {
     return b;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getDOFindex(String s, int nDOF) {
     if (s.trim().equals("w")) {
       return 2;
@@ -94,12 +93,12 @@ public class EmbeddedBond extends AnalysisModel {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getDominion() {
     return 1;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 
     IMatrix prov = new IMatrix(this.getNumberOfDOF(cN.getNumRow()), this.getNumberOfDOF(cN.getNumRow()));
@@ -107,7 +106,7 @@ public class EmbeddedBond extends AnalysisModel {
     return prov;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 
     IMatrix bB = new IMatrix(1, d.getNumCol());
@@ -117,46 +116,45 @@ public class EmbeddedBond extends AnalysisModel {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     return gps.getArea();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String[] getDualInternalVariablesLabels() {
     String[] dLabels = { "Stress_tauxx" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String[] getInternalVariablesLabels() {
     String[] dLabels = { "wxx" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfInternalVariables() {
     return 1;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfDualInternalVariables() {
     return 1;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(1, 1);
     d.setElement(0, 0, e.getElement(0, 0));
     return d;
   }
 
-  /** {@inheritDoc} */
   public IMatrix getTransformationMatrix(IMatrix angle) {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 
     IMatrix matrixN = new IMatrix(4, this.getNumberOfDOF(n.getSize()));
@@ -180,7 +178,7 @@ public class EmbeddedBond extends AnalysisModel {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getGeometricOperator(IVector n1) {
     IMatrix geoOp = new IMatrix(3, n1.getSize() * 3);
     for (int i = 0; i < (n1.getSize()); i++) {

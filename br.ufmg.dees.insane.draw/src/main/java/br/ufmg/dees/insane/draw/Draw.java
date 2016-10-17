@@ -72,10 +72,10 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public abstract void draw(GL2 gl);
 
-  /** {@inheritDoc} */
+  @Override
   public boolean equals(Object obj) {
     if (this == obj) {
       return true;
@@ -90,7 +90,7 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int hashCode() {
     int hash = 5;
     hash = 21 * hash + (int) this.getAngle();
@@ -115,27 +115,27 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
     return getRotatedBounds().contains(p);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isSelected() {
     return selected;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setSelected(boolean sel) {
     selected = sel;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isSelectable() {
     return selectable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setSelectable(boolean sel) {
     selectable = sel;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Object clone() {
     try {
       Draw d = (Draw) super.clone();
@@ -390,12 +390,12 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
     this.angle = angle;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getOrientation() {
     return orientation;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setOrientation(int orient) {
     this.orientation = orient;
   }

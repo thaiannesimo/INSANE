@@ -61,7 +61,7 @@ public class GaussSelectionCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     this.state = (PostpViewState) (((IView) this.parent.getView()).getViewState());
     this.state.getFaceVisualizable().setSelectable(false);
@@ -78,12 +78,12 @@ public class GaussSelectionCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

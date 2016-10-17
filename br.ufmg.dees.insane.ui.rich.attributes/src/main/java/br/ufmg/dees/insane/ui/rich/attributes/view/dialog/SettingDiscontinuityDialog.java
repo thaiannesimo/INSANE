@@ -491,7 +491,7 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
     comp.setMaximumSize(dim);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
 
     if (e.getSource() == btnApply) {

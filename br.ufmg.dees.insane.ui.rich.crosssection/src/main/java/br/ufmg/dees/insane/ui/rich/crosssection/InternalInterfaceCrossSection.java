@@ -660,7 +660,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getModule() {
     return InsaneConstants.MODULE_CROSSSECTION;
   }
@@ -674,7 +674,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     return properties;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JMenu> getMenuList() {
     ArrayList<JMenu> menus = new ArrayList<JMenu>();
 
@@ -1119,7 +1119,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     return menuSettings;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getNorthToolBarList() {
     // Setting tools
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
@@ -1333,7 +1333,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     return tbs;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getEastToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
@@ -1472,7 +1472,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     return tbs;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getWestToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
@@ -1623,12 +1623,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     return tbs;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setInitialInterface() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setAllLabels(Locale currrentLoc) {
     this.currentLocale = currrentLoc;
     bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
@@ -1980,7 +1980,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     btn.setMaximumSize(dim);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IView getView() {
     return view;
   }
@@ -1992,49 +1992,49 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     this.view = viewGL;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setStateUndoRedo() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameActivated(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameClosed(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameClosing(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameDeactivated(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameDeiconified(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameIconified(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameOpened(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 

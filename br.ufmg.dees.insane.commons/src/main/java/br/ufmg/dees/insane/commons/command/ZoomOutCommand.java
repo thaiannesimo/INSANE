@@ -46,7 +46,7 @@ public class ZoomOutCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     double[] limits = ((IView) parent.getView()).getViewState().getLimits();
     double w = limits[3];

@@ -80,7 +80,7 @@ public class GFemSolid extends Solid implements GFemAnalysisModel {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
     int nGL = dG.getNumCol();
     IMatrix b = new IMatrix(6, (3 * nGL));

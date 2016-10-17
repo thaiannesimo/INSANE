@@ -62,7 +62,7 @@ public class AxisComposer implements Composable {
     this.axisVisualizable = view.getViewState().getAxisVisualizable();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
     // axis = new ArrayList<Draw>();
     // double x, y, z;
@@ -83,7 +83,6 @@ public class AxisComposer implements Composable {
     // axis.add(axisDraw);
   }
 
-  /** {@inheritDoc} */
   public void draw(Graphics2D g) {
     // ListIterator<Draw> pts = axis.listIterator();
     // while (pts.hasNext()) {
@@ -94,11 +93,11 @@ public class AxisComposer implements Composable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
   }
 
@@ -112,60 +111,60 @@ public class AxisComposer implements Composable {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return AxisComposer.AXIS_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return axisVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.axisVisualizable = (AxisVisualizable) visualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
 
   }

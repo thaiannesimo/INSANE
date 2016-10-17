@@ -105,7 +105,7 @@ public class MfreeAssemblerSparse extends MfreeAssembler {
     this.ap = ap;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getCuu() throws Exception {
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       System.out
@@ -189,7 +189,7 @@ public class MfreeAssemblerSparse extends MfreeAssembler {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCuu() throws Exception {
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       System.out.println(
@@ -242,7 +242,7 @@ public class MfreeAssemblerSparse extends MfreeAssembler {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalCuu() throws Exception {
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       System.out.println(
@@ -373,7 +373,7 @@ public class MfreeAssemblerSparse extends MfreeAssembler {
     System.out.println("Set sparse data structure took " + (endTime - startTime) + "ms");
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init() {
     long startTime = System.currentTimeMillis();
 

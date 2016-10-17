@@ -107,7 +107,7 @@ public class LayersComposer implements Composable {
     this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void compose() {
     if (meshVisualizable.isMeshOnOff() && !(this.view.getViewState().isInAction())) {
       if (((PostpController) view.getController()).getVisibleFacesList().size() == 0) {
@@ -219,7 +219,7 @@ public class LayersComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable dr) {
     if (layerVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
       facesDraw(dr);
@@ -438,7 +438,7 @@ public class LayersComposer implements Composable {
     return d;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     Draw draw;
     if (((PostpViewState) view.getViewState()).getFaceVisualizable().isSelectable()) {
@@ -462,7 +462,7 @@ public class LayersComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     ListIterator<Face> fcs = layersMesh.getFacesList().listIterator();
     while (fcs.hasNext()) {
@@ -472,28 +472,28 @@ public class LayersComposer implements Composable {
     this.view.getDrawingArea().recompose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     this.facesDraw = new ArrayList<Draw>();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return layerVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return LayersComposer.FACES_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.layerVisualizable = (LayerVisualizable) visualizable;
   }
@@ -516,32 +516,32 @@ public class LayersComposer implements Composable {
     this.selectedFaces = selectedFaces;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return this.layerVisualizable.isOn();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     this.layerVisualizable.setIsOn(isOn);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     return this.layersMesh;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     this.layersMesh = dataStructure;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     // TODO Auto-generated method stub
   }

@@ -57,7 +57,7 @@ public class CloseAndSaveCommand implements Command {
     this.extension = extension;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     int result = JOptionPane.showConfirmDialog(null, "Do you want to save the model before closing?", "Close",
         JOptionPane.YES_NO_CANCEL_OPTION);

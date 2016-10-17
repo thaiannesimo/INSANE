@@ -300,7 +300,6 @@ public class ShowMaterialInformationDialog extends JDialog {
 
   }
 
-  /** {@inheritDoc} */
   public void actionPerformed(ActionEvent e) {
 
   }

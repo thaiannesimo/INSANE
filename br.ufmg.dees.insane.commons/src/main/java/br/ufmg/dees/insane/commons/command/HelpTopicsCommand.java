@@ -47,7 +47,7 @@ public class HelpTopicsCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     try {
       Desktop desktop = Desktop.getDesktop();
@@ -62,11 +62,11 @@ public class HelpTopicsCommand implements Command {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 

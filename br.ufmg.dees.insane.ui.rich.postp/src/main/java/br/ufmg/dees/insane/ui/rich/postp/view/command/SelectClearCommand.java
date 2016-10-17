@@ -62,7 +62,7 @@ public class SelectClearCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     ((IView) this.parent.getView()).getController().deSelectAll();
     ((IView) this.parent.getView()).getDrawingArea().display();
@@ -83,12 +83,12 @@ public class SelectClearCommand implements Command {
     GeneralInternalInterfacePostp.getDegenerationSelectButton().setBackground(Color.LIGHT_GRAY);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 

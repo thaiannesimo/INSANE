@@ -49,12 +49,12 @@ public class MicroplaneConstModelMicropolarVree extends MicroplaneConstModelMicr
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return "MicroplaneConstModelMicropolarVree";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor mount2TermEuTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     Tensor aux14 = new Tensor(4);
     if ((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN) < mat
@@ -109,7 +109,7 @@ public class MicroplaneConstModelMicropolarVree extends MicroplaneConstModelMicr
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor mountEPhiTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     Tensor aux15 = new Tensor(4);
     if ((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_CURVATURE) < mat

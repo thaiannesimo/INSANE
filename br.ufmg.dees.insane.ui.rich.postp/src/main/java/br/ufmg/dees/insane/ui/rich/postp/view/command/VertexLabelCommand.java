@@ -51,7 +51,7 @@ public class VertexLabelCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void execute() {
     if (((PostpViewState) ((IView) this.parent.getView()).getViewState()).getVertexVisualizable().isLabelOn()) {
@@ -62,13 +62,13 @@ public class VertexLabelCommand implements Command {
     ((IView) this.parent.getView()).getDrawingArea().recompose();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void redo() {
 

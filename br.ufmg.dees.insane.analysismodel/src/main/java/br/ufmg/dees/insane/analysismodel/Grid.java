@@ -206,7 +206,6 @@ public class Grid extends FrameElmAnalysis {
     return t;
   }
 
-  // /** {@inheritDoc} */
   // @Override
   // public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
   // //Calculating element length, cos and sin

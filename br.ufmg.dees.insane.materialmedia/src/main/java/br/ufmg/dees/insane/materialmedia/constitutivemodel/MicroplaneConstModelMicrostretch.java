@@ -135,21 +135,21 @@ public abstract class MicroplaneConstModelMicrostretch extends MicroplaneConstMo
   /** The value of used zero to verify the loading. */
   private final double zero = 1.0e-10;
 
-  /** {@inheritDoc} */
+  @Override
   public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
     if (!(am instanceof MicroplanePointMicrostretch)) {
       throw new ContinuousPointModelNotValid(this.getLabel() + " and " + am.getLabel());
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof StretchPolarMicroplaneDamage)) {
       throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector mountDualInternalVariableVector(IVector et, ContinuousPointModel am, Material mat,
       HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.check(am, mat);
@@ -161,7 +161,7 @@ public abstract class MicroplaneConstModelMicrostretch extends MicroplaneConstMo
     return ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public abstract String getLabel();
 
   /**
@@ -319,13 +319,13 @@ public abstract class MicroplaneConstModelMicrostretch extends MicroplaneConstMo
     cv.put(MicroplaneConstModelMicrostretch.EMICROFORCE_SECANT, csMICROFORCE);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
     this.check(am, mat);
     return (am.getDualInternalVariablesOperator(mat.getPs()));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am,
       Material mat) {
     try {
@@ -372,7 +372,7 @@ public abstract class MicroplaneConstModelMicrostretch extends MicroplaneConstMo
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(MicroplaneConstModelMicrostretch.STRAINS, cv.get(MicroplaneConstModelMicrostretch.STRAINS));
     previous.put(MicroplaneConstModelMicrostretch.KMIC_STRAIN, cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN));
@@ -388,12 +388,12 @@ public abstract class MicroplaneConstModelMicrostretch extends MicroplaneConstMo
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 20;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 7;
   }
@@ -613,7 +613,7 @@ public abstract class MicroplaneConstModelMicrostretch extends MicroplaneConstMo
     ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(15, microforce);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof LineStretch || am instanceof StretchPolarPlaneStrainMicroplane
         || am instanceof StretchPolarPlaneStressMicroplane) {

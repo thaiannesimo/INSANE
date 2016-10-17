@@ -114,7 +114,7 @@ public class FEMAnalysis implements Observer {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(Observable arg0, Object arg1) {
 
     String label = modelId2;

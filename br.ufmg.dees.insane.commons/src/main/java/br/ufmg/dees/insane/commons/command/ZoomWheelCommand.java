@@ -46,7 +46,7 @@ public class ZoomWheelCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     // ((IViewJOGL)this.parent.getView()).getViewStateJOGL().setInAction(true);
     if (((IView) parent.getView()).getDrawingArea().isDistort()) {
@@ -95,11 +95,11 @@ public class ZoomWheelCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 }

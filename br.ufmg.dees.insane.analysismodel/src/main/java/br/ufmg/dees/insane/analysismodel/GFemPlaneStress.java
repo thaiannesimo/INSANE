@@ -52,7 +52,7 @@ public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
   }
 
   /** MODIFICADO PARA GL */
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
     int nGL = dG.getNumCol();
     IMatrix b = new IMatrix(3, nGL * 2);
@@ -98,14 +98,13 @@ public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix matrixT = new IMatrix(dl.getNumCol() * 2, dl.getNumCol() * 2);
     matrixT.setIdentity();
     return matrixT;
   }
 
-  // /** {@inheritDoc} */
   // @Override
   // public StringPointValues getDOFLabels() {
   // StringPointValues spv = new StringPointValues();
@@ -115,7 +114,6 @@ public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
   // return spv;
   // }
   //
-  // /** {@inheritDoc} */
   // @Override
   // public ArrayList<StringPointValues> getDOFLabels(int n) {
   // ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();

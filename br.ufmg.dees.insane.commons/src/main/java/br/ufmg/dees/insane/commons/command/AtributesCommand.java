@@ -48,16 +48,16 @@ public class AtributesCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     parent.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 

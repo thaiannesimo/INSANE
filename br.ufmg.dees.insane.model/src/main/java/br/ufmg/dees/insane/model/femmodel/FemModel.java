@@ -45,7 +45,7 @@ public class FemModel extends Model implements java.io.Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public void init() {
     this.initKeys();
     ListIterator<Node> i = this.getNodesList().listIterator();
@@ -81,11 +81,11 @@ public class FemModel extends Model implements java.io.Serializable {
     Node.setNodeLabels(Node.COEFFICIENTS_C, this.getProblemDriver().getCoefficientCLabel());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void clean() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void cleanResults() {
     ListIterator<Node> i = this.getNodesList().listIterator();
     while (i.hasNext()) {
@@ -94,7 +94,7 @@ public class FemModel extends Model implements java.io.Serializable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update() throws Exception {
     this.setChanged();
     this.hasChanged();

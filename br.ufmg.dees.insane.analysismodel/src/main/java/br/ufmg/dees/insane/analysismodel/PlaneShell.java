@@ -408,7 +408,7 @@ public abstract class PlaneShell extends AnalysisModel {
     return 6 * n;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
     int i = 0;
     int j = 1;

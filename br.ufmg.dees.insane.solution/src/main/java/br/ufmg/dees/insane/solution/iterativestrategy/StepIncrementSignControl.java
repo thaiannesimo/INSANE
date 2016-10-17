@@ -52,7 +52,7 @@ public class StepIncrementSignControl implements SignControl {
     this.stepIncX = stepIncX;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getSign() {
     IVector xp = this.step.getDxp();

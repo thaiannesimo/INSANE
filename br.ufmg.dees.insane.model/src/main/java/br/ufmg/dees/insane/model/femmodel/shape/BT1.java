@@ -41,12 +41,12 @@ public class BT1 extends BT3 implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public String getType() {
     return "BT1";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getShapeFunction(double[] g, IMatrix cN) {
 
     IVector n = new IVector(1);
@@ -57,34 +57,34 @@ public class BT1 extends BT3 implements Serializable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb) {
 
     return getShapeFunction(g, cN);
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfNodes() {
     return 1;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public NaturalCoordsShape getLineShape() {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public NaturalCoordsShape getAreaShape() {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public NaturalCoordsShape getVolumeShape() {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfNaturalCoords() {
     return 2;
   }

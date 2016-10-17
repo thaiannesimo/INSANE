@@ -634,7 +634,7 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
     this.dispose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
 

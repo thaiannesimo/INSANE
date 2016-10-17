@@ -139,7 +139,7 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
     return "Framed Static Linear Analysis";
   }
 
-  /** {@inheritDoc} */
+  @Override
   protected ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE() {
     ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
     anlModelList.add(new PlaneFrame());

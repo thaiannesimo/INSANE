@@ -65,8 +65,6 @@ public class MLFICM_NonLocal_VolumetricDamageModelFilter extends MLFICMVolumetri
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,

@@ -98,7 +98,6 @@ public abstract class ThinPlateElement extends Element {
     return (((PrescribedDegeneration) this.getDegenerations().get(0)).getThickness());
   }
 
-  /** {@inheritDoc} */
   public double getYoungsModulus() {
     Material mat = (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial());
     return mat.getPs().getElement(0, 0);

@@ -160,7 +160,7 @@ public class ExtensionFileFilter extends FileFilter {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean accept(File f) {
     if (f != null) {
       if (f.isDirectory()) {
@@ -217,7 +217,7 @@ public class ExtensionFileFilter extends FileFilter {
     fullDescription = null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getDescription() {
     if (fullDescription == null) {
       if (description == null || isExtensionListInDescription()) {

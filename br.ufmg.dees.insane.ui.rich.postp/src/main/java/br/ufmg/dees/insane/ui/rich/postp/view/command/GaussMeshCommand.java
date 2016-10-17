@@ -50,7 +50,7 @@ public class GaussMeshCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     if (((PostpViewState) ((IView) this.parent.getView()).getViewState()).getDegenerationVisualizable().isMeshOn()) {
       ((PostpViewState) ((IView) this.parent.getView()).getViewState()).getDegenerationVisualizable().setMeshOn(false);
@@ -64,12 +64,12 @@ public class GaussMeshCommand implements Command {
     parent.getView().getDrawingArea().display();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 

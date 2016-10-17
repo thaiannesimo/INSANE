@@ -177,7 +177,6 @@ public class StatusBar extends JPanel implements InterfaceComponent {
   }
 
   /*
-   * @inheritDoc(non-Javadoc)
    * 
    * @see
    * br.ufmg.dees.insane.commons.view.InterfaceComponent#setAllLabels(java.util.

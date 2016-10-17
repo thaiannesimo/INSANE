@@ -36,7 +36,7 @@ public class FlatShellCKZ extends CKZ implements FlatShellShape {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public String getType() {
     return FlatShellCKZ.class.getSimpleName();
   }

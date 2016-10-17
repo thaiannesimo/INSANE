@@ -51,7 +51,7 @@ public class FaceStateVisualizable extends FaceVisualizable implements Visualiza
     setDefault();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDefault() {
     this.setColor(new Color(0, 51, 102));
     this.setLabel("");

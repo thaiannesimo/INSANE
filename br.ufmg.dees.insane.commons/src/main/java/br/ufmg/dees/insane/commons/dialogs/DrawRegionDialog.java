@@ -799,7 +799,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 
   // *************************************************************************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
   }
 

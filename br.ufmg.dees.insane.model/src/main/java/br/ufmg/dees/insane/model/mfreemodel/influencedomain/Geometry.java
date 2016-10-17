@@ -87,12 +87,10 @@ public abstract class Geometry {
   // return this.center;
   // }
   //
-  /** {@inheritDoc} */
   public void setWeightFunction(WeightFunction weightFunction) {
     this.wf = weightFunction;
   }
 
-  /** {@inheritDoc} */
   public WeightFunction getWeightFunction() {
     return this.wf;
   }

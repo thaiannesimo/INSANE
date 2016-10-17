@@ -55,7 +55,7 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     double e0 = mat.getMaterialValues(PseudoRankineDamage.ELASTICITY);
     double v = mat.getMaterialValues(PseudoRankineDamage.POISSON);
@@ -79,7 +79,7 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor m = this.getStiffnessInelasticGrad(am, mat, cv);
     // m.scale(-1.0);
@@ -87,14 +87,14 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = this.getStiffnessInelasticGrad(am, mat, cv);
     // return this.getSecantTensor(am, mat, cv).ijklDOTkl(n);
     return n;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getStiffnessInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     double e0 = mat.getMaterialValues(PseudoRankineDamage.ELASTICITY);
     double v = mat.getMaterialValues(PseudoRankineDamage.POISSON);
@@ -170,12 +170,12 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
     return fGrad;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     return (Tensor) cv.get(SLFOCMPseudoRankinePlaneStress.HARDENING_SOFTENING_MOD);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor computeHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = this.getFGrad(am, mat, cv);
     Tensor m = this.getFGrad(am, mat, cv);
@@ -366,7 +366,7 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
     return effStrain;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) {
     Tensor strainTensor = new Tensor(2);
@@ -581,17 +581,17 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
     cv.put(SLFOCMPseudoRankinePlaneStress.INTEGRITY_TENSOR, i);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 5;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 9;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     double e0 = mat.getMaterialValues(Material.ELASTICITY);
     double ft = mat.getMaterialValues(FractureMechanicsBasedMaterials.F_T);
@@ -635,7 +635,7 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFOCMPseudoRankinePlaneStress.LOADING_FUNCTION,
         cv.get(SLFOCMPseudoRankinePlaneStress.LOADING_FUNCTION));

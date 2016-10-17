@@ -60,7 +60,7 @@ public class HeatTransferPd extends Parametric {
     return "HeatTransferPD";
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings("unchecked")
   public IMatrix getC(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -264,7 +264,7 @@ public class HeatTransferPd extends Parametric {
     return "ThermalFlux";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof HeatTransferAM) {
       return true;

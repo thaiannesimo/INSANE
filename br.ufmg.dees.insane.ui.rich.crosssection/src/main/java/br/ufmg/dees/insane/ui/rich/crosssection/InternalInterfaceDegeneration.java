@@ -154,7 +154,7 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
     frame.getItemOpenGeometry().setCommand(cmdOpen);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JMenu> getMenuList() {
     ArrayList<JMenu> menus = new ArrayList<JMenu>();
     menus = super.getMenuList();
@@ -203,7 +203,7 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
     return menuDrawB;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getNorthToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(getToolBarFile());
@@ -265,11 +265,6 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
     return drawBToolBar;
   }
 
-  /**
-   * Makes the ToolBar Xml with its components. {@inheritDoc}
-   * 
-   * @return fileToolBar
-   */
   @Override
   public JToolBar getToolBarFile() {
     fileToolBar.removeAll();
@@ -296,7 +291,7 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
     return fileToolBar;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setAllLabels(Locale currentLoc) {
     super.setAllLabels(currentLoc);
 

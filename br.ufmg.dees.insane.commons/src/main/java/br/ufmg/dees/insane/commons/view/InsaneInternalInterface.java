@@ -41,7 +41,7 @@ public abstract class InsaneInternalInterface extends InternalInterface {
   private String path = System.getProperty("user.home");
   private String modelName = "Model";
 
-  /** {@inheritDoc} */
+  @Override
   public void updateOwner() {
     super.updateOwner();
 

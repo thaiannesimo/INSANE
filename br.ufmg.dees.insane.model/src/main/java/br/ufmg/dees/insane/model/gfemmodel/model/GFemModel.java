@@ -112,7 +112,7 @@ public class GFemModel extends FemModel {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init() {
     this.initKeys();
 
@@ -124,7 +124,7 @@ public class GFemModel extends FemModel {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update() throws Exception {
     super.update();
     if (withCrackPropagation) {

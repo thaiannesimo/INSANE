@@ -57,7 +57,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
     Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMMazarsLemaitre.STRAIN_TENSOR)));
@@ -66,7 +66,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor strainTensor = new Tensor((Tensor) cv.get(SLFICMMazarsLemaitre.STRAIN_TENSOR));
     double eqvs = (Double) cv.get(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN);
@@ -79,7 +79,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
     return n;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(0);
     double dwdk = ((Double) cv.get(SLFICMMazarsLemaitre.TDAMAGE));
@@ -98,8 +98,6 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
@@ -186,12 +184,12 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 5;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 9;
   }
@@ -209,7 +207,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
     return labels;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     previous.put(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN, new Double(0.0));
     previous.put(SLFICMMazarsLemaitre.SDAMAGE, new Double(0.0));
@@ -237,7 +235,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN, cv.get(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN));
     previous.put(SLFICMMazarsLemaitre.SDAMAGE, cv.get(SLFICMMazarsLemaitre.SDAMAGE));

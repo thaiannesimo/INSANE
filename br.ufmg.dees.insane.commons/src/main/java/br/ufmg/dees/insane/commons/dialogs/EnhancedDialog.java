@@ -91,10 +91,8 @@ public abstract class EnhancedDialog extends JDialog {
     init();
   }
 
-  /** {@inheritDoc} */
   public abstract void ok();
 
-  /** {@inheritDoc} */
   public abstract void cancel();
 
   /**
@@ -117,12 +115,12 @@ public abstract class EnhancedDialog extends JDialog {
    */
   class ContainerHandler extends ContainerAdapter {
 
-    /** {@inheritDoc} */
+    @Override
     public void componentAdded(ContainerEvent evt) {
       componentAdded(evt.getChild());
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void componentRemoved(ContainerEvent evt) {
       componentRemoved(evt.getChild());
     }
@@ -168,7 +166,7 @@ public abstract class EnhancedDialog extends JDialog {
    */
   class KeyHandler extends KeyAdapter {
 
-    /** {@inheritDoc} */
+    @Override
     @SuppressWarnings("unchecked")
     public void keyPressed(KeyEvent evt) {
       if (evt.isConsumed()) {
@@ -205,7 +203,7 @@ public abstract class EnhancedDialog extends JDialog {
    */
   class WindowHandler extends WindowAdapter {
 
-    /** {@inheritDoc} */
+    @Override
     public void windowClosing(WindowEvent evt) {
       cancel();
     }

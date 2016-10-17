@@ -404,7 +404,7 @@ public class DrawBuildUpRPrattTrussDialog extends JDialog implements ActionListe
     }
   } // end of create
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
 

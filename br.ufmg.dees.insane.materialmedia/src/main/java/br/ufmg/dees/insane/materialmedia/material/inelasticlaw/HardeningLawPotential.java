@@ -92,7 +92,7 @@ public class HardeningLawPotential extends InelasticLaw implements Serializable 
     return parametersDefault;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getInelasticModulus(double e) {
     double dw = InelasticLaw.ZERO;
     double eps = k0 + e;

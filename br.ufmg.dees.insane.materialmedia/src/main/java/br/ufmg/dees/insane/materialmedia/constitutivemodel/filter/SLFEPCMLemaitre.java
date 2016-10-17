@@ -523,8 +523,6 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   @Override

@@ -91,12 +91,11 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     super();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return "CohesiveCrackConstModel";
   }
 
-  /** {@inheritDoc} */
   public IMatrix mountC(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     if ((Boolean) cv.get(CohesiveCrackConstModel.ISLOADING)) {
       return this.mountCt(e, am, mat, cv);
@@ -109,7 +108,6 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     }
   }
 
-  /** {@inheritDoc} */
   public IMatrix mountCt(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     IMatrix t = new IMatrix(2, 2);
     double gf = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
@@ -124,7 +122,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     return t;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     IMatrix t = new IMatrix(2, 2);
     double gf = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
@@ -138,7 +136,6 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     return t;
   }
 
-  /** {@inheritDoc} */
   public IMatrix mountCelastic(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     IMatrix t = new IMatrix(2, 2);
     // double a = Double.MAX_VALUE;
@@ -151,33 +148,30 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     return t;
   }
 
-  /** {@inheritDoc} */
   public IMatrix mountCglobalsecant(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
     return null;
   }
 
-  /** {@inheritDoc} */
   public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
     return null;
   }
 
-  /** {@inheritDoc} */
   public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat,
       HashMap<Object, Object> cv) {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> pr) {
     IVector t = new IVector(2);
@@ -254,12 +248,12 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     return t;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am,
       Material mat) {
 
@@ -444,7 +438,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     return (ConcreteCohesiveCrack) cv.get(CohesiveCrackConstModel.MATERIAL);
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings({ "unchecked", "rawtypes" })
   public void update(HashMap previous, HashMap vm) {
     double currentKapa = this.getKapa(vm);
@@ -475,7 +469,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings({ "unchecked", "rawtypes" })
   public void init(HashMap previous, HashMap cv, AnalysisModel am, Material mat) {
     try {
@@ -504,7 +498,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     cv.put(CohesiveCrackConstModel.HAVECHANGED, new Integer(0));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isCombinable(AnalysisModel a) {
     if (a instanceof PlaneStrain || a instanceof PlaneStress || a instanceof Axisymmetric || a instanceof Line_1D
         || a instanceof Line_2D || a instanceof Line_3D || a instanceof Solid) {

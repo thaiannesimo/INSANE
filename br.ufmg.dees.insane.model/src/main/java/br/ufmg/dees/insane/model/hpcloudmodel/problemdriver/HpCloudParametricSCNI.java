@@ -139,8 +139,6 @@ public class HpCloudParametricSCNI extends HpCloudParametric {
     return e1;
   }
 
-  /** {@inheritDoc} */
-  // @SuppressWarnings("unchecked")
   @Override
   public IVector getF(Element e) throws Exception {
     return null;

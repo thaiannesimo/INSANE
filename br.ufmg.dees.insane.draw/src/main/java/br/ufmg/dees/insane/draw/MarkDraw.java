@@ -109,7 +109,7 @@ public class MarkDraw extends Draw {
     this.scaleY = scaleY;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void draw(GL2 gl) {
     double deltaX = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit() * size * scaleX;
     double deltaY = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit() * size * scaleY;
@@ -297,8 +297,6 @@ public class MarkDraw extends Draw {
     return shape.contains(p);
   }
 
-  /** {@inheritDoc} */
-
   public boolean contains(IPoint3d p) {
     boolean control = false;
 
@@ -324,36 +322,36 @@ public class MarkDraw extends Draw {
     return control;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Rectangle getBounds() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Point getLocation() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getOrientation() {
     // TODO Auto-generated method stub
     return 0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getRotatedBounds() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLocation(Point loc) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setOrientation(int orient) {
     // TODO Auto-generated method stub
   }
@@ -394,82 +392,76 @@ public class MarkDraw extends Draw {
     this.point = point;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isSelected() {
     return isSelected;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setSelected(boolean isSelected) {
     this.isSelected = isSelected;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return label;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLabel(String label) {
     this.label = label;
   }
 
-  /** {@inheritDoc} */
   public byte getLabelPlace() {
     return labelPlace;
   }
 
-  /** {@inheritDoc} */
   public void setLabelPlace(byte labelPlace) {
     this.labelPlace = labelPlace;
   }
 
-  /** {@inheritDoc} */
   public int getFontSize() {
     return fontSize;
   }
 
-  /** {@inheritDoc} */
   public void setFontSize(int fontSize) {
     this.fontSize = fontSize;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getFont() {
     return font;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setFont(String font) {
     this.font = font;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Color getLabelColor() {
     return labelColor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLabelColor(Color labelColor) {
     this.labelColor = labelColor;
   }
 
-  /** {@inheritDoc} */
   public Color getMarkColor() {
     return markColor;
   }
 
-  /** {@inheritDoc} */
   public void setMarkColor(Color markColor) {
     this.markColor = markColor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isLabelOn() {
     return labelOn;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLabelOn(boolean labelOn) {
     this.labelOn = labelOn;
   }

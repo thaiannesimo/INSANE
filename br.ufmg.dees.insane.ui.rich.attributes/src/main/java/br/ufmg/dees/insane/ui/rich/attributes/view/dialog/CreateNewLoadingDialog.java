@@ -218,7 +218,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 
   // ****************************************************************************
 
-  /** {@inheritDoc} */
+  @Override
   public String getName() {
     return this.txtfName.getText();
   }

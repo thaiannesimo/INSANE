@@ -103,7 +103,7 @@ public class GFemAssemblerSparse extends GFemAssembler {
     this.ap = ap;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getCuu() throws Exception {
     IMatrix kr = new SparseMatrix(this.getAp(), this.getAi());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -188,7 +188,7 @@ public class GFemAssemblerSparse extends GFemAssembler {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalCuu() throws Exception {
     IMatrix kr = new SparseMatrix(this.getAp(), this.getAi());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -249,7 +249,7 @@ public class GFemAssemblerSparse extends GFemAssembler {
     return (kr);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTotalCuu() throws Exception {
     IMatrix kr = new SparseMatrix(this.getAp(), this.getAi());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -389,7 +389,7 @@ public class GFemAssemblerSparse extends GFemAssembler {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void initEquations() {
     this.setSizeOfX(0);
     this.setSizeOfXu(0);
@@ -406,7 +406,7 @@ public class GFemAssemblerSparse extends GFemAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init() {
     long startTime = System.currentTimeMillis();
 

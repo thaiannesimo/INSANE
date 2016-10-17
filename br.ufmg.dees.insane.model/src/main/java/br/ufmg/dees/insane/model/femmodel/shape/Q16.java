@@ -280,7 +280,7 @@ public class Q16 extends NCSQuadrilateral implements Serializable {
     return 16;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfNaturalCoords() {
     return 2;
   }

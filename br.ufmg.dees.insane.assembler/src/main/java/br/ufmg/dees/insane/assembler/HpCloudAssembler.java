@@ -85,7 +85,7 @@ public class HpCloudAssembler extends MfreeAssembler {
    */
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public void numberEquations() {
     initEquations();
     Node node;
@@ -132,7 +132,7 @@ public class HpCloudAssembler extends MfreeAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void initEquations() {
     this.setSizeOfX(0);
     this.setSizeOfXu(0);
@@ -226,7 +226,7 @@ public class HpCloudAssembler extends MfreeAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   protected int[] getElementEquations(Element e) {
     // private int[] getElementEquations(Element e) {
     int[] equations = new int[e.getNumberOfDegreesOfFreedom()];
@@ -258,7 +258,7 @@ public class HpCloudAssembler extends MfreeAssembler {
     return equations;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void assignInitialState() {
 
     Iterator<MfreeNode> iteratorNode = ((HpCloudModel) getModel()).getMfreeNodesList().iterator();
@@ -622,7 +622,7 @@ public class HpCloudAssembler extends MfreeAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setXu(IVector xu) {
     IVector u = this.getXuFromMLS(xu);
     MfreeNode node;
@@ -687,7 +687,7 @@ public class HpCloudAssembler extends MfreeAssembler {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getXuFromMLS(IVector xu) {
     // int equacoesContorno = xu.getSize() - Math.abs(this.getSizeOfXu() -
     // ((HpCloudModel)
@@ -977,7 +977,7 @@ public class HpCloudAssembler extends MfreeAssembler {
     return equations;
   }
 
-  /** {@inheritDoc} */
+  @Override
   // @Override
   public IMatrix getCuu() throws Exception {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
@@ -1219,7 +1219,7 @@ public class HpCloudAssembler extends MfreeAssembler {
     return kpm;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public IVector getXu() {
     IVector aux = new IVector(this.getSizeOfXu());
@@ -1379,7 +1379,7 @@ public class HpCloudAssembler extends MfreeAssembler {
     this.cuuEnergyStrain = cuuEnergyStrain;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getFp() throws Exception {
     IVector efv = new IVector(this.getSizeOfXu());
     efv.zero();

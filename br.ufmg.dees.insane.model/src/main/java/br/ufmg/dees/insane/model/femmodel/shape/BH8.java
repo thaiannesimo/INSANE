@@ -41,24 +41,24 @@ public class BH8 extends H8 implements SubElementable, Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public String getType() {
     return "BH8";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getNaturalNodalCoords(double[] lb) {
 
     return getNaturalNodalCoords();
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getSubElementShape() {
     return new BH8();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double[] getNaturalCoordsArrayToMakeSubElements(int n, double[] lb) {
 
     double[] ds = lb.clone();
@@ -69,7 +69,7 @@ public class BH8 extends H8 implements SubElementable, Serializable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getSubElementsNodesNaturalCoordinates(int n, double[] lb) {
 
     ArrayList<double[][]> elmsNaturalCoords = new ArrayList<double[][]>();
@@ -150,12 +150,12 @@ public class BH8 extends H8 implements SubElementable, Serializable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getBoundaryShape() {
     return new BQ4();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinates(int n, double[] lb) {
 
     ArrayList<double[][]> oBoundary = new ArrayList<double[][]>();
@@ -171,13 +171,13 @@ public class BH8 extends H8 implements SubElementable, Serializable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForConstElem() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinatesForConstElem() {
     // TODO Auto-generated method stub
     return null;

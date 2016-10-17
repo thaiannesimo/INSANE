@@ -256,7 +256,6 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
     return w;
   }
 
-  /** {@inheritDoc} */
   public double getDamageS(double eps, double alpha, double betha, double ko) {
     double w = 0;
 
@@ -280,7 +279,6 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
     return w;
   }
 
-  /** {@inheritDoc} */
   public double getDamageT(double eps, double alpha, double betha, double ko) {
     double w = 0;
 
@@ -319,12 +317,10 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
     return ZERO;
   }
 
-  /** {@inheritDoc} */
   public HashMap<String, Object> getVariables() {
     return variables;
   }
 
-  /** {@inheritDoc} */
   public void setVariables(HashMap<String, Object> variables) {
     this.variables = variables;
   }

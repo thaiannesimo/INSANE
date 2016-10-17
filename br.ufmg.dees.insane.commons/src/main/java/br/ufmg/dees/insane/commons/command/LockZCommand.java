@@ -46,7 +46,7 @@ public class LockZCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     LockZDialog dlg = new LockZDialog(intFrame, false);
     dlg.setVisible(true);

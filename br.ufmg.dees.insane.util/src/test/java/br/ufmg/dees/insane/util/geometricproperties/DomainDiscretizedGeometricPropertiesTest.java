@@ -186,9 +186,6 @@ public class DomainDiscretizedGeometricPropertiesTest extends TestCase {
   private IGeometricPoint gpt7;
   private IGeometricPoint gpt8;
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   protected void setUp() throws Exception {
     volume1 = new IVolume(1, 1, 1);

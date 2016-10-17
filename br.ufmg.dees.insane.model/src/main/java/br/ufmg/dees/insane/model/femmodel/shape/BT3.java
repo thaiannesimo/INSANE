@@ -42,19 +42,19 @@ public class BT3 extends NCSTriangular implements SubElementable, Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public String getType() {
     return "BT3";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
 
     return getDerivedShapeFunction(g, cN, new double[] { 0.0, 0.0, 0.0 });
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb) {
 
     return getShapeFunction(g, lb);
@@ -79,7 +79,6 @@ public class BT3 extends NCSTriangular implements SubElementable, Serializable {
     return (n);
   }
 
-  /** {@inheritDoc} */
   public IVector getShapeFunction(double[] g, double[] lb) {
 
     double xi1 = g[0];
@@ -101,7 +100,7 @@ public class BT3 extends NCSTriangular implements SubElementable, Serializable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN, double[] lb) {
 
     double d1 = lb[0];
@@ -126,22 +125,21 @@ public class BT3 extends NCSTriangular implements SubElementable, Serializable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getSubElementShape() {
     return new BT3();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getBoundaryShape() {
     return new BL2();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfNaturalCoords() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   public ArrayList<IMatrix> getListOfSubElementsTransformationMatrices(int n, double[] lb) {
 
     // This method creates transformation matrices for subelements in regular
@@ -216,7 +214,7 @@ public class BT3 extends NCSTriangular implements SubElementable, Serializable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getNaturalNodalCoords() {
     IMatrix natCoords = new IMatrix(2, 3);
 
@@ -233,7 +231,7 @@ public class BT3 extends NCSTriangular implements SubElementable, Serializable {
     return natCoords;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getNaturalNodalCoords(double[] lb) {
     return getNaturalNodalCoords();
   }
@@ -250,48 +248,48 @@ public class BT3 extends NCSTriangular implements SubElementable, Serializable {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfNodes() {
     return 3;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public NaturalCoordsShape getLineShape() {
     return new BL2();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public NaturalCoordsShape getAreaShape() {
     return new BT3();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public NaturalCoordsShape getVolumeShape() {
     return new BT3();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double[] getNaturalCoordsArrayToMakeSubElements(int n, double[] lb) {
     throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getSubElementsNodesNaturalCoordinates(int n, double[] lb) {
     throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinates(int n, double[] lb) {
     throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForConstElem() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinatesForConstElem() {
     // TODO Auto-generated method stub
     return null;

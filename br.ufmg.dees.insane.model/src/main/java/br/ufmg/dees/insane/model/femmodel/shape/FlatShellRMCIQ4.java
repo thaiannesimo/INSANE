@@ -36,7 +36,7 @@ public class FlatShellRMCIQ4 extends Q4 implements FlatShellShape {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public String getType() {
     return FlatShellRMCIQ4.class.getSimpleName();
   }

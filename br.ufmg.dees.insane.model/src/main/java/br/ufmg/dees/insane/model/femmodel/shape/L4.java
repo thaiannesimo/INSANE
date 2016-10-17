@@ -132,7 +132,7 @@ public class L4 extends NCSUnidimensional implements Serializable {
     return 4;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfNaturalCoords() {
     return 1;
   }

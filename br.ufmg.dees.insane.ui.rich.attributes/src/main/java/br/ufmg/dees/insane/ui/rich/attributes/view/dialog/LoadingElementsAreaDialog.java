@@ -356,7 +356,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
     comp.setMaximumSize(dim);
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings({ "rawtypes", "unchecked" })
   public void actionPerformed(ActionEvent e) {
 
@@ -589,7 +589,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
     this.areaLoadID = areaLoadID;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void stateChanged(ChangeEvent e) {
   }
 

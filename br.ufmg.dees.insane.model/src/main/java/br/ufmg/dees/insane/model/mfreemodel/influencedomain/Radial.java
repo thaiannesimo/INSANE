@@ -71,17 +71,17 @@ public abstract class Radial extends Geometry implements InfluenceDomain {
     this.radius = r;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLabel(String label) {
     this.label = label;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return this.label;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getPointWeight(IPoint3d x, MfreeNode center) {
     // double radius = getRadius();
     // double[] b = x.getCoords();
@@ -103,7 +103,7 @@ public abstract class Radial extends Geometry implements InfluenceDomain {
     return center.getInfluenceDomain().getWeightFunction().getValue(r);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getPointWeightFirstDerivative(IPoint3d x, MfreeNode center) {
     double[] b = x.getCoords();
     double[] c = center.getCoords();
@@ -136,7 +136,7 @@ public abstract class Radial extends Geometry implements InfluenceDomain {
     return (dw);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IPoint3d getPointShift(IPoint3d x, MfreeNode center) {
     double[] b = x.getCoords();
     double[] c = center.getCoords();
@@ -149,27 +149,27 @@ public abstract class Radial extends Geometry implements InfluenceDomain {
     return new IPoint3d(s);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getRho() {
     return getRadius() * this.getAlpha();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getRho(int i) {
     return this.getRadius() * this.getAlpha();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getRhoX() {
     return this.getRadius() * this.getAlpha();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getRhoY() {
     return this.getRadius() * this.getAlpha();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getRhoZ() {
     return this.getRadius() * this.getAlpha();
   }

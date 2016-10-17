@@ -86,7 +86,7 @@ public class HardeningLawLinear extends InelasticLaw implements Serializable {
     this.setInelaticModulus(inelaticModulus);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getInelasticModulus(double e) {
     double hsm = InelasticLaw.ZERO;
     double eps = this.getKappa0() + e;

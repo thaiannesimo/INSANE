@@ -710,39 +710,11 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
    * @param model step.
    */
   public synchronized void setStep(HalfEdgeDataStructure model) {
-    // this.stepPostp = stepPostp;
-    // parser = new ParserHalfEdge(this.stepPostp);
-    // this.halfEdgeModelList = parser.getHalfEdgeList();
-    // if (this.halfEdgeModelList != null) {
-    // ((PostpJOGLController) ((PostpJOGLView)
-    // this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
-    // }
     this.model = model;
     ((PostpController) ((PostpView) this.view).getController()).setModel(model);
-
-    // ((PostpController) this.view.getController()).setIntFrame(this);
-    // ((PostpController) this.view.getController()).setView(this.view);
-    // ((PostpJOGLController) ((PostpJOGLView)
-    // this.view).getControllerJOGL()).init();
-    // (this.view).getDrawingArea().setClickedCommand(new
-    // SelectCommand(this));
-    // (this.view).getDrawingArea().setRightClickedCommand(new
-    // PopUpCommand(this));
-    // ((PostpJOGLView) this.view).getDrawingAreaJOGL().setWheelCommand(new
-    // ZoomWheelCommand(this));
-    // (this.view).getDrawingArea().setMouseWheelDraggedCmd(new
-    // SetWheelMoveMouseCommand(this));
-    // this.getView().getViewState().setDistort(false);
-    // this.getView().getDrawingArea().setDistort(false);
-    // ((PostpJOGLController) ((PostpJOGLView)
-    // this.view).getControllerJOGL()).compose();
-    // ((DrawingAreaJOGL) ((PostpJOGLView)
-    // this.view).getDrawingAreaJOGL()).recompose();
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
+  @Override
   public int getModule() {
     return InsaneConstants.MODULE_POSTPROCESSOR;
   }
@@ -764,9 +736,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     owner.getItemClose().setCommand(closeCmd);
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public ArrayList<JMenu> getMenuList() {
     // Setting Menus
@@ -1211,10 +1180,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     return menuSelect;
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
-  @SuppressWarnings({ "unchecked", "rawtypes" })
   @Override
   public ArrayList<JToolBar> getNorthToolBarList() {
     // Setting tools
@@ -1487,9 +1452,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     return tbs;
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public ArrayList<JToolBar> getEastToolBarList() {
 
@@ -1673,9 +1635,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     return tbs;
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public ArrayList<JToolBar> getWestToolBarList() {
 
@@ -1844,9 +1803,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     return tbs;
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public void setInitialInterface() {
     ((PostpView) view).getDrawingArea().repaint();
@@ -1864,22 +1820,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
    * The method sets the Interface in use.
    */
   public void setInterfaceCommands() {
-    // ((ZoomCommand) this.zoomCmd).setParent((InternalInterfacePostpJOGL)
-    // this.getOwner().getDesktop().getSelectedFrame());
-    // ((ZoomInCommand)
-    // this.zoomInCmd).setParent((InternalInterfacePostpJOGL)
-    // this.getOwner().getDesktop().getSelectedFrame());
-    // ((ZoomOutCommand)
-    // this.zoomOutCmd).setParent((InternalInterfacePostpJOGL)
-    // this.getOwner().getDesktop().getSelectedFrame());
-    // ((FitCommand) this.fitCmd).setParent((InternalInterfacePostpJOGL)
-    // this.getOwner().getDesktop().getSelectedFrame());
-    // ((ZoomAllCommand)
-    // this.zoomAllCmd).setParent((InternalInterfacePostpJOGL)
-    // this.getOwner().getDesktop().getSelectedFrame());
-    // ((LastZoomCommand)
-    // this.lastZoomCmd).setParent((InternalInterfacePostpJOGL)
-    // this.getOwner().getDesktop().getSelectedFrame());
     ((LimitsDialogCommand) this.redrawCmd)
         .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 
@@ -1956,9 +1896,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
         .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
+  @Override
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
     ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
@@ -2179,9 +2117,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     numberFormat.setMaximumFractionDigits(0);
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public void actionPerformed(ActionEvent evt) {
     this.setInterfaceCommands();
@@ -2249,9 +2184,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     btn.setMaximumSize(dim);
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public void update(Observable arg0, Object arg1) {
     try {
@@ -2264,44 +2196,32 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     }
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
+  @Override
   public void internalFrameOpened(InternalFrameEvent e) {
     // TODO Auto-generated method stub
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
+  @Override
   public void internalFrameClosing(InternalFrameEvent e) {
     // TODO Auto-generated method stub
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
+  @Override
   public void internalFrameClosed(InternalFrameEvent e) {
     // TODO Auto-generated method stub
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
+  @Override
   public void internalFrameIconified(InternalFrameEvent e) {
     // TODO Auto-generated method stub
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
+  @Override
   public void internalFrameDeiconified(InternalFrameEvent e) {
     // TODO Auto-generated method stub
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
+  @Override
   public void internalFrameActivated(InternalFrameEvent e) {
     getOwner().getDesktop().setSelectedFrame(e.getInternalFrame());
     setInternalFrame();
@@ -2377,9 +2297,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
+  @Override
   public void internalFrameDeactivated(InternalFrameEvent e) {
     // TODO Auto-generated method stub
   }
@@ -2396,9 +2314,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     return labels;
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public IView getView() {
     return view;
@@ -2503,9 +2418,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     GeneralInternalInterfacePostp.distortButton = distortButton;
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public void setStateUndoRedo() {
     // TODO Auto-generated method stub

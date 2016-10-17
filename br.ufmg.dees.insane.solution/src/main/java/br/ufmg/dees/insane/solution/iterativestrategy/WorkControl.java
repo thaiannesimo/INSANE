@@ -86,7 +86,7 @@ public class WorkControl implements IterativeStrategy {
     this.loadFactor = loadFactor;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getPredictor() throws Exception {
     if (q == 1) {
@@ -99,7 +99,7 @@ public class WorkControl implements IterativeStrategy {
     return lambda;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getCorrector() throws Exception {
     lambda = -(this.step.getDxq().dot(this.step.getProportionalLoad())
@@ -107,31 +107,31 @@ public class WorkControl implements IterativeStrategy {
     return lambda;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getLoadFactor() {
     return loadFactor;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setLoadFactor(double lf) {
     this.loadFactor = lf;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public double getLambda() {
     return lambda;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setStep(Step sp) {
     this.step = sp;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public Step getStep() {
     return step;

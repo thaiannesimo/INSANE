@@ -51,7 +51,7 @@ public class CreateNewLineLoadCommand implements Command {
     this.dlg = dlg;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     CreateNewLineLoadDialog dlg1 = new CreateNewLineLoadDialog(intFrame, dlg);
     dlg1.setVisible(true);

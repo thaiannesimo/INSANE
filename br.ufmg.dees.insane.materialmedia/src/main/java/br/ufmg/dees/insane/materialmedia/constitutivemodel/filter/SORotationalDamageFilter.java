@@ -56,7 +56,7 @@ public class SORotationalDamageFilter extends ConstitutiveModelFilter implements
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getConstitutiveMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
     if (am instanceof PlaneStress) {
@@ -75,7 +75,7 @@ public class SORotationalDamageFilter extends ConstitutiveModelFilter implements
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTangetOperatorMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
     if (am instanceof PlaneStress) {

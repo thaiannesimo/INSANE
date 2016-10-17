@@ -588,7 +588,7 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
     this.dispose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
 

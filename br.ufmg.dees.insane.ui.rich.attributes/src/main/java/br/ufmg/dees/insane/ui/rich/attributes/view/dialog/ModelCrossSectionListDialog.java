@@ -602,7 +602,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
     comp.setMaximumSize(dim);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
 
     if (e.getSource() == btnApply) {

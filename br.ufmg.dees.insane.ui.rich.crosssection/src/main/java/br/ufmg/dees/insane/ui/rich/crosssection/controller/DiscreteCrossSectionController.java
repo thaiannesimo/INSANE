@@ -140,8 +140,6 @@ public class DiscreteCrossSectionController extends Controller {
 
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public void fit() {
     ArrayList<IPoint3d> pointsList = ((ArrayList<IPoint3d>) model.getMap().get("Points"));

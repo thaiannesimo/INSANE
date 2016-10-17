@@ -448,7 +448,7 @@ public class DrawRectangularHoweTrussDialog extends JDialog implements ActionLis
     da.display();
   } // end of create
 
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
 

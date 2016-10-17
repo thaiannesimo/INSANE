@@ -140,7 +140,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
     return "Framed Static Linear Analysis";
   }
 
-  /** {@inheritDoc} */
+  @Override
   protected ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE() {
     ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
     anlModelList.add(new PlaneFrame());

@@ -42,9 +42,6 @@ public class DoublePointValuesTest extends TestCase {
   private ArrayList<Double> d;
   private ArrayList<Integer> k;
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   protected void setUp() throws Exception {
     dpv = new DoublePointValues();

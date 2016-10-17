@@ -91,7 +91,7 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return d;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     return e;
   }
@@ -446,7 +446,7 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     return 6 * n;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public BooleanPointValues getTemperatureAffectedInternalVariables() {
     BooleanPointValues temperatureAffectedInternalVariables = new BooleanPointValues();
     temperatureAffectedInternalVariables.addPointValue(true);

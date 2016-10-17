@@ -113,42 +113,41 @@ public class OutputTableModel extends AbstractTableModel {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getColumnName(int c) {
     return columnNames[c];
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Class<?> getColumnClass(int c) {
     return cells[0][c].getClass();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getColumnCount() {
     return cells[0].length;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getRowCount() {
     return cells.length;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Object getValueAt(int r, int c) {
     return cells[r][c];
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setValueAt(Object obj, int r, int c) {
     cells[r][c] = obj;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isCellEditable(int r, int c) {
     return false;
   }
 
-  /** {@inheritDoc} */
   public void initOutputTable(Object[][] obj) {
     for (int i = 0; i < cells.length; i++) {
       for (int j = 0; j < cells[0].length; j++) {
@@ -157,7 +156,6 @@ public class OutputTableModel extends AbstractTableModel {
     }
   }
 
-  /** {@inheritDoc} */
   public void initOutputTableColumn(int c, Object[] obj) {
     for (int i = 0; i < cells.length; i++) {
       cells[i][c] = obj[i];

@@ -148,26 +148,26 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return "MicroplaneConstModelOzbolt";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
     if (!(am instanceof MicroplanePointOzbolt)) {
       throw new ContinuousPointModelNotValid(this.getLabel() + " and " + am.getLabel());
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof Ozbolt)) {
       throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector mountDualInternalVariableVector(IVector et, ContinuousPointModel am, Material mat,
       HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.check(am, mat);
@@ -183,7 +183,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
     return stressMicroplane;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
     this.check(am, mat);
@@ -314,13 +314,13 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
     return ct;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
     this.check(am, mat);
     return (am.getDualInternalVariablesOperator(mat.getPs()));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am,
       Material mat) {
     try {
@@ -365,7 +365,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(MicroplaneConstModelOzbolt.STRAINS, cv.get(MicroplaneConstModelOzbolt.STRAINS));
 
@@ -428,12 +428,12 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 14;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 17;
   }

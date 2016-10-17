@@ -128,12 +128,12 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
     return parametricElement;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setParametricElm(Element parametricElement) {
     this.parametricElement = ((ParametricElement) parametricElement);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Element getParametricElm() {
     return this.parametricElement;
   }
@@ -321,7 +321,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
     return ndf;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
     List<Degeneration> incidence = this.getBoundariesIntegrationPoints();
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();
@@ -444,7 +444,6 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
     return localEquations;
   }
 
-  // /** {@inheritDoc} */
   // @Override
   // public int getNumberOfDegreesOfFreedom() {
   // return
@@ -465,9 +464,6 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
     return ndf;
   }
 
-  /**
-   * Sets DOF labels.
-   */
   @Override
   public void setDOFLabels() {
     ArrayList<MfreeNode> sd = getSupportDomain();

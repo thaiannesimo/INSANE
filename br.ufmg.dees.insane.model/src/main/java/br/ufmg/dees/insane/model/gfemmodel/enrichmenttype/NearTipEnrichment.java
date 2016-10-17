@@ -56,12 +56,12 @@ public class NearTipEnrichment extends EnrichmentType {
   // --> more information see pag 170 Finite Element Analysis B. Szabo and I.
   // Babuska 1991
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return this.label;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLabel(String label) {
     this.label = label;
   }
@@ -143,7 +143,7 @@ public class NearTipEnrichment extends EnrichmentType {
     return multipliers;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element localElement) {
 
@@ -276,7 +276,7 @@ public class NearTipEnrichment extends EnrichmentType {
     return xDerivedMult;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element localElement) {
 

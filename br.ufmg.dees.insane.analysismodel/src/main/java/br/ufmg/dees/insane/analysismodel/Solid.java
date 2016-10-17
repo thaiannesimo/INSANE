@@ -744,7 +744,7 @@ public class Solid extends AnalysisModel implements Serializable {
     return angles;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getDeviatoricDualInternalVariable(IVector s) {
     IVector deviatoric = new IVector(6);
     double p = (s.getElement(0) + s.getElement(1) + s.getElement(2)) / 3.0;
@@ -1120,7 +1120,7 @@ public class Solid extends AnalysisModel implements Serializable {
     return principalStress;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public BooleanPointValues getTemperatureAffectedInternalVariables() {
     BooleanPointValues temperatureAffectedInternalVariables = new BooleanPointValues();
     temperatureAffectedInternalVariables.addPointValue(true);

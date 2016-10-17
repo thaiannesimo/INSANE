@@ -48,7 +48,7 @@ public class LoadCombinationsCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     LoadCombinationsDialog dlg = new LoadCombinationsDialog(intFrame);
     dlg.setVisible(true);

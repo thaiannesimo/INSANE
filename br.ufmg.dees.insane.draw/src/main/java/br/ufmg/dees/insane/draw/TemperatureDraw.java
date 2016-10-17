@@ -71,7 +71,6 @@ public abstract class TemperatureDraw extends Draw {
       this.setDelta(2 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
     }
 
-    /** {@inheritDoc} */
     @Override
     public void draw(GL2 gl) {
       double delta = this.getDelta();
@@ -292,24 +291,24 @@ public abstract class TemperatureDraw extends Draw {
     this.vo = vo;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Rectangle getBounds() {
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Point getLocation() {
 
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Shape getRotatedBounds() {
 
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setLocation(Point loc) {
 
   }

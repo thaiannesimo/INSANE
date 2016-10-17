@@ -116,8 +116,6 @@ public class SLFICM_NonLocal_Mazars extends SLFICMMazars implements NonLocalAppr
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,

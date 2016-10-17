@@ -62,7 +62,7 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 
     Tensor elasticTensor = new Tensor(4);
@@ -76,7 +76,7 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
     return elasticTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor secantTensor = new Tensor(4);
     double e0 = 0.0;
@@ -89,14 +89,14 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor m = this.getInelasticGrad(cpm, mat, cv); // m = stress based
     m.scale(-1.0);
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor n = this.getInelasticGrad(cpm, mat, cv); // n = stress based
     return n;
@@ -114,7 +114,7 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
     return sig;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     // strain based
     Tensor m = this.getInelasticPotential(cpm, mat, cv);
@@ -176,8 +176,6 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
   }
 
   /**
-   * {@inheritDoc}
-   * 
    * @throws Exception
    */
   public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat,
@@ -247,12 +245,12 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
       HashMap<Object, Object> previous) {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 6;
   }
@@ -265,7 +263,7 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
    * br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel,
    * br.ufmg.dees.insane.materialMedia.material.Material)
    */
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm,
       Material mat) {
 
@@ -281,7 +279,7 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
     cv.put(SLFEPCM_UnidimensionalPlasticity.PLASTIC_STRAIN, new Double(0.0));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFEPCM_UnidimensionalPlasticity.STRAINS, cv.get(SLFEPCM_UnidimensionalPlasticity.STRAINS));
     previous.put(SLFEPCM_UnidimensionalPlasticity.PLASTIC_STRAIN,

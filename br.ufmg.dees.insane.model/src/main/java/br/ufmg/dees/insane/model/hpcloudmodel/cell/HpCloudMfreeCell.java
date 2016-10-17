@@ -550,12 +550,10 @@ public class HpCloudMfreeCell extends ParametricElement {
   // public void setElementList(ArrayList<Element> el) {
   // this.elemList = el;
   // }
-  // /** {@inheritDoc} */
   // public void setParametricElm(Element elm) {
   // this.parametricElement = ((ParametricElement) elm);
   // }
   //
-  // /** {@inheritDoc} */
   // public Element getParametricElm() {
   // return this.parametricElement;
   // }
@@ -950,12 +948,12 @@ public class HpCloudMfreeCell extends ParametricElement {
     return parametricElement;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setParametricElm(Element parametricElement) {
     this.parametricElement = ((ParametricElement) parametricElement);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Element getParametricElm() {
     return this.parametricElement;
   }

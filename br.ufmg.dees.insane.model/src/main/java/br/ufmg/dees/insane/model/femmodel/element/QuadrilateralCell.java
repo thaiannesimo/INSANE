@@ -88,7 +88,6 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
     this.listOfSegments = listOfSegments;
   }
 
-  /** {@inheritDoc} */
   public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
     ArrayList<ElementNode> incidence = getIncidence(); // this cell's incidence
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making
@@ -125,7 +124,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
     return dn;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
     ArrayList<ElementNode> incidence = getIncidence(); // this cell's incidence
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making

@@ -59,12 +59,12 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return MomentCurvatureConstitutiveModel.class.getSimpleName();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) {
     cv.put(MomentCurvatureConstitutiveModel.CURVATURES, e);
@@ -161,18 +161,18 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     return am.getDualInternalVariablesOperator(mat.getPs());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     return am.getDualInternalVariablesOperator((IMatrix) cv.get(MomentCurvatureConstitutiveModel.SECANT_MODULUS));
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     return am.getDualInternalVariablesOperator((IMatrix) cv.get(MomentCurvatureConstitutiveModel.TANGENT_MODULUS));
   }
@@ -572,17 +572,17 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     int nIV = 6;
 
@@ -600,7 +600,7 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(MomentCurvatureConstitutiveModel.CURVATURES, cv.get(MomentCurvatureConstitutiveModel.CURVATURES));
     previous.put(MomentCurvatureConstitutiveModel.TANGENT_MODULUS,
@@ -612,7 +612,7 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
     previous.put(MomentCurvatureConstitutiveModel.KAPPA, cv.get(MomentCurvatureConstitutiveModel.KAPPA));
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof ContactAnalysisModel) {
       return true;
@@ -620,21 +620,20 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
     return true;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof BondMaterial)) {
       throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void check(AnalysisModel am) throws AnalysisModelNotValid {
     if (!(this.isCombinable(am))) {
       throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
     }
   }
 
-  /** {@inheritDoc} */
   public void check(AnalysisModel am, Material mat) throws Exception {
     try {
       this.check(am);

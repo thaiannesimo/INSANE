@@ -62,15 +62,11 @@ public class LoadXyzPlotCommand implements Command {
 
   }
 
-  /**
-   * . {@inheritDoc}
-   */
+  @Override
   public void undo() {
   }
 
-  /**
-   * . {@inheritDoc}
-   */
+  @Override
   public void redo() {
   }
 

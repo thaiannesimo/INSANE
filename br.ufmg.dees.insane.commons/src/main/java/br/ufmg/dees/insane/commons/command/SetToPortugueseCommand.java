@@ -64,7 +64,7 @@ public class SetToPortugueseCommand implements Command {
     this.parent = (InsaneInterface) parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     parent.setLocale(new Locale("pt", "", ""));
     parent.setAllLabels();
@@ -73,15 +73,14 @@ public class SetToPortugueseCommand implements Command {
     parent.addOutputText("Idioma alterado para o portugu\u00EAs.");
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 
-  /** {@inheritDoc} */
   public void updateUI() {
 
     UIManager.put("ColorChooser.sampleText", "Texto Exemplo");

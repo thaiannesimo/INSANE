@@ -66,7 +66,7 @@ public class AnimationStartStepCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void execute() {
     // if (((PostpViewStateJOGL) ((IViewJOGL)
     // this.parent.getView()).getViewStateJOGL()).isDeformedOn()) {
@@ -125,11 +125,11 @@ public class AnimationStartStepCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 
@@ -196,7 +196,7 @@ class StartStaticEquilibriumPath extends Thread {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void run() {
     while (((PostpViewState) ((IView) this.parent.getView()).getViewState()).isAnimationActiveted()) {
       int index = (int) Integer.parseInt(GeneralInternalInterfacePostp.getCurrentStepField().getText());

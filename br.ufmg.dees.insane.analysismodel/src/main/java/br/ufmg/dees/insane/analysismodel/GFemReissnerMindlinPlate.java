@@ -94,7 +94,7 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     return b;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
     int nNos = dG.getNumCol();
     IMatrix b = new IMatrix(5, (3 * nNos));
@@ -128,7 +128,6 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     return matrixN;
   }
 
-  // /** {@inheritDoc} */
   // @Override
   // public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
   // int nDoF = n.getSize();

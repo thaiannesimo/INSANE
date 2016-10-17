@@ -41,9 +41,6 @@ import no.uib.cipr.matrix.DenseMatrix;
  */
 public class IMatrixTest extends TestCase {
 
-  /**
-   * {@inheritDoc}.
-   * */
   @Override
   protected void setUp() throws Exception {
     super.setUp();

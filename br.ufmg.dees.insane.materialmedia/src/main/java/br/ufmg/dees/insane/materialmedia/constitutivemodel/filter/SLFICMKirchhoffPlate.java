@@ -81,7 +81,7 @@ public class SLFICMKirchhoffPlate extends IsotropicConstitutiveModelFilter imple
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = this.getElasticTensor(cpm, mat, cv);
     double damage = (Double) cv.get(SLFICMKirchhoffPlate.SDAMAGE);
@@ -89,7 +89,7 @@ public class SLFICMKirchhoffPlate extends IsotropicConstitutiveModelFilter imple
     return secantTensor;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(this.getElasticTensor(new KirchhoffPlatePoint(), mat, cv));
     Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMKirchhoffPlate.STRAIN_EIGENVALUES)));
@@ -98,7 +98,7 @@ public class SLFICMKirchhoffPlate extends IsotropicConstitutiveModelFilter imple
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(0);
     double dwdk = ((Double) cv.get(SLFICMKirchhoffPlate.TDAMAGE));

@@ -41,12 +41,12 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return "GeometricallyNonLinearPlaneFrameModel2";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalC(Element e) {
     IMatrix k = new IMatrix(6, 6);
     k.add(this.getKt1FromE2(e), this.getKt2FromE2(e));
@@ -54,7 +54,7 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
     return k;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getF(Element e) {
     IVector f = new IVector(6);
     f.zero();

@@ -78,7 +78,6 @@ public class MlsShape2D extends MfreeShape {
     }
   }
 
-  /** {@inheritDoc} */
   public IMatrix getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes) {
     // get the system environment variables
     Map<String, String> envMap = System.getenv();
@@ -425,7 +424,7 @@ public class MlsShape2D extends MfreeShape {
     return dphiT;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes, Element el) {
     // get the system environment variables
     Map<String, String> envMap = System.getenv();
@@ -742,7 +741,7 @@ public class MlsShape2D extends MfreeShape {
     return dphiT;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getShapeFunctionOnly(IPoint3d xq, MfreeNode node) {
     int m = ((Polynomial) getBf()).getNumberOfBasisFunctions();
     MfreeNode mfNode;
@@ -794,7 +793,6 @@ public class MlsShape2D extends MfreeShape {
     return phi;
   }
 
-  /** {@inheritDoc} */
   public IMatrix getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes, ArrayList<Element> elements) {
     // get the system environment variables
     Map<String, String> envMap = System.getenv();
@@ -1134,7 +1132,7 @@ public class MlsShape2D extends MfreeShape {
     return dphiT;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getShapeFunctionOnly(IPoint3d xq, ArrayList<MfreeNode> nodes, Element couplingElement) {
     // TODO Right now, use the complete version. After this.getShapeFunction
     // is
@@ -1146,7 +1144,6 @@ public class MlsShape2D extends MfreeShape {
     return phi;
   }
 
-  /** {@inheritDoc} */
   public IVector getShapeFunctionOnly(IPoint3d xq, ArrayList<MfreeNode> nodes, ArrayList<Element> couplingElements) {
     // TODO Right now, use the complete version. After this.getShapeFunction
     // is
@@ -1158,7 +1155,6 @@ public class MlsShape2D extends MfreeShape {
     return phi;
   }
 
-  /** {@inheritDoc} */
   public IMatrix getShapeFunction(IPoint3d xq, TreeSet<MfreeNode> nodes) {
     int m = ((Polynomial) getBf()).getNumberOfBasisFunctions();
     int nNodes = nodes.size();

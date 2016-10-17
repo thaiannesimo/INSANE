@@ -53,7 +53,7 @@ public class SLFICMRMPlateSIDamageMazars extends SLFICMReissnerMindlinPlate impl
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor strainEigenvalues = new Tensor((Tensor) cv.get(SLFICMRMPlateSIDamageMazars.STRAIN_EIGENVALUES));
     for (int i = 0; i < strainEigenvalues.getTensor().getNumCol(); i++) {
@@ -91,7 +91,7 @@ public class SLFICMRMPlateSIDamageMazars extends SLFICMReissnerMindlinPlate impl
     return es;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat,
       HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     Tensor strainTensor = new Tensor(2);
@@ -166,17 +166,17 @@ public class SLFICMRMPlateSIDamageMazars extends SLFICMReissnerMindlinPlate impl
     cv.put(SLFICMRMPlateSIDamageMazars.TDAMAGE, curTDAMAGE);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfPreviousVariables() {
     return 7;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfVariables() {
     return 7;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm,
       Material mat) {
     previous.put(SLFICMRMPlateSIDamageMazars.EQUIVALENT_STRAIN, new Double(0.0));
@@ -201,7 +201,7 @@ public class SLFICMRMPlateSIDamageMazars extends SLFICMReissnerMindlinPlate impl
     cv.put(SLFICMRMPlateSIDamageMazars.KAPPA, k0);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SLFICMRMPlateSIDamageMazars.EQUIVALENT_STRAIN, cv.get(SLFICMRMPlateSIDamageMazars.EQUIVALENT_STRAIN));
     previous.put(SLFICMRMPlateSIDamageMazars.SDAMAGE, cv.get(SLFICMRMPlateSIDamageMazars.SDAMAGE));
