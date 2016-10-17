@@ -23,25 +23,23 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.persistence;
 
 /**
  * A interface containnig variables referring to tags of Insane persistence.
+ * 
  * @author Samuel Silva Penna
  * @since 05/09/2012
  */
 public interface InsanePersistenceTags {
 
-	public static final String INSANE = "Insane";
-	
-	public static final String SOLUTION = "Solution";
-	
-	public static final String MODEL = "Model";
-	public static final String GLOBAL_ANALYSIS_MODEL = "GlobalAnalysisModel";
-	public static final String PROBLEM_DRIVER = "ProblemDriver";
-	
-	
-	
-	
-	
+  public static final String INSANE = "Insane";
+
+  public static final String SOLUTION = "Solution";
+
+  public static final String MODEL = "Model";
+  public static final String GLOBAL_ANALYSIS_MODEL = "GlobalAnalysisModel";
+  public static final String PROBLEM_DRIVER = "ProblemDriver";
+
 }

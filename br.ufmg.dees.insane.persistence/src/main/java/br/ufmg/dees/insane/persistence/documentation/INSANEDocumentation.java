@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.persistence.documentation;
 
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -34,50 +35,51 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Set;
 
-
 /**
  * A class to handle the documentation of INSANE system.
+ * 
  * @author Pitangueira, Roque Luiz
  * @since 21.05.2011
  */
 public class INSANEDocumentation {
-	public static final String INSANE = "A open source software for structural analysis.";
-	
-	private static HashMap<String, String> insaneDescription = null;
+  public static final String INSANE = "A open source software for structural analysis.";
 
-	/**
-	 * Returns the INSANE description of the given key.
-	 * @param key The key to be described.
-	 * @return The description of the key
-	 */
-	public static String getInsaneDescription(String key) {
-		initInsaneKeys();
-		if (INSANEDocumentation.insaneDescription.containsKey(key)) {
-			return INSANEDocumentation.insaneDescription.get(key);
-		} else {
-			return "Description not found!";
-		}
-	}
+  private static HashMap<String, String> insaneDescription = null;
 
-	/**
-	 * Initializes the keys of INSANE system.
-	 */
-	private static void initInsaneKeys() {
-		INSANEDocumentation.insaneDescription = new HashMap<String, String>();
-		INSANEDocumentation.insaneDescription.put(INSANEDocumentation.INSANE, INSANE);
+  /**
+   * Returns the INSANE description of the given key.
+   * 
+   * @param key The key to be described.
+   * @return The description of the key
+   */
+  public static String getInsaneDescription(String key) {
+    initInsaneKeys();
+    if (INSANEDocumentation.insaneDescription.containsKey(key)) {
+      return INSANEDocumentation.insaneDescription.get(key);
+    } else {
+      return "Description not found!";
+    }
+  }
 
-		//Material keys
-		ArrayList<Material> materials = Material.getDocumentables();
-		ArrayIterator matIt = (ArrayIterator) materials.iterator();
-		while (matIt.hasNext()) {
-			Material mat = (Material) matIt.next();
-			HashMap<String, String> materialMap = mat.getDocument();
-			Set<String> matKeys = materialMap.keySet();
-			Iterator<String> it = matKeys.iterator();
-			while (it.hasNext()) {
-				String s = (String) it.next();
-				INSANEDocumentation.insaneDescription.put(s, materialMap.get(s));
-			}
-		}
-	}
+  /**
+   * Initializes the keys of INSANE system.
+   */
+  private static void initInsaneKeys() {
+    INSANEDocumentation.insaneDescription = new HashMap<String, String>();
+    INSANEDocumentation.insaneDescription.put(INSANEDocumentation.INSANE, INSANE);
+
+    // Material keys
+    ArrayList<Material> materials = Material.getDocumentables();
+    ArrayIterator matIt = (ArrayIterator) materials.iterator();
+    while (matIt.hasNext()) {
+      Material mat = (Material) matIt.next();
+      HashMap<String, String> materialMap = mat.getDocument();
+      Set<String> matKeys = materialMap.keySet();
+      Iterator<String> it = matKeys.iterator();
+      while (it.hasNext()) {
+        String s = (String) it.next();
+        INSANEDocumentation.insaneDescription.put(s, materialMap.get(s));
+      }
+    }
+  }
 }

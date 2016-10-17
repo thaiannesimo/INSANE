@@ -446,8 +446,7 @@ public class PdfReport {
       PdfStamper stamper = new PdfStamper(reader, new FileOutputStream(this.getPdfFile()));
       BaseFont baseFont = null;
       baseFont = BaseFont.createFont(BaseFont.HELVETICA, BaseFont.WINANSI, BaseFont.NOT_EMBEDDED);
-      String name = this.getXmlFile().split("/")[this.getXmlFile().split("/").length - 1]
-          .split(".pdf")[0];
+      String name = this.getXmlFile().split("/")[this.getXmlFile().split("/").length - 1].split(".pdf")[0];
       Phrase headerPhrase = null;
       if (name.length() < 20) {
         Chunk header = new Chunk("INSANE - Interactive Structural Analysis Environment");
@@ -501,18 +500,15 @@ public class PdfReport {
       document.setMargins(72, 72, 78, 72);
       document.open();
       // the title image
-      Image headerImage = Image
-          .getInstance(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane.jpg"));
+      Image headerImage = Image.getInstance(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane.jpg"));
       headerImage.setAbsolutePosition(72, 705);
       headerImage.scalePercent(20);
       document.add(headerImage);
       // the title
       Chunk title = new Chunk(
           "                                                                              INSANE REPORT");
-      title.append(
-          "\n                                                                www.insane.dees.ufmg.br");
-      title.append(
-          "\n                                  Interactive Structural Analysis Environment");
+      title.append("\n                                                                www.insane.dees.ufmg.br");
+      title.append("\n                                  Interactive Structural Analysis Environment");
       title.setFont(new Font(FontFamily.HELVETICA, 15.0f, Font.BOLD));
       Paragraph titleP = new Paragraph(title);
       titleP.setSpacingBefore(-10);

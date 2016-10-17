@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.persistence;
 
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -34,47 +35,50 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  */
 public abstract class SubParametricTriangular extends SubParametricElement {
 
-	/**
-	 * @param nNodes number of nodes
-	 */
-	public SubParametricTriangular(int nNodes) {
-		super(nNodes);
-		// TODO Auto-generated constructor stub
-	}
-	
-	private IVector xT3 = new IVector(3);
-	private IVector yT3 = new IVector(3);
-	
+  /**
+   * @param nNodes number of nodes
+   */
+  public SubParametricTriangular(int nNodes) {
+    super(nNodes);
+    // TODO Auto-generated constructor stub
+  }
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.persistence.SubParametricElement#init()
-	 */
-	@Override
-	public void init() {
-		
-		for (int i = 0; i < 3; i++) {
-			xT3.setElement(i, this.getNode(i).getX());
-			yT3.setElement(i, this.getNode(i).getY());
-		}
+  private IVector xT3 = new IVector(3);
+  private IVector yT3 = new IVector(3);
 
-	}
+  /*
+   * (non-Javadoc)
+   * 
+   * @see br.ufmg.dees.insane.persistence.SubParametricElement#init()
+   */
+  @Override
+  public void init() {
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.persistence.SubParametricElement#getGeometryInterpolation(double, double)
-	 */
-	@Override
-	public double[] getGeometryInterpolation(double a, double b) {
-		
-		double n0 = (1 - a - b);
-		double n1 = (a);
-		double n2 = (b);
-		
-		double[] coords = new double[2];
-		coords[0] = n0 * this.xT3.getElement(0) + n1 * this.xT3.getElement(1) + n2 * this.xT3.getElement(2);
-		coords[1] = n0 * this.yT3.getElement(0) + n1 * this.yT3.getElement(1) + n2 * this.yT3.getElement(2);
-				
-		return coords;
-	}
+    for (int i = 0; i < 3; i++) {
+      xT3.setElement(i, this.getNode(i).getX());
+      yT3.setElement(i, this.getNode(i).getY());
+    }
 
+  }
+
+  /*
+   * (non-Javadoc)
+   * 
+   * @see br.ufmg.dees.insane.persistence.SubParametricElement#
+   * getGeometryInterpolation(double, double)
+   */
+  @Override
+  public double[] getGeometryInterpolation(double a, double b) {
+
+    double n0 = (1 - a - b);
+    double n1 = (a);
+    double n2 = (b);
+
+    double[] coords = new double[2];
+    coords[0] = n0 * this.xT3.getElement(0) + n1 * this.xT3.getElement(1) + n2 * this.xT3.getElement(2);
+    coords[1] = n0 * this.yT3.getElement(0) + n1 * this.yT3.getElement(1) + n2 * this.yT3.getElement(2);
+
+    return coords;
+  }
 
 }

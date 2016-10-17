@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.persistence;
 
 import org.xml.sax.SAXException;
@@ -40,149 +41,156 @@ import javax.xml.validation.ValidatorHandler;
 
 /**
  * This class Validates a XML file against The insane.xsd XML Schema.
- * @author   Luciana Camara, adapted from http://java.sun.com/developer/EJTechTips/2005/tt1025.html
- * @since    May 26, 2007
+ * 
+ * @author Luciana Camara, adapted from
+ *         http://java.sun.com/developer/EJTechTips/2005/tt1025.html
+ * @since May 26, 2007
  */
 public class ValidateSAXStream {
 
-	private final Schema compiledSchema;
+  private final Schema compiledSchema;
 
-	/** 
-	 * Passes the schema against which the SAX Stream needs
-	 * to be validated.
-	 * @param schema the schema
-	 * @throws SAXException A SAXException can be thrown
-	 */
-	public ValidateSAXStream(String schema) throws SAXException {
-		//SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
-		SchemaFactory sf = SchemaFactory.newInstance("http://www.w3.org/2001/XMLSchema");
-		this.compiledSchema = sf.newSchema(new File(schema));
-	}
+  /**
+   * Passes the schema against which the SAX Stream needs to be validated.
+   * 
+   * @param schema the schema
+   * @throws SAXException A SAXException can be thrown
+   */
+  public ValidateSAXStream(String schema) throws SAXException {
+    // SchemaFactory sf =
+    // SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+    SchemaFactory sf = SchemaFactory.newInstance("http://www.w3.org/2001/XMLSchema");
+    this.compiledSchema = sf.newSchema(new File(schema));
+  }
 
-	/**
-	 * @param filename the command line arguments
-	 * @return a message
-	 */
-	public static String validateXml(String filename) {
-		try {
-			String s = "insane.xsd";
-			ValidateSAXStream vss = new ValidateSAXStream(s);
-			vss.validateSAXStream(vss.getSAXReader(), filename);
-			return "The Validation of " + filename + " is ok!";
-		} catch (Exception ex) {
-			return "Not validated! \n" + ex.getLocalizedMessage();
-		}
-	}
-	
-	/**
-	 * @param filename the command line arguments
-	 * @return a message
-	 */
-	public static String validateXmlHEDS(String filename) {
-		try {
-			String s = "insaneHEDS.xsd";
-			ValidateSAXStream vss = new ValidateSAXStream(s);
-			vss.validateSAXStream(vss.getSAXReader(), filename);
-			return "The Validation of " + filename + " is ok!";
-		} catch (Exception ex) {
-			return "Not validated! \n" + ex.getLocalizedMessage();
-			}
-	}
+  /**
+   * @param filename the command line arguments
+   * @return a message
+   */
+  public static String validateXml(String filename) {
+    try {
+      String s = "insane.xsd";
+      ValidateSAXStream vss = new ValidateSAXStream(s);
+      vss.validateSAXStream(vss.getSAXReader(), filename);
+      return "The Validation of " + filename + " is ok!";
+    } catch (Exception ex) {
+      return "Not validated! \n" + ex.getLocalizedMessage();
+    }
+  }
 
-	/** 
-	 * Validates SAXStream against the given schema. This function makes use 
-	 * of <code>ValidatorHandler</code> to validate SAX events.
-	 * @param reader SAXDriver
-	 * @param xml path to XML file
-	 * @throws SAXException SAXException
-	 * @throws IOException IOException
-	 */
-	public void validateSAXStream(XMLReader reader, String xml) throws SAXException, IOException {
-		ValidatorHandler vh = getValidatorHandler();
-		//key is to set "ValidatorHandler" as ContentHandler for the 
-		//SAXDriver so that SAX event can be validated by this "ValidatorHandler"
-		reader.setContentHandler(vh); 
-		reader.parse(xml);
-	}
+  /**
+   * @param filename the command line arguments
+   * @return a message
+   */
+  public static String validateXmlHEDS(String filename) {
+    try {
+      String s = "insaneHEDS.xsd";
+      ValidateSAXStream vss = new ValidateSAXStream(s);
+      vss.validateSAXStream(vss.getSAXReader(), filename);
+      return "The Validation of " + filename + " is ok!";
+    } catch (Exception ex) {
+      return "Not validated! \n" + ex.getLocalizedMessage();
+    }
+  }
 
-	/** 
-	 * Returns new ValidatorHandler instance.
-	 * @return ValidatorHandler New ValidatorHandler instance.
-	 * @throws SAXException SAXException
-	 * @throws IOException IOException
-	 */
-	public ValidatorHandler getValidatorHandler() throws SAXException, IOException {
-		// Schema acts as a factory to create Validator or ValidatorHandler
-		// create ValidatorHandler which is capable of validating SAX events
-		ValidatorHandler vh = compiledSchema.newValidatorHandler();
-		// set Error Handler for reporting errors
-		vh.setErrorHandler(new MyErrorHandler());
-		// pass the output of ValidatorHandler to registered ContentHandler
-		// vh.setContentHandler(new ContentHandlerImpl());
-		return vh;
-	}
+  /**
+   * Validates SAXStream against the given schema. This function makes use of
+   * <code>ValidatorHandler</code> to validate SAX events.
+   * 
+   * @param reader SAXDriver
+   * @param xml path to XML file
+   * @throws SAXException SAXException
+   * @throws IOException IOException
+   */
+  public void validateSAXStream(XMLReader reader, String xml) throws SAXException, IOException {
+    ValidatorHandler vh = getValidatorHandler();
+    // key is to set "ValidatorHandler" as ContentHandler for the
+    // SAXDriver so that SAX event can be validated by this "ValidatorHandler"
+    reader.setContentHandler(vh);
+    reader.parse(xml);
+  }
 
-	/** 
-	 * Returns new Validator instance. 
-	 * @return Validator new Validator instance.
-	 */
-	public Validator getValidator() {
-		Validator validator = compiledSchema.newValidator();
-		validator.setErrorHandler(new MyErrorHandler());
-		return validator;
-	}
+  /**
+   * Returns new ValidatorHandler instance.
+   * 
+   * @return ValidatorHandler New ValidatorHandler instance.
+   * @throws SAXException SAXException
+   * @throws IOException IOException
+   */
+  public ValidatorHandler getValidatorHandler() throws SAXException, IOException {
+    // Schema acts as a factory to create Validator or ValidatorHandler
+    // create ValidatorHandler which is capable of validating SAX events
+    ValidatorHandler vh = compiledSchema.newValidatorHandler();
+    // set Error Handler for reporting errors
+    vh.setErrorHandler(new MyErrorHandler());
+    // pass the output of ValidatorHandler to registered ContentHandler
+    // vh.setContentHandler(new ContentHandlerImpl());
+    return vh;
+  }
 
-	/**
-	 * Returns SAX reader.
-	 * @return SAX reader
-	 * @throws ParserConfigurationException ParserConfigurationException 
-	 * @throws SAXException SAXException
-	 */
-	protected XMLReader getSAXReader() throws ParserConfigurationException, SAXException {
-		// create SAXReader
-		SAXParserFactory spf = SAXParserFactory.newInstance();
-		spf.setNamespaceAware(true);
-		return spf.newSAXParser().getXMLReader();
-	}
+  /**
+   * Returns new Validator instance.
+   * 
+   * @return Validator new Validator instance.
+   */
+  public Validator getValidator() {
+    Validator validator = compiledSchema.newValidator();
+    validator.setErrorHandler(new MyErrorHandler());
+    return validator;
+  }
 
-	/**
-	 * MyErrorHandler.
-	 * @author Luciana Camara
-	 *
-	 */
-	public class MyErrorHandler implements org.xml.sax.ErrorHandler {
+  /**
+   * Returns SAX reader.
+   * 
+   * @return SAX reader
+   * @throws ParserConfigurationException ParserConfigurationException
+   * @throws SAXException SAXException
+   */
+  protected XMLReader getSAXReader() throws ParserConfigurationException, SAXException {
+    // create SAXReader
+    SAXParserFactory spf = SAXParserFactory.newInstance();
+    spf.setNamespaceAware(true);
+    return spf.newSAXParser().getXMLReader();
+  }
 
-		/** 
-		 * Creates a new instance of MyErrorHandler.
-		 */
-		public MyErrorHandler() {
-		}
+  /**
+   * MyErrorHandler.
+   * 
+   * @author Luciana Camara
+   *
+   */
+  public class MyErrorHandler implements org.xml.sax.ErrorHandler {
 
-		/**
-		 * @param sAXParseException sAXParseException
-		 * @throws org.xml.sax.SAXException org.xml.sax.SAXException
-		 */
-		public void error(org.xml.sax.SAXParseException sAXParseException) throws org.xml.sax.SAXException {
-			throw new org.xml.sax.SAXException("ERROR: " + sAXParseException.toString());
-		}
+    /**
+     * Creates a new instance of MyErrorHandler.
+     */
+    public MyErrorHandler() {
+    }
 
-		/**
-		 * @param sAXParseException sAXParseException
-		 * @throws org.xml.sax.SAXException org.xml.sax.SAXException
-		 */
-		public void fatalError(org.xml.sax.SAXParseException sAXParseException) throws org.xml.sax.SAXException {
-			throw new org.xml.sax.SAXException("FATAL ERROR: " + sAXParseException.toString());
-		}
+    /**
+     * @param sAXParseException sAXParseException
+     * @throws org.xml.sax.SAXException org.xml.sax.SAXException
+     */
+    public void error(org.xml.sax.SAXParseException sAXParseException) throws org.xml.sax.SAXException {
+      throw new org.xml.sax.SAXException("ERROR: " + sAXParseException.toString());
+    }
 
-		/**
-		 * @param sAXParseException sAXParseException
-		 * @throws org.xml.sax.SAXException org.xml.sax.SAXException
-		 */
-		public void warning(org.xml.sax.SAXParseException sAXParseException) throws org.xml.sax.SAXException {
-			throw new org.xml.sax.SAXException("WARNING: " + sAXParseException.toString());
-		}
+    /**
+     * @param sAXParseException sAXParseException
+     * @throws org.xml.sax.SAXException org.xml.sax.SAXException
+     */
+    public void fatalError(org.xml.sax.SAXParseException sAXParseException) throws org.xml.sax.SAXException {
+      throw new org.xml.sax.SAXException("FATAL ERROR: " + sAXParseException.toString());
+    }
 
-	}
+    /**
+     * @param sAXParseException sAXParseException
+     * @throws org.xml.sax.SAXException org.xml.sax.SAXException
+     */
+    public void warning(org.xml.sax.SAXParseException sAXParseException) throws org.xml.sax.SAXException {
+      throw new org.xml.sax.SAXException("WARNING: " + sAXParseException.toString());
+    }
 
+  }
 
 }

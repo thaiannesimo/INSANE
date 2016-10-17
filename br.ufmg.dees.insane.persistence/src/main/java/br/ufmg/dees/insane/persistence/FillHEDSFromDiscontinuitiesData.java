@@ -39,74 +39,73 @@ import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
 
-
-
 /**
  * This class fill the discontinuities list.
+ * 
  * @author Samuel Penna & Leandro Lopes
  * @since May 2015
  */
 public class FillHEDSFromDiscontinuitiesData {
 
+  /**
+   * This method fill the discontinuities list.
+   * 
+   * @param discontinuityListElement tag.
+   * @param ns namespace.
+   * @param heModel data structure.
+   * @throws Exception e.
+   */
+  @SuppressWarnings("unchecked")
+  public static void fillDiscontinuitiesListFromFile(HalfEdgeDataStructure heModel, OMElement discontinuityListElement,
+      String ns) throws Exception {
+    // all existing discontinuities in the model.
+    HashMap<String, LinkedList<Vertex>> discontinuitiesList = new HashMap<String, LinkedList<Vertex>>();
+    String label = "";
 
-	/**
-	 * This method fill the discontinuities list.
-	 * 
-	 * @param discontinuityListElement tag.
-	 * @param ns namespace.
-	 * @param heModel data structure.
-	 * @throws Exception e.
-	 */
-	@SuppressWarnings("unchecked")
-	public static void fillDiscontinuitiesListFromFile(HalfEdgeDataStructure heModel, OMElement discontinuityListElement, String ns) throws Exception {
-		// all existing discontinuities in the model.
-		HashMap<String, LinkedList<Vertex>> discontinuitiesList = new HashMap<String, LinkedList<Vertex>>();
-		String label = "";
+    try {
+      String text;
 
-		try {
-			String text;
+      // Read "<DiscontinuityList ...>"
+      if (!(discontinuityListElement == null)) {
+        Iterator<OMElement> discontinuityListIter = discontinuityListElement.getChildElements();
+        while (discontinuityListIter.hasNext()) {
+          LinkedList<Vertex> discontinuityPoints = new LinkedList<Vertex>();
+          OMElement discontinuityNode = (OMElement) discontinuityListIter.next();
 
-			// Read "<DiscontinuityList ...>"
-			if (!(discontinuityListElement == null)) {
-				Iterator<OMElement> discontinuityListIter = discontinuityListElement.getChildElements();
-				while (discontinuityListIter.hasNext()) {
-					LinkedList<Vertex> discontinuityPoints = new LinkedList<Vertex>();
-					OMElement discontinuityNode = (OMElement) discontinuityListIter.next();
-					
-					// read each Discontinuity
-					if (!(discontinuityNode == null)) {
-						// Read label
-						label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
-						
-						// Read each <PathPoint>
-						Iterator<OMElement> pathPointsIterator = discontinuityNode.getChildElements();
-						
-						while (pathPointsIterator.hasNext()) {
-							OMElement pathPoint = pathPointsIterator.next();
-							
-							if (!(pathPoint == null) && (pathPoint.getLocalName().trim().equals("PathPoint"))) {
-								text = pathPoint.getText().trim();
-								IPoint3d coord = new IPoint3d();
-								StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-								coord.setX(Double.parseDouble(stk.nextToken()));
-								coord.setY(Double.parseDouble(stk.nextToken()));
-								if (stk.hasMoreTokens()) {
-									coord.setZ(Double.parseDouble(stk.nextToken()));
-								}
-								Vertex vertex = new Vertex("PathPoint" + "-" + (discontinuityPoints.size() + 1), coord);
-								discontinuityPoints.add(vertex);								
-							}		
-						} // end of Read each "<PathPoint>"
-					} // end of read each Discontinuity	
-					
-					discontinuitiesList.put(label, discontinuityPoints);
+          // read each Discontinuity
+          if (!(discontinuityNode == null)) {
+            // Read label
+            label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
 
-				} // end of while (discontinuityListIter.hasNext())
-				heModel.setValue("DiscontinuitiesList", discontinuitiesList);
-			} // end of DiscontinuityListElement
-		} catch (Exception e) {
-			System.out.println("Erro fill discontinuity");
-		}
-	}
-	
+            // Read each <PathPoint>
+            Iterator<OMElement> pathPointsIterator = discontinuityNode.getChildElements();
+
+            while (pathPointsIterator.hasNext()) {
+              OMElement pathPoint = pathPointsIterator.next();
+
+              if (!(pathPoint == null) && (pathPoint.getLocalName().trim().equals("PathPoint"))) {
+                text = pathPoint.getText().trim();
+                IPoint3d coord = new IPoint3d();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                coord.setX(Double.parseDouble(stk.nextToken()));
+                coord.setY(Double.parseDouble(stk.nextToken()));
+                if (stk.hasMoreTokens()) {
+                  coord.setZ(Double.parseDouble(stk.nextToken()));
+                }
+                Vertex vertex = new Vertex("PathPoint" + "-" + (discontinuityPoints.size() + 1), coord);
+                discontinuityPoints.add(vertex);
+              }
+            } // end of Read each "<PathPoint>"
+          } // end of read each Discontinuity
+
+          discontinuitiesList.put(label, discontinuityPoints);
+
+        } // end of while (discontinuityListIter.hasNext())
+        heModel.setValue("DiscontinuitiesList", discontinuitiesList);
+      } // end of DiscontinuityListElement
+    } catch (Exception e) {
+      System.out.println("Erro fill discontinuity");
+    }
+  }
+
 }

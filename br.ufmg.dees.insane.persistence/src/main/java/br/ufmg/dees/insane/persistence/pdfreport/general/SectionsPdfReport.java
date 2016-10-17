@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.persistence.pdfreport.general;
 
 import br.ufmg.dees.insane.persistence.pdfreport.PdfReportTools;
@@ -79,15 +80,13 @@ public class SectionsPdfReport {
       inputInfo.add(Chunk.NEWLINE);
       OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
       // Read "<DegenerationList ...>"
-      OMElement degenerationListElement = modelElement
-          .getFirstChildWithName(new QName(ns, "DegenerationList"));
+      OMElement degenerationListElement = modelElement.getFirstChildWithName(new QName(ns, "DegenerationList"));
       if (!(degenerationListElement == null)) {
         Iterator degenerationListIter = degenerationListElement.getChildElements();
         while (degenerationListIter.hasNext()) {
           OMElement degenerationNode = (OMElement) degenerationListIter.next();
           // read each Degeneration
-          if (!(degenerationNode == null)
-              && (degenerationNode.getLocalName().trim().equals("Degeneration"))) {
+          if (!(degenerationNode == null) && (degenerationNode.getLocalName().trim().equals("Degeneration"))) {
             inputInfo.add(this.printTitle(degenerationNode));
             PdfPTable tableCSs = new PdfPTable(2);
             tableCSs.setHorizontalAlignment(Element.ALIGN_LEFT);

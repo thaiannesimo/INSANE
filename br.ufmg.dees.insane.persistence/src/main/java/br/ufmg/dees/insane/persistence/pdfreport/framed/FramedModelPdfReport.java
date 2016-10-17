@@ -167,8 +167,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
    */
   protected void readMaterials() {
     OMElement modelElement = this.getRoot().getFirstChildWithName(new QName(this.getNs(), "Model"));
-    OMElement materialsElement = modelElement
-        .getFirstChildWithName(new QName(this.getNs(), "MaterialList"));
+    OMElement materialsElement = modelElement.getFirstChildWithName(new QName(this.getNs(), "MaterialList"));
     ArrayList<OMElement> materials = XMLTools.getAllElasticMaterialFromXML(materialsElement);
     this.setMaterials(materials);
   }
@@ -178,8 +177,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
    */
   protected void readSections() {
     OMElement modelElement = this.getRoot().getFirstChildWithName(new QName(this.getNs(), "Model"));
-    OMElement sectionsElement = modelElement
-        .getFirstChildWithName(new QName(this.getNs(), "DegenerationList"));
+    OMElement sectionsElement = modelElement.getFirstChildWithName(new QName(this.getNs(), "DegenerationList"));
     ArrayList<OMElement> sections = XMLTools.getAllPrescribedSectionFromXML(sectionsElement);
     this.setSections(sections);
   }
@@ -189,8 +187,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
    */
   protected void readNodes() {
     OMElement modelElement = this.getRoot().getFirstChildWithName(new QName(this.getNs(), "Model"));
-    OMElement nodesElement = modelElement
-        .getFirstChildWithName(new QName(this.getNs(), "NodeList"));
+    OMElement nodesElement = modelElement.getFirstChildWithName(new QName(this.getNs(), "NodeList"));
     ArrayList<OMElement> nodes = XMLTools.getAllValidChild(nodesElement);
     this.setNodes(nodes);
   }
@@ -200,8 +197,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
    */
   protected void readElements() {
     OMElement modelElement = this.getRoot().getFirstChildWithName(new QName(this.getNs(), "Model"));
-    OMElement elementsElement = modelElement
-        .getFirstChildWithName(new QName(this.getNs(), "ElementList"));
+    OMElement elementsElement = modelElement.getFirstChildWithName(new QName(this.getNs(), "ElementList"));
     ArrayList<OMElement> elements = XMLTools.getAllBarsFromXML(elementsElement);
     this.setElements(elements);
   }
@@ -230,13 +226,10 @@ public abstract class FramedModelPdfReport extends PdfReport {
       while (materialListIter.hasNext()) {
         exists = true;
         OMElement mat = (OMElement) materialListIter.next();
-        tableMat.addCell(
-            PdfReportTools.getCell(mat.getAttributeValue(new QName(null, "label")).trim()));
-        String e = mat.getFirstChildWithName(new QName(this.getNs(), "Elasticity")).getText()
-            .trim();
+        tableMat.addCell(PdfReportTools.getCell(mat.getAttributeValue(new QName(null, "label")).trim()));
+        String e = mat.getFirstChildWithName(new QName(this.getNs(), "Elasticity")).getText().trim();
         tableMat.addCell(PdfReportTools.getCell(nfS.format(Double.parseDouble(e)) + ""));
-        String g = mat.getFirstChildWithName(new QName(this.getNs(), "ShearModulus")).getText()
-            .trim();
+        String g = mat.getFirstChildWithName(new QName(this.getNs(), "ShearModulus")).getText().trim();
         tableMat.addCell(PdfReportTools.getCell(nfS.format(Double.parseDouble(g)) + ""));
         String p = mat.getFirstChildWithName(new QName(this.getNs(), "Poisson")).getText().trim();
         tableMat.addCell(PdfReportTools.getCell(nfS.format(Double.parseDouble(p)) + ""));
@@ -283,15 +276,12 @@ public abstract class FramedModelPdfReport extends PdfReport {
       Iterator sectionListIter = sectionsList.iterator();
       while (sectionListIter.hasNext()) {
         OMElement sec = (OMElement) sectionListIter.next();
-        tableMat.addCell(
-            PdfReportTools.getCell(sec.getAttributeValue(new QName(null, "label")).trim()));
+        tableMat.addCell(PdfReportTools.getCell(sec.getAttributeValue(new QName(null, "label")).trim()));
         for (int i = 0; i < properties.length; i++) {
-          String a = sec.getFirstChildWithName(new QName(this.getNs(), properties[i])).getText()
-              .trim();
+          String a = sec.getFirstChildWithName(new QName(this.getNs(), properties[i])).getText().trim();
           tableMat.addCell(PdfReportTools.getCell(nfS.format(Double.parseDouble(a)) + ""));
         }
-        String m = sec.getFirstChildWithName(new QName(this.getNs(), "CSMaterial")).getText()
-            .trim();
+        String m = sec.getFirstChildWithName(new QName(this.getNs(), "CSMaterial")).getText().trim();
         tableMat.addCell(PdfReportTools.getCell(m));
       }
     }
@@ -335,10 +325,8 @@ public abstract class FramedModelPdfReport extends PdfReport {
         OMElement node = (OMElement) nodeListIter.next();
         if (!(node == null)) {
           exists = true;
-          table.addCell(
-              PdfReportTools.getCell(node.getAttributeValue(new QName(null, "label")).trim()));
-          String coord = node.getFirstChildWithName(new QName(this.getNs(), "Coord")).getText()
-              .trim();
+          table.addCell(PdfReportTools.getCell(node.getAttributeValue(new QName(null, "label")).trim()));
+          String coord = node.getFirstChildWithName(new QName(this.getNs(), "Coord")).getText().trim();
           IPoint3d p = XMLTools.getNodeCoord(coord);
           table.addCell(PdfReportTools.getCell(nf3.format(p.getX()) + ""));
           table.addCell(PdfReportTools.getCell(nf3.format(p.getY()) + ""));
@@ -381,17 +369,14 @@ public abstract class FramedModelPdfReport extends PdfReport {
         OMElement elem = (OMElement) elmListIter.next();
         if (!(elem == null)) {
           exists = true;
-          table.addCell(
-              PdfReportTools.getCell(elem.getAttributeValue(new QName(null, "label")).trim()));
-          String incid = elem.getFirstChildWithName(new QName(this.getNs(), "Incidence")).getText()
-              .trim();
+          table.addCell(PdfReportTools.getCell(elem.getAttributeValue(new QName(null, "label")).trim()));
+          String incid = elem.getFirstChildWithName(new QName(this.getNs(), "Incidence")).getText().trim();
           StringTokenizer st = new StringTokenizer(incid, " ");
           String noI = st.nextToken();
           String noF = st.nextToken();
           table.addCell(PdfReportTools.getCell(noI));
           table.addCell(PdfReportTools.getCell(noF));
-          String sec = elem.getFirstChildWithName(new QName(this.getNs(), "ElmDegenerations"))
-              .getText().trim();
+          String sec = elem.getFirstChildWithName(new QName(this.getNs(), "ElmDegenerations")).getText().trim();
           table.addCell(PdfReportTools.getCell(sec));
         }
       }
@@ -432,13 +417,11 @@ public abstract class FramedModelPdfReport extends PdfReport {
         OMElement node = (OMElement) nodeListIter.next();
         OMElement nodesValue = node.getFirstChildWithName(new QName(this.getNs(), "NodeValues"));
         if (!(nodesValue == null)) {
-          OMElement restricoes = nodesValue
-              .getFirstChildWithName(new QName(this.getNs(), "Restraints"));
+          OMElement restricoes = nodesValue.getFirstChildWithName(new QName(this.getNs(), "Restraints"));
           if (!(restricoes == null)) {
             exists = true;
             String rest = restricoes.getText().trim();
-            table.addCell(
-                PdfReportTools.getCell(node.getAttributeValue(new QName(null, "label")).trim()));
+            table.addCell(PdfReportTools.getCell(node.getAttributeValue(new QName(null, "label")).trim()));
             StringTokenizer st = new StringTokenizer(rest, " ");
             for (int i = 0; i < dofLabes.length; i++) {
               String r = st.nextToken();
@@ -488,12 +471,10 @@ public abstract class FramedModelPdfReport extends PdfReport {
         OMElement node = (OMElement) nodeListIter.next();
         OMElement nodesValue = node.getFirstChildWithName(new QName(this.getNs(), "NodeValues"));
         if (!(nodesValue == null)) {
-          OMElement displacements = nodesValue
-              .getFirstChildWithName(new QName(this.getNs(), "Displacements"));
+          OMElement displacements = nodesValue.getFirstChildWithName(new QName(this.getNs(), "Displacements"));
           if (!(displacements == null)) {
             exists = true;
-            table.addCell(
-                PdfReportTools.getCell(node.getAttributeValue(new QName(null, "label")).trim()));
+            table.addCell(PdfReportTools.getCell(node.getAttributeValue(new QName(null, "label")).trim()));
             String disp = displacements.getText().trim();
             StringTokenizer st = new StringTokenizer(disp, " ");
             for (int i = 0; i < dofLabels.length; i++) {
@@ -544,15 +525,12 @@ public abstract class FramedModelPdfReport extends PdfReport {
         OMElement node = (OMElement) nodeListIter.next();
         OMElement nodesValue = node.getFirstChildWithName(new QName(this.getNs(), "NodeValues"));
         if (!(nodesValue == null)) {
-          OMElement restricoes = nodesValue
-              .getFirstChildWithName(new QName(this.getNs(), "Restraints"));
+          OMElement restricoes = nodesValue.getFirstChildWithName(new QName(this.getNs(), "Restraints"));
           if (!(restricoes == null)) {
-            OMElement reacoes = nodesValue
-                .getFirstChildWithName(new QName(this.getNs(), "Reactions"));
+            OMElement reacoes = nodesValue.getFirstChildWithName(new QName(this.getNs(), "Reactions"));
             if (!(reacoes == null)) {
               exists = true;
-              table.addCell(
-                  PdfReportTools.getCell(node.getAttributeValue(new QName(null, "label")).trim()));
+              table.addCell(PdfReportTools.getCell(node.getAttributeValue(new QName(null, "label")).trim()));
               String r = reacoes.getText().trim();
               StringTokenizer st = new StringTokenizer(r, " ");
               for (int i = 0; i < forcesLabels.length; i++) {
@@ -609,25 +587,21 @@ public abstract class FramedModelPdfReport extends PdfReport {
       Iterator elemListIter = elementList.iterator();
       while (elemListIter.hasNext()) {
         OMElement elem = (OMElement) elemListIter.next();
-        OMElement elemValue = elem
-            .getFirstChildWithName(new QName(this.getNs(), "ElementNodeValues"));
+        OMElement elemValue = elem.getFirstChildWithName(new QName(this.getNs(), "ElementNodeValues"));
         if (!(elemValue == null)) {
-          tableActionsElements.addCell(
-              PdfReportTools.getCell(elem.getAttributeValue(new QName(null, "label")).trim()));
+          tableActionsElements.addCell(PdfReportTools.getCell(elem.getAttributeValue(new QName(null, "label")).trim()));
           ArrayList<OMElement> nodes = XMLTools.getAllValidChild(elemValue);
           Iterator nodesIter = nodes.iterator();
           while (nodesIter.hasNext()) {
             OMElement ome = (OMElement) nodesIter.next();
-            OMElement force = ome
-                .getFirstChildWithName(new QName(this.getNs(), "NodalGeneralizedStresses"));
+            OMElement force = ome.getFirstChildWithName(new QName(this.getNs(), "NodalGeneralizedStresses"));
             if (!(force == null)) {
               exists = true;
               String forces = force.getText().trim();
               StringTokenizer st = new StringTokenizer(forces, " ");
               for (int i = 0; i < forcesLabels.length; i++) {
                 String f = st.nextToken();
-                tableActionsElements
-                    .addCell(PdfReportTools.getCell(nfS.format(Double.parseDouble(f)) + ""));
+                tableActionsElements.addCell(PdfReportTools.getCell(nfS.format(Double.parseDouble(f)) + ""));
               }
             }
           }

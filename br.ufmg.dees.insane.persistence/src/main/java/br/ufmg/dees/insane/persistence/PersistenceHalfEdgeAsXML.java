@@ -23,8 +23,8 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.persistence;
 
+package br.ufmg.dees.insane.persistence;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
@@ -59,264 +59,264 @@ import javanet.staxutils.StaxUtilsXMLOutputFactory;
  */
 public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** The Model of this persistence. */
-	private HalfEdgeDataStructure heModel;
+  /** The Model of this persistence. */
+  private HalfEdgeDataStructure heModel;
 
-	private HashMap<String, Vertex> verticesMap = new HashMap<String, Vertex>();
-	
-	private static int printSteps = 1;
-	private static String path = "";
-	private static String fileName = "model";
+  private HashMap<String, Vertex> verticesMap = new HashMap<String, Vertex>();
 
-	// creating the axiom factory
-	private static OMFactory fac;
+  private static int printSteps = 1;
+  private static String path = "";
+  private static String fileName = "model";
 
-	// creating a namespace
-	private static OMNamespace omNs;
+  // creating the axiom factory
+  private static OMFactory fac;
 
-	// Creating root element "Insane"
-	private static OMElement root;
+  // creating a namespace
+  private static OMNamespace omNs;
 
-	/** The OMElement (root xml element=insane) which will be serialized. */
-	private static OMElement docOutput;
+  // Creating root element "Insane"
+  private static OMElement root;
 
-	/**
-	 * Initialize this persistence.
-	 */
-	public void init() {
-		// creating the axiom factory
-		fac = OMAbstractFactory.getOMFactory();
-		// creating a namespace
-		omNs = fac.createOMNamespace("http://www.dees.ufmg.br", "");
-		// omNs.
-		// Creating root element "Insane"
-		root = fac.createOMElement("Insane", "http://www.dees.ufmg.br", null);
-		root.declareNamespace(omNs);
-		root.declareNamespace("http://www.w3.org/2001/XMLSchema-instance", "xsi");
-		root.addAttribute("xsi:schemaLocation", "http://www.dees.ufmg.br insane.xsd", null);
-	}
+  /** The OMElement (root xml element=insane) which will be serialized. */
+  private static OMElement docOutput;
 
-	/**
-	 * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api)
-	 * is used to handle the reading of the xml
-	 * 
-	 * @param fileName The output file name
-	 * @throws Exception An Exception can be thrown
-	 */
-	// @SuppressWarnings({ "unchecked" })
-	public void fillInsaneFromFile(String fileName) throws Exception {
-		// getting the root element: "Insane"
-		OMElement root = readXmlFile(fileName);
-		PersistenceHalfEdgeAsXML.fileName = fileName;
+  /**
+   * Initialize this persistence.
+   */
+  public void init() {
+    // creating the axiom factory
+    fac = OMAbstractFactory.getOMFactory();
+    // creating a namespace
+    omNs = fac.createOMNamespace("http://www.dees.ufmg.br", "");
+    // omNs.
+    // Creating root element "Insane"
+    root = fac.createOMElement("Insane", "http://www.dees.ufmg.br", null);
+    root.declareNamespace(omNs);
+    root.declareNamespace("http://www.w3.org/2001/XMLSchema-instance", "xsi");
+    root.addAttribute("xsi:schemaLocation", "http://www.dees.ufmg.br insane.xsd", null);
+  }
 
-		// ns= main namespace: needed when finding getFirstChildWithName;
-		String ns = root.getNamespace().getNamespaceURI();
+  /**
+   * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api) is
+   * used to handle the reading of the xml
+   * 
+   * @param fileName The output file name
+   * @throws Exception An Exception can be thrown
+   */
+  // @SuppressWarnings({ "unchecked" })
+  public void fillInsaneFromFile(String fileName) throws Exception {
+    // getting the root element: "Insane"
+    OMElement root = readXmlFile(fileName);
+    PersistenceHalfEdgeAsXML.fileName = fileName;
 
-		// Read "<Model ...>"
-		OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
-		this.heModel = new HalfEdgeDataStructure();
-		FillHEDSFromModelData.fillModelFromFile(this.heModel, root, ns);
+    // ns= main namespace: needed when finding getFirstChildWithName;
+    String ns = root.getNamespace().getNamespaceURI();
 
-		// Read "<Solution ...>"
-		FillHEDSFromSolutionData.fillSolutionFromFile(this.heModel, root, ns);
+    // Read "<Model ...>"
+    OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+    this.heModel = new HalfEdgeDataStructure();
+    FillHEDSFromModelData.fillModelFromFile(this.heModel, root, ns);
 
-		// Read "<ProblemDriver ...>"
-		OMElement problemDriverElement = modelElement.getFirstChildWithName(new QName(ns, "ProblemDriver"));
-		FillHEDSFromProblemDriverData.fillProblemDriverFromFile(this.heModel, problemDriverElement, ns);
+    // Read "<Solution ...>"
+    FillHEDSFromSolutionData.fillSolutionFromFile(this.heModel, root, ns);
 
-		// Read "<GlobalAnalysisModel ...>"
-		OMElement globalAnlModelElement = modelElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel"));
-		FillHEDSFromAnalysisModelData.fillGlobalAnalysisModelFromFile(this.heModel, globalAnlModelElement, ns);
-		
-		FillHEDSFromNodesData.fillNodesListFromFile(heModel, this.verticesMap, modelElement, ns);
-	
-		// Read "<MaterialList ...>"
-		OMElement matListElement = modelElement.getFirstChildWithName(new QName(ns, "MaterialList"));
-		FillHEDSFromMaterialsData.fillMaterialsListFromFile(heModel, matListElement, ns);
+    // Read "<ProblemDriver ...>"
+    OMElement problemDriverElement = modelElement.getFirstChildWithName(new QName(ns, "ProblemDriver"));
+    FillHEDSFromProblemDriverData.fillProblemDriverFromFile(this.heModel, problemDriverElement, ns);
 
-		// Read "<DegenerationList ...>"
-		OMElement degenerationListElement = modelElement.getFirstChildWithName(new QName(ns, "DegenerationList"));
-		FillHEDSFromDegenerationsData.fillDegenerationsListFromFile(heModel, degenerationListElement, ns);
+    // Read "<GlobalAnalysisModel ...>"
+    OMElement globalAnlModelElement = modelElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel"));
+    FillHEDSFromAnalysisModelData.fillGlobalAnalysisModelFromFile(this.heModel, globalAnlModelElement, ns);
 
-		// Read "<ElementList ...>"
-		OMElement elementListElement = modelElement.getFirstChildWithName(new QName(ns, "ElementList"));
-		FillHEDSFromElementsData.fillElementsListFromFile(heModel, verticesMap, elementListElement, ns);
-		
-		FillHEDSFromElementLayersData.fillElementsLayersListFromFile(heModel, verticesMap, elementListElement, ns);
-		
-		// Read "<DiscontinuityList ...>"
-		OMElement discontinuityListElement = modelElement.getFirstChildWithName(new QName(ns, "DiscontinuityList"));
-		FillHEDSFromDiscontinuitiesData.fillDiscontinuitiesListFromFile(heModel, discontinuityListElement, ns);
-		
-		FillHEDSFromLoadingsData.fillLoadingsFromFile(heModel, root, ns);
-	}
+    FillHEDSFromNodesData.fillNodesListFromFile(heModel, this.verticesMap, modelElement, ns);
 
-	// ***********************************************************************************************************
+    // Read "<MaterialList ...>"
+    OMElement matListElement = modelElement.getFirstChildWithName(new QName(ns, "MaterialList"));
+    FillHEDSFromMaterialsData.fillMaterialsListFromFile(heModel, matListElement, ns);
 
-	// END OF
-	// FILLMODELFROMFILE**********************************************************
+    // Read "<DegenerationList ...>"
+    OMElement degenerationListElement = modelElement.getFirstChildWithName(new QName(ns, "DegenerationList"));
+    FillHEDSFromDegenerationsData.fillDegenerationsListFromFile(heModel, degenerationListElement, ns);
 
-	// ***********************************************************************************************************
+    // Read "<ElementList ...>"
+    OMElement elementListElement = modelElement.getFirstChildWithName(new QName(ns, "ElementList"));
+    FillHEDSFromElementsData.fillElementsListFromFile(heModel, verticesMap, elementListElement, ns);
 
-	/**
-	 * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api)
-	 * is used to handle the creation of the xml.
-	 */
-	public void fillFileFromModelOutputData() {
+    FillHEDSFromElementLayersData.fillElementsLayersListFromFile(heModel, verticesMap, elementListElement, ns);
 
-	}
+    // Read "<DiscontinuityList ...>"
+    OMElement discontinuityListElement = modelElement.getFirstChildWithName(new QName(ns, "DiscontinuityList"));
+    FillHEDSFromDiscontinuitiesData.fillDiscontinuitiesListFromFile(heModel, discontinuityListElement, ns);
 
-	/**
-	 * Serializes the root OMElement into a XML file.
-	 * 
-	 * @param resultFile The name of the output file.
-	 */
-	public void serializeTreeIntoXMLDocument(String resultFile) {
-		try {
-			// preparing to write the file
-			OutputStream os = new FileOutputStream(resultFile);
+    FillHEDSFromLoadingsData.fillLoadingsFromFile(heModel, root, ns);
+  }
 
-			// setting output properties (indentation and so on...)
-			XMLOutputFactory factory = new StaxUtilsXMLOutputFactory(XMLOutputFactory.newInstance());
-			factory.setProperty(StaxUtilsXMLOutputFactory.INDENTING, Boolean.TRUE);
-			XMLStreamWriter writer = factory.createXMLStreamWriter(os);
+  // ***********************************************************************************************************
 
-			// creating a factory
-			OMFactory fac = OMAbstractFactory.getOMFactory();
+  // END OF
+  // FILLMODELFROMFILE**********************************************************
 
-			// creating a new documentelement
-			OMDocument doc = fac.createOMDocument();
+  // ***********************************************************************************************************
 
-			// filling the document (xml header)
-			doc.setXMLVersion("1.0");
-			doc.setCharsetEncoding("UTF-8");
-			doc.setOMDocumentElement(docOutput);
+  /**
+   * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is
+   * used to handle the creation of the xml.
+   */
+  public void fillFileFromModelOutputData() {
 
-			// write the xml headers
-			doc.serialize(os);
-			os.write("\n".getBytes());
-			// write the root element
-			doc.getOMDocumentElement().serializeAndConsume(writer);
+  }
 
-			// close the file
-			os.flush();
-			os.close();
-		} catch (Exception e) {
-			System.out.println("Problem serializing The Insane OMElement ");
-			System.out.println(e.getLocalizedMessage());
-			System.exit(1);
-		}
-	} // end of serializeTreeIntoXMLDocument
+  /**
+   * Serializes the root OMElement into a XML file.
+   * 
+   * @param resultFile The name of the output file.
+   */
+  public void serializeTreeIntoXMLDocument(String resultFile) {
+    try {
+      // preparing to write the file
+      OutputStream os = new FileOutputStream(resultFile);
 
-	/**
-	 * This method is actioned by Observable class when any insane parameters
-	 * changes. The "newdir" indicates the full path to the result file.
-	 * 
-	 * @param o observable
-	 * @param arg object
-	 */
-	public void update(Observable o, Object arg) {
+      // setting output properties (indentation and so on...)
+      XMLOutputFactory factory = new StaxUtilsXMLOutputFactory(XMLOutputFactory.newInstance());
+      factory.setProperty(StaxUtilsXMLOutputFactory.INDENTING, Boolean.TRUE);
+      XMLStreamWriter writer = factory.createXMLStreamWriter(os);
 
-	} // end of update
+      // creating a factory
+      OMFactory fac = OMAbstractFactory.getOMFactory();
 
-	/**
-	 * Reads the root element from a xml file.
-	 * 
-	 * @param filename The File Name that will be read
-	 * @return The xml file root element - an Axiom OMElement object
-	 * @throws Exception An Exception can be thrown
-	 */
-	public OMElement readXmlFile(String filename) throws Exception {
-		// create the parser
-		XMLStreamReader parser;
-		try {
-			// Validates The XML file
-			String validationMsg = ValidateSAXStream.validateXml("file:///" + filename);
-			if (validationMsg.startsWith("Not validated!")) {
-				throw new Exception(validationMsg);
-			}
-			parser = XMLInputFactory.newInstance().createXMLStreamReader(new FileInputStream(filename));
+      // creating a new documentelement
+      OMDocument doc = fac.createOMDocument();
 
-			// create the builder
-			StAXOMBuilder builder = new StAXOMBuilder(parser);
-			// todo: discover how to use schema with this parser
-			// load a W3C XML Schema Schema schema = schemaFac.newSchema(new
-			// File("myschema.xsd"));
+      // filling the document (xml header)
+      doc.setXMLVersion("1.0");
+      doc.setCharsetEncoding("UTF-8");
+      doc.setOMDocumentElement(docOutput);
 
-			// create the document element to send to the webservice (read from
-			// the file)!
-			OMElement elem = builder.getDocumentElement();
-			// docElement=builder.getDocument();
-			return elem;
-		} catch (Exception e) {
-			throw new Exception(e.getLocalizedMessage());
-		}
-	} // end of readXmlFile
+      // write the xml headers
+      doc.serialize(os);
+      os.write("\n".getBytes());
+      // write the root element
+      doc.getOMDocumentElement().serializeAndConsume(writer);
 
-	/**
-	 * @return the path
-	 */
-	public static String getPath() {
-		return path;
-	}
+      // close the file
+      os.flush();
+      os.close();
+    } catch (Exception e) {
+      System.out.println("Problem serializing The Insane OMElement ");
+      System.out.println(e.getLocalizedMessage());
+      System.exit(1);
+    }
+  } // end of serializeTreeIntoXMLDocument
 
-	/**
-	 * @param path the path to set
-	 */
-	public static void setPath(String path) {
-		PersistenceHalfEdgeAsXML.path = path;
-	}
+  /**
+   * This method is actioned by Observable class when any insane parameters
+   * changes. The "newdir" indicates the full path to the result file.
+   * 
+   * @param o observable
+   * @param arg object
+   */
+  public void update(Observable o, Object arg) {
 
-	/**
-	 * @return the fileName
-	 */
-	public static String getFileName() {
-		return fileName;
-	}
+  } // end of update
 
-	/**
-	 * @param fileName the fileName to set
-	 */
-	public static void setFileName(String fileName) {
-		PersistenceHalfEdgeAsXML.fileName = fileName;
-	}
+  /**
+   * Reads the root element from a xml file.
+   * 
+   * @param filename The File Name that will be read
+   * @return The xml file root element - an Axiom OMElement object
+   * @throws Exception An Exception can be thrown
+   */
+  public OMElement readXmlFile(String filename) throws Exception {
+    // create the parser
+    XMLStreamReader parser;
+    try {
+      // Validates The XML file
+      String validationMsg = ValidateSAXStream.validateXml("file:///" + filename);
+      if (validationMsg.startsWith("Not validated!")) {
+        throw new Exception(validationMsg);
+      }
+      parser = XMLInputFactory.newInstance().createXMLStreamReader(new FileInputStream(filename));
 
-	/**
-	 * The method return the getPrintSteps.
-	 * 
-	 * @return the printSteps
-	 */
-	public static int getPrintSteps() {
-		return printSteps;
-	}
+      // create the builder
+      StAXOMBuilder builder = new StAXOMBuilder(parser);
+      // todo: discover how to use schema with this parser
+      // load a W3C XML Schema Schema schema = schemaFac.newSchema(new
+      // File("myschema.xsd"));
 
-	/**
-	 * The method sets the int.
-	 * 
-	 * @param printSteps the printSteps to set
-	 */
-	public static void setPrintSteps(int printSteps) {
-		PersistenceHalfEdgeAsXML.printSteps = printSteps;
-	}
+      // create the document element to send to the webservice (read from
+      // the file)!
+      OMElement elem = builder.getDocumentElement();
+      // docElement=builder.getDocument();
+      return elem;
+    } catch (Exception e) {
+      throw new Exception(e.getLocalizedMessage());
+    }
+  } // end of readXmlFile
 
-	/**
-	 * Return the HalfEdgeDataStructure.
-	 * 
-	 * @return the heModel the HalfEdgeDataStructure.
-	 */
-	public HalfEdgeDataStructure getHeModel() {
-		return heModel;
-	}
+  /**
+   * @return the path
+   */
+  public static String getPath() {
+    return path;
+  }
 
-	/**
-	 * Set the HalfEdgeDataStructure to heModel.
-	 * 
-	 * @param heModel the heModel to set
-	 */
-	public void setHeModel(HalfEdgeDataStructure heModel) {
-		this.heModel = heModel;
-	}
+  /**
+   * @param path the path to set
+   */
+  public static void setPath(String path) {
+    PersistenceHalfEdgeAsXML.path = path;
+  }
+
+  /**
+   * @return the fileName
+   */
+  public static String getFileName() {
+    return fileName;
+  }
+
+  /**
+   * @param fileName the fileName to set
+   */
+  public static void setFileName(String fileName) {
+    PersistenceHalfEdgeAsXML.fileName = fileName;
+  }
+
+  /**
+   * The method return the getPrintSteps.
+   * 
+   * @return the printSteps
+   */
+  public static int getPrintSteps() {
+    return printSteps;
+  }
+
+  /**
+   * The method sets the int.
+   * 
+   * @param printSteps the printSteps to set
+   */
+  public static void setPrintSteps(int printSteps) {
+    PersistenceHalfEdgeAsXML.printSteps = printSteps;
+  }
+
+  /**
+   * Return the HalfEdgeDataStructure.
+   * 
+   * @return the heModel the HalfEdgeDataStructure.
+   */
+  public HalfEdgeDataStructure getHeModel() {
+    return heModel;
+  }
+
+  /**
+   * Set the HalfEdgeDataStructure to heModel.
+   * 
+   * @param heModel the heModel to set
+   */
+  public void setHeModel(HalfEdgeDataStructure heModel) {
+    this.heModel = heModel;
+  }
 
 }

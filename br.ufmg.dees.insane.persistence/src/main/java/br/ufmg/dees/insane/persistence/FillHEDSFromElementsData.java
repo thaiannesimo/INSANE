@@ -66,9 +66,8 @@ public class FillHEDSFromElementsData {
    * @throws Exception Exception The exception.
    */
   @SuppressWarnings("unchecked")
-  public static void fillElementsListFromFile(HalfEdgeDataStructure heModel,
-      HashMap<String, Vertex> verticesMap, OMElement elementListElement, String ns)
-      throws Exception {
+  public static void fillElementsListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap,
+      OMElement elementListElement, String ns) throws Exception {
     LinkedList<Solid> solids = heModel.getSolidsList();
     LinkedList<Vertex> vertices = heModel.getVerticesList();
     Solid solid;
@@ -79,8 +78,7 @@ public class FillHEDSFromElementsData {
     StringPointValues intDualVar = new StringPointValues();
     StringPointValues damageVar = new StringPointValues();
     StringPointValues constVar = new StringPointValues();
-    ProblemDriver prbDriver = ProblemDriver
-        .createInstance((String) heModel.getValue("ProblemDriver"));
+    ProblemDriver prbDriver = ProblemDriver.createInstance((String) heModel.getValue("ProblemDriver"));
     try {
       String text;
       OMElement xmlElement;
@@ -192,8 +190,7 @@ public class FillHEDSFromElementsData {
                 .equals("ParametricElement.Quadrilateral.RMCIQ4")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim()
                     .equals("ParametricElement.Quadrilateral.FlatShellRMCIQ4")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("RMCIQ4")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ4")) {
               solid.setValue("Shape", "RMCIQ4");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
@@ -289,8 +286,7 @@ public class FillHEDSFromElementsData {
                 .equals("ParametricElement.Quadrilateral.RMCIQ8")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim()
                     .equals("ParametricElement.Quadrilateral.FlatShellRMCIQ8")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("RMCIQ8")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ8")) {
               solid.setValue("Shape", "RMCIQ8");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
@@ -361,8 +357,7 @@ public class FillHEDSFromElementsData {
                 .equals("ParametricElement.Quadrilateral.RMCIQ9")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim()
                     .equals("ParametricElement.Quadrilateral.FlatShellRMCIQ9")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("RMCIQ9")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ9")) {
               solid.setValue("Shape", "RMCIQ9");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size() - 1; i++) {
@@ -471,8 +466,7 @@ public class FillHEDSFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ParametricElement.Quadrilateral.FlatShell.RMCIQ4")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("RMCIQ4")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ4")) {
               solid.setValue("Shape", "Q4");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
@@ -483,8 +477,7 @@ public class FillHEDSFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ParametricElement.Quadrilateral.FlatShell.RMCIQ8")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("RMCIQ8")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ8")) {
               solid.setValue("Shape", "Q8");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
@@ -495,8 +488,7 @@ public class FillHEDSFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ParametricElement.Quadrilateral.FlatShell.RMCIQ9")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("RMCIQ9")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ9")) {
               solid.setValue("Shape", "Q9");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size() - 1; i++) {
@@ -522,8 +514,7 @@ public class FillHEDSFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ParametricElement.Quadrilateral.FlatShell.RMSIQ4")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("RMSIQ4")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMSIQ4")) {
               solid.setValue("Shape", "Q4");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
@@ -534,8 +525,7 @@ public class FillHEDSFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ParametricElement.Quadrilateral.FlatShell.RMSIQ8")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("RMSIQ8")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMSIQ8")) {
               solid.setValue("Shape", "Q8");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
@@ -546,8 +536,7 @@ public class FillHEDSFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ParametricElement.Quadrilateral.FlatShell.RMSIQ9")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("RMSIQ9")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMSIQ9")) {
               solid.setValue("Shape", "Q9");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size() - 1; i++) {
@@ -669,9 +658,8 @@ public class FillHEDSFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ParametricElement.Triangular.T3")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T3")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("Triangular.TriangularCell.T3")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T3") || elementNode
+                    .getAttributeValue(new QName(null, "class")).trim().equals("Triangular.TriangularCell.T3")) {
               solid.setValue("Shape", "T3");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
@@ -704,8 +692,7 @@ public class FillHEDSFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ParametricElement.Triangular.RMCIT6")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("RMCIT6")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIT6")) {
               solid.setValue("Shape", "RMCIT6");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
@@ -744,8 +731,7 @@ public class FillHEDSFromElementsData {
                 .equals("ParametricElement.Hexahedral.H8")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim()
                     .equals("ParametricElement.HexahedralCell.H8")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("Hexahedral.HexahedralCell.H8")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Hexahedral.HexahedralCell.H8")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim()
                     .equals("ParametricElement.HpCloudHexahedralCell.H8")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim()
@@ -884,8 +870,7 @@ public class FillHEDSFromElementsData {
 
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ParametricElement.Tetrahedral.Tetra4")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("Tetra4")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Tetra4")) {
               solid.setValue("Shape", "Tetra4");
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
@@ -918,8 +903,7 @@ public class FillHEDSFromElementsData {
 
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ParametricElement.Tetrahedral.Tetra10")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("Tetra10")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Tetra10")) {
               solid.setValue("Shape", "Tetra10");
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
@@ -962,8 +946,7 @@ public class FillHEDSFromElementsData {
               vList.add(verticesMap.get(incidence.get(7)));
               createFace(heModel, vList, label, solid);
 
-            } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
-                .equals("ParametricElement.Bar.L2")
+            } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L2")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L2")) {
               solid.setValue("Shape", "L2");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
@@ -973,8 +956,7 @@ public class FillHEDSFromElementsData {
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
-            } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
-                .equals("ParametricElement.Bar.L3")
+            } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L3")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L3")) {
               solid.setValue("Shape", "L3");
 
@@ -991,8 +973,7 @@ public class FillHEDSFromElementsData {
               vList.add(verticesMap.get(incidence.get(1)));
               vList.add(verticesMap.get(incidence.get(2)));
               createFace(heModel, vList, label, solid);
-            } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
-                .equals("ParametricElement.Bar.L4")
+            } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L4")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L4")) {
               solid.setValue("Shape", "L4");
 
@@ -1017,8 +998,7 @@ public class FillHEDSFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ParametricElement.Bar.ContactL2")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("ContactL2")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ContactL2")) {
               solid.setValue("Shape", "ContactL2");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
@@ -1029,8 +1009,7 @@ public class FillHEDSFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ParametricElement.Bar.ContactL3")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("ContactL3")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ContactL3")) {
               solid.setValue("Shape", "ContactL3");
               verticesMap.get(incidence.get(0)).getFacesID().add(label);
               verticesMap.get(incidence.get(1)).getFacesID().add(label);
@@ -1047,8 +1026,7 @@ public class FillHEDSFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ParametricElement.Bar.ContactL4")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("ContactL4")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ContactL4")) {
               solid.setValue("Shape", "ContactL4");
               verticesMap.get(incidence.get(0)).getFacesID().add(label);
               verticesMap.get(incidence.get(1)).getFacesID().add(label);
@@ -1071,8 +1049,7 @@ public class FillHEDSFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ParametricElement.Bar.HermiteL2")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("HermiteL2")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("HermiteL2")) {
               solid.setValue("Shape", "HermiteL2");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
@@ -1083,8 +1060,7 @@ public class FillHEDSFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ThinPlateElement.ThinPlateElementQuadrilateral.MZC")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("ThinPlateElement.MZC")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.MZC")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("MZC")) {
               solid.setValue("Shape", "MZC");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
@@ -1096,8 +1072,7 @@ public class FillHEDSFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ThinPlateElement.ThinPlateElementQuadrilateral.BFS")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("ThinPlateElement.BFS")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.BFS")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BFS")) {
               solid.setValue("Shape", "BFS");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
@@ -1109,8 +1084,7 @@ public class FillHEDSFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ThinPlateElement.ThinPlateElementTriangular.CKZ")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("ThinPlateElement.CKZ")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.CKZ")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CKZ")) {
               solid.setValue("Shape", "CKZ");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
@@ -1122,10 +1096,8 @@ public class FillHEDSFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ThinPlateElement.ThinPlateElementTriangular.Cowper")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("ThinPlateElement.Cowper")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("Cowper")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.Cowper")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Cowper")) {
               solid.setValue("Shape", "Cowper");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
@@ -1146,8 +1118,7 @@ public class FillHEDSFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ParametricElement.XFEMElement.XFEMTriangular.XFEMElementT6")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                    .equals("XFEMElementT6")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMElementT6")) {
               solid.setValue("Shape", "T6");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
@@ -1449,8 +1420,7 @@ public class FillHEDSFromElementsData {
                 OMElement elmIntVal = elmIntValIter.next();
 
                 // Read <IntVarLabels>
-                if (!(elmIntVal == null)
-                    && (elmIntVal.getLocalName().trim().equals("IntVarLabels"))) {
+                if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("IntVarLabels"))) {
                   text = elmIntVal.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
@@ -1460,8 +1430,7 @@ public class FillHEDSFromElementsData {
                 } // End of <IntVarLabels>
 
                 // Read <IntVarLabels>
-                if (!(elmIntVal == null)
-                    && (elmIntVal.getLocalName().trim().equals("DualIntVarLabels"))) {
+                if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("DualIntVarLabels"))) {
                   text = elmIntVal.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
@@ -1471,8 +1440,7 @@ public class FillHEDSFromElementsData {
                 } // End of <IntVarLabels>
 
                 // Read <DamageVarLabels>
-                if (!(elmIntVal == null)
-                    && (elmIntVal.getLocalName().trim().equals("DamageVarLabels"))) {
+                if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("DamageVarLabels"))) {
                   damageVar = new StringPointValues();
                   text = elmIntVal.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -1483,8 +1451,7 @@ public class FillHEDSFromElementsData {
                 } // End of <DamageVarLabels>
 
                 // Read <ConstitutiveVarLabels>
-                if (!(elmIntVal == null)
-                    && (elmIntVal.getLocalName().trim().equals("ConstitutiveVariablesLabels"))) {
+                if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("ConstitutiveVariablesLabels"))) {
                   constVar = new StringPointValues();
                   text = elmIntVal.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -1523,8 +1490,8 @@ public class FillHEDSFromElementsData {
                   while (elmNodeIter.hasNext()) {
                     OMElement elmNode = elmNodeIter.next();
                     // Read <NodalGeneralizedStrains>
-                    if (!(elmNode == null) && (elmNode.getLocalName().trim()
-                        .equals("Nodal" + prbDriver.getInternalVariableLabel()))) {
+                    if (!(elmNode == null)
+                        && (elmNode.getLocalName().trim().equals("Nodal" + prbDriver.getInternalVariableLabel()))) {
                       text = elmNode.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " \t");
                       int cont = stk.countTokens();
@@ -1555,8 +1522,8 @@ public class FillHEDSFromElementsData {
                     } // End of <NodalGeneralizedStrains>
 
                     // Read <NodalGeneralizedStresses>
-                    if (!(elmNode == null) && (elmNode.getLocalName().trim()
-                        .equals("Nodal" + prbDriver.getInternalDualVariableLabel()))) {
+                    if (!(elmNode == null)
+                        && (elmNode.getLocalName().trim().equals("Nodal" + prbDriver.getInternalDualVariableLabel()))) {
                       text = elmNode.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " \t");
                       int cont = stk.countTokens();
@@ -1588,8 +1555,7 @@ public class FillHEDSFromElementsData {
                     } // End of <NodalGeneralizedStresses>
 
                     // Read <NodalConstitutiveVariables>
-                    if (!(elmNode == null)
-                        && (elmNode.getLocalName().trim().equals("NodalConstitutiveVariables"))) {
+                    if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalConstitutiveVariables"))) {
                       text = elmNode.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                       int cont = stk.countTokens();
@@ -1624,8 +1590,7 @@ public class FillHEDSFromElementsData {
                     } // End of <NodalConstitutiveVariables>
 
                     // Read <NodalDamage>
-                    if (!(elmNode == null)
-                        && (elmNode.getLocalName().trim().equals("NodalDamage"))) {
+                    if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalDamage"))) {
                       text = elmNode.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                       int cont = stk.countTokens();
@@ -1663,8 +1628,7 @@ public class FillHEDSFromElementsData {
                 } // End of <ElmNode>
 
                 // Read <Liberations>
-                if (!(elmNodeVal == null)
-                    && (elmNodeVal.getLocalName().trim().equals("Liberations"))) {
+                if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("Liberations"))) {
                   text = elmNodeVal.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   BooleanPointValues bpv = new BooleanPointValues();
@@ -1676,8 +1640,8 @@ public class FillHEDSFromElementsData {
                 } // End of <Liberations>
 
                 // Read <ElmPreDisplacements>
-                if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim()
-                    .equals("ElmPre" + prbDriver.getStateVariableLabel()))) {
+                if (!(elmNodeVal == null)
+                    && (elmNodeVal.getLocalName().trim().equals("ElmPre" + prbDriver.getStateVariableLabel()))) {
                   text = elmNodeVal.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   DoublePointValues dpv = new DoublePointValues();
@@ -1709,12 +1673,10 @@ public class FillHEDSFromElementsData {
 
                 Vertex gaussPoint = new Vertex();
                 // Read <ElmDegeneration>
-                if (!(elmDGVal == null)
-                    && (elmDGVal.getLocalName().trim().equals("ElmDegeneration"))) {
+                if (!(elmDGVal == null) && (elmDGVal.getLocalName().trim().equals("ElmDegeneration"))) {
                   Iterator<OMElement> dgIter = elmDGVal.getChildElements();
 
-                  String gpID = label + "-"
-                      + (elmDGVal.getAttributeValue(new QName(null, "label"))).trim();
+                  String gpID = label + "-" + (elmDGVal.getAttributeValue(new QName(null, "label"))).trim();
                   gaussPoint.setId(gpID);
                   while (dgIter.hasNext()) {
                     OMElement dgValue = dgIter.next();
@@ -1731,26 +1693,24 @@ public class FillHEDSFromElementsData {
                     } // End of <IPCoord>
 
                     // Read <GeneralizedStrains>
-                    if (!(dgValue == null) && (dgValue.getLocalName().trim()
-                        .equals(prbDriver.getInternalVariableLabel()))) {
+                    if (!(dgValue == null)
+                        && (dgValue.getLocalName().trim().equals(prbDriver.getInternalVariableLabel()))) {
                       text = dgValue.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                       int tokens = stk.countTokens();
                       for (int i = 0; i < tokens; i++) {
-                        gaussPoint.setValue(intVar.getPointValue(i),
-                            Double.parseDouble(stk.nextToken()));
+                        gaussPoint.setValue(intVar.getPointValue(i), Double.parseDouble(stk.nextToken()));
                       }
                     } // End of <GeneralizedStrains>
 
                     // Read <GeneralizedStresses>
-                    if (!(dgValue == null) && (dgValue.getLocalName().trim()
-                        .equals(prbDriver.getInternalDualVariableLabel()))) {
+                    if (!(dgValue == null)
+                        && (dgValue.getLocalName().trim().equals(prbDriver.getInternalDualVariableLabel()))) {
                       text = dgValue.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                       int tokens = stk.countTokens();
                       for (int i = 0; i < tokens; i++) {
-                        gaussPoint.setValue(intDualVar.getPointValue(i),
-                            Double.parseDouble(stk.nextToken()));
+                        gaussPoint.setValue(intDualVar.getPointValue(i), Double.parseDouble(stk.nextToken()));
                       }
                     } // End of <GeneralizedStresses>
                   }
@@ -1762,12 +1722,10 @@ public class FillHEDSFromElementsData {
 
             // Read <ElementCrackPropagation>
             LinkedList<Vertex> crackPoints = new LinkedList<Vertex>();
-            xmlElement = elementNode
-                .getFirstChildWithName(new QName(ns, "ElementCrackPropagation"));
+            xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElementCrackPropagation"));
             if (!(xmlElement == null)) {
               // Read <CrackFirstPoint>
-              OMElement elmCrackFirstPoint = xmlElement
-                  .getFirstChildWithName(new QName(ns, "CrackFirstPoint"));
+              OMElement elmCrackFirstPoint = xmlElement.getFirstChildWithName(new QName(ns, "CrackFirstPoint"));
               if (!(elmCrackFirstPoint == null)) {
                 text = elmCrackFirstPoint.getText().trim();
                 IPoint3d coord = new IPoint3d();
@@ -1782,8 +1740,7 @@ public class FillHEDSFromElementsData {
               } // end of Read "<CrackFirstPoint>"
 
               // Read <CrackSecondPoint>
-              OMElement elmCrackSecondPoint = xmlElement
-                  .getFirstChildWithName(new QName(ns, "CrackSecondPoint"));
+              OMElement elmCrackSecondPoint = xmlElement.getFirstChildWithName(new QName(ns, "CrackSecondPoint"));
               if (!(elmCrackSecondPoint == null)) {
                 text = elmCrackSecondPoint.getText().trim();
                 IPoint3d coord = new IPoint3d();
@@ -1816,8 +1773,7 @@ public class FillHEDSFromElementsData {
           //
           //
           // computing diagrams for framed elements
-          if (solid.getValue("AnalysisModel").equals("Grid")
-              || solid.getValue("AnalysisModel").equals("Beam")
+          if (solid.getValue("AnalysisModel").equals("Grid") || solid.getValue("AnalysisModel").equals("Beam")
               || solid.getValue("AnalysisModel").equals("PlaneFrame")
               || solid.getValue("AnalysisModel").equals("PlaneTruss")
               || solid.getValue("AnalysisModel").equals("SpaceFrame")
@@ -1839,8 +1795,7 @@ public class FillHEDSFromElementsData {
             }
 
             // displacement diagrams
-            HashMap<String, ISequence> displacementDiagrams = bd.getDisplacementDiagram(solidLabel,
-                forceDiagrams);
+            HashMap<String, ISequence> displacementDiagrams = bd.getDisplacementDiagram(solidLabel, forceDiagrams);
             if (!(displacementDiagrams == null)) {
               Iterator<String> itLabels = displacementDiagrams.keySet().iterator();
               while (itLabels.hasNext()) {
@@ -1922,8 +1877,8 @@ public class FillHEDSFromElementsData {
    * @param faceId The identification of this face.
    * @param solid heds.
    */
-  public static void createFace(HalfEdgeDataStructure heModel, LinkedList<Vertex> vertices,
-      String faceId, Solid solid) {
+  public static void createFace(HalfEdgeDataStructure heModel, LinkedList<Vertex> vertices, String faceId,
+      Solid solid) {
     LinkedList<Edge> edges = heModel.getEdgesList();
     LinkedList<Face> faces = heModel.getFacesList();
 

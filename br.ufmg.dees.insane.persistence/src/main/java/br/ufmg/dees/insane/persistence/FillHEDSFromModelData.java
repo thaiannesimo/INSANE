@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.persistence;
 
-
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
@@ -39,39 +38,38 @@ import java.util.LinkedList;
 
 import javax.xml.namespace.QName;
 
-
 /**
  * @author Samuel Silva Penna
  *
  */
 public class FillHEDSFromModelData {
 
-	/**
-	 * @param root omelement
-	 * @param ns namespace
-	 * @param heModel data structure.
-	 * @throws Exception Exception The exception.
-	 */
-	public static void fillModelFromFile(HalfEdgeDataStructure heModel, OMElement root, String ns) throws Exception {
-		// All the classes which will be instantiated are declared here
-		LinkedList<Solid> solids = new LinkedList<Solid>();
-		LinkedList<Vertex> vertices = new LinkedList<Vertex>();
-		LinkedList<Edge> edges = new LinkedList<Edge>();
-		LinkedList<Face> faces = new LinkedList<Face>();
-		try {
-			// Read "<Model ...>"
-			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
-			if (!(modelElement == null)) {
-				String text = modelElement.getAttributeValue(new QName(null, "class")).trim();
-				heModel.setId(text);
-			}
-			heModel.setSolidsList(solids);
-			heModel.setVerticesList(vertices);
-			heModel.setEdgesList(edges);
-			heModel.setFacesList(faces);
-		} catch (Exception e) {
-			System.out.println("Error fill model");
-		}
-	}
-	
+  /**
+   * @param root omelement
+   * @param ns namespace
+   * @param heModel data structure.
+   * @throws Exception Exception The exception.
+   */
+  public static void fillModelFromFile(HalfEdgeDataStructure heModel, OMElement root, String ns) throws Exception {
+    // All the classes which will be instantiated are declared here
+    LinkedList<Solid> solids = new LinkedList<Solid>();
+    LinkedList<Vertex> vertices = new LinkedList<Vertex>();
+    LinkedList<Edge> edges = new LinkedList<Edge>();
+    LinkedList<Face> faces = new LinkedList<Face>();
+    try {
+      // Read "<Model ...>"
+      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      if (!(modelElement == null)) {
+        String text = modelElement.getAttributeValue(new QName(null, "class")).trim();
+        heModel.setId(text);
+      }
+      heModel.setSolidsList(solids);
+      heModel.setVerticesList(vertices);
+      heModel.setEdgesList(edges);
+      heModel.setFacesList(faces);
+    } catch (Exception e) {
+      System.out.println("Error fill model");
+    }
+  }
+
 }
