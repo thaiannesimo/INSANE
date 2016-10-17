@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.predefinedmodels.selectors;
 
-
 import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
 import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutivemodel.UnifiedConstitutiveModel;
@@ -36,116 +35,146 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver;
 import br.ufmg.dees.insane.solution.Solution;
 
-
 /** */
 public class ConstitutiveModelSelector {
 
-	public static final String AUTO = "AUTO";
-	public static final String CM_LINEAR_ELASTIC = "CM_LINEAR_ELASTIC";
-	public static final String CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES = "CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES";
-	public static final String CM_UNIFIED_SLF_MAZARS = "CM_UNIFIED_SLF_MAZARS";
-	public static final String CM_UNIFIED_SLF_MAZARS_LEMAITRE = "CM_UNIFIED_SLF_MAZARS_LEMAITRE";
-	public static final String CM_UNIFIED_MLF_OSCM_FD = "CM_UNIFIED_MLF_OSCM_FD";
-	public static final String CM_UNIFIED_SLF_JU = "CM_UNIFIED_SLF_JU";
-	public static final String CM_UNIFIED_SLF_SIMO_JU = "CM_UNIFIED_SLF_SIMO_JU";
-	public static final String CM_UNIFIED_SLF_OLIVER = "CM_UNIFIED_SLF_OLIVER";
-	public static final String CM_UNIFIED_SLF_LEMAITRE_CHABOCHE = "CM_UNIFIED_SLF_LEMAITRE_CHABOCHE";
-	public static final String CM_UNIFIED_SLF_DEBORST = "CM_UNIFIED_SLF_DEBORST";
+  public static final String AUTO = "AUTO";
+  public static final String CM_LINEAR_ELASTIC = "CM_LINEAR_ELASTIC";
+  public static final String CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES = "CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES";
+  public static final String CM_UNIFIED_SLF_MAZARS = "CM_UNIFIED_SLF_MAZARS";
+  public static final String CM_UNIFIED_SLF_MAZARS_LEMAITRE = "CM_UNIFIED_SLF_MAZARS_LEMAITRE";
+  public static final String CM_UNIFIED_MLF_OSCM_FD = "CM_UNIFIED_MLF_OSCM_FD";
+  public static final String CM_UNIFIED_SLF_JU = "CM_UNIFIED_SLF_JU";
+  public static final String CM_UNIFIED_SLF_SIMO_JU = "CM_UNIFIED_SLF_SIMO_JU";
+  public static final String CM_UNIFIED_SLF_OLIVER = "CM_UNIFIED_SLF_OLIVER";
+  public static final String CM_UNIFIED_SLF_LEMAITRE_CHABOCHE = "CM_UNIFIED_SLF_LEMAITRE_CHABOCHE";
+  public static final String CM_UNIFIED_SLF_DEBORST = "CM_UNIFIED_SLF_DEBORST";
 
-	/**@param model A BemModel.
-	 * @param solution A Solution. */
-	public static void set(Model model, Solution solution) {
+  /**
+   * @param model A BemModel.
+   * @param solution A Solution.
+   */
+  public static void set(Model model, Solution solution) {
 
-		if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
+    if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
 
-			if (Solver.getConstitutiveModel().equals(CM_LINEAR_ELASTIC)) {
-				model.add(ConstitutiveModel.createInstance("LinearElasticConstModel", ""));
-				return;
-			}
+      if (Solver.getConstitutiveModel().equals(CM_LINEAR_ELASTIC)) {
+        model.add(ConstitutiveModel.createInstance("LinearElasticConstModel", ""));
+        return;
+      }
 
-		}
+    }
 
-		if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
+    if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
 
-			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES)) {
-				ConstitutiveModel cm = ConstitutiveModel.createInstance("SLFOCM_Plasticity_VonMises", "");
-				((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(new ClosestPointProjection());
-				model.add(cm);
-				return;
-			}
+      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES)) {
+        ConstitutiveModel cm = ConstitutiveModel.createInstance("SLFOCM_Plasticity_VonMises", "");
+        ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter())
+            .setReturnMappingAlgorithm(new ClosestPointProjection());
+        model.add(cm);
+        return;
+      }
 
-			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_MAZARS)) {
-				model.add(ConstitutiveModel.createInstance("SLFICM_Mazars", ""));
-				return;
-			}
+      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_MAZARS)) {
+        model.add(ConstitutiveModel.createInstance("SLFICM_Mazars", ""));
+        return;
+      }
 
-			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_MAZARS_LEMAITRE)) {
-				model.add(ConstitutiveModel.createInstance("SLFICM_MazarsLemaitre", ""));
-				return;
-			}
+      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_MAZARS_LEMAITRE)) {
+        model.add(ConstitutiveModel.createInstance("SLFICM_MazarsLemaitre", ""));
+        return;
+      }
 
-			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_MLF_OSCM_FD)) {
-				if (model.getGlobalAnalysisModel() instanceof BemPlaneStress) {
-					model.add(ConstitutiveModel.createInstance("MLFOCM_SCM_FD", "PlaneStress"));
-					return;
-				}
-			}
+      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_MLF_OSCM_FD)) {
+        if (model.getGlobalAnalysisModel() instanceof BemPlaneStress) {
+          model.add(ConstitutiveModel.createInstance("MLFOCM_SCM_FD", "PlaneStress"));
+          return;
+        }
+      }
 
-			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_JU)) {
-				model.add(ConstitutiveModel.createInstance("SLFICM_Ju", ""));
-				return;
-			}
+      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_JU)) {
+        model.add(ConstitutiveModel.createInstance("SLFICM_Ju", ""));
+        return;
+      }
 
-			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_SIMO_JU)) {
-				model.add(ConstitutiveModel.createInstance("SLFICM_SimoJu", ""));
-				return;
-			}
-			
-			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_OLIVER)) {
-				model.add(ConstitutiveModel.createInstance("SLFICM_Oliver", ""));
-				return;
-			}
+      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_SIMO_JU)) {
+        model.add(ConstitutiveModel.createInstance("SLFICM_SimoJu", ""));
+        return;
+      }
 
-			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_LEMAITRE_CHABOCHE)) {
-				model.add(ConstitutiveModel.createInstance("SLFICM_SIDamage_LemaitreChaboche", ""));
-				return;
-			}
-			
-			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_DEBORST)) {
-				if (model.getGlobalAnalysisModel() instanceof BemPlaneStress) {
-					model.add(ConstitutiveModel.createInstance("SLFOCM_SODamage_DeBorst", ""));
-					return;
-				}
-			}
+      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_OLIVER)) {
+        model.add(ConstitutiveModel.createInstance("SLFICM_Oliver", ""));
+        return;
+      }
 
-		}
+      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_LEMAITRE_CHABOCHE)) {
+        model.add(ConstitutiveModel.createInstance("SLFICM_SIDamage_LemaitreChaboche", ""));
+        return;
+      }
 
-		System.out.print("\nUnable to set constitutive model. \n"
-				+ "Undefined constitutive model, or chosen constitutive model and solution are incompatible. \n\n");
-		throw new UnsupportedOperationException();
+      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_DEBORST)) {
+        if (model.getGlobalAnalysisModel() instanceof BemPlaneStress) {
+          model.add(ConstitutiveModel.createInstance("SLFOCM_SODamage_DeBorst", ""));
+          return;
+        }
+      }
 
-	}
+    }
 
-	/** */
-	public static void checkConstitutiveModelType() {
+    System.out.print("\nUnable to set constitutive model. \n"
+        + "Undefined constitutive model, or chosen constitutive model and solution are incompatible. \n\n");
+    throw new UnsupportedOperationException();
 
-		if (Solver.getConstitutiveModel().equals(ConstitutiveModelSelector.AUTO)) {
-			if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) { Solver.setMaterialType(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC, CM_LINEAR_ELASTIC);  return; }
-			if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) { Solver.setMaterialType(MaterialSelector.M_ELASTOPLASTIC_VON_MISES, CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES);  return; }
-			if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS)) { Solver.setMaterialType(MaterialSelector.M_MAZARS, CM_UNIFIED_SLF_MAZARS);  return; }
-			if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) { Solver.setMaterialType(MaterialSelector.M_MAZARS_LEMAITRE, CM_UNIFIED_SLF_MAZARS_LEMAITRE);  return; }
-			if (Solver.getMaterial().equals(MaterialSelector.M_JU)) { Solver.setMaterialType(MaterialSelector.M_JU, CM_UNIFIED_SLF_JU);  return; }
-			if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU)) { Solver.setMaterialType(MaterialSelector.M_SIMO_JU, CM_UNIFIED_SLF_SIMO_JU);  return; }
-			if (Solver.getMaterial().equals(MaterialSelector.M_OLIVER)) { Solver.setMaterialType(MaterialSelector.M_OLIVER, CM_UNIFIED_SLF_OLIVER);  return; }
-			if (Solver.getMaterial().equals(MaterialSelector.M_LEMAITRE_CHABOCHE)) { Solver.setMaterialType(MaterialSelector.M_LEMAITRE_CHABOCHE, CM_UNIFIED_SLF_LEMAITRE_CHABOCHE);  return; }
-			if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT)) { Solver.setMaterialType(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_SIMO_JU);  return; }
-			if (Solver.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) { Solver.setMaterialType(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_OLIVER);  return; }
-			System.out.print("\n\nCould not defined constitutive model by using the problem materials. \n\n");
-			throw new UnsupportedOperationException();
-		}
+  }
 
-	}
+  /** */
+  public static void checkConstitutiveModelType() {
 
+    if (Solver.getConstitutiveModel().equals(ConstitutiveModelSelector.AUTO)) {
+      if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+        Solver.setMaterialType(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC, CM_LINEAR_ELASTIC);
+        return;
+      }
+      if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+        Solver.setMaterialType(MaterialSelector.M_ELASTOPLASTIC_VON_MISES, CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES);
+        return;
+      }
+      if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS)) {
+        Solver.setMaterialType(MaterialSelector.M_MAZARS, CM_UNIFIED_SLF_MAZARS);
+        return;
+      }
+      if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
+        Solver.setMaterialType(MaterialSelector.M_MAZARS_LEMAITRE, CM_UNIFIED_SLF_MAZARS_LEMAITRE);
+        return;
+      }
+      if (Solver.getMaterial().equals(MaterialSelector.M_JU)) {
+        Solver.setMaterialType(MaterialSelector.M_JU, CM_UNIFIED_SLF_JU);
+        return;
+      }
+      if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {
+        Solver.setMaterialType(MaterialSelector.M_SIMO_JU, CM_UNIFIED_SLF_SIMO_JU);
+        return;
+      }
+      if (Solver.getMaterial().equals(MaterialSelector.M_OLIVER)) {
+        Solver.setMaterialType(MaterialSelector.M_OLIVER, CM_UNIFIED_SLF_OLIVER);
+        return;
+      }
+      if (Solver.getMaterial().equals(MaterialSelector.M_LEMAITRE_CHABOCHE)) {
+        Solver.setMaterialType(MaterialSelector.M_LEMAITRE_CHABOCHE, CM_UNIFIED_SLF_LEMAITRE_CHABOCHE);
+        return;
+      }
+      if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT)) {
+        Solver.setMaterialType(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_SIMO_JU);
+        return;
+      }
+      if (Solver.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) {
+        Solver.setMaterialType(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_OLIVER);
+        return;
+      }
+      System.out.print("\n\nCould not defined constitutive model by using the problem materials. \n\n");
+      throw new UnsupportedOperationException();
+    }
 
+  }
 
 }

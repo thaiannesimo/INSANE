@@ -50,191 +50,203 @@ import java.util.ArrayList;
 /**  */
 public class FEM_RectangularStrip4 extends FEMModelInstance {
 
-	// ----------------------------------------------
+  // ----------------------------------------------
 
-	private static double a = 1.0;
+  private static double a = 1.0;
 
-	private static double dE = 20000.0 * a;
-	private static double dNu = 0.2;
+  private static double dE = 20000.0 * a;
+  private static double dNu = 0.2;
 
-	private static Double length = 1.0 * a;
-	private static Double height = 1.0 * a;
+  private static Double length = 1.0 * a;
+  private static Double height = 1.0 * a;
 
-	private static int nunFactorlessElementsL = 1;
-	private static int nunFactorlessElementsH = 1;
+  private static int nunFactorlessElementsL = 1;
+  private static int nunFactorlessElementsH = 1;
 
-	private static double q = 1.0 * a;
+  private static double q = 1.0 * a;
 
-	private static double[] matVonParams0 = new double[] { 2.0 * a, -0.10 * dE };
-	private static double[] matVonParams1 = new double[] { 2.0 * a, -0.09 * dE };
+  private static double[] matVonParams0 = new double[] { 2.0 * a, -0.10 * dE };
+  private static double[] matVonParams1 = new double[] { 2.0 * a, -0.09 * dE };
 
-	private static double[] matMazParams0 = new double[] { 0.00011, 0.99, 1500.0 };
-	private static double[] matMazParams1 = new double[] { 0.00008, 0.99, 1500.0 };
+  private static double[] matMazParams0 = new double[] { 0.00011, 0.99, 1500.0 };
+  private static double[] matMazParams1 = new double[] { 0.00008, 0.99, 1500.0 };
 
-	private static Double[] dispCtrlParameters = new Double[] { 2., 1., +0.001 * a };
+  private static Double[] dispCtrlParameters = new Double[] { 2., 1., +0.001 * a };
 
-	private static RectangularStripLoads load = RectangularStripLoads.UNIFORM_TRACTION_I;
+  private static RectangularStripLoads load = RectangularStripLoads.UNIFORM_TRACTION_I;
 
-	// ---------------------------------------------------------------------------------------------------------------
-	// ---------------------------------------------------------------------------------------------------------------
-	// ---------------------------------------------------------------------------------------------------------------
+  // ---------------------------------------------------------------------------------------------------------------
+  // ---------------------------------------------------------------------------------------------------------------
+  // ---------------------------------------------------------------------------------------------------------------
 
-	@Override
-	public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh, Integer discretizationFactor) {
+  @Override
+  public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh,
+      Integer discretizationFactor) {
 
-		// ---------------------------------------------------------------------------------------------------------------
-		// The essential boundary conditions should not be changed here.
-		// If there is an interest in running a similar problem with different essential boundary conditions
-		// it is recommended to duplicate this class and change the copy only.
-		// ---------------------------------------------------------------------------------------------------------------
+    // ---------------------------------------------------------------------------------------------------------------
+    // The essential boundary conditions should not be changed here.
+    // If there is an interest in running a similar problem with different
+    // essential boundary conditions
+    // it is recommended to duplicate this class and change the copy only.
+    // ---------------------------------------------------------------------------------------------------------------
 
-		// Instantiating geometry corners:
+    // Instantiating geometry corners:
 
-		ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
-		GeometryCorner a = new GeometryCorner("a", Mesh.BPV_TT, new IPoint3d(0.0 * length, 0.0 * height)); cornersGeometryI.add(a);
-		GeometryCorner b = new GeometryCorner("b", Mesh.BPV_FT, new IPoint3d(1.0 * length, 0.0 * height)); cornersGeometryI.add(b);
-		GeometryCorner c = new GeometryCorner("c", Mesh.BPV_FF, new IPoint3d(1.0 * length, 1.0 * height)); cornersGeometryI.add(c);
-		GeometryCorner d = new GeometryCorner("d", Mesh.BPV_TF, new IPoint3d(0.0 * length, 1.0 * height)); cornersGeometryI.add(d);
+    ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
+    GeometryCorner a = new GeometryCorner("a", Mesh.BPV_TT, new IPoint3d(0.0 * length, 0.0 * height));
+    cornersGeometryI.add(a);
+    GeometryCorner b = new GeometryCorner("b", Mesh.BPV_FT, new IPoint3d(1.0 * length, 0.0 * height));
+    cornersGeometryI.add(b);
+    GeometryCorner c = new GeometryCorner("c", Mesh.BPV_FF, new IPoint3d(1.0 * length, 1.0 * height));
+    cornersGeometryI.add(c);
+    GeometryCorner d = new GeometryCorner("d", Mesh.BPV_TF, new IPoint3d(0.0 * length, 1.0 * height));
+    cornersGeometryI.add(d);
 
-		// Instantiating geometry edges:
+    // Instantiating geometry edges:
 
-		ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
-		GeometryEdge edgeDA = new GeometryLine("edgeDA", Mesh.BPV_TF, d, a, nunFactorlessElementsL, Shapes.LINEAR); edgesGeometryI.add(edgeDA);
-		GeometryEdge edgeAB = new GeometryLine("edgeAB", Mesh.BPV_FT, a, b, nunFactorlessElementsL, Shapes.LINEAR); edgesGeometryI.add(edgeAB);
-		GeometryEdge edgeBC = new GeometryLine("edgeBC", Mesh.BPV_FF, b, c, nunFactorlessElementsH, Shapes.LINEAR); edgesGeometryI.add(edgeBC);
-		GeometryEdge edgeCD = new GeometryLine("edgeCD", Mesh.BPV_FF, c, d, nunFactorlessElementsH, Shapes.LINEAR); edgesGeometryI.add(edgeCD);
+    ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
+    GeometryEdge edgeDA = new GeometryLine("edgeDA", Mesh.BPV_TF, d, a, nunFactorlessElementsL, Shapes.LINEAR);
+    edgesGeometryI.add(edgeDA);
+    GeometryEdge edgeAB = new GeometryLine("edgeAB", Mesh.BPV_FT, a, b, nunFactorlessElementsL, Shapes.LINEAR);
+    edgesGeometryI.add(edgeAB);
+    GeometryEdge edgeBC = new GeometryLine("edgeBC", Mesh.BPV_FF, b, c, nunFactorlessElementsH, Shapes.LINEAR);
+    edgesGeometryI.add(edgeBC);
+    GeometryEdge edgeCD = new GeometryLine("edgeCD", Mesh.BPV_FF, c, d, nunFactorlessElementsH, Shapes.LINEAR);
+    edgesGeometryI.add(edgeCD);
 
-		// Instantiating geometry surfaces:
+    // Instantiating geometry surfaces:
 
-		ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
-		GeometrySurface iSurfaceABCD = new GeometrySurface("iSurfaceABCD", Mesh.BPV_FF, edgeAB, edgeBC, edgeCD, edgeDA, +1, +1, +1, +1); surfacesGeometryI.add(iSurfaceABCD);
+    ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
+    GeometrySurface iSurfaceABCD = new GeometrySurface("iSurfaceABCD", Mesh.BPV_FF, edgeAB, edgeBC, edgeCD, edgeDA, +1,
+        +1, +1, +1);
+    surfacesGeometryI.add(iSurfaceABCD);
 
-		// Instantiating geometry to mesh:
+    // Instantiating geometry to mesh:
 
-		FemMesh toMeshI = new FemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI, surfacesGeometryI);
-		femMesh.add(toMeshI);
+    FemMesh toMeshI = new FemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI, surfacesGeometryI);
+    femMesh.add(toMeshI);
 
-	}
+  }
 
-	@Override
-	public void setParticularBoundaryConditions(ArrayList<FemMesh> mesh) {
-	}
+  @Override
+  public void setParticularBoundaryConditions(ArrayList<FemMesh> mesh) {
+  }
 
+  @Override
+  public void setUpLoadings(ArrayList<FemMesh> mesh) {
 
-	@Override
-	public void setUpLoadings(ArrayList<FemMesh> mesh) {
+    Model model = mesh.get(0).getModel();
 
-		Model model = mesh.get(0).getModel();
+    switch (load) {
 
-		switch (load) {
+    case UNIFORM_TRACTION_I: // Should not be altered.
 
-		case UNIFORM_TRACTION_I:  // Should not be altered.
+      double[] dLoad = new double[] { q, 0.0 };
+      FEMLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("edgeBC", mesh.get(0).getEdgesGeometry()),
+          model);
 
-			double[] dLoad = new double[] {q, 0.0};
-			FEMLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("edgeBC", mesh.get(0).getEdgesGeometry()), model);
+      break;
 
-			break;
+    case CUSTOMIZED: // Do all changes and tests in loading conditions here:
 
-		case CUSTOMIZED: // Do all changes and tests in loading conditions here:
+      // -----------------------------------------------------------------------------------
+      // -----------------------------------------------------------------------------------
 
-			// -----------------------------------------------------------------------------------
-			// -----------------------------------------------------------------------------------
+      break;
 
-			break;
+    default:
+      System.out.print("\n Could not apply load. \n\n");
+      throw new UnsupportedOperationException();
+    }
 
-		default:
-			System.out.print("\n Could not apply load. \n\n");
-			throw new UnsupportedOperationException();
-		}
+  }
 
-	}
+  @Override
+  public void setDifferentMaterial(Model model) {
 
-	@Override
-	public void setDifferentMaterial(Model model) {
+    // IPoint3d c = new IPoint3d(0.5 * length, 0.5 * height);
+    // double radius = 0.25 * height;
+    //
+    // ListIterator<Node> nodesList = model.getNodesList().listIterator();
+    // while (nodesList.hasNext()) {
+    //
+    // Node node = nodesList.next();
+    //
+    // if (node.getPoint().distance(c) < radius) {
+    //
+    // ArrayList<Element> ne = FemMesh.getNodeElements(model, node);
+    //
+    // for (Element e : ne) {
+    //
+    // if (model.getMaterialsList().get(1) != null) {
+    //
+    // PrescribedDegeneration dgn = new PrescribedDegeneration();
+    // dgn.setOriginalLabel("PrescribedDegeneration");
+    // dgn.setMaterial(model.getMaterialsList().get(1));
+    // e.getDegenerations().clear();
+    // e.addDegeneration(dgn);
+    //
+    // }
+    //
+    // }
+    //
+    // }
+    //
+    // }
 
-		//		IPoint3d c = new IPoint3d(0.5 * length, 0.5 * height);
-		//		double radius = 0.25 * height;
-		//
-		//		ListIterator<Node> nodesList = model.getNodesList().listIterator();
-		//		while (nodesList.hasNext()) {
-		//
-		//			Node node = nodesList.next();
-		//
-		//			if (node.getPoint().distance(c) < radius) {
-		//
-		//				ArrayList<Element> ne = FemMesh.getNodeElements(model, node);
-		//
-		//				for (Element e : ne) {
-		//
-		//					if (model.getMaterialsList().get(1) != null) {
-		//
-		//						PrescribedDegeneration dgn = new PrescribedDegeneration();
-		//						dgn.setOriginalLabel("PrescribedDegeneration");
-		//						dgn.setMaterial(model.getMaterialsList().get(1));
-		//						e.getDegenerations().clear();
-		//						e.addDegeneration(dgn);
-		//
-		//					}
-		//
-		//				}
-		//
-		//			}
-		//
-		//		}
+  }
 
-	}
+  // ---------------------------------------------------------------------------------------------------------------
+  // ---------------------------------------------------------------------------------------------------------------
+  // ---------------------------------------------------------------------------------------------------------------
 
-	// ---------------------------------------------------------------------------------------------------------------
-	// ---------------------------------------------------------------------------------------------------------------
-	// ---------------------------------------------------------------------------------------------------------------
+  @Override
+  public void setModelIdentification(Model model) {
 
-	@Override
-	public void setModelIdentification(Model model) {
+    model.setLabel(model.getLabel() + "_" + "b" + length.intValue() + "h" + height.intValue());
+    setFactorLessCode("" + nunFactorlessElementsL + nunFactorlessElementsH);
 
-		model.setLabel(model.getLabel() + "_" + "b" + length.intValue() + "h" + height.intValue());
-		setFactorLessCode("" + nunFactorlessElementsL + nunFactorlessElementsH);
+  }
 
-	}
+  @Override
+  public void setUpModelParameters(Model model) {
 
-	@Override
-	public void setUpModelParameters(Model model) {
+    model.setGlobalAnalysisModel(new PlaneStress());
+    model.setLabel(this.getClass().getSimpleName());
 
-		model.setGlobalAnalysisModel(new PlaneStress());
-		model.setLabel(this.getClass().getSimpleName());
+  }
 
-	}
+  @Override
+  public boolean setUpMaterialParameters(Model model) {
 
-	@Override
-	public boolean setUpMaterialParameters(Model model) {
+    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+      MaterialSelector.setLinearElastic(model, 0, dE, dNu);
+      return true;
+    }
+    if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+      MaterialSelector.setLinearVonMises(model, 0, dE, dNu, matVonParams0);
+      MaterialSelector.setLinearVonMises(model, 1, dE, dNu, matVonParams1);
+      return true;
+    }
+    if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
+      MaterialSelector.setExponentialMazarsLemaitre(model, 0, dE, dNu, matMazParams0);
+      MaterialSelector.setExponentialMazarsLemaitre(model, 1, dE, dNu, matMazParams1);
+      return true;
+    }
 
-		if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
-			MaterialSelector.setLinearElastic(model, 0, dE, dNu);
-			return true;
-		}
-		if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
-			MaterialSelector.setLinearVonMises(model, 0, dE, dNu, matVonParams0);
-			MaterialSelector.setLinearVonMises(model, 1, dE, dNu, matVonParams1);
-			return true;
-		}
-		if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
-			MaterialSelector.setExponentialMazarsLemaitre(model, 0, dE, dNu, matMazParams0);
-			MaterialSelector.setExponentialMazarsLemaitre(model, 1, dE, dNu, matMazParams1);
-			return true;
-		}
+    return false;
 
-		return false;
+  }
 
-	}
+  @Override
+  public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
-	@Override
-	public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
+    if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
+      return true;
+    }
+    return false;
 
-		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
-			IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
-			return true;
-		}
-		return false;
-
-	}
+  }
 
 }

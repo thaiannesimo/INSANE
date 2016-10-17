@@ -24,9 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-
 package br.ufmg.dees.insane.predefinedmodels.meshingbem;
-
 
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
@@ -42,59 +40,63 @@ import java.util.ArrayList;
 /**  */
 public class BemMesh3D extends BemMesh {
 
-    /**@param model A BemModel.
-     * @param overallDiscretizationFactor A Integer.
-     * @param cornersGeometry A ArrayList with IPoint3d.
-     * @param edgesGeometry A ArrayList with GeometryElements.
-     * @param surfaceGeometry A ArrayList with GeometryElements. */
-    public BemMesh3D(BemModel model, int overallDiscretizationFactor, ArrayList<GeometryCorner> cornersGeometry, ArrayList<GeometryEdge> edgesGeometry, ArrayList<GeometrySurface> surfaceGeometry) {
-        setModel(model);
-        setOverallFactor(overallDiscretizationFactor);
-        setCornersGeometry(cornersGeometry);
-        setEdgesGeometry(edgesGeometry);
-        setSurfaceGeometry(surfaceGeometry);
-        Mesh.init();
-    }
+  /**
+   * @param model A BemModel.
+   * @param overallDiscretizationFactor A Integer.
+   * @param cornersGeometry A ArrayList with IPoint3d.
+   * @param edgesGeometry A ArrayList with GeometryElements.
+   * @param surfaceGeometry A ArrayList with GeometryElements.
+   */
+  public BemMesh3D(BemModel model, int overallDiscretizationFactor, ArrayList<GeometryCorner> cornersGeometry,
+      ArrayList<GeometryEdge> edgesGeometry, ArrayList<GeometrySurface> surfaceGeometry) {
+    setModel(model);
+    setOverallFactor(overallDiscretizationFactor);
+    setCornersGeometry(cornersGeometry);
+    setEdgesGeometry(edgesGeometry);
+    setSurfaceGeometry(surfaceGeometry);
+    Mesh.init();
+  }
 
-    @Override
-    public void createBoundaryNodesAndElements() {
+  @Override
+  public void createBoundaryNodesAndElements() {
 
-        BemModel model = getModel();
-        ArrayList<GeometryCorner> cornersGeometry = getCornersGeometry();
-        ArrayList<GeometryEdge> edgesGeometry = getEdgesGeometry();
-        ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();
-        Integer overallDiscretizationFactor = getOverallFactor();
+    BemModel model = getModel();
+    ArrayList<GeometryCorner> cornersGeometry = getCornersGeometry();
+    ArrayList<GeometryEdge> edgesGeometry = getEdgesGeometry();
+    ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();
+    Integer overallDiscretizationFactor = getOverallFactor();
 
-        LineMeshing.createCornersNodes(model, cornersGeometry, edgesGeometry, Geometry.BOUNDARY);
-        LineMeshing.createEdgesNodes(model, edgesGeometry, overallDiscretizationFactor, Geometry.BOUNDARY);
-        LineMeshing.createEdgesElements(model, edgesGeometry, overallDiscretizationFactor, Geometry.BOUNDARY);
+    LineMeshing.createCornersNodes(model, cornersGeometry, edgesGeometry, Geometry.BOUNDARY);
+    LineMeshing.createEdgesNodes(model, edgesGeometry, overallDiscretizationFactor, Geometry.BOUNDARY);
+    LineMeshing.createEdgesElements(model, edgesGeometry, overallDiscretizationFactor, Geometry.BOUNDARY);
 
-        model.getElementsList().clear();
+    model.getElementsList().clear();
 
-        boolean nodesinternal = false;
-        boolean nodesactive = true;
-        boolean elementsinternal = false;
-        boolean elementsactive = true;
+    boolean nodesinternal = false;
+    boolean nodesactive = true;
+    boolean elementsinternal = false;
+    boolean elementsactive = true;
 
-        AreaMeshingTypeIII.createSurfaceMesh(model, surfaceGeometry, nodesinternal, nodesactive, elementsinternal, elementsactive);
+    AreaMeshingTypeIII.createSurfaceMesh(model, surfaceGeometry, nodesinternal, nodesactive, elementsinternal,
+        elementsactive);
 
-    }
+  }
 
-    @Override
-    public void createDomainNodesAndElements() {
+  @Override
+  public void createDomainNodesAndElements() {
 
-    }
+  }
 
-    @Override
-    public void setImposedElementDiscontinuities() {
-        // TODO Auto-generated method stub
+  @Override
+  public void setImposedElementDiscontinuities() {
+    // TODO Auto-generated method stub
 
-    }
+  }
 
-    @Override
-    public double locateAllNodesOnPerimeter(double accumlatedPerimeter) {
-        // TODO Auto-generated method stub
-        return accumlatedPerimeter;
-    }
+  @Override
+  public double locateAllNodesOnPerimeter(double accumlatedPerimeter) {
+    // TODO Auto-generated method stub
+    return accumlatedPerimeter;
+  }
 
 }

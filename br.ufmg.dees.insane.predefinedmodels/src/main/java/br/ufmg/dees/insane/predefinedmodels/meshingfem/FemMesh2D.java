@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.predefinedmodels.meshingfem;
 
-
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
@@ -40,45 +39,46 @@ import java.util.ArrayList;
 /**  */
 public class FemMesh2D extends FemMesh {
 
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
+  // -----------------------------------------------------------------------------------------------------------------------------------------------------
 
-    /**@param model A BemModel.
-     * @param overallDiscretizationFactor A Integer.
-     * @param cornersGeometry An ArrayList<GeometryCorner>. *
-     * @param edgesGeometry An ArrayList<GeometryElement>.
-     * @param surfacesGeometry An ArrayList<GeometrySurface>. */
-    public FemMesh2D(Model model, int overallDiscretizationFactor, ArrayList<GeometryCorner> cornersGeometry, ArrayList<GeometryEdge> edgesGeometry, ArrayList<GeometrySurface> surfacesGeometry) {
-        setModel(model);
-        setOverallFactor(overallDiscretizationFactor);
-        setCornersGeometry(cornersGeometry);
-        setEdgesGeometry(edgesGeometry);
-        setSurfaceGeometry(surfacesGeometry);
-        Mesh.init();
-    }
+  /**
+   * @param model A BemModel.
+   * @param overallDiscretizationFactor A Integer.
+   * @param cornersGeometry An ArrayList<GeometryCorner>. *
+   * @param edgesGeometry An ArrayList<GeometryElement>.
+   * @param surfacesGeometry An ArrayList<GeometrySurface>.
+   */
+  public FemMesh2D(Model model, int overallDiscretizationFactor, ArrayList<GeometryCorner> cornersGeometry,
+      ArrayList<GeometryEdge> edgesGeometry, ArrayList<GeometrySurface> surfacesGeometry) {
+    setModel(model);
+    setOverallFactor(overallDiscretizationFactor);
+    setCornersGeometry(cornersGeometry);
+    setEdgesGeometry(edgesGeometry);
+    setSurfaceGeometry(surfacesGeometry);
+    Mesh.init();
+  }
 
-    @Override
-    public void createDomainNodesAndElements() {
+  @Override
+  public void createDomainNodesAndElements() {
 
-        LineMeshing.createCornersNodes(getModel(), getCornersGeometry(), getEdgesGeometry(), Geometry.BOUNDARY);
-        LineMeshing.createEdgesNodes(getModel(), getEdgesGeometry(), getOverallFactor(), Geometry.BOUNDARY);
-        LineMeshing.createEdgesElements(getModel(), getEdgesGeometry(), getOverallFactor(), Geometry.BOUNDARY);
+    LineMeshing.createCornersNodes(getModel(), getCornersGeometry(), getEdgesGeometry(), Geometry.BOUNDARY);
+    LineMeshing.createEdgesNodes(getModel(), getEdgesGeometry(), getOverallFactor(), Geometry.BOUNDARY);
+    LineMeshing.createEdgesElements(getModel(), getEdgesGeometry(), getOverallFactor(), Geometry.BOUNDARY);
 
-        LineMeshing.createCornersNodes(getModel(), getCornersGeometry(), getEdgesGeometry(), Geometry.DOMAIN);
-        LineMeshing.createEdgesNodes(getModel(), getEdgesGeometry(), getOverallFactor(), Geometry.DOMAIN);
-        LineMeshing.createEdgesElements(getModel(), getEdgesGeometry(), getOverallFactor(), Geometry.DOMAIN);
+    LineMeshing.createCornersNodes(getModel(), getCornersGeometry(), getEdgesGeometry(), Geometry.DOMAIN);
+    LineMeshing.createEdgesNodes(getModel(), getEdgesGeometry(), getOverallFactor(), Geometry.DOMAIN);
+    LineMeshing.createEdgesElements(getModel(), getEdgesGeometry(), getOverallFactor(), Geometry.DOMAIN);
 
-        getModel().getElementsList().clear();
+    getModel().getElementsList().clear();
 
-        boolean nodesinternal = true;
-        boolean nodesactive = true;
-        boolean elementsinternal = true;
-        boolean elementsactive = true;
+    boolean nodesinternal = true;
+    boolean nodesactive = true;
+    boolean elementsinternal = true;
+    boolean elementsactive = true;
 
-        AreaMeshing.createSurfaceMesh(getModel(), getSurfaceGeometry(), nodesinternal, nodesactive, elementsinternal, elementsactive);
+    AreaMeshing.createSurfaceMesh(getModel(), getSurfaceGeometry(), nodesinternal, nodesactive, elementsinternal,
+        elementsactive);
 
-
-
-    }
-
+  }
 
 }

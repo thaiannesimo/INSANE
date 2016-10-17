@@ -146,8 +146,8 @@ public abstract class FEMModelInstance {
    * @param discretizationFactor An integer defining an overall discretization
    *          factor.
    */
-  public abstract void setUpGeometryAndDiscretizationParameters(Model model,
-      ArrayList<FemMesh> femMesh, Integer discretizationFactor);
+  public abstract void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh,
+      Integer discretizationFactor);
 
   /** @param femMesh An ArrayList<FemMesh>. */
   public abstract void setUpLoadings(ArrayList<FemMesh> femMesh);

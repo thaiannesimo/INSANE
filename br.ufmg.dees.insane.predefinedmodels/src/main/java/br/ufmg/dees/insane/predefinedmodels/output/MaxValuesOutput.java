@@ -68,22 +68,17 @@ public class MaxValuesOutput {
     ArrayList<String> sequencesList = new ArrayList<String>();
 
     for (int i = 0; i < model.getGlobalAnalysisModel().getDOFLabels().getSize(); i++) {
-      sequencesList
-          .add("Max." + model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i));
-      sequencesList
-          .add("Min." + model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i));
+      sequencesList.add("Max." + model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i));
+      sequencesList.add("Min." + model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i));
     }
 
     if ((model.getProblemDriver() instanceof BemProblemDriver
         && ((BemProblemDriver) model.getProblemDriver()).getSecondBieKey() != BemProblemDriver.NONE)
         || model.getProblemDriver() instanceof Parametric) {
 
-      for (int i = 0; i < model.getGlobalAnalysisModel()
-          .getDualInternalVariablesLabels().length; i++) {
-        sequencesList
-            .add("Max." + model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i]);
-        sequencesList
-            .add("Min." + model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i]);
+      for (int i = 0; i < model.getGlobalAnalysisModel().getDualInternalVariablesLabels().length; i++) {
+        sequencesList.add("Max." + model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i]);
+        sequencesList.add("Min." + model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i]);
       }
       for (int i = 0; i < model.getGlobalAnalysisModel().getInternalVariablesLabels().length; i++) {
         sequencesList.add("Max." + model.getGlobalAnalysisModel().getInternalVariablesLabels()[i]);
@@ -116,10 +111,8 @@ public class MaxValuesOutput {
 
         try {
 
-          (new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "MaxValues" + abs + "\\"))
-              .mkdirs();
-          File file = new File(
-              Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "MaxValues" + abs + "\\",
+          (new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "MaxValues" + abs + "\\")).mkdirs();
+          File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "MaxValues" + abs + "\\",
               s + ".txtm");
 
           boolean preExistingModelSequence = false;
@@ -289,11 +282,9 @@ public class MaxValuesOutput {
     if (Solver.getMethod().equals(MethodSelector.BEM)) {
 
       if ((model.getProblemDriver() instanceof BemProblemDriver
-          && ((BemProblemDriver) model.getProblemDriver())
-              .getSecondBieKey() != BemProblemDriver.NONE)) {
+          && ((BemProblemDriver) model.getProblemDriver()).getSecondBieKey() != BemProblemDriver.NONE)) {
 
-        for (int i = 0; i < model.getGlobalAnalysisModel()
-            .getDualInternalVariablesLabels().length; i++) {
+        for (int i = 0; i < model.getGlobalAnalysisModel().getDualInternalVariablesLabels().length; i++) {
 
           String var = "";
           if (s1.equals(model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i])) {
@@ -308,8 +299,7 @@ public class MaxValuesOutput {
             while (list.hasNext()) {
               BemNode n = (BemNode) list.next();
               if (n.isActive()) {
-                double ds = ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables(var))
-                    .getElement(i);
+                double ds = ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables(var)).getElement(i);
                 if (s0.equals("Max")) {
                   if (v <= ds || first) {
                     v = ds;
@@ -358,8 +348,7 @@ public class MaxValuesOutput {
           }
         }
       }
-      for (int i = 0; i < model.getGlobalAnalysisModel()
-          .getDualInternalVariablesLabels().length; i++) {
+      for (int i = 0; i < model.getGlobalAnalysisModel().getDualInternalVariablesLabels().length; i++) {
         if (s1.equals(model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i])) {
           for (Element e : model.getElementsList()) {
             try {
@@ -400,18 +389,18 @@ public class MaxValuesOutput {
    * @param valueAdded A boolean.
    * @param valueChanged A boolean.
    */
-  private static void setFileStatus(File file, String subPath, boolean fileFound,
-      boolean valueAdded, boolean valueChanged) {
+  private static void setFileStatus(File file, String subPath, boolean fileFound, boolean valueAdded,
+      boolean valueChanged) {
 
     if (!fileFound) {
-      outputFilesFilesInformation.add("[CREATED FILE] "
-          + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+      outputFilesFilesInformation
+          .add("[CREATED FILE] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
     } else if (valueChanged) {
-      outputFilesFilesInformation.add("[RESULTS MODIFIED IN] "
-          + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+      outputFilesFilesInformation
+          .add("[RESULTS MODIFIED IN] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
     } else if (valueAdded) {
-      outputFilesFilesInformation.add("[RESULTS ADDED TO] "
-          + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+      outputFilesFilesInformation
+          .add("[RESULTS ADDED TO] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
     }
 
   }

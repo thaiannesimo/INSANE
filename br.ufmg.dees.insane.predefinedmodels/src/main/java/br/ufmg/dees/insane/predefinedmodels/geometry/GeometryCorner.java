@@ -36,53 +36,61 @@ import java.util.ArrayList;
 /**  */
 public class GeometryCorner extends Geometry {
 
-	private IPoint3d p = new IPoint3d();
+  private IPoint3d p = new IPoint3d();
 
-	/**@param p A IPoint3d. */
-	public GeometryCorner(IPoint3d p) {
-		setPoint(p);
-	}
+  /** @param p A IPoint3d. */
+  public GeometryCorner(IPoint3d p) {
+    setPoint(p);
+  }
 
-	/**@param label A String.
-	 * @param bpv A BooleanPointValues.
-	 * @param p A IPoint3d. */
-	public GeometryCorner(String label, BooleanPointValues bpv, IPoint3d p) {
-		setLabel(label);
-		setPrescribedDisplacement(bpv);
-		setPoint(p);
-		setNodesList(new ArrayList<Node>());
-		setElementsList(new ArrayList<Element>());
-	}
+  /**
+   * @param label A String.
+   * @param bpv A BooleanPointValues.
+   * @param p A IPoint3d.
+   */
+  public GeometryCorner(String label, BooleanPointValues bpv, IPoint3d p) {
+    setLabel(label);
+    setPrescribedDisplacement(bpv);
+    setPoint(p);
+    setNodesList(new ArrayList<Node>());
+    setElementsList(new ArrayList<Element>());
+  }
 
-	/**@param label A String.
-	 * @param p A IPoint3d. */
-	public GeometryCorner(String label, IPoint3d p) {
-		setLabel(label);
-		setPoint(p);
-		setNodesList(new ArrayList<Node>());
-		setElementsList(new ArrayList<Element>());
+  /**
+   * @param label A String.
+   * @param p A IPoint3d.
+   */
+  public GeometryCorner(String label, IPoint3d p) {
+    setLabel(label);
+    setPoint(p);
+    setNodesList(new ArrayList<Node>());
+    setElementsList(new ArrayList<Element>());
 
-		setInternal(true);
+    setInternal(true);
 
-	}
+  }
 
-	/**@return The p. */
-	public IPoint3d getPoint() { return p; }
+  /** @return The p. */
+  public IPoint3d getPoint() {
+    return p;
+  }
 
-	/**@param p The p to be set. */
-	public void setPoint(IPoint3d p) { this.p = p; }
+  /** @param p The p to be set. */
+  public void setPoint(IPoint3d p) {
+    this.p = p;
+  }
 
-	/** {@inheritDoc} */
-	public String toString() {
-		String s = "\n";
+  /** {@inheritDoc} */
+  public String toString() {
+    String s = "\n";
 
-		s += getLabel();
+    s += getLabel();
 
-		s += "\nCoordinates:\t";
-		for (int i = 0; i < p.getCoords().length; i++) {
-			s += p.getCoords()[i] + "   ";
-		}
-		return s;
-	}
+    s += "\nCoordinates:\t";
+    for (int i = 0; i < p.getCoords().length; i++) {
+      s += p.getCoords()[i] + "   ";
+    }
+    return s;
+  }
 
 }

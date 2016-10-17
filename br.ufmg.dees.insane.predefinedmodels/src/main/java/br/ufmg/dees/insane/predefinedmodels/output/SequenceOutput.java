@@ -24,9 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-
 package br.ufmg.dees.insane.predefinedmodels.output;
-
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
@@ -48,147 +46,162 @@ import java.util.ListIterator;
 /**  */
 public class SequenceOutput {
 
-	private static ArrayList<String> sequenceOutputFilesInformation = new ArrayList<String>();
+  private static ArrayList<String> sequenceOutputFilesInformation = new ArrayList<String>();
 
-	/**@param model A BemModel.
-	 * @return A ArrayList of Strings. */
-	public static ArrayList<String> getSequences(BemModel model) {
+  /**
+   * @param model A BemModel.
+   * @return A ArrayList of Strings.
+   */
+  public static ArrayList<String> getSequences(BemModel model) {
 
-		ArrayList<String> sequencesList = new ArrayList<String>();
-		for (int i = 0; i < model.getGlobalAnalysisModel().getDOFLabels().getSize(); i++) {
-			sequencesList.add(model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i));
-		}
-		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
-		if (pd.getSecondBieKey() != BemProblemDriver.NONE) {
-			for (int i = 0; i < model.getGlobalAnalysisModel().getDualInternalVariablesLabels().length; i++) {
-				sequencesList.add(model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i]);
-			}
-			for (int i = 0; i < model.getGlobalAnalysisModel().getInternalVariablesLabels().length; i++) {
-				sequencesList.add(model.getGlobalAnalysisModel().getInternalVariablesLabels()[i]);
-			}
-		}
-		return sequencesList;
-	}
+    ArrayList<String> sequencesList = new ArrayList<String>();
+    for (int i = 0; i < model.getGlobalAnalysisModel().getDOFLabels().getSize(); i++) {
+      sequencesList.add(model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i));
+    }
+    BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
+    if (pd.getSecondBieKey() != BemProblemDriver.NONE) {
+      for (int i = 0; i < model.getGlobalAnalysisModel().getDualInternalVariablesLabels().length; i++) {
+        sequencesList.add(model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i]);
+      }
+      for (int i = 0; i < model.getGlobalAnalysisModel().getInternalVariablesLabels().length; i++) {
+        sequencesList.add(model.getGlobalAnalysisModel().getInternalVariablesLabels()[i]);
+      }
+    }
+    return sequencesList;
+  }
 
-	/**@param model A BemModel.
-	 * @param subPath A String.*/
-	public static void printBoundarySequences(BemModel model, String subPath) {
+  /**
+   * @param model A BemModel.
+   * @param subPath A String.
+   */
+  public static void printBoundarySequences(BemModel model, String subPath) {
 
-		if (Solver.getWrite()) {
+    if (Solver.getWrite()) {
 
-			//sequenceOutputFilesInformation.clear();
+      // sequenceOutputFilesInformation.clear();
 
-			ArrayList<String> sequencesList = getSequences(model);
-			for (Iterator<String> sl = sequencesList.iterator(); sl.hasNext();) {
-				String s = sl.next();
+      ArrayList<String> sequencesList = getSequences(model);
+      for (Iterator<String> sl = sequencesList.iterator(); sl.hasNext();) {
+        String s = sl.next();
 
-				try {
+        try {
 
-					(new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "Sequences" + "\\")).mkdirs();
-					File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "Sequences" + "\\", s + ".txts");
-					setFileInformation(file, subPath);
+          (new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "Sequences" + "\\")).mkdirs();
+          File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "Sequences" + "\\", s + ".txts");
+          setFileInformation(file, subPath);
 
-					FileWriter fstream;
-					fstream = new FileWriter(file, true);
-					BufferedWriter out = new BufferedWriter(fstream);
+          FileWriter fstream;
+          fstream = new FileWriter(file, true);
+          BufferedWriter out = new BufferedWriter(fstream);
 
-					out.write(model.getLabel() + "\n");
-					out.write(writeBoundarySequencesXvalues(model) + "\n");
-					out.write(writeBoundarySequencesYvalues(s, model) + "\n\n");
+          out.write(model.getLabel() + "\n");
+          out.write(writeBoundarySequencesXvalues(model) + "\n");
+          out.write(writeBoundarySequencesYvalues(s, model) + "\n\n");
 
-					out.close();
+          out.close();
 
-				} catch (IOException e) {
-					throw new UnsupportedOperationException("Exception.");
-				}
-			}
-		}
-	}
+        } catch (IOException e) {
+          throw new UnsupportedOperationException("Exception.");
+        }
+      }
+    }
+  }
 
-	/**@param model A BemModel.
-	 * @return A String. */
-	public static String writeBoundarySequencesXvalues(BemModel model) {
-		String s = "";
-		ListIterator<Node> list = model.getNodesList().listIterator();
-		while (list.hasNext()) {
-			BemNode n = (BemNode) list.next();
-			if (!n.isInternal()) {
-				if (n.getNodeValues(GeometryEdge.ETA) != null) {
-					s += n.getNodeValues(GeometryEdge.ETA).getDoublePointValue(0) + "\t";
-				} else {
-					s += 0.0  + "\t";
-				}
-			}
-		}
-		return s;
-	}
+  /**
+   * @param model A BemModel.
+   * @return A String.
+   */
+  public static String writeBoundarySequencesXvalues(BemModel model) {
+    String s = "";
+    ListIterator<Node> list = model.getNodesList().listIterator();
+    while (list.hasNext()) {
+      BemNode n = (BemNode) list.next();
+      if (!n.isInternal()) {
+        if (n.getNodeValues(GeometryEdge.ETA) != null) {
+          s += n.getNodeValues(GeometryEdge.ETA).getDoublePointValue(0) + "\t";
+        } else {
+          s += 0.0 + "\t";
+        }
+      }
+    }
+    return s;
+  }
 
-	/**@param label A String.
-	 * @param model A BemModel.
-	 * @return A String. */
-	public static String writeBoundarySequencesYvalues(String label, BemModel model) {
-		String s = "";
-		for (int i = 0; i < model.getGlobalAnalysisModel().getDOFLabels().getSize(); i++) {
-			if (label.equals(model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i))) {
-				ListIterator<Node> list = model.getNodesList().listIterator();
-				while (list.hasNext()) {
-					BemNode n = (BemNode) list.next();
-					if (n.isActive() && !n.isInternal()) {
-						s += n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().get(i) + "\t";
-					}
-				}
-			}
-		}
-		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
-		if (pd.getSecondBieKey() != BemProblemDriver.NONE) {
+  /**
+   * @param label A String.
+   * @param model A BemModel.
+   * @return A String.
+   */
+  public static String writeBoundarySequencesYvalues(String label, BemModel model) {
+    String s = "";
+    for (int i = 0; i < model.getGlobalAnalysisModel().getDOFLabels().getSize(); i++) {
+      if (label.equals(model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i))) {
+        ListIterator<Node> list = model.getNodesList().listIterator();
+        while (list.hasNext()) {
+          BemNode n = (BemNode) list.next();
+          if (n.isActive() && !n.isInternal()) {
+            s += n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().get(i) + "\t";
+          }
+        }
+      }
+    }
+    BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
+    if (pd.getSecondBieKey() != BemProblemDriver.NONE) {
 
-			for (int i = 0; i < model.getGlobalAnalysisModel().getDualInternalVariablesLabels().length; i++) {
-				if (label.equals(model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i])) {
-					ListIterator<Node> list = model.getNodesList().listIterator();
-					while (list.hasNext()) {
-						BemNode n = (BemNode) list.next();
-						if (n.isActive() && !n.isInternal()) {
-							s += ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR)).getElement(i) + "\t";
-						}
-					}
-				}
-			}
-			for (int i = 0; i < model.getGlobalAnalysisModel().getInternalVariablesLabels().length; i++) {
-				if (label.equals(model.getGlobalAnalysisModel().getInternalVariablesLabels()[i])) {
-					ListIterator<Node> list = model.getNodesList().listIterator();
-					while (list.hasNext()) {
-						BemNode n = (BemNode) list.next();
-						if (n.isActive() && !n.isInternal()) {
-							s += ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR)).getElement(i) + "\t";
-						}
-					}
-				}
-			}
-		}
-		return s;
-	}
+      for (int i = 0; i < model.getGlobalAnalysisModel().getDualInternalVariablesLabels().length; i++) {
+        if (label.equals(model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i])) {
+          ListIterator<Node> list = model.getNodesList().listIterator();
+          while (list.hasNext()) {
+            BemNode n = (BemNode) list.next();
+            if (n.isActive() && !n.isInternal()) {
+              s += ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR)).getElement(i)
+                  + "\t";
+            }
+          }
+        }
+      }
+      for (int i = 0; i < model.getGlobalAnalysisModel().getInternalVariablesLabels().length; i++) {
+        if (label.equals(model.getGlobalAnalysisModel().getInternalVariablesLabels()[i])) {
+          ListIterator<Node> list = model.getNodesList().listIterator();
+          while (list.hasNext()) {
+            BemNode n = (BemNode) list.next();
+            if (n.isActive() && !n.isInternal()) {
+              s += ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR)).getElement(i)
+                  + "\t";
+            }
+          }
+        }
+      }
+    }
+    return s;
+  }
 
-	/**@param file A File.
-	 * @param subPath A String. */
-	private static void setFileInformation(File file, String subPath) {
+  /**
+   * @param file A File.
+   * @param subPath A String.
+   */
+  private static void setFileInformation(File file, String subPath) {
 
-		if (!file.exists()) {
-			sequenceOutputFilesInformation.add("[CREATED FILE] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
-		} else {
-			sequenceOutputFilesInformation.add("[SEQUENCE ADDED TO] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
-		}
+    if (!file.exists()) {
+      sequenceOutputFilesInformation
+          .add("[CREATED FILE] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+    } else {
+      sequenceOutputFilesInformation
+          .add("[SEQUENCE ADDED TO] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+    }
 
-	}
+  }
 
-	/** @param print A boolean. */
-	public static void printFileOperationsInformation(boolean print) {
-		if (print) {
-			System.out.print("\n\n");
-			for (int i = 0; i < sequenceOutputFilesInformation.size(); i++) {
-				System.out.print(sequenceOutputFilesInformation.get(i) + "\n");
-			}
-			System.out.print("\n------------------------------------------------------------------------------------------------------------------");
-		}
-	}
+  /** @param print A boolean. */
+  public static void printFileOperationsInformation(boolean print) {
+    if (print) {
+      System.out.print("\n\n");
+      for (int i = 0; i < sequenceOutputFilesInformation.size(); i++) {
+        System.out.print(sequenceOutputFilesInformation.get(i) + "\n");
+      }
+      System.out.print(
+          "\n------------------------------------------------------------------------------------------------------------------");
+    }
+  }
 
 }

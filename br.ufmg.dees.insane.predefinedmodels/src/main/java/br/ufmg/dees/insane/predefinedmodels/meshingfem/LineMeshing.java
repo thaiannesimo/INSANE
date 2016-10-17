@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.predefinedmodels.meshingfem;
 
-
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -47,160 +46,178 @@ import java.util.HashMap;
 /**  */
 public abstract class LineMeshing {
 
-    /**@param model A BemModel.
-     * @param corners An ArrayList<IPoint3d>.
-     * @param edges An ArrayList<GeometryElement>.
-     * @param location A String. */
-    public static void createCornersNodes(Model model, ArrayList<GeometryCorner> corners, ArrayList<GeometryEdge> edges, String location) {
+  /**
+   * @param model A BemModel.
+   * @param corners An ArrayList<IPoint3d>.
+   * @param edges An ArrayList<GeometryElement>.
+   * @param location A String.
+   */
+  public static void createCornersNodes(Model model, ArrayList<GeometryCorner> corners, ArrayList<GeometryEdge> edges,
+      String location) {
 
-        int nodesCount =  model.getNumberOfNodes() + 1;
+    int nodesCount = model.getNumberOfNodes() + 1;
 
-        for (int i = 0; i < corners.size(); i++) {
+    for (int i = 0; i < corners.size(); i++) {
 
-            GeometryCorner c = corners.get(i);
+      GeometryCorner c = corners.get(i);
 
-            if ((!c.isInternal() && location == Geometry.BOUNDARY) || (c.isInternal() && location == Geometry.DOMAIN)) {
+      if ((!c.isInternal() && location == Geometry.BOUNDARY) || (c.isInternal() && location == Geometry.DOMAIN)) {
 
-                Node n = new Node(c.getPoint()); n.setLabel("" + nodesCount); nodesCount++;
+        Node n = new Node(c.getPoint());
+        n.setLabel("" + nodesCount);
+        nodesCount++;
 
-                model.add(n);
-                c.add(n);
+        model.add(n);
+        c.add(n);
 
-                referenceCornerNodeToEdges(c, edges);
+        referenceCornerNodeToEdges(c, edges);
 
-                n.setNodeValues(Node.RESTRAINTS, c.displacementPrescribed());
+        n.setNodeValues(Node.RESTRAINTS, c.displacementPrescribed());
 
-            }
-        }
+      }
     }
+  }
 
-    /**@param c A GeometryCorner.
-     * @param edges An ArrayList<GeometryElement>. */
-    public static void referenceCornerNodeToEdges(GeometryCorner c, ArrayList<GeometryEdge> edges) {
+  /**
+   * @param c A GeometryCorner.
+   * @param edges An ArrayList<GeometryElement>.
+   */
+  public static void referenceCornerNodeToEdges(GeometryCorner c, ArrayList<GeometryEdge> edges) {
 
-        for (int i = 0; i < edges.size(); i++) {
+    for (int i = 0; i < edges.size(); i++) {
 
-            GeometryEdge g = edges.get(i);
+      GeometryEdge g = edges.get(i);
 
-            if (g.getPi() == c) {
-                g.getNodesList().add(0, c.getNodesList().get(0));
-            }
+      if (g.getPi() == c) {
+        g.getNodesList().add(0, c.getNodesList().get(0));
+      }
 
-            if (g.getPf() == c) {
-                g.getNodesList().add(g.getNodesList().size(), c.getNodesList().get(0));
-            }
+      if (g.getPf() == c) {
+        g.getNodesList().add(g.getNodesList().size(), c.getNodesList().get(0));
+      }
+
+    }
+  }
+
+  /**
+   * @param model A BemModel.
+   * @param edges An ArrayList<GeometryElement>.
+   * @param overallFactor An Integer.
+   * @param location A String.
+   */
+  public static void createEdgesNodes(Model model, ArrayList<GeometryEdge> edges, Integer overallFactor,
+      String location) {
+
+    int nodesCount = model.getNumberOfNodes() + 1;
+
+    for (int i = 0; i < edges.size(); i++) {
+
+      GeometryEdge g = edges.get(i);
+
+      if ((!g.isInternal() && location == Geometry.BOUNDARY) || (g.isInternal() && location == Geometry.DOMAIN)) {
+
+        Integer numberOfNodes = (int) Math.pow(2, overallFactor) * g.getFactorlessNumberOfLinearElements();
+
+        for (Integer j = 1; j < numberOfNodes; j++) {
+
+          double x = g.getXCoordAt(j.doubleValue() / numberOfNodes.doubleValue());
+          double y = g.getYCoordAt(j.doubleValue() / numberOfNodes.doubleValue());
+          double z = g.getZCoordAt(j.doubleValue() / numberOfNodes.doubleValue());
+
+          Node n = new Node(new IPoint3d(x, y, z));
+          n.setLabel("" + nodesCount);
+          nodesCount++;
+          model.add(n);
+          g.getNodesList().add(j, n);
+
+          n.setNodeValues(Node.RESTRAINTS, g.displacementPrescribed());
 
         }
+
+      }
     }
+  }
 
-    /**@param model A BemModel.
-     * @param edges An ArrayList<GeometryElement>.
-     * @param overallFactor An Integer.
-     * @param location A String. */
-    public static void createEdgesNodes(Model model, ArrayList<GeometryEdge> edges, Integer overallFactor, String location) {
+  /**
+   * @param model A BemModel.
+   * @param edges An ArrayList<GeometryElement>.
+   * @param overallFactor An Integer.
+   * @param location A String.
+   */
+  public static void createEdgesElements(Model model, ArrayList<GeometryEdge> edges, Integer overallFactor,
+      String location) {
 
-        int nodesCount = model.getNumberOfNodes() + 1;
+    boolean internalStatus = false;
 
-        for (int i = 0; i < edges.size(); i++) {
+    int elementsCount = model.getElementsList().size();
 
-            GeometryEdge g = edges.get(i);
+    for (int i = 0; i < edges.size(); i++) {
 
-            if ((!g.isInternal() && location == Geometry.BOUNDARY) || (g.isInternal() && location == Geometry.DOMAIN)) {
+      GeometryEdge g = edges.get(i);
 
-                Integer numberOfNodes = (int) Math.pow(2, overallFactor) * g.getFactorlessNumberOfLinearElements();
+      if ((!g.isInternal() && location == Geometry.BOUNDARY) || (g.isInternal() && location == Geometry.DOMAIN)) {
 
-                for (Integer j = 1; j < numberOfNodes; j++) {
+        String elemType = null;
 
-                    double x = g.getXCoordAt(j.doubleValue() / numberOfNodes.doubleValue());
-                    double y = g.getYCoordAt(j.doubleValue() / numberOfNodes.doubleValue());
-                    double z = g.getZCoordAt(j.doubleValue() / numberOfNodes.doubleValue());
-
-                    Node n = new Node(new IPoint3d(x, y, z)); n.setLabel("" + nodesCount);  nodesCount++;
-                    model.add(n);
-                    g.getNodesList().add(j, n);
-
-                    n.setNodeValues(Node.RESTRAINTS, g.displacementPrescribed());
-
-                }
-
-            }
+        if (model.getGlobalAnalysisModel().getDominion() == 2) {
+          elemType = Shapes.get2DElementType(g.getElementType());
         }
-    }
-
-    /**@param model A BemModel.
-     * @param edges An ArrayList<GeometryElement>.
-     * @param overallFactor An Integer.
-     * @param location A String. */
-    public static void createEdgesElements(Model model, ArrayList<GeometryEdge> edges, Integer overallFactor, String location) {
-
-        boolean internalStatus = false;
-
-        int elementsCount = model.getElementsList().size();
-
-        for (int i = 0; i < edges.size(); i++) {
-
-            GeometryEdge g = edges.get(i);
-
-            if ((!g.isInternal() && location == Geometry.BOUNDARY) || (g.isInternal() && location == Geometry.DOMAIN)) {
-            	
-            	String elemType = null;
-            	
-            	if (model.getGlobalAnalysisModel().getDominion() == 2) {
-                	elemType = Shapes.get2DElementType(g.getElementType());
-                }
-                if (model.getGlobalAnalysisModel().getDominion() == 3) {
-                	elemType = Shapes.get3DElementType(g.getElementType());
-                }
-
-                Shape shape = Shapes.getShapeForMeshGeneration(Shapes.EDGE, elemType, null, model);
-
-                Integer numberOfElements = (int) Math.pow(2, overallFactor) * g.getFactorlessNumberOfLinearElements();
-
-                if (shape instanceof BL3) { numberOfElements = numberOfElements / 2; }
-
-                for (Integer j = 1; j <= numberOfElements; j++) {
-
-                    BemElement be = new BemElement();
-
-                    elementsCount++;
-                    be.setLabel("E" + elementsCount);
-                    be.setInternal(internalStatus);
-
-                    if (shape instanceof BL2) {
-                        be.addNode(g.getNodesList().get(j - 1));
-                        be.addNode(g.getNodesList().get(j));
-                    }
-
-                    if (shape instanceof BL3) {
-                        be.addNode(g.getNodesList().get(2 * j - 2));
-                        be.addNode(g.getNodesList().get(2 * j));
-                        be.addNode(g.getNodesList().get(2 * j - 1));
-                    }
-
-                    be.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
-                    be.setAnalysisModel(model.getGlobalAnalysisModel());
-                    be.setProblemDriver(model.getProblemDriver());
-                    be.setShape(shape);
-
-                    be.initDefaultLambdaValues();
-                    be.setActive(true);
-                    g.add(be);
-
-                    if (!g.isInternal()) {
-
-                        model.add(be);
-
-                        for (int k = 0; k < be.getIncidence().size(); k++) {
-                            HashMap<String, Object> hash = new HashMap<String, Object>();
-                            hash.put(ElementNode.TRACTION_PRESCRIBED, Mesh.getElementNodeTractionPrescriptonStatus(g.displacementPrescribed()));
-                            be.getIncidence().get(k).setElementNodeValues(hash);
-                        }
-
-                    }
-
-                }
-            }
+        if (model.getGlobalAnalysisModel().getDominion() == 3) {
+          elemType = Shapes.get3DElementType(g.getElementType());
         }
+
+        Shape shape = Shapes.getShapeForMeshGeneration(Shapes.EDGE, elemType, null, model);
+
+        Integer numberOfElements = (int) Math.pow(2, overallFactor) * g.getFactorlessNumberOfLinearElements();
+
+        if (shape instanceof BL3) {
+          numberOfElements = numberOfElements / 2;
+        }
+
+        for (Integer j = 1; j <= numberOfElements; j++) {
+
+          BemElement be = new BemElement();
+
+          elementsCount++;
+          be.setLabel("E" + elementsCount);
+          be.setInternal(internalStatus);
+
+          if (shape instanceof BL2) {
+            be.addNode(g.getNodesList().get(j - 1));
+            be.addNode(g.getNodesList().get(j));
+          }
+
+          if (shape instanceof BL3) {
+            be.addNode(g.getNodesList().get(2 * j - 2));
+            be.addNode(g.getNodesList().get(2 * j));
+            be.addNode(g.getNodesList().get(2 * j - 1));
+          }
+
+          be.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
+          be.setAnalysisModel(model.getGlobalAnalysisModel());
+          be.setProblemDriver(model.getProblemDriver());
+          be.setShape(shape);
+
+          be.initDefaultLambdaValues();
+          be.setActive(true);
+          g.add(be);
+
+          if (!g.isInternal()) {
+
+            model.add(be);
+
+            for (int k = 0; k < be.getIncidence().size(); k++) {
+              HashMap<String, Object> hash = new HashMap<String, Object>();
+              hash.put(ElementNode.TRACTION_PRESCRIBED,
+                  Mesh.getElementNodeTractionPrescriptonStatus(g.displacementPrescribed()));
+              be.getIncidence().get(k).setElementNodeValues(hash);
+            }
+
+          }
+
+        }
+      }
     }
+  }
 
 }

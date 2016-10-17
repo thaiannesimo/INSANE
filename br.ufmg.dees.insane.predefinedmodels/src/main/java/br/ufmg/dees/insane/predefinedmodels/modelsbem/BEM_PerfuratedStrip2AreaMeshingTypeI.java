@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 
-
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
@@ -35,32 +34,32 @@ import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
 
 import java.util.ArrayList;
 
-
 /**  */
 public class BEM_PerfuratedStrip2AreaMeshingTypeI extends BEM_PerfuratedStrip2 {
 
-    @Override
-    public void setUpDomainGeometryAndDiscretizationParameters(ArrayList<BemMesh> bemMesh) {
+  @Override
+  public void setUpDomainGeometryAndDiscretizationParameters(ArrayList<BemMesh> bemMesh) {
 
-        ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
-        ArrayList<GeometrySurface> surfacesGeometryI = bemMesh.get(0).getSurfaceGeometry();
+    ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
+    ArrayList<GeometrySurface> surfacesGeometryI = bemMesh.get(0).getSurfaceGeometry();
 
-        // ------------------------------------
+    // ------------------------------------
 
-        double domainDiscretizationLength = 0.5 * getRadius();
-        double lambdaFactor = 1.0;
+    double domainDiscretizationLength = 0.5 * getRadius();
+    double lambdaFactor = 1.0;
 
-        GeometryEdge rD = Geometry.getGeometryEdge("D", edgesGeometryI);
+    GeometryEdge rD = Geometry.getGeometryEdge("D", edgesGeometryI);
 
-        AreaMeshingLayer initialLayer = new AreaMeshingLayer(AreaMeshingLayer.CUT_ONE_QUARTER, rD.getElementsList(), AreaMeshingLayer.CUT_ONE_QUARTER);
+    AreaMeshingLayer initialLayer = new AreaMeshingLayer(AreaMeshingLayer.CUT_ONE_QUARTER, rD.getElementsList(),
+        AreaMeshingLayer.CUT_ONE_QUARTER);
 
-        GeometrySurface faceA = new GeometrySurface("sI", initialLayer, domainDiscretizationLength, lambdaFactor, rD.getElementType());
+    GeometrySurface faceA = new GeometrySurface("sI", initialLayer, domainDiscretizationLength, lambdaFactor,
+        rD.getElementType());
 
-        surfacesGeometryI.add(faceA);
+    surfacesGeometryI.add(faceA);
 
-        // ------------------------------------
+    // ------------------------------------
 
-
-    }
+  }
 
 }

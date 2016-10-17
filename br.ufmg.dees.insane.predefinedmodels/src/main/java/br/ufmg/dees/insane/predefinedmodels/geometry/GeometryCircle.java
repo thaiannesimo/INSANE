@@ -36,152 +36,171 @@ import java.util.ArrayList;
 /**  */
 public class GeometryCircle extends GeometryEdge {
 
-    private double radius = 0.0;
-    private IPoint3d center = new IPoint3d();
-    private double thetai = 0.0;
-    private double thetaf = 0.0;
+  private double radius = 0.0;
+  private IPoint3d center = new IPoint3d();
+  private double thetai = 0.0;
+  private double thetaf = 0.0;
 
-    /**@param label A String.
-     * @param pi A IPoint3d.
-     * @param pf A IPoint3d.
-     * @param radius A double.
-     * @param center A IPoint3d.
-     * @param thetai A double.
-     * @param thetaf A double. */
-    public GeometryCircle(String label, GeometryCorner pi, GeometryCorner pf, double radius, IPoint3d center, double thetai, double thetaf) {
-        checkAngles(thetai, thetaf);
-        setPi(pi);
-        setPf(pf);
-        this.radius = radius;
-        this.center = center;
-        this.thetai = thetai;
-        this.thetaf = thetaf;
-        setLabel(label);
-        setNodesList(new ArrayList<Node>());
-    }
+  /**
+   * @param label A String.
+   * @param pi A IPoint3d.
+   * @param pf A IPoint3d.
+   * @param radius A double.
+   * @param center A IPoint3d.
+   * @param thetai A double.
+   * @param thetaf A double.
+   */
+  public GeometryCircle(String label, GeometryCorner pi, GeometryCorner pf, double radius, IPoint3d center,
+      double thetai, double thetaf) {
+    checkAngles(thetai, thetaf);
+    setPi(pi);
+    setPf(pf);
+    this.radius = radius;
+    this.center = center;
+    this.thetai = thetai;
+    this.thetaf = thetaf;
+    setLabel(label);
+    setNodesList(new ArrayList<Node>());
+  }
 
-    /**@param label A String.
-     * @param bpv A BooleanPointValues.
-     * @param pi A IPoint3d.
-     * @param pf A IPoint3d.
-     * @param radius A double.
-     * @param center A IPoint3d.
-     * @param thetai A double.
-     * @param thetaf A double.
-     * @param nunFactorlessElements A int.
-     * @param elemType A String. */
-    public GeometryCircle(String label, BooleanPointValues bpv, GeometryCorner pi, GeometryCorner pf, double radius, IPoint3d center, double thetai, double thetaf, int nunFactorlessElements, String elemType) {
-        checkAngles(thetai, thetaf);
-        setElementType(elemType);
-        setNunOfFactorlessElements(nunFactorlessElements);
-        setPi(pi);
-        setPf(pf);
-        this.radius = radius;
-        this.center = center;
-        this.thetai = thetai;
-        this.thetaf = thetaf;
-        setPrescribedDisplacement(bpv);
-        setLabel(label);
-        setNodesList(new ArrayList<Node>());
-        setElementsList(new ArrayList<Element>());
-    }
-    
-    /**@param label A String.
-     * @param pi A IPoint3d.
-     * @param pf A IPoint3d.
-     * @param radius A double.
-     * @param center A IPoint3d.
-     * @param thetai A double.
-     * @param thetaf A double.
-     * @param nunFactorlessElements A int.
-     * @param elemType A String. */
-    public GeometryCircle(String label, GeometryCorner pi, GeometryCorner pf, double radius, IPoint3d center, double thetai, double thetaf, int nunFactorlessElements, String elemType) {
-        checkAngles(thetai, thetaf);
-        setElementType(elemType);
-        setNunOfFactorlessElements(nunFactorlessElements);
-        setPi(pi);
-        setPf(pf);
-        this.radius = radius;
-        this.center = center;
-        this.thetai = thetai;
-        this.thetaf = thetaf;
-        setLabel(label);
-        setNodesList(new ArrayList<Node>());
-        setElementsList(new ArrayList<Element>());
-        
-        setInternal(true);
-        
-    }
+  /**
+   * @param label A String.
+   * @param bpv A BooleanPointValues.
+   * @param pi A IPoint3d.
+   * @param pf A IPoint3d.
+   * @param radius A double.
+   * @param center A IPoint3d.
+   * @param thetai A double.
+   * @param thetaf A double.
+   * @param nunFactorlessElements A int.
+   * @param elemType A String.
+   */
+  public GeometryCircle(String label, BooleanPointValues bpv, GeometryCorner pi, GeometryCorner pf, double radius,
+      IPoint3d center, double thetai, double thetaf, int nunFactorlessElements, String elemType) {
+    checkAngles(thetai, thetaf);
+    setElementType(elemType);
+    setNunOfFactorlessElements(nunFactorlessElements);
+    setPi(pi);
+    setPf(pf);
+    this.radius = radius;
+    this.center = center;
+    this.thetai = thetai;
+    this.thetaf = thetaf;
+    setPrescribedDisplacement(bpv);
+    setLabel(label);
+    setNodesList(new ArrayList<Node>());
+    setElementsList(new ArrayList<Element>());
+  }
 
-    @Override
-    public double getXCoordAt(double xi) {
-        double theta = thetai + xi * (thetaf - thetai);
-        return center.getX() + radius * Math.cos(theta);
-    }
+  /**
+   * @param label A String.
+   * @param pi A IPoint3d.
+   * @param pf A IPoint3d.
+   * @param radius A double.
+   * @param center A IPoint3d.
+   * @param thetai A double.
+   * @param thetaf A double.
+   * @param nunFactorlessElements A int.
+   * @param elemType A String.
+   */
+  public GeometryCircle(String label, GeometryCorner pi, GeometryCorner pf, double radius, IPoint3d center,
+      double thetai, double thetaf, int nunFactorlessElements, String elemType) {
+    checkAngles(thetai, thetaf);
+    setElementType(elemType);
+    setNunOfFactorlessElements(nunFactorlessElements);
+    setPi(pi);
+    setPf(pf);
+    this.radius = radius;
+    this.center = center;
+    this.thetai = thetai;
+    this.thetaf = thetaf;
+    setLabel(label);
+    setNodesList(new ArrayList<Node>());
+    setElementsList(new ArrayList<Element>());
 
-    @Override
-    public double getYCoordAt(double xi) {
-        double theta = thetai + xi * (thetaf - thetai);
-        return center.getY() + radius * Math.sin(theta);
-    }
+    setInternal(true);
 
-    @Override
-    public double getZCoordAt(double xi) {
-        return center.getZ();
-    }
+  }
 
-    @Override
-    public double getPointLocation(IPoint3d p) {
-        double xi = p.getX() - center.getX();
-        double yi = p.getY() - center.getY();
-        double ctheta = Math.acos(xi / radius);
+  @Override
+  public double getXCoordAt(double xi) {
+    double theta = thetai + xi * (thetaf - thetai);
+    return center.getX() + radius * Math.cos(theta);
+  }
 
-        if (thetai > thetaf) { // clockwise direction
+  @Override
+  public double getYCoordAt(double xi) {
+    double theta = thetai + xi * (thetaf - thetai);
+    return center.getY() + radius * Math.sin(theta);
+  }
 
-            if (yi > 0) { return Math.abs(thetai - ctheta) * radius; }
-            if (yi <= 0) { return Math.abs(thetai + ctheta) * radius; }
+  @Override
+  public double getZCoordAt(double xi) {
+    return center.getZ();
+  }
 
-        }
+  @Override
+  public double getPointLocation(IPoint3d p) {
+    double xi = p.getX() - center.getX();
+    double yi = p.getY() - center.getY();
+    double ctheta = Math.acos(xi / radius);
 
-        if (thetai < thetaf) { // counterclockwise direction
+    if (thetai > thetaf) { // clockwise direction
 
-            if (yi >= 0) { return Math.abs(ctheta - thetai) * radius; }
-            if (yi < 0) { return Math.abs(ctheta + thetai) * radius; }
-
-        }
-
-        System.out.print("\nError while locating created nodes. \n\n");
-        throw new UnsupportedOperationException();
-
-    }
-
-    @Override
-    public double getPerimeterPart() {
-        double l = Math.abs(thetaf - thetai) * radius;
-        return l;
-    }
-
-    /**@param thetai A double.
-     * @param thetaf A double. */
-    private void checkAngles(double thetai, double thetaf) {
-
-        if (thetai > Math.PI) {
-            System.out.print("\nInitial angle > Pi. Use two semicircles if needed. \n\n");
-            throw new UnsupportedOperationException();
-        }
-        if (thetai < -Math.PI) {
-            System.out.print("\nInitial angle < -Pi. Use two semicircles if needed. \n\n");
-            throw new UnsupportedOperationException();
-        }
-        if (thetaf > Math.PI) {
-            System.out.print("\nFinal angle > Pi. Use two semicircles if needed. \n\n");
-            throw new UnsupportedOperationException();
-        }
-        if (thetaf < -Math.PI) {
-            System.out.print("\nFinal angle < -Pi. Use two semicircles if needed. \n\n");
-            throw new UnsupportedOperationException();
-        }
+      if (yi > 0) {
+        return Math.abs(thetai - ctheta) * radius;
+      }
+      if (yi <= 0) {
+        return Math.abs(thetai + ctheta) * radius;
+      }
 
     }
+
+    if (thetai < thetaf) { // counterclockwise direction
+
+      if (yi >= 0) {
+        return Math.abs(ctheta - thetai) * radius;
+      }
+      if (yi < 0) {
+        return Math.abs(ctheta + thetai) * radius;
+      }
+
+    }
+
+    System.out.print("\nError while locating created nodes. \n\n");
+    throw new UnsupportedOperationException();
+
+  }
+
+  @Override
+  public double getPerimeterPart() {
+    double l = Math.abs(thetaf - thetai) * radius;
+    return l;
+  }
+
+  /**
+   * @param thetai A double.
+   * @param thetaf A double.
+   */
+  private void checkAngles(double thetai, double thetaf) {
+
+    if (thetai > Math.PI) {
+      System.out.print("\nInitial angle > Pi. Use two semicircles if needed. \n\n");
+      throw new UnsupportedOperationException();
+    }
+    if (thetai < -Math.PI) {
+      System.out.print("\nInitial angle < -Pi. Use two semicircles if needed. \n\n");
+      throw new UnsupportedOperationException();
+    }
+    if (thetaf > Math.PI) {
+      System.out.print("\nFinal angle > Pi. Use two semicircles if needed. \n\n");
+      throw new UnsupportedOperationException();
+    }
+    if (thetaf < -Math.PI) {
+      System.out.print("\nFinal angle < -Pi. Use two semicircles if needed. \n\n");
+      throw new UnsupportedOperationException();
+    }
+
+  }
 
 }

@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 
-
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
@@ -35,33 +34,33 @@ import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
 
 import java.util.ArrayList;
 
-
 /**  */
 public class BEM_PerfuratedStrip2AreaMeshingTypeII extends BEM_PerfuratedStrip2 {
 
-    @Override
-    public void setUpDomainGeometryAndDiscretizationParameters(ArrayList<BemMesh> bemMesh) {
+  @Override
+  public void setUpDomainGeometryAndDiscretizationParameters(ArrayList<BemMesh> bemMesh) {
 
-        ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
-        ArrayList<GeometrySurface> surfacesGeometryI = bemMesh.get(0).getSurfaceGeometry();
+    ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
+    ArrayList<GeometrySurface> surfacesGeometryI = bemMesh.get(0).getSurfaceGeometry();
 
-        // ------------------------------------
+    // ------------------------------------
 
-        double lambdaFactor = 0.5;
+    double lambdaFactor = 0.5;
 
-        GeometryEdge rA = Geometry.getGeometryEdge("A", edgesGeometryI);
-        GeometryEdge rD = Geometry.getGeometryEdge("D", edgesGeometryI);
+    GeometryEdge rA = Geometry.getGeometryEdge("A", edgesGeometryI);
+    GeometryEdge rD = Geometry.getGeometryEdge("D", edgesGeometryI);
 
-        AreaMeshingLayer initialLayer = new AreaMeshingLayer(AreaMeshingLayer.CUT_ONE_EIGHTH, rD.getElementsList(), AreaMeshingLayer.CUT_ONE_EIGHTH);
-        AreaMeshingLayer finalLayer = new AreaMeshingLayer(AreaMeshingLayer.CUT_ONE_EIGHTH, rA.getElementsList(), AreaMeshingLayer.CUT_ONE_EIGHTH);
+    AreaMeshingLayer initialLayer = new AreaMeshingLayer(AreaMeshingLayer.CUT_ONE_EIGHTH, rD.getElementsList(),
+        AreaMeshingLayer.CUT_ONE_EIGHTH);
+    AreaMeshingLayer finalLayer = new AreaMeshingLayer(AreaMeshingLayer.CUT_ONE_EIGHTH, rA.getElementsList(),
+        AreaMeshingLayer.CUT_ONE_EIGHTH);
 
-        GeometrySurface faceA = new GeometrySurface("s", initialLayer, finalLayer, lambdaFactor, rD.getElementType());
+    GeometrySurface faceA = new GeometrySurface("s", initialLayer, finalLayer, lambdaFactor, rD.getElementType());
 
-        surfacesGeometryI.add(faceA);
+    surfacesGeometryI.add(faceA);
 
-        // ------------------------------------
+    // ------------------------------------
 
-
-    }
+  }
 
 }

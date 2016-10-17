@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.predefinedmodels.modelsfem;
 
-
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
@@ -49,131 +48,130 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import java.util.ArrayList;
 
 /**  */
-public class FEM_DamagedBeam  extends FEMModelInstance {
+public class FEM_DamagedBeam extends FEMModelInstance {
 
-	private static double dE = 20000.0;
-	private static double dNu = 0.2;
+  private static double dE = 20000.0;
+  private static double dNu = 0.2;
 
-	// ----------------------------------------------
+  // ----------------------------------------------
 
-	private static Double length = 2000.0;
-	private static Double height = 300.0;
+  private static Double length = 2000.0;
+  private static Double height = 300.0;
 
-	private static Double q = 1.0;
+  private static Double q = 1.0;
 
-	// ----------------------------------------------
+  // ----------------------------------------------
 
-	private static int nunFactorlessElementsL = 4;
-	private static int nunFactorlessElementsH = 1;
+  private static int nunFactorlessElementsL = 4;
+  private static int nunFactorlessElementsH = 1;
 
-	// ----------------------------------------------
+  // ----------------------------------------------
 
-	@Override
-	public void setModelIdentification(Model model) {
+  @Override
+  public void setModelIdentification(Model model) {
 
-		model.setLabel(model.getLabel() + "_"
-				+ "b" + length.intValue()
-				+ "h" + height.intValue());
+    model.setLabel(model.getLabel() + "_" + "b" + length.intValue() + "h" + height.intValue());
 
-		setFactorLessCode("" + nunFactorlessElementsL + nunFactorlessElementsH);
+    setFactorLessCode("" + nunFactorlessElementsL + nunFactorlessElementsH);
 
-	}
+  }
 
-	@Override
-	public void setUpModelParameters(Model model) {
+  @Override
+  public void setUpModelParameters(Model model) {
 
-		model.setGlobalAnalysisModel(new PlaneStress());
-		model.setLabel(this.getClass().getSimpleName());
+    model.setGlobalAnalysisModel(new PlaneStress());
+    model.setLabel(this.getClass().getSimpleName());
 
-	}
+  }
 
-	@Override
-	public boolean setUpMaterialParameters(Model model) {
+  @Override
+  public boolean setUpMaterialParameters(Model model) {
 
-		if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
-			model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
-			model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
-			return true;
-		}
-		
-		if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
-			model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
-			model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
-			
-			DamageLawExponential dLaw1 = new DamageLawExponential();
-			dLaw1.setKappa(0.0001);
-			dLaw1.setAlpha(1.0);
-			dLaw1.setBetha(1790.0);
-			((MazarsLemaitreMaterial) model.getMaterialsList().get(0)).setDamageLaw(dLaw1);
-			
-			model.getMaterialsList().get(1).setMaterialValues(Material.ELASTICITY, dE);
-			model.getMaterialsList().get(1).setMaterialValues(Material.POISSON, dNu);
-			
-			DamageLawExponential dLaw2 = new DamageLawExponential();
-			dLaw2.setKappa(0.00008);
-			dLaw2.setAlpha(1.0);
-			dLaw2.setBetha(1790.0);
-			((MazarsLemaitreMaterial) model.getMaterialsList().get(1)).setDamageLaw(dLaw2);
-			
-			return true;
-		}
+    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+      model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
+      model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
+      return true;
+    }
 
-		return false;
+    if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
+      model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
+      model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
 
-	}
+      DamageLawExponential dLaw1 = new DamageLawExponential();
+      dLaw1.setKappa(0.0001);
+      dLaw1.setAlpha(1.0);
+      dLaw1.setBetha(1790.0);
+      ((MazarsLemaitreMaterial) model.getMaterialsList().get(0)).setDamageLaw(dLaw1);
 
-	@Override
-	public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh, Integer discretizationFactor) {
+      model.getMaterialsList().get(1).setMaterialValues(Material.ELASTICITY, dE);
+      model.getMaterialsList().get(1).setMaterialValues(Material.POISSON, dNu);
 
-		ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
+      DamageLawExponential dLaw2 = new DamageLawExponential();
+      dLaw2.setKappa(0.00008);
+      dLaw2.setAlpha(1.0);
+      dLaw2.setBetha(1790.0);
+      ((MazarsLemaitreMaterial) model.getMaterialsList().get(1)).setDamageLaw(dLaw2);
 
-		GeometryCorner a = new GeometryCorner("a", Mesh.BPV_FT, new IPoint3d(0.0, 0.0));
-		GeometryCorner b = new GeometryCorner("b", Mesh.BPV_TT, new IPoint3d(length, 0.0));
-		GeometryCorner c = new GeometryCorner("c", Mesh.BPV_FF, new IPoint3d(length, height));
-		GeometryCorner d = new GeometryCorner("d", Mesh.BPV_FF, new IPoint3d(0.0, height));
+      return true;
+    }
 
-		cornersGeometryI.add(a);
-		cornersGeometryI.add(b);
-		cornersGeometryI.add(c);
-		cornersGeometryI.add(d);
+    return false;
 
-		ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
-		
-		GeometryEdge edgeA = new GeometryLine("A", Mesh.BPV_FF, d, a, nunFactorlessElementsH, Shapes.LINEAR);
-		GeometryEdge edgeB = new GeometryLine("B", Mesh.BPV_FF, a, b, nunFactorlessElementsL, Shapes.LINEAR);
-		GeometryEdge edgeC = new GeometryLine("C", Mesh.BPV_FF, b, c, nunFactorlessElementsH, Shapes.LINEAR);
-		GeometryEdge edgeD = new GeometryLine("D", Mesh.BPV_FF, c, d, nunFactorlessElementsL, Shapes.LINEAR);
+  }
 
-		edgesGeometryI.add(edgeA);
-		edgesGeometryI.add(edgeB);
-		edgesGeometryI.add(edgeC);
-		edgesGeometryI.add(edgeD);
+  @Override
+  public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh,
+      Integer discretizationFactor) {
 
-		ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
+    ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
 
-		GeometrySurface faceABCD = new GeometrySurface("ifaceABCD", Mesh.BPV_FF, edgeA, edgeB, edgeC, edgeD, +1, +1, +1, +1);
+    GeometryCorner a = new GeometryCorner("a", Mesh.BPV_FT, new IPoint3d(0.0, 0.0));
+    GeometryCorner b = new GeometryCorner("b", Mesh.BPV_TT, new IPoint3d(length, 0.0));
+    GeometryCorner c = new GeometryCorner("c", Mesh.BPV_FF, new IPoint3d(length, height));
+    GeometryCorner d = new GeometryCorner("d", Mesh.BPV_FF, new IPoint3d(0.0, height));
 
-		surfacesGeometryI.add(faceABCD);
+    cornersGeometryI.add(a);
+    cornersGeometryI.add(b);
+    cornersGeometryI.add(c);
+    cornersGeometryI.add(d);
 
-		FemMesh boundaryI = new FemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI, surfacesGeometryI);
+    ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
-		femMesh.add(boundaryI);
+    GeometryEdge edgeA = new GeometryLine("A", Mesh.BPV_FF, d, a, nunFactorlessElementsH, Shapes.LINEAR);
+    GeometryEdge edgeB = new GeometryLine("B", Mesh.BPV_FF, a, b, nunFactorlessElementsL, Shapes.LINEAR);
+    GeometryEdge edgeC = new GeometryLine("C", Mesh.BPV_FF, b, c, nunFactorlessElementsH, Shapes.LINEAR);
+    GeometryEdge edgeD = new GeometryLine("D", Mesh.BPV_FF, c, d, nunFactorlessElementsL, Shapes.LINEAR);
 
-	}
+    edgesGeometryI.add(edgeA);
+    edgesGeometryI.add(edgeB);
+    edgesGeometryI.add(edgeC);
+    edgesGeometryI.add(edgeD);
 
-	@Override
-	public void setUpLoadings(ArrayList<FemMesh> femMesh) {
+    ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
-		Model model = femMesh.get(0).getModel();
+    GeometrySurface faceABCD = new GeometrySurface("ifaceABCD", Mesh.BPV_FF, edgeA, edgeB, edgeC, edgeD, +1, +1, +1,
+        +1);
 
-		// ------------------------------------
+    surfacesGeometryI.add(faceABCD);
 
-		double[] dLoad = new double[] {0.0, -q};
-		FEMLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("D", femMesh.get(0).getEdgesGeometry()), model);
+    FemMesh boundaryI = new FemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI, surfacesGeometryI);
 
-		// ------------------------------------
+    femMesh.add(boundaryI);
 
-	}
+  }
+
+  @Override
+  public void setUpLoadings(ArrayList<FemMesh> femMesh) {
+
+    Model model = femMesh.get(0).getModel();
+
+    // ------------------------------------
+
+    double[] dLoad = new double[] { 0.0, -q };
+    FEMLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("D", femMesh.get(0).getEdgesGeometry()), model);
+
+    // ------------------------------------
+
+  }
 
 }
-

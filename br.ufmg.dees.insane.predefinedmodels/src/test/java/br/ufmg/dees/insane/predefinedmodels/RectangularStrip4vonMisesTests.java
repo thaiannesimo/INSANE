@@ -110,8 +110,8 @@ public class RectangularStrip4vonMisesTests extends TestCase {
   public void testUniformTractionSofteningQuadrilateralLinear() {
 
     if (printComparisons) {
-      System.out.println("\n------------------\n"
-          + (Thread.currentThread().getStackTrace())[1].getMethodName() + "\n------------------");
+      System.out.println("\n------------------\n" + (Thread.currentThread().getStackTrace())[1].getMethodName()
+          + "\n------------------");
     }
 
     BemRegularIntegrator.setSubdivisionFactor(0);
@@ -126,10 +126,8 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 
     Solver.setDiscretizationFactors(1, 1, 1);
     Solver.setNumberOfSteps(40, 40, 1);
-    Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR,
-        ShapeTypeSelector.NONE);
-    Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL,
-        ElementsGeometry3DSelector.NONE);
+    Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
+    Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
     boundarySolRef = uniformTractionSofteningTestsBoundarySolution;
     stressSolRef = assembleUniformVector(uniformTractionSofteningTestsStressNodalSolution, 9);
@@ -145,8 +143,8 @@ public class RectangularStrip4vonMisesTests extends TestCase {
   public void testUniformTractionHardeningQuadrilateralLinear() {
 
     if (printComparisons) {
-      System.out.println("\n------------------\n"
-          + (Thread.currentThread().getStackTrace())[1].getMethodName() + "\n------------------");
+      System.out.println("\n------------------\n" + (Thread.currentThread().getStackTrace())[1].getMethodName()
+          + "\n------------------");
     }
 
     BemRegularIntegrator.setSubdivisionFactor(0);
@@ -160,10 +158,8 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 
     Solver.setDiscretizationFactors(1, 1, 1);
     Solver.setNumberOfSteps(40, 40, 1);
-    Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR,
-        ShapeTypeSelector.NONE);
-    Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL,
-        ElementsGeometry3DSelector.NONE);
+    Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
+    Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
     boundarySolRef = uniformTractionHardeningTestsBoundarySolution;
     stressSolRef = assembleUniformVector(uniformTractionHardeningTestsStressNodalSolution, 9);
@@ -183,10 +179,8 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 
         Solver.setBemAssembler(pAssembler, 4);
 
-        Solver.setFirstBIEFormulations(FirstBIESelector.SBIE, FirstBIEFormulation.C,
-            FirstBIEFormulation.C);
-        Solver.setSecondBIEFormulations(SecondBIESelector.IVBIE, SecondBIEFormulation.BR,
-            SecondBIEFormulation.C);
+        Solver.setFirstBIEFormulations(FirstBIESelector.SBIE, FirstBIEFormulation.C, FirstBIEFormulation.C);
+        Solver.setSecondBIEFormulations(SecondBIESelector.IVBIE, SecondBIEFormulation.BR, SecondBIEFormulation.C);
 
         executeAndCheckNodesSolutions();
 
@@ -200,8 +194,7 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 
     Solver.execute();
 
-    IVector boundarySol = Solver.getCurrentBemAnalysis().getBemModel()
-        .getBoundarySolutionFromNodesAsVector();
+    IVector boundarySol = Solver.getCurrentBemAnalysis().getBemModel().getBoundarySolutionFromNodesAsVector();
     IVector stressSol = Solver.getCurrentBemAnalysis().getBemModel()
         .getSecondVariableFromActiveInitialFieldNodes(Degeneration.DIVAR);
     IVector strainSol = Solver.getCurrentBemAnalysis().getBemModel()
@@ -248,9 +241,9 @@ public class RectangularStrip4vonMisesTests extends TestCase {
       new double[] { +8.000000E-04, -3.933126E-04, +0.000000E+00 });
 
   private static IVector uniformTractionSofteningTestsBoundarySolution = new IVector(
-      new double[] { -4.444662E-01, +0.000000E+00, +8.000000E-04, +0.000000E+00, +8.000000E-04,
-          -3.933126E-04, -4.444662E-01, -3.933126E-04, -4.444662E-01, -1.966563E-04, +4.000000E-04,
-          +0.000000E+00, +8.000000E-04, -1.966563E-04, +4.000000E-04, -3.933126E-04 });
+      new double[] { -4.444662E-01, +0.000000E+00, +8.000000E-04, +0.000000E+00, +8.000000E-04, -3.933126E-04,
+          -4.444662E-01, -3.933126E-04, -4.444662E-01, -1.966563E-04, +4.000000E-04, +0.000000E+00, +8.000000E-04,
+          -1.966563E-04, +4.000000E-04, -3.933126E-04 });
 
   private static IVector uniformTractionHardeningTestsStressNodalSolution = new IVector(
       new double[] { +1.090912E+01, +6.749038E-05, +0.000000E+00 });
@@ -258,8 +251,8 @@ public class RectangularStrip4vonMisesTests extends TestCase {
       new double[] { +5.000000E-03, -2.336325E-03, +0.000000E+00 });
 
   private static IVector uniformTractionHardeningTestsBoundarySolution = new IVector(
-      new double[] { -1.090909E+01, +0.000000E+00, +5.000000E-03, +0.000000E+00, +5.000000E-03,
-          -2.336325E-03, -1.090909E+01, -2.336325E-03, -1.090909E+01, -1.168162E-03, +2.500000E-03,
-          +0.000000E+00, +5.000000E-03, -1.168162E-03, +2.500000E-03, -2.336325E-03 });
+      new double[] { -1.090909E+01, +0.000000E+00, +5.000000E-03, +0.000000E+00, +5.000000E-03, -2.336325E-03,
+          -1.090909E+01, -2.336325E-03, -1.090909E+01, -1.168162E-03, +2.500000E-03, +0.000000E+00, +5.000000E-03,
+          -1.168162E-03, +2.500000E-03, -2.336325E-03 });
 
 }
