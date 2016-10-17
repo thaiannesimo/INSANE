@@ -58,8 +58,7 @@ public class DiagonalTermsIndirectCPVElasticity extends DiagonalTermsIndirectCPV
       integrations.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL,
           new int[] { pd.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL });
 
-      BemRegularIntegrator.integrate(coefficients, integrations, bemElement, ccp, 12,
-          pd.getFundamentalSolution());
+      BemRegularIntegrator.integrate(coefficients, integrations, bemElement, ccp, 12, pd.getFundamentalSolution());
 
       cancelStronglySingularContribution(bemElement, ccp, coefficients,
           BemElement.FIRST_BIE + BemElement.SECOND_KERNEL);

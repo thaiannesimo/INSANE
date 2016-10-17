@@ -44,12 +44,11 @@ import java.util.HashMap;
 public abstract class DiagonalTermsIndirectCPV extends DiagonalTerms {
 
   @Override
-  public void contributionForDiagonalTermsBoundaryNodes(BemModel model, IMatrix mAdisp,
-      IMatrix mBdisp, BemNode ccp, BemNode nbn, BemElement bemElement,
-      HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+  public void contributionForDiagonalTermsBoundaryNodes(BemModel model, IMatrix mAdisp, IMatrix mBdisp, BemNode ccp,
+      BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
-    String coefficientsId = contributionForBoundaryDiagonalTermsDueToProblem(ccp, bemElement,
-        coefficients, nbnElements);
+    String coefficientsId = contributionForBoundaryDiagonalTermsDueToProblem(ccp, bemElement, coefficients,
+        nbnElements);
 
     int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
     IMatrix mTijen = coefficients.get(coefficientsId);
@@ -66,17 +65,16 @@ public abstract class DiagonalTermsIndirectCPV extends DiagonalTerms {
   }
 
   @Override
-  public void contributionForDiagonalTermsInternalNodes(BemModel model, IMatrix mAidisp,
-      IMatrix mBidisp, BemNode ccp, BemNode nbn, BemElement bemElement,
-      HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+  public void contributionForDiagonalTermsInternalNodes(BemModel model, IMatrix mAidisp, IMatrix mBidisp, BemNode ccp,
+      BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
     contributionForBoundaryDiagonalTermsDueToProblem(ccp, bemElement, coefficients, nbnElements);
 
   }
 
   @Override
-  public void contributionForBoundaryDiagonalInfiniteDomain(BemModel model, IMatrix mCuu,
-      IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {
+  public void contributionForBoundaryDiagonalInfiniteDomain(BemModel model, IMatrix mCuu, IMatrix mCup, BemNode ccp,
+      ArrayList<BemElement> nbnElements) {
 
     if (model.hasInfiniteDomain()) {
 
@@ -99,9 +97,8 @@ public abstract class DiagonalTermsIndirectCPV extends DiagonalTerms {
    * @param nbnElements temp.
    * @return The matrix to be added to the diagonal.
    */
-  public abstract String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp,
-      BemElement bemElement, HashMap<String, IMatrix> coefficients,
-      ArrayList<BemElement> nbnElements);
+  public abstract String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement,
+      HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements);
 
   /**
    * Cancels the coefficients regularly integrated for the singular point (used
@@ -113,8 +110,8 @@ public abstract class DiagonalTermsIndirectCPV extends DiagonalTerms {
    *          point at cp.
    * @param key A string to identified which matrix in the map.
    */
-  protected void cancelStronglySingularContribution(BemElement be, BemNode cp,
-      HashMap<String, IMatrix> coefficients, String key) {
+  protected void cancelStronglySingularContribution(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients,
+      String key) {
     int iNodeLocId = be.coincidesWithWhichIncidence(cp);
     for (int j = 0; j < cp.getNumberOfDegreesOfFreedom(); j++) {
       for (int k = 0; k < cp.getNumberOfDegreesOfFreedom(); k++) {

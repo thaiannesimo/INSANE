@@ -62,1150 +62,1162 @@ import java.util.Set;
  */
 public abstract class BemAssembler implements Assembler {
 
-	/** The BemModel of this Assembler. */
-	private BemModel bemmodel;
-
-	/** The number of EqBoundaryDoF. */
-	private int iSizeEqBoundaryDoF;
-
-	/** The number of EqInternalDoF. */
-	private int iSizeEqInternalDoF;
-
-	/** The number of ExpEqBoundaryElementNodesDoF. */
-	private int iSizeExpEqBoundaryElementNodesDoF;
-
-	/** The size of the vector Xu. */
-	private int sizeOfXu;
-
-	/** The size of the vector Xp. */
-	private int sizeOfXp;
-
-	/** For multiThreading. */
-	private int numberOfThreads = 3;
-
-	/**
-	 * For the diagonal terms evaluation. It is defined and set in init()
-	 * method.
-	 */
-	private DiagonalTerms firstBIEformulationBoundary;
-
-	/**
-	 * For the diagonal terms evaluation. It is defined and set in init()
-	 * method.
-	 */
-	private DiagonalTerms firstBIEformulationDomain;
-
-	/** Temporary. For timing tests. */
-	private boolean print = false;
-
-	/** Temporary. For timing tests. */
-	private long firstStartingTime;
-
-	/** Temporary. For timing tests. */
-	private long secondStartingTime;
-
-	/** Indicates if the equation system is singular or not. */
-	private boolean isSingular = false;
-
-	/** The vector vXp. */
-	private IVector vXp;
-
-	/** {@inheritDoc} */
-	public boolean isSingular() {
-		return isSingular;
-	}
-
-	/** {@inheritDoc} */
-	public int getSizeOfXu() {
-		return sizeOfXu;
-	}
-
-	/** {@inheritDoc} */
-	public int getSizeOfXp() {
-		return sizeOfXp;
-	}
-
-	/** {@inheritDoc} */
-	public void setSingular(boolean a) {
-		isSingular = a;
-	}
-
-	/** {@inheritDoc} */
-	public void setSizeOfXu(int a) {
-		sizeOfXu = a;
-	}
-
-	/** {@inheritDoc} */
-	public void setSizeOfXp(int a) {
-		sizeOfXp = a;
-	}
-
-	/** {@inheritDoc} */
-	public void setModel(Model a) {
-		bemmodel = (BemModel) a;
-	}
-
-	/** {@inheritDoc} */
-	public Model getModel() {
-		return bemmodel;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getCpu() {
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getCpp() {
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IVector getEp() {
-		return null;
-	}
+  /** The BemModel of this Assembler. */
+  private BemModel bemmodel;
+
+  /** The number of EqBoundaryDoF. */
+  private int iSizeEqBoundaryDoF;
+
+  /** The number of EqInternalDoF. */
+  private int iSizeEqInternalDoF;
+
+  /** The number of ExpEqBoundaryElementNodesDoF. */
+  private int iSizeExpEqBoundaryElementNodesDoF;
+
+  /** The size of the vector Xu. */
+  private int sizeOfXu;
+
+  /** The size of the vector Xp. */
+  private int sizeOfXp;
+
+  /** For multiThreading. */
+  private int numberOfThreads = 3;
+
+  /**
+   * For the diagonal terms evaluation. It is defined and set in init() method.
+   */
+  private DiagonalTerms firstBIEformulationBoundary;
+
+  /**
+   * For the diagonal terms evaluation. It is defined and set in init() method.
+   */
+  private DiagonalTerms firstBIEformulationDomain;
+
+  /** Temporary. For timing tests. */
+  private boolean print = false;
+
+  /** Temporary. For timing tests. */
+  private long firstStartingTime;
+
+  /** Temporary. For timing tests. */
+  private long secondStartingTime;
+
+  /** Indicates if the equation system is singular or not. */
+  private boolean isSingular = false;
+
+  /** The vector vXp. */
+  private IVector vXp;
+
+  /** {@inheritDoc} */
+  public boolean isSingular() {
+    return isSingular;
+  }
+
+  /** {@inheritDoc} */
+  public int getSizeOfXu() {
+    return sizeOfXu;
+  }
+
+  /** {@inheritDoc} */
+  public int getSizeOfXp() {
+    return sizeOfXp;
+  }
+
+  /** {@inheritDoc} */
+  public void setSingular(boolean a) {
+    isSingular = a;
+  }
+
+  /** {@inheritDoc} */
+  public void setSizeOfXu(int a) {
+    sizeOfXu = a;
+  }
+
+  /** {@inheritDoc} */
+  public void setSizeOfXp(int a) {
+    sizeOfXp = a;
+  }
+
+  /** {@inheritDoc} */
+  public void setModel(Model a) {
+    bemmodel = (BemModel) a;
+  }
+
+  /** {@inheritDoc} */
+  public Model getModel() {
+    return bemmodel;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getCpu() {
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getCpp() {
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IVector getEp() {
+    return null;
+  }
 
-	/** {@inheritDoc} */
-	public IVector getNp() {
-		return null;
-	}
+  /** {@inheritDoc} */
+  public IVector getNp() {
+    return null;
+  }
 
-	/** {@inheritDoc} */
-	public IVector getEu() {
-		return null;
-	}
+  /** {@inheritDoc} */
+  public IVector getEu() {
+    return null;
+  }
 
-	/** {@inheritDoc} */
-	public void update() throws Exception {
-		getModel().update();
-	}
+  /** {@inheritDoc} */
+  public void update() throws Exception {
+    getModel().update();
+  }
 
-	/**
-	 * @return The matrix iSizeEqBoundaryDoF.
-	 */
-	public int getiSizeEqBoundaryDoF() {
-		return iSizeEqBoundaryDoF;
-	}
+  /**
+   * @return The matrix iSizeEqBoundaryDoF.
+   */
+  public int getiSizeEqBoundaryDoF() {
+    return iSizeEqBoundaryDoF;
+  }
 
-	/**
-	 * @return The matrix iSizeEqInternalDoF.
-	 */
-	public int getiSizeEqInternalDoF() {
-		return iSizeEqInternalDoF;
-	}
+  /**
+   * @return The matrix iSizeEqInternalDoF.
+   */
+  public int getiSizeEqInternalDoF() {
+    return iSizeEqInternalDoF;
+  }
 
-	/**
-	 * @return The matrix iSizeExpEqBoundaryElementNodesDoF.
-	 */
-	public int getiSizeExpEqElementNodesDoF() {
-		return iSizeExpEqBoundaryElementNodesDoF;
-	}
+  /**
+   * @return The matrix iSizeExpEqBoundaryElementNodesDoF.
+   */
+  public int getiSizeExpEqElementNodesDoF() {
+    return iSizeExpEqBoundaryElementNodesDoF;
+  }
 
-	/**
-	 * @param iSizeEqBoundaryDoF The number of equations.
-	 */
-	public void setiSizeEqBoundaryDoF(int iSizeEqBoundaryDoF) {
-		this.iSizeEqBoundaryDoF = iSizeEqBoundaryDoF;
-	}
+  /**
+   * @param iSizeEqBoundaryDoF The number of equations.
+   */
+  public void setiSizeEqBoundaryDoF(int iSizeEqBoundaryDoF) {
+    this.iSizeEqBoundaryDoF = iSizeEqBoundaryDoF;
+  }
 
-	/**
-	 * @param iSizeEqInternalDoF The number of equations.
-	 */
-	public void setiSizeEqInternalDoF(int iSizeEqInternalDoF) {
-		this.iSizeEqInternalDoF = iSizeEqInternalDoF;
-	}
+  /**
+   * @param iSizeEqInternalDoF The number of equations.
+   */
+  public void setiSizeEqInternalDoF(int iSizeEqInternalDoF) {
+    this.iSizeEqInternalDoF = iSizeEqInternalDoF;
+  }
 
-	/**
-	 * @param iSizeExpEqBoundaryElementNodesDoF The number of equations.
-	 */
-	public void setiSizeExpEqElementNodesDoF(int iSizeExpEqBoundaryElementNodesDoF) {
-		this.iSizeExpEqBoundaryElementNodesDoF = iSizeExpEqBoundaryElementNodesDoF;
-	}
+  /**
+   * @param iSizeExpEqBoundaryElementNodesDoF The number of equations.
+   */
+  public void setiSizeExpEqElementNodesDoF(int iSizeExpEqBoundaryElementNodesDoF) {
+    this.iSizeExpEqBoundaryElementNodesDoF = iSizeExpEqBoundaryElementNodesDoF;
+  }
 
-	/** {@inheritDoc} */
-	public void init() {
+  /** {@inheritDoc} */
+  public void init() {
 
-		bemmodel.init();
+    bemmodel.init();
 
-		this.numberEquations();
-		setDiagonalTerms();
-		assembleMatrices();
+    this.numberEquations();
+    setDiagonalTerms();
+    assembleMatrices();
 
-	}
+  }
 
-	/** Assemble the matrix system. */
-	public void assembleMatrices() {
+  /** Assemble the matrix system. */
+  public void assembleMatrices() {
 
-		startFirstTimer();
+    startFirstTimer();
 
-		final HashMap<String, IMatrix> matrices = initMatrices();
+    final HashMap<String, IMatrix> matrices = initMatrices();
 
-		BemModel model = ((BemModel) getModel());
-		int numCollocationNodes = getNumberOfCollocationNodes();
+    BemModel model = ((BemModel) getModel());
+    int numCollocationNodes = getNumberOfCollocationNodes();
 
-		if (numberOfThreads == 1 || numCollocationNodes < numberOfThreads) {
+    if (numberOfThreads == 1 || numCollocationNodes < numberOfThreads) {
 
-			// (* Only one thread for all collocation nodes. *)
+      // (* Only one thread for all collocation nodes. *)
 
-			for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
-				final BemNode ccp = (BemNode) nl.next();
-				if (getCollocationPointCondition(ccp)) {
+      for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
+        final BemNode ccp = (BemNode) nl.next();
+        if (getCollocationPointCondition(ccp)) {
 
-					assembleMatricesRowsForGivenNode(matrices, ccp);
-					print("CP: " + ccp.getLabel() + " ...[ok] \n");
+          assembleMatricesRowsForGivenNode(matrices, ccp);
+          print("CP: " + ccp.getLabel() + " ...[ok] \n");
 
-				}
-			}
+        }
+      }
 
-		} else {
+    } else {
 
-			// (* Multiple threads. *)
-
-			int nodesPerThread = numCollocationNodes / numberOfThreads;
-			int remainder = numCollocationNodes % numberOfThreads;
-
-			Thread[] threads = new Thread[numberOfThreads];
-
-			for (int n = 0; n < numberOfThreads; n++) {
-
-				final int bLimit = n * nodesPerThread;
+      // (* Multiple threads. *)
 
-				final int uLimit;
-				if (n == numberOfThreads - 1) {
-					uLimit = bLimit + nodesPerThread + remainder - 1;
-				} else {
-					uLimit = bLimit + nodesPerThread - 1;
-				}
-
-				threads[n] = new Thread() {
+      int nodesPerThread = numCollocationNodes / numberOfThreads;
+      int remainder = numCollocationNodes % numberOfThreads;
+
+      Thread[] threads = new Thread[numberOfThreads];
+
+      for (int n = 0; n < numberOfThreads; n++) {
+
+        final int bLimit = n * nodesPerThread;
+
+        final int uLimit;
+        if (n == numberOfThreads - 1) {
+          uLimit = bLimit + nodesPerThread + remainder - 1;
+        } else {
+          uLimit = bLimit + nodesPerThread - 1;
+        }
 
-					public void run() {
-						int check = 0;
-						for (Iterator<Node> nl = BemAssembler.this.getModel().getNodesList().iterator(); nl.hasNext();) {
-							final BemNode ccp = (BemNode) nl.next();
+        threads[n] = new Thread() {
+
+          public void run() {
+            int check = 0;
+            for (Iterator<Node> nl = BemAssembler.this.getModel().getNodesList().iterator(); nl.hasNext();) {
+              final BemNode ccp = (BemNode) nl.next();
 
-							if (BemAssembler.this.getCollocationPointCondition(ccp)) {
+              if (BemAssembler.this.getCollocationPointCondition(ccp)) {
 
-								if (bLimit <= check && check <= uLimit) {
+                if (bLimit <= check && check <= uLimit) {
 
-									BemAssembler.this.assembleMatricesRowsForGivenNode(matrices, ccp);
-									BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok] \n");
+                  BemAssembler.this.assembleMatricesRowsForGivenNode(matrices, ccp);
+                  BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok] \n");
 
-								}
+                }
 
-								check++;
-							}
-						}
-					}
+                check++;
+              }
+            }
+          }
 
-				};
+        };
 
-			}
+      }
 
-			try {
-				for (int i = 0; i < numberOfThreads; i++) {
-					threads[i].start();
-				}
-				for (int i = 0; i < numberOfThreads; i++) {
-					threads[i].join();
-				}
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
+      try {
+        for (int i = 0; i < numberOfThreads; i++) {
+          threads[i].start();
+        }
+        for (int i = 0; i < numberOfThreads; i++) {
+          threads[i].join();
+        }
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
 
-		}
-
-		endFirstTimer("Assembled in ");
-
-		prepareMatrices(matrices);
-
-	}
-
-	/**
-	 * @return A HashMap<String, IMatrix>.
-	 */
-	public abstract HashMap<String, IMatrix> initMatrices();
-
-	/**
-	 * @param matrices A map with the system matrices.
-	 */
-	public abstract void prepareMatrices(HashMap<String, IMatrix> matrices);
-
-	/**
-	 * @return The number of collocation nodes.
-	 */
-	public abstract int getNumberOfCollocationNodes();
-
-	/**
-	 * @param ccp A BemNode.
-	 * @return A boolean.
-	 */
-	public abstract boolean getCollocationPointCondition(BemNode ccp);
-
-	/**
-	 * @param matrices A map with the system matrices.
-	 * @param ccp Current collocation point.
-	 */
-	public abstract void assembleMatricesRowsForGivenNode(HashMap<String, IMatrix> matrices, BemNode ccp);
-
-	/**
-	 * Assemble the matrix system of the first BIE for the boundary nodes.
-	 * 
-	 * @param bieKey The current BIE key.
-	 * @param eqs The eqs key.
-	 * @param mA A IMatrix.
-	 * @param mB A IMatrix.
-	 * @param mQ A IMatrix.
-	 * @param ccp Current collocation point.
-	 * @param element Current integration element.
-	 * @param ccpElements A list with all the boundary elements which share ccp.
-	 * @param coefficients A matrix which holds the coefficients with the
-	 *        collocation point at cp.
-	 * @param sign A double.
-	 */
-	public void assembleBIEClassicTerms(String bieKey, String eqs, IMatrix mA, IMatrix mB, IMatrix mQ, BemNode ccp, BemElement element, ArrayList<BemElement> ccpElements, HashMap<String, IMatrix> coefficients, double sign) {
-
-		ArrayList<Integer> ccpEquations = ccp.getNodeValues(eqs).getIntPointValue();
-
-		if (!element.isInternal()) {
-
-			//---------------------------------------------------------
-			//---------------------------------------------------------
-			// CLASSIC FORMULATION BOUNDARY INTEGRATION TERMS
-			//---------------------------------------------------------
-			//---------------------------------------------------------
-
-			IMatrix mU = coefficients.get(bieKey + BemElement.FIRST_KERNEL);
-			IMatrix mT = coefficients.get(bieKey + BemElement.SECOND_KERNEL);
-
-			for (int alpha = 0; alpha < element.getIncidence().size(); alpha++) {
-
-				// (* 'cen' = current element node. *)
-				ElementNode cen = element.getIncidence().get(alpha);
-
-				ArrayList<Integer> cenEquations = cen.getNode().getNodeValues(Node.EQUATIONS).getIntPointValue();
-				ArrayList<Integer> cenExpEquations = cen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
-
-				for (int k = 0; k < ccpEquations.size(); k++) {
-					for (int r = 0; r < cenExpEquations.size(); r++) {
-
-						// ----------------------------------------------------------------------------------------------
-						// (* Checking if the element node "alpha"'s node is restrained in the "r" DOF direction. *)
-
-						// >> (* DISPLACEMENT PRESCRIBED. *)
-						if (cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
-							mB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1, -mT.getElement(k, cenExpEquations.size() * alpha + r));
-						}
-
-						// >> (* DISPLACEMENT NOT PRESCRIBED. *)
-						if (!cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
-							mA.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1, sign * mT.getElement(k, cenExpEquations.size() * alpha + r));
-						}
-
-						// --------------------------------------------------------------------------------------------------
-						// (* Checking if the element node "alpha" has tractions prescribed in the "r" DOF direction. *)
-
-						// >> (* TRACTION PRESCRIBED. *)
-						if (cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
-							if (!cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
-								mB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1, mU.getElement(k, cenExpEquations.size() * alpha + r));
-							}
-						}
-
-						// >> (* TRACTION NOT PRESCRIBED. *)
-						if (!cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
-							mA.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1, sign * -mU.getElement(k, cenExpEquations.size() * alpha + r));
-						}
-					}
-				}
-			}
-
-		} else {
-
-			//---------------------------------------------------------
-			//---------------------------------------------------------
-			// CLASSIC FORMULATION DOMAIN INTEGRATION TERMS
-			//---------------------------------------------------------
-			//---------------------------------------------------------
-
-			IMatrix mRijk = coefficients.get(bieKey + BemElement.THIRD_KERNEL);
-
-			for (int i = 0; i < element.getIncidence().size(); i++) {
-				for (int k = 0; k < ccpEquations.size(); k++) {
-
-					// ---------------------------------------------------------------------------------------------------------------
-					// (* Adding contribution of internal elements which approximate prescribed conditions on the B matrices. *)
-
-					if (!element.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
-
-						ArrayList<Integer> cenExpEquations = element.getIncidence().get(i).getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
-						for (int r = 0; r < cenExpEquations.size(); r++) {
-							mB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1, mRijk.getElement(k, cenExpEquations.size() * i + r));
-						}
-
-					}
-
-					// ---------------------------------------------------------------------------------------------------------------
-					// (* Adding contribution of internal elements which approximate a initial field on the Q matrices. *)
-
-					if (element.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
-
-						ArrayList<Integer> cenDIVEquations = element.getIncidence().get(i).getNode().getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
-						for (int r = 0; r < cenDIVEquations.size(); r++) {
-							mQ.addElement(ccpEquations.get(k) - 1, cenDIVEquations.get(r) - 1, mRijk.getElement(k, cenDIVEquations.size() * i + r));
-						}
-
-					}
-
-				}
-			}
-		}
-	}
-
-	/** {@inheritDoc} */
-	public IVector getXp() {
-		mountXp();
-		return vXp;
-	}
-
-	/**
-	 * This method sets up the assembler Xp vector which holds all prescribed
-	 * boundary and domain values.
-	 * <p>
-	 * Also sets up:
-	 * <p>
-	 * - the prescribed displacements values in the correspondent NODE'S map
-	 * with the key "STATE VARIABLE".
-	 * <p>
-	 * - the prescribed boundary tractions and body forces values in the
-	 * correspondent ELEMENTNODE'S map with the key "DUAL VARIABLE".
-	 * <p>
-	 * OBS. this procedure is done for the model unknowns values in the sister
-	 * method setXu(), after the solving of the system.
-	 */
-	public void mountXp() {
-
-		IVector vXp = new IVector(getiSizeExpEqElementNodesDoF());
-
-		for (Element e : getModel().getElementsList()) {
-
-			BemElement be = (BemElement) e;
-
-			be.setElementPrescribedConditionsOnMapElementNodesMap();
-
-			if (be.isActive()) {
-				if (!be.isInternal()) {
-
-					for (int i = 0; i < be.getIncidence().size(); i++) {
-						ElementNode elmnode = be.getIncidence().get(i);
-						BemNode node = (BemNode) elmnode.getNode();
-
-						for (int j = 0; j < node.getNodeValues(Node.RESTRAINTS).getSize(); j++) {
-
-							if (elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
-								double dt = ((DoublePointValues) elmnode.getElementNodeValues().get(ElementNode.DUAL_VARIABLE)).getDoublePointValue(j);
-								int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
-								vXp.setElement(tempRow - 1, dt);
-							}
-
-							if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
-								double du = 0.0;
-								if (node.getNodeValues().containsKey(Node.PRE_STATE_VARIABLE)) {
-									du = ((DoublePointValues) node.getNodeValues().get(Node.PRE_STATE_VARIABLE)).getDoublePointValue(j);
-								}
-								node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, du);
-
-								int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
-								vXp.setElement(tempRow - 1, du);
-
-							}
-						}
-					}
-
-				} else {
-
-					if (!be.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
-						for (int i = 0; i < be.getIncidence().size(); i++) {
-							ElementNode elmnode = be.getIncidence().get(i);
-							ArrayList<Double> dpv = be.getElementNodeInternalElementField(elmnode);
-							if (dpv != null) {
-								for (int j = 0; j < dpv.size(); j++) {
-									int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
-									vXp.setElement(tempRow - 1, dpv.get(j));
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-
-		this.vXp = vXp;
-
-	}
-
-	/**
-	 * @param n A BemNode.
-	 * @return The firstBIEformulationBoundary attribute.
-	 */
-	public DiagonalTerms getFirstBIEFormulation(BemNode n) {
-		if (!n.isInternal()) {
-			return firstBIEformulationBoundary;
-		} else {
-			return firstBIEformulationDomain;
-		}
-	}
-
-	/**
-	 * @param firstBIEformulationBoundary The firstBIEformulationBoundary to be
-	 *        set as attribute.
-	 */
-	public void setFirstBIEFormulationBoundary(DiagonalTerms firstBIEformulationBoundary) {
-		this.firstBIEformulationBoundary = firstBIEformulationBoundary;
-	}
-
-	/**
-	 * @param firstBIEformulationDomain The firstBIEformulationDomain to be set
-	 *        as attribute.
-	 */
-	public void setFirstBIEFormulationDomain(DiagonalTerms firstBIEformulationDomain) {
-		this.firstBIEformulationDomain = firstBIEformulationDomain;
-	}
-
-	/**
-	 * @return The print variable current value.
-	 */
-	public boolean getPrintStatus() {
-		return print;
-	}
-
-	/**
-	 * @return The numberOfThreads.
-	 */
-	public int getNumberOfThreads() {
-		return numberOfThreads;
-	}
-
-	/**
-	 * @param print The boolean to be set as attribute.
-	 */
-	public void setPrint(boolean print) {
-		this.print = print;
-	}
-
-	/**
-	 * @param numberOfThreads The int to be set as attribute.
-	 */
-	public void setNumberOfThreads(int numberOfThreads) {
-		this.numberOfThreads = numberOfThreads;
-	}
-
-	/**
-	 * @param f1 A double.
-	 * @param f2 A double.
-	 */
-	public abstract void evaluateVariables(double f1, double f2);
-
-	/** Instantiate the diagonal term of this assembler. */
-	private void setDiagonalTerms() {
-
-		BemProblemDriver pd = (BemProblemDriver) bemmodel.getProblemDriver();
-
-		if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
-			firstBIEformulationBoundary = new DiagonalTermsClassical();
-		}
-
-		if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
-			firstBIEformulationBoundary = new DiagonalTermsSelfRegular();
-		}
-
-		if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.INDIRECTCPV)) {
-			if (bemmodel.getGlobalAnalysisModel() instanceof BemPlateReissnerMindlin) {
-				firstBIEformulationBoundary = new DiagonalTermsIndirectCPVPlates();
-			} else {
-				firstBIEformulationBoundary = new DiagonalTermsIndirectCPVElasticity();
-			}
-		}
-
-		if (pd.getFirstBIEDomainFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
-			firstBIEformulationDomain = new DiagonalTermsClassical();
-		}
-
-		if (pd.getFirstBIEDomainFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
-			firstBIEformulationDomain = new DiagonalTermsSelfRegular();
-		}
-
-	}
-
-	/** Start timer (and print a heading if variable print is true). */
-	public void startFirstTimer() {
-		firstStartingTime = System.currentTimeMillis();
-	}
-
-	/**
-	 * End timer (and print the time spent (difference) if variable print is
-	 * true).
-	 * 
-	 * @param s A string containing the header to be printed.
-	 */
-	public void endFirstTimer(String s) {
-		long end = System.currentTimeMillis();
-		float seconds = (end - firstStartingTime) / 1000F;
-		if (print) {
-			System.out.print(s + " [" + Float.toString(seconds) + " seconds]\n\n");
-		}
-	}
-
-	/**
-	 * Start timer (and print a heading if variable print is true).
-	 * 
-	 * @param s A string containing the header to be printed.
-	 */
-	public void startSecondTimer(String s) {
-		secondStartingTime = System.currentTimeMillis();
-		if (print) {
-			System.out.print(s);
-		}
-	}
-
-	/**
-	 * End timer (and print the time spent (difference) if variable print is
-	 * true).
-	 */
-	public void endSecondTimer() {
-		long end = System.currentTimeMillis();
-		float seconds = (end - secondStartingTime) / 1000F;
-		if (print) {
-			System.out.print(" [" + Float.toString(seconds) + " seconds]\n");
-		}
-	}
-
-	/**
-	 * Just to organize printing while verifying code.
-	 * 
-	 * @param s A string to be printed.
-	 */
-	public void print(String s) {
-		if (print) {
-			System.out.print(s);
-		}
-	}
-
-	/** {@inheritDoc} */
-	public int getSizeOfX() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	public void setSizeOfX(int a) {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc} */
-	public void setXp() {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc}. */
-	public void setCuu(IMatrix mCuu) {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc}. */
-	public void setCup(IMatrix mCup) {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc}. */
-	public void setCpu(IMatrix mCpu) {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc}. */
-	public void setCpp(IMatrix mCpp) {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getA() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getApu() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getAup() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getApp() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getAuu() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getB() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getBpu() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getBup() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getBpp() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getBuu() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getC() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public void setNu(IVector ru) {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc} */
-	public IVector getX() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IVector getDerivedX() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public void setDerivedXu(IVector xu) {
-		// TODO Auto-generated method stub
-
-	}
-
-	/** {@inheritDoc} */
-	public IVector getDerivedXu() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public void setDerivedXp() {
-		// TODO Auto-generated method stub
-
-	}
-
-	/** {@inheritDoc} */
-	public IVector getDerivedXp() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IVector getSecondDerivedX() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public void setSecondDerivedXu(IVector xu) {
-		// TODO Auto-generated method stub
-
-	}
-
-	/** {@inheritDoc} */
-	public IVector getSecondDerivedXu() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public void setSecondDerivedXp() {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc} */
-	public IVector getSecondDerivedXp() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IVector getN() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IVector getE() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IVector getFp() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getIncrementalC() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getIncrementalCpu() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getIncrementalCup() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getIncrementalCpp() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getIncrementalCuu() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getTotalC() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getTotalCpu() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getTotalCup() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getTotalCpp() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getTotalCuu() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getIncrementalA() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getIncrementalApu() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getIncrementalAup() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getIncrementalApp() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getIncrementalAuu() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getTotalA() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getTotalApu() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getTotalAup() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getTotalApp() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getTotalAuu() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getIncrementalB() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getIncrementalBpu() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getIncrementalBup() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getIncrementalBpp() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getIncrementalBuu() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getTotalB() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getTotalBpu() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getTotalBup() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getTotalBpp() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getTotalBuu() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public void initEquations() {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc} */
-	public void init(Node node) {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc} */
-	public void init(ArrayList<Node> nodesList) {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc} */
-	public void numberEquations(Node node) {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc} */
-	public void numberEquations(ArrayList<Node> nodesList) {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc} */
-	public void assignInitialState() {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc} */
-	public IVector setProportionalLoad(double time) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IVector setConstantLoad(double time) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public void clean() {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc} */
-	public void setIterationEnd() {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc} */
-	public IVector setProportionalLoad() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IVector setConstantLoad() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public void addLoading(LoadCombination lc) {
-		this.addLoading(lc, 0.0);
-	}
-
-	/** {@inheritDoc} */
-	public void addLoading(LoadCombination lc, double time) {
-
-		initLoading();
-
-		Iterator<LoadCase> iterator = lc.getLoadCasesList().iterator();
-		while (iterator.hasNext()) {
-			LoadCase lcase = iterator.next();
-
-			//Setting element line loads
-			HashMap<Element, ArrayList<ElementLoad>> elmap = getModel().getLoading(lcase.getLabel()).getElmLineLoads();
-			Set<Element> elmLineKeys = elmap.keySet();
-			Iterator<Element> elmLineIter = elmLineKeys.iterator();
-			while (elmLineIter.hasNext()) {
-				Element elm = elmLineIter.next();
-				ArrayList<ElementLoad> elList = elmap.get(elm);
-				ListIterator<ElementLoad> elIter = elList.listIterator();
-				ArrayList<ElementLoad> elLineList = new ArrayList<ElementLoad>();
-				while (elIter.hasNext()) {
-					ElementLineLoad el = new ElementLineLoad(elIter.next());
-					el.scale(lcase.getValue(time));
-					elLineList.add(el);
-				}
-				elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elLineList);
-			}
-		}
-	}
-
-	/** {@inheritDoc} */
-	public void setLoading(LoadCase lcase) {
-		this.setLoading(lcase, 0.0);
-	}
-
-	/** {@inheritDoc} */
-	public void setLoading(LoadCase lcase, double time) {
-
-		initLoading();
-
-		//Setting element line loads
-		HashMap<Element, ArrayList<ElementLoad>> elmap = getModel().getLoading(lcase.getLabel()).getElmLineLoads();
-		Set<Element> elmLineKeys = elmap.keySet();
-		Iterator<Element> elmLineIter = elmLineKeys.iterator();
-		while (elmLineIter.hasNext()) {
-			Element elm = elmLineIter.next();
-			ArrayList<ElementLoad> elList = elmap.get(elm);
-			ListIterator<ElementLoad> elIter = elList.listIterator();
-			ArrayList<ElementLoad> elLineList = new ArrayList<ElementLoad>();
-			while (elIter.hasNext()) {
-				ElementLineLoad el = new ElementLineLoad(elIter.next());
-				//el.setShape(this.getLineLoadFunction(el.getNumberOfLoads()));
-				el.scale(lcase.getValue(time));
-				elLineList.add(el);
-			}
-			elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elLineList);
-		}
-
-	}
-
-	/** {@inheritDoc} */
-	public void initLoading() {
-		Iterator<Node> iterator = getModel().getNodesList().iterator();
-		while (iterator.hasNext()) {
-			Node node = iterator.next();
-			DoublePointValues dualVar = new DoublePointValues();
-			for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-				dualVar.addPointValue(0.0);
-			}
-			node.setNodeValues(Node.DUAL_VARIABLE, dualVar);
-		}
-
-		Iterator<Element> iteratorElm = getModel().getElementsList().iterator();
-		while (iteratorElm.hasNext()) {
-			Element elm = iteratorElm.next();
-			elm.getElementValues().remove(Element.POINT_DUAL_VARIABLE);
-			elm.getElementValues().remove(Element.LINE_DUAL_VARIABLE);
-		}
-	}
+    }
+
+    endFirstTimer("Assembled in ");
+
+    prepareMatrices(matrices);
+
+  }
+
+  /**
+   * @return A HashMap<String, IMatrix>.
+   */
+  public abstract HashMap<String, IMatrix> initMatrices();
+
+  /**
+   * @param matrices A map with the system matrices.
+   */
+  public abstract void prepareMatrices(HashMap<String, IMatrix> matrices);
+
+  /**
+   * @return The number of collocation nodes.
+   */
+  public abstract int getNumberOfCollocationNodes();
+
+  /**
+   * @param ccp A BemNode.
+   * @return A boolean.
+   */
+  public abstract boolean getCollocationPointCondition(BemNode ccp);
+
+  /**
+   * @param matrices A map with the system matrices.
+   * @param ccp Current collocation point.
+   */
+  public abstract void assembleMatricesRowsForGivenNode(HashMap<String, IMatrix> matrices, BemNode ccp);
+
+  /**
+   * Assemble the matrix system of the first BIE for the boundary nodes.
+   * 
+   * @param bieKey The current BIE key.
+   * @param eqs The eqs key.
+   * @param mA A IMatrix.
+   * @param mB A IMatrix.
+   * @param mQ A IMatrix.
+   * @param ccp Current collocation point.
+   * @param element Current integration element.
+   * @param ccpElements A list with all the boundary elements which share ccp.
+   * @param coefficients A matrix which holds the coefficients with the
+   *          collocation point at cp.
+   * @param sign A double.
+   */
+  public void assembleBIEClassicTerms(String bieKey, String eqs, IMatrix mA, IMatrix mB, IMatrix mQ, BemNode ccp,
+      BemElement element, ArrayList<BemElement> ccpElements, HashMap<String, IMatrix> coefficients, double sign) {
+
+    ArrayList<Integer> ccpEquations = ccp.getNodeValues(eqs).getIntPointValue();
+
+    if (!element.isInternal()) {
+
+      // ---------------------------------------------------------
+      // ---------------------------------------------------------
+      // CLASSIC FORMULATION BOUNDARY INTEGRATION TERMS
+      // ---------------------------------------------------------
+      // ---------------------------------------------------------
+
+      IMatrix mU = coefficients.get(bieKey + BemElement.FIRST_KERNEL);
+      IMatrix mT = coefficients.get(bieKey + BemElement.SECOND_KERNEL);
+
+      for (int alpha = 0; alpha < element.getIncidence().size(); alpha++) {
+
+        // (* 'cen' = current element node. *)
+        ElementNode cen = element.getIncidence().get(alpha);
+
+        ArrayList<Integer> cenEquations = cen.getNode().getNodeValues(Node.EQUATIONS).getIntPointValue();
+        ArrayList<Integer> cenExpEquations = cen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
+
+        for (int k = 0; k < ccpEquations.size(); k++) {
+          for (int r = 0; r < cenExpEquations.size(); r++) {
+
+            // ----------------------------------------------------------------------------------------------
+            // (* Checking if the element node "alpha"'s node is restrained in
+            // the "r" DOF direction. *)
+
+            // >> (* DISPLACEMENT PRESCRIBED. *)
+            if (cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
+              mB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1,
+                  -mT.getElement(k, cenExpEquations.size() * alpha + r));
+            }
+
+            // >> (* DISPLACEMENT NOT PRESCRIBED. *)
+            if (!cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
+              mA.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1,
+                  sign * mT.getElement(k, cenExpEquations.size() * alpha + r));
+            }
+
+            // --------------------------------------------------------------------------------------------------
+            // (* Checking if the element node "alpha" has tractions prescribed
+            // in the "r" DOF direction. *)
+
+            // >> (* TRACTION PRESCRIBED. *)
+            if (cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
+              if (!cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
+                mB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1,
+                    mU.getElement(k, cenExpEquations.size() * alpha + r));
+              }
+            }
+
+            // >> (* TRACTION NOT PRESCRIBED. *)
+            if (!cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
+              mA.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1,
+                  sign * -mU.getElement(k, cenExpEquations.size() * alpha + r));
+            }
+          }
+        }
+      }
+
+    } else {
+
+      // ---------------------------------------------------------
+      // ---------------------------------------------------------
+      // CLASSIC FORMULATION DOMAIN INTEGRATION TERMS
+      // ---------------------------------------------------------
+      // ---------------------------------------------------------
+
+      IMatrix mRijk = coefficients.get(bieKey + BemElement.THIRD_KERNEL);
+
+      for (int i = 0; i < element.getIncidence().size(); i++) {
+        for (int k = 0; k < ccpEquations.size(); k++) {
+
+          // ---------------------------------------------------------------------------------------------------------------
+          // (* Adding contribution of internal elements which approximate
+          // prescribed conditions on the B matrices. *)
+
+          if (!element.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
+
+            ArrayList<Integer> cenExpEquations = element.getIncidence().get(i)
+                .getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
+            for (int r = 0; r < cenExpEquations.size(); r++) {
+              mB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1,
+                  mRijk.getElement(k, cenExpEquations.size() * i + r));
+            }
+
+          }
+
+          // ---------------------------------------------------------------------------------------------------------------
+          // (* Adding contribution of internal elements which approximate a
+          // initial field on the Q matrices. *)
+
+          if (element.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
+
+            ArrayList<Integer> cenDIVEquations = element.getIncidence().get(i).getNode()
+                .getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
+            for (int r = 0; r < cenDIVEquations.size(); r++) {
+              mQ.addElement(ccpEquations.get(k) - 1, cenDIVEquations.get(r) - 1,
+                  mRijk.getElement(k, cenDIVEquations.size() * i + r));
+            }
+
+          }
+
+        }
+      }
+    }
+  }
+
+  /** {@inheritDoc} */
+  public IVector getXp() {
+    mountXp();
+    return vXp;
+  }
+
+  /**
+   * This method sets up the assembler Xp vector which holds all prescribed
+   * boundary and domain values.
+   * <p>
+   * Also sets up:
+   * <p>
+   * - the prescribed displacements values in the correspondent NODE'S map with
+   * the key "STATE VARIABLE".
+   * <p>
+   * - the prescribed boundary tractions and body forces values in the
+   * correspondent ELEMENTNODE'S map with the key "DUAL VARIABLE".
+   * <p>
+   * OBS. this procedure is done for the model unknowns values in the sister
+   * method setXu(), after the solving of the system.
+   */
+  public void mountXp() {
+
+    IVector vXp = new IVector(getiSizeExpEqElementNodesDoF());
+
+    for (Element e : getModel().getElementsList()) {
+
+      BemElement be = (BemElement) e;
+
+      be.setElementPrescribedConditionsOnMapElementNodesMap();
+
+      if (be.isActive()) {
+        if (!be.isInternal()) {
+
+          for (int i = 0; i < be.getIncidence().size(); i++) {
+            ElementNode elmnode = be.getIncidence().get(i);
+            BemNode node = (BemNode) elmnode.getNode();
+
+            for (int j = 0; j < node.getNodeValues(Node.RESTRAINTS).getSize(); j++) {
+
+              if (elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
+                double dt = ((DoublePointValues) elmnode.getElementNodeValues().get(ElementNode.DUAL_VARIABLE))
+                    .getDoublePointValue(j);
+                int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
+                vXp.setElement(tempRow - 1, dt);
+              }
+
+              if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
+                double du = 0.0;
+                if (node.getNodeValues().containsKey(Node.PRE_STATE_VARIABLE)) {
+                  du = ((DoublePointValues) node.getNodeValues().get(Node.PRE_STATE_VARIABLE)).getDoublePointValue(j);
+                }
+                node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, du);
+
+                int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
+                vXp.setElement(tempRow - 1, du);
+
+              }
+            }
+          }
+
+        } else {
+
+          if (!be.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
+            for (int i = 0; i < be.getIncidence().size(); i++) {
+              ElementNode elmnode = be.getIncidence().get(i);
+              ArrayList<Double> dpv = be.getElementNodeInternalElementField(elmnode);
+              if (dpv != null) {
+                for (int j = 0; j < dpv.size(); j++) {
+                  int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
+                  vXp.setElement(tempRow - 1, dpv.get(j));
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    this.vXp = vXp;
+
+  }
+
+  /**
+   * @param n A BemNode.
+   * @return The firstBIEformulationBoundary attribute.
+   */
+  public DiagonalTerms getFirstBIEFormulation(BemNode n) {
+    if (!n.isInternal()) {
+      return firstBIEformulationBoundary;
+    } else {
+      return firstBIEformulationDomain;
+    }
+  }
+
+  /**
+   * @param firstBIEformulationBoundary The firstBIEformulationBoundary to be
+   *          set as attribute.
+   */
+  public void setFirstBIEFormulationBoundary(DiagonalTerms firstBIEformulationBoundary) {
+    this.firstBIEformulationBoundary = firstBIEformulationBoundary;
+  }
+
+  /**
+   * @param firstBIEformulationDomain The firstBIEformulationDomain to be set as
+   *          attribute.
+   */
+  public void setFirstBIEFormulationDomain(DiagonalTerms firstBIEformulationDomain) {
+    this.firstBIEformulationDomain = firstBIEformulationDomain;
+  }
+
+  /**
+   * @return The print variable current value.
+   */
+  public boolean getPrintStatus() {
+    return print;
+  }
+
+  /**
+   * @return The numberOfThreads.
+   */
+  public int getNumberOfThreads() {
+    return numberOfThreads;
+  }
+
+  /**
+   * @param print The boolean to be set as attribute.
+   */
+  public void setPrint(boolean print) {
+    this.print = print;
+  }
+
+  /**
+   * @param numberOfThreads The int to be set as attribute.
+   */
+  public void setNumberOfThreads(int numberOfThreads) {
+    this.numberOfThreads = numberOfThreads;
+  }
+
+  /**
+   * @param f1 A double.
+   * @param f2 A double.
+   */
+  public abstract void evaluateVariables(double f1, double f2);
+
+  /** Instantiate the diagonal term of this assembler. */
+  private void setDiagonalTerms() {
+
+    BemProblemDriver pd = (BemProblemDriver) bemmodel.getProblemDriver();
+
+    if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
+      firstBIEformulationBoundary = new DiagonalTermsClassical();
+    }
+
+    if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
+      firstBIEformulationBoundary = new DiagonalTermsSelfRegular();
+    }
+
+    if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.INDIRECTCPV)) {
+      if (bemmodel.getGlobalAnalysisModel() instanceof BemPlateReissnerMindlin) {
+        firstBIEformulationBoundary = new DiagonalTermsIndirectCPVPlates();
+      } else {
+        firstBIEformulationBoundary = new DiagonalTermsIndirectCPVElasticity();
+      }
+    }
+
+    if (pd.getFirstBIEDomainFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
+      firstBIEformulationDomain = new DiagonalTermsClassical();
+    }
+
+    if (pd.getFirstBIEDomainFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
+      firstBIEformulationDomain = new DiagonalTermsSelfRegular();
+    }
+
+  }
+
+  /** Start timer (and print a heading if variable print is true). */
+  public void startFirstTimer() {
+    firstStartingTime = System.currentTimeMillis();
+  }
+
+  /**
+   * End timer (and print the time spent (difference) if variable print is
+   * true).
+   * 
+   * @param s A string containing the header to be printed.
+   */
+  public void endFirstTimer(String s) {
+    long end = System.currentTimeMillis();
+    float seconds = (end - firstStartingTime) / 1000F;
+    if (print) {
+      System.out.print(s + " [" + Float.toString(seconds) + " seconds]\n\n");
+    }
+  }
+
+  /**
+   * Start timer (and print a heading if variable print is true).
+   * 
+   * @param s A string containing the header to be printed.
+   */
+  public void startSecondTimer(String s) {
+    secondStartingTime = System.currentTimeMillis();
+    if (print) {
+      System.out.print(s);
+    }
+  }
+
+  /**
+   * End timer (and print the time spent (difference) if variable print is
+   * true).
+   */
+  public void endSecondTimer() {
+    long end = System.currentTimeMillis();
+    float seconds = (end - secondStartingTime) / 1000F;
+    if (print) {
+      System.out.print(" [" + Float.toString(seconds) + " seconds]\n");
+    }
+  }
+
+  /**
+   * Just to organize printing while verifying code.
+   * 
+   * @param s A string to be printed.
+   */
+  public void print(String s) {
+    if (print) {
+      System.out.print(s);
+    }
+  }
+
+  /** {@inheritDoc} */
+  public int getSizeOfX() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  /** {@inheritDoc} */
+  public void setSizeOfX(int a) {
+    // TODO Auto-generated method stub
+  }
+
+  /** {@inheritDoc} */
+  public void setXp() {
+    // TODO Auto-generated method stub
+  }
+
+  /** {@inheritDoc}. */
+  public void setCuu(IMatrix mCuu) {
+    // TODO Auto-generated method stub
+  }
+
+  /** {@inheritDoc}. */
+  public void setCup(IMatrix mCup) {
+    // TODO Auto-generated method stub
+  }
+
+  /** {@inheritDoc}. */
+  public void setCpu(IMatrix mCpu) {
+    // TODO Auto-generated method stub
+  }
+
+  /** {@inheritDoc}. */
+  public void setCpp(IMatrix mCpp) {
+    // TODO Auto-generated method stub
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getA() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getApu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getAup() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getApp() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getAuu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getB() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getBpu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getBup() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getBpp() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getBuu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getC() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public void setNu(IVector ru) {
+    // TODO Auto-generated method stub
+  }
+
+  /** {@inheritDoc} */
+  public IVector getX() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IVector getDerivedX() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public void setDerivedXu(IVector xu) {
+    // TODO Auto-generated method stub
+
+  }
+
+  /** {@inheritDoc} */
+  public IVector getDerivedXu() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public void setDerivedXp() {
+    // TODO Auto-generated method stub
+
+  }
+
+  /** {@inheritDoc} */
+  public IVector getDerivedXp() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IVector getSecondDerivedX() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public void setSecondDerivedXu(IVector xu) {
+    // TODO Auto-generated method stub
+
+  }
+
+  /** {@inheritDoc} */
+  public IVector getSecondDerivedXu() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public void setSecondDerivedXp() {
+    // TODO Auto-generated method stub
+  }
+
+  /** {@inheritDoc} */
+  public IVector getSecondDerivedXp() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IVector getN() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IVector getE() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IVector getFp() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getIncrementalC() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getIncrementalCpu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getIncrementalCup() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getIncrementalCpp() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getIncrementalCuu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getTotalC() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getTotalCpu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getTotalCup() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getTotalCpp() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getTotalCuu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getIncrementalA() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getIncrementalApu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getIncrementalAup() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getIncrementalApp() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getIncrementalAuu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getTotalA() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getTotalApu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getTotalAup() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getTotalApp() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getTotalAuu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getIncrementalB() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getIncrementalBpu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getIncrementalBup() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getIncrementalBpp() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getIncrementalBuu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getTotalB() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getTotalBpu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getTotalBup() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getTotalBpp() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix getTotalBuu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public void initEquations() {
+    // TODO Auto-generated method stub
+  }
+
+  /** {@inheritDoc} */
+  public void init(Node node) {
+    // TODO Auto-generated method stub
+  }
+
+  /** {@inheritDoc} */
+  public void init(ArrayList<Node> nodesList) {
+    // TODO Auto-generated method stub
+  }
+
+  /** {@inheritDoc} */
+  public void numberEquations(Node node) {
+    // TODO Auto-generated method stub
+  }
+
+  /** {@inheritDoc} */
+  public void numberEquations(ArrayList<Node> nodesList) {
+    // TODO Auto-generated method stub
+  }
+
+  /** {@inheritDoc} */
+  public void assignInitialState() {
+    // TODO Auto-generated method stub
+  }
+
+  /** {@inheritDoc} */
+  public IVector setProportionalLoad(double time) throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IVector setConstantLoad(double time) throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public void clean() {
+    // TODO Auto-generated method stub
+  }
+
+  /** {@inheritDoc} */
+  public void setIterationEnd() {
+    // TODO Auto-generated method stub
+  }
+
+  /** {@inheritDoc} */
+  public IVector setProportionalLoad() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public IVector setConstantLoad() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  public void addLoading(LoadCombination lc) {
+    this.addLoading(lc, 0.0);
+  }
+
+  /** {@inheritDoc} */
+  public void addLoading(LoadCombination lc, double time) {
+
+    initLoading();
+
+    Iterator<LoadCase> iterator = lc.getLoadCasesList().iterator();
+    while (iterator.hasNext()) {
+      LoadCase lcase = iterator.next();
+
+      // Setting element line loads
+      HashMap<Element, ArrayList<ElementLoad>> elmap = getModel().getLoading(lcase.getLabel()).getElmLineLoads();
+      Set<Element> elmLineKeys = elmap.keySet();
+      Iterator<Element> elmLineIter = elmLineKeys.iterator();
+      while (elmLineIter.hasNext()) {
+        Element elm = elmLineIter.next();
+        ArrayList<ElementLoad> elList = elmap.get(elm);
+        ListIterator<ElementLoad> elIter = elList.listIterator();
+        ArrayList<ElementLoad> elLineList = new ArrayList<ElementLoad>();
+        while (elIter.hasNext()) {
+          ElementLineLoad el = new ElementLineLoad(elIter.next());
+          el.scale(lcase.getValue(time));
+          elLineList.add(el);
+        }
+        elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elLineList);
+      }
+    }
+  }
+
+  /** {@inheritDoc} */
+  public void setLoading(LoadCase lcase) {
+    this.setLoading(lcase, 0.0);
+  }
+
+  /** {@inheritDoc} */
+  public void setLoading(LoadCase lcase, double time) {
+
+    initLoading();
+
+    // Setting element line loads
+    HashMap<Element, ArrayList<ElementLoad>> elmap = getModel().getLoading(lcase.getLabel()).getElmLineLoads();
+    Set<Element> elmLineKeys = elmap.keySet();
+    Iterator<Element> elmLineIter = elmLineKeys.iterator();
+    while (elmLineIter.hasNext()) {
+      Element elm = elmLineIter.next();
+      ArrayList<ElementLoad> elList = elmap.get(elm);
+      ListIterator<ElementLoad> elIter = elList.listIterator();
+      ArrayList<ElementLoad> elLineList = new ArrayList<ElementLoad>();
+      while (elIter.hasNext()) {
+        ElementLineLoad el = new ElementLineLoad(elIter.next());
+        // el.setShape(this.getLineLoadFunction(el.getNumberOfLoads()));
+        el.scale(lcase.getValue(time));
+        elLineList.add(el);
+      }
+      elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elLineList);
+    }
+
+  }
+
+  /** {@inheritDoc} */
+  public void initLoading() {
+    Iterator<Node> iterator = getModel().getNodesList().iterator();
+    while (iterator.hasNext()) {
+      Node node = iterator.next();
+      DoublePointValues dualVar = new DoublePointValues();
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        dualVar.addPointValue(0.0);
+      }
+      node.setNodeValues(Node.DUAL_VARIABLE, dualVar);
+    }
+
+    Iterator<Element> iteratorElm = getModel().getElementsList().iterator();
+    while (iteratorElm.hasNext()) {
+      Element elm = iteratorElm.next();
+      elm.getElementValues().remove(Element.POINT_DUAL_VARIABLE);
+      elm.getElementValues().remove(Element.LINE_DUAL_VARIABLE);
+    }
+  }
 
 }

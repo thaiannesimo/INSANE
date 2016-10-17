@@ -47,9 +47,8 @@ import java.util.HashMap;
 public class DiagonalTermsSelfRegular extends DiagonalTerms {
 
   @Override
-  public void contributionForDiagonalTermsBoundaryNodes(BemModel model, IMatrix mAdisp,
-      IMatrix mBdisp, BemNode ccp, BemNode nbn, BemElement bemElement,
-      HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+  public void contributionForDiagonalTermsBoundaryNodes(BemModel model, IMatrix mAdisp, IMatrix mBdisp, BemNode ccp,
+      BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
     IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);
 
@@ -58,9 +57,8 @@ public class DiagonalTermsSelfRegular extends DiagonalTerms {
   }
 
   @Override
-  public void contributionForDiagonalTermsInternalNodes(BemModel model, IMatrix mAidisp,
-      IMatrix mBidisp, BemNode ccp, BemNode nbn, BemElement bemElement,
-      HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+  public void contributionForDiagonalTermsInternalNodes(BemModel model, IMatrix mAidisp, IMatrix mBidisp, BemNode ccp,
+      BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
     int nElements = model.getNumberOfActiveBoundaryElements();
 
@@ -77,8 +75,8 @@ public class DiagonalTermsSelfRegular extends DiagonalTerms {
 
           ElementNode nearestBoundaryElementNode = nbnElements.get(t).getIncidence()
               .get(nbnElements.get(t).coincidesWithWhichIncidence(nbn));
-          ArrayList<Integer> nbenExpEquations = nearestBoundaryElementNode
-              .getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
+          ArrayList<Integer> nbenExpEquations = nearestBoundaryElementNode.getElementNodeValues(ElementNode.EQUATIONS)
+              .getIntPointValue();
 
           for (int k = 0; k < ccpDoF; k++) {
             double coefficient = mTijSR.getElement(k, r);
@@ -87,8 +85,7 @@ public class DiagonalTermsSelfRegular extends DiagonalTerms {
             mAux.setIdentity();
             mAux.scale(1.0 / nElements);
             coefficient = coefficient + mAux.getElement(k, r);
-            mBidisp.addElement(ccpEquations.get(k) - 1, nbenExpEquations.get(r) - 1,
-                coefficient / nbnElements.size());
+            mBidisp.addElement(ccpEquations.get(k) - 1, nbenExpEquations.get(r) - 1, coefficient / nbnElements.size());
 
           }
         }
@@ -112,8 +109,8 @@ public class DiagonalTermsSelfRegular extends DiagonalTerms {
   }
 
   @Override
-  public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp,
-      BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
+  public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp, BemElement bemElement,
+      BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
 
     IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);
     int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
@@ -131,8 +128,8 @@ public class DiagonalTermsSelfRegular extends DiagonalTerms {
   }
 
   @Override
-  public void contributionForInternalDisplacementsInfiniteDomain(BemModel model,
-      IVector vInternalDisplacements, BemNode ccp, BemNode nearestBoundaryNode) {
+  public void contributionForInternalDisplacementsInfiniteDomain(BemModel model, IVector vInternalDisplacements,
+      BemNode ccp, BemNode nearestBoundaryNode) {
 
     if (model.hasInfiniteDomain()) {
 
@@ -145,8 +142,7 @@ public class DiagonalTermsSelfRegular extends DiagonalTerms {
         for (int k = 0; k < ccpDoF; k++) {
 
           double dTikSR = mIij.getElement(i, k);
-          double duPk = nearestBoundaryNode.getNodeValues(Node.STATE_VARIABLE)
-              .getDoublePointValue(k);
+          double duPk = nearestBoundaryNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k);
           vInternalDisplacements.addElement(i, duPk * dTikSR);
 
         }
@@ -165,8 +161,8 @@ public class DiagonalTermsSelfRegular extends DiagonalTerms {
   }
 
   @Override
-  public void contributionForBoundaryDiagonalInfiniteDomain(BemModel model, IMatrix mCuu,
-      IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {
+  public void contributionForBoundaryDiagonalInfiniteDomain(BemModel model, IMatrix mCuu, IMatrix mCup, BemNode ccp,
+      ArrayList<BemElement> nbnElements) {
 
     if (model.hasInfiniteDomain()) {
 

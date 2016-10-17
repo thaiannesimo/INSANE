@@ -61,8 +61,7 @@ public class DiagonalTermsIndirectCPVPlates extends DiagonalTermsIndirectCPV {
       int io0 = pd.getIntegrationCriteria().getNumberOfGaussPoints(bemElement, ccp, fs);
       HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 
-      integrations.put("TD",
-          new int[] { ReissnerMindlinPlate.T_D, BemRegularIntegrator.SHAPE_KERNEL });
+      integrations.put("TD", new int[] { ReissnerMindlinPlate.T_D, BemRegularIntegrator.SHAPE_KERNEL });
       integrations.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL,
           new int[] { pd.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL });
 
@@ -84,8 +83,7 @@ public class DiagonalTermsIndirectCPVPlates extends DiagonalTermsIndirectCPV {
       int io0 = pd.getIntegrationCriteria().getNumberOfGaussPoints(bemElement, ccp, fs);
       HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 
-      integrations.put("TD",
-          new int[] { ReissnerMindlinPlate.T_D, BemRegularIntegrator.SHAPE_KERNEL });
+      integrations.put("TD", new int[] { ReissnerMindlinPlate.T_D, BemRegularIntegrator.SHAPE_KERNEL });
 
       BemRegularIntegrator.integrate(coefficients, integrations, bemElement, ccp, io0, fs);
 

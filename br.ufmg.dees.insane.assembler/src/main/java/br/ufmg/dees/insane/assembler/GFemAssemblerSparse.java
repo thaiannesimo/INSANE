@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -126,12 +127,11 @@ public class GFemAssemblerSparse extends GFemAssembler {
     while (nodes.hasNext()) {
       Node node = nodes.next();
       if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-        for (int i = 0; i < node.getNumberOfDegreesOfFreedom()
-            - node.getNumberOfEnrichedDOF(); i++) {
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF(); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1)
-                + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1,
+                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
@@ -212,12 +212,11 @@ public class GFemAssemblerSparse extends GFemAssembler {
     while (nodes.hasNext()) {
       Node node = nodes.next();
       if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-        for (int i = 0; i < (node.getNumberOfDegreesOfFreedom()
-            - node.getNumberOfEnrichedDOF()); i++) {
+        for (int i = 0; i < (node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF()); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1)
-                + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1,
+                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
@@ -274,12 +273,11 @@ public class GFemAssemblerSparse extends GFemAssembler {
     while (nodes.hasNext()) {
       Node node = nodes.next();
       if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-        for (int i = 0; i < (node.getNumberOfDegreesOfFreedom()
-            - node.getNumberOfEnrichedDOF()); i++) {
+        for (int i = 0; i < (node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF()); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1)
-                + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1,
+                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }

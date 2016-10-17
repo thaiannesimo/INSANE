@@ -66,301 +66,302 @@ import java.util.HashMap;
  */
 public class BEM2DPotentialTest extends TestCase {
 
-	private BemModel model = new BemModel();
-	private BemExplicit eAssembler = new BemExplicit();
-	private FundamentalSolution fs = new Potential2D();
-	private AnalysisModel am = new BemHeatTransfer2D();
+  private BemModel model = new BemModel();
+  private BemExplicit eAssembler = new BemExplicit();
+  private FundamentalSolution fs = new Potential2D();
+  private AnalysisModel am = new BemHeatTransfer2D();
 
-	private LoadCase loadCase = new LoadCase();
+  private LoadCase loadCase = new LoadCase();
 
-	private boolean print = false;
+  private boolean print = false;
 
-	@Override
-	public void setUp() {
+  @Override
+  public void setUp() {
 
-		model.setLabel((Thread.currentThread().getStackTrace())[1].getClassName());
+    model.setLabel((Thread.currentThread().getStackTrace())[1].getClassName());
 
-		BooleanPointValues bpvtrue = new BooleanPointValues();
-		bpvtrue.addPointValue(true);
+    BooleanPointValues bpvtrue = new BooleanPointValues();
+    bpvtrue.addPointValue(true);
 
-		BooleanPointValues bpvfalse = new BooleanPointValues();
-		bpvfalse.addPointValue(false);
+    BooleanPointValues bpvfalse = new BooleanPointValues();
+    bpvfalse.addPointValue(false);
 
-		// ------------------------------------
+    // ------------------------------------
 
-		BemNode n1 = new BemNode(new IPoint3d(0.0, 0.0));
-		n1.setLabel("N1");
-		n1.setNodeValues(Node.RESTRAINTS, bpvtrue);
-		model.add(n1);
-		BemNode n2 = new BemNode(new IPoint3d(5.0, 0.0));
-		n2.setLabel("N2");
-		n2.setNodeValues(Node.RESTRAINTS, bpvfalse);
-		model.add(n2);
-		BemNode n3 = new BemNode(new IPoint3d(10.0, 0.0));
-		n3.setLabel("N3");
-		n3.setNodeValues(Node.RESTRAINTS, bpvfalse);
-		model.add(n3);
-		BemNode n4 = new BemNode(new IPoint3d(15.0, 0.0));
-		n4.setLabel("N4");
-		n4.setNodeValues(Node.RESTRAINTS, bpvfalse);
-		model.add(n4);
-		BemNode n5 = new BemNode(new IPoint3d(20.0, 0.0));
-		n5.setLabel("N5");
-		n5.setNodeValues(Node.RESTRAINTS, bpvfalse);
-		model.add(n5);
-		BemNode n6 = new BemNode(new IPoint3d(20.0, 5.0));
-		n6.setLabel("N6");
-		n6.setNodeValues(Node.RESTRAINTS, bpvfalse);
-		model.add(n6);
-		BemNode n7 = new BemNode(new IPoint3d(20.0, 10.0));
-		n7.setLabel("N7");
-		n7.setNodeValues(Node.RESTRAINTS, bpvfalse);
-		model.add(n7);
-		BemNode n8 = new BemNode(new IPoint3d(15.0, 10.0));
-		n8.setLabel("N8");
-		n8.setNodeValues(Node.RESTRAINTS, bpvfalse);
-		model.add(n8);
-		BemNode n9 = new BemNode(new IPoint3d(10.0, 10.0));
-		n9.setLabel("N9");
-		n9.setNodeValues(Node.RESTRAINTS, bpvfalse);
-		model.add(n9);
-		BemNode n10 = new BemNode(new IPoint3d(5.0, 10.0));
-		n10.setLabel("N10");
-		n10.setNodeValues(Node.RESTRAINTS, bpvfalse);
-		model.add(n10);
-		BemNode n11 = new BemNode(new IPoint3d(0.0, 10.0));
-		n11.setLabel("N11");
-		n11.setNodeValues(Node.RESTRAINTS, bpvtrue);
-		model.add(n11);
-		BemNode n12 = new BemNode(new IPoint3d(0.0, 5.0));
-		n12.setLabel("N12");
-		n12.setNodeValues(Node.RESTRAINTS, bpvtrue);
-		model.add(n12);
+    BemNode n1 = new BemNode(new IPoint3d(0.0, 0.0));
+    n1.setLabel("N1");
+    n1.setNodeValues(Node.RESTRAINTS, bpvtrue);
+    model.add(n1);
+    BemNode n2 = new BemNode(new IPoint3d(5.0, 0.0));
+    n2.setLabel("N2");
+    n2.setNodeValues(Node.RESTRAINTS, bpvfalse);
+    model.add(n2);
+    BemNode n3 = new BemNode(new IPoint3d(10.0, 0.0));
+    n3.setLabel("N3");
+    n3.setNodeValues(Node.RESTRAINTS, bpvfalse);
+    model.add(n3);
+    BemNode n4 = new BemNode(new IPoint3d(15.0, 0.0));
+    n4.setLabel("N4");
+    n4.setNodeValues(Node.RESTRAINTS, bpvfalse);
+    model.add(n4);
+    BemNode n5 = new BemNode(new IPoint3d(20.0, 0.0));
+    n5.setLabel("N5");
+    n5.setNodeValues(Node.RESTRAINTS, bpvfalse);
+    model.add(n5);
+    BemNode n6 = new BemNode(new IPoint3d(20.0, 5.0));
+    n6.setLabel("N6");
+    n6.setNodeValues(Node.RESTRAINTS, bpvfalse);
+    model.add(n6);
+    BemNode n7 = new BemNode(new IPoint3d(20.0, 10.0));
+    n7.setLabel("N7");
+    n7.setNodeValues(Node.RESTRAINTS, bpvfalse);
+    model.add(n7);
+    BemNode n8 = new BemNode(new IPoint3d(15.0, 10.0));
+    n8.setLabel("N8");
+    n8.setNodeValues(Node.RESTRAINTS, bpvfalse);
+    model.add(n8);
+    BemNode n9 = new BemNode(new IPoint3d(10.0, 10.0));
+    n9.setLabel("N9");
+    n9.setNodeValues(Node.RESTRAINTS, bpvfalse);
+    model.add(n9);
+    BemNode n10 = new BemNode(new IPoint3d(5.0, 10.0));
+    n10.setLabel("N10");
+    n10.setNodeValues(Node.RESTRAINTS, bpvfalse);
+    model.add(n10);
+    BemNode n11 = new BemNode(new IPoint3d(0.0, 10.0));
+    n11.setLabel("N11");
+    n11.setNodeValues(Node.RESTRAINTS, bpvtrue);
+    model.add(n11);
+    BemNode n12 = new BemNode(new IPoint3d(0.0, 5.0));
+    n12.setLabel("N12");
+    n12.setNodeValues(Node.RESTRAINTS, bpvtrue);
+    model.add(n12);
 
-		BemNode ni1 = new BemNode(new IPoint3d(4.000, 4.000));
-		ni1.setLabel("Ni1");
-		ni1.setInternal(true);
-		ni1.setDetached(true);
-		model.add(ni1);
-		BemNode ni2 = new BemNode(new IPoint3d(4.500, 4.500));
-		ni2.setLabel("Ni2");
-		ni2.setInternal(true);
-		ni2.setDetached(true);
-		model.add(ni2);
-		BemNode ni3 = new BemNode(new IPoint3d(4.900, 4.900));
-		ni3.setLabel("Ni3");
-		ni3.setInternal(true);
-		ni3.setDetached(true);
-		model.add(ni3);
-		BemNode ni4 = new BemNode(new IPoint3d(4.999, 4.999));
-		ni4.setLabel("Ni4");
-		ni4.setInternal(true);
-		ni4.setDetached(true);
-		model.add(ni4);
-		BemNode ni5 = new BemNode(new IPoint3d(5.000, 5.000));
-		ni5.setLabel("Ni5");
-		ni5.setInternal(true);
-		ni5.setDetached(true);
-		model.add(ni5);
+    BemNode ni1 = new BemNode(new IPoint3d(4.000, 4.000));
+    ni1.setLabel("Ni1");
+    ni1.setInternal(true);
+    ni1.setDetached(true);
+    model.add(ni1);
+    BemNode ni2 = new BemNode(new IPoint3d(4.500, 4.500));
+    ni2.setLabel("Ni2");
+    ni2.setInternal(true);
+    ni2.setDetached(true);
+    model.add(ni2);
+    BemNode ni3 = new BemNode(new IPoint3d(4.900, 4.900));
+    ni3.setLabel("Ni3");
+    ni3.setInternal(true);
+    ni3.setDetached(true);
+    model.add(ni3);
+    BemNode ni4 = new BemNode(new IPoint3d(4.999, 4.999));
+    ni4.setLabel("Ni4");
+    ni4.setInternal(true);
+    ni4.setDetached(true);
+    model.add(ni4);
+    BemNode ni5 = new BemNode(new IPoint3d(5.000, 5.000));
+    ni5.setLabel("Ni5");
+    ni5.setInternal(true);
+    ni5.setDetached(true);
+    model.add(ni5);
 
-		// ------------------------------------
+    // ------------------------------------
 
-		BemProblemDriver problemDriver = new BemProblemDriver();
+    BemProblemDriver problemDriver = new BemProblemDriver();
 
-		Shape shapeL3 = new BL3();
+    Shape shapeL3 = new BL3();
 
-		ConstitutiveModel cm = new LinearElasticConstModel();
+    ConstitutiveModel cm = new LinearElasticConstModel();
 
-		Material m = new LinearElasticIsotropic();
-		m.setMaterialValues(Material.CONDUCTIVITY, 1.0);
+    Material m = new LinearElasticIsotropic();
+    m.setMaterialValues(Material.CONDUCTIVITY, 1.0);
 
-		model.add(m);
-		model.add(cm);
-		model.add(shapeL3);
-		model.setGlobalAnalysisModel(am);
+    model.add(m);
+    model.add(cm);
+    model.add(shapeL3);
+    model.setGlobalAnalysisModel(am);
 
-		// ------------------------------------
+    // ------------------------------------
 
-		BemElement el1 = new BemElement();
-		el1.setLabel("E1");
-		el1.addNode(n1);
-		el1.addNode(n3);
-		el1.addNode(n2);
-		model.add(el1);
-		BemElement el2 = new BemElement();
-		el2.setLabel("E2");
-		el2.addNode(n3);
-		el2.addNode(n5);
-		el2.addNode(n4);
-		model.add(el2);
-		BemElement el3 = new BemElement();
-		el3.setLabel("E3");
-		el3.addNode(n5);
-		el3.addNode(n7);
-		el3.addNode(n6);
-		model.add(el3);
-		BemElement el4 = new BemElement();
-		el4.setLabel("E4");
-		el4.addNode(n7);
-		el4.addNode(n9);
-		el4.addNode(n8);
-		model.add(el4);
-		BemElement el5 = new BemElement();
-		el5.setLabel("E5");
-		el5.addNode(n9);
-		el5.addNode(n11);
-		el5.addNode(n10);
-		model.add(el5);
-		BemElement el6 = new BemElement();
-		el6.setLabel("E6");
-		el6.addNode(n11);
-		el6.addNode(n1);
-		el6.addNode(n12);
-		model.add(el6);
+    BemElement el1 = new BemElement();
+    el1.setLabel("E1");
+    el1.addNode(n1);
+    el1.addNode(n3);
+    el1.addNode(n2);
+    model.add(el1);
+    BemElement el2 = new BemElement();
+    el2.setLabel("E2");
+    el2.addNode(n3);
+    el2.addNode(n5);
+    el2.addNode(n4);
+    model.add(el2);
+    BemElement el3 = new BemElement();
+    el3.setLabel("E3");
+    el3.addNode(n5);
+    el3.addNode(n7);
+    el3.addNode(n6);
+    model.add(el3);
+    BemElement el4 = new BemElement();
+    el4.setLabel("E4");
+    el4.addNode(n7);
+    el4.addNode(n9);
+    el4.addNode(n8);
+    model.add(el4);
+    BemElement el5 = new BemElement();
+    el5.setLabel("E5");
+    el5.addNode(n9);
+    el5.addNode(n11);
+    el5.addNode(n10);
+    model.add(el5);
+    BemElement el6 = new BemElement();
+    el6.setLabel("E6");
+    el6.addNode(n11);
+    el6.addNode(n1);
+    el6.addNode(n12);
+    model.add(el6);
 
-		// ------------------------------------
+    // ------------------------------------
 
-		for (int i = 0; i < model.getElementsList().size(); i++) {
+    for (int i = 0; i < model.getElementsList().size(); i++) {
 
-			String e = model.getElementsList().get(i).getLabel();
-			BemElement be = (BemElement) model.getElementsList().get(i);
+      String e = model.getElementsList().get(i).getLabel();
+      BemElement be = (BemElement) model.getElementsList().get(i);
 
-			be.setProblemDriver(problemDriver);
-			be.setAnalysisModel(am);
-			be.setShape(shapeL3);
+      be.setProblemDriver(problemDriver);
+      be.setAnalysisModel(am);
+      be.setShape(shapeL3);
 
-			for (int j = 0; j < be.getIncidence().size(); j++) {
-				if (e == "E6") {
-					HashMap<String, Object> hashfalse = new HashMap<String, Object>();
-					hashfalse.put(ElementNode.TRACTION_PRESCRIBED, bpvfalse);
-					be.getIncidence().get(j).setElementNodeValues(hashfalse);
-				} else {
-					HashMap<String, Object> hashtrue = new HashMap<String, Object>();
-					hashtrue.put(ElementNode.TRACTION_PRESCRIBED, bpvtrue);
-					be.getIncidence().get(j).setElementNodeValues(hashtrue);
-				}
-			}
+      for (int j = 0; j < be.getIncidence().size(); j++) {
+        if (e == "E6") {
+          HashMap<String, Object> hashfalse = new HashMap<String, Object>();
+          hashfalse.put(ElementNode.TRACTION_PRESCRIBED, bpvfalse);
+          be.getIncidence().get(j).setElementNodeValues(hashfalse);
+        } else {
+          HashMap<String, Object> hashtrue = new HashMap<String, Object>();
+          hashtrue.put(ElementNode.TRACTION_PRESCRIBED, bpvtrue);
+          be.getIncidence().get(j).setElementNodeValues(hashtrue);
+        }
+      }
 
-			if (!be.isInternal()) {
-				be.setActive(true);
-			}
+      if (!be.isInternal()) {
+        be.setActive(true);
+      }
 
-		}
+    }
 
-		// ------------------------------------
+    // ------------------------------------
 
-		FEMLoading load = new FEMLoading();
-		load.setLabel("L1");
+    FEMLoading load = new FEMLoading();
+    load.setLabel("L1");
 
-		// ------------------------------------
+    // ------------------------------------
 
-		DoublePointValues dpv = new DoublePointValues();
-		dpv.addPointValue(5.0);
+    DoublePointValues dpv = new DoublePointValues();
+    dpv.addPointValue(5.0);
 
-		ElementLoad elmLoad3 = new ElementLineLoad();
+    ElementLoad elmLoad3 = new ElementLineLoad();
 
-		PointLoad ptLoade3n5 = new PointLoad();
-		ptLoade3n5.setLoad(dpv);
-		elmLoad3.add(ptLoade3n5);
+    PointLoad ptLoade3n5 = new PointLoad();
+    ptLoade3n5.setLoad(dpv);
+    elmLoad3.add(ptLoade3n5);
 
-		PointLoad ptLoad5n7 = new PointLoad();
-		ptLoad5n7.setLoad(dpv);
-		elmLoad3.add(ptLoad5n7);
+    PointLoad ptLoad5n7 = new PointLoad();
+    ptLoad5n7.setLoad(dpv);
+    elmLoad3.add(ptLoad5n7);
 
-		PointLoad ptLoad5n6 = new PointLoad();
-		ptLoad5n6.setLoad(dpv);
-		elmLoad3.add(ptLoad5n6);
+    PointLoad ptLoad5n6 = new PointLoad();
+    ptLoad5n6.setLoad(dpv);
+    elmLoad3.add(ptLoad5n6);
 
-		elmLoad3.initShape();
-		load.addLineLoad(el3, elmLoad3);
+    elmLoad3.initShape();
+    load.addLineLoad(el3, elmLoad3);
 
-		// ------------------------------------
+    // ------------------------------------
 
-		model.add(load);
+    model.add(load);
 
-		ScalarFunction scalarFunction = new ConstantFunction();
-		scalarFunction.setAmplitude(1.0);
+    ScalarFunction scalarFunction = new ConstantFunction();
+    scalarFunction.setAmplitude(1.0);
 
-		loadCase.setLabel("L1");
-		loadCase.setIsIncremental(false);
-		loadCase.setScalarFunction(scalarFunction);
+    loadCase.setLabel("L1");
+    loadCase.setIsIncremental(false);
+    loadCase.setScalarFunction(scalarFunction);
 
-		LoadCombination loadComb = new LoadCombination();
-		loadComb.setLabel("LComb1");
-		loadComb.add(loadCase);
-		model.add(loadComb);
+    LoadCombination loadComb = new LoadCombination();
+    loadComb.setLabel("LComb1");
+    loadComb.add(loadCase);
+    model.add(loadComb);
 
-		// ------------------------------------
+    // ------------------------------------
 
-		problemDriver.setFundamentalSolution(fs);
-		model.setProblemDriver(problemDriver);
-		eAssembler.setModel(model);
+    problemDriver.setFundamentalSolution(fs);
+    model.setProblemDriver(problemDriver);
+    eAssembler.setModel(model);
 
-	}
+  }
 
-	/**  */
-	public void testAssemble() {
+  /**  */
+  public void testAssemble() {
 
-		if (print) {
-			System.out.println("\n------------------");
-			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
-			System.out.println("------------------");
-		}
+    if (print) {
+      System.out.println("\n------------------");
+      System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
+      System.out.println("------------------");
+    }
 
-		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
-		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
-		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
-		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
-		eAssembler.evaluateInternalDisplacements();
-		IVector eSRInternalNodesSolution = model.getInternalDisplacementSolutionFromNodesAsVector();
+    BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
+    problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR,
+        BemProblemDriver.SELFREGULAR);
+    IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
+    model.setBoundarySolutionOnNodes(eSRBoundarySolution);
+    eAssembler.evaluateInternalDisplacements();
+    IVector eSRInternalNodesSolution = model.getInternalDisplacementSolutionFromNodesAsVector();
 
-		System.out.print(BEMTestsAuxiliaryClass.printVector(eSRBoundarySolution, print));
+    System.out.print(BEMTestsAuxiliaryClass.printVector(eSRBoundarySolution, print));
 
-		assertEquals("error", 1.0, -5 / eSRBoundarySolution.getElement(0), 1e-5);
-		assertEquals("error", 1.0, 25 / eSRBoundarySolution.getElement(1), 1e-5);
-		assertEquals("error", 1.0, 50 / eSRBoundarySolution.getElement(2), 1e-5);
-		assertEquals("error", 1.0, 75 / eSRBoundarySolution.getElement(3), 1e-5);
-		assertEquals("error", 1.0, 100 / eSRBoundarySolution.getElement(4), 1e-5);
-		assertEquals("error", 1.0, 100 / eSRBoundarySolution.getElement(5), 1e-5);
-		assertEquals("error", 1.0, 100 / eSRBoundarySolution.getElement(6), 1e-5);
-		assertEquals("error", 1.0, 75 / eSRBoundarySolution.getElement(7), 1e-5);
-		assertEquals("error", 1.0, 50 / eSRBoundarySolution.getElement(8), 1e-5);
-		assertEquals("error", 1.0, 25 / eSRBoundarySolution.getElement(9), 1e-5);
-		assertEquals("error", 1.0, -5 / eSRBoundarySolution.getElement(10), 1e-5);
-		assertEquals("error", 1.0, -5 / eSRBoundarySolution.getElement(11), 1e-5);
+    assertEquals("error", 1.0, -5 / eSRBoundarySolution.getElement(0), 1e-5);
+    assertEquals("error", 1.0, 25 / eSRBoundarySolution.getElement(1), 1e-5);
+    assertEquals("error", 1.0, 50 / eSRBoundarySolution.getElement(2), 1e-5);
+    assertEquals("error", 1.0, 75 / eSRBoundarySolution.getElement(3), 1e-5);
+    assertEquals("error", 1.0, 100 / eSRBoundarySolution.getElement(4), 1e-5);
+    assertEquals("error", 1.0, 100 / eSRBoundarySolution.getElement(5), 1e-5);
+    assertEquals("error", 1.0, 100 / eSRBoundarySolution.getElement(6), 1e-5);
+    assertEquals("error", 1.0, 75 / eSRBoundarySolution.getElement(7), 1e-5);
+    assertEquals("error", 1.0, 50 / eSRBoundarySolution.getElement(8), 1e-5);
+    assertEquals("error", 1.0, 25 / eSRBoundarySolution.getElement(9), 1e-5);
+    assertEquals("error", 1.0, -5 / eSRBoundarySolution.getElement(10), 1e-5);
+    assertEquals("error", 1.0, -5 / eSRBoundarySolution.getElement(11), 1e-5);
 
-		assertEquals("error", 1.0, 20.0 / eSRInternalNodesSolution.getElement(0), 1e-5);
-		assertEquals("error", 1.0, 22.5 / eSRInternalNodesSolution.getElement(1), 1e-5);
-		assertEquals("error", 1.0, 24.5 / eSRInternalNodesSolution.getElement(2), 1e-5);
-		assertEquals("error", 1.0, 24.995 / eSRInternalNodesSolution.getElement(3), 1e-5);
-		assertEquals("error", 1.0, 25.0 / eSRInternalNodesSolution.getElement(4), 1e-5);
+    assertEquals("error", 1.0, 20.0 / eSRInternalNodesSolution.getElement(0), 1e-5);
+    assertEquals("error", 1.0, 22.5 / eSRInternalNodesSolution.getElement(1), 1e-5);
+    assertEquals("error", 1.0, 24.5 / eSRInternalNodesSolution.getElement(2), 1e-5);
+    assertEquals("error", 1.0, 24.995 / eSRInternalNodesSolution.getElement(3), 1e-5);
+    assertEquals("error", 1.0, 25.0 / eSRInternalNodesSolution.getElement(4), 1e-5);
 
-		//--------------------------------------------------------------------------------------------------
+    // --------------------------------------------------------------------------------------------------
 
-		ArrayList<Object[]> sets = new ArrayList<Object[]>();
+    ArrayList<Object[]> sets = new ArrayList<Object[]>();
 
-		ArrayList<String> solutionsToCompare = new ArrayList<String>();
+    ArrayList<String> solutionsToCompare = new ArrayList<String>();
 
-		solutionsToCompare.add(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION);
+    solutionsToCompare.add(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION);
 
-		Object[] setA = new Object[3];
-		setA[0] = eAssembler;
-		setA[1] = BemProblemDriver.SELFREGULAR;
-		setA[2] = BemProblemDriver.STATE_VARIABLE_BIE;
-		sets.add(setA);
-		Object[] setB = new Object[3];
-		setB[0] = eAssembler;
-		setB[1] = BemProblemDriver.CLASSICAL;
-		setB[2] = BemProblemDriver.STATE_VARIABLE_BIE;
-		sets.add(setB);
-		Object[] setC = new Object[3];
-		setC[0] = eAssembler;
-		setC[1] = BemProblemDriver.INDIRECTCPV;
-		setC[2] = BemProblemDriver.STATE_VARIABLE_BIE;
-		sets.add(setC);
+    Object[] setA = new Object[3];
+    setA[0] = eAssembler;
+    setA[1] = BemProblemDriver.SELFREGULAR;
+    setA[2] = BemProblemDriver.STATE_VARIABLE_BIE;
+    sets.add(setA);
+    Object[] setB = new Object[3];
+    setB[0] = eAssembler;
+    setB[1] = BemProblemDriver.CLASSICAL;
+    setB[2] = BemProblemDriver.STATE_VARIABLE_BIE;
+    sets.add(setB);
+    Object[] setC = new Object[3];
+    setC[0] = eAssembler;
+    setC[1] = BemProblemDriver.INDIRECTCPV;
+    setC[2] = BemProblemDriver.STATE_VARIABLE_BIE;
+    sets.add(setC);
 
-		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-8, print);
+    BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-8, print);
 
-	}
+  }
 
 }

@@ -182,8 +182,7 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
           if (initialElastic.equals(nodaldSde)) {
             size = size + divSize;
             for (int i = 0; i < divSize; i++) {
-              equations[size - divSize + i] = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue()
-                  .get(i);
+              equations[size - divSize + i] = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(i);
             }
           }
         }
@@ -233,8 +232,7 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
           if (!initialElastic.equals(nodaldSde)) {
             size = size + divSize;
             for (int i = 0; i < divSize; i++) {
-              equations[size - divSize + i] = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue()
-                  .get(i);
+              equations[size - divSize + i] = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(i);
             }
           }
 
@@ -349,8 +347,8 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
    *          nodes.
    * @return div The complete DIV vector.
    */
-  public IVector getDIVFromElasticAndInelasticParts(BemImplicit assembler, IVector pi, IVector pe,
-      int[] eqNumE, int[] eqNumI) {
+  public IVector getDIVFromElasticAndInelasticParts(BemImplicit assembler, IVector pi, IVector pe, int[] eqNumE,
+      int[] eqNumI) {
 
     IVector div = new IVector(assembler.getSizeOfS());
 

@@ -43,8 +43,7 @@ public abstract class BemImplicitAdapter {
    * @param p A IVector.
    * @return A IVector.
    */
-  public abstract IVector evaluateStrainSolutionVectorDueToP(BemImplicit assembler, IMatrix c,
-      IVector p);
+  public abstract IVector evaluateStrainSolutionVectorDueToP(BemImplicit assembler, IMatrix c, IVector p);
 
   /**
    * @param assembler A BemImplicit.
@@ -52,8 +51,7 @@ public abstract class BemImplicitAdapter {
    * @param deq A IVector.
    * @return A IVector.
    */
-  public abstract IVector evaluateStrainSolutionVectorDueToQ(BemImplicit assembler, IMatrix c,
-      IVector deq);
+  public abstract IVector evaluateStrainSolutionVectorDueToQ(BemImplicit assembler, IMatrix c, IVector deq);
 
   /**
    * @param assembler A BemImplicit.

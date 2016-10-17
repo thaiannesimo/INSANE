@@ -49,8 +49,8 @@ import java.util.ArrayList;
 public class DiagonalTermsClassical extends DiagonalTerms {
 
   @Override
-  public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix mCuu, IMatrix mCup,
-      BemNode ccp, ArrayList<BemElement> nbnElements) {
+  public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp,
+      ArrayList<BemElement> nbnElements) {
 
     IMatrix mCij = this.getFreeTermCij(ccp, nbnElements);
 
@@ -68,8 +68,7 @@ public class DiagonalTermsClassical extends DiagonalTerms {
    */
   private IMatrix getFreeTermCij(BemNode ccp, ArrayList<BemElement> nbnElements) {
 
-    if (((BemProblemDriver) nbnElements.get(0).getProblemDriver())
-        .getFundamentalSolution() instanceof Potential2D) {
+    if (((BemProblemDriver) nbnElements.get(0).getProblemDriver()).getFundamentalSolution() instanceof Potential2D) {
 
       double nElements = nbnElements.size();
 
@@ -107,8 +106,7 @@ public class DiagonalTermsClassical extends DiagonalTerms {
 
     // ---------------------------------------------------------------------------------
 
-    if (((BemProblemDriver) nbnElements.get(0).getProblemDriver())
-        .getFundamentalSolution() instanceof Kelvin2D) {
+    if (((BemProblemDriver) nbnElements.get(0).getProblemDriver()).getFundamentalSolution() instanceof Kelvin2D) {
 
       double nElements = nbnElements.size();
 
@@ -145,18 +143,17 @@ public class DiagonalTermsClassical extends DiagonalTerms {
         // (* OBS. Considering the altered Nu (Poisson's coefficient) to
         // evaluate the Cij taking in account Plane Stress. *)
         if (nbnElements.get(0).getAnalysisModel() instanceof BemPlaneElasticity) {
-          dNu = ((BemPlaneElasticity) nbnElements.get(0).getAnalysisModel())
-              .getPoissonCoefficient(dNu);
+          dNu = ((BemPlaneElasticity) nbnElements.get(0).getAnalysisModel()).getPoissonCoefficient(dNu);
         }
 
         double aux = -1.0 / (8.0 * Math.PI * (1.0 - dNu));
 
-        mFreeTerm.setElement(0, 0, 1.0 + aux * (4.0 * (1.0 - dNu) * (Math.PI + dTheta)
-            + Math.sin(2.0 * dTheta1) - Math.sin(2.0 * dTheta2)));
+        mFreeTerm.setElement(0, 0,
+            1.0 + aux * (4.0 * (1.0 - dNu) * (Math.PI + dTheta) + Math.sin(2.0 * dTheta1) - Math.sin(2.0 * dTheta2)));
         mFreeTerm.setElement(0, 1, aux * (-Math.cos(2.0 * dTheta1) + Math.cos(2.0 * dTheta2)));
         mFreeTerm.setElement(1, 0, mFreeTerm.getElement(0, 1));
-        mFreeTerm.setElement(1, 1, 1.0 + aux * (4.0 * (1.0 - dNu) * (Math.PI + dTheta)
-            - Math.sin(2.0 * dTheta1) + Math.sin(2.0 * dTheta2)));
+        mFreeTerm.setElement(1, 1,
+            1.0 + aux * (4.0 * (1.0 - dNu) * (Math.PI + dTheta) - Math.sin(2.0 * dTheta1) + Math.sin(2.0 * dTheta2)));
 
       }
 
@@ -166,8 +163,7 @@ public class DiagonalTermsClassical extends DiagonalTerms {
 
     // ---------------------------------------------------------------------------------
 
-    if (((BemProblemDriver) nbnElements.get(0).getProblemDriver())
-        .getFundamentalSolution() instanceof Kelvin3D) {
+    if (((BemProblemDriver) nbnElements.get(0).getProblemDriver()).getFundamentalSolution() instanceof Kelvin3D) {
 
       double nElements = nbnElements.size();
       IMatrix mFreeTerm = new IMatrix(3, 3);
@@ -208,8 +204,7 @@ public class DiagonalTermsClassical extends DiagonalTerms {
 
         dAuxIII = dAuxIII * Math.acos(vNormal.get(i).dot(vNormal.get(i + 1)));
 
-        IMatrix mAuxI = (vEdge.get(i + 1).sub2(vEdge.get(i))).cross(vNormal.get(i + 1))
-            .dyadic(vNormal.get(i + 1));
+        IMatrix mAuxI = (vEdge.get(i + 1).sub2(vEdge.get(i))).cross(vNormal.get(i + 1)).dyadic(vNormal.get(i + 1));
 
         mFreeTerm = mFreeTerm.add2(mAuxI.scale2(dAuxII));
 
@@ -236,8 +231,7 @@ public class DiagonalTermsClassical extends DiagonalTerms {
    * @param ccp temp
    * @param nbnElements temp.
    */
-  public void boundaryElementsCounterClockwiseOrdering2D(BemNode ccp,
-      ArrayList<BemElement> nbnElements) {
+  public void boundaryElementsCounterClockwiseOrdering2D(BemNode ccp, ArrayList<BemElement> nbnElements) {
 
     if (nbnElements.size() == 2) {
       int[] localNumbers = new int[nbnElements.size()];
@@ -265,8 +259,8 @@ public class DiagonalTermsClassical extends DiagonalTerms {
    * @param nbnElements temp.
    * @param borderStatus temp (Attention: Is changed).
    */
-  private void boundaryElementsCounterClockwiseOrdering3D(BemNode ccp,
-      ArrayList<BemElement> nbnElements, boolean borderStatus) {
+  private void boundaryElementsCounterClockwiseOrdering3D(BemNode ccp, ArrayList<BemElement> nbnElements,
+      boolean borderStatus) {
 
     int nElements = nbnElements.size();
 
@@ -338,15 +332,14 @@ public class DiagonalTermsClassical extends DiagonalTerms {
    * @param vNormal temp (Attention: Is changed).
    * @param vEdge temp (Attention: Is changed).
    */
-  private void getNormalEdgeVectors(BemNode ccp, ArrayList<BemElement> nbnElements,
-      ArrayList<IVector> vNormal, ArrayList<IVector> vEdge) {
+  private void getNormalEdgeVectors(BemNode ccp, ArrayList<BemElement> nbnElements, ArrayList<IVector> vNormal,
+      ArrayList<IVector> vEdge) {
 
     for (int i = 0; i < nbnElements.size(); i++) {
 
       BemElement be = nbnElements.get(i);
 
-      double[] nodeNaturalCoords = be.getShape().getNaturalNodalCoords().getColumn(i)
-          .toDoubleArray();
+      double[] nodeNaturalCoords = be.getShape().getNaturalNodalCoords().getColumn(i).toDoubleArray();
       IMatrix cartesianNodalCoordsMatrix = be.getCartesianNodalCoordsMatrix();
       IMatrix derivedShapeFunction = be.getShape().getDerivedShapeFunction(nodeNaturalCoords,
           cartesianNodalCoordsMatrix);
