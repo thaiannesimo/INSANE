@@ -84,8 +84,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
     super.setEnrichmentMap(new HashMap<String, EnrichmentType>());
     super.setDiscontinuityMap(new HashMap<String, LinkedList<Vertex>>());
     // Setting the default Degeneration
-    this.addDegeneration("Section", "PrescribedDegeneration",
-        this.getValidDegenerationMap("PrescribedDegeneration"));
+    this.addDegeneration("Section", "PrescribedDegeneration", this.getValidDegenerationMap("PrescribedDegeneration"));
     // setting problemDriver
     super.setProblemDriver(null);
     // // setting loading
@@ -373,24 +372,19 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
       text = LinearElasticConstModel.class.getSimpleName();
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_MAZARS)) {
       text = "SLFICM_NonLocal_Mazars";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_DEVREE)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_DEVREE)) {
       text = "SLFICM_NonLocal_SIDamage_DeVree";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_LEMAITRE_CHABOCHE)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_LEMAITRE_CHABOCHE)) {
       text = "SLFICM_NonLocal_SIDamage_LemaitreChaboche";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFICM_MAZARS_LEMAITRE)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_MAZARS_LEMAITRE)) {
       text = "SLFICM_NonLocal_MazarsLemaitre";
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SIMO_JU)) {
       text = "SLFICM_NonLocal_SimoJu";
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_JU)) {
       text = "SLFICM_NonLocal_Ju";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_MAZARS)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_MAZARS)) {
       text = "SLFICM_NonLocal_SIDamage_Mazars";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFOCM_SO_DAMAGE_DEBORST)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFOCM_SO_DAMAGE_DEBORST)) {
       text = "SLFOCM_NonLocal_SODamage_DeBorst";
     }
 
@@ -447,8 +441,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
         }
 
         try {
-          preDisplacements
-              .addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
+          preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
         } catch (NullPointerException e) {
           preDisplacements.addPointValue(0.0);
         }
@@ -490,20 +483,17 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
       }
       /*****************************************/
       element.setConstitutiveModel(super.getConstitutiveModel());
-      element.addDegeneration(
-          (Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
+      element.addDegeneration((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
 
       /*****************************************/
-      if (!model.getDegenerationsList().contains(
-          (Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))) {
+      if (!model.getDegenerationsList()
+          .contains((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))) {
         model.add((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
       }
 
       if (!model.getMaterialsList()
-          .contains(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))
-              .getMaterial())) {
-        model.add(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))
-            .getMaterial());
+          .contains(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial())) {
+        model.add(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial());
       }
 
       if (!model.getConstitutiveModelsList().contains(super.getConstitutiveModel())) {
@@ -529,8 +519,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
 
         for (int k = 0; k < dOFLabels.size(); k++) {
           try {
-            preDisplacements.addPointValue(
-                (Double) incidence.get(j).getValue("PREDISPLACEMENT-" + dOFLabels.get(k)));
+            preDisplacements.addPointValue((Double) incidence.get(j).getValue("PREDISPLACEMENT-" + dOFLabels.get(k)));
           } catch (NullPointerException e) {
             preDisplacements.addPointValue(0.0);
           }
@@ -559,8 +548,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
       keysNodal.addAll(loading.getNodalLoads().keySet());
       HashMap<Node, PointValues> mapNodal = new HashMap<Node, PointValues>();
       for (int j = 0; j < loading.getNodalLoads().keySet().size(); j++) {
-        mapNodal.put(model.getNode(keysNodal.get(j)),
-            loading.getNodalLoads().get(keysNodal.get(j)));
+        mapNodal.put(model.getNode(keysNodal.get(j)), loading.getNodalLoads().get(keysNodal.get(j)));
       }
 
       newLoading.setNodalValues(mapNodal);
@@ -651,10 +639,10 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
           boolean found = false;
 
           for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
-            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0)
-                .getHalfEdgeList().size(); l++) {
-              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l)
-                  .getEdge().getId().equals(keysPLoad.get(j))) {
+            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList()
+                .size(); l++) {
+              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId()
+                  .equals(keysPLoad.get(j))) {
                 key = dataStructure.getFacesList().get(k).getId();
                 found = true;
                 break;
@@ -728,10 +716,10 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
           boolean found = false;
 
           for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
-            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0)
-                .getHalfEdgeList().size(); l++) {
-              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l)
-                  .getEdge().getId().equals(keysIniEq.get(j).split("-")[0].trim())) {
+            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList()
+                .size(); l++) {
+              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId()
+                  .equals(keysIniEq.get(j).split("-")[0].trim())) {
                 key = dataStructure.getFacesList().get(k).getId();
                 found = true;
                 break;
@@ -749,8 +737,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
           Edge edge = null;
 
           for (int k = 0; k < dataStructure.getEdgesList().size(); k++) {
-            if (keysIniEq.get(j).split("-")[0].trim()
-                .equals(dataStructure.getEdgesList().get(k).getId())) {
+            if (keysIniEq.get(j).split("-")[0].trim().equals(dataStructure.getEdgesList().get(k).getId())) {
               edge = dataStructure.getEdgesList().get(k);
             }
           }
@@ -769,10 +756,10 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
           boolean found = false;
 
           for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
-            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0)
-                .getHalfEdgeList().size(); l++) {
-              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l)
-                  .getEdge().getId().equals(keysIniEq.get(j).split("-")[0].trim())) {
+            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList()
+                .size(); l++) {
+              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId()
+                  .equals(keysIniEq.get(j).split("-")[0].trim())) {
                 key = dataStructure.getFacesList().get(k).getId();
                 found = true;
                 break;
@@ -790,8 +777,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
           Edge edge = null;
 
           for (int k = 0; k < dataStructure.getEdgesList().size(); k++) {
-            if (keysIniEq.get(j).split("-")[0].trim()
-                .equals(dataStructure.getEdgesList().get(k).getId())) {
+            if (keysIniEq.get(j).split("-")[0].trim().equals(dataStructure.getEdgesList().get(k).getId())) {
               edge = dataStructure.getEdgesList().get(k);
             }
           }
@@ -812,8 +798,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
 
       for (int j = 0; j < loading.getTemperature().keySet().size(); j++) {
 
-        DoublePointValues tempLoad = new DoublePointValues(
-            loading.getTemperature().get(keysTemp.get(j)));
+        DoublePointValues tempLoad = new DoublePointValues(loading.getTemperature().get(keysTemp.get(j)));
 
         newLoading.setElmThermalLoad(model.getElement(keysTemp.get(j)), tempLoad);
 

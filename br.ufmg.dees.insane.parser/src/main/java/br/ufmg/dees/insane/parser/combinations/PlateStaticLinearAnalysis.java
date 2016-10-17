@@ -113,12 +113,10 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
     super.setDegenerationsMap(new HashMap<String, Degeneration>());
 
     // Setting the defaut Degeneration
-    this.addDegeneration("Section", "PrescribedDegeneration",
-        this.getValidDegenerationMap("PrescribedDegeneration"));
+    this.addDegeneration("Section", "PrescribedDegeneration", this.getValidDegenerationMap("PrescribedDegeneration"));
 
     // setting the defaut Material
-    this.addMaterial("Material", "LinearElasticIsotropic",
-        this.getValidMaterialMap("LinearElasticIsotropic"));
+    this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
 
     // setting the default Material at default Degeneration
     this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
@@ -152,8 +150,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
   /** {@inheritDoc} */
   @Override
   protected ArrayList<Degeneration> getValidDegenerationsFromINSANE() {
-    ArrayList<Degeneration> degenerationsList = Degeneration
-        .getCombinables(this.getAnalysisModel());
+    ArrayList<Degeneration> degenerationsList = Degeneration.getCombinables(this.getAnalysisModel());
     return degenerationsList;
   }
 
@@ -216,8 +213,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
     if (instance.equals("PrescribedDegeneration")) {
       PrescribedDegeneration deg = new PrescribedDegeneration();
       deg.setOriginalLabel(label);
-      deg.setMaterial(
-          this.getMaterialsMap().get(((HashMap<String, Object>) values).get("MATERIAL")));
+      deg.setMaterial(this.getMaterialsMap().get(((HashMap<String, Object>) values).get("MATERIAL")));
 
       ((HashMap<String, Object>) values).remove("MATERIAL");
       ((HashMap<String, Object>) values).remove("DiscreteDataStructure");
@@ -241,8 +237,8 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
 
       } else {
         map = new HashMap<String, Double>();
-        map.put("MATERIAL_POINTS", Double
-            .parseDouble("" + this.getDegenerationsMap().get(key).getMaterialPoints().size()));
+        map.put("MATERIAL_POINTS",
+            Double.parseDouble("" + this.getDegenerationsMap().get(key).getMaterialPoints().size()));
       }
     }
 
@@ -258,8 +254,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
    * @param value the value
    */
   public void setDegenerationValues(String label, String key, double value) {
-    ((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setDegenerationValues2(key,
-        value);
+    ((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setDegenerationValues2(key, value);
   }
 
   /**
@@ -284,8 +279,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
   @Override
   public void setMaterialAtDegeneration(String label, String instance, String mat) {
     if (instance.equals("PrescribedDegeneration")) {
-      ((PrescribedDegeneration) this.getDegenerationsMap().get(label))
-          .setMaterial(this.getMaterialsMap().get(mat));
+      ((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setMaterial(this.getMaterialsMap().get(mat));
     }
   }
 
@@ -380,8 +374,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
         }
 
         try {
-          preDisplacements
-              .addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
+          preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
         } catch (NullPointerException e) {
           preDisplacements.addPointValue(0.0);
         }
@@ -435,20 +428,17 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
       }
       /*****************************************/
       element.setConstitutiveModel(super.getConstitutiveModel());
-      element.addDegeneration(
-          (Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
+      element.addDegeneration((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
 
       /*****************************************/
-      if (!model.getDegenerationsList().contains(
-          (Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))) {
+      if (!model.getDegenerationsList()
+          .contains((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))) {
         model.add((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
       }
 
       if (!model.getMaterialsList()
-          .contains(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))
-              .getMaterial())) {
-        model.add(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))
-            .getMaterial());
+          .contains(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial())) {
+        model.add(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial());
       }
 
       if (!model.getConstitutiveModelsList().contains(super.getConstitutiveModel())) {
@@ -474,8 +464,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
 
         for (int k = 0; k < dOFLabels.size(); k++) {
           try {
-            preDisplacements.addPointValue(
-                (Double) incidence.get(j).getValue("PREDISPLACEMENT-" + dOFLabels.get(k)));
+            preDisplacements.addPointValue((Double) incidence.get(j).getValue("PREDISPLACEMENT-" + dOFLabels.get(k)));
           } catch (NullPointerException e) {
             preDisplacements.addPointValue(0.0);
           }
@@ -506,8 +495,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
       keysNodal.addAll(loading.getNodalLoads().keySet());
       HashMap<Node, PointValues> mapNodal = new HashMap<Node, PointValues>();
       for (int j = 0; j < loading.getNodalLoads().keySet().size(); j++) {
-        mapNodal.put(model.getNode(keysNodal.get(j)),
-            loading.getNodalLoads().get(keysNodal.get(j)));
+        mapNodal.put(model.getNode(keysNodal.get(j)), loading.getNodalLoads().get(keysNodal.get(j)));
       }
       newLoading.setNodalValues(mapNodal);
 
@@ -597,10 +585,10 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
           boolean found = false;
 
           for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
-            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0)
-                .getHalfEdgeList().size(); l++) {
-              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l)
-                  .getEdge().getId().equals(keysPLoad.get(j))) {
+            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList()
+                .size(); l++) {
+              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId()
+                  .equals(keysPLoad.get(j))) {
                 key = dataStructure.getFacesList().get(k).getId();
                 found = true;
                 break;
@@ -674,10 +662,10 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
           boolean found = false;
 
           for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
-            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0)
-                .getHalfEdgeList().size(); l++) {
-              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l)
-                  .getEdge().getId().equals(keysIniEq.get(j).split("-")[0].trim())) {
+            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList()
+                .size(); l++) {
+              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId()
+                  .equals(keysIniEq.get(j).split("-")[0].trim())) {
                 key = dataStructure.getFacesList().get(k).getId();
                 found = true;
                 break;
@@ -695,8 +683,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
           Edge edge = null;
 
           for (int k = 0; k < dataStructure.getEdgesList().size(); k++) {
-            if (keysIniEq.get(j).split("-")[0].trim()
-                .equals(dataStructure.getEdgesList().get(k).getId())) {
+            if (keysIniEq.get(j).split("-")[0].trim().equals(dataStructure.getEdgesList().get(k).getId())) {
               edge = dataStructure.getEdgesList().get(k);
             }
           }
@@ -715,10 +702,10 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
           boolean found = false;
 
           for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
-            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0)
-                .getHalfEdgeList().size(); l++) {
-              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l)
-                  .getEdge().getId().equals(keysIniEq.get(j).split("-")[0].trim())) {
+            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList()
+                .size(); l++) {
+              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId()
+                  .equals(keysIniEq.get(j).split("-")[0].trim())) {
                 key = dataStructure.getFacesList().get(k).getId();
                 found = true;
                 break;
@@ -736,8 +723,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
           Edge edge = null;
 
           for (int k = 0; k < dataStructure.getEdgesList().size(); k++) {
-            if (keysIniEq.get(j).split("-")[0].trim()
-                .equals(dataStructure.getEdgesList().get(k).getId())) {
+            if (keysIniEq.get(j).split("-")[0].trim().equals(dataStructure.getEdgesList().get(k).getId())) {
               edge = dataStructure.getEdgesList().get(k);
             }
           }
@@ -758,8 +744,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
 
       for (int j = 0; j < loading.getTemperature().keySet().size(); j++) {
 
-        DoublePointValues tempLoad = new DoublePointValues(
-            loading.getTemperature().get(keysTemp.get(j)));
+        DoublePointValues tempLoad = new DoublePointValues(loading.getTemperature().get(keysTemp.get(j)));
 
         newLoading.setElmThermalLoad(model.getElement(keysTemp.get(j)), tempLoad);
 
@@ -817,14 +802,13 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
       if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))) == null) {
         a++;
       } else {
-        if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))
-            .getMaterial() == null) {
+        if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial() == null) {
           b++;
         }
         if ((Degeneration) super.getDegenerationsMap()
             .get(face.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-          if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))
-              .getDegenerationValues().get(Degeneration.THICKNESS) == 0.0) {
+          if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getDegenerationValues()
+              .get(Degeneration.THICKNESS) == 0.0) {
             c++;
           }
         }
@@ -843,8 +827,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
 
     for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
       if (dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size() < 3
-          || dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList()
-              .size() > 4) {
+          || dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size() > 4) {
         f++;
       }
     }
@@ -969,8 +952,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
    * @param degenerationsDataStructureMap the degenerationsDataStructureMap to
    *          set
    */
-  public void setDegenerationsDataStructureMap(
-      HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap) {
+  public void setDegenerationsDataStructureMap(HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap) {
     this.degenerationsDataStructureMap = degenerationsDataStructureMap;
   }
 

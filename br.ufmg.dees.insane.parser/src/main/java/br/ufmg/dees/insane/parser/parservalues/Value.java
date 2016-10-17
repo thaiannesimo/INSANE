@@ -37,69 +37,82 @@ import java.util.ArrayList;
  */
 public class Value {
 
-	private String label;
-	private ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-	private ArrayList<Double> values = new ArrayList<Double>();
+  private String label;
+  private ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+  private ArrayList<Double> values = new ArrayList<Double>();
 
-	/**
-	 * The Constructor method for this class.
-	 * @param label THe label of this value
-	 * @param points The list of points.
-	 * @param values The list of values
-	 */
-	public Value(String label, ArrayList<IPoint3d> points, ArrayList<Double> values) {
-		this.label = label;
-		this.points = points;
-		this.values = values;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param label THe label of this value
+   * @param points The list of points.
+   * @param values The list of values
+   */
+  public Value(String label, ArrayList<IPoint3d> points, ArrayList<Double> values) {
+    this.label = label;
+    this.points = points;
+    this.values = values;
+  }
 
-	/**
-	 * The Constructor default method for this class.
-	 */
-	public Value() {
-	
-	}
+  /**
+   * The Constructor default method for this class.
+   */
+  public Value() {
 
-	/**The method return the getLabel.
-	 * @return the label
-	 */
-	public String getLabel() {
-		return label;
-	}
+  }
 
-	/**The method sets the String.
-	 * @param label the label to set
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+  /**
+   * The method return the getLabel.
+   * 
+   * @return the label
+   */
+  public String getLabel() {
+    return label;
+  }
 
-	/**The method return the getPoints.
-	 * @return the points
-	 */
-	public ArrayList<IPoint3d> getPoints() {
-		return points;
-	}
+  /**
+   * The method sets the String.
+   * 
+   * @param label the label to set
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-	/**The method sets the ArrayList.
-	 * @param points the points to set
-	 */
-	public void setPoints(ArrayList<IPoint3d> points) {
-		this.points = points;
-	}
+  /**
+   * The method return the getPoints.
+   * 
+   * @return the points
+   */
+  public ArrayList<IPoint3d> getPoints() {
+    return points;
+  }
 
-	/**The method return the getValues.
-	 * @return the values
-	 */
-	public ArrayList<Double> getValues() {
-		return values;
-	}
+  /**
+   * The method sets the ArrayList.
+   * 
+   * @param points the points to set
+   */
+  public void setPoints(ArrayList<IPoint3d> points) {
+    this.points = points;
+  }
 
-	/**The method sets the ArrayList.
-	 * @param values the values to set
-	 */
-	public void setValues(ArrayList<Double> values) {
-		this.values = values;
-	}
+  /**
+   * The method return the getValues.
+   * 
+   * @return the values
+   */
+  public ArrayList<Double> getValues() {
+    return values;
+  }
+
+  /**
+   * The method sets the ArrayList.
+   * 
+   * @param values the values to set
+   */
+  public void setValues(ArrayList<Double> values) {
+    this.values = values;
+  }
 
 }

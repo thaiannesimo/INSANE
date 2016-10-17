@@ -23,142 +23,153 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.parser.transcriptor.modeldata;
 
 /**
  * A class that represents the material model of ANSYS.
+ * 
  * @author Igor Silva & Samuel Penna
  * @since 14/12/2011
  */
 
 public class MaterialTranscription {
 
-	private double e;
-	private double n;
-	private double g;
-	private String id;
-	private String classM;
+  private double e;
+  private double n;
+  private double g;
+  private String id;
+  private String classM;
 
-	/**
-	 * The constructor of this class.
-	 * @param e elasticity
-	 * @param n poisson
-	 * @param g shear.
-	 * @param id id
-	 * @param classe class
-	 */
-	public MaterialTranscription(double e, double n, double g, String id, String classe) {
-		super();
-		this.e = e;
-		this.n = n;
-		this.g = g;
-		this.id = id;
-		this.classM = classe;
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param e elasticity
+   * @param n poisson
+   * @param g shear.
+   * @param id id
+   * @param classe class
+   */
+  public MaterialTranscription(double e, double n, double g, String id, String classe) {
+    super();
+    this.e = e;
+    this.n = n;
+    this.g = g;
+    this.id = id;
+    this.classM = classe;
+  }
 
-	/**
-	 * The constructor of this class.
-	 * @param e elasticity
-	 * @param n poisson
-	 * @param g shear.
-	 */
-	public MaterialTranscription(double e, double n, double g) {
-		super();
-		this.e = e;
-		this.n = n;
-		this.g = g;
-		this.id = "mat1";
-		this.classM = "LinearElasticIsotropic";
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param e elasticity
+   * @param n poisson
+   * @param g shear.
+   */
+  public MaterialTranscription(double e, double n, double g) {
+    super();
+    this.e = e;
+    this.n = n;
+    this.g = g;
+    this.id = "mat1";
+    this.classM = "LinearElasticIsotropic";
+  }
 
-	
-	/**
-	 * The constructor of this class.
-	 */
-	public MaterialTranscription() {
-		super();
-	}
+  /**
+   * The constructor of this class.
+   */
+  public MaterialTranscription() {
+    super();
+  }
 
-	/**
-	 * Return the double.
-	 * @return the e the double.
-	 */
-	public double getE() {
-		return e;
-	}
+  /**
+   * Return the double.
+   * 
+   * @return the e the double.
+   */
+  public double getE() {
+    return e;
+  }
 
-	/**
-	 * Set the double to e.
-	 * @param e the e to set
-	 */
-	public void setE(double e) {
-		this.e = e;
-	}
+  /**
+   * Set the double to e.
+   * 
+   * @param e the e to set
+   */
+  public void setE(double e) {
+    this.e = e;
+  }
 
-	/**
-	 * Return the double.
-	 * @return the n the double.
-	 */
-	public double getN() {
-		return n;
-	}
+  /**
+   * Return the double.
+   * 
+   * @return the n the double.
+   */
+  public double getN() {
+    return n;
+  }
 
-	/**
-	 * Set the double to n.
-	 * @param n the n to set
-	 */
-	public void setN(double n) {
-		this.n = n;
-	}
+  /**
+   * Set the double to n.
+   * 
+   * @param n the n to set
+   */
+  public void setN(double n) {
+    this.n = n;
+  }
 
-	/**
-	 * Return the double.
-	 * @return the g the double.
-	 */
-	public double getG() {
-		return g;
-	}
+  /**
+   * Return the double.
+   * 
+   * @return the g the double.
+   */
+  public double getG() {
+    return g;
+  }
 
-	/**
-	 * Set the double to g.
-	 * @param g the g to set
-	 */
-	public void setG(double g) {
-		this.g = g;
-	}
+  /**
+   * Set the double to g.
+   * 
+   * @param g the g to set
+   */
+  public void setG(double g) {
+    this.g = g;
+  }
 
-	/**
-	 * Return the String.
-	 * @return the id the String.
-	 */
-	public String getId() {
-		return id;
-	}
+  /**
+   * Return the String.
+   * 
+   * @return the id the String.
+   */
+  public String getId() {
+    return id;
+  }
 
-	/**
-	 * Set the String to id.
-	 * @param id the id to set
-	 */
-	public void setId(String id) {
-		this.id = id;
-	}
+  /**
+   * Set the String to id.
+   * 
+   * @param id the id to set
+   */
+  public void setId(String id) {
+    this.id = id;
+  }
 
-	/**
-	 * Return the String.
-	 * @return the classM the String.
-	 */
-	public String getClassM() {
-		return classM;
-	}
+  /**
+   * Return the String.
+   * 
+   * @return the classM the String.
+   */
+  public String getClassM() {
+    return classM;
+  }
 
-	/**
-	 * Set the String to classM.
-	 * @param classM the classM to set
-	 */
-	public void setClassM(String classM) {
-		this.classM = classM;
-	}
-
-	
+  /**
+   * Set the String to classM.
+   * 
+   * @param classM the classM to set
+   */
+  public void setClassM(String classM) {
+    this.classM = classM;
+  }
 
 }

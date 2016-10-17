@@ -112,12 +112,10 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
     super.setDegenerationsMap(new HashMap<String, Degeneration>());
 
     // Setting the defaut Degeneration
-    this.addDegeneration("Section", "PrescribedDegeneration",
-        this.getValidDegenerationMap("PrescribedDegeneration"));
+    this.addDegeneration("Section", "PrescribedDegeneration", this.getValidDegenerationMap("PrescribedDegeneration"));
 
     // setting the defaut Material
-    this.addMaterial("Material", "LinearElasticIsotropic",
-        this.getValidMaterialMap("LinearElasticIsotropic"));
+    this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
 
     // setting the default Material at default Degeneration
     this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
@@ -157,8 +155,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
   /** {@inheritDoc} */
   @Override
   protected ArrayList<Degeneration> getValidDegenerationsFromINSANE() {
-    ArrayList<Degeneration> degenerationsList = Degeneration
-        .getCombinables(this.getAnalysisModel());
+    ArrayList<Degeneration> degenerationsList = Degeneration.getCombinables(this.getAnalysisModel());
     return degenerationsList;
 
   }
@@ -229,8 +226,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
     if (instance.equals("PrescribedDegeneration")) {
       PrescribedDegeneration deg = new PrescribedDegeneration();
       deg.setOriginalLabel(label);
-      deg.setMaterial(
-          this.getMaterialsMap().get(((HashMap<String, Object>) values).get("MATERIAL")));
+      deg.setMaterial(this.getMaterialsMap().get(((HashMap<String, Object>) values).get("MATERIAL")));
 
       ((HashMap<String, Object>) values).remove("MATERIAL");
       ((HashMap<String, Object>) values).remove("DiscreteDataStructure");
@@ -242,8 +238,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
     if (instance.equals("PrescribedDegenerationWithEditor")) {
       PrescribedDegeneration deg = new PrescribedDegeneration();
       deg.setOriginalLabel(label);
-      deg.setMaterial(
-          this.getMaterialsMap().get(((HashMap<String, Object>) values).get("MATERIAL")));
+      deg.setMaterial(this.getMaterialsMap().get(((HashMap<String, Object>) values).get("MATERIAL")));
 
       HalfEdgeDataStructure data = ((HalfEdgeDataStructure) ((HashMap<String, Object>) values)
           .get("DiscreteDataStructure"));
@@ -251,30 +246,24 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
       ArrayList<MaterialPoint> matPoints = new ArrayList<MaterialPoint>();
 
       for (int i = 0; i < data.getFacesList().size(); i++) {
-        Face f = ((HalfEdgeDataStructure) ((HashMap<String, Object>) values)
-            .get("DiscreteDataStructure")).getFacesList().get(i);
+        Face f = ((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure"))
+            .getFacesList().get(i);
         MaterialPoint matPoint = new MaterialPoint();
         matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("materialLabel")));
         matPoint.setPoint((IPoint3d) f.getValue("point"));
-        matPoint.setVolume((Double) f.getValue("dz"), (Double) f.getValue("dy"),
-            (Double) f.getValue("dx"));
+        matPoint.setVolume((Double) f.getValue("dz"), (Double) f.getValue("dy"), (Double) f.getValue("dx"));
         matPoints.add(matPoint);
 
       }
       deg.setMaterialPoints(matPoints);
 
-      data.getVerticesList().get(0).setValue("AREA",
-          ((HashMap<String, Object>) values).get("AREA"));
+      data.getVerticesList().get(0).setValue("AREA", ((HashMap<String, Object>) values).get("AREA"));
       data.getVerticesList().get(0).setValue("PRODUCT_OF_INERTIA_YZ",
           ((HashMap<String, Object>) values).get("PRODUCT_OF_INERTIA_YZ"));
-      data.getVerticesList().get(0).setValue("INERTIA_X",
-          ((HashMap<String, Object>) values).get("INERTIA_X"));
-      data.getVerticesList().get(0).setValue("INERTIA_y",
-          ((HashMap<String, Object>) values).get("INERTIA_y"));
-      data.getVerticesList().get(0).setValue("INERTIA_Z",
-          ((HashMap<String, Object>) values).get("INERTIA_Z"));
-      data.getVerticesList().get(0).setValue("Centroid",
-          ((HashMap<String, Object>) values).get("Centroid"));
+      data.getVerticesList().get(0).setValue("INERTIA_X", ((HashMap<String, Object>) values).get("INERTIA_X"));
+      data.getVerticesList().get(0).setValue("INERTIA_y", ((HashMap<String, Object>) values).get("INERTIA_y"));
+      data.getVerticesList().get(0).setValue("INERTIA_Z", ((HashMap<String, Object>) values).get("INERTIA_Z"));
+      data.getVerticesList().get(0).setValue("Centroid", ((HashMap<String, Object>) values).get("Centroid"));
 
       this.getDegenerationsDataStructureMap().put(label, data);
 
@@ -299,8 +288,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
         MaterialPoint matPoint = new MaterialPoint();
         matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("materialLabel")));
         matPoint.setPoint((IPoint3d) f.getValue("point"));
-        matPoint.setVolume((Double) f.getValue("dx"), (Double) f.getValue("dy"),
-            (Double) f.getValue("dz"));
+        matPoint.setVolume((Double) f.getValue("dx"), (Double) f.getValue("dy"), (Double) f.getValue("dz"));
         matPoints.add(matPoint);
       }
 
@@ -347,8 +335,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
     double fy = domainDiscretizedGeoProp.getFormFactorY();
     double fx = domainDiscretizedGeoProp.getFormFactorZ();
 
-    double dA = (Double) data.getFacesList().get(0).getValue("dx")
-        * (Double) data.getFacesList().get(0).getValue("dy");
+    double dA = (Double) data.getFacesList().get(0).getValue("dx") * (Double) data.getFacesList().get(0).getValue("dy");
     double auxQy = 0.0;
     double auxQx = 0.0;
 
@@ -412,8 +399,8 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 
       } else {
         map = new HashMap<String, Double>();
-        map.put("MATERIAL_POINTS", Double
-            .parseDouble("" + this.getDegenerationsMap().get(key).getMaterialPoints().size()));
+        map.put("MATERIAL_POINTS",
+            Double.parseDouble("" + this.getDegenerationsMap().get(key).getMaterialPoints().size()));
       }
     }
 
@@ -430,8 +417,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
    * @param value the value
    */
   public void setDegenerationValues(String label, String key, double value) {
-    ((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setDegenerationValues2(key,
-        value);
+    ((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setDegenerationValues2(key, value);
   }
 
   /**
@@ -456,8 +442,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
   @Override
   public void setMaterialAtDegeneration(String label, String instance, String mat) {
     if (instance.equals("PrescribedDegeneration")) {
-      ((PrescribedDegeneration) this.getDegenerationsMap().get(label))
-          .setMaterial(this.getMaterialsMap().get(mat));
+      ((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setMaterial(this.getMaterialsMap().get(mat));
     }
   }
 
@@ -560,8 +545,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
         }
 
         try {
-          preDisplacements
-              .addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
+          preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
         } catch (NullPointerException e) {
           preDisplacements.addPointValue(0.0);
         }
@@ -603,20 +587,17 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
       element.setShape(new LinearCubic1DCart());
       /*****************************************/
       element.setConstitutiveModel(super.getConstitutiveModel());
-      element.addDegeneration(
-          (Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")));
+      element.addDegeneration((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")));
 
       /*****************************************/
-      if (!model.getDegenerationsList().contains(
-          (Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))) {
+      if (!model.getDegenerationsList()
+          .contains((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))) {
         model.add((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")));
       }
 
       if (!model.getMaterialsList()
-          .contains(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-              .getMaterial())) {
-        model.add(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-            .getMaterial());
+          .contains(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial())) {
+        model.add(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial());
       }
 
       if (!model.getConstitutiveModelsList().contains(super.getConstitutiveModel())) {
@@ -660,15 +641,13 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
         }
 
         try {
-          preDisplacementsI.addPointValue(
-              (Double) edge.getVStart().getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
+          preDisplacementsI.addPointValue((Double) edge.getVStart().getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
         } catch (NullPointerException e) {
           preDisplacementsI.addPointValue(0.0);
         }
 
         try {
-          preDisplacementsF.addPointValue(
-              (Double) edge.getVEnd().getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
+          preDisplacementsF.addPointValue((Double) edge.getVEnd().getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
         } catch (NullPointerException e) {
           preDisplacementsF.addPointValue(0.0);
         }
@@ -705,8 +684,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
       keysNodal.addAll(loading.getNodalLoads().keySet());
       HashMap<Node, PointValues> mapNodal = new HashMap<Node, PointValues>();
       for (int j = 0; j < loading.getNodalLoads().keySet().size(); j++) {
-        mapNodal.put(model.getNode(keysNodal.get(j)),
-            loading.getNodalLoads().get(keysNodal.get(j)));
+        mapNodal.put(model.getNode(keysNodal.get(j)), loading.getNodalLoads().get(keysNodal.get(j)));
       }
       newLoading.setNodalValues(mapNodal);
 
@@ -766,8 +744,8 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
           InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
 
           iniEqLoad.setElement(model.getElement(keysIniEq.get(j).split("-")[0].trim()));
-          iniEqLoad.setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[0].trim()))
-              .getIncidence().get(0).getLabel());
+          iniEqLoad
+              .setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[0].trim())).getIncidence().get(0).getLabel());
           iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
 
           arrayIniEq.add(iniEqLoad);
@@ -777,8 +755,8 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
           InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
 
           iniEqLoad.setElement(model.getElement(keysIniEq.get(j).split("-")[0].trim()));
-          iniEqLoad.setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[0].trim()))
-              .getIncidence().get(1).getLabel());
+          iniEqLoad
+              .setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[0].trim())).getIncidence().get(1).getLabel());
           iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
 
           arrayIniEq.add(iniEqLoad);
@@ -793,8 +771,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 
       for (int j = 0; j < loading.getTemperature().keySet().size(); j++) {
 
-        DoublePointValues tempLoad = new DoublePointValues(
-            loading.getTemperature().get(keysTemp.get(j)));
+        DoublePointValues tempLoad = new DoublePointValues(loading.getTemperature().get(keysTemp.get(j)));
 
         newLoading.setElmThermalLoad(model.getElement(keysTemp.get(j)), tempLoad);
 
@@ -872,38 +849,34 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
       if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))) == null) {
         a++;
       } else {
-        if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-            .getMaterial() == null) {
+        if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial() == null) {
           b++;
         }
 
-        if (this.getAnalysisModel() instanceof PlaneFrame
-            || this.getAnalysisModel() instanceof PlaneTruss
-            || this.getAnalysisModel() instanceof SpaceFrame
-            || this.getAnalysisModel() instanceof SpaceTruss) {
+        if (this.getAnalysisModel() instanceof PlaneFrame || this.getAnalysisModel() instanceof PlaneTruss
+            || this.getAnalysisModel() instanceof SpaceFrame || this.getAnalysisModel() instanceof SpaceTruss) {
           if ((Degeneration) super.getDegenerationsMap()
               .get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-                .getDegenerationValues().get(Degeneration.AREA) == 0.0) {
+            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues()
+                .get(Degeneration.AREA) == 0.0) {
               c++;
             }
           }
         }
 
-        if (this.getAnalysisModel() instanceof PlaneFrame
-            || this.getAnalysisModel() instanceof Beam) {
+        if (this.getAnalysisModel() instanceof PlaneFrame || this.getAnalysisModel() instanceof Beam) {
           if ((Degeneration) super.getDegenerationsMap()
               .get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-                .getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
+            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues()
+                .get(Degeneration.INERTIA_Z) == 0.0) {
               d++;
             }
           }
         } else if (this.getAnalysisModel() instanceof Grid) {
           if ((Degeneration) super.getDegenerationsMap()
               .get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-                .getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
+            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues()
+                .get(Degeneration.INERTIA_X) == 0.0
                 || ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
                     .getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
               d++;
@@ -912,8 +885,8 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
         } else if (this.getAnalysisModel() instanceof SpaceFrame) {
           if ((Degeneration) super.getDegenerationsMap()
               .get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-                .getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
+            if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues()
+                .get(Degeneration.INERTIA_X) == 0.0
                 || ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
                     .getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0
                 || ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
@@ -923,19 +896,16 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
           }
         }
 
-        if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-            .getMaterial() != null) {
-          if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-              .getMaterial().getMaterialValues(Material.THERMAL_COEFF) == 0.0
-              && (edgesWithTemp.contains(edge.getId()))) {
+        if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial() != null) {
+          if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial()
+              .getMaterialValues(Material.THERMAL_COEFF) == 0.0 && (edgesWithTemp.contains(edge.getId()))) {
             e++;
           }
         }
         if ((Degeneration) super.getDegenerationsMap()
             .get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-          if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-              .getDegenerationValues().get(Degeneration.HEIGHT) == 0.0
-              && (edgesWithTemp.contains(edge.getId()))) {
+          if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues()
+              .get(Degeneration.HEIGHT) == 0.0 && (edgesWithTemp.contains(edge.getId()))) {
             f++;
           }
         }

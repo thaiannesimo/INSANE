@@ -23,62 +23,67 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.parser.transcriptor.modeldata;
 
 /**
  * A class that represents the type of model element ANSYS.
+ * 
  * @author Igor Silva & Samuel Penna
  * @since 14/12/2011
  */
 
 public class ElementTypeTranscription {
 
-	private String id;
-	private String typeET;
-	
-	/**
-	 * The constructor of this class.
-	 * @param id id
-	 * @param tipo type
-	 */
-	public ElementTypeTranscription(String id, String tipo) {
-		super();
-		this.id = id;
-		this.typeET = tipo;
-	}
+  private String id;
+  private String typeET;
 
-	/**
-	 * Return the String.
-	 * @return the id the String.
-	 */
-	public String getId() {
-		return id;
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param id id
+   * @param tipo type
+   */
+  public ElementTypeTranscription(String id, String tipo) {
+    super();
+    this.id = id;
+    this.typeET = tipo;
+  }
 
-	/**
-	 * Set the String to id.
-	 * @param id the id to set
-	 */
-	public void setId(String id) {
-		this.id = id;
-	}
+  /**
+   * Return the String.
+   * 
+   * @return the id the String.
+   */
+  public String getId() {
+    return id;
+  }
 
-	/**
-	 * Return the String.
-	 * @return the typeET the String.
-	 */
-	public String getTypeET() {
-		return typeET;
-	}
+  /**
+   * Set the String to id.
+   * 
+   * @param id the id to set
+   */
+  public void setId(String id) {
+    this.id = id;
+  }
 
-	/**
-	 * Set the String to typeET.
-	 * @param typeET the typeET to set
-	 */
-	public void setTypeET(String typeET) {
-		this.typeET = typeET;
-	}
-	
-	
-	
+  /**
+   * Return the String.
+   * 
+   * @return the typeET the String.
+   */
+  public String getTypeET() {
+    return typeET;
+  }
+
+  /**
+   * Set the String to typeET.
+   * 
+   * @param typeET the typeET to set
+   */
+  public void setTypeET(String typeET) {
+    this.typeET = typeET;
+  }
+
 }
