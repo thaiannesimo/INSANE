@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -32,40 +33,40 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 /**
  * This class represents the cancel command for JOGL.
  * 
- * @author Vilela, Carlos Henrique Belem, Penna, Samuel & Pitangueira, Roque  
- *         
+ * @author Vilela, Carlos Henrique Belem, Penna, Samuel & Pitangueira, Roque
+ * 
  * @since March 2007
  * @version 29/12/2008
  */
 public class CancelCommand implements Command {
 
-	private InternalInterface intFrame;
-	private DrawingArea da;
+  private InternalInterface intFrame;
+  private DrawingArea da;
 
-	/**
-	 * Cancel all commands and sets the cursor to the selection mode.
-	 * 
-	 * @param parent The parent InternalInterface
-	 */
-	public CancelCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.da = ((IView) intFrame.getView()).getDrawingArea();
-	}
+  /**
+   * Cancel all commands and sets the cursor to the selection mode.
+   * 
+   * @param parent The parent InternalInterface
+   */
+  public CancelCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.da = ((IView) intFrame.getView()).getDrawingArea();
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		da.removeAllCommands();
-		da.setWheelCommand(new ZoomWheelCommand(intFrame));
-		da.setMouseWheelDraggedCmd(new MoveMouseCommand(intFrame));
-		da.setCursor();
-		da.display();
-	}
+  /** {@inheritDoc} */
+  public void execute() {
+    da.removeAllCommands();
+    da.setWheelCommand(new ZoomWheelCommand(intFrame));
+    da.setMouseWheelDraggedCmd(new MoveMouseCommand(intFrame));
+    da.setCursor();
+    da.display();
+  }
 
-	/** Impossible to redo - Not implemented. */
-	public void redo() {
-	}
+  /** Impossible to redo - Not implemented. */
+  public void redo() {
+  }
 
-	/** Impossible to undo - Not implemented. */
-	public void undo() {
-	}
+  /** Impossible to undo - Not implemented. */
+  public void undo() {
+  }
 }

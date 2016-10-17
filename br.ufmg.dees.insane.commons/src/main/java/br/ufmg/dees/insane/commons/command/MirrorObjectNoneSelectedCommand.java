@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -33,38 +34,41 @@ import javax.swing.JOptionPane;
 
 /**
  * A command to mirror objects.
+ * 
  * @author Nassrrlh, Jale
  * @since 03/02/2012
  */
 public class MirrorObjectNoneSelectedCommand implements Command {
 
-	private InternalInterface			intFrame;
-	private ResourceBundle				bundle;
+  private InternalInterface intFrame;
+  private ResourceBundle bundle;
 
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
-	 */
-	public MirrorObjectNoneSelectedCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceGeo
+   */
+  public MirrorObjectNoneSelectedCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL",
+        intFrame.getOwner().getLocale());
+  }
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdSelect"), "Info", 1);
-	}
-	
-	/** The undo method. */
-	public void undo() {
-		
-	}
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdSelect"), "Info", 1);
+  }
 
-	/** The redo method. */
-	public void redo() {
-		
-	}
-	
+  /** The undo method. */
+  public void undo() {
+
+  }
+
+  /** The redo method. */
+  public void redo() {
+
+  }
+
 }

@@ -39,89 +39,84 @@ import java.awt.Shape;
  *
  */
 public class XMarkDraw extends Draw {
-	
-	private IPoint3d center;
-	private double size;
-	private LineDraw l1;
-	private LineDraw l2;
-	private LineDraw l3;
-	private LineDraw l4;
-	private LineDraw l5;
-	private LineDraw l6;
 
+  private IPoint3d center;
+  private double size;
+  private LineDraw l1;
+  private LineDraw l2;
+  private LineDraw l3;
+  private LineDraw l4;
+  private LineDraw l5;
+  private LineDraw l6;
 
-	
-	/**
-	 * @param p 
-	 * @param s 
-	 */
-	public XMarkDraw(IPoint3d p, double s) {
-		this.center = p;
-		this.size = s;
-		
-		IPoint3d p1 = new IPoint3d(center.getX() + size * 0.707, center.getY() + size * 0.707, center.getZ());
-		IPoint3d p2 = new IPoint3d(center.getX() + size * 0.707, center.getY() - size * 0.707, center.getZ());
-		IPoint3d p3 = new IPoint3d(center.getX() - size * 0.707, center.getY() + size * 0.707, center.getZ());
-		IPoint3d p4 = new IPoint3d(center.getX() - size * 0.707, center.getY() - size * 0.707, center.getZ());
-		IPoint3d p5 = new IPoint3d(center.getX(), center.getY(), center.getZ() + size);
-		IPoint3d p6 = new IPoint3d(center.getX(), center.getY(), center.getZ() - size);
+  /**
+   * @param p
+   * @param s
+   */
+  public XMarkDraw(IPoint3d p, double s) {
+    this.center = p;
+    this.size = s;
 
-		l1 = new LineDraw(center, p1);
-		l2 = new LineDraw(center, p2);
-		l3 = new LineDraw(center, p3);
-		l4 = new LineDraw(center, p4);
-		l5 = new LineDraw(center, p5);
-		l6 = new LineDraw(center, p6);
+    IPoint3d p1 = new IPoint3d(center.getX() + size * 0.707, center.getY() + size * 0.707, center.getZ());
+    IPoint3d p2 = new IPoint3d(center.getX() + size * 0.707, center.getY() - size * 0.707, center.getZ());
+    IPoint3d p3 = new IPoint3d(center.getX() - size * 0.707, center.getY() + size * 0.707, center.getZ());
+    IPoint3d p4 = new IPoint3d(center.getX() - size * 0.707, center.getY() - size * 0.707, center.getZ());
+    IPoint3d p5 = new IPoint3d(center.getX(), center.getY(), center.getZ() + size);
+    IPoint3d p6 = new IPoint3d(center.getX(), center.getY(), center.getZ() - size);
 
+    l1 = new LineDraw(center, p1);
+    l2 = new LineDraw(center, p2);
+    l3 = new LineDraw(center, p3);
+    l4 = new LineDraw(center, p4);
+    l5 = new LineDraw(center, p5);
+    l6 = new LineDraw(center, p6);
 
-	}	
-	
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void draw(GL2 gl) {
-		
-		l1.draw(gl);
-		l2.draw(gl);
-		l3.draw(gl);
-		l4.draw(gl);
-		l5.draw(gl);
-		l6.draw(gl);
+  /** {@inheritDoc} */
+  @Override
+  public void draw(GL2 gl) {
 
-		
-	}
+    l1.draw(gl);
+    l2.draw(gl);
+    l3.draw(gl);
+    l4.draw(gl);
+    l5.draw(gl);
+    l6.draw(gl);
 
-	
-	
-	/** {@inheritDoc}
-	 * @param loc  
-	 */
+  }
 
-	public void setLocation(Point loc) {
+  /**
+   * {@inheritDoc}
+   * 
+   * @param loc
+   */
 
-	}
+  public void setLocation(Point loc) {
 
-	/** {@inheritDoc} */
-	public Point getLocation() {
-		return null;
-	}
+  }
 
-	/** {@inheritDoc} */
-	public Shape getRotatedBounds() {
-		return null;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public Rectangle getBounds() {
-		return null;
-	}
+  /** {@inheritDoc} */
+  public Point getLocation() {
+    return null;
+  }
 
-	/**
-	 * @param args 
-	 */
-	public static void main(String[] args) {
+  /** {@inheritDoc} */
+  public Shape getRotatedBounds() {
+    return null;
+  }
 
-	}
+  /** {@inheritDoc} */
+  @Override
+  public Rectangle getBounds() {
+    return null;
+  }
+
+  /**
+   * @param args
+   */
+  public static void main(String[] args) {
+
+  }
 
 }

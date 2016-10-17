@@ -356,8 +356,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener {
       intFrame.getView().getDrawingArea().display();
     } catch (Exception exc) {
       String msg = bundle.getString("dlgAlertMsg2");
-      JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"),
-          JOptionPane.INFORMATION_MESSAGE);
+      JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
       txtfCoordX.requestFocus();
     }
   }

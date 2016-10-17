@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -34,66 +35,70 @@ import javax.swing.JInternalFrame;
 
 /**
  * This is a class to set the rotation about the X axis (adapted for OpenGL).
+ * 
  * @author Carlos Belem, Samuel Penna, Roque Pitangueira
  * @since 21 july 2009
  */
 public class SetRotationZCommand implements Command {
 
-	private InternalInterface parent;
+  private InternalInterface parent;
 
-	/**
-	 * The constructor.
-	 * @param parent The JFrame parent.
-	 */
-	public SetRotationZCommand(JInternalFrame parent) {
-		this.parent = (InternalInterface) parent;
-	}
+  /**
+   * The constructor.
+   * 
+   * @param parent The JFrame parent.
+   */
+  public SetRotationZCommand(JInternalFrame parent) {
+    this.parent = (InternalInterface) parent;
+  }
 
-	/**
-	 * The default constructor.
-	 */
-	public SetRotationZCommand() {
+  /**
+   * The default constructor.
+   */
+  public SetRotationZCommand() {
 
-	}
+  }
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		RotationInZ rotation1 = new RotationInZ(((IView) parent.getView()).getViewState().getAngleStep());
-		((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(rotation1);
-		
-		Matrix4f thisRot = new Matrix4f(((IView) parent.getView()).getViewState().getGeoTransform().getMatrix());
-		((IView) parent.getView()).getDrawingArea().setThisRot(thisRot);
-		((IView) parent.getView()).getDrawingArea().display();
-	}
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    RotationInZ rotation1 = new RotationInZ(((IView) parent.getView()).getViewState().getAngleStep());
+    ((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(rotation1);
 
-	/**
-	 * Impossible to undo - Not implemented.
-	 */
-	public void undo() {
-	}
+    Matrix4f thisRot = new Matrix4f(((IView) parent.getView()).getViewState().getGeoTransform().getMatrix());
+    ((IView) parent.getView()).getDrawingArea().setThisRot(thisRot);
+    ((IView) parent.getView()).getDrawingArea().display();
+  }
 
-	/**
-	 * Impossible to redo - Not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to undo - Not implemented.
+   */
+  public void undo() {
+  }
 
-	/**
-	 * Gets the parent InternalInterface of the command.
-	 * @return return the parent InternalInterface of the command
-	 */
-	public InternalInterface getParent() {
-		return parent;
-	}
+  /**
+   * Impossible to redo - Not implemented.
+   */
+  public void redo() {
+  }
 
-	/**
-	 * Sets the parent InternalInterface of the command.
-	 * @param parent The parent InternalInterface to be set
-	 */
-	public void setParent(InternalInterface parent) {
-		this.parent = parent;
-	}
+  /**
+   * Gets the parent InternalInterface of the command.
+   * 
+   * @return return the parent InternalInterface of the command
+   */
+  public InternalInterface getParent() {
+    return parent;
+  }
+
+  /**
+   * Sets the parent InternalInterface of the command.
+   * 
+   * @param parent The parent InternalInterface to be set
+   */
+  public void setParent(InternalInterface parent) {
+    this.parent = parent;
+  }
 
 }

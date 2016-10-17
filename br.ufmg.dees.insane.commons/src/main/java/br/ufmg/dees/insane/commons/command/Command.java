@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 /**
@@ -30,18 +31,18 @@ package br.ufmg.dees.insane.commons.command;
  */
 public interface Command {
 
-    /**
-     * The execute method of the Command design pattern.
-     */
-    public void execute();
+  /**
+   * The execute method of the Command design pattern.
+   */
+  public void execute();
 
-    /**
-     * The undo method of the Command design pattern.
-     */
-    public void undo();
+  /**
+   * The undo method of the Command design pattern.
+   */
+  public void undo();
 
-    /**
-     * The redo method of the Command design pattern.
-     */
-    public void redo();
+  /**
+   * The redo method of the Command design pattern.
+   */
+  public void redo();
 }

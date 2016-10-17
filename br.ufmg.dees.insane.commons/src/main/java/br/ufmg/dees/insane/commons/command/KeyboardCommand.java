@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -31,45 +32,49 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import java.util.ResourceBundle;
 
 /**
- *@author Vilela, Carlos Henrique Belem, Penna, Samuel & Pitangueira, Roque & Fonseca, Flavio
+ * @author Vilela, Carlos Henrique Belem, Penna, Samuel & Pitangueira, Roque &
+ *         Fonseca, Flavio
  * @since november 2008
  */
 public class KeyboardCommand implements Command {
-	
-    private InternalInterface intFrame;
-    private InsaneInterface parent;
-    
-    /** Creates new KeyboardCommand.
-     * @param parent The parent InternalInterface
-	 */
-    public KeyboardCommand(InsaneInterface parent) {
-    	this.parent = parent;
-    }  
-    
-	/** {@inheritDoc} */
-    public void execute() {
 
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull", parent.getLocale());
-    	intFrame = parent.getActiveInternalFrame();
+  private InternalInterface intFrame;
+  private InsaneInterface parent;
 
-		if (intFrame != null) {
-			if (intFrame.isKeyboardOn()) {
-				intFrame.setKeyboardState(false);
-				parent.addOutputText(bundle.getString("cmKeyboard1"));
-			} else {
-				intFrame.setKeyboardState(true);
-				parent.addOutputText(bundle.getString("cmKeyboard2"));
-			}
-			parent.getStatusBar().setStateButtons();
-		}    	
+  /**
+   * Creates new KeyboardCommand.
+   * 
+   * @param parent The parent InternalInterface
+   */
+  public KeyboardCommand(InsaneInterface parent) {
+    this.parent = parent;
+  }
+
+  /** {@inheritDoc} */
+  public void execute() {
+
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull",
+        parent.getLocale());
+    intFrame = parent.getActiveInternalFrame();
+
+    if (intFrame != null) {
+      if (intFrame.isKeyboardOn()) {
+        intFrame.setKeyboardState(false);
+        parent.addOutputText(bundle.getString("cmKeyboard1"));
+      } else {
+        intFrame.setKeyboardState(true);
+        parent.addOutputText(bundle.getString("cmKeyboard2"));
+      }
+      parent.getStatusBar().setStateButtons();
     }
-    
-	/** {@inheritDoc} */	
-    public void undo() {
-    }
-	
-	/** {@inheritDoc} */	
-    public void redo() {
-    }
-    
+  }
+
+  /** {@inheritDoc} */
+  public void undo() {
+  }
+
+  /** {@inheritDoc} */
+  public void redo() {
+  }
+
 }

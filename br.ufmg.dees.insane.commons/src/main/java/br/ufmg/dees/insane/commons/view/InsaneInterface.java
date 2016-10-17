@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.view;
 
 import br.ufmg.dees.insane.commons.CmdCheckBoxMenu;
@@ -199,8 +200,7 @@ public class InsaneInterface extends Interface {
     this.setFonts();
     this.setTitle("INSANE " + InsaneProperties.getVersion());
     this.setResizable(true);
-    this.setSize(Toolkit.getDefaultToolkit().getScreenSize().width,
-        Toolkit.getDefaultToolkit().getScreenSize().height);
+    this.setSize(Toolkit.getDefaultToolkit().getScreenSize().width, Toolkit.getDefaultToolkit().getScreenSize().height);
     this.setExtendedState(Frame.MAXIMIZED_BOTH);
 
     this.getContentPane().setLayout(new BorderLayout());
@@ -307,8 +307,8 @@ public class InsaneInterface extends Interface {
       setDesktopPane();
     }
     super.addInternalFrame(intFrame);
-    ImageIcon ico = new ImageIcon(((InsaneInternalInterface) intFrame).getInternalFrameIcon()
-        .getScaledInstance(16, 16, Image.SCALE_DEFAULT));
+    ImageIcon ico = new ImageIcon(
+        ((InsaneInternalInterface) intFrame).getInternalFrameIcon().getScaledInstance(16, 16, Image.SCALE_DEFAULT));
     intFrame.setFrameIcon(ico);
   }
 
@@ -524,7 +524,7 @@ public class InsaneInterface extends Interface {
     itemSave.setText(bundle.getString("itmSave"));
     itemSaveAs.setText(bundle.getString("itmSaveAs"));
     itemAnsysToInsaneFiles.setText(bundle.getString("itemAnsysToInsaneFiles"));
-   // itemAbaqusToInsaneFiles.setText(bundle.getString("itemAbaqusToInsaneFiles"));
+    // itemAbaqusToInsaneFiles.setText(bundle.getString("itemAbaqusToInsaneFiles"));
     itemMeshlessnodes.setText(bundle.getString("itemMeshlessnodes"));
     itemLoadPostpXMLFile.setText(bundle.getString("itmLoadPostpXMLFiles"));
     itemOpenLinearAnalysisResults.setText(bundle.getString("itmOpenLinearAnalysisResults"));

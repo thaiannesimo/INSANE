@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -31,50 +32,48 @@ import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 
 /**
  * Command that makes only the edges visible.
+ * 
  * @author Debora Cordeiro
  *
  */
 public class ShowFacesCommand implements Command {
-	
-	private InternalInterface parent;
-		
-	/**
-	 * The constructor.
-	 * @param parent the InternalInterface
-	 */
-	public ShowFacesCommand(InternalInterface parent) {
-		this.parent = parent;
-		
 
-	}
+  private InternalInterface parent;
 
-	/**
-	 * Sets the {@link FaceVisualizable} true, and the other ones false.
-	 */
-	public void execute() {
-		
-			if ((((IView) parent.getView()).getViewState()).getFaceVisualizable().isOn()) {
-				(((IView) parent.getView()).getViewState()).getFaceVisualizable().setIsOn(false);
-			} else {
-				(((IView) parent.getView()).getViewState()).getFaceVisualizable().setIsOn(true);
-			}
-				
-			((IView) parent.getView()).getDrawingArea().recompose();	
-		}
-		
-		
-	/** {@inheritDoc} */
-	public void redo() {
-		// TODO Auto-generated method stub
-		
-	}
+  /**
+   * The constructor.
+   * 
+   * @param parent the InternalInterface
+   */
+  public ShowFacesCommand(InternalInterface parent) {
+    this.parent = parent;
 
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
-		// TODO Auto-generated method stub
-		
-	}
+  /**
+   * Sets the {@link FaceVisualizable} true, and the other ones false.
+   */
+  public void execute() {
+
+    if ((((IView) parent.getView()).getViewState()).getFaceVisualizable().isOn()) {
+      (((IView) parent.getView()).getViewState()).getFaceVisualizable().setIsOn(false);
+    } else {
+      (((IView) parent.getView()).getViewState()).getFaceVisualizable().setIsOn(true);
+    }
+
+    ((IView) parent.getView()).getDrawingArea().recompose();
+  }
+
+  /** {@inheritDoc} */
+  public void redo() {
+    // TODO Auto-generated method stub
+
+  }
+
+  /** {@inheritDoc} */
+  public void undo() {
+    // TODO Auto-generated method stub
+
+  }
 
 }
-

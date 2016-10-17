@@ -57,260 +57,260 @@ import javax.swing.border.TitledBorder;
 
 /**
  * A dialog to input a point.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 21 out 2008
  */
 public class DrawVertexDialog extends JDialog implements ActionListener {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	// fields
-	private DecimalField fieldForX;
-	private DecimalField fieldForY;
-	private DecimalField fieldForZ;
+  // fields
+  private DecimalField fieldForX;
+  private DecimalField fieldForY;
+  private DecimalField fieldForZ;
 
-	// labels
-	private JLabel labelX;
-	private JLabel labelY;
-	private JLabel labelZ;
+  // labels
+  private JLabel labelX;
+  private JLabel labelY;
+  private JLabel labelZ;
 
-	// buttons
-	private JButton okButton;
-	private JButton closeButton;
+  // buttons
+  private JButton okButton;
+  private JButton closeButton;
 
-	// panel
-	private JPanel panel;
+  // panel
+  private JPanel panel;
 
-	private InternalInterface intFrame;
-	private HalfEdgeDataStructure dataStructure;
-	private Controller controller;
-	private DrawingArea da;
-	private ViewState state;
-	private ResourceBundle bundle;
+  private InternalInterface intFrame;
+  private HalfEdgeDataStructure dataStructure;
+  private Controller controller;
+  private DrawingArea da;
+  private ViewState state;
+  private ResourceBundle bundle;
 
-	private IPoint3d coords;
+  private IPoint3d coords;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent the parent
-	 * @param modal the modal
-	 */
-	public DrawVertexDialog(InternalInterface parent, boolean modal) {
-		super(parent.getOwner(), modal);
-		this.intFrame = parent;
-		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-		this.controller = (Controller) ((IView) parent.getView()).getController();
-		this.da = (DrawingArea) ((IView) parent.getView()).getDrawingArea();
-		this.state = ((IView) this.intFrame.getView()).getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		initComponents();
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent the parent
+   * @param modal the modal
+   */
+  public DrawVertexDialog(InternalInterface parent, boolean modal) {
+    super(parent.getOwner(), modal);
+    this.intFrame = parent;
+    this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
+    this.controller = (Controller) ((IView) parent.getView()).getController();
+    this.da = (DrawingArea) ((IView) parent.getView()).getDrawingArea();
+    this.state = ((IView) this.intFrame.getView()).getViewState();
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL",
+        intFrame.getOwner().getLocale());
+    initComponents();
+  }
 
-	/**
-	 * Initializes the components of the dialog.
-	 * 
-	 */
-	public void initComponents() {
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
+  /**
+   * Initializes the components of the dialog.
+   * 
+   */
+  public void initComponents() {
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
 
-		this.setSize(new Dimension(150, 220));
-		this.setPreferredSize(new Dimension(120, 220));
-		this.setMaximumSize(new Dimension(120, 220));
-		this.setMinimumSize(new Dimension(120, 220));
+    this.setSize(new Dimension(150, 220));
+    this.setPreferredSize(new Dimension(120, 220));
+    this.setMaximumSize(new Dimension(120, 220));
+    this.setMinimumSize(new Dimension(120, 220));
 
-		this.setResizable(false);
-		this.setTitle(bundle.getString("dlgDVTitle"));
-		this.setLocationRelativeTo(this.intFrame.getOwner());
-		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    this.setResizable(false);
+    this.setTitle(bundle.getString("dlgDVTitle"));
+    this.setLocationRelativeTo(this.intFrame.getOwner());
+    setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
-		getContentPane().setLayout(null);
+    getContentPane().setLayout(null);
 
-		// panel
-		panel = new JPanel();
-		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDVCoords"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panel.setBounds(10, 5, 128, 180);
-		getContentPane().add(panel);
+    // panel
+    panel = new JPanel();
+    panel.setLayout(null);
+    panel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDVCoords"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panel.setBounds(10, 5, 128, 180);
+    getContentPane().add(panel);
 
-		// labels
-		// X
-		labelX = new JLabel();
-		labelX.setText("X");
-		labelX.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(labelX);
-		labelX.setBounds(25, 18, 30, 25);
-		// Y
-		labelY = new JLabel();
-		labelY.setText("Y");
-		labelY.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(labelY);
-		labelY.setBounds(25, 48, 30, 25);
-		// Z
-		labelZ = new JLabel();
-		labelZ.setText("Z");
-		labelZ.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(labelZ);
-		labelZ.setBounds(25, 78, 30, 25);
+    // labels
+    // X
+    labelX = new JLabel();
+    labelX.setText("X");
+    labelX.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(labelX);
+    labelX.setBounds(25, 18, 30, 25);
+    // Y
+    labelY = new JLabel();
+    labelY.setText("Y");
+    labelY.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(labelY);
+    labelY.setBounds(25, 48, 30, 25);
+    // Z
+    labelZ = new JLabel();
+    labelZ.setText("Z");
+    labelZ.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(labelZ);
+    labelZ.setBounds(25, 78, 30, 25);
 
-		// fields
-		// X
-		fieldForX = new DecimalField();
-		fieldForX.setText("0.0");
-		fieldForX.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(fieldForX);
-		fieldForX.setBounds(55, 18, 50, 25);
-		fieldForX.addFocusListener(new FocusListener() {
+    // fields
+    // X
+    fieldForX = new DecimalField();
+    fieldForX.setText("0.0");
+    fieldForX.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(fieldForX);
+    fieldForX.setBounds(55, 18, 50, 25);
+    fieldForX.addFocusListener(new FocusListener() {
 
-			public void focusGained(FocusEvent e) {
-				fieldForX.setSelectionStart(0);
-				fieldForX.setSelectionEnd(fieldForX.getText().length());
-			}
+      public void focusGained(FocusEvent e) {
+        fieldForX.setSelectionStart(0);
+        fieldForX.setSelectionEnd(fieldForX.getText().length());
+      }
 
-			public void focusLost(FocusEvent e) {
-				// TODO Auto-generated method stub
-				
-			}
-			
-		});
-		// Y
-		fieldForY = new DecimalField();
-		fieldForY.setText("0.0");
-		fieldForY.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(fieldForY);
-		fieldForY.setBounds(55, 48, 50, 25);
-		fieldForY.addFocusListener(new FocusListener() {
+      public void focusLost(FocusEvent e) {
+        // TODO Auto-generated method stub
 
-			public void focusGained(FocusEvent e) {
-				fieldForY.setSelectionStart(0);
-				fieldForY.setSelectionEnd(fieldForY.getText().length());
-			}
+      }
 
-			public void focusLost(FocusEvent e) {
-				// TODO Auto-generated method stub
-				
-			}
-			
-		});
-		// Z
-		fieldForZ = new DecimalField();
-		fieldForZ.setText("0.0");
-		if (state.isZLocked()) {
-			fieldForZ.setText("" + state.getZ());
-		}
-		fieldForZ.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(fieldForZ);
-		fieldForZ.setBounds(55, 78, 50, 25);
-		fieldForZ.addFocusListener(new FocusListener() {
+    });
+    // Y
+    fieldForY = new DecimalField();
+    fieldForY.setText("0.0");
+    fieldForY.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(fieldForY);
+    fieldForY.setBounds(55, 48, 50, 25);
+    fieldForY.addFocusListener(new FocusListener() {
 
-			public void focusGained(FocusEvent e) {
-				fieldForZ.setSelectionStart(0);
-				fieldForZ.setSelectionEnd(fieldForZ.getText().length());
-			}
+      public void focusGained(FocusEvent e) {
+        fieldForY.setSelectionStart(0);
+        fieldForY.setSelectionEnd(fieldForY.getText().length());
+      }
 
-			public void focusLost(FocusEvent e) {
-				// TODO Auto-generated method stub
-				
-			}
-			
-		});
+      public void focusLost(FocusEvent e) {
+        // TODO Auto-generated method stub
 
-		// ok button
-		okButton = new JButton();
+      }
 
-		okButton.setText(bundle.getString("dlgDMAddV"));
-		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(okButton);
-		okButton.setBounds(15, 115, 100, 25);
-		okButton.addActionListener(new ActionListener() {
+    });
+    // Z
+    fieldForZ = new DecimalField();
+    fieldForZ.setText("0.0");
+    if (state.isZLocked()) {
+      fieldForZ.setText("" + state.getZ());
+    }
+    fieldForZ.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(fieldForZ);
+    fieldForZ.setBounds(55, 78, 50, 25);
+    fieldForZ.addFocusListener(new FocusListener() {
 
-			public void actionPerformed(ActionEvent event) {
-				boolean ac = false;
-				double x, y, z;
-				x = 0;
-				y = 0;
-				z = 0;
-				try {
-					x = Double.parseDouble(fieldForX.getText());
-					y = Double.parseDouble(fieldForY.getText());
-					z = Double.parseDouble(fieldForZ.getText());
-					ac = true;
-				} catch (NumberFormatException nfe) {
-					ac = false;
-				}
+      public void focusGained(FocusEvent e) {
+        fieldForZ.setSelectionStart(0);
+        fieldForZ.setSelectionEnd(fieldForZ.getText().length());
+      }
 
+      public void focusLost(FocusEvent e) {
+        // TODO Auto-generated method stub
 
-				if (ac) {
-					coords = new IPoint3d(x, y, z);
+      }
 
-					if (dataStructure.getVerticesList().size() == 0) {
-						InitHEDS opMVFS = new InitHEDS(dataStructure);
-						opMVFS.addVertex(coords);
-						controller.setModel(dataStructure);
-					} else {
-						if (dataStructure.getFacesList().size() != 0) {
-							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
-								dataStructure.getFacesList().removeFirst();
-							}	
-						}
-						ConstructVertex opMV = new ConstructVertex(dataStructure);
-						opMV.addVertex(coords);
-						controller.setModel(dataStructure);
-					}
+    });
 
-					fieldForX.setText("0.0");
-					fieldForY.setText("0.0");
-					fieldForZ.setText("0.0");
-					if (state.isZLocked()) {
-						fieldForZ.setText("" + state.getZ());
-					}
-					fieldForX.repaint();
-					fieldForY.repaint();
-					fieldForZ.repaint();
+    // ok button
+    okButton = new JButton();
 
-					da.recompose();
-					da.display();
-					ac = false;
-				} else {
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgDVError1"),
-							bundle.getString("dlgDVError"), 2);
-				}
+    okButton.setText(bundle.getString("dlgDMAddV"));
+    okButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(okButton);
+    okButton.setBounds(15, 115, 100, 25);
+    okButton.addActionListener(new ActionListener() {
 
-			}
-		});
-		getRootPane().setDefaultButton(okButton);
+      public void actionPerformed(ActionEvent event) {
+        boolean ac = false;
+        double x, y, z;
+        x = 0;
+        y = 0;
+        z = 0;
+        try {
+          x = Double.parseDouble(fieldForX.getText());
+          y = Double.parseDouble(fieldForY.getText());
+          z = Double.parseDouble(fieldForZ.getText());
+          ac = true;
+        } catch (NumberFormatException nfe) {
+          ac = false;
+        }
 
-		// close button
-		closeButton = new JButton();
-		closeButton.setText(bundle.getString("dlgClose"));
-		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(closeButton);
-		closeButton.setBounds(15, 145, 100, 25);
-		closeButton.addActionListener(new ActionListener() {
+        if (ac) {
+          coords = new IPoint3d(x, y, z);
 
-			public void actionPerformed(ActionEvent event) {
-				close();
-			}
-		});
+          if (dataStructure.getVerticesList().size() == 0) {
+            InitHEDS opMVFS = new InitHEDS(dataStructure);
+            opMVFS.addVertex(coords);
+            controller.setModel(dataStructure);
+          } else {
+            if (dataStructure.getFacesList().size() != 0) {
+              if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+                dataStructure.getFacesList().removeFirst();
+              }
+            }
+            ConstructVertex opMV = new ConstructVertex(dataStructure);
+            opMV.addVertex(coords);
+            controller.setModel(dataStructure);
+          }
 
+          fieldForX.setText("0.0");
+          fieldForY.setText("0.0");
+          fieldForZ.setText("0.0");
+          if (state.isZLocked()) {
+            fieldForZ.setText("" + state.getZ());
+          }
+          fieldForX.repaint();
+          fieldForY.repaint();
+          fieldForZ.repaint();
 
-		//panel.updateUI();
+          da.recompose();
+          da.display();
+          ac = false;
+        } else {
+          JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDVError1"), bundle.getString("dlgDVError"), 2);
+        }
 
-	} // end of initComponents
+      }
+    });
+    getRootPane().setDefaultButton(okButton);
 
-	/**
-	 * The method disposes this dialog.
-	 */
-	private void close() {
-		this.dispose();
-	}
+    // close button
+    closeButton = new JButton();
+    closeButton.setText(bundle.getString("dlgClose"));
+    closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(closeButton);
+    closeButton.setBounds(15, 145, 100, 25);
+    closeButton.addActionListener(new ActionListener() {
 
-	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
+      public void actionPerformed(ActionEvent event) {
+        close();
+      }
+    });
 
-	}
+    // panel.updateUI();
+
+  } // end of initComponents
+
+  /**
+   * The method disposes this dialog.
+   */
+  private void close() {
+    this.dispose();
+  }
+
+  /** {@inheritDoc} */
+  public void actionPerformed(ActionEvent e) {
+    // TODO Auto-generated method stub
+
+  }
 
 } // end

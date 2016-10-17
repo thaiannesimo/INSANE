@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 /**
@@ -31,16 +32,18 @@ package br.ufmg.dees.insane.commons.command;
  */
 public interface CommandHolder {
 
-    /**
-     * The setCommand method of the Command design pattern.
-     * @param cmd The Command to be set
-     */
-    public void setCommand(Command cmd);
+  /**
+   * The setCommand method of the Command design pattern.
+   * 
+   * @param cmd The Command to be set
+   */
+  public void setCommand(Command cmd);
 
-    /**
-     * The getCommand method of the Command design pattern.
-     * @return The Command held
-     */
-    public Command getCommand();
+  /**
+   * The getCommand method of the Command design pattern.
+   * 
+   * @return The Command held
+   */
+  public Command getCommand();
 
 }

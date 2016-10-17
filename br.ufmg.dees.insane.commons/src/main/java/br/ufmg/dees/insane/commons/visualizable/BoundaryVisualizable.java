@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.visualizable;
 
 import java.awt.Color;
@@ -32,196 +33,197 @@ import java.io.Serializable;
 /**
  * A class representing the visualization properties.
  * 
- * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque & Penna, Samuel. 
+ * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque
+ *         & Penna, Samuel.
  * @since 2009
  */
 public class BoundaryVisualizable implements Visualizable, Serializable {
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
 
-	private Color color;
-	private String label;
-	private Color labelColor;
-	private String labelFontType;
-	private int labelSize;
-	private byte labelStyle;
-	private boolean isLabelOn;
-	private boolean isOn;
-	private float width;
-	private byte labelPlace;
-	private boolean isSelectable;
+  private Color color;
+  private String label;
+  private Color labelColor;
+  private String labelFontType;
+  private int labelSize;
+  private byte labelStyle;
+  private boolean isLabelOn;
+  private boolean isOn;
+  private float width;
+  private byte labelPlace;
+  private boolean isSelectable;
 
-	/**
-	 * The Constructor method for this class.
-	 */
-	public BoundaryVisualizable() {
-		setDefault();
-	}
+  /**
+   * The Constructor method for this class.
+   */
+  public BoundaryVisualizable() {
+    setDefault();
+  }
 
-	/** {@inheritDoc} */
-	public void setDefault() {
-		color = Color.GREEN;
-		label = "";
-		labelColor = Color.GREEN;
-		labelFontType = "Arial";
-		labelSize = 10;
-		labelStyle = Font.PLAIN;
-		isLabelOn = false;
-		isOn = true;
-		width = 5.0f;
-		isSelectable = true;
-	}
+  /** {@inheritDoc} */
+  public void setDefault() {
+    color = Color.GREEN;
+    label = "";
+    labelColor = Color.GREEN;
+    labelFontType = "Arial";
+    labelSize = 10;
+    labelStyle = Font.PLAIN;
+    isLabelOn = false;
+    isOn = true;
+    width = 5.0f;
+    isSelectable = true;
+  }
 
-	/** {@inheritDoc} */
-	
-	public Color getColor() {
-		return color;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
-	
-	public void setColor(Color color) {
-		this.color = color;
-	}
+  public Color getColor() {
+    return color;
+  }
 
-	/** {@inheritDoc} */
-	
-	public String getLabel() {
-		return label;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
-	
-	public void setLabel(String label) {
-		this.label = label;
-	}
+  public void setColor(Color color) {
+    this.color = color;
+  }
 
-	/** {@inheritDoc} */
-	
-	public Color getLabelColor() {
-		return labelColor;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
-	
-	public void setLabelColor(Color labelColor) {
-		this.labelColor = labelColor;
-	}
+  public String getLabel() {
+    return label;
+  }
 
-	/** {@inheritDoc} */
-	
-	public String getLabelFontType() {
-		return labelFontType;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
-	
-	public void setLabelFontType(String labelFontType) {
-		this.labelFontType = labelFontType;
-	}
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-	/** {@inheritDoc} */
-	
-	public int getLabelSize() {
-		return labelSize;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
-	
-	public void setLabelSize(int labelSize) {
-		this.labelSize = labelSize;
-	}
+  public Color getLabelColor() {
+    return labelColor;
+  }
 
-	/** {@inheritDoc} */
-	
-	public byte getLabelStyle() {
-		return labelStyle;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
-	
-	public void setLabelStyle(byte labelStyle) {
-		this.labelStyle = labelStyle;
-	}
+  public void setLabelColor(Color labelColor) {
+    this.labelColor = labelColor;
+  }
 
-	/** {@inheritDoc} */
-	
-	public boolean isLabelOn() {
-		return isLabelOn;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
-	
-	public void setLabelOn(boolean isLabelOn) {
-		this.isLabelOn = isLabelOn;
-	}
+  public String getLabelFontType() {
+    return labelFontType;
+  }
 
-	/** {@inheritDoc} */
-	
-	public boolean isOn() {
-		return isOn;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
-	
-	public void setIsOn(boolean isOn) {
-		this.isOn = isOn;
-	}
+  public void setLabelFontType(String labelFontType) {
+    this.labelFontType = labelFontType;
+  }
 
-	/**
-	 * Gets the width of the edge.
-	 * 
-	 * @return The width of the edge
-	 */
-	public float getWidth() {
-		return width;
-	}
+  /** {@inheritDoc} */
 
-	/**
-	 * Sets the width of the edge.
-	 * 
-	 * @param width The width of the edge
-	 */
-	public void setWidth(float width) {
-		this.width = width;
-	}
+  public int getLabelSize() {
+    return labelSize;
+  }
 
-	/**
-	 * The method return if an edges is select or not.
-	 * 
-	 * @return true or false
-	 */
-	public boolean isSelectable() {
-		return isSelectable;
-	}
+  /** {@inheritDoc} */
 
-	/**
-	 * The method sets if this entity is selected or not.
-	 * 
-	 * @param isSelectable The select variable.
-	 */
-	public void setSelectable(boolean isSelectable) {
-		this.isSelectable = isSelectable;
-	}
+  public void setLabelSize(int labelSize) {
+    this.labelSize = labelSize;
+  }
 
-	/**
-	 * The method return the label place.
-	 * 
-	 * @return the label place.
-	 */
-	public byte getLabelPlace() {
-		return labelPlace;
-	}
+  /** {@inheritDoc} */
 
-	/**
-	 * The method sets the label place.
-	 * 
-	 * @param labelPlace The label place.
-	 */
-	public void setLabelPlace(byte labelPlace) {
-		this.labelPlace = labelPlace;
-	}
+  public byte getLabelStyle() {
+    return labelStyle;
+  }
+
+  /** {@inheritDoc} */
+
+  public void setLabelStyle(byte labelStyle) {
+    this.labelStyle = labelStyle;
+  }
+
+  /** {@inheritDoc} */
+
+  public boolean isLabelOn() {
+    return isLabelOn;
+  }
+
+  /** {@inheritDoc} */
+
+  public void setLabelOn(boolean isLabelOn) {
+    this.isLabelOn = isLabelOn;
+  }
+
+  /** {@inheritDoc} */
+
+  public boolean isOn() {
+    return isOn;
+  }
+
+  /** {@inheritDoc} */
+
+  public void setIsOn(boolean isOn) {
+    this.isOn = isOn;
+  }
+
+  /**
+   * Gets the width of the edge.
+   * 
+   * @return The width of the edge
+   */
+  public float getWidth() {
+    return width;
+  }
+
+  /**
+   * Sets the width of the edge.
+   * 
+   * @param width The width of the edge
+   */
+  public void setWidth(float width) {
+    this.width = width;
+  }
+
+  /**
+   * The method return if an edges is select or not.
+   * 
+   * @return true or false
+   */
+  public boolean isSelectable() {
+    return isSelectable;
+  }
+
+  /**
+   * The method sets if this entity is selected or not.
+   * 
+   * @param isSelectable The select variable.
+   */
+  public void setSelectable(boolean isSelectable) {
+    this.isSelectable = isSelectable;
+  }
+
+  /**
+   * The method return the label place.
+   * 
+   * @return the label place.
+   */
+  public byte getLabelPlace() {
+    return labelPlace;
+  }
+
+  /**
+   * The method sets the label place.
+   * 
+   * @param labelPlace The label place.
+   */
+  public void setLabelPlace(byte labelPlace) {
+    this.labelPlace = labelPlace;
+  }
 
 }

@@ -23,51 +23,53 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.dialogs.AxisSettingsDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
-
 /**
  * A command to open the Axis Settings dialog.
+ * 
  * @author Carlos Belem
  * @since 5 August 2009
- *  
+ * 
  */
 public class AxisSettingsCommand implements Command {
 
-	private InternalInterface parent;
+  private InternalInterface parent;
 
-	/**
-	 * The constructor. 
-	 * @param parent The InternalInterfaceCrossSection
-	 */
-	public AxisSettingsCommand(InternalInterface parent) {
-		this.parent = parent;
-	
-	}
-	
-	/**
-	 *The execute method for this command. It calls the dialog box.
-	 */
-	public void execute() {
-		
-		AxisSettingsDialog dlg = new AxisSettingsDialog(parent);
-		dlg.setVisible(true);	
-			
-	}
+  /**
+   * The constructor.
+   * 
+   * @param parent The InternalInterfaceCrossSection
+   */
+  public AxisSettingsCommand(InternalInterface parent) {
+    this.parent = parent;
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * The execute method for this command. It calls the dialog box.
+   */
+  public void execute() {
+
+    AxisSettingsDialog dlg = new AxisSettingsDialog(parent);
+    dlg.setVisible(true);
+
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

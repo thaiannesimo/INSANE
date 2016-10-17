@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.visualizable;
 
 import com.jogamp.opengl.util.gl2.GLUT;
@@ -34,277 +35,297 @@ import java.util.ArrayList;
 
 /**
  * A class representing the visualization properties.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since October 2007
  */
 public class DegenerationVisualizable implements Visualizable, Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private Color color;
-	private String label;
-	private Color labelColor;
-	private String labelFontType;
-	private int labelSize;
-	private byte labelStyle;
-	private boolean isLabelOn;
-	private boolean isOn;
-	private byte labelPlace;
-	private boolean isCoordsOn;
-	private boolean isMeshOn;
-	private boolean isSelectable;
-	private byte markType;
-	private int markSize;
-	private ArrayList<Object> invisibleList;
-	private int fontOpenGL;
+  private Color color;
+  private String label;
+  private Color labelColor;
+  private String labelFontType;
+  private int labelSize;
+  private byte labelStyle;
+  private boolean isLabelOn;
+  private boolean isOn;
+  private byte labelPlace;
+  private boolean isCoordsOn;
+  private boolean isMeshOn;
+  private boolean isSelectable;
+  private byte markType;
+  private int markSize;
+  private ArrayList<Object> invisibleList;
+  private int fontOpenGL;
 
-	/**
-	 * The class constructor.
-	 */
-	public DegenerationVisualizable() {
-		setDefault(); 
-	}
+  /**
+   * The class constructor.
+   */
+  public DegenerationVisualizable() {
+    setDefault();
+  }
 
-	/** {@inheritDoc} */
-	
-	public void setDefault() {
-		color = Color.WHITE;
-		label = "";
-		labelColor = Color.RED;
-		labelFontType = "Arial";
-		labelSize = 10;
-		labelStyle = Font.PLAIN;
-		isLabelOn = false;
-		isOn = false;
-		labelPlace = (byte) 1;
-		isCoordsOn = false;
-		isMeshOn = false;
-		invisibleList = new ArrayList<Object>();
-		isSelectable = true;
-		markType = (byte) 1;
-		markSize = 10;
-		fontOpenGL = GLUT.BITMAP_HELVETICA_12;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
-	
-	public Color getColor() {
-		return color;
-	}
+  public void setDefault() {
+    color = Color.WHITE;
+    label = "";
+    labelColor = Color.RED;
+    labelFontType = "Arial";
+    labelSize = 10;
+    labelStyle = Font.PLAIN;
+    isLabelOn = false;
+    isOn = false;
+    labelPlace = (byte) 1;
+    isCoordsOn = false;
+    isMeshOn = false;
+    invisibleList = new ArrayList<Object>();
+    isSelectable = true;
+    markType = (byte) 1;
+    markSize = 10;
+    fontOpenGL = GLUT.BITMAP_HELVETICA_12;
+  }
 
-	/** {@inheritDoc} */
-	
-	public void setColor(Color color) {
-		this.color = color;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
-	
-	public String getLabel() {
-		return label;
-	}
+  public Color getColor() {
+    return color;
+  }
 
-	/** {@inheritDoc} */
-	
-	public void setLabel(String label) {
-		this.label = label;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
-	
-	public Color getLabelColor() {
-		return labelColor;
-	}
+  public void setColor(Color color) {
+    this.color = color;
+  }
 
-	/** {@inheritDoc} */
-	
-	public void setLabelColor(Color labelColor) {
-		this.labelColor = labelColor;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
-	
-	public String getLabelFontType() {
-		return labelFontType;
-	}
+  public String getLabel() {
+    return label;
+  }
 
-	/** {@inheritDoc} */
-	
-	public void setLabelFontType(String labelFontType) {
-		this.labelFontType = labelFontType;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
-	
-	public int getLabelSize() {
-		return labelSize;
-	}
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-	/** {@inheritDoc} */
-	
-	public void setLabelSize(int labelSize) {
-		this.labelSize = labelSize;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
-	
-	public byte getLabelStyle() {
-		return labelStyle;
-	}
+  public Color getLabelColor() {
+    return labelColor;
+  }
 
-	/** {@inheritDoc} */
-	
-	public void setLabelStyle(byte labelStyle) {
-		this.labelStyle = labelStyle;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
-	
-	public boolean isLabelOn() {
-		return isLabelOn;
-	}
+  public void setLabelColor(Color labelColor) {
+    this.labelColor = labelColor;
+  }
 
-	/** {@inheritDoc} */
-	
-	public void setLabelOn(boolean isLabelOn) {
-		this.isLabelOn = isLabelOn;
-	}
-	/** {@inheritDoc} */
-	
-	public boolean isOn() {
-		return isOn;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
-	
-	public void setIsOn(boolean isOn) {
-		this.isOn = isOn;
-	}
+  public String getLabelFontType() {
+    return labelFontType;
+  }
 
-	/**
-	 * Gets the view state of the coordinates.
-	 * @return true if visible or false if not
-	 */
-	public boolean isCoordsOn() {
-		return isCoordsOn;
-	}
+  /** {@inheritDoc} */
 
-	/**
-	 * Sets the view state of the coordinates.
-	 * @param isCoordsOn True if visible or false if not
-	 */
-	public void setCoordsOn(boolean isCoordsOn) {
-		this.isCoordsOn = isCoordsOn;
-	}
+  public void setLabelFontType(String labelFontType) {
+    this.labelFontType = labelFontType;
+  }
 
-	/**
-	 * Gets the view state of the mesh.
-	 * @return true if visible or false if not
-	 */
-	public boolean isMeshOn() {
-		return isMeshOn;
-	}
+  /** {@inheritDoc} */
 
-	/**
-	 * Sets the view state of the mesh.
-	 * @param isMeshOn True if visible or false if not
-	 */
-	public void setMeshOn(boolean isMeshOn) {
-		this.isMeshOn = isMeshOn;
-	}
+  public int getLabelSize() {
+    return labelSize;
+  }
 
-	/**
-	 * Gets the type of the mark that represents the degeneration.
-	 * @return The type of the mark that represents the degeneration
-	 */
-	public byte getMarkType() {
-		return markType;
-	}
+  /** {@inheritDoc} */
 
-	/**
-	 * Sets the type of the mark that represents the degeneration.
-	 * @param markType The type of the mark that represents the degeneration.
-	 */
-	public void setMarkType(byte markType) {
-		this.markType = markType;
-	}
+  public void setLabelSize(int labelSize) {
+    this.labelSize = labelSize;
+  }
 
-	/**
-	 * Gets the size of the mark that represents the degeneration.
-	 * @return The size of the mark that represents the degeneration
-	 */
-	public int getMarkSize() {
-		return markSize;
-	}
+  /** {@inheritDoc} */
 
-	/**
-	 * Sets the size of the mark that represents the degeneration.
-	 * @param markSize The mark size
-	 */
-	public void setMarkSize(int markSize) {
-		this.markSize = markSize;
-	}
+  public byte getLabelStyle() {
+    return labelStyle;
+  }
 
-	/**
-	 * Gets the location of the label.
-	 * @return The location of the label
-	 */
-	public byte getLabelPlace() {
-		return labelPlace;
-	}
+  /** {@inheritDoc} */
 
-	/**
-	 * Sets the location of the label.
-	 * @param labelPlace The location of the label
-	 */
-	public void setLabelPlace(byte labelPlace) {
-		this.labelPlace = labelPlace;
-	}
+  public void setLabelStyle(byte labelStyle) {
+    this.labelStyle = labelStyle;
+  }
 
-	/**
-	 * Gets the select state.
-	 * @return true if selected
-	 */
-	public boolean isSelectable() {
-		return isSelectable;
-	}
+  /** {@inheritDoc} */
 
-	/**
-	 * Sets the select state.
-	 * @param isSelectable True if selected or false if not
-	 */
-	public void setSelectable(boolean isSelectable) {
-		this.isSelectable = isSelectable;
-	}
+  public boolean isLabelOn() {
+    return isLabelOn;
+  }
 
-	/**The method return the getInvisibleList.
-	 * @return the invisibleList
-	 */
-	public ArrayList<Object> getInvisibleList() {
-		return invisibleList;
-	}
+  /** {@inheritDoc} */
 
-	/**The method sets the ArrayList.
-	 * @param invisibleList the invisibleList to set
-	 */
-	public void setInvisibleList(ArrayList<Object> invisibleList) {
-		this.invisibleList = invisibleList;
-	}
+  public void setLabelOn(boolean isLabelOn) {
+    this.isLabelOn = isLabelOn;
+  }
 
-	/**
-	 * Return the int.
-	 * @return the fontOpenGL the int.
-	 */
-	public int getFontOpenGL() {
-		return fontOpenGL;
-	}
+  /** {@inheritDoc} */
 
-	/**
-	 * Set the int to fontOpenGL.
-	 * @param fontOpenGL the fontOpenGL to set
-	 */
-	public void setFontOpenGL(int fontOpenGL) {
-		this.fontOpenGL = fontOpenGL;
-	}
+  public boolean isOn() {
+    return isOn;
+  }
+
+  /** {@inheritDoc} */
+
+  public void setIsOn(boolean isOn) {
+    this.isOn = isOn;
+  }
+
+  /**
+   * Gets the view state of the coordinates.
+   * 
+   * @return true if visible or false if not
+   */
+  public boolean isCoordsOn() {
+    return isCoordsOn;
+  }
+
+  /**
+   * Sets the view state of the coordinates.
+   * 
+   * @param isCoordsOn True if visible or false if not
+   */
+  public void setCoordsOn(boolean isCoordsOn) {
+    this.isCoordsOn = isCoordsOn;
+  }
+
+  /**
+   * Gets the view state of the mesh.
+   * 
+   * @return true if visible or false if not
+   */
+  public boolean isMeshOn() {
+    return isMeshOn;
+  }
+
+  /**
+   * Sets the view state of the mesh.
+   * 
+   * @param isMeshOn True if visible or false if not
+   */
+  public void setMeshOn(boolean isMeshOn) {
+    this.isMeshOn = isMeshOn;
+  }
+
+  /**
+   * Gets the type of the mark that represents the degeneration.
+   * 
+   * @return The type of the mark that represents the degeneration
+   */
+  public byte getMarkType() {
+    return markType;
+  }
+
+  /**
+   * Sets the type of the mark that represents the degeneration.
+   * 
+   * @param markType The type of the mark that represents the degeneration.
+   */
+  public void setMarkType(byte markType) {
+    this.markType = markType;
+  }
+
+  /**
+   * Gets the size of the mark that represents the degeneration.
+   * 
+   * @return The size of the mark that represents the degeneration
+   */
+  public int getMarkSize() {
+    return markSize;
+  }
+
+  /**
+   * Sets the size of the mark that represents the degeneration.
+   * 
+   * @param markSize The mark size
+   */
+  public void setMarkSize(int markSize) {
+    this.markSize = markSize;
+  }
+
+  /**
+   * Gets the location of the label.
+   * 
+   * @return The location of the label
+   */
+  public byte getLabelPlace() {
+    return labelPlace;
+  }
+
+  /**
+   * Sets the location of the label.
+   * 
+   * @param labelPlace The location of the label
+   */
+  public void setLabelPlace(byte labelPlace) {
+    this.labelPlace = labelPlace;
+  }
+
+  /**
+   * Gets the select state.
+   * 
+   * @return true if selected
+   */
+  public boolean isSelectable() {
+    return isSelectable;
+  }
+
+  /**
+   * Sets the select state.
+   * 
+   * @param isSelectable True if selected or false if not
+   */
+  public void setSelectable(boolean isSelectable) {
+    this.isSelectable = isSelectable;
+  }
+
+  /**
+   * The method return the getInvisibleList.
+   * 
+   * @return the invisibleList
+   */
+  public ArrayList<Object> getInvisibleList() {
+    return invisibleList;
+  }
+
+  /**
+   * The method sets the ArrayList.
+   * 
+   * @param invisibleList the invisibleList to set
+   */
+  public void setInvisibleList(ArrayList<Object> invisibleList) {
+    this.invisibleList = invisibleList;
+  }
+
+  /**
+   * Return the int.
+   * 
+   * @return the fontOpenGL the int.
+   */
+  public int getFontOpenGL() {
+    return fontOpenGL;
+  }
+
+  /**
+   * Set the int to fontOpenGL.
+   * 
+   * @param fontOpenGL the fontOpenGL to set
+   */
+  public void setFontOpenGL(int fontOpenGL) {
+    this.fontOpenGL = fontOpenGL;
+  }
 
 }

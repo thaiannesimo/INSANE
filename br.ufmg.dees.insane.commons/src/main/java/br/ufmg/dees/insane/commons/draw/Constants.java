@@ -23,8 +23,8 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.commons.draw;
 
+package br.ufmg.dees.insane.commons.draw;
 
 /**
  * A collection of constants generally used for positioning and orienting
@@ -35,15 +35,15 @@ package br.ufmg.dees.insane.commons.draw;
  */
 public interface Constants {
 
-    public static final int HORIZONTAL = 0;
-    public static final int VERTICAL   = 1;
-    public static final int NORTH = 2;
-    public static final int SOUTH = 3;
-    public static final int EAST = 4;
-    public static final int WEST = 5;
-    public static final int NORTH_EAST = 6;
-    public static final int NORTH_WEST = 7;
-    public static final int SOUTH_EAST = 8;
-    public static final int SOUTH_WEST = 9;
+  public static final int HORIZONTAL = 0;
+  public static final int VERTICAL = 1;
+  public static final int NORTH = 2;
+  public static final int SOUTH = 3;
+  public static final int EAST = 4;
+  public static final int WEST = 5;
+  public static final int NORTH_EAST = 6;
+  public static final int NORTH_WEST = 7;
+  public static final int SOUTH_EAST = 8;
+  public static final int SOUTH_WEST = 9;
 
 }

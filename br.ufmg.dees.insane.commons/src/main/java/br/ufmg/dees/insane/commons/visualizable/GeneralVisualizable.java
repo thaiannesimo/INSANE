@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.visualizable;
 
 import java.awt.Color;
@@ -38,229 +39,273 @@ import java.util.ArrayList;
  */
 public class GeneralVisualizable implements Visualizable, Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private Color color;
-	private String label;
-	private Color labelColor;
-	private Color selectColor;
-	private String labelFontType;
-	private int labelSize;
-	private byte labelStyle;
-	private boolean isLabelOn;
-	private boolean isOn;
-	private boolean isSelectable;
-	private ArrayList<Object> invisibleList;
-	private double drawUnit;
-	private String keyValue;
-	
-	/**
-	 * Return the String.
-	 * @return the keyValue the String.
-	 */
-	public String getKeyValue() {
-		return keyValue;
-	}
+  private Color color;
+  private String label;
+  private Color labelColor;
+  private Color selectColor;
+  private String labelFontType;
+  private int labelSize;
+  private byte labelStyle;
+  private boolean isLabelOn;
+  private boolean isOn;
+  private boolean isSelectable;
+  private ArrayList<Object> invisibleList;
+  private double drawUnit;
+  private String keyValue;
 
-	/**
-	 * Set the String to keyValue.
-	 * @param keyValue the keyValue to set
-	 */
-	public void setKeyValue(String keyValue) {
-		this.keyValue = keyValue;
-	}
+  /**
+   * Return the String.
+   * 
+   * @return the keyValue the String.
+   */
+  public String getKeyValue() {
+    return keyValue;
+  }
 
-	/**
-	 * The Constructor method for this class.
-	 */
-	public GeneralVisualizable() {
-		setDefault();
-	}
+  /**
+   * Set the String to keyValue.
+   * 
+   * @param keyValue the keyValue to set
+   */
+  public void setKeyValue(String keyValue) {
+    this.keyValue = keyValue;
+  }
 
-	/** {@inheritDoc} */
-	
-	public void setDefault() {
-		selectColor = Color.YELLOW;
-		color = Color.RED;
-		label = "";
-		labelColor = Color.RED;
-		labelFontType = "Arial";
-		labelSize = 10;
-		labelStyle = Font.PLAIN;
-		isLabelOn = false;
-		isOn = true;
-		isSelectable = true;
-		invisibleList = new ArrayList<Object>();
-	}
+  /**
+   * The Constructor method for this class.
+   */
+  public GeneralVisualizable() {
+    setDefault();
+  }
 
-	/**The method return the getColor.
-	 * @return the color
-	 */
-	public Color getColor() {
-		return color;
-	}
+  /** {@inheritDoc} */
 
-	/**The method sets the Color.
-	 * @param color the color to set
-	 */
-	public void setColor(Color color) {
-		this.color = color;
-	}
+  public void setDefault() {
+    selectColor = Color.YELLOW;
+    color = Color.RED;
+    label = "";
+    labelColor = Color.RED;
+    labelFontType = "Arial";
+    labelSize = 10;
+    labelStyle = Font.PLAIN;
+    isLabelOn = false;
+    isOn = true;
+    isSelectable = true;
+    invisibleList = new ArrayList<Object>();
+  }
 
-	/**
-	 * @return the selectColor
-	 */
-	public Color getSelectColor() {
-		return selectColor;
-	}
+  /**
+   * The method return the getColor.
+   * 
+   * @return the color
+   */
+  public Color getColor() {
+    return color;
+  }
 
-	/**
-	 * @param selectColor the selectColor to set
-	 */
-	public void setSelectColor(Color selectColor) {
-		this.selectColor = selectColor;
-	}
+  /**
+   * The method sets the Color.
+   * 
+   * @param color the color to set
+   */
+  public void setColor(Color color) {
+    this.color = color;
+  }
 
-	/**The method return the getLabel.
-	 * @return the label
-	 */
-	public String getLabel() {
-		return label;
-	}
+  /**
+   * @return the selectColor
+   */
+  public Color getSelectColor() {
+    return selectColor;
+  }
 
-	/**The method sets the String.
-	 * @param label the label to set
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+  /**
+   * @param selectColor the selectColor to set
+   */
+  public void setSelectColor(Color selectColor) {
+    this.selectColor = selectColor;
+  }
 
-	/**The method return the getLabelColor.
-	 * @return the labelColor
-	 */
-	public Color getLabelColor() {
-		return labelColor;
-	}
+  /**
+   * The method return the getLabel.
+   * 
+   * @return the label
+   */
+  public String getLabel() {
+    return label;
+  }
 
-	/**The method sets the Color.
-	 * @param labelColor the labelColor to set
-	 */
-	public void setLabelColor(Color labelColor) {
-		this.labelColor = labelColor;
-	}
+  /**
+   * The method sets the String.
+   * 
+   * @param label the label to set
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-	/**The method return the getLabelFontType.
-	 * @return the labelFontType
-	 */
-	public String getLabelFontType() {
-		return labelFontType;
-	}
+  /**
+   * The method return the getLabelColor.
+   * 
+   * @return the labelColor
+   */
+  public Color getLabelColor() {
+    return labelColor;
+  }
 
-	/**The method sets the String.
-	 * @param labelFontType the labelFontType to set
-	 */
-	public void setLabelFontType(String labelFontType) {
-		this.labelFontType = labelFontType;
-	}
+  /**
+   * The method sets the Color.
+   * 
+   * @param labelColor the labelColor to set
+   */
+  public void setLabelColor(Color labelColor) {
+    this.labelColor = labelColor;
+  }
 
-	/**The method return the getLabelSize.
-	 * @return the labelSize
-	 */
-	public int getLabelSize() {
-		return labelSize;
-	}
+  /**
+   * The method return the getLabelFontType.
+   * 
+   * @return the labelFontType
+   */
+  public String getLabelFontType() {
+    return labelFontType;
+  }
 
-	/**The method sets the int.
-	 * @param labelSize the labelSize to set
-	 */
-	public void setLabelSize(int labelSize) {
-		this.labelSize = labelSize;
-	}
+  /**
+   * The method sets the String.
+   * 
+   * @param labelFontType the labelFontType to set
+   */
+  public void setLabelFontType(String labelFontType) {
+    this.labelFontType = labelFontType;
+  }
 
-	/**The method return the getLabelStyle.
-	 * @return the labelStyle
-	 */
-	public byte getLabelStyle() {
-		return labelStyle;
-	}
+  /**
+   * The method return the getLabelSize.
+   * 
+   * @return the labelSize
+   */
+  public int getLabelSize() {
+    return labelSize;
+  }
 
-	/**The method sets the byte.
-	 * @param labelStyle the labelStyle to set
-	 */
-	public void setLabelStyle(byte labelStyle) {
-		this.labelStyle = labelStyle;
-	}
+  /**
+   * The method sets the int.
+   * 
+   * @param labelSize the labelSize to set
+   */
+  public void setLabelSize(int labelSize) {
+    this.labelSize = labelSize;
+  }
 
-	/**The method return the isLabelOn.
-	 * @return the isLabelOn
-	 */
-	public boolean isLabelOn() {
-		return isLabelOn;
-	}
+  /**
+   * The method return the getLabelStyle.
+   * 
+   * @return the labelStyle
+   */
+  public byte getLabelStyle() {
+    return labelStyle;
+  }
 
-	/**The method sets the boolean.
-	 * @param isLabelOn the isLabelOn to set
-	 */
-	public void setLabelOn(boolean isLabelOn) {
-		this.isLabelOn = isLabelOn;
-	}
+  /**
+   * The method sets the byte.
+   * 
+   * @param labelStyle the labelStyle to set
+   */
+  public void setLabelStyle(byte labelStyle) {
+    this.labelStyle = labelStyle;
+  }
 
-	/**The method return the isOn.
-	 * @return the isOn
-	 */
-	public boolean isOn() {
-		return isOn;
-	}
+  /**
+   * The method return the isLabelOn.
+   * 
+   * @return the isLabelOn
+   */
+  public boolean isLabelOn() {
+    return isLabelOn;
+  }
 
-	/**The method sets the boolean.
-	 * @param isOn the isOn to set
-	 */
-	public void setIsOn(boolean isOn) {
-		this.isOn = isOn;
-	}
+  /**
+   * The method sets the boolean.
+   * 
+   * @param isLabelOn the isLabelOn to set
+   */
+  public void setLabelOn(boolean isLabelOn) {
+    this.isLabelOn = isLabelOn;
+  }
 
-	/**The method return the isSelectable.
-	 * @return the isSelectable
-	 */
-	public boolean isSelectable() {
-		return isSelectable;
-	}
+  /**
+   * The method return the isOn.
+   * 
+   * @return the isOn
+   */
+  public boolean isOn() {
+    return isOn;
+  }
 
-	/**The method sets the boolean.
-	 * @param isSelectable the isSelectable to set
-	 */
-	public void setSelectable(boolean isSelectable) {
-		this.isSelectable = isSelectable;
-	}
+  /**
+   * The method sets the boolean.
+   * 
+   * @param isOn the isOn to set
+   */
+  public void setIsOn(boolean isOn) {
+    this.isOn = isOn;
+  }
 
-	/**The method return the getInvisibleList.
-	 * @return the invisibleList
-	 */
-	public ArrayList<Object> getInvisibleList() {
-		return invisibleList;
-	}
+  /**
+   * The method return the isSelectable.
+   * 
+   * @return the isSelectable
+   */
+  public boolean isSelectable() {
+    return isSelectable;
+  }
 
-	/**The method sets the ArrayList.
-	 * @param invisibleList the invisibleList to set
-	 */
-	public void setInvisibleList(ArrayList<Object> invisibleList) {
-		this.invisibleList = invisibleList;
-	}
+  /**
+   * The method sets the boolean.
+   * 
+   * @param isSelectable the isSelectable to set
+   */
+  public void setSelectable(boolean isSelectable) {
+    this.isSelectable = isSelectable;
+  }
 
-	/**
-	 * Return the double.
-	 * @return the drawUnit the double.
-	 */
-	public double getDrawUnit() {
-		return drawUnit;
-	}
+  /**
+   * The method return the getInvisibleList.
+   * 
+   * @return the invisibleList
+   */
+  public ArrayList<Object> getInvisibleList() {
+    return invisibleList;
+  }
 
-	/**
-	 * Set the double to drawUnit.
-	 * @param drawUnit the drawUnit to set
-	 */
-	public void setDrawUnit(double drawUnit) {
-		this.drawUnit = drawUnit;
-	}
-	
+  /**
+   * The method sets the ArrayList.
+   * 
+   * @param invisibleList the invisibleList to set
+   */
+  public void setInvisibleList(ArrayList<Object> invisibleList) {
+    this.invisibleList = invisibleList;
+  }
+
+  /**
+   * Return the double.
+   * 
+   * @return the drawUnit the double.
+   */
+  public double getDrawUnit() {
+    return drawUnit;
+  }
+
+  /**
+   * Set the double to drawUnit.
+   * 
+   * @param drawUnit the drawUnit to set
+   */
+  public void setDrawUnit(double drawUnit) {
+    this.drawUnit = drawUnit;
+  }
+
 } // End Of This Class

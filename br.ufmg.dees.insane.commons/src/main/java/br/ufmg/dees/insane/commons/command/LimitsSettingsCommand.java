@@ -23,46 +23,51 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.dialogs.LimitsSettingsDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * This command allows the user to change the current limits of the drawing area.
+ * This command allows the user to change the current limits of the drawing
+ * area.
+ * 
  * @author Debora Cordeiro, Carlos Belem
  * @since 23 abr 2009
  */
 public class LimitsSettingsCommand implements Command {
 
-	private InternalInterface parent;
+  private InternalInterface parent;
 
-	/**
-	 * The constructor.
-	 * @param parent the InternalInterfaceCrossSection
-	 */
-	public LimitsSettingsCommand(InternalInterface parent) {
-		this.parent = parent;
+  /**
+   * The constructor.
+   * 
+   * @param parent the InternalInterfaceCrossSection
+   */
+  public LimitsSettingsCommand(InternalInterface parent) {
+    this.parent = parent;
 
-	}
-	/**
-	 * Calls the Set Limits dialog.
-	 */	
-	public void execute() {
-		LimitsSettingsDialog dlg = new LimitsSettingsDialog(parent, false);
-		dlg.setVisible(true);
-	}
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+  /**
+   * Calls the Set Limits dialog.
+   */
+  public void execute() {
+    LimitsSettingsDialog dlg = new LimitsSettingsDialog(parent, false);
+    dlg.setVisible(true);
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

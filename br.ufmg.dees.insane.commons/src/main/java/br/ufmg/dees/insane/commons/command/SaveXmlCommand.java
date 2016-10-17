@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.dialogs.XmlDialog;
@@ -45,163 +46,163 @@ import java.nio.file.Path;
 
 public class SaveXmlCommand implements Command, Runnable {
 
-	private InsaneInternalInterface parent;
+  private InsaneInternalInterface parent;
 
-	private String extension;
-	private HEDSPersistence p;
-	private int returnVal;
+  private String extension;
+  private HEDSPersistence p;
+  private int returnVal;
 
-	/**
-	 * the {@link Constructor#}.
-	 * 
-	 * @param parent the internal interface
-	 * @param extension the interface corresponding extension
-	 */
-	public SaveXmlCommand(InsaneInternalInterface parent, String extension) {
-		this.parent = parent;
-		this.extension = extension;
-	}
+  /**
+   * the {@link Constructor#}.
+   * 
+   * @param parent the internal interface
+   * @param extension the interface corresponding extension
+   */
+  public SaveXmlCommand(InsaneInternalInterface parent, String extension) {
+    this.parent = parent;
+    this.extension = extension;
+  }
 
-	/**
-	 * Save the present dataStructure on a XML file.
-	 */
-	public void execute() {
+  /**
+   * Save the present dataStructure on a XML file.
+   */
+  public void execute() {
 
-		boolean aux = false;
+    boolean aux = false;
 
-		while (!aux) {
+    while (!aux) {
 
-			try {
+      try {
 
-				String stringPath = (String) this.parent.getModel().getValue("pathXml");
+        String stringPath = (String) this.parent.getModel().getValue("pathXml");
 
-				boolean extensionboolean = stringPath.endsWith(extension);
+        boolean extensionboolean = stringPath.endsWith(extension);
 
-				if (extensionboolean) {
-					int i = stringPath.lastIndexOf('.');
+        if (extensionboolean) {
+          int i = stringPath.lastIndexOf('.');
 
-					if (i > 0 && i < stringPath.length() - 1) {
-						stringPath = stringPath.substring(0, i);
-					}
-				}
+          if (i > 0 && i < stringPath.length() - 1) {
+            stringPath = stringPath.substring(0, i);
+          }
+        }
 
-				Path path = FileSystems.getDefault().getPath(stringPath);
-				this.p = new HEDSPersistence(parent.getView().getController().getModel(), stringPath);
-				this.p.setName(path.getFileName().toString());
-				p.setExtension("." + extension);
+        Path path = FileSystems.getDefault().getPath(stringPath);
+        this.p = new HEDSPersistence(parent.getView().getController().getModel(), stringPath);
+        this.p.setName(path.getFileName().toString());
+        p.setExtension("." + extension);
 
-				Path auxPath = FileSystems.getDefault().getPath(stringPath + "." + extension);
-				boolean ifFileExists = Files.exists(auxPath, LinkOption.NOFOLLOW_LINKS);
+        Path auxPath = FileSystems.getDefault().getPath(stringPath + "." + extension);
+        boolean ifFileExists = Files.exists(auxPath, LinkOption.NOFOLLOW_LINKS);
 
-				if (ifFileExists) {
-					saveFile();
-					aux = true;
-				} else {
-					SaveAsXmlCommand sAXC = new SaveAsXmlCommand(parent, extension, p);
-					sAXC.execute();
-					this.returnVal = sAXC.getReturnVal();
-					aux = true;
-				}
-			} catch (Exception e) {
-				SaveAsXmlCommand sAXC = new SaveAsXmlCommand(parent, extension, p);
-				sAXC.execute();
-				this.returnVal = sAXC.getReturnVal();
-				aux = true;
-			}
-		}
-	}
+        if (ifFileExists) {
+          saveFile();
+          aux = true;
+        } else {
+          SaveAsXmlCommand sAXC = new SaveAsXmlCommand(parent, extension, p);
+          sAXC.execute();
+          this.returnVal = sAXC.getReturnVal();
+          aux = true;
+        }
+      } catch (Exception e) {
+        SaveAsXmlCommand sAXC = new SaveAsXmlCommand(parent, extension, p);
+        sAXC.execute();
+        this.returnVal = sAXC.getReturnVal();
+        aux = true;
+      }
+    }
+  }
 
-	
-	/**
-	 * @throws Exception e
-	 */
-	public void execute2() throws Exception {
+  /**
+   * @throws Exception e
+   */
+  public void execute2() throws Exception {
 
-		boolean aux = false;
+    boolean aux = false;
 
-		while (!aux) {
+    while (!aux) {
 
-			try {
+      try {
 
-				String stringPath = (String) this.parent.getModel().getValue("pathXml");
+        String stringPath = (String) this.parent.getModel().getValue("pathXml");
 
-				boolean extensionboolean = stringPath.endsWith(extension);
+        boolean extensionboolean = stringPath.endsWith(extension);
 
-				if (extensionboolean) {
-					int i = stringPath.lastIndexOf('.');
+        if (extensionboolean) {
+          int i = stringPath.lastIndexOf('.');
 
-					if (i > 0 && i < stringPath.length() - 1) {
-						stringPath = stringPath.substring(0, i);
-					}
-				}
+          if (i > 0 && i < stringPath.length() - 1) {
+            stringPath = stringPath.substring(0, i);
+          }
+        }
 
-				Path path = FileSystems.getDefault().getPath(stringPath);
-				this.p = new HEDSPersistence(parent.getView().getController().getModel(), stringPath);
-				this.p.setName(path.getFileName().toString());
-				p.setExtension("." + extension);
+        Path path = FileSystems.getDefault().getPath(stringPath);
+        this.p = new HEDSPersistence(parent.getView().getController().getModel(), stringPath);
+        this.p.setName(path.getFileName().toString());
+        p.setExtension("." + extension);
 
-				Path auxPath = FileSystems.getDefault().getPath(stringPath + "." + extension);
-				boolean ifFileExists = Files.exists(auxPath, LinkOption.NOFOLLOW_LINKS);
+        Path auxPath = FileSystems.getDefault().getPath(stringPath + "." + extension);
+        boolean ifFileExists = Files.exists(auxPath, LinkOption.NOFOLLOW_LINKS);
 
-				if (ifFileExists) {
-					saveFile();
-					aux = true;
-				} else {
-					SaveAsXmlCommand sAXC = new SaveAsXmlCommand(parent, extension, p);
-					sAXC.execute();
-					this.returnVal = sAXC.getReturnVal();
-					aux = true;
-				}
-			} catch (Exception e) {
-				SaveAsXmlCommand sAXC = new SaveAsXmlCommand(parent, extension, p);
-				sAXC.execute();
-				this.returnVal = sAXC.getReturnVal();
-				aux = true;
-			}
-		}
-		
-		throw new Exception();
-	}
-	
-	/**
-	 * Saves the file.
-	 */
-	public void saveFile() {
-		ProcessingXmlConstructor pxmlc = new ProcessingXmlConstructor(parent);
-		pxmlc.setP(p);
-		pxmlc.setIsSave(true);
+        if (ifFileExists) {
+          saveFile();
+          aux = true;
+        } else {
+          SaveAsXmlCommand sAXC = new SaveAsXmlCommand(parent, extension, p);
+          sAXC.execute();
+          this.returnVal = sAXC.getReturnVal();
+          aux = true;
+        }
+      } catch (Exception e) {
+        SaveAsXmlCommand sAXC = new SaveAsXmlCommand(parent, extension, p);
+        sAXC.execute();
+        this.returnVal = sAXC.getReturnVal();
+        aux = true;
+      }
+    }
 
-		Thread threadProcessing = new Thread(pxmlc);
+    throw new Exception();
+  }
 
-		XmlDialog dlg = new XmlDialog(parent, threadProcessing, false);
-		pxmlc.setDlg(dlg);
+  /**
+   * Saves the file.
+   */
+  public void saveFile() {
+    ProcessingXmlConstructor pxmlc = new ProcessingXmlConstructor(parent);
+    pxmlc.setP(p);
+    pxmlc.setIsSave(true);
 
-		threadProcessing.start();	
-	}
+    Thread threadProcessing = new Thread(pxmlc);
 
-	/**
-	 * @return returnVal The value corresponding to the button chose by the user on the FileChooser on the SaveAsCommand.
-	 */
-	public int getReturnVal() {
-		return returnVal;
-	}
+    XmlDialog dlg = new XmlDialog(parent, threadProcessing, false);
+    pxmlc.setDlg(dlg);
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+    threadProcessing.start();
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * @return returnVal The value corresponding to the button chose by the user
+   *         on the FileChooser on the SaveAsCommand.
+   */
+  public int getReturnVal() {
+    return returnVal;
+  }
 
-	/**
-	 * The run method.
-	 */
-	public void run() {
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
 
-	}
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
+
+  /**
+   * The run method.
+   */
+  public void run() {
+
+  }
 }

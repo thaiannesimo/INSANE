@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.dialogs.SettingsDialog;
@@ -37,43 +38,43 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  */
 public class SettingsCommand implements Command {
 
-	private InternalInterface parent;
-	private boolean hasFaces;
+  private InternalInterface parent;
+  private boolean hasFaces;
 
-	/**
-	 * @param parent the parent internal interface
-	 * @param hasFaces a boolean indicating whether the model has faces or not
-	 */
-	public SettingsCommand(InternalInterface parent, boolean hasFaces) {
-		this.parent = parent;
-		this.hasFaces = hasFaces;
-	}
+  /**
+   * @param parent the parent internal interface
+   * @param hasFaces a boolean indicating whether the model has faces or not
+   */
+  public SettingsCommand(InternalInterface parent, boolean hasFaces) {
+    this.parent = parent;
+    this.hasFaces = hasFaces;
+  }
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		Thread t = new Thread() {
-			public void run() {
-				SettingsDialog dlg = new SettingsDialog(parent, false, hasFaces);
-				dlg.setVisible(true);
-			}
-		};
-		t.start();
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    Thread t = new Thread() {
+      public void run() {
+        SettingsDialog dlg = new SettingsDialog(parent, false, hasFaces);
+        dlg.setVisible(true);
+      }
+    };
+    t.start();
 
-	}
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
 
-	}
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

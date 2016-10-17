@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.view;
 
 import java.awt.Color;
@@ -42,51 +43,53 @@ import javax.swing.JComponent;
  */
 public class ImageDA extends JComponent {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** The image to show. */
-	private Image image;
+  /** The image to show. */
+  private Image image;
 
-	/** 
-	 * The constructor method getting URL.
-	 * @param url url
-	 */
-	public ImageDA(URL url) {
-		image = Toolkit.getDefaultToolkit().getImage(url);
-	}
+  /**
+   * The constructor method getting URL.
+   * 
+   * @param url url
+   */
+  public ImageDA(URL url) {
+    image = Toolkit.getDefaultToolkit().getImage(url);
+  }
 
-	/** 
-	 * The constructor method getting a string.
-	 * @param s string
-	 */
-	public ImageDA(String s) {
-		image = Toolkit.getDefaultToolkit().getImage(s);
-	}
+  /**
+   * The constructor method getting a string.
+   * 
+   * @param s string
+   */
+  public ImageDA(String s) {
+    image = Toolkit.getDefaultToolkit().getImage(s);
+  }
 
-	/** {@inheritDoc} */
-	public void paintComponent(Graphics g) {
-		Rectangle me = new Rectangle();
-		me = this.getBounds();
-		Rectangle img = new Rectangle();
-		img.width = image.getWidth(this);
-		img.height = image.getHeight(this);
-		g.setColor(Color.white);
-		g.fillRect(me.x - 4, me.y - 4, me.width + 8, me.height + 8);
-		g.drawImage(image, me.width / 2 - img.width / 2, me.height / 2 - img.height / 2, this);
-	}
+  /** {@inheritDoc} */
+  public void paintComponent(Graphics g) {
+    Rectangle me = new Rectangle();
+    me = this.getBounds();
+    Rectangle img = new Rectangle();
+    img.width = image.getWidth(this);
+    img.height = image.getHeight(this);
+    g.setColor(Color.white);
+    g.fillRect(me.x - 4, me.y - 4, me.width + 8, me.height + 8);
+    g.drawImage(image, me.width / 2 - img.width / 2, me.height / 2 - img.height / 2, this);
+  }
 
-	/**
-	 * @return the image
-	 */
-	public Image getImage() {
-		return image;
-	}
+  /**
+   * @return the image
+   */
+  public Image getImage() {
+    return image;
+  }
 
-	/**
-	 * @param image the image to set
-	 */
-	public void setImage(Image image) {
-		this.image = image;
-	}
+  /**
+   * @param image the image to set
+   */
+  public void setImage(Image image) {
+    this.image = image;
+  }
 
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.view;
 
 import br.ufmg.dees.insane.geometry.geometrictransformations.GeneralTransform;
@@ -33,69 +34,75 @@ import java.io.Serializable;
 
 /**
  * A class representing the state of the model.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since April 2005
  */
 public class GeometricTransformation implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	private GeoTransform transformations;
-	private final IMatrix matrix;
+  private static final long serialVersionUID = 1L;
+  private GeoTransform transformations;
+  private final IMatrix matrix;
 
-	/**
-	 * The class constructor.
-	 */
-	public GeometricTransformation() {
-		transformations = new GeneralTransform();
-		this.matrix = new IMatrix(4, 4);
-		this.matrix.setIdentity();
-	}
+  /**
+   * The class constructor.
+   */
+  public GeometricTransformation() {
+    transformations = new GeneralTransform();
+    this.matrix = new IMatrix(4, 4);
+    this.matrix.setIdentity();
+  }
 
-	/**
-	 * Adds transformation.
-	 * @param transform transform
-	 */
-	public void addTransformation(GeoTransform transform) {
-		matrix.mul(transform.getMatrix());
-	}
+  /**
+   * Adds transformation.
+   * 
+   * @param transform transform
+   */
+  public void addTransformation(GeoTransform transform) {
+    matrix.mul(transform.getMatrix());
+  }
 
-	/**
-	 * Clears transformation.
-	 */
-	public void clearTransformation() {
-		this.matrix.setIdentity();
-	}
+  /**
+   * Clears transformation.
+   */
+  public void clearTransformation() {
+    this.matrix.setIdentity();
+  }
 
-	/**
-	 * Gets matrix.
-	 * @return matrix
-	 */
-	public IMatrix getMatrix() {
-		return matrix;
-	}
+  /**
+   * Gets matrix.
+   * 
+   * @return matrix
+   */
+  public IMatrix getMatrix() {
+    return matrix;
+  }
 
-	/**
-	 * Gets inverse matrix.
-	 * @return inverse matrix
-	 */
-	public IMatrix getInverseMatrix() {
-		return matrix.inverse();
-	}
+  /**
+   * Gets inverse matrix.
+   * 
+   * @return inverse matrix
+   */
+  public IMatrix getInverseMatrix() {
+    return matrix.inverse();
+  }
 
-	/**
-	 * Get transformations.
-	 * @return transformations
-	 */
-	public GeoTransform getTransformations() {
-		return transformations;
-	}
+  /**
+   * Get transformations.
+   * 
+   * @return transformations
+   */
+  public GeoTransform getTransformations() {
+    return transformations;
+  }
 
-	/**
-	 * Sets transformations.
-	 * @param transformations transformations
-	 */
-	public void setTransformations(GeoTransform transformations) {
-		this.transformations = transformations;
-	}
-   
+  /**
+   * Sets transformations.
+   * 
+   * @param transformations transformations
+   */
+  public void setTransformations(GeoTransform transformations) {
+    this.transformations = transformations;
+  }
+
 }

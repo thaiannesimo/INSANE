@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.view;
 
 import java.io.Serializable;
@@ -30,28 +31,29 @@ import java.util.HashMap;
 
 /**
  * The class represents a ModelList, that is composed by many Models.
+ * 
  * @author Samuel Silva Penna
  * @since 13/06/2006
  */
 public class ModelList implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** The list of steps. */
-	private static HashMap<String, Object> modelList = new HashMap<String, Object>();
+  /** The list of steps. */
+  private static HashMap<String, Object> modelList = new HashMap<String, Object>();
 
-	/**
-	 * @return the modelList
-	 */
-	public static HashMap<String, Object> getModelList() {
-		return modelList;
-	}
+  /**
+   * @return the modelList
+   */
+  public static HashMap<String, Object> getModelList() {
+    return modelList;
+  }
 
-	/**
-	 * @param modelList the modelList to set
-	 */
-	public static void setModelList(HashMap<String, Object> modelList) {
-		ModelList.modelList = modelList;
-	}
+  /**
+   * @param modelList the modelList to set
+   */
+  public static void setModelList(HashMap<String, Object> modelList) {
+    ModelList.modelList = modelList;
+  }
 
 }

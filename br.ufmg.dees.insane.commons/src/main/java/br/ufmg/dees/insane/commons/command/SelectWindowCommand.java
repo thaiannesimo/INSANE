@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -36,67 +37,76 @@ import javax.swing.JInternalFrame;
 
 /**
  * This class is a implementation of the interface Command.
+ * 
  * @author Debora Cordeiro, Samuel Penna
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class SelectWindowCommand implements Command {
 
-	private InternalInterface parent;
+  private InternalInterface parent;
 
-	/**
-	 * Creates new ZoomCommand.
-	 * @param parent The parent JInternalFrame
-	 */
-	public SelectWindowCommand(JInternalFrame parent) {
-		this.parent = (InternalInterface) parent;
-	}
+  /**
+   * Creates new ZoomCommand.
+   * 
+   * @param parent The parent JInternalFrame
+   */
+  public SelectWindowCommand(JInternalFrame parent) {
+    this.parent = (InternalInterface) parent;
+  }
 
-	/** Constructor method. */
-	public SelectWindowCommand() {
+  /** Constructor method. */
+  public SelectWindowCommand() {
 
-	}
+  }
 
-	/** Execute method. */
-	public void execute() {
-		//ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", parent.getOwner().getLocale());
-		//((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
-		((IView) parent.getView()).getDrawingArea().setClickedCommand(new SetSelectWindowCommand(parent));
-		((IView) parent.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
-		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
-		try {
-			((IView) parent.getView()).getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
-		} catch (IndexOutOfBoundsException obe) {
-			System.out.println(obe.toString());
-		}
+  /** Execute method. */
+  public void execute() {
+    // ResourceBundle bundle =
+    // ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+    // parent.getOwner().getLocale());
+    // ((InsaneInterface)
+    // parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
+    ((IView) parent.getView()).getDrawingArea().setClickedCommand(new SetSelectWindowCommand(parent));
+    ((IView) parent.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
+    Image img = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
+    try {
+      ((IView) parent.getView()).getDrawingArea()
+          .setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+    } catch (IndexOutOfBoundsException obe) {
+      System.out.println(obe.toString());
+    }
 
-	}
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
-	/**
-	 * Gets the parent InternalInterface of the command.
-	 * @return return the parent InternalInterface of the command
-	 */
-	public InternalInterface getParent() {
-		return parent;
-	}
+  /**
+   * Gets the parent InternalInterface of the command.
+   * 
+   * @return return the parent InternalInterface of the command
+   */
+  public InternalInterface getParent() {
+    return parent;
+  }
 
-	/**
-	 * Sets the parent InternalInterface of the command.
-	 * @param parent The parent InternalInterface to be set
-	 */
-	public void setParent(InternalInterface parent) {
-		this.parent = parent;
-	}
+  /**
+   * Sets the parent InternalInterface of the command.
+   * 
+   * @param parent The parent InternalInterface to be set
+   */
+  public void setParent(InternalInterface parent) {
+    this.parent = parent;
+  }
 
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.Interface;
@@ -31,68 +32,75 @@ import java.util.Vector;
 
 import javax.swing.JFrame;
 
-/** The redo command.
+/**
+ * The redo command.
  *
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since February 2004
  */
 public class RedoCommand implements Command {
-	
-    private Vector<Command> redoList = new Vector<Command>();
-    private Interface parent;
-    
-    /** Constructor method.
-     * @param parent The parent JFrame
-	 */
-    public RedoCommand(JFrame parent) {
-        this.parent = (Interface) parent;
+
+  private Vector<Command> redoList = new Vector<Command>();
+  private Interface parent;
+
+  /**
+   * Constructor method.
+   * 
+   * @param parent The parent JFrame
+   */
+  public RedoCommand(JFrame parent) {
+    this.parent = (Interface) parent;
+  }
+
+  /**
+   * Adds a command to the redo list.
+   * 
+   * @param cmd The command to be added.
+   */
+  public void add(Command cmd) {
+    if (!(cmd instanceof RedoCommand)) {
+      redoList.add(cmd);
+      parent.getActiveInternalFrame().setStateUndoRedo();
     }
-	
-	/** Adds a command to the redo list.
-	*@param cmd The command to be added.
-	*/
-    public void add(Command cmd) {
-        if (!(cmd instanceof RedoCommand)) {
-            redoList.add(cmd);
-            parent.getActiveInternalFrame().setStateUndoRedo();
-        }
+  }
+
+  /** Clears the redo list. */
+  public void clear() {
+    redoList.clear();
+  }
+
+  /** Execute method. */
+  public void execute() {
+    int index = redoList.size() - 1;
+    if (index >= 0) {
+      Command cmd = redoList.get(index);
+      parent.addToUndo(cmd);
+      cmd.redo();
+      redoList.remove(index);
+      parent.repaint();
+      parent.getActiveInternalFrame().setStateUndoRedo();
+    } else {
+      parent.nothingToRedo();
+      parent.addOutputText("Nothing to redo.");
+      parent.getActiveInternalFrame().setStateUndoRedo();
     }
-    
-	/** Clears the redo list.*/
-    public void clear() {
-        redoList.clear();
-    }
-    
-	/** Execute method. */
-    public void execute() {
-        int index = redoList.size() - 1;
-        if (index >= 0) {
-            Command cmd = redoList.get(index);
-            parent.addToUndo(cmd);
-            cmd.redo();
-            redoList.remove(index);
-            parent.repaint();
-        	parent.getActiveInternalFrame().setStateUndoRedo();
-        } else {
-        	parent.nothingToRedo();
-			parent.addOutputText("Nothing to redo.");
-			parent.getActiveInternalFrame().setStateUndoRedo();
-		}
-    }
-    
-    /** Returns the undoList.
-     * @return Returns the undoList.
-     */
-    public Vector<Command> getRedoList() {
-    	return this.redoList;
-    }    
-    
-	/** Impossible to undo - not implemented. */
-    public void undo() {
-    }
-    
-	/** Impossible to redo - not implemented. */
-    public void redo() {
-    }
-    
+  }
+
+  /**
+   * Returns the undoList.
+   * 
+   * @return Returns the undoList.
+   */
+  public Vector<Command> getRedoList() {
+    return this.redoList;
+  }
+
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
+
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
+
 }

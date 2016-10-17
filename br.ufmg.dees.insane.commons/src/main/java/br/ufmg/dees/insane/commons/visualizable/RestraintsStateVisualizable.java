@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.visualizable;
 
 import java.io.Serializable;
@@ -35,18 +36,18 @@ import java.io.Serializable;
  */
 public class RestraintsStateVisualizable extends RestraintsVisualizable implements Visualizable, Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * The Constructor method for this class.
-	 */
-	public RestraintsStateVisualizable() {
-		setDefault();
-	}
+  /**
+   * The Constructor method for this class.
+   */
+  public RestraintsStateVisualizable() {
+    setDefault();
+  }
 
-	/** {@inheritDoc} */
-	public void setDefault() {
-		setIsOn(false);
-	}
+  /** {@inheritDoc} */
+  public void setDefault() {
+    setIsOn(false);
+  }
 
 } // End Of This Class

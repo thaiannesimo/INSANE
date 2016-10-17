@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -35,87 +36,89 @@ import java.beans.PropertyVetoException;
 import javax.swing.JInternalFrame;
 
 /**
-* @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel.
+ * @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque
+ *         & Penna, Samuel.
  * @since 2009
  */
 
 public class TileViewCommand implements Command {
 
-	private final JInternalFrame intFrame;
+  private final JInternalFrame intFrame;
 
-	/** Creates new TileViewCommand.
-	 * @param parent The parent JInternalFrame
-	 */	
-	public TileViewCommand(JInternalFrame parent) {
-		this.intFrame = parent;
-	}
+  /**
+   * Creates new TileViewCommand.
+   * 
+   * @param parent The parent JInternalFrame
+   */
+  public TileViewCommand(JInternalFrame parent) {
+    this.intFrame = parent;
+  }
 
-	/**
-	 * Closes the model and exits the system.
-	 */
+  /**
+   * Closes the model and exits the system.
+   */
 
-	public void execute() {
+  public void execute() {
 
-		if (intFrame != null) {
+    if (intFrame != null) {
 
-			Interface frame = ((InsaneInternalInterface) intFrame).getOwner();
-			InternalInterface[] intFrames = frame.getVisibleInternalInterfaces();
-			
-			for (int i = 0; i < intFrames.length; i++) {
-				try {
-					intFrames[i].setIcon(false);
-				} catch (PropertyVetoException e) {
-					e.printStackTrace();
-				}
-			}
+      Interface frame = ((InsaneInternalInterface) intFrame).getOwner();
+      InternalInterface[] intFrames = frame.getVisibleInternalInterfaces();
 
-			int w, h;
+      for (int i = 0; i < intFrames.length; i++) {
+        try {
+          intFrames[i].setIcon(false);
+        } catch (PropertyVetoException e) {
+          e.printStackTrace();
+        }
+      }
 
-			w = frame.getWidth()  - (frame.getToolPaneW().getWidth() + frame.getToolPaneE().getWidth() + 5); 
-			h = (frame.getHeight() - (frame.getJMenuBar().getHeight() + frame.getToolPaneN().getHeight() + 95)) / 2;
+      int w, h;
 
-			if (intFrames.length == 2) {
-				intFrames[0].reshape(0, 0, w / 2, 2 * h);
-				intFrames[1].reshape(0 + w / 2, 0, w / 2, 2 * h);
-			} else if (intFrames.length == 3) {
-				intFrames[0].reshape(0, 0, w / 2, h);
-				intFrames[1].reshape(0 + w / 2, 0, w / 2, 2 * h);
-				intFrames[2].reshape(0, 0 + h, w / 2, h);    		   
-			} else if (intFrames.length == 4)  {
-				intFrames[0].reshape(0, 0, w / 2, h);
-				intFrames[1].reshape(0 + w / 2, 0, w / 2, h);
-				intFrames[2].reshape(0, 0 + h, w / 2, h);
-				intFrames[3].reshape(0 + w / 2, 0 + h, w / 2, h);       		   
-			} else if (intFrames.length == 5) {
-				intFrames[0].reshape(0, 0, w / 3, 2 * h);
-				intFrames[1].reshape(0 + w / 3, 0, w / 3, h);
-				intFrames[2].reshape(0 + 2 * w / 3, 0, w / 3, h);
-				intFrames[3].reshape(0 + w / 3, 0 + h, w / 3, h);
-				intFrames[4].reshape(0 + 2 * w / 3, 0 + h, w / 3, h);       		   
-			} else  if (intFrames.length == 6) {
-				intFrames[0].reshape(0, 0, w / 3, h);
-				intFrames[1].reshape(0 + w / 3, 0, w / 3, h);
-				intFrames[2].reshape(0 + 2 * w / 3, 0, w / 3, h);
-				intFrames[3].reshape(0, 0 + h, w / 3, h);
-				intFrames[4].reshape(0 + w / 3, 0 + h, w / 3, h);
-				intFrames[5].reshape(0 + 2 * w / 3, 0 + h, w / 3, h);       		   
-			}   
-			((InsaneInterface) ((InsaneInternalInterface) intFrame).getOwner()).repaint();
-		}
+      w = frame.getWidth() - (frame.getToolPaneW().getWidth() + frame.getToolPaneE().getWidth() + 5);
+      h = (frame.getHeight() - (frame.getJMenuBar().getHeight() + frame.getToolPaneN().getHeight() + 95)) / 2;
 
+      if (intFrames.length == 2) {
+        intFrames[0].reshape(0, 0, w / 2, 2 * h);
+        intFrames[1].reshape(0 + w / 2, 0, w / 2, 2 * h);
+      } else if (intFrames.length == 3) {
+        intFrames[0].reshape(0, 0, w / 2, h);
+        intFrames[1].reshape(0 + w / 2, 0, w / 2, 2 * h);
+        intFrames[2].reshape(0, 0 + h, w / 2, h);
+      } else if (intFrames.length == 4) {
+        intFrames[0].reshape(0, 0, w / 2, h);
+        intFrames[1].reshape(0 + w / 2, 0, w / 2, h);
+        intFrames[2].reshape(0, 0 + h, w / 2, h);
+        intFrames[3].reshape(0 + w / 2, 0 + h, w / 2, h);
+      } else if (intFrames.length == 5) {
+        intFrames[0].reshape(0, 0, w / 3, 2 * h);
+        intFrames[1].reshape(0 + w / 3, 0, w / 3, h);
+        intFrames[2].reshape(0 + 2 * w / 3, 0, w / 3, h);
+        intFrames[3].reshape(0 + w / 3, 0 + h, w / 3, h);
+        intFrames[4].reshape(0 + 2 * w / 3, 0 + h, w / 3, h);
+      } else if (intFrames.length == 6) {
+        intFrames[0].reshape(0, 0, w / 3, h);
+        intFrames[1].reshape(0 + w / 3, 0, w / 3, h);
+        intFrames[2].reshape(0 + 2 * w / 3, 0, w / 3, h);
+        intFrames[3].reshape(0, 0 + h, w / 3, h);
+        intFrames[4].reshape(0 + w / 3, 0 + h, w / 3, h);
+        intFrames[5].reshape(0 + 2 * w / 3, 0 + h, w / 3, h);
+      }
+      ((InsaneInterface) ((InsaneInternalInterface) intFrame).getOwner()).repaint();
+    }
 
-	}
+  }
 
-	/**
-	 * Impossible to undo - Not implemented.
-	 */
-	public void undo() {
-	}
+  /**
+   * Impossible to undo - Not implemented.
+   */
+  public void undo() {
+  }
 
-	/**
-	 * Impossible to redo - Not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to redo - Not implemented.
+   */
+  public void redo() {
+  }
 
 }

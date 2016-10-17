@@ -178,7 +178,10 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 
   /*
    * @inheritDoc(non-Javadoc)
-   * @see br.ufmg.dees.insane.commons.view.InterfaceComponent#setAllLabels(java.util.Locale)
+   * 
+   * @see
+   * br.ufmg.dees.insane.commons.view.InterfaceComponent#setAllLabels(java.util.
+   * Locale)
    */
   public void setAllLabels(Locale currentLocale) {
     ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull",
@@ -199,6 +202,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 
   /**
    * getTextArea().
+   * 
    * @return the TextArea;
    */
   public TextAreaPanel getTextArea() {

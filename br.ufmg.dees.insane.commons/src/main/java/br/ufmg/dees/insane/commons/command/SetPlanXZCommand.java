@@ -36,68 +36,72 @@ import javax.swing.JInternalFrame;
 
 /**
  * This is a class to set the view plan to the XZ plan (adapted for OpenGL).
+ * 
  * @author Carlos Belem, Samuel Penna, Roque Pitangueira
  * @since 2 June 2009
  */
 public class SetPlanXZCommand implements Command {
-	
-	private InternalInterface parent;
-	
-	/**
-	 * The constructor.
-	 * @param parent The JFrame parent.
-	 */
-	public SetPlanXZCommand(JInternalFrame parent) {
-		this.parent = (InternalInterface) parent;
-	}
-	
-	/**
-	 * The default constructor.
-	 */
-	public SetPlanXZCommand() {
-	}
-	
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		((IView) parent.getView()).getViewState().getGeoTransform().clearTransformation();
-		((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(new Axonometric(0, 0));
-		
-		RotationInX rotation1 = new RotationInX(-90);
-		((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(rotation1);
-		
-		Matrix4f thisRot = new Matrix4f(((IView) parent.getView()).getViewState().getGeoTransform().getMatrix());
-		((IView) parent.getView()).getDrawingArea().setThisRot(thisRot);
-		((IView) parent.getView()).getDrawingArea().display();
-	}
-	
-	/**
-	 * Impossible to undo - Not implemented.
-	 */
-	public void undo() {
-	}
-	
-	/**
-	 * Impossible to redo - Not implemented.
-	 */
-	public void redo() {
-	}
-	
-	/**
-	 * Gets the parent InternalInterface of the command.
-	 * @return return the parent InternalInterface of the command
-	 */
-	public InternalInterface getParent() {
-		return parent;
-	}
-	
-	/**
-	 * Sets the parent InternalInterface of the command.
-	 * @param parent The parent InternalInterface to be set
-	 */
-	public void setParent(InternalInterface parent) {
-		this.parent = parent;
-	}
-	
+
+  private InternalInterface parent;
+
+  /**
+   * The constructor.
+   * 
+   * @param parent The JFrame parent.
+   */
+  public SetPlanXZCommand(JInternalFrame parent) {
+    this.parent = (InternalInterface) parent;
+  }
+
+  /**
+   * The default constructor.
+   */
+  public SetPlanXZCommand() {
+  }
+
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    ((IView) parent.getView()).getViewState().getGeoTransform().clearTransformation();
+    ((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(new Axonometric(0, 0));
+
+    RotationInX rotation1 = new RotationInX(-90);
+    ((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(rotation1);
+
+    Matrix4f thisRot = new Matrix4f(((IView) parent.getView()).getViewState().getGeoTransform().getMatrix());
+    ((IView) parent.getView()).getDrawingArea().setThisRot(thisRot);
+    ((IView) parent.getView()).getDrawingArea().display();
+  }
+
+  /**
+   * Impossible to undo - Not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - Not implemented.
+   */
+  public void redo() {
+  }
+
+  /**
+   * Gets the parent InternalInterface of the command.
+   * 
+   * @return return the parent InternalInterface of the command
+   */
+  public InternalInterface getParent() {
+    return parent;
+  }
+
+  /**
+   * Sets the parent InternalInterface of the command.
+   * 
+   * @param parent The parent InternalInterface to be set
+   */
+  public void setParent(InternalInterface parent) {
+    this.parent = parent;
+  }
+
 }

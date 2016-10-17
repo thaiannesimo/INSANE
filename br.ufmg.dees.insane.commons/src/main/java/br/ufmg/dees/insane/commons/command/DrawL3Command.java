@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -30,64 +31,66 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * A command to add cubic edges.
+ * 
  * @author Gabriel Neves A. Ferreira, Roque Pitangueira, Samuel Silva Penna
  * @since 18 dez 2008
  */
 public class DrawL3Command implements Command {
 
-	private InternalInterface	intFrame;
-	private boolean hasFaces;
+  private InternalInterface intFrame;
+  private boolean hasFaces;
 
-// *****************************************************************************
+  // *****************************************************************************
 
-	/** This constructor default. */
-	public DrawL3Command() {
-	}
+  /** This constructor default. */
+  public DrawL3Command() {
+  }
 
-	/**
-	 * 
-	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
-	 * @param hasFaces a boolean indicating whether the model has faces or not
-	 */
-	public DrawL3Command(InternalInterface parent, boolean hasFaces) {
-		this.intFrame = parent;
-		this.hasFaces = hasFaces;
-	}
+  /**
+   * 
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceGeo
+   * @param hasFaces a boolean indicating whether the model has faces or not
+   */
+  public DrawL3Command(InternalInterface parent, boolean hasFaces) {
+    this.intFrame = parent;
+    this.hasFaces = hasFaces;
+  }
 
-// ***************************************************************************
+  // ***************************************************************************
 
-	/**
-	 * The execute method.<br>
-	 * Prepares the Interface to receive data to add points.
-	 */
-	public void execute() {
-		((IView) intFrame.getView()).getDrawingArea().removeAllCommands();
+  /**
+   * The execute method.<br>
+   * Prepares the Interface to receive data to add points.
+   */
+  public void execute() {
+    ((IView) intFrame.getView()).getDrawingArea().removeAllCommands();
 
-		if (intFrame.isKeyboardOn()) {
-			new DrawL3KeyboardCommand(intFrame, hasFaces).execute();
-		} else {
-			((IView) intFrame.getView()).getDrawingArea().setClickedCommand(new DrawL3MouseCommand(intFrame));
-		}
+    if (intFrame.isKeyboardOn()) {
+      new DrawL3KeyboardCommand(intFrame, hasFaces).execute();
+    } else {
+      ((IView) intFrame.getView()).getDrawingArea().setClickedCommand(new DrawL3MouseCommand(intFrame));
+    }
 
-		((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
-		((IView) intFrame.getView()).getDrawingArea().setCursor();
-		((IView) intFrame.getView()).getDrawingArea().setShape(null);
-		((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
-	}
+    ((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
+    ((IView) intFrame.getView()).getDrawingArea().setCursor();
+    ((IView) intFrame.getView()).getDrawingArea().setShape(null);
+    ((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
+  }
 
-// ****************************************************************************
+  // ****************************************************************************
 
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
 
-// ****************************************************************************
+  // ****************************************************************************
 
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
 
-// ****************************************************************************
+  // ****************************************************************************
 
 } // end of this class

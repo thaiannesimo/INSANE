@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -36,105 +37,110 @@ import java.awt.Toolkit;
 import javax.swing.JOptionPane;
 
 /**
- * This class is an implementation of Command interface.
- * Its "execute" method gets the current point of DrawingArea
- * and sets its Shape as a line of a given initial point to
- * this new one.
+ * This class is an implementation of Command interface. Its "execute" method
+ * gets the current point of DrawingArea and sets its Shape as a line of a given
+ * initial point to this new one.
  *
- * The initial point must be set when this class is instantiated,
- * otherwise an NullPointerException will occur.
+ * The initial point must be set when this class is instantiated, otherwise an
+ * NullPointerException will occur.
  *
- * It does exists to be set as a command of the DrawingArea to do
- * set the Shape at run time in order to create a preview when adding
- * a line to the model.
+ * It does exists to be set as a command of the DrawingArea to do set the Shape
+ * at run time in order to create a preview when adding a line to the model.
  *
- * <br>Example:<br>
+ * <br>
+ * Example:<br>
+ * 
  * <pre>
  * PreviewLineCommand pl = new PreviewLineCommand(parent);
  * pl.setInitialPoint(pt0);
  * drawingArea.setMovedCommand(pl);
- *</pre>
+ * </pre>
  *
  * @author Vilela, Carlos Henrique Belem
  * @since 19 dez 2008
  */
 public class PreviewEdgeCommand implements Command {
-    
-    private InternalInterface intFrame;
-	private DrawingArea da;
-	private IPoint3d ini;
-	private IPoint3d fin;
-	private Point point;
-    
-// ****************************************************************************
-	
-    /**
-     * Creates new PreviewLineCommand and gets the
-     * DrawingArea from parent.
-     *
-     * @param   parent The parent JInternalFrame
-     */
-    public PreviewEdgeCommand(InternalInterface parent) {
-        this.intFrame = parent;
-        this.da = ((IView) intFrame.getView()).getDrawingArea();
-    }
-    
-    /**
-     * Gets the DrawingArea current view point and sets
-     * its Shape as a line from the initial set point to this one.
-     */
-    public void execute() {
-        try {
-            fin = (da.getWorldPoint());
-            IPoint3d[] array = new IPoint3d[2];
-            array[0] = new IPoint3d(ini.getX(), ini.getY(), ini.getZ());
-            array[1] = new IPoint3d(fin.getX(), fin.getY(), fin.getZ());
-            da.setShape(array);
-            
-        } catch (NullPointerException e) {
-            Toolkit.getDefaultToolkit().beep();
-            System.out.print(e.toString());
-            JOptionPane.showMessageDialog(intFrame, e.toString(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
-        }
-    }
 
-    /**
-     * Gets the final point of the preview line.
-     * @return the final point
-     */
-    public Point getFinalPoint() {
-    	point = da.getViewPoint(fin);
-        return this.point;
-    }    
- 	
-    /** Sets the initial point to the preview line.
-     * @param po the initial point to set
-     */
-    public void setInitialPoint(IPoint3d po) {
-        ini = po;
+  private InternalInterface intFrame;
+  private DrawingArea da;
+  private IPoint3d ini;
+  private IPoint3d fin;
+  private Point point;
+
+  // ****************************************************************************
+
+  /**
+   * Creates new PreviewLineCommand and gets the DrawingArea from parent.
+   *
+   * @param parent The parent JInternalFrame
+   */
+  public PreviewEdgeCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.da = ((IView) intFrame.getView()).getDrawingArea();
+  }
+
+  /**
+   * Gets the DrawingArea current view point and sets its Shape as a line from
+   * the initial set point to this one.
+   */
+  public void execute() {
+    try {
+      fin = (da.getWorldPoint());
+      IPoint3d[] array = new IPoint3d[2];
+      array[0] = new IPoint3d(ini.getX(), ini.getY(), ini.getZ());
+      array[1] = new IPoint3d(fin.getX(), fin.getY(), fin.getZ());
+      da.setShape(array);
+
+    } catch (NullPointerException e) {
+      Toolkit.getDefaultToolkit().beep();
+      System.out.print(e.toString());
+      JOptionPane.showMessageDialog(intFrame, e.toString(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
     }
-    
-    
-    /** Returns the initial point.
-     * @return the initial point 
-     */
-    public IPoint3d getInitialPoint() {
-        return ini;
-    }
-    
-//  ****************************************************************************
-	
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo() { }
-    
-//  ****************************************************************************
-	
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo() { }
-    
-//  ****************************************************************************
+  }
+
+  /**
+   * Gets the final point of the preview line.
+   * 
+   * @return the final point
+   */
+  public Point getFinalPoint() {
+    point = da.getViewPoint(fin);
+    return this.point;
+  }
+
+  /**
+   * Sets the initial point to the preview line.
+   * 
+   * @param po the initial point to set
+   */
+  public void setInitialPoint(IPoint3d po) {
+    ini = po;
+  }
+
+  /**
+   * Returns the initial point.
+   * 
+   * @return the initial point
+   */
+  public IPoint3d getInitialPoint() {
+    return ini;
+  }
+
+  // ****************************************************************************
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
+
+  // ****************************************************************************
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
+
+  // ****************************************************************************
 }

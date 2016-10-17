@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.dialogs.AboutDialog;
@@ -32,38 +33,42 @@ import javax.swing.JFrame;
 
 /**
  * A class representing the About command.
+ * 
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @version 1.0
  * @since November 2003
  */
 public class AboutCommand implements Command {
-    
-    private InsaneInterface parent;
-	
-    /** 
-     * Constructor. 
-     * @param parent The parent JFrame
-     * */
-    public AboutCommand(JFrame parent) {
-        this.parent = (InsaneInterface) parent;
-    }
-	
-    /** {@inheritDoc} */
-    public void execute() {
-    	new AboutDialog(parent);
-	}
-    
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo() { }
-    
-//*****************************************************************************
-	
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo() { }
-	
-//*****************************************************************************
+
+  private InsaneInterface parent;
+
+  /**
+   * Constructor.
+   * 
+   * @param parent The parent JFrame
+   */
+  public AboutCommand(JFrame parent) {
+    this.parent = (InsaneInterface) parent;
+  }
+
+  /** {@inheritDoc} */
+  public void execute() {
+    new AboutDialog(parent);
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
+
+  // *****************************************************************************
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
+
+  // *****************************************************************************
 }

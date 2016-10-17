@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.view;
 
 import java.awt.BorderLayout;
@@ -38,55 +39,61 @@ import javax.swing.ScrollPaneConstants;
 
 /**
  * A class representing console dialog on desktop.
- * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque & Penna, Samuel. 
+ * 
+ * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque
+ *         & Penna, Samuel.
  * @since october 2009
  */
 public class TextAreaDialog extends JDialog {
 
-	private static final long serialVersionUID = 1L;
-	private final Interface parent;
-	private final JTextArea output;
-	private final Container tela;
+  private static final long serialVersionUID = 1L;
+  private final Interface parent;
+  private final JTextArea output;
+  private final Container tela;
 
-	/**
-	 * Constructor.
-	 * @param owner owner
-	 * @param modal modal
-	 * @param ta textArea
-	 */
-	public TextAreaDialog(Interface owner, boolean modal, JTextArea ta) {
-		super(owner, modal);
+  /**
+   * Constructor.
+   * 
+   * @param owner owner
+   * @param modal modal
+   * @param ta textArea
+   */
+  public TextAreaDialog(Interface owner, boolean modal, JTextArea ta) {
+    super(owner, modal);
 
-		parent = owner;
+    parent = owner;
 
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", parent.getLocale());
-		this.setTitle(bundle.getString("gCmdHistory"));
-		output = new JTextArea(25, 100);
-		output.setEditable(true);
-		output.setLineWrap(true);
-		output.setEditable(false);
-		output.setText(ta.getText());
-		output.setCaretPosition(output.getText().length());
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+        parent.getLocale());
+    this.setTitle(bundle.getString("gCmdHistory"));
+    output = new JTextArea(25, 100);
+    output.setEditable(true);
+    output.setLineWrap(true);
+    output.setEditable(false);
+    output.setText(ta.getText());
+    output.setCaretPosition(output.getText().length());
 
-		JScrollPane scroller = new JScrollPane(output, ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS, ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS);
-		scroller.setBorder(BorderFactory.createLoweredBevelBorder());
+    JScrollPane scroller = new JScrollPane(output, ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS,
+        ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS);
+    scroller.setBorder(BorderFactory.createLoweredBevelBorder());
 
-		tela = getContentPane();
-		tela.setLayout(new BorderLayout());
-		tela.add(BorderLayout.CENTER, scroller);
+    tela = getContentPane();
+    tela.setLayout(new BorderLayout());
+    tela.add(BorderLayout.CENTER, scroller);
 
-		setSize(parent.getDesktop().getWidth() - 50, parent.getDesktop().getHeight() - 50);
-		setLocationRelativeTo(parent);
-		setVisible(true);
+    setSize(parent.getDesktop().getWidth() - 50, parent.getDesktop().getHeight() - 50);
+    setLocationRelativeTo(parent);
+    setVisible(true);
 
-	}
+  }
 
-	/**
-	 * Closes window.
-	 * @param e WindowEvent
-	 */
-	public void windowClosing(WindowEvent e) {
-		System.exit(0);
-	}
+  /**
+   * Closes window.
+   * 
+   * @param e WindowEvent
+   */
+  public void windowClosing(WindowEvent e) {
+    System.exit(0);
+  }
 
 }

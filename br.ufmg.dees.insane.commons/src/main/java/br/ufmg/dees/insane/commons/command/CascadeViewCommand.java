@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
@@ -34,57 +35,57 @@ import java.beans.PropertyVetoException;
 import javax.swing.JInternalFrame;
 
 /**
- @author Vilela, Carlos Henrique Belem, Penna, Samuel & Pitangueira, Roque
+ * @author Vilela, Carlos Henrique Belem, Penna, Samuel & Pitangueira, Roque
  * @since october 2009
  */
 
 public class CascadeViewCommand implements Command {
-    
-    private final InsaneInternalInterface intFrame;
-	
-    /**
-     * This command organizes all internal frames in a cascace form.
-     * @param parent The parent JInternalFrame.
-     */
-    public CascadeViewCommand(JInternalFrame parent) {
-        this.intFrame = (InsaneInternalInterface) parent;
-    }
-	
-    /**
-     * Closes the model and exits the system.
-     */
-    public void execute() {
-    	Interface frame = intFrame.getOwner();
-    	InternalInterface[] intFrames = frame.getVisibleInternalInterfaces();
-    	
-    	int w = frame.getWidth();
-    	int h = frame.getHeight();
-    	int x = 0;
-    	int y = 0;
-    	int nf = intFrames.length;
 
-    	for (int i = nf; i > 0; i--) {
-    		try {
-    			intFrames[i - 1].setIcon(false);
-    		} catch (PropertyVetoException e) {
-    			e.printStackTrace();
-    		}
-    		intFrames[i - 1].reshape(x, y, w / 2, h / 2);
-    		x = x + 50;
-    		y = y + 30;
-    	}
-     }
-	
-    /**
-     * Impossible to undo - Not implemented.
-     */
-    public void undo() {
+  private final InsaneInternalInterface intFrame;
+
+  /**
+   * This command organizes all internal frames in a cascace form.
+   * 
+   * @param parent The parent JInternalFrame.
+   */
+  public CascadeViewCommand(JInternalFrame parent) {
+    this.intFrame = (InsaneInternalInterface) parent;
+  }
+
+  /**
+   * Closes the model and exits the system.
+   */
+  public void execute() {
+    Interface frame = intFrame.getOwner();
+    InternalInterface[] intFrames = frame.getVisibleInternalInterfaces();
+
+    int w = frame.getWidth();
+    int h = frame.getHeight();
+    int x = 0;
+    int y = 0;
+    int nf = intFrames.length;
+
+    for (int i = nf; i > 0; i--) {
+      try {
+        intFrames[i - 1].setIcon(false);
+      } catch (PropertyVetoException e) {
+        e.printStackTrace();
+      }
+      intFrames[i - 1].reshape(x, y, w / 2, h / 2);
+      x = x + 50;
+      y = y + 30;
     }
-	
-    /**
-     * Impossible to redo - Not implemented.
-     */
-    public void redo() {
-    }
+  }
+
+  /**
+   * Impossible to undo - Not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - Not implemented.
+   */
+  public void redo() {
+  }
 }
-

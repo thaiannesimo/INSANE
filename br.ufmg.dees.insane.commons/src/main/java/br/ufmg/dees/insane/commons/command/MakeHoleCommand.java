@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -45,74 +46,75 @@ import java.util.LinkedList;
  */
 public class MakeHoleCommand implements Command {
 
-	private InternalInterface intFrame;
-	private Controller controller;
+  private InternalInterface intFrame;
+  private Controller controller;
 
-	// *****************************************************************************
+  // *****************************************************************************
 
-	/** This constructor default. */
-	public MakeHoleCommand() {
-	}
+  /** This constructor default. */
+  public MakeHoleCommand() {
+  }
 
-	/**
-	 * 
-	 * Default constructor.
-	 * 
-	 * @param parent The InternalInterfaceGeo
-	 */
-	public MakeHoleCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = intFrame.getView().getController();
-	}
+  /**
+   * 
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceGeo
+   */
+  public MakeHoleCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = intFrame.getView().getController();
+  }
 
-	// ***************************************************************************
+  // ***************************************************************************
 
-	/**
-	 * The execute method.<br>
-	 * Prepares the Interface to receive data to add points.
-	 */
-	public void execute() {
+  /**
+   * The execute method.<br>
+   * Prepares the Interface to receive data to add points.
+   */
+  public void execute() {
 
-		ArrayList<Edge> eList = controller.getSelectedEdgesList();
-		Face faceOriginal = controller.getSelectedFacesList().get(0);
-		HalfEdgeDataStructure dataStructure = controller.getModel();
+    ArrayList<Edge> eList = controller.getSelectedEdgesList();
+    Face faceOriginal = controller.getSelectedFacesList().get(0);
+    HalfEdgeDataStructure dataStructure = controller.getModel();
 
-		if (eList.size() > 2) {
-			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-			heList = dataStructure.getHalfEdgesToFace(eList);
+    if (eList.size() > 2) {
+      LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+      heList = dataStructure.getHalfEdgesToFace(eList);
 
-			ConstructFace opMF = new ConstructFace(dataStructure);
-			opMF.addFace(heList);
-			Face faceHole = dataStructure.getFacesList().getLast();
+      ConstructFace opMF = new ConstructFace(dataStructure);
+      opMF.addFace(heList);
+      Face faceHole = dataStructure.getFacesList().getLast();
 
-			// kills the internal face and creates the hole on the original face
-			CreateHole opKFMH = new CreateHole(dataStructure);
-			opKFMH.makeHole(faceOriginal, faceHole);
+      // kills the internal face and creates the hole on the original face
+      CreateHole opKFMH = new CreateHole(dataStructure);
+      opKFMH.makeHole(faceOriginal, faceHole);
 
-			controller.setModel(dataStructure);
-			controller.getView().getDrawingArea().recompose();
-			controller.getView().getDrawingArea().display();
+      controller.setModel(dataStructure);
+      controller.getView().getDrawingArea().recompose();
+      controller.getView().getDrawingArea().display();
 
-			controller.deSelectAll();
-			heList.clear();
-		} else {
-			//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgMPHMsg"), "Ooops...", 1);
-		}
+      controller.deSelectAll();
+      heList.clear();
+    } else {
+      // JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgMPHMsg"),
+      // "Ooops...", 1);
+    }
 
-	}
+  }
 
-	// ****************************************************************************
+  // ****************************************************************************
 
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
 
-	// ****************************************************************************
+  // ****************************************************************************
 
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
 
-	// ****************************************************************************
+  // ****************************************************************************
 
 } // end of this class

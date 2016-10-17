@@ -30,42 +30,43 @@ import br.ufmg.dees.insane.commons.dialogs.MakePolygonalHoleDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo.
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo.
  * 
  * @author Vilela, Carlos Henrique Belem
  * @since 16 jan 2009
  */
 public class MakePolygonalHoleKeyboardCommand implements Command {
 
-	private InternalInterface parent;
+  private InternalInterface parent;
 
-	/**
-	 * @param parent the parent internal interface
-	 */
-	public MakePolygonalHoleKeyboardCommand(InternalInterface parent) {
-		this.parent = parent;
+  /**
+   * @param parent the parent internal interface
+   */
+  public MakePolygonalHoleKeyboardCommand(InternalInterface parent) {
+    this.parent = parent;
 
-	}
+  }
 
-	/**
-	 * 
-	 */
-	public void execute() {
-		MakePolygonalHoleDialog deg = new MakePolygonalHoleDialog(parent, false);
-		deg.setVisible(true);
-	}
+  /**
+   * 
+   */
+  public void execute() {
+    MakePolygonalHoleDialog deg = new MakePolygonalHoleDialog(parent, false);
+    deg.setVisible(true);
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-		
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

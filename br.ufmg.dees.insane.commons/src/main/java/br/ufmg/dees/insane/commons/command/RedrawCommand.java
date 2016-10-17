@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -32,58 +33,65 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 import java.util.ResourceBundle;
 
 /**
- * This class is a implementation of the interface Command. This is the JOGL version of the redraw command.
+ * This class is a implementation of the interface Command. This is the JOGL
+ * version of the redraw command.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class RedrawCommand implements Command {
-	
-	private InternalInterface parent;
-    
-    /** Constructor method.
-     *  @param parent The parent JInternalFrame
-	 */
-    public RedrawCommand(InternalInterface parent) {
-    	this.parent = parent;
-    }
-    
-    /** Constructor method. */
-    public RedrawCommand() {
-    	
-    }
-	
-	/** The execute method. */
-    public void execute() {
-        ((IView) parent.getView()).getDrawingArea().removeAllCommands();
-        ((IView) parent.getView()).getDrawingArea().setCursor();
-        ((IView) parent.getView()).getDrawingArea().recompose();
-        ((IView) parent.getView()).getDrawingArea().display();
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", parent.getOwner().getLocale());
-		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdRedraw"));
-	}
-	
-    /** {@inheritDoc} */
-    public void redo() {
-    }
-	
-    /** {@inheritDoc} */
-    public void undo() {
-    }
 
-    /**
-	 * Gets the parent InternalInterface of the command.
-	 * @return return the parent InternalInterface of the command
-	 */
-	public InternalInterface getParent() {
-		return parent;
-	}
+  private InternalInterface parent;
 
-	/**
-	 * Sets the parent InternalInterface of the command.
-	 * @param parent The parent InternalInterface to be set
-	 */
-	public void setParent(InternalInterface parent) {
-		this.parent = parent;
-	}
-    
+  /**
+   * Constructor method.
+   * 
+   * @param parent The parent JInternalFrame
+   */
+  public RedrawCommand(InternalInterface parent) {
+    this.parent = parent;
+  }
+
+  /** Constructor method. */
+  public RedrawCommand() {
+
+  }
+
+  /** The execute method. */
+  public void execute() {
+    ((IView) parent.getView()).getDrawingArea().removeAllCommands();
+    ((IView) parent.getView()).getDrawingArea().setCursor();
+    ((IView) parent.getView()).getDrawingArea().recompose();
+    ((IView) parent.getView()).getDrawingArea().display();
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+        parent.getOwner().getLocale());
+    ((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdRedraw"));
+  }
+
+  /** {@inheritDoc} */
+  public void redo() {
+  }
+
+  /** {@inheritDoc} */
+  public void undo() {
+  }
+
+  /**
+   * Gets the parent InternalInterface of the command.
+   * 
+   * @return return the parent InternalInterface of the command
+   */
+  public InternalInterface getParent() {
+    return parent;
+  }
+
+  /**
+   * Sets the parent InternalInterface of the command.
+   * 
+   * @param parent The parent InternalInterface to be set
+   */
+  public void setParent(InternalInterface parent) {
+    this.parent = parent;
+  }
+
 }

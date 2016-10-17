@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -136,8 +137,7 @@ public class ObjectsInfoSelectedCommand implements Command {
     if (eList.size() != 0) {
       for (int e = 0; e < eList.size(); e++) {
         info += bundle.getString("cmdOIS12") + eList.get(e).getId() + bundle.getString("cmdOIS13")
-            + eList.get(e).getVStart().getId() + bundle.getString("cmdOIS14")
-            + eList.get(e).getVEnd().getId() + ").\n";
+            + eList.get(e).getVStart().getId() + bundle.getString("cmdOIS14") + eList.get(e).getVEnd().getId() + ").\n";
       }
       info += "\n";
     }
@@ -156,8 +156,8 @@ public class ObjectsInfoSelectedCommand implements Command {
           for (int b = 0; b < dataStructure.getEdges(fList.get(f)).size(); b++) {
             eID = eID + dataStructure.getEdges(fList.get(f)).get(b).getId() + ", ";
           }
-          info += "Face " + fList.get(f).getId() + bundle.getString("cmdOIS15") + eID
-              + bundle.getString("cmdOIS16") + vID + ".\n";
+          info += "Face " + fList.get(f).getId() + bundle.getString("cmdOIS15") + eID + bundle.getString("cmdOIS16")
+              + vID + ".\n";
         }
       }
     }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -122,10 +123,8 @@ public class BreakEdgeAtIntersectionCommand implements Command {
           ArrayList<Edge> eList = new ArrayList<Edge>();
           String id = facesListE1.get(j).getId();
           for (int k = 0; k < facesListE1.get(j).getLoopList().size(); k++) {
-            for (int l = 0; l < facesListE1.get(j).getLoopList().get(k).getHalfEdgeList()
-                .size(); l++) {
-              Edge edgeOld = facesListE1.get(j).getLoopList().get(k).getHalfEdgeList().get(l)
-                  .getEdge();
+            for (int l = 0; l < facesListE1.get(j).getLoopList().get(k).getHalfEdgeList().size(); l++) {
+              Edge edgeOld = facesListE1.get(j).getLoopList().get(k).getHalfEdgeList().get(l).getEdge();
               // double edgeOldID = Double.parseDouble(edgeOld.getId().trim());
               // double edgeID = Double.parseDouble(edge1.getId().trim());
               if (!edgeOld.isSimilarTo(edge1)) {
@@ -154,10 +153,8 @@ public class BreakEdgeAtIntersectionCommand implements Command {
           ArrayList<Edge> eList = new ArrayList<Edge>();
           String id = facesListE2.get(j).getId();
           for (int k = 0; k < facesListE2.get(j).getLoopList().size(); k++) {
-            for (int l = 0; l < facesListE2.get(j).getLoopList().get(k).getHalfEdgeList()
-                .size(); l++) {
-              Edge edgeOld = facesListE2.get(j).getLoopList().get(k).getHalfEdgeList().get(l)
-                  .getEdge();
+            for (int l = 0; l < facesListE2.get(j).getLoopList().get(k).getHalfEdgeList().size(); l++) {
+              Edge edgeOld = facesListE2.get(j).getLoopList().get(k).getHalfEdgeList().get(l).getEdge();
               // double edgeOldID = Double.parseDouble(edgeOld.getId().trim());
               // double edgeID = Double.parseDouble(edge2.getId().trim());
               if (!edgeOld.isSimilarTo(edge2)) {
@@ -184,12 +181,10 @@ public class BreakEdgeAtIntersectionCommand implements Command {
         controller.deSelectAll();
 
       } else {
-        JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBEAIMsg1"),
-            bundle.getString("dlgDEError"), 1);
+        JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBEAIMsg1"), bundle.getString("dlgDEError"), 1);
       }
     } else {
-      JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBEAIMsg2"),
-          bundle.getString("dlgDEError"), 1);
+      JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBEAIMsg2"), bundle.getString("dlgDEError"), 1);
     }
 
     da.setRightClickedCommand(new CancelCommand(intFrame));
@@ -239,27 +234,17 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 
       if (((p.getX() <= getMax(e1.getVStart().getCoords().getX(), e1.getVEnd().getCoords().getX()))
           & p.getX() >= getMin(e1.getVStart().getCoords().getX(), e1.getVEnd().getCoords().getX()))
-          & ((p.getY() <= getMax(e1.getVStart().getCoords().getY(),
-              e1.getVEnd().getCoords().getY()))
-              & p.getY() >= getMin(e1.getVStart().getCoords().getY(),
-                  e1.getVEnd().getCoords().getY()))
-          & ((p.getZ() <= getMax(e1.getVStart().getCoords().getZ(),
-              e1.getVEnd().getCoords().getZ()))
-              & p.getZ() >= getMin(e1.getVStart().getCoords().getZ(),
-                  e1.getVEnd().getCoords().getZ()))) {
+          & ((p.getY() <= getMax(e1.getVStart().getCoords().getY(), e1.getVEnd().getCoords().getY()))
+              & p.getY() >= getMin(e1.getVStart().getCoords().getY(), e1.getVEnd().getCoords().getY()))
+          & ((p.getZ() <= getMax(e1.getVStart().getCoords().getZ(), e1.getVEnd().getCoords().getZ()))
+              & p.getZ() >= getMin(e1.getVStart().getCoords().getZ(), e1.getVEnd().getCoords().getZ()))) {
         System.out.println("OK 2");
-        if (((p.getX() <= getMax(e2.getVStart().getCoords().getX(),
-            e2.getVEnd().getCoords().getX()))
-            & p.getX() >= getMin(e2.getVStart().getCoords().getX(),
-                e2.getVEnd().getCoords().getX()))
-            & ((p.getY() <= getMax(e2.getVStart().getCoords().getY(),
-                e2.getVEnd().getCoords().getY()))
-                & p.getY() >= getMin(e2.getVStart().getCoords().getY(),
-                    e2.getVEnd().getCoords().getY()))
-            & ((p.getZ() <= getMax(e2.getVStart().getCoords().getZ(),
-                e2.getVEnd().getCoords().getZ()))
-                & p.getZ() >= getMin(e2.getVStart().getCoords().getZ(),
-                    e2.getVEnd().getCoords().getZ()))) {
+        if (((p.getX() <= getMax(e2.getVStart().getCoords().getX(), e2.getVEnd().getCoords().getX()))
+            & p.getX() >= getMin(e2.getVStart().getCoords().getX(), e2.getVEnd().getCoords().getX()))
+            & ((p.getY() <= getMax(e2.getVStart().getCoords().getY(), e2.getVEnd().getCoords().getY()))
+                & p.getY() >= getMin(e2.getVStart().getCoords().getY(), e2.getVEnd().getCoords().getY()))
+            & ((p.getZ() <= getMax(e2.getVStart().getCoords().getZ(), e2.getVEnd().getCoords().getZ()))
+                & p.getZ() >= getMin(e2.getVStart().getCoords().getZ(), e2.getVEnd().getCoords().getZ()))) {
 
           control = true;
         }
@@ -330,8 +315,7 @@ public class BreakEdgeAtIntersectionCommand implements Command {
     double vec2 = Math.sqrt((Math.pow(r4, 2) + Math.pow(r5, 2) + Math.pow(r6, 2)));
 
     // XY
-    double hxy2 = vec2 * ((vS2.getY() - vS1.getY()) * r1 - (vS2.getX() - vS1.getX()) * r2)
-        / (r4 * r2 - r5 * r1);
+    double hxy2 = vec2 * ((vS2.getY() - vS1.getY()) * r1 - (vS2.getX() - vS1.getX()) * r2) / (r4 * r2 - r5 * r1);
     double hxy1 = ((vS2.getX() - vS1.getX()) * vec1 / r1) + (r4 * vec1 * hxy2 / (r1 * vec2));
 
     double z1 = vS1.getZ() + hxy1 * r3 / vec1;
@@ -339,8 +323,7 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 
     // XZ
 
-    double hxz2 = vec2 * ((vS2.getZ() - vS1.getZ()) * r1 - (vS2.getX() - vS1.getX()) * r3)
-        / (r4 * r3 - r6 * r1);
+    double hxz2 = vec2 * ((vS2.getZ() - vS1.getZ()) * r1 - (vS2.getX() - vS1.getX()) * r3) / (r4 * r3 - r6 * r1);
     double hxz1 = ((vS2.getX() - vS1.getX()) * vec1 / r1) + (r4 * vec1 * hxz2 / (r1 * vec2));
 
     double y1 = vS1.getY() + hxz1 * r2 / vec1;
@@ -348,8 +331,7 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 
     // YZ
 
-    double hyz2 = vec2 * ((vS2.getZ() - vS1.getZ()) * r2 - (vS2.getY() - vS1.getY()) * r3)
-        / (r5 * r3 - r6 * r2);
+    double hyz2 = vec2 * ((vS2.getZ() - vS1.getZ()) * r2 - (vS2.getY() - vS1.getY()) * r3) / (r5 * r3 - r6 * r2);
     double hyz1 = ((vS2.getY() - vS1.getY()) * vec1 / r2) + (r5 * vec1 * hyz2 / (r2 * vec2));
 
     double x1 = vS1.getX() + hyz1 * r1 / vec1;

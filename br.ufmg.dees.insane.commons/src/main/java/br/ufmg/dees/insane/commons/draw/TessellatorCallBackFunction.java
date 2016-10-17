@@ -23,136 +23,140 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.draw;
 
 import com.jogamp.opengl.GL2;
 import com.jogamp.opengl.glu.GLUtessellatorCallback;
 
 /**
- * Tessellator callback implemenation with all the callback routines. You could use
- * GLUtesselatorCallBackAdapter instead.
+ * Tessellator callback implemenation with all the callback routines. You could
+ * use GLUtesselatorCallBackAdapter instead.
+ * 
  * @author Carlos Belem, Samuel Silva Penna
  * @since 10/04/2009.
  * 
  */
 public class TessellatorCallBackFunction implements GLUtessellatorCallback {
 
-	private GL2 gl;
+  private GL2 gl;
 
-	/**
-	 * @param gl the graphic library. 
-	 */
-	public TessellatorCallBackFunction(GL2 gl) {
-		this.gl = gl;
-	}
+  /**
+   * @param gl the graphic library.
+   */
+  public TessellatorCallBackFunction(GL2 gl) {
+    this.gl = gl;
+  }
 
-	/** {@inheritDoc} */
-	public void begin(int type) {
-		gl.glBegin(type);
-	}
+  /** {@inheritDoc} */
+  public void begin(int type) {
+    gl.glBegin(type);
+  }
 
-	
-	/** {@inheritDoc} */
-	public void end() {
-		gl.glEnd();
-	}
+  /** {@inheritDoc} */
+  public void end() {
+    gl.glEnd();
+  }
 
-	/**
-	 * @param vertexData vertexData.
-	 */
-	public void vertex(Object vertexData) {
-		double[] pointer;
-		if (vertexData instanceof double[]) {
-			pointer = (double[]) vertexData;
-			if (pointer.length == 6) {
-				gl.glColor3dv(pointer, 3);
-			}
-			gl.glVertex3dv(pointer, 0);
+  /**
+   * @param vertexData vertexData.
+   */
+  public void vertex(Object vertexData) {
+    double[] pointer;
+    if (vertexData instanceof double[]) {
+      pointer = (double[]) vertexData;
+      if (pointer.length == 6) {
+        gl.glColor3dv(pointer, 3);
+      }
+      gl.glVertex3dv(pointer, 0);
 
-		}
-	}
+    }
+  }
 
-	/**
-	 * @param vertexData vertexData
-	 * @param polygonData polygonData
-	 */
-	public void vertexData(Object vertexData, Object polygonData) {
+  /**
+   * @param vertexData vertexData
+   * @param polygonData polygonData
+   */
+  public void vertexData(Object vertexData, Object polygonData) {
 
-	}
+  }
 
-	/**
-	 * CombineCallback is used to create a new vertex when edges intersect. coordinate location is
-	 * trivial to calculate, but weight[4] may be used to average color, normal, or texture
-	 * coordinate data. In this program, color is weighted.
-	 * @param coords coords
-	 * @param data Object[] data
-	 * @param weight weight
-	 * @param outData Object[] outData
-	 */
-	public void combine(double[] coords, Object[] data, float[] weight, Object[] outData) {
-		double[] vertex = new double[6];
+  /**
+   * CombineCallback is used to create a new vertex when edges intersect.
+   * coordinate location is trivial to calculate, but weight[4] may be used to
+   * average color, normal, or texture coordinate data. In this program, color
+   * is weighted.
+   * 
+   * @param coords coords
+   * @param data Object[] data
+   * @param weight weight
+   * @param outData Object[] outData
+   */
+  public void combine(double[] coords, Object[] data, float[] weight, Object[] outData) {
+    double[] vertex = new double[6];
 
-		vertex[0] = coords[0];
-		vertex[1] = coords[1];
-		vertex[2] = coords[2];
+    vertex[0] = coords[0];
+    vertex[1] = coords[1];
+    vertex[2] = coords[2];
 
-		for (int i = 3; i < 6; i++) {
-			vertex[i] = weight[0] * ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i] + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
-		}
-		outData[0] = vertex;
+    for (int i = 3; i < 6; i++) {
+      vertex[i] = weight[0] * ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i]
+          + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
+    }
+    outData[0] = vertex;
 
-	}
+  }
 
-	/**
-	 * @param coords coords
-	 * @param data Object[] data
-	 * @param weight weight
-	 * @param outData Object[] outData
-	 * @param polygonData the polygonData
-	 */
-	public void combineData(double[] coords, Object[] data, float[] weight, Object[] outData, Object polygonData) {
+  /**
+   * @param coords coords
+   * @param data Object[] data
+   * @param weight weight
+   * @param outData Object[] outData
+   * @param polygonData the polygonData
+   */
+  public void combineData(double[] coords, Object[] data, float[] weight, Object[] outData, Object polygonData) {
 
-	}
+  }
 
-	/**
-	 * @param errnum the number of the error
-	 */
-	public void error(int errnum) {
+  /**
+   * @param errnum the number of the error
+   */
+  public void error(int errnum) {
 
-	}
+  }
 
-	/**
-	 * @param type type
-	 * @param polygonData polygonData
-	 */
-	public void beginData(int type, Object polygonData) {
+  /**
+   * @param type type
+   * @param polygonData polygonData
+   */
+  public void beginData(int type, Object polygonData) {
 
-	}
+  }
 
-	/**
-	 * @param polygonData polygonData
-	 */
-	public void endData(Object polygonData) {
-	}
+  /**
+   * @param polygonData polygonData
+   */
+  public void endData(Object polygonData) {
+  }
 
-	/**
-	 * @param boundaryEdge the boundary edge
-	 */
-	public void edgeFlag(boolean boundaryEdge) {
-	}
+  /**
+   * @param boundaryEdge the boundary edge
+   */
+  public void edgeFlag(boolean boundaryEdge) {
+  }
 
-	/**
-	 * @param boundaryEdge the boundary edge
-	 * @param polygonData polygonData
-	 */
-	public void edgeFlagData(boolean boundaryEdge, Object polygonData) {
-	}
+  /**
+   * @param boundaryEdge the boundary edge
+   * @param polygonData polygonData
+   */
+  public void edgeFlagData(boolean boundaryEdge, Object polygonData) {
+  }
 
-	/**
-	 * @param errnum the number of the error
-	 * @param polygonData polygonData
-	 */
-	public void errorData(int errnum, Object polygonData) {
-	}
-	
+  /**
+   * @param errnum the number of the error
+   * @param polygonData polygonData
+   */
+  public void errorData(int errnum, Object polygonData) {
+  }
+
 }

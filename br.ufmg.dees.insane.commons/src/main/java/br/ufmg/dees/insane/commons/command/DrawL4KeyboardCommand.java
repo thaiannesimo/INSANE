@@ -30,44 +30,45 @@ import br.ufmg.dees.insane.commons.dialogs.DrawL4Dialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- *  
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 09 dez 2008
  */
 public class DrawL4KeyboardCommand implements Command {
 
-	private InternalInterface parent;
-	private boolean hasFaces;
+  private InternalInterface parent;
+  private boolean hasFaces;
 
-	/**
-	 * @param parent the parent internal interface
-	 * @param hasFaces a boolean indicating whether the model has faces or not
-	 */
-	public DrawL4KeyboardCommand(InternalInterface parent, boolean hasFaces) {
-		this.parent = parent;
-		this.hasFaces = hasFaces;	
-	}
+  /**
+   * @param parent the parent internal interface
+   * @param hasFaces a boolean indicating whether the model has faces or not
+   */
+  public DrawL4KeyboardCommand(InternalInterface parent, boolean hasFaces) {
+    this.parent = parent;
+    this.hasFaces = hasFaces;
+  }
 
-	/**
-	 * 	The execute method.
-	 */
-	public void execute() {
-		DrawL4Dialog dlg = new DrawL4Dialog(parent, false, hasFaces);
-		dlg.setVisible(true);
-	}
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    DrawL4Dialog dlg = new DrawL4Dialog(parent, false, hasFaces);
+    dlg.setVisible(true);
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-		
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

@@ -23,116 +23,134 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.visualizable;
 
 import java.awt.Color;
 
 /**
  * A class representing the visualization properties.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since October 2007
  */
 public interface Visualizable {
 
-	/**
-	 * Sets default.
-	 */
-    public void setDefault();
+  /**
+   * Sets default.
+   */
+  public void setDefault();
 
-    /**
-     * Returns the label.
-     * @return the label
-     */
-    public String getLabel();
+  /**
+   * Returns the label.
+   * 
+   * @return the label
+   */
+  public String getLabel();
 
-    /**
-     * Sets label.
-     * @param label label
-     */
-    public void setLabel(String label);
+  /**
+   * Sets label.
+   * 
+   * @param label label
+   */
+  public void setLabel(String label);
 
-    /**
-     * Returns label color.
-     * @return label color
-     */
-    public Color getLabelColor();
+  /**
+   * Returns label color.
+   * 
+   * @return label color
+   */
+  public Color getLabelColor();
 
-    /**
-     * Sets label color.
-     * @param color label color
-     */
-    public void setLabelColor(Color color);
+  /**
+   * Sets label color.
+   * 
+   * @param color label color
+   */
+  public void setLabelColor(Color color);
 
-    /**
-     * Returns label font type.
-     * @return label font type
-     */
-    public String getLabelFontType();
+  /**
+   * Returns label font type.
+   * 
+   * @return label font type
+   */
+  public String getLabelFontType();
 
-    /**
-     * Sets label font type.
-     * @param font label font type
-     */
-    public void setLabelFontType(String font);
+  /**
+   * Sets label font type.
+   * 
+   * @param font label font type
+   */
+  public void setLabelFontType(String font);
 
-    /**
-     * Returns label style.
-     * @return label style
-     */
-    public byte getLabelStyle();
+  /**
+   * Returns label style.
+   * 
+   * @return label style
+   */
+  public byte getLabelStyle();
 
-    /**
-     * Sets label style.
-     * @param style label style
-     */
-    public void setLabelStyle(byte style);
+  /**
+   * Sets label style.
+   * 
+   * @param style label style
+   */
+  public void setLabelStyle(byte style);
 
-    /**
-     * Returns label size.
-     * @return label size
-     */
-    public int getLabelSize();
+  /**
+   * Returns label size.
+   * 
+   * @return label size
+   */
+  public int getLabelSize();
 
-    /**
-     * Sets label size.
-     * @param size label size
-     */
-    public void setLabelSize(int size);
+  /**
+   * Sets label size.
+   * 
+   * @param size label size
+   */
+  public void setLabelSize(int size);
 
-    /**
-     * Returns if label is on.
-     * @return if label is on
-     */
-    public boolean isLabelOn();
+  /**
+   * Returns if label is on.
+   * 
+   * @return if label is on
+   */
+  public boolean isLabelOn();
 
-    /**
-     * Sets if label is on.
-     * @param isOn if label is on
-     */
-    public void setLabelOn(boolean isOn);
+  /**
+   * Sets if label is on.
+   * 
+   * @param isOn if label is on
+   */
+  public void setLabelOn(boolean isOn);
 
-    /**
-     * Returns color.
-     * @return color
-     */
-    public Color getColor();
+  /**
+   * Returns color.
+   * 
+   * @return color
+   */
+  public Color getColor();
 
-    /**
-     * Sets color.
-     * @param color color
-     */
-    public void setColor(Color color);
+  /**
+   * Sets color.
+   * 
+   * @param color color
+   */
+  public void setColor(Color color);
 
-    /**
-     * Returns if is on.
-     * @return if is on
-     */
-    public boolean isOn();
+  /**
+   * Returns if is on.
+   * 
+   * @return if is on
+   */
+  public boolean isOn();
 
-    /**
-     * Sets if is on.
-     * @param isOn if is on
-     */
-    public void setIsOn(boolean isOn);
+  /**
+   * Sets if is on.
+   * 
+   * @param isOn if is on
+   */
+  public void setIsOn(boolean isOn);
 
 }

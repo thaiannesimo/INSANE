@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.dialogs.DrawBuildedUpGridDialog;
@@ -31,65 +32,64 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * DrawBuildedUpGridDialog - Dialog to create a Grid.
+ * 
  * @author Silveira, Marco Tulio
  * @since 15 February 2011
  */
 
 public class DrawBuildedUpGridCommand implements Command {
 
+  private InternalInterface intFrame;
+  private InsaneInterface frame;
+  private boolean owner = false;
+  private DrawBuildedUpGridDialog dlg;
 
-	private InternalInterface intFrame;
-	private InsaneInterface frame;
-	private boolean owner = false;
-	private DrawBuildedUpGridDialog dlg;
+  /**
+   * @param parent the parent internal interface
+   */
+  public DrawBuildedUpGridCommand(InternalInterface parent) {
+    this.intFrame = parent;
 
-	/**
-	 * @param parent the parent internal interface
-	 */
-	public DrawBuildedUpGridCommand(InternalInterface parent) {
-		this.intFrame = parent;
-	
-	}
+  }
 
-	/**
-	 * @param parent the parent insane interface
-	 */
-	public DrawBuildedUpGridCommand(InsaneInterface parent) {
-		this.frame = parent;
-		owner = true;
-		
-	}
-	
-	/**
-	 * 	The execute method.
-	 */
-	public void execute() {
-		if (!owner) {
-			this.dlg = new DrawBuildedUpGridDialog(intFrame, false);
-		} else {
-			this.dlg = new DrawBuildedUpGridDialog(frame, false);
-		}
-	}
+  /**
+   * @param parent the parent insane interface
+   */
+  public DrawBuildedUpGridCommand(InsaneInterface parent) {
+    this.frame = parent;
+    owner = true;
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-		
-	}
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    if (!owner) {
+      this.dlg = new DrawBuildedUpGridDialog(intFrame, false);
+    } else {
+      this.dlg = new DrawBuildedUpGridDialog(frame, false);
+    }
+  }
 
-	/**
-	 * @return dlg.
-	 */
-	public DrawBuildedUpGridDialog getDlg() {
-		return dlg;
-	}
-	
-	
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
+
+  /**
+   * @return dlg.
+   */
+  public DrawBuildedUpGridDialog getDlg() {
+    return dlg;
+  }
+
 }

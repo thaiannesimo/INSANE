@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.Interface;
@@ -31,78 +32,87 @@ import java.util.Vector;
 
 import javax.swing.JFrame;
 
-/** The undo command.
+/**
+ * The undo command.
  *
-*  @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel.
+ * @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque
+ *         & Penna, Samuel.
  * @since February 2004
  * @version 2009
  */
 public class UndoCommand implements Command {
 
-	private Vector<Command> undoList = new Vector<Command>();
-	private Interface parent;
+  private Vector<Command> undoList = new Vector<Command>();
+  private Interface parent;
 
-	/** Creates new UndoCommand.
-	 *  @param parent The parent JFrame
-	 */
-	public UndoCommand(JFrame parent) {
-		this.parent = (Interface) parent;
-	}
+  /**
+   * Creates new UndoCommand.
+   * 
+   * @param parent The parent JFrame
+   */
+  public UndoCommand(JFrame parent) {
+    this.parent = (Interface) parent;
+  }
 
-	/** Adds a command to the undo list.
-	 *@param cmd The command to be added.
-	 */
-	public void add(Command cmd) {
-		if (!(cmd instanceof UndoCommand)) {
-			undoList.add(cmd);
-			parent.getActiveInternalFrame().setStateUndoRedo();
-		}
-	}
+  /**
+   * Adds a command to the undo list.
+   * 
+   * @param cmd The command to be added.
+   */
+  public void add(Command cmd) {
+    if (!(cmd instanceof UndoCommand)) {
+      undoList.add(cmd);
+      parent.getActiveInternalFrame().setStateUndoRedo();
+    }
+  }
 
-	/** Clears the undo list.*/
-	public void clear() {
-		undoList.clear();
-	}
+  /** Clears the undo list. */
+  public void clear() {
+    undoList.clear();
+  }
 
-	/** Execute method. */
-	public void execute() {
-		int index = undoList.size() - 1;
-		if (index >= 0) {
-			Command cmd = undoList.get(index);
-			parent.addToRedo(cmd);
-			cmd.undo();
-			undoList.remove(index);
-			parent.repaint();
-			parent.getActiveInternalFrame().setStateUndoRedo();
-		} else  {
-			parent.nothingToUndo();
-			parent.addOutputText("Nothing to undo.");
-			parent.getActiveInternalFrame().setStateUndoRedo();
-		}
+  /** Execute method. */
+  public void execute() {
+    int index = undoList.size() - 1;
+    if (index >= 0) {
+      Command cmd = undoList.get(index);
+      parent.addToRedo(cmd);
+      cmd.undo();
+      undoList.remove(index);
+      parent.repaint();
+      parent.getActiveInternalFrame().setStateUndoRedo();
+    } else {
+      parent.nothingToUndo();
+      parent.addOutputText("Nothing to undo.");
+      parent.getActiveInternalFrame().setStateUndoRedo();
+    }
 
-	}
+  }
 
-	/** 
-	 * Return the last command included at the list.
-	 * @return The last command included at the list
-	 */
-	public Command getLast() {
-		return this.undoList.lastElement();
-	}
+  /**
+   * Return the last command included at the list.
+   * 
+   * @return The last command included at the list
+   */
+  public Command getLast() {
+    return this.undoList.lastElement();
+  }
 
-	/** Returns the undoList. 
-	 * @return The undoList.
-	 */
-	public Vector<Command> getUndoList() {
-		return this.undoList;
-	}
+  /**
+   * Returns the undoList.
+   * 
+   * @return The undoList.
+   */
+  public Vector<Command> getUndoList() {
+    return this.undoList;
+  }
 
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
 
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
 
 }

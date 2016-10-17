@@ -23,63 +23,62 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 
-	/**
-	 * Command to show or hide the vertices label.
-	 * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
-	 * @since January 2009
-	 */
-	public class ShowVerticesLabelCommand implements Command {
+/**
+ * Command to show or hide the vertices label.
+ * 
+ * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
+ * @since January 2009
+ */
+public class ShowVerticesLabelCommand implements Command {
 
-		private InternalInterface parent;
-		private ViewState state;
+  private InternalInterface parent;
+  private ViewState state;
 
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface.
+   */
+  public ShowVerticesLabelCommand(InternalInterface parent) {
+    this.parent = parent;
+  }
 
-		/**
-		 * The Constructor method for this class.
-		 * @param parent The parent interface.
-		 */
-		public ShowVerticesLabelCommand(InternalInterface parent) {
-			this.parent = parent;
-		}
+  /**
+   * The Constructor method for this class.
+   */
+  public ShowVerticesLabelCommand() {
 
-		/**
-		 * The Constructor method for this class.
-		 */
-		public ShowVerticesLabelCommand() {
+  }
 
-		}
+  /** {@inheritDoc} */
+  public void execute() {
 
-		/** {@inheritDoc} */
-		public void execute() {
-			
-			this.state =  (((IView) this.parent.getView()).getViewState());
-			state.getVertexVisualizable().setIsOn(true);
-			
-			if (this.state.getVertexVisualizable().isLabelOn()) {
-				this.state.getVertexVisualizable().setLabelOn(false);
-			} else {
-				this.state.getVertexVisualizable().setLabelOn(true);
-			}
-			((IView) this.parent.getView()).getDrawingArea().recompose();
-		}
+    this.state = (((IView) this.parent.getView()).getViewState());
+    state.getVertexVisualizable().setIsOn(true);
 
-		/** {@inheritDoc} */
-		public void undo() {
+    if (this.state.getVertexVisualizable().isLabelOn()) {
+      this.state.getVertexVisualizable().setLabelOn(false);
+    } else {
+      this.state.getVertexVisualizable().setLabelOn(true);
+    }
+    ((IView) this.parent.getView()).getDrawingArea().recompose();
+  }
 
-		}
+  /** {@inheritDoc} */
+  public void undo() {
 
-		/** {@inheritDoc} */
-		public void redo() {
+  }
 
-		}
-		
-	}
+  /** {@inheritDoc} */
+  public void redo() {
 
+  }
 
-
+}

@@ -23,80 +23,84 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.view;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 
 /**
  * A class which defines some common methods to the Insane internal interfaces.
+ * 
  * @author Flavio Fonseca
  * @since April 2007
  */
 public abstract class InsaneInternalInterface extends InternalInterface {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private String path = System.getProperty("user.home");
-	private String modelName = "Model";
-	
-	/** {@inheritDoc} */
-	public void updateOwner() {
-		super.updateOwner();
-        
-		InsaneInterface owner = ((InsaneInterface) this.getOwner());
-		owner.getStatusBar().setModuleButtons(this.getModule());
-		owner.getStatusBar().setStateButtons();
-	}
+  private String path = System.getProperty("user.home");
+  private String modelName = "Model";
 
-	/**
-	 * Returns a constant which indicates to which module this InternalInterface belongs.
-	 * These constants are defined in br.ufmg.dees.insane.commons.InsaneConstants
-	 * @return The constant relative to the module of this InternalInterface 
-	 * @see br.ufmg.dees.insane.commons.InsaneConstants
-	 */
-	public abstract int getModule();
+  /** {@inheritDoc} */
+  public void updateOwner() {
+    super.updateOwner();
 
-	/**
-	 * @return the path
-	 */
-	public String getPath() {
-		return path;
-	}
+    InsaneInterface owner = ((InsaneInterface) this.getOwner());
+    owner.getStatusBar().setModuleButtons(this.getModule());
+    owner.getStatusBar().setStateButtons();
+  }
 
-	/**
-	 * @param path the path to set
-	 */
-	public void setPath(String path) {
-		this.path = path;
-	}
+  /**
+   * Returns a constant which indicates to which module this InternalInterface
+   * belongs. These constants are defined in
+   * br.ufmg.dees.insane.commons.InsaneConstants
+   * 
+   * @return The constant relative to the module of this InternalInterface
+   * @see br.ufmg.dees.insane.commons.InsaneConstants
+   */
+  public abstract int getModule();
 
-	/**
-	 * @return the modelName
-	 */
-	public String getModelName() {
-		return modelName;
-	}
+  /**
+   * @return the path
+   */
+  public String getPath() {
+    return path;
+  }
 
-	/**
-	 * @param modelName the modelName to set
-	 */
-	public void setModelName(String modelName) {
-		this.modelName = modelName;
-	}
-	
-	/**
-	 * @param model half edge data structure.
-	 */
-	public abstract void setModel(HalfEdgeDataStructure model);
-	
-	/**
-	 * @param x coord x
-	 * @param y coord y
-	 * @param z coord z
-	 */
-	public void setCoord(String x, String y, String z) {
-		InsaneInterface owner = ((InsaneInterface) this.getOwner());
-		owner.setCoord("X= " + x, " |  Y= " + y, " |  Z= " + z);
-	}
-		
+  /**
+   * @param path the path to set
+   */
+  public void setPath(String path) {
+    this.path = path;
+  }
+
+  /**
+   * @return the modelName
+   */
+  public String getModelName() {
+    return modelName;
+  }
+
+  /**
+   * @param modelName the modelName to set
+   */
+  public void setModelName(String modelName) {
+    this.modelName = modelName;
+  }
+
+  /**
+   * @param model half edge data structure.
+   */
+  public abstract void setModel(HalfEdgeDataStructure model);
+
+  /**
+   * @param x coord x
+   * @param y coord y
+   * @param z coord z
+   */
+  public void setCoord(String x, String y, String z) {
+    InsaneInterface owner = ((InsaneInterface) this.getOwner());
+    owner.setCoord("X= " + x, " |  Y= " + y, " |  Z= " + z);
+  }
+
 }

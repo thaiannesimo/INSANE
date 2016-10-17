@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -38,66 +39,74 @@ import javax.swing.JInternalFrame;
 
 /**
  * This class is a implementation of the interface Command.
+ * 
  * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class ZoomCommand implements Command {
 
-	private InternalInterface intFrame;
-	/**
-	 * Creates new ZoomCommand.
-	 * @param parent The parent JInternalFrame
-	 */
-	public ZoomCommand(JInternalFrame parent) {
-		this.intFrame = (InternalInterface) parent;
-	}
+  private InternalInterface intFrame;
 
-	/** Constructor method. */
-	public ZoomCommand() {
+  /**
+   * Creates new ZoomCommand.
+   * 
+   * @param parent The parent JInternalFrame
+   */
+  public ZoomCommand(JInternalFrame parent) {
+    this.intFrame = (InternalInterface) parent;
+  }
 
-	}
+  /** Constructor method. */
+  public ZoomCommand() {
 
-	/** {@inheritDoc} */
-	public void execute() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", intFrame.getOwner().getLocale());
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
-	
-		((IView) intFrame.getView()).getDrawingArea().setClickedCommand(new SetZoomCommand(intFrame));
-		((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new LastZoomCommand(intFrame));
-		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
-		try {
-			((IView) intFrame.getView()).getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
-		} catch (IndexOutOfBoundsException obe) {
-			System.out.println(obe.toString());
-		}
-	}
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+  /** {@inheritDoc} */
+  public void execute() {
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+        intFrame.getOwner().getLocale());
+    ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+    ((IView) intFrame.getView()).getDrawingArea().setClickedCommand(new SetZoomCommand(intFrame));
+    ((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new LastZoomCommand(intFrame));
+    Image img = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
+    try {
+      ((IView) intFrame.getView()).getDrawingArea()
+          .setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+    } catch (IndexOutOfBoundsException obe) {
+      System.out.println(obe.toString());
+    }
+  }
 
-	/**
-	 * Gets the parent InternalInterface of the command.
-	 * @return return the parent InternalInterface of the command
-	 */
-	public InternalInterface getParent() {
-		return intFrame;
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
 
-	/**
-	 * Sets the parent InternalInterface of the command.
-	 * @param parent The parent InternalInterface to be set
-	 */
-	public void setParent(InternalInterface parent) {
-		this.intFrame = parent;
-	}
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
+
+  /**
+   * Gets the parent InternalInterface of the command.
+   * 
+   * @return return the parent InternalInterface of the command
+   */
+  public InternalInterface getParent() {
+    return intFrame;
+  }
+
+  /**
+   * Sets the parent InternalInterface of the command.
+   * 
+   * @param parent The parent InternalInterface to be set
+   */
+  public void setParent(InternalInterface parent) {
+    this.intFrame = parent;
+  }
 
 }

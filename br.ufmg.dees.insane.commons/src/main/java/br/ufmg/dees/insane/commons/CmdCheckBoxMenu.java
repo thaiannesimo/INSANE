@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -31,56 +32,57 @@ import br.ufmg.dees.insane.commons.command.CommandHolder;
 import javax.swing.ImageIcon;
 import javax.swing.JCheckBoxMenuItem;
 
-
 /**
  *
  * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
  */
 public class CmdCheckBoxMenu extends JCheckBoxMenuItem implements CommandHolder {
-	
-	private static final long serialVersionUID = 1L;
-	private Command command;
-    
-    /** 
-     * Creates new CmdCheckBoxMenu.
-     */
-    public CmdCheckBoxMenu() {
-    }
-	
-    /**
-     * Creates new CmdCheckBoxMenu with specified name.
-     * @param name name
-     */
-    public CmdCheckBoxMenu(String name) {
-        super(name);
-    }
-    
-    /**
-     * Creates new CmdCheckBoxMenu with specified name and icon.
-     * @param name name
-     * @param icon icon
-     */
-    public CmdCheckBoxMenu(String name, ImageIcon icon) {
-        super(name, icon);
-    }
-    
-    /** {@inheritDoc} */
-    public void setCommand(Command cmd) {
-        command = cmd;
-    }
 
-    /** {@inheritDoc} */
-    public Command getCommand() {
-        return command;
+  private static final long serialVersionUID = 1L;
+  private Command command;
+
+  /**
+   * Creates new CmdCheckBoxMenu.
+   */
+  public CmdCheckBoxMenu() {
+  }
+
+  /**
+   * Creates new CmdCheckBoxMenu with specified name.
+   * 
+   * @param name name
+   */
+  public CmdCheckBoxMenu(String name) {
+    super(name);
+  }
+
+  /**
+   * Creates new CmdCheckBoxMenu with specified name and icon.
+   * 
+   * @param name name
+   * @param icon icon
+   */
+  public CmdCheckBoxMenu(String name, ImageIcon icon) {
+    super(name, icon);
+  }
+
+  /** {@inheritDoc} */
+  public void setCommand(Command cmd) {
+    command = cmd;
+  }
+
+  /** {@inheritDoc} */
+  public Command getCommand() {
+    return command;
+  }
+
+  /**
+   * Remove listeners.
+   */
+  public void removeListeners() {
+    for (int i = 0; i < this.getActionListeners().length; i++) {
+      this.removeActionListener(this.getActionListeners()[i]);
     }
-    
-    /**
-     * Remove listeners.
-     */
-    public void removeListeners() {
-		for (int i = 0; i < this.getActionListeners().length; i++) {
-			this.removeActionListener(this.getActionListeners()[i]);
-		}
-    }
-    
+  }
+
 }

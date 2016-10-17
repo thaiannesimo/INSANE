@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -33,40 +34,40 @@ import java.net.URI;
 import java.net.URISyntaxException;
 
 /**
-*
-* @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
-* @since April 2007
-*/
+ *
+ * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
+ * @since April 2007
+ */
 public class HelpTopicsCommand implements Command {
 
-	/** Creates new HelpTopicsCommand.
-	 *  * @param parent The parent InsaneInterface
-	 */
-	public HelpTopicsCommand(InsaneInterface parent) {
-		
-	}  
+  /**
+   * Creates new HelpTopicsCommand. * @param parent The parent InsaneInterface
+   */
+  public HelpTopicsCommand(InsaneInterface parent) {
 
-	/** {@inheritDoc} */
-	public void execute() {
-		try {
-			Desktop desktop = Desktop.getDesktop();
-			//desktop.browse(new URI("http://www.insane.dees.ufmg.br/insane"));
-			desktop.browse(new URI("http://www.insane.dees.ufmg.br/help/InsaneHelp.html"));
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} catch (URISyntaxException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
-	}
+  /** {@inheritDoc} */
+  public void execute() {
+    try {
+      Desktop desktop = Desktop.getDesktop();
+      // desktop.browse(new URI("http://www.insane.dees.ufmg.br/insane"));
+      desktop.browse(new URI("http://www.insane.dees.ufmg.br/help/InsaneHelp.html"));
+    } catch (IOException e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    } catch (URISyntaxException e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+  }
 
-	/** {@inheritDoc} */
-	public void redo() {
-	}
+  /** {@inheritDoc} */
+  public void undo() {
+  }
+
+  /** {@inheritDoc} */
+  public void redo() {
+  }
 
 }

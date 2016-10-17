@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -31,44 +32,45 @@ import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 
 /**
  * Command that makes every thing visible.
+ * 
  * @author Debora Cordeiro
  *
  */
 public class ShowDefaultCommand implements Command {
-	
-	private InternalInterface parent;
-	
-	/**
-	 * The constructor.
-	 * @param parent1 the InternalInterfaceCrossSection
-	 */
-	public ShowDefaultCommand(InternalInterface parent1) {
-		this.parent = parent1;
-	}
 
-	/**
-	 * Sets the {@link EdgeVisualizable} true, and the other ones false.
-	 */
-	public void execute() {
-		(((IView) parent.getView()).getViewState()).getEdgeVisualizable().setIsOn(true);
-		(((IView) parent.getView()).getViewState()).getEdgeVisualizable().setLabelOn(false);
-		(((IView) parent.getView()).getViewState()).getFaceVisualizable().setIsOn(true);
-		(((IView) parent.getView()).getViewState()).getFaceVisualizable().setLabelOn(false);
-		(((IView) parent.getView()).getViewState()).getVertexVisualizable().setIsOn(true);
-		(((IView) parent.getView()).getViewState()).getVertexVisualizable().setLabelOn(false);
-		(((IView) parent.getView()).getViewState()).getVertexVisualizable().setCoordsOn(false);
-		((IView) parent.getView()).getDrawingArea().recompose();
-	}
+  private InternalInterface parent;
 
-	/** {@inheritDoc} */
-	public void redo() {
-		// TODO Auto-generated method stub
-	}
+  /**
+   * The constructor.
+   * 
+   * @param parent1 the InternalInterfaceCrossSection
+   */
+  public ShowDefaultCommand(InternalInterface parent1) {
+    this.parent = parent1;
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
-		// TODO Auto-generated method stub
-	}
+  /**
+   * Sets the {@link EdgeVisualizable} true, and the other ones false.
+   */
+  public void execute() {
+    (((IView) parent.getView()).getViewState()).getEdgeVisualizable().setIsOn(true);
+    (((IView) parent.getView()).getViewState()).getEdgeVisualizable().setLabelOn(false);
+    (((IView) parent.getView()).getViewState()).getFaceVisualizable().setIsOn(true);
+    (((IView) parent.getView()).getViewState()).getFaceVisualizable().setLabelOn(false);
+    (((IView) parent.getView()).getViewState()).getVertexVisualizable().setIsOn(true);
+    (((IView) parent.getView()).getViewState()).getVertexVisualizable().setLabelOn(false);
+    (((IView) parent.getView()).getViewState()).getVertexVisualizable().setCoordsOn(false);
+    ((IView) parent.getView()).getDrawingArea().recompose();
+  }
+
+  /** {@inheritDoc} */
+  public void redo() {
+    // TODO Auto-generated method stub
+  }
+
+  /** {@inheritDoc} */
+  public void undo() {
+    // TODO Auto-generated method stub
+  }
 
 }
-

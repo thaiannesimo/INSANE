@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -31,44 +32,45 @@ import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 
 /**
  * Command that makes only the vertices visible.
+ * 
  * @author Debora Cordeiro
  *
  */
 public class ShowVerticesCommand implements Command {
-	
-	private InternalInterface parent;
-		
-	/**
-	 * The constructor.
-	 * @param parent the InternalInterface
-	 */
-	public ShowVerticesCommand(InternalInterface parent) {
-		this.parent = parent;
-		
-	}
 
-	/**
-	 * Sets the {@link VertexVisualizable} true, and the other ones false.
-	 */
-	public void execute() {
-		if ((((IView) parent.getView()).getViewState()).getVertexVisualizable().isOn()) {
-			(((IView) parent.getView()).getViewState()).getVertexVisualizable().setIsOn(false);
-		} else {
-			(((IView) parent.getView()).getViewState()).getVertexVisualizable().setIsOn(true);
-		}
-		((IView) parent.getView()).getDrawingArea().recompose();
-		((IView) parent.getView()).getDrawingArea().display();	
-	}
+  private InternalInterface parent;
 
-	/** {@inheritDoc} */
-	public void redo() {
-		// TODO Auto-generated method stub
-	}
+  /**
+   * The constructor.
+   * 
+   * @param parent the InternalInterface
+   */
+  public ShowVerticesCommand(InternalInterface parent) {
+    this.parent = parent;
 
-	/** {@inheritDoc} */
-	public void undo() {
-		// TODO Auto-generated method stub
-	}
+  }
+
+  /**
+   * Sets the {@link VertexVisualizable} true, and the other ones false.
+   */
+  public void execute() {
+    if ((((IView) parent.getView()).getViewState()).getVertexVisualizable().isOn()) {
+      (((IView) parent.getView()).getViewState()).getVertexVisualizable().setIsOn(false);
+    } else {
+      (((IView) parent.getView()).getViewState()).getVertexVisualizable().setIsOn(true);
+    }
+    ((IView) parent.getView()).getDrawingArea().recompose();
+    ((IView) parent.getView()).getDrawingArea().display();
+  }
+
+  /** {@inheritDoc} */
+  public void redo() {
+    // TODO Auto-generated method stub
+  }
+
+  /** {@inheritDoc} */
+  public void undo() {
+    // TODO Auto-generated method stub
+  }
 
 }
-

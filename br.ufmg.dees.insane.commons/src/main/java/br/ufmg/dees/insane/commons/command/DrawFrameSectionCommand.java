@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.dialogs.DrawFrameSectionDialog;
@@ -31,58 +32,60 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * A command to add frame sections.
+ * 
  * @author Nassrrlh, Jale Peterson.
  * @since 03/03/2011
  */
 public class DrawFrameSectionCommand implements Command {
 
-	private InternalInterface	intFrame;
+  private InternalInterface intFrame;
 
-// *****************************************************************************
+  // *****************************************************************************
 
-	/** This constructor default. */
-	public DrawFrameSectionCommand() {
-	}
+  /** This constructor default. */
+  public DrawFrameSectionCommand() {
+  }
 
-	/**
-	 * 
-	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
-	 */
-	public DrawFrameSectionCommand(InternalInterface parent) {
-		this.intFrame = parent;
-	}
+  /**
+   * 
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceGeo
+   */
+  public DrawFrameSectionCommand(InternalInterface parent) {
+    this.intFrame = parent;
+  }
 
-// ***************************************************************************
+  // ***************************************************************************
 
-	/**
-	 * The execute method.<br>
-	 * Prepares the Interface to receive data to add points.
-	 */
-	public void execute() {
-		((IView) intFrame.getView()).getDrawingArea().removeAllCommands();
+  /**
+   * The execute method.<br>
+   * Prepares the Interface to receive data to add points.
+   */
+  public void execute() {
+    ((IView) intFrame.getView()).getDrawingArea().removeAllCommands();
 
-		DrawFrameSectionDialog deg = new DrawFrameSectionDialog(intFrame, false);
-		deg.setVisible(true);
+    DrawFrameSectionDialog deg = new DrawFrameSectionDialog(intFrame, false);
+    deg.setVisible(true);
 
-		((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
-		((IView) intFrame.getView()).getDrawingArea().setCursor();
-		((IView) intFrame.getView()).getDrawingArea().setShape(null);
-		((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
-	}
+    ((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
+    ((IView) intFrame.getView()).getDrawingArea().setCursor();
+    ((IView) intFrame.getView()).getDrawingArea().setShape(null);
+    ((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
+  }
 
-// ****************************************************************************
+  // ****************************************************************************
 
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
 
-// ****************************************************************************
+  // ****************************************************************************
 
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
 
-// ****************************************************************************
+  // ****************************************************************************
 
 } // end of this class

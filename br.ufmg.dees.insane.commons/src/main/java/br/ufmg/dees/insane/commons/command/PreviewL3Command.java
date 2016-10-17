@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -39,94 +40,94 @@ import javax.swing.JOptionPane;
  * @author gabriel
  */
 public class PreviewL3Command implements Command {
-    
-    private InternalInterface	intFrame;
-    private DrawingArea				da;
-    private IPoint3d					start;
-    private IPoint3d					end;
-    private IPoint3d					control;
-	private IPoint3d[] 					auxiliarPoints;
-    private double 						angStart;
-    private double 						angArc;
-    
-	
-    /**
-     * Creates new PreviewL3Command and gets the
-     * DrawingArea from parent.
-     *
-     * @param   parent The parent JInternalFrame
-     */
-    public PreviewL3Command(InternalInterface parent) {
-        this.intFrame = parent;
-        this.da = ((IView) intFrame.getView()).getDrawingArea();
-    }
-    
-	
-    /**
-     * Gets the DrawingArea current view point and sets
-     * its Shape as a line from the initial set point to this one.
-     */
-    public void execute() {
-        try {
-            end = da.getWorldPoint();
-            int np = 100;
-            
-            L3Curve curve = new L3Curve(start, control, end);
-            curve.setNParts(np);
-            auxiliarPoints = curve.getDiscrete();
 
-    		da.setShape(auxiliarPoints);
-        } catch (NullPointerException e) {
-            Toolkit.getDefaultToolkit().beep();
-            System.out.print(e.toString());
-            JOptionPane.showMessageDialog(intFrame, e.toString(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
-        }
-    }
+  private InternalInterface intFrame;
+  private DrawingArea da;
+  private IPoint3d start;
+  private IPoint3d end;
+  private IPoint3d control;
+  private IPoint3d[] auxiliarPoints;
+  private double angStart;
+  private double angArc;
 
-    
-	/** @return the angArc */
-	public double getAngleArc() {
-		return angStart;
-	}
-	
-    
-	/** @return the angStart */
-	public double getAngleStart() {
-		return angArc;
-	}	
-	
-    /** Sets the arc start point.
-     * @param s the new start point
-     */
-    public void setStartPoint(IPoint3d s) {
-        this.start = s;
+  /**
+   * Creates new PreviewL3Command and gets the DrawingArea from parent.
+   *
+   * @param parent The parent JInternalFrame
+   */
+  public PreviewL3Command(InternalInterface parent) {
+    this.intFrame = parent;
+    this.da = ((IView) intFrame.getView()).getDrawingArea();
+  }
+
+  /**
+   * Gets the DrawingArea current view point and sets its Shape as a line from
+   * the initial set point to this one.
+   */
+  public void execute() {
+    try {
+      end = da.getWorldPoint();
+      int np = 100;
+
+      L3Curve curve = new L3Curve(start, control, end);
+      curve.setNParts(np);
+      auxiliarPoints = curve.getDiscrete();
+
+      da.setShape(auxiliarPoints);
+    } catch (NullPointerException e) {
+      Toolkit.getDefaultToolkit().beep();
+      System.out.print(e.toString());
+      JOptionPane.showMessageDialog(intFrame, e.toString(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
     }
-    
-	
-    /** Sets the control point.
-     * @param control the new control point 
-     */
-    public void setControlPoint(IPoint3d control) {
-        this.control = control;
-    }    
-    
-	
-    /** Sets the arc end point.
-     * @param end the new end point 
-     */
-    public void setEndPoint(IPoint3d end) {
-        this.end = end;
-    }    
-    
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo() { }
-    
-	
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo() { }
-  
+  }
+
+  /** @return the angArc */
+  public double getAngleArc() {
+    return angStart;
+  }
+
+  /** @return the angStart */
+  public double getAngleStart() {
+    return angArc;
+  }
+
+  /**
+   * Sets the arc start point.
+   * 
+   * @param s the new start point
+   */
+  public void setStartPoint(IPoint3d s) {
+    this.start = s;
+  }
+
+  /**
+   * Sets the control point.
+   * 
+   * @param control the new control point
+   */
+  public void setControlPoint(IPoint3d control) {
+    this.control = control;
+  }
+
+  /**
+   * Sets the arc end point.
+   * 
+   * @param end the new end point
+   */
+  public void setEndPoint(IPoint3d end) {
+    this.end = end;
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
+
 }

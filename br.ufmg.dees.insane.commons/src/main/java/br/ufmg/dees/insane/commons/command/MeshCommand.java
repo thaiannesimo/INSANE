@@ -23,39 +23,42 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
-* @author Fonseca, Flavio, Vilela, Carlos Henrique Belem, Penna, Samuel & Pitangueira, Roque
-* @since  April 2007
-* @version 2008
-*/
+ * @author Fonseca, Flavio, Vilela, Carlos Henrique Belem, Penna, Samuel &
+ *         Pitangueira, Roque
+ * @since April 2007
+ * @version 2008
+ */
 public class MeshCommand implements Command {
-	
-	private InsaneInterface parent;
 
-	/** 
-	 * Creates new MeshCommand.
-	 * @param parent The parent InsaneInterface
-	 */
-	public MeshCommand(InsaneInterface parent) {
-		this.parent = parent;
-	}  
+  private InsaneInterface parent;
 
-	/** {@inheritDoc} */
-	public void execute() {
-		parent.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
-	}
+  /**
+   * Creates new MeshCommand.
+   * 
+   * @param parent The parent InsaneInterface
+   */
+  public MeshCommand(InsaneInterface parent) {
+    this.parent = parent;
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
-	}
+  /** {@inheritDoc} */
+  public void execute() {
+    parent.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
+  }
 
-	/** {@inheritDoc} */
-	public void redo() {
-	}
+  /** {@inheritDoc} */
+  public void undo() {
+  }
+
+  /** {@inheritDoc} */
+  public void redo() {
+  }
 
 }

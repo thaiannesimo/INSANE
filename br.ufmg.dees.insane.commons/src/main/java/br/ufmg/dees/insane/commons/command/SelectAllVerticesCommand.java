@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -37,64 +38,64 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewState;
  */
 public class SelectAllVerticesCommand implements Command {
 
-	private InternalInterface	intFrame;
-	private Controller		controller;
-	private DrawingArea		da;
-	private IView 			view;
-	private ViewState		viewState;
-	private static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
-	private int clicks = 0;
-// ****************************************************************************
+  private InternalInterface intFrame;
+  private Controller controller;
+  private DrawingArea da;
+  private IView view;
+  private ViewState viewState;
+  private static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
+  private int clicks = 0;
+  // ****************************************************************************
 
-	/**
-	 * Creates new SelectAllEdgesCommand.
-	 * @param parent the parent Internal Interface GeoJOGL
-	 */
-	public SelectAllVerticesCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) parent.getView()).getController();
-		this.view = (IView) intFrame.getView();
-		this.viewState = (ViewState) view.getViewState();
-		this.da = ((IView) intFrame.getView()).getDrawingArea();
-	}
+  /**
+   * Creates new SelectAllEdgesCommand.
+   * 
+   * @param parent the parent Internal Interface GeoJOGL
+   */
+  public SelectAllVerticesCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) parent.getView()).getController();
+    this.view = (IView) intFrame.getView();
+    this.viewState = (ViewState) view.getViewState();
+    this.da = ((IView) intFrame.getView()).getDrawingArea();
+  }
 
-// ****************************************************************************
+  // ****************************************************************************
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		
-		viewState.getVertexVisualizable().setSelectable(true);
-		
-		clicks++;
-		if (clicks % 2 != 0) {
-			controller.getComposer(VERTEX_COMPOSER).selectAll();
-			da.recompose();
-			da.display();	
-		} else {
-			controller.getComposer(VERTEX_COMPOSER).deSelectAll();
-			da.recompose();
-			da.display();
-		}
-	}
+  /**
+   * The execute method.
+   */
+  public void execute() {
 
-// ****************************************************************************
+    viewState.getVertexVisualizable().setSelectable(true);
 
-	/** The undo method. */
-	public void undo() {
-		controller.deSelectAll();
-		da.recompose();
-		da.display();
-	}
+    clicks++;
+    if (clicks % 2 != 0) {
+      controller.getComposer(VERTEX_COMPOSER).selectAll();
+      da.recompose();
+      da.display();
+    } else {
+      controller.getComposer(VERTEX_COMPOSER).deSelectAll();
+      da.recompose();
+      da.display();
+    }
+  }
 
-// ****************************************************************************
+  // ****************************************************************************
 
-	/** The redo method. */
-	public void redo() {
-		this.execute();
-	}
+  /** The undo method. */
+  public void undo() {
+    controller.deSelectAll();
+    da.recompose();
+    da.display();
+  }
 
-// ****************************************************************************
+  // ****************************************************************************
+
+  /** The redo method. */
+  public void redo() {
+    this.execute();
+  }
+
+  // ****************************************************************************
 } // end of this class
-

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -34,69 +35,71 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
  */
 public class ZoomWheelCommand implements Command {
 
-	private final InternalInterface parent;
+  private final InternalInterface parent;
 
-	/**
-	 * Creates new GridCommand.
-	 * @param parent The parent InternalInterface
-	 */
-	public ZoomWheelCommand(InternalInterface parent) {
-		this.parent = parent;
-	}
+  /**
+   * Creates new GridCommand.
+   * 
+   * @param parent The parent InternalInterface
+   */
+  public ZoomWheelCommand(InternalInterface parent) {
+    this.parent = parent;
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		// ((IViewJOGL)this.parent.getView()).getViewStateJOGL().setInAction(true);
-		if (((IView) parent.getView()).getDrawingArea().isDistort()) {
-			double[] limits = ((IView) parent.getView()).getDrawingArea().getLimitsDistort();
-			double w = Math.abs(limits[1] - limits[0]);
-			double[] newLimits = limits;
+  /** {@inheritDoc} */
+  public void execute() {
+    // ((IViewJOGL)this.parent.getView()).getViewStateJOGL().setInAction(true);
+    if (((IView) parent.getView()).getDrawingArea().isDistort()) {
+      double[] limits = ((IView) parent.getView()).getDrawingArea().getLimitsDistort();
+      double w = Math.abs(limits[1] - limits[0]);
+      double[] newLimits = limits;
 
-			int wheelRotantion = ((IView) parent.getView()).getDrawingArea().getWheelRotation();
-			if (wheelRotantion == 1) {
-				newLimits[0] = limits[0] - (w * 0.03);
-				newLimits[1] = limits[1] + (w * 0.03);
-				newLimits[2] = limits[2] - (w * 0.03);
-				newLimits[3] = limits[3] + (w * 0.03);
-			} else {
-				newLimits[0] = limits[0] + (w * 0.03);
-				newLimits[1] = limits[1] - (w * 0.03);
-				newLimits[2] = limits[2] + (w * 0.03);
-				newLimits[3] = limits[3] - (w * 0.03);
-			}
-			((IView) parent.getView()).getViewState().setLimitsHasChanged(true);
-			((IView) parent.getView()).getDrawingArea().setLimits(newLimits);
-		} else {
-			double[] limits = ((IView) parent.getView()).getViewState().getLimits();
-			double w = limits[3];
-			double h = limits[4];
-			double d = limits[5];
-			double[] newLimits = limits;
+      int wheelRotantion = ((IView) parent.getView()).getDrawingArea().getWheelRotation();
+      if (wheelRotantion == 1) {
+        newLimits[0] = limits[0] - (w * 0.03);
+        newLimits[1] = limits[1] + (w * 0.03);
+        newLimits[2] = limits[2] - (w * 0.03);
+        newLimits[3] = limits[3] + (w * 0.03);
+      } else {
+        newLimits[0] = limits[0] + (w * 0.03);
+        newLimits[1] = limits[1] - (w * 0.03);
+        newLimits[2] = limits[2] + (w * 0.03);
+        newLimits[3] = limits[3] - (w * 0.03);
+      }
+      ((IView) parent.getView()).getViewState().setLimitsHasChanged(true);
+      ((IView) parent.getView()).getDrawingArea().setLimits(newLimits);
+    } else {
+      double[] limits = ((IView) parent.getView()).getViewState().getLimits();
+      double w = limits[3];
+      double h = limits[4];
+      double d = limits[5];
+      double[] newLimits = limits;
 
-			int wheelRotantion = ((IView) parent.getView()).getDrawingArea().getWheelRotation();
-			if (wheelRotantion == 1) {
-				newLimits[3] = w + (w * 0.3);
-				newLimits[4] = h + (h * 0.3);
-				newLimits[5] = d + (d * 0.3);
-			} else {
-				newLimits[3] = w - (w * 0.3);
-				newLimits[4] = h - (h * 0.3);
-				newLimits[5] = d - (d * 0.3);
-			}
-			((IView) parent.getView()).getViewState().setLimits(newLimits);
-			((IView) parent.getView()).getViewState().setLimitsHasChanged(true);
-			((IView) parent.getView()).getDrawingArea().setLimits(newLimits[0], newLimits[1], newLimits[2], newLimits[3], newLimits[4], newLimits[5]);
-		}
-		((IView) parent.getView()).getDrawingArea().display();
-		// ((IViewJOGL)this.parent.getView()).getViewStateJOGL().setInAction(false);
+      int wheelRotantion = ((IView) parent.getView()).getDrawingArea().getWheelRotation();
+      if (wheelRotantion == 1) {
+        newLimits[3] = w + (w * 0.3);
+        newLimits[4] = h + (h * 0.3);
+        newLimits[5] = d + (d * 0.3);
+      } else {
+        newLimits[3] = w - (w * 0.3);
+        newLimits[4] = h - (h * 0.3);
+        newLimits[5] = d - (d * 0.3);
+      }
+      ((IView) parent.getView()).getViewState().setLimits(newLimits);
+      ((IView) parent.getView()).getViewState().setLimitsHasChanged(true);
+      ((IView) parent.getView()).getDrawingArea().setLimits(newLimits[0], newLimits[1], newLimits[2], newLimits[3],
+          newLimits[4], newLimits[5]);
+    }
+    ((IView) parent.getView()).getDrawingArea().display();
+    // ((IViewJOGL)this.parent.getView()).getViewStateJOGL().setInAction(false);
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void redo() {
-	}
+  /** {@inheritDoc} */
+  public void redo() {
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
-	}
+  /** {@inheritDoc} */
+  public void undo() {
+  }
 }

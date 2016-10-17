@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.dialogs;
 
 import javax.swing.table.AbstractTableModel;
@@ -38,126 +39,129 @@ import javax.swing.table.AbstractTableModel;
  */
 public class OutputTableModel extends AbstractTableModel {
 
-	private static final long serialVersionUID = 1L;
-	private int nRows;
-	private int nColumns;
-	private String[] columnNames;
-	private Object[][] cells;
+  private static final long serialVersionUID = 1L;
+  private int nRows;
+  private int nColumns;
+  private String[] columnNames;
+  private Object[][] cells;
 
+  /**
+   * /** Creates new OutputTableModel.
+   * 
+   * @param nr Number of rows
+   * @param nc Number of columns
+   * @param colNames The columns names
+   * @param c The cells
+   */
+  public OutputTableModel(int nr, int nc, String[] colNames, String[][] c) {
+    this.nRows = nr;
+    this.nColumns = nc;
+    this.cells = new Object[nRows][nColumns];
+    for (int i = 0; i < nRows; i++) {
+      for (int j = 0; j < nColumns; j++) {
+        cells[i][j] = c[i][j];
+      }
+    }
+    this.columnNames = new String[nColumns];
+    for (int i = 0; i < nColumns; i++) {
+      columnNames[i] = colNames[i];
+    }
+  }
 
-	/**
-	 * /** Creates new OutputTableModel.
-	 * @param nr Number of rows
-	 * @param nc Number of columns
-	 * @param colNames The columns names
-	 * @param c The cells
-	 */
-	public OutputTableModel(int nr, int nc, String[] colNames, String[][]c) {
-		this.nRows = nr;
-		this.nColumns = nc;
-		this.cells = new Object[nRows][nColumns];
-		for (int i = 0; i < nRows; i++) {
-			for (int j = 0; j < nColumns; j++) {
-				cells[i][j] = c[i][j];
-			}
-		}
-		this.columnNames = new String[nColumns];
-		for (int i = 0; i < nColumns; i++) {
-			columnNames[i] = colNames[i];
-		}
-	}
+  /**
+   * /** Creates new OutputTableModel.
+   * 
+   * @param nr Number of rows
+   * @param nc Number of columns
+   * @param colNames The columns names
+   * @param c The cells
+   */
+  public OutputTableModel(int nr, int nc, String[] colNames, Object[][] c) {
+    this.nRows = nr;
+    this.nColumns = nc;
+    this.cells = new Object[nRows][nColumns];
+    for (int i = 0; i < nRows; i++) {
+      for (int j = 0; j < nColumns; j++) {
+        cells[i][j] = c[i][j];
+      }
+    }
+    this.columnNames = new String[nColumns];
+    for (int i = 0; i < nColumns; i++) {
+      columnNames[i] = colNames[i];
+    }
+  }
 
-	/**
-	 * /** Creates new OutputTableModel.
-	 * @param nr Number of rows
-	 * @param nc Number of columns
-	 * @param colNames The columns names
-	 * @param c The cells
-	 */
-	public OutputTableModel(int nr, int nc, String[] colNames, Object[][]c) {
-		this.nRows = nr;
-		this.nColumns = nc;
-		this.cells = new Object[nRows][nColumns];
-		for (int i = 0; i < nRows; i++) {
-			for (int j = 0; j < nColumns; j++) {
-				cells[i][j] = c[i][j];
-			}
-		}
-		this.columnNames = new String[nColumns];
-		for (int i = 0; i < nColumns; i++) {
-			columnNames[i] = colNames[i];
-		}
-	}
+  /**
+   * /** Creates new OutputTableModel.
+   * 
+   * @param nr Number of rows
+   * @param nc Number of columns
+   * @param colNames The columns names
+   */
+  public OutputTableModel(int nr, int nc, String[] colNames) {
+    this.nRows = nr;
+    this.nColumns = nc;
+    this.cells = new Object[nRows][nColumns];
+    for (int i = 0; i < nRows; i++) {
+      for (int j = 0; j < nColumns; j++) {
+        cells[i][j] = new Object();
+      }
+    }
+    this.columnNames = new String[nColumns];
+    for (int i = 0; i < nColumns; i++) {
+      columnNames[i] = colNames[i];
+    }
+  }
 
-	/**
-	 * /** Creates new OutputTableModel.
-	 * @param nr Number of rows
-	 * @param nc Number of columns
-	 * @param colNames The columns names
-	 */
-	public OutputTableModel(int nr, int nc, String[] colNames) {
-		this.nRows = nr;
-		this.nColumns = nc;
-		this.cells = new Object[nRows][nColumns];
-		for (int i = 0; i < nRows; i++) {
-			for (int j = 0; j < nColumns; j++) {
-				cells[i][j] = new Object();
-			}
-		}
-		this.columnNames = new String[nColumns];
-		for (int i = 0; i < nColumns; i++) {
-			columnNames[i] = colNames[i];
-		}
-	}
+  /** {@inheritDoc} */
+  public String getColumnName(int c) {
+    return columnNames[c];
+  }
 
-	/** {@inheritDoc} */
-	public String getColumnName(int c) {  
-		return columnNames[c];
-	}
+  /** {@inheritDoc} */
+  public Class<?> getColumnClass(int c) {
+    return cells[0][c].getClass();
+  }
 
-	/** {@inheritDoc} */
-	public Class< ? > getColumnClass(int c) {  
-		return cells[0][c].getClass();
-	}
+  /** {@inheritDoc} */
+  public int getColumnCount() {
+    return cells[0].length;
+  }
 
-	
-	/** {@inheritDoc} */
-	public int getColumnCount() {  
-		return cells[0].length;
-	}
+  /** {@inheritDoc} */
+  public int getRowCount() {
+    return cells.length;
+  }
 
-	/** {@inheritDoc} */
-	public int getRowCount() { 
-		return cells.length;
-	}
-	/** {@inheritDoc} */
-	public Object getValueAt(int r, int c) {
-		return cells[r][c];
-	}
+  /** {@inheritDoc} */
+  public Object getValueAt(int r, int c) {
+    return cells[r][c];
+  }
 
-	/** {@inheritDoc} */
-	public void setValueAt(Object obj, int r, int c) {
-		cells[r][c] = obj;
-	}
+  /** {@inheritDoc} */
+  public void setValueAt(Object obj, int r, int c) {
+    cells[r][c] = obj;
+  }
 
-	/** {@inheritDoc} */
-	public boolean isCellEditable(int r, int c)  {
-		return false;
-	}
-	/** {@inheritDoc} */
-	public void initOutputTable(Object[][] obj) {
-		for (int i = 0; i < cells.length; i++) {
-			for (int j = 0; j < cells[0].length; j++) {
-				cells[i][j] = obj[i][j];
-			}
-		}
-	}
+  /** {@inheritDoc} */
+  public boolean isCellEditable(int r, int c) {
+    return false;
+  }
 
-	/** {@inheritDoc} */
-	public void initOutputTableColumn(int c, Object[] obj) {
-		for (int i = 0; i < cells.length; i++) {
-			cells[i][c] = obj[i];
-		}
-	}
+  /** {@inheritDoc} */
+  public void initOutputTable(Object[][] obj) {
+    for (int i = 0; i < cells.length; i++) {
+      for (int j = 0; j < cells[0].length; j++) {
+        cells[i][j] = obj[i][j];
+      }
+    }
+  }
+
+  /** {@inheritDoc} */
+  public void initOutputTableColumn(int c, Object[] obj) {
+    for (int i = 0; i < cells.length; i++) {
+      cells[i][c] = obj[i];
+    }
+  }
 
 }

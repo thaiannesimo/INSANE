@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.visualizable;
 
 import java.awt.Color;
@@ -38,32 +39,32 @@ import java.util.ArrayList;
  */
 public class VertexStateVisualizable extends VertexVisualizable implements Visualizable, Serializable {
 
-	private static final long serialVersionUID = 1L;
-	
-	/**
-	 * The Constructor method for this class.
-	 */
-	public VertexStateVisualizable() {
-		setDefault();
-	}
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public void setDefault() {
-		this.setLabel("");
-		this.setColor(Color.RED);
-		this.setLabelColor(Color.RED);
-		this.setLabelFontType("Arial");
-		this.setLabelSize(10);
-		this.setLabelStyle((byte) Font.PLAIN);
-		this.setLabelOn(false);
-		this.setLabelPlace((byte) 1);
-		this.setIsOn(false);
-		this.setCoordsOn(false);
-		this.setMarkType((byte) 9);
-		this.setMarkSize(3);
-		this.setSelectable(false);
-		this.setInvisibleList(new ArrayList<Object>());
-	}
-	
+  /**
+   * The Constructor method for this class.
+   */
+  public VertexStateVisualizable() {
+    setDefault();
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public void setDefault() {
+    this.setLabel("");
+    this.setColor(Color.RED);
+    this.setLabelColor(Color.RED);
+    this.setLabelFontType("Arial");
+    this.setLabelSize(10);
+    this.setLabelStyle((byte) Font.PLAIN);
+    this.setLabelOn(false);
+    this.setLabelPlace((byte) 1);
+    this.setIsOn(false);
+    this.setCoordsOn(false);
+    this.setMarkType((byte) 9);
+    this.setMarkSize(3);
+    this.setSelectable(false);
+    this.setInvisibleList(new ArrayList<Object>());
+  }
+
 } // End Of This Class

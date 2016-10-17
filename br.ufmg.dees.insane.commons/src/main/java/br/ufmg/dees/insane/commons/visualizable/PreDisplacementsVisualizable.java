@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.visualizable;
 
 import java.awt.Color;
@@ -37,147 +38,176 @@ import java.io.Serializable;
  */
 public class PreDisplacementsVisualizable implements Visualizable, Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private Color color;
-	private String label;
-	private Color labelColor;
-	private String labelFontType;
-	private int labelSize;
-	private byte labelStyle;
-	private boolean isLabelOn;
-	private boolean isOn;
+  private Color color;
+  private String label;
+  private Color labelColor;
+  private String labelFontType;
+  private int labelSize;
+  private byte labelStyle;
+  private boolean isLabelOn;
+  private boolean isOn;
 
-	
-	/**
-	 * The Constructor method for this class.
-	 */
-	public PreDisplacementsVisualizable() {
-		setDefault();
-	}
+  /**
+   * The Constructor method for this class.
+   */
+  public PreDisplacementsVisualizable() {
+    setDefault();
+  }
 
-	/** {@inheritDoc} */
-	public void setDefault() {
-		color = Color.WHITE;
-		label = "";
-		labelColor = Color.RED;
-		labelFontType = "Arial";
-		labelSize = 10;
-		labelStyle = Font.PLAIN;
-		isLabelOn = false;
-		isOn = true;
-	}
+  /** {@inheritDoc} */
+  public void setDefault() {
+    color = Color.WHITE;
+    label = "";
+    labelColor = Color.RED;
+    labelFontType = "Arial";
+    labelSize = 10;
+    labelStyle = Font.PLAIN;
+    isLabelOn = false;
+    isOn = true;
+  }
 
-	/**The method return the getColor.
-	 * @return the color
-	 */
-	public Color getColor() {
-		return color;
-	}
+  /**
+   * The method return the getColor.
+   * 
+   * @return the color
+   */
+  public Color getColor() {
+    return color;
+  }
 
-	/**The method sets the Color.
-	 * @param color the color to set
-	 */
-	public void setColor(Color color) {
-		this.color = color;
-	}
+  /**
+   * The method sets the Color.
+   * 
+   * @param color the color to set
+   */
+  public void setColor(Color color) {
+    this.color = color;
+  }
 
-	/**The method return the getLabel.
-	 * @return the label
-	 */
-	public String getLabel() {
-		return label;
-	}
+  /**
+   * The method return the getLabel.
+   * 
+   * @return the label
+   */
+  public String getLabel() {
+    return label;
+  }
 
-	/**The method sets the String.
-	 * @param label the label to set
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+  /**
+   * The method sets the String.
+   * 
+   * @param label the label to set
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-	/**The method return the getLabelColor.
-	 * @return the labelColor
-	 */
-	public Color getLabelColor() {
-		return labelColor;
-	}
+  /**
+   * The method return the getLabelColor.
+   * 
+   * @return the labelColor
+   */
+  public Color getLabelColor() {
+    return labelColor;
+  }
 
-	/**The method sets the Color.
-	 * @param labelColor the labelColor to set
-	 */
-	public void setLabelColor(Color labelColor) {
-		this.labelColor = labelColor;
-	}
+  /**
+   * The method sets the Color.
+   * 
+   * @param labelColor the labelColor to set
+   */
+  public void setLabelColor(Color labelColor) {
+    this.labelColor = labelColor;
+  }
 
-	/**The method return the getLabelFontType.
-	 * @return the labelFontType
-	 */
-	public String getLabelFontType() {
-		return labelFontType;
-	}
+  /**
+   * The method return the getLabelFontType.
+   * 
+   * @return the labelFontType
+   */
+  public String getLabelFontType() {
+    return labelFontType;
+  }
 
-	/**The method sets the String.
-	 * @param labelFontType the labelFontType to set
-	 */
-	public void setLabelFontType(String labelFontType) {
-		this.labelFontType = labelFontType;
-	}
+  /**
+   * The method sets the String.
+   * 
+   * @param labelFontType the labelFontType to set
+   */
+  public void setLabelFontType(String labelFontType) {
+    this.labelFontType = labelFontType;
+  }
 
-	/**The method return the getLabelSize.
-	 * @return the labelSize
-	 */
-	public int getLabelSize() {
-		return labelSize;
-	}
+  /**
+   * The method return the getLabelSize.
+   * 
+   * @return the labelSize
+   */
+  public int getLabelSize() {
+    return labelSize;
+  }
 
-	/**The method sets the int.
-	 * @param labelSize the labelSize to set
-	 */
-	public void setLabelSize(int labelSize) {
-		this.labelSize = labelSize;
-	}
+  /**
+   * The method sets the int.
+   * 
+   * @param labelSize the labelSize to set
+   */
+  public void setLabelSize(int labelSize) {
+    this.labelSize = labelSize;
+  }
 
-	/**The method return the getLabelStyle.
-	 * @return the labelStyle
-	 */
-	public byte getLabelStyle() {
-		return labelStyle;
-	}
+  /**
+   * The method return the getLabelStyle.
+   * 
+   * @return the labelStyle
+   */
+  public byte getLabelStyle() {
+    return labelStyle;
+  }
 
-	/**The method sets the byte.
-	 * @param labelStyle the labelStyle to set
-	 */
-	public void setLabelStyle(byte labelStyle) {
-		this.labelStyle = labelStyle;
-	}
+  /**
+   * The method sets the byte.
+   * 
+   * @param labelStyle the labelStyle to set
+   */
+  public void setLabelStyle(byte labelStyle) {
+    this.labelStyle = labelStyle;
+  }
 
-	/**The method return the isLabelOn.
-	 * @return the isLabelOn
-	 */
-	public boolean isLabelOn() {
-		return isLabelOn;
-	}
+  /**
+   * The method return the isLabelOn.
+   * 
+   * @return the isLabelOn
+   */
+  public boolean isLabelOn() {
+    return isLabelOn;
+  }
 
-	/**The method sets the boolean.
-	 * @param isLabelOn the isLabelOn to set
-	 */
-	public void setLabelOn(boolean isLabelOn) {
-		this.isLabelOn = isLabelOn;
-	}
+  /**
+   * The method sets the boolean.
+   * 
+   * @param isLabelOn the isLabelOn to set
+   */
+  public void setLabelOn(boolean isLabelOn) {
+    this.isLabelOn = isLabelOn;
+  }
 
-	/**The method return the isOn.
-	 * @return the isOn
-	 */
-	public boolean isOn() {
-		return isOn;
-	}
-	
-	/** {@inheritDoc} */
-	
-	public void setIsOn(boolean isOn) {
-		this.isOn = isOn;
-		
-	}
+  /**
+   * The method return the isOn.
+   * 
+   * @return the isOn
+   */
+  public boolean isOn() {
+    return isOn;
+  }
+
+  /** {@inheritDoc} */
+
+  public void setIsOn(boolean isOn) {
+    this.isOn = isOn;
+
+  }
 
 } // End Of This Class

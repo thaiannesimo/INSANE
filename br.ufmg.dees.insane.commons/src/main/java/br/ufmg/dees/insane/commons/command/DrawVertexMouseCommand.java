@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -45,73 +46,75 @@ import java.util.ResourceBundle;
  */
 public class DrawVertexMouseCommand implements Command {
 
-	private InternalInterface intFrame;
-	private Controller controller;
-	private DrawingArea da;
-	private HalfEdgeDataStructure dataStructure;
-	private ResourceBundle bundle;
+  private InternalInterface intFrame;
+  private Controller controller;
+  private DrawingArea da;
+  private HalfEdgeDataStructure dataStructure;
+  private ResourceBundle bundle;
 
-	/**
-	 * Default constructor.
-	 * 
-	 * @param parent The InternalInterface
-	 */
-	public DrawVertexMouseCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		this.da = ((IView) intFrame.getView()).getDrawingArea();
-		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		controller.deSelectAll();
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDVMsg") + bundle.getString("cmdOR"));
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterface
+   */
+  public DrawVertexMouseCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) intFrame.getView()).getController();
+    this.da = ((IView) intFrame.getView()).getDrawingArea();
+    this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL",
+        intFrame.getOwner().getLocale());
+    controller.deSelectAll();
+    ((InsaneInterface) intFrame.getOwner()).getStatusBar()
+        .addText(bundle.getString("cmdDVMsg") + bundle.getString("cmdOR"));
+    ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
+  }
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		IPoint3d vertex = da.getWorldPoint();
-		// if Z is locked, get its value;
-		if (((IView) controller.getView()).getViewState().isZLocked()) {
-			vertex.setZ(((IView) controller.getView()).getViewState().getZ());
-		}
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    IPoint3d vertex = da.getWorldPoint();
+    // if Z is locked, get its value;
+    if (((IView) controller.getView()).getViewState().isZLocked()) {
+      vertex.setZ(((IView) controller.getView()).getViewState().getZ());
+    }
 
-		if (dataStructure.getVerticesList().size() == 0) {
-			InitHEDS opMVFS = new InitHEDS(dataStructure);
-			opMVFS.addVertex(vertex);
-			dataStructure.getVertex(vertex).setCtrlVertex(false);
-			dataStructure.getVertex(vertex).setNotMovable(false);
+    if (dataStructure.getVerticesList().size() == 0) {
+      InitHEDS opMVFS = new InitHEDS(dataStructure);
+      opMVFS.addVertex(vertex);
+      dataStructure.getVertex(vertex).setCtrlVertex(false);
+      dataStructure.getVertex(vertex).setNotMovable(false);
 
-			controller.setModel(dataStructure);
-			da.recompose();
-			da.display();
-		} else {
-			if (dataStructure.getFacesList().size() != 0) {
-				if ((dataStructure.getFacesList().getFirst().getId()) == null) {
-					dataStructure.getFacesList().removeFirst();
-				}
-			}
+      controller.setModel(dataStructure);
+      da.recompose();
+      da.display();
+    } else {
+      if (dataStructure.getFacesList().size() != 0) {
+        if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+          dataStructure.getFacesList().removeFirst();
+        }
+      }
 
-			ConstructVertex opMV = new ConstructVertex(dataStructure);
-			opMV.addVertex(vertex);
-			dataStructure.getVertex(vertex).setCtrlVertex(false);
-			dataStructure.getVertex(vertex).setNotMovable(false);
+      ConstructVertex opMV = new ConstructVertex(dataStructure);
+      opMV.addVertex(vertex);
+      dataStructure.getVertex(vertex).setCtrlVertex(false);
+      dataStructure.getVertex(vertex).setNotMovable(false);
 
-			controller.setModel(dataStructure);
-			da.recompose();
-			da.display();
-		}
-	}
+      controller.setModel(dataStructure);
+      da.recompose();
+      da.display();
+    }
+  }
 
-	/** The undo method. */
-	public void undo() {
+  /** The undo method. */
+  public void undo() {
 
-	}
+  }
 
-	/** The redo method. */
-	public void redo() {
+  /** The redo method. */
+  public void redo() {
 
-	}
+  }
 
 }

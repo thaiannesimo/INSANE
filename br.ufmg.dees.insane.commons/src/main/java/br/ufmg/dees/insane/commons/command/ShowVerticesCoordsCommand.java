@@ -23,66 +23,66 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 
-	/**
-	 * Command to show or hide the vertices coordinates.
-	 * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
-	 * @since January 2009
-	 */
-	public class ShowVerticesCoordsCommand implements Command {
+/**
+ * Command to show or hide the vertices coordinates.
+ * 
+ * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
+ * @since January 2009
+ */
+public class ShowVerticesCoordsCommand implements Command {
 
-		private InternalInterface parent;
-		private ViewState state;
+  private InternalInterface parent;
+  private ViewState state;
 
-		/**
-		 * The Constructor method for this class.
-		 * @param parent The parent interface.
-		 */
-		public ShowVerticesCoordsCommand(InternalInterface parent) {
-			this.parent = parent;
-		}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface.
+   */
+  public ShowVerticesCoordsCommand(InternalInterface parent) {
+    this.parent = parent;
+  }
 
-		/**
-		 * The Constructor method for this class.
-		 */
-		public ShowVerticesCoordsCommand() {
+  /**
+   * The Constructor method for this class.
+   */
+  public ShowVerticesCoordsCommand() {
 
-		}
+  }
 
-		/** {@inheritDoc} */
-		public void execute() {
-			((IView) this.parent.getView()).getDrawingArea().recompose();
-			
-			this.state =  (((IView) this.parent.getView()).getViewState());
-			state.getVertexVisualizable().setIsOn(true);
-			
-			if (this.state.getVertexVisualizable().isCoordsOn()) {
-				this.state.getVertexVisualizable().setCoordsOn(false);
-				
-			} else {
-				this.state.getVertexVisualizable().setCoordsOn(true);
-				
-			}
-			
-			((IView) this.parent.getView()).getDrawingArea().recompose();
-		}
+  /** {@inheritDoc} */
+  public void execute() {
+    ((IView) this.parent.getView()).getDrawingArea().recompose();
 
-		/** {@inheritDoc} */
-		public void undo() {
+    this.state = (((IView) this.parent.getView()).getViewState());
+    state.getVertexVisualizable().setIsOn(true);
 
-		}
+    if (this.state.getVertexVisualizable().isCoordsOn()) {
+      this.state.getVertexVisualizable().setCoordsOn(false);
 
-		/** {@inheritDoc} */
-		public void redo() {
+    } else {
+      this.state.getVertexVisualizable().setCoordsOn(true);
 
-		}
-		
-	}
+    }
 
+    ((IView) this.parent.getView()).getDrawingArea().recompose();
+  }
 
+  /** {@inheritDoc} */
+  public void undo() {
 
+  }
+
+  /** {@inheritDoc} */
+  public void redo() {
+
+  }
+
+}

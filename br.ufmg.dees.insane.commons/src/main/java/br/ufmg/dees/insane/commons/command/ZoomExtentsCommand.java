@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -33,41 +34,42 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
  *
  */
 public class ZoomExtentsCommand implements Command {
-	
-	private InternalInterface intFrame;
-		
-	/**
-	 * The constructor.
-	 * @param intFrame the intFrame the InternalInterfaceCrossSection
-	 */
-	public ZoomExtentsCommand(InternalInterface intFrame) {
-		this.intFrame = intFrame;
-	}
 
-	/**
-	 * Calls the constroler's fit method.
-	 */
-	public void execute() {
-		((IView) intFrame.getView()).getViewState().setTranslationX(0.0);
-		((IView) intFrame.getView()).getViewState().setTranslationY(0.0);
-		((IView) intFrame.getView()).getViewState().setTranslationZ(0.0);
-		
-		((IView) intFrame.getView()).getViewState().setBasePoint(((IView) intFrame.getView()).getController().getBarycenter());
-		((IView) intFrame.getView()).getController().fit();
-		
-		((IView) intFrame.getView()).getViewState().setLimitsHasChanged(true);
-		((IView) intFrame.getView()).getDrawingArea().display();
-	}
-		
-	/** {@inheritDoc} */
-	public void redo() {
-		
-	}
-	
-	/** {@inheritDoc} */
-	public void undo() {
-		
-	}
+  private InternalInterface intFrame;
+
+  /**
+   * The constructor.
+   * 
+   * @param intFrame the intFrame the InternalInterfaceCrossSection
+   */
+  public ZoomExtentsCommand(InternalInterface intFrame) {
+    this.intFrame = intFrame;
+  }
+
+  /**
+   * Calls the constroler's fit method.
+   */
+  public void execute() {
+    ((IView) intFrame.getView()).getViewState().setTranslationX(0.0);
+    ((IView) intFrame.getView()).getViewState().setTranslationY(0.0);
+    ((IView) intFrame.getView()).getViewState().setTranslationZ(0.0);
+
+    ((IView) intFrame.getView()).getViewState()
+        .setBasePoint(((IView) intFrame.getView()).getController().getBarycenter());
+    ((IView) intFrame.getView()).getController().fit();
+
+    ((IView) intFrame.getView()).getViewState().setLimitsHasChanged(true);
+    ((IView) intFrame.getView()).getDrawingArea().display();
+  }
+
+  /** {@inheritDoc} */
+  public void redo() {
+
+  }
+
+  /** {@inheritDoc} */
+  public void undo() {
+
+  }
 
 }
-

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.visualizable;
 
 import java.awt.Color;
@@ -39,95 +40,95 @@ import java.util.HashMap;
  */
 public class MaterialsVisualizable extends FaceVisualizable implements Visualizable, Serializable {
 
-	private HashMap<String, Color> materialsColorMap = new HashMap<String, Color>();
+  private HashMap<String, Color> materialsColorMap = new HashMap<String, Color>();
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * The Constructor method for this class.
-	 */
-	public MaterialsVisualizable() {
-		setDefault();
-	}
+  /**
+   * The Constructor method for this class.
+   */
+  public MaterialsVisualizable() {
+    setDefault();
+  }
 
-	/** {@inheritDoc} */
-	public void setDefault() {
-		this.setColor(new Color(0, 51, 102));
-		this.setLabel("");
-		this.setLabelColor(new Color(180, 180, 180));
-		this.setLabelFontType("Arial");
-		this.setLabelSize(10);
-		this.setLabelStyle((byte) Font.PLAIN);
-		this.setLabelOn(false);
-		this.setIsOn(false);
-		this.setFillType("TRANSPARENT");
-		this.setIntensity(0.75f);
-		this.setSelectable(true);
-		this.setInvisibleList(new ArrayList<Object>());
-	}
+  /** {@inheritDoc} */
+  public void setDefault() {
+    this.setColor(new Color(0, 51, 102));
+    this.setLabel("");
+    this.setLabelColor(new Color(180, 180, 180));
+    this.setLabelFontType("Arial");
+    this.setLabelSize(10);
+    this.setLabelStyle((byte) Font.PLAIN);
+    this.setLabelOn(false);
+    this.setIsOn(false);
+    this.setFillType("TRANSPARENT");
+    this.setIntensity(0.75f);
+    this.setSelectable(true);
+    this.setInvisibleList(new ArrayList<Object>());
+  }
 
-	/**
-	 * @return color list
-	 */
-	public ArrayList<Color> getColorsList() {
-		ArrayList<Color> colors = new ArrayList<Color>();
-		colors.add(new Color(180, 180, 180));
-		colors.add(new Color(80, 120, 175));
-		colors.add(Color.RED);
-		colors.add(Color.GREEN);
-		colors.add(Color.YELLOW);
-		colors.add(Color.ORANGE);
-		colors.add(Color.BLUE);
-		colors.add(Color.GRAY);
-		colors.add(Color.CYAN);
-		colors.add(Color.MAGENTA);
-		return colors;
-	}
+  /**
+   * @return color list
+   */
+  public ArrayList<Color> getColorsList() {
+    ArrayList<Color> colors = new ArrayList<Color>();
+    colors.add(new Color(180, 180, 180));
+    colors.add(new Color(80, 120, 175));
+    colors.add(Color.RED);
+    colors.add(Color.GREEN);
+    colors.add(Color.YELLOW);
+    colors.add(Color.ORANGE);
+    colors.add(Color.BLUE);
+    colors.add(Color.GRAY);
+    colors.add(Color.CYAN);
+    colors.add(Color.MAGENTA);
+    return colors;
+  }
 
-	/**
-	 * @param label label.
-	 */
-	public void addColor(String label) {
-		int index = materialsColorMap.keySet().size();
-		if (!this.materialsColorMap.containsKey(label)) {
-			this.materialsColorMap.put(label, getColorsList().get(index));
-		}
-	}
+  /**
+   * @param label label.
+   */
+  public void addColor(String label) {
+    int index = materialsColorMap.keySet().size();
+    if (!this.materialsColorMap.containsKey(label)) {
+      this.materialsColorMap.put(label, getColorsList().get(index));
+    }
+  }
 
-	/**
-	 * @param label label.
-	 * @return color
-	 */
-	public Color getColor(String label) {
-		Color color = new Color(0, 0, 0);
-		if (this.materialsColorMap.containsKey(label)) {
-			color = this.materialsColorMap.get(label);
-		} else {
-			int index = materialsColorMap.keySet().size();
-			this.materialsColorMap.put(label, getColorsList().get(index));
-		}
-		return color;
-	}
+  /**
+   * @param label label.
+   * @return color
+   */
+  public Color getColor(String label) {
+    Color color = new Color(0, 0, 0);
+    if (this.materialsColorMap.containsKey(label)) {
+      color = this.materialsColorMap.get(label);
+    } else {
+      int index = materialsColorMap.keySet().size();
+      this.materialsColorMap.put(label, getColorsList().get(index));
+    }
+    return color;
+  }
 
-	/**
-	 * Return the HashMap<String,Color>.
-	 * 
-	 * @return the materialsColorMap the HashMap<String,Color>.
-	 */
-	public HashMap<String, Color> getMaterialsColorMap() {
-		return materialsColorMap;
-	}
+  /**
+   * Return the HashMap<String,Color>.
+   * 
+   * @return the materialsColorMap the HashMap<String,Color>.
+   */
+  public HashMap<String, Color> getMaterialsColorMap() {
+    return materialsColorMap;
+  }
 
-	/**
-	 * Set the HashMap<String,Color> to materialsColorMap.
-	 * 
-	 * @param materialsColorMap the materialsColorMap to set
-	 */
-	public void setMaterialsColorMap(HashMap<String, Color> materialsColorMap) {
-		this.materialsColorMap = materialsColorMap;
-	}
+  /**
+   * Set the HashMap<String,Color> to materialsColorMap.
+   * 
+   * @param materialsColorMap the materialsColorMap to set
+   */
+  public void setMaterialsColorMap(HashMap<String, Color> materialsColorMap) {
+    this.materialsColorMap = materialsColorMap;
+  }
 
 } // End Of This Class

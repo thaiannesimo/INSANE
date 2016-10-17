@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -31,67 +32,62 @@ import br.ufmg.dees.insane.commons.view.jogl.SetLimitsDialog;
 
 /**
  * This class is a implementation of the interface Command.
+ * 
  * @author Debora Cordeiro, Samuel Penna, Roque Pitangueira
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class LimitsDialogCommand implements Command {
 
-	private InternalInterface parent;
-	
+  private InternalInterface parent;
 
-	/**
-	 * The constructor.
-	 */
-	public LimitsDialogCommand() {
-		
-	}
+  /**
+   * The constructor.
+   */
+  public LimitsDialogCommand() {
 
-	
-	/**
-	 * The constructor.
-	 * @param parent the InternalInterfaceCrossSection
-	 */
-	public LimitsDialogCommand(InternalInterface parent) {
-		this.parent = parent;
-	}
+  }
 
-	/**
-	 * 
-	 */
-	public void execute() {
-		SetLimitsDialog dlg = new SetLimitsDialog(parent, (IView) parent.getView());
-		dlg.setVisible(true);
-	}
+  /**
+   * The constructor.
+   * 
+   * @param parent the InternalInterfaceCrossSection
+   */
+  public LimitsDialogCommand(InternalInterface parent) {
+    this.parent = parent;
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+  /**
+   * 
+   */
+  public void execute() {
+    SetLimitsDialog dlg = new SetLimitsDialog(parent, (IView) parent.getView());
+    dlg.setVisible(true);
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
 
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
-	/**
-	 * @return the parent
-	 */
-	public InternalInterface getParent() {
-		return parent;
-	}
+  /**
+   * @return the parent
+   */
+  public InternalInterface getParent() {
+    return parent;
+  }
 
-
-	/**
-	 * @param parent the parent to set
-	 */
-	public void setParent(InternalInterface parent) {
-		this.parent = parent;
-	}
-
-
-	
+  /**
+   * @param parent the parent to set
+   */
+  public void setParent(InternalInterface parent) {
+    this.parent = parent;
+  }
 
 }

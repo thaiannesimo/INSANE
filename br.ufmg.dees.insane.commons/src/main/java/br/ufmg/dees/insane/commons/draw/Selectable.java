@@ -23,48 +23,53 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.draw;
 
 import java.awt.Rectangle;
- 
+
 /**
- * Interface indicates that object can be selected with a mouse click.
- * To be moveable the object must implement the <code>Moveable</code>
- * interface.
+ * Interface indicates that object can be selected with a mouse click. To be
+ * moveable the object must implement the <code>Moveable</code> interface.
  * 
  * @author Flavio Fonseca, Marco Brugiolo, Roque Pitangueira
  * @since April 2004
  */
 public interface Selectable {
-	
+
   /**
    * Sets the selected property.
+   * 
    * @param sel true if selected, false if not.
    */
   public void setSelected(boolean sel);
-  
+
   /**
    * Returns true if the object's selected property is set.
+   * 
    * @return true if selected, false if not.
    */
   public boolean isSelected();
-  
+
   /**
    * Gets the bounding rectangle in device coordinates.
+   * 
    * @return bounding rectangle
    */
   public Rectangle getBounds();
-  
+
   /**
    * Returns true if the current state is selectable.
+   * 
    * @return true if selectable
    */
   public boolean isSelectable();
-  
+
   /**
    * Set the Selectable property.
+   * 
    * @param select if true object is selectable
    */
   public void setSelectable(boolean select);
-  
+
 }

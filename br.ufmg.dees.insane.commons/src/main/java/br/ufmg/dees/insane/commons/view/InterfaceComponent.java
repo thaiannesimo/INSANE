@@ -23,21 +23,24 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.view;
 
 import java.util.Locale;
 
 /**
  * Class representing a component of an interface.
+ * 
  * @author Flavio Fonseca
  *
  */
 public interface InterfaceComponent {
-	
-	/**
-	 * Sets all labels accordingly to current locale.
-	 * @param currentLocale current locale
-	 */
-	public void setAllLabels(Locale currentLocale);
-	
+
+  /**
+   * Sets all labels accordingly to current locale.
+   * 
+   * @param currentLocale current locale
+   */
+  public void setAllLabels(Locale currentLocale);
+
 }
