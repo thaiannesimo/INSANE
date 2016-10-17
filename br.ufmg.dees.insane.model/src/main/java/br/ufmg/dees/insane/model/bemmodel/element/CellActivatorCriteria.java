@@ -89,8 +89,7 @@ public class CellActivatorCriteria {
       if (((UnifiedConstitutiveModel) node.getDgn().getRepresentation().getCm())
           .getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
         if (((IVector) node.getDgn().getRepresentation()
-            .getConstitutiveVariables(ElastoPlasticConstitutiveModelFilter.ALPHA))
-                .getElement(0) != 0.0) {
+            .getConstitutiveVariables(ElastoPlasticConstitutiveModelFilter.ALPHA)).getElement(0) != 0.0) {
           return true;
         }
       } else if (((UnifiedConstitutiveModel) node.getDgn().getRepresentation().getCm())
@@ -166,8 +165,7 @@ public class CellActivatorCriteria {
    * @param node The eligible node.
    * @return a list of elements which can be activated by the node.
    */
-  public static ArrayList<BemElement> getAdjacentInactiveInternalElements(BemModel model,
-      BemNode node) {
+  public static ArrayList<BemElement> getAdjacentInactiveInternalElements(BemModel model, BemNode node) {
 
     ArrayList<BemElement> aiiElems = new ArrayList<BemElement>();
 
@@ -195,8 +193,7 @@ public class CellActivatorCriteria {
 
               if (be.coincidesWithAnElementBoundaryPoint(n) && !(be instanceof BemConstantElement)
                   && !aiiElems.contains(iie)) {
-                if (be.coincidesWithWhichBoundaryPoint(n) == be
-                    .coincidesWithWhichBoundaryPoint(node)) {
+                if (be.coincidesWithWhichBoundaryPoint(n) == be.coincidesWithWhichBoundaryPoint(node)) {
                   aiiElems.add(iie);
                 }
               }
@@ -220,21 +217,19 @@ public class CellActivatorCriteria {
 
       for (BemElement be : ne) {
 
-        ArrayList<ElementNode> beFinalEdge = ((BemElementWithEmbeddedDiscont) be)
-            .getGeomIncOfDiscontFinalEdge();
+        ArrayList<ElementNode> beFinalEdge = ((BemElementWithEmbeddedDiscont) be).getGeomIncOfDiscontFinalEdge();
         BemNode n1 = (BemNode) beFinalEdge.get(0).getNode();
         BemNode n2 = (BemNode) beFinalEdge.get(1).getNode();
 
         for (BemElement iie : inactiveCells) {
 
-          if (iie.coincidesWithAnElementBoundaryPoint(n1)
-              && iie.coincidesWithAnElementBoundaryPoint(n2)) {
+          if (iie.coincidesWithAnElementBoundaryPoint(n1) && iie.coincidesWithAnElementBoundaryPoint(n2)) {
 
             ArrayList<ElementNode> iieInitialEdge = new ArrayList<ElementNode>();
-            iieInitialEdge.add(((BemConstantElement) iie).getGeometricIncidences()
-                .get(iie.coincidesWithWhichBoundaryPoint(n2)));
-            iieInitialEdge.add(((BemConstantElement) iie).getGeometricIncidences()
-                .get(iie.coincidesWithWhichBoundaryPoint(n1)));
+            iieInitialEdge
+                .add(((BemConstantElement) iie).getGeometricIncidences().get(iie.coincidesWithWhichBoundaryPoint(n2)));
+            iieInitialEdge
+                .add(((BemConstantElement) iie).getGeometricIncidences().get(iie.coincidesWithWhichBoundaryPoint(n1)));
             ((BemElementWithEmbeddedDiscont) iie).setGeomIncOfDiscontInitialEdge(iieInitialEdge);
             ((BemElementWithEmbeddedDiscont) iie)
                 .setInitDiscontPos(1.0 - ((BemElementWithEmbeddedDiscont) be).getFinalDiscontPos());

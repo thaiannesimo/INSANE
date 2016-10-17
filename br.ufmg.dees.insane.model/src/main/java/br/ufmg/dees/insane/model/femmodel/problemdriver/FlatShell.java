@@ -111,8 +111,7 @@ public class FlatShell extends SolidMech {
       }
     }
 
-    IMatrix matrixT = e.getAnalysisModel().getTransformationMatrix(null,
-        e.getGlobalCartesianNodalCoordsMatrix());
+    IMatrix matrixT = e.getAnalysisModel().getTransformationMatrix(null, e.getGlobalCartesianNodalCoordsMatrix());
     globalStiffnessMatrix.mul(matrixT);
     matrixT.transpose();
     matrixT.mul(globalStiffnessMatrix);

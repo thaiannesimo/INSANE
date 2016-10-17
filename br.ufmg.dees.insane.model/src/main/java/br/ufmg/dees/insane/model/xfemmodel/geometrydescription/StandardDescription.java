@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.xfemmodel.geometrydescription;
 
 import br.ufmg.dees.insane.model.xfemmodel.geometryentity.GeometryEntity;
@@ -39,45 +40,45 @@ import java.util.List;
  */
 public class StandardDescription extends GeometryDescription {
 
-	/**
-	 * Comment for <code>serialVersionUID</code>.
-	 */
-	private static final long serialVersionUID = 1L;
+  /**
+   * Comment for <code>serialVersionUID</code>.
+   */
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * 
-	 */
-	public StandardDescription() {
-		super();
-		// TODO Auto-generated constructor stub
-	}
+  /**
+   * 
+   */
+  public StandardDescription() {
+    super();
+    // TODO Auto-generated constructor stub
+  }
 
-	@Override
-	public boolean interactsWith(XFEMElement e, GeometryEntity gE) {
-		List<IPoint3d> pts = new ArrayList<IPoint3d>();
+  @Override
+  public boolean interactsWith(XFEMElement e, GeometryEntity gE) {
+    List<IPoint3d> pts = new ArrayList<IPoint3d>();
 
-		for (int i = 0; i < e.getNbNodes(); i++) {
-			double x = e.getIncidence().get(i).getX();
-			double y = e.getIncidence().get(i).getY();
-			double z = e.getIncidence().get(i).getZ();
-			IPoint3d p = new IPoint3d(x, y, z);
-			pts.add(p);
-		}
+    for (int i = 0; i < e.getNbNodes(); i++) {
+      double x = e.getIncidence().get(i).getX();
+      double y = e.getIncidence().get(i).getY();
+      double z = e.getIncidence().get(i).getZ();
+      IPoint3d p = new IPoint3d(x, y, z);
+      pts.add(p);
+    }
 
-		boolean ret = false;
-		Segment s = null;
-		for (int i = 0; i < pts.size(); i++) {
-			if (i == (pts.size() - 1)) {
-				s = new Segment(pts.get(i), pts.get(0));
-			} else {
-				s = new Segment(pts.get(i), pts.get(i + 1));
-			}
-			if (gE.intersection(s).size() >= 1) {
-				ret = true;
-				i = pts.size(); // no need to test more
-			}
-		}
-		return ret;
-	}
+    boolean ret = false;
+    Segment s = null;
+    for (int i = 0; i < pts.size(); i++) {
+      if (i == (pts.size() - 1)) {
+        s = new Segment(pts.get(i), pts.get(0));
+      } else {
+        s = new Segment(pts.get(i), pts.get(i + 1));
+      }
+      if (gE.intersection(s).size() >= 1) {
+        ret = true;
+        i = pts.size(); // no need to test more
+      }
+    }
+    return ret;
+  }
 
 }

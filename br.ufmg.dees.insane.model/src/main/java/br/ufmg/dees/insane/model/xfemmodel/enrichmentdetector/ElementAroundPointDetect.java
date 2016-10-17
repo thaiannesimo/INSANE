@@ -23,33 +23,38 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.xfemmodel.enrichmentdetector;
 
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
 
 /**
- * @author Kelson Wolff 
+ * @author Kelson Wolff
  *
  */
 public class ElementAroundPointDetect extends PointDetector {
-	
-	private static final long serialVersionUID = 1L;
 
-	/**
-	 * 
-	 */
-	public ElementAroundPointDetect() {
-		// TODO Auto-generated constructor stub
-	}
+  private static final long serialVersionUID = 1L;
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.xfemmodel.enrichmentdetector.PointDetector#setEnrichedNodes(br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem)
-	 */
-	@Override
-	public void setEnrichedNodes(EnrichmentItem enrItem, XFemModel model) {
-		// TODO Auto-generated method stub
+  /**
+   * 
+   */
+  public ElementAroundPointDetect() {
+    // TODO Auto-generated constructor stub
+  }
 
-	}
+  /*
+   * (non-Javadoc)
+   * 
+   * @see br.ufmg.dees.insane.model.xfemmodel.enrichmentdetector.PointDetector#
+   * setEnrichedNodes(br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.
+   * EnrichmentItem)
+   */
+  @Override
+  public void setEnrichedNodes(EnrichmentItem enrItem, XFemModel model) {
+    // TODO Auto-generated method stub
+
+  }
 
 }

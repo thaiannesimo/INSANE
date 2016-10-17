@@ -8,12 +8,11 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @since June 2016
  */
 public class ComputeComponentsOfAuxiliaryField {
-	private int mode;
-	
-	public IVector getAuxEps() {
-		IVector auxEpsilon = new IVector(3);
-		
-		
-		return auxEpsilon;
-	}
+  private int mode;
+
+  public IVector getAuxEps() {
+    IVector auxEpsilon = new IVector(3);
+
+    return auxEpsilon;
+  }
 }

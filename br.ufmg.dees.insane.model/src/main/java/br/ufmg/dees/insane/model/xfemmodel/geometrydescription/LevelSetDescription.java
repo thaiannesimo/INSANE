@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.xfemmodel.geometrydescription;
 
 import br.ufmg.dees.insane.model.xfemmodel.geometryentity.GeometryEntity;
@@ -33,27 +34,27 @@ import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
  *
  */
 public class LevelSetDescription extends GeometryDescription {
-	
-	/**
-	 * Comment for <code>serialVersionUID</code>.
-	 */
-	private static final long serialVersionUID = 1L;
 
-	/**
-	 * 
-	 */
-	public LevelSetDescription() {
-		super();
-		// TODO Auto-generated constructor stub
-	}
- 
-	@Override
-	/**
-	 * 
-	 */
-	public boolean interactsWith(XFEMElement e, GeometryEntity gE) {
-		// TODO Auto-generated method stub
-		return false;
-	}
+  /**
+   * Comment for <code>serialVersionUID</code>.
+   */
+  private static final long serialVersionUID = 1L;
+
+  /**
+   * 
+   */
+  public LevelSetDescription() {
+    super();
+    // TODO Auto-generated constructor stub
+  }
+
+  @Override
+  /**
+   * 
+   */
+  public boolean interactsWith(XFEMElement e, GeometryEntity gE) {
+    // TODO Auto-generated method stub
+    return false;
+  }
 
 }

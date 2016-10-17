@@ -23,15 +23,15 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.shape;
 
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ThinPlateElementQuadrilateral;
 
-/** 
- * A class representing shape referring to the
- * rectangular plate-bending element nonconforming of 
- * four node developed by Melosh, Zienkiewicz and Cheung,
+/**
+ * A class representing shape referring to the rectangular plate-bending element
+ * nonconforming of four node developed by Melosh, Zienkiewicz and Cheung,
  * called MZC. Analytic version.
  * 
  * @author Roque Pitangueira, Samuel Silva Penna
@@ -39,11 +39,11 @@ import br.ufmg.dees.insane.model.femmodel.element.ThinPlateElementQuadrilateral;
  */
 public class AnalyticMZC extends MZC {
 
-private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public Element getElement() {
-		return new ThinPlateElementQuadrilateral();
-	} 
+  /** {@inheritDoc} */
+  @Override
+  public Element getElement() {
+    return new ThinPlateElementQuadrilateral();
+  }
 }

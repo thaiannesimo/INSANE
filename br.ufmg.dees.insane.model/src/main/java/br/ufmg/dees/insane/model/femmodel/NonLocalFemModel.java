@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -73,13 +74,11 @@ public class NonLocalFemModel extends FemModel implements Serializable {
         IVector v = elem.getCartesianPointCoords(coords);
         IPoint3d cartesianCoords = new IPoint3d(v.toDoubleArray());
         dgn.getRepresentation().setCartesianCoords(cartesianCoords);
-        dgn.getRepresentation().setConstitutiveVariables(Degeneration.ALPHA,
-            this.getDistributionFunction());
+        dgn.getRepresentation().setConstitutiveVariables(Degeneration.ALPHA, this.getDistributionFunction());
         double[] naturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
         double weight = dgn.getRepresentation().getWeight();
         double jac = elem.getAnalysisModel().getJacobianTransformation(
-            shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix),
-            cartesianNodalCoordsMatrix);
+            shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix), cartesianNodalCoordsMatrix);
         dgn.getRepresentation().setConstitutiveVariables(Degeneration.W, weight);
         dgn.getRepresentation().setConstitutiveVariables(Degeneration.J, jac);
       }

@@ -39,8 +39,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.L4;
  * @author Guilherme Botelho, Roque Pitangueira
  * @since July 2015
  */
-public class ElementLineTemperatureVariationLoad extends ElementLoad
-    implements java.io.Serializable {
+public class ElementLineTemperatureVariationLoad extends ElementLoad implements java.io.Serializable {
 
   private static final long serialVersionUID = 1L;
 

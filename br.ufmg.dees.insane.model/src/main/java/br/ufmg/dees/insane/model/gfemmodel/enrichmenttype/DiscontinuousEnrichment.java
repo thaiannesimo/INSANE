@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.gfemmodel.enrichmenttype;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -45,340 +46,341 @@ import java.util.ArrayList;
  * @since May 2015
  */
 public class DiscontinuousEnrichment extends EnrichmentType {
-	
-	/** The label of this Enrichment. */
-	private String label;
-	
-	/** The discontinuity represented by this discontinuous enrichment. */
-	private CrackGrowthByGFEM discontinuityCrack;
-	private DiscontinuityByGFEM discontinuity;
-	private String discontinuityType;
 
-	@Override
-	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element element) {
-		ArrayList<Double> multipliers = new ArrayList<Double>();
-		
-		IPoint3d firstPoint = null;
-		IPoint3d secondPoint = null;
-		IPoint3d analysisPoint = null;
-		if (this.discontinuityType.equals("DiscontinuityByGFEM")) {
-			if (this.discontinuity.getElemDiscontinuity().contains(element)) {
-				firstPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
-				secondPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
-				analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());	
-			} else {
-				for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
-					if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
-						firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i).getElementValues(label + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
-						secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i).getElementValues(label + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
-						break;
-					}
-				}
-				analysisPoint = currentNode.getPoint();
-			}
-		} else if (this.discontinuityType.equals("crackgrowthByGFEM")) {
-			//To have Discontinuity label only, without additional expression due to discontinuity type
-			String elemLabel = label.substring(0, label.length() - 8);
-			if (this.discontinuityCrack.getElemDiscontinuity().contains(element)) {
-				firstPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + CrackGrowthByGFEM.ELM_FIRST_POINT);
-				secondPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + CrackGrowthByGFEM.ELM_SECOND_POINT);
-				analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());	
-			} else {
-				for (int i = 0; i < this.discontinuityCrack.getElemDiscontinuity().size(); i++) {
-					if (this.discontinuityCrack.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
-						firstPoint = (IPoint3d) this.discontinuityCrack.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + CrackGrowthByGFEM.ELM_FIRST_POINT);
-						secondPoint = (IPoint3d) this.discontinuityCrack.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + CrackGrowthByGFEM.ELM_SECOND_POINT);
-						break;
-					}
-				}
-				analysisPoint = currentNode.getPoint();
-			}
-		}
-		
-		IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(), secondPoint.getZ() - firstPoint.getZ());
-		IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(), analysisPoint.getY() - firstPoint.getY(), analysisPoint.getZ() - firstPoint.getZ());
-		
-		double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
-		
-		if (abxac < 0) { // On the right of the vector ab.
-			multipliers.add(1.0);
-		} else {		 // On the left or on the vector ab.
-			multipliers.add(0.0);
-		}
-		
-		// all nodal dofs have the same multiplier, then:
+  /** The label of this Enrichment. */
+  private String label;
 
-		ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
+  /** The discontinuity represented by this discontinuous enrichment. */
+  private CrackGrowthByGFEM discontinuityCrack;
+  private DiscontinuityByGFEM discontinuity;
+  private String discontinuityType;
 
-		int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element) {
+    ArrayList<Double> multipliers = new ArrayList<Double>();
 
-		for (int i = 0; i < originalDofs; i++) {
-			generalMul.add(multipliers);
-		}
+    IPoint3d firstPoint = null;
+    IPoint3d secondPoint = null;
+    IPoint3d analysisPoint = null;
+    if (this.discontinuityType.equals("DiscontinuityByGFEM")) {
+      if (this.discontinuity.getElemDiscontinuity().contains(element)) {
+        firstPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
+        secondPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
+        analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+      } else {
+        for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
+          if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
+            firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
+                .getElementValues(label + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
+            secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
+                .getElementValues(label + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
+            break;
+          }
+        }
+        analysisPoint = currentNode.getPoint();
+      }
+    } else if (this.discontinuityType.equals("crackgrowthByGFEM")) {
+      // To have Discontinuity label only, without additional expression due to
+      // discontinuity type
+      String elemLabel = label.substring(0, label.length() - 8);
+      if (this.discontinuityCrack.getElemDiscontinuity().contains(element)) {
+        firstPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + CrackGrowthByGFEM.ELM_FIRST_POINT);
+        secondPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + CrackGrowthByGFEM.ELM_SECOND_POINT);
+        analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+      } else {
+        for (int i = 0; i < this.discontinuityCrack.getElemDiscontinuity().size(); i++) {
+          if (this.discontinuityCrack.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
+            firstPoint = (IPoint3d) this.discontinuityCrack.getElemDiscontinuity().get(i)
+                .getElementValues(elemLabel + "-" + CrackGrowthByGFEM.ELM_FIRST_POINT);
+            secondPoint = (IPoint3d) this.discontinuityCrack.getElemDiscontinuity().get(i)
+                .getElementValues(elemLabel + "-" + CrackGrowthByGFEM.ELM_SECOND_POINT);
+            break;
+          }
+        }
+        analysisPoint = currentNode.getPoint();
+      }
+    }
 
-		return generalMul;
-	}
+    IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(),
+        secondPoint.getZ() - firstPoint.getZ());
+    IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(), analysisPoint.getY() - firstPoint.getY(),
+        analysisPoint.getZ() - firstPoint.getZ());
 
-	@Override
-	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
-		ArrayList<Double> xDerivedMult = new ArrayList<Double>();
-		
-		xDerivedMult.add(0.0);
+    double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
 
-		// all nodal dofs have the same multiplier, then:
+    if (abxac < 0) { // On the right of the vector ab.
+      multipliers.add(1.0);
+    } else { // On the left or on the vector ab.
+      multipliers.add(0.0);
+    }
 
-		ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
+    // all nodal dofs have the same multiplier, then:
 
-		int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
 
-		for (int i = 0; i < originalDofs; i++) {
-			generalXDerivedMult.add(xDerivedMult);
-		}
+    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
 
-		return generalXDerivedMult;
-	}
+    for (int i = 0; i < originalDofs; i++) {
+      generalMul.add(multipliers);
+    }
 
-	@Override
-	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
-		ArrayList<Double> yDerivedMult = new ArrayList<Double>();
-		
-		yDerivedMult.add(0.0);
-		
-		// all nodal dofs have the same multiplier, then:
+    return generalMul;
+  }
 
-		ArrayList<ArrayList<Double>> generalYDerivedMult = new ArrayList<ArrayList<Double>>();
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    ArrayList<Double> xDerivedMult = new ArrayList<Double>();
 
-		int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    xDerivedMult.add(0.0);
 
-		for (int i = 0; i < originalDofs; i++) {
-			generalYDerivedMult.add(yDerivedMult);
-		}
+    // all nodal dofs have the same multiplier, then:
 
-		return generalYDerivedMult;
-	}
+    ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
 
-	@Override
-	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
-		ArrayList<Double> zDerivedMult = new ArrayList<Double>();
-		
-		zDerivedMult.add(0.0);
+    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
 
-		// all nodal dofs have the same multiplier, then:
+    for (int i = 0; i < originalDofs; i++) {
+      generalXDerivedMult.add(xDerivedMult);
+    }
 
-		ArrayList<ArrayList<Double>> generalZDerivedMult = new ArrayList<ArrayList<Double>>();
+    return generalXDerivedMult;
+  }
 
-		int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    ArrayList<Double> yDerivedMult = new ArrayList<Double>();
 
-		for (int i = 0; i < originalDofs; i++) {
-			generalZDerivedMult.add(zDerivedMult);
-		}
+    yDerivedMult.add(0.0);
 
-		return generalZDerivedMult;		
-	}
+    // all nodal dofs have the same multiplier, then:
 
-	@Override
-	public ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    ArrayList<ArrayList<Double>> generalYDerivedMult = new ArrayList<ArrayList<Double>>();
 
-	@Override
-	public ArrayList<Double> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
 
-	@Override
-	public ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    for (int i = 0; i < originalDofs; i++) {
+      generalYDerivedMult.add(yDerivedMult);
+    }
 
-	@Override
-	public void setLabel(String label) {
-		this.label = label;
-	}
+    return generalYDerivedMult;
+  }
 
-	@Override
-	public String getLabel() {
-		return this.label;
-	}
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    ArrayList<Double> zDerivedMult = new ArrayList<Double>();
 
-	@Override
-	public int getNumberOfParameters() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+    zDerivedMult.add(0.0);
 
-	@Override
-	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    // all nodal dofs have the same multiplier, then:
 
-	@Override
-	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    ArrayList<ArrayList<Double>> generalZDerivedMult = new ArrayList<ArrayList<Double>>();
 
-	@Override
-	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
 
-	@Override
-	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(
-			IVector coordsOfxq, MfreeNode mfreeNode) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    for (int i = 0; i < originalDofs; i++) {
+      generalZDerivedMult.add(zDerivedMult);
+    }
 
-	@Override
-	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(
-			IVector coordsOfxq, MfreeNode mfreeNode) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    return generalZDerivedMult;
+  }
 
-	@Override
-	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(
-			IVector coordsOfxq, MfreeNode mfreeNode) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	@Override
-	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(
-			IVector coordsOfxq, MfreeNode mfreeNode) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public ArrayList<Double> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	@Override
-	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(
-			IVector coordsOfxq, MfreeNode currentMfreeNode, Element element,
-			ParametricElement parametricElement, AnalysisModel analysisModel) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	@Override
-	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(
-			IVector coordsOfxq, MfreeNode mfreeNode, Element element,
-			ParametricElement parametricElement) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-	@Override
-	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(
-			IVector coordsOfxq, MfreeNode mfreeNode, Element element,
-			ParametricElement parametricElement) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public String getLabel() {
+    return this.label;
+  }
 
-	@Override
-	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(
-			IVector coordsOfxq, MfreeNode mfreeNode, Element element,
-			ParametricElement parametricElement) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public int getNumberOfParameters() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
 
-	@Override
-	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(
-			IVector naturalCoordsInGlobalCoords, double[] g,
-			ElementNode currentNode, Element element) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	@Override
-	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(
-			IVector naturalCoordsInGlobalCoords, double[] g,
-			ElementNode currentNode, Element localElement) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	@Override
-	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(
-			IVector naturalCoordsInGlobalCoords, double[] g,
-			ElementNode currentNode, Element localElement) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	@Override
-	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(
-			IVector naturalCoordsInGlobalCoords, double[] g,
-			ElementNode currentNode, Element localElement) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	@Override
-	public Shape getOriginalShape() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	@Override
-	public void setOriginalShape(Shape originalShape) {
-		// TODO Auto-generated method stub
-		
-	}
-	
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	@Override
-	public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
-		// TODO Auto-generated method stub
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	}
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode,
+      Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	@Override
-	public void setEnrichmentParameterX(ArrayList<Integer> parX) {
-		// TODO Auto-generated method stub
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
+      Element element, ParametricElement parametricElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	}
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
+      Element element, ParametricElement parametricElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	@Override
-	public void setEnrichmentParameterY(ArrayList<Integer> parY) {
-		// TODO Auto-generated method stub
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
+      Element element, ParametricElement parametricElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	}
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
+      ElementNode currentNode, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	@Override
-	public void setEnrichmentParameterZ(ArrayList<Integer> parZ) {
-		// TODO Auto-generated method stub
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
+      ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	}
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
+      ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	@Override
-	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {	
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
+      ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
+  @Override
+  public Shape getOriginalShape() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	/**
-	 * @param discontinuity the discontinuity to set
-	 */
-	public void setDiscontinuity(CrackGrowthByGFEM discontinuity) {
-		this.discontinuityCrack = discontinuity;
-		this.discontinuityType = "crackgrowthByGFEM";
-		
-	}
-	
-	/**
-	 * @param discontinuity the discontinuity to set
-	 */
-	public void setDiscontinuity(DiscontinuityByGFEM discontinuity) {
-		this.discontinuity = discontinuity;
-		this.discontinuityType = "DiscontinuityByGFEM";
-	}
+  @Override
+  public void setOriginalShape(Shape originalShape) {
+    // TODO Auto-generated method stub
+
+  }
+
+  @Override
+  public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
+    // TODO Auto-generated method stub
+
+  }
+
+  @Override
+  public void setEnrichmentParameterX(ArrayList<Integer> parX) {
+    // TODO Auto-generated method stub
+
+  }
+
+  @Override
+  public void setEnrichmentParameterY(ArrayList<Integer> parY) {
+    // TODO Auto-generated method stub
+
+  }
+
+  @Override
+  public void setEnrichmentParameterZ(ArrayList<Integer> parZ) {
+    // TODO Auto-generated method stub
+
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /**
+   * @param discontinuity the discontinuity to set
+   */
+  public void setDiscontinuity(CrackGrowthByGFEM discontinuity) {
+    this.discontinuityCrack = discontinuity;
+    this.discontinuityType = "crackgrowthByGFEM";
+
+  }
+
+  /**
+   * @param discontinuity the discontinuity to set
+   */
+  public void setDiscontinuity(DiscontinuityByGFEM discontinuity) {
+    this.discontinuity = discontinuity;
+    this.discontinuityType = "DiscontinuityByGFEM";
+  }
 
 }

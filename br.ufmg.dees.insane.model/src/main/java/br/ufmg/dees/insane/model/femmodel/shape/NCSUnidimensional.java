@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.shape;
 
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
@@ -41,105 +42,106 @@ import java.util.ArrayList;
 
 /**
  * A class representing the shape functions of unidimensional C0 elements.
+ * 
  * @author Samuel Penna & Roque Pitangueira
  * @version 1.0
  * @since September 2007
  *
  */
-public abstract class NCSUnidimensional extends NaturalCoordsShape implements Serializable  {
+public abstract class NCSUnidimensional extends NaturalCoordsShape implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
-		return null;
-	}
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getIntegrationPointsNaturalCoords() {
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
+    return null;
+  }
 
-		IntegrationPoint ip = new GaussPoint();
-		IMatrix ipMatrix = new IMatrix(1, this.getIntegrationOrder());
-		for (int m = 0; m < (this.getIntegrationOrder()); m++) {
-			ipMatrix.setElement(0, m, ip.getCoord(this.getIntegrationOrder() - 1, m));
-		}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getIntegrationPointsNaturalCoords() {
 
-		return ipMatrix;
-	}	
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getIntegrationPointsNaturalCoords(int intOrder) {
+    IntegrationPoint ip = new GaussPoint();
+    IMatrix ipMatrix = new IMatrix(1, this.getIntegrationOrder());
+    for (int m = 0; m < (this.getIntegrationOrder()); m++) {
+      ipMatrix.setElement(0, m, ip.getCoord(this.getIntegrationOrder() - 1, m));
+    }
 
-		IntegrationPoint ip = new GaussPoint();
-		IMatrix ipMatrix = new IMatrix(1, intOrder);
-		for (int m = 0; m < (intOrder); m++) {
-			ipMatrix.setElement(0, m, ip.getCoord(intOrder - 1, m));
-		}
+    return ipMatrix;
+  }
 
-		return ipMatrix;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getIntegrationPointsNaturalCoords(int intOrder) {
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector getIntegrationPointsWeights() {
-		IntegrationPoint ip = new GaussPoint();
-		IVector weight = new IVector(this.getIntegrationOrder());
-		for (int m = 0; m < (this.getIntegrationOrder()); m++) {
-			weight.setElement(m, ip.getWeight(this.getIntegrationOrder() - 1, m));
-		}
-		return weight;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector getIntegrationPointsWeights(int intOrder) {
-		IntegrationPoint ip = new GaussPoint();
-		IVector weight = new IVector(intOrder);
-		for (int m = 0; m < (intOrder); m++) {
-			weight.setElement(m, ip.getWeight(intOrder - 1, m));
-		}
-		return weight;
-	}
+    IntegrationPoint ip = new GaussPoint();
+    IMatrix ipMatrix = new IMatrix(1, intOrder);
+    for (int m = 0; m < (intOrder); m++) {
+      ipMatrix.setElement(0, m, ip.getCoord(intOrder - 1, m));
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<ElementArea> getAreas(ArrayList<ElementNode> incidence) {
-		return null;
-	}
+    return ipMatrix;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
-		ArrayList<ElementLine> lines = new ArrayList<ElementLine>();
-		ElementLine l = new ElementLine();
-		l.setNodes(incidence);
-		l.setShape(this.getLineShape());
-		lines.add(l);
-		return lines;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IVector getIntegrationPointsWeights() {
+    IntegrationPoint ip = new GaussPoint();
+    IVector weight = new IVector(this.getIntegrationOrder());
+    for (int m = 0; m < (this.getIntegrationOrder()); m++) {
+      weight.setElement(m, ip.getWeight(this.getIntegrationOrder() - 1, m));
+    }
+    return weight;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<ElementVolume> getVolumes(ArrayList<ElementNode> incidence) {
-		return null;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IVector getIntegrationPointsWeights(int intOrder) {
+    IntegrationPoint ip = new GaussPoint();
+    IVector weight = new IVector(intOrder);
+    for (int m = 0; m < (intOrder); m++) {
+      weight.setElement(m, ip.getWeight(intOrder - 1, m));
+    }
+    return weight;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public Element getElement() {
-		return new Bar();
-	} 
-	
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(Element elm) {
-		if (elm instanceof Bar) {
-			return true;
-		}
-		return false;
-	} 
-	
+  /** {@inheritDoc} */
+  @Override
+  public ArrayList<ElementArea> getAreas(ArrayList<ElementNode> incidence) {
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
+    ArrayList<ElementLine> lines = new ArrayList<ElementLine>();
+    ElementLine l = new ElementLine();
+    l.setNodes(incidence);
+    l.setShape(this.getLineShape());
+    lines.add(l);
+    return lines;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public ArrayList<ElementVolume> getVolumes(ArrayList<ElementNode> incidence) {
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public Element getElement() {
+    return new Bar();
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public boolean isCombinable(Element elm) {
+    if (elm instanceof Bar) {
+      return true;
+    }
+    return false;
+  }
+
 }

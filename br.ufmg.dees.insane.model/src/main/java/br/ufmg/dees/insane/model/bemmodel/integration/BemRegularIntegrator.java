@@ -47,370 +47,420 @@ import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/** A class which responsible for the regular integration.
+/**
+ * A class which responsible for the regular integration.
+ * 
  * @author Filipe Emanuel
- * @since August 2012 */
+ * @since August 2012
+ */
 public class BemRegularIntegrator extends BemIntegrator {
 
-	private static double subdivisionFactor = 1;
+  private static double subdivisionFactor = 1;
+
+  // (* Types of regular integrations available. *)
+  public static final int KERNEL = 0;
+  public static final int SHAPE_KERNEL = 1;
+  public static final int NORMAL_KERNEL = 2;
+  public static final int COORDINATE_KERNEL = 3;
 
-	// (* Types of regular integrations available. *)
-	public static final int KERNEL = 0;
-	public static final int SHAPE_KERNEL = 1;
-	public static final int NORMAL_KERNEL = 2;
-	public static final int COORDINATE_KERNEL = 3;
+  @Override
+  public void integrate(HashMap<String, IMatrix> coefficientsMap, String kernelKey, int[] kernelToIntegrate,
+      BemElement e, BemNode cp, FundamentalSolution fs) {
 
-	@Override
-	public void integrate(HashMap<String, IMatrix> coefficientsMap, String kernelKey, int[] kernelToIntegrate, BemElement e, BemNode cp, FundamentalSolution fs) {
+    HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+    integrations.put(kernelKey, kernelToIntegrate);
 
-		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-		integrations.put(kernelKey, kernelToIntegrate);
+    integrate(coefficientsMap, integrations, e, cp, 12, fs);
 
-		integrate(coefficientsMap, integrations, e, cp, 12, fs);
+  }
 
+  /**
+   * Evaluates BEM regular integrations.
+   * 
+   * @param coefficientsMap A hash map to hold the integration coefficients.
+   * @param integrations A hash map containing various id key tags to identify:
+   *          what to integrate, which type of regular integration to perform,
+   *          and where to store.
+   * @param e The element to be integrated.
+   * @param cp The collocation node.
+   * @param io The integration order to be used.
+   * @param fs The fundamental solution.
+   */
+  public static void integrate(HashMap<String, IMatrix> coefficientsMap, HashMap<String, int[]> integrations,
+      BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
-	}
+    ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
+    ArrayList<Double> gaussWeights = new ArrayList<Double>();
 
-	/** Evaluates BEM regular integrations.
-	 * @param coefficientsMap A hash map to hold the integration coefficients.
-	 * @param integrations A hash map containing various id key tags to identify: what to integrate, which type of regular integration to perform, and where to store.
-	 * @param e The element to be integrated.
-	 * @param cp The collocation node.
-	 * @param io The integration order to be used.
-	 * @param fs The fundamental solution. */
-	public static void integrate(HashMap<String, IMatrix> coefficientsMap, HashMap<String, int[]> integrations, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
+    initMatrices(coefficientsMap, integrations, e, fs);
 
-		ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
-		ArrayList<Double> gaussWeights = new ArrayList<Double>();
+    BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
+    Shape gShape = e.getGeometricShape();
+    Shape shape = e.getShape();
+    double[] lb = e.getShiftLambda();
+    IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
+    HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
 
-		initMatrices(coefficientsMap, integrations, e, fs);
+    // (* Number of subelements: 1D = nse; 2D = nse * nse; 3D = nse * nse * nse.
+    // *)
+    int nse = getNumberOfSubElements(e, cp);
 
-		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
-		Shape gShape = e.getGeometricShape();
-		Shape shape = e.getShape();
-		double[] lb = e.getShiftLambda();
-		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
-		HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
+    ArrayList<IMatrix> subelements = getSubelementsNaturalCoordsLimits(gShape, nse);
 
-		// (* Number of subelements: 1D = nse; 2D = nse * nse; 3D = nse * nse * nse. *)
-		int nse = getNumberOfSubElements(e, cp);
+    for (int j = 0; j < subelements.size(); j++) {
 
-		ArrayList<IMatrix> subelements = getSubelementsNaturalCoordsLimits(gShape, nse);
+      IntegrationPoint.fillArrayWithIntegrationPoints(gShape.getNumberOfNaturalCoords(), io, IntegrationPoint.GAUSS,
+          gaussPoints, gaussWeights);
 
-		for (int j = 0; j < subelements.size(); j++) {
+      IMatrix subelementLimits = subelements.get(j);
 
-			IntegrationPoint.fillArrayWithIntegrationPoints(gShape.getNumberOfNaturalCoords(), io, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
+      for (int i = 0; i < gaussPoints.size(); i++) {
 
-			IMatrix subelementLimits = subelements.get(j);
+        double[] gaussPoint = gaussPoints.get(i);
+        double gaussWeight = gaussWeights.get(i);
 
-			for (int i = 0; i < gaussPoints.size(); i++) {
+        double subelementJac = getSubelementJacobian(e, subelementLimits, gaussPoint);
+        transformSubelementNatCoordsToElementNatCoords(e, subelementLimits, gaussPoint);
 
-				double[] gaussPoint = gaussPoints.get(i);
-				double gaussWeight = gaussWeights.get(i);
+        IVector shapeFunction = shape.getShapeFunction(gaussPoint, cartesianNodalCoordsMatrix, lb);
+        IMatrix derivedShapeFunction = gShape.getDerivedShapeFunction(gaussPoint, cartesianNodalCoordsMatrix, lb);
+        double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+        IVector vNormal = e.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
-				double subelementJac = getSubelementJacobian(e, subelementLimits, gaussPoint);
-				transformSubelementNatCoordsToElementNatCoords(e, subelementLimits, gaussPoint);
+        IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(gaussPoint, lb).toDoubleArray());
 
-				IVector shapeFunction = shape.getShapeFunction(gaussPoint, cartesianNodalCoordsMatrix, lb);
-				IMatrix derivedShapeFunction = gShape.getDerivedShapeFunction(gaussPoint, cartesianNodalCoordsMatrix, lb);
-				double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-				IVector vNormal = e.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+        for (int r = 0; r < integrations.size(); r++) {
 
-				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(gaussPoint, lb).toDoubleArray());
+          int kernelkey = integrations.get(integrations.keySet().toArray()[r])[0];
+          int typekey = integrations.get(integrations.keySet().toArray()[r])[1];
+          IMatrix coefficients = coefficientsMap.get(integrations.keySet().toArray()[r].toString());
 
-				for (int r = 0; r < integrations.size(); r++) {
+          IMatrix kernel = fs.getKernel(kernelkey, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
+          kernel.scale(jac * subelementJac * gaussWeight);
 
-					int kernelkey = integrations.get(integrations.keySet().toArray()[r])[0];
-					int typekey = integrations.get(integrations.keySet().toArray()[r])[1];
-					IMatrix coefficients = coefficientsMap.get(integrations.keySet().toArray()[r].toString());
+          integrationType(typekey, coefficients, analysisModel, kernel, shapeFunction, vNormal, cartesianGaussPoint);
 
-					IMatrix kernel = fs.getKernel(kernelkey, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
-					kernel.scale(jac * subelementJac * gaussWeight);
+        }
+      }
+    }
+  }
 
-					integrationType(typekey, coefficients, analysisModel, kernel, shapeFunction, vNormal, cartesianGaussPoint);
+  /**
+   * This method transforms the local subelement natural coordinates of a point
+   * to the corresponding original element's natural coordinates.
+   * 
+   * @param e The BemElement which is being integrated.
+   * @param subelementLimits An IMatrix with the limits of the subelement in the
+   *          original natural coordinates system.
+   * @param originalNaturalCoordinate The coordinate of the integration point in
+   *          the original natural coordinates system.
+   */
+  private static void transformSubelementNatCoordsToElementNatCoords(BemElement e, IMatrix subelementLimits,
+      double[] originalNaturalCoordinate) {
 
-				}
-			}
-		}
-	}
+    if (!(e.getGeometricShape() instanceof BU1)) {
 
+      for (int i = 0; i < originalNaturalCoordinate.length; i++) {
 
-	/** This method transforms the local subelement natural coordinates of a point to the corresponding original element's natural coordinates.
-	 * @param e The BemElement which is being integrated.
-	 * @param subelementLimits An IMatrix with the limits of the subelement in the original natural coordinates system.
-	 * @param originalNaturalCoordinate The coordinate of the integration point in the original natural coordinates system. */
-	private static void transformSubelementNatCoordsToElementNatCoords(BemElement e, IMatrix subelementLimits, double[] originalNaturalCoordinate) {
+        double k1 = (subelementLimits.getElement(i, 1) - subelementLimits.getElement(i, 0)) / 2.0;
+        double k2 = (subelementLimits.getElement(i, 1) + subelementLimits.getElement(i, 0)) / 2.0;
 
-		if (!(e.getGeometricShape() instanceof BU1)) {
+        originalNaturalCoordinate[i] = k1 * originalNaturalCoordinate[i] + k2;
 
-			for (int i = 0; i < originalNaturalCoordinate.length; i++) {
+      }
 
-				double k1 = (subelementLimits.getElement(i, 1) - subelementLimits.getElement(i, 0)) / 2.0;
-				double k2 = (subelementLimits.getElement(i, 1) + subelementLimits.getElement(i, 0)) / 2.0;
+    }
 
-				originalNaturalCoordinate[i] = k1 * originalNaturalCoordinate[i] + k2;
+  }
 
-			}
+  /**
+   * Get the subelement jacobian relating original natural coordinates to
+   * subelement's local natural coordinates.
+   * 
+   * @param e The BemElement which is being integrated.
+   * @param subelementLimits An IMatrix with the limits of the subelement in the
+   *          original natural coordinates system.
+   * @param originalNaturalCoordinate The coordinate of the integration point in
+   *          the original natural coordinates system.
+   * @return A double (the jacobian).
+   */
+  private static double getSubelementJacobian(BemElement e, IMatrix subelementLimits,
+      double[] originalNaturalCoordinate) {
 
-		}
+    double jac = 1.0;
 
-	}
+    if (!(e.getGeometricShape() instanceof BU1)) {
 
-	/** Get the subelement jacobian relating original natural coordinates to subelement's local natural coordinates.
-	 * @param e The BemElement which is being integrated.
-	 * @param subelementLimits An IMatrix with the limits of the subelement in the original natural coordinates system.
-	 * @param originalNaturalCoordinate The coordinate of the integration point in the original natural coordinates system.
-	 * @return A double (the jacobian). */
-	private static double getSubelementJacobian(BemElement e, IMatrix subelementLimits, double[] originalNaturalCoordinate) {
+      for (int i = 0; i < subelementLimits.getNumRow(); i++) {
 
-		double jac = 1.0;
+        jac = jac * 0.5 * (subelementLimits.getElement(i, 1) - subelementLimits.getElement(i, 0));
 
-		if (!(e.getGeometricShape() instanceof BU1)) {
+      }
 
-			for (int i = 0; i < subelementLimits.getNumRow(); i++) {
+    }
 
-				jac = jac * 0.5 * (subelementLimits.getElement(i, 1) - subelementLimits.getElement(i, 0));
+    return jac;
+  }
 
-			}
+  /**
+   * Get an array of matrices which contains informations about subelements
+   * limits in the original natural coordinates system.
+   * 
+   * @param shape The shape of the element being integrated.
+   * @param nse The number of subelements.
+   * @return An array of matrices.
+   */
+  private static ArrayList<IMatrix> getSubelementsNaturalCoordsLimits(Shape shape, int nse) {
 
-		}
+    ArrayList<IMatrix> subElementsMatrices = new ArrayList<IMatrix>();
 
-		return jac;
-	}
+    if (shape instanceof BU1) {
 
-	/** Get an array of matrices which contains informations about subelements limits in the original natural coordinates system.
-	 * @param shape The shape of the element being integrated.
-	 * @param nse The number of subelements.
-	 * @return An array of matrices. */
-	private static ArrayList<IMatrix> getSubelementsNaturalCoordsLimits(Shape shape, int nse) {
+      IMatrix subelementMatrix = new IMatrix(1, 1);
+      subelementMatrix.setElement(0, 0, 1.0);
+      subElementsMatrices.add(subelementMatrix);
 
-		ArrayList<IMatrix> subElementsMatrices = new ArrayList<IMatrix>();
+    }
 
-		if (shape instanceof BU1) {
+    if (shape instanceof BL1 || shape instanceof BL2 || shape instanceof BL3) {
 
-			IMatrix subelementMatrix = new IMatrix(1, 1);
-			subelementMatrix.setElement(0, 0, 1.0);
-			subElementsMatrices.add(subelementMatrix);
+      double a = 0.0;
+      double b = -1.0;
 
-		}
+      for (int i = 0; i < nse; i++) {
 
-		if (shape instanceof BL1 || shape instanceof BL2 || shape instanceof BL3) {
+        a = b;
+        b = b + (2.0 / nse);
 
-			double a = 0.0;
-			double b = -1.0;
+        IMatrix subelementMatrix = new IMatrix(1, 2);
+        subelementMatrix.setElement(0, 0, a);
+        subelementMatrix.setElement(0, 1, b);
 
-			for (int i = 0; i < nse; i++) {
+        subElementsMatrices.add(subelementMatrix);
 
-				a = b;
-				b = b + (2.0 / nse);
+      }
 
-				IMatrix subelementMatrix = new IMatrix(1, 2);
-				subelementMatrix.setElement(0, 0, a);
-				subelementMatrix.setElement(0, 1, b);
+    }
 
-				subElementsMatrices.add(subelementMatrix);
+    if (shape instanceof BQ4 || shape instanceof BQ8) {
 
-			}
+      double a1 = 0.0;
+      double b1 = -1.0;
 
-		}
+      for (int i = 0; i < nse; i++) {
 
-		if (shape instanceof BQ4 || shape instanceof BQ8) {
+        a1 = b1;
+        b1 = b1 + (2.0 / nse);
 
-			double a1 = 0.0;
-			double b1 = -1.0;
+        double a2 = 0.0;
+        double b2 = -1.0;
 
-			for (int i = 0; i < nse; i++) {
+        for (int j = 0; j < nse; j++) {
 
-				a1 = b1;
-				b1 = b1 + (2.0 / nse);
+          a2 = b2;
+          b2 = b2 + (2.0 / nse);
 
-				double a2 = 0.0;
-				double b2 = -1.0;
+          IMatrix subelementMatrix = new IMatrix(2, 2);
+          subelementMatrix.setElement(0, 0, a1);
+          subelementMatrix.setElement(0, 1, b1);
+          subelementMatrix.setElement(1, 0, a2);
+          subelementMatrix.setElement(1, 1, b2);
 
-				for (int j = 0; j < nse; j++) {
+          subElementsMatrices.add(subelementMatrix);
 
-					a2 = b2;
-					b2 = b2 + (2.0 / nse);
+        }
 
-					IMatrix subelementMatrix = new IMatrix(2, 2);
-					subelementMatrix.setElement(0, 0, a1);
-					subelementMatrix.setElement(0, 1, b1);
-					subelementMatrix.setElement(1, 0, a2);
-					subelementMatrix.setElement(1, 1, b2);
+      }
 
-					subElementsMatrices.add(subelementMatrix);
+    }
 
-				}
+    if (shape instanceof BH8 || shape instanceof BH20) {
 
-			}
+      double a1 = 0.0;
+      double b1 = -1.0;
 
-		}
+      for (int i = 0; i < nse; i++) {
 
-		if (shape instanceof BH8 || shape instanceof BH20) {
+        a1 = b1;
+        b1 = b1 + (2.0 / nse);
 
-			double a1 = 0.0;
-			double b1 = -1.0;
+        double a2 = 0.0;
+        double b2 = -1.0;
 
-			for (int i = 0; i < nse; i++) {
+        for (int j = 0; j < nse; j++) {
 
-				a1 = b1;
-				b1 = b1 + (2.0 / nse);
+          a2 = b2;
+          b2 = b2 + (2.0 / nse);
 
-				double a2 = 0.0;
-				double b2 = -1.0;
+          double a3 = 0.0;
+          double b3 = -1.0;
 
-				for (int j = 0; j < nse; j++) {
+          for (int k = 0; k < nse; k++) {
 
-					a2 = b2;
-					b2 = b2 + (2.0 / nse);
+            a3 = b3;
+            b3 = b3 + (2.0 / nse);
 
-					double a3 = 0.0;
-					double b3 = -1.0;
+            IMatrix subelementMatrix = new IMatrix(3, 2);
+            subelementMatrix.setElement(0, 0, a1);
+            subelementMatrix.setElement(0, 1, b1);
+            subelementMatrix.setElement(1, 0, a2);
+            subelementMatrix.setElement(1, 1, b2);
+            subelementMatrix.setElement(2, 0, a3);
+            subelementMatrix.setElement(2, 1, b3);
 
-					for (int k = 0; k < nse; k++) {
+            subElementsMatrices.add(subelementMatrix);
 
-						a3 = b3;
-						b3 = b3 + (2.0 / nse);
+          }
 
-						IMatrix subelementMatrix = new IMatrix(3, 2);
-						subelementMatrix.setElement(0, 0, a1);
-						subelementMatrix.setElement(0, 1, b1);
-						subelementMatrix.setElement(1, 0, a2);
-						subelementMatrix.setElement(1, 1, b2);
-						subelementMatrix.setElement(2, 0, a3);
-						subelementMatrix.setElement(2, 1, b3);
+        }
 
-						subElementsMatrices.add(subelementMatrix);
+      }
 
-					}
+    }
 
-				}
+    return subElementsMatrices;
+  }
 
-			}
+  /**
+   * Get the number of subelements for numerical integration.
+   * 
+   * @param e The element being integrated.
+   * @param cp The collocation point (a BemNode).
+   * @return An int as the number of subelements.
+   */
+  private static int getNumberOfSubElements(BemElement e, BemNode cp) {
 
-		}
+    double dL = e.getElementMeanLengthOfSides();
+    double dR = e.getMinDistanceToAnIncidenceOrBoundaryPoint(cp.getPoint());
 
-		return subElementsMatrices;
-	}
+    if (subdivisionFactor == 0) {
+      return 1;
+    }
 
-	/** Get the number of subelements for numerical integration.
-	 * @param e The element being integrated.
-	 * @param cp The collocation point (a BemNode).
-	 * @return An int as the number of subelements. */
-	private static int getNumberOfSubElements(BemElement e, BemNode cp) {
+    if (dR <= 0.001 * dL) {
+      return 7;
+    } else if (dR <= 0.01 * dL) {
+      return 6;
+    } else if (dR <= 0.1 * dL) {
+      return 5;
+    } else if (dR <= 1.0 * dL) {
+      return 4;
+    } else if (dR <= 10.0 * dL) {
+      return 3;
+    } else if (dR <= 100.0 * dL) {
+      return 2;
+    } else {
+      return 1;
+    }
 
-		double dL = e.getElementMeanLengthOfSides();
-		double dR = e.getMinDistanceToAnIncidenceOrBoundaryPoint(cp.getPoint());
+  }
 
-		if (subdivisionFactor == 0) { return 1; }
+  /**
+   * Initiates the integration matrices setting the size of each one on the
+   * coefficientsMap.
+   * 
+   * @param coefficientsMap A hash map which will hold the integration
+   *          coefficients.
+   * @param integrations A hash map containing various id key tags to identify:
+   *          what to integrate, which type of regular integration to perform,
+   *          and where to store.
+   * @param e The element to be integrated.
+   * @param fs The fundamental solution.
+   */
+  private static void initMatrices(HashMap<String, IMatrix> coefficientsMap, HashMap<String, int[]> integrations,
+      BemElement e, FundamentalSolution fs) {
 
-		if (dR <= 0.001 * dL) {
-			return 7;
-		} else if (dR <= 0.01 * dL) {
-			return 6;
-		} else if (dR <= 0.1 * dL) {
-			return 5;
-		} else if (dR <= 1.0 * dL) {
-			return 4;
-		} else if (dR <= 10.0 * dL) {
-			return 3;
-		} else if (dR <= 100.0 * dL) {
-			return 2;
-		} else {
-			return 1;
-		}
+    for (int r = 0; r < integrations.size(); r++) {
 
-	}
+      int kernelkey = integrations.get(integrations.keySet().toArray()[r])[0];
+      int typekey = integrations.get(integrations.keySet().toArray()[r])[1];
 
-	/** Initiates the integration matrices setting the size of each one on the coefficientsMap.
-	 * @param coefficientsMap A hash map which will hold the integration coefficients.
-	 * @param integrations A hash map containing various id key tags to identify: what to integrate, which type of regular integration to perform, and where to store.
-	 * @param e The element to be integrated.
-	 * @param fs The fundamental solution. */
-	private static void initMatrices(HashMap<String, IMatrix> coefficientsMap, HashMap<String, int[]> integrations, BemElement e, FundamentalSolution fs) {
+      IMatrix coefficients = fs.getKernelSize(kernelkey);
 
-		for (int r = 0; r < integrations.size(); r++) {
+      switch (typekey) {
 
-			int kernelkey = integrations.get(integrations.keySet().toArray()[r])[0];
-			int typekey = integrations.get(integrations.keySet().toArray()[r])[1];
+      case BemRegularIntegrator.KERNEL:
+        break;
 
-			IMatrix coefficients = fs.getKernelSize(kernelkey);
+      case BemRegularIntegrator.SHAPE_KERNEL:
+        coefficients.setSize(coefficients.getNumRow(), coefficients.getNumCol() * e.getIncidence().size());
+        break;
 
-			switch (typekey) {
+      case BemRegularIntegrator.NORMAL_KERNEL:
+        coefficients.setSize(coefficients.getNumRow(), coefficients.getNumRow());
+        break;
 
-			case BemRegularIntegrator.KERNEL:
-				break;
+      case BemRegularIntegrator.COORDINATE_KERNEL:
+        coefficients.setSize(coefficients.getNumRow(),
+            e.getAnalysisModel().getDominion() * e.getAnalysisModel().getDominion());
+        break;
 
-			case BemRegularIntegrator.SHAPE_KERNEL:
-				coefficients.setSize(coefficients.getNumRow(), coefficients.getNumCol() * e.getIncidence().size());
-				break;
+      default:
+        throw new UnsupportedOperationException("Undefined regular integration type!");
+      }
 
-			case BemRegularIntegrator.NORMAL_KERNEL:
-				coefficients.setSize(coefficients.getNumRow(), coefficients.getNumRow());
-				break;
+      coefficientsMap.put(integrations.keySet().toArray()[r].toString(), coefficients);
 
-			case BemRegularIntegrator.COORDINATE_KERNEL:
-				coefficients.setSize(coefficients.getNumRow(), e.getAnalysisModel().getDominion() * e.getAnalysisModel().getDominion());
-				break;
+    }
 
-			default:
-				throw new UnsupportedOperationException("Undefined regular integration type!");
-			}
+  }
 
-			coefficientsMap.put(integrations.keySet().toArray()[r].toString(), coefficients);
+  /**
+   * Considers the peculiarities of the various types of regular integrations.
+   * 
+   * @param typekey An id key tag for which type of regular integration been
+   *          performed (see the static key integers defined in
+   *          BemRegularIntegrator class).
+   * @param coefficients The matrix to hold the integration coefficients.
+   * @param kernel The kernel being integrated.
+   * @param am The element's analysis model.
+   * @param shapeFunction The integration point shape function values.
+   * @param vNormal The integration point outward normal.
+   * @param cartesianGaussPoint The integration point Cartesian coordinates.
+   * @return The coefficients matrix.
+   */
+  private static IMatrix integrationType(int typekey, IMatrix coefficients, BemAnalysisModel am, IMatrix kernel,
+      IVector shapeFunction, IVector vNormal, IPoint3d cartesianGaussPoint) {
 
-		}
+    switch (typekey) {
 
-	}
+    case BemRegularIntegrator.KERNEL:
+      coefficients.add(kernel, 0, 0);
+      break;
 
-	/**
-	 * Considers the peculiarities of the various types of regular integrations.
-	 * @param typekey An id key tag for which type of regular integration been performed (see the static key integers defined in BemRegularIntegrator class).
-	 * @param coefficients The matrix to hold the integration coefficients.
-	 * @param kernel The kernel being integrated.
-	 * @param am The element's analysis model.
-	 * @param shapeFunction The integration point shape function values.
-	 * @param vNormal The integration point outward normal.
-	 * @param cartesianGaussPoint The integration point Cartesian coordinates.
-	 * @return The coefficients matrix. */
-	private static IMatrix integrationType(int typekey, IMatrix coefficients, BemAnalysisModel am, IMatrix kernel, IVector shapeFunction, IVector vNormal, IPoint3d cartesianGaussPoint) {
+    case BemRegularIntegrator.SHAPE_KERNEL:
+      for (int k = 0; k < shapeFunction.getSize(); k++) {
+        coefficients.add(kernel.scale2(shapeFunction.getElement(k)), 0, kernel.getNumCol() * k);
+      }
+      break;
+    case BemRegularIntegrator.NORMAL_KERNEL:
+      coefficients.add(kernel.mul2(am.getDisplacementGradientNMatrix(vNormal)));
+      break;
 
-		switch (typekey) {
+    case BemRegularIntegrator.COORDINATE_KERNEL:
+      coefficients.add(kernel.mul2(am.getDisplacementGradientXMatrix(cartesianGaussPoint.getCoords())));
+      break;
 
-		case BemRegularIntegrator.KERNEL:
-			coefficients.add(kernel, 0, 0);
-			break;
+    default:
+      throw new UnsupportedOperationException("Undefined regular integration type!");
+    }
 
-		case BemRegularIntegrator.SHAPE_KERNEL:
-			for (int k = 0; k < shapeFunction.getSize(); k++) {
-				coefficients.add(kernel.scale2(shapeFunction.getElement(k)), 0, kernel.getNumCol() * k);
-			}
-			break;
-		case BemRegularIntegrator.NORMAL_KERNEL:
-			coefficients.add(kernel.mul2(am.getDisplacementGradientNMatrix(vNormal)));
-			break;
+    return coefficients;
 
-		case BemRegularIntegrator.COORDINATE_KERNEL:
-			coefficients.add(kernel.mul2(am.getDisplacementGradientXMatrix(cartesianGaussPoint.getCoords())));
-			break;
+  }
 
-		default:
-			throw new UnsupportedOperationException("Undefined regular integration type!");
-		}
+  @Override
+  public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
+    throw new UnsupportedOperationException("Regular integration not allowed.");
+  }
 
-		return coefficients;
-
-	}
-
-	@Override
-	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
-		throw new UnsupportedOperationException("Regular integration not allowed.");
-	}
-
-	/** Set the regular integration subdivision factor subdivisionFactor.
-	 * @param n A int. */
-	public static void setSubdivisionFactor(double n) {
-		subdivisionFactor = n;
-	}
+  /**
+   * Set the regular integration subdivision factor subdivisionFactor.
+   * 
+   * @param n A int.
+   */
+  public static void setSubdivisionFactor(double n) {
+    subdivisionFactor = n;
+  }
 
 }

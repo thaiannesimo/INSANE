@@ -90,8 +90,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria {
       if (((UnifiedConstitutiveModel) node.getDgn().getRepresentation().getCm())
           .getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
         if (((IVector) node.getDgn().getRepresentation()
-            .getConstitutiveVariables(ElastoPlasticConstitutiveModelFilter.ALPHA))
-                .getElement(0) != 0.0) {
+            .getConstitutiveVariables(ElastoPlasticConstitutiveModelFilter.ALPHA)).getElement(0) != 0.0) {
           return true;
         }
       } else if (((UnifiedConstitutiveModel) node.getDgn().getRepresentation().getCm())
@@ -130,11 +129,10 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria {
       if (ae.isInternal() && ae instanceof BemElementWithEmbeddedDiscont) {
         if (((BemElementWithEmbeddedDiscont) ae).getGeomIncOfDiscontFinalEdge().size() != 0) {
 
-          for (int i = 0; i < ((BemElementWithEmbeddedDiscont) ae).getGeomIncOfDiscontFinalEdge()
-              .size(); i++) {
+          for (int i = 0; i < ((BemElementWithEmbeddedDiscont) ae).getGeomIncOfDiscontFinalEdge().size(); i++) {
 
-            BemNode n = new BemNode(((BemElementWithEmbeddedDiscont) ae)
-                .getGeomIncOfDiscontFinalEdge().get(i).getNode().getPoint());
+            BemNode n = new BemNode(
+                ((BemElementWithEmbeddedDiscont) ae).getGeomIncOfDiscontFinalEdge().get(i).getNode().getPoint());
 
             int count = 0;
             for (BemElement be : activeElems) {
@@ -226,9 +224,8 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria {
     model.add(newElem.getIncidence().get(0).getNode());
 
     for (int i = 0; i < newElem.getGeometricIncidences().size(); i++) {
-      ((BemNode) newElem.getGeometricIncidences().get(i).getNode()).init(
-          model.getGlobalAnalysisModel(), model.getMaterialsList().get(0),
-          model.getConstitutiveModelsList().get(0));
+      ((BemNode) newElem.getGeometricIncidences().get(i).getNode()).init(model.getGlobalAnalysisModel(),
+          model.getMaterialsList().get(0), model.getConstitutiveModelsList().get(0));
     }
 
     ArrayList<ElementNode> iieInitialEdge = new ArrayList<ElementNode>();

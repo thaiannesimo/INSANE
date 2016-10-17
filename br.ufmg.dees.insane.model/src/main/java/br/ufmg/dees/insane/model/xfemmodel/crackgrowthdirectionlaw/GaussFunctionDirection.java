@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -34,29 +35,30 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  */
 public class GaussFunctionDirection extends NonLocalPrincipalStressDirection {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * 
-	 */
-	public GaussFunctionDirection() {
-		// TODO Auto-generated constructor stub
-	}
+  /**
+   * 
+   */
+  public GaussFunctionDirection() {
+    // TODO Auto-generated constructor stub
+  }
 
-	/** {@inheritDoc} */
-	public double getWeightedFunction(IVector gaussPoint, IPoint3d crackTipPoint) {
+  /** {@inheritDoc} */
+  public double getWeightedFunction(IVector gaussPoint, IPoint3d crackTipPoint) {
 
-		double x = gaussPoint.getElement(0);
-		double y = gaussPoint.getElement(1);
-		double z = 0.0;
-		IPoint3d gPoint = new IPoint3d(x, y, z);
-		double r = crackTipPoint.distance(gPoint);
-		// double w = (1.0 / (l * Math.sqrt(2.0*(Math.PI)))) *
-		// (Math.exp(-1.0*((Math.pow(r,2.0))/(2.0*(Math.pow(l,2.0))))));
-		// double w =
-		// (Math.exp(-1.0*((Math.pow(r,2.0))/(2.0*(Math.pow(this.getDeclineL(),2.0))))));
-		double w = (1.0 / (Math.pow((2.0 * Math.PI), (3.0 / 2.0)) * Math.pow(this.getDeclineL(), 3.0))) * (Math.exp(-1.0 * ((Math.pow(r, 2.0)) / (2.0 * (Math.pow(this.getDeclineL(), 2.0))))));
-		return w;
-	}
+    double x = gaussPoint.getElement(0);
+    double y = gaussPoint.getElement(1);
+    double z = 0.0;
+    IPoint3d gPoint = new IPoint3d(x, y, z);
+    double r = crackTipPoint.distance(gPoint);
+    // double w = (1.0 / (l * Math.sqrt(2.0*(Math.PI)))) *
+    // (Math.exp(-1.0*((Math.pow(r,2.0))/(2.0*(Math.pow(l,2.0))))));
+    // double w =
+    // (Math.exp(-1.0*((Math.pow(r,2.0))/(2.0*(Math.pow(this.getDeclineL(),2.0))))));
+    double w = (1.0 / (Math.pow((2.0 * Math.PI), (3.0 / 2.0)) * Math.pow(this.getDeclineL(), 3.0)))
+        * (Math.exp(-1.0 * ((Math.pow(r, 2.0)) / (2.0 * (Math.pow(this.getDeclineL(), 2.0))))));
+    return w;
+  }
 
 }

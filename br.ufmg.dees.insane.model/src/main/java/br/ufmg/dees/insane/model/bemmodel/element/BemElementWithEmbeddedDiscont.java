@@ -246,8 +246,8 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     IVector vGradPhi = new IVector(this.getAnalysisModel().getDominion());
 
     IMatrix mNodalCartCoords = this.getCartesianNodalCoordsMatrix();
-    IMatrix mDerivShape = this.getGeometricShape()
-        .getDerivedShapeFunction(new double[] { 0.0, 0.0, 0.0 }, mNodalCartCoords);
+    IMatrix mDerivShape = this.getGeometricShape().getDerivedShapeFunction(new double[] { 0.0, 0.0, 0.0 },
+        mNodalCartCoords);
     IMatrix mDXDEta = new IMatrix(mDerivShape.getNumRow(), mNodalCartCoords.getNumCol());
     mDXDEta.mul(mDerivShape, mNodalCartCoords);
 
@@ -319,8 +319,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     double dThetaInit = Math.atan2(vInit.getElement(1), vInit.getElement(0));
     double dThetaTang = Math.atan2(vTang.getElement(1), vTang.getElement(0));
 
-    if (dThetaTang == dThetaInit || dThetaTang == (dThetaInit + Math.PI)
-        || dThetaTang == (dThetaInit - Math.PI)) {
+    if (dThetaTang == dThetaInit || dThetaTang == (dThetaInit + Math.PI) || dThetaTang == (dThetaInit - Math.PI)) {
       System.out.print("\n Discontinuity surface coincident with the initial element edge. \n\n");
       throw new UnsupportedOperationException();
     }
@@ -362,8 +361,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
 
       geomIncAffectedByDispJump.add(geomIncOfDiscontInitialEdge.get(0));
 
-    } else if ((dThetaInit <= 0.0
-        && (dThetaTang < dThetaInit || dThetaTang > (dThetaInit + Math.PI)))
+    } else if ((dThetaInit <= 0.0 && (dThetaTang < dThetaInit || dThetaTang > (dThetaInit + Math.PI)))
         || (dThetaInit > 0.0 && dThetaTang < dThetaInit && dThetaTang > (dThetaInit - Math.PI))) {
 
       // (* tangent pointing outside the element. *)
@@ -389,10 +387,8 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
           }
 
           if ((dThetaInit <= 0.0 && dThetaAux < dThetaTangNeg)
-              || (dThetaInit > 0.0 && dThetaTangNeg > 0.0 && dThetaAux < dThetaTangNeg
-                  && dThetaAux > dThetaInit)
-              || (dThetaInit > 0.0 && dThetaTangNeg < 0.0
-                  && (dThetaAux < dThetaTangNeg || dThetaAux > dThetaInit))) {
+              || (dThetaInit > 0.0 && dThetaTangNeg > 0.0 && dThetaAux < dThetaTangNeg && dThetaAux > dThetaInit)
+              || (dThetaInit > 0.0 && dThetaTangNeg < 0.0 && (dThetaAux < dThetaTangNeg || dThetaAux > dThetaInit))) {
             geomIncAffectedByDispJump.add(node);
           }
 
@@ -403,8 +399,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
       geomIncAffectedByDispJump.add(geomIncOfDiscontInitialEdge.get(1));
 
     } else {
-      System.out
-          .print("\n Error during determining element side affected by displacment jump. \n\n");
+      System.out.print("\n Error during determining element side affected by displacment jump. \n\n");
       throw new UnsupportedOperationException();
     }
 
@@ -478,16 +473,15 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
    */
   private double getEdgePoint1DCoord(ArrayList<ElementNode> edgeNodes, IPoint3d p) {
 
-    double edgeLength = edgeNodes.get(0).getPoint()
-        .distance(edgeNodes.get(edgeNodes.size() - 1).getPoint());
+    double edgeLength = edgeNodes.get(0).getPoint().distance(edgeNodes.get(edgeNodes.size() - 1).getPoint());
     double d1 = p.distance(edgeNodes.get(0).getPoint());
     double d2 = p.distance(edgeNodes.get(edgeNodes.size() - 1).getPoint());
 
     if (d1 + d2 - edgeLength < 0.001 * edgeLength) {
       return (d1 / edgeLength);
     } else {
-      System.out.print(
-          "\n Error during evaluating an element edge 1D-coordinate: the given point is not on the edge. \n\n");
+      System.out
+          .print("\n Error during evaluating an element edge 1D-coordinate: the given point is not on the edge. \n\n");
       throw new UnsupportedOperationException();
     }
 
@@ -509,8 +503,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
    */
   private IPoint3d getEdgeInterceptionPoint(IPoint3d dip, IVector vNormal) {
 
-    IPoint3d dp = new IPoint3d(dip.getX() + vNormal.getElement(1),
-        dip.getY() - vNormal.getElement(0));
+    IPoint3d dp = new IPoint3d(dip.getX() + vNormal.getElement(1), dip.getY() - vNormal.getElement(0));
     IPoint3d ep1 = geomIncOfDiscontFinalEdge.get(0).getNode().getPoint();
     IPoint3d ep2 = geomIncOfDiscontFinalEdge.get(1).getNode().getPoint();
 
@@ -585,8 +578,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
    * @return A double.
    */
   public double getFinalDiscontinuityEdgeLength() {
-    double l = geomIncOfDiscontFinalEdge.get(0).getPoint()
-        .distance(geomIncOfDiscontFinalEdge.get(1).getPoint());
+    double l = geomIncOfDiscontFinalEdge.get(0).getPoint().distance(geomIncOfDiscontFinalEdge.get(1).getPoint());
     return l;
   }
 

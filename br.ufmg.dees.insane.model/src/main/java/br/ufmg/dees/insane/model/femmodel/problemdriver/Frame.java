@@ -245,8 +245,8 @@ public class Frame extends SolidMech {
     // Calculating equivalent forces for elmPointForces
     if (elm.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
       PointLoad elmPF;
-      ListIterator<PointLoad> elmPFs = ((ArrayList<PointLoad>) elm.getElementValues()
-          .get(Element.POINT_DUAL_VARIABLE)).listIterator();
+      ListIterator<PointLoad> elmPFs = ((ArrayList<PointLoad>) elm.getElementValues().get(Element.POINT_DUAL_VARIABLE))
+          .listIterator();
       while (elmPFs.hasNext()) {
         elmPF = elmPFs.next();
 
@@ -274,8 +274,8 @@ public class Frame extends SolidMech {
       PointLoad pf1;
       PointLoad pf2;
       @SuppressWarnings("rawtypes")
-      ListIterator<ElementLoad> bfs = ((ArrayList) elm.getElementValues()
-          .get(Element.LINE_DUAL_VARIABLE)).listIterator();
+      ListIterator<ElementLoad> bfs = ((ArrayList) elm.getElementValues().get(Element.LINE_DUAL_VARIABLE))
+          .listIterator();
       while (bfs.hasNext()) {
         bf = bfs.next();
         pf1 = bf.getPointLoadsList().get(0);
@@ -284,8 +284,7 @@ public class Frame extends SolidMech {
         // Setting the values of the vectors a and b (lEFV =
         // IntegratedShapeFunctionMultX * a + IntegratedShapeFunction * b)
         for (int i = 0; i < ndfByNode; i++) {
-          a.setElement(i,
-              (pf2.getLoad(i) - pf1.getLoad(i)) / (pf2.getCoord().getX() - pf1.getCoord().getX()));
+          a.setElement(i, (pf2.getLoad(i) - pf1.getLoad(i)) / (pf2.getCoord().getX() - pf1.getCoord().getX()));
           b.setElement(i, -(a.getElement(i)) * pf2.getCoord().getX() + pf2.getLoad(i));
         }
 
@@ -321,14 +320,10 @@ public class Frame extends SolidMech {
         f1.zero();
         f1 = new IVector(ndf);
         double factor1 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getArea()
-            * ((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION))
-                .getDoublePointValue(1);
-        double factor2 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getIz()
-            / elm.getHeight()
-            * (((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION))
-                .getDoublePointValue(2)
-                - ((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION))
-                    .getDoublePointValue(0));
+            * ((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(1);
+        double factor2 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getIz() / elm.getHeight()
+            * (((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(2)
+                - ((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(0));
         if (anl instanceof SpaceFrame) {
           f1.setElement(0, -factor1);
           f1.setElement(5, -factor2);
@@ -449,8 +444,7 @@ public class Frame extends SolidMech {
     IMatrix cn = e.getCartesianNodalCoordsMatrix();
 
     IMatrix t = e1.getAnalysisModel().getTransformationMatrix(null, cn);
-    IMatrix m = ((FrameElmAnalysis) e1.getAnalysisModel())
-        .getLocalMassMatrix(e1.getPropertiesArray());
+    IMatrix m = ((FrameElmAnalysis) e1.getAnalysisModel()).getLocalMassMatrix(e1.getPropertiesArray());
 
     IMatrix aux1 = new IMatrix(t.getNumCol(), m.getNumRow());
     IMatrix aux2 = new IMatrix(aux1.getNumCol(), t.getNumCol());
@@ -470,8 +464,7 @@ public class Frame extends SolidMech {
     IMatrix cn = e.getCartesianNodalCoordsMatrix();
 
     IMatrix t = e1.getAnalysisModel().getTransformationMatrix(null, cn);
-    IMatrix c = ((FrameElmAnalysis) e1.getAnalysisModel())
-        .getLocalDampingMatrix(e1.getPropertiesArray());
+    IMatrix c = ((FrameElmAnalysis) e1.getAnalysisModel()).getLocalDampingMatrix(e1.getPropertiesArray());
 
     IMatrix aux1 = new IMatrix(t.getNumCol(), c.getNumRow());
     IMatrix aux2 = new IMatrix(aux1.getNumCol(), t.getNumCol());

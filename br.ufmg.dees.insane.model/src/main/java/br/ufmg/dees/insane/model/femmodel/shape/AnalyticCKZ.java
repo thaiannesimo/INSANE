@@ -23,26 +23,27 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.shape;
 
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ThinPlateElementTriangular;
 
-/** 
- * A class representing shape referring to the
- * triangular plate-bending element nonconforming of 
- * three nodes developed by Cheung, King and Zienkiewicz 
- * called CKZ triangle. Analytic version
+/**
+ * A class representing shape referring to the triangular plate-bending element
+ * nonconforming of three nodes developed by Cheung, King and Zienkiewicz called
+ * CKZ triangle. Analytic version
+ * 
  * @author Samir Silva
  * @since 18/08/2006
  */
 public class AnalyticCKZ extends CKZ {
-	
-	private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public Element getElement() {
-		return new ThinPlateElementTriangular();
-	}
+  private static final long serialVersionUID = 1L;
+
+  /** {@inheritDoc} */
+  @Override
+  public Element getElement() {
+    return new ThinPlateElementTriangular();
+  }
 }

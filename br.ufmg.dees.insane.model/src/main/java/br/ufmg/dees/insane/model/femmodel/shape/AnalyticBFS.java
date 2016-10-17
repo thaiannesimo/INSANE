@@ -23,26 +23,27 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.shape;
 
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ThinPlateElementQuadrilateral;
 
-/** 
- * A class representing shape referring to the
- * rectangular plate-bending element conforming of four
- * node developed by Bogner, Fox and Schmit, called BFS.
+/**
+ * A class representing shape referring to the rectangular plate-bending element
+ * conforming of four node developed by Bogner, Fox and Schmit, called BFS.
  * Analytic version.
+ * 
  * @author Roque Pitangueira, Samuel Silva Penna
  * @since 07/05/2008, last modified 24/08/2012
  */
 public class AnalyticBFS extends BFS {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public Element getElement() {
-		return new ThinPlateElementQuadrilateral();
-	} 
+  /** {@inheritDoc} */
+  @Override
+  public Element getElement() {
+    return new ThinPlateElementQuadrilateral();
+  }
 }

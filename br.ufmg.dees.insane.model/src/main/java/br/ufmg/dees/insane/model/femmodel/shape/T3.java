@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.shape;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -30,120 +31,120 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.io.Serializable;
 
-
 /**
  * A class representing a shape function for the triangular element T3.
+ * 
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since June 2004, last modified September 2007
  */
 public class T3 extends NCSTriangular implements Serializable {
-	
-	private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector getShapeFunction(double[] g, IMatrix cN)	{
-		double a = g[0];
-		double b = g[1];
+  private static final long serialVersionUID = 1L;
 
-		IVector n = new IVector(3);
+  /** {@inheritDoc} */
+  @Override
+  public IVector getShapeFunction(double[] g, IMatrix cN) {
+    double a = g[0];
+    double b = g[1];
 
-		double n0 = (1 - a - b);
-		double n1 = (a);
-		double n2 = (b);
+    IVector n = new IVector(3);
 
-		n.setElement(0, n0);
-		n.setElement(1, n1);
-		n.setElement(2, n2);
+    double n0 = (1 - a - b);
+    double n1 = (a);
+    double n2 = (b);
 
-		return (n);
-	}
+    n.setElement(0, n0);
+    n.setElement(1, n1);
+    n.setElement(2, n2);
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
-		IMatrix dl = new IMatrix(2, 3);
+    return (n);
+  }
 
-		//derivadas em relacao a xi_1 (a = xi_1 e b = xi_2)
-		double dl0 = (-1);
-		double dl1 = (1);
-		double dl2 = (0);
-		//derivadas em relacao a xi_2 (a = xi_1 e b = xi_2)
-		double dl9 = (-1);
-		double dl10 = (0);
-		double dl11 = (1);
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
+    IMatrix dl = new IMatrix(2, 3);
 
-		//derivadas em relacao a xi_1 na linha 0 da IMatrix
-		dl.setElement(0, 0, dl0);
-		dl.setElement(0, 1, dl1);
-		dl.setElement(0, 2, dl2);
-		//derivadas em relacao a xi_2 na linha 1 da IMatrix
-		dl.setElement(1, 0, dl9);
-		dl.setElement(1, 1, dl10);
-		dl.setElement(1, 2, dl11);
+    // derivadas em relacao a xi_1 (a = xi_1 e b = xi_2)
+    double dl0 = (-1);
+    double dl1 = (1);
+    double dl2 = (0);
+    // derivadas em relacao a xi_2 (a = xi_1 e b = xi_2)
+    double dl9 = (-1);
+    double dl10 = (0);
+    double dl11 = (1);
 
-		return (dl);
-	}
+    // derivadas em relacao a xi_1 na linha 0 da IMatrix
+    dl.setElement(0, 0, dl0);
+    dl.setElement(0, 1, dl1);
+    dl.setElement(0, 2, dl2);
+    // derivadas em relacao a xi_2 na linha 1 da IMatrix
+    dl.setElement(1, 0, dl9);
+    dl.setElement(1, 1, dl10);
+    dl.setElement(1, 2, dl11);
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getNaturalNodalCoords() {
-		IMatrix natCoords = new IMatrix(2, 3);
+    return (dl);
+  }
 
-		// coordenadas naturais de xi_1
-		natCoords.setElement(0, 0, 0.0); //1);
-		natCoords.setElement(0, 1, 1.0); //0);
-		natCoords.setElement(0, 2, 0.0); //0);
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getNaturalNodalCoords() {
+    IMatrix natCoords = new IMatrix(2, 3);
 
-		// coordenadas naturais de xi_2
-		natCoords.setElement(1, 0, 0.0); //0);
-		natCoords.setElement(1, 1, 0.0); //1);
-		natCoords.setElement(1, 2, 1.0); //0);
+    // coordenadas naturais de xi_1
+    natCoords.setElement(0, 0, 0.0); // 1);
+    natCoords.setElement(0, 1, 1.0); // 0);
+    natCoords.setElement(0, 2, 0.0); // 0);
 
-		return natCoords;
-	}
+    // coordenadas naturais de xi_2
+    natCoords.setElement(1, 0, 0.0); // 0);
+    natCoords.setElement(1, 1, 0.0); // 1);
+    natCoords.setElement(1, 2, 1.0); // 0);
 
-	/** {@inheritDoc} */
-	@Override
-	public String getType() {
-		return "T3";
-	}
+    return natCoords;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getLineShape() {
-		return new L2();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public String getType() {
+    return "T3";
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getAreaShape() {
-		return new T3();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public NaturalCoordsShape getLineShape() {
+    return new L2();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getVolumeShape() {
-		return new T3();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public NaturalCoordsShape getAreaShape() {
+    return new T3();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getIntegrationOrder() {
-		return 1;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public NaturalCoordsShape getVolumeShape() {
+    return new T3();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int[] getDerivedIntegrationOrder() {
-		int[] a = {1};
-		return a;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public int getIntegrationOrder() {
+    return 1;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfNodes() {
-		return 3;
-	}
-	
+  /** {@inheritDoc} */
+  @Override
+  public int[] getDerivedIntegrationOrder() {
+    int[] a = { 1 };
+    return a;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public int getNumberOfNodes() {
+    return 3;
+  }
+
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.node;
 
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
@@ -35,234 +36,246 @@ import java.util.HashMap;
 
 /**
  * A class representing a element node.
+ * 
  * @author Luciana Camara, Roque Pitangueira, Flavio Fonseca
- * @since  May 2005, last modified September 2007
+ * @since May 2005, last modified September 2007
  */
 
 public class ElementNode extends Node implements java.io.Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** The label of this Node. */
-	private Node node;
-	
-	/** The MfreeNode of this Node. */
-	private MfreeNode mFreeNode;	
+  /** The label of this Node. */
+  private Node node;
 
-	/** The values of this Node. */
-	private HashMap<String, Object> elementNodeValues;
-	
-	/** The DOF Labels. */
-	private StringPointValues dofLables;
-	
-	/** The DOF indexes of this node according with global analysis model. */
-	private IntPointValues globalDOFIndexes;
+  /** The MfreeNode of this Node. */
+  private MfreeNode mFreeNode;
 
-	/* The possible keys for the Map. */
-	public static final String TRACTION_PRESCRIBED = "TRACTION_PRESCRIBED";
-	public static final String LIBERATIONS = "LIBERATIONS";
-	public static final String ELEMENT_PRE_STATE_VARIABLE = "ELEMENT_PRE_STATE_VARIABLE";
-	public static final String INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE = "INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE";
-	public static final String INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE_RESTRAINT = "INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE_RESTRAINT";
+  /** The values of this Node. */
+  private HashMap<String, Object> elementNodeValues;
 
+  /** The DOF Labels. */
+  private StringPointValues dofLables;
 
-	/**
-	 * Constructs a ElementNode and sets its Node and initalize the values map.
-	 * @param n The node of this ElementNode.
-	 */
-	public ElementNode(Node n) {
-		super();
-		this.elementNodeValues = new HashMap<String, Object>(3);
-		this.node = n;
-	}
+  /** The DOF indexes of this node according with global analysis model. */
+  private IntPointValues globalDOFIndexes;
 
-	/**
-	 * Constructor method.
-	 */
-	public ElementNode() {
-		this.elementNodeValues = new HashMap<String, Object>(3);
-	}
+  /* The possible keys for the Map. */
+  public static final String TRACTION_PRESCRIBED = "TRACTION_PRESCRIBED";
+  public static final String LIBERATIONS = "LIBERATIONS";
+  public static final String ELEMENT_PRE_STATE_VARIABLE = "ELEMENT_PRE_STATE_VARIABLE";
+  public static final String INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE = "INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE";
+  public static final String INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE_RESTRAINT = "INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE_RESTRAINT";
 
-	/**
-	 * Returns the node of this Node.
-	 * @return  The node of this Node.
-	 */
-	public Node getNode() {
-		return (node);
-	}
-	
-	/**
-	 * Returns the MfreeNode of this Node.
-	 * @return  The MfreeNode of this Node.
-	 */
-	public MfreeNode getMfreeNode() {
-		return (mFreeNode);
-	}
+  /**
+   * Constructs a ElementNode and sets its Node and initalize the values map.
+   * 
+   * @param n The node of this ElementNode.
+   */
+  public ElementNode(Node n) {
+    super();
+    this.elementNodeValues = new HashMap<String, Object>(3);
+    this.node = n;
+  }
 
-	/**
-	 * Sets the node of this Node.
-	 * @param a  The node of this Node.
-	 */
-	public void setNode(Node a) {
-		node = a;
-	}
-	
-	/**
-	 * Sets the MfreeNode of this Node.
-	 * @param a  The MfreeNode of this Node.
-	 */
-	public void setMfreeNode(MfreeNode a) {
-		mFreeNode = a;
-	}
+  /**
+   * Constructor method.
+   */
+  public ElementNode() {
+    this.elementNodeValues = new HashMap<String, Object>(3);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void cleanResults() {
-		this.getNode().cleanResults();
-	}
+  /**
+   * Returns the node of this Node.
+   * 
+   * @return The node of this Node.
+   */
+  public Node getNode() {
+    return (node);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public double getAngle() {
-		return this.getNode().getAngle();
-	}
+  /**
+   * Returns the MfreeNode of this Node.
+   * 
+   * @return The MfreeNode of this Node.
+   */
+  public MfreeNode getMfreeNode() {
+    return (mFreeNode);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public double[] getCoords() {
-		return this.getNode().getCoords();
-	}
+  /**
+   * Sets the node of this Node.
+   * 
+   * @param a The node of this Node.
+   */
+  public void setNode(Node a) {
+    node = a;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		return this.getNode().getLabel();
-	}
+  /**
+   * Sets the MfreeNode of this Node.
+   * 
+   * @param a The MfreeNode of this Node.
+   */
+  public void setMfreeNode(MfreeNode a) {
+    mFreeNode = a;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public PointValues getNodeValues(String key) {
-		return this.getNode().getNodeValues(key);
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void cleanResults() {
+    this.getNode().cleanResults();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IPoint3d getPoint() {
-		return this.getNode().getPoint();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public double getAngle() {
+    return this.getNode().getAngle();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public double getX() {
-		return this.getNode().getX();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public double[] getCoords() {
+    return this.getNode().getCoords();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public double getY() {
-		return this.getNode().getY();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public String getLabel() {
+    return this.getNode().getLabel();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public double getZ() {
-		return this.getNode().getZ();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public PointValues getNodeValues(String key) {
+    return this.getNode().getNodeValues(key);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public boolean nodeValuesContainsKey(String key) {
-		return this.getNode().nodeValuesContainsKey(key);
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IPoint3d getPoint() {
+    return this.getNode().getPoint();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setAngle(double a) {
-		this.getNode().setAngle(a);
-	}
+  /** {@inheritDoc} */
+  @Override
+  public double getX() {
+    return this.getNode().getX();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setLabel(String a) {
-		this.getNode().setLabel(a);
-	}
+  /** {@inheritDoc} */
+  @Override
+  public double getY() {
+    return this.getNode().getY();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setNodeValues(String key, PointValues pv) {
-		this.getNode().setNodeValues(key, pv);
-	}
+  /** {@inheritDoc} */
+  @Override
+  public double getZ() {
+    return this.getNode().getZ();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setPoint(IPoint3d a) {
-		this.getNode().setPoint(a);
-	}
+  /** {@inheritDoc} */
+  @Override
+  public boolean nodeValuesContainsKey(String key) {
+    return this.getNode().nodeValuesContainsKey(key);
+  }
 
-	/**
-	 * The method return the elementNodeValues.
-	 * @return  Returns The elementNodeValues.
-	 */
-	 public HashMap<String, Object> getElementNodeValues() {
-		 return elementNodeValues;
-	 }
+  /** {@inheritDoc} */
+  @Override
+  public void setAngle(double a) {
+    this.getNode().setAngle(a);
+  }
 
-	 /**
-	  * The method set the field elementNodeValues from the parameter elementNodeValues.
-	  * @param elementNodeValues  The elementNodeValues to set.
-	  */
-	 public void setElementNodeValues(HashMap<String, Object> elementNodeValues) {
-		 this.elementNodeValues = elementNodeValues;
-	 }
+  /** {@inheritDoc} */
+  @Override
+  public void setLabel(String a) {
+    this.getNode().setLabel(a);
+  }
 
-	 /** Returns true if it has the point values for the key.
-	  * @param key The key of the point values.
-	  * @return True if it has the point values for the key.
-	  */
-	 public boolean elementNodeValuesContainsKey(String key) {
-		 return elementNodeValues.containsKey(key);
-	 }
+  /** {@inheritDoc} */
+  @Override
+  public void setNodeValues(String key, PointValues pv) {
+    this.getNode().setNodeValues(key, pv);
+  }
 
-	 /** Returns the ElementNode point values.
-	  * @param key The key of the point values.
-	  * @return The node point values.
-	  */
-	 public PointValues getElementNodeValues(String key) {
-		 return (PointValues) elementNodeValues.get(key);
-	 }
+  /** {@inheritDoc} */
+  @Override
+  public void setPoint(IPoint3d a) {
+    this.getNode().setPoint(a);
+  }
 
-	 /**
-	  * @return the dofLables
-	  */
-	 public StringPointValues getDofLables() {
-		 return dofLables;
-	 }
+  /**
+   * The method return the elementNodeValues.
+   * 
+   * @return Returns The elementNodeValues.
+   */
+  public HashMap<String, Object> getElementNodeValues() {
+    return elementNodeValues;
+  }
 
-	 /**
-	  * @param dofLables the dofLables to set
-	  */
-	 public void setDofLables(StringPointValues dofLables) {
-		 this.dofLables = dofLables;
-	 }
+  /**
+   * The method set the field elementNodeValues from the parameter
+   * elementNodeValues.
+   * 
+   * @param elementNodeValues The elementNodeValues to set.
+   */
+  public void setElementNodeValues(HashMap<String, Object> elementNodeValues) {
+    this.elementNodeValues = elementNodeValues;
+  }
 
-	/**
-	 * @return the globalDOFIndexes
-	 */
-	public IntPointValues getGlobalDOFIndexes() {
-		return globalDOFIndexes;
-	}
+  /**
+   * Returns true if it has the point values for the key.
+   * 
+   * @param key The key of the point values.
+   * @return True if it has the point values for the key.
+   */
+  public boolean elementNodeValuesContainsKey(String key) {
+    return elementNodeValues.containsKey(key);
+  }
 
-	/**
-	 * @param globalDOFIndexes the globalDOFIndexes to set
-	 */
-	public void setGlobalDOFIndexes(IntPointValues globalDOFIndexes) {
-		this.globalDOFIndexes = globalDOFIndexes;
-	}
-	
-	/**
-	 * @return getOnlyFemDOFs
-	 */
-	public int getNumberOfOnlyFemDOFs() {
-		return this.getDofLables().getSize();
-	}
+  /**
+   * Returns the ElementNode point values.
+   * 
+   * @param key The key of the point values.
+   * @return The node point values.
+   */
+  public PointValues getElementNodeValues(String key) {
+    return (PointValues) elementNodeValues.get(key);
+  }
+
+  /**
+   * @return the dofLables
+   */
+  public StringPointValues getDofLables() {
+    return dofLables;
+  }
+
+  /**
+   * @param dofLables the dofLables to set
+   */
+  public void setDofLables(StringPointValues dofLables) {
+    this.dofLables = dofLables;
+  }
+
+  /**
+   * @return the globalDOFIndexes
+   */
+  public IntPointValues getGlobalDOFIndexes() {
+    return globalDOFIndexes;
+  }
+
+  /**
+   * @param globalDOFIndexes the globalDOFIndexes to set
+   */
+  public void setGlobalDOFIndexes(IntPointValues globalDOFIndexes) {
+    this.globalDOFIndexes = globalDOFIndexes;
+  }
+
+  /**
+   * @return getOnlyFemDOFs
+   */
+  public int getNumberOfOnlyFemDOFs() {
+    return this.getDofLables().getSize();
+  }
 }

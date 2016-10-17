@@ -46,8 +46,7 @@ public class BemAnalyticalIntegrator extends BemIntegrator {
 
     double l = e.getElementLength().getElement(0);
 
-    double c1 = fs.getAnalyticalIntegrationMaterialConstant(
-        cp.getDgn().getMaterial().getMaterialValues()) * l;
+    double c1 = fs.getAnalyticalIntegrationMaterialConstant(cp.getDgn().getMaterial().getMaterialValues()) * l;
 
     // BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
     Shape shape = e.getShape();

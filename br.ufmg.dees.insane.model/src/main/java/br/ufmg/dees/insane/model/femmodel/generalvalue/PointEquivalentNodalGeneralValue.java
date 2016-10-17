@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.generalvalue;
 
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -32,46 +33,56 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
- * A class to obtain the equivalente nodal values associated with a dual value prescribed in point of an element.
+ * A class to obtain the equivalent nodal values associated with a dual value
+ * prescribed in point of an element.
+ * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since May 2011
  *
  */
 public class PointEquivalentNodalGeneralValue extends EquivalentNodalGeneralValue {
-	
-	private final PointValue value;
 
-	/**
-	 * The Constructor.
-	 * @param element The element that contains the prescribed dual value
-	 * @param value The dual value prescribed in a point of the element
-	 */
-	public PointEquivalentNodalGeneralValue(Element element, PointValue value) {
-		super(element, null);
-		this.value = value;
-	}
+  private final PointValue value;
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector getEquivalentNodalValues() {
-		double [] rst = this.getElement().getNaturalCoords(value.getCoord()).getCoords(); //natural coordinates in the parent element system
-		IMatrix n = this.getStateVariableFunctionMatrix(rst);
-		IVector p = getValue();
-		n.transpose();
-		return n.mul(p);
-	}
+  /**
+   * The Constructor.
+   * 
+   * @param element The element that contains the prescribed dual value
+   * @param value The dual value prescribed in a point of the element
+   */
+  public PointEquivalentNodalGeneralValue(Element element, PointValue value) {
+    super(element, null);
+    this.value = value;
+  }
 
-	/**
-	 * Putting the double values into a vector.
-	 * @return vector
-	 */
-	private IVector getValue() {
-		DoublePointValues valueArray = this.value.getValues();
-		IVector p = new IVector(valueArray.getSize());
-		for (int j = 0; j < valueArray.getSize(); j++) {
-			p.setElement(j, valueArray.getDoublePointValue(j));
-		}
-		return p;
-	}
-	
+  /** {@inheritDoc} */
+  @Override
+  public IVector getEquivalentNodalValues() {
+    double[] rst = this.getElement().getNaturalCoords(value.getCoord()).getCoords(); // natural
+                                                                                     // coordinates
+                                                                                     // in
+                                                                                     // the
+                                                                                     // parent
+                                                                                     // element
+                                                                                     // system
+    IMatrix n = this.getStateVariableFunctionMatrix(rst);
+    IVector p = getValue();
+    n.transpose();
+    return n.mul(p);
+  }
+
+  /**
+   * Putting the double values into a vector.
+   * 
+   * @return vector
+   */
+  private IVector getValue() {
+    DoublePointValues valueArray = this.value.getValues();
+    IVector p = new IVector(valueArray.getSize());
+    for (int j = 0; j < valueArray.getSize(); j++) {
+      p.setElement(j, valueArray.getDoublePointValue(j));
+    }
+    return p;
+  }
+
 }

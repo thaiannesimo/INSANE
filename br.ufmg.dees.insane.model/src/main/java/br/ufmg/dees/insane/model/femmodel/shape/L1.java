@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.shape;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -33,98 +34,99 @@ import java.util.ArrayList;
 
 /**
  * A class representing a shape function for the element L2.
+ * 
  * @author Breno Faria
  * @since May, 2015
  */
-public class L1 extends NCSUnidimensional implements Serializable  {
+public class L1 extends NCSUnidimensional implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector getShapeFunction(double[] g, IMatrix cN) {
-		
-		IVector n = new IVector(1);
+  /** {@inheritDoc} */
+  @Override
+  public IVector getShapeFunction(double[] g, IMatrix cN) {
 
-		double n0 = 1.0;
+    IVector n = new IVector(1);
 
-		n.setElement(0, n0);
+    double n0 = 1.0;
 
-		return (n);
-	}
+    n.setElement(0, n0);
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
-		IMatrix dl = new IMatrix(1, 1);
-		return (dl);
-	}
+    return (n);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getNaturalNodalCoords() {
-		IMatrix natCoords = new IMatrix(1, 1);
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
+    IMatrix dl = new IMatrix(1, 1);
+    return (dl);
+  }
 
-		//coordenadas naturais de xi
-		natCoords.setElement(0, 0, 1);
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getNaturalNodalCoords() {
+    IMatrix natCoords = new IMatrix(1, 1);
 
-		return natCoords;
-	}
+    // coordenadas naturais de xi
+    natCoords.setElement(0, 0, 1);
 
-	/** {@inheritDoc} */
-	@Override
-	public String getType() {
-		return "L1";
-	}
+    return natCoords;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getLineShape() {
-		return new L1();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public String getType() {
+    return "L1";
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getAreaShape() {
-		return new L1();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public NaturalCoordsShape getLineShape() {
+    return new L1();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getVolumeShape() {
-		return new L1();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public NaturalCoordsShape getAreaShape() {
+    return new L1();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getIntegrationOrder() {
-		return 1;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public NaturalCoordsShape getVolumeShape() {
+    return new L1();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int[] getDerivedIntegrationOrder() {
-		int[] a = {1};
-		return a;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public int getIntegrationOrder() {
+    return 1;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfNodes() {
-		return 1;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public int[] getDerivedIntegrationOrder() {
+    int[] a = { 1 };
+    return a;
+  }
 
-	/** {@inheritDoc} */
-	public int getNumberOfNaturalCoords() {
-		return 1;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public int getNumberOfNodes() {
+    return 1;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<Double> getNodeIntegrationWeigths(double l) {
-		ArrayList<Double> weigths = new ArrayList<Double>(1);
-		weigths.add(1.0);
-		return weigths;
-	}
+  /** {@inheritDoc} */
+  public int getNumberOfNaturalCoords() {
+    return 1;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public ArrayList<Double> getNodeIntegrationWeigths(double l) {
+    ArrayList<Double> weigths = new ArrayList<Double>(1);
+    weigths.add(1.0);
+    return weigths;
+  }
 
 }

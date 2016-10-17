@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.xfemmodel.enrichmentfunction;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -32,58 +33,58 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
- * @author Kelson Wolff 
+ * @author Kelson Wolff
  *
  */
 public class AsymptoticFunction extends EnrichmentFunction {
-	
-	/**
-	 * Comment for <code>serialVersionUID</code>.
-	 */
-	private static final long serialVersionUID = 1L;
 
-	/**
-	 * 
-	 */
-	public AsymptoticFunction() {
-		super();
-		// TODO Auto-generated constructor stub
-	}
-	
-	@Override
-	public double evaluateYourSelfAt(XFEMElement e, IPoint3d p) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+  /**
+   * Comment for <code>serialVersionUID</code>.
+   */
+  private static final long serialVersionUID = 1L;
 
-	@Override
-	public double evaluateYourSelfAt(XFEMElement e, Degeneration gp) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+  /**
+   * 
+   */
+  public AsymptoticFunction() {
+    super();
+    // TODO Auto-generated constructor stub
+  }
 
-	@Override
-	public double evaluateYourSelfAt(XFEMElementNode n) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+  @Override
+  public double evaluateYourSelfAt(XFEMElement e, IPoint3d p) {
+    // TODO Auto-generated method stub
+    return 0;
+  }
 
-	@Override
-	public IMatrix evaluateYourGradAt(Degeneration gp) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	@Override
-	public IMatrix evaluateYourGradAt(IPoint3d p) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public double evaluateYourSelfAt(XFEMElement e, Degeneration gp) {
+    // TODO Auto-generated method stub
+    return 0;
+  }
 
-	@Override
-	public double evaluateYourSelfAt(XFEMElement e, XFEMElementNode n, Degeneration gp) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+  @Override
+  public double evaluateYourSelfAt(XFEMElementNode n) {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  @Override
+  public IMatrix evaluateYourGradAt(Degeneration gp) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public IMatrix evaluateYourGradAt(IPoint3d p) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public double evaluateYourSelfAt(XFEMElement e, XFEMElementNode n, Degeneration gp) {
+    // TODO Auto-generated method stub
+    return 0;
+  }
 
 }

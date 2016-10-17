@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.xfemmodel.geometryentity;
 
 import br.ufmg.dees.insane.model.xfemmodel.geometrydescription.StandardDescription;
@@ -36,41 +37,41 @@ import java.util.List;
  * @author Kelson Wolff
  *
  */
-public class Circle extends GeometryEntity { 
-	
-	/**
-	 * Comment for <code>serialVersionUID</code>.
-	 */
-	private static final long serialVersionUID = 1L;
+public class Circle extends GeometryEntity {
 
-	/**
-	 * 
-	 */
-	public Circle() {
-		super();
-		// TODO Auto-generated constructor stub
-		this.setMyGeoDescription(new StandardDescription());
-	}
+  /**
+   * Comment for <code>serialVersionUID</code>.
+   */
+  private static final long serialVersionUID = 1L;
 
-	@Override
-	/**
-	 * 
-	 */
-	public boolean interactsWith(XFEMElement e) {
-		// TODO Auto-generated method stub
-		return false;
-	}
+  /**
+   * 
+   */
+  public Circle() {
+    super();
+    // TODO Auto-generated constructor stub
+    this.setMyGeoDescription(new StandardDescription());
+  }
 
-	@Override
-	public boolean intersects(Segment s) {
-		// TODO Auto-generated method stub
-		return false;
-	}
+  @Override
+  /**
+   * 
+   */
+  public boolean interactsWith(XFEMElement e) {
+    // TODO Auto-generated method stub
+    return false;
+  }
 
-	@Override
-	public List<IPoint3d> intersection(Segment s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public boolean intersects(Segment s) {
+    // TODO Auto-generated method stub
+    return false;
+  }
+
+  @Override
+  public List<IPoint3d> intersection(Segment s) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
 }

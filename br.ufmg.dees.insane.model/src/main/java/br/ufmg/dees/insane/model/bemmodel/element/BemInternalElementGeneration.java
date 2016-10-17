@@ -37,8 +37,8 @@ import java.util.ArrayList;
 
 public class BemInternalElementGeneration {
 
-  public static ArrayList<BemElement> createInternalElement(BemModel model, BemElement be,
-      double length, IVector[] dir) {
+  public static ArrayList<BemElement> createInternalElement(BemModel model, BemElement be, double length,
+      IVector[] dir) {
 
     double tol = 0.01 * length;
 
@@ -68,10 +68,8 @@ public class BemInternalElementGeneration {
         be.getIncidence().get(0).getNode().getPoint().getY());
     IPoint3d p1 = new IPoint3d(be.getIncidence().get(1).getNode().getPoint().getX(),
         be.getIncidence().get(1).getNode().getPoint().getY());
-    IPoint3d p2 = new IPoint3d(p1.getX() + dir[1].getElement(0) * length,
-        p1.getY() + dir[1].getElement(1) * length);
-    IPoint3d p3 = new IPoint3d(p0.getX() + dir[0].getElement(0) * length,
-        p0.getY() + dir[0].getElement(1) * length);
+    IPoint3d p2 = new IPoint3d(p1.getX() + dir[1].getElement(0) * length, p1.getY() + dir[1].getElement(1) * length);
+    IPoint3d p3 = new IPoint3d(p0.getX() + dir[0].getElement(0) * length, p0.getY() + dir[0].getElement(1) * length);
 
     BemNode n2 = model.getBemNode(p2, tol);
     if (n2 == null) {
@@ -108,8 +106,7 @@ public class BemInternalElementGeneration {
           be.getIncidence().get(2).getNode().getPoint().getY());
       IPoint3d p5 = new IPoint3d(p1.getX() + dir[1].getElement(0) * 0.5 * length,
           p1.getY() + dir[1].getElement(1) * 0.5 * length);
-      IPoint3d p6 = new IPoint3d(p4.getX() + dir[2].getElement(0) * length,
-          p4.getY() + dir[2].getElement(1) * length);
+      IPoint3d p6 = new IPoint3d(p4.getX() + dir[2].getElement(0) * length, p4.getY() + dir[2].getElement(1) * length);
       IPoint3d p7 = new IPoint3d(p0.getX() + dir[0].getElement(0) * 0.5 * length,
           p0.getY() + dir[0].getElement(1) * 0.5 * length);
 

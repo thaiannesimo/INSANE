@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.xfemmodel.phenomenadetector;
 
 /**
@@ -31,16 +32,16 @@ package br.ufmg.dees.insane.model.xfemmodel.phenomenadetector;
  */
 public abstract class PhenomenaDetector implements java.io.Serializable {
 
-	/**
-	 * Comment for <code>serialVersionUID</code>.
-	 */
-	private static final long serialVersionUID = 1L;
+  /**
+   * Comment for <code>serialVersionUID</code>.
+   */
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 *  Constructor.
-	 */
-	public PhenomenaDetector() {
-		// TODO Auto-generated constructor stub
-	}
+  /**
+   * Constructor.
+   */
+  public PhenomenaDetector() {
+    // TODO Auto-generated constructor stub
+  }
 
 }

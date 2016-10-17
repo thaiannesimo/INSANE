@@ -56,619 +56,674 @@ import java.util.TreeSet;
 
 public class MfreeNode extends Node implements java.io.Serializable, Comparable<MfreeNode> {
 
-	private static final long serialVersionUID = 1L;
-	
-	/** The DOF Labels. */
-	private StringPointValues dofLables;
+  private static final long serialVersionUID = 1L;
 
-	/** The DOF indexes of this node according with global analysis model. */
-	private IntPointValues globalDOFIndexes;
+  /** The DOF Labels. */
+  private StringPointValues dofLables;
 
-//	/** Flag indicating whether this node is active or not. */
-//	private BooleanPointValues activeNode;
-	
-	/** Whether this mesh free node is active or not.  */
-	public static final String ACTIVE = "ACTIVE";
-	
-	/** Crack treatment strategy in meshfree.  */
-	private int crackTreatment;
-	
-	/** Nodes MLS solution parameters.  */
-	public static final String MLS_PARAMETERS = "MLS_PARAMETERS";
-	
-	/** Nodes MLS solution parameters.  */
-	public static final String VORONOIVERTICES = "VORONOI_VERTICES";
-	
-	/** The integration domain of this free node. */
-	private Element nodalIntegrationCell;
-	
-	/** The matrixes B of the support domain of this node availed at this node.  */
-	private IMatrix matrixesB;
-	
-	/** The nodal integration weight for line integration. */
-	private double nodalIntegrationWeight = 0.0;
-	
-	/**
-	 *  The nodal integration weight to set.
-	 *  @param nodalIntegrationWeight the weight
-	 */
-	public void setNodalIntegrationWeight(double nodalIntegrationWeight) {
-		this.nodalIntegrationWeight = nodalIntegrationWeight;
-	}
-	
-	/**
-	 * 
-	 * @return The nodal integration weight
-	 */
-	public double getNodalIntegrationWeight() {
-		return nodalIntegrationWeight;
-	}
-	
-	/**
-	 * Constructs a free node.
-	 */
-	public MfreeNode() {
-		super();
-// 		super.clone();
-//		this.elementNodeValues = new HashMap<String, Object>(3);
-	}
-	
-	/**
-	 * Constructs a free node given a 3D point.
-	 * @param n point 3d.
-	 */
-	public MfreeNode(IPoint3d n) {
-		super(n);
-//		this.setPoint(n);
-//		this.setNodeValues(new HashMap<String, Object>(3));
-	}
+  /** The DOF indexes of this node according with global analysis model. */
+  private IntPointValues globalDOFIndexes;
 
-	/**
-	 * Constructs a free node given a Node.
-	 * @param n Node used to construct a mesh free node.
-	 */
-	public MfreeNode(Node n) {
-		super(n);
-		this.setNodeValues(n.getNodeValues());
-		this.setLabel(n.getLabel());
-	}
-	
-	/**
-	 * Constructs a mesh free node given a MfreeNode.
-	 * @param n MfreeNode used to construct a mesh free node.
-	 */
-	public MfreeNode(MfreeNode n) {
-		super(n);
-		this.setNodeValues(n.getNodeValues());
-		this.setLabel(n.getLabel());
-		this.setShapeFunctions(n.getShapeFunctions());
-		this.setInfluenceDomain(n.getInfluenceDomain());
-		this.setGlobalDOFIndexes(n.getGlobalDOFIndexes());
-		this.setSupportDomain(n.getSupportDomain());
-		this.setWeightFunction(n.getWeightFunction());
-	}
+  // /** Flag indicating whether this node is active or not. */
+  // private BooleanPointValues activeNode;
 
-	/**
-	 * The weight function.
-	 */	
-	private WeightFunction wf;
+  /** Whether this mesh free node is active or not. */
+  public static final String ACTIVE = "ACTIVE";
 
-	 /**
-	  * @return the dofLables
-	  */
-	 public StringPointValues getDofLables() {
-		 return dofLables;
-	 }
+  /** Crack treatment strategy in meshfree. */
+  private int crackTreatment;
 
-	 /**
-	  * @param dofLables the dofLables to set
-	  */
-	 public void setDofLables(StringPointValues dofLables) {
-		 this.dofLables = dofLables;
-	 }
+  /** Nodes MLS solution parameters. */
+  public static final String MLS_PARAMETERS = "MLS_PARAMETERS";
 
-	/**
-	 * @return the globalDOFIndexes
-	 */
-	public IntPointValues getGlobalDOFIndexes() {
-		return globalDOFIndexes;
-	}
+  /** Nodes MLS solution parameters. */
+  public static final String VORONOIVERTICES = "VORONOI_VERTICES";
 
-	/**
-	 * @param globalDOFIndexes the globalDOFIndexes to set
-	 */
-	public void setGlobalDOFIndexes(IntPointValues globalDOFIndexes) {
-		this.globalDOFIndexes = globalDOFIndexes;
-	}
+  /** The integration domain of this free node. */
+  private Element nodalIntegrationCell;
 
-//	 /**
-//	  * @return Returns true if Mfree node is active, false otherwise.
-//	  */
-//	 public BooleanPointValues getNodeActive() {
-//		 return activeNode;
-//	 }
-//	 
-//	 /**
-//	  * @param active Sets this mfree node is active.
-//	  */
-//	 public void setNodeActive(BooleanPointValues active) {
-//		 this.activeNode = active;
-//	 }
+  /** The matrixes B of the support domain of this node availed at this node. */
+  private IMatrix matrixesB;
 
-//	/**
-//	 * The geometry of this Influence Domain.
-//	 */	
-//	private Geometry geom;
-//	
-//	/**
-//	 * Returns the geometry of this Influence Domain.
-//	 * @return the geometry of this Influence Domain.
-//	 */
-//	public Geometry getGeometry() {
-//		return this.geom;
-//	}
-//	
-//	/**
-//	 * Sets the geometry of this Influence Domain.
-//	 * @param idGeom the geometry of this Influence Domain to set.
-//	 */
-//	public void setGeometry(Geometry idGeom) {
-//		this.geom = idGeom;
-//	}
-	
-	/**
-	 * @param weightFunction the weight function to set.
-	 */
-	public void setWeightFunction(WeightFunction weightFunction) {
-		this.wf = weightFunction;
-	}	
+  /** The nodal integration weight for line integration. */
+  private double nodalIntegrationWeight = 0.0;
 
-	/**
-	 * @return The weight function.
-	 */
-	public WeightFunction getWeightFunction() {
-		return this.wf;
-	}	
-	
-//	/**
-//	 * Copy constructor for a free node.
-//	 * @param n the node to be copied.
-//	 */
-//	public MfreeNode(MfreeNode n) {
-//		this.nodeWeight = n.getWeight();
-//	}
-//
+  /**
+   * The nodal integration weight to set.
+   * 
+   * @param nodalIntegrationWeight the weight
+   */
+  public void setNodalIntegrationWeight(double nodalIntegrationWeight) {
+    this.nodalIntegrationWeight = nodalIntegrationWeight;
+  }
 
-	/** Node's support domain. */
-	private ArrayList<MfreeNode> sd;
-		
-	/**
-	 * Gets the node's support domain.
-	 * @return The support domain for this node.
-	 */
-	public ArrayList<MfreeNode> getSupportDomain() {
-		return this.sd;
-	}
+  /**
+   * 
+   * @return The nodal integration weight
+   */
+  public double getNodalIntegrationWeight() {
+    return nodalIntegrationWeight;
+  }
 
-	/**
-	 * Sets the node's support domain.
-	 * @param nsd This node support domain.
-	 */
-	public void setSupportDomain(ArrayList<MfreeNode> nsd) {
-		this.sd = nsd;
-	}
+  /**
+   * Constructs a free node.
+   */
+  public MfreeNode() {
+    super();
+    // super.clone();
+    // this.elementNodeValues = new HashMap<String, Object>(3);
+  }
 
-	/** Node's mesh free shape functions and their first derivatives. */
-	private IMatrix shapeFunctions;
+  /**
+   * Constructs a free node given a 3D point.
+   * 
+   * @param n point 3d.
+   */
+  public MfreeNode(IPoint3d n) {
+    super(n);
+    // this.setPoint(n);
+    // this.setNodeValues(new HashMap<String, Object>(3));
+  }
 
-	/**
-	 * Gets the node's mesh free shape functions and their first derivatives.
-	 * @return The node's mesh free shape functions and their first derivatives.
-	 */
-	public IMatrix getShapeFunctions() {
-		return shapeFunctions;
-	}
+  /**
+   * Constructs a free node given a Node.
+   * 
+   * @param n Node used to construct a mesh free node.
+   */
+  public MfreeNode(Node n) {
+    super(n);
+    this.setNodeValues(n.getNodeValues());
+    this.setLabel(n.getLabel());
+  }
 
-	/**
-	 * Sets the node's mesh free shape functions and their first derivatives.
-	 * @param shapeFunctions 
-	 */
-	public void setShapeFunctions(IMatrix shapeFunctions) {
-		this.shapeFunctions = shapeFunctions;
-	}
+  /**
+   * Constructs a mesh free node given a MfreeNode.
+   * 
+   * @param n MfreeNode used to construct a mesh free node.
+   */
+  public MfreeNode(MfreeNode n) {
+    super(n);
+    this.setNodeValues(n.getNodeValues());
+    this.setLabel(n.getLabel());
+    this.setShapeFunctions(n.getShapeFunctions());
+    this.setInfluenceDomain(n.getInfluenceDomain());
+    this.setGlobalDOFIndexes(n.getGlobalDOFIndexes());
+    this.setSupportDomain(n.getSupportDomain());
+    this.setWeightFunction(n.getWeightFunction());
+  }
 
-	/**
-	 * Finds this node's support domain given an ArrayList of mesh free nodes. 
-	 * @param domainNodes The ArrayList of all domain mesh free nodes.
-	 * @return An ArrayList of mesh free nodes forming this node's support domain.
-	 */
-	public ArrayList<MfreeNode> findNodeSupportDomain(ArrayList<MfreeNode> domainNodes) {
-		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();				// the set of nodes making the cell's support domain 
-		ListIterator<MfreeNode> nodes = domainNodes.listIterator();		// a node iterator
-		
-		// Asks whether point x is inside the influence domain of each node given in domainNodes
-		while (nodes.hasNext()) {
-			MfreeNode node = nodes.next();
-//			if (this.isInside(node)) {
-			if (node.isInside(this)) {
-//			if (node.isInside(this) && !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0))) {
-				sn.add(node);
-			}
-		}
-		
-		// Eventually, I should convert the TreeSet to an ArrayList since some methods
-		// expect such an object
-		// TODO Think about changing this decision by replacing these methods' signatures
-		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
-		Iterator<MfreeNode> nodeIterator = sn.iterator(); 
-		while (nodeIterator.hasNext()) {
-			MfreeNode node = nodeIterator.next();
-			dn.add(node);
-		}
-		return dn;
-	}
+  /**
+   * The weight function.
+   */
+  private WeightFunction wf;
 
-	/**
-	 * Finds this node's support domain given an ArrayList of mesh free nodes. 
-	 * @param domainNodes The ArrayList of all domain mesh free nodes.
-	 * @param listOfSegments A list of segments defining an inner boundary.
-	 * @return An ArrayList of mesh free nodes forming this node's support domain.
-	 */
-	public ArrayList<MfreeNode> findNodeSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
-		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();				// the set of nodes making the cell's support domain 
-		ListIterator<MfreeNode> nodes = domainNodes.listIterator();		// a node iterator
-		
-		// Asks whether point x is inside the influence domain of each node given in domainNodes
-//		System.out.println("MfreeNode # " + this.getLabel());
-		while (nodes.hasNext()) {
-			MfreeNode node = nodes.next();
-			if (node.isInside(this)) {
-//			if (this.isInside(node)) {
-				Segment sAB = new Segment(node.getPoint(), this.getPoint());
-				ListIterator<Segment> segments = listOfSegments.listIterator(); // protected segment list
-				boolean intersects = false;
-				boolean diffractionC = false; // diffraction method point C
-				boolean diffractionD = false; // diffraction method point D
-				while (segments.hasNext() && !intersects) {
-					Segment seg = segments.next();
-					if (sAB.properIntersection(seg)) {
-						intersects = true; 
-					}
-					
-					if (this.getCrackTreatment() == 2) {
-					Segment sAC = new Segment(this.getPoint(), seg.getFirstPoint());
-					Segment sAD = new Segment(this.getPoint(), seg.getSecondPoint());
-					
-					Segment sCB = new Segment(seg.getFirstPoint(), node.getPoint());
-					Segment sDB = new Segment(seg.getSecondPoint(), node.getPoint());
-					
-					if ((sAC.getLength() + sCB.getLength()) <= this.getRho()) {
-						diffractionC = true;						
-					}
-					if ((sAD.getLength() + sDB.getLength()) <= this.getRho()) {
-						diffractionD = true;						
-					}
-					}
-// intersects || true;
-///						System.out.println("Segment (" + node.getLabel() + "," + this.getLabel() + ") intercepts segment ([" +
-//						System.out.println("   Node " + node.getLabel() + " is inside the domain of influence of node " + this.getLabel() +
-//								" their segment intercepts segment ([" +
-//								seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() + "],["+
-//								seg.getSecondPoint().getX() + "," + seg.getSecondPoint().getY() + "]) ==> node " + node.getLabel() + " not added");
-					
-				}
-				if (!intersects) {
-					sn.add(node);
-				}
-				if (intersects && (diffractionC  || diffractionD)) {
-					sn.add(node);
-				}
-			}
-		}
-		
-//		//	Debug
-//		System.out.print("Support for node # " + this.getLabel() + " [");
-		// Eventually, I should convert the TreeSet to an ArrayList since some methods
-		// expect such an object
-		// TODO Think about changing this decision by replacing these methods' signatures
-		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
-		Iterator<MfreeNode> nodeIterator = sn.iterator(); 
-		while (nodeIterator.hasNext()) {
-			MfreeNode node = nodeIterator.next();
-			dn.add(node);
-//			System.out.print(" " + node.getLabel());
-		}
-//		System.out.println("] (" + dn.size() + ")");
-		return dn;
-	}
-	
-	/**
-	 * @return MfCrack
-	 */
-	public int getMfCrack() {
-		// TODO Auto-generated method stub
-		MfreeModel model = new MfreeModel();
-		return model.getMfCrack();
-	}
+  /**
+   * @return the dofLables
+   */
+  public StringPointValues getDofLables() {
+    return dofLables;
+  }
 
-	/** Elements connected to this node. */
-//	private ArrayList<Element> elemList;
-	private TreeSet<Element> elemList;
-	
-	/**
-	 * Gets the node's connected elements.
-	 * @return The list of elements connected to this node.
-	 */
-	public TreeSet<Element> getConnectedElements() {
-//		public ArrayList<Element> getConnectedElements() {
-		return this.elemList;
-	}
+  /**
+   * @param dofLables the dofLables to set
+   */
+  public void setDofLables(StringPointValues dofLables) {
+    this.dofLables = dofLables;
+  }
 
-	/**
-	 * Sets the node's connected elements.
-	 * @param el This node support domain.
-	 */
-	public void setConnectElements(TreeSet<Element> el) {
-//		public void setConnectElements(ArrayList<Element> el) {
-		this.elemList = el;
-	}
+  /**
+   * @return the globalDOFIndexes
+   */
+  public IntPointValues getGlobalDOFIndexes() {
+    return globalDOFIndexes;
+  }
 
-	/**
-	 * Gets this node's connected element. 
-	 * @return The the first element connected to this node, if one exists. Return null otherwise.
-	 */
-	public Element getConnectedElement() {
-		if (this.elemList != null) {
-			return this.elemList.first();
-		} else {
-			return null;
-		}
-	}
-	
-	/**
-	 * Adds an element at this node's connected elements.
-	 * @param elem An element to be added.
-	 */
-	public void addElement(Element elem) {
-		if (this.elemList == null) {
-			this.elemList = new TreeSet<Element>();
-			this.elemList.add(elem);
-		} else {
-			this.elemList.add(elem);
-		}
-	}
-	
-	/** Node's influence domain. */
-	private InfluenceDomain id;
-		
-	/**
-	 * Gets the node's influence domain.
-	 * @return The influence domain for this node.
-	 */
-	public InfluenceDomain getInfluenceDomain() {
-		return this.id;
-	}
+  /**
+   * @param globalDOFIndexes the globalDOFIndexes to set
+   */
+  public void setGlobalDOFIndexes(IntPointValues globalDOFIndexes) {
+    this.globalDOFIndexes = globalDOFIndexes;
+  }
 
-	/**
-	 * Sets this node's influence domain. If the influence domain is tensorial,
-	 * each component determines half the size in positive axis direction. Otherwise,
-	 * the influence domain is radial, and the first component determines its radius.
-	 * @param id The IVector containing the influence domain to set.
-	 */
-	public void setInfluenceDomain(InfluenceDomain id) {
-		this.id = id;
-	}
-	
-	/**
-	 * @param x The point x.
-	 * @return The weight function value for this node.
-	 */
-	public double getNodeWeight(IPoint3d x) {
-		return this.id.getPointWeight(x, this);
-	}
+  // /**
+  // * @return Returns true if Mfree node is active, false otherwise.
+  // */
+  // public BooleanPointValues getNodeActive() {
+  // return activeNode;
+  // }
+  //
+  // /**
+  // * @param active Sets this mfree node is active.
+  // */
+  // public void setNodeActive(BooleanPointValues active) {
+  // this.activeNode = active;
+  // }
 
-	/**
-	 * @param x The point x.
-	 * @return the nodeWeight first derivative w.r.t. (x,y,z)
-	 */
-	public IVector getNodeWeightFirstDerivative(IPoint3d x) {
-		return this.id.getPointWeightFirstDerivative(x, this);
-	}
-	
-	/**
-	 * Gets the shifted point = (x - this) / rho. 
-	 * @param x The point x.
-	 * @return The shifted point corresponding to this node.
-	 */
-	public IPoint3d getShift(IPoint3d x) {
-		return this.id.getPointShift(x, this);
-	}
-	
-	/**
-	 * Gets rho. 
-	 * @return rho.
-	 */
-	public double getRho() {
-		return this.id.getRho();
-	}
+  // /**
+  // * The geometry of this Influence Domain.
+  // */
+  // private Geometry geom;
+  //
+  // /**
+  // * Returns the geometry of this Influence Domain.
+  // * @return the geometry of this Influence Domain.
+  // */
+  // public Geometry getGeometry() {
+  // return this.geom;
+  // }
+  //
+  // /**
+  // * Sets the geometry of this Influence Domain.
+  // * @param idGeom the geometry of this Influence Domain to set.
+  // */
+  // public void setGeometry(Geometry idGeom) {
+  // this.geom = idGeom;
+  // }
 
-	/**
-	 * Gets rho in "dir" direction. 
-	 * @param dir 
-	 * @return rho_dir.
-	 */
-	public double getRho(int dir) {
-		return this.id.getRho(dir);
-	}
-	
-	/**
-	 * Gets rho in "x" direction. 
-	 * @return rho_x.
-	 */
-	public double getRhoX() {
-		return this.id.getRhoX();
-	}
+  /**
+   * @param weightFunction the weight function to set.
+   */
+  public void setWeightFunction(WeightFunction weightFunction) {
+    this.wf = weightFunction;
+  }
 
-	/**
-	 * Gets rho in "y" direction. 
-	 * @return rho_y.
-	 */
-	public double getRhoY() {
-		return this.id.getRhoY();
-	}
-	
-	/**
-	 * Gets rho in "z" direction. 
-	 * @return rho_z.
-	 */
-	public double getRhoZ() {
-		return this.id.getRhoZ();
-	}
-	/**
-	 * Asks whether this node is restrained, i.e., if it has at least one restraint.
-	 * @return true or false.
-	 */	
-	public boolean isRestrained() {
-		boolean restrained = false;
-		for (int i = 0; i < this.getNumberOfDegreesOfFreedom(); i++) {
-			restrained = restrained || this.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i);
-		}
-		return restrained;
-	}
-	
-	/**
-	 * Asks whether point x is inside the influence domain of
-	 * the current free node.
-	 * @param x A point.
-	 * @return true or false.
-	 */	
-	public boolean isInside(IPoint3d x) {
-		return this.id.isInside(x, this);
-	}
-	
-	/** {@inheritDoc} */
-	public int compareTo(MfreeNode x) { //throws ClassCastException {
-		//		public int compareTo(Object x) throws ClassCastException {
-		//		return this.getLabel().compareTo(((MfreeNode) x).getLabel());
-		// TODO Should explore better ways to compare two nodes
-		if (!(x instanceof MfreeNode)) {
-			throw new ClassCastException("A Mesh Free Node object expected.");
-		}
-//		int n = this.getLabel().compareToIgnoreCase(x.getLabel());
-//		System.out.println("this " + this.getLabel() + " compares to " + x.getLabel() + " = " + n);
-//		int n2 = Integer.parseInt(this.getLabel()) - Integer.parseInt(x.getLabel());
-//		System.out.println("this (Integer) " + Integer.parseInt(this.getLabel()) + " compares to (Integer)" + Integer.parseInt(x.getLabel()) + " = " + n2);
-		return (Integer.parseInt(this.getLabel()) - Integer.parseInt(x.getLabel()));
-//		return this.getLabel().compareToIgnoreCase(x.getLabel());
-//		return this.hashCode() - x.hashCode();
-	}
-	
-	/** 
-	 * The method initilizes the unknown variables of the node.
-	 */
-	public void init() {
-//		this.setNodeValues(DOF_LABELS, dofLabels);
-		StringPointValues dofLabels = this.getDofLables();
-		DoublePointValues stateVar = new DoublePointValues();
-		DoublePointValues derivedStateVar = new DoublePointValues();
-		DoublePointValues secondDerivedStateVar = new DoublePointValues();
-		DoublePointValues dualVar = new DoublePointValues();
-		DoublePointValues unknowDualVar = new DoublePointValues();
-		IntPointValues  equations = new IntPointValues();
-		DoublePointValues statePar = new DoublePointValues();
-		for (int i = 0; i < dofLabels.getSize(); i++) {
-			stateVar.addPointValue(0.0);
-			derivedStateVar.addPointValue(0.0);
-			secondDerivedStateVar.addPointValue(0.0);
-			dualVar.addPointValue(0.0);
-			unknowDualVar.addPointValue(0.0);
-			equations.addPointValue(0);
-			statePar.addPointValue(0.0);
-		}
-		this.setNodeValues(Node.STATE_VARIABLE, stateVar);
-		this.setNodeValues(Node.DERIVED_STATE_VARIABLE, derivedStateVar);
-		this.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, secondDerivedStateVar);
-		this.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, unknowDualVar);
-		this.setNodeValues(Node.EQUATIONS, equations);
-		this.setNodeValues(Node.DUAL_VARIABLE, dualVar);
-		this.setNodeValues(MfreeNode.MLS_PARAMETERS, statePar);
-	}
+  /**
+   * @return The weight function.
+   */
+  public WeightFunction getWeightFunction() {
+    return this.wf;
+  }
 
-	/** 
-	 * The method initilizes the unknown variables of the mesh free node.
-	 * @param dofLabels The labels of the degrees of freedom of this mesh free Node.
-	 */
-	@Override
-	public void init(PointValues dofLabels) {
-		super.init(dofLabels);
-		DoublePointValues statePar = new DoublePointValues();
-		for (int i = 0; i < dofLabels.getSize(); i++) {
-			statePar.addPointValue(0.0);
-		}
-		this.setNodeValues(MfreeNode.MLS_PARAMETERS, statePar);
-		if (this.getNodeValues(MfreeNode.ACTIVE) == null) {
-			BooleanPointValues bpv = new BooleanPointValues();
-			bpv.addPointValue(false);
-			this.setNodeValues(MfreeNode.ACTIVE, bpv);
-		}
-	}
-	
-	/**
-	 * Assigns initial state.
-	 */
-	@Override
-	public void assignInitialState() {
-		super.assignInitialState();
-		DoublePointValues statePar = new DoublePointValues();
-		for (int i = 0; i < this.getNumberOfDegreesOfFreedom(); i++) {
-			statePar.addPointValue(0.0);
-		}
-		this.setNodeValues(MfreeNode.MLS_PARAMETERS, statePar);
-//		this.setNodeValues(MfreeNode.ACTIVE, false);
-	}
+  // /**
+  // * Copy constructor for a free node.
+  // * @param n the node to be copied.
+  // */
+  // public MfreeNode(MfreeNode n) {
+  // this.nodeWeight = n.getWeight();
+  // }
+  //
 
-	/**
-	 * @return crackTreatment
-	 */
-	public int getCrackTreatment() {
-		return crackTreatment;
-	}
+  /** Node's support domain. */
+  private ArrayList<MfreeNode> sd;
 
-	/**
-	 * @param crackTreatment crackTreatment
-	 */
-	public void setCrackTreatment(int crackTreatment) {
-		this.crackTreatment = crackTreatment;
-	}
+  /**
+   * Gets the node's support domain.
+   * 
+   * @return The support domain for this node.
+   */
+  public ArrayList<MfreeNode> getSupportDomain() {
+    return this.sd;
+  }
 
-	/**
-	 * The integration domain of this node.
-	 * @param nodalIntegrationCell The integration cell to set.
-	 */
-	public void setNodalIntegrationCell(Element nodalIntegrationCell) {
-		this.nodalIntegrationCell = nodalIntegrationCell;
-	}
-	
-	/**
-	 * @return The integration domain of this node.
-	 */
-	public Element getNodalIntegrationCell() {
-		return this.nodalIntegrationCell;
-	}
-	/**
-	 * 
-	 * @param b The set of matrixes b of this node availed at this node.
-	 * The matrixes are in support domain order.
-	 */
-	public void setMatrixesB(IMatrix b) {
-		this.matrixesB = b;
-	}
-	
-	/**
-	 * @return The matrixes B of this node availed at this node.
-	 * The matrixes are in support domain order.
-	 */
-	public IMatrix getMatrixesB() {
-		return matrixesB;
-	}
+  /**
+   * Sets the node's support domain.
+   * 
+   * @param nsd This node support domain.
+   */
+  public void setSupportDomain(ArrayList<MfreeNode> nsd) {
+    this.sd = nsd;
+  }
+
+  /** Node's mesh free shape functions and their first derivatives. */
+  private IMatrix shapeFunctions;
+
+  /**
+   * Gets the node's mesh free shape functions and their first derivatives.
+   * 
+   * @return The node's mesh free shape functions and their first derivatives.
+   */
+  public IMatrix getShapeFunctions() {
+    return shapeFunctions;
+  }
+
+  /**
+   * Sets the node's mesh free shape functions and their first derivatives.
+   * 
+   * @param shapeFunctions
+   */
+  public void setShapeFunctions(IMatrix shapeFunctions) {
+    this.shapeFunctions = shapeFunctions;
+  }
+
+  /**
+   * Finds this node's support domain given an ArrayList of mesh free nodes.
+   * 
+   * @param domainNodes The ArrayList of all domain mesh free nodes.
+   * @return An ArrayList of mesh free nodes forming this node's support domain.
+   */
+  public ArrayList<MfreeNode> findNodeSupportDomain(ArrayList<MfreeNode> domainNodes) {
+    TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making
+                                                      // the cell's support
+                                                      // domain
+    ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node
+                                                                // iterator
+
+    // Asks whether point x is inside the influence domain of each node given in
+    // domainNodes
+    while (nodes.hasNext()) {
+      MfreeNode node = nodes.next();
+      // if (this.isInside(node)) {
+      if (node.isInside(this)) {
+        // if (node.isInside(this) &&
+        // !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0))) {
+        sn.add(node);
+      }
+    }
+
+    // Eventually, I should convert the TreeSet to an ArrayList since some
+    // methods
+    // expect such an object
+    // TODO Think about changing this decision by replacing these methods'
+    // signatures
+    ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
+    Iterator<MfreeNode> nodeIterator = sn.iterator();
+    while (nodeIterator.hasNext()) {
+      MfreeNode node = nodeIterator.next();
+      dn.add(node);
+    }
+    return dn;
+  }
+
+  /**
+   * Finds this node's support domain given an ArrayList of mesh free nodes.
+   * 
+   * @param domainNodes The ArrayList of all domain mesh free nodes.
+   * @param listOfSegments A list of segments defining an inner boundary.
+   * @return An ArrayList of mesh free nodes forming this node's support domain.
+   */
+  public ArrayList<MfreeNode> findNodeSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
+    TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making
+                                                      // the cell's support
+                                                      // domain
+    ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node
+                                                                // iterator
+
+    // Asks whether point x is inside the influence domain of each node given in
+    // domainNodes
+    // System.out.println("MfreeNode # " + this.getLabel());
+    while (nodes.hasNext()) {
+      MfreeNode node = nodes.next();
+      if (node.isInside(this)) {
+        // if (this.isInside(node)) {
+        Segment sAB = new Segment(node.getPoint(), this.getPoint());
+        ListIterator<Segment> segments = listOfSegments.listIterator(); // protected
+                                                                        // segment
+                                                                        // list
+        boolean intersects = false;
+        boolean diffractionC = false; // diffraction method point C
+        boolean diffractionD = false; // diffraction method point D
+        while (segments.hasNext() && !intersects) {
+          Segment seg = segments.next();
+          if (sAB.properIntersection(seg)) {
+            intersects = true;
+          }
+
+          if (this.getCrackTreatment() == 2) {
+            Segment sAC = new Segment(this.getPoint(), seg.getFirstPoint());
+            Segment sAD = new Segment(this.getPoint(), seg.getSecondPoint());
+
+            Segment sCB = new Segment(seg.getFirstPoint(), node.getPoint());
+            Segment sDB = new Segment(seg.getSecondPoint(), node.getPoint());
+
+            if ((sAC.getLength() + sCB.getLength()) <= this.getRho()) {
+              diffractionC = true;
+            }
+            if ((sAD.getLength() + sDB.getLength()) <= this.getRho()) {
+              diffractionD = true;
+            }
+          }
+          // intersects || true;
+          /// System.out.println("Segment (" + node.getLabel() + "," +
+          // this.getLabel() + ") intercepts segment ([" +
+          // System.out.println(" Node " + node.getLabel() + " is inside the
+          // domain of influence of node " + this.getLabel() +
+          // " their segment intercepts segment ([" +
+          // seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() +
+          // "],["+
+          // seg.getSecondPoint().getX() + "," + seg.getSecondPoint().getY() +
+          // "]) ==> node " + node.getLabel() + " not added");
+
+        }
+        if (!intersects) {
+          sn.add(node);
+        }
+        if (intersects && (diffractionC || diffractionD)) {
+          sn.add(node);
+        }
+      }
+    }
+
+    // // Debug
+    // System.out.print("Support for node # " + this.getLabel() + " [");
+    // Eventually, I should convert the TreeSet to an ArrayList since some
+    // methods
+    // expect such an object
+    // TODO Think about changing this decision by replacing these methods'
+    // signatures
+    ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
+    Iterator<MfreeNode> nodeIterator = sn.iterator();
+    while (nodeIterator.hasNext()) {
+      MfreeNode node = nodeIterator.next();
+      dn.add(node);
+      // System.out.print(" " + node.getLabel());
+    }
+    // System.out.println("] (" + dn.size() + ")");
+    return dn;
+  }
+
+  /**
+   * @return MfCrack
+   */
+  public int getMfCrack() {
+    // TODO Auto-generated method stub
+    MfreeModel model = new MfreeModel();
+    return model.getMfCrack();
+  }
+
+  /** Elements connected to this node. */
+  // private ArrayList<Element> elemList;
+  private TreeSet<Element> elemList;
+
+  /**
+   * Gets the node's connected elements.
+   * 
+   * @return The list of elements connected to this node.
+   */
+  public TreeSet<Element> getConnectedElements() {
+    // public ArrayList<Element> getConnectedElements() {
+    return this.elemList;
+  }
+
+  /**
+   * Sets the node's connected elements.
+   * 
+   * @param el This node support domain.
+   */
+  public void setConnectElements(TreeSet<Element> el) {
+    // public void setConnectElements(ArrayList<Element> el) {
+    this.elemList = el;
+  }
+
+  /**
+   * Gets this node's connected element.
+   * 
+   * @return The the first element connected to this node, if one exists. Return
+   *         null otherwise.
+   */
+  public Element getConnectedElement() {
+    if (this.elemList != null) {
+      return this.elemList.first();
+    } else {
+      return null;
+    }
+  }
+
+  /**
+   * Adds an element at this node's connected elements.
+   * 
+   * @param elem An element to be added.
+   */
+  public void addElement(Element elem) {
+    if (this.elemList == null) {
+      this.elemList = new TreeSet<Element>();
+      this.elemList.add(elem);
+    } else {
+      this.elemList.add(elem);
+    }
+  }
+
+  /** Node's influence domain. */
+  private InfluenceDomain id;
+
+  /**
+   * Gets the node's influence domain.
+   * 
+   * @return The influence domain for this node.
+   */
+  public InfluenceDomain getInfluenceDomain() {
+    return this.id;
+  }
+
+  /**
+   * Sets this node's influence domain. If the influence domain is tensorial,
+   * each component determines half the size in positive axis direction.
+   * Otherwise, the influence domain is radial, and the first component
+   * determines its radius.
+   * 
+   * @param id The IVector containing the influence domain to set.
+   */
+  public void setInfluenceDomain(InfluenceDomain id) {
+    this.id = id;
+  }
+
+  /**
+   * @param x The point x.
+   * @return The weight function value for this node.
+   */
+  public double getNodeWeight(IPoint3d x) {
+    return this.id.getPointWeight(x, this);
+  }
+
+  /**
+   * @param x The point x.
+   * @return the nodeWeight first derivative w.r.t. (x,y,z)
+   */
+  public IVector getNodeWeightFirstDerivative(IPoint3d x) {
+    return this.id.getPointWeightFirstDerivative(x, this);
+  }
+
+  /**
+   * Gets the shifted point = (x - this) / rho.
+   * 
+   * @param x The point x.
+   * @return The shifted point corresponding to this node.
+   */
+  public IPoint3d getShift(IPoint3d x) {
+    return this.id.getPointShift(x, this);
+  }
+
+  /**
+   * Gets rho.
+   * 
+   * @return rho.
+   */
+  public double getRho() {
+    return this.id.getRho();
+  }
+
+  /**
+   * Gets rho in "dir" direction.
+   * 
+   * @param dir
+   * @return rho_dir.
+   */
+  public double getRho(int dir) {
+    return this.id.getRho(dir);
+  }
+
+  /**
+   * Gets rho in "x" direction.
+   * 
+   * @return rho_x.
+   */
+  public double getRhoX() {
+    return this.id.getRhoX();
+  }
+
+  /**
+   * Gets rho in "y" direction.
+   * 
+   * @return rho_y.
+   */
+  public double getRhoY() {
+    return this.id.getRhoY();
+  }
+
+  /**
+   * Gets rho in "z" direction.
+   * 
+   * @return rho_z.
+   */
+  public double getRhoZ() {
+    return this.id.getRhoZ();
+  }
+
+  /**
+   * Asks whether this node is restrained, i.e., if it has at least one
+   * restraint.
+   * 
+   * @return true or false.
+   */
+  public boolean isRestrained() {
+    boolean restrained = false;
+    for (int i = 0; i < this.getNumberOfDegreesOfFreedom(); i++) {
+      restrained = restrained || this.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i);
+    }
+    return restrained;
+  }
+
+  /**
+   * Asks whether point x is inside the influence domain of the current free
+   * node.
+   * 
+   * @param x A point.
+   * @return true or false.
+   */
+  public boolean isInside(IPoint3d x) {
+    return this.id.isInside(x, this);
+  }
+
+  /** {@inheritDoc} */
+  public int compareTo(MfreeNode x) { // throws ClassCastException {
+    // public int compareTo(Object x) throws ClassCastException {
+    // return this.getLabel().compareTo(((MfreeNode) x).getLabel());
+    // TODO Should explore better ways to compare two nodes
+    if (!(x instanceof MfreeNode)) {
+      throw new ClassCastException("A Mesh Free Node object expected.");
+    }
+    // int n = this.getLabel().compareToIgnoreCase(x.getLabel());
+    // System.out.println("this " + this.getLabel() + " compares to " +
+    // x.getLabel() + " = " + n);
+    // int n2 = Integer.parseInt(this.getLabel()) -
+    // Integer.parseInt(x.getLabel());
+    // System.out.println("this (Integer) " + Integer.parseInt(this.getLabel())
+    // + " compares to (Integer)" + Integer.parseInt(x.getLabel()) + " = " +
+    // n2);
+    return (Integer.parseInt(this.getLabel()) - Integer.parseInt(x.getLabel()));
+    // return this.getLabel().compareToIgnoreCase(x.getLabel());
+    // return this.hashCode() - x.hashCode();
+  }
+
+  /**
+   * The method initilizes the unknown variables of the node.
+   */
+  public void init() {
+    // this.setNodeValues(DOF_LABELS, dofLabels);
+    StringPointValues dofLabels = this.getDofLables();
+    DoublePointValues stateVar = new DoublePointValues();
+    DoublePointValues derivedStateVar = new DoublePointValues();
+    DoublePointValues secondDerivedStateVar = new DoublePointValues();
+    DoublePointValues dualVar = new DoublePointValues();
+    DoublePointValues unknowDualVar = new DoublePointValues();
+    IntPointValues equations = new IntPointValues();
+    DoublePointValues statePar = new DoublePointValues();
+    for (int i = 0; i < dofLabels.getSize(); i++) {
+      stateVar.addPointValue(0.0);
+      derivedStateVar.addPointValue(0.0);
+      secondDerivedStateVar.addPointValue(0.0);
+      dualVar.addPointValue(0.0);
+      unknowDualVar.addPointValue(0.0);
+      equations.addPointValue(0);
+      statePar.addPointValue(0.0);
+    }
+    this.setNodeValues(Node.STATE_VARIABLE, stateVar);
+    this.setNodeValues(Node.DERIVED_STATE_VARIABLE, derivedStateVar);
+    this.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, secondDerivedStateVar);
+    this.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, unknowDualVar);
+    this.setNodeValues(Node.EQUATIONS, equations);
+    this.setNodeValues(Node.DUAL_VARIABLE, dualVar);
+    this.setNodeValues(MfreeNode.MLS_PARAMETERS, statePar);
+  }
+
+  /**
+   * The method initilizes the unknown variables of the mesh free node.
+   * 
+   * @param dofLabels The labels of the degrees of freedom of this mesh free
+   *          Node.
+   */
+  @Override
+  public void init(PointValues dofLabels) {
+    super.init(dofLabels);
+    DoublePointValues statePar = new DoublePointValues();
+    for (int i = 0; i < dofLabels.getSize(); i++) {
+      statePar.addPointValue(0.0);
+    }
+    this.setNodeValues(MfreeNode.MLS_PARAMETERS, statePar);
+    if (this.getNodeValues(MfreeNode.ACTIVE) == null) {
+      BooleanPointValues bpv = new BooleanPointValues();
+      bpv.addPointValue(false);
+      this.setNodeValues(MfreeNode.ACTIVE, bpv);
+    }
+  }
+
+  /**
+   * Assigns initial state.
+   */
+  @Override
+  public void assignInitialState() {
+    super.assignInitialState();
+    DoublePointValues statePar = new DoublePointValues();
+    for (int i = 0; i < this.getNumberOfDegreesOfFreedom(); i++) {
+      statePar.addPointValue(0.0);
+    }
+    this.setNodeValues(MfreeNode.MLS_PARAMETERS, statePar);
+    // this.setNodeValues(MfreeNode.ACTIVE, false);
+  }
+
+  /**
+   * @return crackTreatment
+   */
+  public int getCrackTreatment() {
+    return crackTreatment;
+  }
+
+  /**
+   * @param crackTreatment crackTreatment
+   */
+  public void setCrackTreatment(int crackTreatment) {
+    this.crackTreatment = crackTreatment;
+  }
+
+  /**
+   * The integration domain of this node.
+   * 
+   * @param nodalIntegrationCell The integration cell to set.
+   */
+  public void setNodalIntegrationCell(Element nodalIntegrationCell) {
+    this.nodalIntegrationCell = nodalIntegrationCell;
+  }
+
+  /**
+   * @return The integration domain of this node.
+   */
+  public Element getNodalIntegrationCell() {
+    return this.nodalIntegrationCell;
+  }
+
+  /**
+   * 
+   * @param b The set of matrixes b of this node availed at this node. The
+   *          matrixes are in support domain order.
+   */
+  public void setMatrixesB(IMatrix b) {
+    this.matrixesB = b;
+  }
+
+  /**
+   * @return The matrixes B of this node availed at this node. The matrixes are
+   *         in support domain order.
+   */
+  public IMatrix getMatrixesB() {
+    return matrixesB;
+  }
 }

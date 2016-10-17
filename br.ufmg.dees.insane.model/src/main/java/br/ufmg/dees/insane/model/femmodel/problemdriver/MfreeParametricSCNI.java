@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -62,8 +63,7 @@ public class MfreeParametricSCNI extends MfreeParametric {
   /** {@inheritDoc} */
   @Override
   public IMatrix getC(Element e) throws Exception {
-    IMatrix b = (IMatrix) e.getDegenerations().get(0).getMeshFreeValues()
-        .get(Degeneration.INTERNAL_VAR_OPERATOR);
+    IMatrix b = (IMatrix) e.getDegenerations().get(0).getMeshFreeValues().get(Degeneration.INTERNAL_VAR_OPERATOR);
     AnalysisModel analysisModel = e.getAnalysisModel();
     Degeneration deg = e.getDegenerations().get(0);
     IMatrix stiffnessMatrix = new IMatrix(b.getNumCol(), b.getNumCol());
@@ -74,8 +74,7 @@ public class MfreeParametricSCNI extends MfreeParametric {
     stiffnessMatrix.mul(k1, b);
     double weight = deg.getRepresentation().getWeight();
     double jac = 1.0;
-    double integrationFactor = analysisModel.getIntegrationFactor(null, null,
-        deg.getGeometricProperties());
+    double integrationFactor = analysisModel.getIntegrationFactor(null, null, deg.getGeometricProperties());
     double coeff = e.getElmCoefficient() * integrationFactor;
     stiffnessMatrix.setScale(weight * jac * coeff);
 
@@ -173,8 +172,8 @@ public class MfreeParametricSCNI extends MfreeParametric {
 
     while (gns.hasNext()) {
       Degeneration boundaryIntegrationPoint = gns.next();
-      IVector phi = mfShape.getShapeFunctionOnly(
-          boundaryIntegrationPoint.getRepresentation().getCartesianCoords(), sd, null);
+      IVector phi = mfShape.getShapeFunctionOnly(boundaryIntegrationPoint.getRepresentation().getCartesianCoords(), sd,
+          null);
       if (cont > ip) {
         cont = 1;
         ++i;
@@ -184,8 +183,8 @@ public class MfreeParametricSCNI extends MfreeParametric {
 
       double weight = boundaryIntegrationPoint.getRepresentation().getWeight();
       double jac = boundary.getLength() / 2;
-      double integrationFactor = nodalIntegrationCell.getAnalysisModel().getIntegrationFactor(null,
-          null, boundaryIntegrationPoint.getGeometricProperties());
+      double integrationFactor = nodalIntegrationCell.getAnalysisModel().getIntegrationFactor(null, null,
+          boundaryIntegrationPoint.getGeometricProperties());
       double coeff = integrationFactor;
 
       IVector bx = phi.scale2(weight * coeff);

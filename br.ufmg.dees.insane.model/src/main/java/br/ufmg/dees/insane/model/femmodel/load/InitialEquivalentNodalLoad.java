@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.load;
 
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -30,122 +31,131 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 /**
  * A class representing an initial equivalent nodal load.
+ * 
  * @author Flavio Fonseca, Roque Pitangueira
- * @since  October 2007
+ * @since October 2007
  */
 public class InitialEquivalentNodalLoad implements java.io.Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** The element.*/
-	private Element elm;
-	
-	/** The label of the node.*/
-	private String nodeLabel;
+  /** The element. */
+  private Element elm;
 
-	/** The forces of this load.*/
-	private DoublePointValues load;
+  /** The label of the node. */
+  private String nodeLabel;
 
-	/**
-	 * Constructs a new PointLoad.
-	 */
-	public InitialEquivalentNodalLoad() {
-		load = new DoublePointValues();
-	}
+  /** The forces of this load. */
+  private DoublePointValues load;
 
-	/**
-	 * Constructs a new PointLoad as a copy of the given one.
-	 * @param pl the PointLoad to be copied
-	 */
-	public InitialEquivalentNodalLoad(InitialEquivalentNodalLoad pl) {
-		this.nodeLabel = pl.getNodeLabel();
-		this.setLoad(new DoublePointValues(pl.getLoads()));
-	}
+  /**
+   * Constructs a new PointLoad.
+   */
+  public InitialEquivalentNodalLoad() {
+    load = new DoublePointValues();
+  }
 
-	/**
-	 * Returns the size of this PointLoad.
-	 * @return The size for this PointLoad
-	 */
-	public int getSize() {
-		return load.getSize();
-	}
+  /**
+   * Constructs a new PointLoad as a copy of the given one.
+   * 
+   * @param pl the PointLoad to be copied
+   */
+  public InitialEquivalentNodalLoad(InitialEquivalentNodalLoad pl) {
+    this.nodeLabel = pl.getNodeLabel();
+    this.setLoad(new DoublePointValues(pl.getLoads()));
+  }
 
-	/** 
-	 * Returns the force of this PointLoad at the specified position.
-	 * @param a The position of the load.
-	 * @return The force at the specified position.
-	 */
-	public double getLoad(int a) {
-		return (load.getDoublePointValue(a));
-	}
+  /**
+   * Returns the size of this PointLoad.
+   * 
+   * @return The size for this PointLoad
+   */
+  public int getSize() {
+    return load.getSize();
+  }
 
-	/** 
-	 * Return the force of this PointLoad.
-	 * @return The DoublePointValues with the all forces of this PointLoad.
-	 */
-	public DoublePointValues getLoads()	{
-		return load;
-	}
+  /**
+   * Returns the force of this PointLoad at the specified position.
+   * 
+   * @param a The position of the load.
+   * @return The force at the specified position.
+   */
+  public double getLoad(int a) {
+    return (load.getDoublePointValue(a));
+  }
 
-	/** 
-	 * Sets the force of this PointLoad at the specified position.
-	 * @param a The position of the force.
-	 * @param b The force at the specified position.
-	 */
-	public void setLoad(int a, double b) {
-		load.setPointValueAsDouble(a, b);
-	}
+  /**
+   * Return the force of this PointLoad.
+   * 
+   * @return The DoublePointValues with the all forces of this PointLoad.
+   */
+  public DoublePointValues getLoads() {
+    return load;
+  }
 
-	/**
-	 * Set the force of this PointLoad.
-	 * @param a  The DoublePointValues with all possible forces of this PointLoad.
-	 */
-	public void setLoad(DoublePointValues a) {
-		load = a;
-	}
+  /**
+   * Sets the force of this PointLoad at the specified position.
+   * 
+   * @param a The position of the force.
+   * @param b The force at the specified position.
+   */
+  public void setLoad(int a, double b) {
+    load.setPointValueAsDouble(a, b);
+  }
 
-	/** 
-	 * Set the value of force to the sum of itself and a.
-	 * @param a The IVector that will be added.
-	 */
-	public void addLoad(DoublePointValues a) {
-		load.add(a);
-	}
+  /**
+   * Set the force of this PointLoad.
+   * 
+   * @param a The DoublePointValues with all possible forces of this PointLoad.
+   */
+  public void setLoad(DoublePointValues a) {
+    load = a;
+  }
 
-	/** 
-	 * Scales the load value of this PointLoad.
-	 * @param factor The scaling factor.
-	 */
-	public void scale(double factor) {
-		load.scale(factor);
-	}
+  /**
+   * Set the value of force to the sum of itself and a.
+   * 
+   * @param a The IVector that will be added.
+   */
+  public void addLoad(DoublePointValues a) {
+    load.add(a);
+  }
 
-	/**
-	 * @return the nodeLabel
-	 */
-	public String getNodeLabel() {
-		return nodeLabel;
-	}
+  /**
+   * Scales the load value of this PointLoad.
+   * 
+   * @param factor The scaling factor.
+   */
+  public void scale(double factor) {
+    load.scale(factor);
+  }
 
-	/**
-	 * @param nodeLabel the nodeLabel to set
-	 */
-	public void setNodeLabel(String nodeLabel) {
-		this.nodeLabel = nodeLabel;
-	}
+  /**
+   * @return the nodeLabel
+   */
+  public String getNodeLabel() {
+    return nodeLabel;
+  }
 
-	/**
-	 * @return the element
-	 */
-	public Element getElement() {
-		return elm;
-	}
+  /**
+   * @param nodeLabel the nodeLabel to set
+   */
+  public void setNodeLabel(String nodeLabel) {
+    this.nodeLabel = nodeLabel;
+  }
 
-	/**
-	 * @param elm the element to set
-	 */
-	public void setElement(Element elm) {
-		this.elm = elm;
-	}
-	
+  /**
+   * @return the element
+   */
+  public Element getElement() {
+    return elm;
+  }
+
+  /**
+   * @param elm the element to set
+   */
+  public void setElement(Element elm) {
+    this.elm = elm;
+  }
+
 }

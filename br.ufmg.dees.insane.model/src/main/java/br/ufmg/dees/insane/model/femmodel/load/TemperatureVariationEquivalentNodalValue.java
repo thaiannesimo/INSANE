@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.load;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -32,46 +33,45 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
 /**
- * A class to obtain the equivalent nodal values associated with a 
- * temperature variation dual value prescribed in an element.
+ * A class to obtain the equivalent nodal values associated with a temperature
+ * variation dual value prescribed in an element.
  * 
  * @author Guilherme Botelho, Roque Pitangueira
  * @since May 2015, last modified October 2015
  * @see Element
  * @see ElementLoad
  */
-public class TemperatureVariationEquivalentNodalValue extends
-InitialStrainEquivalentNodalValue {
-	
-	private ElementLoad load; //A reference to the element load
+public class TemperatureVariationEquivalentNodalValue extends InitialStrainEquivalentNodalValue {
 
-	/**
-	 * Constructor.
-	 * 
-	 * @param element The element that contains the prescribed dual value
-	 * @param load The dual value prescribed in the element
-	 */
-	public TemperatureVariationEquivalentNodalValue(Element element, ElementLoad load) {
-		super(element,load);
-		this.load = load;
-	}
+  private ElementLoad load; // A reference to the element load
 
-	protected IVector getInitrialStrainAtLoadNaturalCoordinate(double[] loadNaturalCoords){	
-		//Get the temperature variation at the natural coordinate
-		IVector temperatureVariation = this.getLoadVector(loadNaturalCoords);
-		AnalysisModel analysisModel = this.getElement().getAnalysisModel();		
-		Material material = this.getElement().getDegenerations().get(0).getMaterial();		
-		//Get the strain related to the temperature variation:
-		int numInternalVariables = analysisModel.getNumberOfInternalVariables();
-		//Get the affected components:
-		BooleanPointValues bpv = analysisModel.getTemperatureAffectedInternalVariables();
-		//Get material thermal expansion
-		double thermalExpansion =  material.getMaterialValues(Material.THERMAL_COEFF);			
-		IVector temperatureVariationInitialStrainVector = new IVector(numInternalVariables);			
-		for(int i=0;i<numInternalVariables;i++){
-			if(bpv.getBooleanPointValue(i))
-				temperatureVariationInitialStrainVector.setElement(i, thermalExpansion*temperatureVariation.getElement(0));			
-		}	
-		return temperatureVariationInitialStrainVector; 
-	}
+  /**
+   * Constructor.
+   * 
+   * @param element The element that contains the prescribed dual value
+   * @param load The dual value prescribed in the element
+   */
+  public TemperatureVariationEquivalentNodalValue(Element element, ElementLoad load) {
+    super(element, load);
+    this.load = load;
+  }
+
+  protected IVector getInitrialStrainAtLoadNaturalCoordinate(double[] loadNaturalCoords) {
+    // Get the temperature variation at the natural coordinate
+    IVector temperatureVariation = this.getLoadVector(loadNaturalCoords);
+    AnalysisModel analysisModel = this.getElement().getAnalysisModel();
+    Material material = this.getElement().getDegenerations().get(0).getMaterial();
+    // Get the strain related to the temperature variation:
+    int numInternalVariables = analysisModel.getNumberOfInternalVariables();
+    // Get the affected components:
+    BooleanPointValues bpv = analysisModel.getTemperatureAffectedInternalVariables();
+    // Get material thermal expansion
+    double thermalExpansion = material.getMaterialValues(Material.THERMAL_COEFF);
+    IVector temperatureVariationInitialStrainVector = new IVector(numInternalVariables);
+    for (int i = 0; i < numInternalVariables; i++) {
+      if (bpv.getBooleanPointValue(i))
+        temperatureVariationInitialStrainVector.setElement(i, thermalExpansion * temperatureVariation.getElement(0));
+    }
+    return temperatureVariationInitialStrainVector;
+  }
 }

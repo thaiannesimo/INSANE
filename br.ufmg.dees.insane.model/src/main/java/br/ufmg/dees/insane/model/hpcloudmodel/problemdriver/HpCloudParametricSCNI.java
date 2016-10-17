@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.hpcloudmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -71,8 +72,7 @@ public class HpCloudParametricSCNI extends HpCloudParametric {
   /** {@inheritDoc} */
   @Override
   public IMatrix getC(Element e) throws Exception {
-    IMatrix b = (IMatrix) e.getDegenerations().get(0).getMeshFreeValues()
-        .get(Degeneration.INTERNAL_VAR_OPERATOR);
+    IMatrix b = (IMatrix) e.getDegenerations().get(0).getMeshFreeValues().get(Degeneration.INTERNAL_VAR_OPERATOR);
 
     AnalysisModel analysisModel = e.getAnalysisModel();
     Degeneration deg = e.getDegenerations().get(0);
@@ -85,8 +85,7 @@ public class HpCloudParametricSCNI extends HpCloudParametric {
     stiffnessMatrix.mul(k1, bx);
     double weight = deg.getRepresentation().getWeight();
     double jac = 1.0;
-    double integrationFactor = analysisModel.getIntegrationFactor(null, null,
-        deg.getGeometricProperties());
+    double integrationFactor = analysisModel.getIntegrationFactor(null, null, deg.getGeometricProperties());
     double coeff = e.getElmCoefficient() * integrationFactor;
     stiffnessMatrix.setScale(weight * jac * coeff);
 
@@ -198,9 +197,8 @@ public class HpCloudParametricSCNI extends HpCloudParametric {
 
     while (gns.hasNext()) {
       Degeneration boundaryIntegrationPoint = gns.next();
-      IMatrix phi = mfShape.getShapeFunctionOnly(
-          boundaryIntegrationPoint.getRepresentation().getCartesianCoords(), sd, null, null,
-          nodalIntegrationCell.getAnalysisModel());
+      IMatrix phi = mfShape.getShapeFunctionOnly(boundaryIntegrationPoint.getRepresentation().getCartesianCoords(), sd,
+          null, null, nodalIntegrationCell.getAnalysisModel());
       if (cont > ip) {
         cont = 1;
         ++i;
@@ -210,8 +208,8 @@ public class HpCloudParametricSCNI extends HpCloudParametric {
 
       double weight = boundaryIntegrationPoint.getRepresentation().getWeight();
       double jac = boundary.getLength() / 2;
-      double integrationFactor = nodalIntegrationCell.getAnalysisModel().getIntegrationFactor(null,
-          null, boundaryIntegrationPoint.getGeometricProperties());
+      double integrationFactor = nodalIntegrationCell.getAnalysisModel().getIntegrationFactor(null, null,
+          boundaryIntegrationPoint.getGeometricProperties());
       double coeff = integrationFactor;
 
       IMatrix bx = phi.scale2(weight * coeff);

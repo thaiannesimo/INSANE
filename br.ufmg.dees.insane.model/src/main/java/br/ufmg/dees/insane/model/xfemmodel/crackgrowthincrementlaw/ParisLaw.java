@@ -23,30 +23,31 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.xfemmodel.crackgrowthincrementlaw;
 
 /**
- * @author Kelson Wolff 
+ * @author Kelson Wolff
  *
  */
 public class ParisLaw extends CrackGrowthIncrementLaw {
-	
-	/**
-	 * Comment for <code>serialVersionUID</code>.
-	 */
-	private static final long serialVersionUID = 1L;
 
-	/**
-	 * 
-	 */
-	public ParisLaw() {
-		// TODO Auto-generated constructor stub
-	}
+  /**
+   * Comment for <code>serialVersionUID</code>.
+   */
+  private static final long serialVersionUID = 1L;
 
-	@Override
-	public double computeIncrementLength() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+  /**
+   * 
+   */
+  public ParisLaw() {
+    // TODO Auto-generated constructor stub
+  }
+
+  @Override
+  public double computeIncrementLength() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
 
 }

@@ -37,30 +37,31 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 public class Sphere extends Radial {
 
-	private static final double ZERO = 1.0e-15;
+  private static final double ZERO = 1.0e-15;
 
-	/**
-	 * Default constructor for a unit sphere also setting its domain dimension.
-	 */
-	public Sphere() {
-		setRadius(1.0);
-		setDomain(3);
-	}
-	
-	/**
-	 * Constructs a circle also setting its domain dimension.
-	 * @param r radius.
-	 */
-	public Sphere(double r) {
-		setRadius(r);
-		setDomain(3);
-	}
-	
-	/** {@inheritDoc} */
-	public boolean isInside(IPoint3d x, IPoint3d center) {
-		double ax = x.getX() - center.getX();
-		double ay = x.getY() - center.getY();
-		double az = x.getZ() - center.getZ();
-		return (((ax * ax) + (ay * ay) + (az * az) - (getRadius() * getRadius())) <= ZERO);
-	}
+  /**
+   * Default constructor for a unit sphere also setting its domain dimension.
+   */
+  public Sphere() {
+    setRadius(1.0);
+    setDomain(3);
+  }
+
+  /**
+   * Constructs a circle also setting its domain dimension.
+   * 
+   * @param r radius.
+   */
+  public Sphere(double r) {
+    setRadius(r);
+    setDomain(3);
+  }
+
+  /** {@inheritDoc} */
+  public boolean isInside(IPoint3d x, IPoint3d center) {
+    double ax = x.getX() - center.getX();
+    double ay = x.getY() - center.getY();
+    double az = x.getZ() - center.getZ();
+    return (((ax * ax) + (ay * ay) + (az * az) - (getRadius() * getRadius())) <= ZERO);
+  }
 }

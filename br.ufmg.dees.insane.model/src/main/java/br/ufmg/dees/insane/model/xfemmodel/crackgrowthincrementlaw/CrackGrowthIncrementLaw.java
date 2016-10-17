@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.xfemmodel.crackgrowthincrementlaw;
 
 /**
@@ -31,22 +32,22 @@ package br.ufmg.dees.insane.model.xfemmodel.crackgrowthincrementlaw;
  */
 public abstract class CrackGrowthIncrementLaw implements java.io.Serializable {
 
-	/**
-	 * Comment for <code>serialVersionUID</code>.
-	 */
-	private static final long serialVersionUID = 1L;
+  /**
+   * Comment for <code>serialVersionUID</code>.
+   */
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * 
-	 */
-	public CrackGrowthIncrementLaw() {
-		// TODO Auto-generated constructor stub
-	}
-	
-	/**
-	 * 
-	 * @return double
-	 */
-	public abstract double computeIncrementLength();
+  /**
+   * 
+   */
+  public CrackGrowthIncrementLaw() {
+    // TODO Auto-generated constructor stub
+  }
+
+  /**
+   * 
+   * @return double
+   */
+  public abstract double computeIncrementLength();
 
 }

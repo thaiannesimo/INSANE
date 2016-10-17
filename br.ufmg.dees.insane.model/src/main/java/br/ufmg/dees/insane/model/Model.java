@@ -508,8 +508,7 @@ public abstract class Model extends Observable {
     ListIterator<Node> nds = nodes.listIterator();
     while (nds.hasNext()) {
       node = nds.next();
-      if (node.getPoint().getX() == x && node.getPoint().getY() == y
-          && node.getPoint().getZ() == 0) {
+      if (node.getPoint().getX() == x && node.getPoint().getY() == y && node.getPoint().getZ() == 0) {
         return (node);
       }
     }
@@ -529,8 +528,7 @@ public abstract class Model extends Observable {
     ListIterator<Node> nds = nodes.listIterator();
     while (nds.hasNext()) {
       node = nds.next();
-      if (node.getPoint().getX() == x && node.getPoint().getY() == y
-          && node.getPoint().getZ() == z) {
+      if (node.getPoint().getX() == x && node.getPoint().getY() == y && node.getPoint().getZ() == z) {
         return (node);
       }
     }

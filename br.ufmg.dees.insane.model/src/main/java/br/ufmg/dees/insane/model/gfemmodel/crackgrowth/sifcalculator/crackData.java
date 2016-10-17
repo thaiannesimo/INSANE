@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator;
 
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -31,81 +32,91 @@ import java.util.ArrayList;
 
 /**
  * A class storing all data related to the crack to calculate SIF for LEFM.
+ * 
  * @author Mohammad Malekan, Felicio Barros
  * @since June 2016
  */
 public class crackData {
-	private int[] crackModes;
-	private double analyticKI;
-	private double analyticKII;
-	private ArrayList<String> crackEdgeNodes = new ArrayList<String>();
-	private ArrayList<Double> crackTipPoint = new ArrayList<Double>();
-	private double crackDirectionAngle;
-	private ArrayList<String> elementsIntersectedByCrack;
-	private Element crackTipElement;
-	private double integralRadiusMultiplier;
-		
-	
-	public ArrayList<Double> getCrackTipPoint() {
-		return crackTipPoint;
-	}
-	public void setCrackTipPoint(ArrayList<Double> crackTipPoint) {
-		this.crackTipPoint = crackTipPoint;
-	}
-	
-	public int[] getCrackModes() {
-		return crackModes;
-	}
-	public void setCrackModes(int[] crackModes) {
-		this.crackModes = crackModes;
-	}
-	
-	public double getAnalyticKI() {
-		return analyticKI;
-	}
-	public void setAnalyticKI(double analyticKI) {
-		this.analyticKI = analyticKI;
-	}
-	
-	public double getAnalyticKII() {
-		return analyticKII;
-	}
-	public void setAnalyticKII(double analyticKII) {
-		this.analyticKII = analyticKII;
-	}
-	
-	public ArrayList<String> getCrackEdgeNodes() {
-		return crackEdgeNodes;
-	}
-	public void setCrackEdgeNodes(ArrayList<String> crackEdgeNodes) {
-		this.crackEdgeNodes = crackEdgeNodes;
-	}
-	
-	public double getCrackDirectionAngle() {
-		return crackDirectionAngle;
-	}
-	public void setCrackDirectionAngle(double crackDirecAngle) {
-		this.crackDirectionAngle = crackDirecAngle;
-	}
-	
-	public ArrayList<String> getElemIntersectedByCrack() {
-		return elementsIntersectedByCrack;
-	}
-	public void setElemIntersectedByCrack(ArrayList<String> elemIntersectedCrack) {
-		this.elementsIntersectedByCrack = elemIntersectedCrack;
-	}
-	public Element getCrackTipElement() {			
-		return crackTipElement;
-	}
-	public void setCrackTipElement(Element crackTipElement) {
-		this.crackTipElement = crackTipElement;
-	}
-	
-	public double getIntegralRadiusMultiplier() {
-		return integralRadiusMultiplier;
-	}
-	public void setIntegralRadiusMultiplier(double integralRadiusMultiplier) {
-		this.integralRadiusMultiplier = integralRadiusMultiplier;
-	}
-	
+  private int[] crackModes;
+  private double analyticKI;
+  private double analyticKII;
+  private ArrayList<String> crackEdgeNodes = new ArrayList<String>();
+  private ArrayList<Double> crackTipPoint = new ArrayList<Double>();
+  private double crackDirectionAngle;
+  private ArrayList<String> elementsIntersectedByCrack;
+  private Element crackTipElement;
+  private double integralRadiusMultiplier;
+
+  public ArrayList<Double> getCrackTipPoint() {
+    return crackTipPoint;
+  }
+
+  public void setCrackTipPoint(ArrayList<Double> crackTipPoint) {
+    this.crackTipPoint = crackTipPoint;
+  }
+
+  public int[] getCrackModes() {
+    return crackModes;
+  }
+
+  public void setCrackModes(int[] crackModes) {
+    this.crackModes = crackModes;
+  }
+
+  public double getAnalyticKI() {
+    return analyticKI;
+  }
+
+  public void setAnalyticKI(double analyticKI) {
+    this.analyticKI = analyticKI;
+  }
+
+  public double getAnalyticKII() {
+    return analyticKII;
+  }
+
+  public void setAnalyticKII(double analyticKII) {
+    this.analyticKII = analyticKII;
+  }
+
+  public ArrayList<String> getCrackEdgeNodes() {
+    return crackEdgeNodes;
+  }
+
+  public void setCrackEdgeNodes(ArrayList<String> crackEdgeNodes) {
+    this.crackEdgeNodes = crackEdgeNodes;
+  }
+
+  public double getCrackDirectionAngle() {
+    return crackDirectionAngle;
+  }
+
+  public void setCrackDirectionAngle(double crackDirecAngle) {
+    this.crackDirectionAngle = crackDirecAngle;
+  }
+
+  public ArrayList<String> getElemIntersectedByCrack() {
+    return elementsIntersectedByCrack;
+  }
+
+  public void setElemIntersectedByCrack(ArrayList<String> elemIntersectedCrack) {
+    this.elementsIntersectedByCrack = elemIntersectedCrack;
+  }
+
+  public Element getCrackTipElement() {
+    return crackTipElement;
+  }
+
+  public void setCrackTipElement(Element crackTipElement) {
+    this.crackTipElement = crackTipElement;
+  }
+
+  public double getIntegralRadiusMultiplier() {
+    return integralRadiusMultiplier;
+  }
+
+  public void setIntegralRadiusMultiplier(double integralRadiusMultiplier) {
+    this.integralRadiusMultiplier = integralRadiusMultiplier;
+  }
+
 }

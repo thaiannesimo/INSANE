@@ -40,106 +40,109 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 public class LegendreTensorial2d extends Polynomial {
 
-	/**
-	 *  Constructor for a polynomial in 2D space.
-	 *  @param order The polynomial's order (1=linear, 2=quadratic, ...)
-	 */
-	public LegendreTensorial2d(int order) {
-		setDegree(order);
-		setNumberOfMonomials();
-		setNumberOfBasisFunctions(getNumberOfMonomials() * getNumberOfMonomials());
-		System.out.println(" *** Polynomial basis: Legendre tensorial 2D degree = " + order + " # of basis functions = " + getNumberOfBasisFunctions());
-//		setNumberOfBasisFunctions(getNumberOfMonomials() * (getNumberOfMonomials() + 1) / 2);
-	}
+  /**
+   * Constructor for a polynomial in 2D space.
+   * 
+   * @param order The polynomial's order (1=linear, 2=quadratic, ...)
+   */
+  public LegendreTensorial2d(int order) {
+    setDegree(order);
+    setNumberOfMonomials();
+    setNumberOfBasisFunctions(getNumberOfMonomials() * getNumberOfMonomials());
+    System.out.println(" *** Polynomial basis: Legendre tensorial 2D degree = " + order + " # of basis functions = "
+        + getNumberOfBasisFunctions());
+    // setNumberOfBasisFunctions(getNumberOfMonomials() *
+    // (getNumberOfMonomials() + 1) / 2);
+  }
 
-	/** {@inheritDoc} */	
-	public IVector computeBasis(IPoint3d xq) {
-		int m = getNumberOfBasisFunctions();
-//		int nm = getNumberOfMonomials();
-//		int n = getDegree();
-		double x = xq.getX();
-		double y = xq.getY();
-		IVector p = new IVector(m);
+  /** {@inheritDoc} */
+  public IVector computeBasis(IPoint3d xq) {
+    int m = getNumberOfBasisFunctions();
+    // int nm = getNumberOfMonomials();
+    // int n = getDegree();
+    double x = xq.getX();
+    double y = xq.getY();
+    IVector p = new IVector(m);
 
-		if (getDegree() == 1) {
-			p.setElement(0, 1.0);
-			p.setElement(1, x);
-			p.setElement(2, y);
-			p.setElement(3, x * y);
-		} else if (getDegree() == 2) {
-			double a = (3 * x * x - 1) / 2;
-			double b = (3 * y * y - 1) / 2;
-			p.setElement(0, 1.0);
-			p.setElement(1, x);
-			p.setElement(2, a);
-			p.setElement(3, y);
-			p.setElement(4, x * y);
-			p.setElement(5, a * y);
-			p.setElement(6, b);
-			p.setElement(7, x * b);
-			p.setElement(8, a * b);
-		}
-		
-		//		System.out.println("Lagrange 2D order = " + getDegree());
-//		for (int i = 0; i < getNumberOfBasisFunctions(); i++) {
-//			System.out.println("[" + k + "] = x^" + j + " . y^" + i);			
-//		}
-	
-		return p;
-	}
+    if (getDegree() == 1) {
+      p.setElement(0, 1.0);
+      p.setElement(1, x);
+      p.setElement(2, y);
+      p.setElement(3, x * y);
+    } else if (getDegree() == 2) {
+      double a = (3 * x * x - 1) / 2;
+      double b = (3 * y * y - 1) / 2;
+      p.setElement(0, 1.0);
+      p.setElement(1, x);
+      p.setElement(2, a);
+      p.setElement(3, y);
+      p.setElement(4, x * y);
+      p.setElement(5, a * y);
+      p.setElement(6, b);
+      p.setElement(7, x * b);
+      p.setElement(8, a * b);
+    }
 
-	/** {@inheritDoc} */	
-	public IMatrix computeBasisFirstDerivative(IPoint3d xq) {
-		int m = getNumberOfBasisFunctions();
-//		int nm = getNumberOfMonomials();
-//		int n = getDegree();
-		double x = xq.getX();
-		double y = xq.getY();
-		IMatrix dp = new IMatrix(m, 2);
-		
-//		System.out.println("Lagrange 2D order = " + getDegree() + " (dp/dx)");
-		// dp/dx
-		if (getDegree() == 1) {
-			dp.setElement(0, 0, 0.0);
-			dp.setElement(1, 0, 1.0);
-			dp.setElement(2, 0, 0.0);
-			dp.setElement(3, 0, y);
-		} else if (getDegree() == 2) {
-			double a = 3 * x;
-			double b = (3 * y * y - 1) / 2;
-			dp.setElement(0, 0, 0.0);
-			dp.setElement(1, 0, 1.0);
-			dp.setElement(2, 0, a);
-			dp.setElement(3, 0, 0);
-			dp.setElement(4, 0, y);
-			dp.setElement(5, 0, a * y);
-			dp.setElement(6, 0, 0);
-			dp.setElement(7, 0, b);
-			dp.setElement(8, 0, a * b);
-		}
-		
-//		System.out.println("Lagrange 2D order = " + getDegree() + " (dp/dy)");
-		// dp/dy
-		if (getDegree() == 1) {
-			dp.setElement(0, 1, 0.0);
-			dp.setElement(1, 1, 0.0);
-			dp.setElement(2, 1, 1.0);
-			dp.setElement(3, 1, x);
-		} else if (getDegree() == 2) {
-			double a = (3 * x * x - 1) / 2;
-			double b = 3 * y;
-			dp.setElement(0, 1, 0.0);
-			dp.setElement(1, 1, 0.0);
-			dp.setElement(2, 1, 0.0);
-			dp.setElement(3, 1, 1.0);
-			dp.setElement(4, 1, x);
-			dp.setElement(5, 1, a);
-			dp.setElement(6, 1, b);
-			dp.setElement(7, 1, x * b);
-			dp.setElement(8, 1, a * b);
-		}
+    // System.out.println("Lagrange 2D order = " + getDegree());
+    // for (int i = 0; i < getNumberOfBasisFunctions(); i++) {
+    // System.out.println("[" + k + "] = x^" + j + " . y^" + i);
+    // }
 
-		return dp;
-	}
-	
+    return p;
+  }
+
+  /** {@inheritDoc} */
+  public IMatrix computeBasisFirstDerivative(IPoint3d xq) {
+    int m = getNumberOfBasisFunctions();
+    // int nm = getNumberOfMonomials();
+    // int n = getDegree();
+    double x = xq.getX();
+    double y = xq.getY();
+    IMatrix dp = new IMatrix(m, 2);
+
+    // System.out.println("Lagrange 2D order = " + getDegree() + " (dp/dx)");
+    // dp/dx
+    if (getDegree() == 1) {
+      dp.setElement(0, 0, 0.0);
+      dp.setElement(1, 0, 1.0);
+      dp.setElement(2, 0, 0.0);
+      dp.setElement(3, 0, y);
+    } else if (getDegree() == 2) {
+      double a = 3 * x;
+      double b = (3 * y * y - 1) / 2;
+      dp.setElement(0, 0, 0.0);
+      dp.setElement(1, 0, 1.0);
+      dp.setElement(2, 0, a);
+      dp.setElement(3, 0, 0);
+      dp.setElement(4, 0, y);
+      dp.setElement(5, 0, a * y);
+      dp.setElement(6, 0, 0);
+      dp.setElement(7, 0, b);
+      dp.setElement(8, 0, a * b);
+    }
+
+    // System.out.println("Lagrange 2D order = " + getDegree() + " (dp/dy)");
+    // dp/dy
+    if (getDegree() == 1) {
+      dp.setElement(0, 1, 0.0);
+      dp.setElement(1, 1, 0.0);
+      dp.setElement(2, 1, 1.0);
+      dp.setElement(3, 1, x);
+    } else if (getDegree() == 2) {
+      double a = (3 * x * x - 1) / 2;
+      double b = 3 * y;
+      dp.setElement(0, 1, 0.0);
+      dp.setElement(1, 1, 0.0);
+      dp.setElement(2, 1, 0.0);
+      dp.setElement(3, 1, 1.0);
+      dp.setElement(4, 1, x);
+      dp.setElement(5, 1, a);
+      dp.setElement(6, 1, b);
+      dp.setElement(7, 1, x * b);
+      dp.setElement(8, 1, a * b);
+    }
+
+    return dp;
+  }
+
 }

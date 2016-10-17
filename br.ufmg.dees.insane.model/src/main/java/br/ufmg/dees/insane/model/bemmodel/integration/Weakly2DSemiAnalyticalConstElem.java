@@ -40,187 +40,198 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 
-/** A class which is responsible for 2D weakly singular integrations of triangular constant elements.
+/**
+ * A class which is responsible for 2D weakly singular integrations of
+ * triangular constant elements.
+ * 
  * @author Rodrigo Peixoto
- * @since June 2013 */
+ * @since June 2013
+ */
 public class Weakly2DSemiAnalyticalConstElem extends BemIntegrator {
 
-	@Override
-	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
+  @Override
+  public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
-		Shape shape = e.getShape();
-		HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
-		int iNodesPerElem = shape.getNumberOfNodes();
+    Shape shape = e.getShape();
+    HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
+    int iNodesPerElem = shape.getNumberOfNodes();
 
-		IMatrix coefficients = fs.getKernelSize(key);
-		int numRow = coefficients.getNumRow();
-		int numCol = coefficients.getNumCol();
-		coefficients.setSize(numRow, numCol * iNodesPerElem);
-		
-		ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
-		ArrayList<Double> gaussWeights = new ArrayList<Double>();
-		
-		HashMap<String, IPoint3d> limitPoints = ((BemConstantElement) e).getLimitPoints();
-		
-		HashMap<String, IPoint3d[]> elementEdges = new HashMap<String, IPoint3d[]>();
-			
-		if (e.getIncidence().get(0).getNode().equals(cp)) {
-			
-			// (* The collocation point is the element's incidence. *)
-			
-			IntegrationPoint.fillArrayWithIntegrationPoints(1, 20, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
-						
-			for (int i = 0; i < limitPoints.size(); i++) {
-				String point1 = "p" + i;
-				String point2 = "p" + (i + 1);
-				if (i == (limitPoints.size() - 1)) { point2 = "p0"; }
-				IPoint3d[] edgeLimits = new IPoint3d[2];
-				edgeLimits[0] = limitPoints.get(point1);
-				edgeLimits[1] = limitPoints.get(point2);
-				elementEdges.put(("edge" + i), edgeLimits);
-			}
-			
-		} else {
-			
-			// (* The collocation point coincides with an element corner. *)
-			
-			IntegrationPoint.fillArrayWithIntegrationPoints(1, 20, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
-			
-			int edgeCount = 0;
-			
-			for (int i = 0; i < limitPoints.size(); i++) {
-				String point1 = "p" + i;
-				String point2 = "p" + (i + 1);
-				if (i == (limitPoints.size() - 1)) { point2 = "p0"; }
-				if (!(cp.getPoint().distance(limitPoints.get(point1)) == 0.0 || cp.getPoint().distance(limitPoints.get(point2)) == 0.0)) {
-					IPoint3d[] edgeLimits = new IPoint3d[2];
-					edgeLimits[0] = limitPoints.get(point1);
-					edgeLimits[1] = limitPoints.get(point2);
-					elementEdges.put(("edge" + edgeCount), edgeLimits);
-					edgeCount++;
-				}
-			}
-			
-		}
-			
-		// (* A loop on element edges. *)
-			
-		for (Iterator<String> edges = elementEdges.keySet().iterator(); edges.hasNext();) {
-				
-			String edgeKey = edges.next();
-			IPoint3d[] edgeCorners = elementEdges.get(edgeKey);
-				
-			IVector tangentVector = new IVector(2);
-			tangentVector.setElement(0, (edgeCorners[1].getX() - edgeCorners[0].getX()));
-			tangentVector.setElement(1, (edgeCorners[1].getY() - edgeCorners[0].getY()));
-				
-			IVector vNormal = new IVector(2);
-			vNormal.setElement(0, -tangentVector.getElement(1));
-			vNormal.setElement(1, tangentVector.getElement(0));
-			double dNormal = Math.sqrt(vNormal.dot(vNormal));
-			vNormal.scale(1.0 / dNormal);
-			
-			IPoint3d[] subEdgesLimits = getEdgeSubDivisions(cp.getPoint(), edgeCorners[0], edgeCorners[1]);
-			
-			IPoint3d[] subEdgeCorners = new IPoint3d[2];
-			
-			// (* A loop on element edge subdivisions. *)
-			
-			for (int j = 0; j < subEdgesLimits.length - 1; j++) {
-				
-				subEdgeCorners[0] = subEdgesLimits[j];
-				subEdgeCorners[1] = subEdgesLimits[j + 1];
-				
-				double jac = subEdgeCorners[0].distance(subEdgeCorners[1]) / 2.0;
-				
-				// (* A loop on integration points. *)
-				
-				for (int i = 0; i < gaussPoints.size(); i++) {
+    IMatrix coefficients = fs.getKernelSize(key);
+    int numRow = coefficients.getNumRow();
+    int numCol = coefficients.getNumCol();
+    coefficients.setSize(numRow, numCol * iNodesPerElem);
 
-					double[] gaussPoint = gaussPoints.get(i);
-					double gaussWeight = gaussWeights.get(i);
+    ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
+    ArrayList<Double> gaussWeights = new ArrayList<Double>();
 
-					IPoint3d cip = getCartesianIntegrationPoint(subEdgeCorners[0], subEdgeCorners[1], gaussPoint[0]); 
-					
-					IVector ri = new IVector(2);
-					double dR = cp.getPoint().computeRadiusAndDirectionData(cip, ri);					
-					double drdn = ri.dot(vNormal);
-						
-					if (drdn < 0.0) { drdn = -1.0 * drdn; } // Correcting the normal direction, if necessary.
-					
-					IMatrix kernel = fs.getKernel(key, cp.getPoint(), cip, vNormal, materialvalues);
+    HashMap<String, IPoint3d> limitPoints = ((BemConstantElement) e).getLimitPoints();
 
-					for (int k = 0; k < iNodesPerElem; k++) {
-									
-						IMatrix scaledKernel = kernel.scale2(dR * drdn * jac * gaussWeight);
-						coefficients.add(scaledKernel, 0, numCol * k);
+    HashMap<String, IPoint3d[]> elementEdges = new HashMap<String, IPoint3d[]>();
 
-					}
-				}
-				
-			}
-				
-		}
-								
-		return coefficients;
-		
-	}
-	
-	/**
-	 * Evaluates the cartesian integration point from local natural coordinate.
-	 * 
-	 * @param p1 The first point.
-	 * @param p2 The second point.
-	 * @param localNaturalCoord The natural coordinate.
-	 * @return integrationPoint The cartesian integration point.
-	 */
-	public IPoint3d getCartesianIntegrationPoint(IPoint3d p1, IPoint3d p2, double localNaturalCoord) {
-		
-		IPoint3d integrationPoint = new IPoint3d();
-		double dX = p2.getX() - p1.getX();
-		double dY = p2.getY() - p1.getY();
-		double dZ = p2.getZ() - p1.getZ();
-		integrationPoint.setX(p1.getX() + 0.5 * dX * (1.0 + localNaturalCoord));
-		integrationPoint.setY(p1.getY() + 0.5 * dY * (1.0 + localNaturalCoord));
-		integrationPoint.setZ(p1.getZ() + 0.5 * dZ * (1.0 + localNaturalCoord));
-		return integrationPoint;		
-		
-	}
-	
-	/**
-	 * Divide an edge in segments for numerical integration.
-	 * 
-	 * @param cp The collocation point.
-	 * @param p1 The first point.
-	 * @param p2 The second point.
-	 * @return subEdgesLimits The array with limit points of sub edge's segments.
-	 */
-	public IPoint3d[] getEdgeSubDivisions(IPoint3d cp, IPoint3d p1, IPoint3d p2) {
-		
-		double edgeLength = p1.distance(p2);
-		double d1 = cp.distance(p1);
-		double d2 = cp.distance(p2);
-		int m = 1 + (int) ((2.0 * edgeLength) / (d1 + d2));
-//		int m = 10;
-		
-		IPoint3d[] subEdgesLimits = new IPoint3d[m + 1];
-		subEdgesLimits[0] = p1;
-		subEdgesLimits[m] = p2;
+    if (e.getIncidence().get(0).getNode().equals(cp)) {
 
-		double dX = (p2.getX() - p1.getX()) / m;
-		double dY = (p2.getY() - p1.getY()) / m;
-		double dZ = (p2.getZ() - p1.getZ()) / m;
-		
-		for (int i = 1; i < m; i++) {
-			IPoint3d p = new IPoint3d();
-			p.setX(p1.getX() + i * dX);
-			p.setY(p1.getY() + i * dY);
-			p.setZ(p1.getZ() + i * dZ);
-			subEdgesLimits[i] = p;
-		}
+      // (* The collocation point is the element's incidence. *)
 
-		return subEdgesLimits;		
-		
-	}
-	
+      IntegrationPoint.fillArrayWithIntegrationPoints(1, 20, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
+
+      for (int i = 0; i < limitPoints.size(); i++) {
+        String point1 = "p" + i;
+        String point2 = "p" + (i + 1);
+        if (i == (limitPoints.size() - 1)) {
+          point2 = "p0";
+        }
+        IPoint3d[] edgeLimits = new IPoint3d[2];
+        edgeLimits[0] = limitPoints.get(point1);
+        edgeLimits[1] = limitPoints.get(point2);
+        elementEdges.put(("edge" + i), edgeLimits);
+      }
+
+    } else {
+
+      // (* The collocation point coincides with an element corner. *)
+
+      IntegrationPoint.fillArrayWithIntegrationPoints(1, 20, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
+
+      int edgeCount = 0;
+
+      for (int i = 0; i < limitPoints.size(); i++) {
+        String point1 = "p" + i;
+        String point2 = "p" + (i + 1);
+        if (i == (limitPoints.size() - 1)) {
+          point2 = "p0";
+        }
+        if (!(cp.getPoint().distance(limitPoints.get(point1)) == 0.0
+            || cp.getPoint().distance(limitPoints.get(point2)) == 0.0)) {
+          IPoint3d[] edgeLimits = new IPoint3d[2];
+          edgeLimits[0] = limitPoints.get(point1);
+          edgeLimits[1] = limitPoints.get(point2);
+          elementEdges.put(("edge" + edgeCount), edgeLimits);
+          edgeCount++;
+        }
+      }
+
+    }
+
+    // (* A loop on element edges. *)
+
+    for (Iterator<String> edges = elementEdges.keySet().iterator(); edges.hasNext();) {
+
+      String edgeKey = edges.next();
+      IPoint3d[] edgeCorners = elementEdges.get(edgeKey);
+
+      IVector tangentVector = new IVector(2);
+      tangentVector.setElement(0, (edgeCorners[1].getX() - edgeCorners[0].getX()));
+      tangentVector.setElement(1, (edgeCorners[1].getY() - edgeCorners[0].getY()));
+
+      IVector vNormal = new IVector(2);
+      vNormal.setElement(0, -tangentVector.getElement(1));
+      vNormal.setElement(1, tangentVector.getElement(0));
+      double dNormal = Math.sqrt(vNormal.dot(vNormal));
+      vNormal.scale(1.0 / dNormal);
+
+      IPoint3d[] subEdgesLimits = getEdgeSubDivisions(cp.getPoint(), edgeCorners[0], edgeCorners[1]);
+
+      IPoint3d[] subEdgeCorners = new IPoint3d[2];
+
+      // (* A loop on element edge subdivisions. *)
+
+      for (int j = 0; j < subEdgesLimits.length - 1; j++) {
+
+        subEdgeCorners[0] = subEdgesLimits[j];
+        subEdgeCorners[1] = subEdgesLimits[j + 1];
+
+        double jac = subEdgeCorners[0].distance(subEdgeCorners[1]) / 2.0;
+
+        // (* A loop on integration points. *)
+
+        for (int i = 0; i < gaussPoints.size(); i++) {
+
+          double[] gaussPoint = gaussPoints.get(i);
+          double gaussWeight = gaussWeights.get(i);
+
+          IPoint3d cip = getCartesianIntegrationPoint(subEdgeCorners[0], subEdgeCorners[1], gaussPoint[0]);
+
+          IVector ri = new IVector(2);
+          double dR = cp.getPoint().computeRadiusAndDirectionData(cip, ri);
+          double drdn = ri.dot(vNormal);
+
+          if (drdn < 0.0) {
+            drdn = -1.0 * drdn;
+          } // Correcting the normal direction, if necessary.
+
+          IMatrix kernel = fs.getKernel(key, cp.getPoint(), cip, vNormal, materialvalues);
+
+          for (int k = 0; k < iNodesPerElem; k++) {
+
+            IMatrix scaledKernel = kernel.scale2(dR * drdn * jac * gaussWeight);
+            coefficients.add(scaledKernel, 0, numCol * k);
+
+          }
+        }
+
+      }
+
+    }
+
+    return coefficients;
+
+  }
+
+  /**
+   * Evaluates the cartesian integration point from local natural coordinate.
+   * 
+   * @param p1 The first point.
+   * @param p2 The second point.
+   * @param localNaturalCoord The natural coordinate.
+   * @return integrationPoint The cartesian integration point.
+   */
+  public IPoint3d getCartesianIntegrationPoint(IPoint3d p1, IPoint3d p2, double localNaturalCoord) {
+
+    IPoint3d integrationPoint = new IPoint3d();
+    double dX = p2.getX() - p1.getX();
+    double dY = p2.getY() - p1.getY();
+    double dZ = p2.getZ() - p1.getZ();
+    integrationPoint.setX(p1.getX() + 0.5 * dX * (1.0 + localNaturalCoord));
+    integrationPoint.setY(p1.getY() + 0.5 * dY * (1.0 + localNaturalCoord));
+    integrationPoint.setZ(p1.getZ() + 0.5 * dZ * (1.0 + localNaturalCoord));
+    return integrationPoint;
+
+  }
+
+  /**
+   * Divide an edge in segments for numerical integration.
+   * 
+   * @param cp The collocation point.
+   * @param p1 The first point.
+   * @param p2 The second point.
+   * @return subEdgesLimits The array with limit points of sub edge's segments.
+   */
+  public IPoint3d[] getEdgeSubDivisions(IPoint3d cp, IPoint3d p1, IPoint3d p2) {
+
+    double edgeLength = p1.distance(p2);
+    double d1 = cp.distance(p1);
+    double d2 = cp.distance(p2);
+    int m = 1 + (int) ((2.0 * edgeLength) / (d1 + d2));
+    // int m = 10;
+
+    IPoint3d[] subEdgesLimits = new IPoint3d[m + 1];
+    subEdgesLimits[0] = p1;
+    subEdgesLimits[m] = p2;
+
+    double dX = (p2.getX() - p1.getX()) / m;
+    double dY = (p2.getY() - p1.getY()) / m;
+    double dZ = (p2.getZ() - p1.getZ()) / m;
+
+    for (int i = 1; i < m; i++) {
+      IPoint3d p = new IPoint3d();
+      p.setX(p1.getX() + i * dX);
+      p.setY(p1.getY() + i * dY);
+      p.setZ(p1.getZ() + i * dZ);
+      subEdgesLimits[i] = p;
+    }
+
+    return subEdgesLimits;
+
+  }
+
 }

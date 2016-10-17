@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -72,8 +73,7 @@ public class Quadrilateral extends ParametricElement {
   public void addDegeneration(Degeneration dg) {
     if (dg instanceof PrescribedDegeneration) {
       try {
-        this.getDegenerations()
-            .add((PrescribedDegeneration) (((PrescribedDegeneration) dg).clone()));
+        this.getDegenerations().add((PrescribedDegeneration) (((PrescribedDegeneration) dg).clone()));
       } catch (CloneNotSupportedException e) {
         e.printStackTrace();
       }
@@ -107,8 +107,7 @@ public class Quadrilateral extends ParametricElement {
         e1.printStackTrace();
       }
       this.getDegenerations().add(dgn);
-    } else if (dg instanceof MicroplaneDegenerationLeukartVree
-        || dg instanceof MicroplaneDegenerationLeukartSimo) {
+    } else if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
       MicroplaneDegenerationLeukart dgn = (MicroplaneDegenerationLeukart) dg;
       try {
         dgn = (MicroplaneDegenerationLeukart) ((MicroplaneDegenerationLeukart) dg).clone();
@@ -126,8 +125,7 @@ public class Quadrilateral extends ParametricElement {
     } else if (dg instanceof MicroplaneDegenerationMicrostretch) {
       MicroplaneDegenerationMicrostretch dgn = (MicroplaneDegenerationMicrostretch) dg;
       try {
-        dgn = (MicroplaneDegenerationMicrostretch) ((MicroplaneDegenerationMicrostretch) dg)
-            .clone();
+        dgn = (MicroplaneDegenerationMicrostretch) ((MicroplaneDegenerationMicrostretch) dg).clone();
         for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
           try {
             dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
@@ -194,8 +192,8 @@ public class Quadrilateral extends ParametricElement {
         nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, i));
         nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0] - 1, j));
         representation.setNaturalcoords(nc);
-        representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i)
-            * ip.getWeight(this.getIntegrationOrder()[0] - 1, j));
+        representation.setWeight(
+            ip.getWeight(this.getIntegrationOrder()[0] - 1, i) * ip.getWeight(this.getIntegrationOrder()[0] - 1, j));
         representation.setAnalysisModel(this.getAnalysisModel());
         representation.setCm(this.getConstitutiveModel());
         (this.getDegenerations().get(k - 1)).setRepresentation(representation);

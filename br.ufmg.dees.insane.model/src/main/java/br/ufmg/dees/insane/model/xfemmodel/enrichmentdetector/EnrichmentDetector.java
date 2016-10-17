@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.xfemmodel.enrichmentdetector;
 
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
@@ -34,22 +35,22 @@ import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
  */
 public abstract class EnrichmentDetector implements java.io.Serializable {
 
-	/**
-	 * Comment for <code>serialVersionUID</code>.
-	 */
-	private static final long serialVersionUID = 1L;
+  /**
+   * Comment for <code>serialVersionUID</code>.
+   */
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * 
-	 */
-	public EnrichmentDetector() {
-		// TODO Auto-generated constructor stub
-	}
+  /**
+   * 
+   */
+  public EnrichmentDetector() {
+    // TODO Auto-generated constructor stub
+  }
 
-	/**
-	 * @param enrItem item
-	 * @param model model
-	 */
-	public abstract void setEnrichedNodes(EnrichmentItem enrItem, XFemModel model);
+  /**
+   * @param enrItem item
+   * @param model model
+   */
+  public abstract void setEnrichedNodes(EnrichmentItem enrItem, XFemModel model);
 
 }

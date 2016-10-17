@@ -53,8 +53,7 @@ public class KirchhoffThinPlate extends SolidMech {
   public IMatrix getA(Element e) {
     IMatrix cartesianNodalCoordsMatrix = ((ThinPlateElement) e).getCartesianNodalCoordsMatrix();
     double[] propertiesArray = ((ThinPlateElement) e).getPropertiesArray();
-    return ((KirchhoffPlate) e.getAnalysisModel()).getMassMatrix(cartesianNodalCoordsMatrix,
-        propertiesArray);
+    return ((KirchhoffPlate) e.getAnalysisModel()).getMassMatrix(cartesianNodalCoordsMatrix, propertiesArray);
   }
 
   /** {@inheritDoc} */
@@ -62,8 +61,7 @@ public class KirchhoffThinPlate extends SolidMech {
   public IMatrix getB(Element e) {
     IMatrix cartesianNodalCoordsMatrix = ((ThinPlateElement) e).getCartesianNodalCoordsMatrix();
     double[] propertiesArray = ((ThinPlateElement) e).getPropertiesArray();
-    return ((KirchhoffPlate) e.getAnalysisModel()).getDampingMatrix(cartesianNodalCoordsMatrix,
-        propertiesArray);
+    return ((KirchhoffPlate) e.getAnalysisModel()).getDampingMatrix(cartesianNodalCoordsMatrix, propertiesArray);
   }
 
   /** {@inheritDoc} */
@@ -71,8 +69,7 @@ public class KirchhoffThinPlate extends SolidMech {
   public IMatrix getC(Element e) {
     IMatrix cartesianNodalCoordsMatrix = ((ThinPlateElement) e).getCartesianNodalCoordsMatrix();
     double[] propertiesArray = ((ThinPlateElement) e).getPropertiesArray();
-    return ((KirchhoffPlate) e.getAnalysisModel()).getStiffnessMatrix(cartesianNodalCoordsMatrix,
-        propertiesArray);
+    return ((KirchhoffPlate) e.getAnalysisModel()).getStiffnessMatrix(cartesianNodalCoordsMatrix, propertiesArray);
   }
 
   /** {@inheritDoc} */

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.shape;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -30,138 +31,138 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.io.Serializable;
 
-
 /**
  * A class representing a shape function for the Q4 element.
+ * 
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
- * @since June 2004,  last modified September 2007
+ * @since June 2004, last modified September 2007
  */
 public class Q4 extends NCSQuadrilateral implements Serializable {
-	
-	private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector getShapeFunction(double[] g, IMatrix cN) {
-		double a = g[0];
-		double b = g[1];
+  private static final long serialVersionUID = 1L;
 
-		IVector n = new IVector(4);
+  /** {@inheritDoc} */
+  @Override
+  public IVector getShapeFunction(double[] g, IMatrix cN) {
+    double a = g[0];
+    double b = g[1];
 
-		double n0 = ((0.25) * (1 - a) * (1 - b));
-		double n1 = ((0.25) * (1 + a) * (1 - b));
-		double n2 = ((0.25) * (1 + a) * (1 + b));
-		double n3 = ((0.25) * (1 - a) * (1 + b));
+    IVector n = new IVector(4);
 
-		n.setElement(0, n0);
-		n.setElement(1, n1);
-		n.setElement(2, n2);
-		n.setElement(3, n3);
+    double n0 = ((0.25) * (1 - a) * (1 - b));
+    double n1 = ((0.25) * (1 + a) * (1 - b));
+    double n2 = ((0.25) * (1 + a) * (1 + b));
+    double n3 = ((0.25) * (1 - a) * (1 + b));
 
-		return (n);
-	}
+    n.setElement(0, n0);
+    n.setElement(1, n1);
+    n.setElement(2, n2);
+    n.setElement(3, n3);
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
-		double a = g[0];
-		double b = g[1];
+    return (n);
+  }
 
-		IMatrix dl = new IMatrix(2, 4);
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
+    double a = g[0];
+    double b = g[1];
 
-		//derivadas em relacao a xi (a = xi e b = eta)
-		double dl0 = ((0.25) * (-1 + b));
-		double dl1 = ((0.25) * (1 - b));
-		double dl2 = ((0.25) * (1 + b));
-		double dl3 = ((0.25) * (-1 - b));
+    IMatrix dl = new IMatrix(2, 4);
 
-		//derivadas em relacao a eta (a = xi e b = eta)
-		double dl9 = ((0.25) * (-1 + a));
-		double dl10 = ((0.25) * (-1 - a));
-		double dl11 = ((0.25) * (1 + a));
-		double dl12 = ((0.25) * (1 - a));
+    // derivadas em relacao a xi (a = xi e b = eta)
+    double dl0 = ((0.25) * (-1 + b));
+    double dl1 = ((0.25) * (1 - b));
+    double dl2 = ((0.25) * (1 + b));
+    double dl3 = ((0.25) * (-1 - b));
 
-		//derivadas em relacao a xi na linha 0 da IMatrix
-		dl.setElement(0, 0, dl0);
-		dl.setElement(0, 1, dl1);
-		dl.setElement(0, 2, dl2);
-		dl.setElement(0, 3, dl3);
+    // derivadas em relacao a eta (a = xi e b = eta)
+    double dl9 = ((0.25) * (-1 + a));
+    double dl10 = ((0.25) * (-1 - a));
+    double dl11 = ((0.25) * (1 + a));
+    double dl12 = ((0.25) * (1 - a));
 
-		//derivadas em relacao a eta na linha 1 da IMatrix
-		dl.setElement(1, 0, dl9);
-		dl.setElement(1, 1, dl10);
-		dl.setElement(1, 2, dl11);
-		dl.setElement(1, 3, dl12);
+    // derivadas em relacao a xi na linha 0 da IMatrix
+    dl.setElement(0, 0, dl0);
+    dl.setElement(0, 1, dl1);
+    dl.setElement(0, 2, dl2);
+    dl.setElement(0, 3, dl3);
 
-		return (dl);
-	}
+    // derivadas em relacao a eta na linha 1 da IMatrix
+    dl.setElement(1, 0, dl9);
+    dl.setElement(1, 1, dl10);
+    dl.setElement(1, 2, dl11);
+    dl.setElement(1, 3, dl12);
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getNaturalNodalCoords() {
-		IMatrix natCoords = new IMatrix(2, 4);
+    return (dl);
+  }
 
-		//coordenadas naturais de xi
-		natCoords.setElement(0, 0, -1);
-		natCoords.setElement(0, 1, 1);
-		natCoords.setElement(0, 2, 1);
-		natCoords.setElement(0, 3, -1);
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getNaturalNodalCoords() {
+    IMatrix natCoords = new IMatrix(2, 4);
 
-		//coordenadas naturais de eta
-		natCoords.setElement(1, 0, -1);
-		natCoords.setElement(1, 1, -1);
-		natCoords.setElement(1, 2, 1);
-		natCoords.setElement(1, 3, 1);
+    // coordenadas naturais de xi
+    natCoords.setElement(0, 0, -1);
+    natCoords.setElement(0, 1, 1);
+    natCoords.setElement(0, 2, 1);
+    natCoords.setElement(0, 3, -1);
 
-		return natCoords;
-	}
+    // coordenadas naturais de eta
+    natCoords.setElement(1, 0, -1);
+    natCoords.setElement(1, 1, -1);
+    natCoords.setElement(1, 2, 1);
+    natCoords.setElement(1, 3, 1);
 
-	/** {@inheritDoc} */
-	@Override
-	public String getType() {
-		return "Q4";
-	}
+    return natCoords;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getLineShape() {
-		return new L2();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public String getType() {
+    return "Q4";
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getAreaShape() {
-		return new Q4();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public NaturalCoordsShape getLineShape() {
+    return new L2();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getVolumeShape() {
-		return new Q4();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public NaturalCoordsShape getAreaShape() {
+    return new Q4();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getIntegrationOrder() {
-		return 2;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public NaturalCoordsShape getVolumeShape() {
+    return new Q4();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int[] getDerivedIntegrationOrder() {
-		int[] a = {2, 2};
-		return a;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public int getIntegrationOrder() {
+    return 2;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfNodes() {
-		return 4;
-	}
-	
-	/** {@inheritDoc} */
-	public int getNumberOfNaturalCoords() {
-		return 2;
-	}
-	
+  /** {@inheritDoc} */
+  @Override
+  public int[] getDerivedIntegrationOrder() {
+    int[] a = { 2, 2 };
+    return a;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public int getNumberOfNodes() {
+    return 4;
+  }
+
+  /** {@inheritDoc} */
+  public int getNumberOfNaturalCoords() {
+    return 2;
+  }
+
 }

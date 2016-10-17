@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -33,171 +34,185 @@ import java.util.ListIterator;
 
 /**
  * A class representing a parametric element.
+ * 
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca
  * @since June 2004, last modified September 2007
  */
 public abstract class ParametricElement extends Element {
 
-	private static final long serialVersionUID = 1L;
-	
-	/** The Integration Order of this Element. */
-	private int[] integrationOrder;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs a Parametric Element.
-	 */	
-	public ParametricElement() {
-		integrationOrder = new int[3];
-	}
+  /** The Integration Order of this Element. */
+  private int[] integrationOrder;
 
-	/**
-	 * Gets the integration order of this element.
-	 * @return Returns the integration order of this element.
-	 */
-	public int[] getIntegrationOrder() {
-		return this.integrationOrder;
-	}
+  /**
+   * Constructs a Parametric Element.
+   */
+  public ParametricElement() {
+    integrationOrder = new int[3];
+  }
 
-	/**
-	 * Sets the integration order of this element.
-	 * @param io The IntegrationOrder to set.
-	 */
-	public void setIntegrationOrder(int[] io) {
-		this.integrationOrder = io;
-	}	
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector getDegenerationInternalVariables(Degeneration dg) {
-		return this.getPointInternalVariables(dg);
-	}
+  /**
+   * Gets the integration order of this element.
+   * 
+   * @return Returns the integration order of this element.
+   */
+  public int[] getIntegrationOrder() {
+    return this.integrationOrder;
+  }
 
-	/** 
-	 * Returns the Dual Internal Variables in a degeneration.
-	 * @param dg The degeneration.
-	 * @return The IVector containing the Dual Internal Variables in a material point
-	 * @throws Exception An Exception can be thrown
-	 */
-	public IVector getDegenerationDualInternalVariables(Degeneration dg) throws Exception {
-		return dg.mountDualInternalVariableVector(this.getPointInternalVariables(dg));
-	}
+  /**
+   * Sets the integration order of this element.
+   * 
+   * @param io The IntegrationOrder to set.
+   */
+  public void setIntegrationOrder(int[] io) {
+    this.integrationOrder = io;
+  }
 
-	/** 
-	 * Returns the Cauchy Dual Internal Variables in a degeneration.
-	 * @param dg The degeneration.
-	 * @return The IVector containing the Cauchy Dual Internal Variables in a material point
-	 * @throws Exception An Exception can be thrown
-	 */
-	public IVector getDegenerationCauchyDualInternalVariables(Degeneration dg) throws Exception {
-		return dg.mountDualInternalVariableVector(this.getPointAlmansiInternalVariables(dg));
-	}
-	
-	/** 
-	 * Returns the Second Piola-Kirchhoff Dual Internal Variables in a degeneration.
-	 * @param dg The degeneration.
-	 * @return The IVector containing the Second Piola-Kirchhoff Dual Internal Variables in a material point
-	 * @throws Exception An Exception can be thrown
-	 */
-	public IVector getDegenerationPiolaDualInternalVariables(Degeneration dg) throws Exception {
-		return dg.mountDualInternalVariableVector(this.getPointGreenInternalVariables(dg));
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IVector getDegenerationInternalVariables(Degeneration dg) {
+    return this.getPointInternalVariables(dg);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector getMPInternalVariables(Degeneration dg, String mplabel) {
-		return dg.getMPInternalVariables(mplabel, this.getDegenerationInternalVariables(dg));
-	}
+  /**
+   * Returns the Dual Internal Variables in a degeneration.
+   * 
+   * @param dg The degeneration.
+   * @return The IVector containing the Dual Internal Variables in a material
+   *         point
+   * @throws Exception An Exception can be thrown
+   */
+  public IVector getDegenerationDualInternalVariables(Degeneration dg) throws Exception {
+    return dg.mountDualInternalVariableVector(this.getPointInternalVariables(dg));
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
-		return dg.getMPDualInternalVariables(mplabel, this.getMPInternalVariables(dg, mplabel));
-	}
+  /**
+   * Returns the Cauchy Dual Internal Variables in a degeneration.
+   * 
+   * @param dg The degeneration.
+   * @return The IVector containing the Cauchy Dual Internal Variables in a
+   *         material point
+   * @throws Exception An Exception can be thrown
+   */
+  public IVector getDegenerationCauchyDualInternalVariables(Degeneration dg) throws Exception {
+    return dg.mountDualInternalVariableVector(this.getPointAlmansiInternalVariables(dg));
+  }
 
-	/** 
-	 * Returns the array containing the DualInternalVariables in all degenerations. 
-	 * @return mpDualInternalVariables The active stress in all degenerations.
-	 * @throws Exception An Exception can be thrown
-	 */
-	public double[][] getDegenerationsDualInternalVariables() throws Exception {
-		Degeneration degeneration;
-		double[][] dgDualInternalVariables = new double[getDegenerations().size()][(this.getAnalysisModel().getNumberOfDualInternalVariables())];
-		ListIterator<Degeneration> dgs = getDegenerations().listIterator();
-		int i = 0;
-		while (dgs.hasNext()) {
-			degeneration = dgs.next();
-			for (int j = 0; j < (this.getAnalysisModel().getNumberOfDualInternalVariables()); j++) {
-				dgDualInternalVariables[i][j] = (this.getDegenerationDualInternalVariables(degeneration)).getElement(j);
-			}
-			i++;
-		}
-		return dgDualInternalVariables;
-	}
+  /**
+   * Returns the Second Piola-Kirchhoff Dual Internal Variables in a
+   * degeneration.
+   * 
+   * @param dg The degeneration.
+   * @return The IVector containing the Second Piola-Kirchhoff Dual Internal
+   *         Variables in a material point
+   * @throws Exception An Exception can be thrown
+   */
+  public IVector getDegenerationPiolaDualInternalVariables(Degeneration dg) throws Exception {
+    return dg.mountDualInternalVariableVector(this.getPointGreenInternalVariables(dg));
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void update() {
-		ListIterator<Degeneration> mps = getDegenerations().listIterator();
-		while (mps.hasNext()) {
-			Degeneration degeneration = mps.next();
-			degeneration.update();
-		}
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IVector getMPInternalVariables(Degeneration dg, String mplabel) {
+    return dg.getMPInternalVariables(mplabel, this.getDegenerationInternalVariables(dg));
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector getCartesianPointCoords(double[] point) {
-		IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
-		IVector pointCoords = new IVector(matrixN.getNumRow());
-		
-		pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
-		return pointCoords;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
+    return dg.getMPDualInternalVariables(mplabel, this.getMPInternalVariables(dg, mplabel));
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void init() {
-		//initializing integration order
-		this.initIntegrationOrder();
+  /**
+   * Returns the array containing the DualInternalVariables in all
+   * degenerations.
+   * 
+   * @return mpDualInternalVariables The active stress in all degenerations.
+   * @throws Exception An Exception can be thrown
+   */
+  public double[][] getDegenerationsDualInternalVariables() throws Exception {
+    Degeneration degeneration;
+    double[][] dgDualInternalVariables = new double[getDegenerations()
+        .size()][(this.getAnalysisModel().getNumberOfDualInternalVariables())];
+    ListIterator<Degeneration> dgs = getDegenerations().listIterator();
+    int i = 0;
+    while (dgs.hasNext()) {
+      degeneration = dgs.next();
+      for (int j = 0; j < (this.getAnalysisModel().getNumberOfDualInternalVariables()); j++) {
+        dgDualInternalVariables[i][j] = (this.getDegenerationDualInternalVariables(degeneration)).getElement(j);
+      }
+      i++;
+    }
+    return dgDualInternalVariables;
+  }
 
-		//creating correct number of degenerations
-		int dgNumber = this.integrationOrder[0];
-		if (this.integrationOrder[1] != 0) {
-			dgNumber = dgNumber * this.integrationOrder[1]; 
-		}
-		if (this.integrationOrder[2] != 0) {
-			dgNumber = dgNumber * this.integrationOrder[2];
-		}
-		for (int i = 1; i < dgNumber; i++) {
-			this.addDegeneration(this.getDegenerations().get(0));
-		}
-		super.init();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void update() {
+    ListIterator<Degeneration> mps = getDegenerations().listIterator();
+    while (mps.hasNext()) {
+      Degeneration degeneration = mps.next();
+      degeneration.update();
+    }
+  }
 
-	/**
-	 * Inits the integration order of this element with the default integration order
-	 * informed by the shape. If another integration order was previously informed,
-	 * as to reduce it, this method does nothing.
-	 */
-	private void initIntegrationOrder() {
-		if (integrationOrder == null) {
-			integrationOrder = this.getShape().getDerivedIntegrationOrder();
-		}
-		if (integrationOrder[0] == 0) {
-			int[] defaultIO = this.getShape().getDerivedIntegrationOrder();
-			for (int i = 0; i < defaultIO.length; i++) {
-				integrationOrder[i] = defaultIO[i];
-			}
-		}
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public void setIterationEnd() {
-		ListIterator<Degeneration> mps = getDegenerations().listIterator();
-		while (mps.hasNext()) {
-			Degeneration degeneration = mps.next();
-			degeneration.setIterationEnd();
-		}
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IVector getCartesianPointCoords(double[] point) {
+    IMatrix matrixN = this.getAnalysisModel()
+        .getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
+    IVector pointCoords = new IVector(matrixN.getNumRow());
+
+    pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
+    return pointCoords;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public void init() {
+    // initializing integration order
+    this.initIntegrationOrder();
+
+    // creating correct number of degenerations
+    int dgNumber = this.integrationOrder[0];
+    if (this.integrationOrder[1] != 0) {
+      dgNumber = dgNumber * this.integrationOrder[1];
+    }
+    if (this.integrationOrder[2] != 0) {
+      dgNumber = dgNumber * this.integrationOrder[2];
+    }
+    for (int i = 1; i < dgNumber; i++) {
+      this.addDegeneration(this.getDegenerations().get(0));
+    }
+    super.init();
+  }
+
+  /**
+   * Inits the integration order of this element with the default integration
+   * order informed by the shape. If another integration order was previously
+   * informed, as to reduce it, this method does nothing.
+   */
+  private void initIntegrationOrder() {
+    if (integrationOrder == null) {
+      integrationOrder = this.getShape().getDerivedIntegrationOrder();
+    }
+    if (integrationOrder[0] == 0) {
+      int[] defaultIO = this.getShape().getDerivedIntegrationOrder();
+      for (int i = 0; i < defaultIO.length; i++) {
+        integrationOrder[i] = defaultIO[i];
+      }
+    }
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public void setIterationEnd() {
+    ListIterator<Degeneration> mps = getDegenerations().listIterator();
+    while (mps.hasNext()) {
+      Degeneration degeneration = mps.next();
+      degeneration.setIterationEnd();
+    }
+  }
 }

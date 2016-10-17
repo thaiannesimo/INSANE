@@ -99,10 +99,8 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
    */
   private double getL(Element e) {
     IMatrix displacement = e.getCartesianNodalDisplacementsMatrix();
-    double auxL1 = Math
-        .pow(this.getL0X(e) + displacement.getElement(1, 0) - displacement.getElement(0, 0), 2);
-    double auxL2 = Math
-        .pow(this.getL0Y(e) + displacement.getElement(1, 1) - displacement.getElement(0, 1), 2);
+    double auxL1 = Math.pow(this.getL0X(e) + displacement.getElement(1, 0) - displacement.getElement(0, 0), 2);
+    double auxL2 = Math.pow(this.getL0Y(e) + displacement.getElement(1, 1) - displacement.getElement(0, 1), 2);
     double l = Math.pow(auxL1 + auxL2, 0.5);
     return l;
   }
@@ -230,16 +228,12 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
     kAux1.setElement(0, 2, ((a * lo) / 30) * (4 * tetaZ2 - tetaZ1));
 
     kAux1.setElement(1, 0, ((a * lo) / 30) * (4 * tetaZ1 - tetaZ2));
-    kAux1.setElement(1, 1,
-        4 * i + ((a * lo2) / (900)) * (16 * tetaZ12 - 8 * tetaZ1 * tetaZ2 + tetaZ22));
-    kAux1.setElement(1, 2,
-        2 * i + ((a * lo2) / (900)) * (4 * tetaZ1 - tetaZ2) * (4 * tetaZ2 - tetaZ1));
+    kAux1.setElement(1, 1, 4 * i + ((a * lo2) / (900)) * (16 * tetaZ12 - 8 * tetaZ1 * tetaZ2 + tetaZ22));
+    kAux1.setElement(1, 2, 2 * i + ((a * lo2) / (900)) * (4 * tetaZ1 - tetaZ2) * (4 * tetaZ2 - tetaZ1));
 
     kAux1.setElement(2, 0, ((a * lo) / 30) * (4 * tetaZ2 - tetaZ1));
-    kAux1.setElement(2, 1,
-        2 * i + ((a * lo2) / (900)) * (4 * tetaZ1 - tetaZ2) * (4 * tetaZ2 - tetaZ1));
-    kAux1.setElement(2, 2,
-        4 * i + ((a * lo2) / (900)) * (16 * tetaZ22 - 8 * tetaZ1 * tetaZ2 + tetaZ12));
+    kAux1.setElement(2, 1, 2 * i + ((a * lo2) / (900)) * (4 * tetaZ1 - tetaZ2) * (4 * tetaZ2 - tetaZ1));
+    kAux1.setElement(2, 2, 4 * i + ((a * lo2) / (900)) * (16 * tetaZ22 - 8 * tetaZ1 * tetaZ2 + tetaZ12));
 
     kAux1.scale(escalar);
 
@@ -304,9 +298,8 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
     double tetaZ22 = tetaZ2 * tetaZ2;
 
     double u2 = l - lo;
-    double n = elasticity * a
-        * ((u2 / lo) + ((tetaZ12) / 15) + ((tetaZ22) / 15) - ((tetaZ1 * tetaZ2) / 30)); // dedu���ao
-                                                                                        // Jonatas
+    double n = elasticity * a * ((u2 / lo) + ((tetaZ12) / 15) + ((tetaZ22) / 15) - ((tetaZ1 * tetaZ2) / 30)); // dedu���ao
+                                                                                                              // Jonatas
 
     IMatrix kAux1 = new IMatrix(3, 3);
 
@@ -388,14 +381,13 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
 
     double u2 = l - lo;
 
-    double fc1 = (elasticity * a
-        * (2 * lo * tetaZ12 - lo * tetaZ1 * tetaZ2 + 2 * lo * tetaZ22 + 30 * u2)) / (30 * lo);
-    double fc2 = (elasticity * (8 * a * lo2 * tetaZ13 - 6 * a * lo2 * tetaZ12 * tetaZ2
-        + 9 * a * lo2 * tetaZ1 * tetaZ22 - 2 * a * lo2 * tetaZ23 + 120 * a * u2 * lo * tetaZ1
-        - 30 * a * u2 * lo * tetaZ2 + 3600 * i * tetaZ1 + 1800 * i * tetaZ2)) / (900 * lo);
-    double fc3 = (elasticity * (9 * a * lo2 * tetaZ12 * tetaZ2 - 2 * a * lo2 * tetaZ13
-        - 6 * a * lo2 * tetaZ1 * tetaZ22 + 8 * a * lo2 * tetaZ23 - 30 * a * u2 * lo * tetaZ1
-        + 120 * a * u2 * lo * tetaZ2 + 1800 * i * tetaZ1 + 3600 * i * tetaZ2)) / (900 * lo);
+    double fc1 = (elasticity * a * (2 * lo * tetaZ12 - lo * tetaZ1 * tetaZ2 + 2 * lo * tetaZ22 + 30 * u2)) / (30 * lo);
+    double fc2 = (elasticity * (8 * a * lo2 * tetaZ13 - 6 * a * lo2 * tetaZ12 * tetaZ2 + 9 * a * lo2 * tetaZ1 * tetaZ22
+        - 2 * a * lo2 * tetaZ23 + 120 * a * u2 * lo * tetaZ1 - 30 * a * u2 * lo * tetaZ2 + 3600 * i * tetaZ1
+        + 1800 * i * tetaZ2)) / (900 * lo);
+    double fc3 = (elasticity * (9 * a * lo2 * tetaZ12 * tetaZ2 - 2 * a * lo2 * tetaZ13 - 6 * a * lo2 * tetaZ1 * tetaZ22
+        + 8 * a * lo2 * tetaZ23 - 30 * a * u2 * lo * tetaZ1 + 120 * a * u2 * lo * tetaZ2 + 1800 * i * tetaZ1
+        + 3600 * i * tetaZ2)) / (900 * lo);
 
     IMatrix r = new IMatrix(6, 1);
     r.setElement(0, 0, -c);
@@ -466,14 +458,13 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
 
     double u2 = l - lo;
 
-    double fc1 = (elasticity * a
-        * (2 * lo * tetaZ12 - lo * tetaZ1 * tetaZ2 + 2 * lo * tetaZ22 + 30 * u2)) / (30 * lo);
-    double fc2 = (elasticity * (8 * a * lo2 * tetaZ13 - 6 * a * lo2 * tetaZ12 * tetaZ2
-        + 9 * a * lo2 * tetaZ1 * tetaZ22 - 2 * a * lo2 * tetaZ23 + 120 * a * u2 * lo * tetaZ1
-        - 30 * a * u2 * lo * tetaZ2 + 3600 * i * tetaZ1 + 1800 * i * tetaZ2)) / (900 * lo);
-    double fc3 = (elasticity * (9 * a * lo2 * tetaZ12 * tetaZ2 - 2 * a * lo2 * tetaZ13
-        - 6 * a * lo2 * tetaZ1 * tetaZ22 + 8 * a * lo2 * tetaZ23 - 30 * a * u2 * lo * tetaZ1
-        + 120 * a * u2 * lo * tetaZ2 + 1800 * i * tetaZ1 + 3600 * i * tetaZ2)) / (900 * lo);
+    double fc1 = (elasticity * a * (2 * lo * tetaZ12 - lo * tetaZ1 * tetaZ2 + 2 * lo * tetaZ22 + 30 * u2)) / (30 * lo);
+    double fc2 = (elasticity * (8 * a * lo2 * tetaZ13 - 6 * a * lo2 * tetaZ12 * tetaZ2 + 9 * a * lo2 * tetaZ1 * tetaZ22
+        - 2 * a * lo2 * tetaZ23 + 120 * a * u2 * lo * tetaZ1 - 30 * a * u2 * lo * tetaZ2 + 3600 * i * tetaZ1
+        + 1800 * i * tetaZ2)) / (900 * lo);
+    double fc3 = (elasticity * (9 * a * lo2 * tetaZ12 * tetaZ2 - 2 * a * lo2 * tetaZ13 - 6 * a * lo2 * tetaZ1 * tetaZ22
+        + 8 * a * lo2 * tetaZ23 - 30 * a * u2 * lo * tetaZ1 + 120 * a * u2 * lo * tetaZ2 + 1800 * i * tetaZ1
+        + 3600 * i * tetaZ2)) / (900 * lo);
 
     IVector fLocal = new IVector(6);
     fLocal.zero();

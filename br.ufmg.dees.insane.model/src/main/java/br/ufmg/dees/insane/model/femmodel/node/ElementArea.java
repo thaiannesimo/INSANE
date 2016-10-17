@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.node;
 
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -31,36 +32,39 @@ import java.util.ArrayList;
 
 /**
  * A class representing a element Area.
+ * 
  * @author Samuel Penna, Roque Pitangueira
- * @since  October 2007, last modified October 2007
+ * @since October 2007, last modified October 2007
  */
 
 public class ElementArea extends ElementGeometricEntity implements java.io.Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs a ElementArea and sets its list of nodes.
-	 * @param nodes The nodes of this ElementArea.
-	 */
-	public ElementArea(ArrayList<ElementNode> nodes) {
-		super(nodes);
-	}
+  /**
+   * Constructs a ElementArea and sets its list of nodes.
+   * 
+   * @param nodes The nodes of this ElementArea.
+   */
+  public ElementArea(ArrayList<ElementNode> nodes) {
+    super(nodes);
+  }
 
-	/**
-	 * Constructs a ElementArea and sets its attributes.
-	 * @param nodes The nodes of this Area
-	 * @param shape The shape function of this Area
-	 */
-	public ElementArea(ArrayList<ElementNode> nodes, Shape shape) {
-		super(nodes, shape);
-	}
+  /**
+   * Constructs a ElementArea and sets its attributes.
+   * 
+   * @param nodes The nodes of this Area
+   * @param shape The shape function of this Area
+   */
+  public ElementArea(ArrayList<ElementNode> nodes, Shape shape) {
+    super(nodes, shape);
+  }
 
-	/**
-	 * Constructor method.
-	 */
-	public ElementArea() {
-	
-	}
-	
+  /**
+   * Constructor method.
+   */
+  public ElementArea() {
+
+  }
+
 }

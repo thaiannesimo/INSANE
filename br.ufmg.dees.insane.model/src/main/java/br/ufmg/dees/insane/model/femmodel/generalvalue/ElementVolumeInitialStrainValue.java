@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.generalvalue;
 
 import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
@@ -33,82 +34,85 @@ import br.ufmg.dees.insane.model.femmodel.shape.Tetra4;
 
 /**
  * A class representing a distributed value.<br>
+ * 
  * @author Guilherme Botelho, Roque Pitangueira
- * @since  July 2015
+ * @since July 2015
  */
 public class ElementVolumeInitialStrainValue extends ElementValue implements java.io.Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs a new ElementValue.
-	 */
-	public ElementVolumeInitialStrainValue() {
-		super();
-	}
+  /**
+   * Constructs a new ElementValue.
+   */
+  public ElementVolumeInitialStrainValue() {
+    super();
+  }
 
-	/**
-	 * Constructs a new ElementValue as a copy of the given one.
-	 * @param el the ElementValue to be copied
-	 */
-	public ElementVolumeInitialStrainValue(ElementValue el) {
-		super(el);
-		this.initShape();
-	}
+  /**
+   * Constructs a new ElementValue as a copy of the given one.
+   * 
+   * @param el the ElementValue to be copied
+   */
+  public ElementVolumeInitialStrainValue(ElementValue el) {
+    super(el);
+    this.initShape();
+  }
 
-	/**
-	 * Constructs a new ElementValue from an ElementLoad.
-	 * @param el the ElementLoad to be copied.
-	 */
-	public ElementVolumeInitialStrainValue(ElementLoad el) {
-		super(el);
-		this.initShape();
-	}
-	
-	/**
-	 * Return the shape for line values. 
-	 */
-	public void initShape() {
-		switch (this.getNumberOfValues()) {
-		case 4:
-			this.setShape(new Tetra4());
-			break;
-		case 8:
-			this.setShape(new H8());
-			break;
-		case 10:
-			this.setShape(new Tetra10());
-			break;
-		case 20:
-			this.setShape(new H20());
-			break;
-		default:
-			break;
-		}
-	}
+  /**
+   * Constructs a new ElementValue from an ElementLoad.
+   * 
+   * @param el the ElementLoad to be copied.
+   */
+  public ElementVolumeInitialStrainValue(ElementLoad el) {
+    super(el);
+    this.initShape();
+  }
 
-	@Override
-	public String getBoundaryElementType(String modelLabel) {
-		String elementRestType = "";
-		
-		if (modelLabel.equalsIgnoreCase("MfreeModel")) {
-			elementRestType = "ParametricElement.HexahedralCell";
-		} else if (modelLabel.equalsIgnoreCase("HpCloudModel")) {
-			elementRestType = "ParametricElement.HpCloudHexahedralCell";
-		}
-		return elementRestType;
-	}
+  /**
+   * Return the shape for line values.
+   */
+  public void initShape() {
+    switch (this.getNumberOfValues()) {
+    case 4:
+      this.setShape(new Tetra4());
+      break;
+    case 8:
+      this.setShape(new H8());
+      break;
+    case 10:
+      this.setShape(new Tetra10());
+      break;
+    case 20:
+      this.setShape(new H20());
+      break;
+    default:
+      break;
+    }
+  }
 
-	@Override
-	public String getBoundaryElementAnalysisModelLabel(String modelLabel, int dominion) {
-		String elementRestAnalysisModelLabel = "";
-		
-		if (modelLabel.equalsIgnoreCase("MfreeModel")) {
-			elementRestAnalysisModelLabel = "SolidMfree";
-		} else if (modelLabel.equalsIgnoreCase("MHpCloudModel")) {
-			elementRestAnalysisModelLabel = "HpCloudSolid";
-		}
-		
-		return elementRestAnalysisModelLabel;
-	}
+  @Override
+  public String getBoundaryElementType(String modelLabel) {
+    String elementRestType = "";
+
+    if (modelLabel.equalsIgnoreCase("MfreeModel")) {
+      elementRestType = "ParametricElement.HexahedralCell";
+    } else if (modelLabel.equalsIgnoreCase("HpCloudModel")) {
+      elementRestType = "ParametricElement.HpCloudHexahedralCell";
+    }
+    return elementRestType;
+  }
+
+  @Override
+  public String getBoundaryElementAnalysisModelLabel(String modelLabel, int dominion) {
+    String elementRestAnalysisModelLabel = "";
+
+    if (modelLabel.equalsIgnoreCase("MfreeModel")) {
+      elementRestAnalysisModelLabel = "SolidMfree";
+    } else if (modelLabel.equalsIgnoreCase("MHpCloudModel")) {
+      elementRestAnalysisModelLabel = "HpCloudSolid";
+    }
+
+    return elementRestAnalysisModelLabel;
+  }
 }

@@ -36,33 +36,35 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 
 public class Circle extends Radial {
-	
-	private static final double ZERO = 1.0e-15;
 
-	/**
-	 * Default constructor for a unit circle also setting its domain dimension.
-	 */
-	public Circle() {
-		setRadius(1.0);
-		setDomain(2);
-	}
-	
-	/**
-	 * Constructs a circle also setting its domain dimension.
-	 * @param r radius.
-	 */
-	public Circle(double r) {
-		setRadius(r);
-		setDomain(2);
-	}
-	
-	/** {@inheritDoc} */
-	public boolean isInside(IPoint3d x, IPoint3d center) {
-		double ax = x.getX() - center.getX();
-		double ay = x.getY() - center.getY();
-//		double b = ((ax * ax) + (ay * ay) - (getRadius() * getRadius()));
-//		return (b <= ZERO);
-		return (((ax * ax) + (ay * ay) - (getRadius() * getRadius())) <= ZERO);
-//		return ((x.distanceSquared(center) - (getRadius() * getRadius())) <= ZERO);
-	}
+  private static final double ZERO = 1.0e-15;
+
+  /**
+   * Default constructor for a unit circle also setting its domain dimension.
+   */
+  public Circle() {
+    setRadius(1.0);
+    setDomain(2);
+  }
+
+  /**
+   * Constructs a circle also setting its domain dimension.
+   * 
+   * @param r radius.
+   */
+  public Circle(double r) {
+    setRadius(r);
+    setDomain(2);
+  }
+
+  /** {@inheritDoc} */
+  public boolean isInside(IPoint3d x, IPoint3d center) {
+    double ax = x.getX() - center.getX();
+    double ay = x.getY() - center.getY();
+    // double b = ((ax * ax) + (ay * ay) - (getRadius() * getRadius()));
+    // return (b <= ZERO);
+    return (((ax * ax) + (ay * ay) - (getRadius() * getRadius())) <= ZERO);
+    // return ((x.distanceSquared(center) - (getRadius() * getRadius())) <=
+    // ZERO);
+  }
 }

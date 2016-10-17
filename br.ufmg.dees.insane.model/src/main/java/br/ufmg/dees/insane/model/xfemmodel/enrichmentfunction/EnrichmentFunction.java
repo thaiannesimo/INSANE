@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.xfemmodel.enrichmentfunction;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -44,161 +45,162 @@ import java.util.ListIterator;
  */
 public abstract class EnrichmentFunction implements java.io.Serializable {
 
-	/**
-	 * Comment for <code>serialVersionUID</code>.
-	 */
-	private static final long serialVersionUID = 1L;
+  /**
+   * Comment for <code>serialVersionUID</code>.
+   */
+  private static final long serialVersionUID = 1L;
 
-	private String label;
-	private List<EnrichmentItem> myEnrItems;
-	private EnrichmentItem activeEnrItem;
-	private PointValues enrichedDofLabels;
+  private String label;
+  private List<EnrichmentItem> myEnrItems;
+  private EnrichmentItem activeEnrItem;
+  private PointValues enrichedDofLabels;
 
-	/**
-	 * 
-	 */
-	public EnrichmentFunction() {
-		this.label = null;
-		this.myEnrItems = new ArrayList<EnrichmentItem>();
-		this.activeEnrItem = null;
-		this.enrichedDofLabels = new StringPointValues();
-	}
+  /**
+   * 
+   */
+  public EnrichmentFunction() {
+    this.label = null;
+    this.myEnrItems = new ArrayList<EnrichmentItem>();
+    this.activeEnrItem = null;
+    this.enrichedDofLabels = new StringPointValues();
+  }
 
-	/**
-	 * @return Returns the label.
-	 */
-	public String getLabel() {
-		return label;
-	}
+  /**
+   * @return Returns the label.
+   */
+  public String getLabel() {
+    return label;
+  }
 
-	/**
-	 * @param label The label to set.
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+  /**
+   * @param label The label to set.
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-	/**
-	 * @return Returns the activeEnrItem.
-	 */
-	public EnrichmentItem getActiveEnrItem() {
-		return activeEnrItem;
-	}
+  /**
+   * @return Returns the activeEnrItem.
+   */
+  public EnrichmentItem getActiveEnrItem() {
+    return activeEnrItem;
+  }
 
-	/**
-	 * @param activeEnrItem The activeEnrItem to set.
-	 */
-	public void setActiveEnrItem(EnrichmentItem activeEnrItem) {
-		this.activeEnrItem = activeEnrItem;
-	}
+  /**
+   * @param activeEnrItem The activeEnrItem to set.
+   */
+  public void setActiveEnrItem(EnrichmentItem activeEnrItem) {
+    this.activeEnrItem = activeEnrItem;
+  }
 
-	/**
-	 * @return Returns the myEnrItems.
-	 */
-	public List<EnrichmentItem> getMyEnrItems() {
-		return myEnrItems;
-	}
+  /**
+   * @return Returns the myEnrItems.
+   */
+  public List<EnrichmentItem> getMyEnrItems() {
+    return myEnrItems;
+  }
 
-	/**
-	 * @param myEnrItems The myEnrItems to set.
-	 */
-	public void setMyEnrItems(List<EnrichmentItem> myEnrItems) {
-		this.myEnrItems = myEnrItems;
-	}
+  /**
+   * @param myEnrItems The myEnrItems to set.
+   */
+  public void setMyEnrItems(List<EnrichmentItem> myEnrItems) {
+    this.myEnrItems = myEnrItems;
+  }
 
-	/**
-	 * 
-	 * @param enrItem The enrichment item to set.
-	 */
-	public void setMyEnrItem(EnrichmentItem enrItem) {
-		if (!this.myEnrItems.contains(enrItem)) {
-			this.getMyEnrItems().add(enrItem);
-		}
-	}
+  /**
+   * 
+   * @param enrItem The enrichment item to set.
+   */
+  public void setMyEnrItem(EnrichmentItem enrItem) {
+    if (!this.myEnrItems.contains(enrItem)) {
+      this.getMyEnrItems().add(enrItem);
+    }
+  }
 
-	/**
-	 * If the myEnrItems List parameter contains the provided enrItem, then sets
-	 * the provided EnrichmentItem enrItem to the activeEnrItem parameter.
-	 * @param enrItem enrItem
-	 */
-	public void findActiveEnrichmentItem(EnrichmentItem enrItem) {
-		ListIterator<EnrichmentItem> enrItemsList = this.myEnrItems.listIterator();
-		while (enrItemsList.hasNext()) {
-			EnrichmentItem enrichItem = (EnrichmentItem) enrItemsList.next();
-			if (enrichItem.equals(enrItem)) {
-				this.setActiveEnrItem(enrichItem);
-			}
-		}
-	}
+  /**
+   * If the myEnrItems List parameter contains the provided enrItem, then sets
+   * the provided EnrichmentItem enrItem to the activeEnrItem parameter.
+   * 
+   * @param enrItem enrItem
+   */
+  public void findActiveEnrichmentItem(EnrichmentItem enrItem) {
+    ListIterator<EnrichmentItem> enrItemsList = this.myEnrItems.listIterator();
+    while (enrItemsList.hasNext()) {
+      EnrichmentItem enrichItem = (EnrichmentItem) enrItemsList.next();
+      if (enrichItem.equals(enrItem)) {
+        this.setActiveEnrItem(enrichItem);
+      }
+    }
+  }
 
-	/**
-	 * Gets the DOFs(Degrees of Freedom) labels enriched by this Enrichment
-	 * Function. The object returned is a StringPointValues that holds the
-	 * enriched DOF labels of this EnrichmentFunction properly concatenated with
-	 * this EnrichmentFunction label.
-	 * 
-	 * @return the enrichedDofLabels
-	 */
-	public PointValues getEnrichedDofLabels() {
-		PointValues enrDofLbls = new StringPointValues();
-		ListIterator<String> enrDofLabels = this.enrichedDofLabels.getStringPointValue().listIterator();
-		while (enrDofLabels.hasNext()) {
-			String enrDofLabel = (String) enrDofLabels.next();
-			String enrDofLbl = new String();
-			enrDofLbl = enrDofLbl.concat(enrDofLabel).concat("-").concat(this.getLabel());
-			enrDofLbls.addPointValue(enrDofLbl);
-		}
-		return enrDofLbls;
-	}
+  /**
+   * Gets the DOFs(Degrees of Freedom) labels enriched by this Enrichment
+   * Function. The object returned is a StringPointValues that holds the
+   * enriched DOF labels of this EnrichmentFunction properly concatenated with
+   * this EnrichmentFunction label.
+   * 
+   * @return the enrichedDofLabels
+   */
+  public PointValues getEnrichedDofLabels() {
+    PointValues enrDofLbls = new StringPointValues();
+    ListIterator<String> enrDofLabels = this.enrichedDofLabels.getStringPointValue().listIterator();
+    while (enrDofLabels.hasNext()) {
+      String enrDofLabel = (String) enrDofLabels.next();
+      String enrDofLbl = new String();
+      enrDofLbl = enrDofLbl.concat(enrDofLabel).concat("-").concat(this.getLabel());
+      enrDofLbls.addPointValue(enrDofLbl);
+    }
+    return enrDofLbls;
+  }
 
-	/**
-	 * Sets the provided DOFs(Degrees of Freedom) labels that must be enriched
-	 * by this Enrichment Function.
-	 * 
-	 * @param enrichedDofLabels the enrichedDofLabels to set
-	 */
-	public void setEnrichedDofLabels(PointValues enrichedDofLabels) {
-		this.enrichedDofLabels = enrichedDofLabels;
-	}
+  /**
+   * Sets the provided DOFs(Degrees of Freedom) labels that must be enriched by
+   * this Enrichment Function.
+   * 
+   * @param enrichedDofLabels the enrichedDofLabels to set
+   */
+  public void setEnrichedDofLabels(PointValues enrichedDofLabels) {
+    this.enrichedDofLabels = enrichedDofLabels;
+  }
 
-	/**
-	 * @param e element
-	 * @param p point
-	 * @return value
-	 */
-	public abstract double evaluateYourSelfAt(XFEMElement e, IPoint3d p);
+  /**
+   * @param e element
+   * @param p point
+   * @return value
+   */
+  public abstract double evaluateYourSelfAt(XFEMElement e, IPoint3d p);
 
-	/**
-	 * @param e element
-	 * @param gp dg
-	 * @return value
-	 */
-	public abstract double evaluateYourSelfAt(XFEMElement e, Degeneration gp);
+  /**
+   * @param e element
+   * @param gp dg
+   * @return value
+   */
+  public abstract double evaluateYourSelfAt(XFEMElement e, Degeneration gp);
 
-	/**
-	 * @param e element
-	 * @param n element node
-	 * @param gp dg
-	 * @return value
-	 */
-	public abstract double evaluateYourSelfAt(XFEMElement e, XFEMElementNode n, Degeneration gp);
+  /**
+   * @param e element
+   * @param n element node
+   * @param gp dg
+   * @return value
+   */
+  public abstract double evaluateYourSelfAt(XFEMElement e, XFEMElementNode n, Degeneration gp);
 
-	/**
-	 * @param n element node
-	 * @return value
-	 */
-	public abstract double evaluateYourSelfAt(XFEMElementNode n);
+  /**
+   * @param n element node
+   * @return value
+   */
+  public abstract double evaluateYourSelfAt(XFEMElementNode n);
 
-	/**
-	 * @param gp dg
-	 * @return value
-	 */
-	public abstract IMatrix evaluateYourGradAt(Degeneration gp);
+  /**
+   * @param gp dg
+   * @return value
+   */
+  public abstract IMatrix evaluateYourGradAt(Degeneration gp);
 
-	/**
-	 * @param p point
-	 * @return value
-	 */
-	public abstract IMatrix evaluateYourGradAt(IPoint3d p);
+  /**
+   * @param p point
+   * @return value
+   */
+  public abstract IMatrix evaluateYourGradAt(IPoint3d p);
 
 }

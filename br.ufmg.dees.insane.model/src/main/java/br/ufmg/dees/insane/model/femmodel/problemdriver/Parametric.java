@@ -98,32 +98,28 @@ public class Parametric extends SolidMech {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords,
           cartesianNodalCoordsMatrix);
       IMatrix matrixT;
       if (analysisModel instanceof ContactPointPlane) {
         double angle = ((Bar) e).getOrientation();
-        matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle,
-            cartesianNodalCoordsMatrix);
+        matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
       } else {
-        matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,
-            cartesianNodalCoordsMatrix);
+        matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
       }
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction,
-          secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction,
+          shapeFunction, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       matrixB.mul(matrixT);
       IMatrix matrixC = degeneration.mountC();
       IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
       k1.mulTransposeLeft(matrixB, matrixC);
       stiffnessMatrix.mul(k1, matrixB);
-      double intFactor = analysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
+          degeneration.getGeometricProperties());
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
       double coeff = e.getElmCoefficient();
       stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
       finalStiffnessMatrix.add(stiffnessMatrix);
@@ -138,8 +134,7 @@ public class Parametric extends SolidMech {
     IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
     // add Point Equivalent Node Values
     if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
-      ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues()
-          .get(Element.POINT_DUAL_VARIABLE);
+      ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
       Iterator<PointLoad> it = dualVariables.iterator();
       while (it.hasNext()) {
         PointLoad el = it.next();
@@ -166,8 +161,7 @@ public class Parametric extends SolidMech {
       Iterator<ElementLineInitialStrainLoad> it = initialVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        LineInitialStrainEquivalentNodalValue equivalenteNodalValues = new LineInitialStrainEquivalentNodalValue(
-            e, el);
+        LineInitialStrainEquivalentNodalValue equivalenteNodalValues = new LineInitialStrainEquivalentNodalValue(e, el);
         e1.add(equivalenteNodalValues.getEquivalentNodalValues());
       }
     }
@@ -204,8 +198,7 @@ public class Parametric extends SolidMech {
       Iterator<ElementAreaInitialStrainLoad> it = initialVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        AreaInitialStrainEquivalentNodalValue equivalenteNodalValues = new AreaInitialStrainEquivalentNodalValue(
-            e, el);
+        AreaInitialStrainEquivalentNodalValue equivalenteNodalValues = new AreaInitialStrainEquivalentNodalValue(e, el);
         e1.add(equivalenteNodalValues.getEquivalentNodalValues());
       }
     }
@@ -242,8 +235,8 @@ public class Parametric extends SolidMech {
       Iterator<ElementVolumeInitialStrainLoad> it = initialVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        VolumeInitialStrainEquivalentNodalValue equivalenteNodalValues = new VolumeInitialStrainEquivalentNodalValue(
-            e, el);
+        VolumeInitialStrainEquivalentNodalValue equivalenteNodalValues = new VolumeInitialStrainEquivalentNodalValue(e,
+            el);
         e1.add(equivalenteNodalValues.getEquivalentNodalValues());
       }
     }
@@ -278,32 +271,28 @@ public class Parametric extends SolidMech {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords,
           cartesianNodalCoordsMatrix);
       IVector f = new IVector(numberOfDegreesOfFreedom);
-      double intFactor = analysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
+          degeneration.getGeometricProperties());
 
       IMatrix matrixT;
       if (analysisModel instanceof ContactPointPlane) {
         double angle = ((Bar) e).getOrientation();
-        matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle,
-            cartesianNodalCoordsMatrix);
+        matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
       } else {
-        matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,
-            cartesianNodalCoordsMatrix);
+        matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
       }
 
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction,
-          secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction,
+          shapeFunction, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       matrixB.mul(matrixT);
       matrixB.transpose();
       f.mul(matrixB, ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration));
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
       double weight = degeneration.getRepresentation().getWeight();
       double integrationCoef = (weight * jac * intFactor * (e.getElmCoefficient()));
       f.scale(integrationCoef);
@@ -328,24 +317,21 @@ public class Parametric extends SolidMech {
       double[] naturalCoords = new double[points.getNumRow()];
       points.getColumn(i, naturalCoords);
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix matrixN = analysisModel.getStateVariablesOperator(derivedShapeFunction, shapeFunction,
           cartesianNodalCoordsMatrix);
       // calculating the {N.transpose() * N} product
       IMatrix massMatrix = new IMatrix(matrixN.getNumCol(), matrixN.getNumCol());
       massMatrix.mulTransposeLeft(matrixN, matrixN);
       // rotating from local axis to global axis
-      IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
+      IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
       massMatrix.mul(matrixT);
       matrixT.transpose();
       matrixT.mul(massMatrix);
       // scaling by integration factor, jacobian, rho and weight
-      double intFactor = analysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, e.getDegenerations().get(0).getGeometricProperties());
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
+          e.getDegenerations().get(0).getGeometricProperties());
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
       double rho = e.getDegenerations().get(0).getMaterial().getMaterialValues(Material.DENSITY);
       matrixT.scale(intFactor * jac * rho * weight);
       // adding to element's matrix
@@ -370,26 +356,22 @@ public class Parametric extends SolidMech {
       double[] naturalCoords = new double[points.getNumRow()];
       points.getColumn(i, naturalCoords);
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix matrixN = analysisModel.getStateVariablesOperator(derivedShapeFunction, shapeFunction,
           cartesianNodalCoordsMatrix);
       // calculating the {N.transpose() * N} product
       IMatrix dampMatrix = new IMatrix(matrixN.getNumCol(), matrixN.getNumCol());
       dampMatrix.mulTransposeLeft(matrixN, matrixN);
       // rotating from local axis to global axis
-      IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
+      IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
       dampMatrix.mul(matrixT);
       matrixT.transpose();
       matrixT.mul(dampMatrix);
       // scaling by integration factor, jacobian, damping factor and weight
-      double intFactor = analysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, e.getDegenerations().get(0).getGeometricProperties());
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
-      double dampFactor = e.getDegenerations().get(0).getMaterial()
-          .getMaterialValues(Material.DAMPING_FACTOR);
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
+          e.getDegenerations().get(0).getGeometricProperties());
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double dampFactor = e.getDegenerations().get(0).getMaterial().getMaterialValues(Material.DAMPING_FACTOR);
       matrixT.scale(intFactor * jac * dampFactor * weight);
       // adding to element's matrix
       finalDampMatrix.add(matrixT);
@@ -457,9 +439,8 @@ public class Parametric extends SolidMech {
   /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof Line || am instanceof Plane || am instanceof PolarPlane
-        || am instanceof KirchhoffPlate || am instanceof ReissnerMindlinPlate
-        || am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame
+    if (am instanceof Line || am instanceof Plane || am instanceof PolarPlane || am instanceof KirchhoffPlate
+        || am instanceof ReissnerMindlinPlate || am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame
         || am instanceof Solid) {
       return true;
     }

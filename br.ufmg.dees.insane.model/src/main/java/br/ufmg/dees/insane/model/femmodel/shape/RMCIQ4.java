@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.shape;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -31,49 +32,50 @@ import java.io.Serializable;
 
 /**
  * A class representing a shape function for the RMCIQ4 element.
+ * 
  * @author Samir Silva
  * @since 06/11/06
  */
 
 public class RMCIQ4 extends Q4 implements Colocation, Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public String getType() {
-		return "RMCIQ4";
-	}
+  /** {@inheritDoc} */
+  @Override
+  public String getType() {
+    return "RMCIQ4";
+  }
 
-	/** {@inheritDoc} */
-	
-	public IMatrix getAPT(double[] g, IMatrix cN) {
-		IMatrix apt = new IMatrix(2, 8);
+  /** {@inheritDoc} */
 
-		double e = g[0];
-		double n = g[1];
+  public IMatrix getAPT(double[] g, IMatrix cN) {
+    IMatrix apt = new IMatrix(2, 8);
 
-		apt.setElement(0, 0, (1 - n));
-		apt.setElement(0, 4, (1 + n));
-		apt.setElement(1, 3, (1 + e));
-		apt.setElement(1, 7, (1 - e));
+    double e = g[0];
+    double n = g[1];
 
-		apt.scale(0.5);
+    apt.setElement(0, 0, (1 - n));
+    apt.setElement(0, 4, (1 + n));
+    apt.setElement(1, 3, (1 + e));
+    apt.setElement(1, 7, (1 - e));
 
-		return apt;
-	}
+    apt.scale(0.5);
 
-	/** {@inheritDoc} */
-	
-	public IMatrix samplingPoints() {
-		IMatrix sp = new IMatrix(4, 2);
+    return apt;
+  }
 
-		sp.setElement(0, 1, -1);
-		sp.setElement(1, 0, 1);
-		sp.setElement(2, 1, 1);
-		sp.setElement(3, 0, -1);
+  /** {@inheritDoc} */
 
-		return sp;
-	}
-	
+  public IMatrix samplingPoints() {
+    IMatrix sp = new IMatrix(4, 2);
+
+    sp.setElement(0, 1, -1);
+    sp.setElement(1, 0, 1);
+    sp.setElement(2, 1, 1);
+    sp.setElement(3, 0, -1);
+
+    return sp;
+  }
+
 }

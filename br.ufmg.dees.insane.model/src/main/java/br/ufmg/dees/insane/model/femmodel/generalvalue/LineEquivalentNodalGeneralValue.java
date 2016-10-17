@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.generalvalue;
 
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -33,51 +34,54 @@ import br.ufmg.dees.insane.util.values.PointValue;
 import java.util.ListIterator;
 
 /**
- * A class to obtain the equivalente nodal values associated with a dual value prescribed in a line of an element.
+ * A class to obtain the equivalent nodal values associated with a dual value
+ * prescribed in a line of an element.
+ * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since May 2011
  *
  */
 public class LineEquivalentNodalGeneralValue extends EquivalentNodalGeneralValue {
 
-	/**
-	 * The constructor.
-	 * @param element The element that contains the prescribed dual value
-	 * @param load The dual value prescribed in a line of the element
-	 */
-	public LineEquivalentNodalGeneralValue(Element element, ElementValue load) {
-		super(element, load);
-	}
+  /**
+   * The constructor.
+   * 
+   * @param element The element that contains the prescribed dual value
+   * @param load The dual value prescribed in a line of the element
+   */
+  public LineEquivalentNodalGeneralValue(Element element, ElementValue load) {
+    super(element, load);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public double getTransformationFactor(double[] naturalCoords) {
+  /** {@inheritDoc} */
+  @Override
+  public double getTransformationFactor(double[] naturalCoords) {
 
-		PointValue pf;
-		double delX, delY, delZ;
-		IMatrix aux;
-		IVector n = new IVector(this.getElmValue().getPointValuesList().size());
-		IVector x = new IVector(this.getElmValue().getPointValuesList().size());
-		IVector y = new IVector(this.getElmValue().getPointValuesList().size());
-		IVector z = new IVector(this.getElmValue().getPointValuesList().size());
+    PointValue pf;
+    double delX, delY, delZ;
+    IMatrix aux;
+    IVector n = new IVector(this.getElmValue().getPointValuesList().size());
+    IVector x = new IVector(this.getElmValue().getPointValuesList().size());
+    IVector y = new IVector(this.getElmValue().getPointValuesList().size());
+    IVector z = new IVector(this.getElmValue().getPointValuesList().size());
 
-		n.zero();
-		aux = (this.getElmValue().getShape()).getDerivedShapeFunction(naturalCoords, null);
-		aux.getRow(0, n);
-		ListIterator<PointValue> pfs = this.getElmValue().getPointValuesList().listIterator();
-		int i = 0;
-		while (pfs.hasNext()) {
-			pf = pfs.next();
-			x.setElement(i, ((pf.getCoord()).getX()));
-			y.setElement(i, ((pf.getCoord()).getY()));
-			z.setElement(i, ((pf.getCoord()).getZ()));
-			i++;
-		}
-		delX = n.dot(x); //n x x
-		delY = n.dot(y); //n x y
-		delZ = n.dot(z); //n x z
+    n.zero();
+    aux = (this.getElmValue().getShape()).getDerivedShapeFunction(naturalCoords, null);
+    aux.getRow(0, n);
+    ListIterator<PointValue> pfs = this.getElmValue().getPointValuesList().listIterator();
+    int i = 0;
+    while (pfs.hasNext()) {
+      pf = pfs.next();
+      x.setElement(i, ((pf.getCoord()).getX()));
+      y.setElement(i, ((pf.getCoord()).getY()));
+      z.setElement(i, ((pf.getCoord()).getZ()));
+      i++;
+    }
+    delX = n.dot(x); // n x x
+    delY = n.dot(y); // n x y
+    delZ = n.dot(z); // n x z
 
-		return (Math.sqrt((delX * delX) + (delY * delY) + (delZ * delZ)));
-	}
+    return (Math.sqrt((delX * delX) + (delY * delY) + (delZ * delZ)));
+  }
 
 }

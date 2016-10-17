@@ -98,26 +98,23 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 
       ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
           .get(Degeneration.SUPPORT_DOMAIN);
-      couplingElement = (Element) degeneration.getMeshFreeValues()
-          .get(Degeneration.COUPLING_ELEMENT);
+      couplingElement = (Element) degeneration.getMeshFreeValues().get(Degeneration.COUPLING_ELEMENT);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
       IMatrix phi = new IMatrix(cartesianNodalCoordsMatrix.getNumCol(), aux.getNumCol()); // 11/01/2015
 
       aux.copySubMatrix(0, 0, cartesianNodalCoordsMatrix.getNumCol(), aux.getNumCol(), 0, 0, phi); // 11/01/2015
 
-      IMatrix dphi = new IMatrix(aux.getNumRow() - cartesianNodalCoordsMatrix.getNumCol(),
-          aux.getNumCol()); // 11/01/2015
+      IMatrix dphi = new IMatrix(aux.getNumRow() - cartesianNodalCoordsMatrix.getNumCol(), aux.getNumCol()); // 11/01/2015
 
       aux.copySubMatrix(cartesianNodalCoordsMatrix.getNumCol(), 0,
           aux.getNumRow() - cartesianNodalCoordsMatrix.getNumCol(), aux.getNumCol(), 0, 0, dphi); // 11/01/2015
 
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, phi, null,
-          cartesianNodalCoordsMatrix); // alterado 11/01/2015
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, phi, null, cartesianNodalCoordsMatrix); // alterado
+                                                                                                                 // 11/01/2015
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 
       // System.out.println("phi: " + phi);
@@ -132,12 +129,11 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
       double weight = degeneration.getRepresentation().getWeight();
       // System.out.println("weight: " + weight);
 
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
       // System.out.println("jac: " + jac);
 
-      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
+          degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
       stiffnessMatrix.setScale(weight * jac * coeff);
 
@@ -147,14 +143,12 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
         double[] elemNaturalCoords = naturalCoords;
 
         Shape femShape = couplingElement.getShape();
-        IMatrix elemCartesianNodalCoordsMatrix = couplingElement
-            .getLocalCartesianNodalCoordsMatrix();
-        IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords,
-            elemCartesianNodalCoordsMatrix);
+        IMatrix elemCartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
+        IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
         IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords,
             elemCartesianNodalCoordsMatrix);
-        IMatrix femSecondDerivedShapeFunction = femShape
-            .getSecondDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+        IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords,
+            elemCartesianNodalCoordsMatrix);
         // Evaluate B^T D B for fem
         AnalysisModel femAnalysisModel = couplingElement.getAnalysisModel();
         IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction,
@@ -168,8 +162,7 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
         int nodeDOF;
         for (int i = 0; i < couplingElement.getIncidence().size(); i++) {
           nodeDOF = couplingElement.getIncidence().get(i).getNumberOfDegreesOfFreedom();
-          if (couplingElement.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE)
-              .getBooleanPointValue(0)) {
+          if (couplingElement.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
             int index = lookup(couplingElement.getIncidence().get(i).getLabel(), degsd);
             // Copy ...
             for (int n = 0; n < nodeDOF; n++) {
@@ -222,8 +215,7 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
 
       for (int i = 0; i < degenEqDof.size(); i++) {
         for (int j = 0; j < degenEqDof.size(); j++) {
-          cellStiffnessMatrix.setElement(degenEqDof.get(i), degenEqDof.get(j),
-              stiffnessMatrix.getElement(i, j));
+          cellStiffnessMatrix.setElement(degenEqDof.get(i), degenEqDof.get(j), stiffnessMatrix.getElement(i, j));
         }
       }
       finalStiffnessMatrix.add(cellStiffnessMatrix);
@@ -274,8 +266,7 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       // IMatrix secondDerivedShapeFunction =
       // shape.getSecondDerivedShapeFunction(naturalCoords,
       // cartesianNodalCoordsMatrix);
@@ -286,8 +277,7 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
       // ArrayList<MfreeNode> degsd = e.findPointSupportDomain(xq, sd);
       ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
           .get(Degeneration.SUPPORT_DOMAIN);
-      couplingElement = (Element) degeneration.getMeshFreeValues()
-          .get(Degeneration.COUPLING_ELEMENT);
+      couplingElement = (Element) degeneration.getMeshFreeValues().get(Degeneration.COUPLING_ELEMENT);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
 
       // Finally, evaluates shape function and its derivatives
@@ -309,8 +299,7 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
       // IMatrix matrixB =
       // analysisModel.getInternalVariablesOperator(derivedShapeFunction,
       // secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi,
-          cartesianNodalCoordsMatrix);
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
       IMatrix matrixC = degeneration.mountCs();
@@ -318,10 +307,9 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
       k1.mulTransposeLeft(matrixB, matrixC);
       stiffnessMatrix.mul(k1, matrixB);
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
-      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
+          degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
       stiffnessMatrix.setScale(weight * jac * coeff);
 
@@ -362,14 +350,12 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
         // If xq is inside coupling element, then evaluate its contribution
         // if (insideElement) {
         Shape femShape = couplingElement.getShape();
-        IMatrix elemCartesianNodalCoordsMatrix = couplingElement
-            .getLocalCartesianNodalCoordsMatrix();
-        IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords,
-            elemCartesianNodalCoordsMatrix);
+        IMatrix elemCartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
+        IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
         IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords,
             elemCartesianNodalCoordsMatrix);
-        IMatrix femSecondDerivedShapeFunction = femShape
-            .getSecondDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+        IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords,
+            elemCartesianNodalCoordsMatrix);
 
         // Evaluate B^T D B for fem
         AnalysisModel femAnalysisModel = couplingElement.getAnalysisModel();
@@ -384,8 +370,7 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
         int nodeDOF;
         for (int i = 0; i < couplingElement.getIncidence().size(); i++) {
           nodeDOF = couplingElement.getIncidence().get(i).getNumberOfDegreesOfFreedom();
-          if (couplingElement.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE)
-              .getBooleanPointValue(0)) {
+          if (couplingElement.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
             int index = lookup(couplingElement.getIncidence().get(i).getLabel(), degsd);
             // Copy ...
             for (int n = 0; n < nodeDOF; n++) {
@@ -473,8 +458,7 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
 
       for (int i = 0; i < dgDOF; i++) {
         for (int j = 0; j < dgDOF; j++) {
-          cellStiffnessMatrix.setElement(degLocalEqn[i], degLocalEqn[j],
-              stiffnessMatrix.getElement(i, j));
+          cellStiffnessMatrix.setElement(degLocalEqn[i], degLocalEqn[j], stiffnessMatrix.getElement(i, j));
         }
       }
 
@@ -488,9 +472,8 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
   /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof Line || am instanceof Plane || am instanceof PolarPlane
-        || am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame
-        || am instanceof ReissnerMindlinPlate || am instanceof KirchhoffPlate
+    if (am instanceof Line || am instanceof Plane || am instanceof PolarPlane || am instanceof TimoshenkoSpaceFrame
+        || am instanceof EulerSpaceFrame || am instanceof ReissnerMindlinPlate || am instanceof KirchhoffPlate
         || am instanceof Solid) {
       return true;
     }

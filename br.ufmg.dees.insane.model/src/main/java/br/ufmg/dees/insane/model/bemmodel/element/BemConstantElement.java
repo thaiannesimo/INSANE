@@ -112,8 +112,7 @@ public class BemConstantElement extends BemElement {
       n.setLabel("N" + this.getLabel());
 
       double[] nodeCoords = new double[this.getAnalysisModel().getDominion()];
-      double[][] geometricNodeCoords = new double[this.getIncidence().size()][this
-          .getAnalysisModel().getDominion()];
+      double[][] geometricNodeCoords = new double[this.getIncidence().size()][this.getAnalysisModel().getDominion()];
 
       for (int i = 0; i < this.getIncidence().size(); i++) {
         for (int k = 0; k < nodeCoords.length; k++) {
@@ -329,8 +328,8 @@ public class BemConstantElement extends BemElement {
 
   @Override
   public IVector getCartesianPointCoords(double[] point, double[] lb) {
-    IMatrix matrixN = getAnalysisModel().getGeometricOperator(
-        geometricShape.getShapeFunction(point, getCartesianNodalCoordsMatrix(), lb));
+    IMatrix matrixN = getAnalysisModel()
+        .getGeometricOperator(geometricShape.getShapeFunction(point, getCartesianNodalCoordsMatrix(), lb));
     IVector pointCoords = new IVector(matrixN.getNumRow());
     pointCoords.mul(matrixN, getCartesianNodalCoordsVector());
     return pointCoords;
@@ -430,9 +429,8 @@ public class BemConstantElement extends BemElement {
         be.setShape(((SubElementable) getShape()).getBoundaryShape());
 
         for (int i = 0; i < elmNaturalCoords.length; i++) {
-          be.addNode(new BemNode(new IPoint3d(
-              getCartesianPointCoords(elmNaturalCoords[i], this.getShiftLambda()).toDoubleArray()),
-              "-"));
+          be.addNode(new BemNode(
+              new IPoint3d(getCartesianPointCoords(elmNaturalCoords[i], this.getShiftLambda()).toDoubleArray()), "-"));
         }
 
         be.setAnalysisModel(getAnalysisModel());
@@ -502,8 +500,8 @@ public class BemConstantElement extends BemElement {
   @Override
   public IVector getExtrapolatedInternalVariable(double[] pointNaturalCoords) {
 
-    IVector var = ((IVector) ((BemNode) this.getIncidence().get(0).getNode()).getDgn()
-        .getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+    IVector var = ((IVector) ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getRepresentation()
+        .getConstitutiveVariables(Degeneration.IVAR));
 
     return var;
 
@@ -512,8 +510,8 @@ public class BemConstantElement extends BemElement {
   @Override
   public IVector getExtrapolatedDualInternalVariable(double[] pointNaturalCoords) {
 
-    IVector var = ((IVector) ((BemNode) this.getIncidence().get(0).getNode()).getDgn()
-        .getRepresentation().getConstitutiveVariables(Degeneration.DIVAR));
+    IVector var = ((IVector) ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getRepresentation()
+        .getConstitutiveVariables(Degeneration.DIVAR));
 
     return var;
 
@@ -533,8 +531,7 @@ public class BemConstantElement extends BemElement {
     for (int i = 0; i < geometricIncidences.size(); i++) {
       BemNode node = (BemNode) geometricIncidences.get(i).getNode();
       IVector nodalInternalVariables = new IVector(iNoIV);
-      if (node.getDgn().getRepresentation().getConstitutiveVariables()
-          .containsKey(Degeneration.IVAR)) {
+      if (node.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.IVAR)) {
         nodalInternalVariables = (IVector) node.getDgn().getRepresentation()
             .getConstitutiveVariables(Degeneration.IVAR);
       }
@@ -563,8 +560,7 @@ public class BemConstantElement extends BemElement {
     for (int i = 0; i < geometricIncidences.size(); i++) {
       BemNode node = (BemNode) geometricIncidences.get(i).getNode();
       IVector nodalDualInternalVariables = new IVector(iNoDIV);
-      if (node.getDgn().getRepresentation().getConstitutiveVariables()
-          .containsKey(Degeneration.DIVAR)) {
+      if (node.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DIVAR)) {
         nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation()
             .getConstitutiveVariables(Degeneration.DIVAR);
       }
@@ -593,11 +589,11 @@ public class BemConstantElement extends BemElement {
    * @return nodalInternalVar The Extrapolated Internal Variables in all element
    *         vertices.
    */
-  public IMatrix getExtrapolatedVerticesValues(String key, int nRow, int nCols,
-      boolean isNormalized, double supValue, double infValue) {
+  public IMatrix getExtrapolatedVerticesValues(String key, int nRow, int nCols, boolean isNormalized, double supValue,
+      double infValue) {
 
-    int numRows = ((IVector) ((BemNode) getIncidence().get(0).getNode()).getDgn()
-        .getRepresentation().getConstitutiveVariables().get(key)).getSize();
+    int numRows = ((IVector) ((BemNode) getIncidence().get(0).getNode()).getDgn().getRepresentation()
+        .getConstitutiveVariables().get(key)).getSize();
     IMatrix values = new IMatrix(numRows, geometricIncidences.size());
     for (int i = 0; i < geometricIncidences.size(); i++) {
       BemNode node = (BemNode) geometricIncidences.get(i).getNode();
