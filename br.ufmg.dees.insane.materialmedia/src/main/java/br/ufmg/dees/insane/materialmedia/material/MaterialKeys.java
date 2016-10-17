@@ -1,0 +1,332 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.materialMedia.material;
+
+/**
+ * An Interface containing all keys used in Materials Map and persistence tags.
+ * 
+ * @author Samuel Silva Penna
+ * @since 06/09/2012
+ */
+public interface MaterialKeys {
+
+  /* The keys for the map */
+  // ********************************************************
+  /*
+   *
+   * General Properties
+   * 
+   */
+  // ********************************************************
+
+  /** The modulus of elasticity of this Material. */
+  public static final String ELASTICITY = "ELASTICITY";
+
+  /** The modulus of elasticity11 of this Material. */
+  public static final String ELASTICITY11 = "ELASTICITY11";
+
+  /** The modulus of elasticity2 of this Material. */
+  public static final String ELASTICITY22 = "ELASTICITY22";
+
+  /** The modulus of elasticity33 of this Material. */
+  public static final String ELASTICITY33 = "ELASTICITY33";
+
+  /** The coefficient of Poisson of this Material. */
+  public static final String POISSON = "POISSON";
+
+  /** The modulus of Poisson12 of this Material. */
+  public static final String POISSON12 = "POISSON12";
+
+  /** The modulus of Poisson13 of this Material. */
+  public static final String POISSON13 = "POISSON13";
+
+  /** The modulus of Poisson21 of this Material. */
+  public static final String POISSON21 = "POISSON21";
+
+  /** The modulus of Poisson23 of this Material. */
+  public static final String POISSON23 = "POISSON23";
+
+  /** The modulus of Poisson31 of this Material. */
+  public static final String POISSON31 = "POISSON31";
+
+  /** The modulus of Poisson32 of this Material. */
+  public static final String POISSON32 = "POISSON32";
+
+  /** The coefficient of thermal expansion of this Material. */
+  public static final String THERMAL_COEFF = "THERMAL_COEFF";
+
+  /** The shear correction coefficient of this Material. */
+  public static final String SHEAR_FACTOR = "SHEAR_FACTOR";
+
+  /** The shear modulus of this Material. */
+  public static final String SHEAR_MODULUS = "SHEAR_MODULUS";
+
+  /** The shear modulus G_12 of this Material. */
+  public static final String SHEAR_MODULUS12 = "SHEAR_MODULUS12";
+
+  /** The shear modulus G_21 of this Material. */
+  public static final String SHEAR_MODULUS21 = "SHEAR_MODULUS21";
+
+  /** The shear modulus G_13 of this Material. */
+  public static final String SHEAR_MODULUS13 = "SHEAR_MODULUS13";
+
+  /** The shear modulus G_31 of this Material. */
+  public static final String SHEAR_MODULUS31 = "SHEAR_MODULUS31";
+
+  /** The shear modulus G_32 of this Material. */
+  public static final String SHEAR_MODULUS32 = "SHEAR_MODULUS32";
+
+  /** The shear modulus G_23 of this Material. */
+  public static final String SHEAR_MODULUS23 = "SHEAR_MODULUS23";
+
+  /** The density of this Material. */
+  public static final String DENSITY = "DENSITY";
+
+  /** The damping factor of this Material. */
+  public static final String DAMPING_FACTOR = "DAMPING_FACTOR";
+
+  /** The thermal conductivity of this Material. */
+  public static final String CONDUCTIVITY = "CONDUCTIVITY";
+
+  /** The specific heat of this Material. */
+  public static final String SPECIFC_HEAT = "SPECIFC_HEAT";
+
+  /** The emissivity of this Material. */
+  public static final String EMISSIVITY = "EMISSIVITY";
+
+  /** The yielding stress of this Material. */
+  public static final String YIELDING = "YIELDING";
+
+  // ********************************************************
+  // Bidissipative Material
+  /* The keys for the Map. */
+
+  public static final String A_C = "A_C";
+  public static final String A_T = "A_T";
+  public static final String ALPHA = "alpha";
+
+  public static final String B_C = "B_C";
+  public static final String B_T = "B_T";
+  public static final String BTH_T = "Bth_T";
+  public static final String BTH_C = "Bth_C";
+
+  public static final String C_T = "C_T";
+  public static final String C_C = "C_C";
+
+  public static final String D_T_0 = "Dt_0";
+  public static final String D_C_0 = "Dc_0";
+
+  public static final String F_T_0 = "F0t";
+  public static final String F_C_0 = "F0c";
+  public static final String F_T_E = "Ft_E";
+  public static final String F_C_E = "Fc_E";
+
+  public static final String KA_C = "Ka_C";
+  public static final String KA_T = "Ka_T";
+
+  // ********************************************************
+
+  // Concrete
+  /* The keys for the Map. */
+
+  /** The Concrete Fck (MPa). */
+  public static final String F_CK = "Fck";
+
+  /** The Concrete Fc. */
+  public static final String F_C = "Fc";
+
+  /** The Concrete crushing limit. */
+  public static final String E_C0 = "Ec0";
+
+  /** The Concrete Fcm. */
+  public static final String F_CM = "Fcm";
+
+  /** The Concrete Ecm. */
+  public static final String E_CM = "Ecm";
+
+  /** The Concrete Dc1. */
+  public static final String D_C1 = "Dc1";
+
+  /** The Concrete Dcu. */
+  public static final String D_CU = "Dcu";
+
+  /** The initial modulus of elasticity of this Material. */
+  public static final String E0 = "E0";
+
+  /**
+   * The deformation relative to maximum compression stress of this Material.
+   */
+  public static final String EPSILON_C = "EpsilonC";
+
+  /** The factor of retention of this Material . */
+  public static final String BETA = "BETA";
+
+  /** The tension resistance limit of this Material . */
+  public static final String F_T = "Ft";
+
+  /** The tension resistance limit of this Material . */
+  public static final String F_T_R1 = "Ftr1";
+
+  /** The tension resistance limit of this Material . */
+  public static final String F_T_R3 = "Ftr3";
+
+  /** The tension resistance limit of this Material . */
+  public static final String L_C_S = "lcs";
+
+  /** The fracture energy of this Material . */
+  public static final String GF = "gf";
+
+  /**
+   * The modulus of elasticity of compression descending branch of this
+   * Material.
+   */
+  public static final String E_S = "Es";
+
+  /** The Ec of this Material. */
+  public static final String E_C = "ec";
+
+  /** The Et of this Material. */
+  public static final String E_T = "et";
+
+  // ********************************************************
+
+  // ConcreteCohesive Crack
+
+  /**
+   * The fracture energy parameter for this material.
+   */
+  public static final String FRACTURE_ENERGY = "FRACTURE_ENERGY";
+
+  /**
+   * The tensile strength for this material.
+   */
+  public static final String TENSILE_STRENGTH = "TENSILE_STRENGTH";
+
+  /**
+   * The initial crack shear stiffness for this material.
+   */
+  public static final String INITIAL_CRACK_SHEAR_STIFFNESS = "INITIAL_CRACK_SHEAR_STIFFNESS";
+
+  // **************************************************************
+
+  // DeVreeMaterial
+
+  public static final String K_R = "Kr";
+
+  // ****************************************************************
+
+  // ElastoplasticMaterial
+
+  /* The keys for the Map. */
+  /** The isotropic hardening modulus of this Material. */
+  public static final String HARDENING_MODULUS = "HARDENING_MODULUS";
+
+  // *****************************************************************
+
+  // ExponentialDamage
+
+  /** The secante damage value. */
+  public static final String W1 = "W1";
+
+  /** The tangent damage value. */
+  public static final String DW1 = "DW1";
+
+  /** The damage value. */
+  public static final String W2 = "W2";
+
+  /** The Retention Coeficient . */
+  public static final String BTH = "Bth";
+
+  /** The tension resistance limit of this Material . */
+  public static final String KAPPA_0 = "KAPPA_0";
+
+  /** The tension resistance limit of this Material . */
+  public static final String KAPPA_0_T = "KAPPA_0_T";
+
+  /** The tension resistance limit of this Material . */
+  public static final String KAPPA_0_C = "KAPPA_0_C";
+
+  /** The tension resistance limit of this Material . */
+  public static final String KAPPA_0_D = "KAPPA_0_D";
+
+  public static final String ALPHA_T = "Aph_T";
+  public static final String ALPHA_C = "Aph_C";
+  public static final String ALPHA_D = "Aph_D";
+
+  /** The tension stretch limit of this Material. */
+  public static final String BETHA = "BETHA";
+
+  /** The tension stretch limit of this Material. */
+  public static final String BETHA_T = "BETHA_T";
+
+  public static final String BETHA_C = "BETHA_C";
+
+  public static final String BETHA_D = "BETHA_D";
+
+  // *****************************************************************
+
+  // ExponentialSoftening
+
+  /** The tension resistance limit of this Material . */
+  public static final String KAPPA_F = "KAPPA_F";
+
+  // *****************************************************************
+
+  // FractureMechanicsBasedMaterials
+
+  /**
+   * The initial modulus of elasticity of descending branch of this Material.
+   */
+  public static final String E2 = "E2";
+
+  /** The characteristic length of this Material . */
+  public static final String H = "h";
+
+  /** The Carreira compression Coeficient . */
+  public static final String KC = "KC";
+
+  /** The Carreira tension Coeficient . */
+  public static final String KT = "KT";
+
+  /** The tension stretch limit of this Material. */
+  public static final String SP1 = "sp1";
+
+  /** The tension stretch limit of this Material. */
+  public static final String SP2 = "sp2";
+
+  // ********************************************************************
+
+  // LemaitreMaterial
+
+  public static final String CONSTANT_R = "r"; // This parameter belongs to the
+                                               // specific material.
+  public static final String CONSTANT_S = "s"; // This parameter belongs to the
+                                               // specific material.
+
+  // ************************************************************************
+
+}
