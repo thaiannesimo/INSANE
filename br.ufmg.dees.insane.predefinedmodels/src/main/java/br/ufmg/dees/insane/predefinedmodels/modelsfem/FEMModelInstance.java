@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.predefinedmodels.modelsfem;
 
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;

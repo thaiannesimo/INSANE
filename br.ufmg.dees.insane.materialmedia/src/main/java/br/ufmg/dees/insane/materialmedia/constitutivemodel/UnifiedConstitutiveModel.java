@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialMedia.constitutivemodel;
+package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
@@ -33,27 +33,27 @@ import br.ufmg.dees.insane.continuouspointmodel.KirchhoffPlatePoint;
 import br.ufmg.dees.insane.continuouspointmodel.MicroplanePoint;
 import br.ufmg.dees.insane.continuouspointmodel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuouspointmodel.TimoPoint;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFICMVolumetricDamageModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MicromorphicElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFEPCMDruckerPrager;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFEPCMDruckerPragerMixH;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFEPCMLemaitre;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFEPCMMaterialPointVonMises;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFEPCMMicropolarVonMises;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFEPCMMohrCoulomb;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFEPCMOttosen;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFEPCMRankine;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFEPCMTresca;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFEPCMVMisesMixHardening;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFEPCMVonMises;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFEPCM_UnidimensionalPlasticity;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFMMLeukartRamm;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFOCMSpaceFrameFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.nonlocal.MLFICM_NonLocal_VolumetricDamageModelFilter;
-import br.ufmg.dees.insane.materialMedia.material.LeukartRammMaterial;
-import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFICMVolumetricDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MicromorphicElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMDruckerPrager;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMDruckerPragerMixH;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMLemaitre;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMMaterialPointVonMises;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMMicropolarVonMises;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMMohrCoulomb;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMOttosen;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMRankine;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMTresca;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMVMisesMixHardening;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMVonMises;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCM_UnidimensionalPlasticity;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFMMLeukartRamm;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSpaceFrameFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MLFICM_NonLocal_VolumetricDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;

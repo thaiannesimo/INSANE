@@ -27,9 +27,9 @@
 package br.ufmg.dees.insane.model.bemmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;

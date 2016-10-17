@@ -24,23 +24,23 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialMedia.constitutivemodel;
+package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
-import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
-import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
-import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
-import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
-import br.ufmg.dees.insane.materialMedia.material.ConcreteSun1993;
-import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
-import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
-import br.ufmg.dees.insane.materialMedia.material.LinearPlasticIsotropic;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.VonMises;
+import br.ufmg.dees.insane.materialmedia.material.BilinearPlasticIsotropic;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteCarreira;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteEC2;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteIzzudin2002;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteNB1;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteSun1993;
+import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
+import br.ufmg.dees.insane.materialmedia.material.LinearElasticOrthotropic;
+import br.ufmg.dees.insane.materialmedia.material.LinearPlasticIsotropic;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.VonMises;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;

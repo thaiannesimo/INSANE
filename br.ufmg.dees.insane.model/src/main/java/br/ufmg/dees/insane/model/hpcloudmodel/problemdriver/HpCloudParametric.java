@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Line;
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.analysismodel.Solid;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.HexahedralCell;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;

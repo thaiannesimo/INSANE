@@ -26,10 +26,10 @@
 
 package br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw;
 
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.LinearElasticConstModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.XFEMPrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.XFEMPrescribedDegeneration;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.CrackTip;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;

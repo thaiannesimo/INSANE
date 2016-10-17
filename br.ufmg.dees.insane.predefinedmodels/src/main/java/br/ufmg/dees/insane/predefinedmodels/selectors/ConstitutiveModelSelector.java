@@ -27,10 +27,10 @@
 package br.ufmg.dees.insane.predefinedmodels.selectors;
 
 import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.returnmapping.ClosestPointProjection;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ClosestPointProjection;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver;
 import br.ufmg.dees.insane.solution.Solution;

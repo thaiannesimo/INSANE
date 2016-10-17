@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.KirchhoffPlate;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 
 import java.util.ListIterator;
 

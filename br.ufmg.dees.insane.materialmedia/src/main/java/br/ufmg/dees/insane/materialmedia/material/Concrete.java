@@ -24,17 +24,17 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialMedia.material;
+package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.OnePointConstModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFOCMPseudoRankine;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFOCMSODamageDeBorstFilter;
-import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.Damageable;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.OnePointConstModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMPseudoRankine;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSODamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 
 import java.util.ArrayList;
 

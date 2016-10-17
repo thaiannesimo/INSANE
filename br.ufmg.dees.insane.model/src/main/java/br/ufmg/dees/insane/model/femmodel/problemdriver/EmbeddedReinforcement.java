@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.analysismodel.PolarPlane;
 import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.ReinforcedElement;

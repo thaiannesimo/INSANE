@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialMedia.material.inelasticlaw;
+package br.ufmg.dees.insane.materialmedia.material.inelasticlaw;
 
 import java.io.Serializable;
 import java.util.HashMap;

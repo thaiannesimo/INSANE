@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.ui.rich.crosssection.view.dialog;
 
 import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crosssection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crosssection.model.CrossSectionGeometricModel;

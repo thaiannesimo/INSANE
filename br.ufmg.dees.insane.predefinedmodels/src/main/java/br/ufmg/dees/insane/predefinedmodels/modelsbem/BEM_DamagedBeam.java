@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 
 import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
 import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
-import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.DamageLawExponential;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;

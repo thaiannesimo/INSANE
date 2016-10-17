@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.model.bemmodel.integration;
 
 import br.ufmg.dees.insane.analysismodel.BemAnalysisModel;
 import br.ufmg.dees.insane.fundamentalsolution.FundamentalSolution;
-import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.element.BemAuxiliaryShapePolarTriangle;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;

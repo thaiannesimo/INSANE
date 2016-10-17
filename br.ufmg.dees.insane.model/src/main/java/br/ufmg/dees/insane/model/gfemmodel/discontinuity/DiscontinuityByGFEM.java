@@ -27,14 +27,14 @@
 package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.CohesiveCrackConstModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.CrackingConstModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
-import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
-import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
-import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.CrackingConstModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
+import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;

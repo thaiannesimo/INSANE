@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.ui.rich.crosssection.model;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometricproperties.DomainDiscretizedGeometricProperties;
 import br.ufmg.dees.insane.util.geometricproperties.IGeometricPoint;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;

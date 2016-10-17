@@ -26,10 +26,10 @@
 
 package br.ufmg.dees.insane.model.bemmodel.element;
 
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.degeneration.BEMDegenerationForCSDA;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.degeneration.BEMDegenerationForCSDA;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;

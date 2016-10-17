@@ -24,14 +24,14 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialMedia.degeneration;
+package br.ufmg.dees.insane.materialmedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.BemAnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.material.SimoJuMaterial;
-import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.DamageLawExponentialForCSDA;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialForCSDA;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;

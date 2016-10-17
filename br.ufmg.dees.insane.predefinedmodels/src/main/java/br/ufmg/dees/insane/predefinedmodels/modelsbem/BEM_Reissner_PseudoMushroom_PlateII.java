@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 
 import br.ufmg.dees.insane.analysismodel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.fundamentalsolution.ReissnerMindlinPlate;
-import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;

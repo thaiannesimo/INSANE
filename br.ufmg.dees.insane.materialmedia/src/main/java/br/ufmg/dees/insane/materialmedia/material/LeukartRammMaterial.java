@@ -24,30 +24,30 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialMedia.material;
+package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.UCMMLFBiDissipativeModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.UCMMultipleLoadingFunction;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFICMBiDissipativeDamageModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFICMVolumetricDamageModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFICMVolumetricDeviatoricDamageModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMFixedSCAxisymmetricFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMFixedSCPlaneStrainFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMFixedSCPlaneStressFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMRotationalSCAxisymmetricFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMRotationalSCPlaneStrainFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMRotationalSCPlaneStressFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMThemodynamicalForceDamageModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFOCMPseudoRankine;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.SLFOCMSODamageDeBorstFilter;
-import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.Damageable;
-import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMMLFBiDissipativeModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMMultipleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFICMBiDissipativeDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFICMVolumetricDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFICMVolumetricDeviatoricDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMFixedSCAxisymmetricFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMFixedSCPlaneStrainFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMFixedSCPlaneStressFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMRotationalSCAxisymmetricFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMRotationalSCPlaneStrainFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMRotationalSCPlaneStressFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMThemodynamicalForceDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMPseudoRankine;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSODamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.io.Serializable;

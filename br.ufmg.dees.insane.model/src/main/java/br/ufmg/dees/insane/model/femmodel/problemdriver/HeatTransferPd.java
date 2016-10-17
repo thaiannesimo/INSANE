@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.femmodel.problemdriver;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.HeatTransferAM;
 import br.ufmg.dees.insane.analysismodel.HeatTransfer_Axisymmetric;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.AreaEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;

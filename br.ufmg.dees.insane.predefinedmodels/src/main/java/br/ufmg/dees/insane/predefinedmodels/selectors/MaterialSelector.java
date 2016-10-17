@@ -26,21 +26,21 @@
 
 package br.ufmg.dees.insane.predefinedmodels.selectors;
 
-import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
-import br.ufmg.dees.insane.materialMedia.material.FMBMCarreiraIngraffea;
-import br.ufmg.dees.insane.materialMedia.material.JuMaterial;
-import br.ufmg.dees.insane.materialMedia.material.LemaitreChabocheMaterial;
-import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
-import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
-import br.ufmg.dees.insane.materialMedia.material.SimoJuMaterial;
-import br.ufmg.dees.insane.materialMedia.material.VonMises;
-import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.DamageLawExponential;
-import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.DamageLawExponentialForCSDA;
-import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.HardeningLawExponential;
-import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.HardeningLawLinear;
-import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
+import br.ufmg.dees.insane.materialmedia.material.FMBMCarreiraIngraffea;
+import br.ufmg.dees.insane.materialmedia.material.JuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.LemaitreChabocheMaterial;
+import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.MazarsDamage;
+import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.VonMises;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialForCSDA;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawExponential;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinear;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver;
 import br.ufmg.dees.insane.solution.Solution;

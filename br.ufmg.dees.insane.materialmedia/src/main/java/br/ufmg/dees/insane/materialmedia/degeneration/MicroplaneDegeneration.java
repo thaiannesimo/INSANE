@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialMedia.degeneration;
+package br.ufmg.dees.insane.materialmedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.analysismodel.PolarPlaneStress;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.StretchPolarPlaneStress;
 import br.ufmg.dees.insane.continuouspointmodel.MicroplanePoint;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.MicroplaneConstModel;
-import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModel;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometricproperties.PrescribedGeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;

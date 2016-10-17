@@ -27,18 +27,18 @@
 package br.ufmg.dees.insane.persistence;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.materialMedia.material.Concrete;
-import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
-import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
-import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
-import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
-import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
-import br.ufmg.dees.insane.materialMedia.material.PolarMicroplaneDamage;
-import br.ufmg.dees.insane.materialMedia.material.PseudoRankineDamage;
-import br.ufmg.dees.insane.materialMedia.material.Steel;
-import br.ufmg.dees.insane.materialMedia.material.StretchPolarMicroplaneDamage;
+import br.ufmg.dees.insane.materialmedia.material.Concrete;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
+import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
+import br.ufmg.dees.insane.materialmedia.material.ExponentialDamage;
+import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
+import br.ufmg.dees.insane.materialmedia.material.MicroplaneMaterial;
+import br.ufmg.dees.insane.materialmedia.material.PolarMicroplaneDamage;
+import br.ufmg.dees.insane.materialmedia.material.PseudoRankineDamage;
+import br.ufmg.dees.insane.materialmedia.material.Steel;
+import br.ufmg.dees.insane.materialmedia.material.StretchPolarMicroplaneDamage;
 
 import org.apache.axiom.om.OMElement;
 

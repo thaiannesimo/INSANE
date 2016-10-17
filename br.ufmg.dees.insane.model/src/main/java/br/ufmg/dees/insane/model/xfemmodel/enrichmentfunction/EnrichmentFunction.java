@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.model.xfemmodel.enrichmentfunction;
 
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XFEMElementNode;

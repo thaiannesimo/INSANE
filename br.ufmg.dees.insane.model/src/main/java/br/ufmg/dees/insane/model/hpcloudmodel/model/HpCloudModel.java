@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.model.hpcloudmodel.model;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.HexahedralCell;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;

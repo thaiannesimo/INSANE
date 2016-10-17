@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.analysismodel.BemPlaneElasticity;
 import br.ufmg.dees.insane.fundamentalsolution.Kelvin2D;
 import br.ufmg.dees.insane.fundamentalsolution.Kelvin3D;
 import br.ufmg.dees.insane.fundamentalsolution.Potential2D;
-import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;

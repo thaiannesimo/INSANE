@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.persistence.documentation;
 
-import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 
 import java.util.ArrayList;
 import java.util.HashMap;

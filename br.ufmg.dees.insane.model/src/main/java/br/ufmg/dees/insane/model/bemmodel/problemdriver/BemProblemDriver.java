@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.bemmodel.problemdriver;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.BemAnalysisModel;
 import br.ufmg.dees.insane.fundamentalsolution.FundamentalSolution;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.integration.BemIntegrationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.integration.BemIntegrator;

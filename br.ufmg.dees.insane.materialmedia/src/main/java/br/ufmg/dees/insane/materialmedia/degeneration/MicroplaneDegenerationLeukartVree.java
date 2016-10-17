@@ -24,13 +24,13 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialMedia.degeneration;
+package br.ufmg.dees.insane.materialmedia.degeneration;
 
 import br.ufmg.dees.insane.continuouspointmodel.MicroplanePointLeukart;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.MicroplaneConstModelLeukart;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.MicroplaneConstModelLeukartVree;
-import br.ufmg.dees.insane.materialMedia.material.Leukart;
-import br.ufmg.dees.insane.materialMedia.materialpoint.MicroplaneMaterialPoint;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelLeukart;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelLeukartVree;
+import br.ufmg.dees.insane.materialmedia.material.Leukart;
+import br.ufmg.dees.insane.materialmedia.materialpoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;

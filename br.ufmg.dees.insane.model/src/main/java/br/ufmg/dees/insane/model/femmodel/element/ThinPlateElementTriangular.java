@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.model.femmodel.element;
 
-import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.util.extrapolation.TriangularLagrangeanExtrapolation2D;

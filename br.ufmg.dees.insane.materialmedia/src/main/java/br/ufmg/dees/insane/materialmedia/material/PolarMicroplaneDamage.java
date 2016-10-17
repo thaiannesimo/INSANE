@@ -24,13 +24,13 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialMedia.material;
+package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.MicroplaneConstModelMicropolar;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.MicroplaneConstModelMicropolarSimo;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.MicroplaneConstModelMicropolarVree;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelMicropolar;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelMicropolarSimo;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelMicropolarVree;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;

@@ -24,23 +24,23 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialMedia.material;
+package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.SCFDSecantEquilibrium;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.SCFDTangentEquilibrium;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.SCRDSecantEquilibrium;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.SCRDTangentEquilibrium;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.SmearedCrackingConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.UCMMultipleLoadingFunction;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMFixedSCAxisymmetricFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMFixedSCPlaneStrainFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMFixedSCPlaneStressFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMRotationalSCAxisymmetricFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMRotationalSCPlaneStrainFilter;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.MLFOCMRotationalSCPlaneStressFilter;
-import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.Damageable;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.SCFDSecantEquilibrium;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.SCFDTangentEquilibrium;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.SCRDSecantEquilibrium;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.SCRDTangentEquilibrium;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.SmearedCrackingConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMMultipleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMFixedSCAxisymmetricFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMFixedSCPlaneStrainFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMFixedSCPlaneStressFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMRotationalSCAxisymmetricFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMRotationalSCPlaneStrainFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMRotationalSCPlaneStressFilter;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;

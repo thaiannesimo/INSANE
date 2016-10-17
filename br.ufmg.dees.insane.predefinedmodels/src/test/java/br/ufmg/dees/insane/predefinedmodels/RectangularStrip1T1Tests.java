@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.predefinedmodels;
 
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemmodel.integration.BemIntegrationCriterionBeer;
 import br.ufmg.dees.insane.model.bemmodel.integration.BemRegularIntegrator;
 import br.ufmg.dees.insane.model.bemmodel.integration.Strongly2D3DGaoDavies;
