@@ -42,388 +42,394 @@ import java.util.List;
  */
 public class Vertex implements Serializable {
 
-	/**   */
-	private static final long serialVersionUID = 1L;
+  /**   */
+  private static final long serialVersionUID = 1L;
 
-	private String id;
-	private IPoint3d coords;
-	private HashMap<String, Object> values;
-	private ArrayList<String> keys;
-	private boolean isCtrlVertex = false;
-	private boolean isNotMovable = false;
-	private ArrayList<String> facesID;
-	private static final double TOLERANCE = 0.000000000001;
-	
-	/**
-	 * Default Constructor.
-	 */
-	public Vertex() {
-		this.values = new HashMap<String, Object>();
-		this.keys = new ArrayList<String>();
-		this.facesID = new ArrayList<String>();
-	}
+  private String id;
+  private IPoint3d coords;
+  private HashMap<String, Object> values;
+  private ArrayList<String> keys;
+  private boolean isCtrlVertex = false;
+  private boolean isNotMovable = false;
+  private ArrayList<String> facesID;
+  private static final double TOLERANCE = 0.000000000001;
 
-	/**
-	 * The constructor of this class.
-	 * @param id The vertex identification.
-	 * @param coords The coordinates of this vertex.
-	 */
-	public Vertex(String id, Object coords) {
-		this.id = id;
-		this.values = new HashMap<String, Object>();
-		this.keys = new ArrayList<String>();
-		this.coords = (IPoint3d) coords;
-	}
+  /**
+   * Default Constructor.
+   */
+  public Vertex() {
+    this.values = new HashMap<String, Object>();
+    this.keys = new ArrayList<String>();
+    this.facesID = new ArrayList<String>();
+  }
 
-	/** 
-	 * Returns a value of this vertex.
-	 * @param key The key of the value.
-	 * @return The vertex value.
-	 */
-	public Object getValue(String key) {
-		return this.values.get(key);
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param id The vertex identification.
+   * @param coords The coordinates of this vertex.
+   */
+  public Vertex(String id, Object coords) {
+    this.id = id;
+    this.values = new HashMap<String, Object>();
+    this.keys = new ArrayList<String>();
+    this.coords = (IPoint3d) coords;
+  }
 
-	/**
-	 * The method set a value at a key of the vertex values.
-	 * @param key The key of the value.
-	 * @param value The value.
-	 */
-	public void setValue(String key, Object value) {
-		if (!this.keys.contains(key)) {
-			this.keys.add(key);
-		}
-		this.values.put(key, value);
-	}
+  /**
+   * Returns a value of this vertex.
+   * 
+   * @param key The key of the value.
+   * @return The vertex value.
+   */
+  public Object getValue(String key) {
+    return this.values.get(key);
+  }
 
-	/**
-	 * @return Returns the id.
-	 */
-	public String getId() {
-		return id;
-	}
+  /**
+   * The method set a value at a key of the vertex values.
+   * 
+   * @param key The key of the value.
+   * @param value The value.
+   */
+  public void setValue(String key, Object value) {
+    if (!this.keys.contains(key)) {
+      this.keys.add(key);
+    }
+    this.values.put(key, value);
+  }
 
-	/**
-	 * @param id The id to set.
-	 */
-	public void setId(String id) {
-		this.id = id;
-	}
+  /**
+   * @return Returns the id.
+   */
+  public String getId() {
+    return id;
+  }
 
-	/**
-	 * Returns true if the node has the point values for the key.
-	 * 
-	 * @param key The key of the point values.
-	 * @return True if the node has the point values for the key.
-	 */
-	public boolean valuesContainsKey(String key) {
-		return this.values.containsKey(key);
-	}
+  /**
+   * @param id The id to set.
+   */
+  public void setId(String id) {
+    this.id = id;
+  }
 
-	/**
-	 * The method return the values.
-	 * 
-	 * @return Returns The values.
-	 */
-	public HashMap<String, Object> getValues() {
-		return this.values;
-	}
+  /**
+   * Returns true if the node has the point values for the key.
+   * 
+   * @param key The key of the point values.
+   * @return True if the node has the point values for the key.
+   */
+  public boolean valuesContainsKey(String key) {
+    return this.values.containsKey(key);
+  }
 
-	/**
-	 * The method return the coords.
-	 * 
-	 * @return Returns The coords.
-	 */
-	public IPoint3d getCoords() {
-		return coords;
-	}
+  /**
+   * The method return the values.
+   * 
+   * @return Returns The values.
+   */
+  public HashMap<String, Object> getValues() {
+    return this.values;
+  }
 
-	/**
-	 * The method set the field coords from the parameter coords.
-	 * 
-	 * @param coords The coords to set.
-	 */
-	public void setCoords(IPoint3d coords) {
-		this.coords = coords;
-	}
+  /**
+   * The method return the coords.
+   * 
+   * @return Returns The coords.
+   */
+  public IPoint3d getCoords() {
+    return coords;
+  }
 
-	/**
-	 * The method set the field coords from the parameter coords.
-	 * 
-	 * @param coords The coords to set.
-	 */
-	public void setCoords(double[] coords) {
-		this.coords = new IPoint3d(coords);
-	}
+  /**
+   * The method set the field coords from the parameter coords.
+   * 
+   * @param coords The coords to set.
+   */
+  public void setCoords(IPoint3d coords) {
+    this.coords = coords;
+  }
 
-	/**
-	 * Returns the keys of this vertex.
-	 * @return The keys of this vertex.
-	 */
-	public ArrayList<String> getKeys() {
-		return keys;
-	}
+  /**
+   * The method set the field coords from the parameter coords.
+   * 
+   * @param coords The coords to set.
+   */
+  public void setCoords(double[] coords) {
+    this.coords = new IPoint3d(coords);
+  }
 
-	/**
-	 * @param keys The keys to set.
-	 */
-	public void setKeys(ArrayList<String> keys) {
-		this.keys = keys;
-	}
+  /**
+   * Returns the keys of this vertex.
+   * 
+   * @return The keys of this vertex.
+   */
+  public ArrayList<String> getKeys() {
+    return keys;
+  }
 
-	/**
-	 * @param values The values of this vertex.
-	 */
-	public void setValues(HashMap<String, Object> values) {
-		this.values = values;
-	}
+  /**
+   * @param keys The keys to set.
+   */
+  public void setKeys(ArrayList<String> keys) {
+    this.keys = keys;
+  }
 
-	/**
-	 * Return the isCtrlVertex.
-	 * @return the isCtrlVertex
-	 */
-	public boolean isCtrlVertex() {
-		return isCtrlVertex;
-	}
+  /**
+   * @param values The values of this vertex.
+   */
+  public void setValues(HashMap<String, Object> values) {
+    this.values = values;
+  }
 
-	/**
-	 * @param isCtrlVertex the isCtrlVertex to set
-	 */
-	public void setCtrlVertex(boolean isCtrlVertex) {
-		this.isCtrlVertex = isCtrlVertex;
-	}
+  /**
+   * Return the isCtrlVertex.
+   * 
+   * @return the isCtrlVertex
+   */
+  public boolean isCtrlVertex() {
+    return isCtrlVertex;
+  }
 
-	/**
-	 * Return the isNotMovable.
-	 * @return the isNotMovable
-	 */
-	public boolean isNotMovable() {
-		return isNotMovable;
-	}
+  /**
+   * @param isCtrlVertex the isCtrlVertex to set
+   */
+  public void setCtrlVertex(boolean isCtrlVertex) {
+    this.isCtrlVertex = isCtrlVertex;
+  }
 
-	/**
-	 * @param isNotMovable the isNotMovable to set
-	 */
-	public void setNotMovable(boolean isNotMovable) {
-		this.isNotMovable = isNotMovable;
-	}
+  /**
+   * Return the isNotMovable.
+   * 
+   * @return the isNotMovable
+   */
+  public boolean isNotMovable() {
+    return isNotMovable;
+  }
 
-	/**
-	 * Return the ArrayList<String>.
-	 * @return the facesID the ArrayList<String>.
-	 */
-	public ArrayList<String> getFacesID() {
-		return facesID;
-	}
+  /**
+   * @param isNotMovable the isNotMovable to set
+   */
+  public void setNotMovable(boolean isNotMovable) {
+    this.isNotMovable = isNotMovable;
+  }
 
-	/**
-	 * Set the ArrayList<String> to facesID.
-	 * @param facesID the facesID to set
-	 */
-	public void setFacesID(ArrayList<String> facesID) {
-		this.facesID = facesID;
-	}
+  /**
+   * Return the ArrayList<String>.
+   * 
+   * @return the facesID the ArrayList<String>.
+   */
+  public ArrayList<String> getFacesID() {
+    return facesID;
+  }
 
-	/**
-	 * Analyzes if two edges (connected by a common vertex) form a convex or a non convex corner, 
-	 * following the counterclockwise definition (Node A, Node B then Node C).  If the counterclockwise deflection is positive, 
-	 * the corner is convex.  Otherwise, it is non convex.
-	 * @param edgeI The first edge following the counterclockwise definition
-	 * @param edgeF The second edge following the counterclockwise definition
-	 * @return True if the corner is non convex.  False otherwise.
-	 */
-	public static boolean isNonConvexCorner(Edge edgeI, Edge edgeF) {
-		boolean result = false;
-		Vertex verticeA = new Vertex();
-		Vertex verticeB = new Vertex(); 
-		Vertex verticeC = new Vertex();
-		double angle = 0.0;
-		double dx = 0.0;
-		double dy = 0.0;
+  /**
+   * Set the ArrayList<String> to facesID.
+   * 
+   * @param facesID the facesID to set
+   */
+  public void setFacesID(ArrayList<String> facesID) {
+    this.facesID = facesID;
+  }
 
-		if (edgeF.getVStart().getId().equalsIgnoreCase(edgeI.getVStart().getId())) {
-			verticeA = edgeI.getVEnd();
-			verticeB = edgeF.getVStart();
-			verticeC = edgeF.getVEnd();
-		}
-		if (edgeF.getVStart().getId().equalsIgnoreCase(edgeI.getVEnd().getId())) {
-			verticeA = edgeI.getVStart();
-			verticeB = edgeF.getVStart();
-			verticeC = edgeF.getVEnd();
-		}
-		if (edgeF.getVEnd().getId().equalsIgnoreCase(edgeI.getVEnd().getId())) {
-			verticeA = edgeI.getVStart();
-			verticeB = edgeF.getVEnd();
-			verticeC = edgeF.getVStart();
-		}
-		if (edgeF.getVEnd().getId().equalsIgnoreCase(edgeI.getVStart().getId())) {
-			verticeA = edgeI.getVEnd();
-			verticeB = edgeF.getVEnd();
-			verticeC = edgeF.getVStart();
-		}
+  /**
+   * Analyzes if two edges (connected by a common vertex) form a convex or a non
+   * convex corner, following the counterclockwise definition (Node A, Node B
+   * then Node C). If the counterclockwise deflection is positive, the corner is
+   * convex. Otherwise, it is non convex.
+   * 
+   * @param edgeI The first edge following the counterclockwise definition
+   * @param edgeF The second edge following the counterclockwise definition
+   * @return True if the corner is non convex. False otherwise.
+   */
+  public static boolean isNonConvexCorner(Edge edgeI, Edge edgeF) {
+    boolean result = false;
+    Vertex verticeA = new Vertex();
+    Vertex verticeB = new Vertex();
+    Vertex verticeC = new Vertex();
+    double angle = 0.0;
+    double dx = 0.0;
+    double dy = 0.0;
 
-		dx = (verticeB.getCoords().getX() - verticeA.getCoords().getX());
-		dy = (verticeB.getCoords().getY() - verticeA.getCoords().getY());
+    if (edgeF.getVStart().getId().equalsIgnoreCase(edgeI.getVStart().getId())) {
+      verticeA = edgeI.getVEnd();
+      verticeB = edgeF.getVStart();
+      verticeC = edgeF.getVEnd();
+    }
+    if (edgeF.getVStart().getId().equalsIgnoreCase(edgeI.getVEnd().getId())) {
+      verticeA = edgeI.getVStart();
+      verticeB = edgeF.getVStart();
+      verticeC = edgeF.getVEnd();
+    }
+    if (edgeF.getVEnd().getId().equalsIgnoreCase(edgeI.getVEnd().getId())) {
+      verticeA = edgeI.getVStart();
+      verticeB = edgeF.getVEnd();
+      verticeC = edgeF.getVStart();
+    }
+    if (edgeF.getVEnd().getId().equalsIgnoreCase(edgeI.getVStart().getId())) {
+      verticeA = edgeI.getVEnd();
+      verticeB = edgeF.getVEnd();
+      verticeC = edgeF.getVStart();
+    }
 
-		angle = Math.acos(dx / Math.sqrt(dx * dx + dy * dy));
+    dx = (verticeB.getCoords().getX() - verticeA.getCoords().getX());
+    dy = (verticeB.getCoords().getY() - verticeA.getCoords().getY());
 
-		if (dy < 0) {
-			angle = 2 * Math.PI - angle;
-		}
+    angle = Math.acos(dx / Math.sqrt(dx * dx + dy * dy));
 
-		dx = (verticeC.getCoords().getX() - verticeB.getCoords().getX());
-		dy = (verticeC.getCoords().getY() - verticeB.getCoords().getY());
+    if (dy < 0) {
+      angle = 2 * Math.PI - angle;
+    }
 
-		dy = -1 * Math.sin(angle) * dx + Math.cos(angle) * dy;
+    dx = (verticeC.getCoords().getX() - verticeB.getCoords().getX());
+    dy = (verticeC.getCoords().getY() - verticeB.getCoords().getY());
 
-		if (Math.abs(dy) <= TOLERANCE) {
-			dy = 0.0;
-		}
-		
-		if (dy < 0.0) { 
-			result = true;
-		}
-		return result;
-	}
+    dy = -1 * Math.sin(angle) * dx + Math.cos(angle) * dy;
 
-	/**
-	 * Analyzes if this vertex is inside a closed polygonal.  
-	 * It doesn't matter if the polygonal is counter or clockwise, 
-	 * but the vertices of the polygonal must be in sequence and 
-	 * forming a closed polygonal.  It doesn't matter if the polygonal
-	 * is convex or non convex, but if there is a hole into the 
-	 * polygonal this method must be reviewed. 
-	 * By Breno Faria.
-	 * @param polygonal The sequenced closed polygonal.
-	 * @return true if the vertex is inside the polygonal.  False otherwise.
-	 */
-	public boolean isInside(List<Edge> polygonal) {
-		boolean isInside = true;
-		double totalAngle = 0.0;
-		double teta = 0.0;
-		for (int i = 0; i < polygonal.size(); ++i) {			
-			double x1 = polygonal.get(i).getVStart().getCoords().getX() - this.getCoords().getX();
-			double y1 = polygonal.get(i).getVStart().getCoords().getY() - this.getCoords().getY();
-			double x2 = polygonal.get(i).getVEnd().getCoords().getX() - this.getCoords().getX();
-			double y2 = polygonal.get(i).getVEnd().getCoords().getY() - this.getCoords().getY();
+    if (Math.abs(dy) <= TOLERANCE) {
+      dy = 0.0;
+    }
 
-			if ((x1 * x1 + y1 * y1) * (x2 * x2 + y2 * y2) == 0) {
-				teta = 0.0;
-			} else {
-				teta = Math.acos((x1 * x2 + y1 * y2) / (Math.sqrt(x1 * x1 + y1 * y1) * Math.sqrt(x2 * x2 + y2 * y2)));
-				if ((x1 * y2) - (x2 * y1) < 0) {
-					teta = (-1) * teta;
-				}
-			}
+    if (dy < 0.0) {
+      result = true;
+    }
+    return result;
+  }
 
-			totalAngle = totalAngle + teta;
-		}
-		
-		totalAngle = Math.abs(totalAngle);
+  /**
+   * Analyzes if this vertex is inside a closed polygonal. It doesn't matter if
+   * the polygonal is counter or clockwise, but the vertices of the polygonal
+   * must be in sequence and forming a closed polygonal. It doesn't matter if
+   * the polygonal is convex or non convex, but if there is a hole into the
+   * polygonal this method must be reviewed. By Breno Faria.
+   * 
+   * @param polygonal The sequenced closed polygonal.
+   * @return true if the vertex is inside the polygonal. False otherwise.
+   */
+  public boolean isInside(List<Edge> polygonal) {
+    boolean isInside = true;
+    double totalAngle = 0.0;
+    double teta = 0.0;
+    for (int i = 0; i < polygonal.size(); ++i) {
+      double x1 = polygonal.get(i).getVStart().getCoords().getX() - this.getCoords().getX();
+      double y1 = polygonal.get(i).getVStart().getCoords().getY() - this.getCoords().getY();
+      double x2 = polygonal.get(i).getVEnd().getCoords().getX() - this.getCoords().getX();
+      double y2 = polygonal.get(i).getVEnd().getCoords().getY() - this.getCoords().getY();
 
-		if (Math.abs(totalAngle - 2 * Math.PI) > TOLERANCE) {
-			isInside = false;
-		}
+      if ((x1 * x1 + y1 * y1) * (x2 * x2 + y2 * y2) == 0) {
+        teta = 0.0;
+      } else {
+        teta = Math.acos((x1 * x2 + y1 * y2) / (Math.sqrt(x1 * x1 + y1 * y1) * Math.sqrt(x2 * x2 + y2 * y2)));
+        if ((x1 * y2) - (x2 * y1) < 0) {
+          teta = (-1) * teta;
+        }
+      }
 
-		return isInside;
-	}
+      totalAngle = totalAngle + teta;
+    }
 
-	
-	/**
-	 * Analyzes if this vertex is inside a closed polygonal.  
-	 * It doesn't matter if the polygonal is counter or clockwise, 
-	 * but the vertices of the polygonal must be in sequence and 
-	 * forming a closed polygonal.  It doesn't matter if the polygonal
-	 * is convex or non convex, but if there is a hole into the 
-	 * polygonal this method must be reviewed. 
-	 * By Breno Faria.
-	 * @param polygonal The sequenced closed polygonal.
-	 * @param tol tolerance
-	 * @return true if the vertex is inside the polygonal.  False otherwise.
-	 */
-	public boolean isInsidePoints(List<Vertex> polygonal, double tol) {
-		boolean isInside = true;
-		double totalAngle = 0.0;
-		double teta = 0.0;
-		for (int i = 0; i < polygonal.size(); ++i) {
-			double x1, y1, x2, y2;
-			if (i != (polygonal.size() - 1)) {
-				x1 = polygonal.get(i).getCoords().getX() - this.getCoords().getX();
-				y1 = polygonal.get(i).getCoords().getY() - this.getCoords().getY();
-				x2 = polygonal.get(i + 1).getCoords().getX() - this.getCoords().getX();
-				y2 = polygonal.get(i + 1).getCoords().getY() - this.getCoords().getY();
-			} else {
-				x1 = polygonal.get(i).getCoords().getX() - this.getCoords().getX();
-				y1 = polygonal.get(i).getCoords().getY() - this.getCoords().getY();
-				x2 = polygonal.get(0).getCoords().getX() - this.getCoords().getX();
-				y2 = polygonal.get(0).getCoords().getY() - this.getCoords().getY();
-			}
-			
+    totalAngle = Math.abs(totalAngle);
 
-			if ((x1 * x1 + y1 * y1) * (x2 * x2 + y2 * y2) == 0) {
-				teta = 0.0;
-			} else {
-				teta = Math.acos((x1 * x2 + y1 * y2) / (Math.sqrt(x1 * x1 + y1 * y1) * Math.sqrt(x2 * x2 + y2 * y2)));
-				if ((x1 * y2) - (x2 * y1) < 0) {
-					teta = (-1) * teta;
-				}
-			}
+    if (Math.abs(totalAngle - 2 * Math.PI) > TOLERANCE) {
+      isInside = false;
+    }
 
-			totalAngle = totalAngle + teta;
-		}
-		
-		totalAngle = Math.abs(totalAngle);
+    return isInside;
+  }
 
-		if (Math.abs(totalAngle - 2 * Math.PI) > tol) {
-			isInside = false;
-		}
+  /**
+   * Analyzes if this vertex is inside a closed polygonal. It doesn't matter if
+   * the polygonal is counter or clockwise, but the vertices of the polygonal
+   * must be in sequence and forming a closed polygonal. It doesn't matter if
+   * the polygonal is convex or non convex, but if there is a hole into the
+   * polygonal this method must be reviewed. By Breno Faria.
+   * 
+   * @param polygonal The sequenced closed polygonal.
+   * @param tol tolerance
+   * @return true if the vertex is inside the polygonal. False otherwise.
+   */
+  public boolean isInsidePoints(List<Vertex> polygonal, double tol) {
+    boolean isInside = true;
+    double totalAngle = 0.0;
+    double teta = 0.0;
+    for (int i = 0; i < polygonal.size(); ++i) {
+      double x1, y1, x2, y2;
+      if (i != (polygonal.size() - 1)) {
+        x1 = polygonal.get(i).getCoords().getX() - this.getCoords().getX();
+        y1 = polygonal.get(i).getCoords().getY() - this.getCoords().getY();
+        x2 = polygonal.get(i + 1).getCoords().getX() - this.getCoords().getX();
+        y2 = polygonal.get(i + 1).getCoords().getY() - this.getCoords().getY();
+      } else {
+        x1 = polygonal.get(i).getCoords().getX() - this.getCoords().getX();
+        y1 = polygonal.get(i).getCoords().getY() - this.getCoords().getY();
+        x2 = polygonal.get(0).getCoords().getX() - this.getCoords().getX();
+        y2 = polygonal.get(0).getCoords().getY() - this.getCoords().getY();
+      }
 
-		return isInside;
-	}
+      if ((x1 * x1 + y1 * y1) * (x2 * x2 + y2 * y2) == 0) {
+        teta = 0.0;
+      } else {
+        teta = Math.acos((x1 * x2 + y1 * y2) / (Math.sqrt(x1 * x1 + y1 * y1) * Math.sqrt(x2 * x2 + y2 * y2)));
+        if ((x1 * y2) - (x2 * y1) < 0) {
+          teta = (-1) * teta;
+        }
+      }
 
-	
-	// Mudanca do original.
-	/**
-	 * Verifies if two vertices have the same coordinates (with a 1e-12
-	 * tolerance).
-	 * 
-	 * @param v
-	 *            The vertex to be compared with the one that calls the method.
-	 * @return true if the coordinates of the two vertices are the same. False
-	 *         otherwise.
-	 */
-	public boolean isTheSame(Vertex v) {
+      totalAngle = totalAngle + teta;
+    }
 
-		boolean isTheSame = false;
-		double dx = this.getCoords().getX() - v.getCoords().getX();
-		double dy = this.getCoords().getY() - v.getCoords().getY();
-		double dz = this.getCoords().getZ() - v.getCoords().getZ();
+    totalAngle = Math.abs(totalAngle);
 
-		if (Math.abs(dx) < 0.000000000001 && Math.abs(dy) < 0.000000000001 && Math.abs(dz) < 0.000000000001) {
-			isTheSame = true;
-		} else {
-			isTheSame = false;
-		}
+    if (Math.abs(totalAngle - 2 * Math.PI) > tol) {
+      isInside = false;
+    }
 
-		return isTheSame;
-	}
-	
-	/** The method receives a vertex and calculates the distance between
-	 * this vertex and the vertex object that calls this method.
-	 * @param vertex The vertex with respect to which the distance is calculated
-	 * @return dist The calculated distance
-	 */
-	
-	public double distanceTo(Vertex vertex) {
-		
-		IPoint3d p1 = this.getCoords();
-		IPoint3d p2 = vertex.getCoords();
-		
-		double distX = Math.sqrt((p1.getX() - p2.getX()) * (p1.getX() - p2.getX()));
-		double distY = Math.sqrt((p1.getY() - p2.getY()) * (p1.getY() - p2.getY()));
-		double distZ = Math.sqrt((p1.getZ() - p2.getZ()) * (p1.getZ() - p2.getZ()));
-		double dist = Math.sqrt(distX * distX + distY * distY + distZ * distZ);
-		
-		return dist;	
-	}
+    return isInside;
+  }
+
+  // Mudanca do original.
+  /**
+   * Verifies if two vertices have the same coordinates (with a 1e-12
+   * tolerance).
+   * 
+   * @param v The vertex to be compared with the one that calls the method.
+   * @return true if the coordinates of the two vertices are the same. False
+   *         otherwise.
+   */
+  public boolean isTheSame(Vertex v) {
+
+    boolean isTheSame = false;
+    double dx = this.getCoords().getX() - v.getCoords().getX();
+    double dy = this.getCoords().getY() - v.getCoords().getY();
+    double dz = this.getCoords().getZ() - v.getCoords().getZ();
+
+    if (Math.abs(dx) < 0.000000000001 && Math.abs(dy) < 0.000000000001 && Math.abs(dz) < 0.000000000001) {
+      isTheSame = true;
+    } else {
+      isTheSame = false;
+    }
+
+    return isTheSame;
+  }
+
+  /**
+   * The method receives a vertex and calculates the distance between this
+   * vertex and the vertex object that calls this method.
+   * 
+   * @param vertex The vertex with respect to which the distance is calculated
+   * @return dist The calculated distance
+   */
+
+  public double distanceTo(Vertex vertex) {
+
+    IPoint3d p1 = this.getCoords();
+    IPoint3d p2 = vertex.getCoords();
+
+    double distX = Math.sqrt((p1.getX() - p2.getX()) * (p1.getX() - p2.getX()));
+    double distY = Math.sqrt((p1.getY() - p2.getY()) * (p1.getY() - p2.getY()));
+    double distZ = Math.sqrt((p1.getZ() - p2.getZ()) * (p1.getZ() - p2.getZ()));
+    double dist = Math.sqrt(distX * distX + distY * distY + distZ * distZ);
+
+    return dist;
+  }
 }

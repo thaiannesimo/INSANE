@@ -33,16 +33,16 @@ import java.io.Serializable;
 
 /**
  * This class represents projections.
+ * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
 public abstract class Projection extends GeoTransform implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	
-	/** {@inheritDoc} */
-	@Override
-	public abstract IMatrix getMatrix();
+  /** {@inheritDoc} */
+  @Override
+  public abstract IMatrix getMatrix();
 
 } // end of this class

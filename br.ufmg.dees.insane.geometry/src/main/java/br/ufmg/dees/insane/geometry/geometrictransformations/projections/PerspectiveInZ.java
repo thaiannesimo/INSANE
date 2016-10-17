@@ -32,53 +32,59 @@ import java.io.Serializable;
 
 /**
  * The class represents a perspective projections in z.
+ * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1
  */
 public class PerspectiveInZ extends Perspective implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private double fz;
+  private double fz;
 
-	/**
-	 * The Constructor method for this class.
-	 */
-	public PerspectiveInZ() {
+  /**
+   * The Constructor method for this class.
+   */
+  public PerspectiveInZ() {
 
-	}
+  }
 
-	/**
-	 * The Constructor method for this class.
-	 * @param fz The fz factor.
-	 */
-	public PerspectiveInZ(double fz) {
-		this.fz = fz;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param fz The fz factor.
+   */
+  public PerspectiveInZ(double fz) {
+    this.fz = fz;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getMatrix() {
-		IMatrix t = new IMatrix(4, 4);
-		t.setElement(0, 0, 1.0);
-		t.setElement(1, 1, 1.0);
-		t.setElement(2, 3, -1.0 / fz);
-		t.setElement(3, 3, 1.0);
-		return t;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getMatrix() {
+    IMatrix t = new IMatrix(4, 4);
+    t.setElement(0, 0, 1.0);
+    t.setElement(1, 1, 1.0);
+    t.setElement(2, 3, -1.0 / fz);
+    t.setElement(3, 3, 1.0);
+    return t;
+  }
 
-	/**The method return the getFz.
-	 * @return the fz
-	 */
-	public double getFz() {
-		return fz;
-	}
+  /**
+   * The method return the getFz.
+   * 
+   * @return the fz
+   */
+  public double getFz() {
+    return fz;
+  }
 
-	/**The method sets the double.
-	 * @param fz the fz to set
-	 */
-	public void setFz(double fz) {
-		this.fz = fz;
-	}
-	
-} //end of this class
+  /**
+   * The method sets the double.
+   * 
+   * @param fz the fz to set
+   */
+  public void setFz(double fz) {
+    this.fz = fz;
+  }
+
+} // end of this class

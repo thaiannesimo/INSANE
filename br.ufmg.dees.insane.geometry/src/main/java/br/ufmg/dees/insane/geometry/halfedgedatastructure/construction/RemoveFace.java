@@ -30,28 +30,30 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 
 /**
  * This class remove a face.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 15 out 2008
  */
 public class RemoveFace {
 
-	private HalfEdgeDataStructure dataStructure;
-			
-	/**
-	 * This class constructor.
-	 * @param dataStructure the half-edge data structure
-	 */
-	public RemoveFace(HalfEdgeDataStructure dataStructure) {
-		this.dataStructure = dataStructure;
-	
-	}
+  private HalfEdgeDataStructure dataStructure;
 
-	/**
-	 * Removes a face the planar subdivision by its id.
-	 * @param faceId the id of the face
-	 */
-	public void removeFace(String faceId) {
-		this.dataStructure.removeFace(faceId);
-	}
+  /**
+   * This class constructor.
+   * 
+   * @param dataStructure the half-edge data structure
+   */
+  public RemoveFace(HalfEdgeDataStructure dataStructure) {
+    this.dataStructure = dataStructure;
+
+  }
+
+  /**
+   * Removes a face the planar subdivision by its id.
+   * 
+   * @param faceId the id of the face
+   */
+  public void removeFace(String faceId) {
+    this.dataStructure.removeFace(faceId);
+  }
 }
-

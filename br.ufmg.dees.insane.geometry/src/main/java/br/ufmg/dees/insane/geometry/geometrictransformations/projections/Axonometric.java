@@ -31,75 +31,81 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import java.io.Serializable;
 
 /**
- * The class represents the parallel projections axonometrics.
- *  of a geometric form in a plane
+ * The class represents the parallel projections axonometrics. of a geometric
+ * form in a plane
  * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
 public class Axonometric extends Orthographics implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	private double angle1;
-	private double angle2;
+  private static final long serialVersionUID = 1L;
+  private double angle1;
+  private double angle2;
 
-	/** 
-	 * The constructor.
-	 * @param angle1 The first angle
-	 * @param angle2 The second angle
-	 * 
-	 */
-	public Axonometric(double angle1, double angle2) {
-		this.angle1 = angle1;
-		this.angle2 = angle2;
-	}
+  /**
+   * The constructor.
+   * 
+   * @param angle1 The first angle
+   * @param angle2 The second angle
+   * 
+   */
+  public Axonometric(double angle1, double angle2) {
+    this.angle1 = angle1;
+    this.angle2 = angle2;
+  }
 
-	/**
-	 * @return t the matrix of a axonometric projection
-	 */
-	@Override
-	public IMatrix getMatrix() {
-		IMatrix t = new IMatrix(4, 4);
-		t.setElement(0, 0, Math.cos(Math.toRadians(angle1)));
-		t.setElement(0, 1, Math.sin(Math.toRadians(angle1)) * Math.sin(Math.toRadians(angle2)));
-		t.setElement(1, 1, Math.cos(Math.toRadians(angle2)));
-		t.setElement(2, 0, Math.sin(Math.toRadians(angle1)));
-		t.setElement(2, 2, 1.0);
-		t.setElement(2, 1, -Math.cos(Math.toRadians(angle1)) * Math.sin(Math.toRadians(angle2)));
-		t.setElement(3, 3, 1.0);
+  /**
+   * @return t the matrix of a axonometric projection
+   */
+  @Override
+  public IMatrix getMatrix() {
+    IMatrix t = new IMatrix(4, 4);
+    t.setElement(0, 0, Math.cos(Math.toRadians(angle1)));
+    t.setElement(0, 1, Math.sin(Math.toRadians(angle1)) * Math.sin(Math.toRadians(angle2)));
+    t.setElement(1, 1, Math.cos(Math.toRadians(angle2)));
+    t.setElement(2, 0, Math.sin(Math.toRadians(angle1)));
+    t.setElement(2, 2, 1.0);
+    t.setElement(2, 1, -Math.cos(Math.toRadians(angle1)) * Math.sin(Math.toRadians(angle2)));
+    t.setElement(3, 3, 1.0);
 
-		return t;
-	}
+    return t;
+  }
 
-	/**The method return the getAngle1.
-	 * @return the angle1
-	 */
-	public double getAngle1() {
-		return angle1;
-	}
+  /**
+   * The method return the getAngle1.
+   * 
+   * @return the angle1
+   */
+  public double getAngle1() {
+    return angle1;
+  }
 
-	/**The method sets the double.
-	 * @param angle1 the angle1 to set
-	 */
-	public void setAngle1(double angle1) {
-		this.angle1 = angle1;
-	}
+  /**
+   * The method sets the double.
+   * 
+   * @param angle1 the angle1 to set
+   */
+  public void setAngle1(double angle1) {
+    this.angle1 = angle1;
+  }
 
-	/**The method return the getAngle2.
-	 * @return the angle2
-	 */
-	public double getAngle2() {
-		return angle2;
-	}
+  /**
+   * The method return the getAngle2.
+   * 
+   * @return the angle2
+   */
+  public double getAngle2() {
+    return angle2;
+  }
 
-	/**The method sets the double.
-	 * @param angle2 the angle2 to set
-	 */
-	public void setAngle2(double angle2) {
-		this.angle2 = angle2;
-	}
+  /**
+   * The method sets the double.
+   * 
+   * @param angle2 the angle2 to set
+   */
+  public void setAngle2(double angle2) {
+    this.angle2 = angle2;
+  }
 
-	
-
-	
-} //end of this class
+} // end of this class

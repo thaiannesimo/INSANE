@@ -32,50 +32,53 @@ import java.io.Serializable;
 
 /**
  * The class represents a perspective projections in y.
+ * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1
  */
 public class PerspectiveInY extends Perspective implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private double fy;
+  private double fy;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param fy The factor fy.
-	 */
-	public PerspectiveInY(double fy) {
-		this.fy = fy;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param fy The factor fy.
+   */
+  public PerspectiveInY(double fy) {
+    this.fy = fy;
+  }
 
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getMatrix() {
+    IMatrix t = new IMatrix(4, 4);
+    t.setElement(0, 0, 1.0);
+    t.setElement(1, 3, -1.0 / fy);
+    t.setElement(2, 2, 1.0);
+    t.setElement(3, 3, 1.0);
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getMatrix() {
-		IMatrix t = new IMatrix(4, 4);
-		t.setElement(0, 0, 1.0);
-		t.setElement(1, 3, -1.0 / fy);
-		t.setElement(2, 2, 1.0);
-		t.setElement(3, 3, 1.0);
+    return t;
+  }
 
-		return t;
-	}
+  /**
+   * The method return the getFy.
+   * 
+   * @return the fy
+   */
+  public double getFy() {
+    return fy;
+  }
 
+  /**
+   * The method sets the double.
+   * 
+   * @param fy the fy to set
+   */
+  public void setFy(double fy) {
+    this.fy = fy;
+  }
 
-	/**The method return the getFy.
-	 * @return the fy
-	 */
-	public double getFy() {
-		return fy;
-	}
-
-
-	/**The method sets the double.
-	 * @param fy the fy to set
-	 */
-	public void setFy(double fy) {
-		this.fy = fy;
-	}
-	
-} //end of this class
+} // end of this class

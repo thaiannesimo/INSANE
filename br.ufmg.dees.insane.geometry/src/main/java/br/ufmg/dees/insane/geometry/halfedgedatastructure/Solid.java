@@ -39,166 +39,173 @@ import java.util.LinkedList;
  */
 public class Solid implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	private LinkedList<Face> facesList = new LinkedList<Face>();
-	private LinkedList<Edge> edgesList = new LinkedList<Edge>();
-	private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
-	private LinkedList<Vertex> ctrlPtsList = new LinkedList<Vertex>();
-	
-	private HashMap<String, Object> values;
-	private ArrayList<String> keys;
-	
-	private String id;
+  private static final long serialVersionUID = 1L;
+  private LinkedList<Face> facesList = new LinkedList<Face>();
+  private LinkedList<Edge> edgesList = new LinkedList<Edge>();
+  private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+  private LinkedList<Vertex> ctrlPtsList = new LinkedList<Vertex>();
 
-	/**
-	 * The constructor of this class.
-	 */
-	public Solid() {
-		this.values = new HashMap<String, Object>();
-		this.keys = new ArrayList<String>();
-	}
+  private HashMap<String, Object> values;
+  private ArrayList<String> keys;
 
-	/**
-	 * The constructor of this class.
-	 * @param id The planar subdivison identification.
-	 */
-	public Solid(String id) {
-		this.id = id;
-		this.values = new HashMap<String, Object>();
-		this.keys = new ArrayList<String>();
-	}
+  private String id;
 
-	/**
-	 * @return Returns the edgeList.
-	 */
-	public LinkedList<Edge> getEdgesList() {
-		return edgesList;
-	}
+  /**
+   * The constructor of this class.
+   */
+  public Solid() {
+    this.values = new HashMap<String, Object>();
+    this.keys = new ArrayList<String>();
+  }
 
-	/**
-	 * @param edgeList The edgeList to set.
-	 */
-	public void setEdgeList(LinkedList<Edge> edgeList) {
-		this.edgesList = edgeList;
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param id The planar subdivison identification.
+   */
+  public Solid(String id) {
+    this.id = id;
+    this.values = new HashMap<String, Object>();
+    this.keys = new ArrayList<String>();
+  }
 
-	/**
-	 * @return Returns the id.
-	 */
-	public String getId() {
-		return id;
-	}
+  /**
+   * @return Returns the edgeList.
+   */
+  public LinkedList<Edge> getEdgesList() {
+    return edgesList;
+  }
 
-	/**
-	 * @param id The id to set.
-	 */
-	public void setId(String id) {
-		this.id = id;
-	}
+  /**
+   * @param edgeList The edgeList to set.
+   */
+  public void setEdgeList(LinkedList<Edge> edgeList) {
+    this.edgesList = edgeList;
+  }
 
-	/** 
-	 * Returns a value of this face.
-	 * @param key The key of the value.
-	 * @return The face value.
-	 */
-	public Object getValue(String key) {
-		return this.values.get(key);
-	}
+  /**
+   * @return Returns the id.
+   */
+  public String getId() {
+    return id;
+  }
 
-	/**
-	 * The method set a value at a key of the face values.
-	 * @param key The key of the value.
-	 * @param value The value.
-	 */
-	public void setValue(String key, Object value) {
-		if (!this.keys.contains(key)) {
-			this.keys.add(key);
-		}
-		this.values.put(key, value);
-	}
+  /**
+   * @param id The id to set.
+   */
+  public void setId(String id) {
+    this.id = id;
+  }
 
-	/**
-	 * Returns true if the node has the point values for the key.
-	 * 
-	 * @param key The key of the point values.
-	 * @return True if the node has the point values for the key.
-	 */
-	public boolean valuesContainsKey(String key) {
-		return this.values.containsKey(key);
-	}
+  /**
+   * Returns a value of this face.
+   * 
+   * @param key The key of the value.
+   * @return The face value.
+   */
+  public Object getValue(String key) {
+    return this.values.get(key);
+  }
 
-	/**
-	 * The method return the values.
-	 * 
-	 * @return Returns The values.
-	 */
-	public HashMap<String, Object> getValues() {
-		return this.values;
-	}
+  /**
+   * The method set a value at a key of the face values.
+   * 
+   * @param key The key of the value.
+   * @param value The value.
+   */
+  public void setValue(String key, Object value) {
+    if (!this.keys.contains(key)) {
+      this.keys.add(key);
+    }
+    this.values.put(key, value);
+  }
 
-	/**
-	 * Returns the keys of this face.
-	 * @return The keys of this face.
-	 */
-	public ArrayList<String> getKeys() {
-		return keys;
-	}
+  /**
+   * Returns true if the node has the point values for the key.
+   * 
+   * @param key The key of the point values.
+   * @return True if the node has the point values for the key.
+   */
+  public boolean valuesContainsKey(String key) {
+    return this.values.containsKey(key);
+  }
 
-	/**
-	 * @param keys The keys to set.
-	 */
-	public void setKeys(ArrayList<String> keys) {
-		this.keys = keys;
-	}
+  /**
+   * The method return the values.
+   * 
+   * @return Returns The values.
+   */
+  public HashMap<String, Object> getValues() {
+    return this.values;
+  }
 
-	/**The method sets the HashMap.
-	 * @param values the values to set
-	 */
-	public void setValues(HashMap<String, Object> values) {
-		this.values = values;
-	}
-	
-	/**
-	 * @return Returns the vertexList.
-	 */
-	public LinkedList<Vertex> getVerticesList() {
-		return verticesList;
-	}
+  /**
+   * Returns the keys of this face.
+   * 
+   * @return The keys of this face.
+   */
+  public ArrayList<String> getKeys() {
+    return keys;
+  }
 
-	/**
-	 * @param vertexList The vertexList to set.
-	 */
-	public void setVertexList(LinkedList<Vertex> vertexList) {
-		this.verticesList = vertexList;
-	}
-	
-	/**
-	 * Return the ctrlPtsList.
-	 * @return the ctrlPtsList
-	 */
-	public LinkedList<Vertex> getCtrlPtsList() {
-		return ctrlPtsList;
-	}
+  /**
+   * @param keys The keys to set.
+   */
+  public void setKeys(ArrayList<String> keys) {
+    this.keys = keys;
+  }
 
-	/**
-	 * @param ctrlPtsList the ctrlPtsList to set
-	 */
-	public void setCtrlPtsList(LinkedList<Vertex> ctrlPtsList) {
-		this.ctrlPtsList = ctrlPtsList;
-	}
+  /**
+   * The method sets the HashMap.
+   * 
+   * @param values the values to set
+   */
+  public void setValues(HashMap<String, Object> values) {
+    this.values = values;
+  }
 
-	/**
-	 * @return Returns the faceList.
-	 */
-	public LinkedList<Face> getFacesList() {
-		return facesList;
-	}
+  /**
+   * @return Returns the vertexList.
+   */
+  public LinkedList<Vertex> getVerticesList() {
+    return verticesList;
+  }
 
-	/**
-	 * @param facesList The faceList to set.
-	 */
-	public void setFacesList(LinkedList<Face> facesList) {
-		this.facesList = facesList;
-	}
+  /**
+   * @param vertexList The vertexList to set.
+   */
+  public void setVertexList(LinkedList<Vertex> vertexList) {
+    this.verticesList = vertexList;
+  }
+
+  /**
+   * Return the ctrlPtsList.
+   * 
+   * @return the ctrlPtsList
+   */
+  public LinkedList<Vertex> getCtrlPtsList() {
+    return ctrlPtsList;
+  }
+
+  /**
+   * @param ctrlPtsList the ctrlPtsList to set
+   */
+  public void setCtrlPtsList(LinkedList<Vertex> ctrlPtsList) {
+    this.ctrlPtsList = ctrlPtsList;
+  }
+
+  /**
+   * @return Returns the faceList.
+   */
+  public LinkedList<Face> getFacesList() {
+    return facesList;
+  }
+
+  /**
+   * @param facesList The faceList to set.
+   */
+  public void setFacesList(LinkedList<Face> facesList) {
+    this.facesList = facesList;
+  }
 
 }

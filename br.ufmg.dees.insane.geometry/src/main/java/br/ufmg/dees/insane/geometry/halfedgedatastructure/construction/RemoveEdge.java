@@ -39,96 +39,100 @@ import java.util.ArrayList;
 
 /**
  * This class remove an edge.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 15 out 2008
  */
 public class RemoveEdge {
 
-	private HalfEdgeDataStructure dataStructure;
-	private ArrayList<Face> facesList = new ArrayList<Face>();
-	private Edge edge;
-	private Face face;
-	
-	/**
-	 * This class constructor.
-	 * @param dataStructure the half-edge data structure
-	 */
-	public RemoveEdge(HalfEdgeDataStructure dataStructure) {
-		this.dataStructure = dataStructure;
+  private HalfEdgeDataStructure dataStructure;
+  private ArrayList<Face> facesList = new ArrayList<Face>();
+  private Edge edge;
+  private Face face;
 
-	}
+  /**
+   * This class constructor.
+   * 
+   * @param dataStructure the half-edge data structure
+   */
+  public RemoveEdge(HalfEdgeDataStructure dataStructure) {
+    this.dataStructure = dataStructure;
 
-	/**
-	 * Removes an edge of the planar subdivision by its id.
-	 * @param edgeId the id of the edge
-	 */
-	public void removeEdge(String edgeId) {
-		// picking the edge
-		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
-			if ((dataStructure.getEdgesList().get(i).getId().trim()).equals(edgeId)) {
-				edge = dataStructure.getEdgesList().get(i);
+  }
 
-				RemoveVertex opKV = new RemoveVertex(dataStructure);
+  /**
+   * Removes an edge of the planar subdivision by its id.
+   * 
+   * @param edgeId the id of the edge
+   */
+  public void removeEdge(String edgeId) {
+    // picking the edge
+    for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+      if ((dataStructure.getEdgesList().get(i).getId().trim()).equals(edgeId)) {
+        edge = dataStructure.getEdgesList().get(i);
 
-				// deleting the control points associated with this edge
-				Curve curve = edge.getShapeCurve();
-				if (curve instanceof Circle) {
-					opKV.removeVertexOnly(edge.getCenter().getId());
-				} else if (curve instanceof Arc) {
+        RemoveVertex opKV = new RemoveVertex(dataStructure);
 
-					// CONSERTAR DELETAR 2 CURVA
-					opKV.removeVertexOnly(edge.getCenter().getId());
-				} else if (curve instanceof QuadraticCurve) {
-					opKV.removeVertexOnly(edge.getControl1().getId());
-				} else if (curve instanceof CubicCurve) {
-					opKV.removeVertexOnly(edge.getControl1().getId());
-					opKV.removeVertexOnly(edge.getControl2().getId());
-				}
+        // deleting the control points associated with this edge
+        Curve curve = edge.getShapeCurve();
+        if (curve instanceof Circle) {
+          opKV.removeVertexOnly(edge.getCenter().getId());
+        } else if (curve instanceof Arc) {
 
-				// deleting the faces that contain this edge
-				facesList = dataStructure.getFacesWithTheEdge(edge);
-				for (int j = 0; j < facesList.size(); j++) {
-					RemoveFace opKF = new RemoveFace(dataStructure);
-					face = facesList.get(j);
-					opKF.removeFace(face.getId());
-				}
+          // CONSERTAR DELETAR 2 CURVA
+          opKV.removeVertexOnly(edge.getCenter().getId());
+        } else if (curve instanceof QuadraticCurve) {
+          opKV.removeVertexOnly(edge.getControl1().getId());
+        } else if (curve instanceof CubicCurve) {
+          opKV.removeVertexOnly(edge.getControl1().getId());
+          opKV.removeVertexOnly(edge.getControl2().getId());
+        }
 
-				// deleting this edge
-				if (edge != null) {
-					dataStructure.getEdgesList().remove(edge);
-				}
-			}
-		}
-	}
-	
-	/**
-	 * Removes only the edge by its id.
-	 * @param edgeId the id of the edge
-	 */
-	public void removeEdgeOnly(String edgeId) {
-		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
-			if ((dataStructure.getEdgesList().get(i).getId().trim()).equals(edgeId)) {
-				edge = dataStructure.getEdgesList().get(i);
-//				RemoveVertex opKV = new RemoveVertex(dataStructure);
-//				Curve curve = edge.getShapeCurve();
-//				if (curve instanceof Circle) {
-//					opKV.
-//					removeVertex(
-//							dataStructure.
-//							getEdge(edgeId).
-//							getCenter().
-//							getId());
-//				} else if (curve instanceof Arc) {
-//					opKV.removeVertex(dataStructure.getEdge(edgeId).getCenter().getId());
-//				} else if (curve instanceof QuadraticCurve) {
-//					opKV.removeVertex(dataStructure.getEdge(edgeId).getControl1().getId());
-//				} else if (curve instanceof CubicCurve) {
-//					opKV.removeVertex(dataStructure.getEdge(edgeId).getControl1().getId());
-//					opKV.removeVertex(dataStructure.getEdge(edgeId).getControl2().getId());
-//				}
-				dataStructure.getEdgesList().remove(edge);
-			}
-		}
-	}
-	
+        // deleting the faces that contain this edge
+        facesList = dataStructure.getFacesWithTheEdge(edge);
+        for (int j = 0; j < facesList.size(); j++) {
+          RemoveFace opKF = new RemoveFace(dataStructure);
+          face = facesList.get(j);
+          opKF.removeFace(face.getId());
+        }
+
+        // deleting this edge
+        if (edge != null) {
+          dataStructure.getEdgesList().remove(edge);
+        }
+      }
+    }
+  }
+
+  /**
+   * Removes only the edge by its id.
+   * 
+   * @param edgeId the id of the edge
+   */
+  public void removeEdgeOnly(String edgeId) {
+    for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+      if ((dataStructure.getEdgesList().get(i).getId().trim()).equals(edgeId)) {
+        edge = dataStructure.getEdgesList().get(i);
+        // RemoveVertex opKV = new RemoveVertex(dataStructure);
+        // Curve curve = edge.getShapeCurve();
+        // if (curve instanceof Circle) {
+        // opKV.
+        // removeVertex(
+        // dataStructure.
+        // getEdge(edgeId).
+        // getCenter().
+        // getId());
+        // } else if (curve instanceof Arc) {
+        // opKV.removeVertex(dataStructure.getEdge(edgeId).getCenter().getId());
+        // } else if (curve instanceof QuadraticCurve) {
+        // opKV.removeVertex(dataStructure.getEdge(edgeId).getControl1().getId());
+        // } else if (curve instanceof CubicCurve) {
+        // opKV.removeVertex(dataStructure.getEdge(edgeId).getControl1().getId());
+        // opKV.removeVertex(dataStructure.getEdge(edgeId).getControl2().getId());
+        // }
+        dataStructure.getEdgesList().remove(edge);
+      }
+    }
+  }
+
 }

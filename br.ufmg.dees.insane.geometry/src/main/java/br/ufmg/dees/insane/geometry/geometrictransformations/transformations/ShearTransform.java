@@ -32,34 +32,35 @@ import java.io.Serializable;
 
 /**
  * The class represents a shear tranformation.
+ * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
 public class ShearTransform extends Transformation implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private double sy;
+  private double sy;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param sy The shear factor.
-	 */
-	public ShearTransform(double sy) {
-		this.sy = sy;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param sy The shear factor.
+   */
+  public ShearTransform(double sy) {
+    this.sy = sy;
+  }
 
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getMatrix() {
-		IMatrix d = new IMatrix(4, 4);
-		d.setElement(0, 0, 1.0);
-		d.setElement(1, 0, sy);
-		d.setElement(1, 1, 1.0);
-		d.setElement(2, 2, 1.0);
-		d.setElement(3, 3, 1.0);
-		return d;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getMatrix() {
+    IMatrix d = new IMatrix(4, 4);
+    d.setElement(0, 0, 1.0);
+    d.setElement(1, 0, sy);
+    d.setElement(1, 1, 1.0);
+    d.setElement(2, 2, 1.0);
+    d.setElement(3, 3, 1.0);
+    return d;
+  }
 
 }

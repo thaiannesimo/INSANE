@@ -37,102 +37,104 @@ import java.util.LinkedList;
  */
 public class HalfEdge implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private String id;
-	private Edge edge;
-	private Vertex vertex;
-	private Loop loop;
-	private LinkedList<Vertex> internalVertices = new LinkedList<Vertex>();
+  private String id;
+  private Edge edge;
+  private Vertex vertex;
+  private Loop loop;
+  private LinkedList<Vertex> internalVertices = new LinkedList<Vertex>();
 
-	/**
-	 * The constructor of this class.
-	 */
-	public HalfEdge() {
-	}
+  /**
+   * The constructor of this class.
+   */
+  public HalfEdge() {
+  }
 
-	/**
-	 * The constructor of this class.
-	 * @param vertex The vertex of this halfedge.
-	 * @param loop The loop of this halfedge.
-	 * @param edge The edge.
-	 */
-	public HalfEdge(Vertex vertex, Loop loop, Edge edge) {
-		this.vertex = vertex;
-		this.loop = loop;
-		this.edge = edge;
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param vertex The vertex of this halfedge.
+   * @param loop The loop of this halfedge.
+   * @param edge The edge.
+   */
+  public HalfEdge(Vertex vertex, Loop loop, Edge edge) {
+    this.vertex = vertex;
+    this.loop = loop;
+    this.edge = edge;
+  }
 
-	/**
-	 * The constructor of this class.
-	 * @param vertex The vertex of this halfedge.
-	 * @param edge The edge.
-	 */
-	public HalfEdge(Vertex vertex, Edge edge) {
-		this.vertex = vertex;
-		this.edge = edge;
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param vertex The vertex of this halfedge.
+   * @param edge The edge.
+   */
+  public HalfEdge(Vertex vertex, Edge edge) {
+    this.vertex = vertex;
+    this.edge = edge;
+  }
 
-	/**
-	 * @return Returns the edge.
-	 */
-	public Edge getEdge() {
-		return edge;
-	}
+  /**
+   * @return Returns the edge.
+   */
+  public Edge getEdge() {
+    return edge;
+  }
 
-	/**
-	 * @param edge The edge to set.
-	 */
-	public void setEdge(Edge edge) {
-		this.edge = edge;
-	}
+  /**
+   * @param edge The edge to set.
+   */
+  public void setEdge(Edge edge) {
+    this.edge = edge;
+  }
 
-	/**
-	 * @return Returns the vertex.
-	 */
-	public Vertex getVertex() {
-		return vertex;
-	}
+  /**
+   * @return Returns the vertex.
+   */
+  public Vertex getVertex() {
+    return vertex;
+  }
 
-	/**
-	 * @param vertex The vertex to set.
-	 */
-	public void setVertex(Vertex vertex) {
-		this.vertex = vertex;
-	}
+  /**
+   * @param vertex The vertex to set.
+   */
+  public void setVertex(Vertex vertex) {
+    this.vertex = vertex;
+  }
 
-	/**
-	 * @return Returns the loop.
-	 */
-	public Loop getLoop() {
-		return loop;
-	}
+  /**
+   * @return Returns the loop.
+   */
+  public Loop getLoop() {
+    return loop;
+  }
 
-	/**
-	 * @param loop The loop to set.
-	 */
-	public void setLoop(Loop loop) {
-		this.loop = loop;
-	}
+  /**
+   * @param loop The loop to set.
+   */
+  public void setLoop(Loop loop) {
+    this.loop = loop;
+  }
 
-	/**
-	 * @return Returns the id.
-	 */
-	public String getId() {
-		return id;
-	}
+  /**
+   * @return Returns the id.
+   */
+  public String getId() {
+    return id;
+  }
 
-	/**
-	 * @param id The id to set.
-	 */
-	public void setId(String id) {
-		this.id = id;
-	}
+  /**
+   * @param id The id to set.
+   */
+  public void setId(String id) {
+    this.id = id;
+  }
 
-	/**
-	 * @return the internalVertices
-	 */
-	public LinkedList<Vertex> getInternalVertices() {
-		return internalVertices;
-	}
+  /**
+   * @return the internalVertices
+   */
+  public LinkedList<Vertex> getInternalVertices() {
+    return internalVertices;
+  }
 }

@@ -40,80 +40,84 @@ import java.util.List;
  */
 public class DeleteVertex {
 
-	private HalfEdgeDataStructure dataStructure;
-	private ArrayList<Object> objectsRemoved;
-	private ArrayList<Edge> edgesToRemove;
-	private ArrayList<Face> facesToRemove;
+  private HalfEdgeDataStructure dataStructure;
+  private ArrayList<Object> objectsRemoved;
+  private ArrayList<Edge> edgesToRemove;
+  private ArrayList<Face> facesToRemove;
 
-	/**
-	 * This operator remove one vertex of the model.
-	 * 
-	 * @param mdlHE The half-edge data structure of the model.    
-	 */
-	public DeleteVertex(HalfEdgeDataStructure mdlHE) {
-		this.dataStructure = mdlHE;
-		this.objectsRemoved = new ArrayList<Object>();
-		this.edgesToRemove = new ArrayList<Edge>();
-		this.facesToRemove = new ArrayList<Face>();
-	}
+  /**
+   * This operator remove one vertex of the model.
+   * 
+   * @param mdlHE The half-edge data structure of the model.
+   */
+  public DeleteVertex(HalfEdgeDataStructure mdlHE) {
+    this.dataStructure = mdlHE;
+    this.objectsRemoved = new ArrayList<Object>();
+    this.edgesToRemove = new ArrayList<Edge>();
+    this.facesToRemove = new ArrayList<Face>();
+  }
 
-	/** 
-	 * Removes the vertex from the Planar Subdivision.
-	 * @param v The Vertex
-	 */
-	public void removeVertex(Vertex v) {
-		this.verifyEdgesToRemove(v);
-		this.verifyFacesToRemove(v);
-		objectsRemoved.add(v);
-		dataStructure.removeVertexList(v);
-	}
+  /**
+   * Removes the vertex from the Planar Subdivision.
+   * 
+   * @param v The Vertex
+   */
+  public void removeVertex(Vertex v) {
+    this.verifyEdgesToRemove(v);
+    this.verifyFacesToRemove(v);
+    objectsRemoved.add(v);
+    dataStructure.removeVertexList(v);
+  }
 
-	/** 
-	 * Verify if any edge contains the vertex and remove it.
-	 * @param v The Vertex
-	 */
-	private void verifyEdgesToRemove(Vertex v) {
-		LinkedList<Edge> edgesList = dataStructure.getEdges(v);
-		for (int i = 0; i < edgesList.size(); i++) {
-			Edge edge = edgesList.get(i);
-			objectsRemoved.add(edge);
-			edgesToRemove.add(edge);
-		}
+  /**
+   * Verify if any edge contains the vertex and remove it.
+   * 
+   * @param v The Vertex
+   */
+  private void verifyEdgesToRemove(Vertex v) {
+    LinkedList<Edge> edgesList = dataStructure.getEdges(v);
+    for (int i = 0; i < edgesList.size(); i++) {
+      Edge edge = edgesList.get(i);
+      objectsRemoved.add(edge);
+      edgesToRemove.add(edge);
+    }
 
-		for (int i = 0; i < edgesToRemove.size(); i++) {
-			dataStructure.removeEdge(edgesToRemove.get(i));
-		}
+    for (int i = 0; i < edgesToRemove.size(); i++) {
+      dataStructure.removeEdge(edgesToRemove.get(i));
+    }
 
-	}
+  }
 
-	/** 
-	 * Verify if some face contains the vertex and remove it.
-	 * @param v The Vertex
-	 */
-	private void verifyFacesToRemove(Vertex v) {
-		Face face;
-		List<Face> listFace = dataStructure.getFacesList();
-		for (int i = 0; i < listFace.size(); i++) {
-			face = listFace.get(i);
-			LinkedList<Vertex> vertexFace = dataStructure.getVertices(face);
-			if (vertexFace.contains(v)) {
-				objectsRemoved.add(face);
-				facesToRemove.add(face);
-			}
-		}
+  /**
+   * Verify if some face contains the vertex and remove it.
+   * 
+   * @param v The Vertex
+   */
+  private void verifyFacesToRemove(Vertex v) {
+    Face face;
+    List<Face> listFace = dataStructure.getFacesList();
+    for (int i = 0; i < listFace.size(); i++) {
+      face = listFace.get(i);
+      LinkedList<Vertex> vertexFace = dataStructure.getVertices(face);
+      if (vertexFace.contains(v)) {
+        objectsRemoved.add(face);
+        facesToRemove.add(face);
+      }
+    }
 
-		for (int i = 0; i < facesToRemove.size(); i++) {
-			dataStructure.removeFace(facesToRemove.get(i));
-		}
+    for (int i = 0; i < facesToRemove.size(); i++) {
+      dataStructure.removeFace(facesToRemove.get(i));
+    }
 
-	}
+  }
 
-	/** 
-	 * Returns a list with the objects that was removed.
-	 * @return The objects removed.
-	 */
-	public ArrayList<Object> getObjectsRemoved() {
-		return this.objectsRemoved;
-	}
+  /**
+   * Returns a list with the objects that was removed.
+   * 
+   * @return The objects removed.
+   */
+  public ArrayList<Object> getObjectsRemoved() {
+    return this.objectsRemoved;
+  }
 
 }

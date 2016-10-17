@@ -39,168 +39,174 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
- * This class  constructs a face.
+ * This class constructs a face.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 15 out 2008
  */
 public class ConstructFace {
 
-	private HalfEdgeDataStructure dataStructure;
-	private Face face;
-	private Loop loop;
-			
-	/**
-	 * This class constructor.
-	 * @param dataStructure the half-edge data structure
-	 */
-	public ConstructFace(HalfEdgeDataStructure dataStructure) {
-		this.dataStructure = dataStructure;
+  private HalfEdgeDataStructure dataStructure;
+  private Face face;
+  private Loop loop;
 
-	}
-	
-	/**
-	 * Creates a loop and a face and adds them into the planar subdivision.
-	 * @param heList the list of half-edges of the loop
-	 */
-	public void addFace(LinkedList<HalfEdge> heList) {
-		this.loop = new Loop();
-		this.loop.setHalfEdgeList(heList);
+  /**
+   * This class constructor.
+   * 
+   * @param dataStructure the half-edge data structure
+   */
+  public ConstructFace(HalfEdgeDataStructure dataStructure) {
+    this.dataStructure = dataStructure;
 
-		for (int i = 0; i < heList.size(); i++) {
-			heList.get(i).setLoop(loop);
-			}
-		
-		this.face = new Face((dataStructure.getFacesList().size() + 1) + "", loop);
-		this.loop.setFace(face);
-		this.dataStructure.getFacesList().add(face);
-	}
+  }
 
-	/**
-	 * Creates a list of half-edges using vertices.
-	 * @param vList the list of vertices
-	 */
-	public void addFaceByVertices(LinkedList<Vertex> vList) {
-		if (vList.size() > 2) {
-			ArrayList<Edge> edgesList = new ArrayList<Edge>();
-			Vertex v1;
-			Vertex v2;
+  /**
+   * Creates a loop and a face and adds them into the planar subdivision.
+   * 
+   * @param heList the list of half-edges of the loop
+   */
+  public void addFace(LinkedList<HalfEdge> heList) {
+    this.loop = new Loop();
+    this.loop.setHalfEdgeList(heList);
 
-			for (int i = 0; i < (vList.size() - 1); i++) {
-				v1 = vList.get(i);
-				v2 = vList.get(i + 1);
-				
-				if ((v1 != v2) && (v1 != null) && (v2 != null)) {
-					ConstructEdge opME = new ConstructEdge(dataStructure);
-					opME.addEdge(v1, v2);
-					
-					for (int j = 0; j < dataStructure.getEdges(v1).size(); j++) {
-						Edge edge = dataStructure.getEdges(v1).get(j);
-						if ((edge.getVStart() == v2) || (edge.getVEnd() == v2)) {
-							if (!edgesList.contains(edge)) {
-								edgesList.add(edge);
-							}
-						}
-					}
-				}
-				
-			}
-			
-			Vertex vF = vList.getFirst();
-			Vertex vL = vList.getLast();
-			
-			if ((vF != vL) && (vF != null) && (vL != null)) {
-				ConstructEdge opME = new ConstructEdge(dataStructure);
-				opME.addEdge(vL, vF);
-				
-				for (int j = 0; j < dataStructure.getEdges(vL).size(); j++) {
-					Edge edge = dataStructure.getEdges(vL).get(j);
-					if ((edge.getVStart() == vF) || (edge.getVEnd() == vF)) {
-						if (!edgesList.contains(edge)) {
-							edgesList.add(edge);
-						}
-					}
-				}
-			}
-			
-			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-			heList = dataStructure.getHalfEdgesToFace(edgesList);
-			
-			this.addFace(heList);
-			
-		}
-	}
-	
-	/**
-	 * Creates a list of half-edges for a circular face.
-	 * @param edge the circular edge
-	 */
-	public void addCircularFace(Edge edge) {
-		ArrayList<Edge> circleEdgesList = new ArrayList<Edge>();
-		Circle auxCurve = (Circle) edge.getShapeCurve();
-		int np = auxCurve.getAuxiliarPoints().length;
-		for (int a = 0; a < (np - 1); a++) {
-			IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
-			IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
-			Vertex v1 = new Vertex("", coord1);
-			Vertex v2 = new Vertex("", coord2);
-			Edge aux = new Edge(v1, v2);
-			circleEdgesList.add(aux);
-		}
-		IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
-		IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
-		Vertex v1 = new Vertex("", coord1);
-		Vertex v2 = new Vertex("", coord2);
-		Edge aux = new Edge(v1, v2);
-		circleEdgesList.add(aux);
-		
-		if (circleEdgesList.size() > 2) {
-			
-			LinkedList<HalfEdge> heCircList = new LinkedList<HalfEdge>();
-			heCircList = dataStructure.getHalfEdgesToFace(circleEdgesList);
-			System.out.println("heCircList size EulerMF: " + heCircList.size());
-			
-			this.addFace(heCircList);
-			
-			System.out.println("heCircList size getface: " + dataStructure.getHalfEdges(dataStructure.getFacesList().getLast()).size());
-			System.out.println("edgesCircList size getface: " + dataStructure.getEdges(dataStructure.getFacesList().getLast()).size());
-			
-			// set this elements is important for the getHalfEdges(Face face) method; 
-			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(edge);
-			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(edge.getVStart());
-			dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heCircList);
-			edge.setRightHalfEdge(circleEdgesList.get(0).getRightHalfEdge());
-			edge.setLeftHalfEdge(circleEdgesList.get(0).getLeftHalfEdge());			
-		}
-	}
-	
-	/**
-	 * @return the face
-	 */
-	public Face getFace() {
-		return face;
-	}
+    for (int i = 0; i < heList.size(); i++) {
+      heList.get(i).setLoop(loop);
+    }
 
-	/**
-	 * @param face the face
-	 */
-	public void setFace(Face face) {
-		this.face = face;
-	}
+    this.face = new Face((dataStructure.getFacesList().size() + 1) + "", loop);
+    this.loop.setFace(face);
+    this.dataStructure.getFacesList().add(face);
+  }
 
-	/**
-	 * @return the loop
-	 */
-	public Loop getLoop() {
-		return loop;
-	}
-//
-//	/**
-//	 * A method to return the error message (if it exists).
-//	 * @return the error message
-//	 */
-//	public String getMessage() {
-//		return message;
-//	}
+  /**
+   * Creates a list of half-edges using vertices.
+   * 
+   * @param vList the list of vertices
+   */
+  public void addFaceByVertices(LinkedList<Vertex> vList) {
+    if (vList.size() > 2) {
+      ArrayList<Edge> edgesList = new ArrayList<Edge>();
+      Vertex v1;
+      Vertex v2;
+
+      for (int i = 0; i < (vList.size() - 1); i++) {
+        v1 = vList.get(i);
+        v2 = vList.get(i + 1);
+
+        if ((v1 != v2) && (v1 != null) && (v2 != null)) {
+          ConstructEdge opME = new ConstructEdge(dataStructure);
+          opME.addEdge(v1, v2);
+
+          for (int j = 0; j < dataStructure.getEdges(v1).size(); j++) {
+            Edge edge = dataStructure.getEdges(v1).get(j);
+            if ((edge.getVStart() == v2) || (edge.getVEnd() == v2)) {
+              if (!edgesList.contains(edge)) {
+                edgesList.add(edge);
+              }
+            }
+          }
+        }
+
+      }
+
+      Vertex vF = vList.getFirst();
+      Vertex vL = vList.getLast();
+
+      if ((vF != vL) && (vF != null) && (vL != null)) {
+        ConstructEdge opME = new ConstructEdge(dataStructure);
+        opME.addEdge(vL, vF);
+
+        for (int j = 0; j < dataStructure.getEdges(vL).size(); j++) {
+          Edge edge = dataStructure.getEdges(vL).get(j);
+          if ((edge.getVStart() == vF) || (edge.getVEnd() == vF)) {
+            if (!edgesList.contains(edge)) {
+              edgesList.add(edge);
+            }
+          }
+        }
+      }
+
+      LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+      heList = dataStructure.getHalfEdgesToFace(edgesList);
+
+      this.addFace(heList);
+
+    }
+  }
+
+  /**
+   * Creates a list of half-edges for a circular face.
+   * 
+   * @param edge the circular edge
+   */
+  public void addCircularFace(Edge edge) {
+    ArrayList<Edge> circleEdgesList = new ArrayList<Edge>();
+    Circle auxCurve = (Circle) edge.getShapeCurve();
+    int np = auxCurve.getAuxiliarPoints().length;
+    for (int a = 0; a < (np - 1); a++) {
+      IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
+      IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
+      Vertex v1 = new Vertex("", coord1);
+      Vertex v2 = new Vertex("", coord2);
+      Edge aux = new Edge(v1, v2);
+      circleEdgesList.add(aux);
+    }
+    IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
+    IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
+    Vertex v1 = new Vertex("", coord1);
+    Vertex v2 = new Vertex("", coord2);
+    Edge aux = new Edge(v1, v2);
+    circleEdgesList.add(aux);
+
+    if (circleEdgesList.size() > 2) {
+
+      LinkedList<HalfEdge> heCircList = new LinkedList<HalfEdge>();
+      heCircList = dataStructure.getHalfEdgesToFace(circleEdgesList);
+      System.out.println("heCircList size EulerMF: " + heCircList.size());
+
+      this.addFace(heCircList);
+
+      System.out.println(
+          "heCircList size getface: " + dataStructure.getHalfEdges(dataStructure.getFacesList().getLast()).size());
+      System.out.println(
+          "edgesCircList size getface: " + dataStructure.getEdges(dataStructure.getFacesList().getLast()).size());
+
+      // set this elements is important for the getHalfEdges(Face face) method;
+      dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(edge);
+      dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(edge.getVStart());
+      dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heCircList);
+      edge.setRightHalfEdge(circleEdgesList.get(0).getRightHalfEdge());
+      edge.setLeftHalfEdge(circleEdgesList.get(0).getLeftHalfEdge());
+    }
+  }
+
+  /**
+   * @return the face
+   */
+  public Face getFace() {
+    return face;
+  }
+
+  /**
+   * @param face the face
+   */
+  public void setFace(Face face) {
+    this.face = face;
+  }
+
+  /**
+   * @return the loop
+   */
+  public Loop getLoop() {
+    return loop;
+  }
+  //
+  // /**
+  // * A method to return the error message (if it exists).
+  // * @return the error message
+  // */
+  // public String getMessage() {
+  // return message;
+  // }
 
 }
-

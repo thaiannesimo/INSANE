@@ -32,20 +32,22 @@ import java.io.Serializable;
 
 /**
  * This class is used to apply a geometric transformation over the elements.
+ * 
  * @author Samuel Penna, Roque Pitangueira.
  * @since august 2005
  */
 public abstract class GeoTransform implements Serializable {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * The method returns the transformation matrix.
-	 * @return The matrix
-	 */
-	public abstract IMatrix getMatrix();
+  /**
+   * The method returns the transformation matrix.
+   * 
+   * @return The matrix
+   */
+  public abstract IMatrix getMatrix();
 
 } // end of this class

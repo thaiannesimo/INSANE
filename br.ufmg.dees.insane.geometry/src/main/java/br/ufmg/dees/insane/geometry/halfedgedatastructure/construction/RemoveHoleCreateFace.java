@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.geometry.halfedgedatastructure.construction;
 
-
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
@@ -37,63 +36,67 @@ import java.util.LinkedList;
 
 /**
  * This class remove a hole and create a face.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 11 mai 2009
  */
 public class RemoveHoleCreateFace {
 
-	private HalfEdgeDataStructure dataStructure;
-			
-	/**
-	 * This class constructor.
-	 * @param dataStructure the half-edge data structure
-	 */
-	public RemoveHoleCreateFace(HalfEdgeDataStructure dataStructure) {
-		this.dataStructure = dataStructure;
-	}
-	
-	/**
-	 * Kills the hole and its loop, recreating the old face.
-	 * @param face the original face with the hole
-	 * @param loop the hole's loop
-	 * @return the original face without the hole
-	 */
-	public Face removeHole(Face face, Loop loop) {
-		RemoveVertex opKV = new RemoveVertex(dataStructure);
-		RemoveEdge opKE = new RemoveEdge(dataStructure);
-		
-		LinkedList<Vertex> contourVList = dataStructure.getVertexFromLoop(face.getLoopList().get(0));
-		LinkedList<Vertex> holeVList = dataStructure.getVertexFromLoop(loop);
-		
-		for (int i = 0; i < contourVList.size(); i++) {
-			System.out.println("Contour Vertex (" + (i + 1) + "):" + contourVList.get(i).getId());
-		}
-		for (int i = 0; i < holeVList.size(); i++) {
-			System.out.println("Hole Vertex (" + (i + 1) + "):" + holeVList.get(i).getId());
-		}
-		
-		for (int i = 0; i < face.getLoopList().size(); i++) {
-			if (face.getLoopList().get(i).equals(loop)) {
-				for (int j = 0; j < face.getLoopList().get(i).getHalfEdgeList().size(); j++) {
-					Edge e = face.getLoopList().get(i).getHalfEdgeList().get(j).getEdge();
-					opKE.removeEdgeOnly(e.getId());
-					Vertex v = face.getLoopList().get(i).getHalfEdgeList().get(j).getVertex();
-					opKV.removeVertexOnly(v.getId());
-				}
-				face.getLoopList().remove(i);
-			}
-		}
-		
-		return face;
-		
-	}
+  private HalfEdgeDataStructure dataStructure;
 
-	/**
-	 * Return the dataStructure.
-	 * @return the dataStructure
-	 */
-	public HalfEdgeDataStructure getDataStructure() {
-		return dataStructure;
-	}
+  /**
+   * This class constructor.
+   * 
+   * @param dataStructure the half-edge data structure
+   */
+  public RemoveHoleCreateFace(HalfEdgeDataStructure dataStructure) {
+    this.dataStructure = dataStructure;
+  }
+
+  /**
+   * Kills the hole and its loop, recreating the old face.
+   * 
+   * @param face the original face with the hole
+   * @param loop the hole's loop
+   * @return the original face without the hole
+   */
+  public Face removeHole(Face face, Loop loop) {
+    RemoveVertex opKV = new RemoveVertex(dataStructure);
+    RemoveEdge opKE = new RemoveEdge(dataStructure);
+
+    LinkedList<Vertex> contourVList = dataStructure.getVertexFromLoop(face.getLoopList().get(0));
+    LinkedList<Vertex> holeVList = dataStructure.getVertexFromLoop(loop);
+
+    for (int i = 0; i < contourVList.size(); i++) {
+      System.out.println("Contour Vertex (" + (i + 1) + "):" + contourVList.get(i).getId());
+    }
+    for (int i = 0; i < holeVList.size(); i++) {
+      System.out.println("Hole Vertex (" + (i + 1) + "):" + holeVList.get(i).getId());
+    }
+
+    for (int i = 0; i < face.getLoopList().size(); i++) {
+      if (face.getLoopList().get(i).equals(loop)) {
+        for (int j = 0; j < face.getLoopList().get(i).getHalfEdgeList().size(); j++) {
+          Edge e = face.getLoopList().get(i).getHalfEdgeList().get(j).getEdge();
+          opKE.removeEdgeOnly(e.getId());
+          Vertex v = face.getLoopList().get(i).getHalfEdgeList().get(j).getVertex();
+          opKV.removeVertexOnly(v.getId());
+        }
+        face.getLoopList().remove(i);
+      }
+    }
+
+    return face;
+
+  }
+
+  /**
+   * Return the dataStructure.
+   * 
+   * @return the dataStructure
+   */
+  public HalfEdgeDataStructure getDataStructure() {
+    return dataStructure;
+  }
 
 }

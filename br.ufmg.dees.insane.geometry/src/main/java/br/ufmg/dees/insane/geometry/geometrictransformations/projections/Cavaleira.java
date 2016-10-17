@@ -38,12 +38,12 @@ import java.io.Serializable;
  */
 public class Cavaleira extends Oblique implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getMatrix() {
-		return null;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getMatrix() {
+    return null;
+  }
 
 }

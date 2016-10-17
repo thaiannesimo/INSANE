@@ -32,44 +32,46 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * This class represents initialize heds of one solid.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 15 out 2008
  */
 public class InitHEDS {
 
-	private HalfEdgeDataStructure dataStructure;
-	private Vertex vertex;
-	
-	/**
-	 * This class constructor.
-	 * @param dataStructure the half-edge data structure
-	 */
-	public InitHEDS(HalfEdgeDataStructure dataStructure) {
-		this.dataStructure = dataStructure;
-	}
+  private HalfEdgeDataStructure dataStructure;
+  private Vertex vertex;
 
-	/**
-	 * Adds the first vertex and a null face into the planar subdivision.
-	 * @param p the vertex coords
-	 */
-	public void addVertex(IPoint3d p) {
-		this.vertex = new Vertex((dataStructure.getVerticesList().size() + 1) + "", p);
-		this.dataStructure.getVerticesList().add(vertex);
-	}
-	
-	/**
-	 * @return the vertex
-	 */
-	public Vertex getVertex() {
-		return vertex;
-	}
+  /**
+   * This class constructor.
+   * 
+   * @param dataStructure the half-edge data structure
+   */
+  public InitHEDS(HalfEdgeDataStructure dataStructure) {
+    this.dataStructure = dataStructure;
+  }
 
-	/**
-	 * @param vertex the vertex
-	 */
-	public void setVertex(Vertex vertex) {
-		this.vertex = vertex;
-	}
-	
+  /**
+   * Adds the first vertex and a null face into the planar subdivision.
+   * 
+   * @param p the vertex coords
+   */
+  public void addVertex(IPoint3d p) {
+    this.vertex = new Vertex((dataStructure.getVerticesList().size() + 1) + "", p);
+    this.dataStructure.getVerticesList().add(vertex);
+  }
+
+  /**
+   * @return the vertex
+   */
+  public Vertex getVertex() {
+    return vertex;
+  }
+
+  /**
+   * @param vertex the vertex
+   */
+  public void setVertex(Vertex vertex) {
+    this.vertex = vertex;
+  }
+
 }
-

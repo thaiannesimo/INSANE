@@ -32,47 +32,53 @@ import java.io.Serializable;
 
 /**
  * The class represents an orthogrphics projection in YZ plane.
+ * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
 public class OrtographicsYZ extends Orthographics implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private double tx;
+  private double tx;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param tx The factor tx.
-	 */
-	public OrtographicsYZ(double tx) {
-		this.tx = tx;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param tx The factor tx.
+   */
+  public OrtographicsYZ(double tx) {
+    this.tx = tx;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getMatrix() {
-		IMatrix t = new IMatrix(4, 4);
-		t.setElement(1, 1, 1.0);
-		t.setElement(2, 2, 1.0);
-		t.setElement(3, 0, tx);
-		t.setElement(3, 3, 1.0);
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getMatrix() {
+    IMatrix t = new IMatrix(4, 4);
+    t.setElement(1, 1, 1.0);
+    t.setElement(2, 2, 1.0);
+    t.setElement(3, 0, tx);
+    t.setElement(3, 3, 1.0);
 
-		return t;
-	}
+    return t;
+  }
 
-	/**The method return the getTx.
-	 * @return the tx
-	 */
-	public double getTx() {
-		return tx;
-	}
+  /**
+   * The method return the getTx.
+   * 
+   * @return the tx
+   */
+  public double getTx() {
+    return tx;
+  }
 
-	/**The method sets the double.
-	 * @param tx the tx to set
-	 */
-	public void setTx(double tx) {
-		this.tx = tx;
-	}
-	
+  /**
+   * The method sets the double.
+   * 
+   * @param tx the tx to set
+   */
+  public void setTx(double tx) {
+    this.tx = tx;
+  }
+
 }

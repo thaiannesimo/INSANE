@@ -40,57 +40,60 @@ import java.util.List;
  */
 public class DeleteEdge {
 
-	private HalfEdgeDataStructure dataStructure;
-	private ArrayList<Object> objectsRemoved;
+  private HalfEdgeDataStructure dataStructure;
+  private ArrayList<Object> objectsRemoved;
 
-	/** 
-	 * This operator removes one edge of the model.
-	 * @param mdlHE the half-edge data structure of the model.
-	 */
-	public DeleteEdge(HalfEdgeDataStructure mdlHE) {
-		this.dataStructure = mdlHE;
-		this.objectsRemoved = new ArrayList<Object>();
-	}
+  /**
+   * This operator removes one edge of the model.
+   * 
+   * @param mdlHE the half-edge data structure of the model.
+   */
+  public DeleteEdge(HalfEdgeDataStructure mdlHE) {
+    this.dataStructure = mdlHE;
+    this.objectsRemoved = new ArrayList<Object>();
+  }
 
-	/** 
-	 * Removes the edge from the Planar Subdivision. 
-	 * @param edge The edge to be removed
-	 */
-	public void removeEdge(Edge edge) {
-		HalfEdge heL = edge.getLeftHalfEdge();
-		HalfEdge heR = edge.getRightHalfEdge();
-		List<HalfEdge> halfEdgesFace;
-		Face face;
-		ArrayList<Face> facesToRemove = new ArrayList<Face>();
+  /**
+   * Removes the edge from the Planar Subdivision.
+   * 
+   * @param edge The edge to be removed
+   */
+  public void removeEdge(Edge edge) {
+    HalfEdge heL = edge.getLeftHalfEdge();
+    HalfEdge heR = edge.getRightHalfEdge();
+    List<HalfEdge> halfEdgesFace;
+    Face face;
+    ArrayList<Face> facesToRemove = new ArrayList<Face>();
 
-		// Make a list of the faces that have the same edge.
-		List<Face> listFace = dataStructure.getFacesList();
-		for (int i = 0; i < listFace.size(); i++) {
-			face = listFace.get(i);
-			halfEdgesFace = new LinkedList<HalfEdge>();
-			halfEdgesFace = dataStructure.getHalfEdges(face);
-			if ((halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR))) {
-				facesToRemove.add(face);
-			}
-		}
+    // Make a list of the faces that have the same edge.
+    List<Face> listFace = dataStructure.getFacesList();
+    for (int i = 0; i < listFace.size(); i++) {
+      face = listFace.get(i);
+      halfEdgesFace = new LinkedList<HalfEdge>();
+      halfEdgesFace = dataStructure.getHalfEdges(face);
+      if ((halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR))) {
+        facesToRemove.add(face);
+      }
+    }
 
-		// Remove the faces from the planar subdivision.
-		for (int j = 0; j < facesToRemove.size(); j++) {
-			objectsRemoved.add(facesToRemove.get(j));
-			dataStructure.removeFace(facesToRemove.get(j));
-		}
+    // Remove the faces from the planar subdivision.
+    for (int j = 0; j < facesToRemove.size(); j++) {
+      objectsRemoved.add(facesToRemove.get(j));
+      dataStructure.removeFace(facesToRemove.get(j));
+    }
 
-		// Remove the edge from  the planar subdivision.
-		objectsRemoved.add(edge);
-		dataStructure.removeEdge(edge);
-	}
+    // Remove the edge from the planar subdivision.
+    objectsRemoved.add(edge);
+    dataStructure.removeEdge(edge);
+  }
 
-	/** 
-	 * Returns a list with the objects that was removed. 
-	 * @return The list of objects.
-	 */
-	public ArrayList<Object> getObjectsRemoved() {
-		return this.objectsRemoved;
-	}
+  /**
+   * Returns a list with the objects that was removed.
+   * 
+   * @return The list of objects.
+   */
+  public ArrayList<Object> getObjectsRemoved() {
+    return this.objectsRemoved;
+  }
 
-} 
+}

@@ -38,19 +38,19 @@ import java.io.Serializable;
  */
 public class ProjectionNull extends Projection implements Serializable {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getMatrix() {
-		IMatrix t = new IMatrix(4, 4);
-		t.setElement(0, 0, 1.0);
-		t.setElement(1, 1, 1.0);
-		t.setElement(2, 2, 1.0);
-		t.setElement(3, 3, 1.0);
-		return t;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getMatrix() {
+    IMatrix t = new IMatrix(4, 4);
+    t.setElement(0, 0, 1.0);
+    t.setElement(1, 1, 1.0);
+    t.setElement(2, 2, 1.0);
+    t.setElement(3, 3, 1.0);
+    return t;
+  }
 }

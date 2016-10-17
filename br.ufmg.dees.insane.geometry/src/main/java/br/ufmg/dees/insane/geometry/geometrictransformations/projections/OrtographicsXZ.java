@@ -32,50 +32,53 @@ import java.io.Serializable;
 
 /**
  * The class represents an orthogrphics projection in XZ plane.
+ * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
 public class OrtographicsXZ extends Orthographics implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private double ty;
+  private double ty;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param ty The factro ty.
-	 */
-	public OrtographicsXZ(double ty) {
-		this.ty = ty;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param ty The factro ty.
+   */
+  public OrtographicsXZ(double ty) {
+    this.ty = ty;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getMatrix() {
-		IMatrix t = new IMatrix(4, 4);
-		t.setElement(0, 0, 1.0);
-		t.setElement(2, 2, 1.0);
-		t.setElement(3, 1, ty);
-		t.setElement(3, 3, 1.0);
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getMatrix() {
+    IMatrix t = new IMatrix(4, 4);
+    t.setElement(0, 0, 1.0);
+    t.setElement(2, 2, 1.0);
+    t.setElement(3, 1, ty);
+    t.setElement(3, 3, 1.0);
 
-		return t;
-	}
+    return t;
+  }
 
-	/**The method return the getTy.
-	 * @return the ty
-	 */
-	public double getTy() {
-		return ty;
-	}
+  /**
+   * The method return the getTy.
+   * 
+   * @return the ty
+   */
+  public double getTy() {
+    return ty;
+  }
 
+  /**
+   * The method sets the double.
+   * 
+   * @param ty the ty to set
+   */
+  public void setTy(double ty) {
+    this.ty = ty;
+  }
 
-
-	/**The method sets the double.
-	 * @param ty the ty to set
-	 */
-	public void setTy(double ty) {
-		this.ty = ty;
-	}
-	
 }
-

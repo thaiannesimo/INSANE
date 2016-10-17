@@ -31,66 +31,68 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 
 import java.util.ArrayList;
 
-
 /**
  * This class remove a vertex.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 15 out 2008
  */
 public class RemoveVertex {
 
-	private HalfEdgeDataStructure dataStructure;
-	private Vertex vertex;
-	
-	/**
-	 * This class constructor.
-	 * @param dataStructure the half-edge data structure.
-	 */
-	public RemoveVertex(HalfEdgeDataStructure dataStructure) {
-		this.dataStructure = dataStructure;
+  private HalfEdgeDataStructure dataStructure;
+  private Vertex vertex;
 
-	}
+  /**
+   * This class constructor.
+   * 
+   * @param dataStructure the half-edge data structure.
+   */
+  public RemoveVertex(HalfEdgeDataStructure dataStructure) {
+    this.dataStructure = dataStructure;
 
-	/**
-	 * Removes a vertex of the planar subdivision by its id.
-	 * @param vertexId the id of the vertex
-	 */
-	public void removeVertex(String vertexId) {
-		// picking the vertex
-		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-			if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vertexId)) {
-				vertex = dataStructure.getVerticesList().get(i);
+  }
 
-				// deleting the edges that contain this vertex
-				ArrayList<String> list = dataStructure.getEdgesByVertexId(vertex.getId());
+  /**
+   * Removes a vertex of the planar subdivision by its id.
+   * 
+   * @param vertexId the id of the vertex
+   */
+  public void removeVertex(String vertexId) {
+    // picking the vertex
+    for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+      if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vertexId)) {
+        vertex = dataStructure.getVerticesList().get(i);
 
-				for (int j = 0; j < list.size(); j++) {
-					RemoveEdge opKE = new RemoveEdge(dataStructure);
-					opKE.removeEdge(list.get(j));
-				}
+        // deleting the edges that contain this vertex
+        ArrayList<String> list = dataStructure.getEdgesByVertexId(vertex.getId());
 
-				// deleting this vertex
-				if (vertex != null) {
-					dataStructure.getVerticesList().remove(vertex);
-				}
-			}
-		}
-	}
-	
-	/**
-	 * Removes only the vertex by its id.
-	 * @param vertexId the id of the edge
-	 */
-	public void removeVertexOnly(String vertexId) {
-		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-			if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vertexId)) {
-				vertex = dataStructure.getVerticesList().get(i);
-			}
-		}
-		if (vertex != null) {
-			dataStructure.getVerticesList().remove(vertex);
-		}
-	}
-	
+        for (int j = 0; j < list.size(); j++) {
+          RemoveEdge opKE = new RemoveEdge(dataStructure);
+          opKE.removeEdge(list.get(j));
+        }
+
+        // deleting this vertex
+        if (vertex != null) {
+          dataStructure.getVerticesList().remove(vertex);
+        }
+      }
+    }
+  }
+
+  /**
+   * Removes only the vertex by its id.
+   * 
+   * @param vertexId the id of the edge
+   */
+  public void removeVertexOnly(String vertexId) {
+    for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+      if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vertexId)) {
+        vertex = dataStructure.getVerticesList().get(i);
+      }
+    }
+    if (vertex != null) {
+      dataStructure.getVerticesList().remove(vertex);
+    }
+  }
+
 }
-

@@ -32,92 +32,106 @@ import java.io.Serializable;
 
 /**
  * The class represents a translation.
+ * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
 public class Translation extends Transformation implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private double tx;
-	private double ty;
-	private double tz;
+  private double tx;
+  private double ty;
+  private double tz;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param tx The translation factor in x.
-	 * @param ty The translation factor in y.
-	 * @param tz The translation factor in z.
-	 */
-	public Translation(double tx, double ty, double tz) {
-		this.tx = tx;
-		this.ty = ty;
-		this.tz = tz;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param tx The translation factor in x.
+   * @param ty The translation factor in y.
+   * @param tz The translation factor in z.
+   */
+  public Translation(double tx, double ty, double tz) {
+    this.tx = tx;
+    this.ty = ty;
+    this.tz = tz;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getMatrix() {
-		IMatrix t = new IMatrix(4, 4);
-		t.setElement(0, 0, 1.0);
-		t.setElement(0, 1, 0.0);
-		t.setElement(0, 2, 0.0);
-		t.setElement(0, 3, 0.0);
-		t.setElement(1, 0, 0.0);
-		t.setElement(1, 1, 1.0);
-		t.setElement(1, 2, 0.0);
-		t.setElement(1, 3, 0.0);
-		t.setElement(2, 0, 0.0);
-		t.setElement(2, 1, 0.0);
-		t.setElement(2, 2, 1.0);
-		t.setElement(2, 3, 0.0);
-		t.setElement(3, 0, tx);
-		t.setElement(3, 1, ty);
-		t.setElement(3, 2, tz);
-		t.setElement(3, 3, 1.0);
-		return t;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getMatrix() {
+    IMatrix t = new IMatrix(4, 4);
+    t.setElement(0, 0, 1.0);
+    t.setElement(0, 1, 0.0);
+    t.setElement(0, 2, 0.0);
+    t.setElement(0, 3, 0.0);
+    t.setElement(1, 0, 0.0);
+    t.setElement(1, 1, 1.0);
+    t.setElement(1, 2, 0.0);
+    t.setElement(1, 3, 0.0);
+    t.setElement(2, 0, 0.0);
+    t.setElement(2, 1, 0.0);
+    t.setElement(2, 2, 1.0);
+    t.setElement(2, 3, 0.0);
+    t.setElement(3, 0, tx);
+    t.setElement(3, 1, ty);
+    t.setElement(3, 2, tz);
+    t.setElement(3, 3, 1.0);
+    return t;
+  }
 
-	/**The method return the getTx.
-	 * @return the tx
-	 */
-	public double getTx() {
-		return tx;
-	}
+  /**
+   * The method return the getTx.
+   * 
+   * @return the tx
+   */
+  public double getTx() {
+    return tx;
+  }
 
-	/**The method sets the double.
-	 * @param tx the tx to set
-	 */
-	public void setTx(double tx) {
-		this.tx = tx;
-	}
+  /**
+   * The method sets the double.
+   * 
+   * @param tx the tx to set
+   */
+  public void setTx(double tx) {
+    this.tx = tx;
+  }
 
-	/**The method return the getTy.
-	 * @return the ty
-	 */
-	public double getTy() {
-		return ty;
-	}
+  /**
+   * The method return the getTy.
+   * 
+   * @return the ty
+   */
+  public double getTy() {
+    return ty;
+  }
 
-	/**The method sets the double.
-	 * @param ty the ty to set
-	 */
-	public void setTy(double ty) {
-		this.ty = ty;
-	}
+  /**
+   * The method sets the double.
+   * 
+   * @param ty the ty to set
+   */
+  public void setTy(double ty) {
+    this.ty = ty;
+  }
 
-	/**The method return the getTz.
-	 * @return the tz
-	 */
-	public double getTz() {
-		return tz;
-	}
+  /**
+   * The method return the getTz.
+   * 
+   * @return the tz
+   */
+  public double getTz() {
+    return tz;
+  }
 
-	/**The method sets the double.
-	 * @param tz the tz to set
-	 */
-	public void setTz(double tz) {
-		this.tz = tz;
-	}
+  /**
+   * The method sets the double.
+   * 
+   * @param tz the tz to set
+   */
+  public void setTz(double tz) {
+    this.tz = tz;
+  }
 
 }
