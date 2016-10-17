@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -42,71 +43,78 @@ import java.util.HashMap;
 
 /**
  * This class represents a isotropic Ju constitutive model. '
+ * 
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
 public class SLFICM_NonLocal_Ju extends SLFICMJu implements NonLocalApproach, Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** Constructs this Constitutive Model. */
-	public SLFICM_NonLocal_Ju() {
+  /** Constructs this Constitutive Model. */
+  public SLFICM_NonLocal_Ju() {
 
-	}
+  }
 
-	public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		Tensor strainTensor = new Tensor(2);
-		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
-		double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
-		cv.put(SLFICMJu.EQUIVALENT_STRAIN, eqvs);
-	}
+  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) throws Exception {
+    Tensor strainTensor = new Tensor(2);
+    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
+    cv.put(SLFICMJu.EQUIVALENT_STRAIN, eqvs);
+  }
 
-	/** {@inheritDoc} 
-	 * @throws Exception */
-	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		this.updateNonLocalVariables(e, am, mat, cv, previous);
+  /**
+   * {@inheritDoc}
+   * 
+   * @throws Exception
+   */
+  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) throws Exception {
+    this.updateNonLocalVariables(e, am, mat, cv, previous);
 
-		double eqvStrain = (Double) cv.get(SLFICMJu.EQUIVALENT_STRAIN);
-		double preMaxStrain = (Double) previous.get(SLFICMJu.KAPPA);
-		double curEQVS = eqvStrain;
-		if (preMaxStrain <= curEQVS) {
-			cv.put(SLFICMJu.KAPPA, curEQVS);
-		} else {
-			cv.put(SLFICMJu.KAPPA, preMaxStrain);
-		}
-		this.unLoadLaw(e, am, mat, cv, previous);
-	}
+    double eqvStrain = (Double) cv.get(SLFICMJu.EQUIVALENT_STRAIN);
+    double preMaxStrain = (Double) previous.get(SLFICMJu.KAPPA);
+    double curEQVS = eqvStrain;
+    if (preMaxStrain <= curEQVS) {
+      cv.put(SLFICMJu.KAPPA, curEQVS);
+    } else {
+      cv.put(SLFICMJu.KAPPA, preMaxStrain);
+    }
+    this.unLoadLaw(e, am, mat, cv, previous);
+  }
 
-	@SuppressWarnings("unchecked")
-	public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-		ArrayList<Object> values = new ArrayList<Object>();
-		ArrayList<Object> weights = new ArrayList<Object>();
-		ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
-		for (int i = 0; i < degenerations.size(); i++) {
-			Degeneration dg = degenerations.get(i);
-			points.add(i, dg.getRepresentation().getCartesianCoords());
+  @SuppressWarnings("unchecked")
+  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) throws Exception {
+    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+    ArrayList<Object> values = new ArrayList<Object>();
+    ArrayList<Object> weights = new ArrayList<Object>();
+    ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
+    for (int i = 0; i < degenerations.size(); i++) {
+      Degeneration dg = degenerations.get(i);
+      points.add(i, dg.getRepresentation().getCartesianCoords());
 
-			double eqvStrain = (Double)dg.getRepresentation().getConstitutiveVariables(SLFICMSimoJu.EQUIVALENT_STRAIN);
-			
-			double[] vec = new double[1];
-			vec[0] = eqvStrain;
-			
-			IVector localValues = new IVector(vec);
-			values.add(i, localValues);
-			
-			double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
-			double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
-			weights.add(i, w * j);
-		}
-		SpatialAverage nlocal = new SpatialAverage();
-		nlocal.setPoints(points);
-		nlocal.setValues(values);
-		nlocal.setWeight(weights);
-		nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
-		nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
-		IVector nonLocalValues = nlocal.getSpatialAverageVector();
-		cv.put(SLFICMSimoJu.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
-	}
+      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SLFICMSimoJu.EQUIVALENT_STRAIN);
+
+      double[] vec = new double[1];
+      vec[0] = eqvStrain;
+
+      IVector localValues = new IVector(vec);
+      values.add(i, localValues);
+
+      double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
+      double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
+      weights.add(i, w * j);
+    }
+    SpatialAverage nlocal = new SpatialAverage();
+    nlocal.setPoints(points);
+    nlocal.setValues(values);
+    nlocal.setWeight(weights);
+    nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
+    nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
+    IVector nonLocalValues = nlocal.getSpatialAverageVector();
+    cv.put(SLFICMSimoJu.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+  }
 
 }

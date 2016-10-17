@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material.inelasticlaw;
 
 /**
@@ -33,25 +34,25 @@ package br.ufmg.dees.insane.materialMedia.material.inelasticlaw;
  */
 public interface Damageable {
 
-	/** The tension resistance limit of this Material . */
-	public static final String KAPPA_0 = "KAPPA_0";
+  /** The tension resistance limit of this Material . */
+  public static final String KAPPA_0 = "KAPPA_0";
 
-	/** The tension resistance limit of this Material . */
-	public static final String KAPPA_0_T = "KAPPA_0_T";
+  /** The tension resistance limit of this Material . */
+  public static final String KAPPA_0_T = "KAPPA_0_T";
 
-	/**
-	 * Return an specified secant material properties.
-	 * 
-	 * @param eps Equivalent Strain.
-	 * @return The secant material properties.
-	 */
-	public double getDamage(double eps);
+  /**
+   * Return an specified secant material properties.
+   * 
+   * @param eps Equivalent Strain.
+   * @return The secant material properties.
+   */
+  public double getDamage(double eps);
 
-	/**
-	 * Return an specified tangent material properties.
-	 * 
-	 * @param eps Equivalent Strain.
-	 * @return The tangent material properties.
-	 */
-	public double getInelasticModulus(double eps);
+  /**
+   * Return an specified tangent material properties.
+   * 
+   * @param eps Equivalent Strain.
+   * @return The tangent material properties.
+   */
+  public double getInelasticModulus(double eps);
 }

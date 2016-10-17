@@ -43,97 +43,102 @@ import java.util.HashMap;
  */
 public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** The value of used zero to verify the loading.*/
-	private final double zero = 1.0e-10;
+  /** The value of used zero to verify the loading. */
+  private final double zero = 1.0e-10;
 
-	/**
-	 * Constructs one null VreeEquivalentStrain for Constitutive Model based in Equivalent Strains.
-	 */
-	public VreeVDEquivStrain() {
-	}
+  /**
+   * Constructs one null VreeEquivalentStrain for Constitutive Model based in
+   * Equivalent Strains.
+   */
+  public VreeVDEquivStrain() {
+  }
 
-	/**
-	 * Returns one from the parameters that defines the equivalent strain described for modified von Mises.
-	 * 
-	 * @param mat Material
-	 * @return One from the parameters that defines the equivalent strain described for modified von Mises.
-	 */
-	private double getk0k1(Material mat) {
-		double ratio = mat.getMaterialValues(MicroplaneMaterial.RATIO);
-		double poisson = mat.getMaterialValues(Material.POISSON);
-		double k0k1 = (ratio - 1.0) / (2.0 * ratio * (1.0 - 2.0 * poisson));
-		return k0k1;
-	}
+  /**
+   * Returns one from the parameters that defines the equivalent strain
+   * described for modified von Mises.
+   * 
+   * @param mat Material
+   * @return One from the parameters that defines the equivalent strain
+   *         described for modified von Mises.
+   */
+  private double getk0k1(Material mat) {
+    double ratio = mat.getMaterialValues(MicroplaneMaterial.RATIO);
+    double poisson = mat.getMaterialValues(Material.POISSON);
+    double k0k1 = (ratio - 1.0) / (2.0 * ratio * (1.0 - 2.0 * poisson));
+    return k0k1;
+  }
 
-	/**
-	 * Returns one from the parameters that defines the equivalent strain described for modified von Mises.
-	 * 
-	 * @param mat Material
-	 * @return One from the parameters that defines the equivalent strain described for modified von Mises.
-	 */
-	private double getk2(Material mat) {
-		double ratio = mat.getMaterialValues(MicroplaneMaterial.RATIO);
-		double poisson = mat.getMaterialValues(Material.POISSON);
-		double k2 = 3.0 / (ratio * Math.pow((1.0 + poisson), 2));
-		return k2;
-	}
+  /**
+   * Returns one from the parameters that defines the equivalent strain
+   * described for modified von Mises.
+   * 
+   * @param mat Material
+   * @return One from the parameters that defines the equivalent strain
+   *         described for modified von Mises.
+   */
+  private double getk2(Material mat) {
+    double ratio = mat.getMaterialValues(MicroplaneMaterial.RATIO);
+    double poisson = mat.getMaterialValues(Material.POISSON);
+    double k2 = 3.0 / (ratio * Math.pow((1.0 + poisson), 2));
+    return k2;
+  }
 
-	/** {@inheritDoc} */
-	public double getEquivalentStrain(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
-		double k0k1 = this.getk0k1(mat);
-		double k2 = this.getk2(mat);
+  /** {@inheritDoc} */
+  public double getEquivalentStrain(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
+    double k0k1 = this.getk0k1(mat);
+    double k2 = this.getk2(mat);
 
-		double eV = splitStrain.getElement(0);
-		double aux0 = 3.0 * k0k1 * eV;
-		double aux1 = aux0 * aux0;
-		Tensor eD = new Tensor(1);
-		eD.setValue(1, splitStrain.getElement(1));
-		eD.setValue(2, splitStrain.getElement(2));
-		eD.setValue(3, splitStrain.getElement(3));
-		double tEd = (eD.iDOTi(eD)).getValue();
-		double aux2 = 1.5 * k2 * tEd;
-		double aux3 = aux0 + Math.sqrt(aux1 + aux2);
-		return aux3;
-	}
+    double eV = splitStrain.getElement(0);
+    double aux0 = 3.0 * k0k1 * eV;
+    double aux1 = aux0 * aux0;
+    Tensor eD = new Tensor(1);
+    eD.setValue(1, splitStrain.getElement(1));
+    eD.setValue(2, splitStrain.getElement(2));
+    eD.setValue(3, splitStrain.getElement(3));
+    double tEd = (eD.iDOTi(eD)).getValue();
+    double aux2 = 1.5 * k2 * tEd;
+    double aux3 = aux0 + Math.sqrt(aux1 + aux2);
+    return aux3;
+  }
 
-	/** {@inheritDoc} */
-	public double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
-		double k0k1 = this.getk0k1(mat);
-		
-		double eV = splitStrain.getElement(0);
-		double aux3 = 0.0;
-		if (Math.abs(eV) < this.zero) {
-			aux3 = 3.0 * k0k1;
-		} else {
-			double aux0 = 3.0 * k0k1;
-			double aux1 = aux0 * aux0 * eV;
-			double aux2 = this.getEquivalentStrain(splitStrain, mat, cv) - (aux0 * eV);
-			aux3 = aux0 + (aux1 / aux2);
-		}
-		return aux3;
-	}
+  /** {@inheritDoc} */
+  public double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
+    double k0k1 = this.getk0k1(mat);
 
-	/** {@inheritDoc} */
-	public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
-		double k0k1 = this.getk0k1(mat);
-		double k2 = this.getk2(mat);
-		
-		double eV = splitStrain.getElement(0);
-		Tensor eD = new Tensor(1);
-		eD.setValue(1, splitStrain.getElement(1));
-		eD.setValue(2, splitStrain.getElement(2));
-		eD.setValue(3, splitStrain.getElement(3));
-		double tEd = (eD.iDOTi(eD)).getValue();
-		Tensor aux3 = new Tensor(1);
-		if (Math.abs(tEd) < this.zero) {
-			aux3.setZero();
-		} else {
-			Tensor aux1 = eD.scale(3.0 * k2);
-			double aux2 = this.getEquivalentStrain(splitStrain, mat, cv) - (3.0 * k0k1 * eV);
-			aux3 = aux1.scale(1.0 / (2.0 * aux2));
-		}
-		return aux3;
-	}
+    double eV = splitStrain.getElement(0);
+    double aux3 = 0.0;
+    if (Math.abs(eV) < this.zero) {
+      aux3 = 3.0 * k0k1;
+    } else {
+      double aux0 = 3.0 * k0k1;
+      double aux1 = aux0 * aux0 * eV;
+      double aux2 = this.getEquivalentStrain(splitStrain, mat, cv) - (aux0 * eV);
+      aux3 = aux0 + (aux1 / aux2);
+    }
+    return aux3;
+  }
+
+  /** {@inheritDoc} */
+  public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
+    double k0k1 = this.getk0k1(mat);
+    double k2 = this.getk2(mat);
+
+    double eV = splitStrain.getElement(0);
+    Tensor eD = new Tensor(1);
+    eD.setValue(1, splitStrain.getElement(1));
+    eD.setValue(2, splitStrain.getElement(2));
+    eD.setValue(3, splitStrain.getElement(3));
+    double tEd = (eD.iDOTi(eD)).getValue();
+    Tensor aux3 = new Tensor(1);
+    if (Math.abs(tEd) < this.zero) {
+      aux3.setZero();
+    } else {
+      Tensor aux1 = eD.scale(3.0 * k2);
+      double aux2 = this.getEquivalentStrain(splitStrain, mat, cv) - (3.0 * k0k1 * eV);
+      aux3 = aux1.scale(1.0 / (2.0 * aux2));
+    }
+    return aux3;
+  }
 }

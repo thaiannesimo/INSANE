@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -35,46 +36,47 @@ import java.util.HashMap;
 
 /**
  * This class represents a unified constitutive model filter.
+ * 
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
 public class IsotropicConstitutiveModelFilter extends UnifiedConstitutiveModelFilter implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	public static final String SDAMAGE = "SDAMAGE";
+  public static final String SDAMAGE = "SDAMAGE";
 
-	public static final String TDAMAGE = "TDAMAGE";
+  public static final String TDAMAGE = "TDAMAGE";
 
-	public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
+  public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
 
-	public static final String KAPPA = "KAPPA";
+  public static final String KAPPA = "KAPPA";
 
-	/** Constructs this Constitutive Model. */
-	public IsotropicConstitutiveModelFilter() {
+  /** Constructs this Constitutive Model. */
+  public IsotropicConstitutiveModelFilter() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-		double damage = (Double) cv.get(IsotropicConstitutiveModelFilter.SDAMAGE);
-		Tensor secantTensor = new Tensor(elasticTensor.scale(1.0 - damage));
-		return secantTensor;
-	}
-	
-	/** {@inheritDoc} */
-	public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-		Tensor elasticTensor = new Tensor(cpm.getDualInternalVariablesOperatorTensor(mat.getPs()));
-		double damage = (Double) cv.get(IsotropicConstitutiveModelFilter.SDAMAGE);
-		Tensor secantTensor = new Tensor(elasticTensor.scale(1.0 - damage));
-		return secantTensor;
-	}
+  /** {@inheritDoc} */
+  public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
+    double damage = (Double) cv.get(IsotropicConstitutiveModelFilter.SDAMAGE);
+    Tensor secantTensor = new Tensor(elasticTensor.scale(1.0 - damage));
+    return secantTensor;
+  }
 
-	/** {@inheritDoc} */
-	public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-		Tensor elasticTensor = new Tensor(cpm.getDualInternalVariablesOperatorTensor(mat.getPs()));
-		return elasticTensor;
-	}
-	
+  /** {@inheritDoc} */
+  public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+    Tensor elasticTensor = new Tensor(cpm.getDualInternalVariablesOperatorTensor(mat.getPs()));
+    double damage = (Double) cv.get(IsotropicConstitutiveModelFilter.SDAMAGE);
+    Tensor secantTensor = new Tensor(elasticTensor.scale(1.0 - damage));
+    return secantTensor;
+  }
+
+  /** {@inheritDoc} */
+  public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+    Tensor elasticTensor = new Tensor(cpm.getDualInternalVariablesOperatorTensor(mat.getPs()));
+    return elasticTensor;
+  }
+
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
@@ -42,55 +43,57 @@ import java.util.HashMap;
  */
 public abstract class MicroplaneConstitutiveModelFilter extends UnifiedConstitutiveModelFilter implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** The secant material properties. */
-	public static final String SDAMAGE = "SDAMAGE";
+  /** The secant material properties. */
+  public static final String SDAMAGE = "SDAMAGE";
 
-	/** The tangent material properties. */
-	public static final String TDAMAGE = "TDAMAGE";
-	
-	/** The Stress Vector of a microplane. */
-	public static final String STRESS = "STRESS";
+  /** The tangent material properties. */
+  public static final String TDAMAGE = "TDAMAGE";
 
-	/** The Strain Vector of a microplane. */
-	public static final String STRAINS = "STRAINS";
+  /** The Stress Vector of a microplane. */
+  public static final String STRESS = "STRESS";
 
-	/** The Equivalent Strain of a microplane. */
-	private EquivalentStrain equivalentStrain;
+  /** The Strain Vector of a microplane. */
+  public static final String STRAINS = "STRAINS";
 
-	/**
-	 * Constructs one null MicroplaneConstitutiveModelFilter.
-	 */
-	public MicroplaneConstitutiveModelFilter() {
-	}
+  /** The Equivalent Strain of a microplane. */
+  private EquivalentStrain equivalentStrain;
 
-	/**
-	 * Returns the Equivalent Strain of this filter.
-	 * 
-	 * @return The EquivalentStrain of this filter.
-	 */
-	public EquivalentStrain getEquivalentStrain() {
-		return equivalentStrain;
-	}
+  /**
+   * Constructs one null MicroplaneConstitutiveModelFilter.
+   */
+  public MicroplaneConstitutiveModelFilter() {
+  }
 
-	/**
-	 * Sets the Equivalent Strain of this filter.
-	 * 
-	 * @param equivalentStrain The EquivalentStrain of this filter.
-	 */
-	public void setEquivalentStrain(EquivalentStrain equivalentStrain) {
-		this.equivalentStrain = equivalentStrain;
-	}
-	
-	/** 
-	 * This method split the Strain Tensor, and throws the exception, if necessary.
-	 * 
-	 * @param cpm The Continuous Point Model.
-	 * @param strainTensor The Second Order Strain Tensor.
-	 * @param cv Constitutive Variables.
-	 * @return splitStrain Returns the split of the Strain Tensor.
-	 * @throws Exception - An Exception can be thrown.
-	 */
-	public abstract IVector getSplitStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv) throws Exception;
+  /**
+   * Returns the Equivalent Strain of this filter.
+   * 
+   * @return The EquivalentStrain of this filter.
+   */
+  public EquivalentStrain getEquivalentStrain() {
+    return equivalentStrain;
+  }
+
+  /**
+   * Sets the Equivalent Strain of this filter.
+   * 
+   * @param equivalentStrain The EquivalentStrain of this filter.
+   */
+  public void setEquivalentStrain(EquivalentStrain equivalentStrain) {
+    this.equivalentStrain = equivalentStrain;
+  }
+
+  /**
+   * This method split the Strain Tensor, and throws the exception, if
+   * necessary.
+   * 
+   * @param cpm The Continuous Point Model.
+   * @param strainTensor The Second Order Strain Tensor.
+   * @param cv Constitutive Variables.
+   * @return splitStrain Returns the split of the Strain Tensor.
+   * @throws Exception - An Exception can be thrown.
+   */
+  public abstract IVector getSplitStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv)
+      throws Exception;
 }

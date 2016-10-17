@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -40,243 +41,254 @@ import java.util.HashMap;
 
 /**
  * This class represents a unified constitutive model filter.
+ * 
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
 public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstitutiveModelFilter implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	
-    private ReturnMappingAlgorithm returnMappingAlgorithm;
-	public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
-	public static final String PLASTIC_MULTIPLIER = "PLASTIC_MULTIPLIER";
-	public static final String PLASTIC_STRAIN = "PLASTIC_STRAIN";
-	public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";
-	public static final String STRESS_TENSOR = "STRESS_TENSOR";
-	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
-	public static final String INTERNAL_VARIABLES = "INTERNAL_VARIABLES";
-	public static final String KAPPA = "KAPPA";
-	public static final String ALPHA = "ALPHA"; // strain associated with the hardening/softening
-	public static final String J_ACT = "J_ACT";
-	public static final String DUAL_INTERNAL_VARIABLES = "DUAL_INTERNAL_VARIABLES";
-	
-	/** Constructs this Constitutive Model. */
-	public ElastoPlasticConstitutiveModelFilter() {
+  private static final long serialVersionUID = 1L;
 
-	}
+  private ReturnMappingAlgorithm returnMappingAlgorithm;
+  public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
+  public static final String PLASTIC_MULTIPLIER = "PLASTIC_MULTIPLIER";
+  public static final String PLASTIC_STRAIN = "PLASTIC_STRAIN";
+  public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";
+  public static final String STRESS_TENSOR = "STRESS_TENSOR";
+  public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+  public static final String INTERNAL_VARIABLES = "INTERNAL_VARIABLES";
+  public static final String KAPPA = "KAPPA";
+  public static final String ALPHA = "ALPHA"; // strain associated with the
+                                              // hardening/softening
+  public static final String J_ACT = "J_ACT";
+  public static final String DUAL_INTERNAL_VARIABLES = "DUAL_INTERNAL_VARIABLES";
 
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return the secant tensor.
-	 */
-	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		return new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-	}
+  /** Constructs this Constitutive Model. */
+  public ElastoPlasticConstitutiveModelFilter() {
 
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return the secant tensor.
-	 */
-	public Tensor getComplianceTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		return new Tensor(am.getComplianceTensor(mat.getPs()));
-	}
+  }
 
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return the secant tensor.
-	 */
-	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		return this.getElasticTensor(am, mat, cv);
-	}
+  /**
+   * @param am The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return the secant tensor.
+   */
+  public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    return new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
+  }
 
-	/**
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	  */
-	public void getApex(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		}
-	
-	/**
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @param previous pr
-	 * @return the vector of yielding grad.
-	 */
-	public abstract IVector getYieldGradStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
+  /**
+   * @param am The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return the secant tensor.
+   */
+  public Tensor getComplianceTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    return new Tensor(am.getComplianceTensor(mat.getPs()));
+  }
 
-	/**
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @param previous pr
-	 * @return the vector of yielding grad.
-	 */
-	public abstract IVector getYieldGradInternalVar(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
+  /**
+   * @param am The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return the secant tensor.
+   */
+  public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    return this.getElasticTensor(am, mat, cv);
+  }
 
-	/**
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @param previous pr
-	 * @return the value of yielding function.
-	 */
-	public abstract double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
+  /**
+   * @param am am
+   * @param mat mat
+   * @param cv cv
+   */
+  public void getApex(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+  }
 
-	/**
-	 * @param am am
-	 * @param mat mat
-	 * @param alpha alpha
-	 * @param cv cv
-	 * @return the vector of internal variables.
-	 */
-	public abstract IVector getInternalVariables(AnalysisModel am, Material mat, IVector alpha, HashMap<Object, Object> cv);
+  /**
+   * @param am am
+   * @param mat mat
+   * @param cv cv
+   * @param previous pr
+   * @return the vector of yielding grad.
+   */
+  public abstract IVector getYieldGradStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous);
 
-	/**
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @param previous pr
-	 * @return the vector of residual flow.
-	 */
-	public abstract IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
+  /**
+   * @param am am
+   * @param mat mat
+   * @param cv cv
+   * @param previous pr
+   * @return the vector of yielding grad.
+   */
+  public abstract IVector getYieldGradInternalVar(AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous);
 
-	/**
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @param previous pr
-	 * @return the vector of yielding grad.
-	 */
-	public abstract IVector getYieldGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
+  /**
+   * @param am am
+   * @param mat mat
+   * @param cv cv
+   * @param previous pr
+   * @return the value of yielding function.
+   */
+  public abstract double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous);
 
-	/**
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @param previous pr
-	 * @return the vector of yielding grad.
-	 */
-	public abstract IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
-	
-	/**
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @return the algorithm operator.
-	 */
-	public Tensor getTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor algorMod = new Tensor(4);
-		if (((Double) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) != 0.0) {
+  /**
+   * @param am am
+   * @param mat mat
+   * @param alpha alpha
+   * @param cv cv
+   * @return the vector of internal variables.
+   */
+  public abstract IVector getInternalVariables(AnalysisModel am, Material mat, IVector alpha,
+      HashMap<Object, Object> cv);
 
-			Tensor p = new Tensor(4);
-			IMatrix aux1 = (IMatrix) (this.getp(am, mat, cv).inverse());
-			p = am.expandToTensor(aux1);
+  /**
+   * @param am am
+   * @param mat mat
+   * @param cv cv
+   * @param previous pr
+   * @return the vector of residual flow.
+   */
+  public abstract IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous);
 
-			double alpha = ((IVector) cv.get(ElastoPlasticConstitutiveModelFilter.ALPHA)).getElement(0);
-			double h = ((Hardenable) mat).getInelasticModulus(alpha);
+  /**
+   * @param am am
+   * @param mat mat
+   * @param cv cv
+   * @param previous pr
+   * @return the vector of yielding grad.
+   */
+  public abstract IVector getYieldGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous);
 
-			Tensor n = this.getInelasticGrad(am, mat, cv).scale2(Math.sqrt(2.0 / 3.0));
-			
-			Tensor aux2 = n.ijDOTij(p.ijklDOTkl(n));
-			double a = -1.0 / (aux2.getElement(0, 0) + 2.0 * h / 3.0);
-			Tensor aux3 = (p.ijklDOTkl(n)).ijVECkl(p.ijklDOTkl(n));
-			algorMod = p.add2(aux3.scale2(a));
-		}
+  /**
+   * @param am am
+   * @param mat mat
+   * @param cv cv
+   * @param previous pr
+   * @return the vector of yielding grad.
+   */
+  public abstract IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous);
 
-		return algorMod;
-	}
-	
-	/**
-	 * @param d d
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @param previous previous
-	 * @return h matrix
-	 */
-	public abstract IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
+  /**
+   * @param am am
+   * @param mat mat
+   * @param cv cv
+   * @return the algorithm operator.
+   */
+  public Tensor getTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    Tensor algorMod = new Tensor(4);
+    if (((Double) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) != 0.0) {
 
-	/**
-	 * @param d matrix d.
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @param previous pr
-	 * @return the algorithm operator.
-	 */
-	public abstract IMatrix getOperator(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
+      Tensor p = new Tensor(4);
+      IMatrix aux1 = (IMatrix) (this.getp(am, mat, cv).inverse());
+      p = am.expandToTensor(aux1);
 
-	/**
-	 * @param vector vector
-	 * @param am am
-	 * @return the plastic strains increments
-	 */
-	public Tensor getPlasticStrainsIncrements(IVector vector, AnalysisModel am) {
-		throw new UnsupportedOperationException("Constitutive model not valid!");
-	}
+      double alpha = ((IVector) cv.get(ElastoPlasticConstitutiveModelFilter.ALPHA)).getElement(0);
+      double h = ((Hardenable) mat).getInelasticModulus(alpha);
 
-	/**
-	 * @param vector vector
-	 * @param am am
-	 * @return the plastic strains increments
-	 */
-	public IVector getInternalVariblesIncrements(IVector vector, AnalysisModel am) {
-		throw new UnsupportedOperationException("Constitutive model not valid!");
-	}
+      Tensor n = this.getInelasticGrad(am, mat, cv).scale2(Math.sqrt(2.0 / 3.0));
 
-	/**
-	 * @param vector vector
-	 * @param cpm cpm
-	 * @return the plastic strains increments
-	 */
-	public Tensor getPlasticStrainsIncrements(IVector vector, ContinuousPointModel cpm) {
-		throw new UnsupportedOperationException("Constitutive model not valid!");
-	}
-	
-	/**
-	 * @param vector vector
-	 * @param cpm cpm
-	 * @return the plastic strains increments
-	 */
-	public IVector getInternalVariblesIncrements(IVector vector, ContinuousPointModel cpm) {
-		throw new UnsupportedOperationException("Constitutive model not valid!");
-	}
-	
-	/**
-	  * @return the return mapping algorithm
-	 */
-	public ReturnMappingAlgorithm getReturnMappingAlgorithm() {
-		return returnMappingAlgorithm;
-	}
-	
-	/**
-	 * @param returnMappingAlgorithm the returnMappingAlgorithm to set
-	 */
-	public void setReturnMappingAlgorithm(ReturnMappingAlgorithm returnMappingAlgorithm) {
-		this.returnMappingAlgorithm = returnMappingAlgorithm;
-	}
+      Tensor aux2 = n.ijDOTij(p.ijklDOTkl(n));
+      double a = -1.0 / (aux2.getElement(0, 0) + 2.0 * h / 3.0);
+      Tensor aux3 = (p.ijklDOTkl(n)).ijVECkl(p.ijklDOTkl(n));
+      algorMod = p.add2(aux3.scale2(a));
+    }
+
+    return algorMod;
+  }
+
+  /**
+   * @param d d
+   * @param am am
+   * @param mat mat
+   * @param cv cv
+   * @param previous previous
+   * @return h matrix
+   */
+  public abstract IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous);
+
+  /**
+   * @param d matrix d.
+   * @param am am
+   * @param mat mat
+   * @param cv cv
+   * @param previous pr
+   * @return the algorithm operator.
+   */
+  public abstract IMatrix getOperator(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous);
+
+  /**
+   * @param vector vector
+   * @param am am
+   * @return the plastic strains increments
+   */
+  public Tensor getPlasticStrainsIncrements(IVector vector, AnalysisModel am) {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
+
+  /**
+   * @param vector vector
+   * @param am am
+   * @return the plastic strains increments
+   */
+  public IVector getInternalVariblesIncrements(IVector vector, AnalysisModel am) {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
+
+  /**
+   * @param vector vector
+   * @param cpm cpm
+   * @return the plastic strains increments
+   */
+  public Tensor getPlasticStrainsIncrements(IVector vector, ContinuousPointModel cpm) {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
+
+  /**
+   * @param vector vector
+   * @param cpm cpm
+   * @return the plastic strains increments
+   */
+  public IVector getInternalVariblesIncrements(IVector vector, ContinuousPointModel cpm) {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
+
+  /**
+   * @return the return mapping algorithm
+   */
+  public ReturnMappingAlgorithm getReturnMappingAlgorithm() {
+    return returnMappingAlgorithm;
+  }
+
+  /**
+   * @param returnMappingAlgorithm the returnMappingAlgorithm to set
+   */
+  public void setReturnMappingAlgorithm(ReturnMappingAlgorithm returnMappingAlgorithm) {
+    this.returnMappingAlgorithm = returnMappingAlgorithm;
+  }
 }
 
 /**
- * @author Samuel Silva Penna
- * A class for a exception.
+ * @author Samuel Silva Penna A class for a exception.
  */
 final class ReturnNotAchieved extends Exception {
-	private static final long serialVersionUID = 1L;
-	/**
-	 * Constructor.
-	 * @param message message
-	 */
-	ReturnNotAchieved(String message) {
-		super("Return not achieved with the " + message + " algorithm");
-	}
-}
+  private static final long serialVersionUID = 1L;
 
+  /**
+   * Constructor.
+   * 
+   * @param message message
+   */
+  ReturnNotAchieved(String message) {
+    super("Return not achieved with the " + message + " algorithm");
+  }
+}

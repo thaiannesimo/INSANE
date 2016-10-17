@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material;
 
 import java.io.Serializable;
@@ -30,88 +31,93 @@ import java.io.Serializable;
 /**
  * 
  * Class that represents the linear bond law.
+ * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since September 2012
  */
 
 public class LinearBondLaw implements BondLaw, Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private double e = 1;
-	private String label = "LinearBondLaw";
+  private double e = 1;
+  private String label = "LinearBondLaw";
 
-	/**
-	 * Constructor without parameters.
-	 */
-	public LinearBondLaw() {
-		this.setLabel("LinearBondLaw");
-	}
+  /**
+   * Constructor without parameters.
+   */
+  public LinearBondLaw() {
+    this.setLabel("LinearBondLaw");
+  }
 
-	/**
-	 * Constructor with parameters.
-	 * @param el el
-	 */
-	public LinearBondLaw(double el) {
-		this.setLabel("LinearBondLaw");
-		this.e = el;
-	}
+  /**
+   * Constructor with parameters.
+   * 
+   * @param el el
+   */
+  public LinearBondLaw(double el) {
+    this.setLabel("LinearBondLaw");
+    this.e = el;
+  }
 
-	/**
-	 * @return the e
-	 */
-	public double getE() {
-		return e;
-	}
+  /**
+   * @return the e
+   */
+  public double getE() {
+    return e;
+  }
 
-	/**
-	 * @param e e
-	 * 
-	 */
-	public void setE(double e) {
-		this.e = e;
-	}
-	
-	/**
-	 * @return label
-	 */
-	public String getLabel() {
-		return label;
-	}
+  /**
+   * @param e e
+   * 
+   */
+  public void setE(double e) {
+    this.e = e;
+  }
 
-	/**
-	 * @param label the label to set
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+  /**
+   * @return label
+   */
+  public String getLabel() {
+    return label;
+  }
 
-	/**
-	 * Returns the value of tangent modulus for a given slip.
-	 * @param slip slip
-	 * @return Tangent modulus
-	 */
-	public double getTangentModulus(double slip) {
-		return e;
-	}
+  /**
+   * @param label the label to set
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-	/**
-	 * Returns the value of secant modulus for a given slip.
-	 * @param slip Slip
-	 * @return Secant modulus
-	 */
-	public double getSecantModulus(double slip) {
-		return e;
-	}
+  /**
+   * Returns the value of tangent modulus for a given slip.
+   * 
+   * @param slip slip
+   * @return Tangent modulus
+   */
+  public double getTangentModulus(double slip) {
+    return e;
+  }
 
-	/**
-	 * Returns the value of stress for a given slip.
-	 * @param slip slip
-	 * @return stress
-	 */
+  /**
+   * Returns the value of secant modulus for a given slip.
+   * 
+   * @param slip Slip
+   * @return Secant modulus
+   */
+  public double getSecantModulus(double slip) {
+    return e;
+  }
 
-	public double getStress(double slip) {
-		double stress = this.getE() * slip;
-		return stress;
-	}
+  /**
+   * Returns the value of stress for a given slip.
+   * 
+   * @param slip slip
+   * @return stress
+   */
+
+  public double getStress(double slip) {
+    double stress = this.getE() * slip;
+    return stress;
+  }
 }

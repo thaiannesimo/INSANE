@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -37,123 +38,126 @@ import java.util.HashMap;
 /**
  * A class representing a unified elasto-plastic constitutive model filter for a
  * micro-morphic continuum.
+ * 
  * @author Lapo Gori
  * @since january 2015
  *
  */
 public abstract class MicromorphicElastoPlasticConstitutiveModelFilter extends ElastoPlasticConstitutiveModelFilter {
-	
-	private static final long serialVersionUID = 1L;
 
-	/** The tolerance used to verify plastification. */
-	
-	private final double tol1 = 0.00001;
-	private final double tol2 = 0.00000001;
-	/** The number maximum of iteractions. */
-	private final int maxIte = 1000;
-	private boolean conv = false;
+  private static final long serialVersionUID = 1L;
 
-	
-	
-	/**
-	 * @param e e
-	 * @param am am 
-	 * @param mat mat
-	 * @param cv cv 
-	 * @param previous previous
-	 * @throws ReturnNotAchieved ReturnNotAchieved
-	 */
-	public void returnMappingAlgorithm(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {
-		// Simo and Hughes "Closest Point" Algorithm
-		Tensor totalStrain = new Tensor(2, 6);
-		totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
+  /** The tolerance used to verify plastification. */
 
-		// 1. - Initializing the variables
-		int k = 0;
-		Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
-		IVector alpha = new IVector((IVector) previous.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
-		double dGamma = 0.0;
-		IVector q = null;
-		do {
-			// 2. - Checking the yielding condition and evaluating the residuals flow rule and the
-			// hardening law
-			// computing the elastic stresses
-			Tensor elasticStrain = totalStrain.sub3(plasticStrain);
-			Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
-			Tensor sigma = elasticTensor.ijklDOTkl(elasticStrain); //ijklDOTkl replaced with cont
-			cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
-			// computing hardening law
-			q = this.getInternalVariables(am, mat, alpha, cv);
-			cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
-			// computing the yielding condition
-			double f = this.getLoadingFunction(am, mat, cv, previous);
-			// computing the residual flow rule
-			IVector r = this.getResidualPlasticFlow(am, mat, cv, previous);
+  private final double tol1 = 0.00001;
+  private final double tol2 = 0.00000001;
+  /** The number maximum of iteractions. */
+  private final int maxIte = 1000;
+  private boolean conv = false;
 
-			// checking the convergence of the process
-			if (k == 0 && f <= tol1) {
-				conv = true;
-				break;
-			} else {
-				conv = false;
-			}
-			if (k > maxIte) {
-				conv = false;
-				throw new ReturnNotAchieved(" Closest Point ");
-			}
-			if (Math.abs(f) <= tol1 && r.norm() <= tol2) {
-				conv = true;
-				break;
-			} else {
-				conv = false;
-			}
+  /**
+   * @param e e
+   * @param am am
+   * @param mat mat
+   * @param cv cv
+   * @param previous previous
+   * @throws ReturnNotAchieved ReturnNotAchieved
+   */
+  public void returnMappingAlgorithm(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) throws ReturnNotAchieved {
+    // Simo and Hughes "Closest Point" Algorithm
+    Tensor totalStrain = new Tensor(2, 6);
+    totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
 
-			// 3. Computing the elastic moduli and the tangent consistent moduli and the inverse of
-			// [A] matrix
-			IMatrix d = this.getModuliTangentConsistent(am, mat, cv, previous);
-			IMatrix invA = this.getHeissianMatrix(d, am, mat, cv, previous);
-			IMatrix a = invA.inverse();
+    // 1. - Initializing the variables
+    int k = 0;
+    Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
+    IVector alpha = new IVector((IVector) previous.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
+    double dGamma = 0.0;
+    IVector q = null;
+    do {
+      // 2. - Checking the yielding condition and evaluating the residuals flow
+      // rule and the
+      // hardening law
+      // computing the elastic stresses
+      Tensor elasticStrain = totalStrain.sub3(plasticStrain);
+      Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
+      Tensor sigma = elasticTensor.ijklDOTkl(elasticStrain); // ijklDOTkl
+                                                             // replaced with
+                                                             // cont
+      cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
+      // computing hardening law
+      q = this.getInternalVariables(am, mat, alpha, cv);
+      cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
+      // computing the yielding condition
+      double f = this.getLoadingFunction(am, mat, cv, previous);
+      // computing the residual flow rule
+      IVector r = this.getResidualPlasticFlow(am, mat, cv, previous);
 
-			// 4. Computing the increment of consistency parameter
-			IVector yieldGrad = this.getYieldGrad(am, mat, cv, previous);
-			double aux1 = f - yieldGrad.dot(a.mul(r));
-			double aux2 = yieldGrad.dot(a.mul(yieldGrad));
-			double d2Gamma = aux1 / aux2;
+      // checking the convergence of the process
+      if (k == 0 && f <= tol1) {
+        conv = true;
+        break;
+      } else {
+        conv = false;
+      }
+      if (k > maxIte) {
+        conv = false;
+        throw new ReturnNotAchieved(" Closest Point ");
+      }
+      if (Math.abs(f) <= tol1 && r.norm() <= tol2) {
+        conv = true;
+        break;
+      } else {
+        conv = false;
+      }
 
-			// 5. Obtain incremental plastic strains and internal variables
-			IVector aux3 = yieldGrad.scale2(d2Gamma);
-			IVector aux4 = r.add2(aux3);
-			IVector aux5 = a.mul(aux4);
-			IMatrix operator = this.getOperator(d, am, mat, cv, previous);
-			IVector aux6 = operator.mul(aux5);
+      // 3. Computing the elastic moduli and the tangent consistent moduli and
+      // the inverse of
+      // [A] matrix
+      IMatrix d = this.getModuliTangentConsistent(am, mat, cv, previous);
+      IMatrix invA = this.getHeissianMatrix(d, am, mat, cv, previous);
+      IMatrix a = invA.inverse();
 
-			Tensor plasticStrainsINC = this.getPlasticStrainsIncrements(aux6, am);
-			IVector internalVariablesINC = this.getInternalVariblesIncrements(aux6, am);
+      // 4. Computing the increment of consistency parameter
+      IVector yieldGrad = this.getYieldGrad(am, mat, cv, previous);
+      double aux1 = f - yieldGrad.dot(a.mul(r));
+      double aux2 = yieldGrad.dot(a.mul(yieldGrad));
+      double d2Gamma = aux1 / aux2;
 
-			// 6. Updating the state variables and the consistency parameters
-			plasticStrain = plasticStrain.add2(plasticStrainsINC);
-			cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
+      // 5. Obtain incremental plastic strains and internal variables
+      IVector aux3 = yieldGrad.scale2(d2Gamma);
+      IVector aux4 = r.add2(aux3);
+      IVector aux5 = a.mul(aux4);
+      IMatrix operator = this.getOperator(d, am, mat, cv, previous);
+      IVector aux6 = operator.mul(aux5);
 
-			alpha = alpha.add2(internalVariablesINC);
-			cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
+      Tensor plasticStrainsINC = this.getPlasticStrainsIncrements(aux6, am);
+      IVector internalVariablesINC = this.getInternalVariblesIncrements(aux6, am);
 
-			dGamma += d2Gamma;
-			cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, dGamma);
+      // 6. Updating the state variables and the consistency parameters
+      plasticStrain = plasticStrain.add2(plasticStrainsINC);
+      cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 
-			k++;
-		} while (!conv);
+      alpha = alpha.add2(internalVariablesINC);
+      cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
 
-		cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
-		cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
+      dGamma += d2Gamma;
+      cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, dGamma);
 
-		double[] intvar = new double[3];
-		intvar[0] = alpha.getElement(0);
-		intvar[1] = q.getElement(0);
-		intvar[2] = dGamma;
-		IVector aux = new IVector(intvar);
-		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
+      k++;
+    } while (!conv);
 
+    cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
+    cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 
-	} // end of "closest point" method
-	
+    double[] intvar = new double[3];
+    intvar[0] = alpha.getElement(0);
+    intvar[1] = q.getElement(0);
+    intvar[2] = dGamma;
+    IVector aux = new IVector(intvar);
+    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
+
+  } // end of "closest point" method
+
 }

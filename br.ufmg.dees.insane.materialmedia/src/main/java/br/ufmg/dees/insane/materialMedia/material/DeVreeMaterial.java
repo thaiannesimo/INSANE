@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -37,163 +38,173 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/** 
+/**
  * A class representing a Volumetric degrading material.
+ * 
  * @author Samuel Silva Penna
  * @since March 2011
  */
 public class DeVreeMaterial extends Material implements Serializable, Damageable {
 
-	private static final long serialVersionUID = 1L;
-	
-	private InelasticLaw damageLaw;
+  private static final long serialVersionUID = 1L;
 
-	public static final String K_R = "Kr";
-	
-	/**
-	 * Constructs a Concrete bilinear Material.
-	 */
-	public DeVreeMaterial() {
-		this.setLabel("DeVreeMaterial");
-		this.setMaterialValues(new HashMap<String, Double>(4, 1));
-	}
+  private InelasticLaw damageLaw;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param e0 e0
-	 * @param ni ni
-	 * @param kr kr
-	 */
-	public DeVreeMaterial(double e0, double ni, double kr) {
-		this.setLabel("DeVreeMaterial");
-		this.setMaterialValues(new HashMap<String, Double>(4));
-		this.setMaterialValues(Material.ELASTICITY, e0);
-		this.setMaterialValues(Material.POISSON, ni);
-		this.setMaterialValues(DeVreeMaterial.K_R, kr);
-	}
+  public static final String K_R = "Kr";
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPs() {
-		double elasticity = 0;
-		double poisson = 0;
-		double shearModulus = 0;
-		if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
-			elasticity = this.getMaterialValues(Material.ELASTICITY);
-		}
+  /**
+   * Constructs a Concrete bilinear Material.
+   */
+  public DeVreeMaterial() {
+    this.setLabel("DeVreeMaterial");
+    this.setMaterialValues(new HashMap<String, Double>(4, 1));
+  }
 
-		if (this.getMaterialValues().containsKey(Material.POISSON)) {
-			poisson = this.getMaterialValues(Material.POISSON);
-		}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param e0 e0
+   * @param ni ni
+   * @param kr kr
+   */
+  public DeVreeMaterial(double e0, double ni, double kr) {
+    this.setLabel("DeVreeMaterial");
+    this.setMaterialValues(new HashMap<String, Double>(4));
+    this.setMaterialValues(Material.ELASTICITY, e0);
+    this.setMaterialValues(Material.POISSON, ni);
+    this.setMaterialValues(DeVreeMaterial.K_R, kr);
+  }
 
-		if (this.getMaterialValues().containsKey(Material.SHEAR_MODULUS)) {
-			shearModulus = this.getMaterialValues(Material.SHEAR_MODULUS);
-		} else {
-			shearModulus = elasticity / (2.0 * (1.0 + poisson));
-		}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getPs() {
+    double elasticity = 0;
+    double poisson = 0;
+    double shearModulus = 0;
+    if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
+      elasticity = this.getMaterialValues(Material.ELASTICITY);
+    }
 
-		IMatrix ps = new IMatrix(6, 6);
-		ps.setElement(0, 0, elasticity);
-		ps.setElement(0, 1, poisson);
-		ps.setElement(0, 2, poisson);
-		ps.setElement(1, 0, poisson);
-		ps.setElement(1, 1, elasticity);
-		ps.setElement(1, 2, poisson);
-		ps.setElement(2, 0, poisson);
-		ps.setElement(2, 1, poisson);
-		ps.setElement(2, 2, elasticity);
-		ps.setElement(3, 3, shearModulus);
-		ps.setElement(4, 4, shearModulus);
-		ps.setElement(5, 5, shearModulus);
-		return ps;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPt() {
-		return this.getPs();
-	}
+    if (this.getMaterialValues().containsKey(Material.POISSON)) {
+      poisson = this.getMaterialValues(Material.POISSON);
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPt(IMatrix e) {
-		return this.getPt();
-	}	
+    if (this.getMaterialValues().containsKey(Material.SHEAR_MODULUS)) {
+      shearModulus = this.getMaterialValues(Material.SHEAR_MODULUS);
+    } else {
+      shearModulus = elasticity / (2.0 * (1.0 + poisson));
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPs(IMatrix e) {
-		return this.getPs();
-	}
-	
-	/**{@inheritDoc} */
-	protected double getPt(double e11) {
-		return 0.0;
-	}
+    IMatrix ps = new IMatrix(6, 6);
+    ps.setElement(0, 0, elasticity);
+    ps.setElement(0, 1, poisson);
+    ps.setElement(0, 2, poisson);
+    ps.setElement(1, 0, poisson);
+    ps.setElement(1, 1, elasticity);
+    ps.setElement(1, 2, poisson);
+    ps.setElement(2, 0, poisson);
+    ps.setElement(2, 1, poisson);
+    ps.setElement(2, 2, elasticity);
+    ps.setElement(3, 3, shearModulus);
+    ps.setElement(4, 4, shearModulus);
+    ps.setElement(5, 5, shearModulus);
+    return ps;
+  }
 
-	/**{@inheritDoc} */
-	protected double getPs(double e11) {
-		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-		return e0;
-	}
-	
-	/**
-	 * Return the Secant Damage.
-	 * @param eps strain.
-	 * @return damage
-	 */
-	public double getDamage(double eps) {
-		return damageLaw.getDamage(eps);
-	}
-	
-	/**
-	 * Return the Tangent Damage.
-	 * @param eps strain.
-	 * @return damage
-	 */
-	public double getInelasticModulus(double eps) {
-		return damageLaw.getInelasticModulus(eps);
-	}
-	
-	/**
-	 * Return the DamageLaw.
-	 * @return the damageLaw the DamageLaw.
-	 */
-	public InelasticLaw getDamageLaw() {
-		return damageLaw;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getPt() {
+    return this.getPs();
+  }
 
-	/**
-	 * Set the DamageLaw to damageLaw.
-	 * @param damageLaw the damageLaw to set
-	 */
-	public void setDamageLaw(InelasticLaw damageLaw) {
-		this.damageLaw = damageLaw;
-	}
-	
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getPt(IMatrix e) {
+    return this.getPt();
+  }
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getConstitutiveModels()
-	 * @return list.
-	 */
-	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getPs(IMatrix e) {
+    return this.getPs();
+  }
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel, br.ufmg.dees.insane.analysismodel.AnalysisModel)
-	 * @param constModel const model
-	 * @param am am.
-	 * @return true or false
-	 */
-	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-		if (constModel instanceof UCMSingleLoadingFunction) {
-			if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFICMDeVree) {
-				return true;				
-			}
-		}
-		return false;
-	}
+  /** {@inheritDoc} */
+  protected double getPt(double e11) {
+    return 0.0;
+  }
+
+  /** {@inheritDoc} */
+  protected double getPs(double e11) {
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    return e0;
+  }
+
+  /**
+   * Return the Secant Damage.
+   * 
+   * @param eps strain.
+   * @return damage
+   */
+  public double getDamage(double eps) {
+    return damageLaw.getDamage(eps);
+  }
+
+  /**
+   * Return the Tangent Damage.
+   * 
+   * @param eps strain.
+   * @return damage
+   */
+  public double getInelasticModulus(double eps) {
+    return damageLaw.getInelasticModulus(eps);
+  }
+
+  /**
+   * Return the DamageLaw.
+   * 
+   * @return the damageLaw the DamageLaw.
+   */
+  public InelasticLaw getDamageLaw() {
+    return damageLaw;
+  }
+
+  /**
+   * Set the DamageLaw to damageLaw.
+   * 
+   * @param damageLaw the damageLaw to set
+   */
+  public void setDamageLaw(InelasticLaw damageLaw) {
+    this.damageLaw = damageLaw;
+  }
+
+  /**
+   * (non-Javadoc).
+   * 
+   * @see br.ufmg.dees.insane.materialMedia.material.Material#getConstitutiveModels()
+   * @return list.
+   */
+  public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /**
+   * (non-Javadoc).
+   * 
+   * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel,
+   *      br.ufmg.dees.insane.analysismodel.AnalysisModel)
+   * @param constModel const model
+   * @param am am.
+   * @return true or false
+   */
+  public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
+    if (constModel instanceof UCMSingleLoadingFunction) {
+      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFICMDeVree) {
+        return true;
+      }
+    }
+    return false;
+  }
 
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material;
 
 /**
@@ -33,42 +34,42 @@ package br.ufmg.dees.insane.materialMedia.material;
  */
 public interface BondLaw {
 
-	/**
-	 * Returns the label of the law.
-	 * 
-	 * @return label
-	 */
-	public abstract String getLabel();
+  /**
+   * Returns the label of the law.
+   * 
+   * @return label
+   */
+  public abstract String getLabel();
 
-	/**
-	 * Set the String to label.
-	 * 
-	 * @param label the label to set
-	 */
-	public abstract void setLabel(String label);
+  /**
+   * Set the String to label.
+   * 
+   * @param label the label to set
+   */
+  public abstract void setLabel(String label);
 
-	/**
-	 * Returns the value of tangent modulus for a given slip.
-	 * 
-	 * @param s slip
-	 * @return Tangent modulus
-	 */
-	public abstract double getTangentModulus(double s);
+  /**
+   * Returns the value of tangent modulus for a given slip.
+   * 
+   * @param s slip
+   * @return Tangent modulus
+   */
+  public abstract double getTangentModulus(double s);
 
-	/**
-	 * Returns the value of secant modulus for a given slip.
-	 * 
-	 * @param slip slip
-	 * @return Secant modulus
-	 */
-	public abstract double getSecantModulus(double slip);
+  /**
+   * Returns the value of secant modulus for a given slip.
+   * 
+   * @param slip slip
+   * @return Secant modulus
+   */
+  public abstract double getSecantModulus(double slip);
 
-	/**
-	 * Returns the value of stress for a given slip.
-	 * 
-	 * @param slip slip
-	 * @return Stress
-	 */
-	public abstract double getStress(double slip);
+  /**
+   * Returns the value of stress for a given slip.
+   * 
+   * @param slip slip
+   * @return Stress
+   */
+  public abstract double getStress(double slip);
 
 }

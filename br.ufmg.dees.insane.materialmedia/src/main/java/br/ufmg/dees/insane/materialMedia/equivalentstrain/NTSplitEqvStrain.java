@@ -37,12 +37,12 @@ import java.io.Serializable;
  */
 public abstract class NTSplitEqvStrain extends EquivalentStrain implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs one null NTSplitEqvStrain.
-	 */
-	public NTSplitEqvStrain() {
-	}
+  /**
+   * Constructs one null NTSplitEqvStrain.
+   */
+  public NTSplitEqvStrain() {
+  }
 
 }

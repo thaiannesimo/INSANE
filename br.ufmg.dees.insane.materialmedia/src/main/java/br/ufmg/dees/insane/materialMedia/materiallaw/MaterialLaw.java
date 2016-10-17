@@ -23,50 +23,52 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.materiallaw;
 
 /**
- * This interface represents general requirements of materials for use in constitutive models.
+ * This interface represents general requirements of materials for use in
+ * constitutive models.
  * 
  * @author Samuel Silva Penna
  *
  */
 public interface MaterialLaw {
 
-	/**
-	 * @param e a given strain
-	 * @return compute stress
-	 */
-	public double getStressStrainLaw(double e);
-	
-	/**
-	 * @param e a given strain
-	 * @return the derivative of stress-strain law
-	 */
-	public double getDerivedStressStrainLaw(double e);
-	
-	/**
-	 * @param e a given equivalent strain or stress or any scalar value. 
-	 * @return the damage.
-	 */
-	public double getDamageLaw(double e);
-	
-	/**
-	 * @param e a given equivalent strain or stress or any scalar value. 
-	 * @return the derivative of the damage law
-	 */
-	public double getDerivedDamageLaw(double e);
-	
-	/**
-	 * @param e strain (or scalar value) associated to the inelastic domain.
-	 * @return the inelastic modulus
-	 */
-	public double getInelasticLaw(double e);
-	
-	/**
-	 * @param e strain (or scalar value) associated to the inelastic domain.
-	 * @return the derivative of the inelastic law
-	 */
-	public double getDerivedInelasticLaw(double e);
-	
+  /**
+   * @param e a given strain
+   * @return compute stress
+   */
+  public double getStressStrainLaw(double e);
+
+  /**
+   * @param e a given strain
+   * @return the derivative of stress-strain law
+   */
+  public double getDerivedStressStrainLaw(double e);
+
+  /**
+   * @param e a given equivalent strain or stress or any scalar value.
+   * @return the damage.
+   */
+  public double getDamageLaw(double e);
+
+  /**
+   * @param e a given equivalent strain or stress or any scalar value.
+   * @return the derivative of the damage law
+   */
+  public double getDerivedDamageLaw(double e);
+
+  /**
+   * @param e strain (or scalar value) associated to the inelastic domain.
+   * @return the inelastic modulus
+   */
+  public double getInelasticLaw(double e);
+
+  /**
+   * @param e strain (or scalar value) associated to the inelastic domain.
+   * @return the derivative of the inelastic law
+   */
+  public double getDerivedInelasticLaw(double e);
+
 }

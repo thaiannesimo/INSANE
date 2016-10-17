@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material.inelasticlaw;
 
 import java.io.Serializable;
@@ -36,153 +37,162 @@ import java.util.HashMap;
  */
 public class DamageLawPolynomial extends InelasticLaw implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	
-	public static final String DESCRIPTION = "Damage Law Polynomial";
-	
-	private double alpha;
-	private double betha;
-	private double kappa;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs a Damage Law Polynomial.
-	 */
-	public DamageLawPolynomial() {
-		this.setLabel("DamageLawPolynomial");
-	}
+  public static final String DESCRIPTION = "Damage Law Polynomial";
 
-	/**
-	 * Constructs a DamageLaw Polynomial.
-	 * @param parameters The parameters of the Inelastic Law
-	 */
-	public DamageLawPolynomial(HashMap<String, Double> parameters) {
-		this.setLabel("DamageLawPolynomial");
-		super.setInelasticLawValues(parameters);
-		
-		this.setAlpha(parameters.get(InelasticLaw.ALPHA));
-		this.setBetha(parameters.get(InelasticLaw.BETHA));
-		this.setKappa(parameters.get(InelasticLaw.KAPPA));
-		super.setKappa0(parameters.get(InelasticLaw.KAPPA));
-	}
-	
-	/**
-	 * Return the list of parameters default.
-	 * 
-	 * @return the list of parameters default.
-	 */
-	public static final HashMap<String, Double> getParametersDefault() {
-		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(3);
-		parametersDefault.put(InelasticLaw.ALPHA, 0.0);
-		parametersDefault.put(InelasticLaw.BETHA, 0.0);
-		parametersDefault.put(InelasticLaw.KAPPA, 0.0);
-		return parametersDefault;
-	}
-		
-	/**
-	 * Return an specified secant material properties.
-	 * @param eps equivalente strain.
-	 * @return an secant material properties
-	 */
-	public double getDamage(double eps) {
-		double w = 0.0;
+  private double alpha;
+  private double betha;
+  private double kappa;
 
-		if (eps > 0.0) {
-			if (eps <= kappa) {
-				w = 0.0;
-			}
-			if (eps > kappa) {
-				w = 1 - 1.0 / (1.0 + (betha * (eps - kappa)) + Math.pow((alpha * (eps - kappa)), 2));
-			}
-		}
-		if (eps < 0.0) {
-			w = 0.0;
-		}
-		if (eps == 0.0) {
-			w = 0.0;
-		}
-		
-		if (this.getDamageThreshold() < w) {
-			this.setRateThreshold(this.getRateThreshold() / w);
-			w = this.getDamageThreshold();
-		}
+  /**
+   * Constructs a Damage Law Polynomial.
+   */
+  public DamageLawPolynomial() {
+    this.setLabel("DamageLawPolynomial");
+  }
 
-		return w;
-	}
+  /**
+   * Constructs a DamageLaw Polynomial.
+   * 
+   * @param parameters The parameters of the Inelastic Law
+   */
+  public DamageLawPolynomial(HashMap<String, Double> parameters) {
+    this.setLabel("DamageLawPolynomial");
+    super.setInelasticLawValues(parameters);
 
-	/**
-	 * Return an specified tangent material properties.
-	 * @param eps equivalente strain.
-	 * @return an tangent material properties
-	 */
-	public double getInelasticModulus(double eps) {
-		double dw = 0.0;
+    this.setAlpha(parameters.get(InelasticLaw.ALPHA));
+    this.setBetha(parameters.get(InelasticLaw.BETHA));
+    this.setKappa(parameters.get(InelasticLaw.KAPPA));
+    super.setKappa0(parameters.get(InelasticLaw.KAPPA));
+  }
 
-		if (eps > 0.0) {
-			if (eps <= kappa) {
-				dw = 0.0;
-			}
-			if (eps > kappa) {
-				dw = 1.0 / (Math.pow(betha * (eps - kappa), 2.0)) + 2.0 / (Math.pow((alpha * (eps - kappa)), 3));
-			}
-		}
-		if (eps < 0.0) {
-			dw = 0.0;
-		}
-		if (eps == 0.0) {
-			dw = 0.0;
-		}
+  /**
+   * Return the list of parameters default.
+   * 
+   * @return the list of parameters default.
+   */
+  public static final HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> parametersDefault = new HashMap<String, Double>(3);
+    parametersDefault.put(InelasticLaw.ALPHA, 0.0);
+    parametersDefault.put(InelasticLaw.BETHA, 0.0);
+    parametersDefault.put(InelasticLaw.KAPPA, 0.0);
+    return parametersDefault;
+  }
 
-		dw = dw * this.getRateThreshold();
-		
-		return dw;
-	}
+  /**
+   * Return an specified secant material properties.
+   * 
+   * @param eps equivalente strain.
+   * @return an secant material properties
+   */
+  public double getDamage(double eps) {
+    double w = 0.0;
 
-	/**
-	 * Return the double.
-	 * @return the alpha the double.
-	 */
-	public double getAlpha() {
-		return alpha;
-	}
+    if (eps > 0.0) {
+      if (eps <= kappa) {
+        w = 0.0;
+      }
+      if (eps > kappa) {
+        w = 1 - 1.0 / (1.0 + (betha * (eps - kappa)) + Math.pow((alpha * (eps - kappa)), 2));
+      }
+    }
+    if (eps < 0.0) {
+      w = 0.0;
+    }
+    if (eps == 0.0) {
+      w = 0.0;
+    }
 
-	/**
-	 * Set the double to alpha.
-	 * @param alpha the alpha to set
-	 */
-	public void setAlpha(double alpha) {
-		this.alpha = alpha;
-	}
+    if (this.getDamageThreshold() < w) {
+      this.setRateThreshold(this.getRateThreshold() / w);
+      w = this.getDamageThreshold();
+    }
 
-	/**
-	 * Return the double.
-	 * @return the betha the double.
-	 */
-	public double getBetha() {
-		return betha;
-	}
+    return w;
+  }
 
-	/**
-	 * Set the double to betha.
-	 * @param betha the betha to set
-	 */
-	public void setBetha(double betha) {
-		this.betha = betha;
-	}
+  /**
+   * Return an specified tangent material properties.
+   * 
+   * @param eps equivalente strain.
+   * @return an tangent material properties
+   */
+  public double getInelasticModulus(double eps) {
+    double dw = 0.0;
 
-	/**
-	 * Return the double.
-	 * @return the kappa the double.
-	 */
-	public double getKappa() {
-		return kappa;
-	}
+    if (eps > 0.0) {
+      if (eps <= kappa) {
+        dw = 0.0;
+      }
+      if (eps > kappa) {
+        dw = 1.0 / (Math.pow(betha * (eps - kappa), 2.0)) + 2.0 / (Math.pow((alpha * (eps - kappa)), 3));
+      }
+    }
+    if (eps < 0.0) {
+      dw = 0.0;
+    }
+    if (eps == 0.0) {
+      dw = 0.0;
+    }
 
-	/**
-	 * Set the double to kappa.
-	 * @param kappa the kappa to set
-	 */
-	public void setKappa(double kappa) {
-		this.kappa = kappa;
-	}
+    dw = dw * this.getRateThreshold();
+
+    return dw;
+  }
+
+  /**
+   * Return the double.
+   * 
+   * @return the alpha the double.
+   */
+  public double getAlpha() {
+    return alpha;
+  }
+
+  /**
+   * Set the double to alpha.
+   * 
+   * @param alpha the alpha to set
+   */
+  public void setAlpha(double alpha) {
+    this.alpha = alpha;
+  }
+
+  /**
+   * Return the double.
+   * 
+   * @return the betha the double.
+   */
+  public double getBetha() {
+    return betha;
+  }
+
+  /**
+   * Set the double to betha.
+   * 
+   * @param betha the betha to set
+   */
+  public void setBetha(double betha) {
+    this.betha = betha;
+  }
+
+  /**
+   * Return the double.
+   * 
+   * @return the kappa the double.
+   */
+  public double getKappa() {
+    return kappa;
+  }
+
+  /**
+   * Set the double to kappa.
+   * 
+   * @param kappa the kappa to set
+   */
+  public void setKappa(double kappa) {
+    this.kappa = kappa;
+  }
 
 }

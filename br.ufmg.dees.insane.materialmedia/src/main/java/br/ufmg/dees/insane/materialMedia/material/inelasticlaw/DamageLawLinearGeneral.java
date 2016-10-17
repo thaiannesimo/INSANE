@@ -23,175 +23,179 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material.inelasticlaw;
 
 import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing a damage obtained from a linear softening of a stress-strain law.
+ * A class representing a damage obtained from a linear softening of a
+ * stress-strain law.
  * 
  * @author Samuel Silva Penna
  * @since May 2013 - 24/05/2013
  */
 public class DamageLawLinearGeneral extends InelasticLaw implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	
-	public static final String DESCRIPTION = "Damage Law Linear General";
+  private static final long serialVersionUID = 1L;
 
-	private double fl;
-	private double k0;
-	private double kf;
-	private double elasticModulus;
-	private double inelasticModulus;
+  public static final String DESCRIPTION = "Damage Law Linear General";
 
-	/**
-	 * Constructs a DamageLaw Linear General.
-	 */
-	public DamageLawLinearGeneral() {
-		this.setLabel("DamageLawLinearGeneral");
-		super.setKappa0(0.0);
-	}
+  private double fl;
+  private double k0;
+  private double kf;
+  private double elasticModulus;
+  private double inelasticModulus;
 
-	/**
-	 * Constructs a DamageLaw Linear General.
-	 * @param parameters The parameters of the Inelastic Law
-	 */
-	public DamageLawLinearGeneral(HashMap<String, Double> parameters) {
-		this.setLabel("DamageLawLinearGeneral");
-		super.setInelasticLawValues(parameters);
-		
-		//this.setFl(parameters.get(InelasticLaw.FL));
-		this.setK0(parameters.get(InelasticLaw.K0));
-		super.setKappa0(parameters.get(InelasticLaw.K0));
-		//this.setKf(parameters.get(InelasticLaw.KF));
-		this.setElasticModulus(parameters.get(InelasticLaw.ELASTIC_MODULUS));
-		this.setInelasticModulus(parameters.get(InelasticLaw.INELASTIC_MODULUS));
-	}
-	
-	/**
-	 * Return the list of parameters default.
-	 * 
-	 * @return the list of parameters default.
-	 */
-	public static final HashMap<String, Double> getParametersDefault() {
-		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(5);
-		parametersDefault.put(InelasticLaw.FL, 0.0);
-		parametersDefault.put(InelasticLaw.K0, 0.0);
-		parametersDefault.put(InelasticLaw.KF, 0.0);
-		parametersDefault.put(InelasticLaw.ELASTIC_MODULUS, 0.0);
-		parametersDefault.put(InelasticLaw.INELASTIC_MODULUS, 0.0);
-		return parametersDefault;
-	}
-		
-	/** {@inheritDoc} */
-	public double getDamage(double e11) {
-		double eps = Math.abs(e11);
-		double w = 0.0;
-		if (eps > k0) {
-			if (eps > 0.0) {
-				w = 1.0 - (1.0 / (elasticModulus * eps)) * (inelasticModulus * (eps - k0 * (1.0 - (elasticModulus / inelasticModulus))));
-			}
-			if (eps == 0.0) {
-				w = 0.0;
-			}
-		}
-		return w;
-	}
+  /**
+   * Constructs a DamageLaw Linear General.
+   */
+  public DamageLawLinearGeneral() {
+    this.setLabel("DamageLawLinearGeneral");
+    super.setKappa0(0.0);
+  }
 
-	/** {@inheritDoc} */
-	public double getInelasticModulus(double e11) {
-		double eps = Math.abs(e11);
-		double dw = 0.0;
+  /**
+   * Constructs a DamageLaw Linear General.
+   * 
+   * @param parameters The parameters of the Inelastic Law
+   */
+  public DamageLawLinearGeneral(HashMap<String, Double> parameters) {
+    this.setLabel("DamageLawLinearGeneral");
+    super.setInelasticLawValues(parameters);
 
-		if (eps > k0) {
-			dw = inelasticModulus;
-		}
-		if (eps > kf) {
-			dw = 0.0;
-		}
+    // this.setFl(parameters.get(InelasticLaw.FL));
+    this.setK0(parameters.get(InelasticLaw.K0));
+    super.setKappa0(parameters.get(InelasticLaw.K0));
+    // this.setKf(parameters.get(InelasticLaw.KF));
+    this.setElasticModulus(parameters.get(InelasticLaw.ELASTIC_MODULUS));
+    this.setInelasticModulus(parameters.get(InelasticLaw.INELASTIC_MODULUS));
+  }
 
-		dw = dw * this.getRateThreshold();
+  /**
+   * Return the list of parameters default.
+   * 
+   * @return the list of parameters default.
+   */
+  public static final HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> parametersDefault = new HashMap<String, Double>(5);
+    parametersDefault.put(InelasticLaw.FL, 0.0);
+    parametersDefault.put(InelasticLaw.K0, 0.0);
+    parametersDefault.put(InelasticLaw.KF, 0.0);
+    parametersDefault.put(InelasticLaw.ELASTIC_MODULUS, 0.0);
+    parametersDefault.put(InelasticLaw.INELASTIC_MODULUS, 0.0);
+    return parametersDefault;
+  }
 
-		return dw;
-	}
+  /** {@inheritDoc} */
+  public double getDamage(double e11) {
+    double eps = Math.abs(e11);
+    double w = 0.0;
+    if (eps > k0) {
+      if (eps > 0.0) {
+        w = 1.0 - (1.0 / (elasticModulus * eps))
+            * (inelasticModulus * (eps - k0 * (1.0 - (elasticModulus / inelasticModulus))));
+      }
+      if (eps == 0.0) {
+        w = 0.0;
+      }
+    }
+    return w;
+  }
 
-	/**
-	 * Return the double.
-	 * 
-	 * @return the kf the double.
-	 */
-	public double getKf() {
-		return kf;
-	}
+  /** {@inheritDoc} */
+  public double getInelasticModulus(double e11) {
+    double eps = Math.abs(e11);
+    double dw = 0.0;
 
-	/**
-	 * Set the double to kf.
-	 * 
-	 * @param kf the kf to set
-	 */
-	public void setKf(double kf) {
-		this.kf = kf;
-	}
+    if (eps > k0) {
+      dw = inelasticModulus;
+    }
+    if (eps > kf) {
+      dw = 0.0;
+    }
 
-	/**
-	 * Return the double.
-	 * 
-	 * @return the k0 the double.
-	 */
-	public double getK0() {
-		return k0;
-	}
+    dw = dw * this.getRateThreshold();
 
-	/**
-	 * Set the double to k0.
-	 * 
-	 * @param k0 the k0 to set
-	 */
-	public void setK0(double k0) {
-		this.k0 = k0;
-	}
+    return dw;
+  }
 
-	/**
-	 * @return the inelastic modulus
-	 */
-	public double getInelasticModulus() {
-		return inelasticModulus;
-	}
+  /**
+   * Return the double.
+   * 
+   * @return the kf the double.
+   */
+  public double getKf() {
+    return kf;
+  }
 
-	/**
-	 * @param inelasticModulus inelastic modulus
-	 */
-	public void setInelasticModulus(double inelasticModulus) {
-		this.inelasticModulus = inelasticModulus;
-	}
+  /**
+   * Set the double to kf.
+   * 
+   * @param kf the kf to set
+   */
+  public void setKf(double kf) {
+    this.kf = kf;
+  }
 
-	/**
-	 * @return fl
-	 */
-	public double getFl() {
-		return fl;
-	}
+  /**
+   * Return the double.
+   * 
+   * @return the k0 the double.
+   */
+  public double getK0() {
+    return k0;
+  }
 
-	/**
-	 * @param fl fl
-	 */
-	public void setFl(double fl) {
-		this.fl = fl;
-	}
+  /**
+   * Set the double to k0.
+   * 
+   * @param k0 the k0 to set
+   */
+  public void setK0(double k0) {
+    this.k0 = k0;
+  }
 
-	/**
-	 * @return elastic modulus
-	 */
-	public double getElasticModulus() {
-		return elasticModulus;
-	}
+  /**
+   * @return the inelastic modulus
+   */
+  public double getInelasticModulus() {
+    return inelasticModulus;
+  }
 
-	/**
-	 * @param elasticModulus elasticModulus
-	 */
-	public void setElasticModulus(double elasticModulus) {
-		this.elasticModulus = elasticModulus;
-	}
+  /**
+   * @param inelasticModulus inelastic modulus
+   */
+  public void setInelasticModulus(double inelasticModulus) {
+    this.inelasticModulus = inelasticModulus;
+  }
+
+  /**
+   * @return fl
+   */
+  public double getFl() {
+    return fl;
+  }
+
+  /**
+   * @param fl fl
+   */
+  public void setFl(double fl) {
+    this.fl = fl;
+  }
+
+  /**
+   * @return elastic modulus
+   */
+  public double getElasticModulus() {
+    return elasticModulus;
+  }
+
+  /**
+   * @param elasticModulus elasticModulus
+   */
+  public void setElasticModulus(double elasticModulus) {
+    this.elasticModulus = elasticModulus;
+  }
 }

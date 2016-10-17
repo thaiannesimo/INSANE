@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel;
 
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
@@ -34,93 +35,106 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import java.util.HashMap;
 
-/** A class representing a MicroplaneConstModel.
- * @author Jamile Fuina
- * 28/08/2008
+/**
+ * A class representing a MicroplaneConstModel.
+ * 
+ * @author Jamile Fuina 28/08/2008
  */
 public class MicroplaneConstModelMicropolarSimo extends MicroplaneConstModelMicropolar {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	
-	/**Constructs this Constitutive Model.*/
-	public MicroplaneConstModelMicropolarSimo() {
+  /** Constructs this Constitutive Model. */
+  public MicroplaneConstModelMicropolarSimo() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public String getLabel() {
-		return "MicroplaneConstModelMicropolarSimo";
-	}
+  /** {@inheritDoc} */
+  public String getLabel() {
+    return "MicroplaneConstModelMicropolarSimo";
+  }
 
-	/** {@inheritDoc} */
-	public Tensor mount2TermEuTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		Tensor aux14 = new Tensor(4);
-		if ((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN) < mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN)) {
-			return aux14;
-		} else {
-			double derived = this.derivedDamageFunction(mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN).doubleValue(), (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_STRAIN), mat.getMaterialValues(PolarMicroplaneDamage.BETA_STRAIN).doubleValue(), mat.getMaterialValues(PolarMicroplaneDamage.ALFA_STRAIN).doubleValue());
-			double aux1 = 3.0 / (((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN)) * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
-			Tensor v = ((MicroplanePointMicropolar) am).getVolInternalVariableOperator();			
-			IVector normal = (IVector) cv.get(MicroplaneConstModelMicropolar.NORMAL);
-			Tensor dev = ((MicroplanePointMicropolar) am).getDevInternalVariableOperator(normal);
-			Tensor tanSkewSym = ((MicroplanePointMicropolar) am).getTanSkewSymInternalVariableOperator(normal);			
-			Tensor aux2 = v.scale(((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(0));
-			Tensor devStress = new Tensor(1);
-			devStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(1));
-			devStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(2));
-			devStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(3));
-			Tensor aux4 = dev.ijkTransposeDOTi(devStress);
-			Tensor tanSkewSymStress = new Tensor(1);
-			tanSkewSymStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(4));
-			tanSkewSymStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(5));
-			tanSkewSymStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(6));
-			Tensor aux5 = tanSkewSym.ijkTransposeDOTi(tanSkewSymStress);
-			Tensor aux6 = (aux2.add2(aux4).sub3(aux5)).scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
-			Tensor aux7 = v.scale(aux1 * ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(0));
-			Tensor aux9 = (devStress.scale(aux1)).iDOTijk(dev);
-			Tensor aux10 = (tanSkewSymStress.scale(aux1)).iDOTijk(tanSkewSym);
-			Tensor aux11 = aux7.add2(aux9).sub3(aux10);
-			Tensor aux12 = (aux6.kroneckerProduct(aux11)).scale(derived);
-			return aux12;
-		} 
-		 		
-	}
-	
-	/** {@inheritDoc} */
-	public Tensor mountEPhiTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		Tensor aux15 = new Tensor(4);
-		if ((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_CURVATURE) < mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE)) {
-			return aux15;
-		} else {
-			double derived = this.derivedDamageFunction(mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE).doubleValue(), (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_CURVATURE), mat.getMaterialValues(PolarMicroplaneDamage.BETA_CURVATURE).doubleValue(), mat.getMaterialValues(PolarMicroplaneDamage.ALFA_CURVATURE).doubleValue());
-			IVector normal = (IVector) cv.get(MicroplaneConstModelMicropolar.NORMAL);
-			Tensor nn = ((MicroplanePointMicropolar) am).getNormalInternalVariableOperator(normal);
-			Tensor tanSym = ((MicroplanePointMicropolar) am).getTanSymInternalVariableOperator(normal);
-			Tensor tanSkewSym = ((MicroplanePointMicropolar) am).getTanSkewSymInternalVariableOperator(normal);
-			Tensor tanSymCoupleStress = new Tensor(1);
-			tanSymCoupleStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(8));
-			tanSymCoupleStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(9));
-			tanSymCoupleStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(10));
-			Tensor tanSkewSymCoupleStress = new Tensor(1);
-			tanSkewSymCoupleStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(11));
-			tanSkewSymCoupleStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(12));
-			tanSkewSymCoupleStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(13));			
-			Tensor aux1 = tanSym.ijkTransposeDOTi(tanSymCoupleStress);			
-			Tensor aux2 = tanSkewSym.ijkTransposeDOTi(tanSkewSymCoupleStress);			
-			Tensor aux3 = nn.scale(((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(7));			
-			Tensor aux4 = (aux3.add2(aux1).sub3(aux2)).scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)));
-			double aux7 = 3.0 / (((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_CURVATURE)) * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)));
-			Tensor aux8 = nn.scale(aux7 * ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(7));
-			Tensor aux9 = tanSymCoupleStress.scale(aux7);			
-			Tensor aux10 = aux9.iDOTijk(tanSym);			
-			Tensor aux11 = tanSkewSymCoupleStress.scale(aux7);			
-			Tensor aux12 = aux11.iDOTijk(tanSkewSym);
-			Tensor aux13 = aux8.add2(aux10).sub3(aux12);
-			Tensor aux14 = aux4.kroneckerProduct(aux13);
-			aux15 = aux14.scale(derived);			
-			return aux15;	
-		} 
-		 		
-	}
+  /** {@inheritDoc} */
+  public Tensor mount2TermEuTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    Tensor aux14 = new Tensor(4);
+    if ((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN) < mat
+        .getMaterialValues(PolarMicroplaneDamage.KO_STRAIN)) {
+      return aux14;
+    } else {
+      double derived = this.derivedDamageFunction(mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN).doubleValue(),
+          (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_STRAIN),
+          mat.getMaterialValues(PolarMicroplaneDamage.BETA_STRAIN).doubleValue(),
+          mat.getMaterialValues(PolarMicroplaneDamage.ALFA_STRAIN).doubleValue());
+      double aux1 = 3.0 / (((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN))
+          * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
+      Tensor v = ((MicroplanePointMicropolar) am).getVolInternalVariableOperator();
+      IVector normal = (IVector) cv.get(MicroplaneConstModelMicropolar.NORMAL);
+      Tensor dev = ((MicroplanePointMicropolar) am).getDevInternalVariableOperator(normal);
+      Tensor tanSkewSym = ((MicroplanePointMicropolar) am).getTanSkewSymInternalVariableOperator(normal);
+      Tensor aux2 = v.scale(((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(0));
+      Tensor devStress = new Tensor(1);
+      devStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(1));
+      devStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(2));
+      devStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(3));
+      Tensor aux4 = dev.ijkTransposeDOTi(devStress);
+      Tensor tanSkewSymStress = new Tensor(1);
+      tanSkewSymStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(4));
+      tanSkewSymStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(5));
+      tanSkewSymStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(6));
+      Tensor aux5 = tanSkewSym.ijkTransposeDOTi(tanSkewSymStress);
+      Tensor aux6 = (aux2.add2(aux4).sub3(aux5))
+          .scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
+      Tensor aux7 = v.scale(aux1 * ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(0));
+      Tensor aux9 = (devStress.scale(aux1)).iDOTijk(dev);
+      Tensor aux10 = (tanSkewSymStress.scale(aux1)).iDOTijk(tanSkewSym);
+      Tensor aux11 = aux7.add2(aux9).sub3(aux10);
+      Tensor aux12 = (aux6.kroneckerProduct(aux11)).scale(derived);
+      return aux12;
+    }
+
+  }
+
+  /** {@inheritDoc} */
+  public Tensor mountEPhiTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    Tensor aux15 = new Tensor(4);
+    if ((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_CURVATURE) < mat
+        .getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE)) {
+      return aux15;
+    } else {
+      double derived = this.derivedDamageFunction(
+          mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE).doubleValue(),
+          (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_CURVATURE),
+          mat.getMaterialValues(PolarMicroplaneDamage.BETA_CURVATURE).doubleValue(),
+          mat.getMaterialValues(PolarMicroplaneDamage.ALFA_CURVATURE).doubleValue());
+      IVector normal = (IVector) cv.get(MicroplaneConstModelMicropolar.NORMAL);
+      Tensor nn = ((MicroplanePointMicropolar) am).getNormalInternalVariableOperator(normal);
+      Tensor tanSym = ((MicroplanePointMicropolar) am).getTanSymInternalVariableOperator(normal);
+      Tensor tanSkewSym = ((MicroplanePointMicropolar) am).getTanSkewSymInternalVariableOperator(normal);
+      Tensor tanSymCoupleStress = new Tensor(1);
+      tanSymCoupleStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(8));
+      tanSymCoupleStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(9));
+      tanSymCoupleStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(10));
+      Tensor tanSkewSymCoupleStress = new Tensor(1);
+      tanSkewSymCoupleStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(11));
+      tanSkewSymCoupleStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(12));
+      tanSkewSymCoupleStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(13));
+      Tensor aux1 = tanSym.ijkTransposeDOTi(tanSymCoupleStress);
+      Tensor aux2 = tanSkewSym.ijkTransposeDOTi(tanSkewSymCoupleStress);
+      Tensor aux3 = nn.scale(((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(7));
+      Tensor aux4 = (aux3.add2(aux1).sub3(aux2))
+          .scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)));
+      double aux7 = 3.0 / (((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_CURVATURE))
+          * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)));
+      Tensor aux8 = nn.scale(aux7 * ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(7));
+      Tensor aux9 = tanSymCoupleStress.scale(aux7);
+      Tensor aux10 = aux9.iDOTijk(tanSym);
+      Tensor aux11 = tanSkewSymCoupleStress.scale(aux7);
+      Tensor aux12 = aux11.iDOTijk(tanSkewSym);
+      Tensor aux13 = aux8.add2(aux10).sub3(aux12);
+      Tensor aux14 = aux4.kroneckerProduct(aux13);
+      aux15 = aux14.scale(derived);
+      return aux15;
+    }
+
+  }
 }

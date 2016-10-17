@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -39,91 +40,96 @@ import java.util.HashMap;
  */
 public class NonLinearPrescribedDegeneration extends PrescribedDegeneration implements java.io.Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**Constructs a Prescribed Degeneration. */
-	public NonLinearPrescribedDegeneration() {
-		super();
-	}
-		
-	/** {@inheritDoc} */
-	@Override
-	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
-		Representation repr = this.getRepresentation();
-		AnalysisModel am = repr.getAnalysisModel();
-		IVector moment = repr.getCm().mountDualInternalVariableVector(v, am, this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
-//		stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
-		this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
-		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, moment);
-		return moment;
-	}
+  /** Constructs a Prescribed Degeneration. */
+  public NonLinearPrescribedDegeneration() {
+    super();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountC() throws Exception {
-		Representation repr = this.getRepresentation();
-		AnalysisModel am = repr.getAnalysisModel();
-		return repr.getCm().mountC(am, this.getMaterial(), repr.getConstitutiveVariables());
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IVector mountDualInternalVariableVector(IVector v) throws Exception {
+    Representation repr = this.getRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();
+    IVector moment = repr.getCm().mountDualInternalVariableVector(v, am, this.getMaterial(),
+        repr.getConstitutiveVariables(), repr.getPreviousVariables());
+    // stress = am.modifyDualInternalVariablesVector(stress,
+    // this.getGeometricProperties());
+    this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
+    this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, moment);
+    return moment;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCs() throws Exception {
-		Representation repr = this.getRepresentation();
-		AnalysisModel am = repr.getAnalysisModel();
-		return repr.getCm().mountCs(am, this.getMaterial(), repr.getConstitutiveVariables());
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix mountC() throws Exception {
+    Representation repr = this.getRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();
+    return repr.getCm().mountC(am, this.getMaterial(), repr.getConstitutiveVariables());
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCt() throws Exception {
-		Representation repr = this.getRepresentation();
-		AnalysisModel am = repr.getAnalysisModel();
-		return repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix mountCs() throws Exception {
+    Representation repr = this.getRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();
+    return repr.getCm().mountCs(am, this.getMaterial(), repr.getConstitutiveVariables());
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix internalVariableOperatorModifier(IMatrix b) {
-		return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, null);
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix mountCt() throws Exception {
+    Representation repr = this.getRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();
+    return repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix nonLinearInternalVariableOperatorModifier(IMatrix b) {
-		return this.getRepresentation().getAnalysisModel().modifyNonLinearInternalVariablesOperator(b, null);
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public void init() {
-		Representation repr = this.getRepresentation();
-		repr.init();
-		repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(), this.getMaterial());
-		repr.getConstitutiveVariables().put(Degeneration.IVAR, new IVector(repr.getAnalysisModel().getNumberOfInternalVariables()));
-		repr.getConstitutiveVariables().put(Degeneration.DIVAR, new IVector(repr.getAnalysisModel().getNumberOfDualInternalVariables()));
-	}
-	
-	/** {@inheritDoc} */
-	public boolean isCombinable(AnalysisModel am) {
-		return true;
-	}
-	
-	/** {@inheritDoc} */
-	public void setDegenerationValues(HashMap<String, Double> map) {
-		
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public Object clone() throws CloneNotSupportedException {
-		NonLinearPrescribedDegeneration pdg = new NonLinearPrescribedDegeneration();
-		pdg.setLabel(this.getLabel());
-		pdg.setOriginalLabel(this.getOriginalLabel());
-		pdg.setRepresentation(this.getRepresentation());
-		pdg.setMaterialPoints(this.getMaterialPoints());
-		pdg.setMaterial(this.getMaterial());
-		return pdg;
-	}
-	
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix internalVariableOperatorModifier(IMatrix b) {
+    return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, null);
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix nonLinearInternalVariableOperatorModifier(IMatrix b) {
+    return this.getRepresentation().getAnalysisModel().modifyNonLinearInternalVariablesOperator(b, null);
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public void init() {
+    Representation repr = this.getRepresentation();
+    repr.init();
+    repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(),
+        this.getMaterial());
+    repr.getConstitutiveVariables().put(Degeneration.IVAR,
+        new IVector(repr.getAnalysisModel().getNumberOfInternalVariables()));
+    repr.getConstitutiveVariables().put(Degeneration.DIVAR,
+        new IVector(repr.getAnalysisModel().getNumberOfDualInternalVariables()));
+  }
+
+  /** {@inheritDoc} */
+  public boolean isCombinable(AnalysisModel am) {
+    return true;
+  }
+
+  /** {@inheritDoc} */
+  public void setDegenerationValues(HashMap<String, Double> map) {
+
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public Object clone() throws CloneNotSupportedException {
+    NonLinearPrescribedDegeneration pdg = new NonLinearPrescribedDegeneration();
+    pdg.setLabel(this.getLabel());
+    pdg.setOriginalLabel(this.getOriginalLabel());
+    pdg.setRepresentation(this.getRepresentation());
+    pdg.setMaterialPoints(this.getMaterialPoints());
+    pdg.setMaterial(this.getMaterial());
+    return pdg;
+  }
+
 }

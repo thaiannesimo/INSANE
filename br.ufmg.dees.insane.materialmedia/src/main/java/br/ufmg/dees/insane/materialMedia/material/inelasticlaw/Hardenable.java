@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material.inelasticlaw;
 
 /**
@@ -33,23 +34,23 @@ package br.ufmg.dees.insane.materialMedia.material.inelasticlaw;
  */
 public interface Hardenable {
 
-	/**
-	 * Return an specified inelastic modulus of the material.
-	 * The inelastic modulus is a parameter to 
-	 * 
-	 * @param eps internal variable.
-	 * @return The inelastic modulus of the material.
-	 */
-	public double getInelasticModulus(double eps);
-	
-	/**
-	 * @return the hardening/softening law.
-	 */
-	public InelasticLaw getInelasticLaw();
-	
-	/**
-	 * @param inelasticLaw the hardening/softening law to set.
-	 */
-	public void setInelasticLaw(InelasticLaw inelasticLaw);
+  /**
+   * Return an specified inelastic modulus of the material. The inelastic
+   * modulus is a parameter to
+   * 
+   * @param eps internal variable.
+   * @return The inelastic modulus of the material.
+   */
+  public double getInelasticModulus(double eps);
+
+  /**
+   * @return the hardening/softening law.
+   */
+  public InelasticLaw getInelasticLaw();
+
+  /**
+   * @param inelasticLaw the hardening/softening law to set.
+   */
+  public void setInelasticLaw(InelasticLaw inelasticLaw);
 
 }

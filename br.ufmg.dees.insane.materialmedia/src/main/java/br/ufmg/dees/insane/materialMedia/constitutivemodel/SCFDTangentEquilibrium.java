@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -34,69 +35,69 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * This class represents a seared constitutive model. 
- * @author Samuel Silva Penna  
+ * This class represents a seared constitutive model.
+ * 
+ * @author Samuel Silva Penna
  * @since 12/06/2008
  */
 public class SCFDTangentEquilibrium extends SCFixedDirectionConstitutiveModel implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**Constructs this Constitutive Model.*/
-	public SCFDTangentEquilibrium() {
-		FixedSmearedCrackingModelFilter filter = new FixedSmearedCrackingModelFilter();
-		this.setFilter(filter);
-	}
+  /** Constructs this Constitutive Model. */
+  public SCFDTangentEquilibrium() {
+    FixedSmearedCrackingModelFilter filter = new FixedSmearedCrackingModelFilter();
+    this.setFilter(filter);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfPreviousVariables() {
-		return 4;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public int getNumberOfPreviousVariables() {
+    return 4;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfVariables() {
-		return 8;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public int getNumberOfVariables() {
+    return 8;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		return "SCFDTangentEquilibrium";
-	}
+  /** {@inheritDoc} */
+  @Override
+  public String getLabel() {
+    return "SCFDTangentEquilibrium";
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		this.check(am, mat);
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    this.check(am, mat);
 
-		//Local matrix
-		IMatrix dSL = this.getFilter().getConstitutiveMatrix(am, mat, cv);
+    // Local matrix
+    IMatrix dSL = this.getFilter().getConstitutiveMatrix(am, mat, cv);
 
-		//Local derived secant matrix 
-		IMatrix derivedMatrix = this.getFilter().getTangetOperatorMatrix(am, mat, cv);
+    // Local derived secant matrix
+    IMatrix derivedMatrix = this.getFilter().getTangetOperatorMatrix(am, mat, cv);
 
-		// Computing the local tangent matrix
-		dSL.add(derivedMatrix);
+    // Computing the local tangent matrix
+    dSL.add(derivedMatrix);
 
-		//the strains transformation matrix
-		IMatrix te = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX);
+    // the strains transformation matrix
+    IMatrix te = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX);
 
-		IMatrix tet = new IMatrix(te);
-		tet.transpose();
+    IMatrix tet = new IMatrix(te);
+    tet.transpose();
 
-		//Operation local to global
-		tet.mul(dSL);
-		tet.mul(te);
+    // Operation local to global
+    tet.mul(dSL);
+    tet.mul(te);
 
-		IMatrix temp = new IMatrix(tet);
-		temp.transpose();
-		temp.add(tet);
-		temp.scale(0.5);
+    IMatrix temp = new IMatrix(tet);
+    temp.transpose();
+    temp.add(tet);
+    temp.scale(0.5);
 
-		return temp;
-	}
-	
+    return temp;
+  }
+
 }
-

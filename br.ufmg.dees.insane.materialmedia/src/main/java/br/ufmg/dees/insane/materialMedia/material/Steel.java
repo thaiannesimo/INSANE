@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -44,38 +45,40 @@ import java.util.ArrayList;
  * @since 12/06/2008
  */
 public abstract class Steel extends Material implements Damageable {
-	
-	
-	private static final long serialVersionUID = 1L;
-	/** The yielding stress of this Material.*/
-	public static final String YIELDING = "YIELDING";
-	
-	/** {@inheritDoc} */
-	public abstract double getDamage(double eps);
-	
-	/** {@inheritDoc} */
-	public abstract double getInelasticModulus(double eps);
-	
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
-		ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
-		al.add(new OnePointConstModel());
-		return al;
-	}
-	
-	 /** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
-		if (a instanceof OnePointConstModel) {
-			return true;
-		}
-		if (a instanceof UCMSingleLoadingFunction) {
-			if (!(((UCMSingleLoadingFunction) a).getFilter() instanceof IsotropicConstitutiveModelFilter) && !(((UCMSingleLoadingFunction) a).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) && !(((UCMSingleLoadingFunction) a).getFilter() instanceof SLFOCMPseudoRankine) && !(((UCMSingleLoadingFunction) a).getFilter() instanceof SLFOCMSODamageDeBorstFilter)) {
-				return true;			
-			}
-		}
-		return false;
-	}
-	
+
+  private static final long serialVersionUID = 1L;
+  /** The yielding stress of this Material. */
+  public static final String YIELDING = "YIELDING";
+
+  /** {@inheritDoc} */
+  public abstract double getDamage(double eps);
+
+  /** {@inheritDoc} */
+  public abstract double getInelasticModulus(double eps);
+
+  /** {@inheritDoc} */
+  @Override
+  public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+    ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
+    al.add(new OnePointConstModel());
+    return al;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
+    if (a instanceof OnePointConstModel) {
+      return true;
+    }
+    if (a instanceof UCMSingleLoadingFunction) {
+      if (!(((UCMSingleLoadingFunction) a).getFilter() instanceof IsotropicConstitutiveModelFilter)
+          && !(((UCMSingleLoadingFunction) a).getFilter() instanceof ElastoPlasticConstitutiveModelFilter)
+          && !(((UCMSingleLoadingFunction) a).getFilter() instanceof SLFOCMPseudoRankine)
+          && !(((UCMSingleLoadingFunction) a).getFilter() instanceof SLFOCMSODamageDeBorstFilter)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
 }

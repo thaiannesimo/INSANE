@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -39,120 +40,121 @@ import java.util.HashMap;
 
 /**
  * Class representing LinearElasticConstModel.
+ * 
  * @author Roque Pitangueira, Flavio Fonseca
  * @since November 2005, last modified September 2007
  */
 public class LinearElasticConstModel extends ConstitutiveModel implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs this Constitutive Model.
-	 */
-	public LinearElasticConstModel() {
-	}
+  /**
+   * Constructs this Constitutive Model.
+   */
+  public LinearElasticConstModel() {
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		return "LinearElasticConstModel";
-	}
+  /** {@inheritDoc} */
+  @Override
+  public String getLabel() {
+    return "LinearElasticConstModel";
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		this.check(am, mat);
-		return am.getDualInternalVariablesOperator(mat.getPs());
-	}
-	
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		this.check(am, mat);
-		return am.getDualInternalVariablesOperator(mat.getPs());
-	}	
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    this.check(am, mat);
+    return am.getDualInternalVariablesOperator(mat.getPs());
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		this.check(am, mat);
-		return am.getDualInternalVariablesOperator(mat.getPs());
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    this.check(am, mat);
+    return am.getDualInternalVariablesOperator(mat.getPs());
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) throws Exception {
-		this.check(am, mat);
-		IVector s = new IVector(e.getSize());
-		s.mul(this.mountCs(am, mat, cv), e);
-		return s;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    this.check(am, mat);
+    return am.getDualInternalVariablesOperator(mat.getPs());
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void check(AnalysisModel am) throws AnalysisModelNotValid {
-		if (!(this.isCombinable(am))) {
-			throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
-		}
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel am) {
-		return true;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> pr) throws Exception {
+    this.check(am, mat);
+    IVector s = new IVector(e.getSize());
+    s.mul(this.mountCs(am, mat, cv), e);
+    return s;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void check(Material mat) throws MaterialNotValid {
-		if (!(mat instanceof LinearElasticIsotropic || mat instanceof LinearElasticOrthotropic || mat instanceof PolarLinearElasticIsotropic)) {
-			throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
-		}
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void check(AnalysisModel am) throws AnalysisModelNotValid {
+    if (!(this.isCombinable(am))) {
+      throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
+    }
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> vm) {
-	}
+  /** {@inheritDoc} */
+  @Override
+  public boolean isCombinable(AnalysisModel am) {
+    return true;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
-		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void check(Material mat) throws MaterialNotValid {
+    if (!(mat instanceof LinearElasticIsotropic || mat instanceof LinearElasticOrthotropic
+        || mat instanceof PolarLinearElasticIsotropic)) {
+      throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
+    }
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfVariables() {
-		return 1;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void update(HashMap<Object, Object> previous, HashMap<Object, Object> vm) {
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfPreviousVariables() {
-		return 0;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+    cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
+    cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
+  }
 
-	/**
-	 * 
-	 * @param am am
-	 * @param mat mat
-	 * @throws Exception Exception
-	 */
-	private void check(AnalysisModel am, Material mat) throws Exception {
-		try {
-			this.check(am);
-			this.check(mat);
-		} catch (AnalysisModelNotValid e) {
-			e.printStackTrace();
-			throw new Exception("Error: Analysis Model not valid: " + e.getLocalizedMessage());
-		} catch (MaterialNotValid e) {
-			e.printStackTrace();
-			throw new Exception("Error: Material not valid: " + e.getLocalizedMessage());
-		}
-	}
-	
-	
+  /** {@inheritDoc} */
+  @Override
+  public int getNumberOfVariables() {
+    return 1;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public int getNumberOfPreviousVariables() {
+    return 0;
+  }
+
+  /**
+   * 
+   * @param am am
+   * @param mat mat
+   * @throws Exception Exception
+   */
+  private void check(AnalysisModel am, Material mat) throws Exception {
+    try {
+      this.check(am);
+      this.check(mat);
+    } catch (AnalysisModelNotValid e) {
+      e.printStackTrace();
+      throw new Exception("Error: Analysis Model not valid: " + e.getLocalizedMessage());
+    } catch (MaterialNotValid e) {
+      e.printStackTrace();
+      throw new Exception("Error: Material not valid: " + e.getLocalizedMessage());
+    }
+  }
+
 }

@@ -23,30 +23,33 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel;
 
 /**
  * Class representing AnalysisModelNotValid.
+ * 
  * @author Roque Pitangueira
  * @since Nov 17, 2005
  */
 public class AnalysisModelNotValid extends Exception {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs a new AnalysisModelNotValid.
-	 */
-	public AnalysisModelNotValid() {
-		super();
-	}
+  /**
+   * Constructs a new AnalysisModelNotValid.
+   */
+  public AnalysisModelNotValid() {
+    super();
+  }
 
-	/**
-	 * Constructs a new AnalysisModelNotValid.
-	 * @param message The Analysis not valid message
-	 */
-	public AnalysisModelNotValid(String message) {
-		super(message + " is not a valid combination between Analysis Model and Constitutive Model");
-	}
+  /**
+   * Constructs a new AnalysisModelNotValid.
+   * 
+   * @param message The Analysis not valid message
+   */
+  public AnalysisModelNotValid(String message) {
+    super(message + " is not a valid combination between Analysis Model and Constitutive Model");
+  }
 
 }

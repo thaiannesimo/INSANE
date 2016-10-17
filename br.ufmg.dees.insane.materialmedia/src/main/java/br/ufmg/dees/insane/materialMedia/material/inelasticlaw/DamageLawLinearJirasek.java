@@ -23,15 +23,16 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material.inelasticlaw;
 
 import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Damage Material.
- * See article: "Non-local damage mechanics with application to concrete" by Milan Jirasek (2004)
- *              in RFGC 8/2004. Failure, Degradation and Instabilities, pages 683 to 707
+ * A class representing Damage Material. See article: "Non-local damage
+ * mechanics with application to concrete" by Milan Jirasek (2004) in RFGC
+ * 8/2004. Failure, Degradation and Instabilities, pages 683 to 707
  * 
  * @author Samuel Silva Penna
  * @since 11/11/2015
@@ -39,131 +40,133 @@ import java.util.HashMap;
  */
 public class DamageLawLinearJirasek extends InelasticLaw implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	
-	private double kappa;
-	private double kappaF;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs a DamageLaw Exponential.
-	 */
-	public DamageLawLinearJirasek() {
-		this.setLabel("DamageLawExponentialJirasek");
-	}
+  private double kappa;
+  private double kappaF;
 
-	/**
-	 * Constructs a DamageLaw Exponential.
-	 * @param parameters The parameters of the Inelastic Law
-	 */
-	public DamageLawLinearJirasek(HashMap<String, Double> parameters) {
-		this.setLabel("DamageLawLinearJirasek");
-		super.setInelasticLawValues(parameters);
-		this.setKappa(parameters.get(InelasticLaw.KAPPA));
-		this.setKappaF(parameters.get(InelasticLaw.KAPPA_F));
-		super.setKappa0(parameters.get(InelasticLaw.KAPPA));
-	}
-	
-	/**
-	 * Return the list of parameters default.
-	 * 
-	 * @return the list of parameters default.
-	 */
-	public static final HashMap<String, Double> getParametersDefault() {
-		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(3);
-		parametersDefault.put(InelasticLaw.KAPPA, 0.999);
-		parametersDefault.put(InelasticLaw.KAPPA_F, 0.00125);
-		parametersDefault.put(InelasticLaw.KAPPA, 0.000125);
-		return parametersDefault;
-	}
-	
-	/**
-	 * Constructs a DamageLaw Exponential.
-	 * @param kappa the kappa to set
-	 * @param kappaF the kappaF to set
-	 */
-	public DamageLawLinearJirasek(double kappa, double kappaF) {
-		this.setLabel("DamageLawExponentialJirasek");
-		this.setKappa(kappa);
-		this.setKappaF(kappaF);
-		super.setKappa0(kappa);
-	}
+  /**
+   * Constructs a DamageLaw Exponential.
+   */
+  public DamageLawLinearJirasek() {
+    this.setLabel("DamageLawExponentialJirasek");
+  }
 
-	/** {@inheritDoc} */
-	public double getDamage(double eps) {
-		double w = 0.0;
-		if (eps > 0.0) {
-			if (eps <= kappa) {
-				w = 0.0;
-			}
-			if (eps > kappa) {
-				w = 1 - (kappaF / (kappaF - kappa)) * (1.0 - (kappa / eps));
-			}
-		}
-		if (eps < 0.0) {
-			w = 0.0;
-		}
-		if (eps == 0.0) {
-			w = 0.0;
-		}
-		if (this.getDamageThreshold() < w) {
-			this.setRateThreshold(this.getRateThreshold() / w);
-			w = this.getDamageThreshold();
-		}
-		return w;
-	}
+  /**
+   * Constructs a DamageLaw Exponential.
+   * 
+   * @param parameters The parameters of the Inelastic Law
+   */
+  public DamageLawLinearJirasek(HashMap<String, Double> parameters) {
+    this.setLabel("DamageLawLinearJirasek");
+    super.setInelasticLawValues(parameters);
+    this.setKappa(parameters.get(InelasticLaw.KAPPA));
+    this.setKappaF(parameters.get(InelasticLaw.KAPPA_F));
+    super.setKappa0(parameters.get(InelasticLaw.KAPPA));
+  }
 
-	/** {@inheritDoc} */
-	public double getInelasticModulus(double eps) {
-		double dw = 0.0;
-		if (eps > 0.0) {
-			if (eps <= kappa) {
-				dw = 0.0;
-			}
-			if (eps > kappa) {
-				dw = (kappaF * kappa) / (kappaF - kappa) * (1.0 / eps * eps);
-			}
-		}
-		if (eps < 0.0) {
-			dw = 0.0;
-		}
-		if (eps == 0.0) {
-			dw = 0.0;
-		}
+  /**
+   * Return the list of parameters default.
+   * 
+   * @return the list of parameters default.
+   */
+  public static final HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> parametersDefault = new HashMap<String, Double>(3);
+    parametersDefault.put(InelasticLaw.KAPPA, 0.999);
+    parametersDefault.put(InelasticLaw.KAPPA_F, 0.00125);
+    parametersDefault.put(InelasticLaw.KAPPA, 0.000125);
+    return parametersDefault;
+  }
 
-		dw = dw * this.getRateThreshold();
+  /**
+   * Constructs a DamageLaw Exponential.
+   * 
+   * @param kappa the kappa to set
+   * @param kappaF the kappaF to set
+   */
+  public DamageLawLinearJirasek(double kappa, double kappaF) {
+    this.setLabel("DamageLawExponentialJirasek");
+    this.setKappa(kappa);
+    this.setKappaF(kappaF);
+    super.setKappa0(kappa);
+  }
 
-		return dw;
-	}
+  /** {@inheritDoc} */
+  public double getDamage(double eps) {
+    double w = 0.0;
+    if (eps > 0.0) {
+      if (eps <= kappa) {
+        w = 0.0;
+      }
+      if (eps > kappa) {
+        w = 1 - (kappaF / (kappaF - kappa)) * (1.0 - (kappa / eps));
+      }
+    }
+    if (eps < 0.0) {
+      w = 0.0;
+    }
+    if (eps == 0.0) {
+      w = 0.0;
+    }
+    if (this.getDamageThreshold() < w) {
+      this.setRateThreshold(this.getRateThreshold() / w);
+      w = this.getDamageThreshold();
+    }
+    return w;
+  }
 
-	/**
-	 * Return the double.
-	 * 
-	 * @return the kappa the double.
-	 */
-	public double getKappa() {
-		return kappa;
-	}
+  /** {@inheritDoc} */
+  public double getInelasticModulus(double eps) {
+    double dw = 0.0;
+    if (eps > 0.0) {
+      if (eps <= kappa) {
+        dw = 0.0;
+      }
+      if (eps > kappa) {
+        dw = (kappaF * kappa) / (kappaF - kappa) * (1.0 / eps * eps);
+      }
+    }
+    if (eps < 0.0) {
+      dw = 0.0;
+    }
+    if (eps == 0.0) {
+      dw = 0.0;
+    }
 
-	/**
-	 * Set the double to kappa.
-	 * 
-	 * @param kappa the kappa to set
-	 */
-	public void setKappa(double kappa) {
-		this.kappa = kappa;
-	}
+    dw = dw * this.getRateThreshold();
 
-	/**
-	 * @return kappaF
-	 */
-	public double getKappaF() {
-		return kappaF;
-	}
+    return dw;
+  }
 
-	/**
-	 * @param kappaF kappaF
-	 */
-	public void setKappaF(double kappaF) {
-		this.kappaF = kappaF;
-	}
+  /**
+   * Return the double.
+   * 
+   * @return the kappa the double.
+   */
+  public double getKappa() {
+    return kappa;
+  }
+
+  /**
+   * Set the double to kappa.
+   * 
+   * @param kappa the kappa to set
+   */
+  public void setKappa(double kappa) {
+    this.kappa = kappa;
+  }
+
+  /**
+   * @return kappaF
+   */
+  public double getKappaF() {
+    return kappaF;
+  }
+
+  /**
+   * @param kappaF kappaF
+   */
+  public void setKappaF(double kappaF) {
+    this.kappaF = kappaF;
+  }
 }

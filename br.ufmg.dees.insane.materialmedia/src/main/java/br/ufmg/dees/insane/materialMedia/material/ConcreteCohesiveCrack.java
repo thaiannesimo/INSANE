@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -37,140 +38,142 @@ import java.util.List;
  */
 public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * The fracture energy parameter for this material.
-	 */
-	public static final String FRACTURE_ENERGY = "Gf";
+  /**
+   * The fracture energy parameter for this material.
+   */
+  public static final String FRACTURE_ENERGY = "Gf";
 
-	/**
-	 * The tensile strength for this material.
-	 */
-	public static final String TENSILE_STRENGTH = "Ft";
+  /**
+   * The tensile strength for this material.
+   */
+  public static final String TENSILE_STRENGTH = "Ft";
 
-	/**
-	 * The initial crack shear stiffness for this material.
-	 */
-	public static final String INITIAL_CRACK_SHEAR_STIFFNESS = "dinit";
+  /**
+   * The initial crack shear stiffness for this material.
+   */
+  public static final String INITIAL_CRACK_SHEAR_STIFFNESS = "dinit";
 
-	private List<Double> kapaList;
+  private List<Double> kapaList;
 
-	private double maxKapa;
+  private double maxKapa;
 
-	/**
-	 * 
-	 */
-	public ConcreteCohesiveCrack() {
-		// TODO Auto-generated constructor stub
-		this.setLabel("ConcreteCohesiveCrack");
-		this.setMaterialValues(new HashMap<String, Double>(6));
-		this.kapaList = new ArrayList<Double>();
-		this.maxKapa = 0.0;
-	}
+  /**
+   * 
+   */
+  public ConcreteCohesiveCrack() {
+    // TODO Auto-generated constructor stub
+    this.setLabel("ConcreteCohesiveCrack");
+    this.setMaterialValues(new HashMap<String, Double>(6));
+    this.kapaList = new ArrayList<Double>();
+    this.maxKapa = 0.0;
+  }
 
-	/**
-	 * @param elast E
-	 * @param shearmod G
-	 * @param ni v
-	 * @param gf fracture energy
-	 * @param ft resitence limit
-	 * @param dint Initial Crack Shear Stiffness
-	 */
-	public ConcreteCohesiveCrack(double elast, double shearmod, double ni, double gf, double ft, double dint) {
-		// super(elast, shearmod, ni);
-		this.setMaterialValues(ConcreteCohesiveCrack.ELASTICITY, elast);
-		this.setMaterialValues(ConcreteCohesiveCrack.SHEAR_MODULUS, shearmod);
-		this.setMaterialValues(ConcreteCohesiveCrack.POISSON, ni);
-		this.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, gf);
-		this.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, ft);
-		this.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, dint);		
-		this.setLabel("ConcreteCohesiveCrack");
-	}
-	
-	/**
-	 * The constructor of this class.
-	 * @param elast E
-	 * @param shearmod G
-	 * @param ni v
-	 * @param thermalcoeff alpha
-	 * @param gf Gf
-	 * @param ft resistence limit
-	 * @param dint Initial Crack Shear Stiffness
-	 */
-	public ConcreteCohesiveCrack(double elast, double shearmod, double ni, double thermalcoeff, double gf, double ft, double dint) {
-		// super(elast, shearmod, ni, thermalcoeff);
-		this.setMaterialValues(ConcreteCohesiveCrack.ELASTICITY, elast);
-		this.setMaterialValues(ConcreteCohesiveCrack.SHEAR_MODULUS, shearmod);
-		this.setMaterialValues(ConcreteCohesiveCrack.POISSON, ni);
-		this.setMaterialValues(ConcreteCohesiveCrack.THERMAL_COEFF, thermalcoeff);
-		this.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, gf);
-		this.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, ft);
-		this.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, dint);		
-		this.setLabel("ConcreteCohesiveCrack");
-	}
-	
-	/**
-	 * The constructor of this class.
-	 * @param elast Elasticity
-	 * @param ni Poisson
-	 * @param gf Fracture Energy
-	 * @param ft Tensile Strength
-	 * @param dint Initial Crack Shear Stiffness
-	 */
-	public ConcreteCohesiveCrack(double elast, double ni, double gf, double ft, double dint) {
-		this.setMaterialValues(ConcreteCohesiveCrack.ELASTICITY, elast);
-		this.setMaterialValues(ConcreteCohesiveCrack.POISSON, ni);
-		this.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, gf);
-		this.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, ft);
-		this.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, dint);
-		this.setLabel("ConcreteCohesiveCrack");
-	}
-	
-	/**
-	 * 
-	 * @param i index
-	 * @return value
-	 */
-	public double getKapaList(int i) {
-		return this.kapaList.get(i);
-	}
+  /**
+   * @param elast E
+   * @param shearmod G
+   * @param ni v
+   * @param gf fracture energy
+   * @param ft resitence limit
+   * @param dint Initial Crack Shear Stiffness
+   */
+  public ConcreteCohesiveCrack(double elast, double shearmod, double ni, double gf, double ft, double dint) {
+    // super(elast, shearmod, ni);
+    this.setMaterialValues(ConcreteCohesiveCrack.ELASTICITY, elast);
+    this.setMaterialValues(ConcreteCohesiveCrack.SHEAR_MODULUS, shearmod);
+    this.setMaterialValues(ConcreteCohesiveCrack.POISSON, ni);
+    this.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, gf);
+    this.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, ft);
+    this.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, dint);
+    this.setLabel("ConcreteCohesiveCrack");
+  }
 
-	/**
-	 * 
-	 * @param i index
-	 * @param kapa value
-	 */
-	public void setKapaList(int i, double kapa) {
-		this.kapaList.add(i, kapa);
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param elast E
+   * @param shearmod G
+   * @param ni v
+   * @param thermalcoeff alpha
+   * @param gf Gf
+   * @param ft resistence limit
+   * @param dint Initial Crack Shear Stiffness
+   */
+  public ConcreteCohesiveCrack(double elast, double shearmod, double ni, double thermalcoeff, double gf, double ft,
+      double dint) {
+    // super(elast, shearmod, ni, thermalcoeff);
+    this.setMaterialValues(ConcreteCohesiveCrack.ELASTICITY, elast);
+    this.setMaterialValues(ConcreteCohesiveCrack.SHEAR_MODULUS, shearmod);
+    this.setMaterialValues(ConcreteCohesiveCrack.POISSON, ni);
+    this.setMaterialValues(ConcreteCohesiveCrack.THERMAL_COEFF, thermalcoeff);
+    this.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, gf);
+    this.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, ft);
+    this.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, dint);
+    this.setLabel("ConcreteCohesiveCrack");
+  }
 
-	/**
-	 * @return the kapaList
-	 */
-	public List<Double> getKapaList() {
-		return kapaList;
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param elast Elasticity
+   * @param ni Poisson
+   * @param gf Fracture Energy
+   * @param ft Tensile Strength
+   * @param dint Initial Crack Shear Stiffness
+   */
+  public ConcreteCohesiveCrack(double elast, double ni, double gf, double ft, double dint) {
+    this.setMaterialValues(ConcreteCohesiveCrack.ELASTICITY, elast);
+    this.setMaterialValues(ConcreteCohesiveCrack.POISSON, ni);
+    this.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, gf);
+    this.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, ft);
+    this.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, dint);
+    this.setLabel("ConcreteCohesiveCrack");
+  }
 
-	/**
-	 * @return the maxKapa
-	 */
-	public double getMaxKapa() {
-		return maxKapa;
-	}
+  /**
+   * 
+   * @param i index
+   * @return value
+   */
+  public double getKapaList(int i) {
+    return this.kapaList.get(i);
+  }
 
-	/**
-	 * @param maxKapa the maxKapa to set
-	 */
-	public void setMaxKapa(double maxKapa) {
-		this.maxKapa = maxKapa;
-	}
+  /**
+   * 
+   * @param i index
+   * @param kapa value
+   */
+  public void setKapaList(int i, double kapa) {
+    this.kapaList.add(i, kapa);
+  }
 
-	
-	/** {@inheritDoc} */
-	@Override	
-	public HashMap<String, Double> getMaterialValues(AnalysisModel am) {
-		return super.getMaterialValues();
-	}
-	
+  /**
+   * @return the kapaList
+   */
+  public List<Double> getKapaList() {
+    return kapaList;
+  }
+
+  /**
+   * @return the maxKapa
+   */
+  public double getMaxKapa() {
+    return maxKapa;
+  }
+
+  /**
+   * @param maxKapa the maxKapa to set
+   */
+  public void setMaxKapa(double maxKapa) {
+    this.maxKapa = maxKapa;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public HashMap<String, Double> getMaterialValues(AnalysisModel am) {
+    return super.getMaterialValues();
+  }
+
 }

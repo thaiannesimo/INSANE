@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
@@ -43,32 +44,34 @@ import java.util.HashMap;
  */
 public abstract class VDSplitToMicroplaneModelFilter extends MicroplaneConstitutiveModelFilter implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs one null MicroplaneConstitutiveModelFilter for V-D Split.
-	 */
-	public VDSplitToMicroplaneModelFilter() {
-	}
+  /**
+   * Constructs one null MicroplaneConstitutiveModelFilter for V-D Split.
+   */
+  public VDSplitToMicroplaneModelFilter() {
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector getSplitStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv) throws Exception {
-		// Parcel Volumetric
-		Tensor vol = new Tensor(2);
-		vol = ((MicroplanePointLeukart) cpm).getVolInternalVariableOperator();
-		Tensor eV = vol.ijDOTij(strainTensor);
-		// Parcel Deviatoric
-		Tensor dev = new Tensor(3);
-		dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator((IVector) cv.get(MicroplaneMaterialPoint.NORMAL));
-		Tensor eD = dev.ijkDOTij(strainTensor);
-		// Strain Vector with V-D Split
-		IVector splitStrain = new IVector(4);
-		splitStrain.setElement(0, eV.getValue());
-		splitStrain.setElement(1, eD.getValue(1));
-		splitStrain.setElement(2, eD.getValue(2));
-		splitStrain.setElement(3, eD.getValue(3));
-		cv.put(SLFMMLeukartRamm.STRAINS, splitStrain);
-		return splitStrain;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IVector getSplitStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv)
+      throws Exception {
+    // Parcel Volumetric
+    Tensor vol = new Tensor(2);
+    vol = ((MicroplanePointLeukart) cpm).getVolInternalVariableOperator();
+    Tensor eV = vol.ijDOTij(strainTensor);
+    // Parcel Deviatoric
+    Tensor dev = new Tensor(3);
+    dev = ((MicroplanePointLeukart) cpm)
+        .getDevInternalVariableOperator((IVector) cv.get(MicroplaneMaterialPoint.NORMAL));
+    Tensor eD = dev.ijkDOTij(strainTensor);
+    // Strain Vector with V-D Split
+    IVector splitStrain = new IVector(4);
+    splitStrain.setElement(0, eV.getValue());
+    splitStrain.setElement(1, eD.getValue(1));
+    splitStrain.setElement(2, eD.getValue(2));
+    splitStrain.setElement(3, eD.getValue(3));
+    cv.put(SLFMMLeukartRamm.STRAINS, splitStrain);
+    return splitStrain;
+  }
 }

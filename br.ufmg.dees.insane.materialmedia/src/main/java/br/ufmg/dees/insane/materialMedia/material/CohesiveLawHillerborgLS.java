@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material;
 
 import java.io.Serializable;
@@ -30,148 +31,151 @@ import java.io.Serializable;
 /**
  * 
  * Class that represents the linear bond law.
- * @author Saulo Silvestre, 
+ * 
+ * @author Saulo Silvestre,
  * @since December 2012
  */
 
 public class CohesiveLawHillerborgLS implements BondLaw, Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	
-	private double ft = 1;
-	private double we = 1;
-	private double wc = 1;
-	private String label = "HillerborgESCohesiveLaw";
+  private double ft = 1;
+  private double we = 1;
+  private double wc = 1;
+  private String label = "HillerborgESCohesiveLaw";
 
-	/**
-	 * Constructor without parameters.
-	 */
-	public CohesiveLawHillerborgLS() {
-		this.setLabel("HillerborgESCohesiveLaw");
-	}
+  /**
+   * Constructor without parameters.
+   */
+  public CohesiveLawHillerborgLS() {
+    this.setLabel("HillerborgESCohesiveLaw");
+  }
 
-	/**
-	 * Constructor with parameters.
-	 * @param ft ft
-	 * @param we we
-	 * @param wc wc
-	 * @param gf gf
-	 */
-	public CohesiveLawHillerborgLS(double ft, double gf, double we, double wc) {
-		this.setLabel("HillerborgESCohesiveLaw");
-		this.ft = ft;
-		this.we = we;
-		this.wc = wc;
-	}
+  /**
+   * Constructor with parameters.
+   * 
+   * @param ft ft
+   * @param we we
+   * @param wc wc
+   * @param gf gf
+   */
+  public CohesiveLawHillerborgLS(double ft, double gf, double we, double wc) {
+    this.setLabel("HillerborgESCohesiveLaw");
+    this.ft = ft;
+    this.we = we;
+    this.wc = wc;
+  }
 
-	/**
-	 * @return label
-	 */
-	public String getLabel() {
-		return label;
-	}
+  /**
+   * @return label
+   */
+  public String getLabel() {
+    return label;
+  }
 
-	/**
-	 * @param label the label to set
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+  /**
+   * @param label the label to set
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-	/**
-	 * @return the ft
-	 */
-	public double getFt() {
-		return ft;
-	}
+  /**
+   * @return the ft
+   */
+  public double getFt() {
+    return ft;
+  }
 
-	/**
-	 * @param ft the ft to set
-	 */
-	public void setFt(double ft) {
-		this.ft = ft;
-	}
+  /**
+   * @param ft the ft to set
+   */
+  public void setFt(double ft) {
+    this.ft = ft;
+  }
 
+  /**
+   * @return the we
+   */
+  public double getWe() {
+    return we;
+  }
 
-	/**
-	 * @return the we
-	 */
-	public double getWe() {
-		return we;
-	}
+  /**
+   * @param we the we to set
+   */
+  public void setWe(double we) {
+    this.we = we;
+  }
 
-	/**
-	 * @param we the we to set
-	 */
-	public void setWe(double we) {
-		this.we = we;
-	}
+  /**
+   * @return the wc
+   */
+  public double getWc() {
+    return wc;
+  }
 
-	/**
-	 * @return the wc
-	 */
-	public double getWc() {
-		return wc;
-	}
+  /**
+   * @param wc the wc to set
+   */
+  public void setWc(double wc) {
+    this.wc = wc;
+  }
 
-	/**
-	 * @param wc the wc to set
-	 */
-	public void setWc(double wc) {
-		this.wc = wc;
-	}
+  /**
+   * Returns the value of tangent modulus for a given w.
+   * 
+   * @param w w
+   * @return Tangent modulus
+   */
+  public double getTangentModulus(double w) {
 
-	/**
-	 * Returns the value of tangent modulus for a given w.
-	 * @param w w
-	 * @return Tangent modulus
-	 */
-	public double getTangentModulus(double w) {
-		
-		double kt = 0;
-		if (w > we) {
-			kt = -(ft / wc);
-		}
-		if (w < we && w > 0) {
-			kt = ft / we;
-		}
-		if (w < 0) {
-			kt = 1e100;
-		}
-		return kt;
-	}
-	
-	/**
-	 * Returns the value of secant modulus for a given w.
-	 * @param w w
-	 * @return Secant modulus
-	 */
-	public double getSecantModulus(double w) {
+    double kt = 0;
+    if (w > we) {
+      kt = -(ft / wc);
+    }
+    if (w < we && w > 0) {
+      kt = ft / we;
+    }
+    if (w < 0) {
+      kt = 1e100;
+    }
+    return kt;
+  }
 
-		double ks = this.getStress(w) / w;
-		return ks;
-	}
+  /**
+   * Returns the value of secant modulus for a given w.
+   * 
+   * @param w w
+   * @return Secant modulus
+   */
+  public double getSecantModulus(double w) {
 
-	/**
-	 * Returns the value of stress for a given w.
-	 * @param w w
-	 * @return stress
-	 */
+    double ks = this.getStress(w) / w;
+    return ks;
+  }
 
-	public double getStress(double w) {
+  /**
+   * Returns the value of stress for a given w.
+   * 
+   * @param w w
+   * @return stress
+   */
 
-		double stress = 0;
-		if (w > we) {
-			if (w < wc) {
-				stress = ft * (1 - w / wc);
-			} else {
-				stress = 0;
-			}
-		}
-		if ((w < we) && (w > 0)) {
-			stress = w * (ft / we);
-		}
-		return stress;
-	}
+  public double getStress(double w) {
+
+    double stress = 0;
+    if (w > we) {
+      if (w < wc) {
+        stress = ft * (1 - w / wc);
+      } else {
+        stress = 0;
+      }
+    }
+    if ((w < we) && (w > 0)) {
+      stress = w * (ft / we);
+    }
+    return stress;
+  }
 }

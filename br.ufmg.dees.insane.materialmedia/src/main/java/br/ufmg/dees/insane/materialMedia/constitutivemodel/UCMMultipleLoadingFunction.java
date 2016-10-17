@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -38,108 +39,111 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * This class represents a unified constitutive model with multiples loading function. 
- * @author Samuel Silva Penna  
+ * This class represents a unified constitutive model with multiples loading
+ * function.
+ * 
+ * @author Samuel Silva Penna
  * @since 12/05/2010
  */
 public class UCMMultipleLoadingFunction extends UnifiedConstitutiveModel implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**Constructs this Constitutive Model.*/
-	public UCMMultipleLoadingFunction() {
+  /** Constructs this Constitutive Model. */
+  public UCMMultipleLoadingFunction() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		Tensor tangentOperator; 
-		Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv)); 
-		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
-		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
-		Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv);
-		Tensor delta = new Tensor(damageGrad.mijVECnkl(loadingGrad));
-		Tensor deltaL = new Tensor(hardSoft.nmDOTnmijkl(delta));
-		tangentOperator = new Tensor(secantOperator.add2(deltaL));
-		IMatrix r = am.reduceToMatrix(tangentOperator);
-		if (cv.containsKey(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX)) {
-			IMatrix t = new IMatrix((IMatrix) cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
-			IMatrix tt = new IMatrix(t);
-			tt.transpose();
-			tt.mul(r);
-			tt.mul(t);
-			r = tt;
-		}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    Tensor tangentOperator;
+    Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv));
+    Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
+    Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
+    Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv);
+    Tensor delta = new Tensor(damageGrad.mijVECnkl(loadingGrad));
+    Tensor deltaL = new Tensor(hardSoft.nmDOTnmijkl(delta));
+    tangentOperator = new Tensor(secantOperator.add2(deltaL));
+    IMatrix r = am.reduceToMatrix(tangentOperator);
+    if (cv.containsKey(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX)) {
+      IMatrix t = new IMatrix((IMatrix) cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
+      IMatrix tt = new IMatrix(t);
+      tt.transpose();
+      tt.mul(r);
+      tt.mul(t);
+      r = tt;
+    }
 
-		if (this.getFilter().isSymmetrized()) {
-			IMatrix rt = new IMatrix(r);
-			rt.transpose();
-			r.add(rt);
-			r.scale(0.5);
-		}
-		
-		return r;
-	}
+    if (this.getFilter().isSymmetrized()) {
+      IMatrix rt = new IMatrix(r);
+      rt.transpose();
+      r.add(rt);
+      r.scale(0.5);
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		Tensor tangentOperator; 
-		Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(cpm, mat, cv)); 
-		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv)); 
-		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
-		Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv);
-		Tensor delta = new Tensor(damageGrad.mijVECnkl(loadingGrad));
-		Tensor deltaL = new Tensor(hardSoft.nmDOTnmijkl(delta));
-		tangentOperator = new Tensor(secantOperator.add2(deltaL));
-		IMatrix r = cpm.reduceToMatrix(tangentOperator);
-		if (cv.containsKey(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX)) {
-			IMatrix t = new IMatrix((IMatrix) cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
-			IMatrix tt = new IMatrix(t);
-			tt.transpose();
-			tt.mul(r);
-			tt.mul(t);
-			r = tt;
-		}
+    return r;
+  }
 
-		IMatrix rt = new IMatrix(r);
-		rt.transpose();
-		r.add(rt);
-		r.scale(0.5);
-			
-		IMatrix pointCoords = new IMatrix(3, 1);
-		IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
-		pointCoords.setElement(0, 0, mpCoords.getX());
-		pointCoords.setElement(1, 0, mpCoords.getY());
-		pointCoords.setElement(2, 0, mpCoords.getZ());
-		IMatrix l = cpm.getInternalVariableOperator(null, null, null, pointCoords);
-		IMatrix matProps = mat.getPt(cpm.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) throws Exception {
+    Tensor tangentOperator;
+    Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(cpm, mat, cv));
+    Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
+    Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
+    Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv);
+    Tensor delta = new Tensor(damageGrad.mijVECnkl(loadingGrad));
+    Tensor deltaL = new Tensor(hardSoft.nmDOTnmijkl(delta));
+    tangentOperator = new Tensor(secantOperator.add2(deltaL));
+    IMatrix r = cpm.reduceToMatrix(tangentOperator);
+    if (cv.containsKey(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX)) {
+      IMatrix t = new IMatrix((IMatrix) cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
+      IMatrix tt = new IMatrix(t);
+      tt.transpose();
+      tt.mul(r);
+      tt.mul(t);
+      r = tt;
+    }
 
-		IMatrix ct = new IMatrix(l.getNumCol(), l.getNumCol());
-		IMatrix aux = new IMatrix(l.getNumCol(), l.getNumRow());
-		aux.mulTransposeLeft(l, r);
-		ct.mul(aux, l);
-		cpm.modifyInternalVariableOperator(ct, matProps);
-		return ct;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public void check(AnalysisModel am) throws AnalysisModelNotValid {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
+    IMatrix rt = new IMatrix(r);
+    rt.transpose();
+    r.add(rt);
+    r.scale(0.5);
 
-	/** {@inheritDoc} */
-	@Override
-	public void check(Material mat) throws MaterialNotValid {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
+    IMatrix pointCoords = new IMatrix(3, 1);
+    IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
+    pointCoords.setElement(0, 0, mpCoords.getX());
+    pointCoords.setElement(1, 0, mpCoords.getY());
+    pointCoords.setElement(2, 0, mpCoords.getZ());
+    IMatrix l = cpm.getInternalVariableOperator(null, null, null, pointCoords);
+    IMatrix matProps = mat.getPt(cpm.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
 
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel am) {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
+    IMatrix ct = new IMatrix(l.getNumCol(), l.getNumCol());
+    IMatrix aux = new IMatrix(l.getNumCol(), l.getNumRow());
+    aux.mulTransposeLeft(l, r);
+    ct.mul(aux, l);
+    cpm.modifyInternalVariableOperator(ct, matProps);
+    return ct;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public void check(AnalysisModel am) throws AnalysisModelNotValid {
+    throw new UnsupportedOperationException("This is not a valid parameter!");
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public void check(Material mat) throws MaterialNotValid {
+    throw new UnsupportedOperationException("This is not a valid parameter!");
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public boolean isCombinable(AnalysisModel am) {
+    throw new UnsupportedOperationException("This is not a valid parameter!");
+  }
 
 }

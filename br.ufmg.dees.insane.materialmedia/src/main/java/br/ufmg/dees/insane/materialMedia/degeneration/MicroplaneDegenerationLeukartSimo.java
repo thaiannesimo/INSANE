@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
 import br.ufmg.dees.insane.continuouspointmodel.MicroplanePointLeukart;
@@ -35,58 +36,57 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 /**
- * @author Jamile Fuina
- * 10/09/2008
+ * @author Jamile Fuina 10/09/2008
  */
 public class MicroplaneDegenerationLeukartSimo extends MicroplaneDegenerationLeukart {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** 
-	 * The constructor.
-	 */
-	public MicroplaneDegenerationLeukartSimo() {
-		this.setMicroplaneCM(new MicroplaneConstModelLeukartSimo());
-		this.setMicroplanePM(new MicroplanePointLeukart());
-	}
+  /**
+   * The constructor.
+   */
+  public MicroplaneDegenerationLeukartSimo() {
+    this.setMicroplaneCM(new MicroplaneConstModelLeukartSimo());
+    this.setMicroplanePM(new MicroplanePointLeukart());
+  }
 
-	
-	/** {@inheritDoc} */	
-	@Override
-	public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {	
-		IVector mpintvar = new IVector(4);
-		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
-		IVector normal = mp.getNormal();
-		Tensor v = ((MicroplanePointLeukart) mp.getContinuousPointModel()).getVolInternalVariableOperator();
-		IMatrix aux = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(dgintvar, mp.getMaterial().getPt());
-		Tensor e = ((MicroplanePointLeukart) mp.getContinuousPointModel()).toTensor(aux);
-		Tensor ev = v.ijDOTij(e);
-		Tensor dev = ((MicroplanePointLeukart) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal);
-		Tensor ed = dev.ijkDOTij(e);
-		mpintvar.setElement(0, ((MicroplanePointLeukart) mp.getContinuousPointModel()).toMatrix(ev).getElement(0, 0));
-		mpintvar.setElement(1, ((MicroplanePointLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(0, 0));
-		mpintvar.setElement(2, ((MicroplanePointLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(1, 0));
-		mpintvar.setElement(3, ((MicroplanePointLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(2, 0));
-		mp.setConstitutiveVariables(MicroplaneConstModelLeukart.STRAINS, mpintvar);			
-		double aux1 = 3.0 * ((Leukart) mp.getMaterial()).getEvo() * ev.getElement(0, 0) * ev.getElement(0, 0);		
-		Tensor aux2 = (ed.iDOTi(ed)).scale(3.0 * ((Leukart) mp.getMaterial()).getEdo());
-		double aux3 = Math.sqrt(aux1 + aux2.getElement(0, 0));
-		mp.setConstitutiveVariables(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN, aux3);
-		return mpintvar;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public Object clone() throws CloneNotSupportedException {
-		MicroplaneDegenerationLeukart mpdg = new MicroplaneDegenerationLeukartSimo();
-		mpdg.setLabel(this.getLabel());
-		mpdg.setOriginalLabel(this.getOriginalLabel());
-		mpdg.setRepresentation(this.getRepresentation());
-		mpdg.setMaterial(this.getMaterial());
-		mpdg.setNumMaxMicroplanes(this.getNumMaxMicroplanes());
-		mpdg.setRadius(this.getRadius());
-		mpdg.setThickness(this.getThickness());
-		return mpdg;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {
+    IVector mpintvar = new IVector(4);
+    MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
+    IVector normal = mp.getNormal();
+    Tensor v = ((MicroplanePointLeukart) mp.getContinuousPointModel()).getVolInternalVariableOperator();
+    IMatrix aux = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(dgintvar,
+        mp.getMaterial().getPt());
+    Tensor e = ((MicroplanePointLeukart) mp.getContinuousPointModel()).toTensor(aux);
+    Tensor ev = v.ijDOTij(e);
+    Tensor dev = ((MicroplanePointLeukart) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal);
+    Tensor ed = dev.ijkDOTij(e);
+    mpintvar.setElement(0, ((MicroplanePointLeukart) mp.getContinuousPointModel()).toMatrix(ev).getElement(0, 0));
+    mpintvar.setElement(1, ((MicroplanePointLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(0, 0));
+    mpintvar.setElement(2, ((MicroplanePointLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(1, 0));
+    mpintvar.setElement(3, ((MicroplanePointLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(2, 0));
+    mp.setConstitutiveVariables(MicroplaneConstModelLeukart.STRAINS, mpintvar);
+    double aux1 = 3.0 * ((Leukart) mp.getMaterial()).getEvo() * ev.getElement(0, 0) * ev.getElement(0, 0);
+    Tensor aux2 = (ed.iDOTi(ed)).scale(3.0 * ((Leukart) mp.getMaterial()).getEdo());
+    double aux3 = Math.sqrt(aux1 + aux2.getElement(0, 0));
+    mp.setConstitutiveVariables(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN, aux3);
+    return mpintvar;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public Object clone() throws CloneNotSupportedException {
+    MicroplaneDegenerationLeukart mpdg = new MicroplaneDegenerationLeukartSimo();
+    mpdg.setLabel(this.getLabel());
+    mpdg.setOriginalLabel(this.getOriginalLabel());
+    mpdg.setRepresentation(this.getRepresentation());
+    mpdg.setMaterial(this.getMaterial());
+    mpdg.setNumMaxMicroplanes(this.getNumMaxMicroplanes());
+    mpdg.setRadius(this.getRadius());
+    mpdg.setThickness(this.getThickness());
+    return mpdg;
+  }
 
 }

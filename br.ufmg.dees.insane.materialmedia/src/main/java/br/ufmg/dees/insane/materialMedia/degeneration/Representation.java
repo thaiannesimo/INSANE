@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -41,226 +42,253 @@ import java.util.HashMap;
  */
 public class Representation implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** The ConstitutiveModel of this Representation.*/
-	private ConstitutiveModel cm;
+  /** The ConstitutiveModel of this Representation. */
+  private ConstitutiveModel cm;
 
-	/** The AnalysisModel of this Representation.*/
-	private AnalysisModel am;
-	
-	/** The INatural Coords of this Representation (used to numerical integration).*/
-	private INaturalCoords naturalcoords;
-	
-	/** The Cartesian Coords of this Representation.*/
-	private IPoint3d cartesianCoords;
+  /** The AnalysisModel of this Representation. */
+  private AnalysisModel am;
 
-	/** The Weight of this Representation.*/
-	private double weight;
+  /**
+   * The INatural Coords of this Representation (used to numerical integration).
+   */
+  private INaturalCoords naturalcoords;
 
-	/** The map with constitutive variables of this Representation.*/
-	private HashMap<Object, Object> constitutiveVariables;
+  /** The Cartesian Coords of this Representation. */
+  private IPoint3d cartesianCoords;
 
-	/** The map with previous variables of this Representation used in nonlinear analysis.*/
-	private HashMap<Object, Object> previousVariables;
+  /** The Weight of this Representation. */
+  private double weight;
 
-	/**
-	 * Constructs a Representation and sets its constitutiveModel.
-	 * @param constm The constitutiveModel of this Representation.
-	 */
-	public Representation(ConstitutiveModel constm) {
-		this.cm = constm;
-	}
+  /** The map with constitutive variables of this Representation. */
+  private HashMap<Object, Object> constitutiveVariables;
 
-	/**
-	 * Constructs a Representation and sets its constitutiveModel.
-	 * @param constm The constitutiveModel of this Representation.
-	 * @param am The AnalysisModel of this Representation.
-	 */
-	public Representation(ConstitutiveModel constm, AnalysisModel am) {
-		this.cm = constm;
-		this.am = am;
-	}
+  /**
+   * The map with previous variables of this Representation used in nonlinear
+   * analysis.
+   */
+  private HashMap<Object, Object> previousVariables;
 
-	/**
-	 * Constructs a Representation without fields.
-	 */
-	public Representation() {
-	}
+  /**
+   * Constructs a Representation and sets its constitutiveModel.
+   * 
+   * @param constm The constitutiveModel of this Representation.
+   */
+  public Representation(ConstitutiveModel constm) {
+    this.cm = constm;
+  }
 
-	/** 
-	 * Returns the ConstitutiveModel of this Representation.
-	 * @return The ConstitutiveModelof this Representation.
-	 */
-	public ConstitutiveModel getCm() {
-		return cm;
-	}
+  /**
+   * Constructs a Representation and sets its constitutiveModel.
+   * 
+   * @param constm The constitutiveModel of this Representation.
+   * @param am The AnalysisModel of this Representation.
+   */
+  public Representation(ConstitutiveModel constm, AnalysisModel am) {
+    this.cm = constm;
+    this.am = am;
+  }
 
-	/** 
-	 * Sets the ConstitutiveModel of this Representation.
-	 * @param cm The ConstitutiveModel of this Representation.
-	 */
-	public void setCm(ConstitutiveModel cm) {
-		this.cm = cm;
-	}
+  /**
+   * Constructs a Representation without fields.
+   */
+  public Representation() {
+  }
 
-	/**
-	 * @return Returns the Analysis Model.
-	 */
-	public AnalysisModel getAnalysisModel() {
-		return am;
-	}
+  /**
+   * Returns the ConstitutiveModel of this Representation.
+   * 
+   * @return The ConstitutiveModelof this Representation.
+   */
+  public ConstitutiveModel getCm() {
+    return cm;
+  }
 
-	/**
-	 * @param am The Analysis Model to set.
-	 */
-	public void setAnalysisModel(AnalysisModel am) {
-		this.am = am;
-	}
+  /**
+   * Sets the ConstitutiveModel of this Representation.
+   * 
+   * @param cm The ConstitutiveModel of this Representation.
+   */
+  public void setCm(ConstitutiveModel cm) {
+    this.cm = cm;
+  }
 
-	/** 
-	 * Returns the natural coords of this Representation.
-	 * @return Returns the naturalcoords.
-	 */
-	public INaturalCoords getNaturalcoords() {
-		return naturalcoords;
-	}
+  /**
+   * @return Returns the Analysis Model.
+   */
+  public AnalysisModel getAnalysisModel() {
+    return am;
+  }
 
-	/** 
-	 * Sets the natural coords of this Representation.
-	 * @param naturalcoords The naturalcoords to set.
-	 */
-	public void setNaturalcoords(INaturalCoords naturalcoords) {
-		this.naturalcoords = naturalcoords;
-	}
-	
-	/** 
-	 * Returns the cartesian coords of this Representation.
-	 * @return Returns the cartesianCoords.
-	 */
-	public IPoint3d getCartesianCoords() {
-		return cartesianCoords;
-	}
+  /**
+   * @param am The Analysis Model to set.
+   */
+  public void setAnalysisModel(AnalysisModel am) {
+    this.am = am;
+  }
 
-	/**
-	 * Sets the natural coords of this Representation.
-	 * @param cartesianCoords coords.
-	 */
-	public void setCartesianCoords(IPoint3d cartesianCoords) {
-		this.cartesianCoords = cartesianCoords;
-	}
+  /**
+   * Returns the natural coords of this Representation.
+   * 
+   * @return Returns the naturalcoords.
+   */
+  public INaturalCoords getNaturalcoords() {
+    return naturalcoords;
+  }
 
-	/** 
-	 * Returns the weight of this Representation.
-	 * @return Returns the weight.
-	 */
-	public double getWeight() {
-		return weight;
-	}
+  /**
+   * Sets the natural coords of this Representation.
+   * 
+   * @param naturalcoords The naturalcoords to set.
+   */
+  public void setNaturalcoords(INaturalCoords naturalcoords) {
+    this.naturalcoords = naturalcoords;
+  }
 
-	/**
-	 * Sets the weight of this Representation.
-	 * @param weight The weight to set.
-	 */
-	public void setWeight(double weight) {
-		this.weight = weight;
-	}
+  /**
+   * Returns the cartesian coords of this Representation.
+   * 
+   * @return Returns the cartesianCoords.
+   */
+  public IPoint3d getCartesianCoords() {
+    return cartesianCoords;
+  }
 
-	/** 
-	 * Returns the previous variables object of this Representation.
-	 * @param key The key of the previous variables object of this Representation.
-	 * @return The previous variables object of this Representation.
-	 */
-	public Object getPreviousVariables(String key) {
-		return previousVariables.get(key);
-	}
+  /**
+   * Sets the natural coords of this Representation.
+   * 
+   * @param cartesianCoords coords.
+   */
+  public void setCartesianCoords(IPoint3d cartesianCoords) {
+    this.cartesianCoords = cartesianCoords;
+  }
 
-	/** 
-	 * Returns true if the Representation has the previous variables object for the key.
-	 * @param key The key of the previous variables object.
-	 * @return True if the Representation has the previous variables object for the key.
-	 */
-	public boolean previousVariablesContainsKey(String key) {
-		return previousVariables.containsKey(key);
-	}
+  /**
+   * Returns the weight of this Representation.
+   * 
+   * @return Returns the weight.
+   */
+  public double getWeight() {
+    return weight;
+  }
 
-	/** 
-	 * Sets a variables object of this Representation at a key.
-	 * @param key The key to set the point object.
-	 * @param obj The object to set.
-	 */
-	public void setPreviousVariables(String key, Object obj) {
-		previousVariables.put(key, obj);
-	}
+  /**
+   * Sets the weight of this Representation.
+   * 
+   * @param weight The weight to set.
+   */
+  public void setWeight(double weight) {
+    this.weight = weight;
+  }
 
-	/** 
-	 * Returns the Constitutive variables object of this Representation.
-	 * @param key The key of the Constitutive variables object of this Representation.
-	 * @return The Constitutive variables object of this Representation.
-	 */
-	public Object getConstitutiveVariables(String key) {
-		return constitutiveVariables.get(key);
-	}
+  /**
+   * Returns the previous variables object of this Representation.
+   * 
+   * @param key The key of the previous variables object of this Representation.
+   * @return The previous variables object of this Representation.
+   */
+  public Object getPreviousVariables(String key) {
+    return previousVariables.get(key);
+  }
 
-	/** 
-	 * Returns true if the Representation has the Constitutive variables object for the key.
-	 * @param key The key of the Constitutive variables object.
-	 * @return True if the Representation has the Constitutive variables object for the key.
-	 */
-	public boolean constitutiveContainsKey(String key) {
-		return constitutiveVariables.containsKey(key);
-	}
+  /**
+   * Returns true if the Representation has the previous variables object for
+   * the key.
+   * 
+   * @param key The key of the previous variables object.
+   * @return True if the Representation has the previous variables object for
+   *         the key.
+   */
+  public boolean previousVariablesContainsKey(String key) {
+    return previousVariables.containsKey(key);
+  }
 
-	/** 
-	 * Sets a Constitutive variables object of this Representation at a key.
-	 * @param key The key to set the object.
-	 * @param obj The object to set.
-	 */
-	public void setConstitutiveVariables(String key, Object obj) {
-		constitutiveVariables.put(key, obj);
-	}
+  /**
+   * Sets a variables object of this Representation at a key.
+   * 
+   * @param key The key to set the point object.
+   * @param obj The object to set.
+   */
+  public void setPreviousVariables(String key, Object obj) {
+    previousVariables.put(key, obj);
+  }
 
-	/**
-	 * Inits a Representation's HashMap.
-	 */
-	public void init() {
-		this.constitutiveVariables = new HashMap<Object, Object>(this.cm.getNumberOfVariables());
-		this.previousVariables = new HashMap<Object, Object>(this.cm.getNumberOfPreviousVariables());	
-	}
+  /**
+   * Returns the Constitutive variables object of this Representation.
+   * 
+   * @param key The key of the Constitutive variables object of this
+   *          Representation.
+   * @return The Constitutive variables object of this Representation.
+   */
+  public Object getConstitutiveVariables(String key) {
+    return constitutiveVariables.get(key);
+  }
 
-	/** 
-	 * Asks to the constitutive model to update the internal variables of this material point.
-	 */
-	public void update() {
-		this.cm.update(this.previousVariables, this.constitutiveVariables);
-	}
+  /**
+   * Returns true if the Representation has the Constitutive variables object
+   * for the key.
+   * 
+   * @param key The key of the Constitutive variables object.
+   * @return True if the Representation has the Constitutive variables object
+   *         for the key.
+   */
+  public boolean constitutiveContainsKey(String key) {
+    return constitutiveVariables.containsKey(key);
+  }
 
-	/**
-	 * @return Returns the constitutiveVariables.
-	 */
-	public HashMap<Object, Object> getConstitutiveVariables() {
-		return constitutiveVariables;
-	}
+  /**
+   * Sets a Constitutive variables object of this Representation at a key.
+   * 
+   * @param key The key to set the object.
+   * @param obj The object to set.
+   */
+  public void setConstitutiveVariables(String key, Object obj) {
+    constitutiveVariables.put(key, obj);
+  }
 
-	/**
-	 * @param constitutiveVariables The constitutiveVariables to set.
-	 */
-	public void setConstitutiveVariables(HashMap<Object, Object> constitutiveVariables) {
-		this.constitutiveVariables = constitutiveVariables;
-	}
+  /**
+   * Inits a Representation's HashMap.
+   */
+  public void init() {
+    this.constitutiveVariables = new HashMap<Object, Object>(this.cm.getNumberOfVariables());
+    this.previousVariables = new HashMap<Object, Object>(this.cm.getNumberOfPreviousVariables());
+  }
 
-	/**
-	 * @return Returns the previousVariables.
-	 */
-	public HashMap<Object, Object> getPreviousVariables() {
-		return previousVariables;
-	}
+  /**
+   * Asks to the constitutive model to update the internal variables of this
+   * material point.
+   */
+  public void update() {
+    this.cm.update(this.previousVariables, this.constitutiveVariables);
+  }
 
-	/**
-	 * @param previousVariables The previousVariables to set.
-	 */
-	public void setPreviousVariables(HashMap<Object, Object> previousVariables) {
-		this.previousVariables = previousVariables;
-	}
-	
+  /**
+   * @return Returns the constitutiveVariables.
+   */
+  public HashMap<Object, Object> getConstitutiveVariables() {
+    return constitutiveVariables;
+  }
+
+  /**
+   * @param constitutiveVariables The constitutiveVariables to set.
+   */
+  public void setConstitutiveVariables(HashMap<Object, Object> constitutiveVariables) {
+    this.constitutiveVariables = constitutiveVariables;
+  }
+
+  /**
+   * @return Returns the previousVariables.
+   */
+  public HashMap<Object, Object> getPreviousVariables() {
+    return previousVariables;
+  }
+
+  /**
+   * @param previousVariables The previousVariables to set.
+   */
+  public void setPreviousVariables(HashMap<Object, Object> previousVariables) {
+    this.previousVariables = previousVariables;
+  }
+
 }

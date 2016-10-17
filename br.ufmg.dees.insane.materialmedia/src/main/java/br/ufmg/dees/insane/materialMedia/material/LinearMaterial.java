@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -32,7 +33,6 @@ import br.ufmg.dees.insane.materialMedia.constitutivemodel.OnePointConstModel;
 
 import java.util.ArrayList;
 
-
 /**
  * A class representing Linear Material.
  *
@@ -40,27 +40,26 @@ import java.util.ArrayList;
  * @since 12/06/2008
  */
 public class LinearMaterial extends Material {
-	
-	
-	private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
-		ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
-		al.add(new OnePointConstModel());
-		al.add(new LinearElasticConstModel());
-		return al;		
-	}
-	
-	 /** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(ConstitutiveModel cm, AnalysisModel am) {
-		if (cm instanceof LinearElasticConstModel) {
-			return true;
-		} else if (cm instanceof OnePointConstModel) {
-			return true;
-		}
-		return false;
-	}
+  private static final long serialVersionUID = 1L;
+
+  /** {@inheritDoc} */
+  @Override
+  public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+    ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
+    al.add(new OnePointConstModel());
+    al.add(new LinearElasticConstModel());
+    return al;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public boolean isCombinable(ConstitutiveModel cm, AnalysisModel am) {
+    if (cm instanceof LinearElasticConstModel) {
+      return true;
+    } else if (cm instanceof OnePointConstModel) {
+      return true;
+    }
+    return false;
+  }
 }

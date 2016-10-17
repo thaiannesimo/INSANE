@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material;
 
 import java.io.Serializable;
@@ -30,261 +31,265 @@ import java.io.Serializable;
 /**
  * 
  * Class that represents the linear bond law.
- * @author Saulo Silvestre, 
+ * 
+ * @author Saulo Silvestre,
  * @since December 2012
  */
 
 public class CohesiveLawXu implements BondLaw, Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private double ft = 1;
-	private double gf = 1;
-	private double fck = 1;
-	private double we = 1;
-	private double wc = 1;
-	private double lambda = 1;
-	private double ni = 0;
-	private double d = 1;
-	private double alfa = 1;
-	private String label = "XuCohesiveLaw";
+  private double ft = 1;
+  private double gf = 1;
+  private double fck = 1;
+  private double we = 1;
+  private double wc = 1;
+  private double lambda = 1;
+  private double ni = 0;
+  private double d = 1;
+  private double alfa = 1;
+  private String label = "XuCohesiveLaw";
 
-	/**
-	 * Constructor without parameters.
-	 */
-	public CohesiveLawXu() {
-		this.setLabel("XuCohesiveLaw");
-	}
+  /**
+   * Constructor without parameters.
+   */
+  public CohesiveLawXu() {
+    this.setLabel("XuCohesiveLaw");
+  }
 
-	/**
-	 * Constructor with parameters.
-	 * @param ft ft
-	 * @param gf gf
-	 * @param we we
-	 * @param d d
-	 * @param fck fck
-	 */
-	public CohesiveLawXu(double ft, double fck, double gf, double we, double d) {
+  /**
+   * Constructor with parameters.
+   * 
+   * @param ft ft
+   * @param gf gf
+   * @param we we
+   * @param d d
+   * @param fck fck
+   */
+  public CohesiveLawXu(double ft, double fck, double gf, double we, double d) {
 
-		this.setLabel("XuCohesiveLaw");
-		this.ft = ft;
-		this.gf = gf;
-		this.we = we;
-		this.fck = fck;
-		this.d = d;
-		this.upDate();
+    this.setLabel("XuCohesiveLaw");
+    this.ft = ft;
+    this.gf = gf;
+    this.we = we;
+    this.fck = fck;
+    this.d = d;
+    this.upDate();
 
-	}
-	
-	/**
-	 * gfddfgdf.
-	 */
-	public void upDate() {
+  }
 
-		lambda = 10 - Math.pow(fck / 20, 0.7);
-		alfa = lambda - (Math.pow(d, 0.9) / 8);
-		ni = alfa * (1 - Math.exp(-alfa));
-		wc = alfa * gf / ft;
+  /**
+   * gfddfgdf.
+   */
+  public void upDate() {
 
-	};
+    lambda = 10 - Math.pow(fck / 20, 0.7);
+    alfa = lambda - (Math.pow(d, 0.9) / 8);
+    ni = alfa * (1 - Math.exp(-alfa));
+    wc = alfa * gf / ft;
 
-	
-	/**
-	 * @return the fck
-	 */
-	public double getFck() {
-		return fck;
-	}
+  };
 
-	/**
-	 * @param fck the fck to set
-	 */
-	public void setFck(double fck) {
-		this.fck = fck;
-		this.upDate();
-	}
+  /**
+   * @return the fck
+   */
+  public double getFck() {
+    return fck;
+  }
 
-	/**
-	 * @return the lambda
-	 */
-	public double getLambda() {
-		return lambda;
-	}
+  /**
+   * @param fck the fck to set
+   */
+  public void setFck(double fck) {
+    this.fck = fck;
+    this.upDate();
+  }
 
-	/**
-	 * @param lambda the lambda to set
-	 */
-	public void setLambda(double lambda) {
-		this.lambda = lambda;
-	}
+  /**
+   * @return the lambda
+   */
+  public double getLambda() {
+    return lambda;
+  }
 
-	/**
-	 * @return the ni
-	 */
-	public double getNi() {
-		return ni;
-	}
+  /**
+   * @param lambda the lambda to set
+   */
+  public void setLambda(double lambda) {
+    this.lambda = lambda;
+  }
 
-	/**
-	 * @param ni the ni to set
-	 */
-	public void setNi(double ni) {
-		this.ni = ni;
-	}
+  /**
+   * @return the ni
+   */
+  public double getNi() {
+    return ni;
+  }
 
-	/**
-	 * @return the d
-	 */
-	public double getD() {
-		return d;
-	}
+  /**
+   * @param ni the ni to set
+   */
+  public void setNi(double ni) {
+    this.ni = ni;
+  }
 
-	/**
-	 * @param d the d to set
-	 */
-	public void setD(double d) {
-		this.d = d;
-		this.upDate();
-	}
+  /**
+   * @return the d
+   */
+  public double getD() {
+    return d;
+  }
 
-	/**
-	 * @return the alfa
-	 */
-	public double getAlfa() {
-		return alfa;
-	}
+  /**
+   * @param d the d to set
+   */
+  public void setD(double d) {
+    this.d = d;
+    this.upDate();
+  }
 
-	/**
-	 * @param alfa the alfa to set
-	 */
-	public void setAlfa(double alfa) {
-		this.alfa = alfa;
-	}
+  /**
+   * @return the alfa
+   */
+  public double getAlfa() {
+    return alfa;
+  }
 
-	/**
-	 * @return label
-	 */
-	public String getLabel() {
-		return label;
-	}
+  /**
+   * @param alfa the alfa to set
+   */
+  public void setAlfa(double alfa) {
+    this.alfa = alfa;
+  }
 
-	/**
-	 * @param label the label to set
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+  /**
+   * @return label
+   */
+  public String getLabel() {
+    return label;
+  }
 
-	/**
-	 * @return the ft
-	 */
-	public double getFt() {
-		return ft;
-	}
+  /**
+   * @param label the label to set
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-	/**
-	 * @param ft the ft to set
-	 */
-	public void setFt(double ft) {
-		this.ft = ft;
-		this.upDate();
-	}
+  /**
+   * @return the ft
+   */
+  public double getFt() {
+    return ft;
+  }
 
-	/**
-	 * @return the gf
-	 */
-	public double getGf() {
-		return gf;
-	}
+  /**
+   * @param ft the ft to set
+   */
+  public void setFt(double ft) {
+    this.ft = ft;
+    this.upDate();
+  }
 
-	/**
-	 * @param gf the gf to set
-	 */
-	public void setGf(double gf) {
-		this.gf = gf;
-		this.upDate();
-	}
+  /**
+   * @return the gf
+   */
+  public double getGf() {
+    return gf;
+  }
 
-	/**
-	 * @return the we
-	 */
-	public double getWe() {
-		return we;
-	}
+  /**
+   * @param gf the gf to set
+   */
+  public void setGf(double gf) {
+    this.gf = gf;
+    this.upDate();
+  }
 
-	/**
-	 * @param we the we to set
-	 */
-	public void setWe(double we) {
-		this.we = we;
-	}
+  /**
+   * @return the we
+   */
+  public double getWe() {
+    return we;
+  }
 
-	/**
-	 * @return the wc
-	 */
-	public double getWc() {
-		return wc;
-	}
+  /**
+   * @param we the we to set
+   */
+  public void setWe(double we) {
+    this.we = we;
+  }
 
-	/**
-	 * @param wc the wc to set
-	 */
-	public void setWc(double wc) {
-		this.wc = wc;
-	}
+  /**
+   * @return the wc
+   */
+  public double getWc() {
+    return wc;
+  }
 
-	/**
-	 * Returns the value of tangent modulus for a given w.
-	 * @param w w
-	 * @return Tangent modulus
-	 */
-	public double getTangentModulus(double w) {
+  /**
+   * @param wc the wc to set
+   */
+  public void setWc(double wc) {
+    this.wc = wc;
+  }
 
-		double kt = 0;
-		if (w > we) {
-			double aux = -ni * ((w - we) / wc);
-			kt = ft * Math.exp(aux) * (ni / wc);
-		}
-		if (w < we && w > 0) {
-			kt = ft / we;
-		}
-		if (w < 0) {
-			kt = 1e100;
-		}
-		return kt;
-	}
-	
-	/**
-	 * Returns the value of secant modulus for a given w.
-	 * @param w w
-	 * @return Secant modulus
-	 */
-	public double getSecantModulus(double w) {
+  /**
+   * Returns the value of tangent modulus for a given w.
+   * 
+   * @param w w
+   * @return Tangent modulus
+   */
+  public double getTangentModulus(double w) {
 
-		double ks = this.getStress(w) / w;
-		return ks;
-	}
+    double kt = 0;
+    if (w > we) {
+      double aux = -ni * ((w - we) / wc);
+      kt = ft * Math.exp(aux) * (ni / wc);
+    }
+    if (w < we && w > 0) {
+      kt = ft / we;
+    }
+    if (w < 0) {
+      kt = 1e100;
+    }
+    return kt;
+  }
 
-	/**
-	 * Returns the value of stress for a given w.
-	 * @param w w
-	 * @return stress
-	 */
+  /**
+   * Returns the value of secant modulus for a given w.
+   * 
+   * @param w w
+   * @return Secant modulus
+   */
+  public double getSecantModulus(double w) {
 
-	public double getStress(double w) {
+    double ks = this.getStress(w) / w;
+    return ks;
+  }
 
-		double stress = 0;
-		if (w > we) {
-			if (w < wc) {
-				double aux = -ni * ((w - we) / wc);
-				stress = ft * Math.exp(aux);
-			} else {
-				stress = 0;
-			}
-		}
-		if ((w < we) && (w > 0)) {
-			stress = w * (ft / we);
-		}
-		return stress;
-	}
+  /**
+   * Returns the value of stress for a given w.
+   * 
+   * @param w w
+   * @return stress
+   */
+
+  public double getStress(double w) {
+
+    double stress = 0;
+    if (w > we) {
+      if (w < wc) {
+        double aux = -ni * ((w - we) / wc);
+        stress = ft * Math.exp(aux);
+      } else {
+        stress = 0;
+      }
+    }
+    if ((w < we) && (w > 0)) {
+      stress = w * (ft / we);
+    }
+    return stress;
+  }
 }

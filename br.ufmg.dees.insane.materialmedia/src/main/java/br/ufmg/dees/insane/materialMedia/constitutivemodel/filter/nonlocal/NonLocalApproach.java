@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -39,27 +40,30 @@ import java.util.HashMap;
  **/
 public interface NonLocalApproach {
 
-	/**
-	 *  Update the non local variables.
-	 * @param e vector
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @param previous pr
-	 * @return the non local variable.
-	 */
-	public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
-	
-	/**
-	 *  Update the local variables.
-	 * @param e vector
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @param previous pr
-	 * @return the non local variable.
-	 */
-	public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
-	
+  /**
+   * Update the non local variables.
+   * 
+   * @param e vector
+   * @param am am
+   * @param mat mat
+   * @param cv cv
+   * @param previous pr
+   * @return the non local variable.
+   */
+  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) throws Exception;
+
+  /**
+   * Update the local variables.
+   * 
+   * @param e vector
+   * @param am am
+   * @param mat mat
+   * @param cv cv
+   * @param previous pr
+   * @return the non local variable.
+   */
+  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) throws Exception;
 
 }

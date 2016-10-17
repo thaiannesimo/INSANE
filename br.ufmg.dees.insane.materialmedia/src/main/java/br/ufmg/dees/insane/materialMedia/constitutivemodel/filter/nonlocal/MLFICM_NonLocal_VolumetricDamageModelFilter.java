@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -41,90 +42,96 @@ import java.util.HashMap;
 
 /**
  * This class represents a constitutive model with multiples loading functions.
+ * 
  * @author Samuel Silva Penna
  * @since 23/01/2011
  */
-public class MLFICM_NonLocal_VolumetricDamageModelFilter extends MLFICMVolumetricDamageModelFilter implements NonLocalApproach, Serializable  {
+public class MLFICM_NonLocal_VolumetricDamageModelFilter extends MLFICMVolumetricDamageModelFilter
+    implements NonLocalApproach, Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	
-	public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		Tensor strain = new Tensor(2);
-		strain.setTensor(am.getActiveInternalVariablesTensor(e));
-		cv.put(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR, strain);
-		double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
-		cv.put(MLFICMVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR, tre);
-		double trp = this.getPositiveTrace(strain);
-		double trn = this.getNegativeTrace(strain);
-		cv.put(MLFICMVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR, trp);
-		cv.put(MLFICMVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR, trn);
-	}
+  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) throws Exception {
+    Tensor strain = new Tensor(2);
+    strain.setTensor(am.getActiveInternalVariablesTensor(e));
+    cv.put(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR, strain);
+    double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
+    cv.put(MLFICMVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR, tre);
+    double trp = this.getPositiveTrace(strain);
+    double trn = this.getNegativeTrace(strain);
+    cv.put(MLFICMVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR, trp);
+    cv.put(MLFICMVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR, trn);
+  }
 
-	/**
-	 * {@inheritDoc}
-	 * @throws Exception
-	 */
-	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		this.updateNonLocalVariables(e, am, mat, cv, previous);
-		
-		double trp = (Double)cv.get(MLFICMVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR);
-		double trn = (Double)cv.get(MLFICMVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR);
-		
-		double kpPrev = (Double) previous.get(MLFICMVolumetricDamageModelFilter.KAPPA_P);
-		double knPrev = (Double) previous.get(MLFICMVolumetricDamageModelFilter.KAPPA_N);
-		
-		if (Math.abs(trp - kpPrev) > 0.00000001) {
-			cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_P, trp);
-		} else{
-			cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_P, kpPrev);
-		}
-		if (Math.abs(Math.abs(trn) - Math.abs(knPrev)) >  0.00000001) {
-			cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_N, trn);
-		} else{
-			cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_N, knPrev);
-		}
-		
-		this.unLoadLaw(e, am, mat, cv, previous);  
-		
-		Tensor stress = this.computeStressTensor(am, mat, cv, previous);
-		cv.put(MLFICMVolumetricDamageModelFilter.STRESS_TENSOR, stress);
-	}
-	
-	
-	@SuppressWarnings("unchecked")
-	public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-		ArrayList<Object> values = new ArrayList<Object>();
-		ArrayList<Object> weights = new ArrayList<Object>();
-		ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
-		for (int i = 0; i < degenerations.size(); i++) {
-			Degeneration dg = degenerations.get(i);
-			points.add(i, dg.getRepresentation().getCartesianCoords());
+  /**
+   * {@inheritDoc}
+   * 
+   * @throws Exception
+   */
+  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) throws Exception {
+    this.updateNonLocalVariables(e, am, mat, cv, previous);
 
-			double trp = (Double)dg.getRepresentation().getConstitutiveVariables(MLFICMVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR);
-			double trn = (Double)dg.getRepresentation().getConstitutiveVariables(MLFICMVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR);
-			
-			double[] vec = new double[2];
-			vec[0] = trp;
-			vec[1] = trn;
-			
-			IVector localValues = new IVector(vec);
-			values.add(i, localValues);
-			
-			double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
-			double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
-			weights.add(i, w * j);
-		}
-		SpatialAverage nlocal = new SpatialAverage();
-		nlocal.setPoints(points);
-		nlocal.setValues(values);
-		nlocal.setWeight(weights);
-		nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
-		nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
-		IVector nonLocalValues = nlocal.getSpatialAverageVector();
-		cv.put(MLFICMVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR, nonLocalValues.getElement(0));
-		cv.put(MLFICMVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR, nonLocalValues.getElement(1));
-	}
-	
+    double trp = (Double) cv.get(MLFICMVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR);
+    double trn = (Double) cv.get(MLFICMVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR);
+
+    double kpPrev = (Double) previous.get(MLFICMVolumetricDamageModelFilter.KAPPA_P);
+    double knPrev = (Double) previous.get(MLFICMVolumetricDamageModelFilter.KAPPA_N);
+
+    if (Math.abs(trp - kpPrev) > 0.00000001) {
+      cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_P, trp);
+    } else {
+      cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_P, kpPrev);
+    }
+    if (Math.abs(Math.abs(trn) - Math.abs(knPrev)) > 0.00000001) {
+      cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_N, trn);
+    } else {
+      cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_N, knPrev);
+    }
+
+    this.unLoadLaw(e, am, mat, cv, previous);
+
+    Tensor stress = this.computeStressTensor(am, mat, cv, previous);
+    cv.put(MLFICMVolumetricDamageModelFilter.STRESS_TENSOR, stress);
+  }
+
+  @SuppressWarnings("unchecked")
+  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) throws Exception {
+    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+    ArrayList<Object> values = new ArrayList<Object>();
+    ArrayList<Object> weights = new ArrayList<Object>();
+    ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
+    for (int i = 0; i < degenerations.size(); i++) {
+      Degeneration dg = degenerations.get(i);
+      points.add(i, dg.getRepresentation().getCartesianCoords());
+
+      double trp = (Double) dg.getRepresentation()
+          .getConstitutiveVariables(MLFICMVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR);
+      double trn = (Double) dg.getRepresentation()
+          .getConstitutiveVariables(MLFICMVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR);
+
+      double[] vec = new double[2];
+      vec[0] = trp;
+      vec[1] = trn;
+
+      IVector localValues = new IVector(vec);
+      values.add(i, localValues);
+
+      double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
+      double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
+      weights.add(i, w * j);
+    }
+    SpatialAverage nlocal = new SpatialAverage();
+    nlocal.setPoints(points);
+    nlocal.setValues(values);
+    nlocal.setWeight(weights);
+    nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
+    nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
+    IVector nonLocalValues = nlocal.getSpatialAverageVector();
+    cv.put(MLFICMVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR, nonLocalValues.getElement(0));
+    cv.put(MLFICMVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR, nonLocalValues.getElement(1));
+  }
+
 }

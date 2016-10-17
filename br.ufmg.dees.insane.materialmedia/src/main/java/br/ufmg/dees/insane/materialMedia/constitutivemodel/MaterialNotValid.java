@@ -23,29 +23,31 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel;
 
 /**
  * Class representing MaterialNotValid.
+ * 
  * @author roque
  * @since Nov 17, 2005
  */
 public class MaterialNotValid extends Exception {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * 
-	 */
-	public MaterialNotValid() {
-		super();
-	}
+  /**
+   * 
+   */
+  public MaterialNotValid() {
+    super();
+  }
 
-	/**
-	 * @param message message
-	 */
-	public MaterialNotValid(String message) {
-		super(message + " is not a valid combination between Material and Constitutive Model");
-	}
+  /**
+   * @param message message
+   */
+  public MaterialNotValid(String message) {
+    super(message + " is not a valid combination between Material and Constitutive Model");
+  }
 
 }

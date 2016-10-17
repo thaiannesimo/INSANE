@@ -23,46 +23,47 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material;
 
 /**
- * A class representing a general isotropic damageable material, to be used in combination with the 
- * filters that inherits from "SLFGeneralIsotropicConstitutiveModelFilter".
- * The reductive factors Bk, Bg, and Ba (with values from 1 to 0), are used to obtain three 
- * different damage variable from a scalar function F(D), depending on a single scalar damage 
+ * A class representing a general isotropic damageable material, to be used in
+ * combination with the filters that inherits from
+ * "SLFGeneralIsotropicConstitutiveModelFilter". The reductive factors Bk, Bg,
+ * and Ba (with values from 1 to 0), are used to obtain three different damage
+ * variable from a scalar function F(D), depending on a single scalar damage
  * variable one as
  * 
  * Dk = Bk * F(D); Dg = Bg * F(D); Da = Ba * F(D)
  * 
- * These damage variables are applied, respectively, to the volumetric, shear, and Cosserat 
- * shear moduli.
+ * These damage variables are applied, respectively, to the volumetric, shear,
+ * and Cosserat shear moduli.
  * 
  * @author Lapo Gori
  * @since May 2016
  *
  */
-public abstract class GeneralIsotropicDeviatoricVolumetricDamageableMaterial
-		extends Material {
+public abstract class GeneralIsotropicDeviatoricVolumetricDamageableMaterial extends Material {
 
-	private static final long serialVersionUID = 1L;
-	
-	/** The volumetric reductive factor. */
-	public static final String BETA_VOLUMETRIC_DAMAGE_FACTOR = "BETA_VOLUMETRIC_DAMAGE_FACTOR";
-	
-	/** The shear reductive factor. */
-	public static final String BETA_DEVIATORIC_DAMAGE_FACTOR = "BETA_DEVIATORIC_DAMAGE_FACTOR";
-	
-	/** The Cosserat shear reductive factor. */
-	public static final String BETA_SHEAR_COSSERAT_DAMAGE_FACTOR = "BETA_SHEAR_COSSERAT_DAMAGE_FACTOR";
-	
-	/** The zero value of this Material. */
-	private static final double ZERO = 0.000000001;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * 
-	 */
-	public GeneralIsotropicDeviatoricVolumetricDamageableMaterial() {
-		// TODO Auto-generated constructor stub
-	}
+  /** The volumetric reductive factor. */
+  public static final String BETA_VOLUMETRIC_DAMAGE_FACTOR = "BETA_VOLUMETRIC_DAMAGE_FACTOR";
+
+  /** The shear reductive factor. */
+  public static final String BETA_DEVIATORIC_DAMAGE_FACTOR = "BETA_DEVIATORIC_DAMAGE_FACTOR";
+
+  /** The Cosserat shear reductive factor. */
+  public static final String BETA_SHEAR_COSSERAT_DAMAGE_FACTOR = "BETA_SHEAR_COSSERAT_DAMAGE_FACTOR";
+
+  /** The zero value of this Material. */
+  private static final double ZERO = 0.000000001;
+
+  /**
+   * 
+   */
+  public GeneralIsotropicDeviatoricVolumetricDamageableMaterial() {
+    // TODO Auto-generated constructor stub
+  }
 
 }

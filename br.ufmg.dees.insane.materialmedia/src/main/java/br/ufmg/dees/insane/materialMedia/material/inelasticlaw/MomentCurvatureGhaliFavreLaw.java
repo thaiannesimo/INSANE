@@ -23,198 +23,207 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material.inelasticlaw;
 
 /**
  * A class representing constitutiveModel for moment curvature models.
+ * 
  * @author Leandro Mota Peres, Roque Pitangueira, Samuel Penna
  * @since September 2013
  */
 public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
 
-	private String label;
-	private double kappa0;
-	private double mr;
-	private double my;
-	private double mu;
-	private double cr;
-	private double cy;
-	private double cu;
-	private double i2r;
-	private double bb;
+  private String label;
+  private double kappa0;
+  private double mr;
+  private double my;
+  private double mu;
+  private double cr;
+  private double cy;
+  private double cu;
+  private double i2r;
+  private double bb;
 
-	/**
-	 * Returns the value of tangent modulus for a given slip.
-	 * 
-	 * @param c curvature
-	 * @return Tangent modulus
-	 */
-	public double getTangentModulus(double c) {
-		double tangentModulus = 0.0;
-		if (c <= cr) {
-			tangentModulus = (mr / cr);
-		} else if (c <= cy) {
-			tangentModulus = ((c * c + 4 * (1 / 29200 * i2r) * (bb * mr * (mr / (29200 * i2r) - cr)))) - (c + (c * c + 4 * (1 / 29200 * i2r) * (bb * mr * (mr / (29200 * i2r) - cr)))) / (2 * (29200 * i2r) * (2 * (29200 * i2r)));
-		} else {
-			tangentModulus = ((mu - my) / (cu - cy));
-		}
-		return tangentModulus;
-	}
+  /**
+   * Returns the value of tangent modulus for a given slip.
+   * 
+   * @param c curvature
+   * @return Tangent modulus
+   */
+  public double getTangentModulus(double c) {
+    double tangentModulus = 0.0;
+    if (c <= cr) {
+      tangentModulus = (mr / cr);
+    } else if (c <= cy) {
+      tangentModulus = ((c * c + 4 * (1 / 29200 * i2r) * (bb * mr * (mr / (29200 * i2r) - cr))))
+          - (c + (c * c + 4 * (1 / 29200 * i2r) * (bb * mr * (mr / (29200 * i2r) - cr))))
+              / (2 * (29200 * i2r) * (2 * (29200 * i2r)));
+    } else {
+      tangentModulus = ((mu - my) / (cu - cy));
+    }
+    return tangentModulus;
+  }
 
-	/**
-	 * Returns the value of secant modulus for a given slip.
-	 * 
-	 * @param c curvature
-	 * @return Secant modulus
-	 */
-	public double getSecantModulus(double c) {
-		double secantModulus = 0.0;
-		if (c <= cr) {
-			secantModulus = (mr / cr);
-		} else if (c <= cy) {
-			secantModulus = (c + Math.sqrt(c * c + 4 * (1 / 29200 * i2r) * (bb * mr * (mr / (29200 * i2r) - cr)))) / (2 * (29200 * i2r) * c);
-		} else {
-			secantModulus = (((mu - my) * c + my * cu - mu * cy) / (cu - cy)) / c;
-		}
-		return secantModulus;
-	};
-	
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw#getLabel()
-	 * @return label
-	 */
-	public String getLabel() {
-		return label;
-	}
+  /**
+   * Returns the value of secant modulus for a given slip.
+   * 
+   * @param c curvature
+   * @return Secant modulus
+   */
+  public double getSecantModulus(double c) {
+    double secantModulus = 0.0;
+    if (c <= cr) {
+      secantModulus = (mr / cr);
+    } else if (c <= cy) {
+      secantModulus = (c + Math.sqrt(c * c + 4 * (1 / 29200 * i2r) * (bb * mr * (mr / (29200 * i2r) - cr))))
+          / (2 * (29200 * i2r) * c);
+    } else {
+      secantModulus = (((mu - my) * c + my * cu - mu * cy) / (cu - cy)) / c;
+    }
+    return secantModulus;
+  };
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw#setLabel(java.lang.String)
-	 * @param label label
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+  /**
+   * (non-Javadoc).
+   * 
+   * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw#getLabel()
+   * @return label
+   */
+  public String getLabel() {
+    return label;
+  }
 
-	/** {@inheritDoc} */
-	public double getKappa0() {
-		return this.kappa0;
-	}
+  /**
+   * (non-Javadoc).
+   * 
+   * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw#setLabel(java.lang.String)
+   * @param label label
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-	/** {@inheritDoc} */
-	public void setKappa0(double kappa0) {
-		this.kappa0 = kappa0;	
-	}
+  /** {@inheritDoc} */
+  public double getKappa0() {
+    return this.kappa0;
+  }
 
-	/**
-	 * @return mr
-	 */
-	public double getMr() {
-		return mr;
-	}
+  /** {@inheritDoc} */
+  public void setKappa0(double kappa0) {
+    this.kappa0 = kappa0;
+  }
 
-	/**
-	 * @param mr mr
-	 */
-	public void setMr(double mr) {
-		this.mr = mr;
-	}
+  /**
+   * @return mr
+   */
+  public double getMr() {
+    return mr;
+  }
 
-	/**
-	 * @return my
-	 */
-	public double getMy() {
-		return my;
-	}
+  /**
+   * @param mr mr
+   */
+  public void setMr(double mr) {
+    this.mr = mr;
+  }
 
-	/**
-	 * @param my my
-	 */
-	public void setMy(double my) {
-		this.my = my;
-	}
+  /**
+   * @return my
+   */
+  public double getMy() {
+    return my;
+  }
 
-	/**
-	 * @return mu
-	 */
-	public double getMu() {
-		return mu;
-	}
+  /**
+   * @param my my
+   */
+  public void setMy(double my) {
+    this.my = my;
+  }
 
-	/**
-	 * @param mu mu
-	 */
-	public void setMu(double mu) {
-		this.mu = mu;
-	}
+  /**
+   * @return mu
+   */
+  public double getMu() {
+    return mu;
+  }
 
-	/**
-	 * @return cr
-	 */
-	public double getCr() {
-		return cr;
-	}
+  /**
+   * @param mu mu
+   */
+  public void setMu(double mu) {
+    this.mu = mu;
+  }
 
-	/**
-	 * @param cr cr
-	 */
-	public void setCr(double cr) {
-		this.cr = cr;
-	}
+  /**
+   * @return cr
+   */
+  public double getCr() {
+    return cr;
+  }
 
-	/**
-	 * @return cy
-	 */
-	public double getCy() {
-		return cy;
-	}
+  /**
+   * @param cr cr
+   */
+  public void setCr(double cr) {
+    this.cr = cr;
+  }
 
-	/**
-	 * @param cy cy
-	 */
-	public void setCy(double cy) {
-		this.cy = cy;
-	}
+  /**
+   * @return cy
+   */
+  public double getCy() {
+    return cy;
+  }
 
-	/**
-	 * @return cu
-	 */
-	public double getCu() {
-		return cu;
-	}
+  /**
+   * @param cy cy
+   */
+  public void setCy(double cy) {
+    this.cy = cy;
+  }
 
-	/**
-	 * @param cu cu
-	 */
-	public void setCu(double cu) {
-		this.cu = cu;
-	}
+  /**
+   * @return cu
+   */
+  public double getCu() {
+    return cu;
+  }
 
-	/**
-	 * @return i2r
-	 */
-	public double getI2r() {
-		return i2r;
-	}
+  /**
+   * @param cu cu
+   */
+  public void setCu(double cu) {
+    this.cu = cu;
+  }
 
-	/**
-	 * @param i2r i2r
-	 */
-	public void setI2r(double i2r) {
-		this.i2r = i2r;
-	}
+  /**
+   * @return i2r
+   */
+  public double getI2r() {
+    return i2r;
+  }
 
-	/**
-	 * @return bb
-	 */
-	public double getBb() {
-		return bb;
-	}
+  /**
+   * @param i2r i2r
+   */
+  public void setI2r(double i2r) {
+    this.i2r = i2r;
+  }
 
-	/**
-	 * @param bb bb
-	 */
-	public void setBb(double bb) {
-		this.bb = bb;
-	}
-	
+  /**
+   * @return bb
+   */
+  public double getBb() {
+    return bb;
+  }
+
+  /**
+   * @param bb bb
+   */
+  public void setBb(double bb) {
+    this.bb = bb;
+  }
+
 }

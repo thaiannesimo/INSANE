@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material.inelasticlaw;
 
 import java.io.Serializable;
@@ -36,81 +37,82 @@ import java.util.HashMap;
  */
 public class HardeningLawLinear extends InelasticLaw implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	
-	public static final String DESCRIPTION = "Hardening Law Linear";
+  private static final long serialVersionUID = 1L;
 
-	private double hardeningModulus;
+  public static final String DESCRIPTION = "Hardening Law Linear";
 
-	/**
-	 * Constructs a HSELinear.
-	 */
-	public HardeningLawLinear() {
-		this.setLabel("HSELinear");
-	}
+  private double hardeningModulus;
 
-	/**
-	 * Constructs a HSELinear.
-	 * @param parameters The parameters of the Inelastic Law
-	 */
-	public HardeningLawLinear(HashMap<String, Double> parameters) {
-		this.setLabel("HSELinear");
-		super.setInelasticLawValues(parameters);
-		
-		this.setInelaticModulus(parameters.get(InelasticLaw.HARDENING_MODULUS));
-		super.setKappa0((parameters.get(InelasticLaw.FY)) / (parameters.get(InelasticLaw.ELASTIC_MODULUS)));
-	}
-	
-	/**
-	 * Return the list of parameters default.
-	 * 
-	 * @return the list of parameters default.
-	 */
-	public static final HashMap<String, Double> getParametersDefault() {
-		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(3);
-		parametersDefault.put(InelasticLaw.HARDENING_MODULUS, -2000.0);
-		parametersDefault.put(InelasticLaw.FY, 2.0);
-		parametersDefault.put(InelasticLaw.ELASTIC_MODULUS, 20000.0);
-		return parametersDefault;
-	}
-	
-	
-	/**
-	 * Constructs a HSELinear.
-	 * @param inelaticModulus the hardening/softening to set.
-	 */
-	public HardeningLawLinear(double inelaticModulus) {
-		this.setLabel("HSELinear");
-		this.setInelaticModulus(inelaticModulus);
-	}
+  /**
+   * Constructs a HSELinear.
+   */
+  public HardeningLawLinear() {
+    this.setLabel("HSELinear");
+  }
 
-	/** {@inheritDoc} */
-	public double getInelasticModulus(double e) {
-		double hsm = InelasticLaw.ZERO;
-		double eps = this.getKappa0() + e;
-		if (eps >= this.getKappa0()) {
-			hsm = hardeningModulus;
-		}
-		return hsm;
-	}
+  /**
+   * Constructs a HSELinear.
+   * 
+   * @param parameters The parameters of the Inelastic Law
+   */
+  public HardeningLawLinear(HashMap<String, Double> parameters) {
+    this.setLabel("HSELinear");
+    super.setInelasticLawValues(parameters);
 
-	@Override
-	public double getDamage(double eps) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
+    this.setInelaticModulus(parameters.get(InelasticLaw.HARDENING_MODULUS));
+    super.setKappa0((parameters.get(InelasticLaw.FY)) / (parameters.get(InelasticLaw.ELASTIC_MODULUS)));
+  }
 
-	/**
-	 * @return the hardening/softening modulus.
-	 */
-	public double getInelaticModulus() {
-		return hardeningModulus;
-	}
+  /**
+   * Return the list of parameters default.
+   * 
+   * @return the list of parameters default.
+   */
+  public static final HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> parametersDefault = new HashMap<String, Double>(3);
+    parametersDefault.put(InelasticLaw.HARDENING_MODULUS, -2000.0);
+    parametersDefault.put(InelasticLaw.FY, 2.0);
+    parametersDefault.put(InelasticLaw.ELASTIC_MODULUS, 20000.0);
+    return parametersDefault;
+  }
 
-	/**
-	 * @param inelaticModulus the hardening/softening to set.
-	 */
-	public void setInelaticModulus(double inelaticModulus) {
-		this.hardeningModulus = inelaticModulus;
-	}
+  /**
+   * Constructs a HSELinear.
+   * 
+   * @param inelaticModulus the hardening/softening to set.
+   */
+  public HardeningLawLinear(double inelaticModulus) {
+    this.setLabel("HSELinear");
+    this.setInelaticModulus(inelaticModulus);
+  }
+
+  /** {@inheritDoc} */
+  public double getInelasticModulus(double e) {
+    double hsm = InelasticLaw.ZERO;
+    double eps = this.getKappa0() + e;
+    if (eps >= this.getKappa0()) {
+      hsm = hardeningModulus;
+    }
+    return hsm;
+  }
+
+  @Override
+  public double getDamage(double eps) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  /**
+   * @return the hardening/softening modulus.
+   */
+  public double getInelaticModulus() {
+    return hardeningModulus;
+  }
+
+  /**
+   * @param inelaticModulus the hardening/softening to set.
+   */
+  public void setInelaticModulus(double inelaticModulus) {
+    this.hardeningModulus = inelaticModulus;
+  }
 
 }

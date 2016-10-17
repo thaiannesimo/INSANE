@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -32,9 +33,10 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import java.util.HashMap;
 
 /**
- * A class representing a general isotropic constitutive model, where the secant constitutive operator 
- * is represented as the sum of the initial constitutive operator (E^0) and of the degradation direction (M) scaled 
- * with a certain parameters depending on a scalar damage variable (F(D)).
+ * A class representing a general isotropic constitutive model, where the secant
+ * constitutive operator is represented as the sum of the initial constitutive
+ * operator (E^0) and of the degradation direction (M) scaled with a certain
+ * parameters depending on a scalar damage variable (F(D)).
  * 
  * E^S = E^0 + F(D) * M
  * 
@@ -44,83 +46,86 @@ import java.util.HashMap;
  */
 public class SLFGeneralIsotropicConstitutiveModelFilter extends SLFConstitutiveModelFilter {
 
-	private static final long serialVersionUID = 1L;
-	
-	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * 
-	 */
-	public SLFGeneralIsotropicConstitutiveModelFilter() {
-		// TODO Auto-generated constructor stub
-	}
+  public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 
-	/**
-	 * For the GeneralIsotropicConstitutiveModelFilter, the inelastic potential, i.e., the 
-	 * direction of degradation for the degrading part of the 
-	 * stress rate tensor, is represented as the contraction of the direction of degradation of 
-	 * the secant constitutive operator with the strain tensor.
-	 * 
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return The Inelastic Potential tensor.
-	 */
-	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor secantDirection = this.getSecantDegradation(am, mat, cv);
-		Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFGeneralIsotropicConstitutiveModelFilter.STRAIN_TENSOR)));
-		Tensor m = new Tensor(secantDirection.ijklDOTkl(strainTensor));
-		return m;
-	}
-	
-	/**
-	 * Returns the direction of degradation of the secant constitutive operator.
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return The direction of degradation of the secant constitutive operator
-	 */
-	public Tensor getSecantDegradation(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-	
-	/**
-	 * Returns the secant (generalized) constitutive operator according to the expression 
-	 * 
-	 * E^S = E^0 + F(D) * M
-	 * 
-	 * where "M" is the direction of degradation of the secant operator (getSecantDegradation) 
-	 * and "F(D)" is a scaling function depending on a single damage variable.
-	 * 
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return The secant operator
-	 */
-	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-		double fD = this.getIsotropicScalingFunction(am, mat, cv);
-		Tensor m = this.getSecantDegradation(am, mat, cv);
+  /**
+   * 
+   */
+  public SLFGeneralIsotropicConstitutiveModelFilter() {
+    // TODO Auto-generated constructor stub
+  }
 
-		Tensor secantTensor = new Tensor(elasticTensor.add2(m.scale2(fD)));
-		return secantTensor;
-	}
+  /**
+   * For the GeneralIsotropicConstitutiveModelFilter, the inelastic potential,
+   * i.e., the direction of degradation for the degrading part of the stress
+   * rate tensor, is represented as the contraction of the direction of
+   * degradation of the secant constitutive operator with the strain tensor.
+   * 
+   * @param am The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return The Inelastic Potential tensor.
+   */
+  public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    Tensor secantDirection = this.getSecantDegradation(am, mat, cv);
+    Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFGeneralIsotropicConstitutiveModelFilter.STRAIN_TENSOR)));
+    Tensor m = new Tensor(secantDirection.ijklDOTkl(strainTensor));
+    return m;
+  }
 
-	/**
-	 * Returns the scaling function F(D) appearing in the equation
-	 * 
-	 * E^S = E^0 + F(D) * M
-	 * 
-	 * Such function depends on a single damage variable "D", and must be specified 
-	 * for each peculiar filter.
-	 * 
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return The scaling function.
-	 */
-	public double getIsotropicScalingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-	
+  /**
+   * Returns the direction of degradation of the secant constitutive operator.
+   * 
+   * @param am The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return The direction of degradation of the secant constitutive operator
+   */
+  public Tensor getSecantDegradation(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  /**
+   * Returns the secant (generalized) constitutive operator according to the
+   * expression
+   * 
+   * E^S = E^0 + F(D) * M
+   * 
+   * where "M" is the direction of degradation of the secant operator
+   * (getSecantDegradation) and "F(D)" is a scaling function depending on a
+   * single damage variable.
+   * 
+   * @param am The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return The secant operator
+   */
+  public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
+    double fD = this.getIsotropicScalingFunction(am, mat, cv);
+    Tensor m = this.getSecantDegradation(am, mat, cv);
+
+    Tensor secantTensor = new Tensor(elasticTensor.add2(m.scale2(fD)));
+    return secantTensor;
+  }
+
+  /**
+   * Returns the scaling function F(D) appearing in the equation
+   * 
+   * E^S = E^0 + F(D) * M
+   * 
+   * Such function depends on a single damage variable "D", and must be
+   * specified for each peculiar filter.
+   * 
+   * @param am The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return The scaling function.
+   */
+  public double getIsotropicScalingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
 }

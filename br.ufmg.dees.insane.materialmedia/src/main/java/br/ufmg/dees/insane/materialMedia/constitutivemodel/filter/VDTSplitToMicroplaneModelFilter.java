@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
@@ -39,21 +40,23 @@ import java.util.HashMap;
  * @since 11/09/2013
  * @version 11/09/2013, last modified September 2013
  */
-public abstract class VDTSplitToMicroplaneModelFilter extends MicroplaneConstitutiveModelFilter implements Serializable {
+public abstract class VDTSplitToMicroplaneModelFilter extends MicroplaneConstitutiveModelFilter
+    implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs one null MicroplaneConstitutiveModelFilter for V-D-T Split.
-	 */
-	public VDTSplitToMicroplaneModelFilter() {
-	}
+  /**
+   * Constructs one null MicroplaneConstitutiveModelFilter for V-D-T Split.
+   */
+  public VDTSplitToMicroplaneModelFilter() {
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector getSplitStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv) throws Exception {
-		// Parcel Normal
-		// Parcel Tangencial
-		return null;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IVector getSplitStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv)
+      throws Exception {
+    // Parcel Normal
+    // Parcel Tangencial
+    return null;
+  }
 }

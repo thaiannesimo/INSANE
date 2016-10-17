@@ -42,70 +42,71 @@ import java.util.HashMap;
  */
 public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** The value of used zero to verify the loading.*/
-	private final double zero = 1.0e-10;
+  /** The value of used zero to verify the loading. */
+  private final double zero = 1.0e-10;
 
-	/** 
-	 * Constructs one null MazarsEquivalentStrain for Constitutive Model based in Equivalent Strains.
-	 */
-	public MazarsVDEquivStrain() {
-	}
+  /**
+   * Constructs one null MazarsEquivalentStrain for Constitutive Model based in
+   * Equivalent Strains.
+   */
+  public MazarsVDEquivStrain() {
+  }
 
-	/** {@inheritDoc} */
-	public double getEquivalentStrain(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
-		double eV = splitStrain.getElement(0);
-		double aux0 = 0.0;
-		double aux1 = 0.0;
-		if (eV > this.zero) {
-			aux0 = (27.0 * eV * eV);			
-		} else {
-			aux0 = 0.0;			
-		}
-		Tensor eD = new Tensor(1);
-		eD.setValue(1, splitStrain.getElement(1));
-		eD.setValue(2, splitStrain.getElement(2));
-		eD.setValue(3, splitStrain.getElement(3));
-		double tEd = (eD.iDOTi(eD)).getValue();
-		if (tEd > this.zero) {
-			aux1 = (6.0 * tEd);
-		} else {
-			aux1 = 0.0;
-		}
-		double aux2 = Math.sqrt(aux0 + aux1);
-		return aux2;
-	}
-	
-	/** {@inheritDoc} */
-	public double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
-		double eV = splitStrain.getElement(0);
-		double aux2 = 0.0;
-		if (eV > this.zero) {
-			double aux0 = (27.0 * eV);
-			double aux1 = this.getEquivalentStrain(splitStrain, mat, cv);
-			aux2 = aux0 / aux1;
-		} else {
-			aux2 = 0.0;
-		}
-		return aux2;
-	}
+  /** {@inheritDoc} */
+  public double getEquivalentStrain(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
+    double eV = splitStrain.getElement(0);
+    double aux0 = 0.0;
+    double aux1 = 0.0;
+    if (eV > this.zero) {
+      aux0 = (27.0 * eV * eV);
+    } else {
+      aux0 = 0.0;
+    }
+    Tensor eD = new Tensor(1);
+    eD.setValue(1, splitStrain.getElement(1));
+    eD.setValue(2, splitStrain.getElement(2));
+    eD.setValue(3, splitStrain.getElement(3));
+    double tEd = (eD.iDOTi(eD)).getValue();
+    if (tEd > this.zero) {
+      aux1 = (6.0 * tEd);
+    } else {
+      aux1 = 0.0;
+    }
+    double aux2 = Math.sqrt(aux0 + aux1);
+    return aux2;
+  }
 
-	/** {@inheritDoc} */
-	public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
-		Tensor eD = new Tensor(1);
-		eD.setValue(1, splitStrain.getElement(1));
-		eD.setValue(2, splitStrain.getElement(2));
-		eD.setValue(3, splitStrain.getElement(3));
-		double tEd = (eD.iDOTi(eD)).getValue();
-		Tensor aux2 = new Tensor(1);
-		if (tEd > this.zero) {
-			Tensor aux0 = eD.scale(6.0);
-			double aux1 = this.getEquivalentStrain(splitStrain, mat, cv);
-			aux2 = aux0.scale(1.0 / aux1);
-		} else {
-			aux2.setZero();
-		}
-		return aux2;
-	}
+  /** {@inheritDoc} */
+  public double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
+    double eV = splitStrain.getElement(0);
+    double aux2 = 0.0;
+    if (eV > this.zero) {
+      double aux0 = (27.0 * eV);
+      double aux1 = this.getEquivalentStrain(splitStrain, mat, cv);
+      aux2 = aux0 / aux1;
+    } else {
+      aux2 = 0.0;
+    }
+    return aux2;
+  }
+
+  /** {@inheritDoc} */
+  public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
+    Tensor eD = new Tensor(1);
+    eD.setValue(1, splitStrain.getElement(1));
+    eD.setValue(2, splitStrain.getElement(2));
+    eD.setValue(3, splitStrain.getElement(3));
+    double tEd = (eD.iDOTi(eD)).getValue();
+    Tensor aux2 = new Tensor(1);
+    if (tEd > this.zero) {
+      Tensor aux0 = eD.scale(6.0);
+      double aux1 = this.getEquivalentStrain(splitStrain, mat, cv);
+      aux2 = aux0.scale(1.0 / aux1);
+    } else {
+      aux2.setZero();
+    }
+    return aux2;
+  }
 }

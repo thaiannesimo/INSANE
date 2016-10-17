@@ -45,239 +45,245 @@ import java.util.HashMap;
  */
 public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	
-	/** The transformation matrix. */
-	public static final String TRANSFORMATION_MATRIX = "TRANSFORMATION_MATRIX";
+  private static final long serialVersionUID = 1L;
 
-	public static final double ZERO = 0.000000001;
-	private boolean isSymmetrized = false;
+  /** The transformation matrix. */
+  public static final String TRANSFORMATION_MATRIX = "TRANSFORMATION_MATRIX";
 
-	/** Constructs this Constitutive Model. */
-	public UnifiedConstitutiveModelFilter() {
-	}
+  public static final double ZERO = 0.000000001;
+  private boolean isSymmetrized = false;
 
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return the secant tensor.
-	 */
-	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-		return secantOperator;
-	}
+  /** Constructs this Constitutive Model. */
+  public UnifiedConstitutiveModelFilter() {
+  }
 
-	/**
-	 * @param cpm The Continuous Point Model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return The elastic tensor for Continuous Point Model.
-	 */
-	public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-		//throw new UnsupportedOperationException("This is not a valid operation!");
-		Tensor secantOperator = new Tensor(cpm.getDualInternalVariablesOperatorTensor(mat.getPs()));
-		return secantOperator;
-	}
+  /**
+   * @param am The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return the secant tensor.
+   */
+  public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
+    return secantOperator;
+  }
 
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return The secant tensor for Analysis Model.
-	 */
-	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("This is not a valid operation!");
-	}
+  /**
+   * @param cpm The Continuous Point Model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return The elastic tensor for Continuous Point Model.
+   */
+  public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+    // throw new UnsupportedOperationException("This is not a valid
+    // operation!");
+    Tensor secantOperator = new Tensor(cpm.getDualInternalVariablesOperatorTensor(mat.getPs()));
+    return secantOperator;
+  }
 
-	/**
-	 * Mounts the secant constitutive tensor for the informed internal variable.
-	 * 
-	 * @param cpm The ContinuousPointModel.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return The secant tensor for Continuous Point Model.
-	 */
-	public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("This is not a valid operation!");
-	}
+  /**
+   * @param am The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return The secant tensor for Analysis Model.
+   */
+  public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("This is not a valid operation!");
+  }
 
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return The Inelastic Potential tensor.
-	 */
-	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("This is not a valid operation!");
-	}
+  /**
+   * Mounts the secant constitutive tensor for the informed internal variable.
+   * 
+   * @param cpm The ContinuousPointModel.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return The secant tensor for Continuous Point Model.
+   */
+  public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("This is not a valid operation!");
+  }
 
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return The Algor mod matrix.
-	 */
-	public IMatrix getp(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("This is not a valid operation!");
-	}
-	
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return The Inelastic Grad tensor.
-	 */
-	public Tensor getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("This is not a valid operation!");
-	}
-	
-	/**
-	 * @param cpm The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return The Inelastic Potential tensor.
-	 */
-	public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("This is not a valid operation!");
-	}
+  /**
+   * @param am The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return The Inelastic Potential tensor.
+   */
+  public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("This is not a valid operation!");
+  }
 
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return The loading function potential tensor.
-	 */
-	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("This is not a valid operation!");
-	}
+  /**
+   * @param am The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return The Algor mod matrix.
+   */
+  public IMatrix getp(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("This is not a valid operation!");
+  }
 
-	/**
-	 * This method calculated the Loading Function Potential.
-	 * 
-	 * @param cpm The Continuous Point Model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return The loading function potential tensor.
-	 */
-	public Tensor getLoadingFunctionPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("This is not a valid operation!");
-	}
+  /**
+   * @param am The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return The Inelastic Grad tensor.
+   */
+  public Tensor getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("This is not a valid operation!");
+  }
 
-	/**
-	 * This method calculated the Hardening Softening Potential.
-	 * 
-	 * @param cpm The Continuous Point Model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return The Hardening/Softening Potential tensor.
-	 */
-	public Tensor getHardeningSofteningPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("This is not a valid operation!");
-	}
+  /**
+   * @param cpm The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return The Inelastic Potential tensor.
+   */
+  public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("This is not a valid operation!");
+  }
 
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return The Hardening/Softening Potential tensor.
-	 */
-	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("This is not a valid operation!");
-	}
+  /**
+   * @param am The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return The loading function potential tensor.
+   */
+  public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("This is not a valid operation!");
+  }
 
-	/**
-	 * Update the constitutives variables.
-	 * 
-	 * @param e A vector representing the material point internal variable.
-	 * @param am The analysis model of the constitutiveModel owner.
-	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
-	 * @param previous A HashMap with constitutive variables that must be stored.
-	 * @throws Exception
-	 * @throws Exception unsupported operation exception.
-	 */
-	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
-	}
+  /**
+   * This method calculated the Loading Function Potential.
+   * 
+   * @param cpm The Continuous Point Model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return The loading function potential tensor.
+   */
+  public Tensor getLoadingFunctionPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("This is not a valid operation!");
+  }
 
-	/**
-	 * Update the constitutives variables.
-	 * 
-	 * @param e A vector representing the material point internal variable.
-	 * @param cpm The continuous point model of the constitutiveModel owner.
-	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
-	 * @param previous A HashMap with constitutive variables that must be stored.
-	 * @throws Exception
-	 * @throws Exception unsupported operation exception.
-	 */
-	public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
-	}
+  /**
+   * This method calculated the Hardening Softening Potential.
+   * 
+   * @param cpm The Continuous Point Model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return The Hardening/Softening Potential tensor.
+   */
+  public Tensor getHardeningSofteningPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("This is not a valid operation!");
+  }
 
-	/** {@inheritDoc} */
-	public int getNumberOfPreviousVariables() {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
+  /**
+   * @param am The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return The Hardening/Softening Potential tensor.
+   */
+  public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("This is not a valid operation!");
+  }
 
-	/** {@inheritDoc} */
-	public int getNumberOfVariables() {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
-	
-	/**
-	 * Returns the constitutive variables labels.
-	 * 
-	 * @return Returns the constitutive variables labels.
-	 */
-	public String[] getConstitutiveVariablesLabels() {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
+  /**
+   * Update the constitutives variables.
+   * 
+   * @param e A vector representing the material point internal variable.
+   * @param am The analysis model of the constitutiveModel owner.
+   * @param mat The material of the constitutiveModel owner.
+   * @param cv A HashMap with constitutive variables of the constitutiveModel
+   *          owner.
+   * @param previous A HashMap with constitutive variables that must be stored.
+   * @throws Exception
+   * @throws Exception unsupported operation exception.
+   */
+  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) throws Exception {
+    throw new UnsupportedOperationException("Constituive model not valid!");
+  }
 
-	/**
-	 * @param previous The previous constitutives variables.
-	 * @param cv The constitutives variables.
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 */
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-		throw new UnsupportedOperationException("This is not a valid operation!");
-	}
+  /**
+   * Update the constitutives variables.
+   * 
+   * @param e A vector representing the material point internal variable.
+   * @param cpm The continuous point model of the constitutiveModel owner.
+   * @param mat The material of the constitutiveModel owner.
+   * @param cv A HashMap with constitutive variables of the constitutiveModel
+   *          owner.
+   * @param previous A HashMap with constitutive variables that must be stored.
+   * @throws Exception
+   * @throws Exception unsupported operation exception.
+   */
+  public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat,
+      HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    throw new UnsupportedOperationException("Constituive model not valid!");
+  }
 
-	/**
-	 * @param previous The previous constitutives variables.
-	 * @param cv The constitutives variables.
-	 * @param cpm the continuous point model.	
-	 * @param mat The material model.
-	 */
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {
-		throw new UnsupportedOperationException("This is not a valid operation!");
-	}
+  /** {@inheritDoc} */
+  public int getNumberOfPreviousVariables() {
+    throw new UnsupportedOperationException("This is not a valid parameter!");
+  }
 
-	/**
-	 * @param previous The previous constitutives variables.
-	 * @param cv The constitutives variables.
-	 */
-	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("This is not a valid operation!");
-	}
+  /** {@inheritDoc} */
+  public int getNumberOfVariables() {
+    throw new UnsupportedOperationException("This is not a valid parameter!");
+  }
 
-	/**
-	 * Return the boolean.
-	 * 
-	 * @return The isSymmetrized the boolean.
-	 */
-	public boolean isSymmetrized() {
-		return isSymmetrized;
-	}
+  /**
+   * Returns the constitutive variables labels.
+   * 
+   * @return Returns the constitutive variables labels.
+   */
+  public String[] getConstitutiveVariablesLabels() {
+    throw new UnsupportedOperationException("This is not a valid parameter!");
+  }
 
-	/**
-	 * Set the boolean to isSymmetrized.
-	 * 
-	 * @param isSymmetrized the isSymmetrized to set
-	 */
-	public void setSymmetrized(boolean isSymmetrized) {
-		this.isSymmetrized = isSymmetrized;
-	}
+  /**
+   * @param previous The previous constitutives variables.
+   * @param cv The constitutives variables.
+   * @param am The analysis model.
+   * @param mat The material model.
+   */
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+    throw new UnsupportedOperationException("This is not a valid operation!");
+  }
+
+  /**
+   * @param previous The previous constitutives variables.
+   * @param cv The constitutives variables.
+   * @param cpm the continuous point model.
+   * @param mat The material model.
+   */
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm,
+      Material mat) {
+    throw new UnsupportedOperationException("This is not a valid operation!");
+  }
+
+  /**
+   * @param previous The previous constitutives variables.
+   * @param cv The constitutives variables.
+   */
+  public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("This is not a valid operation!");
+  }
+
+  /**
+   * Return the boolean.
+   * 
+   * @return The isSymmetrized the boolean.
+   */
+  public boolean isSymmetrized() {
+    return isSymmetrized;
+  }
+
+  /**
+   * Set the boolean to isSymmetrized.
+   * 
+   * @param isSymmetrized the isSymmetrized to set
+   */
+  public void setSymmetrized(boolean isSymmetrized) {
+    this.isSymmetrized = isSymmetrized;
+  }
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -38,236 +39,244 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * This class represents a standard isotropic damage proposed by de Borst using Mazars equivalent
- * strain.
+ * This class represents a standard isotropic damage proposed by de Borst using
+ * Mazars equivalent strain.
  * 
- * See article: A unified framework for concrete damage and fractuire models including size effects
- * by Rene de Borst and Miguel A. Gutierrez, in International Journal of Fracture, vol 95, pp
- * 261-277, 1999.
+ * See article: A unified framework for concrete damage and fractuire models
+ * including size effects by Rene de Borst and Miguel A. Gutierrez, in
+ * International Journal of Fracture, vol 95, pp 261-277, 1999.
  * 
  * @author Samuel Silva Penna
  * @since 25/05/2010
  */
 public class SLFICMSIDamageMazars extends IsotropicConstitutiveModelFilter implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
-	
-	public static final String STRAINS = "STRAINS";
+  public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
 
-	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
+  public static final String STRAINS = "STRAINS";
 
-	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+  public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
-	/** Constructs this Constitutive Model. */
-	public SLFICMSIDamageMazars() {
+  public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 
-	}
+  /** Constructs this Constitutive Model. */
+  public SLFICMSIDamageMazars() {
 
-	/** {@inheritDoc} */
-	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-		Tensor strains = new Tensor(((Tensor) cv.get(SLFICMSIDamageMazars.STRAIN_TENSOR)));
-		Tensor m = new Tensor(elasticTensor.ijklDOTkl(strains));
-		m.scale(-1.0);
-		return m;
-	}
+  }
 
-	/** {@inheritDoc} */
-	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor strainEigenvalues = this.getPositiveStrainsEigenvalues((Tensor) cv.get(SLFICMSIDamageMazars.STRAIN_EIGENVALUES));
-		double eqvs = (Double) cv.get(SLFICMSIDamageMazars.EQUIVALENT_STRAIN);
-		Tensor n;
-		if (eqvs > 0) {
-			n = new Tensor(strainEigenvalues.scale(1.0 / eqvs));
-		} else {
-			n = new Tensor(2);
-		}
-		return n;
-	}
+  /** {@inheritDoc} */
+  public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
+    Tensor strains = new Tensor(((Tensor) cv.get(SLFICMSIDamageMazars.STRAIN_TENSOR)));
+    Tensor m = new Tensor(elasticTensor.ijklDOTkl(strains));
+    m.scale(-1.0);
+    return m;
+  }
 
-	/** {@inheritDoc} */
-	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor h = new Tensor(0);
-		double dwdk = ((Double) cv.get(SLFICMSIDamageMazars.TDAMAGE));
-		h.setElement(0, 0, dwdk);
-		return h;
-	}
+  /** {@inheritDoc} */
+  public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    Tensor strainEigenvalues = this
+        .getPositiveStrainsEigenvalues((Tensor) cv.get(SLFICMSIDamageMazars.STRAIN_EIGENVALUES));
+    double eqvs = (Double) cv.get(SLFICMSIDamageMazars.EQUIVALENT_STRAIN);
+    Tensor n;
+    if (eqvs > 0) {
+      n = new Tensor(strainEigenvalues.scale(1.0 / eqvs));
+    } else {
+      n = new Tensor(2);
+    }
+    return n;
+  }
 
-	/**
-	 * @param strainTensor strain
-	 * @return eqv strain
-	 */
-	protected double getEquivalentStrain(Tensor strainTensor) {
-		double es = 0.0;
-		for (int i = 0; i < strainTensor.getTensor().getNumCol(); i++) {
-			double aux = strainTensor.getTensor().getElement(i, i);
-			if (aux > 0) {
-				aux = Math.pow(strainTensor.getTensor().getElement(i, i), 2);
-			} else {
-				aux = 0.0;
-			}
-			es += aux;
-		}
-		es = Math.sqrt(es);
-		return es;
-	}
+  /** {@inheritDoc} */
+  public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    Tensor h = new Tensor(0);
+    double dwdk = ((Double) cv.get(SLFICMSIDamageMazars.TDAMAGE));
+    h.setElement(0, 0, dwdk);
+    return h;
+  }
 
-	/**
-	 * @param strainEigenvalues ev
-	 * @return tensor
-	 */
-	private Tensor getPositiveStrainsEigenvalues(Tensor strainEigenvalues) {
-		Tensor aux = new Tensor(2);
-		for (int i = 0; i < aux.getTensor().getNumRow(); i++) {
-			for (int j = 0; j < aux.getTensor().getNumCol(); j++) {
-				double v = strainEigenvalues.getElement(i, j);
-				if (v > 0) {
-					aux.setElement(i, j, v);
-				} else {
-					aux.setElement(i, j, 0.0);
-				}
-			}
-		}
-		return aux;
-	}
+  /**
+   * @param strainTensor strain
+   * @return eqv strain
+   */
+  protected double getEquivalentStrain(Tensor strainTensor) {
+    double es = 0.0;
+    for (int i = 0; i < strainTensor.getTensor().getNumCol(); i++) {
+      double aux = strainTensor.getTensor().getElement(i, i);
+      if (aux > 0) {
+        aux = Math.pow(strainTensor.getTensor().getElement(i, i), 2);
+      } else {
+        aux = 0.0;
+      }
+      es += aux;
+    }
+    es = Math.sqrt(es);
+    return es;
+  }
 
-	/** {@inheritDoc} 
-	 * @throws Exception */
-	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		Tensor strainTensor = new Tensor(2);
-		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
-		cv.put(SLFICMSIDamageMazars.STRAIN_TENSOR, strainTensor);
+  /**
+   * @param strainEigenvalues ev
+   * @return tensor
+   */
+  private Tensor getPositiveStrainsEigenvalues(Tensor strainEigenvalues) {
+    Tensor aux = new Tensor(2);
+    for (int i = 0; i < aux.getTensor().getNumRow(); i++) {
+      for (int j = 0; j < aux.getTensor().getNumCol(); j++) {
+        double v = strainEigenvalues.getElement(i, j);
+        if (v > 0) {
+          aux.setElement(i, j, v);
+        } else {
+          aux.setElement(i, j, 0.0);
+        }
+      }
+    }
+    return aux;
+  }
 
-		Tensor strainEigenvalues = new Tensor(2);
-		IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
-		IMatrix values = r3.getD();
-		strainEigenvalues.setTensor(values);
-		cv.put(SLFICMSIDamageMazars.STRAIN_EIGENVALUES, strainEigenvalues);
+  /**
+   * {@inheritDoc}
+   * 
+   * @throws Exception
+   */
+  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) throws Exception {
+    Tensor strainTensor = new Tensor(2);
+    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    cv.put(SLFICMSIDamageMazars.STRAIN_TENSOR, strainTensor);
 
-		double eqvs = this.getEquivalentStrain(strainEigenvalues);
-		cv.put(SLFICMSIDamageMazars.EQUIVALENT_STRAIN, eqvs);
+    Tensor strainEigenvalues = new Tensor(2);
+    IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
+    IMatrix values = r3.getD();
+    strainEigenvalues.setTensor(values);
+    cv.put(SLFICMSIDamageMazars.STRAIN_EIGENVALUES, strainEigenvalues);
 
-		// Computing the historical variable.
-		double preMaxStrain = (Double) previous.get(SLFICMSIDamageMazars.KAPPA);
-		if (preMaxStrain <= eqvs) {
-			cv.put(SLFICMSIDamageMazars.KAPPA, eqvs);
-		} else {
-			cv.put(SLFICMSIDamageMazars.KAPPA, preMaxStrain);
-		}
-		this.unLoadLaw(e, am, mat, cv, previous);
-	}
+    double eqvs = this.getEquivalentStrain(strainEigenvalues);
+    cv.put(SLFICMSIDamageMazars.EQUIVALENT_STRAIN, eqvs);
 
-	/**
-	 * The method computes the unload law.
-	 * @param e strain eigenvalues.
-	 * @param am analysis model.
-	 * @param mat material.
-	 * @param cv constitutive variables.
-	 * @param previous constitutive variables.
-	 */
-	protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		double curEQVStrain = (Double) cv.get(SLFICMSIDamageMazars.EQUIVALENT_STRAIN);
-		double curSDAMAGE = (Double) cv.get(SLFICMSIDamageMazars.SDAMAGE);
-		double curTDAMAGE = (Double) cv.get(SLFICMSIDamageMazars.TDAMAGE);
-		double prevSDAMAGE = (Double) previous.get(SLFICMSIDamageMazars.SDAMAGE);
+    // Computing the historical variable.
+    double preMaxStrain = (Double) previous.get(SLFICMSIDamageMazars.KAPPA);
+    if (preMaxStrain <= eqvs) {
+      cv.put(SLFICMSIDamageMazars.KAPPA, eqvs);
+    } else {
+      cv.put(SLFICMSIDamageMazars.KAPPA, preMaxStrain);
+    }
+    this.unLoadLaw(e, am, mat, cv, previous);
+  }
 
-		double k0 =  mat.getDamageLaw().getKappa0();
-		double kcur = (Double) cv.get(SLFICMSIDamageMazars.KAPPA);
-		double kprev = (Double) previous.get(SLFICMSIDamageMazars.KAPPA);
+  /**
+   * The method computes the unload law.
+   * 
+   * @param e strain eigenvalues.
+   * @param am analysis model.
+   * @param mat material.
+   * @param cv constitutive variables.
+   * @param previous constitutive variables.
+   */
+  protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) {
+    double curEQVStrain = (Double) cv.get(SLFICMSIDamageMazars.EQUIVALENT_STRAIN);
+    double curSDAMAGE = (Double) cv.get(SLFICMSIDamageMazars.SDAMAGE);
+    double curTDAMAGE = (Double) cv.get(SLFICMSIDamageMazars.TDAMAGE);
+    double prevSDAMAGE = (Double) previous.get(SLFICMSIDamageMazars.SDAMAGE);
 
-		double f = curEQVStrain - kcur;
-		double kp = kcur - kprev;
-		double fp = f - ((Double) previous.get(SLFICMSIDamageMazars.LOADING_FUNCTION));
+    double k0 = mat.getDamageLaw().getKappa0();
+    double kcur = (Double) cv.get(SLFICMSIDamageMazars.KAPPA);
+    double kprev = (Double) previous.get(SLFICMSIDamageMazars.KAPPA);
 
-		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
-			// Elastic behavior
-			curSDAMAGE = ((Damageable) mat).getDamage(curEQVStrain);
-			curTDAMAGE = ((Damageable) mat).getInelasticModulus(curEQVStrain);
-		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
-			// Loading with damage
-			curSDAMAGE = ((Damageable) mat).getDamage(curEQVStrain);
-			curTDAMAGE = ((Damageable) mat).getInelasticModulus(curEQVStrain);
-		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
-			// Unloading
-			curSDAMAGE = prevSDAMAGE;
-			curTDAMAGE = 0.0;
-		} else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
-			// Reloading
-			curSDAMAGE = prevSDAMAGE;
-			curTDAMAGE = 0.0;
-		} else {
-			System.out.println("Loading/Unloading default case: SLFICMSIDamageMazars");
-			curSDAMAGE = ((Damageable) mat).getDamage(curEQVStrain);
-			curTDAMAGE = ((Damageable) mat).getInelasticModulus(curEQVStrain);
-		}
+    double f = curEQVStrain - kcur;
+    double kp = kcur - kprev;
+    double fp = f - ((Double) previous.get(SLFICMSIDamageMazars.LOADING_FUNCTION));
 
-		cv.put(SLFICMSIDamageMazars.LOADING_FUNCTION, f);
-		cv.put(SLFICMSIDamageMazars.SDAMAGE, curSDAMAGE);
-		cv.put(SLFICMSIDamageMazars.TDAMAGE, curTDAMAGE);
-		
-		double[] consVar = new double[2];
-		consVar[0] = curEQVStrain;
-		consVar[1] = curSDAMAGE;
-		IVector aux = new IVector(consVar);
-		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
-	}
+    if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
+      // Elastic behavior
+      curSDAMAGE = ((Damageable) mat).getDamage(curEQVStrain);
+      curTDAMAGE = ((Damageable) mat).getInelasticModulus(curEQVStrain);
+    } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
+      // Loading with damage
+      curSDAMAGE = ((Damageable) mat).getDamage(curEQVStrain);
+      curTDAMAGE = ((Damageable) mat).getInelasticModulus(curEQVStrain);
+    } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
+      // Unloading
+      curSDAMAGE = prevSDAMAGE;
+      curTDAMAGE = 0.0;
+    } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
+      // Reloading
+      curSDAMAGE = prevSDAMAGE;
+      curTDAMAGE = 0.0;
+    } else {
+      System.out.println("Loading/Unloading default case: SLFICMSIDamageMazars");
+      curSDAMAGE = ((Damageable) mat).getDamage(curEQVStrain);
+      curTDAMAGE = ((Damageable) mat).getInelasticModulus(curEQVStrain);
+    }
 
-	/** {@inheritDoc} */
-	public int getNumberOfPreviousVariables() {
-		return 5;
-	}
+    cv.put(SLFICMSIDamageMazars.LOADING_FUNCTION, f);
+    cv.put(SLFICMSIDamageMazars.SDAMAGE, curSDAMAGE);
+    cv.put(SLFICMSIDamageMazars.TDAMAGE, curTDAMAGE);
 
-	/** {@inheritDoc} */
-	public int getNumberOfVariables() {
-		return 10;
-	}
+    double[] consVar = new double[2];
+    consVar[0] = curEQVStrain;
+    consVar[1] = curSDAMAGE;
+    IVector aux = new IVector(consVar);
+    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
+  }
 
-	/**
-	 * Returns the constitutive variables labels.
-	 * @return Returns the constitutive variables labels.
-	 */
-	public String[] getConstitutiveVariablesLabels() {
-		String[] labels = new String[2];
-		labels[0] = "EquivalentStrain";
-		labels[1] = "Damage";
-		return labels;
-	}
-	
-	/** {@inheritDoc} */
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-		previous.put(SLFICMSIDamageMazars.EQUIVALENT_STRAIN, new Double(0.0));
-		previous.put(SLFICMSIDamageMazars.SDAMAGE, new Double(0.0));
-		previous.put(SLFICMSIDamageMazars.TDAMAGE, new Double(0.0));
+  /** {@inheritDoc} */
+  public int getNumberOfPreviousVariables() {
+    return 5;
+  }
 
-		previous.put(SLFICMSIDamageMazars.LOADING_FUNCTION, new Double(0.0));
-		double k0 =  mat.getDamageLaw().getKappa0();
-		previous.put(SLFICMSIDamageMazars.KAPPA, k0);
+  /** {@inheritDoc} */
+  public int getNumberOfVariables() {
+    return 10;
+  }
 
-		cv.put(SLFICMSIDamageMazars.EQUIVALENT_STRAIN, new Double(0.0));
-		cv.put(SLFICMSIDamageMazars.SDAMAGE, new Double(0.0));
-		cv.put(SLFICMSIDamageMazars.TDAMAGE, new Double(0.0));
-		Tensor strcv = new Tensor(2);
-		cv.put(SLFICMSIDamageMazars.STRAIN_TENSOR, strcv);
-		Tensor evC = new Tensor(2);
-		cv.put(SLFICMSIDamageMazars.STRAIN_EIGENVALUES, evC);
+  /**
+   * Returns the constitutive variables labels.
+   * 
+   * @return Returns the constitutive variables labels.
+   */
+  public String[] getConstitutiveVariablesLabels() {
+    String[] labels = new String[2];
+    labels[0] = "EquivalentStrain";
+    labels[1] = "Damage";
+    return labels;
+  }
 
-		cv.put(SLFICMSIDamageMazars.LOADING_FUNCTION, new Double(0.0));
-		cv.put(SLFICMSIDamageMazars.KAPPA, k0);
+  /** {@inheritDoc} */
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+    previous.put(SLFICMSIDamageMazars.EQUIVALENT_STRAIN, new Double(0.0));
+    previous.put(SLFICMSIDamageMazars.SDAMAGE, new Double(0.0));
+    previous.put(SLFICMSIDamageMazars.TDAMAGE, new Double(0.0));
 
-		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
-		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
-		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
-	}
+    previous.put(SLFICMSIDamageMazars.LOADING_FUNCTION, new Double(0.0));
+    double k0 = mat.getDamageLaw().getKappa0();
+    previous.put(SLFICMSIDamageMazars.KAPPA, k0);
 
-	/** {@inheritDoc} */
-	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-		previous.put(SLFICMSIDamageMazars.EQUIVALENT_STRAIN, cv.get(SLFICMSIDamageMazars.EQUIVALENT_STRAIN));
-		previous.put(SLFICMSIDamageMazars.SDAMAGE, cv.get(SLFICMSIDamageMazars.SDAMAGE));
-		previous.put(SLFICMSIDamageMazars.TDAMAGE, cv.get(SLFICMSIDamageMazars.TDAMAGE));
-		previous.put(SLFICMSIDamageMazars.LOADING_FUNCTION, cv.get(SLFICMSIDamageMazars.LOADING_FUNCTION));
-		previous.put(SLFICMSIDamageMazars.KAPPA, cv.get(SLFICMSIDamageMazars.KAPPA));
-	}
+    cv.put(SLFICMSIDamageMazars.EQUIVALENT_STRAIN, new Double(0.0));
+    cv.put(SLFICMSIDamageMazars.SDAMAGE, new Double(0.0));
+    cv.put(SLFICMSIDamageMazars.TDAMAGE, new Double(0.0));
+    Tensor strcv = new Tensor(2);
+    cv.put(SLFICMSIDamageMazars.STRAIN_TENSOR, strcv);
+    Tensor evC = new Tensor(2);
+    cv.put(SLFICMSIDamageMazars.STRAIN_EIGENVALUES, evC);
+
+    cv.put(SLFICMSIDamageMazars.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SLFICMSIDamageMazars.KAPPA, k0);
+
+    cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
+    cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
+    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
+  }
+
+  /** {@inheritDoc} */
+  public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+    previous.put(SLFICMSIDamageMazars.EQUIVALENT_STRAIN, cv.get(SLFICMSIDamageMazars.EQUIVALENT_STRAIN));
+    previous.put(SLFICMSIDamageMazars.SDAMAGE, cv.get(SLFICMSIDamageMazars.SDAMAGE));
+    previous.put(SLFICMSIDamageMazars.TDAMAGE, cv.get(SLFICMSIDamageMazars.TDAMAGE));
+    previous.put(SLFICMSIDamageMazars.LOADING_FUNCTION, cv.get(SLFICMSIDamageMazars.LOADING_FUNCTION));
+    previous.put(SLFICMSIDamageMazars.KAPPA, cv.get(SLFICMSIDamageMazars.KAPPA));
+  }
 
 }

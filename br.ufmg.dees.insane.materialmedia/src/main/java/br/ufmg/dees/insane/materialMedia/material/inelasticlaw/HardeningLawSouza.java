@@ -23,152 +23,155 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material.inelasticlaw;
 
 import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing the hardening function of the AISI 1010 low carbon steel, derivative of the hardening curve with respect to e. This curve is shown 
- * in the paper "An one-dimensional implementation of a coupled elasto-plastic model for ductile damage" (Esmaeili and Öchsner, 2011) and in the book
- * "Computational Methods for Plasticity: Theory and Applications"(de Souza Neto et al., 2008) 
+ * A class representing the hardening function of the AISI 1010 low carbon
+ * steel, derivative of the hardening curve with respect to e. This curve is
+ * shown in the paper "An one-dimensional implementation of a coupled
+ * elasto-plastic model for ductile damage" (Esmaeili and Öchsner, 2011) and in
+ * the book "Computational Methods for Plasticity: Theory and Applications"(de
+ * Souza Neto et al., 2008)
+ * 
  * @author Samuel Silva Penna, Anelize Borges Monteiro, Roque Pitangueira
  * @since 05/03/2013
  */
 public class HardeningLawSouza extends InelasticLaw implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	
-	public static final String DESCRIPTION = "Hardening Law Souza";
+  private static final long serialVersionUID = 1L;
 
-	private double hardeningModulus;
-	private double a;
-	private double b;
-	private double fy;
+  public static final String DESCRIPTION = "Hardening Law Souza";
 
-	/**
-	 * Constructs a HSESouza.
-	 * Hardening curve: fy(e) = 620 + 3300*[1-exp(-0.4 * e)]; 
-	 * Hardening function: H(e) = 0.4 * 3300 * exp(-0.4 * e)
-	 */
-	public HardeningLawSouza() {
-		this.setLabel("HSESouza");
-	}
+  private double hardeningModulus;
+  private double a;
+  private double b;
+  private double fy;
 
-	/**
-	 * Constructs a HSESouza.
-	 * Hardening curve: fy(e) = 620 + 3300*[1-exp(-0.4 * e)]; 
-	 * Hardening function: H(e) = 0.4 * 3300 * exp(-0.4 * e)
-	 * 
-	 * @param parameters The parameters of the Inelastic Law
-	 */
-	public HardeningLawSouza(HashMap<String, Double> parameters) {
-		this.setLabel("HSESouza");
-		super.setInelasticLawValues(parameters);
-		
-		//this.setHardeningModulus(parameters.get(InelasticLaw.HARDENING_MODULUS));
-		this.setA(parameters.get(InelasticLaw.A));
-		this.setB(parameters.get(InelasticLaw.B));
-		this.setFy(parameters.get(InelasticLaw.FY));
-		//super.setKappa0(kappa0);
-	}
-	
-	/**
-	 * Return the list of parameters default.
-	 * 
-	 * @return the list of parameters default.
-	 */
-	public static final HashMap<String, Double> getParametersDefault() {
-		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(3);
-		parametersDefault.put(InelasticLaw.A, 0.0);
-		parametersDefault.put(InelasticLaw.B, 0.0);
-		parametersDefault.put(InelasticLaw.FY, 0.0);
-		return parametersDefault;
-	}
-		
-	/** {@inheritDoc} */
-	public double getInelasticModulus(double e) {
-		double hsm = InelasticLaw.ZERO;
-		double eps = this.getKappa0() + e;
-		if (eps >= this.getKappa0()) {
-			hsm = b * a * Math.exp(-b * e);
-		} 
-		return hsm;
-	}
+  /**
+   * Constructs a HSESouza. Hardening curve: fy(e) = 620 + 3300*[1-exp(-0.4 *
+   * e)]; Hardening function: H(e) = 0.4 * 3300 * exp(-0.4 * e)
+   */
+  public HardeningLawSouza() {
+    this.setLabel("HSESouza");
+  }
 
-	/**
-	 * @return the hardening/softening modulus.
-	 */
-	public double getHardeningModulus() {
-		return hardeningModulus;
-	}
+  /**
+   * Constructs a HSESouza. Hardening curve: fy(e) = 620 + 3300*[1-exp(-0.4 *
+   * e)]; Hardening function: H(e) = 0.4 * 3300 * exp(-0.4 * e)
+   * 
+   * @param parameters The parameters of the Inelastic Law
+   */
+  public HardeningLawSouza(HashMap<String, Double> parameters) {
+    this.setLabel("HSESouza");
+    super.setInelasticLawValues(parameters);
 
-	/**
-	 * @param hardeningModulus hardening/softening to set.
-	 */
-	public void setHardeningModulus(double hardeningModulus) {
-		this.hardeningModulus = hardeningModulus;
-	}
+    // this.setHardeningModulus(parameters.get(InelasticLaw.HARDENING_MODULUS));
+    this.setA(parameters.get(InelasticLaw.A));
+    this.setB(parameters.get(InelasticLaw.B));
+    this.setFy(parameters.get(InelasticLaw.FY));
+    // super.setKappa0(kappa0);
+  }
 
-	/**
-	 * @return the parameter a
-	 */
-	public double getA() {
-		return a;
-	}
+  /**
+   * Return the list of parameters default.
+   * 
+   * @return the list of parameters default.
+   */
+  public static final HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> parametersDefault = new HashMap<String, Double>(3);
+    parametersDefault.put(InelasticLaw.A, 0.0);
+    parametersDefault.put(InelasticLaw.B, 0.0);
+    parametersDefault.put(InelasticLaw.FY, 0.0);
+    return parametersDefault;
+  }
 
-	/**
-	 * @param a to set the parameter a
-	 */
-	public void setA(double a) {
-		this.a = a;
-	}
+  /** {@inheritDoc} */
+  public double getInelasticModulus(double e) {
+    double hsm = InelasticLaw.ZERO;
+    double eps = this.getKappa0() + e;
+    if (eps >= this.getKappa0()) {
+      hsm = b * a * Math.exp(-b * e);
+    }
+    return hsm;
+  }
 
-	/**
-	 * @return the parameter b
-	 */
-	public double getB() {
-		return b;
-	}
+  /**
+   * @return the hardening/softening modulus.
+   */
+  public double getHardeningModulus() {
+    return hardeningModulus;
+  }
 
-	/**
-	 * @param b to set the parameter b
-	 */
-	public void setB(double b) {
-		this.b = b;
-	}
+  /**
+   * @param hardeningModulus hardening/softening to set.
+   */
+  public void setHardeningModulus(double hardeningModulus) {
+    this.hardeningModulus = hardeningModulus;
+  }
 
-	/**
-	 * @return the initial yield stress
-	 */
-	public double getFy() {
-		return fy;
-	}
+  /**
+   * @return the parameter a
+   */
+  public double getA() {
+    return a;
+  }
 
-	/**
-	 * @param fy to set the initial yield stress
-	 */
-	public void setFy(double fy) {
-		this.fy = fy;
-	}
+  /**
+   * @param a to set the parameter a
+   */
+  public void setA(double a) {
+    this.a = a;
+  }
 
-	@Override
-	public double getDamage(double eps) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
+  /**
+   * @return the parameter b
+   */
+  public double getB() {
+    return b;
+  }
 
-	/**
-	 * @return the hardening/softening modulus.
-	 */
-	public double getInelaticModulus() {
-		return hardeningModulus;
-	}
+  /**
+   * @param b to set the parameter b
+   */
+  public void setB(double b) {
+    this.b = b;
+  }
 
-	/**
-	 * @param inelaticModulus the hardening/softening to set.
-	 */
-	public void setInelaticModulus(double inelaticModulus) {
-		this.hardeningModulus = inelaticModulus;
-	}
+  /**
+   * @return the initial yield stress
+   */
+  public double getFy() {
+    return fy;
+  }
+
+  /**
+   * @param fy to set the initial yield stress
+   */
+  public void setFy(double fy) {
+    this.fy = fy;
+  }
+
+  @Override
+  public double getDamage(double eps) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  /**
+   * @return the hardening/softening modulus.
+   */
+  public double getInelaticModulus() {
+    return hardeningModulus;
+  }
+
+  /**
+   * @param inelaticModulus the hardening/softening to set.
+   */
+  public void setInelaticModulus(double inelaticModulus) {
+    this.hardeningModulus = inelaticModulus;
+  }
 
 }

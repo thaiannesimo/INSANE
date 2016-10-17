@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material.inelasticlaw;
 
 import java.io.Serializable;
@@ -35,183 +36,188 @@ import java.util.HashMap;
  */
 public class DamageLawExponentialGeers extends InelasticLaw implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	
-	public static final String DESCRIPTION = "Damage Law Exponential Geers";
+  private static final long serialVersionUID = 1L;
 
-	private double n;
-	private double n1;
-	private double n2;
-	private double cg;
-	private double k0;
+  public static final String DESCRIPTION = "Damage Law Exponential Geers";
 
-	/**
-	 * Constructs a DamageLaw Exponential Geers.
-	 */
-	public DamageLawExponentialGeers() {
-		this.setLabel("DamageLawExponential");
-	}
+  private double n;
+  private double n1;
+  private double n2;
+  private double cg;
+  private double k0;
 
-	/**
-	 * Constructs a DamageLaw Exponential Geers.
-	 * @param parameters The parameters of the Inelastic Law
-	 */
-	public DamageLawExponentialGeers(HashMap<String, Double> parameters) {
-		this.setLabel("DamageLawExponential");
-		super.setInelasticLawValues(parameters);
-		
-		this.setN(parameters.get(InelasticLaw.N));
-		this.setN1(parameters.get(InelasticLaw.N1));
-		this.setN2(parameters.get(InelasticLaw.N2));
-		this.setCg(parameters.get(InelasticLaw.CG));
-		this.setK0(parameters.get(InelasticLaw.K0));
-		super.setKappa0(parameters.get(InelasticLaw.K0));
-	}
-	
-	/**
-	 * Return the list of parameters default.
-	 * 
-	 * @return the list of parameters default.
-	 */
-	public static final HashMap<String, Double> getParametersDefault() {
-		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(5);
-		parametersDefault.put(InelasticLaw.N, 0.0);
-		parametersDefault.put(InelasticLaw.N1, 0.0);
-		parametersDefault.put(InelasticLaw.N2, 0.0);
-		parametersDefault.put(InelasticLaw.CG, 0.0);
-		parametersDefault.put(InelasticLaw.K0, 0.0);
-		return parametersDefault;
-	}
-		
-	/**
-	 * Return an specified secant material properties.
-	 * 
-	 * @param eps equivalente strain.
-	 * @return an secant material properties
-	 */
-	public double getDamage(double eps) {
-		double w = 0.0;
+  /**
+   * Constructs a DamageLaw Exponential Geers.
+   */
+  public DamageLawExponentialGeers() {
+    this.setLabel("DamageLawExponential");
+  }
 
-		if (eps > 0.0) {
-			if (eps <= k0) {
-				w = 0.0;
-			}
-			if (eps > k0) {
-				w = 1.0 - (1.0 - (k0 / eps)) * Math.pow(cg * (k0 / eps), n1) - Math.pow(k0 / eps, n2) * Math.exp(-n * (eps - k0));
-			}
-		}
-		if (eps < 0.0) {
-			w = 0.0;
-		}
-		if (eps == 0.0) {
-			w = 0.0;
-		}
+  /**
+   * Constructs a DamageLaw Exponential Geers.
+   * 
+   * @param parameters The parameters of the Inelastic Law
+   */
+  public DamageLawExponentialGeers(HashMap<String, Double> parameters) {
+    this.setLabel("DamageLawExponential");
+    super.setInelasticLawValues(parameters);
 
-		if (this.getDamageThreshold() < w) {
-			this.setRateThreshold(this.getRateThreshold() / w);
-			w = this.getDamageThreshold();
-		}
+    this.setN(parameters.get(InelasticLaw.N));
+    this.setN1(parameters.get(InelasticLaw.N1));
+    this.setN2(parameters.get(InelasticLaw.N2));
+    this.setCg(parameters.get(InelasticLaw.CG));
+    this.setK0(parameters.get(InelasticLaw.K0));
+    super.setKappa0(parameters.get(InelasticLaw.K0));
+  }
 
-		return w;
-	}
+  /**
+   * Return the list of parameters default.
+   * 
+   * @return the list of parameters default.
+   */
+  public static final HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> parametersDefault = new HashMap<String, Double>(5);
+    parametersDefault.put(InelasticLaw.N, 0.0);
+    parametersDefault.put(InelasticLaw.N1, 0.0);
+    parametersDefault.put(InelasticLaw.N2, 0.0);
+    parametersDefault.put(InelasticLaw.CG, 0.0);
+    parametersDefault.put(InelasticLaw.K0, 0.0);
+    return parametersDefault;
+  }
 
-	/**
-	 * Return an specified tangent material properties.
-	 * 
-	 * @param eps equivalente strain.
-	 * @return an tangent material properties
-	 */
-	public double getInelasticModulus(double eps) {
-		double dw = 0.0;
+  /**
+   * Return an specified secant material properties.
+   * 
+   * @param eps equivalente strain.
+   * @return an secant material properties
+   */
+  public double getDamage(double eps) {
+    double w = 0.0;
 
-		if (eps > 0.0) {
-			if (eps <= k0) {
-				dw = 0.0;
-			}
-			if (eps > k0) {
-				dw = -(k0 / Math.pow(eps, 2.0)) * Math.pow(cg * k0 / eps, n1) + (-1.0 + k0 / eps) * n1 * Math.pow(cg * k0 / eps, n1 - 1.0) * (-cg * k0 / Math.pow(eps, 2.0)) + (-n2 * Math.pow(k0 / eps, n2 - 1.0) * (-k0 / Math.pow(eps, 2.0)) * Math.exp(-n * (eps - k0))) - Math.pow(k0 / eps, n2) * (-n) * Math.exp(-n * (eps - k0));
-			}
-		}
-		if (eps < 0.0) {
-			dw = 0.0;
-		}
-		if (eps == 0.0) {
-			dw = 0.0;
-		}
+    if (eps > 0.0) {
+      if (eps <= k0) {
+        w = 0.0;
+      }
+      if (eps > k0) {
+        w = 1.0 - (1.0 - (k0 / eps)) * Math.pow(cg * (k0 / eps), n1)
+            - Math.pow(k0 / eps, n2) * Math.exp(-n * (eps - k0));
+      }
+    }
+    if (eps < 0.0) {
+      w = 0.0;
+    }
+    if (eps == 0.0) {
+      w = 0.0;
+    }
 
-		dw = dw * this.getDamageThreshold();
+    if (this.getDamageThreshold() < w) {
+      this.setRateThreshold(this.getRateThreshold() / w);
+      w = this.getDamageThreshold();
+    }
 
-		return dw;
-	}
+    return w;
+  }
 
-	/**
-	 * @return n parameter
-	 */
-	public double getN() {
-		return n;
-	}
+  /**
+   * Return an specified tangent material properties.
+   * 
+   * @param eps equivalente strain.
+   * @return an tangent material properties
+   */
+  public double getInelasticModulus(double eps) {
+    double dw = 0.0;
 
-	/**
-	 * @param n sets n parameter
-	 */
-	public void setN(double n) {
-		this.n = n;
-	}
+    if (eps > 0.0) {
+      if (eps <= k0) {
+        dw = 0.0;
+      }
+      if (eps > k0) {
+        dw = -(k0 / Math.pow(eps, 2.0)) * Math.pow(cg * k0 / eps, n1)
+            + (-1.0 + k0 / eps) * n1 * Math.pow(cg * k0 / eps, n1 - 1.0) * (-cg * k0 / Math.pow(eps, 2.0))
+            + (-n2 * Math.pow(k0 / eps, n2 - 1.0) * (-k0 / Math.pow(eps, 2.0)) * Math.exp(-n * (eps - k0)))
+            - Math.pow(k0 / eps, n2) * (-n) * Math.exp(-n * (eps - k0));
+      }
+    }
+    if (eps < 0.0) {
+      dw = 0.0;
+    }
+    if (eps == 0.0) {
+      dw = 0.0;
+    }
 
-	/**
-	 * @return n1 parameter
-	 */
-	public double getN1() {
-		return n1;
-	}
+    dw = dw * this.getDamageThreshold();
 
-	/**
-	 * @param n1 sets n1 parameter
-	 */
-	public void setN1(double n1) {
-		this.n1 = n1;
-	}
+    return dw;
+  }
 
-	/**
-	 * @return n2 parameter
-	 */
-	public double getN2() {
-		return n2;
-	}
+  /**
+   * @return n parameter
+   */
+  public double getN() {
+    return n;
+  }
 
-	/**
-	 * @param n2 sets n2 parameter
-	 */
-	public void setN2(double n2) {
-		this.n2 = n2;
-	}
+  /**
+   * @param n sets n parameter
+   */
+  public void setN(double n) {
+    this.n = n;
+  }
 
-	/**
-	 * @return k0
-	 */
-	public double getK0() {
-		return k0;
-	}
+  /**
+   * @return n1 parameter
+   */
+  public double getN1() {
+    return n1;
+  }
 
-	/**
-	 * @param k0 sets k0 parameter
-	 */
-	public void setK0(double k0) {
-		this.k0 = k0;
-	}
+  /**
+   * @param n1 sets n1 parameter
+   */
+  public void setN1(double n1) {
+    this.n1 = n1;
+  }
 
-	/**
-	 * @return cg
-	 */
-	public double getCg() {
-		return cg;
-	}
+  /**
+   * @return n2 parameter
+   */
+  public double getN2() {
+    return n2;
+  }
 
-	/**
-	 * @param cg sets cg parameter
-	 */
-	public void setCg(double cg) {
-		this.cg = cg;
-	}
+  /**
+   * @param n2 sets n2 parameter
+   */
+  public void setN2(double n2) {
+    this.n2 = n2;
+  }
+
+  /**
+   * @return k0
+   */
+  public double getK0() {
+    return k0;
+  }
+
+  /**
+   * @param k0 sets k0 parameter
+   */
+  public void setK0(double k0) {
+    this.k0 = k0;
+  }
+
+  /**
+   * @return cg
+   */
+  public double getCg() {
+    return cg;
+  }
+
+  /**
+   * @param cg sets cg parameter
+   */
+  public void setCg(double cg) {
+    this.cg = cg;
+  }
 
 }

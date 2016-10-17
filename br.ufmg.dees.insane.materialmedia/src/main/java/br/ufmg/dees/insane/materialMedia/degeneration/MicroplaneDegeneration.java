@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -52,238 +53,242 @@ import java.util.ArrayList;
  */
 public abstract class MicroplaneDegeneration extends Degeneration {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** The generalized strain of the MicroplaneDegeneration.*/
-	public static final String GENERALIZED_STRAINS = "GENERALIZED_STRAINS";
+  /** The generalized strain of the MicroplaneDegeneration. */
+  public static final String GENERALIZED_STRAINS = "GENERALIZED_STRAINS";
 
-	/** The maximum number of microplanes.*/
-	private int numMaxMicroplanes;
-	
-	/** It says if the table of microplanes is symmetrical or not.*/
-	private boolean symmetric = false;
+  /** The maximum number of microplanes. */
+  private int numMaxMicroplanes;
 
-	/** The radius of the sphere of microplanes.*/
-	private double radius;
+  /** It says if the table of microplanes is symmetrical or not. */
+  private boolean symmetric = false;
 
-	/** The thickness of this degeneration.*/
-	private double thickness;
-	
-	/** The material of this Degeneration.*/
-	private Material material;
+  /** The radius of the sphere of microplanes. */
+  private double radius;
 
-	/** The constitutive model of this Degeneration.*/
-	private MicroplaneConstModel microplaneCM;
+  /** The thickness of this degeneration. */
+  private double thickness;
 
-	/** The analysis model of this Degeneration.*/
-	private MicroplanePoint microplanePM;
+  /** The material of this Degeneration. */
+  private Material material;
 
-	/**
-	 * @return the constitutive model of this Degeneration.
-	 */
-	public MicroplaneConstModel getMicroplaneCM() {
-		return microplaneCM;
-	}
+  /** The constitutive model of this Degeneration. */
+  private MicroplaneConstModel microplaneCM;
 
-	/**
-	 * @param microplaneCM the constitutive model to set
-	 */
-	public void setMicroplaneCM(MicroplaneConstModel microplaneCM) {
-		this.microplaneCM = microplaneCM;
-	}
+  /** The analysis model of this Degeneration. */
+  private MicroplanePoint microplanePM;
 
-	/**
-	 * @return the analysis model of this Degeneration.
-	 */
-	public MicroplanePoint getMicroplanePM() {
-		return microplanePM;
-	}
+  /**
+   * @return the constitutive model of this Degeneration.
+   */
+  public MicroplaneConstModel getMicroplaneCM() {
+    return microplaneCM;
+  }
 
-	/**
-	 * @param microplanePM the analysis model to set
-	 */
-	public void setMicroplanePM(MicroplanePoint microplanePM) {
-		this.microplanePM = microplanePM;
-	}
+  /**
+   * @param microplaneCM the constitutive model to set
+   */
+  public void setMicroplaneCM(MicroplaneConstModel microplaneCM) {
+    this.microplaneCM = microplaneCM;
+  }
 
-	/** 
-	 * Returns the maximum number of microplanes of the Degeneration.
-	 * @return The maximum number of microplanes of the Degeneration.
-	 */
-	public int getNumMaxMicroplanes() {
-		return (numMaxMicroplanes);
-	}
+  /**
+   * @return the analysis model of this Degeneration.
+   */
+  public MicroplanePoint getMicroplanePM() {
+    return microplanePM;
+  }
 
-	/** 
-	 * Sets the maximum number of microplanes of the Degeneration.
-	 * @param a The maximum number of microplanes of the Degeneration.
-	 */
-	public void setNumMaxMicroplanes(int a) {
-		numMaxMicroplanes = a;
-	}
-	
-	/** 
-	 * Returns if the table of microplanes is symmetrical or not.
-	 * @return If the table of microplanes is symmetrical or not.
-	 */
-	public boolean getSymmetric() {
-		return (symmetric);
-	}
-	
-	/** 
-	 * Sets if the table of microplanes is symmetrical or not. 
-	 * @param a If the table of microplanes is symmetrical or not
-	 */
-	public void setSymmetric(boolean a) {
-		symmetric = a;
-	}
-	
-	/** 
-	 * Returns the sphere radius of microplanes of the Degeneration.
-	 * @return The sphere radius of microplanes of the Degeneration.
-	 */
-	public double getRadius() {
-		return (radius);
-	}
+  /**
+   * @param microplanePM the analysis model to set
+   */
+  public void setMicroplanePM(MicroplanePoint microplanePM) {
+    this.microplanePM = microplanePM;
+  }
 
-	/** 
-	 * Sets the sphere radius of microplanes of the Degeneration.
-	 * @param a The sphere radius of microplanes of the Degeneration.
-	 */
-	public void setRadius(double a) {
-		radius = a;
-	}
-	
-	/** 
-	 * Returns the thickness of this Degeneration.
-	 * @return The thickness of this Degeneration.
-	 */
-	public double getThickness() {
-		return (thickness);
-	}
+  /**
+   * Returns the maximum number of microplanes of the Degeneration.
+   * 
+   * @return The maximum number of microplanes of the Degeneration.
+   */
+  public int getNumMaxMicroplanes() {
+    return (numMaxMicroplanes);
+  }
 
-	/** 
-	 * Sets the thickness of this Degeneration.
-	 * @param a The thickness of this Degeneration.
-	 */
-	public void setThickness(double a) {
-		thickness = a;
-	}
+  /**
+   * Sets the maximum number of microplanes of the Degeneration.
+   * 
+   * @param a The maximum number of microplanes of the Degeneration.
+   */
+  public void setNumMaxMicroplanes(int a) {
+    numMaxMicroplanes = a;
+  }
 
-	/** {@inheritDoc} */ 
-	@Override
-	public Material getMaterial() {
-		return material;
-	}
+  /**
+   * Returns if the table of microplanes is symmetrical or not.
+   * 
+   * @return If the table of microplanes is symmetrical or not.
+   */
+  public boolean getSymmetric() {
+    return (symmetric);
+  }
 
-	/**
-	 * @param material the material to set
-	 */
-	public void setMaterial(Material material) {
-		this.material = material;
-	}
+  /**
+   * Sets if the table of microplanes is symmetrical or not.
+   * 
+   * @param a If the table of microplanes is symmetrical or not
+   */
+  public void setSymmetric(boolean a) {
+    symmetric = a;
+  }
 
-	/** {@inheritDoc} */ 
-	@Override
-	public int getNumberOfPoints() {
-		return this.numMaxMicroplanes;
-	}	
+  /**
+   * Returns the sphere radius of microplanes of the Degeneration.
+   * 
+   * @return The sphere radius of microplanes of the Degeneration.
+   */
+  public double getRadius() {
+    return (radius);
+  }
 
-	/** {@inheritDoc} */ 
-	@Override
-	public IMatrix internalVariableOperatorModifier(IMatrix b) {
-		return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, this.getMaterial().getPt());
-	}	
-	
-	/** 
-	 * Returns the GeometricProperties of this Degeneration.
-	 * @return Returns the GeometricProperties of this Degeneration.
-	 */
-	public GeometricProperties getGeometricProperties() {
-		ArrayList<Double> properties = new ArrayList<Double>();
-		properties.add(0, 0.0);
-		properties.add(1, 0.0);
-		properties.add(2, 0.0);
-		properties.add(3, 0.0);
-		properties.add(4, this.getThickness());
-		GeometricProperties gp = new PrescribedGeometricProperties(properties);
-		return gp;
-	}
-	
-	/** 
-	 * It returns the fourth order tensor in a matrix 6 x 6.
-	 * @param t The fourth order tensor.
-	 * @return the fourth order tensor in a matrix 6 x 6.
-	 */
-	public IMatrix fourthOrderTensorToMatrix6x6(Tensor t) {
-		IMatrix m = new IMatrix(6, 6);
-		int[] omj = new int[6];
-		omj[0] = 0;
-		omj[1] = 3;
-		omj[2] = 4;
-		omj[3] = 1;
-		omj[4] = 5;
-		omj[5] = 2;
-		int auxL = -1;
-		for (int a = 0; a < 3; a++) {
-			for (int b = a; b < 3; b++) {
-				auxL = auxL + 1;
-				int auxC = -1;
-				for (int c = 0; c < 3; c++) {
-					for (int d = c; d < 3; d++) {
-						auxC = auxC + 1;
-							m.setElement(omj[auxL], omj[auxC], t.getElement(3 * a + c, 3 * b + d));
-					}
-				}
-			}
-		}
-		return m;
-	}
-	
-	/** 
-	 * It returns the fourth order tensor in a matrix 9 x 9.
-	 * @param t The fourth order tensor.
-	 * @return the fourth order tensor in a matrix 9 x 9.
-	 */
-	public IMatrix fourthOrderTensorToMatrix9x9(Tensor t) {
-		IMatrix m = new IMatrix(9, 9);
-		int aux = 0;
-		for (int a = 0; a < 3; a++) {
-			for (int b = 0; b < 3; b++) {
-				int cont = 0;
-				for (int c = 0; c < 3; c++) {
-					for (int d = 0; d < 3; d++) {
-						m.setElement(aux, cont, t.getElement(3 * a + c, 3 * b + d));
-						cont++;
-						
-					}
-				}
-				aux++;				
-			}
-		}
-		return m;
-	}
-	
-	
-	/** {@inheritDoc} */
-	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof PlaneStrain 
-			|| am instanceof PlaneStress
-			|| am instanceof PolarPlaneStress
-			|| am instanceof PolarPlaneStrain
-			|| am instanceof StretchPolarPlaneStress
-			|| am instanceof Line_1D
-			|| am instanceof Line_2D
-			|| am instanceof Line_3D
-			|| am instanceof Solid 
-			|| am instanceof Axisymmetric) {
-			return true;
-		}
-		return false;
-	}
-	/** {@inheritDoc} */
-	public boolean isSymmetricMicroplanes() {
-		return this.symmetric;
-	}
-	
+  /**
+   * Sets the sphere radius of microplanes of the Degeneration.
+   * 
+   * @param a The sphere radius of microplanes of the Degeneration.
+   */
+  public void setRadius(double a) {
+    radius = a;
+  }
+
+  /**
+   * Returns the thickness of this Degeneration.
+   * 
+   * @return The thickness of this Degeneration.
+   */
+  public double getThickness() {
+    return (thickness);
+  }
+
+  /**
+   * Sets the thickness of this Degeneration.
+   * 
+   * @param a The thickness of this Degeneration.
+   */
+  public void setThickness(double a) {
+    thickness = a;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public Material getMaterial() {
+    return material;
+  }
+
+  /**
+   * @param material the material to set
+   */
+  public void setMaterial(Material material) {
+    this.material = material;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public int getNumberOfPoints() {
+    return this.numMaxMicroplanes;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix internalVariableOperatorModifier(IMatrix b) {
+    return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, this.getMaterial().getPt());
+  }
+
+  /**
+   * Returns the GeometricProperties of this Degeneration.
+   * 
+   * @return Returns the GeometricProperties of this Degeneration.
+   */
+  public GeometricProperties getGeometricProperties() {
+    ArrayList<Double> properties = new ArrayList<Double>();
+    properties.add(0, 0.0);
+    properties.add(1, 0.0);
+    properties.add(2, 0.0);
+    properties.add(3, 0.0);
+    properties.add(4, this.getThickness());
+    GeometricProperties gp = new PrescribedGeometricProperties(properties);
+    return gp;
+  }
+
+  /**
+   * It returns the fourth order tensor in a matrix 6 x 6.
+   * 
+   * @param t The fourth order tensor.
+   * @return the fourth order tensor in a matrix 6 x 6.
+   */
+  public IMatrix fourthOrderTensorToMatrix6x6(Tensor t) {
+    IMatrix m = new IMatrix(6, 6);
+    int[] omj = new int[6];
+    omj[0] = 0;
+    omj[1] = 3;
+    omj[2] = 4;
+    omj[3] = 1;
+    omj[4] = 5;
+    omj[5] = 2;
+    int auxL = -1;
+    for (int a = 0; a < 3; a++) {
+      for (int b = a; b < 3; b++) {
+        auxL = auxL + 1;
+        int auxC = -1;
+        for (int c = 0; c < 3; c++) {
+          for (int d = c; d < 3; d++) {
+            auxC = auxC + 1;
+            m.setElement(omj[auxL], omj[auxC], t.getElement(3 * a + c, 3 * b + d));
+          }
+        }
+      }
+    }
+    return m;
+  }
+
+  /**
+   * It returns the fourth order tensor in a matrix 9 x 9.
+   * 
+   * @param t The fourth order tensor.
+   * @return the fourth order tensor in a matrix 9 x 9.
+   */
+  public IMatrix fourthOrderTensorToMatrix9x9(Tensor t) {
+    IMatrix m = new IMatrix(9, 9);
+    int aux = 0;
+    for (int a = 0; a < 3; a++) {
+      for (int b = 0; b < 3; b++) {
+        int cont = 0;
+        for (int c = 0; c < 3; c++) {
+          for (int d = 0; d < 3; d++) {
+            m.setElement(aux, cont, t.getElement(3 * a + c, 3 * b + d));
+            cont++;
+
+          }
+        }
+        aux++;
+      }
+    }
+    return m;
+  }
+
+  /** {@inheritDoc} */
+  public boolean isCombinable(AnalysisModel am) {
+    if (am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PolarPlaneStress
+        || am instanceof PolarPlaneStrain || am instanceof StretchPolarPlaneStress || am instanceof Line_1D
+        || am instanceof Line_2D || am instanceof Line_3D || am instanceof Solid || am instanceof Axisymmetric) {
+      return true;
+    }
+    return false;
+  }
+
+  /** {@inheritDoc} */
+  public boolean isSymmetricMicroplanes() {
+    return this.symmetric;
+  }
+
 }

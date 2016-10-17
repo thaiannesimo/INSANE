@@ -23,218 +23,224 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material;
 
 import java.io.Serializable;
 import java.util.HashMap;
 
-/** 
+/**
  * A class representing FMBMCarreira.
+ * 
  * @author Samuel silva Penna
  * @since 08/07/2008
- *  */
+ */
 public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs a FMBM Carreira Material.
-	 * and its shear factor to 1.
-	 */
-	public FMBMCarreira() {
-		this.setLabel("FMBMCarreira");
-		this.setMaterialValues(new HashMap<String, Double>(6, 1));
-	}
+  /**
+   * Constructs a FMBM Carreira Material. and its shear factor to 1.
+   */
+  public FMBMCarreira() {
+    this.setLabel("FMBMCarreira");
+    this.setMaterialValues(new HashMap<String, Double>(6, 1));
+  }
 
-	/**
-	 * The Constructor method for this class.
-	 * @param e0 e0
-	 * @param ni ni
-	 * @param fc fc
-	 * @param ec ec 
-	 * @param ft ft
-	 * @param et et
-	 * @param bth bth
-	 */
-	public FMBMCarreira(double e0, double ni, double fc, double ec, double ft, double et, double bth) {
-		this.setLabel("FMBMCarreira");
-		this.setMaterialValues(new HashMap<String, Double>(7));
-		this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
-		this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
-		this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
-		this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
-		this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
-		this.setMaterialValues(FractureMechanicsBasedMaterials.POISSON, ni);
-		this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param e0 e0
+   * @param ni ni
+   * @param fc fc
+   * @param ec ec
+   * @param ft ft
+   * @param et et
+   * @param bth bth
+   */
+  public FMBMCarreira(double e0, double ni, double fc, double ec, double ft, double et, double bth) {
+    this.setLabel("FMBMCarreira");
+    this.setMaterialValues(new HashMap<String, Double>(7));
+    this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.POISSON, ni);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
+  }
 
-	/**{@inheritDoc} */
-	@Override
-	protected double getPt(double e11) {
-		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
-		double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
-		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-		double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
-		double et = this.getMaterialValues(FractureMechanicsBasedMaterials.E_T).doubleValue();
+  /** {@inheritDoc} */
+  @Override
+  protected double getPt(double e11) {
+    double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
+    double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
+    double et = this.getMaterialValues(FractureMechanicsBasedMaterials.E_T).doubleValue();
 
-		double kc;
-		if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
-			kc = 1.0 / (1.0 - (fc / (e0 * ec)));
-		} else {
-			kc = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC).doubleValue();
-		}
+    double kc;
+    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
+      kc = 1.0 / (1.0 - (fc / (e0 * ec)));
+    } else {
+      kc = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC).doubleValue();
+    }
 
-		double kt;
-		if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT) == null) {
-			kt = 1.0 / (1.0 - (ft / (e0 * et)));
-		} else {
-			kt = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT).doubleValue();
-		}
+    double kt;
+    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT) == null) {
+      kt = 1.0 / (1.0 - (ft / (e0 * et)));
+    } else {
+      kt = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT).doubleValue();
+    }
 
-		double x = 0.0;
-		if (e11 > 0.0) {
-			x = (ft * kt / et) * (((-kt * Math.pow((e11 / et), kt)) / Math.pow((kt - 1.0 + Math.pow((e11 / et), kt)), 2.0)) + 1.0 / (kt - 1.0 + Math.pow((e11 / et), kt)));
-		}
-		if (e11 <= 0.0) {
-			x = (fc * kc / ec) * (((-kc * Math.pow((-e11 / ec), kc)) / Math.pow((kc - 1.0 + Math.pow((-e11 / ec), kc)), 2.0)) + 1.0 / (kc - 1.0 + Math.pow((-e11 / ec), kc)));
-		}
+    double x = 0.0;
+    if (e11 > 0.0) {
+      x = (ft * kt / et) * (((-kt * Math.pow((e11 / et), kt)) / Math.pow((kt - 1.0 + Math.pow((e11 / et), kt)), 2.0))
+          + 1.0 / (kt - 1.0 + Math.pow((e11 / et), kt)));
+    }
+    if (e11 <= 0.0) {
+      x = (fc * kc / ec) * (((-kc * Math.pow((-e11 / ec), kc)) / Math.pow((kc - 1.0 + Math.pow((-e11 / ec), kc)), 2.0))
+          + 1.0 / (kc - 1.0 + Math.pow((-e11 / ec), kc)));
+    }
 
-		if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
-			x = FractureMechanicsBasedMaterials.getZERO();
-		}
+    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
+      x = FractureMechanicsBasedMaterials.getZERO();
+    }
 
-		return x;
-	}
+    return x;
+  }
 
-	/**{@inheritDoc} */
-	public double getInelasticModulus(double e11) {
-		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
-		double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
-		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-		double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
-		double et = this.getMaterialValues(FractureMechanicsBasedMaterials.E_T).doubleValue();
+  /** {@inheritDoc} */
+  public double getInelasticModulus(double e11) {
+    double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
+    double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
+    double et = this.getMaterialValues(FractureMechanicsBasedMaterials.E_T).doubleValue();
 
-		double kc;
-		if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
-			kc = 1.0 / (1.0 - (fc / (e0 * ec)));
-		} else {
-			kc = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC).doubleValue();
-		}
+    double kc;
+    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
+      kc = 1.0 / (1.0 - (fc / (e0 * ec)));
+    } else {
+      kc = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC).doubleValue();
+    }
 
-		double kt;
-		if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT) == null) {
-			kt = 1.0 / (1.0 - (ft / (e0 * et)));
-		} else {
-			kt = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT).doubleValue();
-		}
+    double kt;
+    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT) == null) {
+      kt = 1.0 / (1.0 - (ft / (e0 * et)));
+    } else {
+      kt = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT).doubleValue();
+    }
 
-		double x = 0.0;
-		// Tracao
-		if (e11 > 0.0) {
-			x = (ft * (kt * kt) * Math.pow(e11 / et, kt - 1.0)) / (e0 * (et * et) * Math.pow(kt - 1.0 + Math.pow((e11) / et, kt), 2));
-		}
-		// Compressao
-		if (e11 < 0) {
-			x = (fc * (kc * kc) * Math.pow(((-e11) / ec), kc - 1.0)) / (e0 * (ec * ec) * Math.pow(kc - 1.0 + Math.pow((-e11) / ec, kc), 2));
-		}
+    double x = 0.0;
+    // Tracao
+    if (e11 > 0.0) {
+      x = (ft * (kt * kt) * Math.pow(e11 / et, kt - 1.0))
+          / (e0 * (et * et) * Math.pow(kt - 1.0 + Math.pow((e11) / et, kt), 2));
+    }
+    // Compressao
+    if (e11 < 0) {
+      x = (fc * (kc * kc) * Math.pow(((-e11) / ec), kc - 1.0))
+          / (e0 * (ec * ec) * Math.pow(kc - 1.0 + Math.pow((-e11) / ec, kc), 2));
+    }
 
-		if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZERO()) {
-			x = 0.0;
-		}
+    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZERO()) {
+      x = 0.0;
+    }
 
-		if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
-			x = FractureMechanicsBasedMaterials.getZERO();
-		}
+    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
+      x = FractureMechanicsBasedMaterials.getZERO();
+    }
 
-		return x;
-	}
-	
-	/**{@inheritDoc} */
-	@Override
-	protected double getPs(double e11) {
-		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
-		double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
-		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-		double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
-		double et = this.getMaterialValues(FractureMechanicsBasedMaterials.E_T).doubleValue();
+    return x;
+  }
 
-		double kc;
-		if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
-			kc = 1.0 / (1.0 - (fc / (e0 * ec)));
-		} else {
-			kc = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC).doubleValue();
-		}
+  /** {@inheritDoc} */
+  @Override
+  protected double getPs(double e11) {
+    double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
+    double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
+    double et = this.getMaterialValues(FractureMechanicsBasedMaterials.E_T).doubleValue();
 
-		double kt;
-		if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT) == null) {
-			kt = 1.0 / (1.0 - (ft / (e0 * et)));
-		} else {
-			kt = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT).doubleValue();
-		}
+    double kc;
+    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
+      kc = 1.0 / (1.0 - (fc / (e0 * ec)));
+    } else {
+      kc = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC).doubleValue();
+    }
 
-		double x = 0;
-		if (e11 > 0) {
-			x = ((ft * kt * (e11 / et)) / (kt - 1.0 + Math.pow((e11 / et), kt))) / e11;
-		}
+    double kt;
+    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT) == null) {
+      kt = 1.0 / (1.0 - (ft / (e0 * et)));
+    } else {
+      kt = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT).doubleValue();
+    }
 
-		if (e11 == 0) {
-			x = e0;
-		}
+    double x = 0;
+    if (e11 > 0) {
+      x = ((ft * kt * (e11 / et)) / (kt - 1.0 + Math.pow((e11 / et), kt))) / e11;
+    }
 
-		if (e11 < 0) {
-			x = ((fc * kc * (-e11 / ec)) / (kc - 1.0 + Math.pow((-e11 / ec), kc))) / -e11;
-		}
+    if (e11 == 0) {
+      x = e0;
+    }
 
-		if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
-			x = FractureMechanicsBasedMaterials.getZERO();
-		}
+    if (e11 < 0) {
+      x = ((fc * kc * (-e11 / ec)) / (kc - 1.0 + Math.pow((-e11 / ec), kc))) / -e11;
+    }
 
-		return x;
-	}
-	
-	/**{@inheritDoc} */
-	public double getDamage(double e11) {
-		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
-		double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
-		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-		double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
-		double et = this.getMaterialValues(FractureMechanicsBasedMaterials.E_T).doubleValue();
+    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
+      x = FractureMechanicsBasedMaterials.getZERO();
+    }
 
-		double kc;
-		if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
-			kc = 1.0 / (1.0 - (fc / (e0 * ec)));
-		} else {
-			kc = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC).doubleValue();
-		}
+    return x;
+  }
 
-		double kt;
-		if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT) == null) {
-			kt = 1.0 / (1.0 - (ft / (e0 * et)));
-		} else {
-			kt = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT).doubleValue();
-		}
+  /** {@inheritDoc} */
+  public double getDamage(double e11) {
+    double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
+    double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
+    double et = this.getMaterialValues(FractureMechanicsBasedMaterials.E_T).doubleValue();
 
-		double x = 0;
-		
-		// Tracao
-		if (e11 > 0) {
-			x = 1.0 - (1.0 / (e0 * (e11))) * ((ft * kt * (e11 / et)) / (kt - 1.0 + Math.pow(e11 / et, kt)));
-		}
+    double kc;
+    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
+      kc = 1.0 / (1.0 - (fc / (e0 * ec)));
+    } else {
+      kc = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC).doubleValue();
+    }
 
-		if (e11 == 0) {
-			x = 0.0;
-		}
+    double kt;
+    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT) == null) {
+      kt = 1.0 / (1.0 - (ft / (e0 * et)));
+    } else {
+      kt = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT).doubleValue();
+    }
 
-		// Compressao
-		if (e11 < 0.0) {
-			x = 1.0 - (1.0 / (e0 * (-e11))) * ((fc * kc * ((-e11) / ec)) / (kc - 1.0 + Math.pow((-e11) / ec, kc)));
-		}
+    double x = 0;
 
-		if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZERO()) {
-			x = 0.0;
-		}
+    // Tracao
+    if (e11 > 0) {
+      x = 1.0 - (1.0 / (e0 * (e11))) * ((ft * kt * (e11 / et)) / (kt - 1.0 + Math.pow(e11 / et, kt)));
+    }
 
-		return x;
-	}
+    if (e11 == 0) {
+      x = 0.0;
+    }
+
+    // Compressao
+    if (e11 < 0.0) {
+      x = 1.0 - (1.0 / (e0 * (-e11))) * ((fc * kc * ((-e11) / ec)) / (kc - 1.0 + Math.pow((-e11) / ec, kc)));
+    }
+
+    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZERO()) {
+      x = 0.0;
+    }
+
+    return x;
+  }
 
 }

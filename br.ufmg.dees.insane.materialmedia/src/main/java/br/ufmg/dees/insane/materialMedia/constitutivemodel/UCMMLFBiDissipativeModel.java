@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -36,81 +37,85 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * This class represents a unified constitutive model with multiples loading function.
+ * This class represents a unified constitutive model with multiples loading
+ * function.
+ * 
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
 public class UCMMLFBiDissipativeModel extends UnifiedConstitutiveModel implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** Constructs this Constitutive Model. */
-	public UCMMLFBiDissipativeModel() {
+  /** Constructs this Constitutive Model. */
+  public UCMMLFBiDissipativeModel() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		// int jact = (Integer)cv.get(MLFICMBiDissipativeDamageModelFilter.J_ACT);
-		IMatrix r;
-		// if(jact!=0){
-		Tensor tangentOperator;
-		Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv));
-		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
-		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
-		Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv);
-		Tensor delta = new Tensor(damageGrad.mijVECnkl(loadingGrad));
-		Tensor deltaL = new Tensor(hardSoft.nmDOTnmijkl(delta));
-		tangentOperator = new Tensor(secantOperator.add2(deltaL));
-		r = am.reduceToMatrix(tangentOperator);
-		// IMatrix rt = new IMatrix(r);
-		// rt.transpose();
-		// r.add(rt);
-		// r.scale(0.5);
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    // int jact = (Integer)cv.get(MLFICMBiDissipativeDamageModelFilter.J_ACT);
+    IMatrix r;
+    // if(jact!=0){
+    Tensor tangentOperator;
+    Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv));
+    Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
+    Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
+    Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv);
+    Tensor delta = new Tensor(damageGrad.mijVECnkl(loadingGrad));
+    Tensor deltaL = new Tensor(hardSoft.nmDOTnmijkl(delta));
+    tangentOperator = new Tensor(secantOperator.add2(deltaL));
+    r = am.reduceToMatrix(tangentOperator);
+    // IMatrix rt = new IMatrix(r);
+    // rt.transpose();
+    // r.add(rt);
+    // r.scale(0.5);
 
-		// IMatrix aux =
-		// am.reduceToMatrix(((MLFICMBiDissipativeDamageModelFilter)this.getFilter()).getTangentOperator(am,
-		// mat, cv));
-		// IMatrix rt1 = new IMatrix(aux);
-		// rt1.transpose();
-		// aux.add(rt1);
-		// aux.scale(0.5);
-		// r = aux;
+    // IMatrix aux =
+    // am.reduceToMatrix(((MLFICMBiDissipativeDamageModelFilter)this.getFilter()).getTangentOperator(am,
+    // mat, cv));
+    // IMatrix rt1 = new IMatrix(aux);
+    // rt1.transpose();
+    // aux.add(rt1);
+    // aux.scale(0.5);
+    // r = aux;
 
-		// }else{
-		// Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv));
-		// r = am.reduceToMatrix(secantOperator);
-		// }
+    // }else{
+    // Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am,
+    // mat, cv));
+    // r = am.reduceToMatrix(secantOperator);
+    // }
 
-		return r;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
-		Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
-		IVector stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-		return stress;
-	}
+    return r;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void check(AnalysisModel am) throws AnalysisModelNotValid {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) throws Exception {
+    this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
+    Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
+    IVector stress = am.getActiveDualInternalVariablesVector(s.getTensor());
+    return stress;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void check(Material mat) throws MaterialNotValid {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void check(AnalysisModel am) throws AnalysisModelNotValid {
+    throw new UnsupportedOperationException("This is not a valid parameter!");
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel am) {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void check(Material mat) throws MaterialNotValid {
+    throw new UnsupportedOperationException("This is not a valid parameter!");
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public boolean isCombinable(AnalysisModel am) {
+    throw new UnsupportedOperationException("This is not a valid parameter!");
+  }
 
 }

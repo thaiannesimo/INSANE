@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel.returnmapping;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -37,111 +38,108 @@ import java.util.HashMap;
 
 /**
  * This class represents Cutting Plane algorithm.
+ * 
  * @author Danilo Bento Oliveira
  * @since 07/04/2015
  */
 public class CuttingPlane extends ReturnMappingAlgorithm {
-	
-	/** The tolerance used to verify plastification. */
-	
-	private final double tol = 0.00000001;
-	/** The number maximum of iteractions. */
-	private final int maxIte = 1000;
-	private boolean conv = false;
 
-	
-	/** Constructs this Return Mapping Algorithm. */
+  /** The tolerance used to verify plastification. */
 
-	public CuttingPlane() {
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {
-		// Simo and Hughes "Cutting Plane" Algorithm p�g. 149.
-		Tensor totalStrain = new Tensor(2);
-		totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
+  private final double tol = 0.00000001;
+  /** The number maximum of iteractions. */
+  private final int maxIte = 1000;
+  private boolean conv = false;
 
-		// 1. - Initializing the variables
-		int k = 0;
-		Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
-		IVector alpha = new IVector((IVector) previous.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
-		double dGamma = 0.0;
-		IVector q = null;
+  /** Constructs this Return Mapping Algorithm. */
 
-		do {
-			// 2. - Compute stresses, hardening moduli, and yield function
-			Tensor elasticStrain = totalStrain.sub3(plasticStrain);
-			Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
-			Tensor sigma = elasticTensor.ijklDOTkl(elasticStrain);
-			cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
-			// computing hardening law
-			q = filter.getInternalVariables(am, mat, alpha, cv);
-			cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
-			// computing the yielding condition
-			double f = filter.getLoadingFunction(am, mat, cv, previous);
-			// select the correct return in Drucker-Prager Model
-			filter.getApex(am, mat, cv);
-			// checking the convergence of the process
-			if (k == 0 && f <= tol) {
-				conv = true;
-				break;
-			} 
-			if (k > 0 && Math.abs(f) <= tol) {
-				break;
-			} else {
-				conv = false;
-			}
-			if (k > maxIte) {
-				conv = false;
-				throw new ReturnNotAchieved("Cutting-Plane");
-			}
-			
-		// 3. Compute increment to plastic consistency parameter
-		IMatrix d = filter.getModuliTangentConsistent(am, mat, cv, previous);	
-		IMatrix compliance = am.getDualInternalVariablesOperator(mat.getPs());
-		IVector yieldGradStress = filter.getYieldGradStress(am, mat, cv, previous);
-		IVector yieldGradInternalVar = filter.getYieldGradInternalVar(am, mat, cv, previous);
-		double aux1 = yieldGradStress.dot(compliance.mul(yieldGradStress));
-		double aux2 = yieldGradInternalVar.dot(d.mul(yieldGradInternalVar));
-		double d2Gamma = f / (aux1 + aux2);
-		IVector aux3 = yieldGradStress.scale2(d2Gamma);
-		IVector aux4 = new IVector(1);
-		aux4.setElement(0, d2Gamma);
+  public CuttingPlane() {
+  }
 
+  /** {@inheritDoc} */
+  @Override
+  public void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, AnalysisModel am,
+      Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {
+    // Simo and Hughes "Cutting Plane" Algorithm p�g. 149.
+    Tensor totalStrain = new Tensor(2);
+    totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
 
-		// 4. Update state variables and consistency parameter
-		Tensor plasticStrainsINC = filter.getPlasticStrainsIncrements(aux3, am);
-		plasticStrain = plasticStrain.add2(plasticStrainsINC);
-		cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
+    // 1. - Initializing the variables
+    int k = 0;
+    Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
+    IVector alpha = new IVector((IVector) previous.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
+    double dGamma = 0.0;
+    IVector q = null;
 
-		//IVector internalVariablesINC = filter.getInternalVariblesIncrements(aux4, am);
-		//IVector internalVariablesINC = filter.getInternalVariblesIncrements(aux4, am);
-		//alpha = alpha.add2(internalVariablesINC);
-		alpha = alpha.add2(aux4);
-		cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
+    do {
+      // 2. - Compute stresses, hardening moduli, and yield function
+      Tensor elasticStrain = totalStrain.sub3(plasticStrain);
+      Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
+      Tensor sigma = elasticTensor.ijklDOTkl(elasticStrain);
+      cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
+      // computing hardening law
+      q = filter.getInternalVariables(am, mat, alpha, cv);
+      cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
+      // computing the yielding condition
+      double f = filter.getLoadingFunction(am, mat, cv, previous);
+      // select the correct return in Drucker-Prager Model
+      filter.getApex(am, mat, cv);
+      // checking the convergence of the process
+      if (k == 0 && f <= tol) {
+        conv = true;
+        break;
+      }
+      if (k > 0 && Math.abs(f) <= tol) {
+        break;
+      } else {
+        conv = false;
+      }
+      if (k > maxIte) {
+        conv = false;
+        throw new ReturnNotAchieved("Cutting-Plane");
+      }
 
+      // 3. Compute increment to plastic consistency parameter
+      IMatrix d = filter.getModuliTangentConsistent(am, mat, cv, previous);
+      IMatrix compliance = am.getDualInternalVariablesOperator(mat.getPs());
+      IVector yieldGradStress = filter.getYieldGradStress(am, mat, cv, previous);
+      IVector yieldGradInternalVar = filter.getYieldGradInternalVar(am, mat, cv, previous);
+      double aux1 = yieldGradStress.dot(compliance.mul(yieldGradStress));
+      double aux2 = yieldGradInternalVar.dot(d.mul(yieldGradInternalVar));
+      double d2Gamma = f / (aux1 + aux2);
+      IVector aux3 = yieldGradStress.scale2(d2Gamma);
+      IVector aux4 = new IVector(1);
+      aux4.setElement(0, d2Gamma);
 
-		dGamma += d2Gamma;
-		cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, dGamma);
+      // 4. Update state variables and consistency parameter
+      Tensor plasticStrainsINC = filter.getPlasticStrainsIncrements(aux3, am);
+      plasticStrain = plasticStrain.add2(plasticStrainsINC);
+      cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 
-		k++;
-		} while (!conv);
+      // IVector internalVariablesINC =
+      // filter.getInternalVariblesIncrements(aux4, am);
+      // IVector internalVariablesINC =
+      // filter.getInternalVariblesIncrements(aux4, am);
+      // alpha = alpha.add2(internalVariablesINC);
+      alpha = alpha.add2(aux4);
+      cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
 
-		cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
-		cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
+      dGamma += d2Gamma;
+      cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, dGamma);
 
-		double[] intvar = new double[3];
-		intvar[0] = alpha.getElement(0);
-		intvar[1] = q.getElement(0);
-		intvar[2] = dGamma;
-		IVector aux = new IVector(intvar);
-		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
+      k++;
+    } while (!conv);
 
-				
-	} // end of "cutting plane" method
-	
+    cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
+    cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
+
+    double[] intvar = new double[3];
+    intvar[0] = alpha.getElement(0);
+    intvar[1] = q.getElement(0);
+    intvar[2] = dGamma;
+    IVector aux = new IVector(intvar);
+    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
+
+  } // end of "cutting plane" method
+
 }
-
-
-

@@ -44,58 +44,59 @@ import java.util.HashMap;
  */
 public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs one null ThermodynamicEquivalentStrain for Constitutive Model based in Equivalent Strains.
-	 */
-	public ThermodynamicVDEquivStrain() {
-	}
+  /**
+   * Constructs one null ThermodynamicEquivalentStrain for Constitutive Model
+   * based in Equivalent Strains.
+   */
+  public ThermodynamicVDEquivStrain() {
+  }
 
-	/** {@inheritDoc} */
-	public double getEquivalentStrain(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
-		double e = mat.getMaterialValues(Material.ELASTICITY);
-		double v = mat.getMaterialValues(Material.POISSON);
-		AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
-		double kMIC = analysisModel.getLamesFirstParameter(e, v);
-		double gMIC = analysisModel.getLamesSecondParameter(e, v);
+  /** {@inheritDoc} */
+  public double getEquivalentStrain(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
+    double e = mat.getMaterialValues(Material.ELASTICITY);
+    double v = mat.getMaterialValues(Material.POISSON);
+    AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
+    double kMIC = analysisModel.getLamesFirstParameter(e, v);
+    double gMIC = analysisModel.getLamesSecondParameter(e, v);
 
-		double eV = splitStrain.getElement(0);
-		double aux0 = (1.5 * kMIC * eV * eV);
-		Tensor eD = new Tensor(1);
-		eD.setValue(1, splitStrain.getElement(1));
-		eD.setValue(2, splitStrain.getElement(2));
-		eD.setValue(3, splitStrain.getElement(3));
-		double tEd = (eD.iDOTi(eD)).getValue();
-		double aux1 = (3.0 * gMIC * tEd);
-		double aux2 = (aux0 + aux1);
-		return aux2;
-	}
+    double eV = splitStrain.getElement(0);
+    double aux0 = (1.5 * kMIC * eV * eV);
+    Tensor eD = new Tensor(1);
+    eD.setValue(1, splitStrain.getElement(1));
+    eD.setValue(2, splitStrain.getElement(2));
+    eD.setValue(3, splitStrain.getElement(3));
+    double tEd = (eD.iDOTi(eD)).getValue();
+    double aux1 = (3.0 * gMIC * tEd);
+    double aux2 = (aux0 + aux1);
+    return aux2;
+  }
 
-	/** {@inheritDoc} */
-	public double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
-		double e = mat.getMaterialValues(Material.ELASTICITY);
-		double v = mat.getMaterialValues(Material.POISSON);
-		AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
-		double kMIC = analysisModel.getLamesFirstParameter(e, v);
+  /** {@inheritDoc} */
+  public double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
+    double e = mat.getMaterialValues(Material.ELASTICITY);
+    double v = mat.getMaterialValues(Material.POISSON);
+    AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
+    double kMIC = analysisModel.getLamesFirstParameter(e, v);
 
-		double eV = splitStrain.getElement(0);
-		double aux0 = (3.0 * kMIC * eV);
-		return aux0;
-	}
+    double eV = splitStrain.getElement(0);
+    double aux0 = (3.0 * kMIC * eV);
+    return aux0;
+  }
 
-	/** {@inheritDoc} */
-	public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
-		double e = mat.getMaterialValues(Material.ELASTICITY);
-		double v = mat.getMaterialValues(Material.POISSON);
-		AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
-		double gMIC = analysisModel.getLamesSecondParameter(e, v);
+  /** {@inheritDoc} */
+  public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
+    double e = mat.getMaterialValues(Material.ELASTICITY);
+    double v = mat.getMaterialValues(Material.POISSON);
+    AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
+    double gMIC = analysisModel.getLamesSecondParameter(e, v);
 
-		Tensor eD = new Tensor(1);
-		eD.setValue(1, splitStrain.getElement(1));
-		eD.setValue(2, splitStrain.getElement(2));
-		eD.setValue(3, splitStrain.getElement(3));
-		Tensor aux0 = eD.scale(6.0 * gMIC);
-		return aux0;
-	}
+    Tensor eD = new Tensor(1);
+    eD.setValue(1, splitStrain.getElement(1));
+    eD.setValue(2, splitStrain.getElement(2));
+    eD.setValue(3, splitStrain.getElement(3));
+    Tensor aux0 = eD.scale(6.0 * gMIC);
+    return aux0;
+  }
 }

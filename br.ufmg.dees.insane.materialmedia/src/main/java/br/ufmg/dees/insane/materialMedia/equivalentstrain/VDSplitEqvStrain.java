@@ -42,31 +42,31 @@ import java.util.HashMap;
  */
 public abstract class VDSplitEqvStrain extends EquivalentStrain implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs one null VDSplitEqvStrain.
-	 */
-	public VDSplitEqvStrain() {
-	}
+  /**
+   * Constructs one null VDSplitEqvStrain.
+   */
+  public VDSplitEqvStrain() {
+  }
 
-	/**
-	 * This method return the derived of Equivalent Strain in relation the Ev.
-	 * 
-	 * @param splitStrain The Strain IVector.
-	 * @param mat The material.
-  	 * @param cv The Constitutive Variables.
-	 * @return The derived of Equivalent Strain in relation the Ev.
-	 */
-	public abstract double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv);
+  /**
+   * This method return the derived of Equivalent Strain in relation the Ev.
+   * 
+   * @param splitStrain The Strain IVector.
+   * @param mat The material.
+   * @param cv The Constitutive Variables.
+   * @return The derived of Equivalent Strain in relation the Ev.
+   */
+  public abstract double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv);
 
-	/**
-	 * This method return the derived of Equivalent Strain in relation the Ed.
-	 * 
-	 * @param splitStrain The Strain IVector.
-	 * @param mat The material.
- 	 * @param cv The Constitutive Variables.
-	 * @return The derived of Equivalent Strain in relation the Ed.
-	 */
-	public abstract Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv);
+  /**
+   * This method return the derived of Equivalent Strain in relation the Ed.
+   * 
+   * @param splitStrain The Strain IVector.
+   * @param mat The material.
+   * @param cv The Constitutive Variables.
+   * @return The derived of Equivalent Strain in relation the Ed.
+   */
+  public abstract Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv);
 }

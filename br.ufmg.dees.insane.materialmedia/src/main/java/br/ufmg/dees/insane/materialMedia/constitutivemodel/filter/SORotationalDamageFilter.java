@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -42,148 +43,151 @@ import java.util.HashMap;
 
 /**
  * This class represents a seared constitutive model.
+ * 
  * @author Samuel Silva Penna
  * @since 12/06/2008
  */
 public class SORotationalDamageFilter extends ConstitutiveModelFilter implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** Constructs this Constitutive Model. */
-	public SORotationalDamageFilter() {
+  /** Constructs this Constitutive Model. */
+  public SORotationalDamageFilter() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public IMatrix getConstitutiveMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+  /** {@inheritDoc} */
+  public IMatrix getConstitutiveMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-		if (am instanceof PlaneStress) {
-			return getEPTSecantMatrix(am, mat, cv);
-		}
-		if (am instanceof PlaneStrain) {
-			return null;
-		}
-		if (am instanceof Axisymmetric) {
-			return null;
-		}
-		if (am instanceof Solid) {
-			return null;
-		}
-		
-		return null;
-	}
-	
-	/** {@inheritDoc} */
-	public IMatrix getTangetOperatorMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    if (am instanceof PlaneStress) {
+      return getEPTSecantMatrix(am, mat, cv);
+    }
+    if (am instanceof PlaneStrain) {
+      return null;
+    }
+    if (am instanceof Axisymmetric) {
+      return null;
+    }
+    if (am instanceof Solid) {
+      return null;
+    }
 
-		if (am instanceof PlaneStress) {
-			return getEPTTangetOperator(am, mat, cv);
-		}
-		if (am instanceof PlaneStrain) {
-			return null;
-		}
-		if (am instanceof Axisymmetric) {
-			return null;
-		}
-		if (am instanceof Solid) {
-			return null;
-		}
-		
-		return null;
-	}
-	
-	
-	/**
-	 * The constitutive matrix.
-	 * @param am Analysis model.
-	 * @param mat material.
-	 * @param cv constitutive variables.
-	 * @return the constitutive matrix.
-	 */
-	public IMatrix getEPTSecantMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		IMatrix material = ((ExponentialDamage) mat).getPs();
-		double w = (Double) cv.get(ScalarDamageConstitutiveModel.SDAMAGE);
+    return null;
+  }
 
-		IMatrix d = new IMatrix(3, 3);
+  /** {@inheritDoc} */
+  public IMatrix getTangetOperatorMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-		double e0 = material.getElement(0, 0);
-		double v = material.getElement(0, 1);
-		
-		double e1 = (1.0 - w) * material.getElement(0, 0);
-		double vxy = material.getElement(0, 1);
+    if (am instanceof PlaneStress) {
+      return getEPTTangetOperator(am, mat, cv);
+    }
+    if (am instanceof PlaneStrain) {
+      return null;
+    }
+    if (am instanceof Axisymmetric) {
+      return null;
+    }
+    if (am instanceof Solid) {
+      return null;
+    }
 
-		double vyx = material.getElement(1, 0);
-		double e2 =  material.getElement(1, 1);
+    return null;
+  }
 
-		double k = 1.0 / (1.0 - (1.0 - w) * vxy * vyx);
+  /**
+   * The constitutive matrix.
+   * 
+   * @param am Analysis model.
+   * @param mat material.
+   * @param cv constitutive variables.
+   * @return the constitutive matrix.
+   */
+  public IMatrix getEPTSecantMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    IMatrix material = ((ExponentialDamage) mat).getPs();
+    double w = (Double) cv.get(ScalarDamageConstitutiveModel.SDAMAGE);
 
-		double gxy = (e2 * e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
-		double bth = mat.getMaterialValues(ExponentialDamage.BTH);
-		double g = e0 / (2 * (1.0 + v));
-		if (gxy < bth * g) {
-			gxy = g * bth;
-		}
-		
-		d.setElement(0, 0, k * e1);
-		d.setElement(0, 1, k * vxy * e1);
-		d.setElement(0, 2, 0.0);
-		d.setElement(1, 0, k * vyx * e1);
-		d.setElement(1, 1, k * e2);
-		d.setElement(1, 2, 0.0);
-		d.setElement(2, 0, 0.0);
-		d.setElement(2, 1, 0.0);
-		d.setElement(2, 2, gxy);
-		return d;
-	}
+    IMatrix d = new IMatrix(3, 3);
 
-	/**
-	 * The constitutive matrix.
-	 * @param am Analysis model.
-	 * @param mat material.
-	 * @param cv constitutive variables.
-	 * @return the constitutive matrix.
-	 */
-	public IMatrix getEPTTangetOperator(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		IMatrix material = ((ExponentialDamage) mat).getPs();
-		double enn = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(0, 0);
-		double ess = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(1, 1);
-		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
-		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
-		double dwdk = (Double) cv.get(ScalarDamageConstitutiveModel.TDAMAGE);
-		double w = (Double) cv.get(ScalarDamageConstitutiveModel.SDAMAGE);
+    double e0 = material.getElement(0, 0);
+    double v = material.getElement(0, 1);
 
-		double e1 = (1.0 - w) * material.getElement(0, 0);
-		double e2 = material.getElement(1, 1);
-		double gxy = (e2 * e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
+    double e1 = (1.0 - w) * material.getElement(0, 0);
+    double vxy = material.getElement(0, 1);
 
-		double bth = mat.getMaterialValues(ExponentialDamage.BTH);
-		double g = e0 / (2.0 * (1.0 + v));
-		if (gxy < bth * g) {
-			gxy = g * bth;
-		}
+    double vyx = material.getElement(1, 0);
+    double e2 = material.getElement(1, 1);
 
-		double dkde = 1.0;
-		if (((Boolean) cv.get("IS_LOADING")).booleanValue()) {
-			dkde = 0.0;
-		}
+    double k = 1.0 / (1.0 - (1.0 - w) * vxy * vyx);
 
-		IMatrix dCS = getEPTSecantMatrix(am, mat, cv);
-		IVector res = dCS.mul(am.getActiveInternalVariablesVector(((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS))));
+    double gxy = (e2 * e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
+    double bth = mat.getMaterialValues(ExponentialDamage.BTH);
+    double g = e0 / (2 * (1.0 + v));
+    if (gxy < bth * g) {
+      gxy = g * bth;
+    }
 
-		double d11 = dwdk * dkde * e0 * (enn + v * ess) / Math.pow((1.0 - (1.0 - w) * v * v), 2);
-		double d33 = 0.0;
-		if ((enn - ess) != 0.0) {
-			d33 = (-1.0) * (res.getElement(0) - res.getElement(1)) / (2.0 * (enn - ess));
-		}
+    d.setElement(0, 0, k * e1);
+    d.setElement(0, 1, k * vxy * e1);
+    d.setElement(0, 2, 0.0);
+    d.setElement(1, 0, k * vyx * e1);
+    d.setElement(1, 1, k * e2);
+    d.setElement(1, 2, 0.0);
+    d.setElement(2, 0, 0.0);
+    d.setElement(2, 1, 0.0);
+    d.setElement(2, 2, gxy);
+    return d;
+  }
 
-		double[][] aux = new double[3][3];
-		IMatrix deltaD = new IMatrix(aux);
-		deltaD.setZero();
-		deltaD.setElement(0, 0, d11);
-		deltaD.setElement(1, 0, v * d11);
-		deltaD.setElement(2, 2, v * d33);
-		deltaD.scale(-1.0);
+  /**
+   * The constitutive matrix.
+   * 
+   * @param am Analysis model.
+   * @param mat material.
+   * @param cv constitutive variables.
+   * @return the constitutive matrix.
+   */
+  public IMatrix getEPTTangetOperator(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    IMatrix material = ((ExponentialDamage) mat).getPs();
+    double enn = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(0, 0);
+    double ess = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(1, 1);
+    double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+    double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
+    double dwdk = (Double) cv.get(ScalarDamageConstitutiveModel.TDAMAGE);
+    double w = (Double) cv.get(ScalarDamageConstitutiveModel.SDAMAGE);
 
-		return deltaD;
-	}
+    double e1 = (1.0 - w) * material.getElement(0, 0);
+    double e2 = material.getElement(1, 1);
+    double gxy = (e2 * e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
+
+    double bth = mat.getMaterialValues(ExponentialDamage.BTH);
+    double g = e0 / (2.0 * (1.0 + v));
+    if (gxy < bth * g) {
+      gxy = g * bth;
+    }
+
+    double dkde = 1.0;
+    if (((Boolean) cv.get("IS_LOADING")).booleanValue()) {
+      dkde = 0.0;
+    }
+
+    IMatrix dCS = getEPTSecantMatrix(am, mat, cv);
+    IVector res = dCS
+        .mul(am.getActiveInternalVariablesVector(((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS))));
+
+    double d11 = dwdk * dkde * e0 * (enn + v * ess) / Math.pow((1.0 - (1.0 - w) * v * v), 2);
+    double d33 = 0.0;
+    if ((enn - ess) != 0.0) {
+      d33 = (-1.0) * (res.getElement(0) - res.getElement(1)) / (2.0 * (enn - ess));
+    }
+
+    double[][] aux = new double[3][3];
+    IMatrix deltaD = new IMatrix(aux);
+    deltaD.setZero();
+    deltaD.setElement(0, 0, d11);
+    deltaD.setElement(1, 0, v * d11);
+    deltaD.setElement(2, 2, v * d33);
+    deltaD.scale(-1.0);
+
+    return deltaD;
+  }
 }

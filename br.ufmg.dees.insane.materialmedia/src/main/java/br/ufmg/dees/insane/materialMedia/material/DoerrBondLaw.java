@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material;
 
 import java.io.Serializable;
@@ -38,217 +39,212 @@ import java.io.Serializable;
 
 public class DoerrBondLaw implements BondLaw, Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
+  private double alfa1 = 0.001;
 
-	private double alfa1 = 0.001;
+  private double alfa2 = 0.003;
 
-	private double alfa2 = 0.003;
+  private double alfa3 = 0.011;
 
-	private double alfa3 = 0.011;
+  private double alfa4 = 0.4;
 
-	private double alfa4 = 0.4;
+  private double alfa;
 
-	private double alfa;
+  private double fct = 13500;
 
-	private double fct = 13500;
+  private double sf = 5000;
 
-	private double sf = 5000;
+  private String label = "";
 
-	private String label = "";
+  /**
+   * Constructor without parameters.
+   */
+  public DoerrBondLaw() {
+    this.setLabel("DoerrBondLaw");
+    alfa = alfa1 * alfa2 * alfa3 * alfa4;
+  }
 
-	/**
-	 * Constructor without parameters.
-	 */
-	public DoerrBondLaw() {
-		this.setLabel("DoerrBondLaw");
-		alfa = alfa1 * alfa2 * alfa3 * alfa4;
-	}
+  /**
+   * Constructor with parameters.
+   * 
+   * @param alfa1 alfa1
+   * @param alfa2 alfa2
+   * @param alfa3 alfa3
+   * @param alfa4 alfa4
+   * @param sf sf
+   * @param fct fct
+   */
+  public DoerrBondLaw(double alfa1, double alfa2, double alfa3, double alfa4, double sf, double fct) {
+    this.setLabel("DoerrBondLaw");
+    this.alfa1 = alfa1;
+    this.alfa2 = alfa2;
+    this.alfa3 = alfa3;
+    this.alfa4 = alfa4;
+    this.sf = sf;
+    this.fct = fct;
+    alfa = alfa1 * alfa2 * alfa3 * alfa4;
 
-	/**
-	 * Constructor with parameters.
-	 * 
-	 * @param alfa1 alfa1
-	 * @param alfa2 alfa2
-	 * @param alfa3 alfa3
-	 * @param alfa4 alfa4
-	 * @param sf sf
-	 * @param fct fct
-	 */
-	public DoerrBondLaw(double alfa1, double alfa2, double alfa3, double alfa4, double sf, double fct) {
-		this.setLabel("DoerrBondLaw");
-		this.alfa1 = alfa1;
-		this.alfa2 = alfa2;
-		this.alfa3 = alfa3;
-		this.alfa4 = alfa4;
-		this.sf = sf;
-		this.fct = fct;
-		alfa = alfa1 * alfa2 * alfa3 * alfa4;
-		
-	}
+  }
 
-	/**
-	 * @return the alfa1
-	 */
-	public double getAlfa1() {
-		return alfa1;
-	}
+  /**
+   * @return the alfa1
+   */
+  public double getAlfa1() {
+    return alfa1;
+  }
 
-	/**
-	 * @param alfa1 the alfa1 to set
-	 */
-	public void setAlfa1(double alfa1) {
-		this.alfa1 = alfa1;
-	}
+  /**
+   * @param alfa1 the alfa1 to set
+   */
+  public void setAlfa1(double alfa1) {
+    this.alfa1 = alfa1;
+  }
 
-	/**
-	 * @return the alfa2
-	 */
-	public double getAlfa2() {
-		return alfa2;
-	}
+  /**
+   * @return the alfa2
+   */
+  public double getAlfa2() {
+    return alfa2;
+  }
 
-	/**
-	 * @param alfa2 the alfa2 to set
-	 */
-	public void setAlfa2(double alfa2) {
-		this.alfa2 = alfa2;
-	}
+  /**
+   * @param alfa2 the alfa2 to set
+   */
+  public void setAlfa2(double alfa2) {
+    this.alfa2 = alfa2;
+  }
 
-	/**
-	 * @return the alfa3
-	 */
-	public double getAlfa3() {
-		return alfa3;
-	}
+  /**
+   * @return the alfa3
+   */
+  public double getAlfa3() {
+    return alfa3;
+  }
 
-	/**
-	 * @param alfa3 the alfa3 to set
-	 */
-	public void setAlfa3(double alfa3) {
-		this.alfa3 = alfa3;
-	}
+  /**
+   * @param alfa3 the alfa3 to set
+   */
+  public void setAlfa3(double alfa3) {
+    this.alfa3 = alfa3;
+  }
 
-	/**
-	 * @return the alfa4
-	 */
-	public double getAlfa4() {
-		return alfa4;
-	}
+  /**
+   * @return the alfa4
+   */
+  public double getAlfa4() {
+    return alfa4;
+  }
 
-	/**
-	 * @param alfa4 the alfa4 to set
-	 */
-	public void setAlfa4(double alfa4) {
-		this.alfa4 = alfa4;
-	}
+  /**
+   * @param alfa4 the alfa4 to set
+   */
+  public void setAlfa4(double alfa4) {
+    this.alfa4 = alfa4;
+  }
 
-	/**
-	 * @return the alfa
-	 */
-	public double getAlfa() {
-		return alfa;
-	}
+  /**
+   * @return the alfa
+   */
+  public double getAlfa() {
+    return alfa;
+  }
 
-	/**
-	 * @return the fct
-	 */
-	public double getFct() {
-		return fct;
-	}
+  /**
+   * @return the fct
+   */
+  public double getFct() {
+    return fct;
+  }
 
-	/**
-	 * @param fct the tmax to set
-	 */
-	public void setFct(double fct) {
-		this.fct = fct;
-	}
+  /**
+   * @param fct the tmax to set
+   */
+  public void setFct(double fct) {
+    this.fct = fct;
+  }
 
-	/**
-	 * @return the sf
-	 */
-	public double getSf() {
-		return sf;
-	}
+  /**
+   * @return the sf
+   */
+  public double getSf() {
+    return sf;
+  }
 
-	/**
-	 * @param sf the sf to set
-	 */
-	public void setSf(double sf) {
-		this.sf = sf;
-	}
+  /**
+   * @param sf the sf to set
+   */
+  public void setSf(double sf) {
+    this.sf = sf;
+  }
 
-	/**
-	 * @return the label
-	 */
-	public String getLabel() {
-		return label;
-	}
+  /**
+   * @return the label
+   */
+  public String getLabel() {
+    return label;
+  }
 
-	/**
-	 * @param label the label to set
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+  /**
+   * @param label the label to set
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-	/**
-	 * Returns the value of tangent modulus for a given slip.
-	 * 
-	 * @param slip slip
-	 * @return Tangent modulus
-	 */
-	public double getTangentModulus(double slip) {
+  /**
+   * Returns the value of tangent modulus for a given slip.
+   * 
+   * @param slip slip
+   * @return Tangent modulus
+   */
+  public double getTangentModulus(double slip) {
 
-		double tm = 0;
-		double s = Math.abs(slip);
+    double tm = 0;
+    double s = Math.abs(slip);
 
-		if (s < sf) {
-			tm = alfa * fct
-					* (4.2 * Math.pow(s, 2) - 9 * s * sf + 5 * Math.pow(sf, 2))
-					/ Math.pow(sf, 3);
+    if (s < sf) {
+      tm = alfa * fct * (4.2 * Math.pow(s, 2) - 9 * s * sf + 5 * Math.pow(sf, 2)) / Math.pow(sf, 3);
 
-		} else {
-			tm = 0.000000000000000000000000001;
-		}
-		return tm;
-	}
+    } else {
+      tm = 0.000000000000000000000000001;
+    }
+    return tm;
+  }
 
-	/**
-	 * Returns the value of secant modulus for a given slip.
-	 * 
-	 * @param slip Slip
-	 * @return Secant modulus
-	 */
-	public double getSecantModulus(double slip) {
+  /**
+   * Returns the value of secant modulus for a given slip.
+   * 
+   * @param slip Slip
+   * @return Secant modulus
+   */
+  public double getSecantModulus(double slip) {
 
-		double s = Math.abs(slip);
-		if (s == 0.0) {
-			s = 0.000000000001;
-		}
+    double s = Math.abs(slip);
+    if (s == 0.0) {
+      s = 0.000000000001;
+    }
 
-		return (this.getStress(s) / s);
-	}
+    return (this.getStress(s) / s);
+  }
 
-	/**
-	 * Returns the value of stress for a given slip.
-	 * 
-	 * @param slip slip
-	 * @return stress
-	 */
+  /**
+   * Returns the value of stress for a given slip.
+   * 
+   * @param slip slip
+   * @return stress
+   */
 
-	public double getStress(double slip) {
-		double s = Math.abs(slip);
-		double stress = 0;
-		if (s < sf) {
-			stress = fct
-					* (alfa * (5 * (s / sf) - 4.5 * Math.pow((s / sf), 2) + 1.4 * Math
-							.pow(s / sf, 3)));
-		} else {
+  public double getStress(double slip) {
+    double s = Math.abs(slip);
+    double stress = 0;
+    if (s < sf) {
+      stress = fct * (alfa * (5 * (s / sf) - 4.5 * Math.pow((s / sf), 2) + 1.4 * Math.pow(s / sf, 3)));
+    } else {
 
-			stress = 0.9 * alfa;
-		}
+      stress = 0.9 * alfa;
+    }
 
-		return stress;
-	}
+    return stress;
+  }
 }

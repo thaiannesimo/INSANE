@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -34,26 +35,27 @@ import java.util.HashMap;
 
 /**
  * This class represents a unified constitutive model filter.
+ * 
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
 public class OrthotropicConstitutiveModelFilter extends MLFConstitutiveModelFilter implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** Constructs this Constitutive Model. */
-	public OrthotropicConstitutiveModelFilter() {
+  /** Constructs this Constitutive Model. */
+  public OrthotropicConstitutiveModelFilter() {
 
-	}
+  }
 
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return the secant tensor.
-	 */
-	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		return new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-	}
-	
+  /**
+   * @param am The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return the secant tensor.
+   */
+  public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    return new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
+  }
+
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -30,187 +31,196 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import java.io.Serializable;
 import java.util.HashMap;
 
-/** 
+/**
  * A class representing ConcreteSun1993.
+ * 
  * @author Marcos Fonseca, Flavio Fonseca, Jamile Fuina
  * @since 11/12/2005, last modified June 2008
  */
 public class ConcreteSun1993 extends Concrete implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** The zero value of this Material.*/
-	private static final double ZERO = 0.0001;
+  /** The zero value of this Material. */
+  private static final double ZERO = 0.0001;
 
-	
-	/**
-	 * Constructs a ConcreteSun1993 Material and sets its poisson to 0.2 
-	 * and its shear factor to 1.
-	 */
-	public ConcreteSun1993() {
-		this.setLabel("ConcreteSun1993");
-		this.setMaterialValues(new HashMap<String, Double>(4, 1));
-		this.setMaterialValues(Concrete.F_C, 0.0);
-		this.setMaterialValues(Material.POISSON, 0.2);
-		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
-	}
+  /**
+   * Constructs a ConcreteSun1993 Material and sets its poisson to 0.2 and its
+   * shear factor to 1.
+   */
+  public ConcreteSun1993() {
+    this.setLabel("ConcreteSun1993");
+    this.setMaterialValues(new HashMap<String, Double>(4, 1));
+    this.setMaterialValues(Concrete.F_C, 0.0);
+    this.setMaterialValues(Material.POISSON, 0.2);
+    this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
+  }
 
+  /**
+   * Constructs a ConcreteSun1993 Material and sets its keys.
+   * 
+   * @param fc fc
+   * @param ni ni
+   * @param shearfactor shearfactor
+   */
+  public ConcreteSun1993(double fc, double ni, double shearfactor) {
+    this.setLabel("ConcreteSun1993");
+    this.setMaterialValues(new HashMap<String, Double>(4, 1));
+    this.setMaterialValues(Concrete.F_C, fc);
+    this.setMaterialValues(Material.POISSON, ni);
+    this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
+  }
 
-	/**
-	 * Constructs a ConcreteSun1993 Material and sets its keys.
-	 * @param fc fc
-	 * @param ni ni
-	 * @param shearfactor shearfactor
-	 */
-	public ConcreteSun1993(double fc, double ni, double shearfactor) {
-		this.setLabel("ConcreteSun1993");
-		this.setMaterialValues(new HashMap<String, Double>(4, 1));
-		this.setMaterialValues(Concrete.F_C, fc);
-		this.setMaterialValues(Material.POISSON, ni);
-		this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
-	}	
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getPt() {
+    IMatrix pt = new IMatrix(6, 6);
+    pt.setElement(0, 0, 2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue()) / 0.0025);
+    pt.setElement(0, 1, this.getMaterialValues(Material.POISSON).doubleValue());
+    pt.setElement(0, 2, this.getMaterialValues(Material.POISSON).doubleValue());
+    pt.setElement(1, 0, this.getMaterialValues(Material.POISSON).doubleValue());
+    pt.setElement(1, 1, 2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue()) / 0.0025);
+    pt.setElement(1, 2, this.getMaterialValues(Material.POISSON).doubleValue());
+    pt.setElement(2, 0, this.getMaterialValues(Material.POISSON).doubleValue());
+    pt.setElement(2, 1, this.getMaterialValues(Material.POISSON).doubleValue());
+    pt.setElement(2, 2, 2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue()) / 0.0025);
+    pt.setElement(3, 3, (this.getMaterialValues(Concrete.F_C).doubleValue())
+        / (0.0025 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(4, 4, (this.getMaterialValues(Concrete.F_C).doubleValue())
+        / (0.0025 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(5, 5, (this.getMaterialValues(Concrete.F_C).doubleValue())
+        / (0.0025 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(3, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+    pt.setElement(3, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+    pt.setElement(4, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+    pt.setElement(4, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+    pt.setElement(5, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+    pt.setElement(5, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+    return pt;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPt() {
-		IMatrix pt = new IMatrix(6, 6);
-		pt.setElement(0, 0, 2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue()) / 0.0025);
-		pt.setElement(0, 1, this.getMaterialValues(Material.POISSON).doubleValue());
-		pt.setElement(0, 2, this.getMaterialValues(Material.POISSON).doubleValue());
-		pt.setElement(1, 0, this.getMaterialValues(Material.POISSON).doubleValue());
-		pt.setElement(1, 1, 2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue()) / 0.0025);
-		pt.setElement(1, 2, this.getMaterialValues(Material.POISSON).doubleValue());
-		pt.setElement(2, 0, this.getMaterialValues(Material.POISSON).doubleValue());
-		pt.setElement(2, 1, this.getMaterialValues(Material.POISSON).doubleValue());
-		pt.setElement(2, 2, 2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue()) / 0.0025);
-		pt.setElement(3, 3, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (0.0025 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-		pt.setElement(4, 4, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (0.0025 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-		pt.setElement(5, 5, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (0.0025 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-		pt.setElement(3, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		pt.setElement(3, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		pt.setElement(4, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		pt.setElement(4, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		pt.setElement(5, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		pt.setElement(5, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		return pt;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getPt(IMatrix e) {
+    IMatrix pt = new IMatrix(6, 6);
+    pt.setElement(0, 0, getPt(e.getElement(0, 0)));
+    pt.setElement(0, 1, this.getMaterialValues(Material.POISSON).doubleValue());
+    pt.setElement(0, 2, this.getMaterialValues(Material.POISSON).doubleValue());
+    pt.setElement(1, 0, this.getMaterialValues(Material.POISSON).doubleValue());
+    pt.setElement(1, 1, getPt(e.getElement(1, 1)));
+    pt.setElement(1, 2, this.getMaterialValues(Material.POISSON).doubleValue());
+    pt.setElement(2, 0, this.getMaterialValues(Material.POISSON).doubleValue());
+    pt.setElement(2, 1, this.getMaterialValues(Material.POISSON).doubleValue());
+    pt.setElement(2, 2, getPt(e.getElement(2, 2)));
+    pt.setElement(3, 3, (this.getMaterialValues(Concrete.F_C).doubleValue())
+        / (0.0025 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(4, 4, (this.getMaterialValues(Concrete.F_C).doubleValue())
+        / (0.0025 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(5, 5, (this.getMaterialValues(Concrete.F_C).doubleValue())
+        / (0.0025 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(3, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+    pt.setElement(3, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+    pt.setElement(4, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+    pt.setElement(4, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+    pt.setElement(5, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+    pt.setElement(5, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+    return pt;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPt(IMatrix e) {
-		IMatrix pt = new IMatrix(6, 6);
-		pt.setElement(0, 0, getPt(e.getElement(0, 0)));
-		pt.setElement(0, 1, this.getMaterialValues(Material.POISSON).doubleValue());
-		pt.setElement(0, 2, this.getMaterialValues(Material.POISSON).doubleValue());
-		pt.setElement(1, 0, this.getMaterialValues(Material.POISSON).doubleValue());
-		pt.setElement(1, 1, getPt(e.getElement(1, 1)));
-		pt.setElement(1, 2, this.getMaterialValues(Material.POISSON).doubleValue());
-		pt.setElement(2, 0, this.getMaterialValues(Material.POISSON).doubleValue());
-		pt.setElement(2, 1, this.getMaterialValues(Material.POISSON).doubleValue());
-		pt.setElement(2, 2, getPt(e.getElement(2, 2)));
-		pt.setElement(3, 3, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (0.0025 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-		pt.setElement(4, 4, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (0.0025 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-		pt.setElement(5, 5, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (0.0025 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-		pt.setElement(3, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		pt.setElement(3, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		pt.setElement(4, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		pt.setElement(4, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		pt.setElement(5, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		pt.setElement(5, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		return pt;
-	}
+  /**
+   * 
+   * @param e11 e11
+   * @return pt
+   */
+  private double getPt(double e11) {
+    double fc = this.getMaterialValues(Concrete.F_C).doubleValue();
+    double e0 = 2.0 * (fc / 0.0025);
+    double ft = 0.6 * Math.sqrt(fc);
+    double et = ft / e0;
+    double er = e0 * e11 / ft;
 
-	/**
-	 * 
-	 * @param e11 e11
-	 * @return pt
-	 */
-	private double getPt(double e11) {
-		double fc = this.getMaterialValues(Concrete.F_C).doubleValue();
-		double e0 = 2.0 * (fc / 0.0025);
-		double ft = 0.6 * Math.sqrt(fc);
-		double et = ft / e0;
-		double er = e0 * e11 / ft;
+    double x = 0;
+    if (e11 > 10 * et) {
+      x = ZERO;
+    }
+    if (e11 > et & e11 <= 10 * et) {
+      x = (-0.311 * (1.0 / et) + 0.0648 * er - 0.00423 * Math.pow(er, 2.0)) * ft;
+    }
+    if (e11 >= 0 & e11 <= et) {
+      x = e0;
+    }
+    if (e11 > -0.0025 & e11 < 0) {
+      x = e0 * (1.0 - (-e11 / .0025));
+    }
+    if (e11 <= -0.0025 & e11 >= -0.005) {
+      x = fc * -0.15;
+    }
+    if (e11 < -0.005) {
+      x = ZERO;
+    }
+    return x;
+  }
 
-		double x = 0;
-		if (e11 > 10 * et) {
-			x = ZERO;
-		}
-		if (e11 > et & e11 <= 10 * et) {
-			x = (-0.311 * (1.0 / et) + 0.0648 * er - 0.00423 * Math.pow(er, 2.0)) * ft;
-		}
-		if (e11 >= 0 & e11 <= et) {
-			x = e0;
-		}
-		if (e11 > -0.0025 & e11 < 0) {
-			x = e0 * (1.0 - (-e11 / .0025));
-		}
-		if (e11 <= -0.0025 & e11 >= -0.005) {
-			x = fc * -0.15;
-		}
-		if (e11 < -0.005) {
-			x = ZERO;
-		}
-		return x;
-	}	
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getPs(IMatrix e) {
+    IMatrix ps = new IMatrix(6, 6);
+    ps.setElement(0, 0, getPs(e.getElement(0, 0)));
+    ps.setElement(0, 1, this.getMaterialValues(Material.POISSON).doubleValue());
+    ps.setElement(0, 2, this.getMaterialValues(Material.POISSON).doubleValue());
+    ps.setElement(1, 0, this.getMaterialValues(Material.POISSON).doubleValue());
+    ps.setElement(1, 1, getPs(e.getElement(1, 1)));
+    ps.setElement(1, 2, this.getMaterialValues(Material.POISSON).doubleValue());
+    ps.setElement(2, 0, this.getMaterialValues(Material.POISSON).doubleValue());
+    ps.setElement(2, 1, this.getMaterialValues(Material.POISSON).doubleValue());
+    ps.setElement(2, 2, getPs(e.getElement(2, 2)));
+    ps.setElement(3, 3, (this.getMaterialValues(Concrete.F_C).doubleValue())
+        / (0.0025 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    ps.setElement(4, 4, (this.getMaterialValues(Concrete.F_C).doubleValue())
+        / (0.0025 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    ps.setElement(5, 5, (this.getMaterialValues(Concrete.F_C).doubleValue())
+        / (0.0025 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    ps.setElement(3, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+    ps.setElement(3, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+    ps.setElement(4, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+    ps.setElement(4, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+    ps.setElement(5, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+    ps.setElement(5, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
+    return ps;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPs(IMatrix e) {
-		IMatrix ps = new IMatrix(6, 6);
-		ps.setElement(0, 0, getPs(e.getElement(0, 0)));
-		ps.setElement(0, 1, this.getMaterialValues(Material.POISSON).doubleValue());
-		ps.setElement(0, 2, this.getMaterialValues(Material.POISSON).doubleValue());
-		ps.setElement(1, 0, this.getMaterialValues(Material.POISSON).doubleValue());
-		ps.setElement(1, 1, getPs(e.getElement(1, 1)));
-		ps.setElement(1, 2, this.getMaterialValues(Material.POISSON).doubleValue());
-		ps.setElement(2, 0, this.getMaterialValues(Material.POISSON).doubleValue());
-		ps.setElement(2, 1, this.getMaterialValues(Material.POISSON).doubleValue());
-		ps.setElement(2, 2, getPs(e.getElement(2, 2)));
-		ps.setElement(3, 3, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (0.0025 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-		ps.setElement(4, 4, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (0.0025 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-		ps.setElement(5, 5, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (0.0025 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-		ps.setElement(3, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		ps.setElement(3, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		ps.setElement(4, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		ps.setElement(4, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		ps.setElement(5, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		ps.setElement(5, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		return ps;
-	}
+  /**
+   * 
+   * @param e11 e11
+   * @return ps
+   */
+  private double getPs(double e11) {
+    double fc = this.getMaterialValues(Concrete.F_C).doubleValue();
+    double e0 = 2.0 * (fc / 0.0025);
+    double ft = 0.6 * Math.sqrt(fc);
+    double et = ft / e0;
+    double er = e0 * e11 / ft;
 
-	/**
-	 * 
-	 * @param e11 e11
-	 * @return ps
-	 */
-	private double getPs(double e11) {
-		double fc = this.getMaterialValues(Concrete.F_C).doubleValue();
-		double e0 = 2.0 * (fc / 0.0025);
-		double ft = 0.6 * Math.sqrt(fc);
-		double et = ft / e0;
-		double er = e0 * e11 / ft;
-
-		double x = 0;
-		if (e11 > 10 * et) {
-			x = ZERO;
-		}
-		if (e11 > et & e11 <= 10 * et) {
-			x = ft * (1.28 - 0.311 * (er) + 0.0324 * Math.pow(er, 2.0) - 0.00141 * Math.pow(er, 3.0)) / e11;
-		}
-		if (e11 >= 0 & e11 <= et) {
-			x = e0;
-		}
-		if (e11 > -0.0025 & e11 < 0) {
-			x = fc * ((2.0 * ((e11 / .0025)) + Math.pow((e11 / .0025), 2.0))) / e11;
-		}
-		if (e11 <= -0.0025 & e11 >= -0.005) {
-			x = fc * (-1 + 0.15 * ((e11 + 0.0025) / (-0.0025))) / e11;
-		}
-		if (e11 < -0.005) {
-			x = ZERO;
-		}
-		return x;
-	}		
+    double x = 0;
+    if (e11 > 10 * et) {
+      x = ZERO;
+    }
+    if (e11 > et & e11 <= 10 * et) {
+      x = ft * (1.28 - 0.311 * (er) + 0.0324 * Math.pow(er, 2.0) - 0.00141 * Math.pow(er, 3.0)) / e11;
+    }
+    if (e11 >= 0 & e11 <= et) {
+      x = e0;
+    }
+    if (e11 > -0.0025 & e11 < 0) {
+      x = fc * ((2.0 * ((e11 / .0025)) + Math.pow((e11 / .0025), 2.0))) / e11;
+    }
+    if (e11 <= -0.0025 & e11 >= -0.005) {
+      x = fc * (-1 + 0.15 * ((e11 + 0.0025) / (-0.0025))) / e11;
+    }
+    if (e11 < -0.005) {
+      x = ZERO;
+    }
+    return x;
+  }
 
 }

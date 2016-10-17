@@ -23,272 +23,278 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material.inelasticlaw;
 
 /**
  * A class representing constitutiveModel for moment curvature models.
+ * 
  * @author Leandro Mota Peres, Roque Pitangueira, Samuel Penna
  * @since September 2013
  */
 public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
 
-	private String label;
-	private double kappa0;
-	private double mr;
-	private double my;
-	private double mu;
-	private double cr;
-	private double cy;
-	private double cu;
-	private double mrn;
-	private double myn;
-	private double mun;
-	private double crn;
-	private double cyn;
-	private double cun;
+  private String label;
+  private double kappa0;
+  private double mr;
+  private double my;
+  private double mu;
+  private double cr;
+  private double cy;
+  private double cu;
+  private double mrn;
+  private double myn;
+  private double mun;
+  private double crn;
+  private double cyn;
+  private double cun;
 
-	/**
-	 * Returns the value of tangent modulus for a given slip.
-	 * 
-	 * @param c curvature
-	 * @return Tangent modulus
-	 */
-	public double getTangentModulus(double c) {
-		
-		double tangentModulus = 0.0;
+  /**
+   * Returns the value of tangent modulus for a given slip.
+   * 
+   * @param c curvature
+   * @return Tangent modulus
+   */
+  public double getTangentModulus(double c) {
 
-		if (c >= crn) {
-			tangentModulus = (mrn / crn);
-		} else if (c >= cyn) {
-			tangentModulus = ((myn - mrn) / (cyn - crn));
-		} else if (c >= cun) {
-			tangentModulus = ((mun - myn) / (cun - cyn));
-		} else if (c <= cr) {
-			tangentModulus = (mr / cr);
-		} else if (c <= cy) {
-			tangentModulus = ((my - mr) / (cy - cr));
-		} else {
-			tangentModulus = ((mu - my) / (cu - cy));
-		}
-		return tangentModulus;
-	}
+    double tangentModulus = 0.0;
 
-	/**
-	 * Returns the value of secant modulus for a given slip.
-	 * 
-	 * @param c curvature
-	 * @return Secant modulus
-	 */
-	public double getSecantModulus(double c) {
-		double secantModulus = 0.0;
-		if (c <= crn) {
-			secantModulus = (mrn / crn);
-		} else if (c <= cyn) {
-			secantModulus = (((myn - mrn) * c + mrn * cyn - myn * crn) / (cyn - crn)) / c;
-		} else if (c <= cun) {
-			secantModulus = (((mun - myn) * c + myn * cun - mun * cyn) / (cun - cyn)) / c;
-		} else if (c <= cr) {
-			secantModulus = (mr / cr);
-		} else if (c <= cy) {
-			secantModulus = (((my - mr) * c + mr * cy - my * cr) / (cy - cr)) / c;
-		} else {
-			secantModulus = (((mu - my) * c + my * cu - mu * cy) / (cu - cy)) / c;
-		}
-		return secantModulus;
-	}
+    if (c >= crn) {
+      tangentModulus = (mrn / crn);
+    } else if (c >= cyn) {
+      tangentModulus = ((myn - mrn) / (cyn - crn));
+    } else if (c >= cun) {
+      tangentModulus = ((mun - myn) / (cun - cyn));
+    } else if (c <= cr) {
+      tangentModulus = (mr / cr);
+    } else if (c <= cy) {
+      tangentModulus = ((my - mr) / (cy - cr));
+    } else {
+      tangentModulus = ((mu - my) / (cu - cy));
+    }
+    return tangentModulus;
+  }
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw#getLabel()
-	 * @return label
-	 */
-	public String getLabel() {
-		return label;
-	}
+  /**
+   * Returns the value of secant modulus for a given slip.
+   * 
+   * @param c curvature
+   * @return Secant modulus
+   */
+  public double getSecantModulus(double c) {
+    double secantModulus = 0.0;
+    if (c <= crn) {
+      secantModulus = (mrn / crn);
+    } else if (c <= cyn) {
+      secantModulus = (((myn - mrn) * c + mrn * cyn - myn * crn) / (cyn - crn)) / c;
+    } else if (c <= cun) {
+      secantModulus = (((mun - myn) * c + myn * cun - mun * cyn) / (cun - cyn)) / c;
+    } else if (c <= cr) {
+      secantModulus = (mr / cr);
+    } else if (c <= cy) {
+      secantModulus = (((my - mr) * c + mr * cy - my * cr) / (cy - cr)) / c;
+    } else {
+      secantModulus = (((mu - my) * c + my * cu - mu * cy) / (cu - cy)) / c;
+    }
+    return secantModulus;
+  }
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw#setLabel(java.lang.String)
-	 * @param label label
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+  /**
+   * (non-Javadoc).
+   * 
+   * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw#getLabel()
+   * @return label
+   */
+  public String getLabel() {
+    return label;
+  }
 
-	/** {@inheritDoc} */
-	public double getKappa0() {
-		return this.kappa0;
-	}
+  /**
+   * (non-Javadoc).
+   * 
+   * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw#setLabel(java.lang.String)
+   * @param label label
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-	/** {@inheritDoc} */
-	public void setKappa0(double kappa0) {
-		this.kappa0 = kappa0;	
-	}
-	
-	/**
-	 * @return mr.
-	 */
-	public double getMr() {
-		return mr;
-	}
+  /** {@inheritDoc} */
+  public double getKappa0() {
+    return this.kappa0;
+  }
 
-	/**
-	 * @param mr mr
-	 */
-	public void setMr(double mr) {
-		this.mr = mr;
-	}
+  /** {@inheritDoc} */
+  public void setKappa0(double kappa0) {
+    this.kappa0 = kappa0;
+  }
 
-	/**
-	 * @return my
-	 */
-	public double getMy() {
-		return my;
-	}
+  /**
+   * @return mr.
+   */
+  public double getMr() {
+    return mr;
+  }
 
-	/**
-	 * @param my my
-	 */
-	public void setMy(double my) {
-		this.my = my;
-	}
+  /**
+   * @param mr mr
+   */
+  public void setMr(double mr) {
+    this.mr = mr;
+  }
 
-	/**
-	 * @return mu
-	 */
-	public double getMu() {
-		return mu;
-	}
+  /**
+   * @return my
+   */
+  public double getMy() {
+    return my;
+  }
 
-	/**
-	 * @param mu mu
-	 */
-	public void setMu(double mu) {
-		this.mu = mu;
-	}
+  /**
+   * @param my my
+   */
+  public void setMy(double my) {
+    this.my = my;
+  }
 
-	/**
-	 * @return cr
-	 */
-	public double getCr() {
-		return cr;
-	}
+  /**
+   * @return mu
+   */
+  public double getMu() {
+    return mu;
+  }
 
-	/**
-	 * @param cr cr
-	 */
-	public void setCr(double cr) {
-		this.cr = cr;
-	}
+  /**
+   * @param mu mu
+   */
+  public void setMu(double mu) {
+    this.mu = mu;
+  }
 
-	/**
-	 * @return cy
-	 */
-	public double getCy() {
-		return cy;
-	}
+  /**
+   * @return cr
+   */
+  public double getCr() {
+    return cr;
+  }
 
-	/**
-	 * @param cy cy
-	 */
-	public void setCy(double cy) {
-		this.cy = cy;
-	}
+  /**
+   * @param cr cr
+   */
+  public void setCr(double cr) {
+    this.cr = cr;
+  }
 
-	/**
-	 * @return cu
-	 */
-	public double getCu() {
-		return cu;
-	}
+  /**
+   * @return cy
+   */
+  public double getCy() {
+    return cy;
+  }
 
-	/**
-	 * @param cu cu
-	 */
-	public void setCu(double cu) {
-		this.cu = cu;
-	}
+  /**
+   * @param cy cy
+   */
+  public void setCy(double cy) {
+    this.cy = cy;
+  }
 
-	/**
-	 * @return mrn
-	 */
-	public double getMrn() {
-		return mrn;
-	}
+  /**
+   * @return cu
+   */
+  public double getCu() {
+    return cu;
+  }
 
-	/**
-	 * @param mrn mrn
-	 */
-	public void setMrn(double mrn) {
-		this.mrn = mrn;
-	}
+  /**
+   * @param cu cu
+   */
+  public void setCu(double cu) {
+    this.cu = cu;
+  }
 
-	/**
-	 * @return myn
-	 */
-	public double getMyn() {
-		return myn;
-	}
+  /**
+   * @return mrn
+   */
+  public double getMrn() {
+    return mrn;
+  }
 
-	/**
-	 * @param myn myn
-	 */
-	public void setMyn(double myn) {
-		this.myn = myn;
-	}
+  /**
+   * @param mrn mrn
+   */
+  public void setMrn(double mrn) {
+    this.mrn = mrn;
+  }
 
-	/**
-	 * @return mun
-	 */
-	public double getMun() {
-		return mun;
-	}
+  /**
+   * @return myn
+   */
+  public double getMyn() {
+    return myn;
+  }
 
-	/**
-	 * @param mun mun
-	 */
-	public void setMun(double mun) {
-		this.mun = mun;
-	}
+  /**
+   * @param myn myn
+   */
+  public void setMyn(double myn) {
+    this.myn = myn;
+  }
 
-	/**
-	 * @return crn
-	 */
-	public double getCrn() {
-		return crn;
-	}
+  /**
+   * @return mun
+   */
+  public double getMun() {
+    return mun;
+  }
 
-	/**
-	 * @param crn crn
-	 */
-	public void setCrn(double crn) {
-		this.crn = crn;
-	}
+  /**
+   * @param mun mun
+   */
+  public void setMun(double mun) {
+    this.mun = mun;
+  }
 
-	/**
-	 * @return cyn
-	 */
-	public double getCyn() {
-		return cyn;
-	}
+  /**
+   * @return crn
+   */
+  public double getCrn() {
+    return crn;
+  }
 
-	/**
-	 * @param cyn cyn
-	 */
-	public void setCyn(double cyn) {
-		this.cyn = cyn;
-	}
+  /**
+   * @param crn crn
+   */
+  public void setCrn(double crn) {
+    this.crn = crn;
+  }
 
-	/**
-	 * @return cun
-	 */
-	public double getCun() {
-		return cun;
-	}
+  /**
+   * @return cyn
+   */
+  public double getCyn() {
+    return cyn;
+  }
 
-	/**
-	 * @param cun cun
-	 */
-	public void setCun(double cun) {
-		this.cun = cun;
-	}
+  /**
+   * @param cyn cyn
+   */
+  public void setCyn(double cyn) {
+    this.cyn = cyn;
+  }
+
+  /**
+   * @return cun
+   */
+  public double getCun() {
+    return cun;
+  }
+
+  /**
+   * @param cun cun
+   */
+  public void setCun(double cun) {
+    this.cun = cun;
+  }
 
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material;
 
 import java.io.Serializable;
@@ -38,216 +39,215 @@ import java.io.Serializable;
 
 public class EligehausenBondLaw implements BondLaw, Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	
-	private double s1 = 0.001;
-	
-	private double s2 = 0.003;
-	
-	private double s3 = 0.011;
-	
-	private double alfa = 0.4;
-	
-	private double tmax = 13500;
-	
-	private double tf = 5000;
-	private String label = "";
+  private double s1 = 0.001;
 
-	/**
-	 * Constructor without parameters.
-	 */
-	public EligehausenBondLaw() {
-		this.setLabel("Eligehausen Bond Law");
-	}
+  private double s2 = 0.003;
 
-	/**
-	 * Constructor with parameters.
-	 * 
-	 * @param s1 s1
-	 * @param s2 s2
-	 * @param s3 s3
-	 * @param alfa alfa
-	 * @param tmax tmax
-	 * @param tf tf
-	 */
-	public EligehausenBondLaw(double s1, double s2, double s3, double alfa, double tmax, double tf) {
-		this.setLabel("Eligehausen Bond Law");
-		this.s1 = s1;
-		this.s2 = s2;
-		this.s3 = s3;
-		this.alfa = alfa;
-		this.tf = tf;
-		this.tmax = tmax;
-	}
+  private double s3 = 0.011;
 
-	/**
-	 * @return the s1
-	 */
-	public double getS1() {
-		return s1;
-	}
+  private double alfa = 0.4;
 
-	/**
-	 * @param s1 the s1 to set
-	 */
-	public void setS1(double s1) {
-		this.s1 = s1;
-	}
+  private double tmax = 13500;
 
-	/**
-	 * @return the s2
-	 */
-	public double getS2() {
-		return s2;
-	}
+  private double tf = 5000;
+  private String label = "";
 
-	/**
-	 * @param s2 the s2 to set
-	 */
-	public void setS2(double s2) {
-		this.s2 = s2;
-	}
+  /**
+   * Constructor without parameters.
+   */
+  public EligehausenBondLaw() {
+    this.setLabel("Eligehausen Bond Law");
+  }
 
-	/**
-	 * @return the s3
-	 */
-	public double getS3() {
-		return s3;
-	}
+  /**
+   * Constructor with parameters.
+   * 
+   * @param s1 s1
+   * @param s2 s2
+   * @param s3 s3
+   * @param alfa alfa
+   * @param tmax tmax
+   * @param tf tf
+   */
+  public EligehausenBondLaw(double s1, double s2, double s3, double alfa, double tmax, double tf) {
+    this.setLabel("Eligehausen Bond Law");
+    this.s1 = s1;
+    this.s2 = s2;
+    this.s3 = s3;
+    this.alfa = alfa;
+    this.tf = tf;
+    this.tmax = tmax;
+  }
 
-	/**
-	 * @param s3 the s3 to set
-	 */
-	public void setS3(double s3) {
-		this.s3 = s3;
-	}
+  /**
+   * @return the s1
+   */
+  public double getS1() {
+    return s1;
+  }
 
-	/**
-	 * @return the alfa
-	 */
-	public double getAlfa() {
-		return alfa;
-	}
+  /**
+   * @param s1 the s1 to set
+   */
+  public void setS1(double s1) {
+    this.s1 = s1;
+  }
 
-	/**
-	 * @param alfa the alfa to set
-	 */
-	public void setAlfa(double alfa) {
-		this.alfa = alfa;
-	}
+  /**
+   * @return the s2
+   */
+  public double getS2() {
+    return s2;
+  }
 
-	/**
-	 * @return the tmax
-	 */
-	public double getTmax() {
-		return tmax;
-	}
+  /**
+   * @param s2 the s2 to set
+   */
+  public void setS2(double s2) {
+    this.s2 = s2;
+  }
 
-	/**
-	 * @param tmax the tmax to set
-	 */
-	public void setTmax(double tmax) {
-		this.tmax = tmax;
-	}
+  /**
+   * @return the s3
+   */
+  public double getS3() {
+    return s3;
+  }
 
-	/**
-	 * @return the tf
-	 */
-	public double getTf() {
-		return tf;
-	}
+  /**
+   * @param s3 the s3 to set
+   */
+  public void setS3(double s3) {
+    this.s3 = s3;
+  }
 
-	/**
-	 * @param tf the tf to set
-	 */
-	public void setTf(double tf) {
-		this.tf = tf;
-	}
+  /**
+   * @return the alfa
+   */
+  public double getAlfa() {
+    return alfa;
+  }
 
-	/**
-	 * @return the label
-	 */
-	public String getLabel() {
-		return label;
-	}
+  /**
+   * @param alfa the alfa to set
+   */
+  public void setAlfa(double alfa) {
+    this.alfa = alfa;
+  }
 
-	/**
-	 * @param label the label to set
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+  /**
+   * @return the tmax
+   */
+  public double getTmax() {
+    return tmax;
+  }
 
-	/**
-	 * Returns the value of tangent modulus for a given slip.
-	 * 
-	 * @param slip slip
-	 * @return Tangent modulus
-	 */
-	public double getTangentModulus(double slip) {
-		double ct = 0.0;
-		double s = Math.abs(slip);
+  /**
+   * @param tmax the tmax to set
+   */
+  public void setTmax(double tmax) {
+    this.tmax = tmax;
+  }
 
-		if (s == 0.0) {
-			s = 0.0000001;
-		}
+  /**
+   * @return the tf
+   */
+  public double getTf() {
+    return tf;
+  }
 
-		if (s < s1 || s == s1) {
-			ct = this.alfa * this.tmax * Math.pow(s / this.s1, (this.alfa - 1)) * (1 / this.s1);
-		}
-		if ((s > this.s1 && s < this.s2) || (s > this.s3)) {
-			ct = 0.00000001;
+  /**
+   * @param tf the tf to set
+   */
+  public void setTf(double tf) {
+    this.tf = tf;
+  }
 
-		}
-		if ((s > this.s2 && s < this.s3)) {
+  /**
+   * @return the label
+   */
+  public String getLabel() {
+    return label;
+  }
 
-			ct = (this.tf - this.tmax) / (this.s3 - this.s2);
-		}
+  /**
+   * @param label the label to set
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-		return ct;
-	}
+  /**
+   * Returns the value of tangent modulus for a given slip.
+   * 
+   * @param slip slip
+   * @return Tangent modulus
+   */
+  public double getTangentModulus(double slip) {
+    double ct = 0.0;
+    double s = Math.abs(slip);
 
-	/**
-	 * Returns the value of secant modulus for a given slip.
-	 * 
-	 * @param slip Slip
-	 * @return Secant modulus
-	 */
-	public double getSecantModulus(double slip) {
+    if (s == 0.0) {
+      s = 0.0000001;
+    }
 
-		double s = Math.abs(slip);
-		if (s == 0.0) {
-			s = 0.0000001;
-		}
+    if (s < s1 || s == s1) {
+      ct = this.alfa * this.tmax * Math.pow(s / this.s1, (this.alfa - 1)) * (1 / this.s1);
+    }
+    if ((s > this.s1 && s < this.s2) || (s > this.s3)) {
+      ct = 0.00000001;
 
-		return (this.getStress(s) / s);
-	}
+    }
+    if ((s > this.s2 && s < this.s3)) {
 
-	/**
-	 * Returns the value of stress for a given slip.
-	 * 
-	 * @param slip slip
-	 * @return stress
-	 */
+      ct = (this.tf - this.tmax) / (this.s3 - this.s2);
+    }
 
-	public double getStress(double slip) {
-		double aux = Math.abs(slip);
-		double stress = 0;
-		if (aux < this.s1 || aux == this.s1) {
-			stress = this.tmax * Math.pow((aux / this.s1), this.alfa);
-		}
-		if (aux > this.s1 && aux < this.s2 || aux == this.s2) {
-			stress = this.tmax;
-		}
-		if (aux > this.s2 && aux < this.s3 || aux == this.s3) {
-			stress = this.tmax - (this.tmax - this.tf) * ((aux - this.s2) / (this.s3 - this.s2));
-		}
+    return ct;
+  }
 
-		if (aux > s3) {
-			stress = this.tf;
-		}
+  /**
+   * Returns the value of secant modulus for a given slip.
+   * 
+   * @param slip Slip
+   * @return Secant modulus
+   */
+  public double getSecantModulus(double slip) {
 
-		return stress;
-	}
+    double s = Math.abs(slip);
+    if (s == 0.0) {
+      s = 0.0000001;
+    }
+
+    return (this.getStress(s) / s);
+  }
+
+  /**
+   * Returns the value of stress for a given slip.
+   * 
+   * @param slip slip
+   * @return stress
+   */
+
+  public double getStress(double slip) {
+    double aux = Math.abs(slip);
+    double stress = 0;
+    if (aux < this.s1 || aux == this.s1) {
+      stress = this.tmax * Math.pow((aux / this.s1), this.alfa);
+    }
+    if (aux > this.s1 && aux < this.s2 || aux == this.s2) {
+      stress = this.tmax;
+    }
+    if (aux > this.s2 && aux < this.s3 || aux == this.s3) {
+      stress = this.tmax - (this.tmax - this.tf) * ((aux - this.s2) / (this.s3 - this.s2));
+    }
+
+    if (aux > s3) {
+      stress = this.tf;
+    }
+
+    return stress;
+  }
 }

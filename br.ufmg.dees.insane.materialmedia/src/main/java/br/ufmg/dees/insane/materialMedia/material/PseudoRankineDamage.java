@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -44,242 +45,246 @@ import java.util.HashMap;
  */
 public class PseudoRankineDamage extends Material implements Damageable, Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/* The keys for the Map. */
-	
-	/** The secante damage value. */
-	public static final String FI = "FI";
+  /* The keys for the Map. */
 
-	/** The tangent damage value. */
-	public static final String DFI = "DFI";
+  /** The secante damage value. */
+  public static final String FI = "FI";
 
-	/** The Retention Coeficient . */
-	public static final String BTH = "Bth";
+  /** The tangent damage value. */
+  public static final String DFI = "DFI";
 
-	/** The tension resistance limit of this Material . */
-	public static final String R_0 = "R_0";
-			
-	/** The tension stretch limit of this Material. */
-	public static final String SURFACE_SHAPE = "SURFACE_SHAPE";
-		
-	/** The zero value of this Material. */
-	private static final double ZERO = 0.000000001;
+  /** The Retention Coeficient . */
+  public static final String BTH = "Bth";
 
-	private HashMap<String, Object> variables;
+  /** The tension resistance limit of this Material . */
+  public static final String R_0 = "R_0";
 
-	/**
-	 * Constructs a Concrete bilinear Material.
-	 */
-	public PseudoRankineDamage() {
-		this.setLabel("PseudoRankineDamage");
-		this.setMaterialValues(new HashMap<String, Double>(6, 1));
-		variables = new HashMap<String, Object>();
-	}
+  /** The tension stretch limit of this Material. */
+  public static final String SURFACE_SHAPE = "SURFACE_SHAPE";
 
-	/**
-	 * Constructs a Concrete bilinear Material and sets its keys.
-	 * @param e0 e0
-	 * @param ni ni
-	 * @param ft ft
-	 * @param bth bth
-	 * @param b b
-	 * @param gf gf
-	 */
-	public PseudoRankineDamage(double e0, double ni, double ft, double bth, double b, double gf) {
-		this.setLabel("PseudoRankineDamage");
-		this.setMaterialValues(new HashMap<String, Double>(8, 1));
-		this.setMaterialValues(Material.ELASTICITY, e0);
-		this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
-		this.setMaterialValues(PseudoRankineDamage.POISSON, ni);
-		this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
-		this.setMaterialValues(PseudoRankineDamage.SURFACE_SHAPE, b);
-		this.setMaterialValues(FractureMechanicsBasedMaterials.GF, gf);
-	}
+  /** The zero value of this Material. */
+  private static final double ZERO = 0.000000001;
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPt() {
-		return getPs();
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPt(IMatrix mat) {
-		return getPs();
-	}
+  private HashMap<String, Object> variables;
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPs() {
-		double st = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
-		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-		double r0 = (st * st) / (2.0 * e0);
-		this.setMaterialValues(PseudoRankineDamage.R_0, r0);
-		IMatrix ps = new IMatrix(6, 6);
-		double e1 = e0;
-		double e2 = e0;
-		double e3 = e0;
-		double v = this.getMaterialValues(PseudoRankineDamage.POISSON).doubleValue();
-		double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
-		double g13 = (e0 * e1 * e3) / (e0 * e1 + e0 * e3 + 2.0 * v * e1 * e3);
-		double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
+  /**
+   * Constructs a Concrete bilinear Material.
+   */
+  public PseudoRankineDamage() {
+    this.setLabel("PseudoRankineDamage");
+    this.setMaterialValues(new HashMap<String, Double>(6, 1));
+    variables = new HashMap<String, Object>();
+  }
 
-		ps.setElement(0, 0, e1);
-		ps.setElement(0, 1, v);
-		ps.setElement(0, 2, v);
-		ps.setElement(1, 0, v);
-		ps.setElement(1, 1, e2);
-		ps.setElement(1, 2, v);
-		ps.setElement(2, 0, v);
-		ps.setElement(2, 1, v);
-		ps.setElement(2, 2, e3);
-		ps.setElement(3, 3, g12);
-		ps.setElement(4, 4, g13);
-		ps.setElement(5, 5, g23);
+  /**
+   * Constructs a Concrete bilinear Material and sets its keys.
+   * 
+   * @param e0 e0
+   * @param ni ni
+   * @param ft ft
+   * @param bth bth
+   * @param b b
+   * @param gf gf
+   */
+  public PseudoRankineDamage(double e0, double ni, double ft, double bth, double b, double gf) {
+    this.setLabel("PseudoRankineDamage");
+    this.setMaterialValues(new HashMap<String, Double>(8, 1));
+    this.setMaterialValues(Material.ELASTICITY, e0);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
+    this.setMaterialValues(PseudoRankineDamage.POISSON, ni);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
+    this.setMaterialValues(PseudoRankineDamage.SURFACE_SHAPE, b);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.GF, gf);
+  }
 
-		return ps;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPs(IMatrix mat) {
-		IMatrix ps = new IMatrix(6, 6);
-		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-		double e1 = e0;
-		double e2 = e0;
-		double e3 = e0;
-		double v = this.getMaterialValues(PseudoRankineDamage.POISSON).doubleValue();
-		double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
-		double g13 = (e0 * e1 * e3) / (e0 * e1 + e0 * e3 + 2.0 * v * e1 * e3);
-		double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getPt() {
+    return getPs();
+  }
 
-		ps.setElement(0, 0, e1);
-		ps.setElement(0, 1, v);
-		ps.setElement(0, 2, v);
-		ps.setElement(1, 0, v);
-		ps.setElement(1, 1, e2);
-		ps.setElement(1, 2, v);
-		ps.setElement(2, 0, v);
-		ps.setElement(2, 1, v);
-		ps.setElement(2, 2, e3);
-		ps.setElement(3, 3, g12);
-		ps.setElement(4, 4, g13);
-		ps.setElement(5, 5, g23);
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getPt(IMatrix mat) {
+    return getPs();
+  }
 
-		return ps;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getPs() {
+    double st = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
+    double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+    double r0 = (st * st) / (2.0 * e0);
+    this.setMaterialValues(PseudoRankineDamage.R_0, r0);
+    IMatrix ps = new IMatrix(6, 6);
+    double e1 = e0;
+    double e2 = e0;
+    double e3 = e0;
+    double v = this.getMaterialValues(PseudoRankineDamage.POISSON).doubleValue();
+    double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
+    double g13 = (e0 * e1 * e3) / (e0 * e1 + e0 * e3 + 2.0 * v * e1 * e3);
+    double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
 
-	/**
-	 * Return an specified secant material properties.
-	 * @param eps equivalente strain.
-	 * @return an secant material properties
-	 */
-	public double getDamage(double eps) {
-		double st = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
-		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-		double r0 = this.getMaterialValues(PseudoRankineDamage.R_0);
-		double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-		double gft = r0 + gf;
-		double et = st / e0;
-		double w = 0.0;
+    ps.setElement(0, 0, e1);
+    ps.setElement(0, 1, v);
+    ps.setElement(0, 2, v);
+    ps.setElement(1, 0, v);
+    ps.setElement(1, 1, e2);
+    ps.setElement(1, 2, v);
+    ps.setElement(2, 0, v);
+    ps.setElement(2, 1, v);
+    ps.setElement(2, 2, e3);
+    ps.setElement(3, 3, g12);
+    ps.setElement(4, 4, g13);
+    ps.setElement(5, 5, g23);
 
-		if (eps > 0.0) {
-			if (eps <= et) {
-				w = 0.0;
-			}
-			if (eps > et) {
-				w = 1.0 - Math.pow((eps / et), -(gft) / (gft - r0));
-			}
-		}
+    return ps;
+  }
 
-		if (eps < 0.0) {
-			w = 0.0;
-		}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getPs(IMatrix mat) {
+    IMatrix ps = new IMatrix(6, 6);
+    double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+    double e1 = e0;
+    double e2 = e0;
+    double e3 = e0;
+    double v = this.getMaterialValues(PseudoRankineDamage.POISSON).doubleValue();
+    double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
+    double g13 = (e0 * e1 * e3) / (e0 * e1 + e0 * e3 + 2.0 * v * e1 * e3);
+    double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
 
-		if (eps == 0.0) {
-			w = 0.0;
-		}
+    ps.setElement(0, 0, e1);
+    ps.setElement(0, 1, v);
+    ps.setElement(0, 2, v);
+    ps.setElement(1, 0, v);
+    ps.setElement(1, 1, e2);
+    ps.setElement(1, 2, v);
+    ps.setElement(2, 0, v);
+    ps.setElement(2, 1, v);
+    ps.setElement(2, 2, e3);
+    ps.setElement(3, 3, g12);
+    ps.setElement(4, 4, g13);
+    ps.setElement(5, 5, g23);
 
-		return w;
-	}
+    return ps;
+  }
 
-	/**
-	 * Return an specified tangent material properties.
-	 * @param eps equivalente strain.
-	 * @return an tangent material properties
-	 */
-	public double getInelasticModulus(double eps) {
-		double st = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
-		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-		double r0 = this.getMaterialValues(PseudoRankineDamage.R_0);
-		double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-		double gft = r0 + gf;
-		double et = st / e0;
-		double dw = 0;
+  /**
+   * Return an specified secant material properties.
+   * 
+   * @param eps equivalente strain.
+   * @return an secant material properties
+   */
+  public double getDamage(double eps) {
+    double st = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
+    double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+    double r0 = this.getMaterialValues(PseudoRankineDamage.R_0);
+    double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
+    double gft = r0 + gf;
+    double et = st / e0;
+    double w = 0.0;
 
-		if (eps > 0.0) {
-			if (eps <= et) {
-				dw = 0.0;
-			}
-			if (eps > et) {
-				dw = gft / ((et * (gft - r0)) * Math.pow((eps / et), ((gft) / (gft - r0)) + 1.0));
-			}
-		}
+    if (eps > 0.0) {
+      if (eps <= et) {
+        w = 0.0;
+      }
+      if (eps > et) {
+        w = 1.0 - Math.pow((eps / et), -(gft) / (gft - r0));
+      }
+    }
 
-		if (eps < 0.0) {
-			dw = 0.0;
-		}
+    if (eps < 0.0) {
+      w = 0.0;
+    }
 
-		if (eps == 0.0) {
-			dw = 0.0;
-		}
+    if (eps == 0.0) {
+      w = 0.0;
+    }
 
-		return dw;
-	}
+    return w;
+  }
 
-	/** {@inheritDoc} */
-	public double getDamageS(double eps, double alpha, double betha, double ko) {
-		return 0;
-	}
+  /**
+   * Return an specified tangent material properties.
+   * 
+   * @param eps equivalente strain.
+   * @return an tangent material properties
+   */
+  public double getInelasticModulus(double eps) {
+    double st = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
+    double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+    double r0 = this.getMaterialValues(PseudoRankineDamage.R_0);
+    double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
+    double gft = r0 + gf;
+    double et = st / e0;
+    double dw = 0;
 
-	/** {@inheritDoc} */
-	public double getDamageT(double eps, double alpha, double betha, double ko) {
-		return 0;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
-		return null;
-	}
+    if (eps > 0.0) {
+      if (eps <= et) {
+        dw = 0.0;
+      }
+      if (eps > et) {
+        dw = gft / ((et * (gft - r0)) * Math.pow((eps / et), ((gft) / (gft - r0)) + 1.0));
+      }
+    }
 
-	/**
-	 * The method return the getZERO.
-	 * @return the zERO
-	 */
-	public static double getZERO() {
-		return ZERO;
-	}
+    if (eps < 0.0) {
+      dw = 0.0;
+    }
 
-	/** {@inheritDoc} */
-	public HashMap<String, Object> getVariables() {
-		return variables;
-	}
+    if (eps == 0.0) {
+      dw = 0.0;
+    }
 
-	/** {@inheritDoc} */
-	public void setVariables(HashMap<String, Object> variables) {
-		this.variables = variables;
-	}
+    return dw;
+  }
 
-	@Override
-	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-		if (constModel instanceof UCMSingleLoadingFunction) {
-			if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFOCMPseudoRankine) {
-				return true;				
-			}
-		}
-		return false;
-	}
+  /** {@inheritDoc} */
+  public double getDamageS(double eps, double alpha, double betha, double ko) {
+    return 0;
+  }
+
+  /** {@inheritDoc} */
+  public double getDamageT(double eps, double alpha, double betha, double ko) {
+    return 0;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+    return null;
+  }
+
+  /**
+   * The method return the getZERO.
+   * 
+   * @return the zERO
+   */
+  public static double getZERO() {
+    return ZERO;
+  }
+
+  /** {@inheritDoc} */
+  public HashMap<String, Object> getVariables() {
+    return variables;
+  }
+
+  /** {@inheritDoc} */
+  public void setVariables(HashMap<String, Object> variables) {
+    this.variables = variables;
+  }
+
+  @Override
+  public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
+    if (constModel instanceof UCMSingleLoadingFunction) {
+      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFOCMPseudoRankine) {
+        return true;
+      }
+    }
+    return false;
+  }
 
 }

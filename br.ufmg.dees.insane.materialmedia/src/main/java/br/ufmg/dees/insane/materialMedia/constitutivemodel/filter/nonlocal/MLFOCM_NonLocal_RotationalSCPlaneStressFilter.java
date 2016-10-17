@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -42,94 +43,103 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * This class represents a smeared cracking fixed direction constitutive model with multiples
- * loading functions.
+ * This class represents a smeared cracking fixed direction constitutive model
+ * with multiples loading functions.
+ * 
  * @author Samuel Silva Penna
  * @since 23/06/2010
  */
-public class MLFOCM_NonLocal_RotationalSCPlaneStressFilter extends MLFOCMRotationalSCPlaneStressFilter implements Serializable, NonLocalApproach {
+public class MLFOCM_NonLocal_RotationalSCPlaneStressFilter extends MLFOCMRotationalSCPlaneStressFilter
+    implements Serializable, NonLocalApproach {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	public void updateLocalVariables(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		IVector e = new IVector(el);
+  public void updateLocalVariables(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) throws Exception {
+    IVector e = new IVector(el);
 
-		IMatrix aux = am.getActiveInternalVariablesTensor(e);
-		aux.trim(2, 2);
-		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
-		IMatrix values = ievd.getD();
+    IMatrix aux = am.getActiveInternalVariablesTensor(e);
+    aux.trim(2, 2);
+    IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
+    IMatrix values = ievd.getD();
 
-		Tensor strainEigenvalues = new Tensor(2);
-		strainEigenvalues.setTensor(values);
-		cv.put(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES, strainEigenvalues);
+    Tensor strainEigenvalues = new Tensor(2);
+    strainEigenvalues.setTensor(values);
+    cv.put(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES, strainEigenvalues);
 
-		IMatrix eigenvectors = new IMatrix(3, 3);
-		eigenvectors = new IMatrix(ievd.getV());
-		eigenvectors.transpose();
-		IMatrix transMatrix = am.getStrainTransformationMatrix(eigenvectors);
-		cv.put(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
-	}
-	
-	
-	/** {@inheritDoc} 
-	 * @throws Exception */
-	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		this.updateNonLocalVariables(e, am, mat, cv, previous);
-		this.unLoadLaw(e, am, mat, cv, previous);
-	}
+    IMatrix eigenvectors = new IMatrix(3, 3);
+    eigenvectors = new IMatrix(ievd.getV());
+    eigenvectors.transpose();
+    IMatrix transMatrix = am.getStrainTransformationMatrix(eigenvectors);
+    cv.put(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
+  }
 
-	@SuppressWarnings("unchecked")
-	public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-		ArrayList<Object> values = new ArrayList<Object>();
-//		ArrayList<Object> values2 = new ArrayList<Object>();
-		ArrayList<Object> weights = new ArrayList<Object>();
-		ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
-		for (int i = 0; i < degenerations.size(); i++) {
-			Degeneration dg = degenerations.get(i);
-			points.add(i, dg.getRepresentation().getCartesianCoords());
+  /**
+   * {@inheritDoc}
+   * 
+   * @throws Exception
+   */
+  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) throws Exception {
+    this.updateNonLocalVariables(e, am, mat, cv, previous);
+    this.unLoadLaw(e, am, mat, cv, previous);
+  }
 
-			Tensor aux = ((Tensor)dg.getRepresentation().getConstitutiveVariables(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES));
-			double ev1 = aux.getElement(0, 0);
-			double ev2 = aux.getElement(1, 1);
-			
-			double[] vec = new double[2];
-			vec[0] = ev1;
-			vec[1] = ev2;
-			
-			IVector localValues = new IVector(vec);
-			values.add(i, localValues);
-			
-			
-//			IMatrix auxM = ((IMatrix)dg.getRepresentation().getConstitutiveVariables(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX));
-//			values2.add(i, auxM);
-			
-			double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
-			double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
-			weights.add(i, w * j);
-		}
-		SpatialAverage nlocal = new SpatialAverage();
-		nlocal.setPoints(points);
-		nlocal.setValues(values);
-		nlocal.setWeight(weights);
-		nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
-		nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
-		IVector nonLocalValues = nlocal.getSpatialAverageVector();
-		Tensor evl = new Tensor(2);
-		evl.setValue(1,1,nonLocalValues.getElement(0));
-		evl.setValue(2,2,nonLocalValues.getElement(1));
-		cv.put(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES, evl);
-		
-		
-//		SpatialAverage nlocal2 = new SpatialAverage();
-//		nlocal2.setPoints(points);
-//		nlocal2.setValues(values2);
-//		nlocal2.setWeight(weights);
-//		nlocal2.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
-//		nlocal2.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
-//		IMatrix transMatrix = nlocal2.getSpatialAverageMatrix();
-//		cv.put(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
-		
-	}
+  @SuppressWarnings("unchecked")
+  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) throws Exception {
+    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+    ArrayList<Object> values = new ArrayList<Object>();
+    // ArrayList<Object> values2 = new ArrayList<Object>();
+    ArrayList<Object> weights = new ArrayList<Object>();
+    ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
+    for (int i = 0; i < degenerations.size(); i++) {
+      Degeneration dg = degenerations.get(i);
+      points.add(i, dg.getRepresentation().getCartesianCoords());
+
+      Tensor aux = ((Tensor) dg.getRepresentation()
+          .getConstitutiveVariables(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES));
+      double ev1 = aux.getElement(0, 0);
+      double ev2 = aux.getElement(1, 1);
+
+      double[] vec = new double[2];
+      vec[0] = ev1;
+      vec[1] = ev2;
+
+      IVector localValues = new IVector(vec);
+      values.add(i, localValues);
+
+      // IMatrix auxM =
+      // ((IMatrix)dg.getRepresentation().getConstitutiveVariables(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX));
+      // values2.add(i, auxM);
+
+      double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
+      double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
+      weights.add(i, w * j);
+    }
+    SpatialAverage nlocal = new SpatialAverage();
+    nlocal.setPoints(points);
+    nlocal.setValues(values);
+    nlocal.setWeight(weights);
+    nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
+    nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
+    IVector nonLocalValues = nlocal.getSpatialAverageVector();
+    Tensor evl = new Tensor(2);
+    evl.setValue(1, 1, nonLocalValues.getElement(0));
+    evl.setValue(2, 2, nonLocalValues.getElement(1));
+    cv.put(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES, evl);
+
+    // SpatialAverage nlocal2 = new SpatialAverage();
+    // nlocal2.setPoints(points);
+    // nlocal2.setValues(values2);
+    // nlocal2.setWeight(weights);
+    // nlocal2.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
+    // nlocal2.setDistributionFunction((DistributionFunction)
+    // cv.get(Degeneration.ALPHA));
+    // IMatrix transMatrix = nlocal2.getSpatialAverageMatrix();
+    // cv.put(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX,
+    // transMatrix);
+
+  }
 
 }

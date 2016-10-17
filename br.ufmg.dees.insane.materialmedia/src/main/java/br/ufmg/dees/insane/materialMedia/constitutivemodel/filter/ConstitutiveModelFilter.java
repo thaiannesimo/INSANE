@@ -34,40 +34,41 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * This class represents a filter of the constitutive model. It can be applied to select the correct characteristic of the respective constitutive model.
+ * This class represents a filter of the constitutive model. It can be applied
+ * to select the correct characteristic of the respective constitutive model.
  * 
  * @author Samuel Silva Penna
  * 
  */
 public abstract class ConstitutiveModelFilter implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * The default constructor.
-	 */
-	public ConstitutiveModelFilter() {
+  /**
+   * The default constructor.
+   */
+  public ConstitutiveModelFilter() {
 
-	}
+  }
 
-	/**
-	 * @param am the analysis model.
-	 * @param mat the material.
-	 * @param cv the constitutive variables.
-	 * @return the constitutive matrix.
-	 */
-	public IMatrix getConstitutiveMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
+  /**
+   * @param am the analysis model.
+   * @param mat the material.
+   * @param cv the constitutive variables.
+   * @return the constitutive matrix.
+   */
+  public IMatrix getConstitutiveMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("This is not a valid parameter!");
+  }
 
-	/**
-	 * @param am the analysis model.
-	 * @param mat the material.
-	 * @param cv the constitutive variables.
-	 * @return the constitutive matrix.
-	 */
-	public IMatrix getTangetOperatorMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
+  /**
+   * @param am the analysis model.
+   * @param mat the material.
+   * @param cv the constitutive variables.
+   * @return the constitutive matrix.
+   */
+  public IMatrix getTangetOperatorMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("This is not a valid parameter!");
+  }
 
 }

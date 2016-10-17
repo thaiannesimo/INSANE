@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -44,97 +45,105 @@ import java.util.ArrayList;
  * @since September 2007, last modified June 2008
  */
 public abstract class Concrete extends Material implements Damageable {
-	
-	private static final long serialVersionUID = 1L;
-	
-	/* The keys for the Map. */
-	
-	/** The Concrete Fck (MPa). */
-	public static final String F_CK = "Fck";
-	
-	/** The Concrete Fc. */
-	public static final String F_C = "Fc";
 
-	/** The Concrete crushing limit. */
-	public static final String E_C0 = "Ec0";
-	
-	/** The Concrete Fcm. */
-	public static final String F_CM = "Fcm";
+  private static final long serialVersionUID = 1L;
 
-	/** The Concrete Ecm. */
-	public static final String E_CM = "Ecm";
+  /* The keys for the Map. */
 
-	/** The Concrete Dc1. */
-	public static final String D_C1 = "Dc1";
+  /** The Concrete Fck (MPa). */
+  public static final String F_CK = "Fck";
 
-	/** The Concrete Dcu. */
-	public static final String D_CU = "Dcu";
-	
-	/** The initial modulus of elasticity of this Material.*/
-	public static final String E0 = "E0";
-	
-	/** The deformation relative to maximum compression stress of this Material.*/
-	public static final String EPSILON_C = "EpsilonC";
+  /** The Concrete Fc. */
+  public static final String F_C = "Fc";
 
-	/** The modulus of Poisson of this Material.*/
-	public static final String POISSON = "POISSON";
+  /** The Concrete crushing limit. */
+  public static final String E_C0 = "Ec0";
 
-	/**The factor of retention of this Material .*/
-	public static final String BETA = "BETA";
-		
-	/**The tension resistance limit of this Material .*/
-	public static final String F_T = "Ft";
-	
-	/**The tension resistance limit of this Material .*/
-	public static final String F_T_R1 = "Ftr1";
-	
-	/**The tension resistance limit of this Material .*/
-	public static final String F_T_R3 = "Ftr3";
-	
-	/**The tension resistance limit of this Material .*/
-	public static final String L_C_S = "lcs";
-	
-	/**The fracture energy of this Material .*/
-	public static final String GF = "gf";
-	
-	/** The modulus of elasticity of compression descending branch of this Material.*/
-	public static final String E_S = "Es";
-	
-	/** The Ec of this Material.*/
-	public static final String E_C = "ec";
-	
-	/** The Et of this Material.*/
-    public static final String E_T = "et";
-	
-    /** {@inheritDoc} */
-	public double getDamage(double eps) {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
+  /** The Concrete Fcm. */
+  public static final String F_CM = "Fcm";
 
-	/** {@inheritDoc} */
-	public double getInelasticModulus(double eps) {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
-    
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
-		if (a instanceof OnePointConstModel) {
-			return true;
-		}
-		if (a instanceof UCMSingleLoadingFunction) {
-			if (!(((UCMSingleLoadingFunction) a).getFilter() instanceof IsotropicConstitutiveModelFilter) && !(((UCMSingleLoadingFunction) a).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) && !(((UCMSingleLoadingFunction) a).getFilter() instanceof SLFOCMPseudoRankine) && !(((UCMSingleLoadingFunction) a).getFilter() instanceof SLFOCMSODamageDeBorstFilter)) {
-				return true;			
-			}
-		}
-		return false;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
-		ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
-		al.add(new OnePointConstModel());
-		return al;	
-	}
+  /** The Concrete Ecm. */
+  public static final String E_CM = "Ecm";
+
+  /** The Concrete Dc1. */
+  public static final String D_C1 = "Dc1";
+
+  /** The Concrete Dcu. */
+  public static final String D_CU = "Dcu";
+
+  /** The initial modulus of elasticity of this Material. */
+  public static final String E0 = "E0";
+
+  /**
+   * The deformation relative to maximum compression stress of this Material.
+   */
+  public static final String EPSILON_C = "EpsilonC";
+
+  /** The modulus of Poisson of this Material. */
+  public static final String POISSON = "POISSON";
+
+  /** The factor of retention of this Material . */
+  public static final String BETA = "BETA";
+
+  /** The tension resistance limit of this Material . */
+  public static final String F_T = "Ft";
+
+  /** The tension resistance limit of this Material . */
+  public static final String F_T_R1 = "Ftr1";
+
+  /** The tension resistance limit of this Material . */
+  public static final String F_T_R3 = "Ftr3";
+
+  /** The tension resistance limit of this Material . */
+  public static final String L_C_S = "lcs";
+
+  /** The fracture energy of this Material . */
+  public static final String GF = "gf";
+
+  /**
+   * The modulus of elasticity of compression descending branch of this
+   * Material.
+   */
+  public static final String E_S = "Es";
+
+  /** The Ec of this Material. */
+  public static final String E_C = "ec";
+
+  /** The Et of this Material. */
+  public static final String E_T = "et";
+
+  /** {@inheritDoc} */
+  public double getDamage(double eps) {
+    throw new UnsupportedOperationException("This is not a valid parameter!");
+  }
+
+  /** {@inheritDoc} */
+  public double getInelasticModulus(double eps) {
+    throw new UnsupportedOperationException("This is not a valid parameter!");
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
+    if (a instanceof OnePointConstModel) {
+      return true;
+    }
+    if (a instanceof UCMSingleLoadingFunction) {
+      if (!(((UCMSingleLoadingFunction) a).getFilter() instanceof IsotropicConstitutiveModelFilter)
+          && !(((UCMSingleLoadingFunction) a).getFilter() instanceof ElastoPlasticConstitutiveModelFilter)
+          && !(((UCMSingleLoadingFunction) a).getFilter() instanceof SLFOCMPseudoRankine)
+          && !(((UCMSingleLoadingFunction) a).getFilter() instanceof SLFOCMSODamageDeBorstFilter)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+    ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
+    al.add(new OnePointConstModel());
+    return al;
+  }
 }

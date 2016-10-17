@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -42,182 +43,182 @@ import java.util.HashMap;
  */
 
 public class ContactConstitutiveModelDI extends ConstitutiveModel {
-	
-	private static final String LOADING_FUNCTION = "LOAD-FUNCTION";
-	private static final String HISTORY_SLIP = "HISTORY_SLIP";
-	private static final String TANGENT_MODULUS = "TANGENT_MODULUS";
-	private static final String SECANT_MODULUS = "SECANT_MODULUS";
-	private static final String SLIP_CURRENT = "SLIP_CURRENT";
-	
 
-	/** {@inheritDoc} */
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+  private static final String LOADING_FUNCTION = "LOAD-FUNCTION";
+  private static final String HISTORY_SLIP = "HISTORY_SLIP";
+  private static final String TANGENT_MODULUS = "TANGENT_MODULUS";
+  private static final String SECANT_MODULUS = "SECANT_MODULUS";
+  private static final String SLIP_CURRENT = "SLIP_CURRENT";
 
-		int nIV = am.getNumberOfInternalVariables();
-		BondMaterial bondMat = (BondMaterial) mat;
-		IVector slip = new IVector(nIV);
-		cv.put(ContactConstitutiveModelDI.LOADING_FUNCTION, new IVector(nIV));
-		cv.put(ContactConstitutiveModelDI.TANGENT_MODULUS, new IVector(bondMat.getPt(slip)));
-		cv.put(ContactConstitutiveModelDI.SECANT_MODULUS , new IVector(bondMat.getPs(slip)));
-		cv.put(ContactConstitutiveModelDI.HISTORY_SLIP, new IVector(nIV));
+  /** {@inheritDoc} */
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 
-		previous.put(ContactConstitutiveModelDI.LOADING_FUNCTION, new IVector(nIV));
-		previous.put(ContactConstitutiveModelDI.HISTORY_SLIP, new IVector(nIV));
+    int nIV = am.getNumberOfInternalVariables();
+    BondMaterial bondMat = (BondMaterial) mat;
+    IVector slip = new IVector(nIV);
+    cv.put(ContactConstitutiveModelDI.LOADING_FUNCTION, new IVector(nIV));
+    cv.put(ContactConstitutiveModelDI.TANGENT_MODULUS, new IVector(bondMat.getPt(slip)));
+    cv.put(ContactConstitutiveModelDI.SECANT_MODULUS, new IVector(bondMat.getPs(slip)));
+    cv.put(ContactConstitutiveModelDI.HISTORY_SLIP, new IVector(nIV));
 
-	}
+    previous.put(ContactConstitutiveModelDI.LOADING_FUNCTION, new IVector(nIV));
+    previous.put(ContactConstitutiveModelDI.HISTORY_SLIP, new IVector(nIV));
 
-	/**
-	 * The method computes the unload law.
-	 * @param mat material.
-	 * @param cv constitutive variables.
-	 * @param previous constitutive variables.
-	 */
-	protected void unLoadLaw(HashMap<Object, Object> cv, HashMap<Object, Object> previous, Material mat) {
+  }
 
-		BondMaterial bondMat = (BondMaterial) mat;
-		IVector slipCurrent = (IVector) cv.get(ContactConstitutiveModelDI.SLIP_CURRENT);
-		IVector f = (IVector) cv.get(ContactConstitutiveModelDI.LOADING_FUNCTION);
-		IVector k = (IVector) previous.get(ContactConstitutiveModelDI.HISTORY_SLIP);
-		IVector f1 = (IVector) previous.get(ContactConstitutiveModelDI.LOADING_FUNCTION);
-		IVector fPonto = new IVector(f1.getSize());
+  /**
+   * The method computes the unload law.
+   * 
+   * @param mat material.
+   * @param cv constitutive variables.
+   * @param previous constitutive variables.
+   */
+  protected void unLoadLaw(HashMap<Object, Object> cv, HashMap<Object, Object> previous, Material mat) {
 
-		// Atualiza��o da vari�vel Hist�rica
-		for (int i = 0; i < k.getSize(); i++) {
-			if (Math.abs(slipCurrent.getElement(i)) > k.getElement(i)) {
-				k.setElement(i, Math.abs(slipCurrent.getElement(i)));
-			}
-		}
+    BondMaterial bondMat = (BondMaterial) mat;
+    IVector slipCurrent = (IVector) cv.get(ContactConstitutiveModelDI.SLIP_CURRENT);
+    IVector f = (IVector) cv.get(ContactConstitutiveModelDI.LOADING_FUNCTION);
+    IVector k = (IVector) previous.get(ContactConstitutiveModelDI.HISTORY_SLIP);
+    IVector f1 = (IVector) previous.get(ContactConstitutiveModelDI.LOADING_FUNCTION);
+    IVector fPonto = new IVector(f1.getSize());
 
-		// Atualiza��o da fun��o de carregamento e do fponto
-		for (int i = 0; i < f.getSize(); i++) {
-			f.setElement(i, Math.abs(slipCurrent.getElement(i)) - k.getElement(i));
-			fPonto.setElement(i, f.getElement(i) - f1.getElement(i));
-		}
+    // Atualiza��o da vari�vel Hist�rica
+    for (int i = 0; i < k.getSize(); i++) {
+      if (Math.abs(slipCurrent.getElement(i)) > k.getElement(i)) {
+        k.setElement(i, Math.abs(slipCurrent.getElement(i)));
+      }
+    }
 
-		// valores para o caso de carregamento
-		IVector secModulus = bondMat.getPs(k);
-		IVector tangModulus = bondMat.getPt(k);
+    // Atualiza��o da fun��o de carregamento e do fponto
+    for (int i = 0; i < f.getSize(); i++) {
+      f.setElement(i, Math.abs(slipCurrent.getElement(i)) - k.getElement(i));
+      fPonto.setElement(i, f.getElement(i) - f1.getElement(i));
+    }
 
-		cv.put(ContactConstitutiveModelDI.HISTORY_SLIP, k);
-		cv.put(ContactConstitutiveModelDI.LOADING_FUNCTION, f);
-		cv.put(ContactConstitutiveModelDI.SECANT_MODULUS, secModulus);
-		cv.put(ContactConstitutiveModelDI.TANGENT_MODULUS, tangModulus);
+    // valores para o caso de carregamento
+    IVector secModulus = bondMat.getPs(k);
+    IVector tangModulus = bondMat.getPt(k);
 
-	};
-			
-			
-	/** {@inheritDoc} */
-	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+    cv.put(ContactConstitutiveModelDI.HISTORY_SLIP, k);
+    cv.put(ContactConstitutiveModelDI.LOADING_FUNCTION, f);
+    cv.put(ContactConstitutiveModelDI.SECANT_MODULUS, secModulus);
+    cv.put(ContactConstitutiveModelDI.TANGENT_MODULUS, tangModulus);
 
-		cv.put(ContactConstitutiveModelDI.SLIP_CURRENT, e);
-		AnalysisModel contact = am;
-		this.unLoadLaw(cv, previous, mat);
-		IMatrix cs = this.mountCs(contact, mat, cv);
-		IVector stress = cs.mul(e);
-		return stress;
-	}
+  };
 
-	/** {@inheritDoc} */
-	public String getLabel() {
-		return "ContactConstitutiveModelDI";
-	}
+  /** {@inheritDoc} */
+  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) {
 
-	/** {@inheritDoc} */
-	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-		
-		previous.put(ContactConstitutiveModelDI.HISTORY_SLIP, cv.get(ContactConstitutiveModelDI.HISTORY_SLIP));
-		previous.put(ContactConstitutiveModelDI.LOADING_FUNCTION, cv.get(ContactConstitutiveModelDI.LOADING_FUNCTION));
-		
-	}
+    cv.put(ContactConstitutiveModelDI.SLIP_CURRENT, e);
+    AnalysisModel contact = am;
+    this.unLoadLaw(cv, previous, mat);
+    IMatrix cs = this.mountCs(contact, mat, cv);
+    IVector stress = cs.mul(e);
+    return stress;
+  }
 
-	/** {@inheritDoc} */
-	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+  /** {@inheritDoc} */
+  public String getLabel() {
+    return "ContactConstitutiveModelDI";
+  }
 
-		AnalysisModel contact =  am;
-		IVector b = (IVector) cv.get(ContactConstitutiveModelDI.TANGENT_MODULUS);
-		IMatrix tanMod = new IMatrix(3, 3);
+  /** {@inheritDoc} */
+  public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 
-		for (int i = 0; i < b.getSize(); i++) {
-			tanMod.setElement(i, i, b.getElement(i));
-		}
+    previous.put(ContactConstitutiveModelDI.HISTORY_SLIP, cv.get(ContactConstitutiveModelDI.HISTORY_SLIP));
+    previous.put(ContactConstitutiveModelDI.LOADING_FUNCTION, cv.get(ContactConstitutiveModelDI.LOADING_FUNCTION));
 
-		IMatrix c = contact.getDualInternalVariablesOperator(tanMod);
+  }
 
-		return c;
-	}
+  /** {@inheritDoc} */
+  public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-	/** {@inheritDoc} */
-	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    AnalysisModel contact = am;
+    IVector b = (IVector) cv.get(ContactConstitutiveModelDI.TANGENT_MODULUS);
+    IMatrix tanMod = new IMatrix(3, 3);
 
-		AnalysisModel contact = am;
-		BondMaterial bondMat = (BondMaterial) mat;
-		IMatrix c = contact.getDualInternalVariablesOperator(bondMat.getPt());
+    for (int i = 0; i < b.getSize(); i++) {
+      tanMod.setElement(i, i, b.getElement(i));
+    }
 
-		return c;
+    IMatrix c = contact.getDualInternalVariablesOperator(tanMod);
 
-	}
+    return c;
+  }
 
-	/** {@inheritDoc} */
-	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+  /** {@inheritDoc} */
+  public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-		AnalysisModel contact =  am;
-		IVector elasticModulus = (IVector) cv.get(ContactConstitutiveModelDI.SECANT_MODULUS);
-		IMatrix k = new IMatrix(elasticModulus.getSize(), elasticModulus.getSize());
-		for (int i = 0; i < elasticModulus.getSize(); i++) {
-			k.setElement(i, i, elasticModulus.getElement(i));
-		}
-		IMatrix c = contact.getDualInternalVariablesOperator(k);
-		return c;
+    AnalysisModel contact = am;
+    BondMaterial bondMat = (BondMaterial) mat;
+    IMatrix c = contact.getDualInternalVariablesOperator(bondMat.getPt());
 
-	}
+    return c;
 
-	/** {@inheritDoc} */
-	public int getNumberOfPreviousVariables() {
+  }
 
-		return 2;
-	}
+  /** {@inheritDoc} */
+  public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-	/** {@inheritDoc} */
-	public int getNumberOfVariables() {
-		return 4;
-	}
+    AnalysisModel contact = am;
+    IVector elasticModulus = (IVector) cv.get(ContactConstitutiveModelDI.SECANT_MODULUS);
+    IMatrix k = new IMatrix(elasticModulus.getSize(), elasticModulus.getSize());
+    for (int i = 0; i < elasticModulus.getSize(); i++) {
+      k.setElement(i, i, elasticModulus.getElement(i));
+    }
+    IMatrix c = contact.getDualInternalVariablesOperator(k);
+    return c;
 
-	/** {@inheritDoc} */
-	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof ContactAnalysisModel) {
-			return true;
-		}
-		return true;
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void check(Material mat) throws MaterialNotValid {
-		if (!(mat instanceof BondMaterial)) {
-			throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
-		}
-	}
+  /** {@inheritDoc} */
+  public int getNumberOfPreviousVariables() {
 
-	/** {@inheritDoc} */
-	public void check(AnalysisModel am) throws AnalysisModelNotValid {
-		if (!(this.isCombinable(am))) {
-			throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
-		}
-	}
+    return 2;
+  }
 
-	/** {@inheritDoc} */
-	public void check(AnalysisModel am, Material mat) throws Exception {
-		try {
-			this.check(am);
-			this.check(mat);
-		} catch (AnalysisModelNotValid e) {
-			e.printStackTrace();
-			// System.exit(0);
-			throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
-		} catch (MaterialNotValid e) {
-			e.printStackTrace();
-			// System.exit(0);
-			throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
-		}
-	}
+  /** {@inheritDoc} */
+  public int getNumberOfVariables() {
+    return 4;
+  }
+
+  /** {@inheritDoc} */
+  public boolean isCombinable(AnalysisModel am) {
+    if (am instanceof ContactAnalysisModel) {
+      return true;
+    }
+    return true;
+  }
+
+  /** {@inheritDoc} */
+  public void check(Material mat) throws MaterialNotValid {
+    if (!(mat instanceof BondMaterial)) {
+      throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
+    }
+  }
+
+  /** {@inheritDoc} */
+  public void check(AnalysisModel am) throws AnalysisModelNotValid {
+    if (!(this.isCombinable(am))) {
+      throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
+    }
+  }
+
+  /** {@inheritDoc} */
+  public void check(AnalysisModel am, Material mat) throws Exception {
+    try {
+      this.check(am);
+      this.check(mat);
+    } catch (AnalysisModelNotValid e) {
+      e.printStackTrace();
+      // System.exit(0);
+      throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
+    } catch (MaterialNotValid e) {
+      e.printStackTrace();
+      // System.exit(0);
+      throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
+    }
+  }
 
 }

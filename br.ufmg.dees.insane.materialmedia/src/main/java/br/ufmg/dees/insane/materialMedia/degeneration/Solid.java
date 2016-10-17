@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -31,68 +32,69 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.HashMap;
 
-/** 
+/**
  * A class representing Solid Degeneration.
+ * 
  * @author Marcos Fonseca
  * @since 02/12/2005
  */
 public class Solid extends Degeneration {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public void init() {
-		// TODO
-		super.init();
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void init() {
+    // TODO
+    super.init();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountC() throws Exception {
-		// TODO
-		return null;
-	}	
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix mountC() throws Exception {
+    // TODO
+    return null;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCt() throws Exception {
-		// TODO
-		return null;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix mountCt() throws Exception {
+    // TODO
+    return null;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
-		return null;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IVector mountDualInternalVariableVector(IVector v) throws Exception {
+    return null;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void update() {
-		// TODO
-		super.update();
-	}
-	
-	/** {@inheritDoc} */
-	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof br.ufmg.dees.insane.analysismodel.Solid) {
-			return true;
-		}
-		return false;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public HashMap<String, Double> getDegenerationValues() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public void update() {
+    // TODO
+    super.update();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setDegenerationValues(String key, double d) {
-		// TODO Auto-generated method stub
-		
-	}
+  /** {@inheritDoc} */
+  public boolean isCombinable(AnalysisModel am) {
+    if (am instanceof br.ufmg.dees.insane.analysismodel.Solid) {
+      return true;
+    }
+    return false;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public HashMap<String, Double> getDegenerationValues() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public void setDegenerationValues(String key, double d) {
+    // TODO Auto-generated method stub
+
+  }
 }

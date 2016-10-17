@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.materialMedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -34,34 +35,34 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * This class represents a seared constitutive model. 
- * @author Samuel Silva Penna  
+ * This class represents a seared constitutive model.
+ * 
+ * @author Samuel Silva Penna
  * @since 12/06/2008
  */
 public class SCRDSecantEquilibrium extends SCRotationalDirectionConstitutiveModel implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**Constructs this Constitutive Model.*/
-	public SCRDSecantEquilibrium() {
-		RotationalSmearedCrackingModelFilter filter = new RotationalSmearedCrackingModelFilter();
-		this.setFilter(filter);
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		return "SCRDSecantEquilibrium";
-	}
+  /** Constructs this Constitutive Model. */
+  public SCRDSecantEquilibrium() {
+    RotationalSmearedCrackingModelFilter filter = new RotationalSmearedCrackingModelFilter();
+    this.setFilter(filter);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		this.check(am, mat);
-		//Global secant matrix
-		IMatrix dSL = mountCs(am, mat, cv);
-		return dSL;
-	}
-	
+  /** {@inheritDoc} */
+  @Override
+  public String getLabel() {
+    return "SCRDSecantEquilibrium";
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    this.check(am, mat);
+    // Global secant matrix
+    IMatrix dSL = mountCs(am, mat, cv);
+    return dSL;
+  }
+
 }
-
