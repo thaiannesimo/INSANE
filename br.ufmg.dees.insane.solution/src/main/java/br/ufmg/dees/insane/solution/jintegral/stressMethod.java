@@ -245,10 +245,8 @@ public class stressMethod {
     double KItemp = 0;
     for (int i = 0; i < this.getSigma22().size(); i++) {
       double aux = Math.cos(this.getSigma22().get(i).get(2) / 2)
-          * (1 + (Math.sin(this.getSigma22().get(i).get(2) / 2)
-              * Math.sin(3 * this.getSigma22().get(i).get(2) / 2)));
-      KItemp += Math.sqrt(2 * Math.PI * this.getSigma22().get(i).get(1))
-          * this.getSigma22().get(i).get(0) / aux;
+          * (1 + (Math.sin(this.getSigma22().get(i).get(2) / 2) * Math.sin(3 * this.getSigma22().get(i).get(2) / 2)));
+      KItemp += Math.sqrt(2 * Math.PI * this.getSigma22().get(i).get(1)) * this.getSigma22().get(i).get(0) / aux;
     }
 
     return KItemp / this.getSigma22().size();
@@ -305,10 +303,8 @@ public class stressMethod {
     double KIItemp = 0;
     for (int i = 0; i < this.getSigma12().size(); i++) {
       double aux = Math.cos(this.getSigma12().get(i).get(2) / 2)
-          * (1 - (Math.sin(this.getSigma12().get(i).get(2) / 2)
-              * Math.sin(3 * this.getSigma12().get(i).get(2) / 2)));
-      KIItemp += Math.sqrt(2 * Math.PI * this.getSigma12().get(i).get(1))
-          * this.getSigma12().get(i).get(0) / aux;
+          * (1 - (Math.sin(this.getSigma12().get(i).get(2) / 2) * Math.sin(3 * this.getSigma12().get(i).get(2) / 2)));
+      KIItemp += Math.sqrt(2 * Math.PI * this.getSigma12().get(i).get(1)) * this.getSigma12().get(i).get(0) / aux;
     }
 
     return KIItemp / this.getSigma12().size();
@@ -384,8 +380,7 @@ public class stressMethod {
     boolean result = false;
 
     for (i = 0; i < xp.length; i++) {
-      if ((((yp[i] < y) && (y <= yp[j])) || ((yp[j] < y) && (y <= yp[i])))
-          && ((xp[i] <= x) || xp[j] <= x)) {
+      if ((((yp[i] < y) && (y <= yp[j])) || ((yp[j] < y) && (y <= yp[i]))) && ((xp[i] <= x) || xp[j] <= x)) {
         if ((xp[i] + (y - yp[i]) / (yp[j] - yp[i]) * (xp[j] - xp[i])) < x) {
           result = !result;
         }

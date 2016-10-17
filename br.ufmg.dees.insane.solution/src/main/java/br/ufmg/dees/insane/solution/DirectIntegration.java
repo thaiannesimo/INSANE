@@ -29,22 +29,23 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * A class representing a direct integration solution.
+ * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since April October 2008
  */
 public abstract class DirectIntegration extends DynamicEquilibriumPath {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	protected IMatrix getRayleighDampingMatrix() {
-		IMatrix aux = new IMatrix(this.getAuu());
-		aux.scale(this.getRayleighCoefficientA());
-		IMatrix aux1 = new IMatrix(this.getCuu());
-		aux1.scale(this.getRayleighCoefficientB());
-		aux.add(aux1);
-		return aux;
-	}
-	
+  /** {@inheritDoc} */
+  @Override
+  protected IMatrix getRayleighDampingMatrix() {
+    IMatrix aux = new IMatrix(this.getAuu());
+    aux.scale(this.getRayleighCoefficientA());
+    IMatrix aux1 = new IMatrix(this.getCuu());
+    aux1.scale(this.getRayleighCoefficientB());
+    aux.add(aux1);
+    return aux;
+  }
+
 }

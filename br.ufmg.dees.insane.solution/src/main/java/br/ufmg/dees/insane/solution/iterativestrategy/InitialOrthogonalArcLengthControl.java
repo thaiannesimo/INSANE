@@ -23,10 +23,10 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.solution.iterativestrategy;
 
-
-/** 
+/**
  * A class defining an Initial Orthogonal Arc Length Control.
  *
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
@@ -34,27 +34,28 @@ package br.ufmg.dees.insane.solution.iterativestrategy;
  */
 public class InitialOrthogonalArcLengthControl extends ArcLengthControl {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructor method.
-	 */
-	public InitialOrthogonalArcLengthControl() {
-	}
+  /**
+   * Constructor method.
+   */
+  public InitialOrthogonalArcLengthControl() {
+  }
 
-	/**
-	 * @param loadFactor laod factor
-	 */
-	public InitialOrthogonalArcLengthControl(double loadFactor) {
-		super(loadFactor);
-	}
+  /**
+   * @param loadFactor laod factor
+   */
+  public InitialOrthogonalArcLengthControl(double loadFactor) {
+    super(loadFactor);
+  }
 
-	/** {@inheritDoc} */
-	
-	public double getCorrector() throws Exception {
-		this.setLambda(-this.getIncXinicial().dot(this.getStep().getDxq()) / this.getIncXinicial().dot(this.getStep().getDxp()));
-		this.getStepIncX().add(this.getStep().getDx());
-		return this.getLambda();
-	}
+  /** {@inheritDoc} */
+
+  public double getCorrector() throws Exception {
+    this.setLambda(
+        -this.getIncXinicial().dot(this.getStep().getDxq()) / this.getIncXinicial().dot(this.getStep().getDxp()));
+    this.getStepIncX().add(this.getStep().getDx());
+    return this.getLambda();
+  }
 
 }

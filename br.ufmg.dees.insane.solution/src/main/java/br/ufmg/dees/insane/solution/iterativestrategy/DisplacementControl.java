@@ -198,12 +198,12 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
    */
   public int getDisplacementControlEquation() {
 
-    int eqNumber = this.step.getAssembler().getModel().getNode(nodeControl)
-        .getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
+    int eqNumber = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS)
+        .getIntPointValue(directionControl - 1);
 
     if (this.step.getAssembler().getModel() instanceof BemModel) {
-      return eqNumber - ((BemModel) this.step.getAssembler().getModel())
-          .getNumberOfRestrictedDoFsUntilADefinedEqNumber(eqNumber);
+      return eqNumber
+          - ((BemModel) this.step.getAssembler().getModel()).getNumberOfRestrictedDoFsUntilADefinedEqNumber(eqNumber);
     } else {
       return eqNumber;
     }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.assembler.Assembler;
@@ -42,274 +43,278 @@ import java.util.Observer;
  */
 public interface Step {
 
-	/**
-	 * Returns Xp.
-	 * 
-	 * @return Xp
-	 */
-	public IVector getXP();
+  /**
+   * Returns Xp.
+   * 
+   * @return Xp
+   */
+  public IVector getXP();
 
-	/**
-	 * Returns X.
-	 * 
-	 * @return X
-	 */
-	public IVector getX();
+  /**
+   * Returns X.
+   * 
+   * @return X
+   */
+  public IVector getX();
 
-	/**
-	 * Returns current iteration.
-	 * 
-	 * @return current iteration.
-	 */
-	public int getCurrentIteration();
+  /**
+   * Returns current iteration.
+   * 
+   * @return current iteration.
+   */
+  public int getCurrentIteration();
 
-	/**
-	 * Returns num max iterations.
-	 * 
-	 * @return num max iterations
-	 */
-	public int getNumMaxIterations();
+  /**
+   * Returns num max iterations.
+   * 
+   * @return num max iterations
+   */
+  public int getNumMaxIterations();
 
-	/**
-	 * Sets num max iterations.
-	 * 
-	 * @param numMI num max iterations
-	 */
-	public void setNumMaxIterations(int numMI);
+  /**
+   * Sets num max iterations.
+   * 
+   * @param numMI num max iterations
+   */
+  public void setNumMaxIterations(int numMI);
 
-	/**
-	 * Returns unbalanced X.
-	 * 
-	 * @return unbalanced X
-	 * @throws Exception An Exception can be thrown
-	 */
-	public IVector getXQ() throws Exception;
+  /**
+   * Returns unbalanced X.
+   * 
+   * @return unbalanced X
+   * @throws Exception An Exception can be thrown
+   */
+  public IVector getXQ() throws Exception;
 
-	/**
-	 * Assigns step state.
-	 * 
-	 * @param lambda lambda
-	 */
-	public void assignStepState(double lambda);
+  /**
+   * Assigns step state.
+   * 
+   * @param lambda lambda
+   */
+  public void assignStepState(double lambda);
 
-	/**
-	 * Returns convergence.
-	 * 
-	 * @return convergence
-	 */
-	public boolean getConvergence();
+  /**
+   * Returns convergence.
+   * 
+   * @return convergence
+   */
+  public boolean getConvergence();
 
-	/**
-	 * Sets convergence.
-	 */
-	public void setConvergence();
+  /**
+   * Sets convergence.
+   */
+  public void setConvergence();
 
-	/**
-	 * Returns tolerance.
-	 * 
-	 * @return tolerance
-	 */
-	public double getTolerance();
+  /**
+   * Returns tolerance.
+   * 
+   * @return tolerance
+   */
+  public double getTolerance();
 
-	/**
-	 * Returns current error.
-	 * 
-	 * @return current error
-	 */
-	public double getCurrentError();
+  /**
+   * Returns current error.
+   * 
+   * @return current error
+   */
+  public double getCurrentError();
 
-	/**
-	 * Sets tolerance.
-	 * 
-	 * @param tol tolerance
-	 */
-	public void setTolerance(double tol);
+  /**
+   * Sets tolerance.
+   * 
+   * @param tol tolerance
+   */
+  public void setTolerance(double tol);
 
-	/**
-	 * Executes the step.
-	 * 
-	 * @throws Exception An Exception can be thrown
-	 */
-	public void execute() throws Exception;
+  /**
+   * Executes the step.
+   * 
+   * @throws Exception An Exception can be thrown
+   */
+  public void execute() throws Exception;
 
-	/**
-	 * Sets iterative strategy.
-	 * 
-	 * @param itestr iterative strategy
-	 */
-	public void setIterativeStrategy(IterativeStrategy itestr);
+  /**
+   * Sets iterative strategy.
+   * 
+   * @param itestr iterative strategy
+   */
+  public void setIterativeStrategy(IterativeStrategy itestr);
 
-	/**
-	 * Returns iterative strategy.
-	 * 
-	 * @return iterative strategy
-	 */
-	public IterativeStrategy getIterativeStrategy();
+  /**
+   * Returns iterative strategy.
+   * 
+   * @return iterative strategy
+   */
+  public IterativeStrategy getIterativeStrategy();
 
-	/**
-	 * Sets assembler.
-	 * 
-	 * @param ass assembler
-	 */
-	public void setAssembler(Assembler ass);
+  /**
+   * Sets assembler.
+   * 
+   * @param ass assembler
+   */
+  public void setAssembler(Assembler ass);
 
-	/**
-	 * Returns assembler.
-	 * 
-	 * @return assembler
-	 */
-	public Assembler getAssembler();
+  /**
+   * Returns assembler.
+   * 
+   * @return assembler
+   */
+  public Assembler getAssembler();
 
-	/**
-	 * Returns proportional load.
-	 * 
-	 * @return proportional load.
-	 * @throws Exception An Exception can be thrown
-	 */
-	public IVector getProportionalLoad() throws Exception;
+  /**
+   * Returns proportional load.
+   * 
+   * @return proportional load.
+   * @throws Exception An Exception can be thrown
+   */
+  public IVector getProportionalLoad() throws Exception;
 
-	/**
-	 * Returns constant load.
-	 * 
-	 * @return constant load.
-	 * @throws Exception An Exception can be thrown
-	 */
-	public IVector getConstantLoad() throws Exception;
+  /**
+   * Returns constant load.
+   * 
+   * @return constant load.
+   * @throws Exception An Exception can be thrown
+   */
+  public IVector getConstantLoad() throws Exception;
 
-	/**
-	 * Returns label.
-	 * 
-	 * @return label
-	 */
-	public int getLabel();
+  /**
+   * Returns label.
+   * 
+   * @return label
+   */
+  public int getLabel();
 
-	/**
-	 * @return Load Factor
-	 */
-	public abstract double getLoadFactorTotal();
+  /**
+   * @return Load Factor
+   */
+  public abstract double getLoadFactorTotal();
 
-	/**
-	 * Sets load factor total.
-	 * 
-	 * @param totalLoadFactor load factor total
-	 */
-	public abstract void setLoadFactorTotal(double totalLoadFactor);
+  /**
+   * Sets load factor total.
+   * 
+   * @param totalLoadFactor load factor total
+   */
+  public abstract void setLoadFactorTotal(double totalLoadFactor);
 
-	/**
-	 * Returns Linear Equation System.
-	 * 
-	 * @return Linear Equation System
-	 */
-	public LinearEquationSystems getLES();
+  /**
+   * Returns Linear Equation System.
+   * 
+   * @return Linear Equation System
+   */
+  public LinearEquationSystems getLES();
 
-	/**
-	 * @param lb the label of the step
-	 */
-	public void setLabel(int lb);
+  /**
+   * @param lb the label of the step
+   */
+  public void setLabel(int lb);
 
-	/**
-	 * @return Returns the convType.
-	 */
-	public byte getConvType();
+  /**
+   * @return Returns the convType.
+   */
+  public byte getConvType();
 
-	/**
-	 * @return Returns the convType.
-	 */
-	public byte getEquilibriumType();
+  /**
+   * @return Returns the convType.
+   */
+  public byte getEquilibriumType();
 
-	/**
-	 * @param convType The convType to set.
-	 */
-	public void setConvType(byte convType);
+  /**
+   * @param convType The convType to set.
+   */
+  public void setConvType(byte convType);
 
-	/**
-	 * @param eqlType The convType to set.
-	 */
-	public void setEquilibriumType(byte eqlType);
+  /**
+   * @param eqlType The convType to set.
+   */
+  public void setEquilibriumType(byte eqlType);
 
-	/**
-	 * @return Returns the initialLoadFactor.
-	 */
-	public double getInitialLoadFactor();
+  /**
+   * @return Returns the initialLoadFactor.
+   */
+  public double getInitialLoadFactor();
 
-	/**
-	 * @param initialLoadFactor The initialLoadFactor to set.
-	 */
-	public void setInitialLoadFactor(double initialLoadFactor);
+  /**
+   * @param initialLoadFactor The initialLoadFactor to set.
+   */
+  public void setInitialLoadFactor(double initialLoadFactor);
 
-	/**
-	 * Adds an observer.
-	 * 
-	 * @param arg0 the observer to add
-	 */
-	public abstract void addObserver(Observer arg0);
+  /**
+   * Adds an observer.
+   * 
+   * @param arg0 the observer to add
+   */
+  public abstract void addObserver(Observer arg0);
 
-	/**
-	 * Updates this Step.
-	 */
-	public abstract void update();
+  /**
+   * Updates this Step.
+   */
+  public abstract void update();
 
-	/**
-	 * @param proportionalLoad the proportionalLoad to set
-	 */
-	public void setProportionalLoad(IVector proportionalLoad);
+  /**
+   * @param proportionalLoad the proportionalLoad to set
+   */
+  public void setProportionalLoad(IVector proportionalLoad);
 
-	/**
-	 * @param constantLoad the constantLoad to set
-	 */
-	public void setConstantLoad(IVector constantLoad);
+  /**
+   * @param constantLoad the constantLoad to set
+   */
+  public void setConstantLoad(IVector constantLoad);
 
-	/**
-	 * @return the dxp
-	 */
-	public IVector getDxp();
+  /**
+   * @return the dxp
+   */
+  public IVector getDxp();
 
-	/**
-	 * @return the dxq
-	 */
-	public IVector getDxq();
+  /**
+   * @return the dxq
+   */
+  public IVector getDxq();
 
-	/**
-	 * @return the cuu
-	 */
-	public IMatrix getCuu();
+  /**
+   * @return the cuu
+   */
+  public IMatrix getCuu();
 
-	/**
-	 * @return the dx
-	 */
-	public IVector getDx();
+  /**
+   * @return the dx
+   */
+  public IVector getDx();
 
-	/**
-	 * @return the ToleranceControl.
-	 */
-	public ToleranceControl getToleranceControl();
+  /**
+   * @return the ToleranceControl.
+   */
+  public ToleranceControl getToleranceControl();
 
-	/**
-	 * @param tolCtrl ToleranceControl.
-	 */
-	public void setToleranceControl(ToleranceControl tolCtrl);
+  /**
+   * @param tolCtrl ToleranceControl.
+   */
+  public void setToleranceControl(ToleranceControl tolCtrl);
 
-	/**
-	 * @return solverAdapter.
-	 */
-	public SolverAdapter getSolverAdapter();
+  /**
+   * @return solverAdapter.
+   */
+  public SolverAdapter getSolverAdapter();
 
-	/**
-	 * @param sA solver Adapter.
-	 */
-	public void setSolverAdapter(SolverAdapter sA);
+  /**
+   * @param sA solver Adapter.
+   */
+  public void setSolverAdapter(SolverAdapter sA);
 
-	/**
-	 * Gets the load factor multiplier for the first load step.
-	 * @return the loadFactorMultiplier the load factor multiplier for the first load step.
-	 */
-	public double getLoadFactorMultiplier();
+  /**
+   * Gets the load factor multiplier for the first load step.
+   * 
+   * @return the loadFactorMultiplier the load factor multiplier for the first
+   *         load step.
+   */
+  public double getLoadFactorMultiplier();
 
-	/**
-	 * Sets the load factor multiplier for the first load step. This helps skipping the linear elastic range when
-	 * the load factor is tiny. Thus, the analysis would start near the transition to the nonlinear range.
-	 * The user must assure the next load step starts undamged.
-	 * @param loadFactorMultiplier the load factor multiplier to set.
-	 */
-	public void setLoadFactorMultiplier(double loadFactorMultiplier);
+  /**
+   * Sets the load factor multiplier for the first load step. This helps
+   * skipping the linear elastic range when the load factor is tiny. Thus, the
+   * analysis would start near the transition to the nonlinear range. The user
+   * must assure the next load step starts undamged.
+   * 
+   * @param loadFactorMultiplier the load factor multiplier to set.
+   */
+  public void setLoadFactorMultiplier(double loadFactorMultiplier);
 }

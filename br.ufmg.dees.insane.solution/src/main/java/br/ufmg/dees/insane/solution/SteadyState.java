@@ -135,18 +135,14 @@ public class SteadyState extends Solution implements Observer, Serializable {
       sel.addToBVector(assembler.getEp());
       sel.addToBVector(this.getCupXp());
 
-      if (this.assembler.getModel() instanceof MfreeModel
-          || this.assembler.getModel() instanceof HpCloudModel) {
+      if (this.assembler.getModel() instanceof MfreeModel || this.assembler.getModel() instanceof HpCloudModel) {
         if (!this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase("")) {
           IVector f = null;
-          if (this.assembler.getModel().getConstraintImpositionMethod()
-              .equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+          if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
             f = ((MfreeAssembler) this.assembler).getQlm();
-          } else if (this.assembler.getModel().getConstraintImpositionMethod()
-              .equalsIgnoreCase(Model.PENALTY_METHOD)) {
+          } else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
             f = ((MfreeAssembler) this.assembler).getRpm();
-          } else if (this.assembler.getModel().getConstraintImpositionMethod()
-              .equalsIgnoreCase(Model.NITSCHE_METHOD)) {
+          } else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
             f = ((MfreeAssembler) this.assembler).getRNm();
             f.add(((MfreeAssembler) this.assembler).getRNmComplementary());
           }
@@ -157,8 +153,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
       long startTime = System.currentTimeMillis();
       IMatrix cuu = assembler.getCuu();
       long endTime = System.currentTimeMillis();
-      System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(),
-          cuu.getNumRow(), (endTime - startTime));
+      System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(),
+          (endTime - startTime));
       sel.setAMatrix(cuu);
 
       // Choice of the solver:
@@ -201,8 +197,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       } else if (this.getSolverType() == 100) { // Flame
         double[] w = new double[sel.getBVector().getSize()];
-        w = ((FlameMatrix) cuu).flameSolve(sel.getBVector().getVector(), w,
-            sel.getBVector().getSize(), 1);
+        w = ((FlameMatrix) cuu).flameSolve(sel.getBVector().getVector(), w, sel.getBVector().getSize(), 1);
         sel.setXVector(new IVector(w));
         solverName = "Flame";
 
@@ -266,8 +261,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       // double strainEnergy = (desl.dot(forc)) / 2;
       // System.out.println("Strain Energy = " + strainEnergy);
 
-      if (this.assembler.getModel() instanceof GFemModel
-          || this.assembler.getModel() instanceof MfreeModel) {
+      if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
         IVector desl = null;
         IVector desl1 = null;
         if (this.assembler.getModel() instanceof HpCloudModel) {
@@ -394,12 +388,11 @@ public class SteadyState extends Solution implements Observer, Serializable {
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BFSKirchhoffPlate
-        || am instanceof CKZKirchhoffPlate || am instanceof CowperKirchhoffPlate
-        || am instanceof EulerSpaceFrame || am instanceof Grid || am instanceof Heterosis
-        || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D
-        || am instanceof MZCKirchhoffPlate || am instanceof PlaneFrame || am instanceof PlaneStrain
-        || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof PolarPlaneStrain
-        || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
+        || am instanceof CKZKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame
+        || am instanceof Grid || am instanceof Heterosis || am instanceof Line_1D || am instanceof Line_2D
+        || am instanceof Line_3D || am instanceof MZCKirchhoffPlate || am instanceof PlaneFrame
+        || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss
+        || am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
         || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss
         || am instanceof TimoshenkoSpaceFrame) {
       return true;
@@ -427,8 +420,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
     IMatrix shapeFunction = ((EnrichedShape) e1.getShape()).getShapeFunction(g, e1);
     IMatrix cN = e1.getLocalCartesianNodalCoordsMatrix();
     IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
-    IMatrix shapeFunc = e1.getAnalysisModel().getStateVariablesOperator(localDerivates,
-        shapeFunction, cN);
+    IMatrix shapeFunc = e1.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cN);
     int problemDimension = cN.getNumCol();
     //
     if (problemDimension == 2) {

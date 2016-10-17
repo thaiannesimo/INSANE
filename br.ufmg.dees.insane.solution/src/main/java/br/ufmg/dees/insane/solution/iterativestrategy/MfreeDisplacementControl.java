@@ -37,8 +37,7 @@ import java.io.Serializable;
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
-public class MfreeDisplacementControl extends DisplacementControl
-    implements IterativeStrategy, Serializable {
+public class MfreeDisplacementControl extends DisplacementControl implements IterativeStrategy, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -107,8 +106,8 @@ public class MfreeDisplacementControl extends DisplacementControl
   /** {@inheritDoc} */
   @Override
   public double getPredictor() {
-    int eqCtrl = getStep().getAssembler().getModel().getNode(getNodeControl())
-        .getNodeValues(Node.EQUATIONS).getIntPointValue(getDirectionControl() - 1);
+    int eqCtrl = getStep().getAssembler().getModel().getNode(getNodeControl()).getNodeValues(Node.EQUATIONS)
+        .getIntPointValue(getDirectionControl() - 1);
     // IVector xp = ((MfreeStandardNewtonRaphson) this.step).getDxpMfree();
     double dxp = ((MfreeStandardNewtonRaphson) getStep()).getDxpMfree().getElement(eqCtrl - 1);
     double lambda = getLoadFactor() / dxp;
@@ -120,8 +119,8 @@ public class MfreeDisplacementControl extends DisplacementControl
   /** {@inheritDoc} */
   @Override
   public double getCorrector() throws Exception {
-    int eqCtrl = getStep().getAssembler().getModel().getNode(getNodeControl())
-        .getNodeValues(Node.EQUATIONS).getIntPointValue(getDirectionControl() - 1);
+    int eqCtrl = getStep().getAssembler().getModel().getNode(getNodeControl()).getNodeValues(Node.EQUATIONS)
+        .getIntPointValue(getDirectionControl() - 1);
     double dxq = ((MfreeStandardNewtonRaphson) getStep()).getDxqMfree().getElement(eqCtrl - 1);
     double dxp = ((MfreeStandardNewtonRaphson) getStep()).getDxpMfree().getElement(eqCtrl - 1);
     double lambda = -dxq / dxp;

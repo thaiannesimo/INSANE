@@ -36,378 +36,394 @@ import java.util.Iterator;
 
 /**
  * A class defining a Central Difference Dynamic Solution.
+ * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since February 2008, last modified April 2014
  */
 public class CentralDifference extends DirectIntegration {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** An IVector which stores the state variables of step i-1. */
-	private IVector previousX;
+  /** An IVector which stores the state variables of step i-1. */
+  private IVector previousX;
 
-	/** An IVector which stores the state variables of step i. */
-	private IVector actualX;
+  /** An IVector which stores the state variables of step i. */
+  private IVector actualX;
 
-	/** An IVector which stores the state variables of step i+1. */
-	private IVector nextX;
-	
-	/** A LinearEquationSystems instance to enable kinematicSolver() to use different methods. */
-	private final LinearEquationSystems sel = new LinearEquationSystems();
+  /** An IVector which stores the state variables of step i+1. */
+  private IVector nextX;
 
-	/**
-	 * Initializes the solution from a map.
-	 * @param map map
-	 */
-	public void setDynamicEquilibriumPath(HashMap<String, Object> map) {
+  /**
+   * A LinearEquationSystems instance to enable kinematicSolver() to use
+   * different methods.
+   */
+  private final LinearEquationSystems sel = new LinearEquationSystems();
 
-	}
+  /**
+   * Initializes the solution from a map.
+   * 
+   * @param map map
+   */
+  public void setDynamicEquilibriumPath(HashMap<String, Object> map) {
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.solution.DynamicEquilibriumPath#getKeys()
-	 * @return keys
-	 */
-	public String[] getKeys() {
+  }
 
-		return null;
-	}
+  /**
+   * (non-Javadoc).
+   * 
+   * @see br.ufmg.dees.insane.solution.DynamicEquilibriumPath#getKeys()
+   * @return keys
+   */
+  public String[] getKeys() {
 
-	/** {@inheritDoc} */
-	@Override
-	public void execute() throws Exception {
-		if (this.getAssembler().getSizeOfXu() != 0) {
+    return null;
+  }
 
-			this.setCuu(this.getAssembler().getCuu());
-			this.setAuu(this.getAssembler().getAuu());			
-			this.setCpu(this.getAssembler().getCpu());
+  /** {@inheritDoc} */
+  @Override
+  public void execute() throws Exception {
+    if (this.getAssembler().getSizeOfXu() != 0) {
 
-			this.previousX = new IVector(this.getAssembler().getSizeOfXu());
-			this.actualX = new IVector(this.getAssembler().getSizeOfXu());
-			this.nextX = new IVector(this.getAssembler().getSizeOfXu());
-			this.getAssembler().setXp();
-			this.getAssembler().setDerivedXp();
+      this.setCuu(this.getAssembler().getCuu());
+      this.setAuu(this.getAssembler().getAuu());
+      this.setCpu(this.getAssembler().getCpu());
 
-			// Creating damping matrix accordingly to damping type
-			if (this.getDampingType().equals(DynamicEquilibriumPath.MATERIAL_DAMPING)) {
-				this.setBuu(this.getAssembler().getBuu());
-			} else if (this.getDampingType().equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
-				this.setBuu(this.getRayleighDampingMatrix());
-			} else {
-				this.setBuu(new IMatrix(this.getCuu().getNumRow(), this.getCuu().getNumCol()));
-			}
+      this.previousX = new IVector(this.getAssembler().getSizeOfXu());
+      this.actualX = new IVector(this.getAssembler().getSizeOfXu());
+      this.nextX = new IVector(this.getAssembler().getSizeOfXu());
+      this.getAssembler().setXp();
+      this.getAssembler().setDerivedXp();
 
-			System.out.println("Solving for Load Combination " + this.getLoadCombination().getLabel());
+      // Creating damping matrix accordingly to damping type
+      if (this.getDampingType().equals(DynamicEquilibriumPath.MATERIAL_DAMPING)) {
+        this.setBuu(this.getAssembler().getBuu());
+      } else if (this.getDampingType().equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
+        this.setBuu(this.getRayleighDampingMatrix());
+      } else {
+        this.setBuu(new IMatrix(this.getCuu().getNumRow(), this.getCuu().getNumCol()));
+      }
 
-			IVector aux = new IVector(this.getAssembler().getSizeOfXu());
-			this.setForces(new IMatrix(this.getAssembler().getSizeOfXu(), 2));
-			this.setNumMaxSteps((int) (this.getEndTime() / this.getTimeStepLength()));
+      System.out.println("Solving for Load Combination " + this.getLoadCombination().getLabel());
 
-			// The first step is performed out of the "for" loop in order to initialize the
-			// acceleration
-			this.getTimeVector()[0] = 0.0;
-			this.getTimeVector()[1] = this.getTimeStepLength();
+      IVector aux = new IVector(this.getAssembler().getSizeOfXu());
+      this.setForces(new IMatrix(this.getAssembler().getSizeOfXu(), 2));
+      this.setNumMaxSteps((int) (this.getEndTime() / this.getTimeStepLength()));
 
-			this.getAssembler().initLoading();
-			this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[0]);
-			aux = this.getAssembler().getNp();
-			aux.add(this.getAssembler().getEp());
-			aux.add(this.getPrescribedStateVarEqForces());
-			this.getForces().setColumn(0, aux);
-			this.getAssembler().initLoading();
-			this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[1]);
-			aux = this.getAssembler().getNp();
-			aux.add(this.getAssembler().getEp());
-			aux.add(this.getPrescribedStateVarEqForces());
-			this.getForces().setColumn(1, aux);
+      // The first step is performed out of the "for" loop in order to
+      // initialize the
+      // acceleration
+      this.getTimeVector()[0] = 0.0;
+      this.getTimeVector()[1] = this.getTimeStepLength();
 
-			this.setX(this.getAssembler().getXu());
-			this.setActualX(new IVector(this.getX()));
-			this.setDerivedX(this.getAssembler().getDerivedXu());
-			// initializes the acceleration and previous displacement in the first step only
-			this.initialAcceleration();
-			this.previousDisplacements(this.getTimeVector()[1] - this.getTimeVector()[0]);
+      this.getAssembler().initLoading();
+      this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[0]);
+      aux = this.getAssembler().getNp();
+      aux.add(this.getAssembler().getEp());
+      aux.add(this.getPrescribedStateVarEqForces());
+      this.getForces().setColumn(0, aux);
+      this.getAssembler().initLoading();
+      this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[1]);
+      aux = this.getAssembler().getNp();
+      aux.add(this.getAssembler().getEp());
+      aux.add(this.getPrescribedStateVarEqForces());
+      this.getForces().setColumn(1, aux);
 
-			this.kinematicSolver();
+      this.setX(this.getAssembler().getXu());
+      this.setActualX(new IVector(this.getX()));
+      this.setDerivedX(this.getAssembler().getDerivedXu());
+      // initializes the acceleration and previous displacement in the first
+      // step only
+      this.initialAcceleration();
+      this.previousDisplacements(this.getTimeVector()[1] - this.getTimeVector()[0]);
 
-			this.getAssembler().setXu(this.getX());
-			this.getAssembler().setDerivedXu(this.getDerivedX());
-			this.getAssembler().setSecondDerivedXu(this.getSecondDerivedX());
+      this.kinematicSolver();
 
-			this.staticSolver();
+      this.getAssembler().setXu(this.getX());
+      this.getAssembler().setDerivedXu(this.getDerivedX());
+      this.getAssembler().setSecondDerivedXu(this.getSecondDerivedX());
 
-			this.setCurrentStep(0);
-			this.getAssembler().update();
-			this.hasChanged();
-			this.setChanged();
-			this.notifyObservers(this);
-			// End of the first integration step
+      this.staticSolver();
 
-			for (this.setCurrentStep(1); this.getCurrentStep() <= this.getNumMaxSteps(); this.setCurrentStep(this.getCurrentStep() + 1)) {
-				this.getTimeVector()[0] = this.getTimeVector()[1];
-				this.getTimeVector()[1] += this.getTimeStepLength();
+      this.setCurrentStep(0);
+      this.getAssembler().update();
+      this.hasChanged();
+      this.setChanged();
+      this.notifyObservers(this);
+      // End of the first integration step
 
-				this.getAssembler().initLoading();
-				this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[0]);
-				aux = this.getAssembler().getNp();
-				aux.add(this.getAssembler().getEp());
-				aux.add(this.getPrescribedStateVarEqForces());
-				this.getForces().setColumn(0, aux);
-				this.getAssembler().initLoading();
-				this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[1]);
-				aux = this.getAssembler().getNp();
-				aux.add(this.getAssembler().getEp());
-				aux.add(this.getPrescribedStateVarEqForces());
-				this.getForces().setColumn(1, aux);
+      for (this.setCurrentStep(1); this.getCurrentStep() <= this.getNumMaxSteps(); this
+          .setCurrentStep(this.getCurrentStep() + 1)) {
+        this.getTimeVector()[0] = this.getTimeVector()[1];
+        this.getTimeVector()[1] += this.getTimeStepLength();
 
-				this.kinematicSolver();
+        this.getAssembler().initLoading();
+        this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[0]);
+        aux = this.getAssembler().getNp();
+        aux.add(this.getAssembler().getEp());
+        aux.add(this.getPrescribedStateVarEqForces());
+        this.getForces().setColumn(0, aux);
+        this.getAssembler().initLoading();
+        this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[1]);
+        aux = this.getAssembler().getNp();
+        aux.add(this.getAssembler().getEp());
+        aux.add(this.getPrescribedStateVarEqForces());
+        this.getForces().setColumn(1, aux);
 
-				this.getAssembler().setXu(this.getX());
-				this.getAssembler().setDerivedXu(this.getDerivedX());
-				this.getAssembler().setSecondDerivedXu(this.getSecondDerivedX());
+        this.kinematicSolver();
 
-				this.staticSolver();
+        this.getAssembler().setXu(this.getX());
+        this.getAssembler().setDerivedXu(this.getDerivedX());
+        this.getAssembler().setSecondDerivedXu(this.getSecondDerivedX());
 
-				this.getAssembler().update();
-				this.hasChanged();
-				this.setChanged();
-				this.notifyObservers(this);
-			}
-		} else {
-			Iterator<LoadCombination> it = this.getAssembler().getModel().getLoadCombinationsList().iterator();
-			while (it.hasNext()) {
-				// TODO
-			}
-		}
-	}
+        this.staticSolver();
 
-	/**
-	 * Solves the kinematic problems of the driver.
-	 */
-	private void kinematicSolver() {
-		IVector f = new IVector(getForces().getColumn(1));
-		double deltaT = this.getTimeVector()[1] - this.getTimeVector()[0];
+        this.getAssembler().update();
+        this.hasChanged();
+        this.setChanged();
+        this.notifyObservers(this);
+      }
+    } else {
+      Iterator<LoadCombination> it = this.getAssembler().getModel().getLoadCombinationsList().iterator();
+      while (it.hasNext()) {
+        // TODO
+      }
+    }
+  }
 
-		IMatrix kTilde = new IMatrix(this.kTilde(deltaT));
-		IVector fTilde = this.fTilde(f, deltaT);
-		sel.setAMatrix(kTilde);
-		sel.setBVector(fTilde);
+  /**
+   * Solves the kinematic problems of the driver.
+   */
+  private void kinematicSolver() {
+    IVector f = new IVector(getForces().getColumn(1));
+    double deltaT = this.getTimeVector()[1] - this.getTimeVector()[0];
 
-		// Calculating displacements
-		// Choice of the solver:
-		if (this.getSolverType() == 1) { // Cholesky method
-			sel.choleskySolver(kTilde, fTilde);
-			nextX = sel.getXVector();
-			
-		} else if (this.getSolverType() == 2) { // Crout method
-			sel.croutSolver(kTilde, fTilde);
-			nextX = sel.getXVector();
-			
-		} else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
-			sel.preconditionedConjugateGradientsSolver(kTilde, fTilde);
-			nextX = sel.getXVector();
-			
-		} else if (this.getSolverType() == 4) { // Babuska Method
-			sel.babuskaSolverWithPCCGDiag(kTilde, fTilde);
-			nextX = sel.getXVector();
-			
-		} else {
-			IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
-			IVector p = new IVector(kTilde.getNumRow());
-			kTilde.lud(lu, p);
-			nextX.ludBackSolve(lu, fTilde, p);
-			}
-					
-//		IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
-//		IVector p = new IVector(kTilde.getNumRow());
-//		kTilde.lud(lu, p);
-//		nextX.ludBackSolve(lu, fTilde, p);
+    IMatrix kTilde = new IMatrix(this.kTilde(deltaT));
+    IVector fTilde = this.fTilde(f, deltaT);
+    sel.setAMatrix(kTilde);
+    sel.setBVector(fTilde);
 
-		// Calculating velocities
-		IVector velocities = new IVector(nextX);
-		velocities.sub(previousX);
-		velocities.scale(1.0 / (2.0 * deltaT));
+    // Calculating displacements
+    // Choice of the solver:
+    if (this.getSolverType() == 1) { // Cholesky method
+      sel.choleskySolver(kTilde, fTilde);
+      nextX = sel.getXVector();
 
-		// Calculating accelerations
-		IVector accelerations = new IVector(nextX);
-		// Subtracting 2 * actualX
-		accelerations.sub(actualX);
-		accelerations.sub(actualX);
-		accelerations.add(previousX);
-		accelerations.scale(1.0 / (deltaT * deltaT));
+    } else if (this.getSolverType() == 2) { // Crout method
+      sel.croutSolver(kTilde, fTilde);
+      nextX = sel.getXVector();
 
-		this.setX(new IVector(actualX));
-		this.setDerivedX(velocities);
-		this.setSecondDerivedX(accelerations);
+    } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate
+                                            // Gradients method
+      sel.preconditionedConjugateGradientsSolver(kTilde, fTilde);
+      nextX = sel.getXVector();
 
-		this.setPreviousX(new IVector(actualX));
-		this.setActualX(new IVector(nextX));
-	}
+    } else if (this.getSolverType() == 4) { // Babuska Method
+      sel.babuskaSolverWithPCCGDiag(kTilde, fTilde);
+      nextX = sel.getXVector();
 
-	/**
-	 * Returns the K~ matrix of this solution.
-	 * @param deltaT the time length of the current integration step.
-	 * @return The kTilde vector
-	 */
-	private IMatrix kTilde(double deltaT) {
-		IMatrix kTilde = new IMatrix(this.getAuu());
-		kTilde.scale(1.0 / (deltaT * deltaT));
-		IMatrix aux = new IMatrix(this.getBuu());
-		aux.scale(1.0 / (2.0 * deltaT));
-		kTilde.add(aux);
-		return kTilde;
-	}
+    } else {
+      IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
+      IVector p = new IVector(kTilde.getNumRow());
+      kTilde.lud(lu, p);
+      nextX.ludBackSolve(lu, fTilde, p);
+    }
 
-	/**
-	 * Returns the F~ vector of this solution.
-	 * @param f the force in the current time step.
-	 * @param deltaT the time length of the current integration step.
-	 * @return The fTilde vector
-	 */
-	private IVector fTilde(IVector f, double deltaT) {
+    // IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
+    // IVector p = new IVector(kTilde.getNumRow());
+    // kTilde.lud(lu, p);
+    // nextX.ludBackSolve(lu, fTilde, p);
 
-		// Creating matrix A
-		IMatrix a = new IMatrix(this.getAuu());
-		a.scale(1.0 / (deltaT * deltaT));
-		IMatrix aux = new IMatrix(this.getBuu());
-		aux.scale(1.0 / (2.0 * deltaT));
-		a.sub(aux);
+    // Calculating velocities
+    IVector velocities = new IVector(nextX);
+    velocities.sub(previousX);
+    velocities.scale(1.0 / (2.0 * deltaT));
 
-		// Creating matrix B
-		IMatrix b = new IMatrix(this.getCuu());
-		aux = new IMatrix(this.getAuu());
-		aux.scale(2.0 / (deltaT * deltaT));
-		b.sub(aux);
+    // Calculating accelerations
+    IVector accelerations = new IVector(nextX);
+    // Subtracting 2 * actualX
+    accelerations.sub(actualX);
+    accelerations.sub(actualX);
+    accelerations.add(previousX);
+    accelerations.scale(1.0 / (deltaT * deltaT));
 
-		// Calculating F~
-		IVector fTilde = new IVector(f);
-		IVector aux1 = new IVector(f.getSize());
-		aux1.mul(a, this.getPreviousX());
-		fTilde.sub(aux1);
-		aux1.mul(b, this.getActualX());
-		fTilde.sub(aux1);
+    this.setX(new IVector(actualX));
+    this.setDerivedX(velocities);
+    this.setSecondDerivedX(accelerations);
 
-		return fTilde;
-	}
+    this.setPreviousX(new IVector(actualX));
+    this.setActualX(new IVector(nextX));
+  }
 
-	/**
-	 * Calculates the first acceleration of this solution.
-	 */
-	private void initialAcceleration() {
-		IMatrix mm = new IMatrix(this.getAuu());
-		IVector f = new IVector(getForces().getColumn(0));
-		IVector aux = new IVector(f.getSize());
-		aux.mul(this.getBuu(), this.getDerivedX());
-		f.sub(aux);
-		aux.mul(this.getCuu(), this.getActualX());
-		f.sub(aux);
-		
-		if (this.getSolverType() == 1) { // Cholesky method
-			sel.choleskySolver(mm, f);
-			this.setSecondDerivedX(sel.getXVector());
-			
-		} else if (this.getSolverType() == 2) { // Crout method
-			sel.croutSolver(mm, f);
-			this.setSecondDerivedX(sel.getXVector());
-			
-		} else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
-			sel.preconditionedConjugateGradientsSolver(mm, f);
-			this.setSecondDerivedX(sel.getXVector());
-			
-		} else if (this.getSolverType() == 4) { // Babuska Method
-//			sel.babuskaSolverWithPCCGDiag(this.getAuu(), f);
-			sel.babuskaSolverWithPCCGDiag(mm, f);
-			this.setSecondDerivedX(sel.getXVector());
-			
-		} else {
-			IMatrix lu = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());
-			IVector p = new IVector(this.getAuu().getNumRow());
-			this.getAuu().lud(lu, p);
-			aux.ludBackSolve(lu, f, p);
-			this.setSecondDerivedX(new IVector(aux));
-			}		
-		
-//		IMatrix lu = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());
-//		IVector p = new IVector(this.getAuu().getNumRow());
-//		this.getAuu().lud(lu, p);
-//		aux.ludBackSolve(lu, f, p);
-//		this.setSecondDerivedX(new IVector(aux));
-		
-	}
+  /**
+   * Returns the K~ matrix of this solution.
+   * 
+   * @param deltaT the time length of the current integration step.
+   * @return The kTilde vector
+   */
+  private IMatrix kTilde(double deltaT) {
+    IMatrix kTilde = new IMatrix(this.getAuu());
+    kTilde.scale(1.0 / (deltaT * deltaT));
+    IMatrix aux = new IMatrix(this.getBuu());
+    aux.scale(1.0 / (2.0 * deltaT));
+    kTilde.add(aux);
+    return kTilde;
+  }
 
-	/**
-	 * Calculates the displacements of the step i-1.
-	 * @param deltaT the time length of the current integration step.
-	 */
-	private void previousDisplacements(double deltaT) {
-		IVector disp = new IVector(this.getActualX());
-		IVector aux = new IVector(this.getDerivedX());
-		aux.scale(deltaT);
-		disp.sub(aux);
-		aux = new IVector(this.getSecondDerivedX());
-		aux.scale(0.5 * deltaT * deltaT);
-		disp.add(aux);
-		this.setPreviousX(new IVector(disp));
-	}
+  /**
+   * Returns the F~ vector of this solution.
+   * 
+   * @param f the force in the current time step.
+   * @param deltaT the time length of the current integration step.
+   * @return The fTilde vector
+   */
+  private IVector fTilde(IVector f, double deltaT) {
 
-	/**
-	 * @return the previousX
-	 */
-	public IVector getPreviousX() {
-		return previousX;
-	}
+    // Creating matrix A
+    IMatrix a = new IMatrix(this.getAuu());
+    a.scale(1.0 / (deltaT * deltaT));
+    IMatrix aux = new IMatrix(this.getBuu());
+    aux.scale(1.0 / (2.0 * deltaT));
+    a.sub(aux);
 
-	/**
-	 * @param previousX the previousX to set
-	 */
-	public void setPreviousX(IVector previousX) {
-		this.previousX = previousX;
-	}
+    // Creating matrix B
+    IMatrix b = new IMatrix(this.getCuu());
+    aux = new IMatrix(this.getAuu());
+    aux.scale(2.0 / (deltaT * deltaT));
+    b.sub(aux);
 
-	/**
-	 * @return the actualX
-	 */
-	public IVector getActualX() {
-		return actualX;
-	}
+    // Calculating F~
+    IVector fTilde = new IVector(f);
+    IVector aux1 = new IVector(f.getSize());
+    aux1.mul(a, this.getPreviousX());
+    fTilde.sub(aux1);
+    aux1.mul(b, this.getActualX());
+    fTilde.sub(aux1);
 
-	/**
-	 * @param actualX the actualX to set
-	 */
-	public void setActualX(IVector actualX) {
-		this.actualX = actualX;
-	}
+    return fTilde;
+  }
 
-	/**
-	 * @return the nextX
-	 */
-	public IVector getNextX() {
-		return nextX;
-	}
+  /**
+   * Calculates the first acceleration of this solution.
+   */
+  private void initialAcceleration() {
+    IMatrix mm = new IMatrix(this.getAuu());
+    IVector f = new IVector(getForces().getColumn(0));
+    IVector aux = new IVector(f.getSize());
+    aux.mul(this.getBuu(), this.getDerivedX());
+    f.sub(aux);
+    aux.mul(this.getCuu(), this.getActualX());
+    f.sub(aux);
 
-	/**
-	 * @param nextX the nextX to set
-	 */
-	public void setNextX(IVector nextX) {
-		this.nextX = nextX;
-	}
+    if (this.getSolverType() == 1) { // Cholesky method
+      sel.choleskySolver(mm, f);
+      this.setSecondDerivedX(sel.getXVector());
 
-	@Override
-	public ValueCombination getRestraintCombination() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    } else if (this.getSolverType() == 2) { // Crout method
+      sel.croutSolver(mm, f);
+      this.setSecondDerivedX(sel.getXVector());
 
-	@Override
-	public void setRestraintCombination(ValueCombination rc) {
-		// TODO Auto-generated method stub
-		
-	}
+    } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate
+                                            // Gradients method
+      sel.preconditionedConjugateGradientsSolver(mm, f);
+      this.setSecondDerivedX(sel.getXVector());
 
-	/**
-	 * @return the sel
-	 */
-	public LinearEquationSystems getSel() {
-		return sel;
-	}
+    } else if (this.getSolverType() == 4) { // Babuska Method
+      // sel.babuskaSolverWithPCCGDiag(this.getAuu(), f);
+      sel.babuskaSolverWithPCCGDiag(mm, f);
+      this.setSecondDerivedX(sel.getXVector());
+
+    } else {
+      IMatrix lu = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());
+      IVector p = new IVector(this.getAuu().getNumRow());
+      this.getAuu().lud(lu, p);
+      aux.ludBackSolve(lu, f, p);
+      this.setSecondDerivedX(new IVector(aux));
+    }
+
+    // IMatrix lu = new IMatrix(this.getAuu().getNumRow(),
+    // this.getAuu().getNumCol());
+    // IVector p = new IVector(this.getAuu().getNumRow());
+    // this.getAuu().lud(lu, p);
+    // aux.ludBackSolve(lu, f, p);
+    // this.setSecondDerivedX(new IVector(aux));
+
+  }
+
+  /**
+   * Calculates the displacements of the step i-1.
+   * 
+   * @param deltaT the time length of the current integration step.
+   */
+  private void previousDisplacements(double deltaT) {
+    IVector disp = new IVector(this.getActualX());
+    IVector aux = new IVector(this.getDerivedX());
+    aux.scale(deltaT);
+    disp.sub(aux);
+    aux = new IVector(this.getSecondDerivedX());
+    aux.scale(0.5 * deltaT * deltaT);
+    disp.add(aux);
+    this.setPreviousX(new IVector(disp));
+  }
+
+  /**
+   * @return the previousX
+   */
+  public IVector getPreviousX() {
+    return previousX;
+  }
+
+  /**
+   * @param previousX the previousX to set
+   */
+  public void setPreviousX(IVector previousX) {
+    this.previousX = previousX;
+  }
+
+  /**
+   * @return the actualX
+   */
+  public IVector getActualX() {
+    return actualX;
+  }
+
+  /**
+   * @param actualX the actualX to set
+   */
+  public void setActualX(IVector actualX) {
+    this.actualX = actualX;
+  }
+
+  /**
+   * @return the nextX
+   */
+  public IVector getNextX() {
+    return nextX;
+  }
+
+  /**
+   * @param nextX the nextX to set
+   */
+  public void setNextX(IVector nextX) {
+    this.nextX = nextX;
+  }
+
+  @Override
+  public ValueCombination getRestraintCombination() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public void setRestraintCombination(ValueCombination rc) {
+    // TODO Auto-generated method stub
+
+  }
+
+  /**
+   * @return the sel
+   */
+  public LinearEquationSystems getSel() {
+    return sel;
+  }
 
 }

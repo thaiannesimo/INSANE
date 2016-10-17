@@ -93,8 +93,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     this.setNumMaxIterations((Integer) map.get(StaticEquilibriumPath.NUM_MAX_ITERATIONS));
     this.setTolerance((Double) map.get(StaticEquilibriumPath.TOLERANCE));
     this.step.setConvType((Byte) map.get(StaticEquilibriumPath.CONVERGENCE_TYPE));
-    this.setIterativeStrategy(
-        (IterativeStrategy[]) map.get(StaticEquilibriumPath.ITERATIVE_STRATEGY));
+    this.setIterativeStrategy((IterativeStrategy[]) map.get(StaticEquilibriumPath.ITERATIVE_STRATEGY));
   }
 
   /**
@@ -242,13 +241,11 @@ public class StaticEquilibriumPath extends EquilibriumPath {
   /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress
-        || am instanceof Axisymmetric || am instanceof Beam || am instanceof Grid
-        || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D
-        || am instanceof PlaneFrame || am instanceof PlaneStrain || am instanceof PlaneStress
-        || am instanceof PlaneTruss || am instanceof Solid || am instanceof SpaceFrame
-        || am instanceof SpaceTruss || am instanceof TimoshenkoSpaceFrame
-        || am instanceof EulerSpaceFrame) {
+    if (am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof Axisymmetric
+        || am instanceof Beam || am instanceof Grid || am instanceof Line_1D || am instanceof Line_2D
+        || am instanceof Line_3D || am instanceof PlaneFrame || am instanceof PlaneStrain || am instanceof PlaneStress
+        || am instanceof PlaneTruss || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss
+        || am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame) {
       return true;
     }
     return false;

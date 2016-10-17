@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.solution.iterativestrategy.ArcLengthControl;
@@ -36,130 +37,142 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @since March 2005, last modified August 2012
  */
 public class StandardNewtonRaphson_BEM extends StandardNewtonRaphson {
-	
-	private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructor method.
-	 */
-	public StandardNewtonRaphson_BEM() {
-		this.loadFactorTotal = 0.0;
-		this.convResult = false;
-		this.loadFactorMultiplier = 1.0;
-	}
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructor method.
-	 * 
-	 * @param numMaxIterations numMaxIterations
-	 * @param tolerance tolerance
-	 * @param convType convType
-	 */
-	public StandardNewtonRaphson_BEM(int numMaxIterations, double tolerance, byte convType) {
-		super(numMaxIterations, tolerance, convType);
-		this.loadFactorTotal = 0.0;
-		this.convResult = false;
-		loadFactorMultiplier = 1.0;
-	}
+  /**
+   * Constructor method.
+   */
+  public StandardNewtonRaphson_BEM() {
+    this.loadFactorTotal = 0.0;
+    this.convResult = false;
+    this.loadFactorMultiplier = 1.0;
+  }
 
-	/** {@inheritDoc} */
-	public void execute() throws Exception {
-        int tempCount = 1;
+  /**
+   * Constructor method.
+   * 
+   * @param numMaxIterations numMaxIterations
+   * @param tolerance tolerance
+   * @param convType convType
+   */
+  public StandardNewtonRaphson_BEM(int numMaxIterations, double tolerance, byte convType) {
+    super(numMaxIterations, tolerance, convType);
+    this.loadFactorTotal = 0.0;
+    this.convResult = false;
+    loadFactorMultiplier = 1.0;
+  }
 
-		x = assembler.getXu();
-		initialX = x;
-		dx = new IVector(x.getSize());
-		dxp = new IVector(x.getSize());
-		dxq = new IVector(x.getSize());
+  /** {@inheritDoc} */
+  public void execute() throws Exception {
+    int tempCount = 1;
 
-		r = new IVector(getProportionalLoad());
-		r.scale(loadFactorTotal);
-		r.add(getConstantLoad());
+    x = assembler.getXu();
+    initialX = x;
+    dx = new IVector(x.getSize());
+    dxp = new IVector(x.getSize());
+    dxq = new IVector(x.getSize());
 
-		f = new IVector(r.getSize());
-		q = new IVector(r.getSize());
+    r = new IVector(getProportionalLoad());
+    r.scale(loadFactorTotal);
+    r.add(getConstantLoad());
 
-		solverAdapter.setAssembler(assembler);
-		solverAdapter.initIterationSolverVariables();
-		
-		stepCount++;
+    f = new IVector(r.getSize());
+    q = new IVector(r.getSize());
 
-		currentIteration = 1;
-		for (int j = 0; j < numMaxIterations; j++) {
-			
-			if (toleranceControl.isControled()) {
-				tolerance = toleranceControl.getTolerance(tolerance, j);
-			}
-			
-			if (equilibriumType == (byte) 1) {
-				this.cuu = assembler.getIncrementalCuu();
-			} else if (equilibriumType == (byte) 2) {
-				this.cuu = assembler.getTotalCuu();
-			} else if (equilibriumType == (byte) 3) {
-				this.cuu = assembler.getCuu();
-			} else {
-				this.cuu = assembler.getIncrementalCuu();
-			}
-			
-			this.getXPXQ();
-//			this.getXPandXQ();
+    solverAdapter.setAssembler(assembler);
+    solverAdapter.initIterationSolverVariables();
 
-			double lf;
-			if (currentIteration == 1) {
-				if (!(is instanceof LoadControl) && is.getStep().getLabel() == 1) {
-					lf = is.getStep().getLoadFactorMultiplier() * is.getPredictor();
-				} else {
-					lf = is.getPredictor();
-				}
-			} else {
-				lf = is.getCorrector();
-			}
-			this.assignStepState(lf);
-			
-			this.f = assembler.getFp();
-			
-			boolean updatedAssembler = solverAdapter.updateAssemblerForNewNodes(loadFactorTotal);
-			if (updatedAssembler) {
-				this.setProportionalLoad(this.getAssembler().setProportionalLoad());
-				this.setConstantLoad(this.getAssembler().setConstantLoad());
-				this.setR(p.scale2(loadFactorTotal));
-				this.setX(assembler.getXu());
-				if (r.getSize() != f.getSize()) { f.setSize(r.getSize()); }
-				if (r.getSize() != q.getSize()) { q.setSize(r.getSize()); }
-				if (x.getSize() != dx.getSize()) { dx.setSize(x.getSize()); }
-				if (x.getSize() != dxp.getSize()) { dxp.setSize(x.getSize()); }
-				if (x.getSize() != dxq.getSize()) { dxq.setSize(x.getSize()); }
-			if (is instanceof ArcLengthControl) {
-					if (((ArcLengthControl) is).getIncX().getSize() != x.getSize()) {
-						((ArcLengthControl) is).getIncX().setSize(x.getSize());
-					}
-					if (((ArcLengthControl) is).getStepIncX().getSize() != x.getSize()) {
-						((ArcLengthControl) is).getStepIncX().setSize(x.getSize());
-					}
-				}
-				this.f = assembler.getFp();
-			}
-			
-			q.sub(r, this.f);
+    stepCount++;
 
-			setConvergence();
-			this.hasChanged();
-			this.setChanged();
-			this.notifyObservers();
-			if (!convResult) {
-				if (tempCount == 50) {
-					tempCount = 0;
-					System.out.println("\nStep = " + stepCount + "; Iter. = " + currentIteration + "; Error = " + currentError);
-				}
-				currentIteration++;
-				tempCount++;
-			} else {
-				System.out.println("\nStep " + stepCount + " converged after " + currentIteration + " iter." + "\nLoad factor incr = " + (this.loadFactorTotal - this.initialLoadFactor) + "\nTotal load factor = " + this.loadFactorTotal + "\n");
-				this.initialLoadFactor = this.loadFactorTotal;
-				this.initialX = this.x;
-				return;
-			}
-		}
-	}
-	
+    currentIteration = 1;
+    for (int j = 0; j < numMaxIterations; j++) {
+
+      if (toleranceControl.isControled()) {
+        tolerance = toleranceControl.getTolerance(tolerance, j);
+      }
+
+      if (equilibriumType == (byte) 1) {
+        this.cuu = assembler.getIncrementalCuu();
+      } else if (equilibriumType == (byte) 2) {
+        this.cuu = assembler.getTotalCuu();
+      } else if (equilibriumType == (byte) 3) {
+        this.cuu = assembler.getCuu();
+      } else {
+        this.cuu = assembler.getIncrementalCuu();
+      }
+
+      this.getXPXQ();
+      // this.getXPandXQ();
+
+      double lf;
+      if (currentIteration == 1) {
+        if (!(is instanceof LoadControl) && is.getStep().getLabel() == 1) {
+          lf = is.getStep().getLoadFactorMultiplier() * is.getPredictor();
+        } else {
+          lf = is.getPredictor();
+        }
+      } else {
+        lf = is.getCorrector();
+      }
+      this.assignStepState(lf);
+
+      this.f = assembler.getFp();
+
+      boolean updatedAssembler = solverAdapter.updateAssemblerForNewNodes(loadFactorTotal);
+      if (updatedAssembler) {
+        this.setProportionalLoad(this.getAssembler().setProportionalLoad());
+        this.setConstantLoad(this.getAssembler().setConstantLoad());
+        this.setR(p.scale2(loadFactorTotal));
+        this.setX(assembler.getXu());
+        if (r.getSize() != f.getSize()) {
+          f.setSize(r.getSize());
+        }
+        if (r.getSize() != q.getSize()) {
+          q.setSize(r.getSize());
+        }
+        if (x.getSize() != dx.getSize()) {
+          dx.setSize(x.getSize());
+        }
+        if (x.getSize() != dxp.getSize()) {
+          dxp.setSize(x.getSize());
+        }
+        if (x.getSize() != dxq.getSize()) {
+          dxq.setSize(x.getSize());
+        }
+        if (is instanceof ArcLengthControl) {
+          if (((ArcLengthControl) is).getIncX().getSize() != x.getSize()) {
+            ((ArcLengthControl) is).getIncX().setSize(x.getSize());
+          }
+          if (((ArcLengthControl) is).getStepIncX().getSize() != x.getSize()) {
+            ((ArcLengthControl) is).getStepIncX().setSize(x.getSize());
+          }
+        }
+        this.f = assembler.getFp();
+      }
+
+      q.sub(r, this.f);
+
+      setConvergence();
+      this.hasChanged();
+      this.setChanged();
+      this.notifyObservers();
+      if (!convResult) {
+        if (tempCount == 50) {
+          tempCount = 0;
+          System.out.println("\nStep = " + stepCount + "; Iter. = " + currentIteration + "; Error = " + currentError);
+        }
+        currentIteration++;
+        tempCount++;
+      } else {
+        System.out.println("\nStep " + stepCount + " converged after " + currentIteration + " iter."
+            + "\nLoad factor incr = " + (this.loadFactorTotal - this.initialLoadFactor) + "\nTotal load factor = "
+            + this.loadFactorTotal + "\n");
+        this.initialLoadFactor = this.loadFactorTotal;
+        this.initialX = this.x;
+        return;
+      }
+    }
+  }
+
 }

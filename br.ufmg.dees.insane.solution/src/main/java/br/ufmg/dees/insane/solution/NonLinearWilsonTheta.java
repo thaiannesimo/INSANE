@@ -137,8 +137,7 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
       } else if (convType == DynamicNonLinearSolution.DISPLACEMENT) {
         convergence = this.checkConvergence(dx, this.getDeltaX());
       } else if (convType == DynamicNonLinearSolution.BOTH) {
-        convergence = this.checkConvergence(dR2, deltaFTilde)
-            && this.checkConvergence(dx, this.getDeltaX());
+        convergence = this.checkConvergence(dR2, deltaFTilde) && this.checkConvergence(dx, this.getDeltaX());
       }
 
       this.hasChanged();
@@ -204,8 +203,7 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
       } else if (convType == DynamicNonLinearSolution.DISPLACEMENT) {
         convergence = this.checkConvergence(dx, this.getDeltaX());
       } else if (convType == DynamicNonLinearSolution.BOTH) {
-        convergence = this.checkConvergence(dR2, deltaFTilde)
-            && this.checkConvergence(dx, this.getDeltaX());
+        convergence = this.checkConvergence(dR2, deltaFTilde) && this.checkConvergence(dx, this.getDeltaX());
       }
 
       this.hasChanged();

@@ -272,12 +272,11 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BFSKirchhoffPlate
-        || am instanceof CKZKirchhoffPlate || am instanceof CowperKirchhoffPlate
-        || am instanceof EulerSpaceFrame || am instanceof Grid || am instanceof Heterosis
-        || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D
-        || am instanceof MZCKirchhoffPlate || am instanceof PlaneFrame || am instanceof PlaneStrain
-        || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof PolarPlaneStrain
-        || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
+        || am instanceof CKZKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame
+        || am instanceof Grid || am instanceof Heterosis || am instanceof Line_1D || am instanceof Line_2D
+        || am instanceof Line_3D || am instanceof MZCKirchhoffPlate || am instanceof PlaneFrame
+        || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss
+        || am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
         || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss
         || am instanceof TimoshenkoSpaceFrame) {
       return true;

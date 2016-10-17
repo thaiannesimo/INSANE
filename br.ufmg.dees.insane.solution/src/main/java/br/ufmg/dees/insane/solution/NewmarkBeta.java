@@ -200,8 +200,7 @@ public class NewmarkBeta extends DirectIntegration {
         this.notifyObservers(this);
       }
     } else {
-      Iterator<LoadCombination> it = this.getAssembler().getModel().getLoadCombinationsList()
-          .iterator();
+      Iterator<LoadCombination> it = this.getAssembler().getModel().getLoadCombinationsList().iterator();
       while (it.hasNext()) {
         // TODO
       }

@@ -145,8 +145,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
         // creating forces matrix
         for (int i = 0; i < this.timeIntegrationVector.getSize(); i++) {
           this.getAssembler().initLoading();
-          this.getAssembler().addLoading(this.getLoadCombination(),
-              timeIntegrationVector.getElement(i));
+          this.getAssembler().addLoading(this.getLoadCombination(), timeIntegrationVector.getElement(i));
           aux = this.getAssembler().getNp();
           aux.add(this.getAssembler().getEp());
           aux.add(this.getPrescribedStateVarEqForces());
@@ -172,8 +171,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
         this.notifyObservers(this);
       }
     } else {
-      Iterator<LoadCombination> it = this.getAssembler().getModel().getLoadCombinationsList()
-          .iterator();
+      Iterator<LoadCombination> it = this.getAssembler().getModel().getLoadCombinationsList().iterator();
       while (it.hasNext()) {
         // TODO
       }
@@ -236,8 +234,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
     // Initializes the principal values.
     principalDisplacements = new IVector(this.globalToPrincipal(this.getX()));
     principalVelocities = new IVector(this.globalToPrincipal(this.getDerivedX()));
-    principalAccelerations = new IVector(
-        principalDirectionProjector(this.getForces().getColumn(0)));
+    principalAccelerations = new IVector(principalDirectionProjector(this.getForces().getColumn(0)));
 
     IVector aux = new IVector(principalAccelerations.getSize());
     for (int i = 0; i < myModal.getNumOfModes(); i++) {
@@ -325,8 +322,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
         w = intPoint.getWeight(integrationOrder - 1, k);
 
         intgl1 = pf.getElement(j, k) * Math.exp(-xi.getElement(j) * omega.getElement(j) * (d - tau))
-            * Math.sin(omegad.getElement(j) * (d - tau)) * jacobianVector.getElement(k) * w
-            + intgl1;
+            * Math.sin(omegad.getElement(j) * (d - tau)) * jacobianVector.getElement(k) * w + intgl1;
 
         intgl2 = pf.getElement(j, k) * Math.exp(-xi.getElement(j) * omega.getElement(j) * (d - tau))
             * (-xi.getElement(j) * omega.getElement(j) * Math.sin(omegad.getElement(j) * (d - tau))
@@ -334,17 +330,14 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
             * jacobianVector.getElement(k) * w + intgl2;
       }
 
-      principalDisplacements.setElement(j,
-          intgl1 / omegad.getElement(j)
-              + ipd.getElement(j) * Math.exp(-xi.getElement(j) * omega.getElement(j) * d)
-                  * Math.cos(omegad.getElement(j) * d)
-              + 1 / omegad.getElement(j)
-                  * (ipv.getElement(j) + xi.getElement(j) * omega.getElement(j) * ipd.getElement(j))
-                  * Math.exp(-xi.getElement(j) * omega.getElement(j) * d)
-                  * Math.sin(omegad.getElement(j) * d));
+      principalDisplacements.setElement(j, intgl1 / omegad.getElement(j)
+          + ipd.getElement(j) * Math.exp(-xi.getElement(j) * omega.getElement(j) * d)
+              * Math.cos(omegad.getElement(j) * d)
+          + 1 / omegad.getElement(j) * (ipv.getElement(j) + xi.getElement(j) * omega.getElement(j) * ipd.getElement(j))
+              * Math.exp(-xi.getElement(j) * omega.getElement(j) * d) * Math.sin(omegad.getElement(j) * d));
 
-      principalVelocities.setElement(j, intgl2 / omegad.getElement(j)
-          + Math.exp(-xi.getElement(j) * omega.getElement(j) * d) * (-ipd.getElement(j)
+      principalVelocities.setElement(j,
+          intgl2 / omegad.getElement(j) + Math.exp(-xi.getElement(j) * omega.getElement(j) * d) * (-ipd.getElement(j)
               * (xi.getElement(j) * omega.getElement(j) * Math.cos(omegad.getElement(j) * d)
                   + omegad.getElement(j) * Math.sin(omegad.getElement(j) * d))
               + 1 / omegad.getElement(j)
@@ -353,8 +346,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
                       + omegad.getElement(j) * Math.cos(omegad.getElement(j) * d))));
 
       principalAccelerations.setElement(j,
-          epf.getElement(j)
-              - Math.pow(omega.getElement(j), 2) * principalDisplacements.getElement(j)
+          epf.getElement(j) - Math.pow(omega.getElement(j), 2) * principalDisplacements.getElement(j)
               - 2 * xi.getElement(j) * omega.getElement(j) * principalVelocities.getElement(j));
     }
   }
@@ -376,15 +368,14 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
     for (int i = 0; i < myModal.getNumOfNullEigenValues(); i++) {
       for (int j = 0; j < integrationOrder; j++) {
         for (int k = 0; k < integrationOrder; k++) {
-          principalDisplacements.setElement(i,
-              intPoint1.getWeight(integrationOrder, j) * intPoint2.getWeight(integrationOrder, k)
-                  * pf.getElement(i, k) * jacobianVector.getElement(j)
-                  * jacobianVector.getElement(k) + principalDisplacements.getElement(i));
+          principalDisplacements
+              .setElement(i,
+                  intPoint1.getWeight(integrationOrder, j) * intPoint2.getWeight(integrationOrder, k)
+                      * pf.getElement(i, k) * jacobianVector.getElement(j) * jacobianVector.getElement(k)
+                      + principalDisplacements.getElement(i));
         }
-        principalDisplacements.setElement(i,
-            principalDisplacements.getElement(i)
-                + (this.getTimeVector()[1] - this.getTimeVector()[0]) * ipv.getElement(i)
-                + ipd.getElement(j));
+        principalDisplacements.setElement(i, principalDisplacements.getElement(i)
+            + (this.getTimeVector()[1] - this.getTimeVector()[0]) * ipv.getElement(i) + ipd.getElement(j));
       }
     }
   }
@@ -560,8 +551,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
    */
   protected void timeIntegrationSteps() {
     this.setNumMaxSteps(Math.round(this.numOfIntegrationPoints / this.integrationOrder));
-    if (Math.IEEEremainder(this.numOfIntegrationPoints - 1,
-        this.integrationOrder - 1) < this.integrationOrder / 2) {
+    if (Math.IEEEremainder(this.numOfIntegrationPoints - 1, this.integrationOrder - 1) < this.integrationOrder / 2) {
       this.setNumMaxSteps(this.getNumMaxSteps() + 1);
     }
   }
@@ -607,8 +597,8 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
         aux1.setElement(this.integrationOrder - i,
             this.timeIntegrationVector.getElement(this.numOfIntegrationPoints - 1 - i));
       } else {
-        aux1.setElement(i, this.timeIntegrationVector
-            .getElement((this.getCurrentStep() - 1) * (this.integrationOrder - 1) + i));
+        aux1.setElement(i,
+            this.timeIntegrationVector.getElement((this.getCurrentStep() - 1) * (this.integrationOrder - 1) + i));
       }
     }
 

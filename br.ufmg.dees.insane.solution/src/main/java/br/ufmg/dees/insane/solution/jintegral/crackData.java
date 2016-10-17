@@ -29,66 +29,73 @@ import java.util.ArrayList;
 
 /**
  * A class storing all data related to the crack to calculate SIF for LEFM.
+ * 
  * @author Mohammad Malekan, Felicio Barros
  * @since June 2016
  */
 public class crackData {
-	private int crackMode;
-	private double analyticKI;
-	private double analyticKII;
-	private ArrayList<String> crackEdgeNodes = new ArrayList<String>();
-	private ArrayList<Double> crackTipPoint = new ArrayList<Double>();
-	private double crackDirectionAngle;
-	private ArrayList<String> elementsIntersectedByCrack;
-		
-	
-	public ArrayList<Double> getCrackTipPoint() {
-		return crackTipPoint;
-	}
-	public void setCrackTipPoint(ArrayList<Double> crackTipPoint) {
-		this.crackTipPoint = crackTipPoint;
-	}
-	
-	public int getCrackMode() {
-		return crackMode;
-	}
-	public void setCrackMode(int crackMode) {
-		this.crackMode = crackMode;
-	}
-	
-	public double getAnalyticKI() {
-		return analyticKI;
-	}
-	public void setAnalyticKI(double analyticKI) {
-		this.analyticKI = analyticKI;
-	}
-	
-	public double getAnalyticKII() {
-		return analyticKII;
-	}
-	public void setAnalyticKII(double analyticKII) {
-		this.analyticKII = analyticKII;
-	}
-	
-	public ArrayList<String> getCrackEdgeNodes() {
-		return crackEdgeNodes;
-	}
-	public void setCrackEdgeNodes(ArrayList<String> crackEdgeNodes) {
-		this.crackEdgeNodes = crackEdgeNodes;
-	}
-	
-	public double getCrackDirectionAngle() {
-		return crackDirectionAngle;
-	}
-	public void setCrackDirectionAngle(double crackDirecAngle) {
-		this.crackDirectionAngle = crackDirecAngle;
-	}
-	
-	public ArrayList<String> getElemIntersectedByCrack() {
-		return elementsIntersectedByCrack;
-	}
-	public void setElemIntersectedByCrack(ArrayList<String> elemIntersectedCrack) {
-		this.elementsIntersectedByCrack = elemIntersectedCrack;
-	}
-	
+  private int crackMode;
+  private double analyticKI;
+  private double analyticKII;
+  private ArrayList<String> crackEdgeNodes = new ArrayList<String>();
+  private ArrayList<Double> crackTipPoint = new ArrayList<Double>();
+  private double crackDirectionAngle;
+  private ArrayList<String> elementsIntersectedByCrack;
+
+  public ArrayList<Double> getCrackTipPoint() {
+    return crackTipPoint;
+  }
+
+  public void setCrackTipPoint(ArrayList<Double> crackTipPoint) {
+    this.crackTipPoint = crackTipPoint;
+  }
+
+  public int getCrackMode() {
+    return crackMode;
+  }
+
+  public void setCrackMode(int crackMode) {
+    this.crackMode = crackMode;
+  }
+
+  public double getAnalyticKI() {
+    return analyticKI;
+  }
+
+  public void setAnalyticKI(double analyticKI) {
+    this.analyticKI = analyticKI;
+  }
+
+  public double getAnalyticKII() {
+    return analyticKII;
+  }
+
+  public void setAnalyticKII(double analyticKII) {
+    this.analyticKII = analyticKII;
+  }
+
+  public ArrayList<String> getCrackEdgeNodes() {
+    return crackEdgeNodes;
+  }
+
+  public void setCrackEdgeNodes(ArrayList<String> crackEdgeNodes) {
+    this.crackEdgeNodes = crackEdgeNodes;
+  }
+
+  public double getCrackDirectionAngle() {
+    return crackDirectionAngle;
+  }
+
+  public void setCrackDirectionAngle(double crackDirecAngle) {
+    this.crackDirectionAngle = crackDirecAngle;
+  }
+
+  public ArrayList<String> getElemIntersectedByCrack() {
+    return elementsIntersectedByCrack;
+  }
+
+  public void setElemIntersectedByCrack(ArrayList<String> elemIntersectedCrack) {
+    this.elementsIntersectedByCrack = elemIntersectedCrack;
+  }
+
 }

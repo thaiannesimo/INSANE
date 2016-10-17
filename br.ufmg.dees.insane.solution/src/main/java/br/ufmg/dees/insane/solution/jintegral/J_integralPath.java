@@ -28,105 +28,106 @@ package br.ufmg.dees.insane.solution.jintegral;
 
 import java.util.ArrayList;
 
-
 /**
- * A class representing a J integral path calculation for LEFM crack propagation process.
+ * A class representing a J integral path calculation for LEFM crack propagation
+ * process.
+ * 
  * @author Mohammad Malekan, Samuel Penna, Felicio Barros, Roque Pitangueira
  * @since June 2016
  */
 public class J_integralPath {
 
-	private ArrayList<Double> crackTipPoint = new ArrayList<Double>();
-	private ArrayList<Double> pathStartingPoint = new ArrayList<Double>();
-	private double pathOuterRadius;
-	private double pathInnerRadius;
-	private int numberOfElementLayers;
-	private ArrayList<String> elementOnPath;
-	private double crackDircetionAngle;
+  private ArrayList<Double> crackTipPoint = new ArrayList<Double>();
+  private ArrayList<Double> pathStartingPoint = new ArrayList<Double>();
+  private double pathOuterRadius;
+  private double pathInnerRadius;
+  private int numberOfElementLayers;
+  private ArrayList<String> elementOnPath;
+  private double crackDircetionAngle;
 
-	public double getCrackDircetionAngle() {
-		return crackDircetionAngle;
-	}
+  public double getCrackDircetionAngle() {
+    return crackDircetionAngle;
+  }
 
-	public void setCrackDircetionAngle(double crackDircetionAngle) {
-		this.crackDircetionAngle = crackDircetionAngle;
-	}
+  public void setCrackDircetionAngle(double crackDircetionAngle) {
+    this.crackDircetionAngle = crackDircetionAngle;
+  }
 
-	/**
-	 * @return crackTipPoint
-	 */
-	public ArrayList<Double> getCrackTipPoint() {
-		return crackTipPoint;
-	}
-	
-	/**
-	 * @param crackTipPoint points.
-	 */
-	public void setCrackTipPoint(ArrayList<Double> crackTipPoint) {
-		this.crackTipPoint = crackTipPoint;
-	}
+  /**
+   * @return crackTipPoint
+   */
+  public ArrayList<Double> getCrackTipPoint() {
+    return crackTipPoint;
+  }
 
-	/**
-	 * @return pathRadius
-	 */
-	public double getPathOuterRadius() {
-		return pathOuterRadius;
-	}
-	
-	/**
-	 * @param pathRadius
-	 */
-	public void setPathOuterRadius(double pathOuterRadius) {
-		this.pathOuterRadius = pathOuterRadius;
-	}
-	
-	/**
-	 * @return pathInnerRadius
-	 */
-	public double getpPathInnerRadius() {
-		return pathInnerRadius;
-	}
-	
-	/**
-	 * @param pathInnerRadius
-	 */
-	public void setPathInnerRadius(double pathInnerRadius) {
-		this.pathInnerRadius = pathInnerRadius;
-	}
-	
-	/**
-	 * @return crackTipPoint
-	 */
-	public ArrayList<Double> getPathStartingPoint() {
-		return pathStartingPoint;
-	}
-	
-	/**
-	 * @param crackTipPoint points.
-	 */
-	public void setPathStartingPoint(ArrayList<Double> pathStartingPoint) {
-		this.pathStartingPoint = pathStartingPoint;
-	}
-	
-	/**
-	 * @return numberOfElementLayers
-	 */
-	public int getNumberOfElementLayers() {
-		return numberOfElementLayers;
-	}
-	
-	/**
-	 * @param numberOfElementLayers number
-	 */
-	public void setNumberOfElementLayers(int numberOfElementLayers) {
-		this.numberOfElementLayers = numberOfElementLayers;
-	}
+  /**
+   * @param crackTipPoint points.
+   */
+  public void setCrackTipPoint(ArrayList<Double> crackTipPoint) {
+    this.crackTipPoint = crackTipPoint;
+  }
 
-	public ArrayList<String> getElementOnPath() {
-		return elementOnPath;
-	}
+  /**
+   * @return pathRadius
+   */
+  public double getPathOuterRadius() {
+    return pathOuterRadius;
+  }
 
-	public void setElementOnPath(ArrayList<String> elementOnPath) {
-		this.elementOnPath = elementOnPath;
-	}
+  /**
+   * @param pathRadius
+   */
+  public void setPathOuterRadius(double pathOuterRadius) {
+    this.pathOuterRadius = pathOuterRadius;
+  }
+
+  /**
+   * @return pathInnerRadius
+   */
+  public double getpPathInnerRadius() {
+    return pathInnerRadius;
+  }
+
+  /**
+   * @param pathInnerRadius
+   */
+  public void setPathInnerRadius(double pathInnerRadius) {
+    this.pathInnerRadius = pathInnerRadius;
+  }
+
+  /**
+   * @return crackTipPoint
+   */
+  public ArrayList<Double> getPathStartingPoint() {
+    return pathStartingPoint;
+  }
+
+  /**
+   * @param crackTipPoint points.
+   */
+  public void setPathStartingPoint(ArrayList<Double> pathStartingPoint) {
+    this.pathStartingPoint = pathStartingPoint;
+  }
+
+  /**
+   * @return numberOfElementLayers
+   */
+  public int getNumberOfElementLayers() {
+    return numberOfElementLayers;
+  }
+
+  /**
+   * @param numberOfElementLayers number
+   */
+  public void setNumberOfElementLayers(int numberOfElementLayers) {
+    this.numberOfElementLayers = numberOfElementLayers;
+  }
+
+  public ArrayList<String> getElementOnPath() {
+    return elementOnPath;
+  }
+
+  public void setElementOnPath(ArrayList<String> elementOnPath) {
+    this.elementOnPath = elementOnPath;
+  }
 }

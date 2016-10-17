@@ -90,12 +90,10 @@ public class WorkControl implements IterativeStrategy {
 
   public double getPredictor() throws Exception {
     if (q == 1) {
-      this.workValue = this.loadFactor * this.loadFactor
-          * this.step.getDxp().dot(this.step.getProportionalLoad());
+      this.workValue = this.loadFactor * this.loadFactor * this.step.getDxp().dot(this.step.getProportionalLoad());
     }
 
-    lambda = Math
-        .sqrt(Math.abs(this.workValue / this.step.getDxp().dot(this.step.getProportionalLoad())));
+    lambda = Math.sqrt(Math.abs(this.workValue / this.step.getDxp().dot(this.step.getProportionalLoad())));
     lambda = this.getPivot(this.step.getCuu()) * lambda;
     q++;
     return lambda;

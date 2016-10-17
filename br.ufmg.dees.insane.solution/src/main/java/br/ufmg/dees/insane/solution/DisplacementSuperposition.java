@@ -90,8 +90,7 @@ public class DisplacementSuperposition extends ModeSuperposition {
 
     // Elastic Body Motion
     this.duhamel();
-    for (int i = this.getMyModal().getNumOfNullEigenValues(); i < this.getMyModal()
-        .getNumOfModes(); i++) {
+    for (int i = this.getMyModal().getNumOfNullEigenValues(); i < this.getMyModal().getNumOfModes(); i++) {
       disp = new IVector(this.getMyModal().getEigenVectors().getColumn(i));
       disp.scale(this.getPrincipalDisplacements().getElement(i));
       this.getX().add(disp);

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.solution.iterativestrategy;
 
 import br.ufmg.dees.insane.solution.step.Step;
@@ -30,8 +31,7 @@ import br.ufmg.dees.insane.solution.step.Step;
 import java.io.Serializable;
 import java.util.HashMap;
 
-
-/** 
+/**
  * A class defining a iterative strategy.
  *
  * @author Jamile Fuina, Roque Pitangueira
@@ -39,53 +39,57 @@ import java.util.HashMap;
  */
 public interface IterativeStrategy extends Serializable {
 
-	/**
-	 * @return the first iteractive load factor
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
-	 */
-	public abstract double getPredictor() throws Exception;
+  /**
+   * @return the first iteractive load factor
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
+   */
+  public abstract double getPredictor() throws Exception;
 
-	/**
-	 * @return the current iteractive load factor 
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
-	 */
-	public abstract double getCorrector() throws Exception;
+  /**
+   * @return the current iteractive load factor
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
+   */
+  public abstract double getCorrector() throws Exception;
 
-	/**
-	 * @return initial Load Factor 
-	 */
-	public abstract double getLoadFactor();
+  /**
+   * @return initial Load Factor
+   */
+  public abstract double getLoadFactor();
 
-	/**
-	 * @param lf the first load factor
-	 */
-	public abstract void setLoadFactor(double lf);
+  /**
+   * @param lf the first load factor
+   */
+  public abstract void setLoadFactor(double lf);
 
-	/**
-	 * @return Load Factor 
-	 */
-	public abstract double getLambda();
+  /**
+   * @return Load Factor
+   */
+  public abstract double getLambda();
 
-	/**
-	 * @param sp the current step
-	 */
-	public abstract void setStep(Step sp);
+  /**
+   * @param sp the current step
+   */
+  public abstract void setStep(Step sp);
 
-	/**
-	 * @return the current step
-	 */
-	public abstract Step getStep();
-	
-	/**Initializes an iterative strategy from a map.
-	 * @param map map
-	 */
-	public void setIterativeStrategy(HashMap<String, Object> map);
-	
-	/**
-	 * @return keys
-	 */
-	public String[] getKeys();
-	
+  /**
+   * @return the current step
+   */
+  public abstract Step getStep();
+
+  /**
+   * Initializes an iterative strategy from a map.
+   * 
+   * @param map map
+   */
+  public void setIterativeStrategy(HashMap<String, Object> map);
+
+  /**
+   * @return keys
+   */
+  public String[] getKeys();
+
 }

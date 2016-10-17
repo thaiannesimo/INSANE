@@ -23,69 +23,74 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-
 /**
  * A class representing Convergence.
+ * 
  * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005
  */
 public class Convergence {
 
-	private double tolerance;
-	private boolean conv;
-	private double error;
+  private double tolerance;
+  private boolean conv;
+  private double error;
 
-	/**
-	 * Creates a new Convergence.
-	 * @param tol the tolerance
-	 */
-	public Convergence(double tol) {
-		this.tolerance = tol;
-	}
+  /**
+   * Creates a new Convergence.
+   * 
+   * @param tol the tolerance
+   */
+  public Convergence(double tol) {
+    this.tolerance = tol;
+  }
 
-	/**
-	 * Returns if convergence occurs.
-	 * @return if convergence occurs
-	 */
-	public boolean getConvergence() {
-		return conv;
-	}
+  /**
+   * Returns if convergence occurs.
+   * 
+   * @return if convergence occurs
+   */
+  public boolean getConvergence() {
+    return conv;
+  }
 
-	/**
-	 * Sets the tolerance.
-	 * @param tol the tolerance
-	 */
-	public void setConvergence(double tol) {
-		tolerance = tol;
-	}
+  /**
+   * Sets the tolerance.
+   * 
+   * @param tol the tolerance
+   */
+  public void setConvergence(double tol) {
+    tolerance = tol;
+  }
 
-	/**
-	 * @return Returns the error.
-	 */
-	public double getError() {
-		return error;
-	}
+  /**
+   * @return Returns the error.
+   */
+  public double getError() {
+    return error;
+  }
 
-	/**
-	 * Checks if the convergence occurs.
-	 * @param v1 first vector
-	 * @param v2 second vector
-	 * @return if the convergence occurs
-	 */
-	public boolean checkConvergence(IVector v1, IVector v2) {
-		double aux1 = v1.dot(v1);		
-		double aux2 = v2.dot(v2);
+  /**
+   * Checks if the convergence occurs.
+   * 
+   * @param v1 first vector
+   * @param v2 second vector
+   * @return if the convergence occurs
+   */
+  public boolean checkConvergence(IVector v1, IVector v2) {
+    double aux1 = v1.dot(v1);
+    double aux2 = v2.dot(v2);
 
-		aux1 = Math.sqrt(aux1);
-		aux2 = Math.sqrt(aux2);
+    aux1 = Math.sqrt(aux1);
+    aux2 = Math.sqrt(aux2);
 
-		this.error = aux1 / aux2;
+    this.error = aux1 / aux2;
 
-		return (aux1 < (aux2 * tolerance));
-	}
-	
+    return (aux1 < (aux2 * tolerance));
+  }
+
 }

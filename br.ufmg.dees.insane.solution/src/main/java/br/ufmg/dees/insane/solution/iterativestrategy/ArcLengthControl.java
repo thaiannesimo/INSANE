@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.solution.iterativestrategy;
 
 import br.ufmg.dees.insane.solution.step.Step;
@@ -38,214 +39,221 @@ import java.util.HashMap;
  */
 public abstract class ArcLengthControl implements IterativeStrategy {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private Step step;
-	private double loadFactor;
-	private double arcLength;
-	private double lambda;
-	private IVector incXinicial;
-	private IVector incX;
-	private IVector stepIncX;
-	private int q = 1;
-	private SignControl signControl;
+  private Step step;
+  private double loadFactor;
+  private double arcLength;
+  private double lambda;
+  private IVector incXinicial;
+  private IVector incX;
+  private IVector stepIncX;
+  private int q = 1;
+  private SignControl signControl;
 
-	public static final String LOAD_FACTOR = "LOAD_FACTOR";
+  public static final String LOAD_FACTOR = "LOAD_FACTOR";
 
-	/**
-	 * Constructor method.
-	 */
-	public ArcLengthControl() {
+  /**
+   * Constructor method.
+   */
+  public ArcLengthControl() {
 
-	}
+  }
 
-	/**
-	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
-	 * @param map map
-	 */
-	public void setIterativeStrategy(HashMap<String, Object> map) {
-		this.loadFactor = (Double) map.get(ArcLengthControl.LOAD_FACTOR);
-	}
+  /**
+   * (non-Javadoc).
+   * 
+   * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
+   * @param map map
+   */
+  public void setIterativeStrategy(HashMap<String, Object> map) {
+    this.loadFactor = (Double) map.get(ArcLengthControl.LOAD_FACTOR);
+  }
 
-	/**
-	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#getKeys()
-	 * @return keys
-	 */
-	public String[] getKeys() {
-		String[] keys = new String[1];
-		keys[0] = ArcLengthControl.LOAD_FACTOR;
-		return keys;
-	}
+  /**
+   * (non-Javadoc).
+   * 
+   * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#getKeys()
+   * @return keys
+   */
+  public String[] getKeys() {
+    String[] keys = new String[1];
+    keys[0] = ArcLengthControl.LOAD_FACTOR;
+    return keys;
+  }
 
-	/**
-	 * @param loadFactor the displacement adopted to the Displacement Control Strategy
-	 */
-	public ArcLengthControl(double loadFactor) {
-		this.loadFactor = loadFactor;
-	}
+  /**
+   * @param loadFactor the displacement adopted to the Displacement Control
+   *          Strategy
+   */
+  public ArcLengthControl(double loadFactor) {
+    this.loadFactor = loadFactor;
+  }
 
-	/** {@inheritDoc} */
+  /** {@inheritDoc} */
 
-	public double getPredictor() throws Exception {
-		IVector xp = this.step.getDxp();
-		int n = xp.getSize();
-		incXinicial = new IVector(n);
-		incX = new IVector(n);
-		
-		if (q == 1) {
-			this.arcLength = this.loadFactor * Math.sqrt(xp.dot(xp));
-		}
+  public double getPredictor() throws Exception {
+    IVector xp = this.step.getDxp();
+    int n = xp.getSize();
+    incXinicial = new IVector(n);
+    incX = new IVector(n);
 
-		lambda = this.arcLength / Math.sqrt(xp.dot(xp));
+    if (q == 1) {
+      this.arcLength = this.loadFactor * Math.sqrt(xp.dot(xp));
+    }
 
-		double sign = 1.0;
-		if (signControl instanceof StepIncrementSignControl) {
-			signControl = new StepIncrementSignControl(this.step, this.stepIncX);
-			sign = signControl.getSign();
-		} else if (signControl instanceof PivotSignControl) {
-			signControl = new PivotSignControl(this.step.getCuu());
-			sign = signControl.getSign();
-		} else if (signControl == null) {
-			signControl = new StepIncrementSignControl(this.step, this.stepIncX);
-			sign = signControl.getSign();
-		}
-		lambda = lambda * sign;
+    lambda = this.arcLength / Math.sqrt(xp.dot(xp));
 
-		incXinicial.scale(lambda, xp);
-		incX.add(incX, incXinicial);
-		q++;
+    double sign = 1.0;
+    if (signControl instanceof StepIncrementSignControl) {
+      signControl = new StepIncrementSignControl(this.step, this.stepIncX);
+      sign = signControl.getSign();
+    } else if (signControl instanceof PivotSignControl) {
+      signControl = new PivotSignControl(this.step.getCuu());
+      sign = signControl.getSign();
+    } else if (signControl == null) {
+      signControl = new StepIncrementSignControl(this.step, this.stepIncX);
+      sign = signControl.getSign();
+    }
+    lambda = lambda * sign;
 
-		stepIncX = new IVector(n);
-		stepIncX.zero();
+    incXinicial.scale(lambda, xp);
+    incX.add(incX, incXinicial);
+    q++;
 
-		return lambda;
-	}
+    stepIncX = new IVector(n);
+    stepIncX.zero();
 
-	/** {@inheritDoc} */
+    return lambda;
+  }
 
-	public double getLoadFactor() {
-		return loadFactor;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
+  public double getLoadFactor() {
+    return loadFactor;
+  }
 
-	public void setLoadFactor(double lf) {
-		this.loadFactor = lf;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
+  public void setLoadFactor(double lf) {
+    this.loadFactor = lf;
+  }
 
-	public double getLambda() {
-		return lambda;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
+  public double getLambda() {
+    return lambda;
+  }
 
-	public void setStep(Step sp) {
-		this.step = sp;
-	}
+  /** {@inheritDoc} */
 
-	/** {@inheritDoc} */
+  public void setStep(Step sp) {
+    this.step = sp;
+  }
 
-	public Step getStep() {
-		return step;
-	}
+  /** {@inheritDoc} */
 
-	/**
-	 * @return the arcLength
-	 */
-	public double getArcLength() {
-		return arcLength;
-	}
+  public Step getStep() {
+    return step;
+  }
 
-	/**
-	 * @param arcLength the arcLength to set
-	 */
-	public void setArcLength(double arcLength) {
-		this.arcLength = arcLength;
-	}
+  /**
+   * @return the arcLength
+   */
+  public double getArcLength() {
+    return arcLength;
+  }
 
-	/**
-	 * @return the incXinicial
-	 */
-	public IVector getIncXinicial() {
-		return incXinicial;
-	}
+  /**
+   * @param arcLength the arcLength to set
+   */
+  public void setArcLength(double arcLength) {
+    this.arcLength = arcLength;
+  }
 
-	/**
-	 * @param incXinicial the incXinicial to set
-	 */
-	public void setIncXinicial(IVector incXinicial) {
-		this.incXinicial = incXinicial;
-	}
+  /**
+   * @return the incXinicial
+   */
+  public IVector getIncXinicial() {
+    return incXinicial;
+  }
 
-	/**
-	 * @return the incX
-	 */
-	public IVector getIncX() {
-		return incX;
-	}
+  /**
+   * @param incXinicial the incXinicial to set
+   */
+  public void setIncXinicial(IVector incXinicial) {
+    this.incXinicial = incXinicial;
+  }
 
-	/**
-	 * @param incX the incX to set
-	 */
-	public void setIncX(IVector incX) {
-		this.incX = incX;
-	}
+  /**
+   * @return the incX
+   */
+  public IVector getIncX() {
+    return incX;
+  }
 
-	/**
-	 * @return the q
-	 */
-	public int getQ() {
-		return q;
-	}
+  /**
+   * @param incX the incX to set
+   */
+  public void setIncX(IVector incX) {
+    this.incX = incX;
+  }
 
-	/**
-	 * @param q the q to set
-	 */
-	public void setQ(int q) {
-		this.q = q;
-	}
+  /**
+   * @return the q
+   */
+  public int getQ() {
+    return q;
+  }
 
-	/**
-	 * @param lambda the lambda to set
-	 */
-	public void setLambda(double lambda) {
-		this.lambda = lambda;
-	}
+  /**
+   * @param q the q to set
+   */
+  public void setQ(int q) {
+    this.q = q;
+  }
 
-	/**
-	 * The method return the getStepIncX.
-	 * @return the stepIncX
-	 */
-	public IVector getStepIncX() {
-		return stepIncX;
-	}
+  /**
+   * @param lambda the lambda to set
+   */
+  public void setLambda(double lambda) {
+    this.lambda = lambda;
+  }
 
-	/**
-	 * The method sets the IVector.
-	 * @param stepIncX the stepIncX to set
-	 */
-	public void setStepIncX(IVector stepIncX) {
-		this.stepIncX = stepIncX;
-	}
+  /**
+   * The method return the getStepIncX.
+   * 
+   * @return the stepIncX
+   */
+  public IVector getStepIncX() {
+    return stepIncX;
+  }
 
-	/**
-	 * The method return the getSignControl.
-	 * @return the signControl
-	 */
-	public SignControl getSignControl() {
-		return signControl;
-	}
+  /**
+   * The method sets the IVector.
+   * 
+   * @param stepIncX the stepIncX to set
+   */
+  public void setStepIncX(IVector stepIncX) {
+    this.stepIncX = stepIncX;
+  }
 
-	/**
-	 * The method sets the SignControl.
-	 * @param signControl the signControl to set
-	 */
-	public void setSignControl(SignControl signControl) {
-		this.signControl = signControl;
-	}
+  /**
+   * The method return the getSignControl.
+   * 
+   * @return the signControl
+   */
+  public SignControl getSignControl() {
+    return signControl;
+  }
+
+  /**
+   * The method sets the SignControl.
+   * 
+   * @param signControl the signControl to set
+   */
+  public void setSignControl(SignControl signControl) {
+    this.signControl = signControl;
+  }
 
 }

@@ -99,10 +99,9 @@ public class StrainControl implements IterativeStrategy, Serializable {
 
     IVector ep = ((BEMSolverAdapter) this.step.getSolverAdapter()).getEp();
 
-    int position = this.step.getAssembler().getModel().getNode(nodeControl)
-        .getNodeValues(Node.DIVEQUATIONS).getIntPointValue(0) - 1;
-    int size = this.step.getAssembler().getModel().getNode(nodeControl)
-        .getNodeValues(Node.DIVEQUATIONS).getSize();
+    int position = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.DIVEQUATIONS)
+        .getIntPointValue(0) - 1;
+    int size = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.DIVEQUATIONS).getSize();
 
     IVector strainCtrl = ep.getVector(position, size);
 
@@ -117,10 +116,9 @@ public class StrainControl implements IterativeStrategy, Serializable {
     IVector deq = ((BEMSolverAdapter) this.step.getSolverAdapter()).getdEq();
     IVector ep = ((BEMSolverAdapter) this.step.getSolverAdapter()).getEp();
 
-    int position = this.step.getAssembler().getModel().getNode(nodeControl)
-        .getNodeValues(Node.DIVEQUATIONS).getIntPointValue(0) - 1;
-    int size = this.step.getAssembler().getModel().getNode(nodeControl)
-        .getNodeValues(Node.DIVEQUATIONS).getSize();
+    int position = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.DIVEQUATIONS)
+        .getIntPointValue(0) - 1;
+    int size = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.DIVEQUATIONS).getSize();
 
     IVector strainCtrlQ = deq.getVector(position, size);
     IVector strainCtrlP = ep.getVector(position, size);
