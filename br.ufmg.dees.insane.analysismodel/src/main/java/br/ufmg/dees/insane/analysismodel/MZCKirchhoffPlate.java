@@ -34,8 +34,9 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * A class representing analysis model referring to the rectangular plate-bending element
- * nonconforming of four node developed by Melosh, Zienkiewicz and Cheung, called MZC.
+ * A class representing analysis model referring to the rectangular
+ * plate-bending element nonconforming of four node developed by Melosh,
+ * Zienkiewicz and Cheung, called MZC.
  * 
  * @author Samir Silva
  * @since 26/07/2006
@@ -64,8 +65,7 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
   /** {@inheritDoc} */
   @Override
-  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-      IMatrix u) {
+  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IMatrix b = new IMatrix(3, n.getSize());
     for (int i = 0; i < n.getSize(); i++) {
       b.setElement(0, i, -d2.getElement(0, i));
@@ -182,8 +182,8 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
     for (int i = 0; i < numberOfDegreesOfFreedom; i++) {
       for (int j = 0; j < numberOfDegreesOfFreedom; j++) {
-        finalStiffnessMatrix.setElement(i, j, (k1.getElement(i, j) + k2.getElement(i, j)
-            + k3.getElement(i, j) + k4.getElement(i, j)));
+        finalStiffnessMatrix.setElement(i, j,
+            (k1.getElement(i, j) + k2.getElement(i, j) + k3.getElement(i, j) + k4.getElement(i, j)));
       }
     }
 

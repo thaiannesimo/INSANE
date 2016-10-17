@@ -107,7 +107,8 @@ public class TimoSpaceFrameTest extends TestCase {
   }
 
   /**
-   * Class under test for IMatrix getInternalVariableOperator(IMatrix, IVector, IMatrix).
+   * Class under test for IMatrix getInternalVariableOperator(IMatrix, IVector,
+   * IMatrix).
    */
   public void testGetInternalVariableOperatorIMatrixIVectorIMatrix() {
     IMatrix b = new IMatrix(6, 12);
@@ -131,7 +132,8 @@ public class TimoSpaceFrameTest extends TestCase {
   }
 
   /**
-   * Class under test for IMatrix getInternalVariableOperator(IMatrix, IVector, IMatrix, IMatrix).
+   * Class under test for IMatrix getInternalVariableOperator(IMatrix, IVector,
+   * IMatrix, IMatrix).
    */
   public void testGetInternalVariableOperatorIMatrixIVectorIMatrixIMatrix() {
     IMatrix b = new IMatrix(6, 12);
@@ -232,7 +234,8 @@ public class TimoSpaceFrameTest extends TestCase {
   }
 
   /**
-   * Class under test for IMatrix getDualInternalVariablesTensor(IVector, IMatrix).
+   * Class under test for IMatrix getDualInternalVariablesTensor(IVector,
+   * IMatrix).
    */
   public void testGetDualInternalVariablesTensor() {
     assertEquals("error", 400.0, timo.getDualInternalVariablesTensor(v6, null).getElement(0, 0), 0);
@@ -254,7 +257,8 @@ public class TimoSpaceFrameTest extends TestCase {
   }
 
   /**
-   * Test method for 'br.ufmg.dees.insane.analysisModel.TimoPoint.getJacobianTransformation(IMatrix,
+   * Test method for
+   * 'br.ufmg.dees.insane.analysisModel.TimoPoint.getJacobianTransformation(IMatrix,
    * IMatrix)'.
    */
   public void testGetJacobianTransformation() {
@@ -262,7 +266,8 @@ public class TimoSpaceFrameTest extends TestCase {
   }
 
   /**
-   * Test method for 'br.ufmg.dees.insane.analysisModel.TimoPoint.getTransformationMatrix(IMatrix,
+   * Test method for
+   * 'br.ufmg.dees.insane.analysisModel.TimoPoint.getTransformationMatrix(IMatrix,
    * IMatrix)'.
    */
   public void testGetTransformationMatrix1() {
@@ -306,8 +311,8 @@ public class TimoSpaceFrameTest extends TestCase {
     resp.setElement(11, 11, 0.384615384614);
     for (int i = 0; i < 12; i++) {
       for (int j = 0; j < 12; j++) {
-        assertEquals("error", resp.getElement(i, j),
-            timo.getTransformationMatrix(dforL2, cN2).getElement(i, j), 0.000000001);
+        assertEquals("error", resp.getElement(i, j), timo.getTransformationMatrix(dforL2, cN2).getElement(i, j),
+            0.000000001);
       }
     }
   }
@@ -332,8 +337,8 @@ public class TimoSpaceFrameTest extends TestCase {
     resp.setElement(11, 9, -1);
     for (int i = 0; i < 12; i++) {
       for (int j = 0; j < 12; j++) {
-        assertEquals("error", resp.getElement(i, j),
-            timo.getTransformationMatrix(dforL2, cN3).getElement(i, j), 0.000000001);
+        assertEquals("error", resp.getElement(i, j), timo.getTransformationMatrix(dforL2, cN3).getElement(i, j),
+            0.000000001);
       }
     }
   }
@@ -359,8 +364,8 @@ public class TimoSpaceFrameTest extends TestCase {
 
     for (int i = 0; i < 12; i++) {
       for (int j = 0; j < 12; j++) {
-        assertEquals("error", resp.getElement(i, j),
-            timo.getTransformationMatrix(dforL2, cN4).getElement(i, j), 0.000000001);
+        assertEquals("error", resp.getElement(i, j), timo.getTransformationMatrix(dforL2, cN4).getElement(i, j),
+            0.000000001);
       }
     }
   }

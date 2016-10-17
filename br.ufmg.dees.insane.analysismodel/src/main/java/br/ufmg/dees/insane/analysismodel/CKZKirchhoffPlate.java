@@ -34,8 +34,9 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * A class representing analysis model referring to the triagular plate-bending element
- * nonconforming of three node developed by Cheung, king and Zienkiewicz called CKZ triangle.
+ * A class representing analysis model referring to the triagular plate-bending
+ * element nonconforming of three node developed by Cheung, king and Zienkiewicz
+ * called CKZ triangle.
  * 
  * @author Samir Silva
  * @since 18/08/2006
@@ -355,12 +356,18 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
   /**
    * Mounts the geometric properties matrix.
    * 
-   * @param x1 nodal coordinate of the corner 1 in direction x in cartesian system.
-   * @param x2 nodal coordinate of the corner 2 in direction x in cartesian system.
-   * @param x3 nodal coordinate of the corner 3 in direction x in cartesian system.
-   * @param y1 nodal coordinate of the corner 1 in direction y in cartesian system.
-   * @param y2 nodal coordinate of the corner 2 in direction y in cartesian system.
-   * @param y3 nodal coordinate of the corner 3 in direction y in cartesian system.
+   * @param x1 nodal coordinate of the corner 1 in direction x in cartesian
+   *          system.
+   * @param x2 nodal coordinate of the corner 2 in direction x in cartesian
+   *          system.
+   * @param x3 nodal coordinate of the corner 3 in direction x in cartesian
+   *          system.
+   * @param y1 nodal coordinate of the corner 1 in direction y in cartesian
+   *          system.
+   * @param y2 nodal coordinate of the corner 2 in direction y in cartesian
+   *          system.
+   * @param y3 nodal coordinate of the corner 3 in direction y in cartesian
+   *          system.
    * @return B matrix.
    */
   private IMatrix getB(double x1, double x2, double x3, double y1, double y2, double y3) {
@@ -538,12 +545,18 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
   /**
    * Mounts the transformation matrix.
    * 
-   * @param x1 nodal coordinate of the corner 1 in direction x in cartesian system.
-   * @param x2 nodal coordinate of the corner 2 in direction x in cartesian system.
-   * @param x3 nodal coordinate of the corner 3 in direction x in cartesian system.
-   * @param y1 nodal coordinate of the corner 1 in direction y in cartesian system.
-   * @param y2 nodal coordinate of the corner 2 in direction y in cartesian system.
-   * @param y3 nodal coordinate of the corner 3 in direction y in cartesian system.
+   * @param x1 nodal coordinate of the corner 1 in direction x in cartesian
+   *          system.
+   * @param x2 nodal coordinate of the corner 2 in direction x in cartesian
+   *          system.
+   * @param x3 nodal coordinate of the corner 3 in direction x in cartesian
+   *          system.
+   * @param y1 nodal coordinate of the corner 1 in direction y in cartesian
+   *          system.
+   * @param y2 nodal coordinate of the corner 2 in direction y in cartesian
+   *          system.
+   * @param y3 nodal coordinate of the corner 3 in direction y in cartesian
+   *          system.
    * @return T matrix.
    */
   private IMatrix getT(double x1, double x2, double x3, double y1, double y2, double y3) {
@@ -591,19 +604,25 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
   /**
    * Mounts the material properties matrix.
    * 
-   * @param x1 nodal coordinate of the corner 1 in direction x in cartesian system.
-   * @param x2 nodal coordinate of the corner 2 in direction x in cartesian system.
-   * @param x3 nodal coordinate of the corner 3 in direction x in cartesian system.
-   * @param y1 nodal coordinate of the corner 1 in direction y in cartesian system.
-   * @param y2 nodal coordinate of the corner 2 in direction y in cartesian system.
-   * @param y3 nodal coordinate of the corner 3 in direction y in cartesian system.
+   * @param x1 nodal coordinate of the corner 1 in direction x in cartesian
+   *          system.
+   * @param x2 nodal coordinate of the corner 2 in direction x in cartesian
+   *          system.
+   * @param x3 nodal coordinate of the corner 3 in direction x in cartesian
+   *          system.
+   * @param y1 nodal coordinate of the corner 1 in direction y in cartesian
+   *          system.
+   * @param y2 nodal coordinate of the corner 2 in direction y in cartesian
+   *          system.
+   * @param y3 nodal coordinate of the corner 3 in direction y in cartesian
+   *          system.
    * @param e young's modulus.
    * @param v Poisson's ratio.
    * @param t thickness of the plate.
    * @return B matrix.
    */
-  private IMatrix getADA(double x1, double x2, double x3, double y1, double y2, double y3, double e,
-      double v, double t) {
+  private IMatrix getADA(double x1, double x2, double x3, double y1, double y2, double y3, double e, double v,
+      double t) {
     IMatrix ada = new IMatrix(7, 7);
 
     double a = 0.5 * (x2 * y3 + x3 * y1 + x1 * y2 - x2 * y1 - x1 * y3 - x3 * y2);

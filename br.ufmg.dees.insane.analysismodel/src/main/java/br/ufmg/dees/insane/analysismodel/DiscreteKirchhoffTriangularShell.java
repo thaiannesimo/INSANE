@@ -23,35 +23,39 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.analysismodel;
 
-/** 
- * A class representing analysis model referring to the elements of DKT Plane Shell.
+/**
+ * A class representing analysis model referring to the elements of DKT Plane
+ * Shell.
+ * 
  * @author Flavio Ajeje, Roque Pitangueira
  * @since 23/03/2009
  */
 public class DiscreteKirchhoffTriangularShell extends PlaneShell {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** 
-	 * Constructs a new DiscreteKirchhoffQuadrilateralShell.
-	 */	
-	public DiscreteKirchhoffTriangularShell() {
-		super.setPlateAnalysisModel(new DiscreteKirchhoffTriangularPlate());
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = {"GeneralizedStress_Nxx", "GeneralizedStress_Nyy", "GeneralizedStress_Nxy", "GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy"};
-		return dLabels;
-	}
+  /**
+   * Constructs a new DiscreteKirchhoffQuadrilateralShell.
+   */
+  public DiscreteKirchhoffTriangularShell() {
+    super.setPlateAnalysisModel(new DiscreteKirchhoffTriangularPlate());
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		return "DiscreteKirchhoffTriangularShell";
-	}
+  /** {@inheritDoc} */
+  @Override
+  public String[] getDualInternalVariablesLabels() {
+    String[] dLabels = { "GeneralizedStress_Nxx", "GeneralizedStress_Nyy", "GeneralizedStress_Nxy",
+        "GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy" };
+    return dLabels;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public String getLabel() {
+    return "DiscreteKirchhoffTriangularShell";
+  }
 
 }

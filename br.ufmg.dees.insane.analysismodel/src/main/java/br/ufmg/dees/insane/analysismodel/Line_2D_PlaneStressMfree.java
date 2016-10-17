@@ -31,7 +31,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * A plane stress mesh free analysis model used along with the BarCell (line 2D) element.
+ * A plane stress mesh free analysis model used along with the BarCell (line 2D)
+ * element.
  * 
  * @author Ramon P Silva and Marcella P Andrade.
  */
@@ -96,7 +97,8 @@ public class Line_2D_PlaneStressMfree extends PlaneStressMfree {
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     // used in Plane Stress, but here it is a line 2D being used.
-    // this affected the force vector of mesh free problems resulting in force * thickness after
+    // this affected the force vector of mesh free problems resulting in force *
+    // thickness after
     // integration on the boundary.
     // return (gps.getThickness());
     return 1.0;

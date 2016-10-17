@@ -152,8 +152,7 @@ public class Line_3D extends Line {
 
   /** {@inheritDoc} */
   @Override
-  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-      IMatrix u) {
+  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     // B = (1/J)^2 * U^T * N'^T * N'
     IMatrix b = new IMatrix(1, 3 * d.getNumCol());
 
@@ -196,8 +195,7 @@ public class Line_3D extends Line {
 
   /** {@inheritDoc} */
   @Override
-  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n,
-      IMatrix c) {
+  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix b = new IMatrix(3, 3 * d.getNumCol());
     for (int i = 0; i < d.getNumCol(); i++) {
       b.setElement(0, 3 * i, d.getElement(0, i));
@@ -213,8 +211,7 @@ public class Line_3D extends Line {
 
   /** {@inheritDoc} */
   @Override
-  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-      IMatrix u) {
+  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IMatrix ucn = new IMatrix(c.getNumRow(), c.getNumCol());
     ucn.add(c, u);
     IMatrix displ = new IMatrix(u.getNumRow() * u.getNumCol(), 1);

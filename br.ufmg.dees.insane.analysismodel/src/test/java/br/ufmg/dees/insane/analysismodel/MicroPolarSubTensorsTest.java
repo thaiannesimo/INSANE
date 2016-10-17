@@ -15,7 +15,7 @@ import org.junit.Test;
  * @author lapo
  *
  */
-public class MicroPolarSubTensorsTest extends TestCase{
+public class MicroPolarSubTensorsTest extends TestCase {
 
   /**
    * @throws java.lang.Exception

@@ -105,8 +105,7 @@ public class ContactPlanePlane extends ContactAnalysisModel {
   /** {@inheritDoc} */
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 
-    IMatrix prov = new IMatrix(this.getNumberOfDOF(cN.getNumRow()),
-        this.getNumberOfDOF(cN.getNumRow()));
+    IMatrix prov = new IMatrix(this.getNumberOfDOF(cN.getNumRow()), this.getNumberOfDOF(cN.getNumRow()));
     prov.setIdentity();
     return prov;
 

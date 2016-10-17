@@ -73,8 +73,8 @@ public class BemPlateReissnerMindlin extends BemPlane {
 
   @Override
   public String[] getInternalVariablesLabels() {
-    String[] dLabels = { "GeneralizedStrains_kxx", "GeneralizedStrains_kxy",
-        "GeneralizedStrains_kyy", "GeneralizedStrains_gxz", "GeneralizedStrains_gyz" };
+    String[] dLabels = { "GeneralizedStrains_kxx", "GeneralizedStrains_kxy", "GeneralizedStrains_kyy",
+        "GeneralizedStrains_gxz", "GeneralizedStrains_gyz" };
     return dLabels;
   }
 
@@ -115,8 +115,7 @@ public class BemPlateReissnerMindlin extends BemPlane {
   }
 
   @Override
-  public IMatrix getDisplacementGradientBMatrix(HashMap<String, Double> matValues, IMatrix dl,
-      IMatrix cN) {
+  public IMatrix getDisplacementGradientBMatrix(HashMap<String, Double> matValues, IMatrix dl, IMatrix cN) {
 
     int iNodesPerElem = cN.getNumRow();
     int iDoF = getNumberOfDOF(1);
@@ -217,7 +216,8 @@ public class BemPlateReissnerMindlin extends BemPlane {
   }
 
   /**
-   * This matrix is responsible to transform the local node value into the global node value.
+   * This matrix is responsible to transform the local node value into the
+   * global node value.
    * 
    * @param vNormal Normal vector
    * @return the local transformation matrix.

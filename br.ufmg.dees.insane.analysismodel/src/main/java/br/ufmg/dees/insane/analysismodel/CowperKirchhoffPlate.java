@@ -34,8 +34,9 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * A class representing analysis model referring to the triagular plate-bending element conforming
- * of three nodes developed by Cowper, Kosko, Lindberg and Olson, called Cowper triangle.
+ * A class representing analysis model referring to the triagular plate-bending
+ * element conforming of three nodes developed by Cowper, Kosko, Lindberg and
+ * Olson, called Cowper triangle.
  * 
  * @author Samir Silva
  * @since 08/11/2006
@@ -143,8 +144,8 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
   @Override
   public boolean containsDOFlabel(String s) {
     boolean b = false;
-    if (s.trim().equals("Dz") || s.trim().equals("Rx") || s.trim().equals("Ry")
-        || s.trim().equals("Wxx") || s.trim().equals("Wxy") || s.trim().equals("Wyy")) {
+    if (s.trim().equals("Dz") || s.trim().equals("Rx") || s.trim().equals("Ry") || s.trim().equals("Wxx")
+        || s.trim().equals("Wxy") || s.trim().equals("Wyy")) {
       b = true;
     }
     return b;
@@ -363,8 +364,8 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
    */
   private double f(int m, int n) {
     double f = 0.0;
-    f = (Math.pow(this.c, (n + 1)) * (Math.pow(this.a, (m + 1)) - (Math.pow((-this.b), (m + 1))))
-        * this.factorial(m) * this.factorial(n)) / this.factorial((m + n + 2));
+    f = (Math.pow(this.c, (n + 1)) * (Math.pow(this.a, (m + 1)) - (Math.pow((-this.b), (m + 1)))) * this.factorial(m)
+        * this.factorial(n)) / this.factorial((m + n + 2));
     return f;
   }
 
@@ -400,8 +401,7 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
         } else {
           k2 = ni * nj * (ni - 1) * (nj - 1) * this.f(mi + mj, ni + nj - 4);
         }
-        k3 = 2 * (1 - v) * mi * mj * ni * nj + v * mi * nj * (mi - 1) * (nj - 1)
-            + v * mj * ni * (mj - 1) * (ni - 1);
+        k3 = 2 * (1 - v) * mi * mj * ni * nj + v * mi * nj * (mi - 1) * (nj - 1) + v * mj * ni * (mj - 1) * (ni - 1);
         if (k3 == 0) {
           k4 = 0;
         } else {
@@ -522,18 +522,14 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     t.setElement(17, 19, 20 * Math.pow(this.c, 3));
 
     t.setElement(18, 15, 5 * Math.pow(this.a, 4) * this.c);
-    t.setElement(18, 16,
-        (3 * Math.pow(this.a, 2) * Math.pow(this.c, 3) - 2 * Math.pow(this.a, 4) * this.c));
-    t.setElement(18, 17,
-        (-2 * this.a * Math.pow(this.c, 4) + 3 * Math.pow(this.a, 3) * Math.pow(this.c, 2)));
+    t.setElement(18, 16, (3 * Math.pow(this.a, 2) * Math.pow(this.c, 3) - 2 * Math.pow(this.a, 4) * this.c));
+    t.setElement(18, 17, (-2 * this.a * Math.pow(this.c, 4) + 3 * Math.pow(this.a, 3) * Math.pow(this.c, 2)));
     t.setElement(18, 18, (Math.pow(this.c, 5) - 4 * Math.pow(this.a, 2) * Math.pow(this.c, 3)));
     t.setElement(18, 19, 5 * this.a * Math.pow(this.c, 4));
 
     t.setElement(19, 15, 5 * Math.pow(this.b, 4) * this.c);
-    t.setElement(19, 16,
-        (3 * Math.pow(this.b, 2) * Math.pow(this.c, 3) - 2 * Math.pow(this.b, 4) * this.c));
-    t.setElement(19, 17,
-        (2 * this.b * Math.pow(this.c, 4) - 3 * Math.pow(this.b, 3) * Math.pow(this.c, 2)));
+    t.setElement(19, 16, (3 * Math.pow(this.b, 2) * Math.pow(this.c, 3) - 2 * Math.pow(this.b, 4) * this.c));
+    t.setElement(19, 17, (2 * this.b * Math.pow(this.c, 4) - 3 * Math.pow(this.b, 3) * Math.pow(this.c, 2)));
     t.setElement(19, 18, (Math.pow(this.c, 5) - 4 * Math.pow(this.b, 2) * Math.pow(this.c, 3)));
     t.setElement(19, 19, -5 * this.b * Math.pow(this.c, 4));
 

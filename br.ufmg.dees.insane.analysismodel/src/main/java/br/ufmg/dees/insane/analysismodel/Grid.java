@@ -223,8 +223,10 @@ public class Grid extends FrameElmAnalysis {
   // @Override
   // public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
   // //Calculating element length, cos and sin
-  // IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
-  // IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
+  // IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1),
+  // cN.getElement(0, 2));
+  // IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1),
+  // cN.getElement(1, 2));
   // double l = point1.distance(point2);
   // double sin = (cN.getElement(1, 2) - cN.getElement(0, 2)) / l;
   // double cos = (cN.getElement(1, 0) - cN.getElement(0, 0)) / l;
@@ -538,12 +540,9 @@ public class Grid extends FrameElmAnalysis {
           dX = x - xA;
         }
 
-        double dfy = (pointForceB.getDoublePointValue(0) - pointForceA.getDoublePointValue(0)) * dX
-            / (xB - xA);
-        double dmx = (pointForceB.getDoublePointValue(1) - pointForceA.getDoublePointValue(1)) * dX
-            / (xB - xA);
-        double dmz = (pointForceB.getDoublePointValue(2) - pointForceA.getDoublePointValue(2)) * dX
-            / (xB - xA);
+        double dfy = (pointForceB.getDoublePointValue(0) - pointForceA.getDoublePointValue(0)) * dX / (xB - xA);
+        double dmx = (pointForceB.getDoublePointValue(1) - pointForceA.getDoublePointValue(1)) * dX / (xB - xA);
+        double dmz = (pointForceB.getDoublePointValue(2) - pointForceA.getDoublePointValue(2)) * dX / (xB - xA);
         fy += pointForceA.getDoublePointValue(0) * dX + dfy * dX / 2.0;
         mx += pointForceA.getDoublePointValue(1) * dX + dmx * dX / 2.0;
         mz += pointForceA.getDoublePointValue(2) * dX + dmz * dX / 2.0;
@@ -565,8 +564,8 @@ public class Grid extends FrameElmAnalysis {
 
   /** {@inheritDoc} */
   @Override
-  public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb,
-      IVector dn, PointValues da, double[] ps) {
+  public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da,
+      double[] ps) {
     // forces at section A
     double mxA = fa.getDoublePointValue(1);
     double mzA = -fa.getDoublePointValue(2);

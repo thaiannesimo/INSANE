@@ -34,12 +34,13 @@ import org.junit.Before;
 import org.junit.Test;
 
 /**
- * Test for the volumetric and deviatoric projectors for the micro-polar plane-stress case.
+ * Test for the volumetric and deviatoric projectors for the micro-polar
+ * plane-stress case.
  * 
  * @author Lapo Gori
  *
  */
-public class MicroPolarProjectorTensorTest extends TestCase  {
+public class MicroPolarProjectorTensorTest extends TestCase {
 
   /**
    * @throws java.lang.Exception .

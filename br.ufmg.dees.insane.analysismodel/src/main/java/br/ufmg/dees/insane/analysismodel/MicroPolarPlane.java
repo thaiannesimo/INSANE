@@ -32,7 +32,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
- * A class representing an analysis model for a micro-polar continuum in a plane state.
+ * A class representing an analysis model for a micro-polar continuum in a plane
+ * state.
  * 
  * @author Lapo Gori
  * @since March 2016

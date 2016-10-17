@@ -39,8 +39,8 @@ import java.util.ArrayList;
 /**
  * A class representing an axisymmetric analysis model.
  * 
- * @author Flavio Fonseca, Marco Brugiolo, Marcelo Lucas, Roque Pitangueira, Ramon Silva, Jamile
- *         Fuina, Tatiana Ribeiro, Samuel Penna
+ * @author Flavio Fonseca, Marco Brugiolo, Marcelo Lucas, Roque Pitangueira,
+ *         Ramon Silva, Jamile Fuina, Tatiana Ribeiro, Samuel Penna
  * @since September 2004, last modified June 2008
  */
 public class Axisymmetric extends Plane implements Serializable {
@@ -379,7 +379,8 @@ public class Axisymmetric extends Plane implements Serializable {
   public String[] getDualInternalVariablesLabels() {
     // Sigma_rr, Sigma_yy, Sigma_theta_theta, Sigma_ry
     String[] dLabels = { "Stress_Srr", "Stress_Syy", "Stress_Stt", "Stress_Sry" };
-    // String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c3\u03b8\u03b8", "\u03c3xy" };
+    // String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c3\u03b8\u03b8",
+    // "\u03c3xy" };
     return dLabels;
   }
 
@@ -388,7 +389,8 @@ public class Axisymmetric extends Plane implements Serializable {
   public String[] getInternalVariablesLabels() {
     // Epsilon_rr, Epsilon_yy, Epsilon_theta_theta, 2*Epsilon_ry
     String[] dLabels = { "Strain_err", "Strain_eyy", "Strain_ett", "Strain_2ery" };
-    // String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b5\u03b8\u03b8", "2\u03b5xy" };
+    // String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b5\u03b8\u03b8",
+    // "2\u03b5xy" };
     return dLabels;
   }
 
@@ -633,12 +635,9 @@ public class Axisymmetric extends Plane implements Serializable {
     double s2 = s.getElement(2);
     double s3 = s.getElement(3);
 
-    double dJ3dsx = (4.0 * s1 * s2 + 2.0 * s0 * (s0 - s1 - s2) - s1 * s1 - s2 * s2 + 3.0 * s3 * s3)
-        / 9.0;
-    double dJ3dsy = (4.0 * s0 * s2 + 2.0 * s1 * (s1 - s0 - s2) - s0 * s0 - s2 * s2 + 3.0 * s3 * s3)
-        / 9.0;
-    double dJ3dsz = (4.0 * s0 * s1 + 2.0 * s2 * (s2 - s0 - s1) - s0 * s0 - s1 * s1 - 6.0 * s3 * s3)
-        / 9.0;
+    double dJ3dsx = (4.0 * s1 * s2 + 2.0 * s0 * (s0 - s1 - s2) - s1 * s1 - s2 * s2 + 3.0 * s3 * s3) / 9.0;
+    double dJ3dsy = (4.0 * s0 * s2 + 2.0 * s1 * (s1 - s0 - s2) - s0 * s0 - s2 * s2 + 3.0 * s3 * s3) / 9.0;
+    double dJ3dsz = (4.0 * s0 * s1 + 2.0 * s2 * (s2 - s0 - s1) - s0 * s0 - s1 * s1 - 6.0 * s3 * s3) / 9.0;
     double dJ3dsxy = (s3 * (s0 + s1 - 2.0 * s2)) * 2.0 / 3.0;
 
     derivate.setElement(0, dJ3dsx);
@@ -730,8 +729,7 @@ public class Axisymmetric extends Plane implements Serializable {
 
   /** {@inheritDoc} */
   @Override
-  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n,
-      IMatrix c) {
+  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = n.getSize();
     IMatrix invertJacobian;
     IMatrix dG = new IMatrix(2, nNos);
@@ -764,8 +762,7 @@ public class Axisymmetric extends Plane implements Serializable {
 
   /** {@inheritDoc} */
   @Override
-  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-      IMatrix u) {
+  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     int nNos = d.getNumCol();
     IMatrix dG = new IMatrix(2, d.getNumCol());
     IMatrix b = new IMatrix(4, (2 * nNos));
@@ -799,10 +796,8 @@ public class Axisymmetric extends Plane implements Serializable {
         b.setElement(2, 2 * i, l33 * (n.getElement(i)) / r);
       }
 
-      b.setElement(3, 2 * i,
-          dG.getElement(0, i) * l.getElement(0, 1) + dG.getElement(1, i) * l.getElement(0, 0));
-      b.setElement(3, 2 * i + 1,
-          dG.getElement(0, i) * l.getElement(1, 1) + dG.getElement(1, i) * l.getElement(1, 0));
+      b.setElement(3, 2 * i, dG.getElement(0, i) * l.getElement(0, 1) + dG.getElement(1, i) * l.getElement(0, 0));
+      b.setElement(3, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 1) + dG.getElement(1, i) * l.getElement(1, 0));
     }
     return b;
   }

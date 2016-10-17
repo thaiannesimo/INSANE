@@ -35,7 +35,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * A class representing analysis model referring to the elements of Reissner-Mindlin Plate.
+ * A class representing analysis model referring to the elements of
+ * Reissner-Mindlin Plate.
  * 
  * @author Samir Silva, Jamile Fuina
  * @since 18/05/2006, last modified June 2008
@@ -84,8 +85,7 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
 
   /** {@inheritDoc} */
   @Override
-  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-      IMatrix u) {
+  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     int nNos = d.getNumCol();
     IMatrix dG = new IMatrix(2, d.getNumCol());
     IMatrix b = new IMatrix(5, (3 * nNos));
@@ -227,9 +227,10 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
   /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
-    String[] dLabels = { "GeneralizedStrains_kxx", "GeneralizedStrains_kyy",
-        "GeneralizedStrains_2kxy", "GeneralizedStrains_gxz", "GeneralizedStrains_gyz" };
-    // String[] dLabels = {"\u03c7xx", "\u03c7yy", "2\u03c7xy", "\u03b3xz", "\u03b3yz"};
+    String[] dLabels = { "GeneralizedStrains_kxx", "GeneralizedStrains_kyy", "GeneralizedStrains_2kxy",
+        "GeneralizedStrains_gxz", "GeneralizedStrains_gyz" };
+    // String[] dLabels = {"\u03c7xx", "\u03c7yy", "2\u03c7xy", "\u03b3xz",
+    // "\u03b3yz"};
     return dLabels;
   }
 

@@ -393,10 +393,8 @@ public class Beam extends FrameElmAnalysis {
           dX = x - xA;
         }
 
-        double dfy = (pointForceB.getDoublePointValue(0) - pointForceA.getDoublePointValue(0)) * dX
-            / (xB - xA);
-        double dmz = (pointForceB.getDoublePointValue(1) - pointForceA.getDoublePointValue(1)) * dX
-            / (xB - xA);
+        double dfy = (pointForceB.getDoublePointValue(0) - pointForceA.getDoublePointValue(0)) * dX / (xB - xA);
+        double dmz = (pointForceB.getDoublePointValue(1) - pointForceA.getDoublePointValue(1)) * dX / (xB - xA);
         fy += pointForceA.getDoublePointValue(0) * dX + dfy * dX / 2.0;
         mz += pointForceA.getDoublePointValue(1) * dX + dmz * dX / 2.0;
 
@@ -416,8 +414,8 @@ public class Beam extends FrameElmAnalysis {
 
   /** {@inheritDoc} */
   @Override
-  public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb,
-      IVector dn, PointValues da, double[] ps) {
+  public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da,
+      double[] ps) {
     // forces at section A
     double mzA = -fa.getDoublePointValue(1);
 

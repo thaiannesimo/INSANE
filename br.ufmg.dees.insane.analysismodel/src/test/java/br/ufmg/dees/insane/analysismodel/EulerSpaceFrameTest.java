@@ -140,7 +140,8 @@ public class EulerSpaceFrameTest extends TestCase {
   }
 
   /**
-   * Class under test for IMatrix getInternalVariableOperator(IMatrix, IMatrix, IVector, IMatrix).
+   * Class under test for IMatrix getInternalVariableOperator(IMatrix, IMatrix,
+   * IVector, IMatrix).
    */
   public void testGetInternalVariableOperatorIMatrixIMatrixIVectorIMatrix() {
     IMatrix b = new IMatrix(4, 12);
@@ -187,8 +188,8 @@ public class EulerSpaceFrameTest extends TestCase {
   }
 
   /**
-   * Class under test for IMatrix getInternalVariableOperator(IMatrix, IMatrix, IVector, IMatrix,
-   * IMatrix).
+   * Class under test for IMatrix getInternalVariableOperator(IMatrix, IMatrix,
+   * IVector, IMatrix, IMatrix).
    */
   public void testGetInternalVariableOperatorIMatrixIMatrixIVectorIMatrixIMatrix() {
     IMatrix b = new IMatrix(4, 12);
@@ -208,8 +209,7 @@ public class EulerSpaceFrameTest extends TestCase {
     for (int i = 0; i < 4; i++) {
       for (int j = 0; j < 12; j++) {
         assertEquals("error", b.getElement(i, j),
-            euler.getInternalVariablesOperator(dforL2, d2forL2, null, cNa, null).getElement(i, j),
-            0.001);
+            euler.getInternalVariablesOperator(dforL2, d2forL2, null, cNa, null).getElement(i, j), 0.001);
       }
     }
 
@@ -230,8 +230,7 @@ public class EulerSpaceFrameTest extends TestCase {
     for (int i = 0; i < 4; i++) {
       for (int j = 0; j < 12; j++) {
         assertEquals("error", b1.getElement(i, j),
-            euler.getInternalVariablesOperator(dforL2, d2forL2, null, cN, null).getElement(i, j),
-            0.001);
+            euler.getInternalVariablesOperator(dforL2, d2forL2, null, cN, null).getElement(i, j), 0.001);
       }
     }
   }
@@ -311,16 +310,11 @@ public class EulerSpaceFrameTest extends TestCase {
    * 
    */
   public void testGetDualInternalVariablesTensor() {
-    assertEquals("error", 400.0, euler.getDualInternalVariablesTensor(v4, null).getElement(0, 0),
-        0);
-    assertEquals("error", 100.0, euler.getDualInternalVariablesTensor(v4, null).getElement(0, 1),
-        0);
-    assertEquals("error", 100.0, euler.getDualInternalVariablesTensor(v4, null).getElement(1, 0),
-        0);
-    assertEquals("error", 500.0, euler.getDualInternalVariablesTensor(v4, null).getElement(1, 1),
-        0);
-    assertEquals("error", 600.0, euler.getDualInternalVariablesTensor(v4, null).getElement(2, 2),
-        0);
+    assertEquals("error", 400.0, euler.getDualInternalVariablesTensor(v4, null).getElement(0, 0), 0);
+    assertEquals("error", 100.0, euler.getDualInternalVariablesTensor(v4, null).getElement(0, 1), 0);
+    assertEquals("error", 100.0, euler.getDualInternalVariablesTensor(v4, null).getElement(1, 0), 0);
+    assertEquals("error", 500.0, euler.getDualInternalVariablesTensor(v4, null).getElement(1, 1), 0);
+    assertEquals("error", 600.0, euler.getDualInternalVariablesTensor(v4, null).getElement(2, 2), 0);
   }
 
   /**
@@ -397,8 +391,8 @@ public class EulerSpaceFrameTest extends TestCase {
     resp.setElement(11, 11, 0.384615384614);
     for (int i = 0; i < 12; i++) {
       for (int j = 0; j < 12; j++) {
-        assertEquals("error", resp.getElement(i, j),
-            euler.getTransformationMatrix(dforL2, cN2).getElement(i, j), 0.000000001);
+        assertEquals("error", resp.getElement(i, j), euler.getTransformationMatrix(dforL2, cN2).getElement(i, j),
+            0.000000001);
       }
     }
   }
@@ -423,8 +417,8 @@ public class EulerSpaceFrameTest extends TestCase {
     resp.setElement(11, 9, -1);
     for (int i = 0; i < 12; i++) {
       for (int j = 0; j < 12; j++) {
-        assertEquals("error", resp.getElement(i, j),
-            euler.getTransformationMatrix(dforL2, cN3).getElement(i, j), 0.000000001);
+        assertEquals("error", resp.getElement(i, j), euler.getTransformationMatrix(dforL2, cN3).getElement(i, j),
+            0.000000001);
       }
     }
   }
@@ -450,8 +444,8 @@ public class EulerSpaceFrameTest extends TestCase {
 
     for (int i = 0; i < 12; i++) {
       for (int j = 0; j < 12; j++) {
-        assertEquals("error", resp.getElement(i, j),
-            euler.getTransformationMatrix(dforL2, cN4).getElement(i, j), 0.000000001);
+        assertEquals("error", resp.getElement(i, j), euler.getTransformationMatrix(dforL2, cN4).getElement(i, j),
+            0.000000001);
       }
     }
   }

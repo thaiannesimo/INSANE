@@ -82,8 +82,7 @@ public abstract class BemPlaneElasticity extends BemPlane {
   }
 
   @Override
-  public IMatrix getDisplacementGradientBMatrix(HashMap<String, Double> matValues, IMatrix dl,
-      IMatrix cN) {
+  public IMatrix getDisplacementGradientBMatrix(HashMap<String, Double> matValues, IMatrix dl, IMatrix cN) {
 
     int iNodesPerElem = cN.getNumRow();
     int iDoF = cN.getNumCol();
@@ -109,8 +108,7 @@ public abstract class BemPlaneElasticity extends BemPlane {
       mBkmia.setElement(0, alpha * iDoF, dl.getElement(0, alpha) * xsi1xl1);
       mBkmia.setElement(1, alpha * iDoF, 0);
       mBkmia.setElement(2, alpha * iDoF, 0);
-      mBkmia.setElement(3, alpha * iDoF,
-          -(dLambdal / (dLambdal + 2 * dMi)) * xsi1xl1 * dl.getElement(0, alpha));
+      mBkmia.setElement(3, alpha * iDoF, -(dLambdal / (dLambdal + 2 * dMi)) * xsi1xl1 * dl.getElement(0, alpha));
 
       mBkmia.setElement(0, alpha * iDoF + 1, 0);
       mBkmia.setElement(1, alpha * iDoF + 1, -dl.getElement(0, alpha) * xsi1xl1);
@@ -174,15 +172,16 @@ public abstract class BemPlaneElasticity extends BemPlane {
   }
 
   /**
-   * Gets the altered Poisson's coefficient due to plane stress state or plane strain state
-   * analysis. * @param dNu The unaltered Poisson's coefficient.
+   * Gets the altered Poisson's coefficient due to plane stress state or plane
+   * strain state analysis. * @param dNu The unaltered Poisson's coefficient.
    * 
    * @return The altered Poisson's coefficient as a double.
    */
   public abstract double getPoissonCoefficient(double dNu);
 
   /**
-   * Gets the altered Young's modulus due to plane stress state or plane strain state analysis.
+   * Gets the altered Young's modulus due to plane stress state or plane strain
+   * state analysis.
    * 
    * @param dE The unaltered Young's modulus.
    * @param dNu The unaltered Poisson's coefficient.
@@ -191,8 +190,8 @@ public abstract class BemPlaneElasticity extends BemPlane {
   public abstract double getYoungModulus(double dE, double dNu);
 
   /**
-   * Gets the altered Lamé Parameter \lambda due to plane stress state or plane strain state
-   * analysis.
+   * Gets the altered Lamé Parameter \lambda due to plane stress state or plane
+   * strain state analysis.
    * 
    * @param dE The unaltered Young's modulus.
    * @param dNu The unaltered Poisson's coefficient.

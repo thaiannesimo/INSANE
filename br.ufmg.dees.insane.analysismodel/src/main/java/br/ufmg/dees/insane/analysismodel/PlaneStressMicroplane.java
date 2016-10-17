@@ -331,8 +331,7 @@ public class PlaneStressMicroplane extends Plane implements Serializable {
     int nNos = (e.getNumCol()) / 2;
     for (int i = 0; i < nNos; i++) {
       e.setElement(3, (2 * i), (-lambda / (lambda + 2.0 * g)) * (e.getElement(3, (2 * i))));
-      e.setElement(3, ((2 * i) + 1),
-          (-lambda / (lambda + 2.0 * g)) * (e.getElement(3, ((2 * i) + 1))));
+      e.setElement(3, ((2 * i) + 1), (-lambda / (lambda + 2.0 * g)) * (e.getElement(3, ((2 * i) + 1))));
     }
     return e;
   }

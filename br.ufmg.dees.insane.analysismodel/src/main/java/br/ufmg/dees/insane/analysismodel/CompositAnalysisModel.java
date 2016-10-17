@@ -35,7 +35,6 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * 
  * A class representing an analysis model Composite Quadrilateral.
  * 
  * @author Saulo Silvestre

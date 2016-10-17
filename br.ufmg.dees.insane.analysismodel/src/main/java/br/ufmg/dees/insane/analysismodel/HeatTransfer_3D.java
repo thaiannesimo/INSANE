@@ -94,24 +94,15 @@ public class HeatTransfer_3D extends HeatTransferAM {
   @Override
   public IMatrix invertJacobian(IMatrix jac) {
     IMatrix cof = new IMatrix(jac.getNumRow(), jac.getNumCol());
-    double m00 = jac.getElement(1, 1) * jac.getElement(2, 2)
-        - jac.getElement(1, 2) * jac.getElement(2, 1);
-    double m01 = -1 * (jac.getElement(1, 0) * jac.getElement(2, 2)
-        - jac.getElement(1, 2) * jac.getElement(2, 0));
-    double m02 = jac.getElement(1, 0) * jac.getElement(2, 1)
-        - jac.getElement(1, 1) * jac.getElement(2, 0);
-    double m10 = -1 * jac.getElement(0, 1) * jac.getElement(2, 2)
-        - jac.getElement(0, 2) * jac.getElement(2, 1);
-    double m11 = jac.getElement(0, 0) * jac.getElement(2, 2)
-        - jac.getElement(0, 2) * jac.getElement(2, 0);
-    double m12 = -1 * jac.getElement(0, 0) * jac.getElement(2, 1)
-        - jac.getElement(0, 1) * jac.getElement(2, 0);
-    double m20 = jac.getElement(0, 1) * jac.getElement(1, 2)
-        - jac.getElement(0, 2) * jac.getElement(1, 1);
-    double m21 = -1 * jac.getElement(0, 0) * jac.getElement(1, 2)
-        - jac.getElement(0, 2) * jac.getElement(1, 0);
-    double m22 = jac.getElement(0, 0) * jac.getElement(1, 1)
-        - jac.getElement(0, 1) * jac.getElement(1, 0);
+    double m00 = jac.getElement(1, 1) * jac.getElement(2, 2) - jac.getElement(1, 2) * jac.getElement(2, 1);
+    double m01 = -1 * (jac.getElement(1, 0) * jac.getElement(2, 2) - jac.getElement(1, 2) * jac.getElement(2, 0));
+    double m02 = jac.getElement(1, 0) * jac.getElement(2, 1) - jac.getElement(1, 1) * jac.getElement(2, 0);
+    double m10 = -1 * jac.getElement(0, 1) * jac.getElement(2, 2) - jac.getElement(0, 2) * jac.getElement(2, 1);
+    double m11 = jac.getElement(0, 0) * jac.getElement(2, 2) - jac.getElement(0, 2) * jac.getElement(2, 0);
+    double m12 = -1 * jac.getElement(0, 0) * jac.getElement(2, 1) - jac.getElement(0, 1) * jac.getElement(2, 0);
+    double m20 = jac.getElement(0, 1) * jac.getElement(1, 2) - jac.getElement(0, 2) * jac.getElement(1, 1);
+    double m21 = -1 * jac.getElement(0, 0) * jac.getElement(1, 2) - jac.getElement(0, 2) * jac.getElement(1, 0);
+    double m22 = jac.getElement(0, 0) * jac.getElement(1, 1) - jac.getElement(0, 1) * jac.getElement(1, 0);
     cof.setElement(0, 0, m00);
     cof.setElement(0, 1, m01);
     cof.setElement(0, 2, m02);

@@ -63,8 +63,8 @@ public class LineContact_PlaneTest extends TestCase {
   }
 
   /**
-   * Class under test for IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n,
-   * IMatrix c).
+   * Class under test for IMatrix getInternalVariablesOperator(IMatrix d,
+   * IMatrix d2, IVector n, IMatrix c).
    */
   public void testGetInternalVariablesOperator() {
 
@@ -100,7 +100,8 @@ public class LineContact_PlaneTest extends TestCase {
   // }
 
   /**
-   * Class under test for double getTransformationMatrix(IMatrix dl, IMatrix cN).
+   * Class under test for double getTransformationMatrix(IMatrix dl, IMatrix
+   * cN).
    */
   // public void testGetTransformationMatrix() {
   // IMatrix t = new IMatrix(cN.getNumRow() * 2, cN.getNumRow() * 2);
@@ -124,7 +125,8 @@ public class LineContact_PlaneTest extends TestCase {
   // }
 
   /**
-   * Class under test for double IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c).
+   * Class under test for double IMatrix getStateVariablesOperator(IMatrix d,
+   * IVector n, IMatrix c).
    */
   public void testGetStateVariablesOperator() {
 

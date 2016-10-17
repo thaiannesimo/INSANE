@@ -366,8 +366,7 @@ public abstract class Plane extends AnalysisModel {
 
   /** {@inheritDoc} */
   @Override
-  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n,
-      IMatrix c) {
+  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
     IMatrix dG = new IMatrix(2, d.getNumCol());
     IMatrix b = new IMatrix(4, 2 * nNos);
@@ -390,8 +389,7 @@ public abstract class Plane extends AnalysisModel {
 
   /** {@inheritDoc} */
   @Override
-  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-      IMatrix u) {
+  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IMatrix ucn = new IMatrix(c.getNumRow(), c.getNumCol());
     ucn.add(c, u);
     IVector displ = new IVector(u.getNumRow() * u.getNumCol());
@@ -490,7 +488,8 @@ public abstract class Plane extends AnalysisModel {
     double e1 = c1122 + c1221;
     double f1 = c2112 + c2211;
 
-    // a * y^4 + b * y^2 + c = 0.0 --> where: y^2 = cos(psi)^2 = x --> a * x^2 + b * x + c = 0.0
+    // a * y^4 + b * y^2 + c = 0.0 --> where: y^2 = cos(psi)^2 = x --> a * x^2 +
+    // b * x + c = 0.0
 
     double a = (a1 - b1) * (c1 - d1) + e1 * f1;
     double b = a1 * d1 + b1 * c1 - 2 * b1 * d1 - e1 * f1;
@@ -502,7 +501,9 @@ public abstract class Plane extends AnalysisModel {
     double y1 = Math.sqrt(x1); // y1 = + or - Math.sqrt(x1)
     double y2 = Math.sqrt(x2); // y2 = + or - Math.sqrt(x2)
 
-    if (y1 <= (1.0 + tolerance) || y2 <= (1.0 + tolerance)) { // 0.0 <= |cos(psi)| <= 1.0
+    if (y1 <= (1.0 + tolerance) || y2 <= (1.0 + tolerance)) { // 0.0 <=
+                                                              // |cos(psi)| <=
+                                                              // 1.0
       return true;
     }
     return false;

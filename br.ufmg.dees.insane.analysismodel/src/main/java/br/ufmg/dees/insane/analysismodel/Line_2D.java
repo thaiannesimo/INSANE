@@ -127,8 +127,8 @@ public class Line_2D extends Line {
     }
     cosines = derivedShape.mul(layerCoor);
 
-    double scale = Math.sqrt(cosines.getElement(0) * cosines.getElement(0)
-        + cosines.getElement(1) * cosines.getElement(1));
+    double scale = Math
+        .sqrt(cosines.getElement(0) * cosines.getElement(0) + cosines.getElement(1) * cosines.getElement(1));
 
     cosines.scale(1 / scale);
 
@@ -165,8 +165,7 @@ public class Line_2D extends Line {
 
   /** {@inheritDoc} */
   @Override
-  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-      IMatrix u) {
+  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IMatrix b = new IMatrix(1, 2 * d.getNumCol());
 
     IPoint3d point1 = new IPoint3d(c.getElement(0, 0), c.getElement(0, 1));
@@ -175,10 +174,8 @@ public class Line_2D extends Line {
     double sin0 = (point2.getY() - point1.getY()) / l;
     double cos0 = (point2.getX() - point1.getX()) / l;
 
-    IPoint3d point1b = new IPoint3d(c.getElement(0, 0) + u.getElement(0, 0),
-        c.getElement(0, 1) + u.getElement(0, 1));
-    IPoint3d point2b = new IPoint3d(c.getElement(1, 0) + u.getElement(1, 0),
-        c.getElement(1, 1) + u.getElement(1, 1));
+    IPoint3d point1b = new IPoint3d(c.getElement(0, 0) + u.getElement(0, 0), c.getElement(0, 1) + u.getElement(0, 1));
+    IPoint3d point2b = new IPoint3d(c.getElement(1, 0) + u.getElement(1, 0), c.getElement(1, 1) + u.getElement(1, 1));
     double l1 = point1b.distance(point2b);
     double sin1 = (point2b.getY() - point1b.getY()) / l1;
     double cos1 = (point2b.getX() - point1b.getX()) / l1;
@@ -208,8 +205,7 @@ public class Line_2D extends Line {
 
   /** {@inheritDoc} */
   @Override
-  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n,
-      IMatrix c) {
+  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix b = new IMatrix(2, 2 * d.getNumCol());
     for (int i = 0; i < d.getNumCol(); i++) {
       b.setElement(0, 2 * i, d.getElement(0, i));
@@ -223,8 +219,7 @@ public class Line_2D extends Line {
 
   /** {@inheritDoc} */
   @Override
-  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-      IMatrix u) {
+  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IMatrix ucn = new IMatrix(c.getNumRow(), c.getNumCol());
     ucn.add(c, u);
     IVector displ = new IVector(u.getNumRow() * u.getNumCol());

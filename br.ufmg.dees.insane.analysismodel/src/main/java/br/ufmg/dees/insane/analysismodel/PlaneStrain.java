@@ -564,12 +564,10 @@ public class PlaneStrain extends Plane implements Serializable {
   @Override
   public IVector getdJ3dSIG(IVector s) {
     IVector derivate = new IVector(3);
-    double dJ3dsx = ((1.0 / 9.0) * (-2.0 * s.getElement(0) * s.getElement(1)
-        - s.getElement(1) * s.getElement(1) + 2.0 * s.getElement(0) * s.getElement(0)))
-        + ((1.0 / 3.0) * (s.getElement(2) * s.getElement(2)));
-    double dJ3dsy = ((1.0 / 9.0) * (-2.0 * s.getElement(0) * s.getElement(1)
-        - s.getElement(0) * s.getElement(0) + 2.0 * s.getElement(1) * s.getElement(1)))
-        + ((1.0 / 3.0) * (s.getElement(2) * s.getElement(2)));
+    double dJ3dsx = ((1.0 / 9.0) * (-2.0 * s.getElement(0) * s.getElement(1) - s.getElement(1) * s.getElement(1)
+        + 2.0 * s.getElement(0) * s.getElement(0))) + ((1.0 / 3.0) * (s.getElement(2) * s.getElement(2)));
+    double dJ3dsy = ((1.0 / 9.0) * (-2.0 * s.getElement(0) * s.getElement(1) - s.getElement(0) * s.getElement(0)
+        + 2.0 * s.getElement(1) * s.getElement(1))) + ((1.0 / 3.0) * (s.getElement(2) * s.getElement(2)));
     double dJ3dsxy = ((2.0 / 3.0) * s.getElement(2) * (s.getElement(0) + s.getElement(1)));
     derivate.setElement(0, dJ3dsx);
     derivate.setElement(1, dJ3dsy);
@@ -669,8 +667,7 @@ public class PlaneStrain extends Plane implements Serializable {
 
   /** {@inheritDoc} */
   @Override
-  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-      IMatrix u) {
+  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     int nNos = d.getNumCol();
     IMatrix dG = new IMatrix(2, d.getNumCol());
     IMatrix b = new IMatrix(3, (2 * nNos));
@@ -686,10 +683,8 @@ public class PlaneStrain extends Plane implements Serializable {
       b.setElement(0, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 0));
       b.setElement(1, 2 * i, dG.getElement(1, i) * l.getElement(0, 1));
       b.setElement(1, 2 * i + 1, dG.getElement(1, i) * l.getElement(1, 1));
-      b.setElement(2, 2 * i,
-          dG.getElement(0, i) * l.getElement(0, 1) + dG.getElement(1, i) * l.getElement(0, 0));
-      b.setElement(2, 2 * i + 1,
-          dG.getElement(0, i) * l.getElement(1, 1) + dG.getElement(1, i) * l.getElement(1, 0));
+      b.setElement(2, 2 * i, dG.getElement(0, i) * l.getElement(0, 1) + dG.getElement(1, i) * l.getElement(0, 0));
+      b.setElement(2, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 1) + dG.getElement(1, i) * l.getElement(1, 0));
     }
     return b;
   }

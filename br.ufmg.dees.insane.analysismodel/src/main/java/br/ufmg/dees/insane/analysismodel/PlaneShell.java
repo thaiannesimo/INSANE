@@ -226,8 +226,8 @@ public abstract class PlaneShell extends AnalysisModel {
     int contF = 0;
     for (int i = 0; i < c.getNumRow(); i++) {
       bm.copySubMatrix(0, contM, bm.getNumRow(), numberOfMembraneDOF, 0, contM + contF, b);
-      bf.copySubMatrix(0, contF, bf.getNumRow(), numberOfPlateDOF, bm.getNumRow(),
-          numberOfMembraneDOF + contM + contF, b);
+      bf.copySubMatrix(0, contF, bf.getNumRow(), numberOfPlateDOF, bm.getNumRow(), numberOfMembraneDOF + contM + contF,
+          b);
 
       contM = contM + numberOfMembraneDOF;
       contF = contF + numberOfPlateDOF;
@@ -246,8 +246,8 @@ public abstract class PlaneShell extends AnalysisModel {
    * @param c c
    * @return the internal variables operator.
    */
-  public IMatrix getInternalVariablesOperator(IMatrix dm, IMatrix dm2, IVector nm, IMatrix db,
-      IMatrix db2, IVector nb, IMatrix c) {
+  public IMatrix getInternalVariablesOperator(IMatrix dm, IMatrix dm2, IVector nm, IMatrix db, IMatrix db2, IVector nb,
+      IMatrix c) {
     IMatrix cl = this.getLocalCoords(this.getRotationMatrix(dm, c), c);
     IMatrix bm = this.getPlaneAnalysisModel().getInternalVariablesOperator(dm, dm2, nm, cl);
     IMatrix bf = this.getPlateAnalysisModel().getInternalVariablesOperator(db, db2, nb, cl);
@@ -260,8 +260,8 @@ public abstract class PlaneShell extends AnalysisModel {
     int contF = 0;
     for (int i = 0; i < c.getNumRow(); i++) {
       bm.copySubMatrix(0, contM, bm.getNumRow(), numberOfMembraneDOF, 0, contM + contF, b);
-      bf.copySubMatrix(0, contF, bf.getNumRow(), numberOfPlateDOF, bm.getNumRow(),
-          numberOfMembraneDOF + contM + contF, b);
+      bf.copySubMatrix(0, contF, bf.getNumRow(), numberOfPlateDOF, bm.getNumRow(), numberOfMembraneDOF + contM + contF,
+          b);
 
       contM = contM + numberOfMembraneDOF;
       contF = contF + numberOfPlateDOF;
@@ -273,8 +273,7 @@ public abstract class PlaneShell extends AnalysisModel {
   /** {@inheritDoc} */
   @Override
   public boolean containsDOFlabel(String s) {
-    return (this.getPlaneAnalysisModel().containsDOFlabel(s)
-        || this.getPlateAnalysisModel().containsDOFlabel(s));
+    return (this.getPlaneAnalysisModel().containsDOFlabel(s) || this.getPlateAnalysisModel().containsDOFlabel(s));
 
   }
 
@@ -378,8 +377,8 @@ public abstract class PlaneShell extends AnalysisModel {
     int contF = 0;
     for (int i = 0; i < c.getNumRow(); i++) {
       nm.copySubMatrix(0, contM, nm.getNumRow(), numberOfMembraneDOF, 0, contM + contF, matrixN);
-      nf.copySubMatrix(0, contF, nf.getNumRow(), numberOfPlateDOF, nm.getNumRow(),
-          numberOfMembraneDOF + contF, matrixN);
+      nf.copySubMatrix(0, contF, nf.getNumRow(), numberOfPlateDOF, nm.getNumRow(), numberOfMembraneDOF + contF,
+          matrixN);
       contM = contM + numberOfMembraneDOF;
       contF = contF + numberOfPlateDOF;
     }

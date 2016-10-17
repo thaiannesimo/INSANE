@@ -155,8 +155,7 @@ public class Membrane extends PlaneStress {
   @Override
   public String[] getInternalVariablesLabels() {
     // EPSILONxx, EPSILONyy, GAMMAxy, EPSILONzz
-    String[] dLabels = { "Generalized_Strain_Dxx", "Generalized_Strain_Dyy",
-        "Generalized_Strain_Dxy" };
+    String[] dLabels = { "Generalized_Strain_Dxx", "Generalized_Strain_Dyy", "Generalized_Strain_Dxy" };
     // String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b3xy", "\u03b5zz" };
     return dLabels;
   }
@@ -165,8 +164,7 @@ public class Membrane extends PlaneStress {
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAxx, SIGMAyy, TAUxy, SIGMAzz
-    String[] dLabels = { "Generalized_Stress_Sxx", "Generalized_Stress_Syy",
-        "Generalized_Stress_Sxy" };
+    String[] dLabels = { "Generalized_Stress_Sxx", "Generalized_Stress_Syy", "Generalized_Stress_Sxy" };
     // String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c4xy", "\u03c3zz" };
     return dLabels;
   }

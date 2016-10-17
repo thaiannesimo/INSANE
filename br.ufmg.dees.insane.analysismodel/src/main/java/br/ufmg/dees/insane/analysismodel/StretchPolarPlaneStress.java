@@ -31,185 +31,194 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.io.Serializable;
 
-/** 
+/**
  * A class representing a StretchPolarPlaneStress.
+ * 
  * @author Jamile Fuina
  * @since 09/06/2008
  */
 public class StretchPolarPlaneStress extends StretchPolarPlane implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs a Stretch Plane Stress Analysis Model.
-	 */
-	public StretchPolarPlaneStress() {
-		super();
-	}
+  /**
+   * Constructs a Stretch Plane Stress Analysis Model.
+   */
+  public StretchPolarPlaneStress() {
+    super();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		int nNos = d.getNumCol();
-		IMatrix dG = new IMatrix(2, d.getNumCol());
-		IMatrix b = new IMatrix(9, (4 * nNos));
-		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
-		dG.mul(j1, d);
-		for (int i = 0; i < nNos; i++) {
-			b.setElement(0, (4 * i), dG.getElement(0, i));
-			b.setElement(1, ((4 * i) + 1), dG.getElement(0, i));
-			b.setElement(1, ((4 * i) + 2), -n.getElement(i));
-			b.setElement(2, (4 * i), dG.getElement(1, i));
-			b.setElement(2, ((4 * i) + 2), n.getElement(i));
-			b.setElement(3, ((4 * i) + 1), dG.getElement(1, i));
-			b.setElement(4, ((4 * i) + 3), n.getElement(i));
-			b.setElement(5, ((4 * i) + 3), dG.getElement(0, i));
-			b.setElement(6, ((4 * i) + 3), dG.getElement(1, i));
-			b.setElement(7, ((4 * i) + 2), dG.getElement(0, i));
-			b.setElement(8, ((4 * i) + 2), dG.getElement(1, i));
-		}
-		return b;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    int nNos = d.getNumCol();
+    IMatrix dG = new IMatrix(2, d.getNumCol());
+    IMatrix b = new IMatrix(9, (4 * nNos));
+    IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
+    dG.mul(j1, d);
+    for (int i = 0; i < nNos; i++) {
+      b.setElement(0, (4 * i), dG.getElement(0, i));
+      b.setElement(1, ((4 * i) + 1), dG.getElement(0, i));
+      b.setElement(1, ((4 * i) + 2), -n.getElement(i));
+      b.setElement(2, (4 * i), dG.getElement(1, i));
+      b.setElement(2, ((4 * i) + 2), n.getElement(i));
+      b.setElement(3, ((4 * i) + 1), dG.getElement(1, i));
+      b.setElement(4, ((4 * i) + 3), n.getElement(i));
+      b.setElement(5, ((4 * i) + 3), dG.getElement(0, i));
+      b.setElement(6, ((4 * i) + 3), dG.getElement(1, i));
+      b.setElement(7, ((4 * i) + 2), dG.getElement(0, i));
+      b.setElement(8, ((4 * i) + 2), dG.getElement(1, i));
+    }
+    return b;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
-		double lf = p.getElement(3, 0);
-		double la = p.getElement(4, 5);
-		int nNos = (e.getNumCol()) / 4;
-		for (int i = 0; i < nNos; i++) {
-			e.setElement(5, ((4 * i) + 3), la * (e.getElement(5, ((4 * i) + 3))));
-			e.setElement(6, ((4 * i) + 3), la * (e.getElement(6, ((4 * i) + 3))));
-			e.setElement(7, ((4 * i) + 2), lf * (e.getElement(7, ((4 * i) + 2))));
-			e.setElement(8, ((4 * i) + 2), lf * (e.getElement(8, ((4 * i) + 2))));
-		}
-		return e;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
+    double lf = p.getElement(3, 0);
+    double la = p.getElement(4, 5);
+    int nNos = (e.getNumCol()) / 4;
+    for (int i = 0; i < nNos; i++) {
+      e.setElement(5, ((4 * i) + 3), la * (e.getElement(5, ((4 * i) + 3))));
+      e.setElement(6, ((4 * i) + 3), la * (e.getElement(6, ((4 * i) + 3))));
+      e.setElement(7, ((4 * i) + 2), lf * (e.getElement(7, ((4 * i) + 2))));
+      e.setElement(8, ((4 * i) + 2), lf * (e.getElement(8, ((4 * i) + 2))));
+    }
+    return e;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
-		IMatrix d = new IMatrix(9, 9);
-		double g = e.getElement(3, 3);
-		double elast = e.getElement(0, 0);
-		double ni = e.getElement(0, 1);
-		double alpha = e.getElement(3, 1);
-		double h = e.getElement(3, 4);
-		double c = e.getElement(3, 5);
-		double aux1 = (2.0 * elast * c * c * (1.0 + ni) * (1.0 - 2.0 * ni) + elast * elast * h) / (c * c * (1.0 + ni) * (1.0 + ni) * (1.0 - 2.0 * ni) + elast * h * (1.0 - ni * ni)); 
-		double aux2 = (elast * c * c * (1.0 + ni) * (1.0 - 2.0 * ni) + elast * elast * h * ni) / (c * c * (1.0 + ni) * (1.0 + ni) * (1.0 - 2.0 * ni) + elast * h * (1.0 - ni * ni));
-		double aux3 = (c * elast * h * (1.0 - 2.0 * ni)) / (c * c * (1.0 + ni) * (1.0 - 2.0 * ni) + elast * h * (1.0 - ni));
-		double aux4 = (elast * h * h * (1.0 - ni)) / (c * c * (1.0 + ni) * (1.0 - 2.0 * ni) + elast * h * (1.0 - ni));
-		d.setElement(0, 0, aux1);
-		d.setElement(0, 3, aux2);
-		d.setElement(0, 4, aux3);
-		d.setElement(1, 1, g + alpha);
-		d.setElement(1, 2, g - alpha);
-		d.setElement(2, 1, g - alpha);
-		d.setElement(2, 2, g + alpha);
-		d.setElement(3, 0, aux2);
-		d.setElement(3, 3, aux1);    
-		d.setElement(3, 4, aux3);
-		d.setElement(4, 0, aux3);
-		d.setElement(4, 3, aux3);
-		d.setElement(4, 4, aux4);
-		d.setElement(5, 5, 2.0 * g);        
-		d.setElement(6, 6, 2.0 * g);
-		d.setElement(7, 7, 2.0 * g);
-		d.setElement(8, 8, 2.0 * g);
-		return d;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix getDualInternalVariablesOperator(IMatrix e) {
+    IMatrix d = new IMatrix(9, 9);
+    double g = e.getElement(3, 3);
+    double elast = e.getElement(0, 0);
+    double ni = e.getElement(0, 1);
+    double alpha = e.getElement(3, 1);
+    double h = e.getElement(3, 4);
+    double c = e.getElement(3, 5);
+    double aux1 = (2.0 * elast * c * c * (1.0 + ni) * (1.0 - 2.0 * ni) + elast * elast * h)
+        / (c * c * (1.0 + ni) * (1.0 + ni) * (1.0 - 2.0 * ni) + elast * h * (1.0 - ni * ni));
+    double aux2 = (elast * c * c * (1.0 + ni) * (1.0 - 2.0 * ni) + elast * elast * h * ni)
+        / (c * c * (1.0 + ni) * (1.0 + ni) * (1.0 - 2.0 * ni) + elast * h * (1.0 - ni * ni));
+    double aux3 = (c * elast * h * (1.0 - 2.0 * ni)) / (c * c * (1.0 + ni) * (1.0 - 2.0 * ni) + elast * h * (1.0 - ni));
+    double aux4 = (elast * h * h * (1.0 - ni)) / (c * c * (1.0 + ni) * (1.0 - 2.0 * ni) + elast * h * (1.0 - ni));
+    d.setElement(0, 0, aux1);
+    d.setElement(0, 3, aux2);
+    d.setElement(0, 4, aux3);
+    d.setElement(1, 1, g + alpha);
+    d.setElement(1, 2, g - alpha);
+    d.setElement(2, 1, g - alpha);
+    d.setElement(2, 2, g + alpha);
+    d.setElement(3, 0, aux2);
+    d.setElement(3, 3, aux1);
+    d.setElement(3, 4, aux3);
+    d.setElement(4, 0, aux3);
+    d.setElement(4, 3, aux3);
+    d.setElement(4, 4, aux4);
+    d.setElement(5, 5, 2.0 * g);
+    d.setElement(6, 6, 2.0 * g);
+    d.setElement(7, 7, 2.0 * g);
+    d.setElement(8, 8, 2.0 * g);
+    return d;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfInternalVariables() {
-		return 9;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public int getNumberOfInternalVariables() {
+    return 9;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfDualInternalVariables() {
-		return 9;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public String[] getInternalVariablesLabels() {
-		//GAMMAxx, GAMMAxy, GAMMAyx, GAMMAyy, PHI, PHIx*La,  PHIy*La, KAPPAxz*Lf, KAPPAyz*Lf
-		String[] dLabels = {"Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_Phi", "Strain_Phi_x X La", "Strain_Phi_y X La", "Strain_kappa_xz X Lf", "Strain_kappa_yz x Lf"};
-//		String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03c6", "\u03c6xLa", "\u03c6yLa", "\u03baxzLf", "\u03bayzLf"};
-		return dLabels;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public int getNumberOfDualInternalVariables() {
+    return 9;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public String[] getDualInternalVariablesLabels() {
-		//SIGMAxx, SIGMAxy, SIGMAyx, SIGMAyy, PSI, LAMBDAx/La,  LAMBDAy/La, MUxz/Lf, MUyz/Lf
-		String[] dLabels = {"Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Ps", "Stress_Lb_x/La", "Stress_Lb_y/La", "Stress_MU_xz/Lf", "Stress_MU_yz/Lf"};
-		//String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy", "\u03c8", "\u03bbx/La", "\u03bby/La", "\u03bcxz/Lf", "\u03bcyz/Lf"};
-		return dLabels;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public String[] getInternalVariablesLabels() {
+    // GAMMAxx, GAMMAxy, GAMMAyx, GAMMAyy, PHI, PHIx*La, PHIy*La, KAPPAxz*Lf,
+    // KAPPAyz*Lf
+    String[] dLabels = { "Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_Phi", "Strain_Phi_x X La",
+        "Strain_Phi_y X La", "Strain_kappa_xz X Lf", "Strain_kappa_yz x Lf" };
+    // String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy",
+    // "\u03c6", "\u03c6xLa", "\u03c6yLa", "\u03baxzLf", "\u03bayzLf"};
+    return dLabels;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector expandVector(IVector a) {
-		IVector vector = new IVector(22);
-		vector.setElement(0, a.getElement(0));
-		vector.setElement(1, a.getElement(1));
-		vector.setElement(3, a.getElement(2));
-		vector.setElement(4, a.getElement(3));
-		vector.setElement(18, a.getElement(4));
-		vector.setElement(19, a.getElement(5));
-		vector.setElement(20, a.getElement(6));
-		vector.setElement(11, a.getElement(7));
-		vector.setElement(14, a.getElement(8));
-		return vector;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public String[] getDualInternalVariablesLabels() {
+    // SIGMAxx, SIGMAxy, SIGMAyx, SIGMAyy, PSI, LAMBDAx/La, LAMBDAy/La, MUxz/Lf,
+    // MUyz/Lf
+    String[] dLabels = { "Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Ps", "Stress_Lb_x/La",
+        "Stress_Lb_y/La", "Stress_MU_xz/Lf", "Stress_MU_yz/Lf" };
+    // String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy",
+    // "\u03c8", "\u03bbx/La", "\u03bby/La", "\u03bcxz/Lf", "\u03bcyz/Lf"};
+    return dLabels;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector reducedVector(IVector a) {
-		IVector vector = new IVector(9);
-		vector.setElement(0, a.getElement(0));
-		vector.setElement(1, a.getElement(1));
-		vector.setElement(2, a.getElement(3));
-		vector.setElement(3, a.getElement(4));
-		vector.setElement(4, a.getElement(18));
-		vector.setElement(5, a.getElement(19));
-		vector.setElement(6, a.getElement(20));
-		vector.setElement(7, a.getElement(11));
-		vector.setElement(8, a.getElement(14));
-		return vector;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public IVector expandVector(IVector a) {
+    IVector vector = new IVector(22);
+    vector.setElement(0, a.getElement(0));
+    vector.setElement(1, a.getElement(1));
+    vector.setElement(3, a.getElement(2));
+    vector.setElement(4, a.getElement(3));
+    vector.setElement(18, a.getElement(4));
+    vector.setElement(19, a.getElement(5));
+    vector.setElement(20, a.getElement(6));
+    vector.setElement(11, a.getElement(7));
+    vector.setElement(14, a.getElement(8));
+    return vector;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		return "StretchPolarPlaneStress";
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
-		IMatrix m = new IMatrix(9, 9);
-		m.setElement(0, 0, a.getElement(0, 0));
-		m.setElement(0, 3, a.getElement(0, 4));
-		m.setElement(0, 4, a.getElement(0, 18));
-		m.setElement(1, 1, a.getElement(1, 1));
-		m.setElement(1, 2, a.getElement(1, 3));
-		m.setElement(2, 1, a.getElement(3, 1));
-		m.setElement(2, 2, a.getElement(3, 3));
-		m.setElement(3, 0, a.getElement(4, 0));
-		m.setElement(3, 3, a.getElement(4, 4));
-		m.setElement(3, 4, a.getElement(4, 18));
-		m.setElement(4, 0, a.getElement(18, 0));
-		m.setElement(4, 3, a.getElement(18, 4));
-		m.setElement(4, 4, a.getElement(18, 18));
-		m.setElement(5, 5, a.getElement(19, 19));
-		m.setElement(6, 6, a.getElement(20, 20));
-		m.setElement(7, 7, a.getElement(11, 11));
-		m.setElement(8, 8, a.getElement(14, 14));		
-		return m;
-	}
-		
+  /** {@inheritDoc} */
+  @Override
+  public IVector reducedVector(IVector a) {
+    IVector vector = new IVector(9);
+    vector.setElement(0, a.getElement(0));
+    vector.setElement(1, a.getElement(1));
+    vector.setElement(2, a.getElement(3));
+    vector.setElement(3, a.getElement(4));
+    vector.setElement(4, a.getElement(18));
+    vector.setElement(5, a.getElement(19));
+    vector.setElement(6, a.getElement(20));
+    vector.setElement(7, a.getElement(11));
+    vector.setElement(8, a.getElement(14));
+    return vector;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public String getLabel() {
+    return "StretchPolarPlaneStress";
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
+    IMatrix m = new IMatrix(9, 9);
+    m.setElement(0, 0, a.getElement(0, 0));
+    m.setElement(0, 3, a.getElement(0, 4));
+    m.setElement(0, 4, a.getElement(0, 18));
+    m.setElement(1, 1, a.getElement(1, 1));
+    m.setElement(1, 2, a.getElement(1, 3));
+    m.setElement(2, 1, a.getElement(3, 1));
+    m.setElement(2, 2, a.getElement(3, 3));
+    m.setElement(3, 0, a.getElement(4, 0));
+    m.setElement(3, 3, a.getElement(4, 4));
+    m.setElement(3, 4, a.getElement(4, 18));
+    m.setElement(4, 0, a.getElement(18, 0));
+    m.setElement(4, 3, a.getElement(18, 4));
+    m.setElement(4, 4, a.getElement(18, 18));
+    m.setElement(5, 5, a.getElement(19, 19));
+    m.setElement(6, 6, a.getElement(20, 20));
+    m.setElement(7, 7, a.getElement(11, 11));
+    m.setElement(8, 8, a.getElement(14, 14));
+    return m;
+  }
+
 }

@@ -134,8 +134,8 @@ public class ContactLinePlane extends ContactAnalysisModel {
     }
     cosines = derivedShape.mul(layerCoor);
 
-    double scale = Math.sqrt(cosines.getElement(0) * cosines.getElement(0)
-        + cosines.getElement(1) * cosines.getElement(1));
+    double scale = Math
+        .sqrt(cosines.getElement(0) * cosines.getElement(0) + cosines.getElement(1) * cosines.getElement(1));
 
     cosines.scale(1 / scale);
 

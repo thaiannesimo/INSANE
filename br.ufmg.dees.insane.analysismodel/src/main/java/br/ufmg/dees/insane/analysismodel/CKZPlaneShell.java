@@ -27,7 +27,8 @@
 package br.ufmg.dees.insane.analysismodel;
 
 /**
- * A class representing analysis model referring to the elements of CKZ Plane Shell.
+ * A class representing analysis model referring to the elements of CKZ Plane
+ * Shell.
  * 
  * @author Flavio Ajeje, Roque Pitangueira
  * @since 23/03/2009

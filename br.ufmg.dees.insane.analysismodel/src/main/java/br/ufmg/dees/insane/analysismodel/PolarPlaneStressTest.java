@@ -33,7 +33,8 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import java.io.Serializable;
 
 /**
- * A class representing a PolarPlaneStress. Modified to include the deformation ezz
+ * A class representing a PolarPlaneStress. Modified to include the deformation
+ * ezz
  * 
  * @author Jamile Fuina
  * @since 17/11/2005
@@ -124,20 +125,22 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
   /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
-    // String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03baxzLf",
+    // String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy",
+    // "\u03baxzLf",
     // "\u03bayzLf"};
-    String[] dLabels = { "Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gzz",
-        "Strain_gxzLf", "Strain_gyzLf" };
+    String[] dLabels = { "Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gzz", "Strain_gxzLf",
+        "Strain_gyzLf" };
     return dLabels;
   }
 
   /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
-    // String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy", "\u03bcxz/Lf",
+    // String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy",
+    // "\u03bcxz/Lf",
     // "\u03bcyz/Lf"};
-    String[] dLabels = { "Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Szz",
-        "Stress_Sxz/Lf", "Stress_Syz/Lf" };
+    String[] dLabels = { "Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Szz", "Stress_Sxz/Lf",
+        "Stress_Syz/Lf" };
     return dLabels;
   }
 
@@ -263,9 +266,10 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
     /*
      * Returns the compliance matrix
      * 
-     * | exx | | 1/E 0 0 -v/E 0 0 0 | | exy | | 0 (G+a)/4Ga -(G-a)/4Ga 0 0 0 0 | | eyx | | 0
-     * -(G-a)/4Ga (G+a)/4Ga 0 0 0 0 | | eyy | = |-v/E 0 0 1/E 0 0 0 | | ezz | |-v/E 0 0 -v/E 0 0 0 |
-     * | kxz Lf | | 0 0 0 0 0 1/2G 0 | | kyz Lf | | 0 0 0 0 0 0 1/2G |
+     * | exx | | 1/E 0 0 -v/E 0 0 0 | | exy | | 0 (G+a)/4Ga -(G-a)/4Ga 0 0 0 0 |
+     * | eyx | | 0 -(G-a)/4Ga (G+a)/4Ga 0 0 0 0 | | eyy | = |-v/E 0 0 1/E 0 0 0
+     * | | ezz | |-v/E 0 0 -v/E 0 0 0 | | kxz Lf | | 0 0 0 0 0 1/2G 0 | | kyz Lf
+     * | | 0 0 0 0 0 0 1/2G |
      * 
      */
     IMatrix c = new IMatrix(7, 7);
@@ -376,8 +380,8 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
   @Override
   public IMatrix reduceToMatrix(Tensor tn) {
     /*
-     * Reduce a fourth order tensor with dimension equal to 6 to a 7 x 7 matrix, e.i. the size of
-     * the compliance matrix
+     * Reduce a fourth order tensor with dimension equal to 6 to a 7 x 7 matrix,
+     * e.i. the size of the compliance matrix
      */
     IMatrix s = new IMatrix(7, 7);
 

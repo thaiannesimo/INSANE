@@ -34,8 +34,9 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * A class representing analysis model referring to the quadrilateral plate-bending element of nine
- * node developed by Hughes and Cohen, called Heterosis.
+ * A class representing analysis model referring to the quadrilateral
+ * plate-bending element of nine node developed by Hughes and Cohen, called
+ * Heterosis.
  * 
  * @author Samir Silva
  * @since 14/07/2006
@@ -107,8 +108,7 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 
   /** {@inheritDoc} */
   @Override
-  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-      IMatrix u) {
+  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IMatrix dG = new IMatrix(2, d.getNumCol());
     IMatrix auxB = new IMatrix(5, 27);
 

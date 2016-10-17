@@ -121,9 +121,11 @@ public abstract class PolarPlane extends MicromorphicPlane {
     return 3 * n;
   }
 
-  // The methods below are mentioned only to class PolarPlaneStrainMicroplane and
+  // The methods below are mentioned only to class PolarPlaneStrainMicroplane
+  // and
   // PolarPlaneStressMicroplane.
-  // Those that is common to the too much children of PolarPlane are override for them.
+  // Those that is common to the too much children of PolarPlane are override
+  // for them.
 
   /** {@inheritDoc} */
   @Override
@@ -177,16 +179,16 @@ public abstract class PolarPlane extends MicromorphicPlane {
   /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
-    String[] dLabels = { "Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gzz",
-        "Strain_kxzLf", "Strain_kyzLf", "Strain_kzxLf", "Strain_kzyLf" };
+    String[] dLabels = { "Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gzz", "Strain_kxzLf",
+        "Strain_kyzLf", "Strain_kzxLf", "Strain_kzyLf" };
     return dLabels;
   }
 
   /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
-    String[] dLabels = { "Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Szz",
-        "Stress_Sxz/Lf", "Stress_Syz/Lf", "Stress_Szx/Lf", "Stress_Szy/Lf" };
+    String[] dLabels = { "Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Szz", "Stress_Sxz/Lf",
+        "Stress_Syz/Lf", "Stress_Szx/Lf", "Stress_Szy/Lf" };
     return dLabels;
   }
 

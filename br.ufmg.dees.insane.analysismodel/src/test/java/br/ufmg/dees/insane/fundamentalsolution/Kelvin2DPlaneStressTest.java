@@ -663,10 +663,8 @@ public class Kelvin2DPlaneStressTest extends TestCase {
   public void testWeijklVeijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
-        strainDueInitialStress.addElement(i,
-            residualStress.getElement(j) * mWeijkl.getElement(i, j));
-        strainDueInitialStrain.addElement(i,
-            residualStrain.getElement(j) * mVeijkl.getElement(i, j));
+        strainDueInitialStress.addElement(i, residualStress.getElement(j) * mWeijkl.getElement(i, j));
+        strainDueInitialStrain.addElement(i, residualStrain.getElement(j) * mVeijkl.getElement(i, j));
       }
     }
     if (print) {
@@ -679,10 +677,8 @@ public class Kelvin2DPlaneStressTest extends TestCase {
   public void testWijklVijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
-        stressDueInitialStress.addElement(i,
-            residualStress.getElement(j) * mWijkl.getElement(i, j));
-        stressDueInitialStrain.addElement(i,
-            residualStrain.getElement(j) * mVijkl.getElement(i, j));
+        stressDueInitialStress.addElement(i, residualStress.getElement(j) * mWijkl.getElement(i, j));
+        stressDueInitialStrain.addElement(i, residualStrain.getElement(j) * mVijkl.getElement(i, j));
       }
     }
     if (print) {
@@ -695,10 +691,8 @@ public class Kelvin2DPlaneStressTest extends TestCase {
   public void testFeijklHeijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
-        strainDueInitialStress.addElement(i,
-            residualStress.getElement(j) * mFeijkl.getElement(i, j));
-        strainDueInitialStrain.addElement(i,
-            residualStrain.getElement(j) * mHeijkl.getElement(i, j));
+        strainDueInitialStress.addElement(i, residualStress.getElement(j) * mFeijkl.getElement(i, j));
+        strainDueInitialStrain.addElement(i, residualStrain.getElement(j) * mHeijkl.getElement(i, j));
       }
     }
     if (print) {
@@ -711,10 +705,8 @@ public class Kelvin2DPlaneStressTest extends TestCase {
   public void testFijklHijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
-        stressDueInitialStress.addElement(i,
-            residualStress.getElement(j) * mFijkl.getElement(i, j));
-        stressDueInitialStrain.addElement(i,
-            residualStrain.getElement(j) * mHijkl.getElement(i, j));
+        stressDueInitialStress.addElement(i, residualStress.getElement(j) * mFijkl.getElement(i, j));
+        stressDueInitialStrain.addElement(i, residualStrain.getElement(j) * mHijkl.getElement(i, j));
       }
     }
     if (print) {
@@ -793,10 +785,8 @@ public class Kelvin2DPlaneStressTest extends TestCase {
 
     if (print) {
 
-      System.out
-          .print(exp.format(s11 / (dLambdaBarra * d22 + (dLambdaBarra + 2 * dMi) * d11)) + " ");
-      System.out
-          .print(exp.format(s22 / (dLambdaBarra * d11 + (dLambdaBarra + 2 * dMi) * d22)) + " ");
+      System.out.print(exp.format(s11 / (dLambdaBarra * d22 + (dLambdaBarra + 2 * dMi) * d11)) + " ");
+      System.out.print(exp.format(s22 / (dLambdaBarra * d11 + (dLambdaBarra + 2 * dMi) * d22)) + " ");
       System.out.print(exp.format(s12 / (2 * dMi * d12)) + " ");
       System.out.print("\n");
 

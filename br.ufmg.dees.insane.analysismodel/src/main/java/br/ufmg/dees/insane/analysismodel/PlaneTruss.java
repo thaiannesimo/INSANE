@@ -477,8 +477,7 @@ public class PlaneTruss extends FrameElmAnalysis {
 
   /** {@inheritDoc} */
   @Override
-  public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u,
-      IVector prevF, IVector f) {
+  public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
 
     IVector f1 = new IVector(4);
     double l = properties[0];
@@ -486,8 +485,7 @@ public class PlaneTruss extends FrameElmAnalysis {
     double a = properties[7];
     double deltaU = u.getElement(2) - u.getElement(0);
     double deltaV = u.getElement(3) - u.getElement(1);
-    double fxb = e * a * deltaU / l
-        + (0.5 * e * a * (deltaU * deltaU / (l * l) + deltaV * deltaV / (l * l)));
+    double fxb = e * a * deltaU / l + (0.5 * e * a * (deltaU * deltaU / (l * l) + deltaV * deltaV / (l * l)));
 
     f1.setElement(0, -1 - deltaU / l);
     f1.setElement(1, -deltaV / l);
@@ -499,9 +497,10 @@ public class PlaneTruss extends FrameElmAnalysis {
     return f1;
 
     /*
-     * IVector f1 = new IVector(6); IVector deltaU = new IVector(6); deltaU.sub(u, prevU); IMatrix k
-     * = this.getLocalGeoNonLinearStiffnessMatrix(properties, u, prevF); f1.mul(k, deltaU);
-     * f1.add(prevF);
+     * IVector f1 = new IVector(6); IVector deltaU = new IVector(6);
+     * deltaU.sub(u, prevU); IMatrix k =
+     * this.getLocalGeoNonLinearStiffnessMatrix(properties, u, prevF); f1.mul(k,
+     * deltaU); f1.add(prevF);
      * 
      * return f1;
      */
@@ -538,10 +537,8 @@ public class PlaneTruss extends FrameElmAnalysis {
           dX = x - xA;
         }
 
-        double dfx = (pointForceB.getDoublePointValue(0) - pointForceA.getDoublePointValue(0)) * dX
-            / (xB - xA);
-        double dfy = (pointForceB.getDoublePointValue(1) - pointForceA.getDoublePointValue(1)) * dX
-            / (xB - xA);
+        double dfx = (pointForceB.getDoublePointValue(0) - pointForceA.getDoublePointValue(0)) * dX / (xB - xA);
+        double dfy = (pointForceB.getDoublePointValue(1) - pointForceA.getDoublePointValue(1)) * dX / (xB - xA);
         fx += pointForceA.getDoublePointValue(0) * dX + dfx * dX / 2.0;
         fy += pointForceA.getDoublePointValue(1) * dX + dfy * dX / 2.0;
       }

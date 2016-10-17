@@ -49,8 +49,8 @@ public abstract class MicroPolar extends GeneralizedContinuum {
    * (non-Javadoc)
    * 
    * @see
-   * br.ufmg.dees.insane.analysismodel.GeneralizedContinuum#getSubTensor(br.ufmg.dees.insane.util.
-   * linearAlgebra.Tensor, int)
+   * br.ufmg.dees.insane.analysismodel.GeneralizedContinuum#getSubTensor(br.ufmg
+   * .dees.insane.util. linearAlgebra.Tensor, int)
    */
   @Override
   public Tensor getSubTensor(Tensor tn, int n) {
@@ -126,8 +126,9 @@ public abstract class MicroPolar extends GeneralizedContinuum {
    * (non-Javadoc)
    * 
    * @see
-   * br.ufmg.dees.insane.analysismodel.GeneralizedContinuum#setSubTensor(br.ufmg.dees.insane.util.
-   * linearAlgebra.Tensor, br.ufmg.dees.insane.util.linearAlgebra.Tensor, int)
+   * br.ufmg.dees.insane.analysismodel.GeneralizedContinuum#setSubTensor(br.ufmg
+   * .dees.insane.util. linearAlgebra.Tensor,
+   * br.ufmg.dees.insane.util.linearAlgebra.Tensor, int)
    */
   @Override
   public void setSubTensor(Tensor targetTensor, Tensor subTensor, int n) {

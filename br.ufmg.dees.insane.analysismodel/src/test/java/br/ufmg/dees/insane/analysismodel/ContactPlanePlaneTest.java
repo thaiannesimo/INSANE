@@ -105,8 +105,8 @@ public class ContactPlanePlaneTest extends TestCase {
   }
 
   /**
-   * Class under test for IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n,
-   * IMatrix c).
+   * Class under test for IMatrix getInternalVariablesOperator(IMatrix d,
+   * IMatrix d2, IVector n, IMatrix c).
    */
   public void testGetInternalVariablesOperator() {
 
@@ -146,8 +146,8 @@ public class ContactPlanePlaneTest extends TestCase {
   }
 
   /**
-   * Class under test for double getIntegrationFactor(IVector n, IMatrix cN,GeometricProperties
-   * gps).
+   * Class under test for double getIntegrationFactor(IVector n, IMatrix
+   * cN,GeometricProperties gps).
    */
   public void testGetJacobianTransformation() {
     double j = 1;
@@ -156,7 +156,8 @@ public class ContactPlanePlaneTest extends TestCase {
   }
 
   /**
-   * Class under test for double getTransformationMatrix(IMatrix dl, IMatrix cN).
+   * Class under test for double getTransformationMatrix(IMatrix dl, IMatrix
+   * cN).
    */
   public void testGetTransformationMatrix() {
 
@@ -167,7 +168,8 @@ public class ContactPlanePlaneTest extends TestCase {
   }
 
   /**
-   * Class under test for double IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c).
+   * Class under test for double IMatrix getStateVariablesOperator(IMatrix d,
+   * IVector n, IMatrix c).
    */
   public void testGetStateVariablesOperator() {
 

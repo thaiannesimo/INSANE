@@ -52,20 +52,21 @@ public class AxisymmetricMfree extends Axisymmetric {
   }
 
   /**
-   * Returns the Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
+   * Returns the Internal Variable Operator matrix related to analysis model
+   * type (Ex: matrix B).
    * 
    * @param dG The matrix containing global derivatives of shape functions.
-   * @param dG2 The matrix containing global second derivatives of shape functions.
+   * @param dG2 The matrix containing global second derivatives of shape
+   *          functions.
    * @param nG The vector containing shape functions in global coordinates.
    * @param c The matrix containing nodal coordinates in Cartesian system.
    * @param u The matrix.
-   * @return The matrix representing the transformation between internal variable and state variable
-   *         (B).
+   * @return The matrix representing the transformation between internal
+   *         variable and state variable (B).
    */
 
   @Override
-  public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix dG2, IVector nG, IMatrix c,
-      IMatrix u) {
+  public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix dG2, IVector nG, IMatrix c, IMatrix u) {
     // int nNos = d.getNumCol();
     // IMatrix dG = new IMatrix(2, d.getNumCol());
     int nNos = nG.getSize();
@@ -100,10 +101,8 @@ public class AxisymmetricMfree extends Axisymmetric {
         b.setElement(2, 2 * i, l33 * (nG.getElement(i)) / r);
       }
 
-      b.setElement(3, 2 * i,
-          dG.getElement(0, i) * l.getElement(0, 1) + dG.getElement(1, i) * l.getElement(0, 0));
-      b.setElement(3, 2 * i + 1,
-          dG.getElement(0, i) * l.getElement(1, 1) + dG.getElement(1, i) * l.getElement(1, 0));
+      b.setElement(3, 2 * i, dG.getElement(0, i) * l.getElement(0, 1) + dG.getElement(1, i) * l.getElement(0, 0));
+      b.setElement(3, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 1) + dG.getElement(1, i) * l.getElement(1, 0));
     }
     return b;
   }

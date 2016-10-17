@@ -404,8 +404,7 @@ public class BemPlaneStress extends BemPlaneElasticity {
     tensor.setElement(0, 1, a.getElement(2));
     tensor.setElement(1, 1, a.getElement(1));
     tensor.setElement(1, 0, a.getElement(2));
-    tensor.setElement(2, 2,
-        (-b.getElement(2, 0) / (1.0 - b.getElement(2, 0))) * (a.getElement(0) + a.getElement(1)));
+    tensor.setElement(2, 2, (-b.getElement(2, 0) / (1.0 - b.getElement(2, 0))) * (a.getElement(0) + a.getElement(1)));
     return tensor;
   }
 

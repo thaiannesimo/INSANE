@@ -117,8 +117,7 @@ public class ContactLineSolid extends ContactAnalysisModel {
 
     int aux = (int) (cN.getNumRow() * 0.5);
     IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
-    IPoint3d point2 = new IPoint3d(cN.getElement(aux, 0), cN.getElement(aux, 1),
-        cN.getElement(aux, 2));
+    IPoint3d point2 = new IPoint3d(cN.getElement(aux, 0), cN.getElement(aux, 1), cN.getElement(aux, 2));
 
     double c = point1.distance(point2);
     double l = ((cN.getElement(aux, 0) - cN.getElement(0, 0)) / c);
@@ -192,8 +191,7 @@ public class ContactLineSolid extends ContactAnalysisModel {
 
     int aux = (int) (cN.getNumRow() * 0.5);
     IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
-    IPoint3d point2 = new IPoint3d(cN.getElement(aux, 0), cN.getElement(aux, 1),
-        cN.getElement(aux, 2));
+    IPoint3d point2 = new IPoint3d(cN.getElement(aux, 0), cN.getElement(aux, 1), cN.getElement(aux, 2));
 
     double l = point1.distance(point2);
 

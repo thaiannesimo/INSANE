@@ -23,38 +23,42 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.analysismodel;
 
 import java.io.Serializable;
 
-
-/** 
- * A class representing analysis model referring to the elements of Reissner-Mindlin Plane Shell.
+/**
+ * A class representing analysis model referring to the elements of
+ * Reissner-Mindlin Plane Shell.
+ * 
  * @author Flavio Ajeje, Roque Pitangueira
  * @since 03/07/2008, last modified July 2008
  */
 public class ReissnerMindlinPlaneShell extends PlaneShell implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** 
-	 * Constructs a new ReissnerMindlinPlaneShell.
-	 */	
-	public ReissnerMindlinPlaneShell() {
-		super.setPlateAnalysisModel(new ReissnerMindlinPlate());
-	}
+  /**
+   * Constructs a new ReissnerMindlinPlaneShell.
+   */
+  public ReissnerMindlinPlaneShell() {
+    super.setPlateAnalysisModel(new ReissnerMindlinPlate());
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		return "ReissnerMindlinPlaneShell";
-	}
-		
-	/** {@inheritDoc} */
-	@Override
-	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = {"GeneralizedStress_Nxx", "GeneralizedStress_Nyy", "GeneralizedStress_Nxy", "GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy", "GeneralizedStress_Qxz", "GeneralizedStress_Qyz"};
-		return dLabels;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public String getLabel() {
+    return "ReissnerMindlinPlaneShell";
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public String[] getDualInternalVariablesLabels() {
+    String[] dLabels = { "GeneralizedStress_Nxx", "GeneralizedStress_Nyy", "GeneralizedStress_Nxy",
+        "GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy", "GeneralizedStress_Qxz",
+        "GeneralizedStress_Qyz" };
+    return dLabels;
+  }
 
 }

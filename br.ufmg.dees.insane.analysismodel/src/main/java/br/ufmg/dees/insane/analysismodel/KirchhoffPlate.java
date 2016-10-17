@@ -31,7 +31,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * A class representing analysis model referring to the elements of Kirchhoff Plate.
+ * A class representing analysis model referring to the elements of Kirchhoff
+ * Plate.
  * 
  * @author Samir Silva, Jamile Fuina
  * @since 30/05/2006, last modified June 2008
@@ -60,8 +61,7 @@ public abstract class KirchhoffPlate extends Plate {
 
   /** {@inheritDoc} */
   @Override
-  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-      IMatrix u) {
+  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IMatrix b = new IMatrix(3, n.getSize());
     for (int i = 0; i < n.getSize(); i++) {
       b.setElement(0, i, d2.getElement(0, i));
@@ -185,16 +185,14 @@ public abstract class KirchhoffPlate extends Plate {
   /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
-    String[] dLabels = { "GeneralizedStrains_kxx", "GeneralizedStrains_kyy",
-        "GeneralizedStrains_2kxy" };
+    String[] dLabels = { "GeneralizedStrains_kxx", "GeneralizedStrains_kyy", "GeneralizedStrains_2kxy" };
     return dLabels;
   }
 
   /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
-    String[] dLabels = { "GeneralizedStress_Mxx", "GeneralizedStress_Myy",
-        "GeneralizedStress_Mxy" };
+    String[] dLabels = { "GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy" };
     return dLabels;
   }
 

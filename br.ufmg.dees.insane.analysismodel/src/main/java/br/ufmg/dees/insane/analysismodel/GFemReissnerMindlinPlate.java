@@ -76,8 +76,7 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
 
   /** {@inheritDoc} */
   @Override
-  public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c,
-      IMatrix u) {
+  public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     int nNos = dG.getNumCol();
     IMatrix b = new IMatrix(5, (3 * nNos));
     int j = 0;

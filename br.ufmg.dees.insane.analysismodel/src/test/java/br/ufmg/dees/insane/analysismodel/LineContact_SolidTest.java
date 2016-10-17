@@ -68,8 +68,8 @@ public class LineContact_SolidTest extends TestCase {
   }
 
   /**
-   * Class under test for IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n,
-   * IMatrix c).
+   * Class under test for IMatrix getInternalVariablesOperator(IMatrix d,
+   * IMatrix d2, IVector n, IMatrix c).
    */
   public void testGetInternalVariablesOperator() {
 
@@ -105,8 +105,8 @@ public class LineContact_SolidTest extends TestCase {
   }
 
   /**
-   * Class under test for double getIntegrationFactor(IVector n, IMatrix cN,GeometricProperties
-   * gps).
+   * Class under test for double getIntegrationFactor(IVector n, IMatrix
+   * cN,GeometricProperties gps).
    */
   public void testGetJacobianTransformation() {
     double j = 0.866025403785;
@@ -115,7 +115,8 @@ public class LineContact_SolidTest extends TestCase {
   }
 
   /**
-   * Class under test for double getTransformationMatrix(IMatrix dl, IMatrix cN).
+   * Class under test for double getTransformationMatrix(IMatrix dl, IMatrix
+   * cN).
    */
   public void testGetTransformationMatrix() {
     IMatrix t = new IMatrix(cN.getNumRow() * 3, cN.getNumRow() * 3);
@@ -153,7 +154,8 @@ public class LineContact_SolidTest extends TestCase {
   }
 
   /**
-   * Class under test for double IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c).
+   * Class under test for double IMatrix getStateVariablesOperator(IMatrix d,
+   * IVector n, IMatrix c).
    */
   public void testGetStateVariablesOperator() {
 

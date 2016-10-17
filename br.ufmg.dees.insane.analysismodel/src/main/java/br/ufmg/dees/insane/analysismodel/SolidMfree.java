@@ -35,52 +35,56 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  */
 public class SolidMfree extends Solid {
 
-	private static final long serialVersionUID = 1L;
-	
-	/**
-	 * 
-	 */
-	public SolidMfree() {
-		super();
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		return "SolidMfree";
-	}
-	
-	/** 
-	 * Returns the Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
-	 * @param dG The matrix containing global derivatives of shape functions.
-	 * @param dG2 The matrix containing global second derivatives of shape functions.
-	 * @param nG The vector containing shape functions in global coordinates.
-	 * @param c The matrix containing nodal coordinates in Cartesian system.
-	 * @return The matrix representing the transformation between internal variable and state variable (B). 
-	 */
-	@Override
-	public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix dG2, IVector nG, IMatrix c) {
-//		int nNos = d.getNumCol();
-//		IMatrix invertJacobian;
-//		IMatrix dG = new IMatrix(3, d.getNumCol());
-		int nNos = nG.getSize();
-		IMatrix b = new IMatrix(6, (3 * nNos));
-//		dG.setZero();
+  private static final long serialVersionUID = 1L;
 
-//		invertJacobian = this.invertJacobian(this.getJacobian(d, c));
-//		dG.mul(invertJacobian, d);
+  /**
+   * 
+   */
+  public SolidMfree() {
+    super();
+  }
 
-		for (int i = 0; i < nNos; i++) {
-			b.setElement(0, (3 * i), dG.getElement(0, i)); 		 // du/dx
-			b.setElement(1, ((3 * i) + 1), dG.getElement(1, i)); // dv/dy
-			b.setElement(2, ((3 * i) + 2), dG.getElement(2, i)); // dw/dz
-			b.setElement(3, (3 * i), dG.getElement(1, i)); 		 // du/dy
-			b.setElement(3, ((3 * i) + 1), dG.getElement(0, i)); // dv/dx
-			b.setElement(4, (3 * i), dG.getElement(2, i));		 // du/dz
-			b.setElement(4, ((3 * i) + 2), dG.getElement(0, i)); // dw/dx
-			b.setElement(5, ((3 * i) + 1), dG.getElement(2, i)); // dv/dz
-			b.setElement(5, ((3 * i) + 2), dG.getElement(1, i)); // dw/dy
-		}
-		return b;
-	}
+  /** {@inheritDoc} */
+  @Override
+  public String getLabel() {
+    return "SolidMfree";
+  }
+
+  /**
+   * Returns the Internal Variable Operator matrix related to analysis model
+   * type (Ex: matrix B).
+   * 
+   * @param dG The matrix containing global derivatives of shape functions.
+   * @param dG2 The matrix containing global second derivatives of shape
+   *          functions.
+   * @param nG The vector containing shape functions in global coordinates.
+   * @param c The matrix containing nodal coordinates in Cartesian system.
+   * @return The matrix representing the transformation between internal
+   *         variable and state variable (B).
+   */
+  @Override
+  public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix dG2, IVector nG, IMatrix c) {
+    // int nNos = d.getNumCol();
+    // IMatrix invertJacobian;
+    // IMatrix dG = new IMatrix(3, d.getNumCol());
+    int nNos = nG.getSize();
+    IMatrix b = new IMatrix(6, (3 * nNos));
+    // dG.setZero();
+
+    // invertJacobian = this.invertJacobian(this.getJacobian(d, c));
+    // dG.mul(invertJacobian, d);
+
+    for (int i = 0; i < nNos; i++) {
+      b.setElement(0, (3 * i), dG.getElement(0, i)); // du/dx
+      b.setElement(1, ((3 * i) + 1), dG.getElement(1, i)); // dv/dy
+      b.setElement(2, ((3 * i) + 2), dG.getElement(2, i)); // dw/dz
+      b.setElement(3, (3 * i), dG.getElement(1, i)); // du/dy
+      b.setElement(3, ((3 * i) + 1), dG.getElement(0, i)); // dv/dx
+      b.setElement(4, (3 * i), dG.getElement(2, i)); // du/dz
+      b.setElement(4, ((3 * i) + 2), dG.getElement(0, i)); // dw/dx
+      b.setElement(5, ((3 * i) + 1), dG.getElement(2, i)); // dv/dz
+      b.setElement(5, ((3 * i) + 2), dG.getElement(1, i)); // dw/dy
+    }
+    return b;
+  }
 }

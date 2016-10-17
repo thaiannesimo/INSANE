@@ -148,8 +148,7 @@ public class PlaneFrame extends FrameElmAnalysis {
   /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
-    String[] dLabels = { "GeneralizeedStress_Nx", "GeneralizeedStress_Vy",
-        "GeneralizeedStress_Mz" };
+    String[] dLabels = { "GeneralizeedStress_Nx", "GeneralizeedStress_Vy", "GeneralizeedStress_Mz" };
     return dLabels;
   }
 
@@ -512,8 +511,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 
   /** {@inheritDoc} */
   @Override
-  public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u,
-      IVector prevF, IVector f) {
+  public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
     // External stiffness approach
 
     IVector f1 = new IVector(6);
@@ -551,8 +549,7 @@ public class PlaneFrame extends FrameElmAnalysis {
   }
 
   /** {@inheritDoc} */
-  public IVector getLocalInternalForceVector2(double[] properties, IVector prevU, IVector u,
-      IVector prevF, IVector f) {
+  public IVector getLocalInternalForceVector2(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
     // Natural deformation approach
 
     IVector f1 = new IVector(6);
@@ -620,12 +617,9 @@ public class PlaneFrame extends FrameElmAnalysis {
           dX = x - xA;
         }
 
-        double dfx = (pointForceB.getDoublePointValue(0) - pointForceA.getDoublePointValue(0)) * dX
-            / (xB - xA);
-        double dfy = (pointForceB.getDoublePointValue(1) - pointForceA.getDoublePointValue(1)) * dX
-            / (xB - xA);
-        double dmz = (pointForceB.getDoublePointValue(2) - pointForceA.getDoublePointValue(2)) * dX
-            / (xB - xA);
+        double dfx = (pointForceB.getDoublePointValue(0) - pointForceA.getDoublePointValue(0)) * dX / (xB - xA);
+        double dfy = (pointForceB.getDoublePointValue(1) - pointForceA.getDoublePointValue(1)) * dX / (xB - xA);
+        double dmz = (pointForceB.getDoublePointValue(2) - pointForceA.getDoublePointValue(2)) * dX / (xB - xA);
         fx += pointForceA.getDoublePointValue(0) * dX + dfx * dX / 2.0;
         fy += pointForceA.getDoublePointValue(1) * dX + dfy * dX / 2.0;
         mz += pointForceA.getDoublePointValue(2) * dX + dmz * dX / 2.0;
@@ -647,8 +641,8 @@ public class PlaneFrame extends FrameElmAnalysis {
 
   /** {@inheritDoc} */
   @Override
-  public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb,
-      IVector dn, PointValues da, double[] ps) {
+  public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da,
+      double[] ps) {
     // forces at section A
     double fxA = fa.getDoublePointValue(0);
     double mzA = -fa.getDoublePointValue(2);

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.analysismodel;
 
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
@@ -101,8 +102,7 @@ public class EmbeddedBond extends AnalysisModel {
   /** {@inheritDoc} */
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 
-    IMatrix prov = new IMatrix(this.getNumberOfDOF(cN.getNumRow()),
-        this.getNumberOfDOF(cN.getNumRow()));
+    IMatrix prov = new IMatrix(this.getNumberOfDOF(cN.getNumRow()), this.getNumberOfDOF(cN.getNumRow()));
     prov.setIdentity();
     return prov;
   }

@@ -34,7 +34,8 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import java.util.ArrayList;
 
 /**
- * A class representing a unidimensional line analysis model for microstretch continuum.
+ * A class representing a unidimensional line analysis model for microstretch
+ * continuum.
  * 
  * @author Jamile Fuina
  * @since 18/06/2008
@@ -112,8 +113,7 @@ public class LineStretch extends Micromorphic {
   /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
-    IMatrix t = new IMatrix(this.getNumberOfDOF(cn.getNumRow()),
-        this.getNumberOfDOF(cn.getNumRow()));
+    IMatrix t = new IMatrix(this.getNumberOfDOF(cn.getNumRow()), this.getNumberOfDOF(cn.getNumRow()));
     t.setIdentity();
     return t;
   }
@@ -143,8 +143,7 @@ public class LineStretch extends Micromorphic {
     double ni = e.getElement(0, 1);
     double h = e.getElement(3, 4);
     double c = e.getElement(3, 5);
-    double aux = (c * c * (1.0 + ni) * (1.0 - 2.0 * ni) + elast * h * (1.0 - ni))
-        / ((1.0 + ni) * (1.0 - 2.0 * ni) * h);
+    double aux = (c * c * (1.0 + ni) * (1.0 - 2.0 * ni) + elast * h * (1.0 - ni)) / ((1.0 + ni) * (1.0 - 2.0 * ni) * h);
     d.setElement(0, 0, aux);
     d.setElement(0, 1, c);
     d.setElement(1, 0, c);
