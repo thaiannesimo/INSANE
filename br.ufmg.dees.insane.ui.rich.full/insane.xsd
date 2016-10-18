@@ -496,6 +496,7 @@
         <xs:element minOccurs="0"
           ref="MazarsLemaitreMicropolarDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsDamageLaw" />
+        <xs:element minOccurs="0" ref="MazarsMicropolarDamageLaw" />
         <xs:element minOccurs="0" ref="DeVreeDamageLaw" />
         <xs:element minOccurs="0" ref="DeVreeMicropolarDamageLaw" />
         <xs:element minOccurs="0" ref="LemaitreChabocheDamageLaw" />
@@ -769,6 +770,15 @@
   </xs:element>
 
   <xs:element name="MazarsDamageLaw">
+    <xs:complexType>
+      <xs:all>
+        <xs:element minOccurs="0" ref="DamageLawVariables" />
+      </xs:all>
+      <xs:attribute name="class" type="xs:NCName" use="required" />
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="MazarsMicropolarDamageLaw">
     <xs:complexType>
       <xs:all>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
