@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuildUpCommand;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.command.OpenCrossSectionCommand;
-import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXMLCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXmlCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
 import br.ufmg.dees.insane.xyzplot.view.command.LoadXyzPlotCommand;
 
@@ -220,7 +220,7 @@ public class NewStartMenuDialog extends JFrame {
     this.toolPosFromFile.removeListeners();
     this.toolPosFromFile.addActionListener(frame);
     this.toolPosFromFile.setEnabled(true);
-    this.toolPosFromFile.setCommand(new LoadPostpXMLCommand(frame));
+    this.toolPosFromFile.setCommand(new LoadPostpXmlCommand(frame));
     this.panel.add(this.toolPosFromFile);
 
     JLabel lb5 = new JLabel("View results");

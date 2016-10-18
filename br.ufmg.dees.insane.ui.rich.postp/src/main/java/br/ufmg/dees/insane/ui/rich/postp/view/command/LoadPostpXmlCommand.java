@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.postp.view.dialog.LoadXMLFileDialog;
+import br.ufmg.dees.insane.ui.rich.postp.view.dialog.LoadXmlFileDialog;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to
@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.dialog.LoadXMLFileDialog;
  * @since 04/07/2006
  * @see gui.command.Command
  */
-public class LoadPostpXMLCommand implements Command {
+public class LoadPostpXmlCommand implements Command {
 
   private InsaneInterface parent;
 
@@ -48,7 +48,7 @@ public class LoadPostpXMLCommand implements Command {
    * 
    * @param parent The JFrame parent.
    */
-  public LoadPostpXMLCommand(InsaneInterface parent) {
+  public LoadPostpXmlCommand(InsaneInterface parent) {
     this.parent = parent;
   }
 
@@ -79,7 +79,7 @@ public class LoadPostpXMLCommand implements Command {
 
     @Override
     public void run() {
-      LoadXMLFileDialog dlg = new LoadXMLFileDialog(this.parent);
+      LoadXmlFileDialog dlg = new LoadXmlFileDialog(this.parent);
       dlg.setVisible(true);
     }
   }

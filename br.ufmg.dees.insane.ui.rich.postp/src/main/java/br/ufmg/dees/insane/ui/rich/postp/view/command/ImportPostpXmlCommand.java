@@ -51,7 +51,7 @@ import javax.swing.JOptionPane;
  * @author Samuel Penna, Roque Pitangueira
  * @since 19/10/2008
  */
-public class ImportPostpXMLCommand implements Command {
+public class ImportPostpXmlCommand implements Command {
 
   private InsaneInterface owner;
   private JFileChooser fileChooser = new JFileChooser();
@@ -65,7 +65,7 @@ public class ImportPostpXMLCommand implements Command {
    * 
    * @param parent The JFrame parent.
    */
-  public ImportPostpXMLCommand(InsaneInterface parent) {
+  public ImportPostpXmlCommand(InsaneInterface parent) {
     this.owner = parent;
     fileChooser.setFileFilter(filter);
     setPath = new SetPathLoadingFilesCommand(owner);
@@ -78,7 +78,7 @@ public class ImportPostpXMLCommand implements Command {
    * @param path path
    * @param modelName model label.
    */
-  public ImportPostpXMLCommand(InsaneInterface parent, String path, String modelName) {
+  public ImportPostpXmlCommand(InsaneInterface parent, String path, String modelName) {
     this.owner = parent;
     this.fileChooser.setFileFilter(filter);
     setPath = new SetPathLoadingFilesCommand(owner);

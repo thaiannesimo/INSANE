@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.postp.view;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
-import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXMLCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXmlCommand;
 
 import java.awt.Dimension;
 import java.awt.Font;
@@ -87,7 +87,7 @@ public class InsanePostp {
    * @param frame The new frame.
    */
   private void initMenuFileCommands(InsaneInterface frame) {
-    frame.getItemLoadPostpXMLFile().setCommand(new LoadPostpXMLCommand(frame));
+    frame.getItemLoadPostpXMLFile().setCommand(new LoadPostpXmlCommand(frame));
   }
 
   /**

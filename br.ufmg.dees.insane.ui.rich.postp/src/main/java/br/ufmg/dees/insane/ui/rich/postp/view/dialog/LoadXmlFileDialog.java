@@ -73,7 +73,7 @@ import javax.swing.JTextField;
  * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira
  * @since September 2004, last modified May 2008
  */
-public final class LoadXMLFileDialog extends JDialog {
+public final class LoadXmlFileDialog extends JDialog {
 
   private static final long serialVersionUID = 1L;
   private InsaneInterface owner;
@@ -100,7 +100,7 @@ public final class LoadXMLFileDialog extends JDialog {
   private int step = 1;
   private int iniStep = 0;
   private int finStep = 0;
-  private LoadXMLFileDialog thisDialog;
+  private LoadXmlFileDialog thisDialog;
   private Combinable combinable;
   private SetPathLoadingFilesCommand setPath;
 
@@ -109,7 +109,7 @@ public final class LoadXMLFileDialog extends JDialog {
    * 
    * @param parent The parent interface.
    */
-  public LoadXMLFileDialog(InsaneInterface parent) {
+  public LoadXmlFileDialog(InsaneInterface parent) {
     this.owner = parent;
     viewState = new PostpViewState();
     this.thisDialog = this;
@@ -124,7 +124,7 @@ public final class LoadXMLFileDialog extends JDialog {
    * @param path paht
    * @param modelName label.
    */
-  public LoadXMLFileDialog(InsaneInterface parent, String path, String modelName) {
+  public LoadXmlFileDialog(InsaneInterface parent, String path, String modelName) {
     this.owner = parent;
     viewState = new PostpViewState();
     this.thisDialog = this;

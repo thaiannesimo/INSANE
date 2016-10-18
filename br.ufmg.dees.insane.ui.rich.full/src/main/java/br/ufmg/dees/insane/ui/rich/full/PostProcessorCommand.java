@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.postp.view.dialog.LoadXMLFileDialog;
+import br.ufmg.dees.insane.ui.rich.postp.view.dialog.LoadXmlFileDialog;
 
 import java.io.File;
 import java.text.DecimalFormat;
@@ -104,7 +104,7 @@ public class PostProcessorCommand implements Command {
       m = m + "-LOAD_COMBINATION-001";
     }
 
-    LoadXMLFileDialog dlg = new LoadXMLFileDialog(this.frame, path, m);
+    LoadXmlFileDialog dlg = new LoadXmlFileDialog(this.frame, path, m);
 
     if (solution instanceof StaticEquilibriumPath) {
       dlg.stepsApprovedPerform();

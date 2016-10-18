@@ -35,8 +35,8 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportMeshlessNodesCo
 import br.ufmg.dees.insane.ui.rich.full.view.command.MeshModelCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeoCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshCommand;
-import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportPostpXMLCommand;
-import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXMLCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportPostpXmlCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXmlCommand;
 
 import java.awt.Dimension;
 import java.awt.Font;
@@ -108,11 +108,11 @@ public class Insane {
     frame.getItemAnsysToInsaneFiles().setCommand(new ImportAnsysFilesCommand(frame));
     frame.getItemAbaqusToInsaneFiles().setCommand(new ImportAbaqusFilesCommand(frame));
     frame.getItemMeshlessnodes().setCommand(new ImportMeshlessNodesCommand(frame));
-    frame.getItemLoadPostpXMLFile().setCommand(new LoadPostpXMLCommand(frame));
-    frame.getItemOpenLinearAnalysisResults().setCommand(new ImportPostpXMLCommand(frame));
-    frame.getItemOpenInfluenceLine().setCommand(new LoadPostpXMLCommand(frame));
-    frame.getItemOpenModalAnalysisResults().setCommand(new LoadPostpXMLCommand(frame));
-    frame.getItemOpenNonLinearAnalysisResults().setCommand(new LoadPostpXMLCommand(frame));
+    frame.getItemLoadPostpXMLFile().setCommand(new LoadPostpXmlCommand(frame));
+    frame.getItemOpenLinearAnalysisResults().setCommand(new ImportPostpXmlCommand(frame));
+    frame.getItemOpenInfluenceLine().setCommand(new LoadPostpXmlCommand(frame));
+    frame.getItemOpenModalAnalysisResults().setCommand(new LoadPostpXmlCommand(frame));
+    frame.getItemOpenNonLinearAnalysisResults().setCommand(new LoadPostpXmlCommand(frame));
     frame.getStatusBar().getMeshBtn().setCommand(new MeshModelCommand(frame));
     frame.getStatusBar().getAttributesBtn().setCommand(new AttributesCommand(frame));
     frame.getStatusBar().getProcessorBtn().setCommand(new NewProcessorCommand(frame));

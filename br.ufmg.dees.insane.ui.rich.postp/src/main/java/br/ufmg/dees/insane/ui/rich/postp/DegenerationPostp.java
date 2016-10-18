@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Debora Coelho Cordeiro & Samuel Silva Penna
  * @since march 2010
  */
-public final class DegenerationPostP {
+public final class DegenerationPostp {
 
   private IPoint3d centroid;
   private HalfEdgeDataStructure dataStructure;
@@ -62,7 +62,7 @@ public final class DegenerationPostP {
    * @param my my
    * @param mz mz
    */
-  public DegenerationPostP(double n, double vy, double vz, double t, double my, double mz) {
+  public DegenerationPostp(double n, double vy, double vz, double t, double my, double mz) {
 
     this.n = n;
     this.vy = vy;
