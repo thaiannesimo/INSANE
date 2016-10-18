@@ -247,10 +247,12 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     /*
      * Returns the compliance matrix
      * 
-     * | exx | | 1/E 0 0 -v/E 0 0 | | sxx | | exy | | 0 (G+a)/4Ga -(G-a)/4Ga 0 0
-     * 0 | | sxy | | eyx | = | 0 -(G-a)/4Ga (G+a)/4Ga 0 0 0 | | syx | | eyy |
-     * |-v/E 0 0 1/E 0 0 | | syy | | kxz Lf | | 0 0 0 0 1/2G 0 | | mxz/Lf | |
-     * kyz Lf | | 0 0 0 0 0 1/2G | | myz/Lf |
+     * | exx |    | 1/E   0          0     -v/E  0  0 | | sxx | 
+     * | exy |    | 0 (G+a)/4Ga -(G-a)/4Ga   0   0  0 | | sxy | 
+     * | eyx | =  | 0 -(G-a)/4Ga (G+a)/4Ga   0   0  0 | | syx | 
+     * | eyy |    |-v/E   0          0      1/E  0  0 | | syy | 
+     * | kxz Lf | | 0     0          0       0 1/2G 0 | | mxz/Lf | 
+     * |kyz Lf |  | 0     0          0       0 0 1/2G | | myz/Lf |
      * 
      */
     IMatrix c = new IMatrix(6, 6);
