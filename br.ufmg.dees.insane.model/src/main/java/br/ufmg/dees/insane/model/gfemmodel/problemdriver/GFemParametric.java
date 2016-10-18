@@ -56,8 +56,8 @@ import br.ufmg.dees.insane.model.femmodel.load.VolumeEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.SolidMech;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGFEM;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGFEM;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -809,11 +809,11 @@ public class GFemParametric extends SolidMech {
       IPoint3d pIni = null;
       IPoint3d pFin = null;
       if (((GFemElement) e).getDiscontinuityType().equals("DiscontinuityByGFEM")) {
-        pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
-        pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
+        pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+        pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
       } else if (((GFemElement) e).getDiscontinuityType().equals("crackgrowthByGFEM")) {
-        pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + CrackGrowthByGFEM.ELM_FIRST_POINT);
-        pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + CrackGrowthByGFEM.ELM_SECOND_POINT);
+        pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + CrackGrowthByGfem.ELM_FIRST_POINT);
+        pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + CrackGrowthByGfem.ELM_SECOND_POINT);
       }
 
       IVector crackOrientation = new IVector(

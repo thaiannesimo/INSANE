@@ -33,9 +33,9 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
-import br.ufmg.dees.insane.model.femmodel.shape.NCSQuadrilateral;
-import br.ufmg.dees.insane.model.femmodel.shape.NCSTriangular;
-import br.ufmg.dees.insane.model.femmodel.shape.NCSUnidimensional;
+import br.ufmg.dees.insane.model.femmodel.shape.NcsQuadrilateral;
+import br.ufmg.dees.insane.model.femmodel.shape.NcsTriangular;
+import br.ufmg.dees.insane.model.femmodel.shape.NcsUnidimensional;
 import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Q12;
 import br.ufmg.dees.insane.model.femmodel.shape.Q16;
@@ -86,15 +86,15 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
   private HalfEdgeDataStructure oldDataStructure;
   private HalfEdgeDataStructure newDataStructure = null;
 
-  private NCSUnidimensional lineAux = new L2();
+  private NcsUnidimensional lineAux = new L2();
   private NaturalCoordsShape planeAux;
-  private NCSTriangular tAux = new T3();
-  private NCSQuadrilateral qAux = new Q4();
+  private NcsTriangular tAux = new T3();
+  private NcsQuadrilateral qAux = new Q4();
 
-  private NCSUnidimensional lineShape;
+  private NcsUnidimensional lineShape;
   private NaturalCoordsShape planeShape;
-  private NCSTriangular tShape;
-  private NCSQuadrilateral qShape;
+  private NcsTriangular tShape;
+  private NcsQuadrilateral qShape;
   private ArrayList<Shape> shapesList = new ArrayList<Shape>(2);
 
   private ArrayList<String> combinations = new ArrayList<String>();
@@ -128,8 +128,8 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
    * of continuity.
    */
   private void setsCombination() {
-    ArrayList<NCSTriangular> validNCSTriangular = this.getValidNCSTriangular();
-    ArrayList<NCSQuadrilateral> validNCSQuadrilateral = this.getValidNCSQuadrilateral();
+    ArrayList<NcsTriangular> validNCSTriangular = this.getValidNCSTriangular();
+    ArrayList<NcsQuadrilateral> validNCSQuadrilateral = this.getValidNCSQuadrilateral();
 
     for (int i = 0; i < validNCSTriangular.size(); i++) {
       for (int j = 0; j < validNCSQuadrilateral.size(); j++) {
@@ -207,11 +207,11 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
             int endIndex = btnTandQ.get(i).getText().length();
             String tShapeLabel = btnTandQ.get(i).getText().substring(0, beginIndex - 4);
             String qShapeLabel = btnTandQ.get(i).getText().substring(beginIndex + 1, endIndex);
-            tShape = (NCSTriangular) Shape.createInstance(tShapeLabel);
-            qShape = (NCSQuadrilateral) Shape.createInstance(qShapeLabel);
+            tShape = (NcsTriangular) Shape.createInstance(tShapeLabel);
+            qShape = (NcsQuadrilateral) Shape.createInstance(qShapeLabel);
             shapesList.add(tShape);
             shapesList.add(qShape);
-            lineShape = (NCSUnidimensional) Shape.createInstance(tShape.getLineShape().getType());
+            lineShape = (NcsUnidimensional) Shape.createInstance(tShape.getLineShape().getType());
             break;
           }
         }
@@ -237,8 +237,8 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
   /**
    * @return the validNCSTriangular
    */
-  private ArrayList<NCSTriangular> getValidNCSTriangular() {
-    ArrayList<NCSTriangular> validNCSTriangular = new ArrayList<NCSTriangular>();
+  private ArrayList<NcsTriangular> getValidNCSTriangular() {
+    ArrayList<NcsTriangular> validNCSTriangular = new ArrayList<NcsTriangular>();
     validNCSTriangular.add(new T3());
     validNCSTriangular.add(new T6());
     validNCSTriangular.add(new T10());
@@ -248,8 +248,8 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
   /**
    * @return the validNCSQuadrilateral
    */
-  private ArrayList<NCSQuadrilateral> getValidNCSQuadrilateral() {
-    ArrayList<NCSQuadrilateral> validNCSQuadrilateral = new ArrayList<NCSQuadrilateral>();
+  private ArrayList<NcsQuadrilateral> getValidNCSQuadrilateral() {
+    ArrayList<NcsQuadrilateral> validNCSQuadrilateral = new ArrayList<NcsQuadrilateral>();
     validNCSQuadrilateral.add(new Q4());
     validNCSQuadrilateral.add(new Q8());
     validNCSQuadrilateral.add(new Q9());

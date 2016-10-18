@@ -36,8 +36,8 @@ import br.ufmg.dees.insane.model.xfemmodel.enrichmentdetector.ElementAroundPoint
 import br.ufmg.dees.insane.model.xfemmodel.geometryentity.PiecewiseLinear;
 import br.ufmg.dees.insane.model.xfemmodel.geometryentity.Vertice;
 import br.ufmg.dees.insane.model.xfemmodel.phenomenadetector.CohesiveCrackPropagation;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.xfem.Segment;
@@ -298,7 +298,7 @@ public class CrackTip extends EnrichmentItem {
   public void updateMyGeometry(XFemModel model) throws Exception {
     // TODO Auto-generated method stub
     int lastIndex = this.getInteractedElements().size() - 1;
-    XFEMElement currentTipElement = this.getInteractedElements().get(lastIndex);
+    XfemElement currentTipElement = this.getInteractedElements().get(lastIndex);
     IPoint3d currentCrackTipPoint = null;
     if (this.getInteractedElements().size() == 1) {
       currentCrackTipPoint = new IPoint3d(this.getTipSegment().getFirstPoint().getX(),
@@ -317,7 +317,7 @@ public class CrackTip extends EnrichmentItem {
 
     String a = "ENRICHED ELEMENTS ARE EXCLUDED";
 
-    List<XFEMElement> setOfElms = this.getSetOfElementsForCrackDirectionComputation(currentTipElement, center,
+    List<XfemElement> setOfElms = this.getSetOfElementsForCrackDirectionComputation(currentTipElement, center,
         inCircleRadius, a);
 
     double tensileStrengthFactor = 1.0 * ((CohesiveCrackPropagation) model.getCrackPropagation()).getTensileStrength();
@@ -364,7 +364,7 @@ public class CrackTip extends EnrichmentItem {
         // Try moving crack tip point to nearest corner node and find
         // other tip element
         if (this.isCloseToCornerNode(currentTipElement)) {
-          XFEMElementNode cornerNode = this.getClosestCornerNode(currentTipElement);
+          XfemElementNode cornerNode = this.getClosestCornerNode(currentTipElement);
           this.drawTipToNode(cornerNode, model);
           currentTipElement = this.getInteractedElements().get(lastIndex);
           updatedCrackTipPoint = ((BoundaryElementIncrement) model.getIncrementLaw()).getCrackTip(currentTipElement,
@@ -422,7 +422,7 @@ public class CrackTip extends EnrichmentItem {
 
     // get the old tip element
     int k = this.getInteractedElements().size() - 1;
-    XFEMElement currentTipElement = this.getInteractedElements().get(k);
+    XfemElement currentTipElement = this.getInteractedElements().get(k);
 
     // ***********************************************************************
     // ***** Update the geo-mesh interaction ****
@@ -436,10 +436,10 @@ public class CrackTip extends EnrichmentItem {
 
       // 1. FIND ELEMENTS INTERSECT WITH THE CRACK ADVANCE
 
-      List<XFEMElement> newSplitElems = this.defineNewTipElements();
+      List<XfemElement> newSplitElems = this.defineNewTipElements();
 
       // 2. FIND NEW TIP-ELEMENT
-      XFEMElement newTipElem = null;
+      XfemElement newTipElem = null;
 
       // Tip touches element edge or goes through node !!!
       if ((this.isOnElementEdge) || (this.isOnNode) || this.isParallelToElementEdge) {
@@ -448,10 +448,10 @@ public class CrackTip extends EnrichmentItem {
           double x = this.getTipSegment().getSecondPoint().getX();
           double y = this.getTipSegment().getSecondPoint().getY();
           IPoint3d p = new IPoint3d(x, y);
-          ListIterator<XFEMElement> i = newSplitElems.listIterator();
+          ListIterator<XfemElement> i = newSplitElems.listIterator();
           boolean found = false;
           while ((!found) && (i.hasNext())) {
-            XFEMElement e = (XFEMElement) i.next();
+            XfemElement e = (XfemElement) i.next();
             if (e.isOnEdge(p)) {
               newTipElem = e;
               found = true;
@@ -461,15 +461,15 @@ public class CrackTip extends EnrichmentItem {
           // Tests if new crack tip will be parallel to new element's
           // edge
           boolean foundParallelToEdge = false;
-          List<XFEMElement> newTipElements = new ArrayList<XFEMElement>();
+          List<XfemElement> newTipElements = new ArrayList<XfemElement>();
           Vertice auxCTip = this.getTip();
 
           IPoint3d auxCrackTip = new IPoint3d(auxCTip.getCoordinates(0), auxCTip.getCoordinates(1));
 
-          ListIterator<XFEMElement> neighbors = newSplitElems.listIterator();
+          ListIterator<XfemElement> neighbors = newSplitElems.listIterator();
           while (neighbors.hasNext()) {
             boolean foundParallel = false;
-            XFEMElement neighbor = neighbors.next();
+            XfemElement neighbor = neighbors.next();
             ListIterator<Segment> segs = neighbor.getSegmentedEdges().listIterator();
             while (segs.hasNext() && !foundParallel) {
               Segment elmEdgeSegment = segs.next();
@@ -483,14 +483,14 @@ public class CrackTip extends EnrichmentItem {
           }
 
           boolean foundOnPositiveOmega = false;
-          ListIterator<XFEMElement> tipNeighbors = newTipElements.listIterator();
+          ListIterator<XfemElement> tipNeighbors = newTipElements.listIterator();
           while (tipNeighbors.hasNext() && !foundOnPositiveOmega) {
-            XFEMElement tipNeighbor = tipNeighbors.next();
+            XfemElement tipNeighbor = tipNeighbors.next();
             double xMiddle = 0.0;
             double yMiddle = 0.0;
             ListIterator<ElementNode> nds = tipNeighbor.getIncidence().listIterator();
             while (nds.hasNext()) {
-              XFEMElementNode nd = (XFEMElementNode) nds.next();
+              XfemElementNode nd = (XfemElementNode) nds.next();
               xMiddle = xMiddle + nd.getNode().getPoint().getX();
               yMiddle = yMiddle + nd.getNode().getPoint().getY();
             }
@@ -522,7 +522,7 @@ public class CrackTip extends EnrichmentItem {
             boolean foundInside = false;
             neighbors = newSplitElems.listIterator();
             while (neighbors.hasNext() && !foundInside) {
-              XFEMElement neighbor = neighbors.next();
+              XfemElement neighbor = neighbors.next();
               if (auxCTip.isInside(neighbor)) {
                 newTipElem = neighbor;
                 foundInside = true;
@@ -570,7 +570,7 @@ public class CrackTip extends EnrichmentItem {
         this.myCrackInterior.setInteractedElements(newTipElem);
 
         // 3. Enrich the old tip element nodes
-        XFEMElement oldTipElement = null;
+        XfemElement oldTipElement = null;
         int indexOfOldTipElement = this.getInteractedElements().size() - 3;
         if (indexOfOldTipElement >= 0) {
           oldTipElement = this.getInteractedElements().get(indexOfOldTipElement);
@@ -604,7 +604,7 @@ public class CrackTip extends EnrichmentItem {
           normal[2] = 0.0;
           ListIterator<ElementNode> nodes = currentTipElement.getIncidence().listIterator();
           while (nodes.hasNext()) {
-            XFEMElementNode node = (XFEMElementNode) nodes.next();
+            XfemElementNode node = (XfemElementNode) nodes.next();
             if (node.isEnrichable()) {
               PiecewiseLinear pwl = (PiecewiseLinear) (this.getMyCrackInterior()).getMyGeometry();
               int position = pwl.getPositionComparedTo(node.getPoint(), point, normal);
@@ -614,7 +614,7 @@ public class CrackTip extends EnrichmentItem {
         } else if (currentTipElement.isCohesiveCrackOnEdge() && !currentTipElement.isPartitioned()) {
           ListIterator<ElementNode> nodes = currentTipElement.getIncidence().listIterator();
           while (nodes.hasNext()) {
-            XFEMElementNode node = (XFEMElementNode) nodes.next();
+            XfemElementNode node = (XfemElementNode) nodes.next();
             if (node.isEnrichable()) {
               node.setPosition(0);
             }
@@ -628,7 +628,7 @@ public class CrackTip extends EnrichmentItem {
           oldTipElement = this.getInteractedElements().get(indexOfOldTipElement);
           ListIterator<ElementNode> nodes = oldTipElement.getIncidence().listIterator();
           while (nodes.hasNext()) {
-            XFEMElementNode node = (XFEMElementNode) nodes.next();
+            XfemElementNode node = (XfemElementNode) nodes.next();
             if (node.isEnrichable() && !node.getIsEnriched()) {
               if (node.getAreaInclusionCriterion(this)) {
                 node.isEnrichedWith(this.getMyCrackInterior(), model);
@@ -640,7 +640,7 @@ public class CrackTip extends EnrichmentItem {
         }
         ListIterator<ElementNode> nodes = currentTipElement.getIncidence().listIterator();
         while (nodes.hasNext()) {
-          XFEMElementNode node = (XFEMElementNode) nodes.next();
+          XfemElementNode node = (XfemElementNode) nodes.next();
           if (node.isEnrichable() && !node.getIsEnriched()) {
             if (node.getAreaInclusionCriterion(this)) {
               node.isEnrichedWith(this.getMyCrackInterior(), model);
@@ -669,16 +669,16 @@ public class CrackTip extends EnrichmentItem {
    * 
    * @return A List with element(s) that hold the updated crack tip.
    */
-  public List<XFEMElement> defineNewTipElements() {
+  public List<XfemElement> defineNewTipElements() {
     // TODO Auto-generated method stub
-    List<XFEMElement> newTipElements = new ArrayList<XFEMElement>();
+    List<XfemElement> newTipElements = new ArrayList<XfemElement>();
     IPoint3d updCrackTip = new IPoint3d(this.getTip().getCoordinates(0), this.getTip().getCoordinates(1));
 
-    XFEMElement oldTipElement = this.getInteractedElements().get(this.getInteractedElements().size() - 1);
-    ListIterator<XFEMElement> oldNeighbors = oldTipElement.getMyNeighbors().listIterator();
+    XfemElement oldTipElement = this.getInteractedElements().get(this.getInteractedElements().size() - 1);
+    ListIterator<XfemElement> oldNeighbors = oldTipElement.getMyNeighbors().listIterator();
     boolean foundInside = false;
     while (oldNeighbors.hasNext() && !foundInside) {
-      XFEMElement actualNeighbor = (XFEMElement) oldNeighbors.next();
+      XfemElement actualNeighbor = (XfemElement) oldNeighbors.next();
       Vertice tip = this.getTip();
       if (tip.isInside(actualNeighbor)) {
         foundInside = true;
@@ -688,12 +688,12 @@ public class CrackTip extends EnrichmentItem {
     if (!foundInside) {
       oldNeighbors = oldTipElement.getMyNeighbors().listIterator();
       while (oldNeighbors.hasNext()) {
-        XFEMElement actualNeighbor = (XFEMElement) oldNeighbors.next();
+        XfemElement actualNeighbor = (XfemElement) oldNeighbors.next();
         List<IPoint3d> pts = new ArrayList<IPoint3d>();
         List<ElementNode> nodesList = actualNeighbor.getIncidence();
         ListIterator<ElementNode> nodes = nodesList.listIterator();
         while (nodes.hasNext()) {
-          XFEMElementNode node = (XFEMElementNode) nodes.next();
+          XfemElementNode node = (XfemElementNode) nodes.next();
           IPoint3d p = new IPoint3d(node.getX(), node.getY());
           pts.add(p);
         }
@@ -729,7 +729,7 @@ public class CrackTip extends EnrichmentItem {
    * 
    * @return list
    */
-  public List<XFEMElement> defineUpdatedElements() {
+  public List<XfemElement> defineUpdatedElements() {
     return null;
   }
 
@@ -784,13 +784,13 @@ public class CrackTip extends EnrichmentItem {
    * @param e element
    * @return true or false
    */
-  public boolean getInclusionCriterion(XFEMElement e) {
+  public boolean getInclusionCriterion(XfemElement e) {
     double eps = 0.001;
     boolean inclusion = true;
     double areaSupport = 0.0; // A is the area of the support
     double areaAbove = 0.0; // the area above the CrackInterior
     double areaBelow = 0.0; // the area below the CrackInterior
-    XFEMElement currentTipElm = e;
+    XfemElement currentTipElm = e;
     areaSupport = e.getMyArea();
     areaAbove = currentTipElm.computeAreaAboveEnrItem(this); // area of part
     // of
@@ -812,13 +812,13 @@ public class CrackTip extends EnrichmentItem {
    * @param e element
    * @return true or false
    */
-  public boolean getEnrichmentAreaCriterion(XFEMElement e) {
+  public boolean getEnrichmentAreaCriterion(XfemElement e) {
     double eps = 0.02;
     boolean inclusion = false;
     double areaSupport = 0.0; // A is the area of the support
     double areaAbove = 0.0; // the area above the CrackInterior
     double areaBelow = 0.0; // the area below the CrackInterior
-    XFEMElement currentTipElm = e;
+    XfemElement currentTipElm = e;
     areaSupport = e.getMyArea();
     areaAbove = currentTipElm.computeAreaAboveEnrItem(this); // area of part
     // of
@@ -836,7 +836,7 @@ public class CrackTip extends EnrichmentItem {
    * @param e element
    * @return true pr false
    */
-  public boolean getEnrichmentLengthCriterion(XFEMElement e) {
+  public boolean getEnrichmentLengthCriterion(XfemElement e) {
     double eps = 0.3;
     boolean inclusion = false;
     double area = e.getMyArea();
@@ -878,30 +878,30 @@ public class CrackTip extends EnrichmentItem {
    * @return A list of XFEMElements that has one node at least inside the
    *         provided circle.
    */
-  public List<XFEMElement> getInCircleElms(XFEMElement currentTipElement, IPoint3d center, double radius) {
-    List<XFEMElement> inCircleElms = new ArrayList<XFEMElement>();
+  public List<XfemElement> getInCircleElms(XfemElement currentTipElement, IPoint3d center, double radius) {
+    List<XfemElement> inCircleElms = new ArrayList<XfemElement>();
     inCircleElms.add(currentTipElement);
-    List<XFEMElement> borderElms = new ArrayList<XFEMElement>();
+    List<XfemElement> borderElms = new ArrayList<XfemElement>();
     borderElms.add(currentTipElement);
-    List<XFEMElement> borderInCircleElms = new ArrayList<XFEMElement>();
+    List<XfemElement> borderInCircleElms = new ArrayList<XfemElement>();
     borderInCircleElms.add(currentTipElement);
     while (!borderInCircleElms.isEmpty()) {
       borderInCircleElms.clear();
-      List<XFEMElement> newBorderElms = new ArrayList<XFEMElement>();
-      ListIterator<XFEMElement> borderElmsIt = borderElms.listIterator();
+      List<XfemElement> newBorderElms = new ArrayList<XfemElement>();
+      ListIterator<XfemElement> borderElmsIt = borderElms.listIterator();
       while (borderElmsIt.hasNext()) {
-        XFEMElement borderElm = borderElmsIt.next();
-        ListIterator<XFEMElement> neighbors = borderElm.getMyNeighbors().listIterator();
+        XfemElement borderElm = borderElmsIt.next();
+        ListIterator<XfemElement> neighbors = borderElm.getMyNeighbors().listIterator();
         while (neighbors.hasNext()) {
-          XFEMElement neighbor = neighbors.next();
+          XfemElement neighbor = neighbors.next();
           if (!newBorderElms.contains(neighbor) && !borderElms.contains(neighbor) && !inCircleElms.contains(neighbor)) {
             newBorderElms.add(neighbor);
           }
         }
       }
-      ListIterator<XFEMElement> newBorderElmsIt = newBorderElms.listIterator();
+      ListIterator<XfemElement> newBorderElmsIt = newBorderElms.listIterator();
       while (newBorderElmsIt.hasNext()) {
-        XFEMElement newBorderElm = newBorderElmsIt.next();
+        XfemElement newBorderElm = newBorderElmsIt.next();
         if (!borderInCircleElms.contains(newBorderElm) && newBorderElm.hasNodeInsideCircle(center, radius)) {
           borderInCircleElms.add(newBorderElm);
         }
@@ -923,7 +923,7 @@ public class CrackTip extends EnrichmentItem {
    * @return The corner XFEMElementNode that belongs to provided XFEMElement e
    *         and is closest to this crack tip.
    */
-  public XFEMElementNode getClosestCornerNode(XFEMElement e) {
+  public XfemElementNode getClosestCornerNode(XfemElement e) {
     IPoint3d currentCrackTipPoint = null;
     if (this.getInteractedElements().size() == 1) {
       currentCrackTipPoint = new IPoint3d(this.getTipSegment().getFirstPoint().getX(),
@@ -934,18 +934,18 @@ public class CrackTip extends EnrichmentItem {
     }
     IPoint3d tipPoint = currentCrackTipPoint;
 
-    XFEMElementNode pickedCornerNode = null;
-    XFEMElementNode cornerNode = null;
+    XfemElementNode pickedCornerNode = null;
+    XfemElementNode cornerNode = null;
 
-    List<XFEMElementNode> cornerEdgeNodes = new ArrayList<XFEMElementNode>();
+    List<XfemElementNode> cornerEdgeNodes = new ArrayList<XfemElementNode>();
 
-    ListIterator<XFEMElementNode> cornerNodes = e.getMyCorners().listIterator();
+    ListIterator<XfemElementNode> cornerNodes = e.getMyCorners().listIterator();
     while (cornerNodes.hasNext()) {
       cornerNode = cornerNodes.next();
       boolean found = false;
-      ListIterator<XFEMElementNode> tipEdgeNodes = e.getTipEdgeIncidence(this).listIterator();
+      ListIterator<XfemElementNode> tipEdgeNodes = e.getTipEdgeIncidence(this).listIterator();
       while (tipEdgeNodes.hasNext() && !found) {
-        XFEMElementNode tipEdgeNode = tipEdgeNodes.next();
+        XfemElementNode tipEdgeNode = tipEdgeNodes.next();
         if (cornerNode.getNode().getLabel().equals(tipEdgeNode.getLabel())) {
           cornerEdgeNodes.add(tipEdgeNode);
           found = true;
@@ -981,7 +981,7 @@ public class CrackTip extends EnrichmentItem {
    * @return True when this crack tip is close to any corner Node that belongs
    *         to provided XFEMElement e.
    */
-  public boolean isCloseToCornerNode(XFEMElement e) {
+  public boolean isCloseToCornerNode(XfemElement e) {
     IPoint3d currentCrackTipPoint = null;
     if (this.getInteractedElements().size() == 1) {
       currentCrackTipPoint = new IPoint3d(this.getTipSegment().getFirstPoint().getX(),
@@ -992,18 +992,18 @@ public class CrackTip extends EnrichmentItem {
     }
     IPoint3d tipPoint = currentCrackTipPoint;
 
-    XFEMElementNode pickedCornerNode = null;
-    XFEMElementNode cornerNode = null;
+    XfemElementNode pickedCornerNode = null;
+    XfemElementNode cornerNode = null;
 
-    List<XFEMElementNode> cornerEdgeNodes = new ArrayList<XFEMElementNode>();
+    List<XfemElementNode> cornerEdgeNodes = new ArrayList<XfemElementNode>();
 
-    ListIterator<XFEMElementNode> cornerNodes = e.getMyCorners().listIterator();
+    ListIterator<XfemElementNode> cornerNodes = e.getMyCorners().listIterator();
     while (cornerNodes.hasNext()) {
       cornerNode = cornerNodes.next();
       boolean found = false;
-      ListIterator<XFEMElementNode> tipEdgeNodes = e.getTipEdgeIncidence(this).listIterator();
+      ListIterator<XfemElementNode> tipEdgeNodes = e.getTipEdgeIncidence(this).listIterator();
       while (tipEdgeNodes.hasNext() && !found) {
-        XFEMElementNode tipEdgeNode = tipEdgeNodes.next();
+        XfemElementNode tipEdgeNode = tipEdgeNodes.next();
         if (cornerNode.getNode().getLabel().equals(tipEdgeNode.getLabel())) {
           cornerEdgeNodes.add(tipEdgeNode);
           found = true;
@@ -1045,10 +1045,10 @@ public class CrackTip extends EnrichmentItem {
    * @param cornerNode cornerNode
    * @param model model
    */
-  private void drawTipToNode(XFEMElementNode cornerNode, XFemModel model) {
+  private void drawTipToNode(XfemElementNode cornerNode, XFemModel model) {
     int lastIndex = this.getInteractedElements().size() - 1;
-    XFEMElement currentTipElement = this.getInteractedElements().get(lastIndex);
-    XFEMElement newTipElement = null;
+    XfemElement currentTipElement = this.getInteractedElements().get(lastIndex);
+    XfemElement newTipElement = null;
     double x0 = this.getCrackOrientationVector().getElement(0);
     double y0 = this.getCrackOrientationVector().getElement(1);
     double d = 0.1 * Math.sqrt(currentTipElement.getMyArea());
@@ -1071,9 +1071,9 @@ public class CrackTip extends EnrichmentItem {
     this.setMyGeometry(updTip);
 
     boolean foundNewTipElement = false;
-    ListIterator<XFEMElement> neighbors = cornerNode.getElementsThatIbelongTo().listIterator();
+    ListIterator<XfemElement> neighbors = cornerNode.getElementsThatIbelongTo().listIterator();
     while (neighbors.hasNext() && !foundNewTipElement) {
-      XFEMElement neighbor = neighbors.next();
+      XfemElement neighbor = neighbors.next();
       if (updTip.isInside(neighbor) || updTip.isOnEdge(neighbor)) {
         newTipElement = neighbor;
         foundNewTipElement = true;
@@ -1153,34 +1153,34 @@ public class CrackTip extends EnrichmentItem {
    * @param a a
    * @return list
    */
-  private List<XFEMElement> getSetOfElementsForCrackDirectionComputation(XFEMElement currentTipElement, IPoint3d center,
+  private List<XfemElement> getSetOfElementsForCrackDirectionComputation(XfemElement currentTipElement, IPoint3d center,
       double radius, String a) {
-    List<XFEMElement> setOfElms = null;
-    List<XFEMElement> inCircleElms = null;
+    List<XfemElement> setOfElms = null;
+    List<XfemElement> inCircleElms = null;
     if (a.equals("TIP ELEMENT")) {
       if (this.getInteractedElements().size() > 1 && this.isCloseToCornerNode(currentTipElement)) {
-        XFEMElementNode pickedCornerNode = this.getClosestCornerNode(currentTipElement);
+        XfemElementNode pickedCornerNode = this.getClosestCornerNode(currentTipElement);
         inCircleElms = pickedCornerNode.getElementsThatIbelongTo();
-        List<XFEMElement> inCircleElmsNotEnriched = new ArrayList<XFEMElement>();
-        ListIterator<XFEMElement> inCircleElmsIterator = inCircleElms.listIterator();
+        List<XfemElement> inCircleElmsNotEnriched = new ArrayList<XfemElement>();
+        ListIterator<XfemElement> inCircleElmsIterator = inCircleElms.listIterator();
         while (inCircleElmsIterator.hasNext()) {
-          XFEMElement elm = inCircleElmsIterator.next();
+          XfemElement elm = inCircleElmsIterator.next();
           if (!elm.isEnriched()) {
             inCircleElmsNotEnriched.add(elm);
           }
         }
         inCircleElms = inCircleElmsNotEnriched;
       } else {
-        inCircleElms = new ArrayList<XFEMElement>();
+        inCircleElms = new ArrayList<XfemElement>();
         inCircleElms.add(currentTipElement);
       }
       setOfElms = inCircleElms;
     } else if (a.equals("ENRICHED ELEMENTS ARE EXCLUDED")) {
       inCircleElms = this.getInCircleElms(currentTipElement, center, radius);
-      List<XFEMElement> inCircleElmsNotEnriched = new ArrayList<XFEMElement>();
-      ListIterator<XFEMElement> inCircleElmsIterator = inCircleElms.listIterator();
+      List<XfemElement> inCircleElmsNotEnriched = new ArrayList<XfemElement>();
+      ListIterator<XfemElement> inCircleElmsIterator = inCircleElms.listIterator();
       while (inCircleElmsIterator.hasNext()) {
-        XFEMElement elm = inCircleElmsIterator.next();
+        XfemElement elm = inCircleElmsIterator.next();
         if (!elm.isEnriched()) {
           inCircleElmsNotEnriched.add(elm);
         }
@@ -1188,10 +1188,10 @@ public class CrackTip extends EnrichmentItem {
       setOfElms = inCircleElmsNotEnriched;
     } else if (a.equals("SPLITTED ELEMENTS ARE EXCLUDED")) {
       inCircleElms = this.getInCircleElms(currentTipElement, center, radius);
-      List<XFEMElement> inCircleElmsNotEnriched = new ArrayList<XFEMElement>();
-      ListIterator<XFEMElement> inCircleElmsIterator = inCircleElms.listIterator();
+      List<XfemElement> inCircleElmsNotEnriched = new ArrayList<XfemElement>();
+      ListIterator<XfemElement> inCircleElmsIterator = inCircleElms.listIterator();
       while (inCircleElmsIterator.hasNext()) {
-        XFEMElement elm = inCircleElmsIterator.next();
+        XfemElement elm = inCircleElmsIterator.next();
         if (!elm.isCohesiveCrackSplited()) {
           inCircleElmsNotEnriched.add(elm);
         }
@@ -1210,10 +1210,10 @@ public class CrackTip extends EnrichmentItem {
         double y1 = y0 + b0 * radius1;
         IPoint3d center1 = new IPoint3d(x1, y1);
         inCircleElms = this.getInCircleElms(currentTipElement, center1, radius1);
-        List<XFEMElement> inCircleElmsNotEnriched = new ArrayList<XFEMElement>();
-        ListIterator<XFEMElement> inCircleElmsIterator = inCircleElms.listIterator();
+        List<XfemElement> inCircleElmsNotEnriched = new ArrayList<XfemElement>();
+        ListIterator<XfemElement> inCircleElmsIterator = inCircleElms.listIterator();
         while (inCircleElmsIterator.hasNext()) {
-          XFEMElement elm = inCircleElmsIterator.next();
+          XfemElement elm = inCircleElmsIterator.next();
           if (!elm.isCohesiveCrackSplited() && !elm.isEnriched()) {
             inCircleElmsNotEnriched.add(elm);
           }
@@ -1236,20 +1236,20 @@ public class CrackTip extends EnrichmentItem {
         double y1 = y0 + b0 * radius1;
         IPoint3d center1 = new IPoint3d(x1, y1);
         inCircleElms = this.getInCircleElms(currentTipElement, center1, radius1);
-        List<XFEMElement> inCircleElmsNotEnriched = new ArrayList<XFEMElement>();
-        ListIterator<XFEMElement> inCircleElmsIterator = inCircleElms.listIterator();
+        List<XfemElement> inCircleElmsNotEnriched = new ArrayList<XfemElement>();
+        ListIterator<XfemElement> inCircleElmsIterator = inCircleElms.listIterator();
         while (inCircleElmsIterator.hasNext()) {
-          XFEMElement elm = inCircleElmsIterator.next();
+          XfemElement elm = inCircleElmsIterator.next();
           if (!elm.isCohesiveCrackSplited() && !elm.isEnriched()) {
             inCircleElmsNotEnriched.add(elm);
           }
         }
-        setOfElms = new ArrayList<XFEMElement>();
+        setOfElms = new ArrayList<XfemElement>();
         Vertice vertex = new Vertice();
         vertex.setCoordinates(center1.getX(), center1.getY());
-        ListIterator<XFEMElement> inCircleElmsNotEnrichedIterator = inCircleElmsNotEnriched.listIterator();
+        ListIterator<XfemElement> inCircleElmsNotEnrichedIterator = inCircleElmsNotEnriched.listIterator();
         while (inCircleElmsNotEnrichedIterator.hasNext()) {
-          XFEMElement elm = inCircleElmsNotEnrichedIterator.next();
+          XfemElement elm = inCircleElmsNotEnrichedIterator.next();
           if (vertex.isInside(elm) || vertex.isOnEdge(elm)) {
             setOfElms.add(elm);
           }

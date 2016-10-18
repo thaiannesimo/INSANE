@@ -22,7 +22,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
-import br.ufmg.dees.insane.model.femmodel.load.FEMLoading;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -538,7 +538,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
     }
     for (int i = 0; i < this.getLoadings().size(); i++) {
       Loading loading = this.getLoadings().get(i);
-      FEMLoading newLoading = new FEMLoading();
+      FemLoading newLoading = new FemLoading();
 
       newLoading.setLabel(loading.getId());
 

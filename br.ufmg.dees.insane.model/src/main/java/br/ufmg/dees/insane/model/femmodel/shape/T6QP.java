@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since June 2004, last modified September 2007
  */
-public class T6QP extends NCSTriangular {
+public class T6QP extends NcsTriangular {
 
   private static final long serialVersionUID = 1L;
 

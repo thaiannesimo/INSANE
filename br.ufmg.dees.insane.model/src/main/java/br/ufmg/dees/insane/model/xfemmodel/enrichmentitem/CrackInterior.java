@@ -36,8 +36,8 @@ import br.ufmg.dees.insane.model.xfemmodel.enrichmentdetector.SplitElementDetect
 import br.ufmg.dees.insane.model.xfemmodel.geometryentity.PiecewiseLinear;
 import br.ufmg.dees.insane.model.xfemmodel.geometryentity.Vertice;
 import br.ufmg.dees.insane.model.xfemmodel.phenomenadetector.CohesiveCrackPropagation;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.xfem.Segment;
@@ -111,27 +111,27 @@ public class CrackInterior extends EnrichmentItem {
   @Override
   public void resolveLinearDependency(XFemModel model) {
     // TODO Auto-generated method stub
-    List<XFEMElement> elemList = this.getInteractedElements();
+    List<XfemElement> elemList = this.getInteractedElements();
 
-    List<XFEMElementNode> checkedNds = new ArrayList<XFEMElementNode>();
+    List<XfemElementNode> checkedNds = new ArrayList<XfemElementNode>();
 
-    ListIterator<XFEMElement> elemListIt = elemList.listIterator();
+    ListIterator<XfemElement> elemListIt = elemList.listIterator();
     while (elemListIt.hasNext()) {
-      XFEMElement e = elemListIt.next();
+      XfemElement e = elemListIt.next();
       ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
       while (nodes.hasNext()) {
-        XFEMElementNode node = (XFEMElementNode) nodes.next();
+        XfemElementNode node = (XfemElementNode) nodes.next();
         checkedNds.add(node);
       }
 
     }
     // eliminates the repeated objects inside checkedNodes List
-    Collection<XFEMElementNode> ckdNds = new HashSet<XFEMElementNode>(checkedNds);
-    List<XFEMElementNode> checkedNodes = new ArrayList<XFEMElementNode>(ckdNds);
+    Collection<XfemElementNode> ckdNds = new HashSet<XfemElementNode>(checkedNds);
+    List<XfemElementNode> checkedNodes = new ArrayList<XfemElementNode>(ckdNds);
 
-    ListIterator<XFEMElementNode> ckdNodes = checkedNodes.listIterator();
+    ListIterator<XfemElementNode> ckdNodes = checkedNodes.listIterator();
     while (ckdNodes.hasNext()) {
-      XFEMElementNode nd = ckdNodes.next();
+      XfemElementNode nd = ckdNodes.next();
       if (nd.isStepEnriched()) {
         // if node lies on the crack, always enriched by H(x),i.e., no
         // need to check :)
@@ -229,32 +229,32 @@ public class CrackInterior extends EnrichmentItem {
    * interacted element inside both objects the tip and the interacted element.
    */
   public void treatMeshGeoInteractionForMyTips() {
-    List<XFEMElement> interactedElems = this.getInteractedElements();
+    List<XfemElement> interactedElems = this.getInteractedElements();
     ListIterator<CrackTip> tips = this.getMyTips().listIterator();
     CrackTip tip;
 
     while (tips.hasNext()) {
-      XFEMElement tipElem = null;
+      XfemElement tipElem = null;
       // Verifies the crack tip is inside the interacted element.
       tip = (CrackTip) tips.next();
       for (int i = 0; i < interactedElems.size(); i++) {
-        if (tip.interactsWith((XFEMElement) interactedElems.get(i))) {
-          tipElem = (XFEMElement) interactedElems.get(i);
+        if (tip.interactsWith((XfemElement) interactedElems.get(i))) {
+          tipElem = (XfemElement) interactedElems.get(i);
           i = interactedElems.size();
         }
       }
       // Verifies the crack tip is inside one interacted element neighbor.
       if (tipElem == null) {
-        List<XFEMElement> allNeighbors = new ArrayList<XFEMElement>();
-        ListIterator<XFEMElement> interacElms = interactedElems.listIterator();
+        List<XfemElement> allNeighbors = new ArrayList<XfemElement>();
+        ListIterator<XfemElement> interacElms = interactedElems.listIterator();
         while (interacElms.hasNext()) {
-          XFEMElement interacElm = (XFEMElement) interacElms.next();
+          XfemElement interacElm = (XfemElement) interacElms.next();
           allNeighbors.addAll(interacElm.getMyNeighbors());
         }
-        Collection<XFEMElement> neighbors = new HashSet<XFEMElement>(allNeighbors);
-        List<XFEMElement> interactedNeighbors = new ArrayList<XFEMElement>(neighbors);
+        Collection<XfemElement> neighbors = new HashSet<XfemElement>(allNeighbors);
+        List<XfemElement> interactedNeighbors = new ArrayList<XfemElement>(neighbors);
         for (int j = 0; j < interactedNeighbors.size(); j++) {
-          XFEMElement e = (XFEMElement) interactedNeighbors.get(j);
+          XfemElement e = (XfemElement) interactedNeighbors.get(j);
           if (tip.interactsWith(e)) {
             tipElem = e;
             j = interactedNeighbors.size();
@@ -271,7 +271,7 @@ public class CrackInterior extends EnrichmentItem {
         IPoint3d p = new IPoint3d(x, y);
         for (int k = 0; k < interactedElems.size(); k++) {
           if (interactedElems.get(k).isOnEdge(p)) {
-            tipElem = (XFEMElement) interactedElems.get(k);
+            tipElem = (XfemElement) interactedElems.get(k);
             k = interactedElems.size();
           }
         }
@@ -285,17 +285,17 @@ public class CrackInterior extends EnrichmentItem {
 
         boolean found = false;
 
-        List<XFEMElement> allNeighbors = new ArrayList<XFEMElement>();
-        ListIterator<XFEMElement> interacElms = interactedElems.listIterator();
+        List<XfemElement> allNeighbors = new ArrayList<XfemElement>();
+        ListIterator<XfemElement> interacElms = interactedElems.listIterator();
         while (interacElms.hasNext()) {
-          XFEMElement interacElm = (XFEMElement) interacElms.next();
+          XfemElement interacElm = (XfemElement) interacElms.next();
           allNeighbors.addAll(interacElm.getMyNeighbors());
         }
-        Collection<XFEMElement> neighbors = new HashSet<XFEMElement>(allNeighbors);
-        List<XFEMElement> interactedNeighbors = new ArrayList<XFEMElement>(neighbors);
-        ListIterator<XFEMElement> interacNeigh = interactedNeighbors.listIterator();
+        Collection<XfemElement> neighbors = new HashSet<XfemElement>(allNeighbors);
+        List<XfemElement> interactedNeighbors = new ArrayList<XfemElement>(neighbors);
+        ListIterator<XfemElement> interacNeigh = interactedNeighbors.listIterator();
         while ((!found) && (interacNeigh.hasNext())) {
-          XFEMElement e = (XFEMElement) interacNeigh.next();
+          XfemElement e = (XfemElement) interacNeigh.next();
           if (e.isOnEdge(p)) {
             tipElem = e;
             found = true;
@@ -346,7 +346,7 @@ public class CrackInterior extends EnrichmentItem {
    * @param model model.
    * @throws Exception e
    */
-  public void treatMeshGeoInteraction(XFEMElement e, XFemModel model) throws Exception {
+  public void treatMeshGeoInteraction(XfemElement e, XFemModel model) throws Exception {
     ListIterator<CrackTip> cTips = this.getMyTips().listIterator();
     while (cTips.hasNext()) {
       CrackTip cTip = (CrackTip) cTips.next();
@@ -361,13 +361,13 @@ public class CrackInterior extends EnrichmentItem {
         IPoint3d currentCrackTipPoint = new IPoint3d(cTip.getTipSegment().getFirstPoint().getX(),
             cTip.getTipSegment().getFirstPoint().getY());
 
-        List<XFEMElement> setOfElms = null;
-        List<XFEMElement> inCircleElms = null;
+        List<XfemElement> setOfElms = null;
+        List<XfemElement> inCircleElms = null;
         inCircleElms = cTip.getInCircleElms(e, currentCrackTipPoint, radius);
-        List<XFEMElement> inCircleElmsNotEnriched = new ArrayList<XFEMElement>();
-        ListIterator<XFEMElement> inCircleElmsIterator = inCircleElms.listIterator();
+        List<XfemElement> inCircleElmsNotEnriched = new ArrayList<XfemElement>();
+        ListIterator<XfemElement> inCircleElmsIterator = inCircleElms.listIterator();
         while (inCircleElmsIterator.hasNext()) {
-          XFEMElement elm = inCircleElmsIterator.next();
+          XfemElement elm = inCircleElmsIterator.next();
           if (!elm.isEnriched()) {
             inCircleElmsNotEnriched.add(elm);
           }

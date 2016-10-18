@@ -40,7 +40,7 @@ import java.util.ListIterator;
  * 
  * @since April 2012
  */
-public class BH20 extends NCSHexahedral implements SubElementable, Serializable {
+public class BH20 extends NcsHexahedral implements SubElementable, Serializable {
 
   private static final long serialVersionUID = 1L;
 

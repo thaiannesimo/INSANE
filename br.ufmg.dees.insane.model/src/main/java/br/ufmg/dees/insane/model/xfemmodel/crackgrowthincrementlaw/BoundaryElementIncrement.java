@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.CrackTip;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemmodel.geometryentity.Vertice;
 import br.ufmg.dees.insane.model.xfemmodel.phenomenadetector.CohesiveCrackPropagation;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.xfem.Line;
@@ -78,7 +78,7 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
    * @return The increment lenght of the crack that cross the provided
    *         XFEMElement tipElement in provided direction crackDirection.
    */
-  public double getIncrement(XFEMElement tipElement, IVector crackDirection) {
+  public double getIncrement(XfemElement tipElement, IVector crackDirection) {
     double xOrigin = 0.0;
     double yOrigin = 0.0;
     ListIterator<EnrichmentItem> enrItems = tipElement.getEnrichmentItemList().listIterator();
@@ -104,7 +104,7 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
     List<ElementNode> nodesList = tipElement.getIncidence();
     ListIterator<ElementNode> nodes = nodesList.listIterator();
     while (nodes.hasNext()) {
-      XFEMElementNode node = (XFEMElementNode) nodes.next();
+      XfemElementNode node = (XfemElementNode) nodes.next();
       IPoint3d p = new IPoint3d(node.getX(), node.getY());
       pts.add(p);
     }
@@ -143,7 +143,7 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
    * @return The new position (point) of the crack tip that cross the provided
    *         XFEMElement tipElement in provided direction crackDirection.
    */
-  public IPoint3d getCrackTip(XFEMElement tipElement, IVector crackDirection, CrackTip cTip) {
+  public IPoint3d getCrackTip(XfemElement tipElement, IVector crackDirection, CrackTip cTip) {
 
     IPoint3d newCrackTip = null;
 
@@ -247,7 +247,7 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
       List<ElementNode> nodesList = tipElement.getIncidence();
       ListIterator<ElementNode> nodes = nodesList.listIterator();
       while (nodes.hasNext()) {
-        XFEMElementNode node = (XFEMElementNode) nodes.next();
+        XfemElementNode node = (XfemElementNode) nodes.next();
         IPoint3d p = new IPoint3d(node.getX(), node.getY());
         pts.add(p);
       }
@@ -299,7 +299,7 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
           v.setCoordinates(intersecPoint2.getX(), intersecPoint2.getY());
           nodes = nodesList.listIterator();
           while (nodes.hasNext()) {
-            XFEMElementNode node = (XFEMElementNode) nodes.next();
+            XfemElementNode node = (XfemElementNode) nodes.next();
             if (v.isOn(node) && !found) {
               double x0 = crackDirection.getElement(0);
               double y0 = crackDirection.getElement(1);
@@ -359,7 +359,7 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
    * @return point
    * @throws Exception e
    */
-  public IPoint3d getCrackTipFromNode(XFEMElement tipElement, IVector crackDirection, CrackTip cTip, XFemModel model)
+  public IPoint3d getCrackTipFromNode(XfemElement tipElement, IVector crackDirection, CrackTip cTip, XFemModel model)
       throws Exception {
     IPoint3d newCrackTip = null;
     IPoint3d currentCrackTipPoint = null;
@@ -371,10 +371,10 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
           cTip.getTipSegment().getSecondPoint().getY());
     }
     // Finds the edge that crack tip belongs to
-    List<XFEMElementNode> tipEdgeNodes = tipElement.getTipEdgeIncidence(cTip);
-    XFEMElementNode cornerNode1 = tipEdgeNodes.get(0);
-    XFEMElementNode cornerNode2 = tipEdgeNodes.get(tipEdgeNodes.size() - 1);
-    XFEMElementNode pickedNode = null;
+    List<XfemElementNode> tipEdgeNodes = tipElement.getTipEdgeIncidence(cTip);
+    XfemElementNode cornerNode1 = tipEdgeNodes.get(0);
+    XfemElementNode cornerNode2 = tipEdgeNodes.get(tipEdgeNodes.size() - 1);
+    XfemElementNode pickedNode = null;
 
     // Finds the corner node that best fits with crack advance
     double xVec1 = cornerNode1.getNode().getX() - currentCrackTipPoint.getX();
@@ -400,7 +400,7 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
     cTip.setParallelToElementEdge(false);
 
     double radius = Math.sqrt(tipElement.getMyArea());
-    List<XFEMElement> elements = pickedNode.getElementsThatIbelongTo();
+    List<XfemElement> elements = pickedNode.getElementsThatIbelongTo();
     double tensileStrengthFactor = ((CohesiveCrackPropagation) model.getCrackPropagation()).getTensileStrength();
     IVector newNormalDirection = ((NonLocalPrincipalStressDirection) model.getDirectionLaw()).getDirection(elements,
         currentCrackTipPoint, radius, tensileStrengthFactor, cTip);

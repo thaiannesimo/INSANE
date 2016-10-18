@@ -29,8 +29,8 @@ package br.ufmg.dees.insane.assembler;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -116,7 +116,7 @@ public class XFemAssembler extends FemAssembler {
     IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
-      XFEMElement element = (XFEMElement) elements.next();
+      XfemElement element = (XfemElement) elements.next();
       int[] redStdEquations = this.getStandardElementEquations(element);
       int[] redEnrEquations = this.getEnrichedElementEquations(element);
       IMatrix c = element.getIncrementalC();
@@ -185,13 +185,13 @@ public class XFemAssembler extends FemAssembler {
    * @param e xfemelement
    * @return int[]
    */
-  private int[] getStandardElementEquations(XFEMElement e) {
+  private int[] getStandardElementEquations(XfemElement e) {
     int[] equations = new int[e.getNumberOfStandardDOFs()];
-    XFEMElementNode node;
+    XfemElementNode node;
     ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
     int i = 0;
     while (nodes.hasNext()) {
-      node = (XFEMElementNode) nodes.next();
+      node = (XfemElementNode) nodes.next();
       for (int j = 0; j < node.getNumberOfStandardDOFs(); j++) {
         equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
       }
@@ -214,13 +214,13 @@ public class XFemAssembler extends FemAssembler {
    * @param e xfemelement
    * @return int[]
    */
-  private int[] getEnrichedElementEquations(XFEMElement e) {
+  private int[] getEnrichedElementEquations(XfemElement e) {
     int[] equations = new int[e.getNumberOfEnrichedDOFs()];
-    XFEMElementNode node;
+    XfemElementNode node;
     ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
     int i = 0;
     while (nodes.hasNext()) {
-      node = (XFEMElementNode) nodes.next();
+      node = (XfemElementNode) nodes.next();
       for (int j = 0; j < node.getNumberOfEnrichedDOFs(); j++) {
         equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j + node.getNumberOfStandardDOFs());
       }
@@ -241,7 +241,7 @@ public class XFemAssembler extends FemAssembler {
     efv.zero();
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
-      XFEMElement element = (XFEMElement) elements.next();
+      XfemElement element = (XfemElement) elements.next();
       int[] redStdEquations = this.getStandardElementEquations(element);
       // Adding elements' equivalent DualVariable vector to model's equivalent
       // DualVariable
@@ -375,7 +375,7 @@ public class XFemAssembler extends FemAssembler {
     IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
-      XFEMElement element = (XFEMElement) elements.next();
+      XfemElement element = (XfemElement) elements.next();
       int[] redStdEquations = this.getStandardElementEquations(element);
       int[] redEnrEquations = this.getEnrichedElementEquations(element);
       IMatrix c = element.getIncrementalC();
@@ -483,7 +483,7 @@ public class XFemAssembler extends FemAssembler {
     efv.zero();
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
-      XFEMElement element = (XFEMElement) elements.next();
+      XfemElement element = (XfemElement) elements.next();
       int[] redStdEquations = this.getStandardElementEquations(element);
       IVector e = element.getE();
       // Adding elements' equivalent DualVariable vector to model's equivalent

@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.xfemmodel.phenomenadetector;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -84,7 +84,7 @@ public class CohesiveCrackPropagation extends PhenomenaDetector {
    *         reached.
    * @throws Exception e
    */
-  public boolean verifyPhenomenonOccurrence(XFEMElement elm) throws Exception {
+  public boolean verifyPhenomenonOccurrence(XfemElement elm) throws Exception {
     ListIterator<Degeneration> dgns = elm.getDegenerations().listIterator();
     while (dgns.hasNext()) {
       Degeneration dg = (Degeneration) dgns.next();

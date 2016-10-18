@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.model.xfemmodel.geometrydescription;
 
 import br.ufmg.dees.insane.model.xfemmodel.geometryentity.GeometryEntity;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 
 /**
  * @author Kelson Wolff
@@ -52,7 +52,7 @@ public class LevelSetDescription extends GeometryDescription {
   /**
    * 
    */
-  public boolean interactsWith(XFEMElement e, GeometryEntity gE) {
+  public boolean interactsWith(XfemElement e, GeometryEntity gE) {
     // TODO Auto-generated method stub
     return false;
   }

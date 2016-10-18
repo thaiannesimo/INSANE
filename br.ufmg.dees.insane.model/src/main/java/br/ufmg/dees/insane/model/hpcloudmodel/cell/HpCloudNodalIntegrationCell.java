@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.model.femmodel.element.NodalIntegrationCell;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricSCNI;
+import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricScni;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -665,7 +665,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
     // if (labelProblemDriver == "HpCloudParametricSCNI") { //acrescentado
     // 29/01/2015 - Hudson
     meshFreeValues.put(Degeneration.INTERNAL_VAR_OPERATOR,
-        ((HpCloudParametricSCNI) this.getProblemDriver()).getInternalVariablesOperator(this)); // acrescentado
+        ((HpCloudParametricScni) this.getProblemDriver()).getInternalVariablesOperator(this)); // acrescentado
                                                                                                // 29/01/2015
                                                                                                // -
                                                                                                // Hudson

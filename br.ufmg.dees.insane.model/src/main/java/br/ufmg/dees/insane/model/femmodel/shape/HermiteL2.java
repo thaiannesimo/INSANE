@@ -37,7 +37,7 @@ import java.io.Serializable;
  * @author Marcos Fonseca, Roque Pitangueira
  * @since 15/12/2005
  */
-public class HermiteL2 extends NCSUnidimensional implements Serializable {
+public class HermiteL2 extends NcsUnidimensional implements Serializable {
 
   private static final long serialVersionUID = 1L;
 

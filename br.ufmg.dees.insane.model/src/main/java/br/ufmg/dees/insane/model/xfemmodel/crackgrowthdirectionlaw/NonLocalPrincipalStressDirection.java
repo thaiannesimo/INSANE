@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstMod
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.XFEMPrescribedDegeneration;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.CrackTip;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -86,7 +86,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
    *           execution when runned by web Service - substitution of
    *           system.exit)
    */
-  public IVector getDirection(List<XFEMElement> elements, IPoint3d crackTipPoint, double radius,
+  public IVector getDirection(List<XfemElement> elements, IPoint3d crackTipPoint, double radius,
       double tensileStrengthFactor, CrackTip cTip) throws Exception {
     return this.getWeightedAverageOfEigenVectors(elements, crackTipPoint, radius, tensileStrengthFactor, cTip);
   }
@@ -100,12 +100,12 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
    * @return vector
    * @throws Exception e
    */
-  public IVector getInitialDirection(List<XFEMElement> elements, IPoint3d crackTipPoint, double radius,
+  public IVector getInitialDirection(List<XfemElement> elements, IPoint3d crackTipPoint, double radius,
       double tensileStrengthFactor, CrackTip cTip) throws Exception {
     List<Degeneration> degenerations = new ArrayList<Degeneration>();
-    ListIterator<XFEMElement> elms = elements.listIterator();
+    ListIterator<XfemElement> elms = elements.listIterator();
     while (elms.hasNext()) {
-      XFEMElement el = (XFEMElement) elms.next();
+      XfemElement el = (XfemElement) elms.next();
       ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
       while (dgs.hasNext()) {
         Degeneration dg = (Degeneration) dgs.next();
@@ -135,7 +135,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
     double sumW = 0.0;
     elms = elements.listIterator();
     while (elms.hasNext()) {
-      XFEMElement el = (XFEMElement) elms.next();
+      XfemElement el = (XfemElement) elms.next();
       ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
       while (dgs.hasNext()) {
         Degeneration dg = (Degeneration) dgs.next();
@@ -151,7 +151,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
     sumNormalVector.zero();
     elms = elements.listIterator();
     while (elms.hasNext()) {
-      XFEMElement el = (XFEMElement) elms.next();
+      XfemElement el = (XfemElement) elms.next();
       ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
       while (dgs.hasNext()) {
         Degeneration dg = (Degeneration) dgs.next();
@@ -209,15 +209,15 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
    *           execution when runned by web Service - substitution of
    *           system.exit)
    */
-  public IMatrix getWeightedAverageOfStresses(List<XFEMElement> elements, IPoint3d crackTipPoint, double radius)
+  public IMatrix getWeightedAverageOfStresses(List<XfemElement> elements, IPoint3d crackTipPoint, double radius)
       throws Exception {
 
     IPoint3d cTP = crackTipPoint;
     double area = (Math.PI * Math.pow(this.getDeclineL(), 2)) / 4.0;
     double sumW = 0.0;
-    ListIterator<XFEMElement> elms = elements.listIterator();
+    ListIterator<XfemElement> elms = elements.listIterator();
     while (elms.hasNext()) {
-      XFEMElement el = (XFEMElement) elms.next();
+      XfemElement el = (XfemElement) elms.next();
       ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
       while (dgs.hasNext()) {
         Degeneration dg = (Degeneration) dgs.next();
@@ -237,7 +237,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
     IMatrix sumSigma = new IMatrix(2, 2);
     elms = elements.listIterator();
     while (elms.hasNext()) {
-      XFEMElement el = (XFEMElement) elms.next();
+      XfemElement el = (XfemElement) elms.next();
       ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
       while (dgs.hasNext()) {
         Degeneration dg = (Degeneration) dgs.next();
@@ -289,14 +289,14 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
    *           execution when runned by web Service - substitution of
    *           system.exit)
    */
-  public IMatrix getWeightedAverageOfStresses2(List<XFEMElement> elements, IPoint3d crackTipPoint, double radius,
+  public IMatrix getWeightedAverageOfStresses2(List<XfemElement> elements, IPoint3d crackTipPoint, double radius,
       double tensileStrengthFactor) throws Exception {
     IPoint3d cTP = crackTipPoint;
     double area = (Math.PI * Math.pow(this.getDeclineL(), 2)) / 4.0;
     double sumW = 0.0;
-    ListIterator<XFEMElement> elms = elements.listIterator();
+    ListIterator<XfemElement> elms = elements.listIterator();
     while (elms.hasNext()) {
-      XFEMElement el = (XFEMElement) elms.next();
+      XfemElement el = (XfemElement) elms.next();
       ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
       while (dgs.hasNext()) {
         Degeneration dg = (Degeneration) dgs.next();
@@ -316,7 +316,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
     IMatrix sumSigma = new IMatrix(2, 2);
     elms = elements.listIterator();
     while (elms.hasNext()) {
-      XFEMElement el = (XFEMElement) elms.next();
+      XfemElement el = (XfemElement) elms.next();
       ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
       while (dgs.hasNext()) {
         Degeneration dg = (Degeneration) dgs.next();
@@ -379,7 +379,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
    * @return true or false
    * @throws Exception e
    */
-  private boolean hasTractionPrincipalStress(XFEMElement elm, Degeneration dg, double tensileStrengthFactor)
+  private boolean hasTractionPrincipalStress(XfemElement elm, Degeneration dg, double tensileStrengthFactor)
       throws Exception {
     IVector stress = elm.getDegenerationDualInternalVariables(dg);
     IMatrix sigma = new IMatrix(2, 2);
@@ -431,7 +431,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
    *           execution when runned by web Service - substitution of
    *           system.exit)
    */
-  public IVector getWeightedAverageOfEigenVectors(List<XFEMElement> elements, IPoint3d crackTipPoint, double radius,
+  public IVector getWeightedAverageOfEigenVectors(List<XfemElement> elements, IPoint3d crackTipPoint, double radius,
       double tensileStrengthFactor, CrackTip cTip) throws Exception {
     List<Degeneration> degenerationsAboveCrack = new ArrayList<Degeneration>();
     List<Degeneration> degenerationsBelowCrack = new ArrayList<Degeneration>();
@@ -447,9 +447,9 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
     double px, py, pz;
     List<Degeneration> degenerations = new ArrayList<Degeneration>();
     double tolerance = 0.20 * radius;
-    ListIterator<XFEMElement> elms = elements.listIterator();
+    ListIterator<XfemElement> elms = elements.listIterator();
     while (elms.hasNext()) {
-      XFEMElement el = (XFEMElement) elms.next();
+      XfemElement el = (XfemElement) elms.next();
       ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
       while (dgs.hasNext()) {
         Degeneration dg = (Degeneration) dgs.next();
@@ -568,7 +568,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
     double sumW = 0.0;
     elms = elements.listIterator();
     while (elms.hasNext()) {
-      XFEMElement el = (XFEMElement) elms.next();
+      XfemElement el = (XfemElement) elms.next();
       ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
       while (dgs.hasNext()) {
         Degeneration dg = (Degeneration) dgs.next();
@@ -584,7 +584,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
     sumNormalVector.zero();
     elms = elements.listIterator();
     while (elms.hasNext()) {
-      XFEMElement el = (XFEMElement) elms.next();
+      XfemElement el = (XfemElement) elms.next();
       ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
       while (dgs.hasNext()) {
         Degeneration dg = (Degeneration) dgs.next();
@@ -646,12 +646,12 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
    *           execution when runned by web Service - substitution of
    *           system.exit)
    */
-  public IVector getAverageOfEigenVectors(List<XFEMElement> elements, IPoint3d crackTipPoint, double radius,
+  public IVector getAverageOfEigenVectors(List<XfemElement> elements, IPoint3d crackTipPoint, double radius,
       double tensileStrengthFactor) throws Exception {
     double nPoints = 0.0;
-    ListIterator<XFEMElement> elms = elements.listIterator();
+    ListIterator<XfemElement> elms = elements.listIterator();
     while (elms.hasNext()) {
-      XFEMElement el = (XFEMElement) elms.next();
+      XfemElement el = (XfemElement) elms.next();
       ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
       while (dgs.hasNext()) {
         Degeneration dg = (Degeneration) dgs.next();
@@ -671,7 +671,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
     sumNormalVector.zero();
     elms = elements.listIterator();
     while (elms.hasNext()) {
-      XFEMElement el = (XFEMElement) elms.next();
+      XfemElement el = (XfemElement) elms.next();
       ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
       while (dgs.hasNext()) {
         Degeneration dg = (Degeneration) dgs.next();

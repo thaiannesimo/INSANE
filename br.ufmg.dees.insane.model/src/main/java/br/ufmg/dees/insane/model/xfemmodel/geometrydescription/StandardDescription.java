@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.model.xfemmodel.geometrydescription;
 
 import br.ufmg.dees.insane.model.xfemmodel.geometryentity.GeometryEntity;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
@@ -54,7 +54,7 @@ public class StandardDescription extends GeometryDescription {
   }
 
   @Override
-  public boolean interactsWith(XFEMElement e, GeometryEntity gE) {
+  public boolean interactsWith(XfemElement e, GeometryEntity gE) {
     List<IPoint3d> pts = new ArrayList<IPoint3d>();
 
     for (int i = 0; i < e.getNbNodes(); i++) {

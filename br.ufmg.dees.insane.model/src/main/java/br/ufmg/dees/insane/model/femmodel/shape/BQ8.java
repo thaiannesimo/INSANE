@@ -39,7 +39,7 @@ import java.util.ListIterator;
  * 
  * @since August 2011
  */
-public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializable {
+public class BQ8 extends NcsQuadrilateral implements SubElementable, Serializable {
 
   private static final long serialVersionUID = 1L;
 

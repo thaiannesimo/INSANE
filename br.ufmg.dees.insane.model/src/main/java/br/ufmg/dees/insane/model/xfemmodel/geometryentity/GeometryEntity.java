@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.model.xfemmodel.geometryentity;
 
 import br.ufmg.dees.insane.model.xfemmodel.geometrydescription.GeometryDescription;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
@@ -92,7 +92,7 @@ public abstract class GeometryEntity implements java.io.Serializable {
    *         GeometryEntity or false if there isn't interaction between
    *         XFEMElement e and this GeometryEntity.
    */
-  public boolean interactsWith(XFEMElement e) {
+  public boolean interactsWith(XfemElement e) {
     return this.getMyGeoDescription().interactsWith(e, this);
   }
 

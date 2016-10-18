@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.model.gfemmodel.model;
 
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.generalvalue.FEMValues;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGFEM;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGFEM;
+import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.values.ValueCombination;
@@ -61,11 +61,11 @@ public class GFemModel extends FemModel {
   private final ArrayList<ValueCombination> restraintCombinations = new ArrayList<ValueCombination>();
 
   /** This FemModel's restraints list. */
-  private final ArrayList<FEMValues> restraints = new ArrayList<FEMValues>();
+  private final ArrayList<FemValues> restraints = new ArrayList<FemValues>();
 
   /** This FemModel's discontinuity by GFEM list. */
-  private final ArrayList<DiscontinuityByGFEM> discontinuities = new ArrayList<DiscontinuityByGFEM>();
-  private final ArrayList<CrackGrowthByGFEM> discontinuities1 = new ArrayList<CrackGrowthByGFEM>();
+  private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
+  private final ArrayList<CrackGrowthByGfem> discontinuities1 = new ArrayList<CrackGrowthByGfem>();
 
   /** DiscontinuityType */
   private String discontinuityType;
@@ -212,7 +212,7 @@ public class GFemModel extends FemModel {
    * 
    * @return This Model's Values list.
    */
-  public ArrayList<FEMValues> getRestraintsList() {
+  public ArrayList<FemValues> getRestraintsList() {
     return (restraints);
   }
 
@@ -222,9 +222,9 @@ public class GFemModel extends FemModel {
    * @param a The label of the desired Values.
    * @return The Values with the specified label.
    */
-  public FEMValues getRestraints(String a) {
-    FEMValues restraint;
-    ListIterator<FEMValues> lcs = restraints.listIterator();
+  public FemValues getRestraints(String a) {
+    FemValues restraint;
+    ListIterator<FemValues> lcs = restraints.listIterator();
     while (lcs.hasNext()) {
       restraint = lcs.next();
       if (restraint.getLabel().equals(a)) {
@@ -239,13 +239,13 @@ public class GFemModel extends FemModel {
    * 
    * @param a The Values to be added to the Values list.
    */
-  public void add(FEMValues a) {
+  public void add(FemValues a) {
     if (restraints.isEmpty()) {
       restraints.add(a);
       return;
     } else {
-      FEMValues lc;
-      ListIterator<FEMValues> lcs = restraints.listIterator();
+      FemValues lc;
+      ListIterator<FemValues> lcs = restraints.listIterator();
       while (lcs.hasNext()) {
         lc = lcs.next();
         if (!lc.getLabel().equals(a.getLabel())) {
@@ -261,9 +261,9 @@ public class GFemModel extends FemModel {
    * 
    * @param a The Values to be removed.
    */
-  public void remove(FEMValues a) {
-    FEMValues lc;
-    ListIterator<FEMValues> lcs = restraints.listIterator();
+  public void remove(FemValues a) {
+    FemValues lc;
+    ListIterator<FemValues> lcs = restraints.listIterator();
     while (lcs.hasNext()) {
       lc = lcs.next();
       if (lc.getLabel().equals(a.getLabel())) {
@@ -342,14 +342,14 @@ public class GFemModel extends FemModel {
   /**
    * @return the discontinuities
    */
-  public ArrayList<DiscontinuityByGFEM> getDiscontinuities() {
+  public ArrayList<DiscontinuityByGfem> getDiscontinuities() {
     return discontinuities;
   }
 
   /**
    * @return the discontinuities
    */
-  public ArrayList<CrackGrowthByGFEM> getDiscontinuities1() {
+  public ArrayList<CrackGrowthByGfem> getDiscontinuities1() {
     return discontinuities1;
   }
 
@@ -399,7 +399,7 @@ public class GFemModel extends FemModel {
       Element elm = elements.next();
       if (!elm.isSplit()) {
         if (elm.checksStrainLocalization()) {
-          this.discontinuities.add(new DiscontinuityByGFEM("D" + (discontinuities.size() + 1), this, elm));
+          this.discontinuities.add(new DiscontinuityByGfem("D" + (discontinuities.size() + 1), this, elm));
           if (onlyOneCrack) {
             break;
           }

@@ -335,8 +335,8 @@ public abstract class Shape {
    */
   public static ArrayList<Shape> getInstanciables() {
     ArrayList<Shape> is = new ArrayList<Shape>();
-    is.add(new BFS());
-    is.add(new CKZ());
+    is.add(new Bfs());
+    is.add(new Ckz());
     is.add(new Cowper());
     is.add(new H20());
     is.add(new H8());
@@ -350,7 +350,7 @@ public abstract class Shape {
     is.add(new ContactQ4());
     is.add(new ContactQ8());
     is.add(new LinearCubic1DCart());
-    is.add(new MZC());
+    is.add(new Mzc());
     is.add(new Q4());
     is.add(new Q8());
     is.add(new Q8QP1());
@@ -359,10 +359,10 @@ public abstract class Shape {
     is.add(new Q9());
     is.add(new Q9H());
     is.add(new Q16());
-    is.add(new RMCIQ4());
-    is.add(new RMCIQ8());
-    is.add(new RMCIQ9());
-    is.add(new RMCIT6());
+    is.add(new RmCiQ4());
+    is.add(new RmCiQ8());
+    is.add(new RmCiQ9());
+    is.add(new RmCiT6());
     is.add(new T10());
     is.add(new T3());
     is.add(new T6());
@@ -381,26 +381,26 @@ public abstract class Shape {
    * @return A instance of Shape according with its label
    */
   public static Shape createInstance(String s) {
-    if (s.equals(AnalyticBFS.class.getSimpleName())) {
-      return new AnalyticBFS();
+    if (s.equals(AnalyticBfs.class.getSimpleName())) {
+      return new AnalyticBfs();
     }
-    if (s.equals(AnalyticCKZ.class.getSimpleName())) {
-      return new AnalyticCKZ();
+    if (s.equals(AnalyticCkz.class.getSimpleName())) {
+      return new AnalyticCkz();
     }
     if (s.equals(AnalyticCowper.class.getSimpleName())) {
       return new AnalyticCowper();
     }
-    if (s.equals(AnalyticMZC.class.getSimpleName())) {
-      return new AnalyticMZC();
+    if (s.equals(AnalyticMzc.class.getSimpleName())) {
+      return new AnalyticMzc();
     }
-    if (s.equals(BFS.class.getSimpleName())) {
-      return new BFS();
+    if (s.equals(Bfs.class.getSimpleName())) {
+      return new Bfs();
     }
-    if (s.equals(BFS.class.getSimpleName())) {
-      return new BFS();
+    if (s.equals(Bfs.class.getSimpleName())) {
+      return new Bfs();
     }
-    if (s.equals(CKZ.class.getSimpleName())) {
-      return new CKZ();
+    if (s.equals(Ckz.class.getSimpleName())) {
+      return new Ckz();
     }
     if (s.equals(Cowper.class.getSimpleName())) {
       return new Cowper();
@@ -435,8 +435,8 @@ public abstract class Shape {
     if (s.equals(LinearCubic1DCart.class.getSimpleName())) {
       return new LinearCubic1DCart();
     }
-    if (s.equals(MZC.class.getSimpleName())) {
-      return new MZC();
+    if (s.equals(Mzc.class.getSimpleName())) {
+      return new Mzc();
     }
     if (s.equals(Q4.class.getSimpleName())) {
       return new Q4();
@@ -465,17 +465,17 @@ public abstract class Shape {
     if (s.equals(Q16.class.getSimpleName())) {
       return new Q16();
     }
-    if (s.equals(RMCIQ4.class.getSimpleName())) {
-      return new RMCIQ4();
+    if (s.equals(RmCiQ4.class.getSimpleName())) {
+      return new RmCiQ4();
     }
-    if (s.equals(RMCIQ8.class.getSimpleName())) {
-      return new RMCIQ8();
+    if (s.equals(RmCiQ8.class.getSimpleName())) {
+      return new RmCiQ8();
     }
-    if (s.equals(RMCIQ9.class.getSimpleName())) {
-      return new RMCIQ9();
+    if (s.equals(RmCiQ9.class.getSimpleName())) {
+      return new RmCiQ9();
     }
-    if (s.equals(RMCIT6.class.getSimpleName())) {
-      return new RMCIT6();
+    if (s.equals(RmCiT6.class.getSimpleName())) {
+      return new RmCiT6();
     }
     if (s.equals(BH20.class.getSimpleName())) {
       return new BH20();
@@ -514,32 +514,32 @@ public abstract class Shape {
       return new Tetra4();
     }
 
-    if (s.equals(FlatShellCKZ.class.getSimpleName())) {
-      return new FlatShellCKZ();
+    if (s.equals(FlatShellCkz.class.getSimpleName())) {
+      return new FlatShellCkz();
     }
-    if (s.equals(FlatShellDKQ.class.getSimpleName())) {
-      return new FlatShellDKQ();
+    if (s.equals(FlatShellDkq.class.getSimpleName())) {
+      return new FlatShellDkq();
     }
-    if (s.equals(FlatShellDKT.class.getSimpleName())) {
-      return new FlatShellDKT();
+    if (s.equals(FlatShellDkt.class.getSimpleName())) {
+      return new FlatShellDkt();
     }
-    if (s.equals(FlatShellCKZ.class.getSimpleName())) {
-      return new FlatShellCKZ();
+    if (s.equals(FlatShellCkz.class.getSimpleName())) {
+      return new FlatShellCkz();
     }
-    if (s.equals(FlatShellMZC.class.getSimpleName())) {
-      return new FlatShellMZC();
+    if (s.equals(FlatShellMzc.class.getSimpleName())) {
+      return new FlatShellMzc();
     }
-    if (s.equals(FlatShellRMCIQ4.class.getSimpleName())) {
-      return new FlatShellRMCIQ4();
+    if (s.equals(FlatShellRmCiQ4.class.getSimpleName())) {
+      return new FlatShellRmCiQ4();
     }
-    if (s.equals(FlatShellRMCIQ8.class.getSimpleName())) {
-      return new FlatShellRMCIQ8();
+    if (s.equals(FlatShellRmCiQ8.class.getSimpleName())) {
+      return new FlatShellRmCiQ8();
     }
-    if (s.equals(FlatShellRMCIQ9.class.getSimpleName())) {
-      return new FlatShellRMCIQ9();
+    if (s.equals(FlatShellRmCiQ9.class.getSimpleName())) {
+      return new FlatShellRmCiQ9();
     }
-    if (s.equals(FlatShellRMCIT6.class.getSimpleName())) {
-      return new FlatShellRMCIT6();
+    if (s.equals(FlatShellRmCiT6.class.getSimpleName())) {
+      return new FlatShellRmCiT6();
     }
     if (s.equals(FlatShellQ4.class.getSimpleName())) {
       return new FlatShellQ4();

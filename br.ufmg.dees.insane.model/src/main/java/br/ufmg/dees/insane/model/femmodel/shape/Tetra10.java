@@ -39,7 +39,7 @@ import java.util.ArrayList;
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira, Phillipe Alves
  * @since November 2004, last modified April 2011
  */
-public class Tetra10 extends NCSTetrahedral implements Serializable {
+public class Tetra10 extends NcsTetrahedral implements Serializable {
 
   private static final long serialVersionUID = 1L;
 

@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.load.FEMLoading;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -85,7 +85,7 @@ public abstract class Model extends Observable {
   private final ArrayList<LoadCombination> loadCombinations = new ArrayList<LoadCombination>();
 
   /** This Model's loading list. */
-  private final ArrayList<FEMLoading> loadings = new ArrayList<FEMLoading>();
+  private final ArrayList<FemLoading> loadings = new ArrayList<FemLoading>();
 
   /** This Model's scalarFunction list. */
   private final ArrayList<ScalarFunction> scalarFunctions = new ArrayList<ScalarFunction>();
@@ -339,7 +339,7 @@ public abstract class Model extends Observable {
    * 
    * @return This Model's Loading list.
    */
-  public ArrayList<FEMLoading> getLoadingList() {
+  public ArrayList<FemLoading> getLoadingList() {
     return (loadings);
   }
 
@@ -349,9 +349,9 @@ public abstract class Model extends Observable {
    * @param a The label of the desired Loading.
    * @return The Loading with the specified label.
    */
-  public FEMLoading getLoading(String a) {
-    FEMLoading loading;
-    ListIterator<FEMLoading> lcs = loadings.listIterator();
+  public FemLoading getLoading(String a) {
+    FemLoading loading;
+    ListIterator<FemLoading> lcs = loadings.listIterator();
     while (lcs.hasNext()) {
       loading = lcs.next();
       if (loading.getLabel().equals(a)) {
@@ -366,9 +366,9 @@ public abstract class Model extends Observable {
    * 
    * @param a The Loading to be added to the Loading list.
    */
-  public void add(FEMLoading a) {
-    FEMLoading lc;
-    ListIterator<FEMLoading> lcs = loadings.listIterator();
+  public void add(FemLoading a) {
+    FemLoading lc;
+    ListIterator<FemLoading> lcs = loadings.listIterator();
 
     if (!lcs.hasNext()) {
       loadings.add(a);
@@ -388,9 +388,9 @@ public abstract class Model extends Observable {
    * 
    * @param a The Loading to be removed.
    */
-  public void remove(FEMLoading a) {
-    FEMLoading lc;
-    ListIterator<FEMLoading> lcs = loadings.listIterator();
+  public void remove(FemLoading a) {
+    FemLoading lc;
+    ListIterator<FemLoading> lcs = loadings.listIterator();
     while (lcs.hasNext()) {
       lc = lcs.next();
       if (lc.getLabel().equals(a.getLabel())) {

@@ -57,22 +57,22 @@ import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
-import br.ufmg.dees.insane.model.femmodel.load.FEMLoading;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGFEM;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeI;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFEMPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
@@ -792,7 +792,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
         super.setProblemDriver(new GFemParametric());
       } else {
-        super.setProblemDriver(new GFEMPhysicallyNonLinear());
+        super.setProblemDriver(new GFemPhysicallyNonLinear());
       }
       model.setProblemDriver(this.getProblemDriver());
 
@@ -873,7 +873,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         ArrayList<String> enrichmentDOFLabels = new ArrayList<String>();
         enrichmentDOFLabels.addAll(dOFLabels);
 
-        if (enrichment instanceof CrackEnrichmentModeI) {
+        if (enrichment instanceof CrackEnrichmentMode1) {
           // ux_crackTip e uy_crackTip
           for (int j = 0; j < 2; j++) {
             enrichmentDOFLabels.add("e" + (j + 1));
@@ -1034,7 +1034,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     // setting the Loadings list
     for (int i = 0; i < this.getLoadings().size(); i++) {
       Loading loading = this.getLoadings().get(i);
-      FEMLoading newLoading = new FEMLoading();
+      FemLoading newLoading = new FemLoading();
 
       newLoading.setLabel(loading.getId());
 
@@ -1353,9 +1353,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         String label = super.getDiscontinuitiesKeys().get(i);
 
         if (((GFemModel) model).getDiscontinuityType().equals("DiscontinuityByGFEM")) {
-          ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGFEM(firstPoint, secondPoint, label, model));
+          ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
         } else if (((GFemModel) model).getDiscontinuityType().equals("crackGrowthByGFEM")) {
-          ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGFEM(firstPoint, secondPoint, label, model));
+          ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
         }
 
       }

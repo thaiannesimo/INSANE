@@ -58,7 +58,7 @@ public class ElementNode extends Node implements java.io.Serializable {
   private StringPointValues dofLables;
 
   /** The DOF indexes of this node according with global analysis model. */
-  private IntPointValues globalDOFIndexes;
+  private IntPointValues globalDofIndexes;
 
   /* The possible keys for the Map. */
   public static final String TRACTION_PRESCRIBED = "TRACTION_PRESCRIBED";
@@ -248,14 +248,14 @@ public class ElementNode extends Node implements java.io.Serializable {
    * @return the globalDOFIndexes
    */
   public IntPointValues getGlobalDOFIndexes() {
-    return globalDOFIndexes;
+    return globalDofIndexes;
   }
 
   /**
    * @param globalDOFIndexes the globalDOFIndexes to set
    */
   public void setGlobalDOFIndexes(IntPointValues globalDOFIndexes) {
-    this.globalDOFIndexes = globalDOFIndexes;
+    this.globalDofIndexes = globalDOFIndexes;
   }
 
   /**

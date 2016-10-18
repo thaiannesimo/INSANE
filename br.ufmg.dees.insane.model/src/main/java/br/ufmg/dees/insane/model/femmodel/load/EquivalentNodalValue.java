@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -129,7 +129,7 @@ public abstract class EquivalentNodalValue {
       IVector feqi = n.mul(load);
       feqi.scale(integrationPointsWeights.getElement(i) * (j));
 
-      if (this.element instanceof XFEMElement && feq.getSize() > feqi.getSize()) {
+      if (this.element instanceof XfemElement && feq.getSize() > feqi.getSize()) {
         IVector v = new IVector(feq.getSize() - feqi.getSize());
         v.zero();
         feqi.expands(v);

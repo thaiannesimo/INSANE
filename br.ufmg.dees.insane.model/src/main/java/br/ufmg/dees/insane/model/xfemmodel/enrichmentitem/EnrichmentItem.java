@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.model.xfemmodel.crackgrowthincrementlaw.CrackGrowthIn
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentdetector.EnrichmentDetector;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentfunction.EnrichmentFunction;
 import br.ufmg.dees.insane.model.xfemmodel.geometryentity.GeometryEntity;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
@@ -54,7 +54,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   private GeometryEntity myGeometry;
   private List<EnrichmentFunction> myEnrichFns;
   private EnrichmentDetector myEnrDetector;
-  private List<XFEMElement> interactedElements;
+  private List<XfemElement> interactedElements;
   private int[] numDofOnWhichEnrichFnsAct;
   private int totalNumberOfAdditionalDofs;
   private String label;
@@ -67,7 +67,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
     this.myGeometry = null;
     this.myEnrichFns = new ArrayList<EnrichmentFunction>();
     this.myEnrDetector = null;
-    this.interactedElements = new ArrayList<XFEMElement>();
+    this.interactedElements = new ArrayList<XfemElement>();
     this.numDofOnWhichEnrichFnsAct = null;
     this.totalNumberOfAdditionalDofs = -1;
   }
@@ -89,14 +89,14 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   /**
    * @return Returns the interactedElements.
    */
-  public List<XFEMElement> getInteractedElements() {
+  public List<XfemElement> getInteractedElements() {
     return interactedElements;
   }
 
   /**
    * @param interactedElements The interactedElements to set.
    */
-  public void setInteractedElements(List<XFEMElement> interactedElements) {
+  public void setInteractedElements(List<XfemElement> interactedElements) {
     this.interactedElements = interactedElements;
   }
 
@@ -104,7 +104,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
    * 
    * @param e The XFEMElement to set.
    */
-  public void setInteractedElements(XFEMElement e) {
+  public void setInteractedElements(XfemElement e) {
     if (!this.getInteractedElements().contains(e)) {
       this.interactedElements.add(e);
     }
@@ -179,7 +179,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
    * @param e elenent
    * @return true or false
    */
-  public boolean interactsWith(XFEMElement e) {
+  public boolean interactsWith(XfemElement e) {
     return this.getMyGeometry().interactsWith(e);
   }
 

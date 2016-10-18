@@ -38,7 +38,7 @@ import java.util.ArrayList;
  * @author Filipe Emanuel, Rodrigo Peixoto
  * @since April 2013
  */
-public class BT3 extends NCSTriangular implements SubElementable, Serializable {
+public class BT3 extends NcsTriangular implements SubElementable, Serializable {
 
   private static final long serialVersionUID = 1L;
 

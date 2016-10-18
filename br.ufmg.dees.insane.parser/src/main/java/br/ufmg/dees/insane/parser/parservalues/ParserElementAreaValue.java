@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.parser.parservalues;
 
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
-import br.ufmg.dees.insane.model.femmodel.shape.NCSTriangular;
+import br.ufmg.dees.insane.model.femmodel.shape.NcsTriangular;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -57,7 +57,7 @@ public class ParserElementAreaValue extends ParserElementValue {
   @Override
   public ArrayList<Double> getValues(Shape shape, IVector values) {
     ArrayList<Double> result = new ArrayList<Double>();
-    if (shape instanceof NCSTriangular) {
+    if (shape instanceof NcsTriangular) {
       double delta1 = 0.1;
       double delta2 = 0.1;
       double qsi = 1.0;

@@ -39,7 +39,7 @@ import java.io.Serializable;
  * @author Samir Silva
  * @since 08/11/2006
  */
-public class Cowper extends NCSTriangular implements Serializable {
+public class Cowper extends NcsTriangular implements Serializable {
 
   private static final long serialVersionUID = 1L;
 

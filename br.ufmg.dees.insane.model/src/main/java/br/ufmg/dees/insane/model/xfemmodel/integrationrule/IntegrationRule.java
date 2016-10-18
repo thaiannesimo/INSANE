@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.model.xfemmodel.integrationrule;
 
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
@@ -81,7 +81,7 @@ public abstract class IntegrationRule implements java.io.Serializable {
    * @param e The provided XFEMElement.
    * @param nPoints The number of integration points for provided XFEMElement e.
    */
-  public abstract void setUpIntegrationPoints(XFEMElement e, int nPoints);
+  public abstract void setUpIntegrationPoints(XfemElement e, int nPoints);
 
   /**
    * @param integrationPointsList the integrationPointsList to set

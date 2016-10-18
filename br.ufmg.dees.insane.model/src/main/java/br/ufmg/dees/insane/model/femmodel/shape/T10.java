@@ -37,7 +37,7 @@ import java.io.Serializable;
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since June 2004, last modified September 2007
  */
-public class T10 extends NCSTriangular implements Serializable {
+public class T10 extends NcsTriangular implements Serializable {
   private static final long serialVersionUID = 1L;
 
   @Override

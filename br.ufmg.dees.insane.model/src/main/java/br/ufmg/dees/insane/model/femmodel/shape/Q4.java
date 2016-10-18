@@ -37,7 +37,7 @@ import java.io.Serializable;
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since June 2004, last modified September 2007
  */
-public class Q4 extends NCSQuadrilateral implements Serializable {
+public class Q4 extends NcsQuadrilateral implements Serializable {
 
   private static final long serialVersionUID = 1L;
 

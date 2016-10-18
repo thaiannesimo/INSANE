@@ -27,8 +27,8 @@
 package br.ufmg.dees.insane.model.xfemmodel.geometryentity;
 
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.xfem.Segment;
@@ -147,7 +147,7 @@ public class Vertice extends GeometryEntity {
    * if it isn't.
    */
   @Override
-  public boolean interactsWith(XFEMElement e) {
+  public boolean interactsWith(XfemElement e) {
     int count = 0;
     double epsilon = 1.0e-8;
 
@@ -189,7 +189,7 @@ public class Vertice extends GeometryEntity {
    * @return True if this Vertex is inside provided XFEMElement e or false if it
    *         isn't.
    */
-  public boolean isInside(XFEMElement e) {
+  public boolean isInside(XfemElement e) {
     double x = this.getCoordinates(0);
     double y = this.getCoordinates(1);
 
@@ -229,12 +229,12 @@ public class Vertice extends GeometryEntity {
    * @return True if this Vertex is on any edge of the provided XFEMElement e or
    *         false if it isn't.
    */
-  public boolean isOnEdge(XFEMElement e) {
+  public boolean isOnEdge(XfemElement e) {
     List<IPoint3d> pts = new ArrayList<IPoint3d>();
     List<ElementNode> nodesList = e.getIncidence();
     ListIterator<ElementNode> nodes = nodesList.listIterator();
     while (nodes.hasNext()) {
-      XFEMElementNode node = (XFEMElementNode) nodes.next();
+      XfemElementNode node = (XfemElementNode) nodes.next();
       IPoint3d p = new IPoint3d(node.getX(), node.getY());
       pts.add(p);
     }
@@ -276,7 +276,7 @@ public class Vertice extends GeometryEntity {
    * @return True if this vertex coincide with provided node or false if it
    *         don't coincide.
    */
-  public boolean isOn(XFEMElementNode node) {
+  public boolean isOn(XfemElementNode node) {
     double tolerance = 0.000001;
 
     double aX = node.getX() + tolerance;

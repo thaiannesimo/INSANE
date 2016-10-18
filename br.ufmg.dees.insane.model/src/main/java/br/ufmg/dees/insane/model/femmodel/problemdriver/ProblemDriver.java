@@ -30,10 +30,10 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.fundamentalsolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFEMPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
-import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricSCNI;
+import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricScni;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.xfemmodel.xfemproblemdriver.CohesiveCrackProblemDriver;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -451,10 +451,10 @@ public abstract class ProblemDriver implements Serializable {
    */
   public static ProblemDriver createInstance(String s) {
     if (s.equals("MfreeParametricSCNI")) {
-      return new MfreeParametricSCNI();
+      return new MfreeParametricScni();
     }
     if (s.equals("HpCloudParametricSCNI")) {
-      return new HpCloudParametricSCNI();
+      return new HpCloudParametricScni();
     }
     if (s.equals("FluidFlow")) {
       return new FluidFlow();
@@ -493,13 +493,13 @@ public abstract class ProblemDriver implements Serializable {
       return new PhysicallyNonLinear();
     }
     if (s.equals("GFEMPhysicallyNonLinear")) {
-      return new GFEMPhysicallyNonLinear();
+      return new GFemPhysicallyNonLinear();
     }
     if (s.equals("ReissnerMindlinThinPlate")) {
       return new ReissnerMindlinThinPlate();
     }
     if (s.equals("RMThinPlateSubstituteShearStrain")) {
-      return new RMThinPlateSubstituteShearStrain();
+      return new RmThinPlateSubstituteShearStrain();
     }
 
     if (s.equals("FlatShell")) {
@@ -510,7 +510,7 @@ public abstract class ProblemDriver implements Serializable {
     }
     if (s.equals("FlatShellRMCI")) {
       FlatShell probDriver = new FlatShell();
-      probDriver.setBendingProblemDriver(new RMThinPlateSubstituteShearStrain());
+      probDriver.setBendingProblemDriver(new RmThinPlateSubstituteShearStrain());
       probDriver.setMembraneProblemDriver(new Parametric());
       return probDriver;
     }

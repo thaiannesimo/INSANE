@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.model.xfemmodel.geometrydescription;
 
 import br.ufmg.dees.insane.model.xfemmodel.geometryentity.GeometryEntity;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 
 /**
  * @author Kelson Wolff
@@ -56,6 +56,6 @@ public abstract class GeometryDescription implements java.io.Serializable {
    * @return True if the provided element e interacts with provided geometry gE
    *         and false if there is no interaction between them.
    */
-  public abstract boolean interactsWith(XFEMElement e, GeometryEntity gE);
+  public abstract boolean interactsWith(XfemElement e, GeometryEntity gE);
 
 }

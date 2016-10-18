@@ -38,7 +38,7 @@ import java.util.ArrayList;
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since Jully 2004, last modified September 2007
  */
-public class L3 extends NCSUnidimensional implements Serializable {
+public class L3 extends NcsUnidimensional implements Serializable {
 
   private static final long serialVersionUID = 1L;
 

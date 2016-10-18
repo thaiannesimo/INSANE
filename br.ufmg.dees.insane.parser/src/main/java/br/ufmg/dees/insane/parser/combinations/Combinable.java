@@ -36,12 +36,12 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
-import br.ufmg.dees.insane.model.femmodel.shape.CCSUnidimensional;
-import br.ufmg.dees.insane.model.femmodel.shape.NCSHexahedral;
-import br.ufmg.dees.insane.model.femmodel.shape.NCSQuadrilateral;
-import br.ufmg.dees.insane.model.femmodel.shape.NCSTetrahedral;
-import br.ufmg.dees.insane.model.femmodel.shape.NCSTriangular;
-import br.ufmg.dees.insane.model.femmodel.shape.NCSUnidimensional;
+import br.ufmg.dees.insane.model.femmodel.shape.CcsUnidimensional;
+import br.ufmg.dees.insane.model.femmodel.shape.NcsHexahedral;
+import br.ufmg.dees.insane.model.femmodel.shape.NcsQuadrilateral;
+import br.ufmg.dees.insane.model.femmodel.shape.NcsTetrahedral;
+import br.ufmg.dees.insane.model.femmodel.shape.NcsTriangular;
+import br.ufmg.dees.insane.model.femmodel.shape.NcsUnidimensional;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.solution.Solution;
@@ -83,12 +83,12 @@ public abstract class Combinable implements Serializable {
   private String constitutiveModelLabel;
 
   private Shape shape;
-  private CCSUnidimensional ccsUnidimensionalShape;
-  private NCSUnidimensional ncsUnidimensionalShape;
-  private NCSTriangular ncsTriangularShape;
-  private NCSQuadrilateral ncsQuadrilateralShape;
-  private NCSTetrahedral ncsTetrahedralShape;
-  private NCSHexahedral ncsHexahedralShape;
+  private CcsUnidimensional ccsUnidimensionalShape;
+  private NcsUnidimensional ncsUnidimensionalShape;
+  private NcsTriangular ncsTriangularShape;
+  private NcsQuadrilateral ncsQuadrilateralShape;
+  private NcsTetrahedral ncsTetrahedralShape;
+  private NcsHexahedral ncsHexahedralShape;
 
   private HashMap<String, Material> materialsMap;
   private HashMap<String, Degeneration> degenerationsMap;
@@ -928,42 +928,42 @@ public abstract class Combinable implements Serializable {
   /**
    * @return the ccsUnidimensionalShape
    */
-  public CCSUnidimensional getCCSUnidimensionalShape() {
+  public CcsUnidimensional getCCSUnidimensionalShape() {
     return ccsUnidimensionalShape;
   }
 
   /**
    * @return the ncsUnidimensionalShape
    */
-  public NCSUnidimensional getNCSUnidimensionalShape() {
+  public NcsUnidimensional getNCSUnidimensionalShape() {
     return ncsUnidimensionalShape;
   }
 
   /**
    * @return the ncsTriangularShape
    */
-  public NCSTriangular getNCSTriangularShape() {
+  public NcsTriangular getNCSTriangularShape() {
     return ncsTriangularShape;
   }
 
   /**
    * @return the ncsQuadrilateralShape
    */
-  public NCSQuadrilateral getNCSQuadrilateralShape() {
+  public NcsQuadrilateral getNCSQuadrilateralShape() {
     return ncsQuadrilateralShape;
   }
 
   /**
    * @return the ncsTetrahedralShape
    */
-  public NCSTetrahedral getNCSTetrahedralShape() {
+  public NcsTetrahedral getNCSTetrahedralShape() {
     return ncsTetrahedralShape;
   }
 
   /**
    * @return the ncsHexahedralShape
    */
-  public NCSHexahedral getNCSHexahedralShape() {
+  public NcsHexahedral getNCSHexahedralShape() {
     return ncsHexahedralShape;
   }
 
@@ -979,18 +979,18 @@ public abstract class Combinable implements Serializable {
    */
   public void setShapeList(ArrayList<Shape> shapesList) {
     for (int i = 0; i < shapesList.size(); i++) {
-      if (shapesList.get(i) instanceof CCSUnidimensional) {
-        ccsUnidimensionalShape = (CCSUnidimensional) shapesList.get(i);
-      } else if (shapesList.get(i) instanceof NCSUnidimensional) {
-        ncsUnidimensionalShape = (NCSUnidimensional) shapesList.get(i);
-      } else if (shapesList.get(i) instanceof NCSTriangular) {
-        ncsTriangularShape = (NCSTriangular) shapesList.get(i);
-      } else if (shapesList.get(i) instanceof NCSQuadrilateral) {
-        ncsQuadrilateralShape = (NCSQuadrilateral) shapesList.get(i);
-      } else if (shapesList.get(i) instanceof NCSTetrahedral) {
-        ncsTetrahedralShape = (NCSTetrahedral) shapesList.get(i);
-      } else if (shapesList.get(i) instanceof NCSHexahedral) {
-        ncsHexahedralShape = (NCSHexahedral) shapesList.get(i);
+      if (shapesList.get(i) instanceof CcsUnidimensional) {
+        ccsUnidimensionalShape = (CcsUnidimensional) shapesList.get(i);
+      } else if (shapesList.get(i) instanceof NcsUnidimensional) {
+        ncsUnidimensionalShape = (NcsUnidimensional) shapesList.get(i);
+      } else if (shapesList.get(i) instanceof NcsTriangular) {
+        ncsTriangularShape = (NcsTriangular) shapesList.get(i);
+      } else if (shapesList.get(i) instanceof NcsQuadrilateral) {
+        ncsQuadrilateralShape = (NcsQuadrilateral) shapesList.get(i);
+      } else if (shapesList.get(i) instanceof NcsTetrahedral) {
+        ncsTetrahedralShape = (NcsTetrahedral) shapesList.get(i);
+      } else if (shapesList.get(i) instanceof NcsHexahedral) {
+        ncsHexahedralShape = (NcsHexahedral) shapesList.get(i);
       }
     }
   }

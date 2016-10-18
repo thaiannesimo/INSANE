@@ -27,8 +27,8 @@
 package br.ufmg.dees.insane.model.xfemmodel.enrichmentfunction;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -52,19 +52,19 @@ public class AsymptoticFunction extends EnrichmentFunction {
   }
 
   @Override
-  public double evaluateYourSelfAt(XFEMElement e, IPoint3d p) {
+  public double evaluateYourSelfAt(XfemElement e, IPoint3d p) {
     // TODO Auto-generated method stub
     return 0;
   }
 
   @Override
-  public double evaluateYourSelfAt(XFEMElement e, Degeneration gp) {
+  public double evaluateYourSelfAt(XfemElement e, Degeneration gp) {
     // TODO Auto-generated method stub
     return 0;
   }
 
   @Override
-  public double evaluateYourSelfAt(XFEMElementNode n) {
+  public double evaluateYourSelfAt(XfemElementNode n) {
     // TODO Auto-generated method stub
     return 0;
   }
@@ -82,7 +82,7 @@ public class AsymptoticFunction extends EnrichmentFunction {
   }
 
   @Override
-  public double evaluateYourSelfAt(XFEMElement e, XFEMElementNode n, Degeneration gp) {
+  public double evaluateYourSelfAt(XfemElement e, XfemElementNode n, Degeneration gp) {
     // TODO Auto-generated method stub
     return 0;
   }

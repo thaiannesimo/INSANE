@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.model.xfemmodel.enrichmentfunction;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -168,14 +168,14 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
    * @param p point
    * @return value
    */
-  public abstract double evaluateYourSelfAt(XFEMElement e, IPoint3d p);
+  public abstract double evaluateYourSelfAt(XfemElement e, IPoint3d p);
 
   /**
    * @param e element
    * @param gp dg
    * @return value
    */
-  public abstract double evaluateYourSelfAt(XFEMElement e, Degeneration gp);
+  public abstract double evaluateYourSelfAt(XfemElement e, Degeneration gp);
 
   /**
    * @param e element
@@ -183,13 +183,13 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
    * @param gp dg
    * @return value
    */
-  public abstract double evaluateYourSelfAt(XFEMElement e, XFEMElementNode n, Degeneration gp);
+  public abstract double evaluateYourSelfAt(XfemElement e, XfemElementNode n, Degeneration gp);
 
   /**
    * @param n element node
    * @return value
    */
-  public abstract double evaluateYourSelfAt(XFEMElementNode n);
+  public abstract double evaluateYourSelfAt(XfemElementNode n);
 
   /**
    * @param gp dg

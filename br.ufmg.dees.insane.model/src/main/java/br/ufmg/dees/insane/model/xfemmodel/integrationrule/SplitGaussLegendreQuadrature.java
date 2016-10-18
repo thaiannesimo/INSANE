@@ -27,13 +27,13 @@
 package br.ufmg.dees.insane.model.xfemmodel.integrationrule;
 
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
-import br.ufmg.dees.insane.model.femmodel.shape.NCSTriangular;
-import br.ufmg.dees.insane.model.femmodel.shape.NCSUnidimensional;
+import br.ufmg.dees.insane.model.femmodel.shape.NcsTriangular;
+import br.ufmg.dees.insane.model.femmodel.shape.NcsUnidimensional;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.CrackTip;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMTriangular;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemTriangular;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -101,7 +101,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   @Override
-  public void setUpIntegrationPoints(XFEMElement e, int nPoints) {
+  public void setUpIntegrationPoints(XfemElement e, int nPoints) {
     // TODO Auto-generated method stub
     if (e.isCohesiveCrackSplited() || e.isPartitioned()) {
       this.setUpPointsOn2dDomain(e, nPoints);
@@ -116,7 +116,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
    * @param e element
    * @param nPoints n points.
    */
-  public void setUpPointsOn1dDomainFor1dComputations(XFEMElement e, int nPoints) {
+  public void setUpPointsOn1dDomainFor1dComputations(XfemElement e, int nPoints) {
 
   }
 
@@ -124,7 +124,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
    * @param e element
    * @param nPoints n points.
    */
-  public void setUpPointsOn1dDomainFor2dComputations(XFEMElement e, int nPoints) {
+  public void setUpPointsOn1dDomainFor2dComputations(XfemElement e, int nPoints) {
     // get the crack segment defined in the global coordinate system
     Segment tipSeg = null;
     IPoint3d firstCrackGlobalPoint = null;
@@ -137,7 +137,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
       }
     }
 
-    if (e instanceof XFEMTriangular) {
+    if (e instanceof XfemTriangular) {
       firstCrackGlobalPoint = tipSeg.getFirstPoint();
       secondCrackGlobalPoint = tipSeg.getSecondPoint();
     } else {
@@ -182,7 +182,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
       gpWeightArray.add(gpWeight);
     }
 
-    NCSUnidimensional feInterpol = new L2();
+    NcsUnidimensional feInterpol = new L2();
 
     for (int i = 0; i < gpCoordArray.size(); i++) {
       // transform this Gauss point to the global coord : \sum{N_i*x_i}
@@ -203,7 +203,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
       // (2D) element
       IPoint3d newGlobalIntegrationPoint = new IPoint3d(xAux, yAux);
       IPoint3d newLocalIntegrationPoint = null;
-      if (e instanceof XFEMTriangular) {
+      if (e instanceof XfemTriangular) {
         newLocalIntegrationPoint = e.cartesianCoordsToNaturalCoords(newGlobalIntegrationPoint);
       } else {
         // needs further implementation for other elements
@@ -225,7 +225,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
    * @param e element
    * @param nPoints n points.
    */
-  public void setUpPointsOn1dDomain(XFEMElement e, int nPoints) {
+  public void setUpPointsOn1dDomain(XfemElement e, int nPoints) {
     // get the crack segment defined in the global coordinate system
     Segment tipSeg = null;
     IPoint3d firstGlobalPoint = null;
@@ -241,7 +241,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
     // Modifies the coordinate system of crack segment from global to local
     // system of parent triangular element.
     List<IPoint3d> localCrackPoints = new ArrayList<IPoint3d>();
-    if (e instanceof XFEMTriangular) {
+    if (e instanceof XfemTriangular) {
       firstGlobalPoint = tipSeg.getFirstPoint();
       secondGlobalPoint = tipSeg.getSecondPoint();
       IPoint3d firstLocalPoint = e.cartesianCoordsToNaturalCoords(firstGlobalPoint);
@@ -272,7 +272,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
     // initialization ...
     List<IPoint3d> integrationPointVector = new ArrayList<IPoint3d>();
     List<Double> weightArray = new ArrayList<Double>();
-    NCSUnidimensional feInterpol = new L2();
+    NcsUnidimensional feInterpol = new L2();
 
     // ********************************************************************************
     // ****** GET THE CRACK COORDS ******
@@ -328,7 +328,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
    * @param e The provided XFEMElement.
    * @param nPoints The number of integration points for provided XFEMElement e.
    */
-  public void setUpPointsOn2dDomain(XFEMElement e, int nPoints) {
+  public void setUpPointsOn2dDomain(XfemElement e, int nPoints) {
     // get the subtriangles defined in the global coordinate system
     Map<String, List<List<IPoint3d>>> globalSubTri = e.partitionMySelfInGlobalCoords();
     if (!globalSubTri.isEmpty()) {
@@ -337,7 +337,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
       // local system of parent triangular element.
       List<List<IPoint3d>> localSubTriAbove = new ArrayList<List<IPoint3d>>();
       List<List<IPoint3d>> localSubTriBelow = new ArrayList<List<IPoint3d>>();
-      if (e instanceof XFEMTriangular) {
+      if (e instanceof XfemTriangular) {
         ListIterator<List<IPoint3d>> gSubTriAbove = globalSubTri.get("SubTrianglesCoordsAbove").listIterator();
         while (gSubTriAbove.hasNext()) {
           List<IPoint3d> ndsGSubTri = gSubTriAbove.next();
@@ -396,7 +396,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
       List<Double> weightAboveArray = new ArrayList<Double>();
       List<IPoint3d> integrationPointBelowVector = new ArrayList<IPoint3d>();
       List<Double> weightBelowArray = new ArrayList<Double>();
-      NCSTriangular feInterpol = new T3();
+      NcsTriangular feInterpol = new T3();
 
       // ********************************************************************************
       // ****** LOOP ON SUB-TRIANGLES ******
@@ -546,7 +546,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
    * @param e element
    * @param nPoints n points.
    */
-  public void setUpPointsOn3dDomain(XFEMElement e, int nPoints) {
+  public void setUpPointsOn3dDomain(XfemElement e, int nPoints) {
 
   }
 

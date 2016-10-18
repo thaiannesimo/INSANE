@@ -954,7 +954,7 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
     kernelToIntegrateSijkl[1] = BemRegularIntegrator.SHAPE_KERNEL;
 
     BemIntegrator reg = new BemRegularIntegrator();
-    BemIntegrator nearW = new NearWeakly2DSemiAnalyticalTellesCE();
+    BemIntegrator nearW = new NearWeakly2DSemiAnalyticalTellesCe();
 
     reg.integrate(coefficientsMap, "sijkCoeffElemT", kernelToIntegrateSijk, eT, n0,
         problemDriver.getFundamentalSolution());
@@ -1119,8 +1119,8 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
     kernelToIntegrateSijkl[1] = BemRegularIntegrator.SHAPE_KERNEL;
 
     BemIntegrator rTQ = new BemRegularIntegrator();
-    BemIntegrator nearW = new NearWeakly2DSemiAnalyticalTellesCE();
-    BemIntegrator nearS = new NearStrongly2DSemiAnalyticalTellesCE();
+    BemIntegrator nearW = new NearWeakly2DSemiAnalyticalTellesCe();
+    BemIntegrator nearS = new NearStrongly2DSemiAnalyticalTellesCe();
 
     rTQ.integrate(coefficientsMap, "sijkCoeffElemT1", kernelToIntegrateSijk, eT1, n0,
         problemDriver.getFundamentalSolution());
@@ -1704,8 +1704,8 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
     BemIntegrator sTConst = new Strongly2DSemiAnalyticalConstElem();
     BemIntegrator sQLinear = new Strongly2D3DGaoDavies();
 
-    BemIntegrator nearW = new NearWeakly2DSemiAnalyticalTellesCE();
-    BemIntegrator nearS = new NearStrongly2DSemiAnalyticalTellesCE();
+    BemIntegrator nearW = new NearWeakly2DSemiAnalyticalTellesCe();
+    BemIntegrator nearS = new NearStrongly2DSemiAnalyticalTellesCe();
 
     BemIntegrator reg = new BemRegularIntegrator();
 

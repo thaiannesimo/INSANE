@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.load.FEMLoading;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
@@ -326,7 +326,7 @@ public class FEMLoadings {
     loadComb.add(loadCase);
     model.add(loadComb);
 
-    FEMLoading load = new FEMLoading();
+    FemLoading load = new FemLoading();
     load.setLabel("L1");
     model.add(load);
 

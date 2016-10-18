@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.femmodel.problemdriver.MfreeParametricSCNI;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.MfreeParametricScni;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -592,7 +592,7 @@ public class NodalIntegrationCell extends ParametricElement {
     meshFreeValues.put(Degeneration.SUPPORT_DOMAIN, degsd);
     meshFreeValues.put(Degeneration.SHAPE_FUNCTIONS, mfShape.getShapeFunction(xq, degsd, null));
     meshFreeValues.put(Degeneration.INTERNAL_VAR_OPERATOR,
-        ((MfreeParametricSCNI) this.getProblemDriver()).getInternalVariablesOperator(this));
+        ((MfreeParametricScni) this.getProblemDriver()).getInternalVariablesOperator(this));
     meshFreeValues.put(Degeneration.SHOULD_PERSIST, true);
     (this.getDegenerations().get(0)).setMeshFreeValues(meshFreeValues);
   }

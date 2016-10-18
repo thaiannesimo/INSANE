@@ -31,8 +31,8 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.CrackInterior;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemmodel.geometryentity.PiecewiseLinear;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -59,22 +59,22 @@ public class DiscontinuousFunction extends EnrichmentFunction {
   }
 
   @Override
-  public double evaluateYourSelfAt(XFEMElement e, IPoint3d p) {
+  public double evaluateYourSelfAt(XfemElement e, IPoint3d p) {
     // TODO Auto-generated method stub
     return 0;
   }
 
   @Override
-  public double evaluateYourSelfAt(XFEMElement e, Degeneration gp) {
+  public double evaluateYourSelfAt(XfemElement e, Degeneration gp) {
     // TODO Auto-generated method stub
     // Crack point and cracked surface normal vector
     double[] point = new double[3];
     double[] normal = new double[3];
     ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
     boolean foundNode = false;
-    XFEMElementNode node = null;
+    XfemElementNode node = null;
     while (nodes.hasNext() && !foundNode) {
-      node = (XFEMElementNode) nodes.next();
+      node = (XfemElementNode) nodes.next();
       if (node.getIsEnriched()) {
         foundNode = true;
       }
@@ -120,11 +120,11 @@ public class DiscontinuousFunction extends EnrichmentFunction {
   }
 
   @Override
-  public double evaluateYourSelfAt(XFEMElementNode n) {
+  public double evaluateYourSelfAt(XfemElementNode n) {
     // TODO Auto-generated method stub
     double[] point = new double[3];
     double[] normal = new double[3];
-    XFEMElementNode node = n;
+    XfemElementNode node = n;
     ListIterator<EnrichmentItem> enrichItems = node.getEnrichmentItemListOfNode().listIterator();
     while (enrichItems.hasNext()) {
       EnrichmentItem enrItem = (EnrichmentItem) enrichItems.next();
@@ -166,7 +166,7 @@ public class DiscontinuousFunction extends EnrichmentFunction {
   }
 
   @Override
-  public double evaluateYourSelfAt(XFEMElement e, XFEMElementNode n, Degeneration gp) {
+  public double evaluateYourSelfAt(XfemElement e, XfemElementNode n, Degeneration gp) {
     // TODO Auto-generated method stub
     int nodePosition = n.getPosition();
     double dgPosition;

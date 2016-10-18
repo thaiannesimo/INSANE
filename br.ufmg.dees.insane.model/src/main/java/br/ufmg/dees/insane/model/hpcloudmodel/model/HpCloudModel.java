@@ -34,9 +34,9 @@ import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.QuadrilateralCell;
 import br.ufmg.dees.insane.model.femmodel.element.TriangularCell;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementValue;
-import br.ufmg.dees.insane.model.femmodel.generalvalue.FEMValues;
+import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLineLoad;
-import br.ufmg.dees.insane.model.femmodel.load.FEMLoading;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -113,7 +113,7 @@ public class HpCloudModel extends MfreeModel {
   private int mfCrack;
 
   /** This MfreeModel's restraints list. */
-  private final ArrayList<FEMValues> restraints = new ArrayList<FEMValues>();
+  private final ArrayList<FemValues> restraints = new ArrayList<FemValues>();
 
   /**
    * The key for essential boundaries conditions, like prescribed displacements.
@@ -883,13 +883,13 @@ public class HpCloudModel extends MfreeModel {
    * 
    * @param a The Values to be added to the Values list.
    */
-  public void add(FEMValues a) {
+  public void add(FemValues a) {
     if (restraints.isEmpty()) {
       restraints.add(a);
       return;
     } else {
-      FEMValues lc;
-      ListIterator<FEMValues> lcs = restraints.listIterator();
+      FemValues lc;
+      ListIterator<FemValues> lcs = restraints.listIterator();
       while (lcs.hasNext()) {
         lc = lcs.next();
         if (!lc.getLabel().equals(a.getLabel())) {
@@ -1020,7 +1020,7 @@ public class HpCloudModel extends MfreeModel {
     ArrayList<MfreeNode> mfNodes = this.getMfreeNodesList();
     ArrayList<ElementLineLoad> elementLoads = new ArrayList<ElementLineLoad>();
     ArrayList<Integer> intOrders = new ArrayList<Integer>();
-    FEMLoading load = this.getLoadingList().get(0);
+    FemLoading load = this.getLoadingList().get(0);
 
     for (int j = 0; j < mfNodes.size(); ++j) {
       for (int i = 0; i < natElm.size(); ++i) {

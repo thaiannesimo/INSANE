@@ -41,7 +41,7 @@ import java.io.Serializable;
  * @see model.discrete.element.FrameElement
  */
 
-public class LinearCubic1DCart extends CCSUnidimensional implements Serializable {
+public class LinearCubic1DCart extends CcsUnidimensional implements Serializable {
 
   private static final long serialVersionUID = 1L;
 

@@ -39,8 +39,8 @@ import br.ufmg.dees.insane.model.xfemmodel.geometrydescription.GeometryDescripti
 import br.ufmg.dees.insane.model.xfemmodel.geometryentity.GeometryEntity;
 import br.ufmg.dees.insane.model.xfemmodel.phenomenadetector.CohesiveCrackPropagation;
 import br.ufmg.dees.insane.model.xfemmodel.phenomenadetector.PhenomenaDetector;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -59,7 +59,7 @@ public class XFemModel extends FemModel {
   private GeometryDescription geoDescription;
   private List<EnrichmentItem> enrichmentitemList = new ArrayList<EnrichmentItem>();
   private List<EnrichmentFunction> enrichmentfunctionList = new ArrayList<EnrichmentFunction>();
-  private List<XFEMElementNode> enrichedNodesList = new ArrayList<XFEMElementNode>();
+  private List<XfemElementNode> enrichedNodesList = new ArrayList<XfemElementNode>();
   private CrackGrowthDirectionLaw directionLaw;
   private CrackGrowthIncrementLaw incrementLaw;
   private PhenomenaDetector crackPropagation;
@@ -315,7 +315,7 @@ public class XFemModel extends FemModel {
   public void treatMeshGeoInteractionPhase1() throws Exception {
     ListIterator<Element> elms = this.getElementsList().listIterator();
     while (elms.hasNext()) {
-      XFEMElement e = (XFEMElement) elms.next();
+      XfemElement e = (XfemElement) elms.next();
       e.treatGeoMeshInteraction(this.getEnrichmentItemList(), this);
     }
   }
@@ -381,7 +381,7 @@ public class XFemModel extends FemModel {
   public void terminate() throws Exception {
     ListIterator<Element> elements = this.getElementsList().listIterator();
     while (elements.hasNext()) {
-      XFEMElement element = (XFEMElement) elements.next();
+      XfemElement element = (XfemElement) elements.next();
       element.reinitializeStateOfElement();
     }
 
@@ -389,7 +389,7 @@ public class XFemModel extends FemModel {
 
       CohesiveCrackPropagation crackPropagation = (CohesiveCrackPropagation) this.getCrackPropagation();
 
-      XFEMElement currentTipElm = null;
+      XfemElement currentTipElm = null;
       ListIterator<EnrichmentItem> enrItems = this.getEnrichmentItemList().listIterator();
       while (enrItems.hasNext()) {
         EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
@@ -468,9 +468,9 @@ public class XFemModel extends FemModel {
     if (!this.getEnrichedNodesList().isEmpty()) {
       System.out.println();
       System.out.println("ENRICHED NODES LIST");
-      ListIterator<XFEMElementNode> nds = this.getEnrichedNodesList().listIterator();
+      ListIterator<XfemElementNode> nds = this.getEnrichedNodesList().listIterator();
       while (nds.hasNext()) {
-        XFEMElementNode nd = (XFEMElementNode) nds.next();
+        XfemElementNode nd = (XfemElementNode) nds.next();
         System.out.print(" " + nd.getNode().getLabel());
       }
       System.out.println();
@@ -478,7 +478,7 @@ public class XFemModel extends FemModel {
       System.out.println("ENRICHED ELEMENT LIST");
       ListIterator<Element> elms = this.getElementsList().listIterator();
       while (elms.hasNext()) {
-        XFEMElement el = (XFEMElement) elms.next();
+        XfemElement el = (XfemElement) elms.next();
         if (el.isEnriched()) {
           System.out.print(" " + el.getLabel());
         }
@@ -488,7 +488,7 @@ public class XFemModel extends FemModel {
       System.out.println("OMEGA + ELEMENT LIST");
       elms = this.getElementsList().listIterator();
       while (elms.hasNext()) {
-        XFEMElement el = (XFEMElement) elms.next();
+        XfemElement el = (XfemElement) elms.next();
         if (el.isOmegaPositive()) {
           System.out.print(" " + el.getLabel());
         }
@@ -498,7 +498,7 @@ public class XFemModel extends FemModel {
       System.out.println("COHESIVE CRACK ON EDGE - ELEMENT LIST");
       elms = this.getElementsList().listIterator();
       while (elms.hasNext()) {
-        XFEMElement el = (XFEMElement) elms.next();
+        XfemElement el = (XfemElement) elms.next();
         if (el.isCohesiveCrackOnEdge()) {
           System.out.print(" " + el.getLabel());
         }
@@ -508,7 +508,7 @@ public class XFemModel extends FemModel {
       System.out.println("COHESIVE CRACK ON NODE - ELEMENT LIST");
       elms = this.getElementsList().listIterator();
       while (elms.hasNext()) {
-        XFEMElement el = (XFEMElement) elms.next();
+        XfemElement el = (XfemElement) elms.next();
         if (el.isCohesiveCrackOnNode()) {
           System.out.print(" " + el.getLabel());
         }
@@ -524,7 +524,7 @@ public class XFemModel extends FemModel {
   /**
    * @param enrichedNodesList The enrichedNodesList to set.
    */
-  public void setEnrichedNodesList(List<XFEMElementNode> enrichedNodesList) {
+  public void setEnrichedNodesList(List<XfemElementNode> enrichedNodesList) {
     this.enrichedNodesList = enrichedNodesList;
   }
 
@@ -534,7 +534,7 @@ public class XFemModel extends FemModel {
    * 
    * @param enrichedNode The enriched node to set.
    */
-  public void setEnrichedNodesList(XFEMElementNode enrichedNode) {
+  public void setEnrichedNodesList(XfemElementNode enrichedNode) {
     if (!(this.enrichedNodesList.contains(enrichedNode))) {
       this.enrichedNodesList.add(enrichedNode);
     }
@@ -543,7 +543,7 @@ public class XFemModel extends FemModel {
   /**
    * @return Returns the enrichedNodesList.
    */
-  public List<XFEMElementNode> getEnrichedNodesList() {
+  public List<XfemElementNode> getEnrichedNodesList() {
     return enrichedNodesList;
   }
 
@@ -552,7 +552,7 @@ public class XFemModel extends FemModel {
    * 
    * @param aNode The provided XFEMElementNode.
    */
-  public void removeNodeFromEnrichedNodesList(XFEMElementNode aNode) {
+  public void removeNodeFromEnrichedNodesList(XfemElementNode aNode) {
     while (this.enrichedNodesList.contains(aNode)) {
       this.enrichedNodesList.remove(aNode);
     }

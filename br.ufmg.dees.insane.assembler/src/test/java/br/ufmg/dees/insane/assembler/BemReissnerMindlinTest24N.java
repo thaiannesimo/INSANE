@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
-import br.ufmg.dees.insane.model.femmodel.load.FEMLoading;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.BL3;
@@ -312,7 +312,7 @@ public class BemReissnerMindlinTest24N extends TestCase {
 
     // ------------------------------------
 
-    FEMLoading load = new FEMLoading();
+    FemLoading load = new FemLoading();
     load.setLabel("L1");
 
     // ------------------------------------

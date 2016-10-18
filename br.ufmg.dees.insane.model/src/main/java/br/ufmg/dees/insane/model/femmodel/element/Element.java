@@ -60,7 +60,7 @@ import br.ufmg.dees.insane.model.hpcloudmodel.hpquadrilateralcell.HpQuadrilatera
 import br.ufmg.dees.insane.model.hpcloudmodel.shape.HpCloudEnrichedShape;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElementT6;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElementT6;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -1894,7 +1894,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
     }
 
     if (s.equals("ParametricElement.XFEMElement.XFEMTriangular.XFEMElementT6")) {
-      return new XFEMElementT6();
+      return new XfemElementT6();
     }
 
     if (s.equals("ParametricElement.NodalIntegrationCell")) {
