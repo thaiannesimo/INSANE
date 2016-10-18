@@ -40,23 +40,23 @@ import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.Rot
  *         & Penna, Samuel.
  * @since 2 June 2009
  */
-public class SetPerspectiveSWCommand implements Command {
+public class SetPerspectiveSeCommand implements Command {
 
   private InternalInterface parent;
 
   /**
-   * Sets two rotations (angle x: 45, angle y: 35).
+   * Sets two rotations (angle x: -45, angle y: 35).
    * 
    * @param parent The parent InternalInterface
    */
-  public SetPerspectiveSWCommand(InternalInterface parent) {
+  public SetPerspectiveSeCommand(InternalInterface parent) {
     this.parent = parent;
   }
 
   /**
    * The Constructor method for this class.
    */
-  public SetPerspectiveSWCommand() {
+  public SetPerspectiveSeCommand() {
 
   }
 
@@ -67,7 +67,7 @@ public class SetPerspectiveSWCommand implements Command {
     ((IView) parent.getView()).getViewState().getGeoTransform().clearTransformation();
     ((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(new Axonometric(0, 0));
 
-    RotationInX rotation1 = new RotationInX(45);
+    RotationInX rotation1 = new RotationInX(-45);
     RotationInY rotation2 = new RotationInY(35);
     ((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(rotation1);
     ((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(rotation2);

@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.ThreePanelsTableLLR;
+import br.ufmg.dees.insane.commons.view.ThreePanelsTableLlr;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
@@ -75,7 +75,7 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
   private ArrayList<String> loadCasesNames;
   private Combinable combinable;
   private LoadCaseDialog dialog;
-  private ThreePanelsTableLLR table;
+  private ThreePanelsTableLlr table;
   private InternalInterface intFrame;
 
   /**
@@ -207,8 +207,8 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
             loadCases.add(bundle2.getString("dlgCNLANoLoadCasesToShow"));
           }
 
-          table = new ThreePanelsTableLLR(dialog.getPanelLoadCases(), loadings, loadCases,
-              ThreePanelsTableLLR.COMPONENT_JTEXTFIELD);
+          table = new ThreePanelsTableLlr(dialog.getPanelLoadCases(), loadings, loadCases,
+              ThreePanelsTableLlr.COMPONENT_JTEXTFIELD);
           table.setHeader(bundle2.getString("loading"), bundle2.getString("loadCase"),
               bundle2.getString("dlgCNLAScaleFactor"));
           table.setColors(Color.BLACK, Color.GREEN);
@@ -348,7 +348,7 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
   /**
    * @return the ThreePanelsTableLLR
    */
-  public ThreePanelsTableLLR getTable() {
+  public ThreePanelsTableLlr getTable() {
     return table;
   }
 

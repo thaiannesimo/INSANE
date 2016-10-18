@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.commons.command;
 
-import br.ufmg.dees.insane.commons.dialogs.DrawBuildedUpTrussDialog;
+import br.ufmg.dees.insane.commons.dialogs.DrawBuiltUpTrussDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
@@ -39,7 +39,7 @@ public class DrawBuildedUpTrussCommand implements Command {
   private InternalInterface intFrame;
   private InsaneInterface frame;
   private boolean owner = false;
-  private DrawBuildedUpTrussDialog dlg;
+  private DrawBuiltUpTrussDialog dlg;
 
   /**
    * @param parent the parent internal interface
@@ -63,9 +63,9 @@ public class DrawBuildedUpTrussCommand implements Command {
    */
   public void execute() {
     if (!owner) {
-      this.dlg = new DrawBuildedUpTrussDialog(intFrame, false);
+      this.dlg = new DrawBuiltUpTrussDialog(intFrame, false);
     } else {
-      this.dlg = new DrawBuildedUpTrussDialog(frame, false);
+      this.dlg = new DrawBuiltUpTrussDialog(frame, false);
     }
   }
 
@@ -85,7 +85,7 @@ public class DrawBuildedUpTrussCommand implements Command {
   /**
    * @return dlg
    */
-  public DrawBuildedUpTrussDialog getDlg() {
+  public DrawBuiltUpTrussDialog getDlg() {
     return dlg;
   }
 

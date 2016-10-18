@@ -30,33 +30,34 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.Matrix4f;
 import br.ufmg.dees.insane.geometry.geometrictransformations.projections.Axonometric;
+import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.RotationInY;
 
-import javax.swing.JInternalFrame;
-
 /**
- * This is a class to set the view plan to the YZ plan (adapted for OpenGL).
+ * This class is used to apply a geometric transformation over the elements.
  * 
- * @author Carlos Belem, Samuel Penna, Roque Pitangueira
+ * @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque
+ *         & Penna, Samuel.
  * @since 2 June 2009
  */
-public class SetPlanYZCommand implements Command {
+public class SetPerspectiveSwCommand implements Command {
 
   private InternalInterface parent;
 
   /**
-   * The constructor.
+   * Sets two rotations (angle x: 45, angle y: 35).
    * 
-   * @param parent The JFrame parent.
+   * @param parent The parent InternalInterface
    */
-  public SetPlanYZCommand(JInternalFrame parent) {
-    this.parent = (InternalInterface) parent;
+  public SetPerspectiveSwCommand(InternalInterface parent) {
+    this.parent = parent;
   }
 
   /**
-   * The default constructor.
+   * The Constructor method for this class.
    */
-  public SetPlanYZCommand() {
+  public SetPerspectiveSwCommand() {
+
   }
 
   /**
@@ -66,8 +67,10 @@ public class SetPlanYZCommand implements Command {
     ((IView) parent.getView()).getViewState().getGeoTransform().clearTransformation();
     ((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(new Axonometric(0, 0));
 
-    RotationInY rotation1 = new RotationInY(90);
+    RotationInX rotation1 = new RotationInX(45);
+    RotationInY rotation2 = new RotationInY(35);
     ((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(rotation1);
+    ((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(rotation2);
 
     Matrix4f thisRot = new Matrix4f(((IView) parent.getView()).getViewState().getGeoTransform().getMatrix());
     ((IView) parent.getView()).getDrawingArea().setThisRot(thisRot);
@@ -87,18 +90,18 @@ public class SetPlanYZCommand implements Command {
   }
 
   /**
-   * Gets the parent InternalInterface of the command.
+   * The method return the getParent.
    * 
-   * @return return the parent InternalInterface of the command
+   * @return the parent
    */
   public InternalInterface getParent() {
     return parent;
   }
 
   /**
-   * Sets the parent InternalInterface of the command.
+   * The method sets the InternalInterface.
    * 
-   * @param parent The parent InternalInterface to be set
+   * @param parent the parent to set
    */
   public void setParent(InternalInterface parent) {
     this.parent = parent;

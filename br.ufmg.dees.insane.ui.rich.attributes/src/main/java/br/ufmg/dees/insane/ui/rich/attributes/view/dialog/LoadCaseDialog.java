@@ -27,8 +27,8 @@
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.ThreePanelsTableLLR;
-import br.ufmg.dees.insane.commons.view.ThreePanelsTableLRR;
+import br.ufmg.dees.insane.commons.view.ThreePanelsTableLlr;
+import br.ufmg.dees.insane.commons.view.ThreePanelsTableLrr;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateNewLoadingAndLoadCaseCommand;
@@ -74,7 +74,7 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
   private ResourceBundle bundle2;
   private final int w;
   private Combinable combinable;
-  private ThreePanelsTableLLR tableLoadCases;
+  private ThreePanelsTableLlr tableLoadCases;
   private JPanel panelLoadCases;
 
   /**
@@ -172,8 +172,8 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
         loadings.add("No loadings to show!");
       }
 
-      tableLoadCases = new ThreePanelsTableLLR(panelLoadCases, loadings, loadCases,
-          ThreePanelsTableLRR.COMPONENT_JTEXTFIELD);
+      tableLoadCases = new ThreePanelsTableLlr(panelLoadCases, loadings, loadCases,
+          ThreePanelsTableLrr.COMPONENT_JTEXTFIELD);
       tableLoadCases.setHeader(bundle2.getString("loading"), bundle2.getString("loadCase"),
           bundle2.getString("dlgLCScaleFactor"));
       tableLoadCases.setColors(Color.BLACK, Color.GREEN);
@@ -217,7 +217,7 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
         for (int i = 0; i < loadCases.size(); i++) {
           loadCases.get(i).setScalarFunction(new ConstantFunction());
           loadCases.get(i).getScalarFunction()
-              .setAmplitude(Double.parseDouble("" + ((ThreePanelsTableLLR) tableLoadCases).getComponentValue(i)));
+              .setAmplitude(Double.parseDouble("" + ((ThreePanelsTableLlr) tableLoadCases).getComponentValue(i)));
           loadCases.get(i).getScalarFunction()
               .setLabel("Function-" + loadCases.get(i).getScalarFunction().getAmplitude()); // REVISÃO:
                                                                                             // "Function-"

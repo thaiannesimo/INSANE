@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.ui.rich.full;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.dialogs.DrawBuildedUpFrameDialog;
+import br.ufmg.dees.insane.commons.dialogs.DrawBuiltUpFrameDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
@@ -69,7 +69,7 @@ public class PlaneFrameCommand implements Command {
     Combinable comb = Combinable.getInstance("Framed Static Linear Analysis");
     comb.setAnalysisModel("PlaneFrame");
     intFrame.setCombinable(comb);
-    DrawBuildedUpFrameDialog dlg = new DrawBuildedUpFrameDialog(intFrame, false);
+    DrawBuiltUpFrameDialog dlg = new DrawBuiltUpFrameDialog(intFrame, false);
     dlg.setVisible(true);
   }
 

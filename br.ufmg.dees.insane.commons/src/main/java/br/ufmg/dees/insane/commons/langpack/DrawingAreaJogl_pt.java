@@ -36,7 +36,7 @@ import java.util.ListResourceBundle;
  * @author Carlos Henrique Belem Vilela
  * @since 19 March 09
  */
-public class DrawingAreaJOGL_pt extends ListResourceBundle {
+public class DrawingAreaJogl_pt extends ListResourceBundle {
 
   @Override
   protected Object[][] getContents() {

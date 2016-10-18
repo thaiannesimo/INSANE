@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.ThreePanelsTableLRR;
+import br.ufmg.dees.insane.commons.view.ThreePanelsTableLrr;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
@@ -89,7 +89,7 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
   private JTextField fieldLenght;
   private JTextField fieldDistA;
   private JTextField fieldDistB;
-  private ThreePanelsTableLRR tableLoads;
+  private ThreePanelsTableLrr tableLoads;
 
   private/* General */InternalInterfaceAttributes intFrame;
   private int w;
@@ -345,7 +345,7 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
         ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElementDistributedLoad.gif"));
     panelLoads.add(getImagePanel(img));
 
-    tableLoads = new ThreePanelsTableLRR(panelLoads, leftList, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD, 108);
+    tableLoads = new ThreePanelsTableLrr(panelLoads, leftList, ThreePanelsTableLrr.COMPONENT_JTEXTFIELD, 108);
     tableLoads.setHeader(bundle2.getString("loadDirection"), bundle2.getString("valueA"), bundle2.getString("valueB"));
     tableLoads.setColors(Color.BLACK, Color.GREEN);
     tableLoads.enable();

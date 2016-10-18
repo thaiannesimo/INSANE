@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
-import br.ufmg.dees.insane.commons.view.FourPanelsTableLLRR;
+import br.ufmg.dees.insane.commons.view.FourPanelsTableLlrr;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
@@ -76,7 +76,7 @@ public class CreateNewLoadingAndLoadCaseIncDialog extends JDialog implements Act
   private ArrayList<String> loadCasesNames;
   private Combinable combinable;
   private LoadCaseIncDialog dialog;
-  private FourPanelsTableLLRR table;
+  private FourPanelsTableLlrr table;
   private InternalInterface intFrame;
 
   /**
@@ -209,8 +209,8 @@ public class CreateNewLoadingAndLoadCaseIncDialog extends JDialog implements Act
             loadCases.add(bundle2.getString("dlgCNLANoLoadCasesToShow"));
           }
 
-          table = new FourPanelsTableLLRR(dialog.getPanelLoadCases(), loadings, loadCases,
-              FourPanelsTableLLRR.COMPONENT_JTEXTFIELD, FourPanelsTableLLRR.COMPONENT_JCHECKBOX);
+          table = new FourPanelsTableLlrr(dialog.getPanelLoadCases(), loadings, loadCases,
+              FourPanelsTableLlrr.COMPONENT_JTEXTFIELD, FourPanelsTableLlrr.COMPONENT_JCHECKBOX);
           table.setHeader(bundle2.getString("loading"), bundle2.getString("loadCase"),
               bundle2.getString("dlgCNLAScaleFactor"), "Incremental");
           table.setColors(Color.BLACK, Color.GREEN);
@@ -354,7 +354,7 @@ public class CreateNewLoadingAndLoadCaseIncDialog extends JDialog implements Act
   /**
    * @return the ThreePanelsTableLLR
    */
-  public FourPanelsTableLLRR getTable() {
+  public FourPanelsTableLlrr getTable() {
     return table;
   }
 

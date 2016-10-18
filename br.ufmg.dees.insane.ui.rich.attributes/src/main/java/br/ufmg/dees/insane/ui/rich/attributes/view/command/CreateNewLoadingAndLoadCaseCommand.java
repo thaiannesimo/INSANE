@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.ThreePanelsTableLLR;
+import br.ufmg.dees.insane.commons.view.ThreePanelsTableLlr;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.CreateNewLoadingAndLoadCaseDialog;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.CreateNewLoadingAndLoadCaseIncDialog;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.LoadCaseDialog;
@@ -91,7 +91,7 @@ public class CreateNewLoadingAndLoadCaseCommand implements Command {
   /**
    * @return the ThreePanelsTableLLR
    */
-  public ThreePanelsTableLLR getTable() {
+  public ThreePanelsTableLlr getTable() {
     return dlg.getTable();
   }
 }

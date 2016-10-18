@@ -41,7 +41,7 @@ import javax.swing.JComponent;
  * @author Flavio Fonseca, Roque Pitangueira
  * @since January 2004
  */
-public class ImageDA extends JComponent {
+public class ImageDa extends JComponent {
 
   private static final long serialVersionUID = 1L;
 
@@ -53,7 +53,7 @@ public class ImageDA extends JComponent {
    * 
    * @param url url
    */
-  public ImageDA(URL url) {
+  public ImageDa(URL url) {
     image = Toolkit.getDefaultToolkit().getImage(url);
   }
 
@@ -62,7 +62,7 @@ public class ImageDA extends JComponent {
    * 
    * @param s string
    */
-  public ImageDA(String s) {
+  public ImageDa(String s) {
     image = Toolkit.getDefaultToolkit().getImage(s);
   }
 

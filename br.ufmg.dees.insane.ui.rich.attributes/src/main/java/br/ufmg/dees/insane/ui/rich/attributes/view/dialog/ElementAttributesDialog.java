@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.ThreePanelsTableLRR;
+import br.ufmg.dees.insane.commons.view.ThreePanelsTableLrr;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
@@ -96,9 +96,9 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
   private JButton btnModifyRelease;
 
   private TwoPanelsTable tableTemperature;
-  private ThreePanelsTableLRR tableReleases;
-  private ThreePanelsTableLRR tablePreStrains;
-  private ThreePanelsTableLRR tableIniEq;
+  private ThreePanelsTableLrr tableReleases;
+  private ThreePanelsTableLrr tablePreStrains;
+  private ThreePanelsTableLrr tableIniEq;
 
   private JComboBox<String> comboCS;
   private JComboBox<String> loadingsTemp;
@@ -422,7 +422,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
     ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Release.gif"));
     panelReleases.add(getImagePanel(img));
 
-    tableReleases = new ThreePanelsTableLRR(panelReleases, leftList, ThreePanelsTableLRR.COMPONENT_JCHECKBOX, 133);
+    tableReleases = new ThreePanelsTableLrr(panelReleases, leftList, ThreePanelsTableLrr.COMPONENT_JCHECKBOX, 133);
     tableReleases.setHeader(bundle2.getString("dlgElementAttReleaseDirection"), bundle2.getString("valueI"),
         bundle2.getString("valueF"));
     tableReleases.setColors(Color.BLACK, Color.GREEN);
@@ -501,7 +501,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
     ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PreStrains100-NOVO2.gif"));
     panelPreStrains.add(getImagePanel(img));
 
-    tablePreStrains = new ThreePanelsTableLRR(panelPreStrains, leftList, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD, 133);
+    tablePreStrains = new ThreePanelsTableLrr(panelPreStrains, leftList, ThreePanelsTableLrr.COMPONENT_JTEXTFIELD, 133);
     tablePreStrains.setHeader(bundle2.getString("dlgElementAttPreStrainDirection"), bundle2.getString("valueI"),
         bundle2.getString("valueF"));
     tablePreStrains.setColors(Color.BLACK, Color.GREEN);
@@ -586,7 +586,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
     ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EqNodalLoads.gif"));
     panelIniEq.add(getImagePanel(img));
 
-    tableIniEq = new ThreePanelsTableLRR(panelIniEq, leftList, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD, 133);
+    tableIniEq = new ThreePanelsTableLrr(panelIniEq, leftList, ThreePanelsTableLrr.COMPONENT_JTEXTFIELD, 133);
     tableIniEq.setHeader(bundle2.getString("dlgElementAttInitialEquivalentLoads"), bundle2.getString("valueI"),
         bundle2.getString("valueF"));
     tableIniEq.setColors(Color.BLACK, Color.GREEN);

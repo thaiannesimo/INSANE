@@ -30,16 +30,17 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.Matrix4f;
 import br.ufmg.dees.insane.geometry.geometrictransformations.projections.Axonometric;
+import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.RotationInY;
 
 import javax.swing.JInternalFrame;
 
 /**
- * This is a class to set the view plan to the XY plan (adapted for OpenGL).
+ * This is a class to set the view plan to the YZ plan (adapted for OpenGL).
  * 
  * @author Carlos Belem, Samuel Penna, Roque Pitangueira
  * @since 2 June 2009
  */
-public class SetPlanXYCommand implements Command {
+public class SetPlanYzCommand implements Command {
 
   private InternalInterface parent;
 
@@ -48,15 +49,14 @@ public class SetPlanXYCommand implements Command {
    * 
    * @param parent The JFrame parent.
    */
-  public SetPlanXYCommand(JInternalFrame parent) {
+  public SetPlanYzCommand(JInternalFrame parent) {
     this.parent = (InternalInterface) parent;
   }
 
   /**
    * The default constructor.
    */
-  public SetPlanXYCommand() {
-
+  public SetPlanYzCommand() {
   }
 
   /**
@@ -64,7 +64,10 @@ public class SetPlanXYCommand implements Command {
    */
   public void execute() {
     ((IView) parent.getView()).getViewState().getGeoTransform().clearTransformation();
-    ((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(new Axonometric(0.0, 0.0));
+    ((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(new Axonometric(0, 0));
+
+    RotationInY rotation1 = new RotationInY(90);
+    ((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(rotation1);
 
     Matrix4f thisRot = new Matrix4f(((IView) parent.getView()).getViewState().getGeoTransform().getMatrix());
     ((IView) parent.getView()).getDrawingArea().setThisRot(thisRot);

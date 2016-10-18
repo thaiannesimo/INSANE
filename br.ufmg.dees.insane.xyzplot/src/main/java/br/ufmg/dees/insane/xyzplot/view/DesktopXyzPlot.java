@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.xyzplot.view;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.view.ImageDA;
+import br.ufmg.dees.insane.commons.view.ImageDa;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -174,7 +174,7 @@ public class DesktopXyzPlot extends JFrame implements ActionListener {
   public void setInitialInterface() {
 
     desktop.removeAll();
-    desktop.add(new ImageDA(ClassLoader.getSystemResource("images/Insane.jpg")),
+    desktop.add(new ImageDa(ClassLoader.getSystemResource("images/Insane.jpg")),
         BorderLayout.CENTER);
     desktop.setBackground(Color.GRAY);
     desktop.repaint();

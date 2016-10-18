@@ -65,7 +65,7 @@ import javax.swing.border.TitledBorder;
  * @author Silveira, Marco Tulio
  * @since 15 February 2011
  */
-public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener {
+public class DrawBuiltUpBeamDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // labels
@@ -126,7 +126,7 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener {
    * @param parent the parent
    * @param modal the modal
    */
-  public DrawBuildedUpBeamDialog(InternalInterface parent, boolean modal) {
+  public DrawBuiltUpBeamDialog(InternalInterface parent, boolean modal) {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
@@ -145,7 +145,7 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener {
    * @param parent the InsaneInterface
    * @param modal the modal
    */
-  public DrawBuildedUpBeamDialog(InsaneInterface parent, boolean modal) {
+  public DrawBuiltUpBeamDialog(InsaneInterface parent, boolean modal) {
     this.owner = true;
     this.frame = parent;
     this.intFrame = this.frame.getActiveInternalFrame();

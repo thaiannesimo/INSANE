@@ -69,7 +69,7 @@ import javax.swing.border.TitledBorder;
  * @author Vilela, Carlos Henrique Belem
  * @since 19 nov 2008
  */
-public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener {
+public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // labels
@@ -138,7 +138,7 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
    * @param parent the parent
    * @param modal the modal
    */
-  public DrawBuildedUpTrussDialog(InternalInterface parent, boolean modal) {
+  public DrawBuiltUpTrussDialog(InternalInterface parent, boolean modal) {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
@@ -158,7 +158,7 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
    * @param parent the InsaneInterface
    * @param modal the modal
    */
-  public DrawBuildedUpTrussDialog(InsaneInterface parent, boolean modal) {
+  public DrawBuiltUpTrussDialog(InsaneInterface parent, boolean modal) {
     this.owner = true;
     this.frame = parent;
     this.intFrame = this.frame.getActiveInternalFrame();

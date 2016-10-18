@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
-import br.ufmg.dees.insane.commons.view.FourPanelsTableLLRR;
+import br.ufmg.dees.insane.commons.view.FourPanelsTableLlrr;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
@@ -73,7 +73,7 @@ public class LoadCaseIncDialog extends JDialog implements ActionListener {
   private ResourceBundle bundle2;
   private final int w;
   private Combinable combinable;
-  private FourPanelsTableLLRR tableLoadCases;
+  private FourPanelsTableLlrr tableLoadCases;
   private JPanel panelLoadCases;
 
   /**
@@ -171,8 +171,8 @@ public class LoadCaseIncDialog extends JDialog implements ActionListener {
         loadings.add("No loadings to show!");
       }
 
-      tableLoadCases = new FourPanelsTableLLRR(panelLoadCases, loadings, loadCases,
-          FourPanelsTableLLRR.COMPONENT_JTEXTFIELD, FourPanelsTableLLRR.COMPONENT_JCHECKBOX);
+      tableLoadCases = new FourPanelsTableLlrr(panelLoadCases, loadings, loadCases,
+          FourPanelsTableLlrr.COMPONENT_JTEXTFIELD, FourPanelsTableLlrr.COMPONENT_JCHECKBOX);
       tableLoadCases.setHeader(bundle2.getString("loading"), bundle2.getString("loadCase"),
           bundle2.getString("dlgLCScaleFactor"), "Incremental");
       tableLoadCases.setColors(Color.BLACK, Color.GREEN);
@@ -219,13 +219,13 @@ public class LoadCaseIncDialog extends JDialog implements ActionListener {
         for (int i = 0; i < loadCases.size(); i++) {
           loadCases.get(i).setScalarFunction(new ConstantFunction());
           loadCases.get(i).getScalarFunction()
-              .setAmplitude(Double.parseDouble("" + ((FourPanelsTableLLRR) tableLoadCases).getComponentValueCol1(i)));
+              .setAmplitude(Double.parseDouble("" + ((FourPanelsTableLlrr) tableLoadCases).getComponentValueCol1(i)));
           loadCases.get(i).getScalarFunction()
               .setLabel("Function-" + loadCases.get(i).getScalarFunction().getAmplitude()); // REVISÃO:
                                                                                             // "Function-"
                                                                                             // +
                                                                                             // loadCases.get(i).getScalarFunction().getAmplitude()
-          loadCases.get(i).setIsIncremental((Boolean) ((FourPanelsTableLLRR) tableLoadCases).getComponentValueCol2(i));
+          loadCases.get(i).setIsIncremental((Boolean) ((FourPanelsTableLlrr) tableLoadCases).getComponentValueCol2(i));
         }
         dispose();
       }

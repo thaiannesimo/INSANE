@@ -47,9 +47,9 @@ import javax.swing.SwingConstants;
  * 
  * @author Samuel Silva Penna & Carlos Henrique Belem Vilela & Debora Coelho
  *         Cordeiro
- * @since 30 July 2010
+ * @since 12 November 2009
  */
-public class FourPanelsTableLLRR extends Container {
+public class ThreePanelsTableLlr extends Container {
 
   private static final long serialVersionUID = 1L;
 
@@ -62,25 +62,21 @@ public class FourPanelsTableLLRR extends Container {
   private JPanel jPanel2;
   private JPanel jPanel3;
   private JPanel jPanel4;
-  private JPanel jPanel5;
 
   private JScrollPane jScrollPane;
 
   private ArrayList<JComponent> listL1;
   private ArrayList<JComponent> listL2;
-  private ArrayList<JComponent> listR1;
-  private ArrayList<JComponent> listR2;
+  private ArrayList<JComponent> listR;
 
   private ArrayList<String> list1;
   private ArrayList<String> list2;
-  private int compType1;
-  private int compType2;
+  private int compType;
   private Color foreground;
 
   private String leftHeader1;
   private String leftHeader2;
-  private String rightHeader1;
-  private String rightHeader2;
+  private String rightHeader;
 
   private static Color headerColor = new Color(200, 200, 200);
   private static Dimension dimComp = new Dimension(170, 25);
@@ -92,17 +88,14 @@ public class FourPanelsTableLLRR extends Container {
    * @param parent the table container of the dialog
    * @param leftList1 the list of labels of the left panel 1
    * @param leftList2 the list of labels of the left panel 2
-   * @param compType1 the type of component to the right panel
-   * @param compType2 the type of component to the right panel
+   * @param compType the type of component to the right panel
    */
-  public FourPanelsTableLLRR(JComponent parent, ArrayList<String> leftList1, ArrayList<String> leftList2, int compType1,
-      int compType2) {
+  public ThreePanelsTableLlr(JComponent parent, ArrayList<String> leftList1, ArrayList<String> leftList2,
+      int compType) {
     this.parent = parent;
     this.list1 = leftList1;
     this.list2 = leftList2;
-    this.compType1 = compType1;
-    this.compType2 = compType2;
-
+    this.compType = compType;
     this.foreground = Color.GREEN;
   }
 
@@ -115,8 +108,6 @@ public class FourPanelsTableLLRR extends Container {
     jPanel2 = new JPanel();
     jPanel3 = new JPanel();
     jPanel4 = new JPanel();
-    jPanel5 = new JPanel();
-
   }
 
   /**
@@ -135,32 +126,21 @@ public class FourPanelsTableLLRR extends Container {
     jPanel3.setLayout(new BoxLayout(jPanel3, BoxLayout.PAGE_AXIS));
 
     jPanel4.setBorder(BorderFactory.createLineBorder(Color.GRAY));
-    if (compType1 == COMPONENT_JCHECKBOX) {
+    if (compType == COMPONENT_JCHECKBOX) {
       jPanel4.setLayout(null);
-    } else if (compType1 == COMPONENT_JTEXTFIELD) {
+    } else if (compType == COMPONENT_JTEXTFIELD) {
       jPanel4.setLayout(new BoxLayout(jPanel4, BoxLayout.PAGE_AXIS));
-    }
-
-    jPanel5.setBorder(BorderFactory.createLineBorder(Color.GRAY));
-    if (compType2 == COMPONENT_JCHECKBOX) {
-      jPanel5.setLayout(null);
-    } else if (compType2 == COMPONENT_JTEXTFIELD) {
-      jPanel5.setLayout(new BoxLayout(jPanel5, BoxLayout.PAGE_AXIS));
     }
 
     for (int i = 0; i < listL1.size(); i++) {
       jPanel2.add(listL1.get(i));
       jPanel3.add(listL2.get(i));
-      jPanel4.add(listR1.get(i));
-      jPanel5.add(listR2.get(i));
-
+      jPanel4.add(listR.get(i));
     }
 
     jPanel1.add(jPanel2);
     jPanel1.add(jPanel3);
     jPanel1.add(jPanel4);
-    jPanel1.add(jPanel5);
-
     jScrollPane.setViewportView(jPanel1);
 
     parent.add(jScrollPane);
@@ -171,14 +151,12 @@ public class FourPanelsTableLLRR extends Container {
    * 
    * @param leftHeader1 the left table 1 header
    * @param leftHeader2 the left table 2 header
-   * @param rightHeader1 the right table header
-   * @param rightHeader2 the right table header
+   * @param rightHeader the right table header
    */
-  public void setHeader(String leftHeader1, String leftHeader2, String rightHeader1, String rightHeader2) {
+  public void setHeader(String leftHeader1, String leftHeader2, String rightHeader) {
     this.leftHeader1 = leftHeader1;
     this.leftHeader2 = leftHeader2;
-    this.rightHeader1 = rightHeader1;
-    this.rightHeader2 = rightHeader2;
+    this.rightHeader = rightHeader;
 
     this.makeLists();
   }
@@ -248,7 +226,7 @@ public class FourPanelsTableLLRR extends Container {
     // the right side list
     ArrayList<JComponent> rightComp = new ArrayList<JComponent>();
 
-    JTextField headerR = new JTextField(rightHeader1);
+    JTextField headerR = new JTextField(rightHeader);
     headerR.setHorizontalAlignment(SwingConstants.CENTER);
     headerR.setBackground(headerColor);
     headerR.setForeground(Color.BLACK);
@@ -260,7 +238,7 @@ public class FourPanelsTableLLRR extends Container {
     headerR.setEditable(false);
     rightComp.add(headerR);
 
-    if (compType1 == COMPONENT_JCHECKBOX) {
+    if (compType == COMPONENT_JCHECKBOX) {
       for (int i = 0; i < list1.size(); i++) {
         JCheckBox comp = new JCheckBox();
         comp.setSize(dimComp);
@@ -271,7 +249,7 @@ public class FourPanelsTableLLRR extends Container {
         comp.setBounds(0, 31 + i * 25, dimComp.width, dimComp.height);
         rightComp.add(comp);
       }
-    } else if (compType1 == COMPONENT_JTEXTFIELD) {
+    } else if (compType == COMPONENT_JTEXTFIELD) {
       for (int i = 0; i < list1.size(); i++) {
         JTextField comp = new JTextField();
         comp.setSize(dimComp);
@@ -283,47 +261,7 @@ public class FourPanelsTableLLRR extends Container {
       }
     }
 
-    this.listR1 = rightComp;
-
-    // the right side list
-    ArrayList<JComponent> rightComp2 = new ArrayList<JComponent>();
-
-    JTextField headerR2 = new JTextField(rightHeader2);
-    headerR2.setHorizontalAlignment(SwingConstants.CENTER);
-    headerR2.setBackground(headerColor);
-    headerR2.setForeground(Color.BLACK);
-    headerR2.setSize(dimHeader);
-    headerR2.setMinimumSize(dimHeader);
-    headerR2.setMaximumSize(dimHeader);
-    headerR2.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
-    headerR2.setBounds(0, 0, dimHeader.width, dimHeader.height);
-    headerR2.setEditable(false);
-    rightComp2.add(headerR2);
-
-    if (compType2 == COMPONENT_JCHECKBOX) {
-      for (int i = 0; i < list1.size(); i++) {
-        JCheckBox comp = new JCheckBox();
-        comp.setSize(dimComp);
-        comp.setMinimumSize(dimComp);
-        comp.setMaximumSize(dimComp);
-        comp.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
-        ((JCheckBox) comp).setBorderPainted(true);
-        comp.setBounds(0, 31 + i * 25, dimComp.width, dimComp.height);
-        rightComp2.add(comp);
-      }
-    } else if (compType2 == COMPONENT_JTEXTFIELD) {
-      for (int i = 0; i < list1.size(); i++) {
-        JTextField comp = new JTextField();
-        comp.setSize(dimComp);
-        comp.setMinimumSize(dimComp);
-        comp.setMaximumSize(dimComp);
-        comp.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
-        comp.setBounds(0, 31 + i * 25, dimComp.width, dimComp.height);
-        rightComp2.add(comp);
-      }
-    }
-
-    this.listR2 = rightComp2;
+    this.listR = rightComp;
 
     this.init();
   }
@@ -344,11 +282,8 @@ public class FourPanelsTableLLRR extends Container {
       listL2.get(i).setBackground(background);
       listL2.get(i).setForeground(this.foreground);
 
-      listR1.get(i).setBackground(background);
-      listR1.get(i).setForeground(this.foreground);
-
-      listR2.get(i).setBackground(background);
-      listR2.get(i).setForeground(this.foreground);
+      listR.get(i).setBackground(background);
+      listR.get(i).setForeground(this.foreground);
     }
 
     jPanel2.setBackground(background);
@@ -359,9 +294,6 @@ public class FourPanelsTableLLRR extends Container {
 
     jPanel4.setBackground(background);
     jPanel4.setForeground(this.foreground);
-
-    jPanel5.setBackground(background);
-    jPanel5.setForeground(this.foreground);
   }
 
   /**
@@ -370,25 +302,11 @@ public class FourPanelsTableLLRR extends Container {
    * @param row the row number
    * @param value the value to set
    */
-  public void setComponentValueCol1(int row, Object value) {
-    if (compType1 == COMPONENT_JCHECKBOX) {
-      ((JCheckBox) listR1.get(row + 1)).setSelected((Boolean) value);
-    } else if (compType1 == COMPONENT_JTEXTFIELD) {
-      ((JTextField) listR1.get(row + 1)).setText("" + value);
-    }
-  }
-
-  /**
-   * A method to set a specific component state from the right panel.
-   * 
-   * @param row the row number
-   * @param value the value to set
-   */
-  public void setComponentValueCol2(int row, Object value) {
-    if (compType2 == COMPONENT_JCHECKBOX) {
-      ((JCheckBox) listR2.get(row + 1)).setSelected((Boolean) value);
-    } else if (compType2 == COMPONENT_JTEXTFIELD) {
-      ((JTextField) listR2.get(row + 1)).setText("" + value);
+  public void setComponentValue(int row, Object value) {
+    if (compType == COMPONENT_JCHECKBOX) {
+      ((JCheckBox) listR.get(row + 1)).setSelected((Boolean) value);
+    } else if (compType == COMPONENT_JTEXTFIELD) {
+      ((JTextField) listR.get(row + 1)).setText("" + value);
     }
   }
 
@@ -398,28 +316,12 @@ public class FourPanelsTableLLRR extends Container {
    * @param row the row number
    * @return the value of the component
    */
-  public Object getComponentValueCol1(int row) {
+  public Object getComponentValue(int row) {
     Object obj = null;
-    if (compType1 == COMPONENT_JCHECKBOX) {
-      obj = ((JCheckBox) listR1.get(row + 1)).isSelected();
-    } else if (compType1 == COMPONENT_JTEXTFIELD) {
-      obj = Double.parseDouble(((JTextField) listR1.get(row + 1)).getText());
-    }
-    return obj;
-  }
-
-  /**
-   * A method to get a specific component value from the right panel.
-   * 
-   * @param row the row number
-   * @return the value of the component
-   */
-  public Object getComponentValueCol2(int row) {
-    Object obj = null;
-    if (compType2 == COMPONENT_JCHECKBOX) {
-      obj = ((JCheckBox) listR2.get(row + 1)).isSelected();
-    } else if (compType2 == COMPONENT_JTEXTFIELD) {
-      obj = Double.parseDouble(((JTextField) listR2.get(row + 1)).getText());
+    if (compType == COMPONENT_JCHECKBOX) {
+      obj = ((JCheckBox) listR.get(row + 1)).isSelected();
+    } else if (compType == COMPONENT_JTEXTFIELD) {
+      obj = Double.parseDouble(((JTextField) listR.get(row + 1)).getText());
     }
     return obj;
   }
@@ -433,28 +335,22 @@ public class FourPanelsTableLLRR extends Container {
     for (int i = 1; i < listL1.size(); i++) {
       listL1.get(i).setEnabled(enabled);
       listL2.get(i).setEnabled(enabled);
-      listR1.get(i).setEnabled(enabled);
-      listR2.get(i).setEnabled(enabled);
+      listR.get(i).setEnabled(enabled);
 
       if (!enabled) {
         listL1.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
         listL2.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
-        listR1.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
-        listR2.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
+        listR.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
       } else {
         listL1.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
         listL2.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
-        listR1.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
-        listR2.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
-
+        listR.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
       }
     }
 
     jPanel1.repaint();
     jPanel2.repaint();
     jPanel3.repaint();
-    jPanel4.repaint();
-    jPanel5.repaint();
 
   }
 

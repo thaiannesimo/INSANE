@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.commons.command;
 
-import br.ufmg.dees.insane.commons.dialogs.DrawBuildedUpGridDialog;
+import br.ufmg.dees.insane.commons.dialogs.DrawBuiltUpGridDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
@@ -42,7 +42,7 @@ public class DrawBuildedUpGridCommand implements Command {
   private InternalInterface intFrame;
   private InsaneInterface frame;
   private boolean owner = false;
-  private DrawBuildedUpGridDialog dlg;
+  private DrawBuiltUpGridDialog dlg;
 
   /**
    * @param parent the parent internal interface
@@ -66,9 +66,9 @@ public class DrawBuildedUpGridCommand implements Command {
    */
   public void execute() {
     if (!owner) {
-      this.dlg = new DrawBuildedUpGridDialog(intFrame, false);
+      this.dlg = new DrawBuiltUpGridDialog(intFrame, false);
     } else {
-      this.dlg = new DrawBuildedUpGridDialog(frame, false);
+      this.dlg = new DrawBuiltUpGridDialog(frame, false);
     }
   }
 
@@ -88,7 +88,7 @@ public class DrawBuildedUpGridCommand implements Command {
   /**
    * @return dlg.
    */
-  public DrawBuildedUpGridDialog getDlg() {
+  public DrawBuiltUpGridDialog getDlg() {
     return dlg;
   }
 

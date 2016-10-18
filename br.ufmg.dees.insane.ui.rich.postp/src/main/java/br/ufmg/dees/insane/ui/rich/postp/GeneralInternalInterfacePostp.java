@@ -49,11 +49,11 @@ import br.ufmg.dees.insane.commons.command.SelectMouseCommand;
 import br.ufmg.dees.insane.commons.command.SelectWindowCommand;
 import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveCommand;
-import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
-import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommand;
-import br.ufmg.dees.insane.commons.command.SetPlanXYCommand;
-import br.ufmg.dees.insane.commons.command.SetPlanXZCommand;
-import br.ufmg.dees.insane.commons.command.SetPlanYZCommand;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSeCommand;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSwCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanXyCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanXzCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanYzCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationXCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationYCommand;
@@ -263,11 +263,11 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   private final Command lastZoomCmd = new LastZoomCommand(this);
   private final Command redrawCmd = new LimitsDialogCommand();
 
-  private final Command setPlanXYCmd = new SetPlanXYCommand();
-  private final Command setPlanXZCmd = new SetPlanXZCommand();
-  private final Command setPlanYZCmd = new SetPlanYZCommand();
-  private final Command setPerspectiveSECmd = new SetPerspectiveSECommand();
-  private final Command setPerspectiveSWCmd = new SetPerspectiveSWCommand();
+  private final Command setPlanXYCmd = new SetPlanXyCommand();
+  private final Command setPlanXZCmd = new SetPlanXzCommand();
+  private final Command setPlanYZCmd = new SetPlanYzCommand();
+  private final Command setPerspectiveSECmd = new SetPerspectiveSeCommand();
+  private final Command setPerspectiveSWCmd = new SetPerspectiveSwCommand();
   private final Command setPerspectiveCmd = new SetPerspectiveCommand();
   private final Command setRotationXCmd = new SetRotationXCommand();
   private final Command setRotationYCmd = new SetRotationYCommand();
@@ -1823,15 +1823,15 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     ((LimitsDialogCommand) this.redrawCmd)
         .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 
-    ((SetPlanXYCommand) this.setPlanXYCmd)
+    ((SetPlanXyCommand) this.setPlanXYCmd)
         .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((SetPlanXZCommand) this.setPlanXZCmd)
+    ((SetPlanXzCommand) this.setPlanXZCmd)
         .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((SetPlanYZCommand) this.setPlanYZCmd)
+    ((SetPlanYzCommand) this.setPlanYZCmd)
         .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((SetPerspectiveSECommand) this.setPerspectiveSECmd)
+    ((SetPerspectiveSeCommand) this.setPerspectiveSECmd)
         .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((SetPerspectiveSWCommand) this.setPerspectiveSWCmd)
+    ((SetPerspectiveSwCommand) this.setPerspectiveSWCmd)
         .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
     ((SetPerspectiveCommand) this.setPerspectiveCmd)
         .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
