@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.BuildFemModelCommand;
@@ -96,7 +96,7 @@ public class NewProcessorCommand implements Command {
         Model femModel = intFrame.getFemModel();
         Solution solution = intFrame.getSolution();
 
-        PersistenceAsXML persistence = new PersistenceAsXML();
+        PersistenceAsXml persistence = new PersistenceAsXml();
         persistence.setModel(femModel);
         persistence.setSolution(solution);
         persistence.init();
@@ -125,7 +125,7 @@ public class NewProcessorCommand implements Command {
   private void solver(FemModel femModel, Solution solution, FemAssembler femAssembler) {
     int nError = 0;
 
-    PersistenceAsXML pXML = new PersistenceAsXML();
+    PersistenceAsXml pXML = new PersistenceAsXml();
     pXML.setModel(femModel);
     pXML.setSolution(solution);
     String path = newdirPath.getAbsolutePath();

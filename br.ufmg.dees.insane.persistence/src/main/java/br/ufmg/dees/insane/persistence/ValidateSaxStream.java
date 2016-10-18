@@ -46,7 +46,7 @@ import javax.xml.validation.ValidatorHandler;
  *         http://java.sun.com/developer/EJTechTips/2005/tt1025.html
  * @since May 26, 2007
  */
-public class ValidateSAXStream {
+public class ValidateSaxStream {
 
   private final Schema compiledSchema;
 
@@ -56,7 +56,7 @@ public class ValidateSAXStream {
    * @param schema the schema
    * @throws SAXException A SAXException can be thrown
    */
-  public ValidateSAXStream(String schema) throws SAXException {
+  public ValidateSaxStream(String schema) throws SAXException {
     // SchemaFactory sf =
     // SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
     SchemaFactory sf = SchemaFactory.newInstance("http://www.w3.org/2001/XMLSchema");
@@ -70,7 +70,7 @@ public class ValidateSAXStream {
   public static String validateXml(String filename) {
     try {
       String s = "insane.xsd";
-      ValidateSAXStream vss = new ValidateSAXStream(s);
+      ValidateSaxStream vss = new ValidateSaxStream(s);
       vss.validateSAXStream(vss.getSAXReader(), filename);
       return "The Validation of " + filename + " is ok!";
     } catch (Exception ex) {
@@ -85,7 +85,7 @@ public class ValidateSAXStream {
   public static String validateXmlHEDS(String filename) {
     try {
       String s = "insaneHEDS.xsd";
-      ValidateSAXStream vss = new ValidateSAXStream(s);
+      ValidateSaxStream vss = new ValidateSaxStream(s);
       vss.validateSAXStream(vss.getSAXReader(), filename);
       return "The Validation of " + filename + " is ok!";
     } catch (Exception ex) {

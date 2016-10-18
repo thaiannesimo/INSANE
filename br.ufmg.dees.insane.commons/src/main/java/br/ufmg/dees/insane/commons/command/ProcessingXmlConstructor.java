@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.commons.dialogs.XmlDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.persistence.HEDSPersistence;
+import br.ufmg.dees.insane.persistence.HedsPersistence;
 
 import java.io.File;
 
@@ -50,7 +50,7 @@ public class ProcessingXmlConstructor implements Runnable {
   private File newdirPath;
   private Boolean isLoad = false;
   private Boolean isSave = false;
-  private HEDSPersistence p;
+  private HedsPersistence p;
 
   /**
    * The default constructor.
@@ -105,7 +105,7 @@ public class ProcessingXmlConstructor implements Runnable {
   /**
    * @param p Sets the HEDSPersistence.
    */
-  public void setP(HEDSPersistence p) {
+  public void setP(HedsPersistence p) {
     this.p = p;
   }
 
@@ -158,7 +158,7 @@ public class ProcessingXmlConstructor implements Runnable {
    */
   public void loadFile() {
 
-    HEDSPersistence hedsPersistence = new HEDSPersistence();
+    HedsPersistence hedsPersistence = new HedsPersistence();
     heds = hedsPersistence.fillInsaneFromFile(newdirPath);
   }
 

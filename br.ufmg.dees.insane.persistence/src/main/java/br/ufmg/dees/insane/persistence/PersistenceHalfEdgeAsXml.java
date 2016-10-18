@@ -57,7 +57,7 @@ import javanet.staxutils.StaxUtilsXMLOutputFactory;
  * @since 07/06/2010
  * @version 14/11/2012, last modified December 2012
  */
-public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializable {
+public class PersistenceHalfEdgeAsXml implements Persistence, Observer, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -109,7 +109,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
   public void fillInsaneFromFile(String fileName) throws Exception {
     // getting the root element: "Insane"
     OMElement root = readXmlFile(fileName);
-    PersistenceHalfEdgeAsXML.fileName = fileName;
+    PersistenceHalfEdgeAsXml.fileName = fileName;
 
     // ns= main namespace: needed when finding getFirstChildWithName;
     String ns = root.getNamespace().getNamespaceURI();
@@ -117,40 +117,40 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
     // Read "<Model ...>"
     OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
     this.heModel = new HalfEdgeDataStructure();
-    FillHEDSFromModelData.fillModelFromFile(this.heModel, root, ns);
+    FillHedsFromModelData.fillModelFromFile(this.heModel, root, ns);
 
     // Read "<Solution ...>"
-    FillHEDSFromSolutionData.fillSolutionFromFile(this.heModel, root, ns);
+    FillHedsFromSolutionData.fillSolutionFromFile(this.heModel, root, ns);
 
     // Read "<ProblemDriver ...>"
     OMElement problemDriverElement = modelElement.getFirstChildWithName(new QName(ns, "ProblemDriver"));
-    FillHEDSFromProblemDriverData.fillProblemDriverFromFile(this.heModel, problemDriverElement, ns);
+    FillHedsFromProblemDriverData.fillProblemDriverFromFile(this.heModel, problemDriverElement, ns);
 
     // Read "<GlobalAnalysisModel ...>"
     OMElement globalAnlModelElement = modelElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel"));
-    FillHEDSFromAnalysisModelData.fillGlobalAnalysisModelFromFile(this.heModel, globalAnlModelElement, ns);
+    FillHedsFromAnalysisModelData.fillGlobalAnalysisModelFromFile(this.heModel, globalAnlModelElement, ns);
 
-    FillHEDSFromNodesData.fillNodesListFromFile(heModel, this.verticesMap, modelElement, ns);
+    FillHedsFromNodesData.fillNodesListFromFile(heModel, this.verticesMap, modelElement, ns);
 
     // Read "<MaterialList ...>"
     OMElement matListElement = modelElement.getFirstChildWithName(new QName(ns, "MaterialList"));
-    FillHEDSFromMaterialsData.fillMaterialsListFromFile(heModel, matListElement, ns);
+    FillHedsFromMaterialsData.fillMaterialsListFromFile(heModel, matListElement, ns);
 
     // Read "<DegenerationList ...>"
     OMElement degenerationListElement = modelElement.getFirstChildWithName(new QName(ns, "DegenerationList"));
-    FillHEDSFromDegenerationsData.fillDegenerationsListFromFile(heModel, degenerationListElement, ns);
+    FillHedsFromDegenerationsData.fillDegenerationsListFromFile(heModel, degenerationListElement, ns);
 
     // Read "<ElementList ...>"
     OMElement elementListElement = modelElement.getFirstChildWithName(new QName(ns, "ElementList"));
-    FillHEDSFromElementsData.fillElementsListFromFile(heModel, verticesMap, elementListElement, ns);
+    FillHedsFromElementsData.fillElementsListFromFile(heModel, verticesMap, elementListElement, ns);
 
-    FillHEDSFromElementLayersData.fillElementsLayersListFromFile(heModel, verticesMap, elementListElement, ns);
+    FillHedsFromElementLayersData.fillElementsLayersListFromFile(heModel, verticesMap, elementListElement, ns);
 
     // Read "<DiscontinuityList ...>"
     OMElement discontinuityListElement = modelElement.getFirstChildWithName(new QName(ns, "DiscontinuityList"));
-    FillHEDSFromDiscontinuitiesData.fillDiscontinuitiesListFromFile(heModel, discontinuityListElement, ns);
+    FillHedsFromDiscontinuitiesData.fillDiscontinuitiesListFromFile(heModel, discontinuityListElement, ns);
 
-    FillHEDSFromLoadingsData.fillLoadingsFromFile(heModel, root, ns);
+    FillHedsFromLoadingsData.fillLoadingsFromFile(heModel, root, ns);
   }
 
   // ***********************************************************************************************************
@@ -233,7 +233,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
     XMLStreamReader parser;
     try {
       // Validates The XML file
-      String validationMsg = ValidateSAXStream.validateXml("file:///" + filename);
+      String validationMsg = ValidateSaxStream.validateXml("file:///" + filename);
       if (validationMsg.startsWith("Not validated!")) {
         throw new Exception(validationMsg);
       }
@@ -266,7 +266,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
    * @param path the path to set
    */
   public static void setPath(String path) {
-    PersistenceHalfEdgeAsXML.path = path;
+    PersistenceHalfEdgeAsXml.path = path;
   }
 
   /**
@@ -280,7 +280,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
    * @param fileName the fileName to set
    */
   public static void setFileName(String fileName) {
-    PersistenceHalfEdgeAsXML.fileName = fileName;
+    PersistenceHalfEdgeAsXml.fileName = fileName;
   }
 
   /**
@@ -298,7 +298,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
    * @param printSteps the printSteps to set
    */
   public static void setPrintSteps(int printSteps) {
-    PersistenceHalfEdgeAsXML.printSteps = printSteps;
+    PersistenceHalfEdgeAsXml.printSteps = printSteps;
   }
 
   /**

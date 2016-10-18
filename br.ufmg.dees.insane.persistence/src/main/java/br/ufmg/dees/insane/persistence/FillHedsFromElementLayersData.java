@@ -51,7 +51,7 @@ import javax.xml.namespace.QName;
  * @author Samuel Silva Penna
  * 
  */
-public class FillHEDSFromElementLayersData {
+public class FillHedsFromElementLayersData {
 
   /**
    * @param heModel the half edge data structure of mesh

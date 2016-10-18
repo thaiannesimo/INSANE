@@ -45,7 +45,7 @@ import javax.xml.namespace.QName;
  * @author Samuel Penna & Leandro Lopes
  * @since May 2015
  */
-public class FillHEDSFromDiscontinuitiesData {
+public class FillHedsFromDiscontinuitiesData {
 
   /**
    * This method fill the discontinuities list.

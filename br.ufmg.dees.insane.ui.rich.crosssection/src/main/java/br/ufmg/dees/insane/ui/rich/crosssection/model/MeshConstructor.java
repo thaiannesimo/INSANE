@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.mesh.nodegeneration.RandomMesh;
-import br.ufmg.dees.insane.persistence.HEDSPersistence;
+import br.ufmg.dees.insane.persistence.HedsPersistence;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.dialog.GeneratingMeshDialog;
 
 import java.util.Date;
@@ -52,7 +52,7 @@ public class MeshConstructor implements Runnable {
   private double elementSize;
   private GeneratingMeshDialog dlg = null;
   private PhysicalProperties property;
-  private HEDSPersistence hedsP = null;
+  private HedsPersistence hedsP = null;
 
   /**
    * The default constructor.
@@ -93,7 +93,7 @@ public class MeshConstructor implements Runnable {
   /**
    * @param hedsP HEDSPersistence.
    */
-  public void setHedsP(HEDSPersistence hedsP) {
+  public void setHedsP(HedsPersistence hedsP) {
     this.hedsP = hedsP;
   }
 

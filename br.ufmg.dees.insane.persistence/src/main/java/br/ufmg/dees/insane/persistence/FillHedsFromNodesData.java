@@ -49,7 +49,7 @@ import javax.xml.namespace.QName;
  * @author Samuel Silva Penna
  * 
  */
-public class FillHEDSFromNodesData {
+public class FillHedsFromNodesData {
 
   /**
    * This method fill the nodes list.

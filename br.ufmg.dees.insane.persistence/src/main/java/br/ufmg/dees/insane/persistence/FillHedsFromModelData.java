@@ -26,36 +26,49 @@
 
 package br.ufmg.dees.insane.persistence;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 
 import org.apache.axiom.om.OMElement;
+
+import java.util.LinkedList;
+
+import javax.xml.namespace.QName;
 
 /**
  * @author Samuel Silva Penna
  *
  */
-public class FillHEDSFromProblemDriverData {
+public class FillHedsFromModelData {
 
   /**
-   * @param xmlElement xmlElement
+   * @param root omelement
    * @param ns namespace
    * @param heModel data structure.
    * @throws Exception Exception The exception.
    */
-  public static void fillProblemDriverFromFile(HalfEdgeDataStructure heModel, OMElement xmlElement, String ns)
-      throws Exception {
+  public static void fillModelFromFile(HalfEdgeDataStructure heModel, OMElement root, String ns) throws Exception {
+    // All the classes which will be instantiated are declared here
+    LinkedList<Solid> solids = new LinkedList<Solid>();
+    LinkedList<Vertex> vertices = new LinkedList<Vertex>();
+    LinkedList<Edge> edges = new LinkedList<Edge>();
+    LinkedList<Face> faces = new LinkedList<Face>();
     try {
-      String text;
-      if (!(xmlElement == null)) {
-        text = xmlElement.getText().trim();
-        ProblemDriver probDriver = ProblemDriver.createInstance(text);
-        heModel.setValue("ProblemDriver", probDriver.getLabel());
-      } // end of if (!(xmlElement==null))
+      // Read "<Model ...>"
+      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      if (!(modelElement == null)) {
+        String text = modelElement.getAttributeValue(new QName(null, "class")).trim();
+        heModel.setId(text);
+      }
+      heModel.setSolidsList(solids);
+      heModel.setVerticesList(vertices);
+      heModel.setEdgesList(edges);
+      heModel.setFacesList(faces);
     } catch (Exception e) {
-      System.out.println("Error fill Problem Driver!");
-      System.out.println(e.getLocalizedMessage());
-      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+      System.out.println("Error fill model");
     }
   }
 

@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionAnsysToModelData;
 import br.ufmg.dees.insane.parser.transcriptor.XmlWritterAnsysToFemModel;
-import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
+import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXml;
 
 import java.io.File;
 import java.io.IOException;
@@ -111,7 +111,7 @@ public class ImportAnsysFilesStandalone {
       e1.printStackTrace();
     }
 
-    PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
+    PersistenceHalfEdgeAsXml p = new PersistenceHalfEdgeAsXml();
     @SuppressWarnings("unused")
     HalfEdgeDataStructure hemodel = new HalfEdgeDataStructure();
     try {

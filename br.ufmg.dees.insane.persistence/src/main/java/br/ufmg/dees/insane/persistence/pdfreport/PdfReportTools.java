@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.persistence.pdfreport;
 
-import br.ufmg.dees.insane.persistence.ValidateSAXStream;
+import br.ufmg.dees.insane.persistence.ValidateSaxStream;
 
 import com.itextpdf.text.BaseColor;
 import com.itextpdf.text.Chunk;
@@ -361,7 +361,7 @@ public class PdfReportTools {
     XMLStreamReader parser;
     try {
       // Validates The XML file
-      String validationMsg = ValidateSAXStream.validateXml("file:///" + filename);
+      String validationMsg = ValidateSaxStream.validateXml("file:///" + filename);
       if (validationMsg.startsWith("Not validated!")) {
         throw new Exception(validationMsg);
       }

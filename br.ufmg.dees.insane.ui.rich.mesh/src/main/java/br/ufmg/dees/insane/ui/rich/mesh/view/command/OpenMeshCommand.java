@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.persistence.HEDSPersistence;
+import br.ufmg.dees.insane.persistence.HedsPersistence;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 
 import java.io.File;
@@ -84,7 +84,7 @@ public class OpenMeshCommand implements Command {
       if (returnVal == JFileChooser.APPROVE_OPTION) {
         File newdirPath = fileChooser.getSelectedFile();
 
-        HEDSPersistence hedsP = new HEDSPersistence();
+        HedsPersistence hedsP = new HedsPersistence();
         heds = hedsP.fillInsaneFromFile(newdirPath);
 
         (((IView) parent.getView()).getController()).setModel(heds);
@@ -98,7 +98,7 @@ public class OpenMeshCommand implements Command {
       if (returnVal == JFileChooser.APPROVE_OPTION) {
         File newdirPath = fileChooser.getSelectedFile();
 
-        HEDSPersistence hedsP = new HEDSPersistence();
+        HedsPersistence hedsP = new HedsPersistence();
         heds = hedsP.fillInsaneFromFile(newdirPath);
 
         this.parent = new InternalInterfacePlaneMesh();

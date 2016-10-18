@@ -44,7 +44,7 @@ import javax.xml.namespace.QName;
  * @author Samuel Silva Penna
  *
  */
-public class FillHEDSFromSolutionData {
+public class FillHedsFromSolutionData {
 
   /**
    * This method fill the solution.

@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.persistence.pdfreport.framed;
 
-import br.ufmg.dees.insane.persistence.XMLTools;
+import br.ufmg.dees.insane.persistence.XmlTools;
 import br.ufmg.dees.insane.persistence.pdfreport.PdfReportTools;
 
 import com.itextpdf.text.Chunk;
@@ -149,7 +149,7 @@ public class SpaceFramePdfReport extends FramedModelPdfReport {
         if (!(elem == null)) {
           OMElement elemValue = elem.getFirstChildWithName(new QName(this.getNs(), "ElementNodeValues"));
           if (!(elemValue == null)) {
-            ArrayList<OMElement> nodes = XMLTools.getAllValidChild(elemValue);
+            ArrayList<OMElement> nodes = XmlTools.getAllValidChild(elemValue);
             if (!(nodes == null)) {
               exists = true;
               OMElement ome1 = (OMElement) nodes.get(0);

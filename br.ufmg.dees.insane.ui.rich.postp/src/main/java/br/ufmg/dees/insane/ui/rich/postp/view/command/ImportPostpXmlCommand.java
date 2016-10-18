@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
+import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXml;
 import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
 import java.io.File;
@@ -109,7 +109,7 @@ public class ImportPostpXmlCommand implements Command {
       }
     }
 
-    PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
+    PersistenceHalfEdgeAsXml p = new PersistenceHalfEdgeAsXml();
     HalfEdgeDataStructure hemodel = new HalfEdgeDataStructure();
     String pathFile = "";
     try {

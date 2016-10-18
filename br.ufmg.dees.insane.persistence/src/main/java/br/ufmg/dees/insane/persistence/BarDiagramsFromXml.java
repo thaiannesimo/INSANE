@@ -57,7 +57,7 @@ import javax.xml.namespace.QName;
  * @see IVector, PointValues, PointValueArray, OMElement
  *
  */
-public class BarDiagramsFromXML {
+public class BarDiagramsFromXml {
 
   /**
    * The XML file.
@@ -70,7 +70,7 @@ public class BarDiagramsFromXML {
    * 
    * @param xmlFile The xml file
    */
-  public BarDiagramsFromXML(String xmlFile) {
+  public BarDiagramsFromXml(String xmlFile) {
     super();
     this.xmlFile = xmlFile;
   }

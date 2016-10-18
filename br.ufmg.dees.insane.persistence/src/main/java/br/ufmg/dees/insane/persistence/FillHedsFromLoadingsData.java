@@ -54,7 +54,7 @@ import javax.xml.namespace.QName;
  * @author Samuel Silva Penna
  *
  */
-public class FillHEDSFromLoadingsData {
+public class FillHedsFromLoadingsData {
 
   /**
    * @param root omelement

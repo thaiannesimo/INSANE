@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -75,7 +75,7 @@ import javax.swing.JOptionPane;
  */
 public class SolverClass implements Runnable {
 
-  private final PersistenceAsXML p;
+  private final PersistenceAsXml p;
   private final Interface parent;
   private boolean isSynchSolver;
   private SynchronizedSolverManager syncSolverManager;
@@ -86,7 +86,7 @@ public class SolverClass implements Runnable {
    * @param parent The parent interface
    * @param p PersistenceAsXML
    */
-  public SolverClass(Interface parent, PersistenceAsXML p) {
+  public SolverClass(Interface parent, PersistenceAsXml p) {
     this.parent = parent;
     this.p = p;
     syncSolverManager = new SynchronizedSolverManager();
@@ -184,7 +184,7 @@ public class SolverClass implements Runnable {
 
           File file = new File(currentLocalPath);
 
-          PersistenceAsXML pl = new PersistenceAsXML();
+          PersistenceAsXml pl = new PersistenceAsXml();
           pl.setId("local");
           pl.setPath(p.getPath());
           pl.setSubPath(p.getSubPath());

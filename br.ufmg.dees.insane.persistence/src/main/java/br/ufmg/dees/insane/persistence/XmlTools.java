@@ -42,7 +42,7 @@ import javax.xml.namespace.QName;
  * @author Pitangueira, Roque Luiz
  * @since 21.05.2011
  */
-public class XMLTools {
+public class XmlTools {
 
   /**
    * Gets all frame bars from a xml file.

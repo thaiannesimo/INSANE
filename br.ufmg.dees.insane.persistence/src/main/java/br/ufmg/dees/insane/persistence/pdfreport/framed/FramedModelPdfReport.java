@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.persistence.pdfreport.framed;
 
-import br.ufmg.dees.insane.persistence.XMLTools;
+import br.ufmg.dees.insane.persistence.XmlTools;
 import br.ufmg.dees.insane.persistence.pdfreport.PdfReport;
 import br.ufmg.dees.insane.persistence.pdfreport.PdfReportTools;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -168,7 +168,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
   protected void readMaterials() {
     OMElement modelElement = this.getRoot().getFirstChildWithName(new QName(this.getNs(), "Model"));
     OMElement materialsElement = modelElement.getFirstChildWithName(new QName(this.getNs(), "MaterialList"));
-    ArrayList<OMElement> materials = XMLTools.getAllElasticMaterialFromXML(materialsElement);
+    ArrayList<OMElement> materials = XmlTools.getAllElasticMaterialFromXML(materialsElement);
     this.setMaterials(materials);
   }
 
@@ -178,7 +178,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
   protected void readSections() {
     OMElement modelElement = this.getRoot().getFirstChildWithName(new QName(this.getNs(), "Model"));
     OMElement sectionsElement = modelElement.getFirstChildWithName(new QName(this.getNs(), "DegenerationList"));
-    ArrayList<OMElement> sections = XMLTools.getAllPrescribedSectionFromXML(sectionsElement);
+    ArrayList<OMElement> sections = XmlTools.getAllPrescribedSectionFromXML(sectionsElement);
     this.setSections(sections);
   }
 
@@ -188,7 +188,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
   protected void readNodes() {
     OMElement modelElement = this.getRoot().getFirstChildWithName(new QName(this.getNs(), "Model"));
     OMElement nodesElement = modelElement.getFirstChildWithName(new QName(this.getNs(), "NodeList"));
-    ArrayList<OMElement> nodes = XMLTools.getAllValidChild(nodesElement);
+    ArrayList<OMElement> nodes = XmlTools.getAllValidChild(nodesElement);
     this.setNodes(nodes);
   }
 
@@ -198,7 +198,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
   protected void readElements() {
     OMElement modelElement = this.getRoot().getFirstChildWithName(new QName(this.getNs(), "Model"));
     OMElement elementsElement = modelElement.getFirstChildWithName(new QName(this.getNs(), "ElementList"));
-    ArrayList<OMElement> elements = XMLTools.getAllBarsFromXML(elementsElement);
+    ArrayList<OMElement> elements = XmlTools.getAllBarsFromXML(elementsElement);
     this.setElements(elements);
   }
 
@@ -327,7 +327,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
           exists = true;
           table.addCell(PdfReportTools.getCell(node.getAttributeValue(new QName(null, "label")).trim()));
           String coord = node.getFirstChildWithName(new QName(this.getNs(), "Coord")).getText().trim();
-          IPoint3d p = XMLTools.getNodeCoord(coord);
+          IPoint3d p = XmlTools.getNodeCoord(coord);
           table.addCell(PdfReportTools.getCell(nf3.format(p.getX()) + ""));
           table.addCell(PdfReportTools.getCell(nf3.format(p.getY()) + ""));
           table.addCell(PdfReportTools.getCell(nf3.format(p.getZ()) + ""));
@@ -590,7 +590,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
         OMElement elemValue = elem.getFirstChildWithName(new QName(this.getNs(), "ElementNodeValues"));
         if (!(elemValue == null)) {
           tableActionsElements.addCell(PdfReportTools.getCell(elem.getAttributeValue(new QName(null, "label")).trim()));
-          ArrayList<OMElement> nodes = XMLTools.getAllValidChild(elemValue);
+          ArrayList<OMElement> nodes = XmlTools.getAllValidChild(elemValue);
           Iterator nodesIter = nodes.iterator();
           while (nodesIter.hasNext()) {
             OMElement ome = (OMElement) nodesIter.next();

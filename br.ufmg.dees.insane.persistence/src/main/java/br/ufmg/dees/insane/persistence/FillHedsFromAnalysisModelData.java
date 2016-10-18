@@ -26,49 +26,35 @@
 
 package br.ufmg.dees.insane.persistence;
 
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 
 import org.apache.axiom.om.OMElement;
-
-import java.util.LinkedList;
-
-import javax.xml.namespace.QName;
 
 /**
  * @author Samuel Silva Penna
  *
  */
-public class FillHEDSFromModelData {
+public class FillHedsFromAnalysisModelData {
 
   /**
-   * @param root omelement
+   * @param xmlElement xmlElement
    * @param ns namespace
    * @param heModel data structure.
    * @throws Exception Exception The exception.
    */
-  public static void fillModelFromFile(HalfEdgeDataStructure heModel, OMElement root, String ns) throws Exception {
-    // All the classes which will be instantiated are declared here
-    LinkedList<Solid> solids = new LinkedList<Solid>();
-    LinkedList<Vertex> vertices = new LinkedList<Vertex>();
-    LinkedList<Edge> edges = new LinkedList<Edge>();
-    LinkedList<Face> faces = new LinkedList<Face>();
+  public static void fillGlobalAnalysisModelFromFile(HalfEdgeDataStructure heModel, OMElement xmlElement, String ns)
+      throws Exception {
     try {
-      // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
-      if (!(modelElement == null)) {
-        String text = modelElement.getAttributeValue(new QName(null, "class")).trim();
-        heModel.setId(text);
-      }
-      heModel.setSolidsList(solids);
-      heModel.setVerticesList(vertices);
-      heModel.setEdgesList(edges);
-      heModel.setFacesList(faces);
+      String text;
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        heModel.setValue("GlobalAnalysisModel", text);
+      } // end of if (!(xmlElement==null))
+
     } catch (Exception e) {
-      System.out.println("Error fill model");
+      System.out.println("Error filling Global Analysis Model!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
   }
 

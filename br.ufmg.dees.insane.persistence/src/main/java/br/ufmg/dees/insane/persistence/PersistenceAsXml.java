@@ -218,7 +218,7 @@ import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementAreaValue;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementLineValue;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementValue;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementVolumeValue;
-import br.ufmg.dees.insane.model.femmodel.generalvalue.FEemValues;
+import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.InitialEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaInitialStrainLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaLoad;
@@ -397,7 +397,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
  * @since September 2003.
  * @version 14/11/2012, last modified May 2014
  */
-public class PersistenceAsXML extends Observable implements Persistence, Observer, Serializable {
+public class PersistenceAsXml extends Observable implements Persistence, Observer, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -6356,7 +6356,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
     Element elm;
 
-    FEemValues restraint;
+    FemValues restraint;
 
     ValueCombination restraintComb;
 
@@ -6386,7 +6386,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
           OMElement restraintsNode = restraintsListIter.next();
           // read each Restraints
           if (!(restraintsNode == null) && (restraintsNode.getLocalName().trim().equals("GeneralRestraints"))) {
-            restraint = new FEemValues();
+            restraint = new FemValues();
             restraint.setLabel(restraintsNode.getAttributeValue(new QName(null, "label")).trim());
             // read all Restraints
             Iterator<OMElement> restraintIter = restraintsNode.getChildElements();
@@ -14051,7 +14051,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
     XMLStreamReader parser;
     try {
       // Validates The XML file
-      String validationMsg = ValidateSAXStream.validateXml("file:///" + filename);
+      String validationMsg = ValidateSaxStream.validateXml("file:///" + filename);
       if (validationMsg.startsWith("Not validated!")) {
         Exception e = new Exception(validationMsg);
         IConsole.println("Error reading Xml File: method readXmlFile(String filename)");
@@ -14160,7 +14160,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
    * @param printSteps the printSteps to set
    */
   public static void setPrintSteps(int printSteps) {
-    PersistenceAsXML.printSteps = printSteps;
+    PersistenceAsXml.printSteps = printSteps;
   }
 
   /**
@@ -14174,7 +14174,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
    * @param data the data to set
    */
   public static void setData(HashMap<String, HalfEdgeDataStructure> data) {
-    PersistenceAsXML.crossSectionData = data;
+    PersistenceAsXml.crossSectionData = data;
   }
 
   /**

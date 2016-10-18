@@ -83,7 +83,7 @@ import javanet.staxutils.StaxUtilsXMLOutputFactory;
  * @since 2015
  */
 
-public class HEDSPersistence implements Serializable {
+public class HedsPersistence implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -114,7 +114,7 @@ public class HEDSPersistence implements Serializable {
    * Default Constructor.
    */
 
-  public HEDSPersistence() {
+  public HedsPersistence() {
   }
 
   /**
@@ -123,7 +123,7 @@ public class HEDSPersistence implements Serializable {
    * @param heds the dataStructure
    * @param path the name of the file
    */
-  public HEDSPersistence(HalfEdgeDataStructure heds, String path) {
+  public HedsPersistence(HalfEdgeDataStructure heds, String path) {
     super();
     this.heds = heds;
     this.path = path;
@@ -852,7 +852,7 @@ public class HEDSPersistence implements Serializable {
     XMLStreamReader parser;
     try {
       // Validates The XML file
-      String validationMsg = ValidateSAXStream.validateXmlHEDS("file:///" + filename);
+      String validationMsg = ValidateSaxStream.validateXmlHEDS("file:///" + filename);
       if (validationMsg.startsWith("Not validated!")) {
         throw new Exception(validationMsg);
       }

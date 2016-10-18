@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.persistence;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 
 import org.apache.axiom.om.OMElement;
 
@@ -34,7 +35,7 @@ import org.apache.axiom.om.OMElement;
  * @author Samuel Silva Penna
  *
  */
-public class FillHEDSFromAnalysisModelData {
+public class FillHedsFromProblemDriverData {
 
   /**
    * @param xmlElement xmlElement
@@ -42,17 +43,17 @@ public class FillHEDSFromAnalysisModelData {
    * @param heModel data structure.
    * @throws Exception Exception The exception.
    */
-  public static void fillGlobalAnalysisModelFromFile(HalfEdgeDataStructure heModel, OMElement xmlElement, String ns)
+  public static void fillProblemDriverFromFile(HalfEdgeDataStructure heModel, OMElement xmlElement, String ns)
       throws Exception {
     try {
       String text;
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        heModel.setValue("GlobalAnalysisModel", text);
+        ProblemDriver probDriver = ProblemDriver.createInstance(text);
+        heModel.setValue("ProblemDriver", probDriver.getLabel());
       } // end of if (!(xmlElement==null))
-
     } catch (Exception e) {
-      System.out.println("Error filling Global Analysis Model!");
+      System.out.println("Error fill Problem Driver!");
       System.out.println(e.getLocalizedMessage());
       throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }

@@ -43,7 +43,7 @@ import javax.xml.namespace.QName;
  * @author Samuel Silva Penna
  *
  */
-public class FillHEDSFromDegenerationsData {
+public class FillHedsFromDegenerationsData {
 
   /**
    * @param degenerationListElement xmlElement

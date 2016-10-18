@@ -56,7 +56,7 @@ import javax.xml.namespace.QName;
  * @author Samuel Silva Penna
  * 
  */
-public class FillHEDSFromElementsData {
+public class FillHedsFromElementsData {
 
   /**
    * @param elementListElement xmlElement
@@ -1779,7 +1779,7 @@ public class FillHEDSFromElementsData {
               || solid.getValue("AnalysisModel").equals("SpaceFrame")
               || solid.getValue("AnalysisModel").equals("SpaceTruss")) {
 
-            BarDiagramsFromXML bd = new BarDiagramsFromXML(PersistenceHalfEdgeAsXML.getFileName());
+            BarDiagramsFromXml bd = new BarDiagramsFromXml(PersistenceHalfEdgeAsXml.getFileName());
             String solidLabel = solid.getId().trim();
             // force diagrams
             HashMap<String, ISequence> forceDiagrams = bd.getForceDiagram(solidLabel, 0.001);

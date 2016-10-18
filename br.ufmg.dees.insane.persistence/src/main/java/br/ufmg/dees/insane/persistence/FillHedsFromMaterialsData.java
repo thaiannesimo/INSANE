@@ -51,7 +51,7 @@ import javax.xml.namespace.QName;
  * @author Samuel Silva Penna
  *
  */
-public class FillHEDSFromMaterialsData {
+public class FillHedsFromMaterialsData {
 
   /**
    * This method fill the material list.

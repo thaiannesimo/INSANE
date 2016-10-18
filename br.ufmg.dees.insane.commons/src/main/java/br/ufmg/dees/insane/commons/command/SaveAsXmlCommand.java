@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.commons.command;
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.dialogs.XmlDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.persistence.HEDSPersistence;
+import br.ufmg.dees.insane.persistence.HedsPersistence;
 
 import java.io.File;
 import java.nio.file.FileSystems;
@@ -57,7 +57,7 @@ public class SaveAsXmlCommand implements Command, Runnable {
 
   private String fileName;
   private String parentPath;
-  private HEDSPersistence p;
+  private HedsPersistence p;
   private String extension;
   private File newdirPath;
   private int returnVal;
@@ -83,7 +83,7 @@ public class SaveAsXmlCommand implements Command, Runnable {
    * @param extension the interface corresponding extension
    * @param p the HEDSPersistence for this file
    */
-  public SaveAsXmlCommand(InsaneInternalInterface parent, String extension, HEDSPersistence p) {
+  public SaveAsXmlCommand(InsaneInternalInterface parent, String extension, HedsPersistence p) {
     this.parent = parent;
     this.extension = extension;
     this.p = p;
@@ -130,7 +130,7 @@ public class SaveAsXmlCommand implements Command, Runnable {
 
         Path path = FileSystems.getDefault().getPath(parentPath + File.separator + fileName + "." + extension);
         newdirPath = new File(parentPath + File.separator + fileName);
-        this.p = new HEDSPersistence(parent.getView().getController().getModel(),
+        this.p = new HedsPersistence(parent.getView().getController().getModel(),
             parentPath + File.separator + fileName);
         this.p.setName(fileName);
         p.setExtension("." + extension);

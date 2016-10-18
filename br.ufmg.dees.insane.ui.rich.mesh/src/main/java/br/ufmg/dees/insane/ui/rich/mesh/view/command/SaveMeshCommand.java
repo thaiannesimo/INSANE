@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.persistence.HEDSPersistence;
+import br.ufmg.dees.insane.persistence.HedsPersistence;
 
 import java.io.File;
 import java.nio.file.FileSystems;
@@ -98,7 +98,7 @@ public class SaveMeshCommand implements Command {
         }
 
         Path path = FileSystems.getDefault().getPath(parentPath + File.separator + fileName);
-        HEDSPersistence p = new HEDSPersistence(parent.getView().getController().getModel(),
+        HedsPersistence p = new HedsPersistence(parent.getView().getController().getModel(),
             parentPath + File.separator + fileName);
         p.setName(fileName);
         p.setExtension(".imesh");

@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.dialogs.XmlDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.persistence.HEDSPersistence;
+import br.ufmg.dees.insane.persistence.HedsPersistence;
 
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
@@ -49,7 +49,7 @@ public class SaveXmlCommand implements Command, Runnable {
   private InsaneInternalInterface parent;
 
   private String extension;
-  private HEDSPersistence p;
+  private HedsPersistence p;
   private int returnVal;
 
   /**
@@ -87,7 +87,7 @@ public class SaveXmlCommand implements Command, Runnable {
         }
 
         Path path = FileSystems.getDefault().getPath(stringPath);
-        this.p = new HEDSPersistence(parent.getView().getController().getModel(), stringPath);
+        this.p = new HedsPersistence(parent.getView().getController().getModel(), stringPath);
         this.p.setName(path.getFileName().toString());
         p.setExtension("." + extension);
 
@@ -136,7 +136,7 @@ public class SaveXmlCommand implements Command, Runnable {
         }
 
         Path path = FileSystems.getDefault().getPath(stringPath);
-        this.p = new HEDSPersistence(parent.getView().getController().getModel(), stringPath);
+        this.p = new HedsPersistence(parent.getView().getController().getModel(), stringPath);
         this.p.setName(path.getFileName().toString());
         p.setExtension("." + extension);
 
