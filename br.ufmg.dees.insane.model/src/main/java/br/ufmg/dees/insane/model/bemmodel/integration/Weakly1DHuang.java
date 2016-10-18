@@ -169,7 +169,7 @@ public class Weakly1DHuang extends BemIntegrator {
           double g1yR = Math.pow((cartesianGaussPointR.getY() - e.getIncidence().get(iSingularNode).getY()), 2);
           double gXiR = Math.sqrt(g1xR + g1yR) / etaDueXiXiBar;
 
-          IMatrix kernelR = fs.getKernelRegularPartFor1DWeaklyIntegration(key, cp.getPoint(), cartesianGaussPointR,
+          IMatrix kernelR = fs.getKernelRegularPartFor1dWeaklyIntegration(key, cp.getPoint(), cartesianGaussPointR,
               vNormalR, materialvalues, gXiR);
 
           for (int i = 0; i < iNodesPerElem; i++) {
@@ -263,7 +263,7 @@ public class Weakly1DHuang extends BemIntegrator {
               cartesianNodalCoordsMatrix);
           IVector vLogNormalS = e.getNormal(logDerivedShapeFunctionS, cartesianNodalCoordsMatrix);
 
-          IMatrix kernelS = fs.getKernelSingularPartFor1DWeaklyIntegration(key, cp.getPoint(), logCartesianPointS,
+          IMatrix kernelS = fs.getKernelSingularPartFor1dWeaklyIntegration(key, cp.getPoint(), logCartesianPointS,
               vLogNormalS, materialvalues);
 
           for (int i = 0; i < iNodesPerElem; i++) {
