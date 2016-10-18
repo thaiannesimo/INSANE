@@ -44,8 +44,8 @@ import br.ufmg.dees.insane.ui.rich.crosssection.model.DiscreteCrossSectionFile;
 import br.ufmg.dees.insane.ui.rich.crosssection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.CrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.DiscreteCrossSectionView;
-import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLFile;
+import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJogl;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglFile;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLFile;
 
@@ -224,8 +224,8 @@ public class OpenCommand implements Command {
         parent.getItemSaveAs().setVisible(true);
       }
 
-    } else if (objAux instanceof GeoJOGLFile) {
-      GeoJOGLFile file = (GeoJOGLFile) objAux;
+    } else if (objAux instanceof GeoJoglFile) {
+      GeoJoglFile file = (GeoJoglFile) objAux;
 
       HalfEdgeDataStructure dataStructure = file.getDataStructure();
 
@@ -234,7 +234,7 @@ public class OpenCommand implements Command {
       if (ModelList.getModelList().containsKey(dataStructure.getId())) {
         ModelList.getModelList().remove(dataStructure.getId());
         ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-        GeneralInternalInterfaceGeoJOGL intFrame = new GeneralInternalInterfaceGeoJOGL();
+        GeneralInternalInterfaceGeoJogl intFrame = new GeneralInternalInterfaceGeoJogl();
         intFrame.setInitialInterface();
         intFrame.setPath(path);
         intFrame.setModelName(modelName);
@@ -253,7 +253,7 @@ public class OpenCommand implements Command {
       } else {
         dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".igeo", ""));
         ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-        GeneralInternalInterfaceGeoJOGL intFrame = new GeneralInternalInterfaceGeoJOGL();
+        GeneralInternalInterfaceGeoJogl intFrame = new GeneralInternalInterfaceGeoJogl();
         intFrame.setInitialInterface();
         intFrame.setPath(path);
         intFrame.setModelName(modelName);

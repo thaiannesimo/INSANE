@@ -30,8 +30,8 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceDegeneration;
 import br.ufmg.dees.insane.ui.rich.crosssection.model.ICrossSectionGeometricModel;
-import br.ufmg.dees.insane.ui.rich.geo.controller.GeoJOGLPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLViewState;
+import br.ufmg.dees.insane.ui.rich.geo.controller.GeoJoglPrepController;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglViewState;
 
 import java.awt.Dimension;
 import java.awt.Font;
@@ -82,7 +82,7 @@ public class DrawUniversalBeamDialog2 extends JDialog {
   private JPanel panel2;
 
   private InternalInterfaceDegeneration intFrame;
-  private GeoJOGLViewState state;
+  private GeoJoglViewState state;
 
   /**
    * The Constructor method for this class.
@@ -93,7 +93,7 @@ public class DrawUniversalBeamDialog2 extends JDialog {
   public DrawUniversalBeamDialog2(InternalInterfaceDegeneration parent, boolean modal) {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
-    this.state = (GeoJOGLViewState) ((IView) intFrame.getView()).getViewState();
+    this.state = (GeoJoglViewState) ((IView) intFrame.getView()).getViewState();
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
         intFrame.getOwner().getLocale());
     initComponents();
@@ -211,8 +211,8 @@ public class DrawUniversalBeamDialog2 extends JDialog {
           }
         }
 
-        ((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).setModel(cS.getDataStructure());
-        ((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).fit();
+        ((GeoJoglPrepController) ((IView) intFrame.getView()).getController()).setModel(cS.getDataStructure());
+        ((GeoJoglPrepController) ((IView) intFrame.getView()).getController()).fit();
         ((IView) intFrame.getView()).getDrawingArea().recompose();
         ((IView) intFrame.getView()).getDrawingArea().display();
 
@@ -247,14 +247,14 @@ public class DrawUniversalBeamDialog2 extends JDialog {
   /**
    * @return the state
    */
-  public GeoJOGLViewState getState() {
+  public GeoJoglViewState getState() {
     return state;
   }
 
   /**
    * @param state the state to set
    */
-  public void setState(GeoJOGLViewState state) {
+  public void setState(GeoJoglViewState state) {
     this.state = state;
   }
 

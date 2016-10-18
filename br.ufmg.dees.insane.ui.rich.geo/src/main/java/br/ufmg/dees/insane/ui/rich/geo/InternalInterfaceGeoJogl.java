@@ -35,7 +35,7 @@ import javax.swing.event.InternalFrameListener;
  * @author Samuel Silva Penna
  * @since march 2011 (02/03/2011)
  */
-public abstract class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements InternalFrameListener {
+public abstract class InternalInterfaceGeoJogl extends InsaneInternalInterface implements InternalFrameListener {
 
   /**
    * The default serial version ID.
@@ -49,8 +49,8 @@ public abstract class InternalInterfaceGeoJOGL extends InsaneInternalInterface i
    * @param combinable The Combinable instance
    * @return the InternalInterfaceMeshJOGL instance
    */
-  public static InternalInterfaceGeoJOGL createInstance(Combinable combinable) {
-    InternalInterfaceGeoJOGL in = null;
+  public static InternalInterfaceGeoJogl createInstance(Combinable combinable) {
+    InternalInterfaceGeoJogl in = null;
 
     // if (combinable instanceof FramedStaticLinearAnalysis) {
     // in = new FramedStaticLinearInternalInterfaceGeoJOGL();
@@ -65,7 +65,7 @@ public abstract class InternalInterfaceGeoJOGL extends InsaneInternalInterface i
     // } else {
     // in = new
     // FramedStaticLinearInternalInterfaceGeoJOGL()/*GeneralInternalInterfaceGeoJOGL()*/;
-    in = new GeneralInternalInterfaceGeoJOGL();
+    in = new GeneralInternalInterfaceGeoJogl();
     // }
 
     return in;

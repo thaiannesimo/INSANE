@@ -32,8 +32,8 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLFile;
+import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJogl;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglFile;
 
 import java.awt.Toolkit;
 import java.io.File;
@@ -55,7 +55,7 @@ import javax.swing.JOptionPane;
  */
 public class OpenFrameGeoCommand implements Command {
 
-  private FramedStaticLinearInternalInterfaceGeoJOGL parent;
+  private FramedStaticLinearInternalInterfaceGeoJogl parent;
   private JFileChooser fileChooser = new JFileChooser();
   private ExtensionFileFilter filter = new ExtensionFileFilter("igeo", "INSANE-GEOMETRY Files");
   private boolean validFile;
@@ -66,7 +66,7 @@ public class OpenFrameGeoCommand implements Command {
    * 
    * @param parent The JFrame parent.
    */
-  public OpenFrameGeoCommand(FramedStaticLinearInternalInterfaceGeoJOGL parent) {
+  public OpenFrameGeoCommand(FramedStaticLinearInternalInterfaceGeoJogl parent) {
     this.parent = parent;
     fileChooser.setFileFilter(filter);
   }
@@ -106,8 +106,8 @@ public class OpenFrameGeoCommand implements Command {
           bundle.getString("cmdOpenFrameWarning"), 2);
     }
 
-    if (objAux instanceof GeoJOGLFile) {
-      GeoJOGLFile file = (GeoJOGLFile) objAux;
+    if (objAux instanceof GeoJoglFile) {
+      GeoJoglFile file = (GeoJoglFile) objAux;
 
       HalfEdgeDataStructure dataStructure = file.getDataStructure();
 
@@ -126,7 +126,7 @@ public class OpenFrameGeoCommand implements Command {
           String modelName = fileChooser.getSelectedFile().getName();
           String path = fileChooser.getSelectedFile().getPath();
           parent.setPath(path);
-          FramedStaticLinearInternalInterfaceGeoJOGL intFrame = new FramedStaticLinearInternalInterfaceGeoJOGL();
+          FramedStaticLinearInternalInterfaceGeoJogl intFrame = new FramedStaticLinearInternalInterfaceGeoJogl();
           intFrame.setPath(path);
           intFrame.setModelName(modelName);
           intFrame.validate();

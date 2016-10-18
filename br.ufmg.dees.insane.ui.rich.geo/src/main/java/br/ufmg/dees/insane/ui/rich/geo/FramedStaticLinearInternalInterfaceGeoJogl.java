@@ -112,8 +112,8 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.geo.controller.GeoJOGLPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLView;
+import br.ufmg.dees.insane.ui.rich.geo.controller.GeoJoglPrepController;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglView;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.CloseFrameGeoCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.ExitGeoFrameCommand;
 
@@ -148,13 +148,13 @@ import javax.swing.event.InternalFrameListener;
  * @author Carlos Henrique Belem Vilela, Samuel Silva Penna & Roque Pitangueira
  * @since 17 out 2008
  */
-public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL
+public class FramedStaticLinearInternalInterfaceGeoJogl extends InternalInterfaceGeoJogl
     implements InternalFrameListener {
 
   private static final long serialVersionUID = 1L;
   private Locale currentLocale;
 
-  private IView view = new GeoJOGLView(this);
+  private IView view = new GeoJoglView(this);
   private InsaneProperties properties = new InsaneProperties();
   private JPanel drawArea = new JPanel();
   private ArrayList<Command> undoList = new ArrayList<Command>();
@@ -639,7 +639,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
   /**
    * The constructor.
    */
-  public FramedStaticLinearInternalInterfaceGeoJOGL() {
+  public FramedStaticLinearInternalInterfaceGeoJogl() {
     try {
       init();
     } catch (Exception e) {
@@ -707,32 +707,32 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
     this.addInternalFrameListener(this);
     this.setInitialInterface();
 
-    ((GeoJOGLPrepController) ((GeoJOGLView) this.view).getController()).init();
-    ((GeoJOGLView) this.view).getViewState().setLimits(((GeoJOGLView) this.view).getViewState().getWidth(),
-        ((GeoJOGLView) this.view).getViewState().getHeight(), ((GeoJOGLView) this.view).getViewState().getWidth() * 9);
+    ((GeoJoglPrepController) ((GeoJoglView) this.view).getController()).init();
+    ((GeoJoglView) this.view).getViewState().setLimits(((GeoJoglView) this.view).getViewState().getWidth(),
+        ((GeoJoglView) this.view).getViewState().getHeight(), ((GeoJoglView) this.view).getViewState().getWidth() * 9);
 
     double[] initialLimits = new double[6];
 
-    initialLimits[0] = (((GeoJOGLView) this.view).getViewState().getLimits())[0];
-    initialLimits[1] = (((GeoJOGLView) this.view).getViewState().getLimits())[1];
-    initialLimits[2] = (((GeoJOGLView) this.view).getViewState().getLimits())[2];
-    initialLimits[3] = (((GeoJOGLView) this.view).getViewState().getLimits())[3];
-    initialLimits[4] = (((GeoJOGLView) this.view).getViewState().getLimits())[4];
-    initialLimits[5] = (((GeoJOGLView) this.view).getViewState().getLimits())[5];
+    initialLimits[0] = (((GeoJoglView) this.view).getViewState().getLimits())[0];
+    initialLimits[1] = (((GeoJoglView) this.view).getViewState().getLimits())[1];
+    initialLimits[2] = (((GeoJoglView) this.view).getViewState().getLimits())[2];
+    initialLimits[3] = (((GeoJoglView) this.view).getViewState().getLimits())[3];
+    initialLimits[4] = (((GeoJoglView) this.view).getViewState().getLimits())[4];
+    initialLimits[5] = (((GeoJoglView) this.view).getViewState().getLimits())[5];
 
-    ((GeoJOGLView) this.view).getViewState().setFirstLimits(initialLimits);
+    ((GeoJoglView) this.view).getViewState().setFirstLimits(initialLimits);
 
-    ((GeoJOGLView) this.view).getViewState().getPreviousLimits().add(initialLimits);
+    ((GeoJoglView) this.view).getViewState().getPreviousLimits().add(initialLimits);
 
-    ((GeoJOGLView) this.view).getDrawingArea().setView((GeoJOGLView) view);
-    ((GeoJOGLView) this.view).getDrawingArea().setLimits(((GeoJOGLView) this.view).getViewState().getWidth(),
-        ((GeoJOGLView) this.view).getViewState().getHeight(), ((GeoJOGLView) this.view).getViewState().getWidth() * 2);
+    ((GeoJoglView) this.view).getDrawingArea().setView((GeoJoglView) view);
+    ((GeoJoglView) this.view).getDrawingArea().setLimits(((GeoJoglView) this.view).getViewState().getWidth(),
+        ((GeoJoglView) this.view).getViewState().getHeight(), ((GeoJoglView) this.view).getViewState().getWidth() * 2);
 
-    ((GeoJOGLView) this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
-    ((GeoJOGLView) this.view).getDrawingArea().setWheelMousePressedCommand(new SetMoveWheelCommand(this));
+    ((GeoJoglView) this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
+    ((GeoJoglView) this.view).getDrawingArea().setWheelMousePressedCommand(new SetMoveWheelCommand(this));
     // ((GeoJOGLView) this.view).getDrawingAreaJOGL().setGridOn(true);
     // ((GeoJOGLView) this.view).getDrawingAreaJOGL().setSnapOn(true);
-    ((GeoJOGLView) this.view).getController().setVertices(this.view.getController().getModel().getVerticesList());
+    ((GeoJoglView) this.view).getController().setVertices(this.view.getController().getModel().getVerticesList());
 
   }
 
@@ -751,10 +751,10 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
    * @param dataStructure the half-edge data structure
    */
   public void setModel(HalfEdgeDataStructure dataStructure) {
-    ((GeoJOGLView) this.view).getController().setModel(dataStructure);
-    ((GeoJOGLView) this.view).getController().setVertices(dataStructure.getVerticesList());
-    ((GeoJOGLView) this.view).getController().init();
-    ((GeoJOGLView) this.view).getController().compose();
+    ((GeoJoglView) this.view).getController().setModel(dataStructure);
+    ((GeoJoglView) this.view).getController().setVertices(dataStructure.getVerticesList());
+    ((GeoJoglView) this.view).getController().init();
+    ((GeoJoglView) this.view).getController().compose();
   }
 
   @Override
@@ -775,7 +775,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
     menus.add(getMenuDraw());
     menus.add(getMenuModify());
 
-    ((DrawingArea) ((GeoJOGLView) this.view).getDrawingArea()).removeAllCommands();
+    ((DrawingArea) ((GeoJoglView) this.view).getDrawingArea()).removeAllCommands();
     this.setMenuFile();
     this.setStateButtons();
 
@@ -2161,12 +2161,12 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 
   @Override
   public void setInitialInterface() {
-    ((GeoJOGLView) view).getDrawingArea().recompose();
+    ((GeoJoglView) view).getDrawingArea().recompose();
     drawArea.removeAll();
-    drawArea.add(((GeoJOGLView) view).getDrawingArea(), BorderLayout.CENTER);
-    ((GeoJOGLView) view).getDrawingArea().removeAllCommands();
-    ((GeoJOGLView) view).getDrawingArea().setCursor();
-    ((GeoJOGLView) view).getDrawingArea().setClickedCommand(new SelectCommand(this));
+    drawArea.add(((GeoJoglView) view).getDrawingArea(), BorderLayout.CENTER);
+    ((GeoJoglView) view).getDrawingArea().removeAllCommands();
+    ((GeoJoglView) view).getDrawingArea().setCursor();
+    ((GeoJoglView) view).getDrawingArea().setClickedCommand(new SelectCommand(this));
     drawArea.repaint();
     drawArea.updateUI();
     this.repaint();
@@ -2336,7 +2336,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
   /**
    * @param viewGL the view GL
    */
-  public void setViewGL(GeoJOGLView viewGL) {
+  public void setViewGL(GeoJoglView viewGL) {
     this.view = viewGL;
   }
 

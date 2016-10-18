@@ -34,10 +34,10 @@ import br.ufmg.dees.insane.commons.command.DrawBuildedUpTrussCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geo.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLFile;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLViewState;
+import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJogl;
+import br.ufmg.dees.insane.ui.rich.geo.InternalInterfaceGeoJogl;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglFile;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglViewState;
 
 import java.awt.Toolkit;
 import java.io.File;
@@ -77,7 +77,7 @@ public class BuiltUpChooseCommand implements Command {
    * @see br.ufmg.dees.insane.commons.command.Command#execute()
    */
   public void execute() {
-    FramedStaticLinearInternalInterfaceGeoJOGL intFrame = new FramedStaticLinearInternalInterfaceGeoJOGL();
+    FramedStaticLinearInternalInterfaceGeoJogl intFrame = new FramedStaticLinearInternalInterfaceGeoJogl();
     intFrame.setOwner(frame);
     intFrame.setPath(path);
     intFrame.setModelName(mdlName);
@@ -136,8 +136,8 @@ public class BuiltUpChooseCommand implements Command {
    * @param path path
    * @param label label
    */
-  private void save(InternalInterfaceGeoJOGL parent, String path, String label) {
-    if (parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
+  private void save(InternalInterfaceGeoJogl parent, String path, String label) {
+    if (parent instanceof FramedStaticLinearInternalInterfaceGeoJogl) {
       try {
         File modelFile = new File(path);
         modelFile.mkdir();
@@ -146,8 +146,8 @@ public class BuiltUpChooseCommand implements Command {
         ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
         HalfEdgeDataStructure dataStructure = ((IView) parent.getView()).getController().getModel();
-        GeoJOGLViewState viewState = (GeoJOGLViewState) ((IView) parent.getView()).getViewState();
-        GeoJOGLFile geofile = new GeoJOGLFile(dataStructure, viewState);
+        GeoJoglViewState viewState = (GeoJoglViewState) ((IView) parent.getView()).getViewState();
+        GeoJoglFile geofile = new GeoJoglFile(dataStructure, viewState);
 
         stream.writeObject(geofile);
         serialStream.flush();
@@ -163,7 +163,7 @@ public class BuiltUpChooseCommand implements Command {
   /**
    * @param intFrame internal frame
    */
-  public void centralize(FramedStaticLinearInternalInterfaceGeoJOGL intFrame) {
+  public void centralize(FramedStaticLinearInternalInterfaceGeoJogl intFrame) {
     ((IView) intFrame.getView()).getController().fit();
     ((IView) intFrame.getView()).getController().computeBarycenter();
     ((IView) intFrame.getView()).getViewState()

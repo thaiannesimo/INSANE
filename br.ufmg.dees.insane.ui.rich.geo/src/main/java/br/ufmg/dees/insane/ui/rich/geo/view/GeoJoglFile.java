@@ -37,7 +37,7 @@ import java.io.Serializable;
  * @author Carlos Belem
  * @since 23 July 2009
  */
-public class GeoJOGLFile implements Serializable {
+public class GeoJoglFile implements Serializable {
 
   /**
    * 
@@ -52,7 +52,7 @@ public class GeoJOGLFile implements Serializable {
    * @param dataStructure the data structure
    * @param viewState the view state
    */
-  public GeoJOGLFile(HalfEdgeDataStructure dataStructure, GeoJOGLViewState viewState) {
+  public GeoJoglFile(HalfEdgeDataStructure dataStructure, GeoJoglViewState viewState) {
     this.dataStructure = dataStructure;
     // this.viewState = viewState;
   }

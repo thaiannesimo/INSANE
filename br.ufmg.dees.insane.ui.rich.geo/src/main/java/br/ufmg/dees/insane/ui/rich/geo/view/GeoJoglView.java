@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.ui.rich.geo.view;
 
 import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.ui.rich.geo.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geo.controller.GeoJOGLPrepController;
+import br.ufmg.dees.insane.ui.rich.geo.InternalInterfaceGeoJogl;
+import br.ufmg.dees.insane.ui.rich.geo.controller.GeoJoglPrepController;
 
 import com.jogamp.opengl.GLCapabilities;
 import com.jogamp.opengl.GLProfile;
@@ -38,16 +38,16 @@ import com.jogamp.opengl.GLProfile;
  * @author Carlos Henrique Belem Vilela
  * @since 22 October 2008
  */
-public class GeoJOGLView extends IView {
+public class GeoJoglView extends IView {
 
-  private InternalInterfaceGeoJOGL parent;
+  private InternalInterfaceGeoJogl parent;
 
   /**
    * @param parent the parent
    */
-  public GeoJOGLView(InternalInterfaceGeoJOGL parent) {
+  public GeoJoglView(InternalInterfaceGeoJogl parent) {
     this.parent = parent;
-    super.setViewState(new GeoJOGLViewState());
+    super.setViewState(new GeoJoglViewState());
 
     // Get the default OpenGL profile, reflecting the best for your running
     // platform
@@ -60,7 +60,7 @@ public class GeoJOGLView extends IView {
     DrawingArea canvas = new DrawingArea(this, caps);
 
     super.setDrawingArea(canvas);
-    super.setController(new GeoJOGLPrepController(this));
+    super.setController(new GeoJoglPrepController(this));
   }
 
   /**
@@ -75,14 +75,14 @@ public class GeoJOGLView extends IView {
   /**
    * @return parent
    */
-  public InternalInterfaceGeoJOGL getParent() {
+  public InternalInterfaceGeoJogl getParent() {
     return parent;
   }
 
   /**
    * @param parent the parent
    */
-  public void internalInterfaceSolution(InternalInterfaceGeoJOGL parent) {
+  public void internalInterfaceSolution(InternalInterfaceGeoJogl parent) {
     this.parent = parent;
   }
 

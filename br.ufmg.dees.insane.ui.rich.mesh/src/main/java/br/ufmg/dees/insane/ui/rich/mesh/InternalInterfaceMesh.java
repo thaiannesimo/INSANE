@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 import br.ufmg.dees.insane.parser.combinations.PlateStaticLinearAnalysis;
-import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJogl;
 import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
 
 import javax.swing.event.InternalFrameListener;
@@ -91,7 +91,7 @@ public abstract class InternalInterfaceMesh extends InsaneInternalInterface impl
   public static InternalInterfaceMesh createInstance(InternalInterface intFrame) {
     InternalInterfaceMesh in = null;
 
-    if (intFrame instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
+    if (intFrame instanceof FramedStaticLinearInternalInterfaceGeoJogl) {
       in = new InternalInterfaceFramedStaticLinearMesh();
     } else if (intFrame instanceof PlaneInternalInterfaceGeo) {
       in = new InternalInterfacePlaneMesh();

@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.ui.rich.geo.view.command;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.SaveXmlCommand;
 import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJogl;
 
 import java.util.ResourceBundle;
 
@@ -43,14 +43,14 @@ import javax.swing.JOptionPane;
  * @since 09/03/2012
  */
 public class CloseFrameGeoCommand implements Command {
-  private FramedStaticLinearInternalInterfaceGeoJOGL parent;
+  private FramedStaticLinearInternalInterfaceGeoJogl parent;
 
   /**
    * Creates new OpenCommand and sets the FileFilter do FileChooser.
    * 
    * @param parent The JFrame parent.
    */
-  public CloseFrameGeoCommand(FramedStaticLinearInternalInterfaceGeoJOGL parent) {
+  public CloseFrameGeoCommand(FramedStaticLinearInternalInterfaceGeoJogl parent) {
     this.parent = parent;
   }
 

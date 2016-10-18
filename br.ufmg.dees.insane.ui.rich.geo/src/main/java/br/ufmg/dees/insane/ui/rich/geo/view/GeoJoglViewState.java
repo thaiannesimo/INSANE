@@ -41,7 +41,7 @@ import java.io.Serializable;
  * @see postp.DrawingArea
  * @since 17 October 2008
  */
-public class GeoJOGLViewState extends ViewState implements Serializable {
+public class GeoJoglViewState extends ViewState implements Serializable {
 
   private VertexVisualizable vertexVisualizable = new VertexVisualizable();
   private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();
@@ -55,7 +55,7 @@ public class GeoJOGLViewState extends ViewState implements Serializable {
   /**
    * The class constructor.
    */
-  public GeoJOGLViewState() {
+  public GeoJoglViewState() {
     setSnap(false);
     setGrid(false);
     super.setAxisMarkSize(0.5);

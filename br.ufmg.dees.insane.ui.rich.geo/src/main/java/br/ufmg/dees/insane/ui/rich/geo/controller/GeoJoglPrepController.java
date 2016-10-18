@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLView;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglView;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -66,13 +66,13 @@ import java.util.Locale;
  * @since 21 out 2008
  */
 
-public class GeoJOGLPrepController extends Controller {
+public class GeoJoglPrepController extends Controller {
 
   private VertexComposer vertexComposer;
   private EdgesComposer edgesComposer;
   private FacesComposer facesComposer;
   private AxisComposer axisComposer;
-  private GeoJOGLView view;
+  private GeoJoglView view;
   private GLAutoDrawable drawable;
   private NumberFormat numberFormat;
   private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
@@ -85,7 +85,7 @@ public class GeoJOGLPrepController extends Controller {
    * 
    * @param dataStructure the Data Structure
    */
-  public GeoJOGLPrepController(HalfEdgeDataStructure dataStructure) {
+  public GeoJoglPrepController(HalfEdgeDataStructure dataStructure) {
     setUpFormat();
   }
 
@@ -94,7 +94,7 @@ public class GeoJOGLPrepController extends Controller {
    * 
    * @param vs a IView
    */
-  public GeoJOGLPrepController(GeoJOGLView vs) {
+  public GeoJoglPrepController(GeoJoglView vs) {
     this.view = vs;
     super.setView(vs);
     setUpFormat();
@@ -104,19 +104,19 @@ public class GeoJOGLPrepController extends Controller {
   public synchronized void init() {
     this.clearComposers();
 
-    facesComposer = new FacesComposer((GeoJOGLView) view, dataStructure);
+    facesComposer = new FacesComposer((GeoJoglView) view, dataStructure);
     facesComposer.getVisualizable().setIsOn(true);
     this.getComposers().add(facesComposer);
 
-    edgesComposer = new EdgesComposer((GeoJOGLView) view, dataStructure);
+    edgesComposer = new EdgesComposer((GeoJoglView) view, dataStructure);
     edgesComposer.getVisualizable().setIsOn(true);
     this.getComposers().add(edgesComposer);
 
-    vertexComposer = new VertexComposer((GeoJOGLView) view, dataStructure);
+    vertexComposer = new VertexComposer((GeoJoglView) view, dataStructure);
     vertexComposer.getVisualizable().setIsOn(true);
     this.getComposers().add(vertexComposer);
 
-    axisComposer = new AxisComposer((GeoJOGLView) view);
+    axisComposer = new AxisComposer((GeoJoglView) view);
     axisComposer.getVisualizable().setIsOn(true);
     this.getComposers().add(axisComposer);
 
@@ -136,7 +136,7 @@ public class GeoJOGLPrepController extends Controller {
    * 
    * @param newView a new GeoJOGLView
    */
-  public void setView(GeoJOGLView newView) {
+  public void setView(GeoJoglView newView) {
     this.view = newView;
   }
 
@@ -455,7 +455,7 @@ public class GeoJOGLPrepController extends Controller {
 
   @Override
   public void setView(IView view) {
-    this.view = (GeoJOGLView) view;
+    this.view = (GeoJoglView) view;
   }
 
   /**

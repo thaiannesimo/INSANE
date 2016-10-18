@@ -33,10 +33,10 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geo.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLFile;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLViewState;
+import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJogl;
+import br.ufmg.dees.insane.ui.rich.geo.InternalInterfaceGeoJogl;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglFile;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglViewState;
 
 import java.awt.Toolkit;
 import java.io.File;
@@ -103,12 +103,12 @@ public class NewJoglFrameModelCommand implements Command {
           String path = fileChooser.getSelectedFile().getPath();
           parent.setPath(path);
 
-          FramedStaticLinearInternalInterfaceGeoJOGL intFrame = new FramedStaticLinearInternalInterfaceGeoJOGL();
+          FramedStaticLinearInternalInterfaceGeoJogl intFrame = new FramedStaticLinearInternalInterfaceGeoJogl();
           intFrame.setPath(path);
           intFrame.setModelName(modelName);
 
           parent.addInternalFrame(intFrame);
-          ((FramedStaticLinearInternalInterfaceGeoJOGL) intFrame).getModel().setId(modelName);
+          ((FramedStaticLinearInternalInterfaceGeoJogl) intFrame).getModel().setId(modelName);
           parent.getItemSave().setVisible(true);
           parent.getItemSaveAs().setVisible(true);
 
@@ -134,8 +134,8 @@ public class NewJoglFrameModelCommand implements Command {
    * @param path path
    * @param label label
    */
-  private void save(InternalInterfaceGeoJOGL parent, String path, String label) {
-    if (parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
+  private void save(InternalInterfaceGeoJogl parent, String path, String label) {
+    if (parent instanceof FramedStaticLinearInternalInterfaceGeoJogl) {
       try {
         File modelFile = new File(path);
         modelFile.mkdir();
@@ -144,8 +144,8 @@ public class NewJoglFrameModelCommand implements Command {
         ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
         HalfEdgeDataStructure dataStructure = ((IView) parent.getView()).getController().getModel();
-        GeoJOGLViewState viewState = (GeoJOGLViewState) ((IView) parent.getView()).getViewState();
-        GeoJOGLFile geofile = new GeoJOGLFile(dataStructure, viewState);
+        GeoJoglViewState viewState = (GeoJoglViewState) ((IView) parent.getView()).getViewState();
+        GeoJoglFile geofile = new GeoJoglFile(dataStructure, viewState);
 
         stream.writeObject(geofile);
         serialStream.flush();

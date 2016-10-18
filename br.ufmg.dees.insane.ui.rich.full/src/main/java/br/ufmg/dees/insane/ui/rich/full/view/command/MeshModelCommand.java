@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceDegeneration;
-import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJogl;
+import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJogl;
 import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceMesh;
 
@@ -67,9 +67,9 @@ public class MeshModelCommand implements Command {
   public void execute() {
     this.intFrame = this.frame.getActiveInternalFrame();
 
-    if (intFrame instanceof GeneralInternalInterfaceGeoJOGL) {
+    if (intFrame instanceof GeneralInternalInterfaceGeoJogl) {
       this.makeMeshModel();
-    } else if (intFrame instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
+    } else if (intFrame instanceof FramedStaticLinearInternalInterfaceGeoJogl) {
       this.makeMeshModel();
     } else if (intFrame instanceof InternalInterfaceMesh) {
       frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);

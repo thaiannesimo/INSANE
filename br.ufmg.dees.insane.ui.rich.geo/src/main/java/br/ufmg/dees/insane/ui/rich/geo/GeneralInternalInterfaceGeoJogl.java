@@ -114,7 +114,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLView;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglView;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveAsGeoCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveGeoCommand;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -146,12 +146,12 @@ import javax.swing.event.InternalFrameListener;
  * @author Carlos Henrique Belem Vilela, Samuel Silva Penna & Roque Pitangueira
  * @since 17 out 2008
  */
-public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL implements InternalFrameListener {
+public class GeneralInternalInterfaceGeoJogl extends InternalInterfaceGeoJogl implements InternalFrameListener {
 
   private static final long serialVersionUID = 1L;
   private Locale currentLocale;
 
-  private IView view = new GeoJOGLView(this);
+  private IView view = new GeoJoglView(this);
   private InsaneProperties properties = new InsaneProperties();
   private JPanel drawArea = new JPanel();
   private ArrayList<Command> undoList = new ArrayList<Command>();
@@ -656,7 +656,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
   /**
    * The constructor.
    */
-  public GeneralInternalInterfaceGeoJOGL() {
+  public GeneralInternalInterfaceGeoJogl() {
     try {
       init();
     } catch (Exception e) {
@@ -687,27 +687,27 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
     this.setInitialInterface();
 
     ((IView) this.view).getController().init();
-    ((GeoJOGLView) this.view).getViewState().setLimits(((GeoJOGLView) this.view).getViewState().getWidth(),
-        ((GeoJOGLView) this.view).getViewState().getHeight(), ((GeoJOGLView) this.view).getViewState().getWidth() * 9);
+    ((GeoJoglView) this.view).getViewState().setLimits(((GeoJoglView) this.view).getViewState().getWidth(),
+        ((GeoJoglView) this.view).getViewState().getHeight(), ((GeoJoglView) this.view).getViewState().getWidth() * 9);
 
     double[] initialLimits = new double[6];
 
-    initialLimits[0] = (((GeoJOGLView) this.view).getViewState().getLimits())[0];
-    initialLimits[1] = (((GeoJOGLView) this.view).getViewState().getLimits())[1];
-    initialLimits[2] = (((GeoJOGLView) this.view).getViewState().getLimits())[2];
-    initialLimits[3] = (((GeoJOGLView) this.view).getViewState().getLimits())[3];
-    initialLimits[4] = (((GeoJOGLView) this.view).getViewState().getLimits())[4];
-    initialLimits[5] = (((GeoJOGLView) this.view).getViewState().getLimits())[5];
+    initialLimits[0] = (((GeoJoglView) this.view).getViewState().getLimits())[0];
+    initialLimits[1] = (((GeoJoglView) this.view).getViewState().getLimits())[1];
+    initialLimits[2] = (((GeoJoglView) this.view).getViewState().getLimits())[2];
+    initialLimits[3] = (((GeoJoglView) this.view).getViewState().getLimits())[3];
+    initialLimits[4] = (((GeoJoglView) this.view).getViewState().getLimits())[4];
+    initialLimits[5] = (((GeoJoglView) this.view).getViewState().getLimits())[5];
 
-    ((GeoJOGLView) this.view).getViewState().setFirstLimits(initialLimits);
+    ((GeoJoglView) this.view).getViewState().setFirstLimits(initialLimits);
 
-    ((GeoJOGLView) this.view).getViewState().getPreviousLimits().add(initialLimits);
+    ((GeoJoglView) this.view).getViewState().getPreviousLimits().add(initialLimits);
 
-    ((GeoJOGLView) this.view).getDrawingArea().setView((GeoJOGLView) view);
-    ((GeoJOGLView) this.view).getDrawingArea().setLimits(((GeoJOGLView) this.view).getViewState().getWidth(),
-        ((GeoJOGLView) this.view).getViewState().getHeight(), ((GeoJOGLView) this.view).getViewState().getWidth() * 2);
+    ((GeoJoglView) this.view).getDrawingArea().setView((GeoJoglView) view);
+    ((GeoJoglView) this.view).getDrawingArea().setLimits(((GeoJoglView) this.view).getViewState().getWidth(),
+        ((GeoJoglView) this.view).getViewState().getHeight(), ((GeoJoglView) this.view).getViewState().getWidth() * 2);
 
-    ((GeoJOGLView) this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
+    ((GeoJoglView) this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
     // ((GeoJOGLView) this.view).getDrawingAreaJOGL().setGridOn(true);
     // ((GeoJOGLView) this.view).getDrawingAreaJOGL().setSnapOn(true);
   }
@@ -739,7 +739,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
     menus.add(getMenuModify());
     menus.add(getMenuWindow());
 
-    ((DrawingArea) ((GeoJOGLView) this.view).getDrawingArea()).removeAllCommands();
+    ((DrawingArea) ((GeoJoglView) this.view).getDrawingArea()).removeAllCommands();
     this.setMenuFile();
     this.setStateButtons();
 
@@ -2257,12 +2257,12 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
   @Override
   public void setInitialInterface() {
-    ((GeoJOGLView) view).getDrawingArea().recompose();
+    ((GeoJoglView) view).getDrawingArea().recompose();
     drawArea.removeAll();
-    drawArea.add(((GeoJOGLView) view).getDrawingArea(), BorderLayout.CENTER);
-    ((GeoJOGLView) view).getDrawingArea().removeAllCommands();
-    ((GeoJOGLView) view).getDrawingArea().setCursor();
-    ((GeoJOGLView) view).getDrawingArea().setClickedCommand(new SelectCommand(this));
+    drawArea.add(((GeoJoglView) view).getDrawingArea(), BorderLayout.CENTER);
+    ((GeoJoglView) view).getDrawingArea().removeAllCommands();
+    ((GeoJoglView) view).getDrawingArea().setCursor();
+    ((GeoJoglView) view).getDrawingArea().setClickedCommand(new SelectCommand(this));
     drawArea.repaint();
     drawArea.updateUI();
     this.repaint();
@@ -2431,7 +2431,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
   /**
    * @param viewGL the view GL
    */
-  public void setViewGL(GeoJOGLView viewGL) {
+  public void setViewGL(GeoJoglView viewGL) {
     this.view = viewGL;
   }
 

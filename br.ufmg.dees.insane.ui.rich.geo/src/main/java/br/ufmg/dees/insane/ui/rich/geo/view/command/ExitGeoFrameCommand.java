@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.ui.rich.geo.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJogl;
 
 import java.util.ResourceBundle;
 
@@ -43,14 +43,14 @@ import javax.swing.JOptionPane;
  * @see gui.command.Command
  */
 public class ExitGeoFrameCommand implements Command {
-  private FramedStaticLinearInternalInterfaceGeoJOGL parent;
+  private FramedStaticLinearInternalInterfaceGeoJogl parent;
 
   /**
    * The constructor.
    * 
    * @param parent The JFrame parent.
    */
-  public ExitGeoFrameCommand(FramedStaticLinearInternalInterfaceGeoJOGL parent) {
+  public ExitGeoFrameCommand(FramedStaticLinearInternalInterfaceGeoJogl parent) {
     this.parent = parent;
   }
 

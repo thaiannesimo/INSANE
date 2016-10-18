@@ -33,10 +33,10 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLFile;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLViewState;
+import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJogl;
+import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJogl;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglFile;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglViewState;
 
 import java.awt.Toolkit;
 import java.io.File;
@@ -84,8 +84,8 @@ public class SaveAsGeoCommand implements Command {
     if (ModelList.getModelList().containsKey(this.parent.getView().getController().getModel().getId())) {
       bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", parent.getLocale());
       this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
-      if (this.parent instanceof GeneralInternalInterfaceGeoJOGL) {
-        if (((IView) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getController().getModel() != null) {
+      if (this.parent instanceof GeneralInternalInterfaceGeoJogl) {
+        if (((IView) ((GeneralInternalInterfaceGeoJogl) this.parent).getView()).getController().getModel() != null) {
           validFile = false;
           while (!validFile) {
             // fileChooser.setCurrentDirectory(new
@@ -112,7 +112,7 @@ public class SaveAsGeoCommand implements Command {
               }
               // Checks if the file exists
               if (fileChooser.getSelectedFile().exists()) {
-                if (((GeneralInternalInterfaceGeoJOGL) this.parent).getPath()
+                if (((GeneralInternalInterfaceGeoJogl) this.parent).getPath()
                     .equals(fileChooser.getSelectedFile().getPath())) {
                   validFile = true;
                 } else {
@@ -133,13 +133,13 @@ public class SaveAsGeoCommand implements Command {
           }
           String modelName = fileChooser.getSelectedFile().getName();
           String path = fileChooser.getSelectedFile().getPath();
-          ((GeneralInternalInterfaceGeoJOGL) this.parent).setModelName(modelName);
-          ((GeneralInternalInterfaceGeoJOGL) this.parent).setPath(path);
+          ((GeneralInternalInterfaceGeoJogl) this.parent).setModelName(modelName);
+          ((GeneralInternalInterfaceGeoJogl) this.parent).setPath(path);
           save();
         }
       }
-      if (this.parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
-        if (((IView) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getController()
+      if (this.parent instanceof FramedStaticLinearInternalInterfaceGeoJogl) {
+        if (((IView) ((FramedStaticLinearInternalInterfaceGeoJogl) this.parent).getView()).getController()
             .getModel() != null) {
           validFile = false;
           while (!validFile) {
@@ -167,7 +167,7 @@ public class SaveAsGeoCommand implements Command {
               }
               // Checks if the file exists
               if (fileChooser.getSelectedFile().exists()) {
-                if (((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getPath()
+                if (((FramedStaticLinearInternalInterfaceGeoJogl) this.parent).getPath()
                     .equals(fileChooser.getSelectedFile().getPath())) {
                   validFile = true;
                 } else {
@@ -189,8 +189,8 @@ public class SaveAsGeoCommand implements Command {
           }
           String modelName = fileChooser.getSelectedFile().getName();
           String path = fileChooser.getSelectedFile().getPath();
-          ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).setModelName(modelName);
-          ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).setPath(path);
+          ((FramedStaticLinearInternalInterfaceGeoJogl) this.parent).setModelName(modelName);
+          ((FramedStaticLinearInternalInterfaceGeoJogl) this.parent).setPath(path);
           save();
         }
       }
@@ -201,16 +201,16 @@ public class SaveAsGeoCommand implements Command {
    * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
    */
   private void save() {
-    if (this.parent instanceof GeneralInternalInterfaceGeoJOGL) {
+    if (this.parent instanceof GeneralInternalInterfaceGeoJogl) {
       try {
         FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
         ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-        HalfEdgeDataStructure dataStructure = ((IView) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView())
+        HalfEdgeDataStructure dataStructure = ((IView) ((GeneralInternalInterfaceGeoJogl) this.parent).getView())
             .getController().getModel();
-        GeoJOGLViewState viewState = (GeoJOGLViewState) ((IView) ((GeneralInternalInterfaceGeoJOGL) this.parent)
+        GeoJoglViewState viewState = (GeoJoglViewState) ((IView) ((GeneralInternalInterfaceGeoJogl) this.parent)
             .getView()).getViewState();
-        GeoJOGLFile file = new GeoJOGLFile(dataStructure, viewState);
+        GeoJoglFile file = new GeoJoglFile(dataStructure, viewState);
 
         stream.writeObject(file);
         serialStream.flush();
@@ -220,16 +220,16 @@ public class SaveAsGeoCommand implements Command {
         Toolkit.getDefaultToolkit().beep();
         JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
       }
-    } else if (this.parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
+    } else if (this.parent instanceof FramedStaticLinearInternalInterfaceGeoJogl) {
       try {
         FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
         ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-        HalfEdgeDataStructure dataStructure = ((IView) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent)
+        HalfEdgeDataStructure dataStructure = ((IView) ((FramedStaticLinearInternalInterfaceGeoJogl) this.parent)
             .getView()).getController().getModel();
-        GeoJOGLViewState viewState = (GeoJOGLViewState) ((IView) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent)
+        GeoJoglViewState viewState = (GeoJoglViewState) ((IView) ((FramedStaticLinearInternalInterfaceGeoJogl) this.parent)
             .getView()).getViewState();
-        GeoJOGLFile file = new GeoJOGLFile(dataStructure, viewState);
+        GeoJoglFile file = new GeoJoglFile(dataStructure, viewState);
 
         stream.writeObject(file);
         serialStream.flush();

@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.ui.rich.crosssection.view.command.DrawTBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.command.DrawUniversalBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.command.MeshGeneratingCommand;
 import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLView;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglView;
 
 import java.awt.Dimension;
 import java.awt.event.InputEvent;
@@ -160,7 +160,7 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
     menus = super.getMenuList();
     menus.add(getMenuDrawB());
 
-    ((DrawingArea) ((GeoJOGLView) this.getView()).getDrawingArea()).removeAllCommands();
+    ((DrawingArea) ((GeoJoglView) this.getView()).getDrawingArea()).removeAllCommands();
     this.setMenuFile();
     this.setStateButtons();
 

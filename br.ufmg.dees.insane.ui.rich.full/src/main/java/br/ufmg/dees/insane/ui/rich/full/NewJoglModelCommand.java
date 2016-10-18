@@ -33,9 +33,9 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLFile;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLViewState;
+import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJogl;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglFile;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglViewState;
 
 import java.awt.Toolkit;
 import java.io.File;
@@ -84,12 +84,12 @@ public class NewJoglModelCommand implements Command {
         String path = fileChooser.getSelectedFile().getPath();
         frame.setPath(path);
 
-        GeneralInternalInterfaceGeoJOGL intFrame = new GeneralInternalInterfaceGeoJOGL();
+        GeneralInternalInterfaceGeoJogl intFrame = new GeneralInternalInterfaceGeoJogl();
         intFrame.setPath(path);
         intFrame.setModelName(modelName);
 
         frame.addInternalFrame(intFrame);
-        ((GeneralInternalInterfaceGeoJOGL) intFrame).getModel().setId(modelName);
+        ((GeneralInternalInterfaceGeoJogl) intFrame).getModel().setId(modelName);
         frame.getItemSave().setVisible(true);
         frame.getItemSaveAs().setVisible(true);
 
@@ -115,8 +115,8 @@ public class NewJoglModelCommand implements Command {
    * @param path path
    * @param label label
    */
-  private void save(GeneralInternalInterfaceGeoJOGL parent, String path, String label) {
-    if (parent instanceof GeneralInternalInterfaceGeoJOGL) {
+  private void save(GeneralInternalInterfaceGeoJogl parent, String path, String label) {
+    if (parent instanceof GeneralInternalInterfaceGeoJogl) {
       try {
         File modelFile = new File(path);
         modelFile.mkdir();
@@ -125,8 +125,8 @@ public class NewJoglModelCommand implements Command {
         ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
         HalfEdgeDataStructure dataStructure = ((IView) parent.getView()).getController().getModel();
-        GeoJOGLViewState viewState = (GeoJOGLViewState) ((IView) parent.getView()).getViewState();
-        GeoJOGLFile geofile = new GeoJOGLFile(dataStructure, viewState);
+        GeoJoglViewState viewState = (GeoJoglViewState) ((IView) parent.getView()).getViewState();
+        GeoJoglFile geofile = new GeoJoglFile(dataStructure, viewState);
 
         stream.writeObject(geofile);
         serialStream.flush();
