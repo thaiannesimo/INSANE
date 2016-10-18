@@ -59,7 +59,7 @@ import java.util.Random;
  * 
  * @author Adapted by Ramon P Silva, 2014
  */
-public class SymmRCM {
+public class SymmRcm {
 
   /**
    * Runs the reverse Cuthill-McKee algorithm on the adjacency lists to provide

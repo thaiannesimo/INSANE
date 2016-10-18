@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.SkylineMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.SymmRCM;
+import br.ufmg.dees.insane.util.linearalgebra.SymmRcm;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 
 import java.util.ArrayList;
@@ -255,7 +255,7 @@ public class FemAssemblerSkyline extends FemAssembler {
 
     long startTime = System.currentTimeMillis();
 
-    SymmRCM rcm = new SymmRCM();
+    SymmRcm rcm = new SymmRcm();
     int[] ordering = rcm.reverseCuthillMcKee(adjacency, true);
 
     long endTime = System.currentTimeMillis();

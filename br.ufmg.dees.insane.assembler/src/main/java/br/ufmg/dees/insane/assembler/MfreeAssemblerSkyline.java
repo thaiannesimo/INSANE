@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.SkylineMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.SymmRCM;
+import br.ufmg.dees.insane.util.linearalgebra.SymmRcm;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 
 import java.util.ArrayList;
@@ -241,7 +241,7 @@ public class MfreeAssemblerSkyline extends MfreeAssembler {
     // Addtional steps to renumber the nodes prior to numbering the nodal
     // equations
     int[][] adjacency = findAdjacency(((MfreeModel) getModel()).getMfreeElementsList());
-    SymmRCM rcm = new SymmRCM();
+    SymmRcm rcm = new SymmRcm();
     int[] ordering = rcm.reverseCuthillMcKee(adjacency, true);
 
     // Instead of using a list, an array is implied since a sequential access is
