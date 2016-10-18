@@ -44,7 +44,7 @@ import javax.swing.JOptionPane;
  * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro, Carlos Belem
  * @since 13/01/2010
  */
-public class SolverClassJOGL implements Runnable {
+public class SolverClassJogl implements Runnable {
   private FemModel model;
   private boolean isXml = true;
   private boolean isBinObj = true;
@@ -56,7 +56,7 @@ public class SolverClassJOGL implements Runnable {
    * @param parent interface.
    * @param model femmodel.
    */
-  public SolverClassJOGL(Interface parent, FemModel model) {
+  public SolverClassJogl(Interface parent, FemModel model) {
     this.parent = parent;
     this.model = model;
   }
