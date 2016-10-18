@@ -26,8 +26,12 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
+import java.io.Serializable;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ClosestPointProjection;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ReturnMappingAlgorithm;
 //import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -35,9 +39,6 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Hardenable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-
-import java.io.Serializable;
-import java.util.HashMap;
 
 /**
  * This class represents a unified constitutive model filter.
@@ -49,7 +50,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 
   private static final long serialVersionUID = 1L;
 
-  private ReturnMappingAlgorithm returnMappingAlgorithm;
+  private ReturnMappingAlgorithm returnMappingAlgorithm = new ClosestPointProjection();
   public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
   public static final String PLASTIC_MULTIPLIER = "PLASTIC_MULTIPLIER";
   public static final String PLASTIC_STRAIN = "PLASTIC_STRAIN";
