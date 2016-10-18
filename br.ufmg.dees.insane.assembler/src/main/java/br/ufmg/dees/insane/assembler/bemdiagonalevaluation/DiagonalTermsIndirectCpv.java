@@ -41,7 +41,7 @@ import java.util.HashMap;
  * @author Filipe Emanuel
  * @since July 2012
  */
-public abstract class DiagonalTermsIndirectCPV extends DiagonalTerms {
+public abstract class DiagonalTermsIndirectCpv extends DiagonalTerms {
 
   @Override
   public void contributionForDiagonalTermsBoundaryNodes(BemModel model, IMatrix mAdisp, IMatrix mBdisp, BemNode ccp,

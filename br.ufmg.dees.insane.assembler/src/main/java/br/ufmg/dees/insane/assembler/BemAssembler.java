@@ -29,8 +29,8 @@ package br.ufmg.dees.insane.assembler;
 import br.ufmg.dees.insane.analysismodel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.DiagonalTerms;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.DiagonalTermsClassical;
-import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.DiagonalTermsIndirectCPVElasticity;
-import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.DiagonalTermsIndirectCPVPlates;
+import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.DiagonalTermsIndirectCpvElasticity;
+import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.DiagonalTermsIndirectCpvPlates;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.DiagonalTermsSelfRegular;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
@@ -633,9 +633,9 @@ public abstract class BemAssembler implements Assembler {
 
     if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.INDIRECTCPV)) {
       if (bemmodel.getGlobalAnalysisModel() instanceof BemPlateReissnerMindlin) {
-        firstBIEformulationBoundary = new DiagonalTermsIndirectCPVPlates();
+        firstBIEformulationBoundary = new DiagonalTermsIndirectCpvPlates();
       } else {
-        firstBIEformulationBoundary = new DiagonalTermsIndirectCPVElasticity();
+        firstBIEformulationBoundary = new DiagonalTermsIndirectCpvElasticity();
       }
     }
 

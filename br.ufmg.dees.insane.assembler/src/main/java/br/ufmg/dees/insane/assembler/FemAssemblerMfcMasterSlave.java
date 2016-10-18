@@ -65,7 +65,7 @@ import java.util.ListIterator;
  * @since may 2016
  *
  */
-public class FemAssemblerMFCMasterSlave extends FemAssembler {
+public class FemAssemblerMfcMasterSlave extends FemAssembler {
 
   /**
    * 
@@ -75,7 +75,7 @@ public class FemAssemblerMFCMasterSlave extends FemAssembler {
   /**
    * 
    */
-  public FemAssemblerMFCMasterSlave() {
+  public FemAssemblerMfcMasterSlave() {
     // TODO Auto-generated constructor stub
   }
 

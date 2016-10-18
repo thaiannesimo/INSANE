@@ -64,7 +64,7 @@ import java.util.HashMap;
  * 
  * @since August 2011
  */
-public class BEM2DPotentialTest extends TestCase {
+public class Bem2DPotentialTest extends TestCase {
 
   private BemModel model = new BemModel();
   private BemExplicit eAssembler = new BemExplicit();
@@ -310,12 +310,12 @@ public class BEM2DPotentialTest extends TestCase {
     BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
     problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR,
         BemProblemDriver.SELFREGULAR);
-    IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
+    IVector eSRBoundarySolution = BemTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
     model.setBoundarySolutionOnNodes(eSRBoundarySolution);
     eAssembler.evaluateInternalDisplacements();
     IVector eSRInternalNodesSolution = model.getInternalDisplacementSolutionFromNodesAsVector();
 
-    System.out.print(BEMTestsAuxiliaryClass.printVector(eSRBoundarySolution, print));
+    System.out.print(BemTestsAuxiliaryClass.printVector(eSRBoundarySolution, print));
 
     assertEquals("error", 1.0, -5 / eSRBoundarySolution.getElement(0), 1e-5);
     assertEquals("error", 1.0, 25 / eSRBoundarySolution.getElement(1), 1e-5);
@@ -342,7 +342,7 @@ public class BEM2DPotentialTest extends TestCase {
 
     ArrayList<String> solutionsToCompare = new ArrayList<String>();
 
-    solutionsToCompare.add(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION);
+    solutionsToCompare.add(BemTestsAuxiliaryClass.BOUNDARYSOLUTION);
 
     Object[] setA = new Object[3];
     setA[0] = eAssembler;
@@ -360,7 +360,7 @@ public class BEM2DPotentialTest extends TestCase {
     setC[2] = BemProblemDriver.STATE_VARIABLE_BIE;
     sets.add(setC);
 
-    BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-8, print);
+    BemTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-8, print);
 
   }
 

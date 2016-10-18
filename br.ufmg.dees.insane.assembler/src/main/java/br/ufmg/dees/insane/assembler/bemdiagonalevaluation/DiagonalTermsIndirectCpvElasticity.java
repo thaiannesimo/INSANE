@@ -42,7 +42,7 @@ import java.util.HashMap;
  * @author Filipe Emanuel.
  * @since July 2012.
  */
-public class DiagonalTermsIndirectCPVElasticity extends DiagonalTermsIndirectCPV {
+public class DiagonalTermsIndirectCpvElasticity extends DiagonalTermsIndirectCpv {
 
   @Override
   public String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement,

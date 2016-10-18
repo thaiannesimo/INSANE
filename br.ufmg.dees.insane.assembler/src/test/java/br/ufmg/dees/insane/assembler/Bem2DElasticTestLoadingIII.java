@@ -68,7 +68,7 @@ import java.util.HashMap;
  * 
  * @since October 2012
  */
-public class BEM2DElasticTestLoadingIII extends TestCase {
+public class Bem2DElasticTestLoadingIII extends TestCase {
 
   private BemModel model = new BemModel();
   private BemExplicit eAssembler = new BemExplicit();
@@ -354,10 +354,10 @@ public class BEM2DElasticTestLoadingIII extends TestCase {
     stress.addPointValue(1000.0);
     stress.addPointValue(0.0);
     stress.addPointValue(0.0);
-    BEMTestsAuxiliaryClass.applyDomainField("C1", stress, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
-    BEMTestsAuxiliaryClass.applyDomainField("C2", stress, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
-    BEMTestsAuxiliaryClass.applyDomainField("C3", stress, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
-    BEMTestsAuxiliaryClass.applyDomainField("C4", stress, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
+    BemTestsAuxiliaryClass.applyDomainField("C1", stress, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
+    BemTestsAuxiliaryClass.applyDomainField("C2", stress, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
+    BemTestsAuxiliaryClass.applyDomainField("C3", stress, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
+    BemTestsAuxiliaryClass.applyDomainField("C4", stress, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 
     // ------------------------------------
 
@@ -380,10 +380,10 @@ public class BEM2DElasticTestLoadingIII extends TestCase {
     stress.addPointValue(1.0);
     stress.addPointValue(-0.2);
     stress.addPointValue(0.0);
-    BEMTestsAuxiliaryClass.applyDomainField("C1", stress, model, BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
-    BEMTestsAuxiliaryClass.applyDomainField("C2", stress, model, BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
-    BEMTestsAuxiliaryClass.applyDomainField("C3", stress, model, BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
-    BEMTestsAuxiliaryClass.applyDomainField("C4", stress, model, BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
+    BemTestsAuxiliaryClass.applyDomainField("C1", stress, model, BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
+    BemTestsAuxiliaryClass.applyDomainField("C2", stress, model, BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
+    BemTestsAuxiliaryClass.applyDomainField("C3", stress, model, BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
+    BemTestsAuxiliaryClass.applyDomainField("C4", stress, model, BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
 
     // ------------------------------------
 
@@ -408,7 +408,7 @@ public class BEM2DElasticTestLoadingIII extends TestCase {
 
     // --------------------------------------------------------------------------------------------------
 
-    IVector eBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
+    IVector eBoundarySolution = BemTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
     model.setBoundarySolutionOnNodes(eBoundarySolution);
     // if (print) {
     // System.out.print(BEMTestsAuxiliaryClass.printVector(eBoundarySolution,
@@ -428,19 +428,19 @@ public class BEM2DElasticTestLoadingIII extends TestCase {
 
     // --------------------------------------------------------------------------------------------------
 
-    BEMTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eBoundarySolution, exceptions, print);
-    BEMTestsAuxiliaryClass.compareTwoVectors(getInternalDisplacementSolutionReference(), eInternalDisplacementSolution,
+    BemTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eBoundarySolution, exceptions, print);
+    BemTestsAuxiliaryClass.compareTwoVectors(getInternalDisplacementSolutionReference(), eInternalDisplacementSolution,
         print);
-    BEMTestsAuxiliaryClass.compareTwoVectors(getStressSolutionReference(), eStressSolution, print);
+    BemTestsAuxiliaryClass.compareTwoVectors(getStressSolutionReference(), eStressSolution, print);
 
     // --------------------------------------------------------------------------------------------------
 
     ArrayList<String> solutionsToCompare = new ArrayList<String>();
 
-    solutionsToCompare.add(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION);
-    solutionsToCompare.add(BEMTestsAuxiliaryClass.INTERNALSOLUTION);
-    solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRESS);
-    solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN);
+    solutionsToCompare.add(BemTestsAuxiliaryClass.BOUNDARYSOLUTION);
+    solutionsToCompare.add(BemTestsAuxiliaryClass.INTERNALSOLUTION);
+    solutionsToCompare.add(BemTestsAuxiliaryClass.SECONDBIE_STRESS);
+    solutionsToCompare.add(BemTestsAuxiliaryClass.SECONDBIE_STRAIN);
 
     ArrayList<Object[]> sets = new ArrayList<Object[]>();
 
@@ -468,8 +468,8 @@ public class BEM2DElasticTestLoadingIII extends TestCase {
     setE[0] = iAssembler;
     setE[1] = BemProblemDriver.CLASSICAL;
     sets.add(setE);
-    BEMTestsAuxiliaryClass.setThreeBIEs(sets);
-    BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-4, print);
+    BemTestsAuxiliaryClass.setThreeBIEs(sets);
+    BemTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-4, print);
 
   }
 

@@ -54,7 +54,7 @@ import java.util.ListIterator;
  * 
  * @since January 2012
  */
-public class BEMTestsAuxiliaryClass {
+public class BemTestsAuxiliaryClass {
 
   public static final String BOUNDARYSOLUTION = "BOUNDARYSOLUTION";
   public static final String INTERNALSOLUTION = "INTERNALSOLUTION";
@@ -143,32 +143,32 @@ public class BEMTestsAuxiliaryClass {
       String firstBieKey = (String) set[2];
       problemDriver.setFirstBIE(firstBieKey, (String) set[1], BemProblemDriver.SELFREGULAR);
 
-      solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey] = evaluateSolutionVector(
+      solutions[solutionKeys.indexOf(BemTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey] = evaluateSolutionVector(
           eAssembler, problemDriver, loadCase);
       ((BemModel) eAssembler.getModel())
-          .setBoundarySolutionOnNodes(solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey]);
+          .setBoundarySolutionOnNodes(solutions[solutionKeys.indexOf(BemTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey]);
 
-      if (solutionKeys.contains(BEMTestsAuxiliaryClass.INTERNALSOLUTION)) {
+      if (solutionKeys.contains(BemTestsAuxiliaryClass.INTERNALSOLUTION)) {
         eAssembler.evaluateInternalDisplacements();
-        solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.INTERNALSOLUTION)][setKey] = model
+        solutions[solutionKeys.indexOf(BemTestsAuxiliaryClass.INTERNALSOLUTION)][setKey] = model
             .getInternalDisplacementSolutionFromNodesAsVector();
       }
 
-      if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)) {
+      if (solutionKeys.contains(BemTestsAuxiliaryClass.SECONDBIE_STRESS)) {
         String secondBieKey = (String) set[3];
         problemDriver.setSecondBIE(secondBieKey, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
         String variable = problemDriver.getSecondBIEVariableLabel();
         eAssembler.evaluateSecondBIE();
-        solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey] = model
+        solutions[solutionKeys.indexOf(BemTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey] = model
             .getSecondVariableFromActiveInitialFieldNodes(variable);
       }
 
-      if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)) {
+      if (solutionKeys.contains(BemTestsAuxiliaryClass.SECONDBIE_STRAIN)) {
         String secondBieKey = (String) set[4];
         problemDriver.setSecondBIE(secondBieKey, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
         String variable = problemDriver.getSecondBIEVariableLabel();
         eAssembler.evaluateSecondBIE();
-        solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)][setKey] = model
+        solutions[solutionKeys.indexOf(BemTestsAuxiliaryClass.SECONDBIE_STRAIN)][setKey] = model
             .getSecondVariableFromActiveInitialFieldNodes(variable);
       }
 
@@ -186,34 +186,34 @@ public class BEMTestsAuxiliaryClass {
       iAssembler.init();
       iAssembler.setLoading(loadCase);
 
-      solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey] = evaluateSolutionVector(
+      solutions[solutionKeys.indexOf(BemTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey] = evaluateSolutionVector(
           iAssembler.getmNx(), iAssembler.getXp());
 
-      if (solutionKeys.contains(BEMTestsAuxiliaryClass.INTERNALSOLUTION)) {
-        solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.INTERNALSOLUTION)][setKey] = evaluateSolutionVector(
+      if (solutionKeys.contains(BemTestsAuxiliaryClass.INTERNALSOLUTION)) {
+        solutions[solutionKeys.indexOf(BemTestsAuxiliaryClass.INTERNALSOLUTION)][setKey] = evaluateSolutionVector(
             iAssembler.getmNui(), iAssembler.getXp());
       }
 
-      if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)) {
-        solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey] = evaluateSolutionVector(
+      if (solutionKeys.contains(BemTestsAuxiliaryClass.SECONDBIE_STRESS)) {
+        solutions[solutionKeys.indexOf(BemTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey] = evaluateSolutionVector(
             iAssembler.getmNs(), iAssembler.getXp());
       }
 
-      if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)) {
+      if (solutionKeys.contains(BemTestsAuxiliaryClass.SECONDBIE_STRAIN)) {
         secondBieKey = (String) set[4];
         problemDriver.setSecondBIE(secondBieKey, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
 
         iAssembler.init();
         iAssembler.setLoading(loadCase);
 
-        solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)][setKey] = evaluateSolutionVector(
+        solutions[solutionKeys.indexOf(BemTestsAuxiliaryClass.SECONDBIE_STRAIN)][setKey] = evaluateSolutionVector(
             iAssembler.getmNs(), iAssembler.getXp());
       }
 
     }
 
-    if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)
-        && solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)) {
+    if (solutionKeys.contains(BemTestsAuxiliaryClass.SECONDBIE_STRESS)
+        && solutionKeys.contains(BemTestsAuxiliaryClass.SECONDBIE_STRAIN)) {
 
       if (print) {
         System.out.print("\nC" + setKey + "- ");
@@ -222,13 +222,13 @@ public class BEMTestsAuxiliaryClass {
       if (set[0] instanceof BemImplicit) {
 
         model.setSecondVariableSolutionOnNodes(
-            solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey], Degeneration.DIVAR);
+            solutions[solutionKeys.indexOf(BemTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey], Degeneration.DIVAR);
         model.setSecondVariableSolutionOnNodes(
-            solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)][setKey], Degeneration.IVAR);
+            solutions[solutionKeys.indexOf(BemTestsAuxiliaryClass.SECONDBIE_STRAIN)][setKey], Degeneration.IVAR);
 
       }
 
-      BEMTestsAuxiliaryClass.checkElasticStressStrainRelation(((BemModel) ((Assembler) set[0]).getModel()), e, print);
+      BemTestsAuxiliaryClass.checkElasticStressStrainRelation(((BemModel) ((Assembler) set[0]).getModel()), e, print);
 
     }
 

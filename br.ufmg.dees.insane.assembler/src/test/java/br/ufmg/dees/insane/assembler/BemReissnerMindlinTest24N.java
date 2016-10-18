@@ -67,7 +67,7 @@ import java.util.HashMap;
  * @author Adimar Fernandes Maia.
  * @since September 2012.
  */
-public class BEMReissnerMindlinTest24N extends TestCase {
+public class BemReissnerMindlinTest24N extends TestCase {
 
   private BemModel model = new BemModel();
 
@@ -383,14 +383,14 @@ public class BEMReissnerMindlinTest24N extends TestCase {
     BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
     problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.INDIRECTCPV,
         BemProblemDriver.SELFREGULAR);
-    IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
+    IVector eSRBoundarySolution = BemTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
     model.setBoundarySolutionOnNodes(eSRBoundarySolution);
 
     if (print) {
-      System.out.print(BEMTestsAuxiliaryClass.printVector(eSRBoundarySolution, print));
+      System.out.print(BemTestsAuxiliaryClass.printVector(eSRBoundarySolution, print));
     }
 
-    BEMTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eSRBoundarySolution, 1e-6, print);
+    BemTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eSRBoundarySolution, 1e-6, print);
 
   }
 

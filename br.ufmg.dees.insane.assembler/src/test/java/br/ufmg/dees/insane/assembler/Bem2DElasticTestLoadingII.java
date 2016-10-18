@@ -70,7 +70,7 @@ import java.util.HashMap;
  * 
  * @since October 2012
  */
-public class BEM2DElasticTestLoadingII extends TestCase {
+public class Bem2DElasticTestLoadingII extends TestCase {
 
   private BemModel model = new BemModel();
   private BemExplicit eAssembler = new BemExplicit();
@@ -496,7 +496,7 @@ public class BEM2DElasticTestLoadingII extends TestCase {
     vbodyForcesCellssMap.put("cellLQ2", vbodyForces2m);
     vbodyForcesCellssMap.put("cellQL1", vbodyForces3p);
     vbodyForcesCellssMap.put("cellQQ1", vbodyForces3m);
-    BEMTestsAuxiliaryClass.applyConstantDomainFieldOverCell(vbodyForcesCellssMap, model,
+    BemTestsAuxiliaryClass.applyConstantDomainFieldOverCell(vbodyForcesCellssMap, model,
         BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
 
     // ------------------------------------
@@ -521,23 +521,23 @@ public class BEM2DElasticTestLoadingII extends TestCase {
     BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
     problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR,
         BemProblemDriver.SELFREGULAR);
-    IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
+    IVector eSRBoundarySolution = BemTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
     model.setBoundarySolutionOnNodes(eSRBoundarySolution);
 
     if (print) {
-      System.out.print(BEMTestsAuxiliaryClass.printVector(eSRBoundarySolution, print));
+      System.out.print(BemTestsAuxiliaryClass.printVector(eSRBoundarySolution, print));
     }
 
-    BEMTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eSRBoundarySolution, 1e-7, print);
+    BemTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eSRBoundarySolution, 1e-7, print);
 
     // --------------------------------------------------------------------------------------------------
 
     ArrayList<String> solutionsToCompare = new ArrayList<String>();
 
-    solutionsToCompare.add(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION);
-    solutionsToCompare.add(BEMTestsAuxiliaryClass.INTERNALSOLUTION);
-    solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRESS);
-    solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN);
+    solutionsToCompare.add(BemTestsAuxiliaryClass.BOUNDARYSOLUTION);
+    solutionsToCompare.add(BemTestsAuxiliaryClass.INTERNALSOLUTION);
+    solutionsToCompare.add(BemTestsAuxiliaryClass.SECONDBIE_STRESS);
+    solutionsToCompare.add(BemTestsAuxiliaryClass.SECONDBIE_STRAIN);
 
     ArrayList<Object[]> sets = new ArrayList<Object[]>();
 
@@ -565,8 +565,8 @@ public class BEM2DElasticTestLoadingII extends TestCase {
     setE[0] = iAssembler;
     setE[1] = BemProblemDriver.CLASSICAL;
     sets.add(setE);
-    BEMTestsAuxiliaryClass.setThreeBIEs(sets);
-    BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-6, print);
+    BemTestsAuxiliaryClass.setThreeBIEs(sets);
+    BemTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-6, print);
 
   }
 
