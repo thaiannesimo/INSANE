@@ -37,8 +37,8 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.MfreePhysicallyNonLinear
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
-import br.ufmg.dees.insane.model.femmodel.problemdriver.RmThinPlateSubstituteShearStrain;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ReissnerMindlinThinPlate;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.RmThinPlateSubstituteShearStrain;
 import br.ufmg.dees.insane.solution.AccelerationSuperposition;
 import br.ufmg.dees.insane.solution.CentralDifference;
 import br.ufmg.dees.insane.solution.DisplacementSuperposition;
