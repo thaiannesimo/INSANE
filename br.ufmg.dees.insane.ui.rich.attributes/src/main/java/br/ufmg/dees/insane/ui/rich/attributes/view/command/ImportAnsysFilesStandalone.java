@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionAnsysToModelData;
-import br.ufmg.dees.insane.parser.transcriptor.XMLWritterAnsysToFemModel;
+import br.ufmg.dees.insane.parser.transcriptor.XmlWritterAnsysToFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
 
 import java.io.File;
@@ -103,7 +103,7 @@ public class ImportAnsysFilesStandalone {
       e1.printStackTrace();
     }
 
-    XMLWritterAnsysToFemModel writter = new XMLWritterAnsysToFemModel(fileName);
+    XmlWritterAnsysToFemModel writter = new XmlWritterAnsysToFemModel(fileName);
     writter.setModel(transcriptor.getModel());
     try {
       writter.fillXMLFromModelData();

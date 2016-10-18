@@ -39,13 +39,14 @@ import java.io.IOException;
 import java.io.PrintStream;
 
 /**
- * Class responsible for writing a file with model information from Nastran.
+ * Class responsible for writing a file with information from the data model of
+ * ANSYS.
  * 
- * @author Frederico Mol
- * @since 15/05/2013
+ * @author Igor Silva & Samuel Penna
+ * @since 14/12/2011
  */
 
-public class XMLWritterNastranToMeshlessModel {
+public class XmlWritterAnsysToFemModel {
 
   private TranscriptionModel model;
   private String fileName;
@@ -55,7 +56,7 @@ public class XMLWritterNastranToMeshlessModel {
    * 
    * @param fileName file
    */
-  public XMLWritterNastranToMeshlessModel(String fileName) {
+  public XmlWritterAnsysToFemModel(String fileName) {
     this.fileName = fileName;
     this.model = new TranscriptionModel();
   }
@@ -111,8 +112,7 @@ public class XMLWritterNastranToMeshlessModel {
     text.println("\t<NodeList>");
     for (int i = 0; i < nos.length; i++) {
       text.println("\t  <Node label='" + nos[i].getId() + "'>");
-      // text.println("\t <Coord>" + nos[i].printCoord() + "</Coord>");
-      text.println("\t     <Coord>" + nos[i].getX() + " " + nos[i].getY() + " " + "</Coord>");
+      text.println("\t     <Coord>" + nos[i].printCoord() + "</Coord>");
       text.println("\t     <NodeValues>");
       text.println("\t       <DOFLabels>" + nos[i].grauLibFEM() + "</DOFLabels>");
       text.println("\t       <Restraints>" + nos[i].printRestricao() + "</Restraints>");
@@ -122,30 +122,13 @@ public class XMLWritterNastranToMeshlessModel {
     text.println("\t</NodeList>");
     text.println();
 
-    // Mesh free node list
-    text.println("\t<MfreeNodeList>");
-    for (int i = 0; i < nos.length; i++) {
-      text.println("\t  <MfreeNode label='" + nos[i].getId() + "'>");
-      text.println("\t     <MfreeNodeValues>");
-      text.println("\t       <InfluenceDomain>rad</InfluenceDomain>");
-      text.println("\t         <ActiveNode>false</ActiveNode>");
-      text.println("\t     </MfreeNodeValues>");
-      text.println("\t  </MfreeNode>");
-    }
-    text.println("\t</MfreeNodeList>");
-    text.println();
-
-    // Meshless elements
-
     ElementTranscription[] elementos = model.getElements();
     text.println("\t<ElementList>");
     for (int i = 0; i < elementos.length; i++) {
-      text.println(
-          "\t  <Element class='" + elementos[i].getClasse() + "' label='" + "C0" + elementos[i].getId() + "'>");
+      text.println("\t  <Element class='" + elementos[i].getClasse() + "' label='" + elementos[i].getId() + "'>");
       text.println("\t     <Incidence>" + elementos[i].printInc() + "</Incidence>");
       text.println("\t     <AnalysisModel>" + elementos[i].getMd().getAnalysis() + "</AnalysisModel>");
       text.println("\t     <ConstitutiveModel>" + elementos[i].getModConst() + "</ConstitutiveModel>");
-      text.println("\t     <IntegrationOrder>" + "10 10 1" + "</IntegrationOrder>");
       text.println("\t     <ElmDegenerations>" + elementos[i].getSec().getId() + "</ElmDegenerations>");
       text.println("\t  </Element>");
     }
@@ -153,29 +136,27 @@ public class XMLWritterNastranToMeshlessModel {
     text.println();
     text.println("</Model>");
     text.println();
-    //
-    // text.println("\t<LoadingList>");
-    // text.println("\t <Loading label='C1'>");
-    // text.println("\t <NodeLoad node='1'>0 0 0</NodeLoad>");
-    // text.println("\t </Loading>");
-    // text.println("\t</LoadingList>");
-    // text.println();
-    //
-    // text.println("\t<ScalarFunctions>");
-    // text.println("\t <ScalarFunction type='ConstantFunction'
-    // label='Constant'>");
-    // text.println("\t <Amplitude>" + 1.0 + "</Amplitude>");
-    // text.println("\t </ScalarFunction>");
-    // text.println("\t</ScalarFunctions>");
-    // text.println();
-    //
-    // text.println("\t<LoadCombinations>");
-    // text.println("\t <LoadCombination label='1_PP'>");
-    // text.println("\t <LoadCase loading='C1' inc='false'
-    // scalarFunction='Constant' />");
-    // text.println("\t </LoadCombination>");
-    // text.println("\t</LoadCombinations>");
-    // text.println();
+
+    text.println("\t<LoadingList>");
+    text.println("\t  <Loading label='C1'>");
+    text.println("\t     <NodeLoad node='1'>0 0 0</NodeLoad>");
+    text.println("\t  </Loading>");
+    text.println("\t</LoadingList>");
+    text.println();
+
+    text.println("\t<ScalarFunctions>");
+    text.println("\t  <ScalarFunction type='ConstantFunction' label='Constant'>");
+    text.println("\t     <Amplitude>" + 1.0 + "</Amplitude>");
+    text.println("\t  </ScalarFunction>");
+    text.println("\t</ScalarFunctions>");
+    text.println();
+
+    text.println("\t<LoadCombinations>");
+    text.println("\t  <LoadCombination label='1_PP'>");
+    text.println("\t     <LoadCase loading='C1' inc='false' scalarFunction='Constant' />");
+    text.println("\t  </LoadCombination>");
+    text.println("\t</LoadCombinations>");
+    text.println();
 
     text.println("</Insane>");
     text.close();

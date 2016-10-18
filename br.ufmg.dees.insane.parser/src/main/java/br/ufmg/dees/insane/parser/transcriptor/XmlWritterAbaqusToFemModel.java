@@ -46,7 +46,7 @@ import java.io.PrintStream;
  * @since January 10th, 2015
  */
 
-public class XMLWritterAbaqusToFemModel {
+public class XmlWritterAbaqusToFemModel {
 
   private TranscriptionModel model;
   private String fileName;
@@ -56,7 +56,7 @@ public class XMLWritterAbaqusToFemModel {
    * 
    * @param fileName file
    */
-  public XMLWritterAbaqusToFemModel(String fileName) {
+  public XmlWritterAbaqusToFemModel(String fileName) {
     this.fileName = fileName;
     this.model = new TranscriptionModel();
   }

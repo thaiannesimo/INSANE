@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.PlateStaticLinearAnalysis;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionAbaqusToModelData;
-import br.ufmg.dees.insane.parser.transcriptor.XMLWritterAbaqusToFemModel;
+import br.ufmg.dees.insane.parser.transcriptor.XmlWritterAbaqusToFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
 import br.ufmg.dees.insane.ui.rich.attributes.GFEMInternalInterfaceAttributes;
 
@@ -142,7 +142,7 @@ public class ImportAbaqusFilesCommand implements Command {
       e1.printStackTrace();
     }
 
-    XMLWritterAbaqusToFemModel writter = new XMLWritterAbaqusToFemModel(fileName);
+    XmlWritterAbaqusToFemModel writter = new XmlWritterAbaqusToFemModel(fileName);
     writter.setModel(transcriptor.getModel());
     try {
       writter.fillXMLFromModelData();

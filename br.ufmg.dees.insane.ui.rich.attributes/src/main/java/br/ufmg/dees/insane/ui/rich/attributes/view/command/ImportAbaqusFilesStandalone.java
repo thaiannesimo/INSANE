@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionAbaqusToModelData;
-import br.ufmg.dees.insane.parser.transcriptor.XMLWritterAbaqusToFemModel;
+import br.ufmg.dees.insane.parser.transcriptor.XmlWritterAbaqusToFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
 
 import java.io.File;
@@ -104,7 +104,7 @@ public class ImportAbaqusFilesStandalone {
       e1.printStackTrace();
     }
 
-    XMLWritterAbaqusToFemModel writter = new XMLWritterAbaqusToFemModel(fileName);
+    XmlWritterAbaqusToFemModel writter = new XmlWritterAbaqusToFemModel(fileName);
     writter.setModel(transcriptor.getModel());
     try {
       writter.fillXMLFromModelData();

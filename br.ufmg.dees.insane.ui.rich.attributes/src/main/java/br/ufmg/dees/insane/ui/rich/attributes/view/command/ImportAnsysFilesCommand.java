@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionAnsysToModelData;
-import br.ufmg.dees.insane.parser.transcriptor.XMLWritterAnsysToFemModel;
+import br.ufmg.dees.insane.parser.transcriptor.XmlWritterAnsysToFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
 import br.ufmg.dees.insane.ui.rich.attributes.GFEMInternalInterfaceAttributes;
 
@@ -142,7 +142,7 @@ public class ImportAnsysFilesCommand implements Command {
       e1.printStackTrace();
     }
 
-    XMLWritterAnsysToFemModel writter = new XMLWritterAnsysToFemModel(fileName);
+    XmlWritterAnsysToFemModel writter = new XmlWritterAnsysToFemModel(fileName);
     writter.setModel(transcriptor.getModel());
     try {
       writter.fillXMLFromModelData();
