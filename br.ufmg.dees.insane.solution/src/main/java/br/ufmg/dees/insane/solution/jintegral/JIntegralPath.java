@@ -35,7 +35,7 @@ import java.util.ArrayList;
  * @author Mohammad Malekan, Samuel Penna, Felicio Barros, Roque Pitangueira
  * @since June 2016
  */
-public class J_integralPath {
+public class JIntegralPath {
 
   private ArrayList<Double> crackTipPoint = new ArrayList<Double>();
   private ArrayList<Double> pathStartingPoint = new ArrayList<Double>();

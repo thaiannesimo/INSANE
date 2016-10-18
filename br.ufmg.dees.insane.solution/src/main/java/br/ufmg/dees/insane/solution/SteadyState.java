@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
-import br.ufmg.dees.insane.analysismodel.BfsKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.Beam;
+import br.ufmg.dees.insane.analysismodel.BfsKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CkzKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CowperKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;

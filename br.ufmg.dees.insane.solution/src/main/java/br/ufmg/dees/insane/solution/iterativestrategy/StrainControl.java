@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.solution.iterativestrategy;
 
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.solution.solveradapter.BEMSolverAdapter;
+import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -97,7 +97,7 @@ public class StrainControl implements IterativeStrategy, Serializable {
   @Override
   public double getPredictor() {
 
-    IVector ep = ((BEMSolverAdapter) this.step.getSolverAdapter()).getEp();
+    IVector ep = ((BemSolverAdapter) this.step.getSolverAdapter()).getEp();
 
     int position = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.DIVEQUATIONS)
         .getIntPointValue(0) - 1;
@@ -113,8 +113,8 @@ public class StrainControl implements IterativeStrategy, Serializable {
   @Override
   public double getCorrector() throws Exception {
 
-    IVector deq = ((BEMSolverAdapter) this.step.getSolverAdapter()).getdEq();
-    IVector ep = ((BEMSolverAdapter) this.step.getSolverAdapter()).getEp();
+    IVector deq = ((BemSolverAdapter) this.step.getSolverAdapter()).getdEq();
+    IVector ep = ((BemSolverAdapter) this.step.getSolverAdapter()).getEp();
 
     int position = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.DIVEQUATIONS)
         .getIntPointValue(0) - 1;

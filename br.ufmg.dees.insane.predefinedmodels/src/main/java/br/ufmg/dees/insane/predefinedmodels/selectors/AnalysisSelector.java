@@ -33,9 +33,9 @@ import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
-import br.ufmg.dees.insane.solution.solveradapter.BEMSolverAdapter;
-import br.ufmg.dees.insane.solution.solveradapter.FEMSolverAdapter;
-import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson_BEM;
+import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
+import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
 
 /** */
 public abstract class AnalysisSelector {
@@ -77,7 +77,7 @@ public abstract class AnalysisSelector {
     if (Solver.getAnalysis().equals(STATIC_EQUILIBRIUM_PATH)) {
 
       StaticEquilibriumPath solution = new StaticEquilibriumPath();
-      StandardNewtonRaphson_BEM step = new StandardNewtonRaphson_BEM();
+      StandardNewtonRaphsonBem step = new StandardNewtonRaphsonBem();
 
       step.setTolerance(Solver.getConvergenceTolerance());
       step.setConvType((byte) Solver.getConvergenceType());
@@ -92,10 +92,10 @@ public abstract class AnalysisSelector {
       }
 
       if (Solver.getMethod().equals(MethodSelector.FEM)) {
-        step.setSolverAdapter(new FEMSolverAdapter());
+        step.setSolverAdapter(new FemSolverAdapter());
       }
       if (Solver.getMethod().equals(MethodSelector.BEM)) {
-        step.setSolverAdapter(new BEMSolverAdapter());
+        step.setSolverAdapter(new BemSolverAdapter());
       }
 
       solution.setStep(step);

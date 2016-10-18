@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.solution.iterativestrategy.InitialOrthogonalArcLength
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.StrainControl;
-import br.ufmg.dees.insane.solution.solveradapter.BEMSolverAdapter;
+import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /** */
@@ -146,7 +146,7 @@ public class IterativeStrategySelector {
   public static void setUpJumpStartValue(double elasticFactor, StaticEquilibriumPath solution) {
 
     double originalTotalFactor = solution.getIterativeStrategy()[0].getLoadFactor() * solution.getNumMaxSteps();
-    BEMSolverAdapter bsa = (BEMSolverAdapter) solution.getStep().getSolverAdapter();
+    BemSolverAdapter bsa = (BemSolverAdapter) solution.getStep().getSolverAdapter();
     bsa.setJumpElasticPart(true);
     bsa.setOriginalTotalFactor(originalTotalFactor);
     bsa.setElasticFactor(elasticFactor);

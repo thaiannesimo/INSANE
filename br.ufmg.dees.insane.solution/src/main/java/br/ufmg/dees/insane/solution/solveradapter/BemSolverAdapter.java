@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @since August 2012
  */
 
-public class BEMSolverAdapter extends SolverAdapter {
+public class BemSolverAdapter extends SolverAdapter {
 
   private IVector e;
   private IVector de;

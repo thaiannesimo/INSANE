@@ -34,7 +34,7 @@ import java.util.ArrayList;
  * @author Mohammad Malekan, Felicio Barros
  * @since June 2016
  */
-public class crackData {
+public class CrackData {
   private int crackMode;
   private double analyticKI;
   private double analyticKII;

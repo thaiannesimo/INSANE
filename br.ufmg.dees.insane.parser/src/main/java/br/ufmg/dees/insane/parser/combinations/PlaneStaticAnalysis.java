@@ -86,8 +86,8 @@ import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.OrthogonalResidueControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.UpdateOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.WorkControl;
-import br.ufmg.dees.insane.solution.solveradapter.FEMSolverAdapter;
-import br.ufmg.dees.insane.solution.solveradapter.GFEMSolverAdapter;
+import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
+import br.ufmg.dees.insane.solution.solveradapter.GfemSolverAdapter;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.Step;
@@ -369,9 +369,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
       Step step = this.getStep((String) this.getSolutionMap().get("STEP"));
       if (isGFEM) {
-        step.setSolverAdapter(new GFEMSolverAdapter());
+        step.setSolverAdapter(new GfemSolverAdapter());
       } else {
-        step.setSolverAdapter(new FEMSolverAdapter());
+        step.setSolverAdapter(new FemSolverAdapter());
       }
       this.getSolutionMap().put(StaticEquilibriumPath.STEP, step);
 

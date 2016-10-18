@@ -44,7 +44,7 @@ import java.util.ListIterator;
  * @author Mohammad Malekan, Felicio Barros
  * @since June 2016
  */
-public class stressMethod {
+public class StressMethod {
   // private int crackMode;
   // private double analyticKI;
   // private double analyticKII;
@@ -52,13 +52,13 @@ public class stressMethod {
   private ComputationalGeometry geometry;
   // private ArrayList<Double> crackTipPoint = new ArrayList<Double>();
   // private J_integralPath j_IntegralPath;
-  private crackData crackData;
+  private CrackData crackData;
 
-  public crackData getCrackData() {
+  public CrackData getCrackData() {
     return crackData;
   }
 
-  public void setCrackData(crackData crackData) {
+  public void setCrackData(CrackData crackData) {
     this.crackData = crackData;
   }
 

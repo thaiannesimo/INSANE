@@ -36,14 +36,14 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since March 2005, last modified August 2012
  */
-public class StandardNewtonRaphson_BEM extends StandardNewtonRaphson {
+public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
 
   private static final long serialVersionUID = 1L;
 
   /**
    * Constructor method.
    */
-  public StandardNewtonRaphson_BEM() {
+  public StandardNewtonRaphsonBem() {
     this.loadFactorTotal = 0.0;
     this.convResult = false;
     this.loadFactorMultiplier = 1.0;
@@ -56,7 +56,7 @@ public class StandardNewtonRaphson_BEM extends StandardNewtonRaphson {
    * @param tolerance tolerance
    * @param convType convType
    */
-  public StandardNewtonRaphson_BEM(int numMaxIterations, double tolerance, byte convType) {
+  public StandardNewtonRaphsonBem(int numMaxIterations, double tolerance, byte convType) {
     super(numMaxIterations, tolerance, convType);
     this.loadFactorTotal = 0.0;
     this.convResult = false;

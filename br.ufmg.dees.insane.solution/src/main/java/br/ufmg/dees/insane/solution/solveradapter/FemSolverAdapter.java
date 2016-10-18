@@ -31,34 +31,25 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 
 /**
- * A class defining a solution form for Newton-Raphson Scheme.
+ * A class defining a solution form for Newton Raphson Scheme.
  * 
  * @author Samuel Silva Penna
  * @since August 2012
  */
-public class GFEMSolverAdapter extends SolverAdapter {
+public class FemSolverAdapter extends SolverAdapter {
 
   @Override
   public IVector getXP(IMatrix c, IVector p) {
     LinearEquationSystems sel = new LinearEquationSystems();
-    // IVector res = sel.croutSolver(c, p);
-    // IVector res = sel.babuskaSolverWithPCCGDiag(c, p);
-    // IVector res = sel.babuskaSolverWithPCCGCholInc(c, p);
-    // IVector res = sel.babuskaSolverWithCholesky(c, p);
-    IVector res = sel.babuskaSolverWithCrout(c, p);
-    // IVector res = sel.preconditionedConjugateGradientsSolver(c, p);
+    IVector res = sel.croutSolver(c, p);
     return res;
   }
 
   @Override
   public IVector getXQ(IMatrix c, IVector q) {
     LinearEquationSystems sel = new LinearEquationSystems();
-    // IVector res = sel.croutSolver(c, q);
-    // IVector res = sel.babuskaSolverWithPCCGDiag(c, q);
-    // IVector res = sel.babuskaSolverWithPCCGCholInc(c, q);
-    // IVector res = sel.babuskaSolverWithCholesky(c, q);
-    IVector res = sel.babuskaSolverWithCrout(c, q);
-    // IVector res = sel.preconditionedConjugateGradientsSolver(c, q);
+    IVector res = sel.croutSolver(c, q);
     return res;
   }
+
 }

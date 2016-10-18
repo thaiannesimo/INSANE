@@ -332,15 +332,15 @@ import br.ufmg.dees.insane.solution.iterativestrategy.MfreeGeneralizedDisplaceme
 import br.ufmg.dees.insane.solution.iterativestrategy.OrthogonalResidueControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.UpdateOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.WorkControl;
-import br.ufmg.dees.insane.solution.solveradapter.BEMSolverAdapter;
-import br.ufmg.dees.insane.solution.solveradapter.FEMSolverAdapter;
-import br.ufmg.dees.insane.solution.solveradapter.GFEMSolverAdapter;
+import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
+import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
+import br.ufmg.dees.insane.solution.solveradapter.GfemSolverAdapter;
 import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
-import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson_BEM;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.solution.step.ToleranceControl;
 import br.ufmg.dees.insane.util.eigenvaluesolver.InverseIteration;
@@ -1204,7 +1204,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
           step = new StandardNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim()
             .equals("StandardNewtonRaphson_BEM")) {
-          step = new StandardNewtonRaphson_BEM();
+          step = new StandardNewtonRaphsonBem();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModifiedNewtonRaphson")) {
           step = new ModifiedNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim()
@@ -1222,11 +1222,11 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
         // setting the solver adapter
         if (this.model instanceof GFemModel) {
-          step.setSolverAdapter(new GFEMSolverAdapter());
+          step.setSolverAdapter(new GfemSolverAdapter());
         } else if (this.model instanceof BemModel) {
-          step.setSolverAdapter(new BEMSolverAdapter());
+          step.setSolverAdapter(new BemSolverAdapter());
         } else if (this.model instanceof FemModel) {
-          step.setSolverAdapter(new FEMSolverAdapter());
+          step.setSolverAdapter(new FemSolverAdapter());
         }
 
         // Read "<NumMaxIterations ...>"

@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.model.parser.FemParser;
  * @author Mohammad Malekan, Samuel Penna, Felicio Barros, Roque Pitangueira
  * @since June 2016
  */
-public class J_integral {
+public class JIntegral {
 
   FemParser femParser;
 
