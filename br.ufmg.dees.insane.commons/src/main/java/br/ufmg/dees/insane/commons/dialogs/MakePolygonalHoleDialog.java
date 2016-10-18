@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.Construct
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.CreateHole;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHeds;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.awt.Dimension;
@@ -235,7 +235,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
         coords = new IPoint3d(x, y, z);
 
         if (dataStructure.getVerticesList().size() == 0) {
-          InitHEDS opMVFS = new InitHEDS(dataStructure);
+          InitHeds opMVFS = new InitHeds(dataStructure);
           opMVFS.addVertex(coords);
           controller.setModel(dataStructure);
         } else {

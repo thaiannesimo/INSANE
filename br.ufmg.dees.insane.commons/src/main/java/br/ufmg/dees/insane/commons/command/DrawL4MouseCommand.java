@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHeds;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
 
@@ -157,7 +157,7 @@ public class DrawL4MouseCommand implements Command {
     } else {
 
       if (dataStructure.getVerticesList().size() == 0) {
-        InitHEDS opMVFS = new InitHEDS(dataStructure);
+        InitHeds opMVFS = new InitHeds(dataStructure);
         opMVFS.addVertex(point);
         if (clicks == 1) {
           start = dataStructure.getVerticesList().getLast();

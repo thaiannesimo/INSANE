@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHeds;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -116,7 +116,7 @@ public class DrawFaceCirMouseCommand implements Command {
     } else {
 
       if (dataStructure.getVerticesList().size() == 0) {
-        InitHEDS opMVFS = new InitHEDS(dataStructure);
+        InitHeds opMVFS = new InitHeds(dataStructure);
         opMVFS.addVertex(point);
         Vertex v = dataStructure.getVertex(point);
 

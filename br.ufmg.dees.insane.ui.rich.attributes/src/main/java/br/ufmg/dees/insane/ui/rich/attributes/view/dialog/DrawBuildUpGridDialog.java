@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHeds;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -345,7 +345,7 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
    * This method creates the new frame wall.
    */
   private void create() {
-    InitHEDS opMVFS = new InitHEDS(dataStructure);
+    InitHeds opMVFS = new InitHeds(dataStructure);
     opMVFS.addVertex(vCoords);
     v = dataStructure.getVertex(vCoords);
     if ((v != null) & (dx > 0) & (subX > 0) & (dz > 0) & (subZ > 0)) {

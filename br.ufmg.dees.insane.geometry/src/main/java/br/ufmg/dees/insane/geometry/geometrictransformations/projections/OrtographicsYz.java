@@ -31,56 +31,53 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import java.io.Serializable;
 
 /**
- * The class represents an orthogrphics projection in XY plane.
+ * The class represents an orthogrphics projection in YZ plane.
  * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
-public class OrthographicsXY extends Orthographics implements Serializable {
+public class OrtographicsYz extends Orthographics implements Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
-  private double tz;
+  private double tx;
 
   /**
    * The Constructor method for this class.
    * 
-   * @param tz The factor tz.
+   * @param tx The factor tx.
    */
-  public OrthographicsXY(double tz) {
-    this.tz = tz;
+  public OrtographicsYz(double tx) {
+    this.tx = tx;
   }
 
   @Override
   public IMatrix getMatrix() {
     IMatrix t = new IMatrix(4, 4);
-    t.setElement(0, 0, 1.0);
     t.setElement(1, 1, 1.0);
-    t.setElement(3, 2, tz);
+    t.setElement(2, 2, 1.0);
+    t.setElement(3, 0, tx);
     t.setElement(3, 3, 1.0);
 
     return t;
   }
 
   /**
-   * The method return the getTz.
+   * The method return the getTx.
    * 
-   * @return the tz
+   * @return the tx
    */
-  public double getTz() {
-    return tz;
+  public double getTx() {
+    return tx;
   }
 
   /**
    * The method sets the double.
    * 
-   * @param tz the tz to set
+   * @param tx the tx to set
    */
-  public void setTz(double tz) {
-    this.tz = tz;
+  public void setTx(double tx) {
+    this.tx = tx;
   }
 
 }

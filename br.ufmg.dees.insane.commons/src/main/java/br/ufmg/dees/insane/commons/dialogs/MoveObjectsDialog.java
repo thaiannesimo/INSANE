@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHeds;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -795,7 +795,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 
           if (createNewVertexBaseCheckBox.isSelected()) {
             if (dataStructure.getVerticesList().size() == 0) {
-              InitHEDS opMVFS = new InitHEDS(dataStructure);
+              InitHeds opMVFS = new InitHeds(dataStructure);
               opMVFS.addVertex(v1Coords);
             } else {
               if (dataStructure.getFacesList().size() != 0) {
@@ -825,7 +825,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 
           if (createNewVertexFinalCheckBox.isSelected()) {
             if (dataStructure.getVerticesList().size() == 0) {
-              InitHEDS opMVFS = new InitHEDS(dataStructure);
+              InitHeds opMVFS = new InitHeds(dataStructure);
               opMVFS.addVertex(v2Coords);
             } else {
               if (dataStructure.getFacesList().size() != 0) {

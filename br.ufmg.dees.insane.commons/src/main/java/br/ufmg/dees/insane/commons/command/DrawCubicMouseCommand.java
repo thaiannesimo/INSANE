@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHeds;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -153,7 +153,7 @@ public class DrawCubicMouseCommand implements Command {
     } else {
 
       if (dataStructure.getVerticesList().size() == 0) {
-        InitHEDS opMVFS = new InitHEDS(dataStructure);
+        InitHeds opMVFS = new InitHeds(dataStructure);
         opMVFS.addVertex(point);
         if (clicks == 1) {
           start = dataStructure.getVerticesList().getLast();

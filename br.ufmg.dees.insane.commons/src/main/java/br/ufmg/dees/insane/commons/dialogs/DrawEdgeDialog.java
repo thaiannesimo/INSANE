@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHeds;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.awt.Dimension;
@@ -467,7 +467,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
             } else {
               if (dataStructure.verifyVertex(v1Coords)) {
                 aux = false;
-                InitHEDS opMVFS = new InitHEDS(dataStructure);
+                InitHeds opMVFS = new InitHeds(dataStructure);
                 opMVFS.addVertex(v1Coords);
                 v1 = dataStructure.getVerticesList().getLast();
               }

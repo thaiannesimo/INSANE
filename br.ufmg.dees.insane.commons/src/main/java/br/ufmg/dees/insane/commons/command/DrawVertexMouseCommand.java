@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHeds;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ResourceBundle;
@@ -81,7 +81,7 @@ public class DrawVertexMouseCommand implements Command {
     }
 
     if (dataStructure.getVerticesList().size() == 0) {
-      InitHEDS opMVFS = new InitHEDS(dataStructure);
+      InitHeds opMVFS = new InitHeds(dataStructure);
       opMVFS.addVertex(vertex);
       dataStructure.getVertex(vertex).setCtrlVertex(false);
       dataStructure.getVertex(vertex).setNotMovable(false);

@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHeds;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -828,7 +828,7 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener 
     Vertex v;
 
     if (dataStructure.getVerticesList().size() == 0) {
-      InitHEDS opMVFS = new InitHEDS(dataStructure);
+      InitHeds opMVFS = new InitHeds(dataStructure);
       opMVFS.addVertex(point);
       v = dataStructure.getVerticesList().getLast();
     } else {

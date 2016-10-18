@@ -36,7 +36,7 @@ import java.io.Serializable;
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
-public class OrtographicsXZ extends Orthographics implements Serializable {
+public class OrtographicsXz extends Orthographics implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -47,7 +47,7 @@ public class OrtographicsXZ extends Orthographics implements Serializable {
    * 
    * @param ty The factro ty.
    */
-  public OrtographicsXZ(double ty) {
+  public OrtographicsXz(double ty) {
     this.ty = ty;
   }
 

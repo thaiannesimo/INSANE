@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.CreateHole;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHeds;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.awt.Dimension;
@@ -344,7 +344,7 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
           v1Coords = new IPoint3d(x1, y1, z1);
 
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHEDS opMVFS = new InitHEDS(dataStructure);
+            InitHeds opMVFS = new InitHeds(dataStructure);
             opMVFS.addVertex(v1Coords);
           } else {
             if (dataStructure.getFacesList().size() != 0) {
@@ -371,7 +371,7 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
           v2Coords = new IPoint3d(x2, y2, z2);
 
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHEDS opMVFS = new InitHEDS(dataStructure);
+            InitHeds opMVFS = new InitHeds(dataStructure);
             opMVFS.addVertex(v2Coords);
           } else {
             if (dataStructure.getFacesList().size() != 0) {

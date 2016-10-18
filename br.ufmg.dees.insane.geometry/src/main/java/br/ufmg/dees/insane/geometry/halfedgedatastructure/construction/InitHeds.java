@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Vilela, Carlos Henrique Belem
  * @since 15 out 2008
  */
-public class InitHEDS {
+public class InitHeds {
 
   private HalfEdgeDataStructure dataStructure;
   private Vertex vertex;
@@ -46,7 +46,7 @@ public class InitHEDS {
    * 
    * @param dataStructure the half-edge data structure
    */
-  public InitHEDS(HalfEdgeDataStructure dataStructure) {
+  public InitHeds(HalfEdgeDataStructure dataStructure) {
     this.dataStructure = dataStructure;
   }
 

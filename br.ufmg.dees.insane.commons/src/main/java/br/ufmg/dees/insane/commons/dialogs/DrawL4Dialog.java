@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHeds;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
 
@@ -511,7 +511,7 @@ public class DrawL4Dialog extends JDialog implements ActionListener {
           vStartCoords = new IPoint3d(x, y, z);
 
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHEDS opMVFS = new InitHEDS(dataStructure);
+            InitHeds opMVFS = new InitHeds(dataStructure);
             opMVFS.addVertex(vStartCoords);
           } else {
             if (dataStructure.getFacesList().size() != 0) {
@@ -539,7 +539,7 @@ public class DrawL4Dialog extends JDialog implements ActionListener {
           vEndCoords = new IPoint3d(x, y, z);
 
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHEDS opMVFS = new InitHEDS(dataStructure);
+            InitHeds opMVFS = new InitHeds(dataStructure);
             opMVFS.addVertex(vEndCoords);
           } else {
             if (dataStructure.getFacesList().size() != 0) {
@@ -566,7 +566,7 @@ public class DrawL4Dialog extends JDialog implements ActionListener {
 
           vControl1Coords = new IPoint3d(x, y, z);
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHEDS opMVFS = new InitHEDS(dataStructure);
+            InitHeds opMVFS = new InitHeds(dataStructure);
             opMVFS.addVertex(vControl1Coords);
             dataStructure.getVertex(vControl1Coords).setCtrlVertex(true);
             dataStructure.getVertex(vControl1Coords).setNotMovable(false);
@@ -596,7 +596,7 @@ public class DrawL4Dialog extends JDialog implements ActionListener {
 
           vControl2Coords = new IPoint3d(x, y, z);
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHEDS opMVFS = new InitHEDS(dataStructure);
+            InitHeds opMVFS = new InitHeds(dataStructure);
             opMVFS.addVertex(vControl2Coords);
             dataStructure.getVertex(vControl2Coords).setCtrlVertex(true);
             dataStructure.getVertex(vControl2Coords).setNotMovable(false);
@@ -1561,7 +1561,7 @@ public class DrawL4Dialog extends JDialog implements ActionListener {
               }
             }
           } else {
-            InitHEDS opMVFS = new InitHEDS(dataStructure);
+            InitHeds opMVFS = new InitHeds(dataStructure);
 
             if (newVStartRadioButton.isSelected()) {
               opMVFS.addVertex(vStartCoords);

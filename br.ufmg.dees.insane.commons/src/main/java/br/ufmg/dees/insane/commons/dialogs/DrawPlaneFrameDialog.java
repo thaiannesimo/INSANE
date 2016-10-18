@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHeds;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.awt.Dimension;
@@ -335,7 +335,7 @@ public class DrawPlaneFrameDialog extends JDialog implements ActionListener {
             dataStructure.getEdgesList().clear();
             dataStructure.getVerticesList().clear();
           } else {
-            InitHEDS opMVFS = new InitHEDS(dataStructure);
+            InitHeds opMVFS = new InitHeds(dataStructure);
             opMVFS.addVertex(vCoords);
           }
 

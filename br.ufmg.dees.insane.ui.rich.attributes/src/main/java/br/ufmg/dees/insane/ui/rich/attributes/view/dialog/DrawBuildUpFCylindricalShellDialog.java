@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHeds;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -373,7 +373,7 @@ public class DrawBuildUpFCylindricalShellDialog extends JDialog implements Actio
           p3 = new IPoint3d(x + dy * (i), y, z + ray);
         }
 
-        InitHEDS opMVFS = new InitHEDS(dataStructure);
+        InitHeds opMVFS = new InitHeds(dataStructure);
 
         if ((j == 1) & (i == 1)) {
           opMVFS.addVertex(p1);

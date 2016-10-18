@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHeds;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.awt.Dimension;
@@ -273,7 +273,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
           coords = new IPoint3d(x, y, z);
 
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHEDS opMVFS = new InitHEDS(dataStructure);
+            InitHeds opMVFS = new InitHeds(dataStructure);
             opMVFS.addVertex(coords);
             vList.add(dataStructure.getVertex(coords));
             controller.setModel(dataStructure);
@@ -532,7 +532,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
           coords = new IPoint3d(x, y, z);
 
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHEDS opMVFS = new InitHEDS(dataStructure);
+            InitHeds opMVFS = new InitHeds(dataStructure);
             opMVFS.addVertex(coords);
             vList.add(dataStructure.getVerticesList().getLast());
             controller.setModel(dataStructure);
