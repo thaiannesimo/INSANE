@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.parser.combinations.PlateStaticLinearAnalysis;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionAbaqusToModelData;
 import br.ufmg.dees.insane.parser.transcriptor.XmlWritterAbaqusToFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
-import br.ufmg.dees.insane.ui.rich.attributes.GFEMInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.GfemInternalInterfaceAttributes;
 
 import java.io.File;
 import java.io.IOException;
@@ -159,7 +159,7 @@ public class ImportAbaqusFilesCommand implements Command {
       e.printStackTrace();
     }
 
-    GFEMInternalInterfaceAttributes intFrame = new GFEMInternalInterfaceAttributes();
+    GfemInternalInterfaceAttributes intFrame = new GfemInternalInterfaceAttributes();
     intFrame.setPath(path);
     intFrame.setModelName(name);
     intFrame.validate();

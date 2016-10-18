@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesJOGLFile;
+import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesJoglFile;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 
 import java.awt.Toolkit;
@@ -154,7 +154,7 @@ public class SaveFileAsAttributesCommand implements Command {
             .getView()).getViewState();
         Combinable combinable = ((GeneralInternalInterfaceAttributes) this.parent).getCombinable();
 
-        AttributesJOGLFile file = new AttributesJOGLFile(dataStructure, viewState, combinable);
+        AttributesJoglFile file = new AttributesJoglFile(dataStructure, viewState, combinable);
 
         stream.writeObject(file);
         serialStream.flush();

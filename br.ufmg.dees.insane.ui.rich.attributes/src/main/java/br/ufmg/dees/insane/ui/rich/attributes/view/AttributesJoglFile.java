@@ -38,7 +38,7 @@ import java.io.Serializable;
  * @author Carlos Belem
  * @since 5 August 2009
  */
-public class AttributesJOGLFile implements Serializable {
+public class AttributesJoglFile implements Serializable {
 
   /**
    * 
@@ -55,7 +55,7 @@ public class AttributesJOGLFile implements Serializable {
    * @param viewState the view state
    * @param combinable the combinable
    */
-  public AttributesJOGLFile(HalfEdgeDataStructure dataStructure, AttributesViewState viewState, Combinable combinable) {
+  public AttributesJoglFile(HalfEdgeDataStructure dataStructure, AttributesViewState viewState, Combinable combinable) {
     this.dataStructure = dataStructure;
     this.viewState = viewState;
     this.combinable = combinable;

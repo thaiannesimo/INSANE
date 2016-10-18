@@ -130,14 +130,14 @@ import javax.swing.event.InternalFrameListener;
  * @author Igor
  * @since 10 July 2011
  */
-public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes implements InternalFrameListener {
+public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes implements InternalFrameListener {
 
   private static final long serialVersionUID = 1L;
   private Locale currentLocale;
   private IView view = new AttributesView(this);
   private static DecimalField dcfAngIncr = new DecimalField();
   private ArrayList<HalfEdgeDataStructure> halfEdgeModelList;
-  private GFEMInternalInterfaceAttributes intFrame = this;
+  private GfemInternalInterfaceAttributes intFrame = this;
 
   // private Command cmdInformation = new NotImplementedCommand(this);
 
@@ -606,7 +606,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
    * The constructor method. <br>
    * Calls the setInitialInterface() method throwing an exception.
    */
-  public GFEMInternalInterfaceAttributes() {
+  public GfemInternalInterfaceAttributes() {
     try {
       init();
     } catch (Exception e) {
@@ -2420,39 +2420,39 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 
     Color c = new Color(238, 238, 238);
     if (this.getView().getViewState().getNodalLoadVisualizable().isOn()) {
-      GFEMInternalInterfaceAttributes.getShowNodalLoadsButton().setBackground(Color.cyan);
+      GfemInternalInterfaceAttributes.getShowNodalLoadsButton().setBackground(Color.cyan);
     } else {
-      GFEMInternalInterfaceAttributes.getShowNodalLoadsButton().setBackground(c);
+      GfemInternalInterfaceAttributes.getShowNodalLoadsButton().setBackground(c);
     }
 
     if (this.getView().getViewState().getElementLoadVisualizable().isOn()) {
-      GFEMInternalInterfaceAttributes.getShowElementLoadsButton().setBackground(Color.cyan);
+      GfemInternalInterfaceAttributes.getShowElementLoadsButton().setBackground(Color.cyan);
     } else {
-      GFEMInternalInterfaceAttributes.getShowElementLoadsButton().setBackground(c);
+      GfemInternalInterfaceAttributes.getShowElementLoadsButton().setBackground(c);
     }
 
     if (this.getView().getViewState().getVertexVisualizable().isLabelOn()) {
-      GFEMInternalInterfaceAttributes.getShowNodesLabelButton().setBackground(Color.cyan);
+      GfemInternalInterfaceAttributes.getShowNodesLabelButton().setBackground(Color.cyan);
     } else {
-      GFEMInternalInterfaceAttributes.getShowNodesLabelButton().setBackground(c);
+      GfemInternalInterfaceAttributes.getShowNodesLabelButton().setBackground(c);
     }
 
     if (this.getView().getViewState().getVertexVisualizable().isCoordsOn()) {
-      GFEMInternalInterfaceAttributes.getShowNodesCoordsButton().setBackground(Color.cyan);
+      GfemInternalInterfaceAttributes.getShowNodesCoordsButton().setBackground(Color.cyan);
     } else {
-      GFEMInternalInterfaceAttributes.getShowNodesCoordsButton().setBackground(c);
+      GfemInternalInterfaceAttributes.getShowNodesCoordsButton().setBackground(c);
     }
 
     if (this.getView().getViewState().getFaceVisualizable().isLabelOn()) {
-      GFEMInternalInterfaceAttributes.getShowElementsLabelsButton().setBackground(Color.cyan);
+      GfemInternalInterfaceAttributes.getShowElementsLabelsButton().setBackground(Color.cyan);
     } else {
-      GFEMInternalInterfaceAttributes.getShowElementsLabelsButton().setBackground(c);
+      GfemInternalInterfaceAttributes.getShowElementsLabelsButton().setBackground(c);
     }
 
     if (this.getView().getViewState().getFaceVisualizable().isSectionIdOn()) {
-      GFEMInternalInterfaceAttributes.getShowElementsSectionButton().setBackground(Color.cyan);
+      GfemInternalInterfaceAttributes.getShowElementsSectionButton().setBackground(Color.cyan);
     } else {
-      GFEMInternalInterfaceAttributes.getShowElementsSectionButton().setBackground(c);
+      GfemInternalInterfaceAttributes.getShowElementsSectionButton().setBackground(c);
     }
   }
 

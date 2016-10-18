@@ -41,7 +41,7 @@ import javax.swing.JFileChooser;
  * @author Vilela, Carlos Henrique Belem
  * @since 5 August 2009
  */
-public class OpenAttributesJOGLCommand implements Command {
+public class OpenAttributesJoglCommand implements Command {
 
   private final InsaneInterface owner;
   private final JFileChooser fileChooser = new JFileChooser();
@@ -53,7 +53,7 @@ public class OpenAttributesJOGLCommand implements Command {
    * 
    * @param parent The JFrame parent.
    */
-  public OpenAttributesJOGLCommand(InsaneInterface parent) {
+  public OpenAttributesJoglCommand(InsaneInterface parent) {
     this.owner = parent;
     fileChooser.setFileFilter(filter);
   }

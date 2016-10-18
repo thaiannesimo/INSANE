@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesJOGLFile;
+import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesJoglFile;
 
 import java.awt.Toolkit;
 import java.io.File;
@@ -108,8 +108,8 @@ public class OpenAttributesCommand implements Command {
           JOptionPane.ERROR_MESSAGE);
     }
 
-    if (objAux instanceof AttributesJOGLFile) {
-      AttributesJOGLFile file = (AttributesJOGLFile) objAux;
+    if (objAux instanceof AttributesJoglFile) {
+      AttributesJoglFile file = (AttributesJoglFile) objAux;
 
       HalfEdgeDataStructure dataStructure = file.getDataStructure();
 

@@ -31,32 +31,37 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
-import br.ufmg.dees.insane.parser.transcriptor.TranscriptionNastranToModelData;
-import br.ufmg.dees.insane.parser.transcriptor.XmlWritterNastranToMeshlessModel;
 import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
-import br.ufmg.dees.insane.ui.rich.attributes.GFEMInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.GfemInternalInterfaceAttributes;
 
 import java.io.File;
-import java.io.IOException;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 /**
- * @author frederico
- *
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo. Its "execute" method fills the current fem model with the data
+ * from a XML file in a given file.
+ * 
+ * @author Samuel Penna, Roque Pitangueira
+ * @since 19/10/2008
  */
-public class ImportMeshlessnodesCommand implements Command {
+
+public class ImportGfemXmlCommand implements Command {
 
   private InsaneInterface owner;
   private JFileChooser fileChooser = new JFileChooser();
-  private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "nas" }, "Nastran Files");
+  private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "INSANE Files");
+  // private PostpModel postpModelMesh;
   private boolean validFile;
 
   /**
-   * @param parent parentinterface
+   * Creates new ImportXMLCommand and sets the FileFilter of FileChooser.
+   * 
+   * @param parent The JFrame parent.
    */
-  public ImportMeshlessnodesCommand(InsaneInterface parent) {
+  public ImportGfemXmlCommand(InsaneInterface parent) {
     this.owner = parent;
     fileChooser.setFileFilter(filter);
   }
@@ -68,71 +73,52 @@ public class ImportMeshlessnodesCommand implements Command {
    * @param path path
    * @param modelName model label.
    */
-  public ImportMeshlessnodesCommand(InsaneInterface parent, String path, String modelName) {
+  public ImportGfemXmlCommand(InsaneInterface parent, String path, String modelName) {
     this.owner = parent;
     this.fileChooser.setFileFilter(filter);
   }
 
   /**
-   * The choose file be imported.
+   * Calls the file chooser an encode the fem model as a XML file.
    * 
+   * @throws Exception
    */
+
   public void execute() {
-    // TODO Auto-generated method stub
-    File infile = null;
-    String path = "";
     validFile = false;
     while (!validFile) {
-      fileChooser.setFileSelectionMode(JFileChooser.FILES_AND_DIRECTORIES);
       int retVal = fileChooser.showOpenDialog(owner);
       if (retVal == JFileChooser.APPROVE_OPTION) {
         // Checks if the file exists and is readable
-        path = fileChooser.getCurrentDirectory().getPath();
-        infile = new File(fileChooser.getSelectedFile().getPath());
-
-        if (infile.exists() && infile.isFile() && infile.canRead()) {
+        File file = fileChooser.getSelectedFile();
+        if (file.exists() && file.isFile() && file.canRead()) {
           validFile = true;
         } else {
-          JOptionPane.showMessageDialog(owner, "File \"" + infile.getPath() + "\" doesn't exist.", "Error Message",
+          JOptionPane.showMessageDialog(owner,
+              "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message",
               JOptionPane.ERROR_MESSAGE);
         }
-
       } else {
         return;
       }
-    }
-    String name = "Nastran-Insane";
-    String fileName = path + File.separator + name + ".xml";
-    String infilename = infile.getPath();
-
-    TranscriptionNastranToModelData transcriptor = new TranscriptionNastranToModelData();
-
-    try {
-      transcriptor.fillModelFromNastran(infilename);
-    } catch (IOException e1) {
-      e1.printStackTrace();
-    }
-
-    XmlWritterNastranToMeshlessModel writter = new XmlWritterNastranToMeshlessModel(fileName);
-    writter.setModel(transcriptor.getModel());
-    try {
-      writter.fillXMLFromModelData();
-    } catch (IOException e1) {
-      e1.printStackTrace();
     }
 
     PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
     HalfEdgeDataStructure hemodel = new HalfEdgeDataStructure();
     try {
-      p.fillInsaneFromFile(fileName);
+      String pathFile = "";
+      pathFile = fileChooser.getSelectedFile().getAbsolutePath();
+
+      p.fillInsaneFromFile(pathFile);
       hemodel = p.getHeModel();
     } catch (Exception e) {
+      // TODO Auto-generated catch block
       e.printStackTrace();
     }
 
-    GFEMInternalInterfaceAttributes intFrame = new GFEMInternalInterfaceAttributes();
-    intFrame.setPath(path);
-    intFrame.setModelName(name);
+    GfemInternalInterfaceAttributes intFrame = new GfemInternalInterfaceAttributes();
+    intFrame.setPath(fileChooser.getSelectedFile().getPath());
+    intFrame.setModelName(fileChooser.getSelectedFile().getName());
     intFrame.validate();
 
     PlaneStaticAnalysis combinable = new PlaneStaticAnalysis();
@@ -146,23 +132,18 @@ public class ImportMeshlessnodesCommand implements Command {
     this.owner.getItemSave().setVisible(true);
     this.owner.getItemSaveAs().setVisible(true);
     intFrame.toFront();
-
   }
 
   /**
-   * @see br.ufmg.dees.insane.commons.command.Command#undo()
+   * Impossible to undo - not implemented.
    */
   public void undo() {
-    // TODO Auto-generated method stub
-
   }
 
   /**
-   * @see br.ufmg.dees.insane.commons.command.Command#redo()
+   * Impossible to redo - not implemented.
    */
   public void redo() {
-    // TODO Auto-generated method stub
-
   }
 
 }
