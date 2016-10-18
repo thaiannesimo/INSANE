@@ -36,7 +36,7 @@ import junit.framework.TestCase;
  * @since December 2012
  *
  */
-public class CohesiveLawHillerborgESTest extends TestCase {
+public class CohesiveLawHillerborgEsTest extends TestCase {
 
   private CohesiveLawHillerborgES cohesiveLawHillerborgESTest;
   private IVector w;
