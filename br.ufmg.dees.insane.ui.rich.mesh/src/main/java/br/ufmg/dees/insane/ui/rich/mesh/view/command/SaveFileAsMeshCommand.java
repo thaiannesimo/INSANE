@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLFile;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLViewState;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJoglFile;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJoglViewState;
 
 import java.awt.Toolkit;
 import java.io.File;
@@ -149,11 +149,11 @@ public class SaveFileAsMeshCommand implements Command {
 
         HalfEdgeDataStructure dataStructure = ((IView) ((InternalInterfaceUnidimensionalMesh) this.parent).getView())
             .getController().getModel();
-        MeshJOGLViewState viewState = (MeshJOGLViewState) ((IView) ((InternalInterfaceUnidimensionalMesh) this.parent)
+        MeshJoglViewState viewState = (MeshJoglViewState) ((IView) ((InternalInterfaceUnidimensionalMesh) this.parent)
             .getView()).getViewState();
         Combinable combinable = ((InternalInterfaceUnidimensionalMesh) this.parent).getCombinable();
 
-        MeshJOGLFile file = new MeshJOGLFile(dataStructure, viewState, combinable);
+        MeshJoglFile file = new MeshJoglFile(dataStructure, viewState, combinable);
 
         stream.writeObject(file);
         serialStream.flush();

@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLFile;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJoglFile;
 
 import java.awt.Toolkit;
 import java.io.File;
@@ -104,8 +104,8 @@ public class OpenMeshCommand implements Command {
       JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
     }
 
-    if (objAux instanceof MeshJOGLFile) {
-      MeshJOGLFile file = (MeshJOGLFile) objAux;
+    if (objAux instanceof MeshJoglFile) {
+      MeshJoglFile file = (MeshJoglFile) objAux;
 
       HalfEdgeDataStructure dataStructure = file.getDataStructure();
 

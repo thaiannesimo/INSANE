@@ -80,9 +80,9 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshJOGLController;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLView;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLViewState;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshJoglController;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJoglView;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJoglViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ChooseAnalysisModelCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveFileAsMeshCommand;
@@ -121,7 +121,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 
   private Locale currentLocale;
 
-  private IView view = new MeshJOGLView(this);
+  private IView view = new MeshJoglView(this);
 
   private static DecimalField dcfAngIncr = new DecimalField();
 
@@ -530,12 +530,12 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     // Makes the panelDraw
     this.getDrawArea().setLayout(new BorderLayout());
     this.getDrawArea().removeAll();
-    this.getDrawArea().add(((MeshJOGLView) this.view).getDrawingArea(), BorderLayout.CENTER);
+    this.getDrawArea().add(((MeshJoglView) this.view).getDrawingArea(), BorderLayout.CENTER);
     this.getDrawArea().repaint();
     this.getDrawArea().updateUI();
 
     // Updates the DrawingArea
-    DrawingArea da = ((MeshJOGLView) this.view).getDrawingArea();
+    DrawingArea da = ((MeshJoglView) this.view).getDrawingArea();
 
     da.setBackground(((IView) this.view).getViewState().getBgcolor());
     da.setGridColor(((IView) this.view).getViewState().getGridColor());
@@ -545,7 +545,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     da.setCursor();
     da.setClickedCommand(null);
 
-    ((MeshJOGLController) ((IView) this.view).getController()).init();
+    ((MeshJoglController) ((IView) this.view).getController()).init();
     // Setting the initial limits to use at the zoom commands...
     ((IView) this.view).getViewState().setLimits(((IView) this.view).getViewState().getWidth(),
         ((IView) this.view).getViewState().getHeight(), ((IView) this.view).getViewState().getWidth() * 9.0);
@@ -606,9 +606,9 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
    * sets Defaults.
    */
   public void setDefault() {
-    ((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getFaceVisualizable().setIsOn(true);
-    ((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getEdgeVisualizable().setIsOn(true);
-    ((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getVertexVisualizable().setIsOn(true);
+    ((MeshJoglViewState) ((MeshJoglView) this.view).getViewState()).getFaceVisualizable().setIsOn(true);
+    ((MeshJoglViewState) ((MeshJoglView) this.view).getViewState()).getEdgeVisualizable().setIsOn(true);
+    ((MeshJoglViewState) ((MeshJoglView) this.view).getViewState()).getVertexVisualizable().setIsOn(true);
   }
 
   // ****************************************************************************
@@ -619,7 +619,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
    */
   public HalfEdgeDataStructure getModel() {
     HalfEdgeDataStructure dataStructure;
-    dataStructure = ((MeshJOGLController) ((MeshJOGLView) this.getView()).getController()).getModel();
+    dataStructure = ((MeshJoglController) ((MeshJoglView) this.getView()).getController()).getModel();
     return dataStructure;
   }
 
@@ -630,8 +630,8 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
    * 
    * @return The current controller.
    */
-  public MeshJOGLController getController() {
-    return (MeshJOGLController) ((MeshJOGLView) this.getView()).getController();
+  public MeshJoglController getController() {
+    return (MeshJoglController) ((MeshJoglView) this.getView()).getController();
   }
 
   // ****************************************************************************

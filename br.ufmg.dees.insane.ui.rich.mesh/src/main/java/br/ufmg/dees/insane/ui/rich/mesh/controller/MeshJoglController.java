@@ -70,7 +70,7 @@ import java.util.ListIterator;
  * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
  * @since 24 July 2009
  */
-public class MeshJOGLController extends Controller {
+public class MeshJoglController extends Controller {
 
   private IView view;
   private VertexComposer vertexComposer;
@@ -91,7 +91,7 @@ public class MeshJOGLController extends Controller {
    * @param vs a IView
    * @see XYPlotInterface
    */
-  public MeshJOGLController(IView vs) {
+  public MeshJoglController(IView vs) {
     this.view = vs;
     super.setView(vs);
     this.setSelections(new ArrayList<Object>());

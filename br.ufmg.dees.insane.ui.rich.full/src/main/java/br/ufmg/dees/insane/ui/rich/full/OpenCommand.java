@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.ui.rich.crosssection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJogl;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglFile;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLFile;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJoglFile;
 
 import java.awt.Toolkit;
 import java.io.File;
@@ -267,8 +267,8 @@ public class OpenCommand implements Command {
         parent.addInternalFrame(intFrame);
         intFrame.toFront();
       }
-    } else if (objAux instanceof MeshJOGLFile) {
-      MeshJOGLFile file = (MeshJOGLFile) objAux;
+    } else if (objAux instanceof MeshJoglFile) {
+      MeshJoglFile file = (MeshJoglFile) objAux;
 
       HalfEdgeDataStructure dataStructure = file.getDataStructure();
 

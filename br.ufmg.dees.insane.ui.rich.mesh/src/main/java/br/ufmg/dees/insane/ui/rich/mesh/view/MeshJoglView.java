@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.ui.rich.mesh.view;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshJOGLController;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshJoglController;
 
 import com.jogamp.opengl.GLCapabilities;
 import com.jogamp.opengl.GLProfile;
@@ -40,7 +40,7 @@ import com.jogamp.opengl.GLProfile;
  * @author Vilela, Carlos & Pitangueira, Roque & Cordeiro, Debora
  * @since 24 July 2009
  */
-public class MeshJOGLView extends IView {
+public class MeshJoglView extends IView {
 
   private InternalInterfaceMesh parent;
 
@@ -49,9 +49,9 @@ public class MeshJOGLView extends IView {
    * 
    * @param parent A InternalInterfaceMeshJOGL.
    */
-  public MeshJOGLView(InternalInterfaceMesh parent) {
+  public MeshJoglView(InternalInterfaceMesh parent) {
     this.parent = parent;
-    super.setViewState(new MeshJOGLViewState());
+    super.setViewState(new MeshJoglViewState());
 
     // Get the default OpenGL profile, reflecting the best for your running
     // platform
@@ -64,9 +64,9 @@ public class MeshJOGLView extends IView {
     DrawingArea canvas = new DrawingArea(this, caps);
 
     super.setDrawingArea(canvas);
-    super.setController(new MeshJOGLController(this));
+    super.setController(new MeshJoglController(this));
 
-    MeshJOGLViewState meshViewState = new MeshJOGLViewState();
+    MeshJoglViewState meshViewState = new MeshJoglViewState();
     // meshViewState.setDistort(false);
     // meshViewState.initMeshVisualizables;
     super.setViewState(meshViewState);

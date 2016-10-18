@@ -36,7 +36,7 @@ import java.util.ListResourceBundle;
  * @author Carlos Henrique Belem Vilela
  * @since 13 January 10
  */
-public class UiRichMeshJOGL_pt extends ListResourceBundle {
+public class UiRichMeshJogl_pt extends ListResourceBundle {
 
   @Override
   protected Object[][] getContents() {

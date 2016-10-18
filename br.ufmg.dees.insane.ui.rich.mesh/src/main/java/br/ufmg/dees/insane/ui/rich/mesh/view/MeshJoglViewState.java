@@ -39,7 +39,7 @@ import java.io.Serializable;
  * @author Vilela, Carlos Henrique Belem
  * @since 28 July 2009
  */
-public class MeshJOGLViewState extends ViewState implements Serializable {
+public class MeshJoglViewState extends ViewState implements Serializable {
 
   private VertexVisualizable vertexVisualizable = new VertexVisualizable();
   private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();
@@ -53,7 +53,7 @@ public class MeshJOGLViewState extends ViewState implements Serializable {
   /**
    * The class constructor.
    */
-  public MeshJOGLViewState() {
+  public MeshJoglViewState() {
     setSnap(false);
     setGrid(false);
     super.setAxisMarkSize(0.5);

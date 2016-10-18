@@ -38,14 +38,14 @@ import java.io.Serializable;
  * @author Carlos Belem
  * @since 5 August 2009
  */
-public class MeshJOGLFile implements Serializable {
+public class MeshJoglFile implements Serializable {
 
   /**
    * 
    */
   private static final long serialVersionUID = 1L;
   private HalfEdgeDataStructure dataStructure;
-  private MeshJOGLViewState viewState;
+  private MeshJoglViewState viewState;
   private Combinable combinable;
 
   /**
@@ -55,7 +55,7 @@ public class MeshJOGLFile implements Serializable {
    * @param viewState the view state
    * @param combinable the combinable
    */
-  public MeshJOGLFile(HalfEdgeDataStructure dataStructure, MeshJOGLViewState viewState, Combinable combinable) {
+  public MeshJoglFile(HalfEdgeDataStructure dataStructure, MeshJoglViewState viewState, Combinable combinable) {
     this.dataStructure = dataStructure;
     this.viewState = viewState;
     this.combinable = combinable;
@@ -78,14 +78,14 @@ public class MeshJOGLFile implements Serializable {
   /**
    * @return the viewState
    */
-  public MeshJOGLViewState getViewState() {
+  public MeshJoglViewState getViewState() {
     return viewState;
   }
 
   /**
    * @param viewState the viewState to set
    */
-  public void setViewState(MeshJOGLViewState viewState) {
+  public void setViewState(MeshJoglViewState viewState) {
     this.viewState = viewState;
   }
 
