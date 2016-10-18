@@ -39,7 +39,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna & Roque Pitangueira.
  * @since 18/06/2010
  */
-public class IDPlaneTruss extends IDiagrams {
+public class IdPlaneTruss extends IDiagrams {
 
   private static final long serialVersionUID = 1L;
 

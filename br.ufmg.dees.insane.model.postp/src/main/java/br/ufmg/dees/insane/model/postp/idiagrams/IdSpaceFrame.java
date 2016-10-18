@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.model.postp.effortsdiagrams;
+package br.ufmg.dees.insane.model.postp.idiagrams;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -40,7 +40,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna & Roque Pitangueira.
  * @since 18/06/2010
  */
-public class IDSpcaceFrame extends IDiagrams {
+public class IdSpaceFrame extends IDiagrams {
 
   private static final long serialVersionUID = 1L;
 
