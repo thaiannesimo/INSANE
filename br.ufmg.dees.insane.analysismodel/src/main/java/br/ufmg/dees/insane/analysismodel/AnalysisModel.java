@@ -1106,11 +1106,11 @@ public abstract class AnalysisModel implements Serializable {
   public static ArrayList<AnalysisModel> getPlanes() {
     ArrayList<AnalysisModel> amModelList = new ArrayList<AnalysisModel>();
     amModelList.add(new Axisymmetric());
-    amModelList.add(new BFSKirchhoffPlate());
-    amModelList.add(new CKZKirchhoffPlate());
+    amModelList.add(new BfsKirchhoffPlate());
+    amModelList.add(new CkzKirchhoffPlate());
     amModelList.add(new CowperKirchhoffPlate());
     amModelList.add(new Heterosis());
-    amModelList.add(new MZCKirchhoffPlate());
+    amModelList.add(new MzcKirchhoffPlate());
     amModelList.add(new MicroPolarPlaneStress());
     amModelList.add(new ContactPlanePlane());
     amModelList.add(new ContactPlaneSolid());
@@ -1132,9 +1132,9 @@ public abstract class AnalysisModel implements Serializable {
     amModelList.add(new Beam());
     amModelList.add(new EulerSpaceFrame());
     amModelList.add(new Grid());
-    amModelList.add(new Line_1D());
-    amModelList.add(new Line_2D());
-    amModelList.add(new Line_3D());
+    amModelList.add(new Line1D());
+    amModelList.add(new Line2D());
+    amModelList.add(new Line3D());
     amModelList.add(new ContactPointLine());
     amModelList.add(new ContactPointPlane());
     amModelList.add(new ContactPointSolid());
@@ -1157,16 +1157,16 @@ public abstract class AnalysisModel implements Serializable {
     ArrayList<AnalysisModel> iams = new ArrayList<AnalysisModel>();
     iams.add(new Axisymmetric());
     iams.add(new Beam());
-    iams.add(new BFSKirchhoffPlate());
-    iams.add(new CKZKirchhoffPlate());
+    iams.add(new BfsKirchhoffPlate());
+    iams.add(new CkzKirchhoffPlate());
     iams.add(new CowperKirchhoffPlate());
     iams.add(new EulerSpaceFrame());
     iams.add(new Grid());
     iams.add(new Heterosis());
-    iams.add(new Line_1D());
-    iams.add(new Line_2D());
-    iams.add(new Line_2D_PlaneStressMfree());
-    iams.add(new Line_3D());
+    iams.add(new Line1D());
+    iams.add(new Line2D());
+    iams.add(new Line2DPlaneStressMfree());
+    iams.add(new Line3D());
     iams.add(new ContactPointLine());
     iams.add(new ContactPointPlane());
     iams.add(new ContactPointSolid());
@@ -1174,7 +1174,7 @@ public abstract class AnalysisModel implements Serializable {
     iams.add(new ContactLineSolid());
     iams.add(new ContactPlanePlane());
     iams.add(new ContactPlaneSolid());
-    iams.add(new MZCKirchhoffPlate());
+    iams.add(new MzcKirchhoffPlate());
     iams.add(new MicroPolarPlaneStress());
     iams.add(new PlaneFrame());
     iams.add(new PlaneStrain());
@@ -1221,8 +1221,8 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(BemPlateReissnerMindlin.class.getSimpleName())) {
       return new BemPlateReissnerMindlin();
     }
-    if (s.equals(BFSKirchhoffPlate.class.getSimpleName())) {
-      return new BFSKirchhoffPlate();
+    if (s.equals(BfsKirchhoffPlate.class.getSimpleName())) {
+      return new BfsKirchhoffPlate();
     }
     if (s.equals(ContactPointLine.class.getSimpleName())) {
       return new ContactPointLine();
@@ -1245,11 +1245,11 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(ContactPlaneSolid.class.getSimpleName())) {
       return new ContactPlaneSolid();
     }
-    if (s.equals(CKZKirchhoffPlate.class.getSimpleName())) {
-      return new CKZKirchhoffPlate();
+    if (s.equals(CkzKirchhoffPlate.class.getSimpleName())) {
+      return new CkzKirchhoffPlate();
     }
-    if (s.equals(CKZPlaneShell.class.getSimpleName())) {
-      return new CKZPlaneShell();
+    if (s.equals(CkzPlaneShell.class.getSimpleName())) {
+      return new CkzPlaneShell();
     }
     if (s.equals(CowperKirchhoffPlate.class.getSimpleName())) {
       return new CowperKirchhoffPlate();
@@ -1269,8 +1269,8 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(EulerSpaceFrame.class.getSimpleName())) {
       return new EulerSpaceFrame();
     }
-    if (s.equals(GFemLine_1D.class.getSimpleName())) {
-      return new GFemLine_1D();
+    if (s.equals(GFemLine1D.class.getSimpleName())) {
+      return new GFemLine1D();
     }
     if (s.equals(GFemPlaneStrain.class.getSimpleName())) {
       return new GFemPlaneStrain();
@@ -1290,41 +1290,41 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(Grid.class.getSimpleName())) {
       return new Grid();
     }
-    if (s.equals(HeatTransfer_1D.class.getSimpleName())) {
-      return new HeatTransfer_1D();
+    if (s.equals(HeatTransfer1D.class.getSimpleName())) {
+      return new HeatTransfer1D();
     }
-    if (s.equals(HeatTransfer_2D.class.getSimpleName())) {
-      return new HeatTransfer_2D();
+    if (s.equals(HeatTransfer2D.class.getSimpleName())) {
+      return new HeatTransfer2D();
     }
-    if (s.equals(HeatTransfer_3D.class.getSimpleName())) {
-      return new HeatTransfer_3D();
+    if (s.equals(HeatTransfer3D.class.getSimpleName())) {
+      return new HeatTransfer3D();
     }
-    if (s.equals(HeatTransfer_Axisymmetric.class.getSimpleName())) {
-      return new HeatTransfer_Axisymmetric();
+    if (s.equals(HeatTransferAxisymmetric.class.getSimpleName())) {
+      return new HeatTransferAxisymmetric();
     }
     if (s.equals(Heterosis.class.getSimpleName())) {
       return new Heterosis();
     }
-    if (s.equals(Line_1D.class.getSimpleName())) {
-      return new Line_1D();
+    if (s.equals(Line1D.class.getSimpleName())) {
+      return new Line1D();
     }
-    if (s.equals(Line_2D.class.getSimpleName())) {
-      return new Line_2D();
+    if (s.equals(Line2D.class.getSimpleName())) {
+      return new Line2D();
     }
-    if (s.equals(Line_2D_PlaneStressMfree.class.getSimpleName())) {
-      return new Line_2D_PlaneStressMfree();
+    if (s.equals(Line2DPlaneStressMfree.class.getSimpleName())) {
+      return new Line2DPlaneStressMfree();
     }
-    if (s.equals(Line_3D.class.getSimpleName())) {
-      return new Line_3D();
+    if (s.equals(Line3D.class.getSimpleName())) {
+      return new Line3D();
     }
     if (s.equals(LineStretch.class.getSimpleName())) {
       return new LineStretch();
     }
-    if (s.equals(MZCKirchhoffPlate.class.getSimpleName())) {
-      return new MZCKirchhoffPlate();
+    if (s.equals(MzcKirchhoffPlate.class.getSimpleName())) {
+      return new MzcKirchhoffPlate();
     }
-    if (s.equals(MZCPlaneShell.class.getSimpleName())) {
-      return new MZCPlaneShell();
+    if (s.equals(MzcPlaneShell.class.getSimpleName())) {
+      return new MzcPlaneShell();
     }
     if (s.equals(MicroPolarPlaneStress.class.getSimpleName())) {
       return new MicroPolarPlaneStress();

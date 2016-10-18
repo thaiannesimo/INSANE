@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.CompositAnalysisModel;
+import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukart;
@@ -307,7 +307,7 @@ public abstract class CompositeElement extends ParametricElement {
    */
   public int getParentNumberOfDegreesOfFreedom() {
 
-    return ((CompositAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel()
+    return ((CompositeAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel()
         .getNumberOfDOF(this.getParentIncidence().size());
   }
 
@@ -459,7 +459,7 @@ public abstract class CompositeElement extends ParametricElement {
 
   @Override
   public IVector getCartesianPointCoords(double[] point) {
-    IMatrix matrixN = ((CompositAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel()
+    IMatrix matrixN = ((CompositeAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel()
         .getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
     IVector pointCoords = new IVector(matrixN.getNumRow());
     this.getParentCartesianNodalCoordsMatrix();
@@ -505,7 +505,7 @@ public abstract class CompositeElement extends ParametricElement {
    */
   public IVector getPointInternalVariables(Degeneration dg) {
 
-    AnalysisModel analysisModel = ((CompositAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel();
+    AnalysisModel analysisModel = ((CompositeAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel();
     Shape shape = this.getShape();
     double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
     IMatrix b = this.getParentCartesianNodalCoordsMatrix();

@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.analysismodel.EmbeddedBond;
-import br.ufmg.dees.insane.analysismodel.Line_2D;
+import br.ufmg.dees.insane.analysismodel.Line2D;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -67,7 +67,7 @@ public class EmbeddedReinforcementTest extends TestCase {
   private Node n11;
   private EmbeddedBond bondAnalModel;
   private CompositeReinforcedConcrete globalAnalysisModel;
-  private Line_2D stellAnalModel;
+  private Line2D stellAnalModel;
   private PlaneStress concreteAnalModel;
   private LinearElasticIsotropic bondMaterial;
   private LinearElasticIsotropic steelMaterial;
@@ -97,7 +97,7 @@ public class EmbeddedReinforcementTest extends TestCase {
     bondDege.setArea(6);
     steelConstModel = new LinearElasticConstModel();
     stellShape = new L3();
-    stellAnalModel = new Line_2D();
+    stellAnalModel = new Line2D();
     steelMaterial = new LinearElasticIsotropic();
     steelMaterial.setMaterialValues("ELASTICITY", 20000);
     steelDege = new PrescribedDegeneration();

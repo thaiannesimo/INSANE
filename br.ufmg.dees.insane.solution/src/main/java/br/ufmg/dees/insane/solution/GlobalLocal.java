@@ -28,18 +28,18 @@ package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
-import br.ufmg.dees.insane.analysismodel.BFSKirchhoffPlate;
+import br.ufmg.dees.insane.analysismodel.BfsKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.Beam;
-import br.ufmg.dees.insane.analysismodel.CKZKirchhoffPlate;
+import br.ufmg.dees.insane.analysismodel.CkzKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CowperKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.GFemReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.Heterosis;
-import br.ufmg.dees.insane.analysismodel.Line_1D;
-import br.ufmg.dees.insane.analysismodel.Line_2D;
-import br.ufmg.dees.insane.analysismodel.Line_3D;
-import br.ufmg.dees.insane.analysismodel.MZCKirchhoffPlate;
+import br.ufmg.dees.insane.analysismodel.Line1D;
+import br.ufmg.dees.insane.analysismodel.Line2D;
+import br.ufmg.dees.insane.analysismodel.Line3D;
+import br.ufmg.dees.insane.analysismodel.MzcKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
@@ -668,10 +668,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BFSKirchhoffPlate
-        || am instanceof CKZKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame
-        || am instanceof Grid || am instanceof Heterosis || am instanceof Line_1D || am instanceof Line_2D
-        || am instanceof Line_3D || am instanceof MZCKirchhoffPlate || am instanceof PlaneFrame
+    if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BfsKirchhoffPlate
+        || am instanceof CkzKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame
+        || am instanceof Grid || am instanceof Heterosis || am instanceof Line1D || am instanceof Line2D
+        || am instanceof Line3D || am instanceof MzcKirchhoffPlate || am instanceof PlaneFrame
         || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss
         || am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
         || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss

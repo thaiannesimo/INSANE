@@ -49,20 +49,20 @@ public class Potential3D extends FundamentalSolution {
 
     switch (key) {
 
-    case FundamentalSolution.U:
+      case FundamentalSolution.U:
 
-      IMatrix statU = new IMatrix(1, 1);
-      statU.setElement(0, 0, 1 / (4.0 * Math.PI * matValues.get("CONDUCTIVITY") * dR));
-      return statU;
+        IMatrix statU = new IMatrix(1, 1);
+        statU.setElement(0, 0, 1 / (4.0 * Math.PI * matValues.get("CONDUCTIVITY") * dR));
+        return statU;
 
-    case FundamentalSolution.T:
+      case FundamentalSolution.T:
 
-      IMatrix statT = new IMatrix(1, 1);
-      statT.setElement(0, 0, -vNormal.dot(vDrDx) / (4.0 * Math.PI * dR * dR));
-      return statT;
+        IMatrix statT = new IMatrix(1, 1);
+        statT.setElement(0, 0, -vNormal.dot(vDrDx) / (4.0 * Math.PI * dR * dR));
+        return statT;
 
-    default:
-      throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+      default:
+        throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
     }
 
   }
@@ -72,14 +72,14 @@ public class Potential3D extends FundamentalSolution {
 
     IMatrix kernel = new IMatrix(0, 0);
     switch (key) {
-    case FundamentalSolution.U:
-      kernel.setSize(1, 1);
-      break;
-    case FundamentalSolution.T:
-      kernel.setSize(1, 1);
-      break;
-    default:
-      throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+      case FundamentalSolution.U:
+        kernel.setSize(1, 1);
+        break;
+      case FundamentalSolution.T:
+        kernel.setSize(1, 1);
+        break;
+      default:
+        throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
     }
     return kernel;
 
@@ -90,14 +90,14 @@ public class Potential3D extends FundamentalSolution {
 
     int kernel = 0;
     switch (key) {
-    case FundamentalSolution.U:
-      kernel = 2;
-      break;
-    case FundamentalSolution.T:
-      kernel = 3;
-      break;
-    default:
-      throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+      case FundamentalSolution.U:
+        kernel = 2;
+        break;
+      case FundamentalSolution.T:
+        kernel = 3;
+        break;
+      default:
+        throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
     }
     return kernel;
 

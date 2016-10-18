@@ -41,7 +41,7 @@ import java.util.ListIterator;
  * @since February 2012,
  */
 
-public class CompositAnalysisModel extends AnalysisModel {
+public class CompositeAnalysisModel extends AnalysisModel {
 
   private static final long serialVersionUID = 1L;
 

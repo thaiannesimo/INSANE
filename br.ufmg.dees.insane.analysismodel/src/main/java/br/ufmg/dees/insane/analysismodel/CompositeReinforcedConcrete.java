@@ -42,7 +42,7 @@ import java.util.ListIterator;
  * @since February 2012,
  */
 
-public class CompositeReinforcedConcrete extends CompositAnalysisModel {
+public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
 
   private static final long serialVersionUID = 1L;
 

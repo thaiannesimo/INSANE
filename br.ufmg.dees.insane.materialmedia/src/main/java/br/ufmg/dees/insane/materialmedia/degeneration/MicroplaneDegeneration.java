@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.materialmedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
-import br.ufmg.dees.insane.analysismodel.Line_1D;
-import br.ufmg.dees.insane.analysismodel.Line_2D;
-import br.ufmg.dees.insane.analysismodel.Line_3D;
+import br.ufmg.dees.insane.analysismodel.Line1D;
+import br.ufmg.dees.insane.analysismodel.Line2D;
+import br.ufmg.dees.insane.analysismodel.Line3D;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.analysismodel.PolarPlaneStrain;
@@ -276,8 +276,8 @@ public abstract class MicroplaneDegeneration extends Degeneration {
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PolarPlaneStress
-        || am instanceof PolarPlaneStrain || am instanceof StretchPolarPlaneStress || am instanceof Line_1D
-        || am instanceof Line_2D || am instanceof Line_3D || am instanceof Solid || am instanceof Axisymmetric) {
+        || am instanceof PolarPlaneStrain || am instanceof StretchPolarPlaneStress || am instanceof Line1D
+        || am instanceof Line2D || am instanceof Line3D || am instanceof Solid || am instanceof Axisymmetric) {
       return true;
     }
     return false;

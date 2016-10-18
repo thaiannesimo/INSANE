@@ -55,7 +55,7 @@ public class KirchhoffPlateTest extends TestCase {
 
   @Override
   protected void setUp() throws Exception {
-    kP = new MZCKirchhoffPlate();
+    kP = new MzcKirchhoffPlate();
 
     e = new IMatrix(6, 6);
     e.setZero();

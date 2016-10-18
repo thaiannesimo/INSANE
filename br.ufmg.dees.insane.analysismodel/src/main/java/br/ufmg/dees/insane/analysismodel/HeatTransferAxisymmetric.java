@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @author Guilherme Botelho, Roque Pitangueira
  * @since October 2015
  */
-public class HeatTransfer_Axisymmetric extends HeatTransferAM {
+public class HeatTransferAxisymmetric extends HeatTransfer {
 
   private static final long serialVersionUID = 1L;
 

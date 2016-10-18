@@ -27,8 +27,8 @@
 package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.HeatTransferAM;
-import br.ufmg.dees.insane.analysismodel.HeatTransfer_Axisymmetric;
+import br.ufmg.dees.insane.analysismodel.HeatTransfer;
+import br.ufmg.dees.insane.analysismodel.HeatTransferAxisymmetric;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.AreaEquivalentNodalValue;
@@ -141,7 +141,7 @@ public class HeatTransferPd extends Parametric {
           convStiffI.mul(n);
           convStiffI.scale(h);
           double axisymmetricIntegrationFactor;
-          if (analysisModel instanceof HeatTransfer_Axisymmetric) {
+          if (analysisModel instanceof HeatTransferAxisymmetric) {
             axisymmetricIntegrationFactor = analysisModel.getIntegrationFactor(shapeFunctionAxisymmetric,
                 cartesianNodalCoordsMatrix, null);
           } else
@@ -266,7 +266,7 @@ public class HeatTransferPd extends Parametric {
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof HeatTransferAM) {
+    if (am instanceof HeatTransfer) {
       return true;
     }
     return false;

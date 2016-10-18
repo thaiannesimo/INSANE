@@ -39,7 +39,7 @@ import java.util.ArrayList;
  * @author Guilherme Botelho, Roque Pitangueira
  * @since December 2010, last modified march 2011
  */
-public abstract class HeatTransferAM extends AnalysisModel {
+public abstract class HeatTransfer extends AnalysisModel {
 
   private static final long serialVersionUID = 1L;
 

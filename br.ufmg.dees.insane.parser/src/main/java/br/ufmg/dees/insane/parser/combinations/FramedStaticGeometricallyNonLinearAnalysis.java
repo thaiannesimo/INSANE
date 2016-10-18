@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.parser.combinations;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.Line_3D;
+import br.ufmg.dees.insane.analysismodel.Line3D;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
@@ -148,7 +148,7 @@ public class FramedStaticGeometricallyNonLinearAnalysis extends Combinable imple
   @Override
   protected ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE() {
     ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
-    anlModelList.add(new Line_3D());
+    anlModelList.add(new Line3D());
     return anlModelList;
   }
 

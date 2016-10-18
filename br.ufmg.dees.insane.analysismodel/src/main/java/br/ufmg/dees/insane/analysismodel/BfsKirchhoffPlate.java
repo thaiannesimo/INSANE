@@ -41,14 +41,14 @@ import java.util.ArrayList;
  * @author Samir Silva
  * @since 26/07/2006
  */
-public class BFSKirchhoffPlate extends KirchhoffPlate implements Serializable {
+public class BfsKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /**
    * Constructs a new BFSKirchhoffPlate.
    */
-  public BFSKirchhoffPlate() {
+  public BfsKirchhoffPlate() {
   }
 
   @Override

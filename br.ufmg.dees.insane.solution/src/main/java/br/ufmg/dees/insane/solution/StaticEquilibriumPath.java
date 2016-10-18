@@ -31,9 +31,9 @@ import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.Grid;
-import br.ufmg.dees.insane.analysismodel.Line_1D;
-import br.ufmg.dees.insane.analysismodel.Line_2D;
-import br.ufmg.dees.insane.analysismodel.Line_3D;
+import br.ufmg.dees.insane.analysismodel.Line1D;
+import br.ufmg.dees.insane.analysismodel.Line2D;
+import br.ufmg.dees.insane.analysismodel.Line3D;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
@@ -236,8 +236,8 @@ public class StaticEquilibriumPath extends EquilibriumPath {
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof Axisymmetric
-        || am instanceof Beam || am instanceof Grid || am instanceof Line_1D || am instanceof Line_2D
-        || am instanceof Line_3D || am instanceof PlaneFrame || am instanceof PlaneStrain || am instanceof PlaneStress
+        || am instanceof Beam || am instanceof Grid || am instanceof Line1D || am instanceof Line2D
+        || am instanceof Line3D || am instanceof PlaneFrame || am instanceof PlaneStrain || am instanceof PlaneStress
         || am instanceof PlaneTruss || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss
         || am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame) {
       return true;

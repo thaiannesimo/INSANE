@@ -1,7 +1,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.HeatTransferAM;
+import br.ufmg.dees.insane.analysismodel.HeatTransfer;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.ThermalIsotropicMaterial;
@@ -79,7 +79,7 @@ public class LinearHeatTransferConstitutiveModel extends ThermalConstitutiveMode
   }
 
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof HeatTransferAM) {
+    if (am instanceof HeatTransfer) {
       return true;
     }
     return false;

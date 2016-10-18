@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.HeatTransferAM;
+import br.ufmg.dees.insane.analysismodel.HeatTransfer;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearHeatTransferConstitutiveModel;
@@ -121,7 +121,7 @@ public class ThermalIsotropicMaterial extends Material implements Serializable {
 
   public HashMap<String, Double> getMaterialValues(AnalysisModel am) {
     HashMap<String, Double> materialValues = new HashMap<String, Double>();
-    if (am instanceof HeatTransferAM) {
+    if (am instanceof HeatTransfer) {
       materialValues.put(Material.CONDUCTIVITY, this.getMaterialValues(Material.CONDUCTIVITY));
     } else {
       materialValues = this.getMaterialValues();

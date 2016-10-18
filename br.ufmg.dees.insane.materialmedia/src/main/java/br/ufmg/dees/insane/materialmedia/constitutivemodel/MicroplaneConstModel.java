@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
-import br.ufmg.dees.insane.analysismodel.Line_1D;
-import br.ufmg.dees.insane.analysismodel.Line_2D;
-import br.ufmg.dees.insane.analysismodel.Line_3D;
+import br.ufmg.dees.insane.analysismodel.Line1D;
+import br.ufmg.dees.insane.analysismodel.Line2D;
+import br.ufmg.dees.insane.analysismodel.Line3D;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.analysismodel.PlaneStressMicroplane;
@@ -70,7 +70,7 @@ public abstract class MicroplaneConstModel extends ConstitutiveModel implements 
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof PlaneStrain || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D
+    if (am instanceof PlaneStrain || am instanceof Line1D || am instanceof Line2D || am instanceof Line3D
         || am instanceof Solid || am instanceof Axisymmetric || am instanceof PlaneStressMicroplane
         || am instanceof PlaneStress) {
       return true;

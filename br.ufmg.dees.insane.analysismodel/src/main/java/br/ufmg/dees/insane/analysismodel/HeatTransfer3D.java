@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
  * @author Guilherme Botelho, Roque Pitangueira
  * @since December 2010, last modified march 2011
  */
-public class HeatTransfer_3D extends HeatTransferAM {
+public class HeatTransfer3D extends HeatTransfer {
 
   private static final long serialVersionUID = 1L;
 

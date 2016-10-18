@@ -219,65 +219,65 @@ public class Kelvin2DPlaneStress extends Kelvin2D {
 
     IMatrix kernel = new IMatrix(0, 0);
     switch (key) {
-    case FundamentalSolution.U:
-      kernel.setSize(2, 2);
-      break;
-    case FundamentalSolution.T:
-      kernel.setSize(2, 2);
-      break;
-    case FundamentalSolution.E:
-      kernel.setSize(2, 3);
-      break;
-    case FundamentalSolution.R:
-      kernel.setSize(2, 3);
-      break;
-    case FundamentalSolution.P:
-      kernel.setSize(2, 2);
-      break;
-    case FundamentalSolution.DE:
-      kernel.setSize(3, 2);
-      break;
-    case FundamentalSolution.SE:
-      kernel.setSize(3, 2);
-      break;
-    case FundamentalSolution.WE:
-      kernel.setSize(3, 3);
-      break;
-    case FundamentalSolution.VE:
-      kernel.setSize(3, 3);
-      break;
-    case FundamentalSolution.FE:
-      kernel.setSize(3, 3);
-      break;
-    case FundamentalSolution.HE:
-      kernel.setSize(3, 3);
-      break;
-    case FundamentalSolution.QE:
-      kernel.setSize(3, 2);
-      break;
-    case FundamentalSolution.D:
-      kernel.setSize(3, 2);
-      break;
-    case FundamentalSolution.S:
-      kernel.setSize(3, 2);
-      break;
-    case FundamentalSolution.W:
-      kernel.setSize(3, 3);
-      break;
-    case FundamentalSolution.V:
-      kernel.setSize(3, 3);
-      break;
-    case FundamentalSolution.F:
-      kernel.setSize(3, 3);
-      break;
-    case FundamentalSolution.H:
-      kernel.setSize(3, 3);
-      break;
-    case FundamentalSolution.Q:
-      kernel.setSize(3, 2);
-      break;
-    default:
-      throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+      case FundamentalSolution.U:
+        kernel.setSize(2, 2);
+        break;
+      case FundamentalSolution.T:
+        kernel.setSize(2, 2);
+        break;
+      case FundamentalSolution.E:
+        kernel.setSize(2, 3);
+        break;
+      case FundamentalSolution.R:
+        kernel.setSize(2, 3);
+        break;
+      case FundamentalSolution.P:
+        kernel.setSize(2, 2);
+        break;
+      case FundamentalSolution.DE:
+        kernel.setSize(3, 2);
+        break;
+      case FundamentalSolution.SE:
+        kernel.setSize(3, 2);
+        break;
+      case FundamentalSolution.WE:
+        kernel.setSize(3, 3);
+        break;
+      case FundamentalSolution.VE:
+        kernel.setSize(3, 3);
+        break;
+      case FundamentalSolution.FE:
+        kernel.setSize(3, 3);
+        break;
+      case FundamentalSolution.HE:
+        kernel.setSize(3, 3);
+        break;
+      case FundamentalSolution.QE:
+        kernel.setSize(3, 2);
+        break;
+      case FundamentalSolution.D:
+        kernel.setSize(3, 2);
+        break;
+      case FundamentalSolution.S:
+        kernel.setSize(3, 2);
+        break;
+      case FundamentalSolution.W:
+        kernel.setSize(3, 3);
+        break;
+      case FundamentalSolution.V:
+        kernel.setSize(3, 3);
+        break;
+      case FundamentalSolution.F:
+        kernel.setSize(3, 3);
+        break;
+      case FundamentalSolution.H:
+        kernel.setSize(3, 3);
+        break;
+      case FundamentalSolution.Q:
+        kernel.setSize(3, 2);
+        break;
+      default:
+        throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
     }
     return kernel;
 

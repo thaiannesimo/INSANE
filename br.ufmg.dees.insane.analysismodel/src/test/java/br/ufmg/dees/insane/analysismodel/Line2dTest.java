@@ -39,7 +39,7 @@ import junit.framework.TestCase;
  */
 public class Line2dTest extends TestCase {
 
-  private Line_2D line;
+  private Line2D line;
   private IMatrix cN;
   private IMatrix d;
   private IVector n;
@@ -47,7 +47,7 @@ public class Line2dTest extends TestCase {
 
   @Override
   protected void setUp() throws Exception {
-    line = new Line_2D();
+    line = new Line2D();
 
     cN = new IMatrix(2, 3);
     cN.setZero();

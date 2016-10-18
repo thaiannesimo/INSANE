@@ -33,15 +33,15 @@ package br.ufmg.dees.insane.analysismodel;
  * @author Flavio Ajeje, Roque Pitangueira
  * @since 23/03/2009
  */
-public class CKZPlaneShell extends PlaneShell {
+public class CkzPlaneShell extends PlaneShell {
 
   private static final long serialVersionUID = 1L;
 
   /**
    * Constructs a new DiscreteKirchhoffQuadrilateralShell.
    */
-  public CKZPlaneShell() {
-    super.setPlateAnalysisModel(new CKZKirchhoffPlate());
+  public CkzPlaneShell() {
+    super.setPlateAnalysisModel(new CkzKirchhoffPlate());
   }
 
   @Override

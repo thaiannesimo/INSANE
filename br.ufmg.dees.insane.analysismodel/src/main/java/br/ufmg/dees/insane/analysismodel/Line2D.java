@@ -39,7 +39,7 @@ import java.util.ArrayList;
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Jamile Fuina
  * @since September 2004, last modified June 2008
  */
-public class Line_2D extends Line {
+public class Line2D extends Line {
 
   private static final long serialVersionUID = 1L;
 

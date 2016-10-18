@@ -61,7 +61,7 @@ import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
-import br.ufmg.dees.insane.analysismodel.CompositAnalysisModel;
+import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.analysismodel.FrameElmAnalysis;
@@ -12912,7 +12912,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
               } else {
                 int nRows;
                 if (elm instanceof CompositeElement) {
-                  nRows = ((CompositAnalysisModel) elm.getAnalysisModel()).getParentAnalysisModel()
+                  nRows = ((CompositeAnalysisModel) elm.getAnalysisModel()).getParentAnalysisModel()
                       .getNumberOfInternalVariables();
                 } else {
                   nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
@@ -13507,8 +13507,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
         // Creating DOM element "NodeLoad"
         nodes = model.getNodesList().listIterator();
         int ndf;
-        if (model.getGlobalAnalysisModel() instanceof CompositAnalysisModel) {
-          ndf = ((CompositAnalysisModel) model.getGlobalAnalysisModel()).getParentAnalysisModel().getDOFLabels(1).get(0)
+        if (model.getGlobalAnalysisModel() instanceof CompositeAnalysisModel) {
+          ndf = ((CompositeAnalysisModel) model.getGlobalAnalysisModel()).getParentAnalysisModel().getDOFLabels(1).get(0)
               .getSize();
         } else {
           ndf = model.getGlobalAnalysisModel().getDOFLabels(1).get(0).getSize();

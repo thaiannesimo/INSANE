@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.CompositAnalysisModel;
+import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.analysismodel.ContactLinePlane;
 import br.ufmg.dees.insane.analysismodel.ContactLineSolid;
@@ -76,7 +76,7 @@ public class ReinforcedElement extends CompositeElement {
    */
   public int getParentNumberOfDegreesOfFreedom() {
 
-    return ((CompositAnalysisModel) this.getAnalysisModel()).getParentNumberOfDOF(this.getParentIncidence().size());
+    return ((CompositeAnalysisModel) this.getAnalysisModel()).getParentNumberOfDOF(this.getParentIncidence().size());
 
   }
 
@@ -795,7 +795,7 @@ public class ReinforcedElement extends CompositeElement {
   public IMatrix getNodalPointInternalVariablesOfParetElement() {
 
     Shape shape = this.getShape();
-    AnalysisModel analysisModel = ((CompositAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel();
+    AnalysisModel analysisModel = ((CompositeAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel();
 
     IMatrix natCoords = shape.getNaturalNodalCoords();
     IMatrix nodalInternalVar = new IMatrix(analysisModel.getNumberOfInternalVariables(), natCoords.getNumCol());
@@ -822,7 +822,7 @@ public class ReinforcedElement extends CompositeElement {
   public IMatrix getNodalPointDualInternalVariablesOfParent() throws Exception {
 
     Shape shape = this.getShape();
-    AnalysisModel analysisModel = ((CompositAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel();
+    AnalysisModel analysisModel = ((CompositeAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel();
 
     IMatrix natCoords = shape.getNaturalNodalCoords();
     IMatrix nodalDualInternalVar = new IMatrix(analysisModel.getNumberOfDualInternalVariables(), natCoords.getNumCol());

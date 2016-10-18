@@ -35,14 +35,14 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira
  * @since 2/2011
  */
-public class GFemLine_1D extends Line_1D implements GFemAnalysisModel {
+public class GFemLine1D extends Line1D implements GFemAnalysisModel {
 
   private static final long serialVersionUID = 1L;
 
   /**
    * Constructs a GFemLine1_D Analysis Model.
    */
-  public GFemLine_1D() {
+  public GFemLine1D() {
     super();
   }
 

@@ -50,32 +50,32 @@ public abstract class BemPlane extends BemAnalysisModel {
 
     switch (dl.getNumRow()) {
 
-    case 1:
+      case 1:
 
-      if (cN.getNumRow() == 1) {
+        if (cN.getNumRow() == 1) {
 
-        return 1.0;
+          return 1.0;
 
-      } else {
+        } else {
 
-        jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol());
-        jacobian.mul(dl, cN);
-        double j = 0;
-        for (int i = 0; i < jacobian.getNumCol(); i++) {
-          j += jacobian.getElement(0, i) * jacobian.getElement(0, i);
+          jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol());
+          jacobian.mul(dl, cN);
+          double j = 0;
+          for (int i = 0; i < jacobian.getNumCol(); i++) {
+            j += jacobian.getElement(0, i) * jacobian.getElement(0, i);
+          }
+          return Math.sqrt(j);
+
         }
-        return Math.sqrt(j);
 
-      }
+      case 2:
 
-    case 2:
+        jacobian = dl.mul2(cN);
+        double detJ = jacobian.determinantLU();
+        return detJ;
 
-      jacobian = dl.mul2(cN);
-      double detJ = jacobian.determinantLU();
-      return detJ;
-
-    default:
-      throw new UnsupportedOperationException("Operation not supported");
+      default:
+        throw new UnsupportedOperationException("Operation not supported");
 
     }
 

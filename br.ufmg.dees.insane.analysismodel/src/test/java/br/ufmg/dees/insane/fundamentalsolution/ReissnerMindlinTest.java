@@ -47,7 +47,6 @@ public class ReissnerMindlinTest extends TestCase {
   private IVector vnormal;
   private HashMap<String, Double> matValues;
 
-  /**  */
   @Override
   public void setUp() {
 

@@ -36,14 +36,14 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * 
  * @author Ramon P Silva and Marcella P Andrade.
  */
-public class Line_2D_PlaneStressMfree extends PlaneStressMfree {
+public class Line2DPlaneStressMfree extends PlaneStressMfree {
 
   private static final long serialVersionUID = 1L;
 
   /**
    * Constructor.
    */
-  public Line_2D_PlaneStressMfree() {
+  public Line2DPlaneStressMfree() {
     super();
   }
 
