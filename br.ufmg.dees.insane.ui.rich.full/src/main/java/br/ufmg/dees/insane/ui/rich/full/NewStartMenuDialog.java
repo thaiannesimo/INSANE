@@ -133,7 +133,7 @@ public class NewStartMenuDialog extends JFrame {
     this.toolLinearFrameModels.setFont(toolFont);
     this.toolLinearFrameModels.removeListeners();
     this.toolLinearFrameModels.addActionListener(this.frame);
-    this.toolLinearFrameModels.setCommand(new NewJOGLFrameModelCommand(frame, this));
+    this.toolLinearFrameModels.setCommand(new NewJoglFrameModelCommand(frame, this));
     this.panel.add(this.toolLinearFrameModels);
 
     JLabel lb1 = new JLabel("Frame");

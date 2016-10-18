@@ -52,7 +52,7 @@ import javax.swing.JOptionPane;
  * @author Silveira, Marco Tulio
  * @since 9 June 2011
  */
-public class BuildedUpChooseCommand implements Command {
+public class BuiltUpChooseCommand implements Command {
 
   private int mdlChoose;
   private InsaneInterface frame;
@@ -67,7 +67,7 @@ public class BuildedUpChooseCommand implements Command {
    * 
    * @param parent interface.
    */
-  public BuildedUpChooseCommand(InsaneInterface parent) {
+  public BuiltUpChooseCommand(InsaneInterface parent) {
     this.frame = parent;
   }
 

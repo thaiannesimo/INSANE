@@ -51,7 +51,7 @@ import javax.swing.JOptionPane;
 /**
  * @author Samuel Silva Penna
  */
-public class NewJOGLFrameModelCommand implements Command {
+public class NewJoglFrameModelCommand implements Command {
 
   private InsaneInterface parent;
   private JFileChooser fileChooser;
@@ -62,7 +62,7 @@ public class NewJOGLFrameModelCommand implements Command {
   /**
    * @param parent The InternalInterface
    */
-  public NewJOGLFrameModelCommand(InsaneInterface parent) {
+  public NewJoglFrameModelCommand(InsaneInterface parent) {
     this.parent = parent;
     bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", parent.getLocale());
   }
@@ -71,7 +71,7 @@ public class NewJOGLFrameModelCommand implements Command {
    * @param parent The InternalInterface
    * @param frame The frame that calls this command and will be closed
    */
-  public NewJOGLFrameModelCommand(InsaneInterface parent, JFrame frame) {
+  public NewJoglFrameModelCommand(InsaneInterface parent, JFrame frame) {
     this.parent = parent;
     this.frame = frame;
     this.hasDialog = true;

@@ -159,9 +159,9 @@ public class NewFrameGeoModelDialog extends JDialog implements ActionListener {
         if (isPathSet) {
           frameChs = 1;
           dlg.setVisible(false);
-          ((BuildedUpChooseCommand) btnBeam.getCommand()).setMdlChoose(frameChs);
-          ((BuildedUpChooseCommand) btnBeam.getCommand()).setPath(fileChooser.getSelectedFile().getPath());
-          ((BuildedUpChooseCommand) btnBeam.getCommand()).setMdlName(fileChooser.getSelectedFile().getName());
+          ((BuiltUpChooseCommand) btnBeam.getCommand()).setMdlChoose(frameChs);
+          ((BuiltUpChooseCommand) btnBeam.getCommand()).setPath(fileChooser.getSelectedFile().getPath());
+          ((BuiltUpChooseCommand) btnBeam.getCommand()).setMdlName(fileChooser.getSelectedFile().getName());
           btnBeam.getCommand().execute();
           dlg.dispose();
         } else {
@@ -183,9 +183,9 @@ public class NewFrameGeoModelDialog extends JDialog implements ActionListener {
         if (isPathSet) {
           frameChs = 2;
           dlg.setVisible(false);
-          ((BuildedUpChooseCommand) btnFrame.getCommand()).setMdlChoose(frameChs);
-          ((BuildedUpChooseCommand) btnFrame.getCommand()).setPath(fileChooser.getSelectedFile().getPath());
-          ((BuildedUpChooseCommand) btnFrame.getCommand()).setMdlName(fileChooser.getSelectedFile().getName());
+          ((BuiltUpChooseCommand) btnFrame.getCommand()).setMdlChoose(frameChs);
+          ((BuiltUpChooseCommand) btnFrame.getCommand()).setPath(fileChooser.getSelectedFile().getPath());
+          ((BuiltUpChooseCommand) btnFrame.getCommand()).setMdlName(fileChooser.getSelectedFile().getName());
           btnFrame.getCommand().execute();
           dlg.dispose();
         } else {
@@ -207,9 +207,9 @@ public class NewFrameGeoModelDialog extends JDialog implements ActionListener {
         if (isPathSet) {
           frameChs = 3;
           dlg.setVisible(false);
-          ((BuildedUpChooseCommand) btnTruss.getCommand()).setMdlChoose(frameChs);
-          ((BuildedUpChooseCommand) btnTruss.getCommand()).setPath(fileChooser.getSelectedFile().getPath());
-          ((BuildedUpChooseCommand) btnTruss.getCommand()).setMdlName(fileChooser.getSelectedFile().getName());
+          ((BuiltUpChooseCommand) btnTruss.getCommand()).setMdlChoose(frameChs);
+          ((BuiltUpChooseCommand) btnTruss.getCommand()).setPath(fileChooser.getSelectedFile().getPath());
+          ((BuiltUpChooseCommand) btnTruss.getCommand()).setMdlName(fileChooser.getSelectedFile().getName());
           btnTruss.getCommand().execute();
           dlg.dispose();
         } else {
@@ -231,9 +231,9 @@ public class NewFrameGeoModelDialog extends JDialog implements ActionListener {
         if (isPathSet) {
           frameChs = 4;
           dlg.setVisible(false);
-          ((BuildedUpChooseCommand) btnGrid.getCommand()).setMdlChoose(frameChs);
-          ((BuildedUpChooseCommand) btnGrid.getCommand()).setPath(fileChooser.getSelectedFile().getPath());
-          ((BuildedUpChooseCommand) btnGrid.getCommand()).setMdlName(fileChooser.getSelectedFile().getName());
+          ((BuiltUpChooseCommand) btnGrid.getCommand()).setMdlChoose(frameChs);
+          ((BuiltUpChooseCommand) btnGrid.getCommand()).setPath(fileChooser.getSelectedFile().getPath());
+          ((BuiltUpChooseCommand) btnGrid.getCommand()).setMdlName(fileChooser.getSelectedFile().getName());
           btnGrid.getCommand().execute();
           dlg.dispose();
         } else {
@@ -346,8 +346,8 @@ public class NewFrameGeoModelDialog extends JDialog implements ActionListener {
    * Commands.
    */
   public void getCommands() {
-    this.cmdNewFrameMdl = new NewJOGLModelCommand(frame);
-    this.cmdBuildedMdls = new BuildedUpChooseCommand(frame);
+    this.cmdNewFrameMdl = new NewJoglModelCommand(frame);
+    this.cmdBuildedMdls = new BuiltUpChooseCommand(frame);
   }
 
 }

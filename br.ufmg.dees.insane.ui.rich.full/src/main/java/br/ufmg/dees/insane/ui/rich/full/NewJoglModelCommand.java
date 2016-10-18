@@ -50,7 +50,7 @@ import javax.swing.JOptionPane;
  * @author Samuel Silva Penna
  * 
  */
-public class NewJOGLModelCommand implements Command {
+public class NewJoglModelCommand implements Command {
 
   private InsaneInterface frame;
   private JFileChooser fileChooser;
@@ -58,7 +58,7 @@ public class NewJOGLModelCommand implements Command {
   /**
    * @param parent The InternalInterface
    */
-  public NewJOGLModelCommand(InsaneInterface parent) {
+  public NewJoglModelCommand(InsaneInterface parent) {
     this.frame = parent;
   }
 
