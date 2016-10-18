@@ -50,7 +50,7 @@ public class MoveVertexNoneSelectedCommand implements Command {
    */
   public MoveVertexNoneSelectedCommand(InternalInterface parent) {
     this.intFrame = parent;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
         intFrame.getOwner().getLocale());
   }
 

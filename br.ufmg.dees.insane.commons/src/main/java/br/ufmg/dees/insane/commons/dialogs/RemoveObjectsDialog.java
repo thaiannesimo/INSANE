@@ -108,7 +108,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
     this.intFrame = parent;
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
     this.da = (DrawingArea) ((IView) (IView) parent.getView()).getDrawingArea();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     if (hasFaces) {
       initComponents1();

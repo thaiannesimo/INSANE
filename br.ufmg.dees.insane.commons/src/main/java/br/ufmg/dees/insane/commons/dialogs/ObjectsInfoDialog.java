@@ -89,7 +89,7 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     if (hasFaces) {
       initComponents1();

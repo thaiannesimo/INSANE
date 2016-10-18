@@ -66,7 +66,7 @@ public class GeneratingCavendishhDialog extends JDialog implements ActionListene
     this.intFrame = parent;
     this.dlg = dlg;
     // this.bundle =
-    // ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL",
+    // ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
     // intFrame.getOwner().getLocale());
   }
 

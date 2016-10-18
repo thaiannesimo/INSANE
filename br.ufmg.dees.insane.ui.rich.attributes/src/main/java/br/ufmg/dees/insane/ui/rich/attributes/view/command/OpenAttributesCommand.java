@@ -68,7 +68,7 @@ public class OpenAttributesCommand implements Command {
   public OpenAttributesCommand(/* General */InternalInterfaceAttributes parent) {
     this.parent = parent;
     fileChooser.setFileFilter(filter);
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJOGL",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
         parent.getLocale());
   }
 

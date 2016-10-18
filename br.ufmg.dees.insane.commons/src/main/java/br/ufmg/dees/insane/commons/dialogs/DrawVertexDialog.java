@@ -104,7 +104,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
     this.controller = (Controller) ((IView) parent.getView()).getController();
     this.da = (DrawingArea) ((IView) parent.getView()).getDrawingArea();
     this.state = ((IView) this.intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     initComponents();
   }

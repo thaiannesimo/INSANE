@@ -50,7 +50,7 @@ public class DivideEdgesNoneSelectedCommand implements Command {
    */
   public DivideEdgesNoneSelectedCommand(InternalInterface parent) {
     this.intFrame = parent;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
         intFrame.getOwner().getLocale());
   }
 

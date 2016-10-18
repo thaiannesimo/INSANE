@@ -135,7 +135,7 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
     // this.restraintsVisualizable = (RestraintsVisualizable)
     // controller.getComposer("RESTRAINTS_COMPOSER").getVisualizable();
 
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     getInitialStatus();
     initComponents();

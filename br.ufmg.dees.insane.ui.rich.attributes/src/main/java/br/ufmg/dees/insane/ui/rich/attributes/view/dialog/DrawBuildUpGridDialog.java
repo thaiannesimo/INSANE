@@ -114,7 +114,7 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
   public DrawBuildUpGridDialog(InsaneInterface parent) {
     this.owner = parent;
     this.dataStructure = new HalfEdgeDataStructure();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL");
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl");
     initComponents();
   }
 

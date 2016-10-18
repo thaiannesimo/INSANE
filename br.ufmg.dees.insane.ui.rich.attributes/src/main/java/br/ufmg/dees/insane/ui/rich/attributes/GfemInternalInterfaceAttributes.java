@@ -731,11 +731,11 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
     ((AttributesView) this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
     ((AttributesView) this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
     ((AttributesView) this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
-    // ((PostpJOGLView)this.view).getDrawingAreaJOGL().setMouseWheelDraggedCmd(new
+    // ((PostpJOGLView)this.view).getDrawingAreaJogl().setMouseWheelDraggedCmd(new
     // SetWheelMoveMouseCommand(this));
 
     // ((PostpJOGLView)
-    // this.view).getDrawingAreaJOGL().setPrecision(((PostpJOGLViewState)
+    // this.view).getDrawingAreaJogl().setPrecision(((PostpJOGLViewState)
     // ((PostpJOGLView) this.view).getViewStateJOGL()).getPrecision());
 
     // this.view).getControllerJOGL().getBarycenter().getCoords());
@@ -744,7 +744,7 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
         .setGridColor(((AttributesView) this.view).getViewState().getGridColor());
     ((AttributesView) this.view).getDrawingArea().setGridOn(false);
     // ((PostpJOGLView)
-    // this.view).getDrawingAreaJOGL().setGridIncs(((PostpJOGLView)
+    // this.view).getDrawingAreaJogl().setGridIncs(((PostpJOGLView)
     // this.view).getViewStateJOGL().getGridXInc(), ((PostpJOGLView)
     // this.view).getViewState().getGridYInc());
     ((AttributesView) this.view).getDrawingArea()

@@ -71,7 +71,7 @@ public class DrawFaceRecCommand implements Command {
     }
 
     // ((IViewJOGL)
-    // intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new
+    // intFrame.getView()).getDrawingAreaJogl().setRightClickedCommand(new
     // CancelCommandJOGL(intFrame));
     ((IView) intFrame.getView()).getDrawingArea().setCursor();
     ((IView) intFrame.getView()).getDrawingArea().setShape(null);

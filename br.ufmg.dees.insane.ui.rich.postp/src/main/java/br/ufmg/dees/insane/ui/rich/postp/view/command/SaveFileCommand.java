@@ -182,7 +182,7 @@ public class SaveFileCommand implements Command {
         // ((IViewJOGL) ((InternalInterfacePostpJOGL)
         // this.parent).getView()).getViewStateJOGL().setCurrentZoom(((IViewJOGL)
         // ((InternalInterfacePostpJOGL)
-        // this.parent).getView()).getDrawingAreaJOGL().getCurrentZoom());
+        // this.parent).getView()).getDrawingAreaJogl().getCurrentZoom());
         FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
         ObjectOutputStream stream = new ObjectOutputStream(serialStream);
         stream.writeObject(((GeneralInternalInterfacePostp) this.parent).getPostpModel());

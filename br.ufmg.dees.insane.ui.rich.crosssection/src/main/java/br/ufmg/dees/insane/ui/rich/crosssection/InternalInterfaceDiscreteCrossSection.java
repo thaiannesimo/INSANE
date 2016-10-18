@@ -291,7 +291,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
     ((DiscreteCrossSectionController) ((IView) view).getController()).init();
     this.addInternalFrameListener(new IntFrameListner());
     this.setInitialInterface();
-    // (((IViewJOGL) view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
+    // (((IViewJOGL) view).getDrawingAreaJogl()).setLimits(50, 50, 50);
 
     double[] initialLimits = new double[6];
 

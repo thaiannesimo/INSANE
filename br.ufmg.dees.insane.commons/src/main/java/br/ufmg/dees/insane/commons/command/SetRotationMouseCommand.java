@@ -58,7 +58,7 @@ public class SetRotationMouseCommand implements Command {
    */
   public void execute() {
     // ((IViewJOGL) intFrame.getView()).getControllerJOGL().computeBarycenter();
-    // ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+    // ((IViewJOGL) intFrame.getView()).getDrawingAreaJogl().display();
 
     Image img = Toolkit.getDefaultToolkit()
         .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateCursor.gif"));

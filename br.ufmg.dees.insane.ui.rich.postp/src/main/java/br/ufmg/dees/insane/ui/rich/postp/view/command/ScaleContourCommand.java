@@ -60,11 +60,11 @@ public class ScaleContourCommand implements Command {
     // {
     // ((PostpViewStateJOGL) ((IViewJOGL)
     // this.parent.getView()).getViewStateJOGL()).getScaleColorsViewState().setScaleContoursOnOff(false);
-    // ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+    // ((IViewJOGL) parent.getView()).getDrawingAreaJogl().recompose();
     // } else {
     // ((PostpViewStateJOGL) ((IViewJOGL)
     // this.parent.getView()).getViewStateJOGL()).getScaleColorsViewState().setScaleContoursOnOff(true);
-    // ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+    // ((IViewJOGL) parent.getView()).getDrawingAreaJogl().recompose();
     // }
     // } else {
     // String message = "You must show the contours results first!";

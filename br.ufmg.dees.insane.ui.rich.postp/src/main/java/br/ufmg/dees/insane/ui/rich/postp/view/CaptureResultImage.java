@@ -87,7 +87,7 @@ public class CaptureResultImage {
     // intFrame.setModel(postpModel.getStepList().get(0));
     // intFrame.setTitle(postpModel.getLabel());
     // ((IViewJOGL)
-    // intFrame.getView()).getDrawingAreaJOGL().setBackground(Color.WHITE);
+    // intFrame.getView()).getDrawingAreaJogl().setBackground(Color.WHITE);
     //
     // PostpViewStateJOGL state = (PostpViewStateJOGL) ((IViewJOGL)
     // intFrame.getView()).getViewStateJOGL();
@@ -104,7 +104,7 @@ public class CaptureResultImage {
     // state.getScaleColorsViewState().setPalette("Full32Colors");
     // state.getScaleColorsViewState().setInfoPosition("TR3");
     // // ((PostpController)(intFrame).getView().getController()).width = 2;
-    // ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+    // ((IViewJOGL) intFrame.getView()).getDrawingAreaJogl().recompose();
     //
     // Iterator<ImageWriter> writers =
     // ImageIO.getImageWritersByFormatName("PNG");
@@ -116,7 +116,7 @@ public class CaptureResultImage {
     // // getting and writing the buffered image in the output stream
     // if (intFrame instanceof InternalInterfacePostpJOGL) {
     // //
-    // writer.write(((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().getImage());
+    // writer.write(((IViewJOGL)intFrame.getView()).getDrawingAreaJogl().getImage());
     // } else {
     // System.out.println("No image to capture");
     // }

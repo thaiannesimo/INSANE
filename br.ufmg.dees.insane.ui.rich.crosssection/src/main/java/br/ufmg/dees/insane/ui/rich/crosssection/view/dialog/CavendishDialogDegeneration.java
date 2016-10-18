@@ -236,8 +236,8 @@ public class CavendishDialogDegeneration extends JDialog implements ActionListen
 
             // controller.setModel(rm.getNewDataStructure());
             //
-            // controller.getView().getDrawingAreaJOGL().recompose();
-            // controller.getView().getDrawingAreaJOGL().display();
+            // controller.getView().getDrawingAreaJogl().recompose();
+            // controller.getView().getDrawingAreaJogl().display();
             //
             setVisible(false);
 

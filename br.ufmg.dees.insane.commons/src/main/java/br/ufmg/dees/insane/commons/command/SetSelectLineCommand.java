@@ -100,8 +100,8 @@ public class SetSelectLineCommand implements Command {
       poly.closePath();
 
       HalfEdgeDataStructure ds = ((IView) parent.getView()).getController().getModel();
-      // DrawingAreaJOGL da = ((IViewJOGL)
-      // parent.getView()).getDrawingAreaJOGL();
+      // DrawingAreaJogl da = ((IViewJOGL)
+      // parent.getView()).getDrawingAreaJogl();
       // ControllerJOGL controller = ((IViewJOGL)
       // parent.getView()).getControllerJOGL();
 

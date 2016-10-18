@@ -616,34 +616,34 @@ public class PostpController extends Controller {
   //
   // // getting delta value
   // IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-  // Point auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+  // Point auxView = this.view.getDrawingAreaJogl().getViewUnity(aux);
   // Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
   // IPoint3d aux2 = new
-  // IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+  // IPoint3d(this.view.getDrawingAreaJogl().getWorldUnity(auxView2));
   // double deltaY = 35.0 * aux2.distance(aux);
   // double deltaX = 1.2 * deltaY / 35.0;
   //
   // // getting delta value
-  // aux = new IPoint3d(this.view.getDrawingAreaJOGL().getWidth(), 0.0, 0.0);
-  // auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+  // aux = new IPoint3d(this.view.getDrawingAreaJogl().getWidth(), 0.0, 0.0);
+  // auxView = this.view.getDrawingAreaJogl().getViewUnity(aux);
   // auxView2 = new Point(0, 0);
   // aux2 = new
-  // IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+  // IPoint3d(this.view.getDrawingAreaJogl().getWorldUnity(auxView2));
   // double width = aux2.getX();
   //
   // // getting delta value
-  // aux = new IPoint3d(0.0, this.view.getDrawingAreaJOGL().getHeight(), 0.0);
-  // auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+  // aux = new IPoint3d(0.0, this.view.getDrawingAreaJogl().getHeight(), 0.0);
+  // auxView = this.view.getDrawingAreaJogl().getViewUnity(aux);
   // auxView2 = new Point(0, 0);
   // aux2 = new
-  // IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+  // IPoint3d(this.view.getDrawingAreaJogl().getWorldUnity(auxView2));
   // double heigth = aux2.getY();
   //
   // double delta = 2 * deltaX;
   //
   // double positionX = 0.97 * width;
   // double positionY = -0.94 * heigth;
-  // double positionZ = this.view.getDrawingAreaJOGL().getLimits()[4];
+  // double positionZ = this.view.getDrawingAreaJogl().getLimits()[4];
   //
   // GLU glu = new GLU();
   // gl.glEnable(GL.GL_LIGHT0);

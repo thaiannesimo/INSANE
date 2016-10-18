@@ -708,8 +708,8 @@ public class GeneralInternalInterfaceGeoJogl extends InternalInterfaceGeoJogl im
         ((GeoJoglView) this.view).getViewState().getHeight(), ((GeoJoglView) this.view).getViewState().getWidth() * 2);
 
     ((GeoJoglView) this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
-    // ((GeoJOGLView) this.view).getDrawingAreaJOGL().setGridOn(true);
-    // ((GeoJOGLView) this.view).getDrawingAreaJOGL().setSnapOn(true);
+    // ((GeoJOGLView) this.view).getDrawingAreaJogl().setGridOn(true);
+    // ((GeoJOGLView) this.view).getDrawingAreaJogl().setSnapOn(true);
   }
 
   /**

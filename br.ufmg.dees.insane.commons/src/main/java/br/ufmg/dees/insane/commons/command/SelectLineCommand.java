@@ -61,13 +61,13 @@ public class SelectLineCommand implements Command {
   /** Execute method. */
   public void execute() {
     /*
-     * ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new
+     * ((IViewJOGL) parent.getView()).getDrawingAreaJogl().setClickedCommand(new
      * SetSelectLineCommand(parent)); ((IViewJOGL)
-     * parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new
+     * parent.getView()).getDrawingAreaJogl().setRightClickedCommand(new
      * CancelCommandJOGL(parent)); Image img =
      * Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource(
      * "br/ufmg/dees/insane/images/Zoom24.gif")); try { ((IViewJOGL)
-     * parent.getView()).getDrawingAreaJOGL().setCursor(Toolkit.
+     * parent.getView()).getDrawingAreaJogl().setCursor(Toolkit.
      * getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new
      * String())); } catch (IndexOutOfBoundsException obe) {
      * System.out.println(obe.toString()); }

@@ -73,7 +73,7 @@ public class ObjectsInfoSelectedCommand implements Command {
     this.intFrame = parent;
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     this.hasFaces = hasFaces;
     this.execute();

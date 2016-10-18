@@ -730,8 +730,8 @@ public class FramedStaticLinearInternalInterfaceGeoJogl extends InternalInterfac
 
     ((GeoJoglView) this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
     ((GeoJoglView) this.view).getDrawingArea().setWheelMousePressedCommand(new SetMoveWheelCommand(this));
-    // ((GeoJOGLView) this.view).getDrawingAreaJOGL().setGridOn(true);
-    // ((GeoJOGLView) this.view).getDrawingAreaJOGL().setSnapOn(true);
+    // ((GeoJOGLView) this.view).getDrawingAreaJogl().setGridOn(true);
+    // ((GeoJOGLView) this.view).getDrawingAreaJogl().setSnapOn(true);
     ((GeoJoglView) this.view).getController().setVertices(this.view.getController().getModel().getVerticesList());
 
   }

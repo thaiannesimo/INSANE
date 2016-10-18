@@ -78,7 +78,7 @@ public class BreakEdgeAtIntersectionCommand implements Command {
    * The execute method.<br>
    */
   public void execute() {
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
         intFrame.getLocale());
     boolean v = controller.getSelectedVerticesList().size() == 0;
     boolean e = controller.getSelectedEdgesList().size() == 2;

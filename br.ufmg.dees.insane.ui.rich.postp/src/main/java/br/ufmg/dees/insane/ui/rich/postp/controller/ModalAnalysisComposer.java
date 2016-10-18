@@ -132,7 +132,7 @@ public class ModalAnalysisComposer implements Composable {
       pt.setElement(0, 3, 1);
       pt.mul(m);
       // Point p = ((IViewJOGL)
-      // this.view).getDrawingAreaJOGL().getViewPoint(pt.getElement(0,
+      // this.view).getDrawingAreaJogl().getViewPoint(pt.getElement(0,
       // 0), pt.getElement(0, 1));
 
       // MarkDraw point = new MarkDraw(p, "POINT", 2, (byte) 1, (byte) 10);

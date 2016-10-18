@@ -61,7 +61,7 @@ public class ElementAttributesCommand implements Command, Cloneable {
   public ElementAttributesCommand(/* General */InternalInterfaceAttributes parent, int pane) {
     this.intFrame = parent;
     this.pane = pane;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJOGL",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
         intFrame.getLocale());
   }
 

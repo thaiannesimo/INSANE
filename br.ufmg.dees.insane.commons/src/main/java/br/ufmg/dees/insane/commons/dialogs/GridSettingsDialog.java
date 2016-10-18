@@ -314,7 +314,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
     ((IView) this.intFrame.getView()).getDrawingArea().setXGridMin((-1.0) * (Double.parseDouble(this.txtfW.getText())));
     ((IView) this.intFrame.getView()).getDrawingArea().setYGridMax(Double.parseDouble(this.txtfH.getText()));
     ((IView) this.intFrame.getView()).getDrawingArea().setYGridMin((-1.0) * (Double.parseDouble(this.txtfH.getText())));
-    // ((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().recompose();
+    // ((IViewJOGL) this.intFrame.getView()).getDrawingAreaJogl().recompose();
     ((IView) this.intFrame.getView()).getDrawingArea().display();
   }
 
@@ -323,7 +323,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
     InternalInterface intF = (InternalInterface) frame.getDesktop().getSelectedFrame();
     state.setGridColor(txtfGridColor.getBackground());
     state.setBgcolor(txtfBackground.getBackground());
-    // ((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();
+    // ((IViewJOGL) intF.getView()).getDrawingAreaJogl().recompose();
     ((IView) intF.getView()).getDrawingArea().display();
   }
 

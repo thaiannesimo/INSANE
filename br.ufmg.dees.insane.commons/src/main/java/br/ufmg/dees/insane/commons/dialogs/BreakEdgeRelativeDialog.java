@@ -130,7 +130,7 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
     this.intFrame = parent;
     this.controller = (Controller) ((IView) parent.getView()).getController();
     this.da = (DrawingArea) ((IView) parent.getView()).getDrawingArea();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     this.dataStructure = controller.getModel();
     this.edge = controller.getSelectedEdgesList().get(0);

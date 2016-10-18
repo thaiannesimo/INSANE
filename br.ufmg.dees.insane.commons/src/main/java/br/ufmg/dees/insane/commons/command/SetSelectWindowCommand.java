@@ -151,12 +151,12 @@ public class SetSelectWindowCommand implements Command {
 
       ((IView) parent.getView()).getDrawingArea().setClickedCommand(new SetSelectWindowCommand(parent));
       ((IView) parent.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
-      // ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor();
+      // ((IViewJOGL) parent.getView()).getDrawingAreaJogl().setCursor();
       ((IView) parent.getView()).getDrawingArea()
           .setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 
       ((IView) parent.getView()).getDrawingArea().setMovedCommand(null);
-      // ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setBox(shp);
+      // ((IViewJOGL) parent.getView()).getDrawingAreaJogl().setBox(shp);
 
     }
 

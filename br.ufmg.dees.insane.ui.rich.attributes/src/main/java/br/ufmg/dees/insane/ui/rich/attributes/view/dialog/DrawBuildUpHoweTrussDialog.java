@@ -106,7 +106,7 @@ public class DrawBuildUpHoweTrussDialog extends JDialog implements ActionListene
   public DrawBuildUpHoweTrussDialog(InsaneInterface parent) {
     this.owner = parent;
     this.dataStructure = new HalfEdgeDataStructure();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJOGL");
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl");
     initComponents();
   }
 

@@ -614,11 +614,11 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     ((PostpView) this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
     ((PostpView) this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
     ((PostpView) this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
-    // ((PostpJOGLView)this.view).getDrawingAreaJOGL().setMouseWheelDraggedCmd(new
+    // ((PostpJOGLView)this.view).getDrawingAreaJogl().setMouseWheelDraggedCmd(new
     // SetWheelMoveMouseCommand(this));
 
     // ((PostpJOGLView)
-    // this.view).getDrawingAreaJOGL().setPrecision(((PostpJOGLViewState)
+    // this.view).getDrawingAreaJogl().setPrecision(((PostpJOGLViewState)
     // ((PostpJOGLView) this.view).getViewStateJOGL()).getPrecision());
 
     // this.view).getControllerJOGL().getBarycenter().getCoords());
@@ -626,7 +626,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     ((PostpView) this.view).getDrawingArea().setGridColor(((PostpView) this.view).getViewState().getGridColor());
     ((PostpView) this.view).getDrawingArea().setGridOn(false);
     // ((PostpJOGLView)
-    // this.view).getDrawingAreaJOGL().setGridIncs(((PostpJOGLView)
+    // this.view).getDrawingAreaJogl().setGridIncs(((PostpJOGLView)
     // this.view).getViewStateJOGL().getGridXInc(), ((PostpJOGLView)
     // this.view).getViewState().getGridYInc());
     ((PostpView) this.view).getDrawingArea().setBackground(((PostpView) this.view).getViewState().getBgcolor());

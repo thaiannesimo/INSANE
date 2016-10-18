@@ -780,7 +780,7 @@ public final class GeneralSettingsDialog extends JDialog {
       ((PostpView) ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getSelectedFrame()).getView())
           .getDrawingArea().setGridColor(this.gridColorField.getBackground());
       // ((PostpJOGLView)((InternalInterfacePostpJOGL)
-      // this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().setGridIncs(this.gridwidthField.getValue(),
+      // this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJogl().setGridIncs(this.gridwidthField.getValue(),
       // this.gridheightField.getValue());
       ((PostpView) ((GeneralInternalInterfacePostp) this.desktop.getDesktop().getSelectedFrame()).getView())
           .getDrawingArea().repaint();
