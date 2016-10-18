@@ -44,8 +44,8 @@ import br.ufmg.dees.insane.predefinedmodels.main.Solver.MethodSelector;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.ModelSelector;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBIEFormulation;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBIESelector;
-import br.ufmg.dees.insane.predefinedmodels.modelsbem.BEM_RectangularStrip1;
-import br.ufmg.dees.insane.predefinedmodels.modelsbem.BEM_RectangularStrip1.RectangularStripLoads;
+import br.ufmg.dees.insane.predefinedmodels.modelsbem.BemRectangularStrip1;
+import br.ufmg.dees.insane.predefinedmodels.modelsbem.BemRectangularStrip1.RectangularStripLoads;
 import br.ufmg.dees.insane.predefinedmodels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.ConstitutiveModelSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
@@ -98,10 +98,10 @@ public class RectangularStrip1T1Tests extends TestCase {
 
     // -------------------------------------------------------------------------------
 
-    BEM_RectangularStrip1.setModelMaterialParameters(1000000., 0.2, null);
-    BEM_RectangularStrip1.setModelDimensionsParameters(3000., 1000.);
-    BEM_RectangularStrip1.setModelDircretizationParameters(3, 1);
-    BEM_RectangularStrip1.setModelDispCtrlParameters(0, 0, 0);
+    BemRectangularStrip1.setModelMaterialParameters(1000000., 0.2, null);
+    BemRectangularStrip1.setModelDimensionsParameters(3000., 1000.);
+    BemRectangularStrip1.setModelDircretizationParameters(3, 1);
+    BemRectangularStrip1.setModelDispCtrlParameters(0, 0, 0);
 
     // -------------------------------------------------------------------------------
 
@@ -124,33 +124,33 @@ public class RectangularStrip1T1Tests extends TestCase {
 
   /**  */
   public void testPrescribedTraction() {
-    BEMTestsAuxiliaryClass.printTestHeader(printComparisons,
+    BemTestsAuxiliaryClass.printTestHeader(printComparisons,
         (Thread.currentThread().getStackTrace())[1].getMethodName());
-    BEM_RectangularStrip1.setModelLoadParameters(RectangularStripLoads.PURE_BENDING_I, 1000.);
+    BemRectangularStrip1.setModelLoadParameters(RectangularStripLoads.PURE_BENDING_I, 1000.);
     executeAndCheckNodesSolutionsTypeI();
   }
 
   /**  */
   public void testPrescribedDisplacement() {
-    BEMTestsAuxiliaryClass.printTestHeader(printComparisons,
+    BemTestsAuxiliaryClass.printTestHeader(printComparisons,
         (Thread.currentThread().getStackTrace())[1].getMethodName());
-    BEM_RectangularStrip1.setModelLoadParameters(RectangularStripLoads.PURE_BENDING_II, 1000.);
+    BemRectangularStrip1.setModelLoadParameters(RectangularStripLoads.PURE_BENDING_II, 1000.);
     executeAndCheckNodesSolutionsTypeI();
   }
 
   /**  */
   public void testPrescribedStressField() {
-    BEMTestsAuxiliaryClass.printTestHeader(printComparisons,
+    BemTestsAuxiliaryClass.printTestHeader(printComparisons,
         (Thread.currentThread().getStackTrace())[1].getMethodName());
-    BEM_RectangularStrip1.setModelLoadParameters(RectangularStripLoads.PURE_BENDING_III, 1000.);
+    BemRectangularStrip1.setModelLoadParameters(RectangularStripLoads.PURE_BENDING_III, 1000.);
     executeAndCheckNodesSolutionsTypeII();
   }
 
   /**  */
   public void testPrescribedStrainField() {
-    BEMTestsAuxiliaryClass.printTestHeader(printComparisons,
+    BemTestsAuxiliaryClass.printTestHeader(printComparisons,
         (Thread.currentThread().getStackTrace())[1].getMethodName());
-    BEM_RectangularStrip1.setModelLoadParameters(RectangularStripLoads.PURE_BENDING_IV, 1000.);
+    BemRectangularStrip1.setModelLoadParameters(RectangularStripLoads.PURE_BENDING_IV, 1000.);
     executeAndCheckNodesSolutionsTypeII();
   }
 
@@ -206,15 +206,15 @@ public class RectangularStrip1T1Tests extends TestCase {
                                   System.out.println(Solver.getCurrentBemAnalysis().getBemModel().getLabel() + "\t");
                                 }
 
-                                BEMTestsAuxiliaryClass.compareTwoVectors(displacementBoundarySolutionVector,
+                                BemTestsAuxiliaryClass.compareTwoVectors(displacementBoundarySolutionVector,
                                     displacementBoundarySol, tol, printComparisons);
-                                BEMTestsAuxiliaryClass.compareTwoVectors(displacementDomainSolutionVector,
+                                BemTestsAuxiliaryClass.compareTwoVectors(displacementDomainSolutionVector,
                                     displacementDomainSol, tol, printComparisons);
-                                BEMTestsAuxiliaryClass.compareTwoVectors(tractionSolutionVector, tractionSol, tol,
+                                BemTestsAuxiliaryClass.compareTwoVectors(tractionSolutionVector, tractionSol, tol,
                                     printComparisons);
-                                BEMTestsAuxiliaryClass.compareTwoVectors(stressSolutionVector, stressSol, tol,
+                                BemTestsAuxiliaryClass.compareTwoVectors(stressSolutionVector, stressSol, tol,
                                     printComparisons);
-                                BEMTestsAuxiliaryClass.compareTwoVectors(strainSolutionVector, strainSol, tol,
+                                BemTestsAuxiliaryClass.compareTwoVectors(strainSolutionVector, strainSol, tol,
                                     printComparisons);
 
                                 if (printComparisons) {
@@ -286,13 +286,13 @@ public class RectangularStrip1T1Tests extends TestCase {
                                   System.out.println(Solver.getCurrentBemAnalysis().getBemModel().getLabel() + "\t");
                                 }
 
-                                BEMTestsAuxiliaryClass.compareTwoVectors(displacementBoundarySolutionVector,
+                                BemTestsAuxiliaryClass.compareTwoVectors(displacementBoundarySolutionVector,
                                     displacementBoundarySol, tol, printComparisons);
-                                BEMTestsAuxiliaryClass.compareTwoVectors(displacementDomainSolutionVector,
+                                BemTestsAuxiliaryClass.compareTwoVectors(displacementDomainSolutionVector,
                                     displacementDomainSol, tol, printComparisons);
-                                BEMTestsAuxiliaryClass.compareTwoVectors(stressSolutionVector, stressSol, tol,
+                                BemTestsAuxiliaryClass.compareTwoVectors(stressSolutionVector, stressSol, tol,
                                     printComparisons);
-                                BEMTestsAuxiliaryClass.compareTwoVectors(strainSolutionVector, strainSol, tol,
+                                BemTestsAuxiliaryClass.compareTwoVectors(strainSolutionVector, strainSol, tol,
                                     printComparisons);
 
                                 if (printComparisons) {

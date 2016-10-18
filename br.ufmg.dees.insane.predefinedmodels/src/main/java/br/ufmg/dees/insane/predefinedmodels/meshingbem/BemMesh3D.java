@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
-import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingTypeIII;
+import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingType3;
 import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 
@@ -77,7 +77,7 @@ public class BemMesh3D extends BemMesh {
     boolean elementsinternal = false;
     boolean elementsactive = true;
 
-    AreaMeshingTypeIII.createSurfaceMesh(model, surfaceGeometry, nodesinternal, nodesactive, elementsinternal,
+    AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry, nodesinternal, nodesactive, elementsinternal,
         elementsactive);
 
   }

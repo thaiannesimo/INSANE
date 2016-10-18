@@ -44,8 +44,8 @@ import br.ufmg.dees.insane.predefinedmodels.main.Solver.MethodSelector;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.ModelSelector;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBIEFormulation;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBIESelector;
-import br.ufmg.dees.insane.predefinedmodels.modelsbem.BEM_RectangularStrip1.RectangularStripLoads;
-import br.ufmg.dees.insane.predefinedmodels.modelsbem.BEM_RectangularStrip4;
+import br.ufmg.dees.insane.predefinedmodels.modelsbem.BemRectangularStrip1.RectangularStripLoads;
+import br.ufmg.dees.insane.predefinedmodels.modelsbem.BemRectangularStrip4;
 import br.ufmg.dees.insane.predefinedmodels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.ConstitutiveModelSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
@@ -95,11 +95,11 @@ public class RectangularStrip4T1Tests extends TestCase {
 
     Solver.setSolveMethodProblem(true, MethodSelector.BEM, ModelSelector.BEM_RECTANGULAR_STRIP_4);
 
-    BEM_RectangularStrip4.setModelMaterialParameters(20000.0, 0.2, null);
-    BEM_RectangularStrip4.setModelDispCtrlParameters(0, 0, 0);
+    BemRectangularStrip4.setModelMaterialParameters(20000.0, 0.2, null);
+    BemRectangularStrip4.setModelDispCtrlParameters(0, 0, 0);
 
-    BEM_RectangularStrip4.setModelDimensionsParameters(1.0, 1.0);
-    BEM_RectangularStrip4.setModelDircretizationParameters(1, 1);
+    BemRectangularStrip4.setModelDimensionsParameters(1.0, 1.0);
+    BemRectangularStrip4.setModelDircretizationParameters(1, 1);
 
     BemRegularIntegrator.setSubdivisionFactor(1);
 
@@ -119,18 +119,18 @@ public class RectangularStrip4T1Tests extends TestCase {
   /**  */
   public void testUniformTractionQuadrilateralLinear() {
 
-    BEMTestsAuxiliaryClass.printTestHeader(printComparisons,
+    BemTestsAuxiliaryClass.printTestHeader(printComparisons,
         (Thread.currentThread().getStackTrace())[1].getMethodName());
 
     BemRegularIntegrator.setSubdivisionFactor(0);
 
-    BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_I, 1.0);
+    BemRectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_I, 1.0);
     Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
     Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
     boundarySolRef = uniformTractionTestsBoundarySolution;
-    stressSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStressNodalSolution, 25);
-    strainSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStrainNodalSolution, 25);
+    stressSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStressNodalSolution, 25);
+    strainSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStrainNodalSolution, 25);
 
     tol = 1E-10;
 
@@ -141,18 +141,18 @@ public class RectangularStrip4T1Tests extends TestCase {
   /**  */
   public void testUniformTractionQuadrilateralQuadratic() {
 
-    BEMTestsAuxiliaryClass.printTestHeader(printComparisons,
+    BemTestsAuxiliaryClass.printTestHeader(printComparisons,
         (Thread.currentThread().getStackTrace())[1].getMethodName());
 
     BemRegularIntegrator.setSubdivisionFactor(0);
 
-    BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_I, 1.0);
+    BemRectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_I, 1.0);
     Solver.setElementsShapesTypes(ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.NONE);
     Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
     boundarySolRef = uniformTractionTestsBoundarySolution;
-    stressSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStressNodalSolution, 21);
-    strainSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStrainNodalSolution, 21);
+    stressSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStressNodalSolution, 21);
+    strainSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStrainNodalSolution, 21);
 
     tol = 1E-10;
 
@@ -163,16 +163,16 @@ public class RectangularStrip4T1Tests extends TestCase {
   /**  */
   public void testUniformTractionTriangularLinear() {
 
-    BEMTestsAuxiliaryClass.printTestHeader(printComparisons,
+    BemTestsAuxiliaryClass.printTestHeader(printComparisons,
         (Thread.currentThread().getStackTrace())[1].getMethodName());
 
-    BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_I, 1.0);
+    BemRectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_I, 1.0);
     Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
     Solver.setElementsGeometries(ElementsGeometry2DSelector.TRIANGULAR, ElementsGeometry3DSelector.NONE);
 
     boundarySolRef = uniformTractionTestsBoundarySolution;
-    stressSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStressNodalSolution, 41);
-    strainSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStrainNodalSolution, 41);
+    stressSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStressNodalSolution, 41);
+    strainSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStrainNodalSolution, 41);
 
     tol = 1E-10;
 
@@ -235,18 +235,18 @@ public class RectangularStrip4T1Tests extends TestCase {
   /**  */
   public void testUniformDomainStressQuadrilateralLinear() {
 
-    BEMTestsAuxiliaryClass.printTestHeader(printComparisons,
+    BemTestsAuxiliaryClass.printTestHeader(printComparisons,
         (Thread.currentThread().getStackTrace())[1].getMethodName());
 
     BemRegularIntegrator.setSubdivisionFactor(0);
 
-    BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_III, 1.0);
+    BemRectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_III, 1.0);
     Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
     Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
     boundarySolRef = uniformDomainStressTestsBoundarySolution;
-    stressSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStressNodalSolution, 25);
-    strainSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStrainNodalSolution, 25);
+    stressSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStressNodalSolution, 25);
+    strainSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStrainNodalSolution, 25);
 
     tol = 1E-10;
 
@@ -257,18 +257,18 @@ public class RectangularStrip4T1Tests extends TestCase {
   /**  */
   public void testUniformDomainStressQuadrilateralQuadratic() {
 
-    BEMTestsAuxiliaryClass.printTestHeader(printComparisons,
+    BemTestsAuxiliaryClass.printTestHeader(printComparisons,
         (Thread.currentThread().getStackTrace())[1].getMethodName());
 
     BemRegularIntegrator.setSubdivisionFactor(0);
 
-    BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_III, 1.0);
+    BemRectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_III, 1.0);
     Solver.setElementsShapesTypes(ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.NONE);
     Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
     boundarySolRef = uniformDomainStressTestsBoundarySolution;
-    stressSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStressNodalSolution, 21);
-    strainSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStrainNodalSolution, 21);
+    stressSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStressNodalSolution, 21);
+    strainSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStrainNodalSolution, 21);
 
     tol = 1E-10;
 
@@ -372,9 +372,9 @@ public class RectangularStrip4T1Tests extends TestCase {
       System.out.println(Solver.getCurrentBemAnalysis().getBemModel().getLabel() + "\t");
     }
 
-    BEMTestsAuxiliaryClass.compareTwoVectors(boundarySolRef, boundarySol, tol, printComparisons);
-    BEMTestsAuxiliaryClass.compareTwoVectors(stressSolRef, stressSol, tol, printComparisons);
-    BEMTestsAuxiliaryClass.compareTwoVectors(strainSolRef, strainSol, tol, printComparisons);
+    BemTestsAuxiliaryClass.compareTwoVectors(boundarySolRef, boundarySol, tol, printComparisons);
+    BemTestsAuxiliaryClass.compareTwoVectors(stressSolRef, stressSol, tol, printComparisons);
+    BemTestsAuxiliaryClass.compareTwoVectors(strainSolRef, strainSol, tol, printComparisons);
 
     if (printComparisons) {
       System.out.println();

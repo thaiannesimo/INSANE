@@ -160,9 +160,9 @@ public class Solver {
   // --------------------------------------------------------------------------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-  private static BEMAnalysis bemAnalysis = null;
+  private static BemAnalysis bemAnalysis = null;
 
-  private static FEMAnalysis femAnalysis = null;
+  private static FemAnalysis femAnalysis = null;
 
   /** @param args The arguments. */
   public static void main(String[] args) {
@@ -177,13 +177,13 @@ public class Solver {
     if (startUpConsistencyChecks()) {
 
       if (method.equals(MethodSelector.BEM)) {
-        bemAnalysis = new BEMAnalysis();
+        bemAnalysis = new BemAnalysis();
         bemAnalysis.execute();
         return;
       }
 
       if (method.equals(MethodSelector.FEM)) {
-        femAnalysis = new FEMAnalysis();
+        femAnalysis = new FemAnalysis();
         femAnalysis.execute();
         return;
       }
@@ -193,12 +193,12 @@ public class Solver {
   }
 
   /** @return The bemAnalysis. */
-  public static BEMAnalysis getCurrentBemAnalysis() {
+  public static BemAnalysis getCurrentBemAnalysis() {
     return bemAnalysis;
   }
 
   /** @return The femAnalysis. */
-  public static FEMAnalysis getCurrentFemAnalysis() {
+  public static FemAnalysis getCurrentFemAnalysis() {
     return femAnalysis;
   }
 

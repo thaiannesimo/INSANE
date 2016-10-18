@@ -30,9 +30,9 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingLayer;
-import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingTypeI;
-import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingTypeII;
-import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingTypeIII;
+import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingType1;
+import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingType2;
+import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingType3;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
 import java.util.ArrayList;
@@ -108,7 +108,7 @@ public class GeometrySurface extends Geometry {
   public GeometrySurface(String label, AreaMeshingLayer initialI, double domainDiscretizationLength,
       double lambdaFactor, String elementType) {
 
-    areaMeshing = new AreaMeshingTypeI(initialI, domainDiscretizationLength, lambdaFactor);
+    areaMeshing = new AreaMeshingType1(initialI, domainDiscretizationLength, lambdaFactor);
     initInternalArea(label, elementType);
 
   }
@@ -124,7 +124,7 @@ public class GeometrySurface extends Geometry {
   public GeometrySurface(String label, AreaMeshingLayer initialI, double domainDiscretizationLength,
       double lambdaFactor, double[] fixedDirection, String elementType) {
 
-    areaMeshing = new AreaMeshingTypeI(initialI, domainDiscretizationLength, lambdaFactor, fixedDirection);
+    areaMeshing = new AreaMeshingType1(initialI, domainDiscretizationLength, lambdaFactor, fixedDirection);
     initInternalArea(label, elementType);
 
   }
@@ -139,7 +139,7 @@ public class GeometrySurface extends Geometry {
   public GeometrySurface(String label, AreaMeshingLayer initialI, AreaMeshingLayer finalI, Double lambdaFactor,
       String elementType) {
 
-    areaMeshing = new AreaMeshingTypeII(initialI, finalI, lambdaFactor);
+    areaMeshing = new AreaMeshingType2(initialI, finalI, lambdaFactor);
     initInternalArea(label, elementType);
 
   }
@@ -155,7 +155,7 @@ public class GeometrySurface extends Geometry {
   public GeometrySurface(String label, AreaMeshingLayer initialLayer, AreaMeshingLayer rightLayer,
       AreaMeshingLayer finalLayer, AreaMeshingLayer leftLayer, String elementType) {
 
-    areaMeshing = new AreaMeshingTypeIII(initialLayer, rightLayer, finalLayer, leftLayer);
+    areaMeshing = new AreaMeshingType3(initialLayer, rightLayer, finalLayer, leftLayer);
     initInternalArea(label, elementType);
 
   }
@@ -179,7 +179,7 @@ public class GeometrySurface extends Geometry {
   public GeometrySurface(String label, BooleanPointValues bpv, GeometryEdge e1, GeometryEdge e2, GeometryEdge e3,
       GeometryEdge e4, Integer s1, Integer s2, Integer s3, Integer s4) {
 
-    areaMeshing = new AreaMeshingTypeIII();
+    areaMeshing = new AreaMeshingType3();
 
     setLabel(label);
     setPrescribedDisplacement(bpv);
@@ -215,7 +215,7 @@ public class GeometrySurface extends Geometry {
   public GeometrySurface(String label, GeometryEdge e1, GeometryEdge e2, GeometryEdge e3, GeometryEdge e4, Integer s1,
       Integer s2, Integer s3, Integer s4) {
 
-    areaMeshing = new AreaMeshingTypeIII();
+    areaMeshing = new AreaMeshingType3();
 
     setLabel(label);
 
