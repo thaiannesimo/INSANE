@@ -104,7 +104,7 @@ public class Potential2D extends FundamentalSolution {
   }
 
   @Override
-  public IMatrix getKernelRegularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,
+  public IMatrix getKernelRegularPartFor1dWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,
       HashMap<String, Double> matValues, double gXi) {
     switch (key) {
       case FundamentalSolution.U:
@@ -117,7 +117,7 @@ public class Potential2D extends FundamentalSolution {
   }
 
   @Override
-  public IMatrix getKernelSingularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,
+  public IMatrix getKernelSingularPartFor1dWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,
       HashMap<String, Double> matValues) {
     switch (key) {
       case FundamentalSolution.U:

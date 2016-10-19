@@ -116,16 +116,16 @@ public class Kelvin2DPlaneStressTest extends TestCase {
   private IMatrix mSkij = fundSol.getKernel(FundamentalSolution.S, p1, p2, vnormal, matValues);
   private IMatrix mWijkl = fundSol.getKernel(FundamentalSolution.W, p1, p2, vnormal, matValues);
   private IMatrix mVijkl = fundSol.getKernel(FundamentalSolution.V, p1, p2, vnormal, matValues);
-  private IMatrix mFijkl = fundSol.getSecondBIEFreeTerm(FundamentalSolution.F, matValues);
-  private IMatrix mHijkl = fundSol.getSecondBIEFreeTerm(FundamentalSolution.H, matValues);
+  private IMatrix mFijkl = fundSol.getSecondBieFreeTerm(FundamentalSolution.F, matValues);
+  private IMatrix mHijkl = fundSol.getSecondBieFreeTerm(FundamentalSolution.H, matValues);
 
   // Strain BIE Fundamental Solutions.
   private IMatrix mDekij = fundSol.getKernel(FundamentalSolution.DE, p1, p2, vnormal, matValues);
   private IMatrix mSekij = fundSol.getKernel(FundamentalSolution.SE, p1, p2, vnormal, matValues);
   private IMatrix mWeijkl = fundSol.getKernel(FundamentalSolution.WE, p1, p2, vnormal, matValues);
-  private IMatrix mFeijkl = fundSol.getSecondBIEFreeTerm(FundamentalSolution.FE, matValues);
+  private IMatrix mFeijkl = fundSol.getSecondBieFreeTerm(FundamentalSolution.FE, matValues);
   private IMatrix mVeijkl = fundSol.getKernel(FundamentalSolution.VE, p1, p2, vnormal, matValues);
-  private IMatrix mHeijkl = fundSol.getSecondBIEFreeTerm(FundamentalSolution.HE, matValues);
+  private IMatrix mHeijkl = fundSol.getSecondBieFreeTerm(FundamentalSolution.HE, matValues);
 
   // -------------------------------------------------------------------------------
 
