@@ -114,9 +114,6 @@ public class GFemElement extends ParametricElement {
    */
   public static final String LOCAL_TWINS = "LOCAL_TWINS";
 
-  /** DiscontinuityType */
-  private String discontinuityType;
-
   /**
    * Return the Internal Variables in a provided point.
    * 
@@ -1339,48 +1336,46 @@ public class GFemElement extends ParametricElement {
    *         of the surfaces of the analyzed crack at provided point.
    * 
    */
-  public IVector getCrackOpening(double[] p, String crackLabel, String discontinuityType) {
+  public IVector getCrackOpening(double[] p, String crackLabel) {
     IMatrix cN = this.getCartesianNodalCoordsMatrix();
     IMatrix localDerivates = ((EnrichedShape) this.getShape()).getOriginalShape().getDerivedShapeFunction(p, cN);
     IVector shape = ((EnrichedShape) this.getShape()).getOriginalShape().getShapeFunction(p, cN);
     IMatrix n = this.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
-
+    
     IVector crackDOFs = new IVector(n.getNumCol());
-
+    
     int dominion = this.getAnalysisModel().getDominion();
-
+    
     PointValues dofLabels;
     PointValues degreesOfFreedom;
     for (int i = 0; i < this.getIncidence().size(); i++) {
       dofLabels = this.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS);
       degreesOfFreedom = this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE);
       int k = 0;
-      for (int j = 0; j < dofLabels.getSize(); j++) {
+      for (int j = 0; j < dofLabels.getSize(); j++) { 
         if (dofLabels.getStringPointValue(j).contains("-" + crackLabel + "-")) {
           crackDOFs.setElement(dominion * i + k, degreesOfFreedom.getDoublePointValue(j));
           k++;
         }
-      }
+      } 
     }
-
+    
     IVector globalDisplacements = n.mul(crackDOFs);
-    IPoint3d pIni = null;
-    IPoint3d pFin = null;
-    if (discontinuityType.equals("DiscontinuityByGFEM")) {
-      pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
-      pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
-    } else if (discontinuityType.equals("crackgrowthByGFEM")) {
-      pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + CrackGrowthByGfem.ELM_FIRST_POINT);
-      pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + CrackGrowthByGfem.ELM_SECOND_POINT);
-    }
-
-    IVector crackOrientation = new IVector(
-        new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
+    IPoint3d pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+    IPoint3d pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+//    if (discontinuityType.equals("DiscontinuityByGFEM")) {
+//      pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
+//      pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
+//    } else if (discontinuityType.equals("crackGrowthByGFEM")) {
+//      pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + crackGrowthByGFEM.ELM_FIRST_POINT);
+//      pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + crackGrowthByGFEM.ELM_SECOND_POINT);
+//    }
+    
+    IVector crackOrientation = new IVector(new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
     double scale = 1.0 / crackOrientation.norm();
     crackOrientation.scale(scale);
 
-    // The transformation matrix of the global system (XYZ) to the crack local
-    // system (normal x tangential).
+    // The transformation matrix of the global system (XYZ) to the crack local system (normal x tangential).
     IMatrix l = new IMatrix(dominion, dominion);
     if (dominion == 2) {
       double cos = crackOrientation.getElement(1);
@@ -1392,17 +1387,10 @@ public class GFemElement extends ParametricElement {
     } else {
       throw new UnsupportedOperationException("Operation not supported");
     }
-
+    
     IVector localDisplacements = l.mul(globalDisplacements);
-
+    
     return localDisplacements;
   }
 
-  public String getDiscontinuityType() {
-    return discontinuityType;
-  }
-
-  public void setDiscontinuityType(String discontinuityType) {
-    this.discontinuityType = discontinuityType;
-  }
 }

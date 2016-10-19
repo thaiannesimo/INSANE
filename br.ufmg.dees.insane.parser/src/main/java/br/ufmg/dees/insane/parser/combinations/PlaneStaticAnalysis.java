@@ -1346,18 +1346,11 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
     if (isGFEM) {
       for (int i = 0; i < super.getDiscontinuitiesKeys().size(); i++) {
-        IPoint3d firstPoint = ((LinkedList<Vertex>) super.getDiscontinuityMap()
-            .get(super.getDiscontinuitiesKeys().get(i))).get(0).getCoords();
-        IPoint3d secondPoint = ((LinkedList<Vertex>) super.getDiscontinuityMap()
-            .get(super.getDiscontinuitiesKeys().get(i))).get(1).getCoords();
+        IPoint3d firstPoint = ((LinkedList<Vertex>) super.getDiscontinuityMap().get(super.getDiscontinuitiesKeys().get(i))).get(0).getCoords();
+        IPoint3d secondPoint = ((LinkedList<Vertex>) super.getDiscontinuityMap().get(super.getDiscontinuitiesKeys().get(i))).get(1).getCoords();
         String label = super.getDiscontinuitiesKeys().get(i);
-
-        if (((GFemModel) model).getDiscontinuityType().equals("DiscontinuityByGFEM")) {
-          ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
-        } else if (((GFemModel) model).getDiscontinuityType().equals("crackGrowthByGFEM")) {
-          ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
-        }
-
+        
+        ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));     
       }
     }
 

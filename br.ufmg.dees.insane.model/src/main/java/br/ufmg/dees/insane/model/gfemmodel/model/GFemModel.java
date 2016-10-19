@@ -67,10 +67,6 @@ public class GFemModel extends FemModel {
   private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
   private final ArrayList<CrackGrowthByGfem> discontinuities1 = new ArrayList<CrackGrowthByGfem>();
 
-  /** DiscontinuityType */
-  private String discontinuityType;
-  GFemElement element;
-
   /**
    * Variable that sets if nucleation phenomena, introduction and propagation of
    * cracks must be evaluated during the analysis.
@@ -408,12 +404,4 @@ public class GFemModel extends FemModel {
     }
   }
 
-  public String getDiscontinuityType() {
-    return discontinuityType;
-  }
-
-  public void setDiscontinuityType(String discontinuityType) {
-    this.discontinuityType = discontinuityType;
-    // this.element.setDiscontinuityType(discontinuityType);
-  }
 }

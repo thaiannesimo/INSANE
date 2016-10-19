@@ -257,8 +257,8 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrich
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudHexahedralCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudMfreeCell;
@@ -339,8 +339,8 @@ import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
-import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.solution.step.ToleranceControl;
 import br.ufmg.dees.insane.util.eigenvaluesolver.InverseIteration;
@@ -452,7 +452,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private boolean inputData = false;
 
   /** Define the DiscontinuityType. */
-  String DiscontinuityType = "";
+  String discontinuityType = "";
   GFemElement element;
   /** Required parameters for crackEnrichment class for crackGrowthByGFEM. */
   private double qCrack;
@@ -7435,13 +7435,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         Iterator<OMElement> discontinuityListIter = discontinuityListElement.getChildElements();
         while (discontinuityListIter.hasNext()) {
           OMElement discontinuityNode = discontinuityListIter.next();
-          if (!(discontinuityNode == null) && (discontinuityNode.getLocalName().trim().equals("Discontinuity"))) {
-            if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("DiscontinuityByGFEM")
-                || discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("crackGrowthByGFEM")) {
-              DiscontinuityType = discontinuityNode.getAttributeValue(new QName(null, "class")).trim();
+          if (!(discontinuityNode == null) && (discontinuityNode.getLocalName().trim().equals("Discontinuity"))) {  
+            if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("DiscontinuityByGfem") || discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("crackGrowthByGfem")) {
+              discontinuityType = discontinuityNode.getAttributeValue(new QName(null, "class")).trim();
               String label = "";
               IPoint3d firstPoint = null;
-              IPoint3d secondPoint = null;
+              IPoint3d secondPoint = null;  
 
               // Read "<label ...>"
               label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
@@ -7457,7 +7456,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 if (stk.hasMoreTokens()) {
                   firstPoint.setZ(Double.parseDouble(stk.nextToken()));
                 }
-              } // end of Read "<FirstPoint ...>"
+              } // end of Read "<FirstPoint ...>" 
 
               // Read "<SecondPoint ...>"
               xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "SecondPoint"));
@@ -7472,19 +7471,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
               } // end of Read "<SecondPoint ...>"
 
-              if (DiscontinuityType.equals("DiscontinuityByGFEM")) {
-                ((GFemModel) model).getDiscontinuities()
-                    .add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
-                ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
-                ((GFemElement) this.element).setDiscontinuityType(DiscontinuityType);
-              } else if (DiscontinuityType.equals("crackGrowthByGFEM")) {
-                ((GFemModel) model).getDiscontinuities1().add(new CrackGrowthByGfem(firstPoint, secondPoint, label,
-                    model, this.qCrack, this.lambda, this.theta0));
-                ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
-                ((GFemElement) this.element).setDiscontinuityType(DiscontinuityType);
-
+              if (discontinuityType.equals("DiscontinuityByGfem")) {
+                ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
+              } else if (discontinuityType.equals("crackGrowthByGfem")) {
+                ((GFemModel) model).getDiscontinuities1().add(new CrackGrowthByGfem(firstPoint, secondPoint, label, model, this.qCrack, this.lambda, this.theta0));               
               }
-            }
+            } 
           }
         }
       }
@@ -7758,6 +7750,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (((GFemModel) model).getDiscontinuities().size() != 0) {
         fillFileFromDiscontinuitiesByGFEMInputData();
       }
+      if (((GFemModel) model).getDiscontinuities1().size() != 0) {
+        fillFileFromCrackGrowthByGFEMInputData(); 
+      }
       if (((GFemModel) model).isWithCrackPropagation()) {
         fillFileFromIsWithCrackPropagation();
       }
@@ -7792,6 +7787,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof GFemModel) {
       if (((GFemModel) model).getDiscontinuities().size() != 0) {
         fillFileFromDiscontinuitiesByGFEMOutputData();
+      }
+      if (((GFemModel) model).getDiscontinuities1().size() != 0) {
+        fillFileFromCrackGrowthByGFEMOutputData();  
       }
       if (((GFemModel) model).isWithCrackPropagation()) {
         fillFileFromIsWithCrackPropagation();
@@ -10484,97 +10482,50 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fsym.setDecimalSeparator('.');
       fmt.setDecimalFormatSymbols(fsym);
 
-      if (DiscontinuityType.equals("DiscontinuityByGFEM")) {
-        // All the objects which will be serializes are referenced here
-        DiscontinuityByGfem discontinuity;
+      // All the objects which will be serializes are referenced here
+      DiscontinuityByGfem discontinuity;
 
-        // ***DISCONTINUITIES TREE***
+      // ***DISCONTINUITIES TREE***
 
-        // Creating element "DiscontinuityList"
-        OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", "http://www.dees.ufmg.br", null);
-        elmModel.addChild(elmDiscontinuityList);
+      // Creating element "DiscontinuityList"
+      OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", "http://www.dees.ufmg.br", null);
+      elmModel.addChild(elmDiscontinuityList);
 
-        // Creating DOM elements "Discontinuity"
-        ListIterator<DiscontinuityByGfem> discontinuities = ((GFemModel) model).getDiscontinuities().listIterator();
-        while (discontinuities.hasNext()) {
-          discontinuity = discontinuities.next();
-          // Creating element "Discontinuity"
-          OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", "http://www.dees.ufmg.br", null);
-          elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
-          elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
-          elmDiscontinuityList.addChild(elmDiscontinuity);
+      // Creating DOM elements "Discontinuity"
+      ListIterator<DiscontinuityByGfem> discontinuities = ((GFemModel) model).getDiscontinuities().listIterator();
+      while (discontinuities.hasNext()) {
+        discontinuity = discontinuities.next();
+        // Creating element "Discontinuity"
+        OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", "http://www.dees.ufmg.br", null);
+        elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
+        elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
+        elmDiscontinuityList.addChild(elmDiscontinuity);
 
-          // Creating element "firstPoint"
-          if (discontinuity.getFirstPoint() != null) {
-            OMElement elmFirstPoint = fac.createOMElement("FirstPoint", "http://www.dees.ufmg.br", null);
-            fmt.applyPattern("###0.000000");
-            elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getX()))));
-            elmFirstPoint.addChild(fac.createOMText(" "));
-            elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getY()))));
-            elmFirstPoint.addChild(fac.createOMText(" "));
-            elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getZ()))));
-            elmDiscontinuity.addChild(elmFirstPoint);
-          }
+        // Creating element "firstPoint"
+        if (discontinuity.getFirstPoint() != null) {
+          OMElement elmFirstPoint = fac.createOMElement("FirstPoint", "http://www.dees.ufmg.br", null);
+          fmt.applyPattern("###0.000000");
+          elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getX()))));
+          elmFirstPoint.addChild(fac.createOMText(" "));
+          elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getY()))));
+          elmFirstPoint.addChild(fac.createOMText(" "));
+          elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getZ()))));
+          elmDiscontinuity.addChild(elmFirstPoint); 
+        }
 
-          // Creating element "secondPoint"
-          if (discontinuity.getLastPoint() != null) {
-            OMElement elmSecondPoint = fac.createOMElement("SecondPoint", "http://www.dees.ufmg.br", null);
-            fmt.applyPattern("###0.000000");
-            elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getX()))));
-            elmSecondPoint.addChild(fac.createOMText(" "));
-            elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getY()))));
-            elmSecondPoint.addChild(fac.createOMText(" "));
-            elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
-            elmDiscontinuity.addChild(elmSecondPoint);
-          }
+        // Creating element "secondPoint"
+        if (discontinuity.getLastPoint() != null) {
+          OMElement elmSecondPoint = fac.createOMElement("SecondPoint", "http://www.dees.ufmg.br", null);
+          fmt.applyPattern("###0.000000");
+          elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getX()))));
+          elmSecondPoint.addChild(fac.createOMText(" "));
+          elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getY()))));
+          elmSecondPoint.addChild(fac.createOMText(" "));
+          elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
+          elmDiscontinuity.addChild(elmSecondPoint);  
+        } 
 
-        } // End of creating elements "Discontinuity"
-      } else if (DiscontinuityType.equals("crackGrowthByGFEM")) {
-        // All the objects which will be serializes are referenced here
-        CrackGrowthByGfem discontinuity;
-
-        // ***DISCONTINUITIES TREE***
-
-        // Creating element "DiscontinuityList"
-        OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", "http://www.dees.ufmg.br", null);
-        elmModel.addChild(elmDiscontinuityList);
-
-        // Creating DOM elements "Discontinuity"
-        ListIterator<CrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuities1().listIterator();
-        while (discontinuities.hasNext()) {
-          discontinuity = discontinuities.next();
-          // Creating element "Discontinuity"
-          OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", "http://www.dees.ufmg.br", null);
-          elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
-          elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
-          elmDiscontinuityList.addChild(elmDiscontinuity);
-
-          // Creating element "firstPoint"
-          if (discontinuity.getFirstPoint() != null) {
-            OMElement elmFirstPoint = fac.createOMElement("FirstPoint", "http://www.dees.ufmg.br", null);
-            fmt.applyPattern("###0.000000");
-            elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getX()))));
-            elmFirstPoint.addChild(fac.createOMText(" "));
-            elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getY()))));
-            elmFirstPoint.addChild(fac.createOMText(" "));
-            elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getZ()))));
-            elmDiscontinuity.addChild(elmFirstPoint);
-          }
-
-          // Creating element "secondPoint"
-          if (discontinuity.getLastPoint() != null) {
-            OMElement elmSecondPoint = fac.createOMElement("SecondPoint", "http://www.dees.ufmg.br", null);
-            fmt.applyPattern("###0.000000");
-            elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getX()))));
-            elmSecondPoint.addChild(fac.createOMText(" "));
-            elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getY()))));
-            elmSecondPoint.addChild(fac.createOMText(" "));
-            elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
-            elmDiscontinuity.addChild(elmSecondPoint);
-          }
-
-        } // End of creating elements "Discontinuity"
-      }
+      } // End of creating elements "Discontinuity"
 
       docOutput = root;
 
@@ -10582,7 +10533,71 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       System.out.println("Error fill file from Discontinuity by GFEM input data");
     }
   }
+  
+  /**
+   * This Method fill a xml file with crackGrowthByGFEM input data.
+   */
+  public void fillFileFromCrackGrowthByGFEMInputData() {
 
+    try {
+      // Creating format
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+
+      // All the objects which will be serializes are referenced here
+      CrackGrowthByGfem discontinuity;
+
+      // ***DISCONTINUITIES TREE***
+
+      // Creating element "DiscontinuityList"
+      OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", "http://www.dees.ufmg.br", null);
+      elmModel.addChild(elmDiscontinuityList);
+
+      // Creating DOM elements "Discontinuity"
+      ListIterator<CrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuities1().listIterator();
+      while (discontinuities.hasNext()) {
+        discontinuity = discontinuities.next();
+        // Creating element "Discontinuity"
+        OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", "http://www.dees.ufmg.br", null);
+        elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
+        elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
+        elmDiscontinuityList.addChild(elmDiscontinuity);
+
+        // Creating element "firstPoint"
+        if (discontinuity.getFirstPoint() != null) {
+          OMElement elmFirstPoint = fac.createOMElement("FirstPoint", "http://www.dees.ufmg.br", null);
+          fmt.applyPattern("###0.000000");
+          elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getX()))));
+          elmFirstPoint.addChild(fac.createOMText(" "));
+          elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getY()))));
+          elmFirstPoint.addChild(fac.createOMText(" "));
+          elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getZ()))));
+          elmDiscontinuity.addChild(elmFirstPoint); 
+        }
+
+        // Creating element "secondPoint"
+        if (discontinuity.getLastPoint() != null) {
+          OMElement elmSecondPoint = fac.createOMElement("SecondPoint", "http://www.dees.ufmg.br", null);
+          fmt.applyPattern("###0.000000");
+          elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getX()))));
+          elmSecondPoint.addChild(fac.createOMText(" "));
+          elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getY()))));
+          elmSecondPoint.addChild(fac.createOMText(" "));
+          elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
+          elmDiscontinuity.addChild(elmSecondPoint);  
+        } 
+
+      } // End of creating elements "Discontinuity"
+
+      docOutput = root;
+
+    } catch (Exception e) {
+      System.out.println("Error fill file from crackGrowthByGFEM input data");
+    }
+  }
+  
   /**
    * This Method fill a xml file with discontinuities by GFEM output data.
    */
@@ -10595,131 +10610,67 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fsym.setDecimalSeparator('.');
       fmt.setDecimalFormatSymbols(fsym);
 
-      if (DiscontinuityType.equals("DiscontinuityByGFEM")) {
-        // All the objects which will be serializes are referenced here
-        DiscontinuityByGfem discontinuity;
+      // All the objects which will be serializes are referenced here
+      DiscontinuityByGfem discontinuity;
 
-        // ***DISCONTINUITIES TREE***
+      // ***DISCONTINUITIES TREE***
 
-        // Creating element "DiscontinuityList"
-        OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", "http://www.dees.ufmg.br", null);
-        elmModel.addChild(elmDiscontinuityList);
+      // Creating element "DiscontinuityList"
+      OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", "http://www.dees.ufmg.br", null);
+      elmModel.addChild(elmDiscontinuityList);
 
-        // Creating DOM elements "Discontinuity"
-        ListIterator<DiscontinuityByGfem> discontinuities = ((GFemModel) model).getDiscontinuities().listIterator();
-        ArrayList<IPoint3d> allPoints;
-        while (discontinuities.hasNext()) {
-          discontinuity = discontinuities.next();
-          // Creating element "Discontinuity"
-          OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", "http://www.dees.ufmg.br", null);
-          elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
-          elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
-          elmDiscontinuityList.addChild(elmDiscontinuity);
+      // Creating DOM elements "Discontinuity"
+      ListIterator<DiscontinuityByGfem> discontinuities = ((GFemModel) model).getDiscontinuities().listIterator();
+      ArrayList<IPoint3d> allPoints;
+      while (discontinuities.hasNext()) {
+        discontinuity = discontinuities.next();
+        // Creating element "Discontinuity"
+        OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", "http://www.dees.ufmg.br", null);
+        elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
+        elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
+        elmDiscontinuityList.addChild(elmDiscontinuity);
+        
+        // Creating element "firstPoint"
+        if (discontinuity.getFirstPoint() != null) {
+          OMElement elmFirstPoint = fac.createOMElement("FirstPoint", "http://www.dees.ufmg.br", null);
+          fmt.applyPattern("###0.000000");
+          elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getX()))));
+          elmFirstPoint.addChild(fac.createOMText(" "));
+          elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getY()))));
+          elmFirstPoint.addChild(fac.createOMText(" "));
+          elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getZ()))));
+          elmDiscontinuity.addChild(elmFirstPoint);         
+        }
 
-          // Creating element "firstPoint"
-          if (discontinuity.getFirstPoint() != null) {
-            OMElement elmFirstPoint = fac.createOMElement("FirstPoint", "http://www.dees.ufmg.br", null);
+        // Creating element "secondPoint"
+        if (discontinuity.getLastPoint() != null) {
+          OMElement elmSecondPoint = fac.createOMElement("SecondPoint", "http://www.dees.ufmg.br", null);
+          fmt.applyPattern("###0.000000");
+          elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getX()))));
+          elmSecondPoint.addChild(fac.createOMText(" "));
+          elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getY()))));
+          elmSecondPoint.addChild(fac.createOMText(" "));
+          elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
+          elmDiscontinuity.addChild(elmSecondPoint);  
+        } 
+
+        // Creating elements "pathPoint"
+        allPoints = discontinuity.getAllPoints();
+        if (allPoints != null) {
+          OMElement elmPathPoint;
+          for (int i = 0; i < allPoints.size(); i++) {
+            elmPathPoint = fac.createOMElement("PathPoint", "http://www.dees.ufmg.br", null);
             fmt.applyPattern("###0.000000");
-            elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getX()))));
-            elmFirstPoint.addChild(fac.createOMText(" "));
-            elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getY()))));
-            elmFirstPoint.addChild(fac.createOMText(" "));
-            elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getZ()))));
-            elmDiscontinuity.addChild(elmFirstPoint);
-          }
-
-          // Creating element "secondPoint"
-          if (discontinuity.getLastPoint() != null) {
-            OMElement elmSecondPoint = fac.createOMElement("SecondPoint", "http://www.dees.ufmg.br", null);
-            fmt.applyPattern("###0.000000");
-            elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getX()))));
-            elmSecondPoint.addChild(fac.createOMText(" "));
-            elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getY()))));
-            elmSecondPoint.addChild(fac.createOMText(" "));
-            elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
-            elmDiscontinuity.addChild(elmSecondPoint);
-          }
-
-          // Creating elements "pathPoint"
-          allPoints = discontinuity.getAllPoints();
-          if (allPoints != null) {
-            OMElement elmPathPoint;
-            for (int i = 0; i < allPoints.size(); i++) {
-              elmPathPoint = fac.createOMElement("PathPoint", "http://www.dees.ufmg.br", null);
-              fmt.applyPattern("###0.000000");
-              elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getX()))));
-              elmPathPoint.addChild(fac.createOMText(" "));
-              elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getY()))));
-              elmPathPoint.addChild(fac.createOMText(" "));
-              elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getZ()))));
-              elmDiscontinuity.addChild(elmPathPoint);
-            }
-          }
-
-        } // End of creating elements "Discontinuity"
-      } else if (DiscontinuityType.equals("crackGrowthByGFEM")) {
-        // All the objects which will be serializes are referenced here
-        CrackGrowthByGfem discontinuity;
-
-        // ***DISCONTINUITIES TREE***
-
-        // Creating element "DiscontinuityList"
-        OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", "http://www.dees.ufmg.br", null);
-        elmModel.addChild(elmDiscontinuityList);
-
-        // Creating DOM elements "Discontinuity"
-        ListIterator<CrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuities1().listIterator();
-        ArrayList<IPoint3d> allPoints;
-        while (discontinuities.hasNext()) {
-          discontinuity = discontinuities.next();
-          // Creating element "Discontinuity"
-          OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", "http://www.dees.ufmg.br", null);
-          elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
-          elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
-          elmDiscontinuityList.addChild(elmDiscontinuity);
-
-          // Creating element "firstPoint"
-          if (discontinuity.getFirstPoint() != null) {
-            OMElement elmFirstPoint = fac.createOMElement("FirstPoint", "http://www.dees.ufmg.br", null);
-            fmt.applyPattern("###0.000000");
-            elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getX()))));
-            elmFirstPoint.addChild(fac.createOMText(" "));
-            elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getY()))));
-            elmFirstPoint.addChild(fac.createOMText(" "));
-            elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getZ()))));
-            elmDiscontinuity.addChild(elmFirstPoint);
-          }
-
-          // Creating element "secondPoint"
-          if (discontinuity.getLastPoint() != null) {
-            OMElement elmSecondPoint = fac.createOMElement("SecondPoint", "http://www.dees.ufmg.br", null);
-            fmt.applyPattern("###0.000000");
-            elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getX()))));
-            elmSecondPoint.addChild(fac.createOMText(" "));
-            elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getY()))));
-            elmSecondPoint.addChild(fac.createOMText(" "));
-            elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
-            elmDiscontinuity.addChild(elmSecondPoint);
-          }
-
-          // Creating elements "pathPoint"
-          allPoints = discontinuity.getAllPoints();
-          if (allPoints != null) {
-            OMElement elmPathPoint;
-            for (int i = 0; i < allPoints.size(); i++) {
-              elmPathPoint = fac.createOMElement("PathPoint", "http://www.dees.ufmg.br", null);
-              fmt.applyPattern("###0.000000");
-              elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getX()))));
-              elmPathPoint.addChild(fac.createOMText(" "));
-              elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getY()))));
-              elmPathPoint.addChild(fac.createOMText(" "));
-              elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getZ()))));
-              elmDiscontinuity.addChild(elmPathPoint);
-            }
-          }
-
-        } // End of creating elements "Discontinuity"
-      }
+            elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getX()))));
+            elmPathPoint.addChild(fac.createOMText(" "));
+            elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getY()))));
+            elmPathPoint.addChild(fac.createOMText(" "));
+            elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getZ()))));
+            elmDiscontinuity.addChild(elmPathPoint);  
+          }       
+        }       
+              
+      } // End of creating elements "Discontinuity"
 
       docOutput = root;
 
@@ -10727,7 +10678,88 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       System.out.println("Error fill file from Discontinuity by GFEM output data");
     }
   }
+  
+  /**
+   * This Method fill a xml file with crackGrowthByGFEM output data.
+   */
+  public void fillFileFromCrackGrowthByGFEMOutputData() {
 
+    try {
+      // Creating format
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+      
+      // All the objects which will be serializes are referenced here
+      CrackGrowthByGfem discontinuity;
+
+      // ***DISCONTINUITIES TREE***
+
+      // Creating element "DiscontinuityList"
+      OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", "http://www.dees.ufmg.br", null);
+      elmModel.addChild(elmDiscontinuityList);
+
+      // Creating DOM elements "Discontinuity"
+      ListIterator<CrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuities1().listIterator();
+      ArrayList<IPoint3d> allPoints;
+      while (discontinuities.hasNext()) {
+        discontinuity = discontinuities.next();
+        // Creating element "Discontinuity"
+        OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", "http://www.dees.ufmg.br", null);
+        elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
+        elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
+        elmDiscontinuityList.addChild(elmDiscontinuity);
+        
+        // Creating element "firstPoint"
+        if (discontinuity.getFirstPoint() != null) {
+          OMElement elmFirstPoint = fac.createOMElement("FirstPoint", "http://www.dees.ufmg.br", null);
+          fmt.applyPattern("###0.000000");
+          elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getX()))));
+          elmFirstPoint.addChild(fac.createOMText(" "));
+          elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getY()))));
+          elmFirstPoint.addChild(fac.createOMText(" "));
+          elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getZ()))));
+          elmDiscontinuity.addChild(elmFirstPoint);         
+        }
+
+        // Creating element "secondPoint"
+        if (discontinuity.getLastPoint() != null) {
+          OMElement elmSecondPoint = fac.createOMElement("SecondPoint", "http://www.dees.ufmg.br", null);
+          fmt.applyPattern("###0.000000");
+          elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getX()))));
+          elmSecondPoint.addChild(fac.createOMText(" "));
+          elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getY()))));
+          elmSecondPoint.addChild(fac.createOMText(" "));
+          elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
+          elmDiscontinuity.addChild(elmSecondPoint);  
+        } 
+
+        // Creating elements "pathPoint"
+        allPoints = discontinuity.getAllPoints();
+        if (allPoints != null) {
+          OMElement elmPathPoint;
+          for (int i = 0; i < allPoints.size(); i++) {
+            elmPathPoint = fac.createOMElement("PathPoint", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("###0.000000");
+            elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getX()))));
+            elmPathPoint.addChild(fac.createOMText(" "));
+            elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getY()))));
+            elmPathPoint.addChild(fac.createOMText(" "));
+            elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getZ()))));
+            elmDiscontinuity.addChild(elmPathPoint);  
+          }       
+        }       
+              
+      } // End of creating elements "Discontinuity"
+
+      docOutput = root;
+
+    } catch (Exception e) {
+      System.out.println("Error fill file from crackGrowthByGFEM output data");
+    }
+  }
+  
   /**
    * This Method fill a xml file from Is with crack propagation.
    */
@@ -10807,7 +10839,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           positionsOfInterest.clear();
           for (int i = 0; i < spvDOFLabels.getSize(); i++) {
             if (!spvDOFLabels.getPointValue(i).contains("DiscontinuityByGFEM")
-                || !spvDOFLabels.getPointValue(i).contains("crackGrowthByGFEM")) {
+                && !spvDOFLabels.getPointValue(i).contains("crackGrowthByGFEM")) {
               positionsOfInterest.add(i);
             }
           }
@@ -13543,7 +13575,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   positionsOfInterest.clear();
                   for (int i = 0; i < spvDOFLabels.getSize(); i++) {
                     if (!spvDOFLabels.getPointValue(i).contains("DiscontinuityByGFEM")
-                        || !spvDOFLabels.getPointValue(i).contains("crackGrowthByGFEM")) {
+                        && !spvDOFLabels.getPointValue(i).contains("crackGrowthByGFEM")) {
                       positionsOfInterest.add(i);
                     }
                   }
