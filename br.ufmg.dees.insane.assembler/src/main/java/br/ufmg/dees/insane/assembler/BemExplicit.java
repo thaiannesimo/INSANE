@@ -553,7 +553,7 @@ public class BemExplicit extends BemAssembler {
             if (dpv != null) {
 
               FundamentalSolution fs = ((BemProblemDriver) getModel().getProblemDriver()).getFundamentalSolution();
-              IMatrix mFreeTerm = fs.getSecondBIEFreeTerm(e.getSecondBIEInternalElementFreeTerm(),
+              IMatrix mFreeTerm = fs.getSecondBieFreeTerm(e.getSecondBIEInternalElementFreeTerm(),
                   ccp.getDgn().getMaterial().getMaterialValues());
 
               // ------------------------------------------

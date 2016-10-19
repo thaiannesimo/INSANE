@@ -393,7 +393,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
   }
 
   @Override
-  public IMatrix getSecondBIEFreeTerm(int key, HashMap<String, Double> matValues) {
+  public IMatrix getSecondBieFreeTerm(int key, HashMap<String, Double> matValues) {
 
     double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));
     double dNu = getPoissonCoefficient(matValues.get("POISSON"));
@@ -471,7 +471,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
   }
 
   @Override
-  public IMatrix getKernelRegularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,
+  public IMatrix getKernelRegularPartFor1dWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,
       HashMap<String, Double> matValues, double gXi) {
 
     double dNu = getPoissonCoefficient(matValues.get("POISSON"));
@@ -500,7 +500,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
   }
 
   @Override
-  public IMatrix getKernelSingularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,
+  public IMatrix getKernelSingularPartFor1dWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,
       HashMap<String, Double> matValues) {
 
     double dNu = getPoissonCoefficient(matValues.get("POISSON"));

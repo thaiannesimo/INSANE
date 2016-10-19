@@ -657,7 +657,7 @@ public class Kelvin3D extends FundamentalSolution {
   }
 
   @Override
-  public IMatrix getSecondBIEFreeTerm(int key, HashMap<String, Double> matValues) {
+  public IMatrix getSecondBieFreeTerm(int key, HashMap<String, Double> matValues) {
 
     double dE = matValues.get("ELASTICITY");
     double dNu = matValues.get("POISSON");
