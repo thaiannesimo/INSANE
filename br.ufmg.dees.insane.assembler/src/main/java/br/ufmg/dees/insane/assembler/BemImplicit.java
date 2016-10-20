@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.analysismodel.BemAnalysisModel;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapter;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterMukherjee;
 import br.ufmg.dees.insane.fundamentalsolution.FundamentalSolution;
-import br.ufmg.dees.insane.materialmedia.degeneration.BEMDegenerationForCSDA;
+import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
@@ -856,16 +856,16 @@ public class BemImplicit extends BemAssembler {
           ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
 
           if (nodeElements.size() == 1 && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont
-              && !((BEMDegenerationForCSDA) bn.getDgn()).getDiscontActiveStatus()) {
+              && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
 
-            ((BEMDegenerationForCSDA) bn.getDgn()).checkAndActivateDiscontinuity();
+            ((BemDegenerationForCsda) bn.getDgn()).checkAndActivateDiscontinuity();
 
-            if (((BEMDegenerationForCSDA) bn.getDgn()).getDiscontActiveStatus()) {
+            if (((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
               System.out
                   .println("\n *** DISCONTINUITY ACTIVATED IN ELEMENT " + nodeElements.get(0).getLabel() + " ***");
               ((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-                  .trackDiscontinuity(((BEMDegenerationForCSDA) bn.getDgn()).getDiscontinuityNormalVector());
-              ((BEMDegenerationForCSDA) bn.getDgn())
+                  .trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
+              ((BemDegenerationForCsda) bn.getDgn())
                   .setGeometricGradientVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
               // nodalS.set(bn.getDgn().mountDualInternalVariableVector(nodalE));
 

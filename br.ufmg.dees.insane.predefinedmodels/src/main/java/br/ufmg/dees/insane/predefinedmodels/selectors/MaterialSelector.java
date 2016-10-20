@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
-import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialForCSDA;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialForCsda;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawExponential;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinear;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
@@ -226,19 +226,20 @@ public class MaterialSelector {
 
   }
 
-  /**
-   * @param model A model.
+  /**@param model A model.
    * @param i An int.
    * @param dE A double.
    * @param dNu A double.
    * @param params A double[].
-   */
-  public static void setExponentialForCSDASimoJu(Model model, int i, double dE, double dNu, double[] params) {
+   * @param sd A boolean for direct SD regime with elastic limit. */
+  public static void setExponentialForCSDASimoJu(Model model, int i, double dE, double dNu, double[] params, boolean sd) {
+
+    // params[0] = Gf, params[1] = ro, params[2] = k, params[3] = beta.
+    // If sd = true, strong discontinuity regime directly begins after the elastic regime and no bifurcation analysis is performed.
 
     model.getMaterialsList().get(i).setMaterialValues(Material.ELASTICITY, dE);
     model.getMaterialsList().get(i).setMaterialValues(Material.POISSON, dNu);
-    ((SimoJuMaterial) model.getMaterialsList().get(i))
-        .setDamageLaw(new DamageLawExponentialForCSDA(params[0], params[1], params[2]));
+    ((SimoJuMaterial) model.getMaterialsList().get(i)).setDamageLaw(new DamageLawExponentialForCsda(params[0], params[1], params[2], params[3], sd));
 
   }
 

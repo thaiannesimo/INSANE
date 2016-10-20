@@ -31,11 +31,11 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunct
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMVonMises;
-import br.ufmg.dees.insane.materialmedia.degeneration.BEMDegenerationForCSDA;
+import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
-import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialForCSDA;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialForCsda;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
@@ -750,10 +750,10 @@ public class CompactOutput {
 
         }
 
-        if (bn.getDgn() instanceof BEMDegenerationForCSDA) {
-          IVector vNormal = ((BEMDegenerationForCSDA) bn.getDgn()).getDiscontinuityNormalVector();
-          IVector vDisplJump = ((BEMDegenerationForCSDA) bn.getDgn()).getDisplacementJumpVector();
-          IVector vGradPhi = ((BEMDegenerationForCSDA) bn.getDgn()).getGeometricGradientVector();
+        if (bn.getDgn() instanceof BemDegenerationForCsda) {
+          IVector vNormal = ((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector();
+          IVector vDisplJump = ((BemDegenerationForCsda) bn.getDgn()).getDisplacementJumpVector();
+          IVector vGradPhi = ((BemDegenerationForCsda) bn.getDgn()).getGeometricGradientVector();
           for (int i = 0; i < vNormal.getSize(); i++) {
             discontNormal += fmt.format(vNormal.getElement(i)) + " \t";
           }
@@ -773,7 +773,7 @@ public class CompactOutput {
                 .getConstitutiveVariables(IsotropicConstitutiveModelFilter.SDAMAGE);
             kappa = (Double) bn.getDgn().getRepresentation()
                 .getConstitutiveVariables(IsotropicConstitutiveModelFilter.KAPPA);
-            elim = ((DamageLawExponentialForCSDA) bn.getDgn().getMaterial().getDamageLaw()).getKappa();
+//            elim = ((DamageLawExponentialForCsda) bn.getDgn().getMaterial().getDamageLaw()).getKappa();
           }
 
           try {
@@ -1208,18 +1208,18 @@ public class CompactOutput {
           }
 
           out.write("\n  Discontinuity activated = "
-              + ((BEMDegenerationForCSDA) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+              + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDiscontActiveStatus()
               + "\n");
 
           out.write("\n  Discontinuity bandwidth = "
-              + ((BEMDegenerationForCSDA) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+              + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDiscontinuityBandwidth());
 
           out.write("\n\n  Discontinuity normal dir = "
-              + fmt.format(((BEMDegenerationForCSDA) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDiscontinuityNormalVector().getElement(0))
-              + " \t" + fmt.format(((BEMDegenerationForCSDA) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDiscontinuityNormalVector().getElement(1)));
 
           out.write("\n\n  Initial discont. edge =");
@@ -1243,15 +1243,15 @@ public class CompactOutput {
           }
 
           out.write("\n\n  Geometric Grad vector = "
-              + fmt.format(((BEMDegenerationForCSDA) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getGeometricGradientVector().getElement(0))
-              + " \t" + fmt.format(((BEMDegenerationForCSDA) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getGeometricGradientVector().getElement(1)));
 
           out.write("\n\n  Displacement jump vector = "
-              + fmt.format(((BEMDegenerationForCSDA) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDisplacementJumpVector().getElement(0))
-              + " \t" + fmt.format(((BEMDegenerationForCSDA) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDisplacementJumpVector().getElement(1))
               + "\n");
 

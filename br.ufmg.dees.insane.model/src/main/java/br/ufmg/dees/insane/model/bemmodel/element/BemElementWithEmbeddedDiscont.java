@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.model.bemmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.degeneration.BEMDegenerationForCSDA;
+import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
@@ -196,7 +196,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
 
     if (((BemNode) this.getIncidence().get(0).getNode()).getDgn() == null) {
 
-      BEMDegenerationForCSDA dgn = new BEMDegenerationForCSDA();
+      BemDegenerationForCsda dgn = new BemDegenerationForCsda();
       dgn.setOriginalLabel("BEMDegenerationForCSDA");
       Representation rep = new Representation(cm, am);
       dgn.setMaterial(mat);

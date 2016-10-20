@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.bemmodel.element;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.degeneration.BEMDegenerationForCSDA;
+import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -84,7 +84,7 @@ public class CellActivatorCriteria {
   public static boolean checkNode(BemNode node) {
 
     if ((node.getDgn().getRepresentation().getCm() instanceof UnifiedConstitutiveModel)
-        && !(node.getDgn() instanceof BEMDegenerationForCSDA)) {
+        && !(node.getDgn() instanceof BemDegenerationForCsda)) {
 
       if (((UnifiedConstitutiveModel) node.getDgn().getRepresentation().getCm())
           .getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
@@ -102,8 +102,8 @@ public class CellActivatorCriteria {
 
     }
 
-    if (node.getDgn() instanceof BEMDegenerationForCSDA) {
-      return ((BEMDegenerationForCSDA) node.getDgn()).getDiscontActiveStatus();
+    if (node.getDgn() instanceof BemDegenerationForCsda) {
+      return ((BemDegenerationForCsda) node.getDgn()).getDiscontActiveStatus();
     }
 
     return false;
@@ -173,7 +173,7 @@ public class CellActivatorCriteria {
 
     ArrayList<BemElement> ne = model.getNodeElements(node);
 
-    if (node.isActive() && !(node.getDgn() instanceof BEMDegenerationForCSDA)) {
+    if (node.isActive() && !(node.getDgn() instanceof BemDegenerationForCsda)) {
 
       for (BemElement be : ne) {
 
@@ -213,7 +213,7 @@ public class CellActivatorCriteria {
 
     }
 
-    if (node.isActive() && node.getDgn() instanceof BEMDegenerationForCSDA) {
+    if (node.isActive() && node.getDgn() instanceof BemDegenerationForCsda) {
 
       for (BemElement be : ne) {
 

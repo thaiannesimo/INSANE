@@ -96,9 +96,7 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_2)) {
       mI = new BemRectangularStrip2();
     }
-    if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_4)) {
-      mI = new BemRectangularStrip4();
-    }
+
     if (Solver.getProblem().equals(ModelSelector.BEM_PRESSURIZED_CYLINDER_4)) {
       mI = new BemPressurizedCylinder4();
     }
@@ -120,54 +118,6 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_DAMAGED_BEAM)) {
       mI = new BemDamagedBeam();
     }
-    // if (Solver.getProblem().equals(ModelSelector.BEM_DIAMETRAL_COMPRESSION))
-    // { mI = new BEM_DiametralCompression(); }
-    if (Solver.getProblem().equals(ModelSelector.BEM_TWO_NOTCHED_STRIP)) {
-      mI = new BemTwoNotchedStrip();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_TWO_NOTCHED_STRIP_2)) {
-      mI = new BemTwoNotchedStrip2();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_CRACK_OPENING_TYPE_I)) {
-      mI = new BemCrackOpeningType1();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_NOTCHED_STRIP)) {
-      mI = new BemRectangNotchedStrip();
-    }
-    // if
-    // (Solver.getProblem().equals(ModelSelector.BEM_STRAIN_LOC_BENDING_BEAM)) {
-    // mI = new BEM_StrainLoc_BendingBeam(); }
-    // if
-    // (Solver.getProblem().equals(ModelSelector.BEM_STRAIN_LOC_NOTCHED_3P_BENDING_BEAM))
-    // { mI = new BEM_StrainLoc_Notched3PointBendingBeam(); }
-    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX00)) {
-      mI = new BemCsdaEx00();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX01)) {
-      mI = new BemCsdaEx01();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX02)) {
-      mI = new BemCsdaEx02();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX03)) {
-      mI = new BemCsdaEx03();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX04)) {
-      mI = new BemCsdaEx04();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX05)) {
-      mI = new BemCsdaEx05();
-    }
-    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX06)) {
-      mI = new BemCsdaEx06();
-    }
-    // if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX06_b)) { mI = new
-    // BEM_CSDA_ex06_b(); }
-    // if (Solver.getProblem().equals(ModelSelector.BEM_L_PANEL)) { mI = new
-    // BEM_LPanel(); }
-    // if
-    // (Solver.getProblem().equals(ModelSelector.BEM_BENDING_WITH_PRE_STRESS)) {
-    // mI = new BEM_BendingWithPreStress(); }
 
     // ----------------------------------------------------------------
 
