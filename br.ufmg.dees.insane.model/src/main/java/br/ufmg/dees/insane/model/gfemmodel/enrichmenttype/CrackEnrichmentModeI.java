@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGFEM;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGFEM;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.hpquadrilateralcell.HpBarCell;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
@@ -54,7 +55,6 @@ import java.util.ArrayList;
  */
 public class CrackEnrichmentModeI extends EnrichmentType {
 	
-	private CrackGrowthByGFEM crackGrowthByGFEM;
 	private String label;
 	private ArrayList<Double> initialPoint = new ArrayList<Double>();
 	private double q;
@@ -122,7 +122,7 @@ public class CrackEnrichmentModeI extends EnrichmentType {
 		} else if (thetai < (-Math.PI)) {
 			thetai = thetai + 2 * Math.PI;
 		}
-
+		
 		double phiEps = ((Math.pow(r, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.cos(lambda * theta)) - lambda * Math.cos((lambda - 2) * theta));
 		double phiIEps = ((Math.pow(ri, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.cos(lambda * thetai)) - lambda * Math.cos((lambda - 2) * thetai));
 		double phiEta = ((Math.pow(r, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.sin(lambda * theta)) + lambda * Math.sin((lambda - 2) * theta));
@@ -150,11 +150,18 @@ public class CrackEnrichmentModeI extends EnrichmentType {
 		multipliersY.add(phi);
 
 		// all nodal dofs have the same multiplier, then:
-
 		ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
 
 		multipliers.add(multipliersX);
 		multipliers.add(multipliersY);
+
+		// For 3D problems
+		ArrayList<Double> multipliersZ = new ArrayList<Double>();
+		double phiZeta = Math.pow(r, lambda) * Math.sin(lambda * theta) / (2 * g);
+		if (localElement.getLocalCartesianNodalCoordsMatrix().getNumCol() == 3) {
+			multipliersZ.add(phiZeta);
+			multipliers.add(multipliersZ);
+		}
 
 		return multipliers;
 	}
@@ -208,33 +215,28 @@ public class CrackEnrichmentModeI extends EnrichmentType {
 		double phiIEta = (Math.pow(ri, lambda)) / (2 * g) * ((k + q * (lambda + 1)) * Math.sin(lambda * thetaI) + lambda * Math.sin((lambda - 2) * thetaI));
 
 		double dr = ((a - x0) * cost + (b - y0) * sent) / r; // derivadas com
-		// rela��o a
-		// epsilon
+															 // relacao a epsilon
 		double dtheta = -(-(a - x0) * sent + (b - y0) * cost) / Math.pow(r, 2);
 
-		double dPHIepsDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr
-				* ((k - q * (lambda + 1)) * Math.cos(lambda * theta) - lambda * Math.cos((lambda - 2) * theta))
-				+ Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta))
-						+ lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
-
-		double dPHIetaDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr
-				* ((k + q * (lambda + 1)) * Math.sin(lambda * theta) + lambda * Math.sin((lambda - 2) * theta))
-				+ Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (lambda * Math.cos(lambda * theta))
-						+ lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
+		double dPHIepsDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.cos(lambda * theta) - 
+				lambda * Math.cos((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * 
+						(-lambda * Math.sin(lambda * theta)) + lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
+		
+		double dPHIetaDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.sin(lambda * theta) + 
+				lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * 
+						(lambda * Math.cos(lambda * theta)) + lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
 
 		dr = (-(a - x0) * sent + (b - y0) * cost) / r; // derivadas com
-		// rela��o a eta
+													   // relacao a eta
 		dtheta = ((a - x0) * cost + (b - y0) * sent) / Math.pow(r, 2);
 
-		double dPHIepsDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr
-				* ((k - q * (lambda + 1)) * Math.cos(lambda * theta) - lambda * Math.cos((lambda - 2) * theta))
-				+ Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta))
-						+ lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
-
-		double dPHIetaDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr
-				* ((k + q * (lambda + 1)) * Math.sin(lambda * theta) + lambda * Math.sin((lambda - 2) * theta))
-				+ Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (lambda * Math.cos(lambda * theta))
-						+ lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
+		double dPHIepsDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.cos(lambda * theta) - 
+				lambda * Math.cos((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * 
+						(-lambda * Math.sin(lambda * theta)) + lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
+		
+		double dPHIetaDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.sin(lambda * theta) + 
+				lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * 
+						(lambda * Math.cos(lambda * theta)) + lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
 
 		double phiI = 0;
 		double dPHIdx = 0;
@@ -1122,8 +1124,7 @@ public class CrackEnrichmentModeI extends EnrichmentType {
 		return null;
 	}
 
-	public void setDiscontinuity(CrackGrowthByGFEM crackGrowthByGFEM, IPoint3d initialPoint, double Q, double lambda, double theta) {
-		this.crackGrowthByGFEM = crackGrowthByGFEM;
+	public void setDiscontinuity(LEFMcrackGrowthByGFEM crackGrowthByGFEM, IPoint3d initialPoint, double Q, double lambda, double theta) {
 		for (int i = 0; i < initialPoint.getCoords().length; i++) {
 			this.initialPoint.add(i, initialPoint.getCoords()[i]);
 		}

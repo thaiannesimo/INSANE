@@ -57,6 +57,7 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.SolidMech;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGFEM;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGFEM;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGFEM;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -79,7 +80,7 @@ import java.util.ListIterator;
 public class GFemParametric extends SolidMech {
 
 	private static final long serialVersionUID = 1L;
-
+	
 	@Override
 	public String getLabel() {
 		return "GFemParametric";
@@ -729,9 +730,9 @@ public class GFemParametric extends SolidMech {
 			if (((GFemElement) e).getDiscontinuityType().equals("DiscontinuityByGFEM")) {
 				pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
 				pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
-			} else if (((GFemElement) e).getDiscontinuityType().equals("crackgrowthByGFEM")) {
-				pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + CrackGrowthByGFEM.ELM_FIRST_POINT);
-				pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + CrackGrowthByGFEM.ELM_SECOND_POINT);
+			} else if (((GFemElement) e).getDiscontinuityType().equals("LEFMcrackGrowthByGFEM")) {
+				pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + LEFMcrackGrowthByGFEM.ELM_FIRST_POINT);
+				pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + LEFMcrackGrowthByGFEM.ELM_SECOND_POINT);
 			}
 			
 			IVector crackOrientation = new IVector(new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
@@ -770,7 +771,8 @@ public class GFemParametric extends SolidMech {
 				IVector tGlobal = lt.mul(tLocal);
 				
 				IMatrix localDerivates = ((EnrichedShape) e.getShape()).getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-				IVector shapeFunction = ((EnrichedShape) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+				IVector origShape = ((EnrichedShape) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+				IMatrix shapeFunction = ((EnrichedShape) e.getShape()).getShapeFunction(naturalCoords, e);
 				IMatrix n = e.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cartesianNodalCoordsMatrix);
 				
 				IMatrix nCrack = new IMatrix(n.getNumRow(), numberOfDegreesOfFreedom);
@@ -780,10 +782,17 @@ public class GFemParametric extends SolidMech {
 				for (int j = 0; j < e.getIncidence().size(); j++) {
 					dofLabels = e.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
 					int m = 0;
-					for (int k = 0; k < dofLabels.getSize(); k++) {	
-						if (dofLabels.getStringPointValue(k).contains("-" + keys.get(i) + "-")) {							
-							nCrack.setColumn(column, n.getColumn(dominion * j + m));
-							m++;
+					for (int k = 0; k < dofLabels.getSize(); k++) {
+						if (((GFemElement) e).getDiscontinuityType().equals("DiscontinuityByGFEM")) {
+							if (dofLabels.getStringPointValue(k).contains("-" + keys.get(i) + "-")) {							
+								nCrack.setColumn(column, n.getColumn(dominion * j + m));
+								m++;
+							}
+						} else if (((GFemElement) e).getDiscontinuityType().equals("LEFMcrackGrowthByGFEM")) {
+							if (dofLabels.getStringPointValue(k).contains(keys.get(i) + "-")) {							
+								nCrack.setColumn(column, n.getColumn(dominion * j + m));
+								m++;
+							}
 						}
 						column++;
 					}	
@@ -793,7 +802,7 @@ public class GFemParametric extends SolidMech {
 				nCrack.transpose();
 				f.mul(nCrack, tGlobal);
 				double weight = degeneration.getRepresentation().getWeight(); // Computes the Jacobian transformation (detJ).
-				double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+				double integrationFactor = analysisModel.getIntegrationFactor(origShape, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
 				f.scale(weight * integrationFactor);
 				internalForce.add(f);
 			}
@@ -1006,7 +1015,9 @@ public class GFemParametric extends SolidMech {
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof Line || am instanceof Plane || am instanceof PolarPlane || am instanceof KirchhoffPlate || am instanceof ReissnerMindlinPlate || am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame || am instanceof Solid) {
+		if (am instanceof Line || am instanceof Plane || am instanceof PolarPlane || am instanceof KirchhoffPlate ||
+				am instanceof ReissnerMindlinPlate || am instanceof TimoshenkoSpaceFrame || 
+				am instanceof EulerSpaceFrame || am instanceof Solid) {
 			return true;
 		}
 		return false;
@@ -1072,4 +1083,5 @@ public class GFemParametric extends SolidMech {
 		// TODO Auto-generated method stub
 		return null;
 	}
+
 }

@@ -25,7 +25,11 @@
  */
 package br.ufmg.dees.insane.model.femmodel.generalvalue;
 
+import java.util.ArrayList;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
+import br.ufmg.dees.insane.analysismodel.GFemReissnerMindlinPlate;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.Hexahedral;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
@@ -46,20 +50,16 @@ import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.numericalintegration.VolumeGaussPoint;
 import br.ufmg.dees.insane.util.values.PointValue;
 
-import java.util.ArrayList;
-import java.util.ListIterator;
-
 /**
  * A class to obtain the equivalent nodal values associated with a dual value
  * prescribed in an element.
  * 
- * @author Fel�cio Barros, Phillipe Alves, Roque Pitangueira
- * @since May 2011
+ * @author Felicio Barros, Phillipe Alves, Roque Pitangueira, Mohammad Malekan
+ * @since May 2011, last modified Oct 2016
  * @see Element
  * @see ElementValue
  */
 public abstract class EquivalentNodalGeneralValue {
-
 	private Element element;
 	private ElementValue elmValue;
 
@@ -91,30 +91,13 @@ public abstract class EquivalentNodalGeneralValue {
 		for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
 			double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
-			double[] rst = getParentElementNaturalCoords(naturalCoords); // natural
-			// coordinates
-			// in
-			// the
-			// parent
-			// element
-			// system
+			double[] rst = getParentElementNaturalCoords(naturalCoords); // natural coordinates in the parent element system
 
 			IMatrix n = this.getStateVariableFunctionMatrix(rst);
 
-			IVector value = this.getValueVector(naturalCoords); // Value vector
-			// as an
-			// interpolation
-			// of the value
-			// function
-
-			double j = this.getTransformationFactor(naturalCoords); // The
-			// transformation
-			// factor
-			// between
-			// global
-			// and value
-			// natural
-			// system
+			IVector value = this.getValueVector(naturalCoords); // Value vector as an interpolation of the value function
+			double j = this.getTransformationFactor(naturalCoords); // The transformation factor between global
+																	// and value natural system
 
 			if (element.getAnalysisModel() instanceof Axisymmetric) {
 				j *= this.getAxisymmetricFactor(naturalCoords);
@@ -266,30 +249,13 @@ public abstract class EquivalentNodalGeneralValue {
 		for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
 			double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
-			double[] rst = getParentElementNaturalCoords(naturalCoords); // natural
-			// coordinates
-			// in
-			// the
-			// parent
-			// element
-			// system
+			double[] rst = getParentElementNaturalCoords(naturalCoords); // natural coordinates in the parent element system
 
-			IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+			IMatrix n = this.getStateVariableFunctionMatrix(rst);
 
-			IVector value = this.getValueVector(naturalCoords); // Value vector
-			// as an
-			// interpolation
-			// of the value
-			// function
-
-			double j = this.getTransformationFactor(naturalCoords); // The
-			// transformation
-			// factor
-			// between
-			// global
-			// and value
-			// natural
-			// system
+			IVector value = this.getValueVector(naturalCoords); // Value vector as an interpolation of the value function
+			double j = this.getTransformationFactor(naturalCoords); // The transformation factor between global
+																	// and value natural system
 
 			// teste
 			// IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
@@ -513,29 +479,38 @@ public abstract class EquivalentNodalGeneralValue {
 					for (int a = 0; a < 2; a++) {
 						glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
 					}
-					glCoordFromLocalElem.setElement(2, 0);
+//					if (this.element.getAnalysisModel() instanceof GFemReissnerMindlinPlate){
+//						glCoordFromLocalElem.setElement(2, glCoordFromLocalElemOld.getElement(2));
+//					} else {
+						glCoordFromLocalElem.setElement(2, 0);
+//					}
 
 					// B-pega essas coordenadas globais e transforma em
 					// coordenadas locais do elemento global
 					IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
-					GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+					GFemElement masterElement = (GFemElement) this.element.getElementValues("GLOBAL_ELEMENT");
 					double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-
-					// pega deslocamentos nodais do elemento mestre
-					double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-					IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-					for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-						nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-						nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-					}
-
-					// multiplica o N do elemento pelo deslocamento nodal,
-					// utilizando vari�vel no N o ponto encontrado acima
+					masterElement.setElementValues(masterElement.STEP_GL, 2);
 					Shape masterShape = masterElement.getShape();
 					//IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
 					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
-
-					IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
+//					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(rst, masterElement);
+					IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+					IMatrix shapeFunc = masterElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, masterElement.getLocalCartesianNodalCoordsMatrix());
+					
+					// pega deslocamentos nodais do elemento mestre
+//					double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+					IVector nodalDisplacementOnDoubleVec = new IVector(masterElement.getStateVariables());
+					// Function displacement on prescribed naturalCoordinate
+					IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+					
+//					IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+//					for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+//						nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+//						nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+//					}
+//
+//					IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
 
 					// double j =
 					// this.element.getAnalysisModel().getJacobianTransformation(localShape.getDerivedShapeFunction(rst,
@@ -587,28 +562,45 @@ public abstract class EquivalentNodalGeneralValue {
 					for (int a = 0; a < 2; a++) {
 						glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
 					}
-					glCoordFromLocalElem.setElement(2, 0);
+//					if (this.element.getAnalysisModel() instanceof GFemReissnerMindlinPlate){
+//						glCoordFromLocalElem.setElement(2, glCoordFromLocalElemOld.getElement(2));
+//					} else {
+						glCoordFromLocalElem.setElement(2, 0);
+//					}
 
 					// B-pega essas coordenadas globais e transforma em
 					// coordenadas locais do elemento global
 					IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
-					GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+					GFemElement masterElement = (GFemElement) this.element.getElementValues("GLOBAL_ELEMENT");
 					double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-
-					// pega deslocamentos nodais do elemento mestre
-					double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-					IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-					for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-						nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-						nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-					}
-
-					// multiplica o N do elemento pelo deslocamento nodal,
-					// utilizando vari�vel no N o ponto encontrado acima
+					masterElement.setElementValues(masterElement.STEP_GL, 2);
 					Shape masterShape = masterElement.getShape();
 					//IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
 					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
-					IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
+//					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(rst, masterElement);
+					IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+					IMatrix shapeFunc = masterElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, masterElement.getLocalCartesianNodalCoordsMatrix());
+					
+					// pega deslocamentos nodais do elemento mestre
+//					double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+					IVector nodalDisplacementOnDoubleVec = new IVector(masterElement.getStateVariables());
+					// Function displacement on prescribed naturalCoordinate
+					IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+
+//					// pega deslocamentos nodais do elemento mestre
+//					double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+//					IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+//					for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+//						nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+//						nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+//					}
+//
+//					// multiplica o N do elemento pelo deslocamento nodal,
+//					// utilizando vari�vel no N o ponto encontrado acima
+//					Shape masterShape = masterElement.getShape();
+//					//IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+//					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+//					IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
 
 					// IMatrix localCartesianNodalCoordsMatrix =
 					// this.element.getLocalCartesianNodalCoordsMatrix();
@@ -661,28 +653,45 @@ public abstract class EquivalentNodalGeneralValue {
 					for (int a = 0; a < 2; a++) {
 						glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
 					}
-					glCoordFromLocalElem.setElement(2, 0);
+//					if (this.element.getAnalysisModel() instanceof GFemReissnerMindlinPlate){
+//						glCoordFromLocalElem.setElement(2, glCoordFromLocalElemOld.getElement(2));
+//					} else {
+						glCoordFromLocalElem.setElement(2, 0);
+//					}
 
 					// B-pega essas coordenadas globais e transforma em
 					// coordenadas locais do elemento global
 					IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
-					GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+					GFemElement masterElement = (GFemElement) this.element.getElementValues("GLOBAL_ELEMENT");
 					double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-
-					// pega deslocamentos nodais do elemento mestre
-					double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-					IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-					for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-						nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-						nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-					}
-
-					// multiplica o N do elemento pelo deslocamento nodal,
-					// utilizando vari�vel no N o ponto encontrado acima
+					masterElement.setElementValues(masterElement.STEP_GL, 2);
 					Shape masterShape = masterElement.getShape();
-					//	IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+					//IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
 					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
-					IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
+//					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(rst, masterElement);
+					IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+					IMatrix shapeFunc = masterElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, masterElement.getLocalCartesianNodalCoordsMatrix());
+					
+					// pega deslocamentos nodais do elemento mestre
+//					double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+					IVector nodalDisplacementOnDoubleVec = new IVector(masterElement.getStateVariables());
+					// Function displacement on prescribed naturalCoordinate
+					IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+
+//					// pega deslocamentos nodais do elemento mestre
+//					double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+//					IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+//					for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+//						nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+//						nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+//					}
+//
+//					// multiplica o N do elemento pelo deslocamento nodal,
+//					// utilizando vari�vel no N o ponto encontrado acima
+//					Shape masterShape = masterElement.getShape();
+//					//	IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+//					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+//					IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
 
 					// IMatrix localCartesianNodalCoordsMatrix =
 					// this.element.getLocalCartesianNodalCoordsMatrix();
@@ -735,28 +744,45 @@ public abstract class EquivalentNodalGeneralValue {
 					for (int a = 0; a < 2; a++) {
 						glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
 					}
-					glCoordFromLocalElem.setElement(2, 0);
+//					if (this.element.getAnalysisModel() instanceof GFemReissnerMindlinPlate){
+//						glCoordFromLocalElem.setElement(2, glCoordFromLocalElemOld.getElement(2));
+//					} else {
+						glCoordFromLocalElem.setElement(2, 0);
+//					}
 
 					// B-pega essas coordenadas globais e transforma em
 					// coordenadas locais do elemento global
 					IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
-					GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+					GFemElement masterElement = (GFemElement) this.element.getElementValues("GLOBAL_ELEMENT");
 					double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-
-					// pega deslocamentos nodais do elemento mestre
-					double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-					IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-					for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-						nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-						nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-					}
-
-					// multiplica o N do elemento pelo deslocamento nodal,
-					// utilizando vari�vel no N o ponto encontrado acima
+					masterElement.setElementValues(masterElement.STEP_GL, 2);
 					Shape masterShape = masterElement.getShape();
-					//					IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+					//IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
 					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
-					IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
+//					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(rst, masterElement);
+					IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+					IMatrix shapeFunc = masterElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, masterElement.getLocalCartesianNodalCoordsMatrix());
+					
+					// pega deslocamentos nodais do elemento mestre
+//					double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+					IVector nodalDisplacementOnDoubleVec = new IVector(masterElement.getStateVariables());
+					// Function displacement on prescribed naturalCoordinate
+					IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+
+//					// pega deslocamentos nodais do elemento mestre
+//					double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+//					IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+//					for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+//						nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+//						nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+//					}
+//
+//					// multiplica o N do elemento pelo deslocamento nodal,
+//					// utilizando vari�vel no N o ponto encontrado acima
+//					Shape masterShape = masterElement.getShape();
+//					//					IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+//					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+//					IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
 
 					// IMatrix localCartesianNodalCoordsMatrix =
 					// this.element.getLocalCartesianNodalCoordsMatrix();
@@ -825,29 +851,45 @@ public abstract class EquivalentNodalGeneralValue {
 					for (int a = 0; a < 2; a++) {
 						glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
 					}
-					glCoordFromLocalElem.setElement(2, 0);
+					if (this.element.getAnalysisModel() instanceof GFemReissnerMindlinPlate){
+						glCoordFromLocalElem.setElement(2, glCoordFromLocalElemOld.getElement(2));
+					} else {
+						glCoordFromLocalElem.setElement(2, 0);
+					}
 
 					// B-pega essas coordenadas globais e transforma em
 					// coordenadas locais do elemento global
 					IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
 					GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
 					double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-
+					masterElement.setElementValues(masterElement.STEP_GL, 2);
+					Shape masterShape = masterElement.getShape();
+					//IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+					IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+					IMatrix shapeFunc = masterElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, masterElement.getLocalCartesianNodalCoordsMatrix());
+					
 					// pega deslocamentos nodais do elemento mestre
 					double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-					IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-					for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-						nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-						nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-					}
-
-					// multiplica o N do elemento pelo deslocamento nodal,
-					// utilizando vari�vel no N o ponto encontrado acima
-					Shape masterShape = masterElement.getShape();
-					//					IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
-					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
-
-					IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
+					IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+					// Function displacement on prescribed naturalCoordinate
+					IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+					
+//					// pega deslocamentos nodais do elemento mestre
+//					double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+//					IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+//					for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+//						nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+//						nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+//					}
+//
+//					// multiplica o N do elemento pelo deslocamento nodal,
+//					// utilizando vari�vel no N o ponto encontrado acima
+//					Shape masterShape = masterElement.getShape();
+//					//					IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+//					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+//
+//					IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
 
 					// double j =
 					// this.element.getAnalysisModel().getJacobianTransformation(localShape.getDerivedShapeFunction(rst,
@@ -908,28 +950,44 @@ public abstract class EquivalentNodalGeneralValue {
 					for (int a = 0; a < 2; a++) {
 						glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
 					}
-					glCoordFromLocalElem.setElement(2, 0);
+					if (this.element.getAnalysisModel() instanceof GFemReissnerMindlinPlate){
+						glCoordFromLocalElem.setElement(2, glCoordFromLocalElemOld.getElement(2));
+					} else {
+						glCoordFromLocalElem.setElement(2, 0);
+					}
 
 					// B-pega essas coordenadas globais e transforma em
 					// coordenadas locais do elemento global
 					IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
 					GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
 					double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-
+					masterElement.setElementValues(masterElement.STEP_GL, 2);
+					Shape masterShape = masterElement.getShape();
+					//IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+					IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+					IMatrix shapeFunc = masterElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, masterElement.getLocalCartesianNodalCoordsMatrix());
+					
 					// pega deslocamentos nodais do elemento mestre
 					double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-					IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-					for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-						nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-						nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-					}
+					IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+					// Function displacement on prescribed naturalCoordinate
+					IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
 
-					// multiplica o N do elemento pelo deslocamento nodal,
-					// utilizando vari�vel no N o ponto encontrado acima
-					Shape masterShape = masterElement.getShape();
-					//					IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
-					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
-					IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
+//					// pega deslocamentos nodais do elemento mestre
+//					double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+//					IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+//					for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+//						nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+//						nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+//					}
+//
+//					// multiplica o N do elemento pelo deslocamento nodal,
+//					// utilizando vari�vel no N o ponto encontrado acima
+//					Shape masterShape = masterElement.getShape();
+//					//					IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+//					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+//					IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
 
 					// IMatrix localCartesianNodalCoordsMatrix =
 					// this.element.getLocalCartesianNodalCoordsMatrix();
@@ -991,28 +1049,44 @@ public abstract class EquivalentNodalGeneralValue {
 					for (int a = 0; a < 2; a++) {
 						glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
 					}
-					glCoordFromLocalElem.setElement(2, 0);
+					if (this.element.getAnalysisModel() instanceof GFemReissnerMindlinPlate){
+						glCoordFromLocalElem.setElement(2, glCoordFromLocalElemOld.getElement(2));
+					} else {
+						glCoordFromLocalElem.setElement(2, 0);
+					}
 
 					// B-pega essas coordenadas globais e transforma em
 					// coordenadas locais do elemento global
 					IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
 					GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
 					double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-
+					masterElement.setElementValues(masterElement.STEP_GL, 2);
+					Shape masterShape = masterElement.getShape();
+					//IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+					IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+					IMatrix shapeFunc = masterElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, masterElement.getLocalCartesianNodalCoordsMatrix());
+					
 					// pega deslocamentos nodais do elemento mestre
 					double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-					IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-					for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-						nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-						nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-					}
+					IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+					// Function displacement on prescribed naturalCoordinate
+					IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
 
-					// multiplica o N do elemento pelo deslocamento nodal,
-					// utilizando vari�vel no N o ponto encontrado acima
-					Shape masterShape = masterElement.getShape();
-					//					IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
-					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
-					IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
+//					// pega deslocamentos nodais do elemento mestre
+//					double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+//					IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+//					for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+//						nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+//						nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+//					}
+//
+//					// multiplica o N do elemento pelo deslocamento nodal,
+//					// utilizando vari�vel no N o ponto encontrado acima
+//					Shape masterShape = masterElement.getShape();
+//					//					IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+//					IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+//					IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
 
 					// IMatrix localCartesianNodalCoordsMatrix =
 					// this.element.getLocalCartesianNodalCoordsMatrix();
@@ -1213,7 +1287,7 @@ public abstract class EquivalentNodalGeneralValue {
 				// dissimulation for take shape with localElementPU
 				fatherElement.setElementValues(GFemElement.STEP_GL, 2);
 				IMatrix shapeFunction = ((EnrichedShape) this.element.getShape()).getShapeFunction(rst, this.element);
-				fatherElement.setElementValues(GFemElement.STEP_GL, 3);
+//				fatherElement.setElementValues(GFemElement.STEP_GL, 3);
 				// end dissimulation
 
 				// encontra o deslocamento no ponto de gauss
@@ -1261,7 +1335,7 @@ public abstract class EquivalentNodalGeneralValue {
 				// dissimulation for take shape with localElementPU
 				fatherElement.setElementValues(GFemElement.STEP_GL, 2);
 				IMatrix shapeFunction = ((EnrichedShape) this.element.getShape()).getShapeFunction(rst, this.element);
-				fatherElement.setElementValues(GFemElement.STEP_GL, 3);
+//				fatherElement.setElementValues(GFemElement.STEP_GL, 3);
 				// end dissimulation
 
 				// encontra o deslocamento no ponto de gauss
@@ -1309,7 +1383,7 @@ public abstract class EquivalentNodalGeneralValue {
 				// dissimulation for take shape with localElementPU
 				fatherElement.setElementValues(GFemElement.STEP_GL, 2);
 				IMatrix shapeFunction = ((EnrichedShape) this.element.getShape()).getShapeFunction(rst, this.element);
-				fatherElement.setElementValues(GFemElement.STEP_GL, 3);
+//				fatherElement.setElementValues(GFemElement.STEP_GL, 3);
 				// end dissimulation
 
 				// encontra o deslocamento no ponto de gauss
@@ -1357,7 +1431,7 @@ public abstract class EquivalentNodalGeneralValue {
 				// dissimulation for take shape with localElementPU
 				fatherElement.setElementValues(GFemElement.STEP_GL, 2);
 				IMatrix shapeFunction = ((EnrichedShape) this.element.getShape()).getShapeFunction(rst, this.element);
-				fatherElement.setElementValues(GFemElement.STEP_GL, 3);
+//				fatherElement.setElementValues(GFemElement.STEP_GL, 3);
 				// end dissimulation
 
 				// encontra o deslocamento no ponto de gauss
@@ -1456,31 +1530,57 @@ public abstract class EquivalentNodalGeneralValue {
 				glCoordFromLocalElemOld.mult(femShapeFunction, cN);
 
 				IVector glCoordFromLocalElem = new IVector(3);
+//				for (int a = 0; a < 2; a++) {
+//					glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
+//				}
+//				glCoordFromLocalElem.setElement(2, 0);
+//
+//				// B-pega essas coordenadas globais e transforma em coordenadas
+//				// locais do elemento global
+//				IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
+//				GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+//				double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
+//
+//				// pega deslocamentos nodais do elemento mestre
+//				double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+//				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+//				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+//					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+//					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+//				}
+//
+//				// multiplica o N do elemento pelo deslocamento nodal,
+//				// utilizando vari�vel no N o ponto encontrado acima
+//				Shape masterShape = masterElement.getShape();
+//				//				IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+//				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+//				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
 				for (int a = 0; a < 2; a++) {
 					glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
 				}
-				glCoordFromLocalElem.setElement(2, 0);
+//				if (this.element.getAnalysisModel() instanceof GFemReissnerMindlinPlate){
+//					glCoordFromLocalElem.setElement(2, glCoordFromLocalElemOld.getElement(2));
+//				} else {
+					glCoordFromLocalElem.setElement(2, 0);
+//				}
 
-				// B-pega essas coordenadas globais e transforma em coordenadas
-				// locais do elemento global
+				// B-pega essas coordenadas globais e transforma em
+				// coordenadas locais do elemento global
 				IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
 				GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
 				double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-
+				masterElement.setElementValues(masterElement.STEP_GL, 2);
+				Shape masterShape = masterElement.getShape();
+				//IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+				IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+				IMatrix shapeFunc = masterElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, masterElement.getLocalCartesianNodalCoordsMatrix());
+				
 				// pega deslocamentos nodais do elemento mestre
 				double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-				}
-
-				// multiplica o N do elemento pelo deslocamento nodal,
-				// utilizando vari�vel no N o ponto encontrado acima
-				Shape masterShape = masterElement.getShape();
-				//				IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
-				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
-				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
+				IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+				// Function displacement on prescribed naturalCoordinate
+				IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
 				displacementOnPoint.scale(kappa);
 
 				// C-calculing traction
@@ -1539,31 +1639,57 @@ public abstract class EquivalentNodalGeneralValue {
 				glCoordFromLocalElemOld.mult(femShapeFunction, cN);
 
 				IVector glCoordFromLocalElem = new IVector(3);
+//				for (int a = 0; a < 2; a++) {
+//					glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
+//				}
+//				glCoordFromLocalElem.setElement(2, 0);
+//
+//				// B-pega essas coordenadas globais e transforma em coordenadas
+//				// locais do elemento global
+//				IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
+//				GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+//				double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
+//
+//				// pega deslocamentos nodais do elemento mestre
+//				double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+//				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+//				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+//					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+//					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+//				}
+//
+//				// multiplica o N do elemento pelo deslocamento nodal,
+//				// utilizando vari�vel no N o ponto encontrado acima
+//				Shape masterShape = masterElement.getShape();
+//				//				IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+//				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+//				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
 				for (int a = 0; a < 2; a++) {
 					glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
 				}
-				glCoordFromLocalElem.setElement(2, 0);
+//				if (this.element.getAnalysisModel() instanceof GFemReissnerMindlinPlate){
+//					glCoordFromLocalElem.setElement(2, glCoordFromLocalElemOld.getElement(2));
+//				} else {
+					glCoordFromLocalElem.setElement(2, 0);
+//				}
 
-				// B-pega essas coordenadas globais e transforma em coordenadas
-				// locais do elemento global
+				// B-pega essas coordenadas globais e transforma em
+				// coordenadas locais do elemento global
 				IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
 				GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
 				double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-
+				masterElement.setElementValues(masterElement.STEP_GL, 2);
+				Shape masterShape = masterElement.getShape();
+				//IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+				IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+				IMatrix shapeFunc = masterElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, masterElement.getLocalCartesianNodalCoordsMatrix());
+				
 				// pega deslocamentos nodais do elemento mestre
 				double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-				}
-
-				// multiplica o N do elemento pelo deslocamento nodal,
-				// utilizando vari�vel no N o ponto encontrado acima
-				Shape masterShape = masterElement.getShape();
-				//				IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
-				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
-				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
+				IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+				// Function displacement on prescribed naturalCoordinate
+				IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
 				displacementOnPoint.scale(kappa);
 
 				// C-calculing traction
@@ -1617,31 +1743,57 @@ public abstract class EquivalentNodalGeneralValue {
 				glCoordFromLocalElemOld.mult(femShapeFunction, cN);
 
 				IVector glCoordFromLocalElem = new IVector(3);
+//				for (int a = 0; a < 2; a++) {
+//					glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
+//				}
+//				glCoordFromLocalElem.setElement(2, 0);
+//
+//				// B-pega essas coordenadas globais e transforma em coordenadas
+//				// locais do elemento global
+//				IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
+//				GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+//				double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
+//
+//				// pega deslocamentos nodais do elemento mestre
+//				double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+//				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+//				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+//					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+//					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+//				}
+//
+//				// multiplica o N do elemento pelo deslocamento nodal,
+//				// utilizando vari�vel no N o ponto encontrado acima
+//				Shape masterShape = masterElement.getShape();
+//				//				IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+//				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+//				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
 				for (int a = 0; a < 2; a++) {
 					glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
 				}
-				glCoordFromLocalElem.setElement(2, 0);
+//				if (this.element.getAnalysisModel() instanceof GFemReissnerMindlinPlate){
+//					glCoordFromLocalElem.setElement(2, glCoordFromLocalElemOld.getElement(2));
+//				} else {
+					glCoordFromLocalElem.setElement(2, 0);
+//				}
 
-				// B-pega essas coordenadas globais e transforma em coordenadas
-				// locais do elemento global
+				// B-pega essas coordenadas globais e transforma em
+				// coordenadas locais do elemento global
 				IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
 				GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
 				double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-
+				masterElement.setElementValues(masterElement.STEP_GL, 2);
+				Shape masterShape = masterElement.getShape();
+				//IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+				IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+				IMatrix shapeFunc = masterElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, masterElement.getLocalCartesianNodalCoordsMatrix());
+				
 				// pega deslocamentos nodais do elemento mestre
 				double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-				}
-
-				// multiplica o N do elemento pelo deslocamento nodal,
-				// utilizando vari�vel no N o ponto encontrado acima
-				Shape masterShape = masterElement.getShape();
-				//				IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
-				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
-				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
+				IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+				// Function displacement on prescribed naturalCoordinate
+				IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
 				displacementOnPoint.scale(kappa);
 
 				// C-calculing traction
@@ -1695,31 +1847,57 @@ public abstract class EquivalentNodalGeneralValue {
 				glCoordFromLocalElemOld.mult(femShapeFunction, cN);
 
 				IVector glCoordFromLocalElem = new IVector(3);
+//				for (int a = 0; a < 2; a++) {
+//					glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
+//				}
+//				glCoordFromLocalElem.setElement(2, 0);
+//
+//				// B-pega essas coordenadas globais e transforma em coordenadas
+//				// locais do elemento global
+//				IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
+//				GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+//				double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
+//
+//				// pega deslocamentos nodais do elemento mestre
+//				double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+//				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+//				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+//					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+//					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+//				}
+//
+//				// multiplica o N do elemento pelo deslocamento nodal,
+//				// utilizando vari�vel no N o ponto encontrado acima
+//				Shape masterShape = masterElement.getShape();
+//				//				IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+//				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+//				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
 				for (int a = 0; a < 2; a++) {
 					glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
 				}
-				glCoordFromLocalElem.setElement(2, 0);
+//				if (this.element.getAnalysisModel() instanceof GFemReissnerMindlinPlate){
+//					glCoordFromLocalElem.setElement(2, glCoordFromLocalElemOld.getElement(2));
+//				} else {
+					glCoordFromLocalElem.setElement(2, 0);
+//				}
 
-				// B-pega essas coordenadas globais e transforma em coordenadas
-				// locais do elemento global
+				// B-pega essas coordenadas globais e transforma em
+				// coordenadas locais do elemento global
 				IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
 				GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
 				double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-
+				masterElement.setElementValues(masterElement.STEP_GL, 2);
+				Shape masterShape = masterElement.getShape();
+				//IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+				IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+				IMatrix shapeFunc = masterElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, masterElement.getLocalCartesianNodalCoordsMatrix());
+				
 				// pega deslocamentos nodais do elemento mestre
 				double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-				}
-
-				// multiplica o N do elemento pelo deslocamento nodal,
-				// utilizando vari�vel no N o ponto encontrado acima
-				Shape masterShape = masterElement.getShape();
-				//				IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
-				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
-				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
+				IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+				// Function displacement on prescribed naturalCoordinate
+				IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
 				displacementOnPoint.scale(kappa);
 
 				// C-calculing traction
@@ -2764,35 +2942,21 @@ public abstract class EquivalentNodalGeneralValue {
 	 * @return state variables.
 	 */
 	public IMatrix getStateVariableFunctionMatrix(double[] naturalCoords, ArrayList<ElementNode> incidence) {
-		int numberOfNodes = incidence.size();
-		int problemDimension = element.getNode(0).getDofLables().getSize(); // Attention!!
-		// Taking
-		// problem
-		// dimension
-		// from
-		// number
-		// of
-		// dof
-		// lables
-		// in
-		// the
-		// first
-		// node
-		// from
-		// element!!
-		IMatrix cN = new IMatrix(numberOfNodes, problemDimension);
-		for (int i = 0; i < numberOfNodes; i++) {
-			if (problemDimension == 1) {
-				cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
-			} else if (problemDimension == 2) {
-				cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
-				cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
-			} else if (problemDimension == 3) {
-				cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
-				cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
-				cN.setElement(i, 2, incidence.get(i).getNode().getPoint().getZ());
-			}
-		}
+//		int numberOfNodes = incidence.size();
+//		int problemDimension = element.getGlobalCartesianNodalCoordsMatrix().getNumCol();
+		IMatrix cN = element.getCartesianNodalCoordsMatrix();//new IMatrix(numberOfNodes, problemDimension);
+//		for (int i = 0; i < numberOfNodes; i++) {
+//			if (problemDimension == 1) {
+//				cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+//			} else if (problemDimension == 2) {
+//				cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+//				cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
+//			} else if (problemDimension == 3) {
+//				cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+//				cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
+//				cN.setElement(i, 2, incidence.get(i).getNode().getPoint().getZ());
+//			}
+//		}
 
 		// IVector naturalCoordsInGlobalCoords =
 		// this.element.getCartesianPointCoords(naturalCoords);
@@ -2981,5 +3145,4 @@ public abstract class EquivalentNodalGeneralValue {
 	public void setElmValue(ElementValue elmValue) {
 		this.elmValue = elmValue;
 	}
-
 }

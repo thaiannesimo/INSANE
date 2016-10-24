@@ -86,4 +86,10 @@ public class GFemLine_1D extends Line_1D implements GFemAnalysisModel {
     return n;
   }
 
+@Override
+public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n) {
+	// TODO Auto-generated method stub
+	return null;
+}
+
 }

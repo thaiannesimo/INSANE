@@ -65,13 +65,10 @@
 				<xs:element minOccurs="0" ref="LocalSolverType"/>
 				<xs:element minOccurs="0" ref="GlobalLocalSolverType"/>
 				<xs:element minOccurs="0" ref="GlobalLocalIterations"/>
-				<xs:element minOccurs="0" ref="crackTipPoint"/>
-				<xs:element minOccurs="0" ref="numberOfElementLayers"/>
-				<xs:element minOccurs="0" ref="integralJpath"/>
-				<xs:element minOccurs="0" ref="elementsIntersectedByCrack"/>
-				<xs:element minOccurs="0" ref="crackDirectionAngle"/>
-				<xs:element minOccurs="0" ref="crackModes"/>
-				<xs:element minOccurs="0" ref="InteractIntegRadiusMultiplier"/>
+				<xs:element minOccurs="0" ref="GlobalLocalEnrichmentType"/>
+				<xs:element minOccurs="0" ref="SubLocalSolverType"/>
+				<xs:element minOccurs="0" ref="LocalEnrichedNodes"/>
+				<xs:element minOccurs="0" ref="SubLocalPath"/>
 			</xs:all>
 			<xs:attribute name="class" type="xs:NCName" use="required"/>
 		</xs:complexType>
@@ -209,13 +206,10 @@
 	<xs:element name="LocalSolverType" type="xs:string"/>
 	<xs:element name="GlobalLocalSolverType" type="xs:string"/>
 	<xs:element name="GlobalLocalIterations" type="xs:string"/>
-	<xs:element name="crackTipPoint" type="xs:string"/>
-	<xs:element name="numberOfElementLayers" type="xs:string"/>
-	<xs:element name="integralJpath" type="xs:string"/>
-	<xs:element name="elementsIntersectedByCrack" type="xs:string"/>
-	<xs:element name="crackDirectionAngle" type="xs:string"/>
-	<xs:element name="crackModes" type="xs:string"/>
-	<xs:element name="InteractIntegRadiusMultiplier" type="xs:string"/>
+	<xs:element name="GlobalLocalEnrichmentType" type="xs:string"/>
+	<xs:element name="SubLocalSolverType" type="xs:string"/>
+	<xs:element name="LocalEnrichedNodes" type="xs:string"/>
+	<xs:element name="SubLocalPath" type="xs:string"/>
 
 	<!-- ************************************************************************************************************************** -->	
 	<!-- XML Schema for Model -->
@@ -351,7 +345,6 @@
 	<xs:element name="Material">
 		<xs:complexType>
 			<xs:choice minOccurs="0" maxOccurs="unbounded">
-				<xs:element minOccurs="0" ref="Material"/>
 				<xs:element minOccurs="0" ref="Elasticity"/>
 				<xs:element minOccurs="0" ref="Elasticity2"/>
 				<xs:element minOccurs="0" ref="Elasticity11"/>
@@ -510,6 +503,7 @@
 				<xs:element minOccurs="0" ref="Conductivity"/>
                 <xs:element minOccurs="0" ref="SpecificHeat"/>
                 <xs:element minOccurs="0" ref="Emissivity"/>
+                <xs:element minOccurs="0" ref="FractureToughness"/>
 			</xs:choice>
 			<xs:attribute name="class" type="xs:NCName" use="required"/>
 			<xs:attribute name="label" type="xs:NCName" use="required"/>
@@ -644,7 +638,8 @@
 	<xs:element name="CONSTANT_S" type="xs:double"/>
 	<xs:element name="Conductivity" type="xs:double"/>
 	<xs:element name="SpecificHeat" type="xs:double"/>
-	<xs:element name="Emissivity" type="xs:double"/>	
+	<xs:element name="Emissivity" type="xs:double"/>
+	<xs:element name="FractureToughness" type="xs:double"/>	
 	
 	<xs:element name="ShearProperties">
 		<xs:complexType>
@@ -1306,15 +1301,57 @@
 				<xs:element maxOccurs="1" minOccurs="1" ref="FirstPoint"/>
 				<xs:element maxOccurs="1" minOccurs="1" ref="SecondPoint"/>
 				<xs:element maxOccurs="unbounded" minOccurs="0" ref="PathPoint"/>
+				<xs:element minOccurs="0" ref="numberOfElementLayers"/>
+				<xs:element minOccurs="0" ref="integralJpath"/>
+				<xs:element minOccurs="0" ref="elementsIntersectedByCrack"/>
+				<xs:element minOccurs="0" ref="fractureModes"/>
+				<xs:element minOccurs="0" ref="InteractIntegRadiusMultiplier"/>
+				<xs:element minOccurs="0" ref="SingleOrDoubleCrackTip"/>
+				<xs:element minOccurs="0" ref="crackIncrement"/>
 			</xs:sequence>
 			<xs:attribute name="class" type="xs:NCName" use="required"/>
 			<xs:attribute name="label" type="xs:string" use="required"/>
 		</xs:complexType>
 	</xs:element>
 
-	<xs:element name="FirstPoint" type="xs:string"/>
-	<xs:element name="SecondPoint" type="xs:string"/>
+	<xs:element name="FirstPoint">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element minOccurs="1" ref="coordinateFirst"/>
+				<xs:element minOccurs="0" ref="firstTheta0"/>
+				<xs:element minOccurs="0" ref="firstQ"/>
+				<xs:element minOccurs="0" ref="firstLambda"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	
+	<xs:element name="SecondPoint">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element minOccurs="1" ref="coordinateSecond"/>
+				<xs:element minOccurs="0" ref="secondTheta0"/>
+				<xs:element minOccurs="0" ref="secondQ"/>
+				<xs:element minOccurs="0" ref="secondLambda"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	
 	<xs:element name="PathPoint" type="xs:string"/>
+	<xs:element name="numberOfElementLayers" type="xs:string"/>
+	<xs:element name="integralJpath" type="xs:string"/>
+	<xs:element name="elementsIntersectedByCrack" type="xs:string"/>
+	<xs:element name="fractureModes" type="xs:string"/>
+	<xs:element name="InteractIntegRadiusMultiplier" type="xs:string"/>
+	<xs:element name="SingleOrDoubleCrackTip" type="xs:string"/>
+	<xs:element name="crackIncrement" type="xs:string"/>
+	<xs:element name="coordinateFirst" type="xs:string"/>
+	<xs:element name="firstTheta0" type="xs:string"/>
+	<xs:element name="firstQ" type="xs:string"/>
+	<xs:element name="firstLambda" type="xs:string"/>
+	<xs:element name="coordinateSecond" type="xs:string"/>
+	<xs:element name="secondTheta0" type="xs:string"/>
+	<xs:element name="secondQ" type="xs:string"/>
+	<xs:element name="secondLambda" type="xs:string"/>
 
 	<!-- ************************************************************************************************************************** -->
 	<!-- XML Schema for IS_WITH_CRACK_PROPAGATION -->
@@ -1323,12 +1360,14 @@
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element minOccurs="0" ref="OnlyOneCrack"/>
+				<xs:element minOccurs="0" ref="crackPropagationType"/>
 			</xs:sequence>
 			<xs:attribute name="boolean" type="xs:NCName" use="required"/>
 		</xs:complexType>
 	</xs:element>
 	
 	<xs:element name="OnlyOneCrack" type="xs:string"/>	
+	<xs:element name="crackPropagationType" type="xs:string"/>
 	
 	<!-- ************************************************************************************************************************** -->
 	<!-- XML Schema for NODE_LIST -->
@@ -1437,6 +1476,7 @@
 				<xs:element minOccurs="0" ref="ValuesInterpolationFrom"/>
 				<xs:element minOccurs="0" ref="GlobalElement"/>
 				<xs:element minOccurs="0" ref="BoundaryInformation"/>
+				<xs:element minOccurs="0" ref="SubGlobalElement"/>
 				<xs:element minOccurs="0" ref="ProblemDriver"/>
 				<xs:element minOccurs="0" ref="LayerList"/>
 				<xs:element minOccurs="0" ref="Angle"/>
@@ -1478,6 +1518,7 @@
 	<xs:element name="ValuesInterpolationFrom" type="xs:string"/>
 	<xs:element name="GlobalElement" type="xs:string"/>
 	<xs:element name="BoundaryInformation" type="xs:string"/>
+	<xs:element name="SubGlobalElement" type="xs:string"/>
 	
 	<xs:element name="ElementInternalValues">
 		<xs:complexType>

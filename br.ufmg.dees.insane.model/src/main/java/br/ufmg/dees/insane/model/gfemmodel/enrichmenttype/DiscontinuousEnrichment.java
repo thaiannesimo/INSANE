@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGFEM;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGFEM;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGFEM;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -41,8 +42,8 @@ import java.util.ArrayList;
 /**
  * A class representing an enrichment function of the discontinuity type.
  * 
- * @author Leandro Lopes, Roque Pitangueira
- * @since May 2015
+ * @author Leandro Lopes, Roque Pitangueira, Mohammad Malekan
+ * @since May 2015, last modified June 2016
  */
 public class DiscontinuousEnrichment extends EnrichmentType {
 	
@@ -50,7 +51,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 	private String label;
 	
 	/** The discontinuity represented by this discontinuous enrichment. */
-	private CrackGrowthByGFEM discontinuityCrack;
+	private LEFMcrackGrowthByGFEM discontinuityLEFM;
 	private DiscontinuityByGFEM discontinuity;
 	private String discontinuityType;
 
@@ -76,18 +77,61 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 				}
 				analysisPoint = currentNode.getPoint();
 			}
-		} else if (this.discontinuityType.equals("crackgrowthByGFEM")) {
-			//To have Discontinuity label only, without additional expression due to discontinuity type
+		} else if (this.discontinuityType.equals("LEFMcrackGrowthByGFEM")) {
+			//To have Discontinuity label only, without additional expression due to discontinuity type defined in LEFMcrackGrowthByGFEM class
 			String elemLabel = label.substring(0, label.length() - 8);
-			if (this.discontinuityCrack.getElemDiscontinuity().contains(element)) {
-				firstPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + CrackGrowthByGFEM.ELM_FIRST_POINT);
-				secondPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + CrackGrowthByGFEM.ELM_SECOND_POINT);
+			if (this.discontinuityLEFM.getElemDiscontinuity().contains(element)) {
+				firstPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + LEFMcrackGrowthByGFEM.ELM_FIRST_POINT);
+				//if there is ELM_SECOND_POINT, get and use this point. If not, use an extension of the ELM_SECOND_POINT_INTERNAL that connects
+				//to one of the element edges as the second point.
+//				if (element.getElementValues(elemLabel + "-" + LEFMcrackGrowthByGFEM.ELM_SECOND_POINT) != null) {
+					secondPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + LEFMcrackGrowthByGFEM.ELM_SECOND_POINT);
+//				} else if (element.getElementValues(elemLabel + "-" + LEFMcrackGrowthByGFEM.ELM_SECOND_POINT_INTERNAL) != null) {
+//					secondPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + LEFMcrackGrowthByGFEM.ELM_SECOND_POINT_INTERNAL);
+//					ArrayList<ElementLine> currentElementEdges = element.getShape().getLines(element.getIncidence());
+//					IPoint3d pIni = null;
+//					IPoint3d pFin = null;
+//					IPoint3d intersection;
+//					for (int j = 0; j < currentElementEdges.size(); j++) {
+//						pIni = currentElementEdges.get(j).getNodes().get(0);
+//						pFin = currentElementEdges.get(j).getNodes().get(currentElementEdges.get(j).getNodes().size() - 1);
+//						intersection = ComputationalGeometry.intersectionIncludingExtension(firstPoint, secondPoint, pIni, pFin);
+//						if (ComputationalGeometry.isPointInOrOnPolygon(intersection, element.getVertices())) {
+//							if (!intersection.equals(firstPoint) || !intersection.equals(secondPoint)) {
+//								secondPoint = intersection;
+//								break;
+//							}
+//						}
+//					}
+//				}
+				
 				analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());	
 			} else {
-				for (int i = 0; i < this.discontinuityCrack.getElemDiscontinuity().size(); i++) {
-					if (this.discontinuityCrack.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
-						firstPoint = (IPoint3d) this.discontinuityCrack.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + CrackGrowthByGFEM.ELM_FIRST_POINT);
-						secondPoint = (IPoint3d) this.discontinuityCrack.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + CrackGrowthByGFEM.ELM_SECOND_POINT);
+				for (int i = 0; i < this.discontinuityLEFM.getElemDiscontinuity().size(); i++) {
+					if (this.discontinuityLEFM.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
+						firstPoint = (IPoint3d) this.discontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + LEFMcrackGrowthByGFEM.ELM_FIRST_POINT);
+//						if (this.discontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + LEFMcrackGrowthByGFEM.ELM_SECOND_POINT) != null) {
+							secondPoint = (IPoint3d) this.discontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + LEFMcrackGrowthByGFEM.ELM_SECOND_POINT);
+//						} else if (this.discontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + LEFMcrackGrowthByGFEM.ELM_SECOND_POINT_INTERNAL) != null) {
+//							secondPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + LEFMcrackGrowthByGFEM.ELM_SECOND_POINT_INTERNAL);
+//							Element currentElem = this.discontinuityLEFM.getElemDiscontinuity().get(i);
+//							ArrayList<ElementLine> currentElementEdges = currentElem.getShape().getLines(currentElem.getIncidence());
+//							IPoint3d pIni = null;
+//							IPoint3d pFin = null;
+//							IPoint3d intersection;
+//							for (int j = 0; j < currentElementEdges.size(); j++) {
+//								pIni = currentElementEdges.get(j).getNodes().get(0);
+//								pFin = currentElementEdges.get(j).getNodes().get(currentElementEdges.get(j).getNodes().size() - 1);
+//								intersection = ComputationalGeometry.intersectionIncludingExtension(firstPoint, secondPoint, pIni, pFin);
+//								if (ComputationalGeometry.isPointInOrOnPolygon(intersection, currentElem.getVertices())) {
+//									if (!intersection.equals(firstPoint) || !intersection.equals(secondPoint)) {
+//										secondPoint = intersection;
+//										break;
+//									}
+//								}
+//							}
+//						}
+//						secondPoint = (IPoint3d) this.discontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + LEFMcrackGrowthByGFEM.ELM_SECOND_POINT);
 						break;
 					}
 				}
@@ -175,6 +219,28 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 
 		return generalZDerivedMult;		
 	}
+	
+	@Override
+	public String getLabel() {
+		return this.label;
+	}
+	
+	/**
+	 * @param discontinuity the discontinuity to set
+	 */
+	public void setDiscontinuity(LEFMcrackGrowthByGFEM discontinuity) {
+		this.discontinuityLEFM = discontinuity;
+		this.discontinuityType = "LEFMcrackGrowthByGFEM";
+		
+	}
+	
+	/**
+	 * @param discontinuity the discontinuity to set
+	 */
+	public void setDiscontinuity(DiscontinuityByGFEM discontinuity) {
+		this.discontinuity = discontinuity;
+		this.discontinuityType = "DiscontinuityByGFEM";
+	}
 
 	@Override
 	public ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
@@ -197,11 +263,6 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 	@Override
 	public void setLabel(String label) {
 		this.label = label;
-	}
-
-	@Override
-	public String getLabel() {
-		return this.label;
 	}
 
 	@Override
@@ -361,24 +422,6 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {	
 		// TODO Auto-generated method stub
 		return null;
-	}
-
-
-	/**
-	 * @param discontinuity the discontinuity to set
-	 */
-	public void setDiscontinuity(CrackGrowthByGFEM discontinuity) {
-		this.discontinuityCrack = discontinuity;
-		this.discontinuityType = "crackgrowthByGFEM";
-		
-	}
-	
-	/**
-	 * @param discontinuity the discontinuity to set
-	 */
-	public void setDiscontinuity(DiscontinuityByGFEM discontinuity) {
-		this.discontinuity = discontinuity;
-		this.discontinuityType = "DiscontinuityByGFEM";
 	}
 
 }

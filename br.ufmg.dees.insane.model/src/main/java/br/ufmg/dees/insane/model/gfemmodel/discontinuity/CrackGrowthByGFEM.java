@@ -155,10 +155,10 @@ public class CrackGrowthByGFEM {
 		this.theta0 = theta;
 		
 		this.enrichmentDiscontinuous.setLabel(label + "-discEnr");
-		this.enrichmentDiscontinuous.setDiscontinuity(this);
+//		this.enrichmentDiscontinuous.setDiscontinuity(this);
 		
 		this.enrichmentNearTipI.setLabel(label + "-nearTipIEnr");
-		this.enrichmentNearTipI.setDiscontinuity(this, this.getLastPoint(), this.q, this.lambda, this.theta0);
+//		this.enrichmentNearTipI.setDiscontinuity(this, this.getLastPoint(), this.q, this.lambda, this.theta0);
 //		int[] param = {1, 2};
 		ArrayList<Integer> parX = new ArrayList<Integer>();
 		ArrayList<Integer> parY = new ArrayList<Integer>();
@@ -170,7 +170,7 @@ public class CrackGrowthByGFEM {
 		parY.add(2);
 		parZ.add(0);
 		parZ.add(0);
-		this.enrichmentPoly.setDiscontinuity(this, parX, parY, parZ);
+//		this.enrichmentPoly.setDiscontinuity(this, parX, parY, parZ);
 		
 		this.buildNotch();
 	}
@@ -730,10 +730,10 @@ public class CrackGrowthByGFEM {
 		this.elements = model.getElementsList();
 		
 		this.enrichmentDiscontinuous.setLabel(label + "-discEnr");
-		this.enrichmentDiscontinuous.setDiscontinuity(this);
+//		this.enrichmentDiscontinuous.setDiscontinuity(this);
 		
 		this.enrichmentNearTipI.setLabel(label + "-nearTipIEnr");
-		this.enrichmentNearTipI.setDiscontinuity(this, this.getLastPoint(), this.q, this.lambda, this.theta0);
+//		this.enrichmentNearTipI.setDiscontinuity(this, this.getLastPoint(), this.q, this.lambda, this.theta0);
 //		int[] param = {1, 2};
 		ArrayList<Integer> parX = new ArrayList<Integer>();
 		ArrayList<Integer> parY = new ArrayList<Integer>();
@@ -745,7 +745,7 @@ public class CrackGrowthByGFEM {
 		parY.add(2);
 		parZ.add(0);
 		parZ.add(0);
-		this.enrichmentPoly.setDiscontinuity(this, parX, parY, parZ);
+//		this.enrichmentPoly.setDiscontinuity(this, parX, parY, parZ);
 		
 		this.buildCrack(element);
 	}

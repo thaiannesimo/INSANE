@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGFEM;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGFEM;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGFEM;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -61,7 +62,7 @@ import java.util.ListIterator;
 public class GFEMPhysicallyNonLinear extends GFemParametric {
 
 	private static final long serialVersionUID = 1L;
-
+	
 	@Override
 	public String getLabel() {
 		return "GFEMPhysicallyNonLinear";
@@ -103,6 +104,10 @@ public class GFEMPhysicallyNonLinear extends GFemParametric {
 			finalStiffnessMatrix.add(matrixT);
 		}
 		
+//		if(e.getLabel().equals("E93")) {
+//			System.out.println("Test");
+//		}
+		
 		ArrayList<String> keys = new ArrayList<String>();
 		keys.addAll(((GFemElement) e).getCracksIntegrationPoints().keySet());
 		for (int i = 0; i < keys.size(); i++) {
@@ -111,9 +116,9 @@ public class GFEMPhysicallyNonLinear extends GFemParametric {
 			if (((GFemElement) e).getDiscontinuityType().equals("DiscontinuityByGFEM")) {
 				pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
 				pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
-			} else if (((GFemElement) e).getDiscontinuityType().equals("crackgrowthByGFEM")) {
-				pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + CrackGrowthByGFEM.ELM_FIRST_POINT);
-				pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + CrackGrowthByGFEM.ELM_SECOND_POINT);
+			} else if (((GFemElement) e).getDiscontinuityType().equals("LEFMcrackGrowthByGFEM")) {
+				pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + LEFMcrackGrowthByGFEM.ELM_FIRST_POINT);
+				pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + LEFMcrackGrowthByGFEM.ELM_SECOND_POINT);
 			}
 			IVector crackOrientation = new IVector(new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
 			double scale = 1.0 / crackOrientation.norm();
@@ -145,7 +150,8 @@ public class GFEMPhysicallyNonLinear extends GFemParametric {
 				IMatrix tGlobal = lt.mul2(tLocal).mul2(l);
 				
 				IMatrix localDerivates = ((EnrichedShape) e.getShape()).getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-				IVector shapeFunction = ((EnrichedShape) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+				IVector origShape = ((EnrichedShape) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+				IMatrix shapeFunction = ((EnrichedShape) e.getShape()).getShapeFunction(naturalCoords, e);
 				IMatrix n = e.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cartesianNodalCoordsMatrix);
 				
 				IMatrix nCrack = new IMatrix(n.getNumRow(), numberOfDegreesOfFreedom);
@@ -155,10 +161,17 @@ public class GFEMPhysicallyNonLinear extends GFemParametric {
 				for (int j = 0; j < e.getIncidence().size(); j++) {
 					dofLabels = e.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
 					int m = 0;
-					for (int k = 0; k < dofLabels.getSize(); k++) {	
-						if (dofLabels.getStringPointValue(k).contains("-" + keys.get(i) + "-")) {							
-							nCrack.setColumn(column, n.getColumn(dominion * j + m));
-							m++;
+					for (int k = 0; k < dofLabels.getSize(); k++) {
+						if (((GFemElement) e).getDiscontinuityType().equals("DiscontinuityByGFEM")) {
+							if (dofLabels.getStringPointValue(k).contains("-" + keys.get(i) + "-")) {							
+								nCrack.setColumn(column, n.getColumn(dominion * j + m));
+								m++;
+							}
+						} else if (((GFemElement) e).getDiscontinuityType().equals("LEFMcrackGrowthByGFEM")) {
+							if (dofLabels.getStringPointValue(k).contains(keys.get(i) + "-")) {							
+								nCrack.setColumn(column, n.getColumn(dominion * j + m));
+								m++;
+							}
 						}
 						column++;
 					}	
@@ -169,7 +182,7 @@ public class GFEMPhysicallyNonLinear extends GFemParametric {
 				k1.mulTransposeLeft(nCrack, tGlobal);
 				stiffnessMatrix.mul(k1, nCrack);
 				double weight = degeneration.getRepresentation().getWeight(); // Computes the Jacobian transformation (detJ).
-				double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+				double integrationFactor = analysisModel.getIntegrationFactor(origShape, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
 				stiffnessMatrix.setScale(weight * integrationFactor);
 				finalStiffnessMatrix.add(stiffnessMatrix);
 			}	

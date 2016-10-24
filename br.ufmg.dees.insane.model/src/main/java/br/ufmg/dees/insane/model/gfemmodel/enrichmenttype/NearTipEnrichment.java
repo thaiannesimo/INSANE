@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGFEM;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGFEM;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -46,12 +47,11 @@ import java.util.ArrayList;
  */
 public class NearTipEnrichment extends EnrichmentType {
 	
-	private CrackGrowthByGFEM crackgrowthByGFEM;
 	private String label;
 	private ArrayList<Double> initialPoint = new ArrayList<Double>();
 	private double theta0; // distance between direction of the crack (in the
 	// way of crack growing) and cartesian coordinate x
-	// --> more information see pag 170 Finite Element Analysis B. Szabo and I. Babuska 1991
+	// --> more information see page 170 Finite Element Analysis B. Szabo and I. Babuska 1991
 
 	/** {@inheritDoc} */
 	public String getLabel() {
@@ -61,6 +61,27 @@ public class NearTipEnrichment extends EnrichmentType {
 	/** {@inheritDoc} */
 	public void setLabel(String label) {
 		this.label = label;
+	}
+	
+	public void setDiscontinuity(LEFMcrackGrowthByGFEM crackGrowthByGFEM, IPoint3d initialPoint, double theta) {
+		for (int i = 0; i < initialPoint.getCoords().length; i++) {
+			this.initialPoint.add(i, initialPoint.getCoords()[i]);
+		}
+		this.setTheta0(theta);
+	}
+	
+	/**
+	 * @return theta0
+	 */
+	public double getTheta0() {
+		return theta0;
+	}
+
+	/**
+	 * @param theta0 theta0
+	 */
+	public void setTheta0(double theta0) {
+		this.theta0 = theta0;
 	}
 
 	@Override
@@ -455,21 +476,6 @@ public class NearTipEnrichment extends EnrichmentType {
 
 		return geoProp;
 	}
-
-	/**
-	 * @return theta0
-	 */
-	public double getTheta0() {
-		return theta0;
-	}
-
-	/**
-	 * @param theta0 theta0
-	 */
-	public void setTheta0(double theta0) {
-		this.theta0 = theta0;
-	}
-
 	/**
 	 * @return initialPoint
 	 */
@@ -483,14 +489,6 @@ public class NearTipEnrichment extends EnrichmentType {
 	public void setInitialPoint(ArrayList<Double> initialPoint) {
 		this.initialPoint = initialPoint;
 	}
-	
-	public void setDiscontinuity(CrackGrowthByGFEM crackgrowthByGFEM, IPoint3d initialPoint) {
-		this.crackgrowthByGFEM = crackgrowthByGFEM;
-		for (int i = 0; i < initialPoint.getCoords().length; i++) {
-			this.initialPoint.add(i, initialPoint.getCoords()[i]);
-		}
-	}
-
 	
 	@Override
 	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,

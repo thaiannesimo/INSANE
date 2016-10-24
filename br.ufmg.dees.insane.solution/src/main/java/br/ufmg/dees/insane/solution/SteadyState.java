@@ -55,6 +55,9 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.computeInteractionIntegral;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.stressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -72,6 +75,7 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
 
@@ -224,18 +228,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
       }
 
       endTime = System.currentTimeMillis();
-      System.out.println("Solver type: " + solverName + " took " + (endTime - startTime) + "ms");
-      // System.out.println("Condition number is: " + cuu.cond2norm());
-      // if (!(cuu instanceof SparseMatrix) && !(cuu instanceof SkylineMatrix))
-      // {
-      // IConsole.println("\nCondition number is: " + cuu.normInf() *
-      // cuu.inverse().normInf());
-      // }
-      // if (cuu instanceof SparseMatrix) {
-      // IConsole.println("Umfpack condition number estimate is: " +
-      // ((SparseMatrix) cuu).getConditionNumber());
-      // }
-      IVector xuEn = sel.getXVector();
+      System.out.println("\nSolver type: " + solverName + " took " + (endTime - startTime) + "ms");
+//      IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
 
       // TEMPORARY. It will be discarded after October 2016. // rps
@@ -259,49 +253,74 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       assembler.setNu(sel.getBVector());
       assembler.setXp();
-      assembler.update();
+//      assembler.update();
 
-      // IVector desl = assembler.getX();
-      // IVector forc = assembler.getE();
-      // double strainEnergy = (desl.dot(forc)) / 2;
-      // System.out.println("Strain Energy = " + strainEnergy);
-
-      if (this.assembler.getModel() instanceof GFemModel
-          || this.assembler.getModel() instanceof MfreeModel) {
-        IVector desl = null;
-        IVector desl1 = null;
-        if (this.assembler.getModel() instanceof HpCloudModel) {
-          desl = xuEn;
-          IConsole.println("Displacement parameter = [" + xuEn + "]");
-          // System.out.println("Displacement parameter = [" + xuEn + "]");
-          desl1 = assembler.getX();
-          IConsole.println("Displacement = [" + desl1 + "]");
-          // System.out.println("Displacement = [" + desl1 + "]");
-        } else {
-          desl = assembler.getX();
-          // IConsole.println("Displacement = [" + desl + "]");
-          // System.out.println("Displacement = [" + desl + "]");
-        }
-        IVector forc = assembler.getE();
-        IConsole.println("Force = [" + forc + "]");
-        // System.out.println("Force = [" + forc + "]");
-
-        forc.add(assembler.getN());
-        double strainEnergy = (desl.dot(forc)) / 2;
-        int nGL = forc.getSize();
-        System.out.println("Strain Energy = " + strainEnergy);
-        System.out.println("Degrees of freedom = " + nGL);
-        // System.out.println(" Strain Energy = " + strainEnergy);
-        // System.out.println("Degrees of freedom = " + nGL);
-      }
+      IVector desl = assembler.getX();
+      IVector forc = assembler.getE();
+      double strainEnergy = (desl.dot(forc)) / 2;
+      System.out.println("Strain Energy = " + strainEnergy);
+       
+      computeInteractionIntegral interacIntegral;
+      double thetaCrack = 0.0;//3.14159265359;
+      IPoint3d crackTipPoint = new IPoint3d(5.0, 5.0, 0.0);
+      double integRadius = 2.0;
+      int[] fractureModes = {1, 2};
+      interacIntegral = new computeInteractionIntegral(crackTipPoint, thetaCrack, integRadius, fractureModes, this.assembler.getModel());
+      System.out.println("mode I SIF = " + interacIntegral.getInteractionIntegralPlate().get(0));
+      System.out.println("mode II SIF = " + interacIntegral.getInteractionIntegralPlate().get(1));
+//      System.out.println("mode III SIF = " + interacIntegral.getInteractionIntegralPlate().get(2));
+      
+      stressMethod stressMeth;
+      ArrayList<Element> listOfCrackTipElements = new ArrayList<Element>();
+      listOfCrackTipElements.add(assembler.getModel().getElement("E1295"));
+      listOfCrackTipElements.add(assembler.getModel().getElement("E1438"));
+      stressMeth = new stressMethod(crackTipPoint, thetaCrack, listOfCrackTipElements, this.assembler.getModel(), 0, 0.5);
+      System.out.println("modeI SIF is, stress method " + stressMeth.getKiPlate());
+      System.out.println("modeII SIF is, stress method " + stressMeth.getKiiPlate());
+//      System.out.println("modeIII SIF is, stress method " + stressMeth.getKiiiPlate());
+      
+        System.out.println("\n\nGlobal stresses\n================");
+		GFemElement eGlobal = ((GFemElement) assembler.getModel().getElement("E1431"));
+		
+		double[] b = {5.2, 20, 0};
+		double[] a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+		IVector abc = eGlobal.getPointDualInternalVariables(a);
+		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+		b[0] = 5.15;
+		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+		abc = eGlobal.getPointDualInternalVariables(a);
+		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+		b[0] = 5.05;
+		eGlobal = ((GFemElement) assembler.getModel().getElement("E1438"));
+		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+		abc = eGlobal.getPointDualInternalVariables(a);
+		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+		b[0] = 5.02;
+		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+		abc = eGlobal.getPointDualInternalVariables(a);
+		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+		b[0] = 5.01;
+		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+		abc = eGlobal.getPointDualInternalVariables(a);
+		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+		b[0] = 5.005;
+		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+		abc = eGlobal.getPointDualInternalVariables(a);
+		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+		b[0] = 5.001;
+		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+		abc = eGlobal.getPointDualInternalVariables(a);
+		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+		b[0] = 5.0005;
+		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+		abc = eGlobal.getPointDualInternalVariables(a);
+		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+		b[0] = 5.0001;
+		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+		abc = eGlobal.getPointDualInternalVariables(a);
+		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
 
     } else {
-      // Iterator<LoadCombination> it =
-      // this.assembler.getModel().getLoadCombinationsList().iterator();
-      // while (it.hasNext()) {
-      // assembler.initLoading();
-      // System.out.println("Solving for Load Combination " +
-      // loadCombination.getLabel());
 
       assembler.addLoading(loadCombination);
 

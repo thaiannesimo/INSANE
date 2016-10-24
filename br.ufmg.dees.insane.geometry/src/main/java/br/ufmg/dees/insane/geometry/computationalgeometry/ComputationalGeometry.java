@@ -922,4 +922,307 @@ public final class ComputationalGeometry {
 		}
 	}
 	
+	public static boolean isTwoLineParallel(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
+		double x1 = pInitialL1.getX(), x2 = pFinalL1.getX(), x3 = pInitialL2.getX(), x4 = pFinalL2.getX();
+		double y1 = pInitialL1.getX(), y2 = pFinalL1.getX(), y3 = pInitialL2.getX(), y4 = pFinalL2.getX();
+		
+		double d = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+		if (d == 0) {
+			return true;
+		}
+		
+		return false;
+	}
+	
+	/**
+	 * Returns the intersection point between the straight line defined by pInitialL1 and pFinalL1 and the straight line defined by pInitialL2 and pFinalL2, 
+	 * including if one of the points is on the other line.
+	 * Note: Applicable to straight lines in the xy plane.
+	 * @param pInitialL1 The initial point of the straight line L1
+	 * @param pFinalL1 The final point of the straight line L1
+	 * @param pInitialL2 The initial point of the straight line L2
+	 * @param pFinalL2 The final point of the straight line L2
+	 * @return The intersection point between the straight line defined by pInitialL1 and pFinalL1 and the straight line defined by pInitialL2 and pFinalL2, 
+	 */
+	public static IPoint3d intersectionOnEdge(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
+		double x1 = pInitialL1.getX(), x2 = pFinalL1.getX(), x3 = pInitialL2.getX(), x4 = pFinalL2.getX();
+		double y1 = pInitialL1.getY(), y2 = pFinalL1.getY(), y3 = pInitialL2.getY(), y4 = pFinalL2.getY();
+		
+		double d = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+		if (d == 0) {
+			return null;
+		}
+		
+//		double xi = ((x3 - x4) * (x1*y2 - y1*x2) - (x1 - x2) * (x3*y4 - y3*x4)) / d;
+//		double yi = ((y3 - y4) * (x1*y2 - y1*x2) - (y1 - y2) * (x3*y4 - y3*x4)) / d;
+//		
+////		if ((xi >= 0.0d) && (xi <= 1.0d) && (yi >= 0.0d) && (yi <= 1.0d)) {
+//			return (new IPoint3d(xi, yi));
+//		}
+//		
+//		return null;
+		
+		double det1And2 = det(x1, y1, x2, y2);
+		double det3And4 = det(x3, y3, x4, y4);
+		double x1LessX2 = x1 - x2;
+		double y1LessY2 = y1 - y2;
+		double x3LessX4 = x3 - x4;
+		double y3LessY4 = y3 - y4;
+		double det1Less2And3Less4 = det(x1LessX2, y1LessY2, x3LessX4, y3LessY4);
+		
+		double x = (det(det1And2, x1LessX2, det3And4, x3LessX4) /
+		            det1Less2And3Less4);
+		double y = (det(det1And2, y1LessY2, det3And4, y3LessY4) /
+		            det1Less2And3Less4);
+		
+		return new IPoint3d(x, y);
+	}
+	
+	protected static double det(double a, double b, double c, double d) {
+		return a * d - b * c;
+	}
+	
+	/**
+	 * Returns the intersection point between the straight line defined by pInitialL1 and pFinalL1 and the straight line defined by pInitialL2 and pFinalL2, 
+	 * including if one of the points is on the other line.
+	 * Note: Applicable to straight lines in the xy plane.
+	 * @param pInitialL1 The initial point of the straight line L1
+	 * @param pFinalL1 The final point of the straight line L1
+	 * @param pInitialL2 The initial point of the straight line L2
+	 * @param pFinalL2 The final point of the straight line L2
+	 * @return The intersection point between the straight line defined by pInitialL1 and pFinalL1 and the straight line defined by pInitialL2 and pFinalL2, 
+	 */
+	public static boolean intersectionEdge(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
+		double x1 = pInitialL1.getX(), x2 = pFinalL1.getX(), x3 = pInitialL2.getX(), x4 = pFinalL2.getX();
+		double y1 = pInitialL1.getY(), y2 = pFinalL1.getY(), y3 = pInitialL2.getY(), y4 = pFinalL2.getY();
+		
+		double denom = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+		if (denom == 0.0f) {
+			return false;
+		}
+		
+		double xi = ((x3 - x4) * (x1*y2 - y1*x2) - (x1 - x2) * (x3*y4 - y3*x4)) / denom;
+		double yi = ((y3 - y4) * (x1*y2 - y1*x2) - (y1 - y2) * (x3*y4 - y3*x4)) / denom;
+
+		return ((xi >= 0.0d) && (xi <= 1.0d) && (yi >= 0.0d) && (yi <= 1.0d));
+	}
+	
+	// Following code are stolen from: http://www.geeksforgeeks.org/check-if-two-given-line-segments-intersect/
+	/**
+	 * Given three colinear points p, q, r, the function checks if point q lies on line segment 'pr'
+	 * @param p
+	 * @param q
+	 * @param r
+	 * @return boolean
+	 */
+//	public static boolean isOnSegment(IPoint3d p, IPoint3d q, IPoint3d r) {
+//	    if (q.getX() <= Math.max(p.getX(), r.getX()) && q.getX() >= Math.min(p.getX(), r.getX()) &&
+//	        q.getY() <= Math.max(p.getY(), r.getY()) && q.getY() >= Math.min(p.getY(), r.getY())) {
+//	    	return true;
+//	    }
+//	    return false;
+//	}
+	
+	/**
+	 * To find orientation of ordered triplet (p, q, r). The function returns following values
+	 * 0 --> p, q and r are colinear
+	 * 1 --> Clockwise
+	 * 2 --> Counterclockwise
+	 * @param p
+	 * @param q
+	 * @param r
+	 * @return orientation angle
+	 * Borrowed from https://github.com/genekogan/ofxPointInPolyline/blob/master/src/ofxPointInPolyline.cpp
+	 */
+	public static int orientation(IPoint3d p, IPoint3d q, IPoint3d r) {
+//	   int val = (int) ((q.getY() - p.getY()) * (r.getX() - q.getX()) - (q.getX() - p.getX()) * (r.getY() - q.getY()));
+	   double val = Math.signum((q.getX() - p.getX()) * (r.getY() - p.getY()) - (q.getY() - p.getY()) * (r.getX() - p.getX()));
+	    if (val == 0){
+	    	return 0;  // colinear
+	    } else if (val > 0) {
+	    	return 1; //clockwise
+	    } else {
+	    	return 2; //counterclock wise
+	    }
+	}
+	
+	/**
+	 * The main function that returns true if line segment 'p1q1' and 'p2q2' intersect.
+	 * @param p1
+	 * @param q1
+	 * @param p2
+	 * @param q2
+	 * @return boolean
+	 */ 
+	public static boolean intersects1(IPoint3d p1, IPoint3d q1, IPoint3d p2, IPoint3d q2)	{
+	    // Find the four orientations needed for general and special cases
+	    int o1 = orientation(p1, q1, p2);
+	    int o2 = orientation(p1, q1, q2);
+	    int o3 = orientation(p2, q2, p1);
+	    int o4 = orientation(p2, q2, q1);
+	 
+	    // General case
+	    if (o1 != o2 && o3 != o4) {
+	        return true;
+	    }
+	 
+	    // Special Cases
+	    // p1, q1 and p2 are colinear and p2 lies on segment p1q1
+	    if (o1 == 0 && isPointOnStraightLine(p2, p1, q1)) {
+	    	return true;
+	    }
+	 
+	    // p1, q1 and q2 are colinear and q2 lies on segment p1q1
+	    if (o2 == 0 && isPointOnStraightLine(q2, p1, q1)) {
+	    	return true;
+	    }
+	 
+	    // p2, q2 and p1 are colinear and p1 lies on segment p2q2
+	    if (o3 == 0 && isPointOnStraightLine(p1, p2, q2)) {
+	    	return true;
+	    }
+	 
+	     // p2, q2 and q1 are colinear and q1 lies on segment p2q2
+	    if (o4 == 0 && isPointOnStraightLine(q1, p2, q2)) {
+	    	return true;
+	    }
+	 
+	    return false; // Doesn't fall in any of the above cases
+	}
+	
+	public static boolean linesIntersect(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
+		double x1 = pInitialL1.getX(), x2 = pFinalL1.getX(), x3 = pInitialL2.getX(), x4 = pFinalL2.getX();
+		double y1 = pInitialL1.getY(), y2 = pFinalL1.getY(), y3 = pInitialL2.getY(), y4 = pFinalL2.getY();
+	      // Return false if either of the lines have zero length
+	      if (x1 == x2 && y1 == y2 ||
+	            x3 == x4 && y3 == y4){
+	         return false;
+	      }
+	      // Fastest method, based on Franklin Antonio's "Faster Line Segment Intersection" topic "in Graphics Gems III" book (http://www.graphicsgems.org/)
+	      double ax = x2-x1;
+	      double ay = y2-y1;
+	      double bx = x3-x4;
+	      double by = y3-y4;
+	      double cx = x1-x3;
+	      double cy = y1-y3;
+
+	      double alphaNumerator = by*cx - bx*cy;
+	      double commonDenominator = ay*bx - ax*by;
+	      if (commonDenominator > 0){
+	         if (alphaNumerator < 0 || alphaNumerator > commonDenominator){
+	            return false;
+	         }
+	      }else if (commonDenominator < 0){
+	         if (alphaNumerator > 0 || alphaNumerator < commonDenominator){
+	            return false;
+	         }
+	      }
+	      double betaNumerator = ax*cy - ay*cx;
+	      if (commonDenominator > 0){
+	         if (betaNumerator < 0 || betaNumerator > commonDenominator){
+	            return false;
+	         }
+	      }else if (commonDenominator < 0){
+	         if (betaNumerator > 0 || betaNumerator < commonDenominator){
+	            return false;
+	         }
+	      }
+	      if (commonDenominator == 0){
+	         // This code wasn't in Franklin Antonio's method. It was added by Keith Woodward.
+	         // The lines are parallel.
+	         // Check if they're collinear.
+	         double y3LessY1 = y3-y1;
+	         double collinearityTestForP3 = x1*(y2-y3) + x2*(y3LessY1) + x3*(y1-y2);   // see http://mathworld.wolfram.com/Collinear.html
+	         // If p3 is collinear with p1 and p2 then p4 will also be collinear, since p1-p2 is parallel with p3-p4
+	         if (collinearityTestForP3 == 0){
+	            // The lines are collinear. Now check if they overlap.
+	            if (x1 >= x3 && x1 <= x4 || x1 <= x3 && x1 >= x4 ||
+	                  x2 >= x3 && x2 <= x4 || x2 <= x3 && x2 >= x4 ||
+	                  x3 >= x1 && x3 <= x2 || x3 <= x1 && x3 >= x2){
+	               if (y1 >= y3 && y1 <= y4 || y1 <= y3 && y1 >= y4 ||
+	                     y2 >= y3 && y2 <= y4 || y2 <= y3 && y2 >= y4 ||
+	                     y3 >= y1 && y3 <= y2 || y3 <= y1 && y3 >= y2){
+	                  return true;
+	               }
+	            }
+	         }
+	         return false;
+	      }
+	      return true;
+	   }
+	
+	/**
+	 * compute the distance from AB to P.
+	 * @param pointA
+	 * @param pointB
+	 * @param pointP
+	 * @param isSegment
+	 * @return the distance
+	 * borrowed from http://www.ahristov.com/tutorial/geometry-games/point-line-distance.html
+	 */
+	public static double PointToLineDistance(IPoint3d pointA, IPoint3d pointB, IPoint3d pointP) {
+		double normalLength = Math.sqrt((pointB.getX() - pointA.getX()) * (pointB.getX() - pointA.getX()) + 
+				(pointB.getY() - pointA.getY()) * (pointB.getY() - pointA.getY()));
+	    return Math.abs((pointP.getX()-pointA.getX())*(pointB.getY()-pointA.getY())-(pointP.getY()-pointA.getY())*(pointB.getX()-pointA.getX()))/normalLength;
+	}
+	
+	/**
+	 * calculate line equation between two points.
+	 * @param pointA
+	 * @param pointB
+	 * @return slope, and b, y-intercept of the line
+	 */
+	public static ArrayList<Double> getLineEquation(IPoint3d pointA, IPoint3d pointB) {
+		ArrayList<Double> lineEqParameters = new ArrayList<Double>();
+		double slope = (pointB.getY() - pointA.getY()) / (pointB.getX() - pointA.getX());
+		double b = pointB.getY() - slope * pointB.getX();
+		
+		lineEqParameters.add(slope);
+		lineEqParameters.add(b);
+		return lineEqParameters;
+	}
+	
+	/**
+	 * check if a point p is on the left side, right side or on the line. It's based on cross product of two vectors.
+	 * 0: over the line,  1:  left side,   2: right side
+	 * @param pointA
+	 * @param pointB
+	 * @param pointP
+	 * @return int
+	 */
+	public static int isLeftRightOrOverLine(IPoint3d pointA, IPoint3d pointB, IPoint3d pointP) {
+	    int ans = 0;
+	    if(((pointB.getX() - pointA.getX()) * (pointP.getY() - pointA.getY()) - (pointB.getY() - pointA.getY())*(pointP.getX() - pointA.getX())) > 0)
+	    	ans = 1;
+	    if(((pointB.getX() - pointA.getX()) * (pointP.getY() - pointA.getY()) - (pointB.getY() - pointA.getY())*(pointP.getX() - pointA.getX())) < 0)
+	    	ans = 2;
+	    if(((pointB.getX() - pointA.getX()) * (pointP.getY() - pointA.getY()) - (pointB.getY() - pointA.getY())*(pointP.getX() - pointA.getX())) == 0)
+	    	ans = 0;
+	    
+		return ans;
+	}
+	
+	/**
+	 * check if a point p is below, on or above of a line or not.
+	 * 0: over the line, 1: below the line,  2: above the line
+	 * @param pointA
+	 * @param pointB
+	 * @param pointP
+	 * @return int
+	 */
+	public static int isBelowOrAboveLine(IPoint3d pointA, IPoint3d pointB, IPoint3d pointP) {
+		int isBelow = 0;
+		ArrayList<Double> lineEqParameters = getLineEquation(pointA, pointB);
+		if(pointP.getY() > (lineEqParameters.get(0) * pointP.getX() + lineEqParameters.get(1)))
+			isBelow = 1;
+		
+		if(pointP.getY() < (lineEqParameters.get(0) * pointP.getX() + lineEqParameters.get(1)))
+			isBelow = 2;
+		
+		if(pointP.getY() == (lineEqParameters.get(0) * pointP.getX() + lineEqParameters.get(1)))
+			isBelow = 0;
+		
+		return isBelow;
+	}
+	
 } // end of this class
