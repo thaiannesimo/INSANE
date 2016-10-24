@@ -159,18 +159,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public void execute() throws Exception {
-		computeInteractionIntegral interacIntegral;
-		double thetaCrack = 0.0;//3.14159265359;
-		this.crackTipPoint = new IPoint3d(5.0, 20, 0.0);
-		double integRadius = 2.0;
-		int[] fractureModes = {1, 2};
-		
-		stressMethod stressMeth;
-		ArrayList<Element> listOfCrackTipElements = new ArrayList<Element>();
-		listOfCrackTipElements.add(globalAssembler.getModel().getElement("F312"));
-		listOfCrackTipElements.add(globalAssembler.getModel().getElement("F313"));
-		
+	public void execute() throws Exception {		
 		//solving global problem
 		if (globalAssembler.getSizeOfXu() != 0) {
 			System.out.println("\nSolving Global, 1st step");
@@ -194,7 +183,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			sel.addToBVector(this.getCupXp());
 			IMatrix cuu = globalAssembler.getCuu();
 			sel.setAMatrix(cuu);
-//			solverType = 4;
 			
 			// Choice of the solver:
 			long startTime = System.currentTimeMillis();
@@ -210,12 +198,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			} else if (this.GlobalSolverType == 4) { // Babuska Method
 				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
 
-			}  else if (this.getGlobalSolverType() == 200) { // SuiteSparse
+			}  else if (this.GlobalSolverType == 200) { // SuiteSparse
 				double[] w = new double[sel.getBVector().getSize()];
 				w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
 				sel.setXVector(new IVector(w));
 
-			} else if (this.getGlobalSolverType() == 201) { // SuiteSparse
+			} else if (this.GlobalSolverType == 201) { // SuiteSparse
 				double[] w = new double[sel.getBVector().getSize()];
 				w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
 				sel.setXVector(new IVector(w));
@@ -226,7 +214,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			System.out.println("\nSolver took:  " + (endTime - startTime) + "ms");
 			
 			globalAssembler.setXu(sel.getXVector());
-//			System.out.println("Displacement, 1st step:\n" + sel.getXVector());
 			
 			sel.setAMatrix(globalAssembler.getCpu());
 			sel.setXVector(globalAssembler.getXu());
@@ -239,51 +226,11 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			globalAssembler.setNu(sel.getBVector());
 			globalAssembler.setXp();
 			globalAssembler.update();
-//			
+			
 			IVector desl = globalAssembler.getXu();
 			IVector forc = globalAssembler.getFp();
 			double strainEnergy = (desl.dot(forc)) / 2;
 			System.out.println("Strain Energy, 1st step = " + strainEnergy + "\n");
-			
-			interacIntegral = new computeInteractionIntegral(crackTipPoint, thetaCrack, integRadius, fractureModes, this.globalAssembler.getModel());
-//			System.out.println("mode I SIF, 1st step = " + interacIntegral.getInteractionIntegral().get(0));
-//			System.out.println("mode II SIF, 1st step = " + interacIntegral.getInteractionIntegral().get(1));
-			System.out.println("mode I SIF, 1st step = " + interacIntegral.getInteractionIntegralPlate().get(0));
-			System.out.println("mode II SIF, 1st step = " + interacIntegral.getInteractionIntegralPlate().get(1));
-			
-			stressMeth = new stressMethod(crackTipPoint, thetaCrack, listOfCrackTipElements, this.globalAssembler.getModel(), 0, 1.0);
-//			System.out.println("modeI SIF is, stress method " + stressMeth.getKI());
-//			System.out.println("modeII SIF is, stress method " + stressMeth.getKII());
-			System.out.println("modeI SIF is, stress method " + stressMeth.getKiPlate());
-			System.out.println("modeII SIF is, stress method " + stressMeth.getKiiPlate());
-			
-//			System.out.println("\nGlobal displacements, 1st step\n==============================");
-////			GFemElement eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F16"));
-//			GFemElement eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F63"));
-//			
-//			double[] b = {3.75, 5, 0};
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, eGlobal));
-//			b[0] = 4.0;
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, eGlobal));
-//			b[0] = 4.5;
-////			eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F64"));
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, eGlobal));
-//			b[0] = 4.75;
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, eGlobal));
-//			b[0] = 4.85;
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, eGlobal));
-//			b[0] = 4.9;
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, eGlobal));
-//			b[0] = 4.95;
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, eGlobal));
-//			b[0] = 4.97;
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, eGlobal));
-//			b[0] = 4.98;
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, eGlobal));
-//			b[0] = 4.99;
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, eGlobal));
-//			b[0] = 5.0;
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, eGlobal));
 			
 		} else {
 			Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
@@ -309,17 +256,17 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 		for (int glIter = 0; glIter < this.getGlobalLocalIterations(); glIter++) {
 			this.iterNumber = glIter + 1;
 			System.out.println("\n---------------------------------------------");
-			System.out.println("----   Global-Local iteration number " + this.iterNumber + "   ----");
+			System.out.println("----  Global-Local iteration number " + String.format("%02d", this.iterNumber) + "   ----");
 			System.out.println("---------------------------------------------");
 			
-//			if (this.iterNumber > 1) {
-//				ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
-//				fatherInfo = this.getFatherInfo();
-////				this.setLocalInGlobal(fatherInfo);
-////				this.removeLocalInGlobal(fatherInfo);
-////				this.eraseGFemGlobalDofs();
-//				this.setStepGLForFather(fatherInfo);
-//			}
+			if (this.iterNumber > 1) {
+				ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
+				fatherInfo = this.getFatherInfo();
+//				this.setLocalInGlobal(fatherInfo);
+//				this.removeLocalInGlobal(fatherInfo);
+//				this.eraseGFemGlobalDofs();
+				this.setStepGLForFather(fatherInfo);
+			}
 			
 			for (int j = 0; j < localAssemblerList.size(); j++) {
 				int locNum = j + 1;
@@ -373,7 +320,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 					sel.addToBVector(this.getLocalCupXp());
 					IMatrix cuu = localAssembler.getCuu();
 					sel.setAMatrix(cuu);
-	//				solverType = 4;
 					
 					// Choice of the solver:
 					if (this.LocalSolverType == 1) { // Cholesky method
@@ -388,12 +334,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 					} else if (this.LocalSolverType == 4) { // Babuska Method
 						sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
 	
-					} else if (this.getLocalSolverType() == 200) { // SuiteSparse
+					} else if (this.LocalSolverType == 200) { // SuiteSparse
 						double[] w = new double[sel.getBVector().getSize()];
 						w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
 						sel.setXVector(new IVector(w));
 	
-					} else if (this.getLocalSolverType() == 201) { // SuiteSparse
+					} else if (this.LocalSolverType == 201) { // SuiteSparse
 						double[] w = new double[sel.getBVector().getSize()];
 						w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
 						sel.setXVector(new IVector(w));
@@ -402,7 +348,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 					}
 	
 					localAssembler.setXu(sel.getXVector());
-	//				System.out.println("Displacement, 2nd step:\n" + sel.getXVector());
 					
 					sel.setAMatrix(localAssembler.getCpu());
 					sel.setXVector(localAssembler.getXu());
@@ -416,150 +361,11 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 					localAssembler.setXp();
 					localAssembler.update();
 					
-	//				if (solverType == 4) {
-						IVector desl = localAssembler.getXu();
-						//Internal forces
-						IVector forc = localAssembler.getFp();
-						double strainEnergy = (desl.dot(forc)) / 2;
-						System.out.println("Strain Energy, 2nd step = " + strainEnergy);
-	//				}
-					
-					
-					//--------------------------------------------------------------------------------------
-	//				System.out.println("\nLocal stresses\n================");
-					
-	//				double[] b = {7.95552, 0, 0};
-	//				GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E11"));
-	//				double[] a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//				IVector abc = e1.getPointDualInternalVariables(a);
-	//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//				b[0] = 7.986;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//				abc = e1.getPointDualInternalVariables(a);
-	//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//				b[0] = 7.992;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//				abc = e1.getPointDualInternalVariables(a);
-	//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//				b[0] = 7.994;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//				abc = e1.getPointDualInternalVariables(a);
-	//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//				b[0] = 7.995;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//				abc = e1.getPointDualInternalVariables(a);
-	//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//				b[0] = 7.996;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//				abc = e1.getPointDualInternalVariables(a);
-	//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//				b[0] = 7.997;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//				abc = e1.getPointDualInternalVariables(a);
-	//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//				b[0] = 7.9984;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E27"));
-	//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//				abc = e1.getPointDualInternalVariables(a);
-	//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//				b[0] = 7.99896;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E27"));
-	//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//				abc = e1.getPointDualInternalVariables(a);
-	//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//				b[0] = 7.99944;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E27"));
-	//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//				abc = e1.getPointDualInternalVariables(a);
-	//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc + "\n");
-					
-					
-					//--------------------------------------------------------------------------------------
-	//				double[] b = {0.5, 0, 0};
-	//				GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E1"));
-	//				double[] a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//				IVector abc = e1.getPointDualInternalVariables(a);
-	//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//				b[0] = 0.75;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E2"));
-	//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//				abc = e1.getPointDualInternalVariables(a);
-	//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//				b[0] = 1.0;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E2"));
-	//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//				abc = e1.getPointDualInternalVariables(a);
-	//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//				b[0] = 0.5;
-	//				b[1] = 0.5;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E3"));
-	//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//				abc = e1.getPointDualInternalVariables(a);
-	//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//				b[0] = 0.75;
-	//				b[1] = 0.5;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E4"));
-	//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//				abc = e1.getPointDualInternalVariables(a);
-	//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//				b[0] = 1.0;
-	//				b[1] = 0.5;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E4"));
-	//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//				abc = e1.getPointDualInternalVariables(a);
-	//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//				System.out.println("\nLocal displacements\n====================");
-	//				double[] b = {0.5, 0, 0};
-	//				GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E1"));
-	//				System.out.println(this.giveMeDisplacement(b, e1));
-	//				b[0] = 0.75;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E2"));
-	//				System.out.println(this.giveMeDisplacement(b, e1));
-	//				b[0] = 1.0;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E2"));
-	//				System.out.println(this.giveMeDisplacement(b, e1));
-	//				b[0] = 0.5;
-	//				b[1] = 0.25;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E2"));
-	//				System.out.println(this.giveMeDisplacement(b, e1));
-	//				b[0] = 0.75;
-	//				b[1] = 0.25;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E2"));
-	//				System.out.println(this.giveMeDisplacement(b, e1));
-	//				b[0] = 1.0;
-	//				b[1] = 0.25;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E3"));
-	//				System.out.println(this.giveMeDisplacement(b, e1));
-	//				b[0] = 0.5;
-	//				b[1] = 0.5;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E3"));
-	//				System.out.println(this.giveMeDisplacement(b, e1));
-	//				b[0] = 0.75;
-	//				b[1] = 0.5;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E4"));
-	//				System.out.println(this.giveMeDisplacement(b, e1));
-	//				b[0] = 1.0;
-	//				b[1] = 0.5;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E4"));
-	//				System.out.println(this.giveMeDisplacement(b, e1));
-					
-					
-//					System.out.println("\nLocal displacements\n====================");
-//					double[] b = {0.5, 0.5, 0};
-//					GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E64"));
-//					System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E6"));
-	//				System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-	//				b[1] = 2.0;
-	//				e1 = ((GFemElement) localAssembler.getModel().getElement("E7"));
-	//				System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-					
+					IVector desl = localAssembler.getXu();
+					//Internal forces
+					IVector forc = localAssembler.getFp();
+					double strainEnergy = (desl.dot(forc)) / 2;
+					System.out.println("Strain Energy, 2nd step = " + strainEnergy);
 					
 				} else {
 					Iterator<LoadCombination> it = this.localAssembler.getModel().getLoadCombinationsList().iterator();
@@ -592,10 +398,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			
 			this.setLocalInGlobal(fatherInfo);
 			
-			///!!!!!!!!! retirando graus de liberdade do problema global inicial --> somente para teste!!!
-	//		this.eraseGFemGlobalDofs();
-			///!!!!!!!!!
-			
 //			if (this.iterNumber > 1) {
 //				this.eraseGFemGlobalDofs();
 ////				this.updateGLNodalDisplacement();
@@ -603,7 +405,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			
 			this.createGLDofs();
 			globalAssembler.numberEquations();
-//			System.out.println("Size of X is: " + globalAssembler.getSizeOfX());
 			// rps
 			if (globalAssembler instanceof GFemAssemblerSparse) { // createGLDofs() changes the sparse pattern. Thus, rebuild it. 
 				((GFemAssemblerSparse) globalAssembler).setSparseDS();
@@ -629,7 +430,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 				sel.addToBVector(this.getCupXp());
 				IMatrix cuu = globalAssembler.getCuu();
 				sel.setAMatrix(cuu);
-	//			solverType = 4;
 				
 				// Choice of the solver:
 				long startTime = System.currentTimeMillis();
@@ -645,12 +445,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 				} else if (this.GlobalLocalSolverType == 4) { // Babuska Method with PCCG
 					sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
 	
-				}  else if (this.getGlobalLocalSolverType() == 200) { // SuiteSparse
+				}  else if (this.GlobalLocalSolverType == 200) { // SuiteSparse
 					double[] w = new double[sel.getBVector().getSize()];
 					w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
 					sel.setXVector(new IVector(w));
 	
-				} else if (this.getGlobalLocalSolverType() == 201) { // SuiteSparse
+				} else if (this.GlobalLocalSolverType == 201) { // SuiteSparse
 					double[] w = new double[sel.getBVector().getSize()];
 					w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
 					sel.setXVector(new IVector(w));
@@ -679,20 +479,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 				IVector forc = globalAssembler.getE();
 				double strainEnergy = (desl.dot(forc)) / 2;
 				System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
-				
-//				integRadius = 0.04;
-				interacIntegral = new computeInteractionIntegral(crackTipPoint, thetaCrack, integRadius, fractureModes, this.globalAssembler.getModel());
-//				System.out.println("mode I SIF, 3rd step = " + interacIntegral.getInteractionIntegral().get(0));
-//				System.out.println("mode II SIF, 3rd step = " + interacIntegral.getInteractionIntegral().get(1));
-				System.out.println("mode I SIF, 3rd step = " + interacIntegral.getInteractionIntegralPlate().get(0));
-				System.out.println("mode II SIF, 3rd step = " + interacIntegral.getInteractionIntegralPlate().get(1));
-				
-				stressMeth = new stressMethod(crackTipPoint, thetaCrack, listOfCrackTipElements, this.globalAssembler.getModel(), 0, 0.75);
-//				System.out.println("\nmodeI SIF is, stress method " + stressMeth.getKI());
-//				System.out.println("modeII SIF is, stress method " + stressMeth.getKII());
-				System.out.println("\nmodeI SIF is, stress method " + stressMeth.getKiPlate());
-				System.out.println("modeII SIF is, stress method " + stressMeth.getKiiPlate());
-				
+								
 //				if (this.iterNumber > 1) {
 //					if (listOfElement != null) {
 //						for (int k = 0; k < listOfElement.size(); k++) {
@@ -704,489 +491,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 //						}
 //					}
 //				}
-//				GFemElement e22 = ((GFemElement) globalAssembler.getModel().getElement("F4"));
-//				double[] b0 = {0.5, 0.5, 0};
-//				System.out.println(this.giveMeDisplacement(b0, e22));
-				
-	//			--------------------------------------------------------------------------------------
-	//			***For geometric mesh with 10% and N4 (geo10N4.xml) with 50 elements
-				System.out.println("\n\nGlobal stresses\n================");
-				GFemElement eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F312"));
-				
-				double[] b = {5.2, 20, 0};
-				GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E1051"));
-//				GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E332"));
-				double[] a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				IVector abc = eGlobal.getPointDualInternalVariables(a, e1);
-				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-				b[0] = 5.15;
-				e1 = ((GFemElement) localAssembler.getModel().getElement("E432"));
-				a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				abc = eGlobal.getPointDualInternalVariables(a, e1);
-				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-				b[0] = 5.05;
-				e1 = ((GFemElement) localAssembler.getModel().getElement("E434"));
-//				e1 = ((GFemElement) localAssembler.getModel().getElement("E334"));
-				a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				abc = eGlobal.getPointDualInternalVariables(a, e1);
-				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-				b[0] = 5.02;
-				e1 = ((GFemElement) localAssembler.getModel().getElement("E435"));
-//				e1 = ((GFemElement) localAssembler.getModel().getElement("E335"));
-				a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				abc = eGlobal.getPointDualInternalVariables(a, e1);
-				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-				b[0] = 5.01;
-				a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				abc = eGlobal.getPointDualInternalVariables(a, e1);
-				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-				b[0] = 5.005;
-				a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				abc = eGlobal.getPointDualInternalVariables(a, e1);
-				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-				b[0] = 5.001;
-				a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				abc = eGlobal.getPointDualInternalVariables(a, e1);
-				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-				b[0] = 5.0005;
-				a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				abc = eGlobal.getPointDualInternalVariables(a, e1);
-				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-				b[0] = 5.0001;
-				a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				abc = eGlobal.getPointDualInternalVariables(a, e1);
-				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			
-	////			--------------------------------------------------------------------------------------			
-	////			***For geometric mesh with 10% and N4 (geo10N4.xml) 200 elements
-	//			GFemElement eGlobal = ((GFemElement) globalAssembler.getModel().getElement("E93"));
-	//			
-	//			double[] b = {7.95552, 0, 0};
-	//			GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E3"));
-	//			double[] a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			IVector abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.986;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E11"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.992;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.994;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.995;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.996;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.997;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.9984;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.99896;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.99944;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E27"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-				
-				
-	//			--------------------------------------------------------------------------------------			
-	//			***For geometric mesh with 10% and N4 (geo10N4.xml) 800 elements
-//				GFemElement eGlobal = ((GFemElement) globalAssembler.getModel().getElement("E481"));
-	//			
-	//			double[] b = {7.95552, 0, 0};
-	//			GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E11"));
-	//			double[] a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			IVector abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.986;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E11"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.992;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E11"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.994;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E11"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.995;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.996;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.997;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.9984;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.99896;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.99944;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.99995;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E27"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-				
-				
-	//			System.out.println("\nGlobal displacements\n=====================");
-	//			eGlobal = ((GFemElement) globalAssembler.getModel().getElement("E21"));
-	//			b[0] = 10.0;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E7"));
-	//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-	//			eGlobal = ((GFemElement) globalAssembler.getModel().getElement("E26"));
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E6"));
-	//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-	//			b[1] = 2.0;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E7"));
-	//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-	//			eGlobal = ((GFemElement) globalAssembler.getModel().getElement("E1"));
-	//			b[1] = 10.0;
-	//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, eGlobal));
-	//			eGlobal = ((GFemElement) globalAssembler.getModel().getElement("E46"));
-	//			b[1] = -10.0;
-	//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, eGlobal));
-				
-				
-	//			double[] b = {7.95552, 0, 0};
-	//			GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E11"));
-	//			double[] a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			IVector abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.986;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E11"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.992;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E11"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.994;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E11"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.995;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.996;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.997;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.9984;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.99896;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.99944;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-	//			b[0] = 7.99995;
-	//			e1 = ((GFemElement) localAssembler.getModel().getElement("E34"));
-	//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-	//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-	//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-				
-////				--------------------------------------------------------------------------------------
-//				System.out.println("\nGlobal stresses\n=====================");
-////				***For plate with 16 elements
-//				GFemElement eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F4"));
-////				GFemElement eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F16"));
-////				GFemElement eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F63"));
-//				
-//				double[] b = {3.75, 5, 0};
-//				GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E4"));
-////				GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E29"));
-////				GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E61"));
-//				double[] a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//				IVector abc = eGlobal.getPointDualInternalVariables(a, e1);
-//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//				b[0] = 4.0;
-////				e1 = ((GFemElement) localAssembler.getModel().getElement("E28"));
-//				a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//				abc = eGlobal.getPointDualInternalVariables(a, e1);
-//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//				b[0] = 4.5;
-////				eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F64"));
-////				e1 = ((GFemElement) localAssembler.getModel().getElement("E26"));
-////				e1 = ((GFemElement) localAssembler.getModel().getElement("E63"));
-//				a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//				abc = eGlobal.getPointDualInternalVariables(a, e1);
-//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//				b[0] = 4.75;
-////				e1 = ((GFemElement) localAssembler.getModel().getElement("E5"));
-////				e1 = ((GFemElement) localAssembler.getModel().getElement("E64"));
-////				e1 = ((GFemElement) localAssembler.getModel().getElement("E66"));
-//				a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//				abc = eGlobal.getPointDualInternalVariables(a, e1);
-//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//				b[0] = 4.85;
-////				e1 = ((GFemElement) localAssembler.getModel().getElement("E65"));
-//				a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//				abc = eGlobal.getPointDualInternalVariables(a, e1);
-//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//				b[0] = 4.90;
-//				a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//				abc = eGlobal.getPointDualInternalVariables(a, e1);
-//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//				b[0] = 4.95;
-////				e1 = ((GFemElement) localAssembler.getModel().getElement("E3"));
-////				e1 = ((GFemElement) localAssembler.getModel().getElement("E64"));
-//				a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//				abc = eGlobal.getPointDualInternalVariables(a, e1);
-//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//				b[0] = 4.97;
-//				a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//				abc = eGlobal.getPointDualInternalVariables(a, e1);
-//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//				b[0] = 4.98;
-////				e1 = ((GFemElement) localAssembler.getModel().getElement("E1"));
-//				a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//				abc = eGlobal.getPointDualInternalVariables(a, e1);
-//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//				b[0] = 4.99;
-//				a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//				abc = eGlobal.getPointDualInternalVariables(a, e1);
-//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//				b[0] = 5.0;
-//				a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//				abc = eGlobal.getPointDualInternalVariables(a, e1);
-//				System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-				
-//				System.out.println("\nGlobal displacements\n=====================");
-//				GFemElement eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F16"));
-////				eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F63"));
-//				double[] b = {3.75, 5, 0};
-////				GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E4"));
-//				GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E61"));
-//				System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//				b[0] = 4.0;
-//				System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//				b[0] = 4.5;
-////				eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F64"));
-//				e1 = ((GFemElement) localAssembler.getModel().getElement("E63"));
-//				System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//				b[0] = 4.75;
-//				e1 = ((GFemElement) localAssembler.getModel().getElement("E64"));
-////				e1 = ((GFemElement) localAssembler.getModel().getElement("E66"));
-//				System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//				b[0] = 4.85;
-////				e1 = ((GFemElement) localAssembler.getModel().getElement("E65"));
-//				System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//				b[0] = 4.9;
-//				System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//				b[0] = 4.95;
-////				e1 = ((GFemElement) localAssembler.getModel().getElement("E64"));
-//				System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//				b[0] = 4.97;
-//				System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//				b[0] = 4.98;
-//				System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//				b[0] = 4.99;
-//				System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//				b[0] = 5.0;
-//				System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-				
-//			--------------------------------------------------------------------------------------
-//			System.out.println("\nGlobal stresses\n=====================");
-////			***For L-shape plate with 216 local elements
-////			GFemElement eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F16"));
-//			GFemElement eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F56"));
-//			
-//			double[] b = {0.375, 0.5, 0};
-//			GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E41"));
-//			double[] a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//			IVector abc = eGlobal.getPointDualInternalVariables(a, e1);
-//			System.out.println("y = " + b[1]);
-//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-////			b[0] = 0.395;
-////			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-////			abc = eGlobal.getPointDualInternalVariables(a, e1);
-////			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//			b[0] = 0.415;
-//			e1 = ((GFemElement) localAssembler.getModel().getElement("E42"));
-//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//			b[0] = 0.44;
-//			eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F64"));
-////			e1 = ((GFemElement) localAssembler.getModel().getElement("E4"));
-//			e1 = ((GFemElement) localAssembler.getModel().getElement("E28"));
-//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//			b[0] = 0.47;
-////			e1 = ((GFemElement) localAssembler.getModel().getElement("E1"));
-//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//			b[0] = 0.485;
-////			e1 = ((GFemElement) localAssembler.getModel().getElement("E15"));
-//			e1 = ((GFemElement) localAssembler.getModel().getElement("E22"));
-//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//			b[0] = 0.49;
-////			e1 = ((GFemElement) localAssembler.getModel().getElement("E1"));
-//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//			b[0] = 0.492;
-////			e1 = ((GFemElement) localAssembler.getModel().getElement("E1"));
-//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//			b[0] = 0.494;
-////			e1 = ((GFemElement) localAssembler.getModel().getElement("E1"));
-//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//			b[0] = 0.495;
-////			e1 = ((GFemElement) localAssembler.getModel().getElement("E1"));
-//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//			b[0] = 0.496;
-//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//			b[0] = 0.498;
-//			e1 = ((GFemElement) localAssembler.getModel().getElement("E1"));
-//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//			b[0] = 0.499;
-//			e1 = ((GFemElement) localAssembler.getModel().getElement("E2"));
-//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//			b[0] = 0.50;
-//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//			abc = eGlobal.getPointDualInternalVariables(a, e1);
-//			System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-////			
-////			b[0] = 0.485;
-////			b[1] = 0.725;
-////			eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F15"));
-//////			eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F61"));
-////			e1 = ((GFemElement) localAssembler.getModel().getElement("E38"));
-////			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-////			abc = eGlobal.getPointDualInternalVariables(a, e1);
-////			System.out.println("Stress, x = " + b[0] + ", y = " + b[1] + " is:---> " + abc);
-////			b[0] = 0.15;
-////			b[1] = 0.85;
-////			eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F6"));
-//////			eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F19"));
-////			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-////			abc = eGlobal.getPointDualInternalVariables(a);
-////			System.out.println("Stress, x = " + b[0] + ", y = " + b[1] + " is:---> " + abc);
-//			
-//			System.out.println("\nGlobal displacements\n=====================");
-////			eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F16"));
-//			eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F56"));
-////			eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F63"));
-//			b[0] = 0.375;
-////			e1 = ((GFemElement) localAssembler.getModel().getElement("E4"));
-////			e1 = ((GFemElement) localAssembler.getModel().getElement("E61"));
-//			e1 = ((GFemElement) localAssembler.getModel().getElement("E41"));
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//			b[0] = 0.415;
-//			e1 = ((GFemElement) localAssembler.getModel().getElement("E42"));
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//			b[0] = 0.44;
-//			eGlobal = ((GFemElement) globalAssembler.getModel().getElement("F64"));
-////			e1 = ((GFemElement) localAssembler.getModel().getElement("E63"));
-//			e1 = ((GFemElement) localAssembler.getModel().getElement("E28"));
-////			e1 = ((GFemElement) localAssembler.getModel().getElement("E4"));
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//			b[0] = 0.47;
-////			e1 = ((GFemElement) localAssembler.getModel().getElement("E64"));
-////			e1 = ((GFemElement) localAssembler.getModel().getElement("E66"));
-////			e1 = ((GFemElement) localAssembler.getModel().getElement("E1"));
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//			b[0] = 0.485;
-////			e1 = ((GFemElement) localAssembler.getModel().getElement("E65"));
-//			e1 = ((GFemElement) localAssembler.getModel().getElement("E22"));
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//			b[0] = 0.49;
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//			b[0] = 0.492;
-////			e1 = ((GFemElement) localAssembler.getModel().getElement("E64"));
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//			b[0] = 0.494;
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//			b[0] = 0.496;
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//			b[0] = 0.498;
-//			e1 = ((GFemElement) localAssembler.getModel().getElement("E1"));
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//			b[0] = 0.499;
-//			e1 = ((GFemElement) localAssembler.getModel().getElement("E2"));
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
-//			b[0] = 0.50;
-//			System.out.println("Displacements at x = " + b[0] + " and y = " + b[1] + " is:---> " + this.giveMeDisplacement(b, e1));
 				
 			} else {
 				Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
@@ -2207,7 +1511,7 @@ public void setStepGLForFather(ArrayList<ArrayList<String>> fatherInfo){
 	// percorre elementos do modelo global
 	for (int i = 0; i < this.globalAssembler.getModel().getNumberOfElements(); i++) {
 		GFemElement fatherElement = ((GFemElement) this.globalAssembler.getModel().getElementsList().get(i));
-		//Informing that now we are in step 3 analysis
+		//Informing that now we are in step 2 analysis
 		fatherElement.setElementValues(fatherElement.STEP_GL, 2);
 		
 		//Informing who are the sonElement to the fatherElements
