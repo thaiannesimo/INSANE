@@ -518,6 +518,7 @@ public abstract class Material implements Serializable, Documentable {
                                                                                       // double
                                                                                       // ko
     imats.add(new MazarsMicropolarDamage());
+    imats.add(new MazarsMicropolarMaterial());
     imats.add(new DeBorstMaterial(20000.0, 0.2, 0.05)); // double e0, double ni,
                                                         // double bth
     imats.add(new DeVreeMaterial(20000.0, 0.2, 10.0)); // double e0, double ni,
@@ -841,6 +842,9 @@ public abstract class Material implements Serializable, Documentable {
     if (MazarsMaterial.class.getSimpleName().equals(mat)) {
       material = new MazarsMaterial();
     }
+    if (MazarsMaterial.class.getSimpleName().equals(mat)) {
+      material = new MazarsMicropolarMaterial();
+    }
     if (MazarsLemaitreMaterial.class.getSimpleName().equals(mat)) {
       material = new MazarsLemaitreMaterial();
     }
@@ -1022,6 +1026,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (mat instanceof MazarsMaterial) {
       return MazarsMaterial.class.getSimpleName();
+    }
+    if (mat instanceof MazarsMaterial) {
+      return MazarsMicropolarMaterial.class.getSimpleName();
     }
     if (mat instanceof MazarsLemaitreMaterial) {
       return MazarsLemaitreMaterial.class.getSimpleName();
@@ -1207,6 +1214,9 @@ public abstract class Material implements Serializable, Documentable {
       return true;
     }
     if (mat instanceof MazarsMaterial) {
+      return true;
+    }
+    if (mat instanceof MazarsMicropolarMaterial) {
       return true;
     }
     if (mat instanceof MazarsLemaitreMaterial) {
