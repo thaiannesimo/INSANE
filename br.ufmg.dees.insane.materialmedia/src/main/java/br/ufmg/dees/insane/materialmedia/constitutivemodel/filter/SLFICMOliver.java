@@ -45,8 +45,15 @@ import java.util.HashMap;
  * Aided Analysis and Design of Concrete Structures, pages 945-957, Swansea,
  * 1990. Pineridge Press.
  * 
+ * <p>Note: the equivalent strain was modified according:
+ * 
+ * <p>J. Oliver, A. E. Huespe, S. Blanco and D. L. Linero, "Stability and robustness
+ * issues in numerical modeling of material failure with the strong discontinuity
+ * approach". Computer Methods in Applied Mechanics and Engineering, v. 195,
+ * pp. 7093-7114.
+ * 
  * @author Rodrigo Peixoto
- * @since 15/06/2015
+ * @since june 2015
  */
 public class SLFICMOliver extends IsotropicConstitutiveModelFilter implements Serializable {
 
@@ -69,40 +76,42 @@ public class SLFICMOliver extends IsotropicConstitutiveModelFilter implements Se
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
     Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMOliver.STRAIN_TENSOR)));
-    Tensor m = new Tensor(elasticTensor.ijklDOTkl(strainTensor));
-    m.scale(-1.0);
-    return m;
+    Tensor mij = new Tensor(elasticTensor.ijklDOTkl(strainTensor));
+    mij.scale(-1.0);
+    return mij;
   }
 
   @Override
-  public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+  public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, 
+      HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
     Tensor strainEigenvalues = (Tensor) cv.get(SLFICMOliver.STRAIN_EIGENVALUES);
-    Tensor pEv = this.getPositiveStrainsEigenvalues(strainEigenvalues);
+    Tensor posEv = this.getPositiveStrainsEigenvalues(strainEigenvalues);
     IMatrix eigenVectors = (IMatrix) cv.get(SLFICMOliver.STRAIN_EIGENVECTORS);
     double eqvs = (Double) cv.get(SLFICMOliver.EQUIVALENT_STRAIN);
-    Tensor n;
+    Tensor nij;
     if (eqvs != 0) {
-      double c = 1.0 / eqvs;
+      double con = 1.0 / eqvs;
       Tensor rot = new Tensor(2);
-      IMatrix l = am.getStrainTransformationMatrix(eigenVectors);
-      l.transpose();
-      IVector eg = l.mul(am.getActiveInternalVariablesVector(pEv.getTensor()));
+      IMatrix lt = am.getStrainTransformationMatrix(eigenVectors);
+      lt.transpose();
+      IVector eg = lt.mul(am.getActiveInternalVariablesVector(posEv.getTensor()));
       rot.setTensor(am.getActiveInternalVariablesTensor(eg));
       Tensor stressTensor = new Tensor(elasticTensor.ijklDOTkl(rot));
-      n = stressTensor.scale(c);
+      nij = stressTensor.scale(con);
     } else {
-      n = new Tensor(2);
+      nij = new Tensor(2);
     }
-    return n;
+    return nij;
   }
 
   @Override
-  public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    Tensor h = new Tensor(0);
+  public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, 
+      HashMap<Object, Object> cv) {
+    Tensor har = new Tensor(0);
     double dwdk = ((Double) cv.get(SLFICMOliver.TDAMAGE));
-    h.setElement(0, 0, dwdk);
-    return h;
+    har.setElement(0, 0, dwdk);
+    return har;
   }
 
   /**
@@ -114,7 +123,7 @@ public class SLFICMOliver extends IsotropicConstitutiveModelFilter implements Se
   private double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
     Tensor strainTensor1 = new Tensor(getPositiveStrainsEigenvalues(strainTensor));
-    Tensor strainTensor2 = new Tensor(getPositiveStrainsEigenvalues(strainTensor));
+    Tensor strainTensor2 = new Tensor(strainTensor);
     Tensor delta = new Tensor(elasticTensor.ijklDOTkl(strainTensor1));
     Tensor deltaL = new Tensor(delta.ijDOTij(strainTensor2));
     double value = Math.sqrt(deltaL.getTensor().getElement(0, 0));
@@ -129,8 +138,8 @@ public class SLFICMOliver extends IsotropicConstitutiveModelFilter implements Se
     Tensor aux = new Tensor(strainEigenvalues);
     for (int i = 0; i < aux.getTensor().getNumRow(); i++) {
       for (int j = 0; j < aux.getTensor().getNumCol(); j++) {
-        double v = strainEigenvalues.getElement(i, j);
-        if (v < 0) {
+        double val = strainEigenvalues.getElement(i, j);
+        if (val < 0) {
           aux.setElement(i, j, 0.0);
         }
       }
@@ -139,11 +148,11 @@ public class SLFICMOliver extends IsotropicConstitutiveModelFilter implements Se
   }
 
   @Override
-  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) {
+  public void updateConstitutivesVariables(IVector strain, AnalysisModel am, Material mat, 
+      HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 
     Tensor strainTensor = new Tensor(2);
-    IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs());
+    IMatrix acv = am.getInternalVariablesTensor(strain, mat.getPs());
     strainTensor.setTensor(acv);
     cv.put(SLFICMOliver.STRAIN_TENSOR, strainTensor);
 
@@ -168,65 +177,64 @@ public class SLFICMOliver extends IsotropicConstitutiveModelFilter implements Se
     } else {
       cv.put(SLFICMOliver.KAPPA, preMaxStrain);
     }
-    this.unLoadLaw(e, am, mat, cv, previous);
+    this.unLoadLaw(strain, am, mat, cv, previous);
   }
 
   /**
    * The method computes the unload law.
-   * 
    * @param e strain eigenvalues.
    * @param am analysis model.
    * @param mat material.
    * @param cv constitutive variables.
    * @param previous constitutive variables.
    */
-  protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) {
-    double curEQVStrain = (Double) cv.get(SLFICMOliver.EQUIVALENT_STRAIN);
-    double curSDAMAGE = (Double) cv.get(SLFICMOliver.SDAMAGE);
-    double curTDAMAGE = (Double) cv.get(SLFICMOliver.TDAMAGE);
-    double prevSDAMAGE = (Double) previous.get(SLFICMOliver.SDAMAGE);
+  protected void unLoadLaw(IVector strain, AnalysisModel am, Material mat, 
+      HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+    double curEqvStrain = (Double) cv.get(SLFICMOliver.EQUIVALENT_STRAIN);
+    double curSdamage = (Double) cv.get(SLFICMOliver.SDAMAGE);
+    double curTdamage = (Double) cv.get(SLFICMOliver.TDAMAGE);
+    double prevSdamage = (Double) previous.get(SLFICMOliver.SDAMAGE);
 
     double k0 = ((SimoJuMaterial) mat).getDamageLaw().getKappa0();
     double kcur = (Double) cv.get(SLFICMOliver.KAPPA);
     double kprev = (Double) previous.get(SLFICMOliver.KAPPA);
 
-    double f = curEQVStrain - kcur;
+    double fc = curEqvStrain - kcur;
     double kp = kcur - kprev;
-    double fp = f - ((Double) previous.get(SLFICMOliver.LOADING_FUNCTION));
+    double fp = fc - ((Double) previous.get(SLFICMOliver.LOADING_FUNCTION));
 
-    if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
+    if (fc <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
       // Elastic behavior
-      curSDAMAGE = 0.0;
-      curTDAMAGE = 0.0;
-    } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
+      curSdamage = 0.0;
+      curTdamage = 0.0;
+    } else if (fc == 0.0 && kp >= 0.0 && fp == 0.0 || fc == 0.0 && kp >= 0.0 && fp > 0.0) {
       // Loading with damage
-      curSDAMAGE = ((SimoJuMaterial) mat).getDamage(curEQVStrain);
-      curTDAMAGE = ((SimoJuMaterial) mat).getInelasticModulus(curEQVStrain);
-    } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
+      curSdamage = ((SimoJuMaterial) mat).getDamage(curEqvStrain);
+      curTdamage = ((SimoJuMaterial) mat).getInelasticModulus(curEqvStrain);
+    } else if (fc <= 0.0 && kp == 0.0 && fp < 0.0) {
       // Unloading
-      curSDAMAGE = prevSDAMAGE;
-      curTDAMAGE = 0.0;
-    } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
+      curSdamage = prevSdamage;
+      curTdamage = 0.0;
+    } else if (fc <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
       // Reloading
-      curSDAMAGE = prevSDAMAGE;
-      curTDAMAGE = 0.0;
+      curSdamage = prevSdamage;
+      curTdamage = 0.0;
     } else {
-      curSDAMAGE = ((SimoJuMaterial) mat).getDamage(curEQVStrain);
-      curTDAMAGE = ((SimoJuMaterial) mat).getInelasticModulus(curEQVStrain);
+      curSdamage = ((SimoJuMaterial) mat).getDamage(curEqvStrain);
+      curTdamage = ((SimoJuMaterial) mat).getInelasticModulus(curEqvStrain);
     }
 
-    cv.put(SLFICMOliver.LOADING_FUNCTION, f);
-    cv.put(SLFICMOliver.SDAMAGE, curSDAMAGE);
-    cv.put(SLFICMOliver.TDAMAGE, curTDAMAGE);
+    cv.put(SLFICMOliver.LOADING_FUNCTION, fc);
+    cv.put(SLFICMOliver.SDAMAGE, curSdamage);
+    cv.put(SLFICMOliver.TDAMAGE, curTdamage);
 
     double[] dv = new double[1];
-    dv[0] = curSDAMAGE;
+    dv[0] = curSdamage;
     IVector dam = new IVector(dv);
     cv.put(Degeneration.DAMAGE_VALUES, dam);
 
     double[] consVar = new double[1];
-    consVar[0] = curEQVStrain;
+    consVar[0] = curEqvStrain;
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
   }
@@ -253,7 +261,8 @@ public class SLFICMOliver extends IsotropicConstitutiveModelFilter implements Se
   }
 
   @Override
-  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+  public void init(HashMap<Object, Object> previous, 
+      HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     previous.put(SLFICMOliver.EQUIVALENT_STRAIN, new Double(0.0));
     previous.put(SLFICMOliver.SDAMAGE, new Double(0.0));
     previous.put(SLFICMOliver.TDAMAGE, new Double(0.0));
@@ -280,7 +289,8 @@ public class SLFICMOliver extends IsotropicConstitutiveModelFilter implements Se
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
     cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
-    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
+    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, 
+        new IVector(this.getConstitutiveVariablesLabels().length));
   }
 
   @Override
