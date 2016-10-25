@@ -38,12 +38,12 @@ import br.ufmg.dees.insane.predefinedmodels.main.Solver.BoundaryContinuity;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.DomainContinuity;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.ElementsGeometry2DSelector;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.ElementsGeometry3DSelector;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.FirstBIEFormulation;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.FirstBIESelector;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.FirstBieFormulation;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.FirstBieSelector;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.MethodSelector;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.ModelSelector;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBIEFormulation;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBIESelector;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBieFormulation;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBieSelector;
 import br.ufmg.dees.insane.predefinedmodels.modelsbem.BemRectangularStrip1.RectangularStripLoads;
 import br.ufmg.dees.insane.predefinedmodels.modelsbem.BemRectangularStrip4;
 import br.ufmg.dees.insane.predefinedmodels.selectors.AnalysisSelector;
@@ -186,32 +186,32 @@ public class RectangularStrip4T1Tests extends TestCase {
     for (AssemblerSelector pAssembler : AssemblerSelector.values()) {
       if (pAssembler != AssemblerSelector.IMPLICITR) {
 
-        for (FirstBIESelector pFirstBie : FirstBIESelector.values()) {
-          if (pFirstBie != FirstBIESelector.NONE) {
+        for (FirstBieSelector pFirstBie : FirstBieSelector.values()) {
+          if (pFirstBie != FirstBieSelector.NONE) {
 
-            for (FirstBIEFormulation pFirstBieBoundaryFormulation : FirstBIEFormulation.values()) {
-              if (pFirstBieBoundaryFormulation != FirstBIEFormulation.NONE) {
+            for (FirstBieFormulation pFirstBieBoundaryFormulation : FirstBieFormulation.values()) {
+              if (pFirstBieBoundaryFormulation != FirstBieFormulation.NONE) {
 
-                for (FirstBIEFormulation pFirstBieDomainFormulation : FirstBIEFormulation.values()) {
-                  if (pFirstBieDomainFormulation != FirstBIEFormulation.NONE
-                      && pFirstBieDomainFormulation != FirstBIEFormulation.ICPV) {
+                for (FirstBieFormulation pFirstBieDomainFormulation : FirstBieFormulation.values()) {
+                  if (pFirstBieDomainFormulation != FirstBieFormulation.NONE
+                      && pFirstBieDomainFormulation != FirstBieFormulation.ICPV) {
 
-                    for (SecondBIESelector pSecondBie : SecondBIESelector.values()) {
-                      if (pSecondBie != SecondBIESelector.NONE) {
+                    for (SecondBieSelector pSecondBie : SecondBieSelector.values()) {
+                      if (pSecondBie != SecondBieSelector.NONE) {
 
-                        for (SecondBIEFormulation pSecondBieBoundaryFormulation : SecondBIEFormulation.values()) {
-                          if (pSecondBieBoundaryFormulation != SecondBIEFormulation.NONE
-                              && pSecondBieBoundaryFormulation != SecondBIEFormulation.C) {
+                        for (SecondBieFormulation pSecondBieBoundaryFormulation : SecondBieFormulation.values()) {
+                          if (pSecondBieBoundaryFormulation != SecondBieFormulation.NONE
+                              && pSecondBieBoundaryFormulation != SecondBieFormulation.C) {
 
-                            for (SecondBIEFormulation pSecondBieDomainFormulation : SecondBIEFormulation.values()) {
-                              if (pSecondBieDomainFormulation != SecondBIEFormulation.NONE
-                                  && pSecondBieDomainFormulation != SecondBIEFormulation.BR) {
+                            for (SecondBieFormulation pSecondBieDomainFormulation : SecondBieFormulation.values()) {
+                              if (pSecondBieDomainFormulation != SecondBieFormulation.NONE
+                                  && pSecondBieDomainFormulation != SecondBieFormulation.BR) {
 
                                 Solver.setBemAssembler(pAssembler, 4);
 
-                                Solver.setFirstBIEFormulations(pFirstBie, pFirstBieBoundaryFormulation,
+                                Solver.setFirstBieFormulations(pFirstBie, pFirstBieBoundaryFormulation,
                                     pFirstBieDomainFormulation);
-                                Solver.setSecondBIEFormulations(pSecondBie, pSecondBieBoundaryFormulation,
+                                Solver.setSecondBieFormulations(pSecondBie, pSecondBieBoundaryFormulation,
                                     pSecondBieDomainFormulation);
 
                                 executeAndCheckNodesSolutions();
@@ -310,33 +310,33 @@ public class RectangularStrip4T1Tests extends TestCase {
     for (AssemblerSelector pAssembler : AssemblerSelector.values()) {
       if (pAssembler != AssemblerSelector.IMPLICITR) {
 
-        for (FirstBIESelector pFirstBie : FirstBIESelector.values()) {
-          if (pFirstBie != FirstBIESelector.NONE) {
+        for (FirstBieSelector pFirstBie : FirstBieSelector.values()) {
+          if (pFirstBie != FirstBieSelector.NONE) {
 
-            for (FirstBIEFormulation pFirstBieBoundaryFormulation : FirstBIEFormulation.values()) {
-              if (pFirstBieBoundaryFormulation != FirstBIEFormulation.NONE) {
+            for (FirstBieFormulation pFirstBieBoundaryFormulation : FirstBieFormulation.values()) {
+              if (pFirstBieBoundaryFormulation != FirstBieFormulation.NONE) {
 
-                for (FirstBIEFormulation pFirstBieDomainFormulation : FirstBIEFormulation.values()) {
-                  if (pFirstBieDomainFormulation != FirstBIEFormulation.NONE
-                      && pFirstBieDomainFormulation != FirstBIEFormulation.ICPV) {
+                for (FirstBieFormulation pFirstBieDomainFormulation : FirstBieFormulation.values()) {
+                  if (pFirstBieDomainFormulation != FirstBieFormulation.NONE
+                      && pFirstBieDomainFormulation != FirstBieFormulation.ICPV) {
 
-                    for (SecondBIESelector pSecondBie : SecondBIESelector.values()) {
-                      if (pSecondBie != SecondBIESelector.NONE) {
+                    for (SecondBieSelector pSecondBie : SecondBieSelector.values()) {
+                      if (pSecondBie != SecondBieSelector.NONE) {
 
-                        for (SecondBIEFormulation pSecondBieBoundaryFormulation : SecondBIEFormulation.values()) {
-                          if (pSecondBieBoundaryFormulation != SecondBIEFormulation.NONE
-                              && pSecondBieBoundaryFormulation != SecondBIEFormulation.C
-                              && pSecondBieBoundaryFormulation != SecondBIEFormulation.SR) {
+                        for (SecondBieFormulation pSecondBieBoundaryFormulation : SecondBieFormulation.values()) {
+                          if (pSecondBieBoundaryFormulation != SecondBieFormulation.NONE
+                              && pSecondBieBoundaryFormulation != SecondBieFormulation.C
+                              && pSecondBieBoundaryFormulation != SecondBieFormulation.SR) {
 
-                            for (SecondBIEFormulation pSecondBieDomainFormulation : SecondBIEFormulation.values()) {
-                              if (pSecondBieDomainFormulation != SecondBIEFormulation.NONE
-                                  && pSecondBieDomainFormulation != SecondBIEFormulation.BR) {
+                            for (SecondBieFormulation pSecondBieDomainFormulation : SecondBieFormulation.values()) {
+                              if (pSecondBieDomainFormulation != SecondBieFormulation.NONE
+                                  && pSecondBieDomainFormulation != SecondBieFormulation.BR) {
 
                                 Solver.setBemAssembler(pAssembler, 4);
 
-                                Solver.setFirstBIEFormulations(pFirstBie, pFirstBieBoundaryFormulation,
+                                Solver.setFirstBieFormulations(pFirstBie, pFirstBieBoundaryFormulation,
                                     pFirstBieDomainFormulation);
-                                Solver.setSecondBIEFormulations(pSecondBie, pSecondBieBoundaryFormulation,
+                                Solver.setSecondBieFormulations(pSecondBie, pSecondBieBoundaryFormulation,
                                     pSecondBieDomainFormulation);
 
                                 executeAndCheckNodesSolutions();

@@ -38,12 +38,12 @@ import br.ufmg.dees.insane.predefinedmodels.main.Solver.BoundaryContinuity;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.DomainContinuity;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.ElementsGeometry2DSelector;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.ElementsGeometry3DSelector;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.FirstBIEFormulation;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.FirstBIESelector;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.FirstBieFormulation;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.FirstBieSelector;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.MethodSelector;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.ModelSelector;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBIEFormulation;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBIESelector;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBieFormulation;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBieSelector;
 import br.ufmg.dees.insane.predefinedmodels.modelsbem.BemRectangularStrip1.RectangularStripLoads;
 import br.ufmg.dees.insane.predefinedmodels.modelsbem.BemRectangularStrip4;
 import br.ufmg.dees.insane.predefinedmodels.selectors.AnalysisSelector;
@@ -179,8 +179,8 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 
         Solver.setBemAssembler(pAssembler, 4);
 
-        Solver.setFirstBIEFormulations(FirstBIESelector.SBIE, FirstBIEFormulation.C, FirstBIEFormulation.C);
-        Solver.setSecondBIEFormulations(SecondBIESelector.IVBIE, SecondBIEFormulation.BR, SecondBIEFormulation.C);
+        Solver.setFirstBieFormulations(FirstBieSelector.SBIE, FirstBieFormulation.C, FirstBieFormulation.C);
+        Solver.setSecondBieFormulations(SecondBieSelector.IVBIE, SecondBieFormulation.BR, SecondBieFormulation.C);
 
         executeAndCheckNodesSolutions();
 

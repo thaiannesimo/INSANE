@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.MethodSelector;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBIESelector;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBieSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -312,8 +312,8 @@ public class CompactOutput {
 
     if (Solver.getMethod().equals(MethodSelector.BEM)) {
 
-      if (print && (Solver.getSecondBie().equals(SecondBIESelector.DIVBIE)
-          || Solver.getSecondBie().equals(SecondBIESelector.IVBIE))) {
+      if (print && (Solver.getSecondBie().equals(SecondBieSelector.DIVBIE)
+          || Solver.getSecondBie().equals(SecondBieSelector.IVBIE))) {
         s += "\n\n" + key + "\n";
         for (Node n : model.getNodesList()) {
           BemNode bn = (BemNode) n;
