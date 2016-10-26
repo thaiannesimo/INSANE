@@ -43,7 +43,9 @@ import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.ShapeTypeSelector;
 
-/** */
+/**
+ * Class Solver.
+ */
 public class Solver {
 
   // -------------------------------------------------------------------------------
@@ -53,7 +55,7 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_EX02;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_PETERSSON1981;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
@@ -71,7 +73,7 @@ public class Solver {
 
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
-  private static int maxNumberOfIterations = 50000;
+  private static int maxNumberOfIterations = 100000;
   private static double convergenceTolerance = 1E-4;
   private static int convergenceType = 1;
 
@@ -84,13 +86,13 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static FirstBIESelector firstBie = FirstBIESelector.SBIE;
-  private static FirstBIEFormulation firstBieBoundaryFormulation = FirstBIEFormulation.C;
-  private static FirstBIEFormulation firstBieDomainFormulation = FirstBIEFormulation.C;
+  private static FirstBieSelector firstBie = FirstBieSelector.SBIE;
+  private static FirstBieFormulation firstBieBoundaryFormulation = FirstBieFormulation.C;
+  private static FirstBieFormulation firstBieDomainFormulation = FirstBieFormulation.C;
 
-  private static SecondBIESelector secondBie = SecondBIESelector.IVBIE;
-  private static SecondBIEFormulation secondBieBoundaryFormulation = SecondBIEFormulation.NONE;
-  private static SecondBIEFormulation secondBieDomainFormulation = SecondBIEFormulation.C;
+  private static SecondBieSelector secondBie = SecondBieSelector.IVBIE;
+  private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.NONE;
+  private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.C;
 
   private static String nonLinearInitialField = Degeneration.IVAR;
 
@@ -102,8 +104,8 @@ public class Solver {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 100;
-  private static Integer numberOfStepsFinal = 100;
+  private static Integer numberOfStepsInitial = 80;
+  private static Integer numberOfStepsFinal = 80;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -123,8 +125,11 @@ public class Solver {
   private static String shapeType2D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;
   private static String shapeType3D = ShapeTypeSelector.NONE;
 
-  private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
-  private static ElementsGeometry3DSelector elementsGeometry3D = ElementsGeometry3DSelector.NONE;
+  private static ElementsGeometry2DSelector elementsGeometry2D = 
+      ElementsGeometry2DSelector.QUADRILATERAL;
+  
+  private static ElementsGeometry3DSelector elementsGeometry3D = 
+      ElementsGeometry3DSelector.NONE;
 
   // -------------------------------------------------------------------------------
 
@@ -136,7 +141,8 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static BoundaryContinuity boundaryElementsContinuity = BoundaryContinuity.IMPOSE_CONTINUITY;
+  private static BoundaryContinuity boundaryElementsContinuity = 
+      BoundaryContinuity.IMPOSE_CONTINUITY;
   private static Double boundaryLambda = 0.7;
   private static Double boundaryDeltaTheta = Math.PI / 8.0;
 
@@ -153,25 +159,29 @@ public class Solver {
   private static boolean folderWithModelParameters = false;
   private static boolean folderWithLoadParameters = false;
 
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
 
   private static BemAnalysis bemAnalysis = null;
 
   private static FemAnalysis femAnalysis = null;
 
-  /** @param args The arguments. */
+  /**
+   * @param args The arguments.
+   */
   public static void main(String[] args) {
 
     Solver.execute();
 
   }
 
-  /**  */
+  /** 
+   * A method to execute.
+   */
   public static void execute() {
 
     if (startUpConsistencyChecks()) {
@@ -192,52 +202,61 @@ public class Solver {
 
   }
 
-  /** @return The bemAnalysis. */
+  /**
+   * @return The bemAnalysis.
+   */
   public static BemAnalysis getCurrentBemAnalysis() {
     return bemAnalysis;
   }
 
-  /** @return The femAnalysis. */
+  /**
+   * @return The femAnalysis.
+   */
   public static FemAnalysis getCurrentFemAnalysis() {
     return femAnalysis;
   }
 
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
 
-  /** @return A boolean. */
+  /**
+   * @return A boolean.
+   */
   private static boolean startUpConsistencyChecks() {
 
     AnalysisSelector.checkMethodType();
     AnalysisSelector.checkAnalysisType();
     ConstitutiveModelSelector.checkConstitutiveModelType();
 
-    if (!getFirstBieDomainFormulation().equals(FirstBIEFormulation.C)
-        && !getFirstBieDomainFormulation().equals(FirstBIEFormulation.SR) && getDomainDiscretization()) {
-      System.out
-          .print("\nSelect an adequate first BIE formulation for domain evaluation (CLASSICAL or SELFREGULAR). \n\n");
+    if (!getFirstBieDomainFormulation().equals(FirstBieFormulation.C)
+        && !getFirstBieDomainFormulation().equals(FirstBieFormulation.SR) 
+          && getDomainDiscretization()) {
+      System.out.print("\nSelect an adequate first BIE formulation for domain "
+          + "evaluation (CLASSICAL or SELFREGULAR). \n\n");
       throw new UnsupportedOperationException();
     }
 
-    if (!getSecondBieBoundaryFormulation().equals(SecondBIEFormulation.BR)
-        && !getSecondBieBoundaryFormulation().equals(SecondBIEFormulation.SR)
-        && !getSecondBieBoundaryFormulation().equals(SecondBIEFormulation.NONE)) {
-      System.out.print(
-          "\nSelect an adequate second BIE formulation for boundary evaluation (SELFREGULAR, BOUNDARY_RECOVERY or NONE). \n\n");
+    if (!getSecondBieBoundaryFormulation().equals(SecondBieFormulation.BR)
+        && !getSecondBieBoundaryFormulation().equals(SecondBieFormulation.SR)
+        && !getSecondBieBoundaryFormulation().equals(SecondBieFormulation.NONE)) {
+      System.out.print("\nSelect an adequate second BIE formulation for boundary "
+          + "evaluation (SELFREGULAR, BOUNDARY_RECOVERY or NONE). \n\n");
       throw new UnsupportedOperationException();
     }
 
-    if (getDiscretizationFactorInitial() > getDiscretizationFactorFinal() || getDiscretizationFactorInitial() < 0
-        || getDiscretizationFactorStep() < 1) {
+    if (getDiscretizationFactorInitial() > getDiscretizationFactorFinal() 
+        || getDiscretizationFactorInitial() < 0
+          || getDiscretizationFactorStep() < 1) {
       System.out.print("\nDiscretization factor definitions are completly unacceptable. \n\n");
       throw new UnsupportedOperationException();
     }
 
-    if (getSizeFactorInitial() > getSizeFactorFinal() || getSizeFactorInitial() < 0 || getSizeFactorStep() < 1) {
+    if (getSizeFactorInitial() > getSizeFactorFinal() 
+        || getSizeFactorInitial() < 0 || getSizeFactorStep() < 1) {
       System.out.print("\nSize factor definitions are completly unacceptable. \n\n");
       throw new UnsupportedOperationException();
     }
@@ -248,33 +267,39 @@ public class Solver {
       throw new UnsupportedOperationException();
     }
 
-    if (getNumberOfStepsInitial() != getNumberOfStepsFinal() && getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
-      System.out.print("\nSet equal number of initial and final steps when performing a linear analysis. \n\n");
+    if (getNumberOfStepsInitial() != getNumberOfStepsFinal() 
+        && getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
+      System.out.print("\nSet equal number of initial and final steps "
+          + "when performing a linear analysis. \n\n");
       throw new UnsupportedOperationException();
     }
 
     if (getShapeType1D().equals(Mesh.QUADRATIC) && getDiscretizationFactorInitial() == 0) {
-      System.out.print("\n\nAn overall discretization factor equal to ZERO together with QUADRATIC\n"
+      System.out.print("\n\nAn overall discretization factor "
+          + "equal to ZERO together with QUADRATIC\n"
           + "SHAPES for models with geometric entities using number of factorless\n"
           + "elements equal to ONE are incompatible. \n\n");
       throw new UnsupportedOperationException();
     }
 
     if (getShapeType2D().equals(Mesh.QUADRATIC) && getDiscretizationFactorInitial() == 0) {
-      System.out.print("\n\nAn overall discretization factor equal to ZERO together with QUADRATIC\n"
+      System.out.print("\n\nAn overall discretization factor "
+          + "equal to ZERO together with QUADRATIC\n"
           + "SHAPES for models with geometric entities using number of factorless\n"
           + "elements equal to ONE are incompatible. \n\n");
       throw new UnsupportedOperationException();
     }
 
     if (getShapeType3D().equals(Mesh.QUADRATIC) && getDiscretizationFactorInitial() == 0) {
-      System.out.print("\n\nAn overall discretization factor equal to ZERO together with QUADRATIC\n"
+      System.out.print("\n\nAn overall discretization factor "
+          + "equal to ZERO together with QUADRATIC\n"
           + "SHAPES for models with geometric entities using number of factorless\n"
           + "elements equal to ONE are incompatible. \n\n");
       throw new UnsupportedOperationException();
     }
 
-    if (getBemAssembler().equals(AssemblerSelector.IMPLICIT) && getSecondBie().equals(SecondBIEFormulation.NONE)) {
+    if (getBemAssembler().equals(AssemblerSelector.IMPLICIT) 
+        && getSecondBie().equals(SecondBieFormulation.NONE)) {
       System.out.print("\n\nA second BIE is needed for implicit assembly. \n\n");
       throw new UnsupportedOperationException();
     }
@@ -288,48 +313,57 @@ public class Solver {
       }
 
       if (!getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
-        System.out.print("\nYou better not allow DOMAIN_DISCRETIZATION and BOUNDARY ELEMENTS DISCONTINUITY. \n\n");
+        System.out.print("\nYou better not allow DOMAIN_DISCRETIZATION "
+            + "and BOUNDARY ELEMENTS DISCONTINUITY. \n\n");
         throw new UnsupportedOperationException();
       }
 
-      if (getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES)
-          && !getSecondBieBoundaryFormulation().equals(SecondBIEFormulation.NONE)) {
+      if (getDomainElementsContinuity()
+          .equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES)
+          && !getSecondBieBoundaryFormulation().equals(SecondBieFormulation.NONE)) {
         System.out.print(
-            "\n You better not IMPOSE_DOMAIN_DISCONTINUITY_ONLY_AT_BOUNDARIES and not select NONE as SECOND_BIE_BOUNDARY_FORMULATION. \n\n");
+            "\n You better not IMPOSE_DOMAIN_DISCONTINUITY_ONLY_AT_BOUNDARIES "
+            + "and not select NONE as SECOND_BIE_BOUNDARY_FORMULATION. \n\n");
         throw new UnsupportedOperationException();
       }
 
-      if (getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES)
-          && getSecondBieDomainFormulation().equals(SecondBIEFormulation.SR)) {
+      if (getDomainElementsContinuity()
+          .equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES)
+          && getSecondBieDomainFormulation().equals(SecondBieFormulation.SR)) {
         System.out.print(
-            "\n You better not IMPOSE_DOMAIN_DISCONTINUITY_ONLY_AT_BOUNDARIES and select SR as SECOND_BIE_DOMAIN_FORMULATION. Yet to check why. \n\n");
+            "\n You better not IMPOSE_DOMAIN_DISCONTINUITY_ONLY_AT_BOUNDARIES "
+            + "and select SR as SECOND_BIE_DOMAIN_FORMULATION. Yet to check why. \n\n");
         throw new UnsupportedOperationException();
       }
 
       if (getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY)
-          && !getSecondBieBoundaryFormulation().equals(SecondBIEFormulation.NONE)) {
+          && !getSecondBieBoundaryFormulation().equals(SecondBieFormulation.NONE)) {
         System.out.print(
-            "\n You better not IMPOSE_DOMAIN_DISCONTINUITY and not select NONE as SECOND_BIE_BOUNDARY_FORMULATION. \n\n");
+            "\n You better not IMPOSE_DOMAIN_DISCONTINUITY "
+            + "and not select NONE as SECOND_BIE_BOUNDARY_FORMULATION. \n\n");
         throw new UnsupportedOperationException();
       }
 
       if (getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY)
-          && getSecondBieDomainFormulation().equals(SecondBIEFormulation.SR)) {
+          && getSecondBieDomainFormulation().equals(SecondBieFormulation.SR)) {
         System.out.print(
-            "\n You better not IMPOSE_DOMAIN_DISCONTINUITY and select SR as SECOND_BIE_DOMAIN_FORMULATION. \n\n");
+            "\n You better not IMPOSE_DOMAIN_DISCONTINUITY "
+            + "and select SR as SECOND_BIE_DOMAIN_FORMULATION. \n\n");
         throw new UnsupportedOperationException();
       }
 
       if (getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_IN_DOMAIN)
-          && getSecondBieBoundaryFormulation().equals(SecondBIEFormulation.NONE)) {
+          && getSecondBieBoundaryFormulation().equals(SecondBieFormulation.NONE)) {
         System.out.print(
-            "\n You better not IMPOSE_DISCONTINUITY_ONLY_IN_DOMAIN and select NONE as SECOND_BIE_BOUNDARY_FORMULATION. \n\n");
+            "\n You better not IMPOSE_DISCONTINUITY_ONLY_IN_DOMAIN "
+            + "and select NONE as SECOND_BIE_BOUNDARY_FORMULATION. \n\n");
         throw new UnsupportedOperationException();
       }
 
     }
 
-    if (getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH) && getMethod().equals(MethodSelector.BEM)) {
+    if (getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH) 
+        && getMethod().equals(MethodSelector.BEM)) {
 
       if (!getDomainDiscretization()) {
         System.out.print("\nYou should allow domain discretization for non-linear analysis. \n\n");
@@ -337,7 +371,8 @@ public class Solver {
       }
 
       if (getBemAssembler().equals(AssemblerSelector.EXPLICIT)) {
-        System.out.print("\nThe explicit assembler may not be ready for this non-linear analysis. \n\n");
+        System.out.print("\nThe explicit assembler may not be ready "
+            + "for this non-linear analysis. \n\n");
         throw new UnsupportedOperationException();
       }
 
@@ -375,43 +410,50 @@ public class Solver {
 
     if (model.getGlobalAnalysisModel() instanceof BemPlateReissnerMindlin) {
 
-      if (!getSecondBie().equals(SecondBIESelector.NONE) && !getSecondBie().equals(SecondBIESelector.DIVBIE)) {
+      if (!getSecondBie().equals(SecondBieSelector.NONE) 
+          && !getSecondBie().equals(SecondBieSelector.DIVBIE)) {
         System.out.print(
-            "\n BemPlateReissnerMindlin, for now, should have NONE or DUAL_INTERNAL_VARIABLE as second BIE. \n\n");
+            "\n BemPlateReissnerMindlin, for now, should have NONE "
+            + "or DUAL_INTERNAL_VARIABLE as second BIE. \n\n");
         throw new UnsupportedOperationException();
       }
 
-      if (!getSecondBie().equals(SecondBIESelector.NONE)
-          && !(getSecondBieBoundaryFormulation().equals(SecondBIEFormulation.NONE)
-              || getSecondBieBoundaryFormulation().equals(SecondBIEFormulation.BR))) {
+      if (!getSecondBie().equals(SecondBieSelector.NONE)
+          && !(getSecondBieBoundaryFormulation().equals(SecondBieFormulation.NONE)
+              || getSecondBieBoundaryFormulation().equals(SecondBieFormulation.BR))) {
         System.out
-            .print("\n BemPlateReissnerMindlin, for now, should have NONE as second BIE boundary formulation. \n\n");
+            .print("\n BemPlateReissnerMindlin, for now, should have NONE "
+                + "as second BIE boundary formulation. \n\n");
         throw new UnsupportedOperationException();
       }
 
-      if (!getSecondBie().equals(SecondBIESelector.NONE)
-          && !(getSecondBieDomainFormulation().equals(SecondBIEFormulation.NONE)
-              || getSecondBieDomainFormulation().equals(SecondBIEFormulation.C))) {
+      if (!getSecondBie().equals(SecondBieSelector.NONE)
+          && !(getSecondBieDomainFormulation().equals(SecondBieFormulation.NONE)
+              || getSecondBieDomainFormulation().equals(SecondBieFormulation.C))) {
         System.out
-            .print("\n BemPlateReissnerMindlin, for now, should have CLASSICAL as second BIE domain formulation. \n\n");
+            .print("\n BemPlateReissnerMindlin, for now, should have CLASSICAL "
+                + "as second BIE domain formulation. \n\n");
         throw new UnsupportedOperationException();
       }
 
-      if (!getFirstBieBoundaryFormulation().equals(FirstBIEFormulation.ICPV)) {
+      if (!getFirstBieBoundaryFormulation().equals(FirstBieFormulation.ICPV)) {
         System.out.print(
-            "\n BemPlateReissnerMindlin, for now, should be solved only with INDIRECTCPV as first BIE formulation for boundary evaluation. \n\n");
+            "\n BemPlateReissnerMindlin, for now, should be solved only with INDIRECTCPV "
+            + "as first BIE formulation for boundary evaluation. \n\n");
         throw new UnsupportedOperationException();
       }
 
-      if (!getFirstBieDomainFormulation().equals(FirstBIEFormulation.C)) {
+      if (!getFirstBieDomainFormulation().equals(FirstBieFormulation.C)) {
         System.out.print(
-            "\n BemPlateReissnerMindlin, for now, should be solved only with CLASSICAL as first BIE formulation for domain evaluation. \n\n");
+            "\n BemPlateReissnerMindlin, for now, should be solved only with CLASSICAL "
+            + "as first BIE formulation for domain evaluation. \n\n");
         throw new UnsupportedOperationException();
       }
 
       if (!getElementsGeometry2D().equals(ElementsGeometry2DSelector.QUADRILATERAL)) {
         System.out.print(
-            "\n BemPlateReissnerMindlin, for now, should be solved only with QUADRILATERAL as elements geometry 2D. \n\n");
+            "\n BemPlateReissnerMindlin, for now, should be solved only with QUADRILATERAL "
+            + "as elements geometry 2D. \n\n");
         throw new UnsupportedOperationException();
       }
     }
@@ -420,613 +462,755 @@ public class Solver {
 
   }
 
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  
   /**
-   * @param pMaterial A String.
-   * @param pConstitutiveModel A String.
+   * @param parMaterial A String.
+   * @param parConstitutiveModel A String.
    */
-  public static void setMaterialType(String pMaterial, String pConstitutiveModel) {
+  public static void setMaterialType(String parMaterial, String parConstitutiveModel) {
 
-    material = pMaterial;
-    constitutiveModel = pConstitutiveModel;
-
-  }
-
-  /** @param pConstitutiveModel A String. */
-  public static void setConstitutiveModelType(String pConstitutiveModel) {
-
-    constitutiveModel = pConstitutiveModel;
+    material = parMaterial;
+    constitutiveModel = parConstitutiveModel;
 
   }
 
   /**
-   * @param pAnalysis A String.
-   * @param pIterativeStrategy A String.
-   * @param pMaxNumberOfIterations A int.
-   * @param pConvergenceTolerance A double.
-   * @param pConvergenceType A int.
-   * @param pJumpStartLoad A boolean.
+   * @param parConstitutiveModel A String. 
    */
-  public static void setAnalysisTypeAndParameters(String pAnalysis, String pIterativeStrategy,
-      int pMaxNumberOfIterations, double pConvergenceTolerance, int pConvergenceType, boolean pJumpStartLoad) {
+  public static void setConstitutiveModelType(String parConstitutiveModel) {
 
-    analysis = pAnalysis;
-
-    iterativeStrategy = pIterativeStrategy;
-    maxNumberOfIterations = pMaxNumberOfIterations;
-    convergenceTolerance = pConvergenceTolerance;
-    convergenceType = pConvergenceType;
-
-    jumpStartLoad = pJumpStartLoad;
+    constitutiveModel = parConstitutiveModel;
 
   }
 
   /**
-   * @param pToleranceControl A String.
-   * @param pNumberOfIterationsToChangeTolerance A String.
-   * @param pToleranceIncrementFactor A double.
-   * @param pToleranceLimit A int.
+   * @param parAnalysis A String.
+   * @param parIterativeStrategy A String.
+   * @param parMaxNumberOfIterations A int.
+   * @param parConvergenceTolerance A double.
+   * @param parConvergenceType A int.
+   * @param parJumpStartLoad A boolean.
    */
-  public static void setToleranceControlParameters(boolean pToleranceControl, int pNumberOfIterationsToChangeTolerance,
-      double pToleranceIncrementFactor, double pToleranceLimit) {
+  public static void setAnalysisTypeAndParameters(String parAnalysis, String parIterativeStrategy,
+      int parMaxNumberOfIterations, double parConvergenceTolerance, 
+      int parConvergenceType, boolean parJumpStartLoad) {
 
-    toleranceControl = pToleranceControl;
-    numberOfIterationsToChangeTolerance = pNumberOfIterationsToChangeTolerance;
-    toleranceIncrementFactor = pToleranceIncrementFactor;
-    toleranceLimit = pToleranceLimit;
+    analysis = parAnalysis;
 
-  }
+    iterativeStrategy = parIterativeStrategy;
+    maxNumberOfIterations = parMaxNumberOfIterations;
+    convergenceTolerance = parConvergenceTolerance;
+    convergenceType = parConvergenceType;
 
-  /** @param pAnalysis A String. */
-  public static void setAnalysisType(String pAnalysis) {
-
-    analysis = pAnalysis;
+    jumpStartLoad = parJumpStartLoad;
 
   }
 
-  /** @param pSolver A String. */
-  public static void setSolverType(String pSolver) {
+  /**
+   * @param parToleranceControl A String.
+   * @param parNumberOfIterationsToChangeTolerance A String.
+   * @param parToleranceIncrementFactor A double.
+   * @param parToleranceLimit A int.
+   */
+  public static void setToleranceControlParameters(boolean parToleranceControl, 
+      int parNumberOfIterationsToChangeTolerance, double parToleranceIncrementFactor, 
+      double parToleranceLimit) {
 
-    solverType = pSolver;
+    toleranceControl = parToleranceControl;
+    numberOfIterationsToChangeTolerance = parNumberOfIterationsToChangeTolerance;
+    toleranceIncrementFactor = parToleranceIncrementFactor;
+    toleranceLimit = parToleranceLimit;
 
   }
 
-  /** @return The material. */
+  /**
+   * @param parAnalysis A String.
+   */
+  public static void setAnalysisType(String parAnalysis) {
+
+    analysis = parAnalysis;
+
+  }
+
+  /**
+   * @param parSolver A String.
+   */
+  public static void setSolverType(String parSolver) {
+
+    solverType = parSolver;
+
+  }
+
+  /**
+   * @return The material.
+   */
   public static String getMaterial() {
     return material;
   }
 
-  /** @return The constitutiveModel. */
+  /**
+   * @return The constitutiveModel.
+   */
   public static String getConstitutiveModel() {
     return constitutiveModel;
   }
 
-  /** @return The analysis. */
+  /**
+   * @return The analysis.
+   */
   public static String getAnalysis() {
     return analysis;
   }
 
-  /** @return The solver type for algebraic systems of equations evaluation. */
+  /**
+   * @return The solver type for algebraic systems of equations evaluation.
+   */
   public static String getSolverType() {
     return solverType;
   }
 
-  /** @return The iterativeStrategy. */
+  /**
+   * @return The iterativeStrategy.
+   */
   public static String getIterativeStrategy() {
     return iterativeStrategy;
   }
 
-  /** @return The convergenceTolerance. */
+  /**
+   * @return The convergenceTolerance.
+   */
   public static double getConvergenceTolerance() {
     return convergenceTolerance;
   }
 
-  /** @return The convergenceType. */
+  /**
+   * @return The convergenceType.
+   */
   public static int getConvergenceType() {
     return convergenceType;
   }
 
-  /** @return The maxNumberOfIterations. */
+  /**
+   * @return The maxNumberOfIterations.
+   */
   public static int getMaxNumberOfIterations() {
     return maxNumberOfIterations;
   }
 
-  /** @return The toleranceControl. */
+  /**
+   * @return The toleranceControl.
+   */
   public static boolean getToleranceControl() {
     return toleranceControl;
   }
 
-  /** @return The toleranceIncrementFactor. */
+  /**
+   * @return The toleranceIncrementFactor.
+   */
   public static double getToleranceIncrementFactor() {
     return toleranceIncrementFactor;
   }
 
-  /** @return The toleranceLimit. */
+  /**
+   * @return The toleranceLimit.
+   */
   public static double getToleranceLimit() {
     return toleranceLimit;
   }
 
-  /** @return The numberOfIterationsToChangeTolerance. */
+  /**
+   * @return The numberOfIterationsToChangeTolerance.
+   */
   public static int getNumberOfIterationsToChangeTolerance() {
     return numberOfIterationsToChangeTolerance;
   }
 
-  /** @return The jumpStartLoad. */
+  /**
+   * @return The jumpStartLoad.
+   */
   public static boolean getJumpStartLoad() {
     return jumpStartLoad;
   }
 
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
 
   /**
-   * @param pAssembler A AssemblerSelector.
-   * @param pThreadsToAssembly A int.
+   * @param parAssembler A AssemblerSelector.
+   * @param parThreadsToAssembly A int.
    */
-  public static void setBemAssembler(AssemblerSelector pAssembler, int pThreadsToAssembly) {
+  public static void setBemAssembler(AssemblerSelector parAssembler, int parThreadsToAssembly) {
 
-    assembler = pAssembler;
-    threadsToAssembly = pThreadsToAssembly;
+    assembler = parAssembler;
+    threadsToAssembly = parThreadsToAssembly;
 
   }
 
-  /** @return The assembler. */
+  /**
+   * @return The assembler.
+   */
   public static AssemblerSelector getBemAssembler() {
     return assembler;
   }
 
-  /** @return The threadsToAssembly. */
+  /**
+   * @return The threadsToAssembly.
+   */
   public static int getThreadsToAssembly() {
     return threadsToAssembly;
   }
 
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  
+  /**
+   * @param parSolve A boolean.
+   * @param parMethod A MethodSelector.
+   * @param parProblem A ModelSelector.
+   */
+  public static void setSolveMethodProblem(boolean parSolve, MethodSelector parMethod, 
+      ModelSelector parProblem) {
+
+    solve = parSolve;
+    method = parMethod;
+    problem = parProblem;
+
+  }
 
   /**
-   * @param pSolve A boolean.
-   * @param pMethod A MethodSelector.
-   * @param pProblem A ModelSelector.
+   * @param parMethod A MethodSelector.
    */
-  public static void setSolveMethodProblem(boolean pSolve, MethodSelector pMethod, ModelSelector pProblem) {
+  public static void setMethod(MethodSelector parMethod) {
 
-    solve = pSolve;
-    method = pMethod;
-    problem = pProblem;
+    method = parMethod;
 
   }
 
-  /** @param pMethod A MethodSelector. */
-  public static void setMethod(MethodSelector pMethod) {
-
-    method = pMethod;
-
-  }
-
-  /** @return The solve. */
+  /**
+   * @return The solve.
+   */
   public static boolean getSolve() {
     return solve;
   }
 
-  /** @return The method. */
+  /**
+   * @return The method.
+   */
   public static MethodSelector getMethod() {
     return method;
   }
 
-  /** @return The problem. */
+  /**
+   * @return The problem.
+   * */
   public static ModelSelector getProblem() {
     return problem;
   }
 
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  
   /**
-   * @param pPrint A boolean.
-   * @param pWrite A boolean.
-   * @param pFolderWithModelParameters A boolean.
-   * @param pFolderWithLoadParameters A boolean.
+   * @param parPrint A boolean.
+   * @param parWrite A boolean.
+   * @param parFolderWithModelParameters A boolean.
+   * @param parFolderWithLoadParameters A boolean.
    */
-  public static void setPrintAndWriteParameters(boolean pPrint, boolean pWrite, boolean pFolderWithModelParameters,
-      boolean pFolderWithLoadParameters) {
+  public static void setPrintAndWriteParameters(boolean parPrint, boolean parWrite, 
+      boolean parFolderWithModelParameters, boolean parFolderWithLoadParameters) {
 
-    print = pPrint;
-    write = pWrite;
-    folderWithModelParameters = pFolderWithModelParameters;
-    folderWithLoadParameters = pFolderWithLoadParameters;
+    print = parPrint;
+    write = parWrite;
+    folderWithModelParameters = parFolderWithModelParameters;
+    folderWithLoadParameters = parFolderWithLoadParameters;
 
   }
 
-  /** @return The print. */
+  /**
+   * @return The print.
+   */
   public static boolean getPrint() {
     return print;
   }
 
-  /** @return The write. */
+  /**
+   * @return The write.
+   */
   public static boolean getWrite() {
     return write;
   }
 
-  /** @return The folderWithModelParameters. */
+  /**
+   * @return The folderWithModelParameters.
+   */
   public static boolean getFolderWithModelParameters() {
     return folderWithModelParameters;
   }
 
-  /** @return The folderWithLoadParameters. */
+  /**
+   * @return The folderWithLoadParameters.
+   */
   public static boolean getFolderWithLoadParameters() {
     return folderWithLoadParameters;
   }
 
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  
   /**
-   * @param pBoundaryElementsContinuity A BoundaryContinuity.
-   * @param pBoundaryLambda A double.
-   * @param pBoundaryDeltaTheta A double.
-   * @param pDomainElementsContinuity A DomainContinuity.
-   * @param pDomainLambda A double.
+   * @param parBoundaryElementsContinuity A BoundaryContinuity.
+   * @param parBoundaryLambda A double.
+   * @param parBoundaryDeltaTheta A double.
+   * @param parDomainElementsContinuity A DomainContinuity.
+   * @param parDomainLambda A double.
    */
-  public static void setElementsContinuity(BoundaryContinuity pBoundaryElementsContinuity, double pBoundaryLambda,
-      double pBoundaryDeltaTheta, DomainContinuity pDomainElementsContinuity, double pDomainLambda) {
+  public static void setElementsContinuity(BoundaryContinuity parBoundaryElementsContinuity,
+      double parBoundaryLambda, double parBoundaryDeltaTheta, 
+      DomainContinuity parDomainElementsContinuity, double parDomainLambda) {
 
-    boundaryElementsContinuity = pBoundaryElementsContinuity;
-    boundaryLambda = pBoundaryLambda;
-    boundaryDeltaTheta = pBoundaryDeltaTheta;
-    domainElementsContinuity = pDomainElementsContinuity;
-    domainLambda = pDomainLambda;
+    boundaryElementsContinuity = parBoundaryElementsContinuity;
+    boundaryLambda = parBoundaryLambda;
+    boundaryDeltaTheta = parBoundaryDeltaTheta;
+    domainElementsContinuity = parDomainElementsContinuity;
+    domainLambda = parDomainLambda;
 
   }
 
-  /** @return The boundaryElementsContinuity. */
+  /**
+   * @return The boundaryElementsContinuity.
+   */
   public static BoundaryContinuity getBoundaryElementsContinuity() {
     return boundaryElementsContinuity;
   }
 
-  /** @return The boundaryLambda. */
+  /**
+   * @return The boundaryLambda.
+   */
   public static double getBoundaryLambda() {
     return boundaryLambda;
   }
 
-  /** @return The boundaryDeltaTheta. */
+  /**
+   * @return The boundaryDeltaTheta.
+   */
   public static double getBoundaryDeltaTheta() {
     return boundaryDeltaTheta;
   }
 
-  /** @return The domainElementsContinuity. */
+  /**
+   * @return The domainElementsContinuity.
+   */
   public static DomainContinuity getDomainElementsContinuity() {
     return domainElementsContinuity;
   }
 
-  /** @return The domainLambda. */
+  /**
+   * @return The domainLambda.
+   */
   public static double getDomainLambda() {
     return domainLambda;
   }
 
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  
   /**
-   * @param pShapeType1D A String.
-   * @param pShapeType2D A String.
-   * @param pShapeType3D A String.
+   * @param parShapeType1D A String.
+   * @param parShapeType2D A String.
+   * @param parShapeType3D A String.
    */
-  public static void setElementsShapesTypes(String pShapeType1D, String pShapeType2D, String pShapeType3D) {
+  public static void setElementsShapesTypes(String parShapeType1D, 
+      String parShapeType2D, String parShapeType3D) {
 
-    shapeType1D = pShapeType1D;
-    shapeType2D = pShapeType2D;
-    shapeType3D = pShapeType3D;
+    shapeType1D = parShapeType1D;
+    shapeType2D = parShapeType2D;
+    shapeType3D = parShapeType3D;
 
   }
 
   /**
-   * @param pElementsGeometry2D A ElementsGeometry2DSelector.
-   * @param pElementsGeometry3D A ElementsGeometry3DSelector.
+   * @param parElementsGeometry2D A ElementsGeometry2DSelector.
+   * @param parElementsGeometry3D A ElementsGeometry3DSelector.
    */
-  public static void setElementsGeometries(ElementsGeometry2DSelector pElementsGeometry2D,
-      ElementsGeometry3DSelector pElementsGeometry3D) {
+  public static void setElementsGeometries(ElementsGeometry2DSelector parElementsGeometry2D,
+      ElementsGeometry3DSelector parElementsGeometry3D) {
 
-    elementsGeometry2D = pElementsGeometry2D;
-    elementsGeometry3D = pElementsGeometry3D;
+    elementsGeometry2D = parElementsGeometry2D;
+    elementsGeometry3D = parElementsGeometry3D;
 
   }
 
   /**
-   * @param pDomainDiscretization A boolean.
-   * @param pAllowStrayNodes A boolean.
+   * @param parDomainDiscretization A boolean.
+   * @param parAllowStrayNodes A boolean.
    */
-  public static void setDomainDiscretization(boolean pDomainDiscretization, boolean pAllowStrayNodes) {
+  public static void setDomainDiscretization(boolean parDomainDiscretization, 
+      boolean parAllowStrayNodes) {
 
-    domainDiscretization = pDomainDiscretization;
-    allowStrayNodes = pAllowStrayNodes;
+    domainDiscretization = parDomainDiscretization;
+    allowStrayNodes = parAllowStrayNodes;
 
   }
 
   /**
-   * @param pDomainDiscretization A boolean.
-   * @param pProgressiveCellActivation A boolean.
-   * @param pAllowStrayNodes A boolean.
+   * @param parDomainDiscretization A boolean.
+   * @param parProgressiveCellActivation A boolean.
+   * @param parAllowStrayNodes A boolean.
    */
-  public static void setDomainDiscretization(boolean pDomainDiscretization, boolean pProgressiveCellActivation,
-      boolean pAllowStrayNodes) {
+  public static void setDomainDiscretization(boolean parDomainDiscretization, 
+      boolean parProgressiveCellActivation, boolean parAllowStrayNodes) {
 
-    domainDiscretization = pDomainDiscretization;
-    progressiveCellActivation = pProgressiveCellActivation;
-    allowStrayNodes = pAllowStrayNodes;
+    domainDiscretization = parDomainDiscretization;
+    progressiveCellActivation = parProgressiveCellActivation;
+    allowStrayNodes = parAllowStrayNodes;
 
   }
 
-  /** @return The shapeType1D. */
+  /**
+   * @return The shapeType1D.
+   */
   public static String getShapeType1D() {
     return shapeType1D;
   }
 
-  /** @return The shapeType2D. */
+  /**
+   * @return The shapeType2D.
+   * */
   public static String getShapeType2D() {
     return shapeType2D;
   }
 
-  /** @return The shapeType3D. */
+  /**
+   * @return The shapeType3D.
+   * */
   public static String getShapeType3D() {
     return shapeType3D;
   }
 
-  /** @return The elementsGeometry2D. */
+  /**
+   * @return The elementsGeometry2D.
+   * */
   public static ElementsGeometry2DSelector getElementsGeometry2D() {
     return elementsGeometry2D;
   }
 
-  /** @return The elementsGeometry3D. */
+  /**
+   * @return The elementsGeometry3D.
+   * */
   public static ElementsGeometry3DSelector getElementsGeometry3D() {
     return elementsGeometry3D;
   }
 
-  /** @return The domainDiscretization. */
+  /**
+   * @return The domainDiscretization.
+   */
   public static boolean getDomainDiscretization() {
     return domainDiscretization;
   }
 
-  /** @return The progressiveCellActivation. */
+  /**
+   * @return The progressiveCellActivation.
+   */
   public static boolean getProgressiveCellActivation() {
     return progressiveCellActivation;
   }
 
-  /** @return The allowStrayNodes. */
+  /**
+   * @return The allowStrayNodes.
+   */
   public static boolean getAllowStrayNodes() {
     return allowStrayNodes;
   }
 
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  
   /**
-   * @param pInitial A int.
-   * @param pFinal A int.
-   * @param pStep A int.
+   * @param parInitial A int.
+   * @param parFinal A int.
+   * @param parStep A int.
    */
-  public static void setDiscretizationFactors(int pInitial, int pFinal, int pStep) {
+  public static void setDiscretizationFactors(int parInitial, int parFinal, int parStep) {
 
-    discretizationFactorInitial = pInitial;
-    discretizationFactorFinal = pFinal;
-    discretizationFactorStep = pStep;
+    discretizationFactorInitial = parInitial;
+    discretizationFactorFinal = parFinal;
+    discretizationFactorStep = parStep;
 
   }
 
   /**
-   * @param pInitial A int.
-   * @param pFinal A int.
-   * @param pStep A int.
+   * @param parInitial A int.
+   * @param parFinal A int.
+   * @param parStep A int.
    */
-  public static void setNumberOfSteps(int pInitial, int pFinal, int pStep) {
+  public static void setNumberOfSteps(int parInitial, int parFinal, int parStep) {
 
-    numberOfStepsInitial = pInitial;
-    numberOfStepsFinal = pFinal;
-    numberOfStepsStep = pStep;
+    numberOfStepsInitial = parInitial;
+    numberOfStepsFinal = parFinal;
+    numberOfStepsStep = parStep;
 
   }
 
   /**
-   * @param pInitial A int.
-   * @param pFinal A int.
-   * @param pStep A int.
+   * @param parInitial A int.
+   * @param parFinal A int.
+   * @param parStep A int.
    */
-  public static void setSizeFactors(int pInitial, int pFinal, int pStep) {
+  public static void setSizeFactors(int parInitial, int parFinal, int parStep) {
 
-    sizeFactorInitial = pInitial;
-    sizeFactorFinal = pFinal;
-    sizeFactorStep = pStep;
+    sizeFactorInitial = parInitial;
+    sizeFactorFinal = parFinal;
+    sizeFactorStep = parStep;
 
   }
 
-  /** @return The discretizationFactorInitial. */
+  /**
+   * @return The discretizationFactorInitial.
+   */
   public static int getDiscretizationFactorInitial() {
     return discretizationFactorInitial;
   }
 
-  /** @return The discretizationFactorFinal. */
+  /**
+   * @return The discretizationFactorFinal.
+   */
   public static int getDiscretizationFactorFinal() {
     return discretizationFactorFinal;
   }
 
-  /** @return The discretizationFactorStep. */
+  /**
+   * @return The discretizationFactorStep.
+   */
   public static int getDiscretizationFactorStep() {
     return discretizationFactorStep;
   }
 
-  /** @return The numberOfStepsInitial. */
+  /**
+   * @return The numberOfStepsInitial.
+   */
   public static int getNumberOfStepsInitial() {
     return numberOfStepsInitial;
   }
 
-  /** @return The numberOfStepsFinal. */
+  /**
+   * @return The numberOfStepsFinal.
+   */
   public static int getNumberOfStepsFinal() {
     return numberOfStepsFinal;
   }
 
-  /** @return The numberOfStepsStep. */
+  /**
+   * @return The numberOfStepsStep.
+   */
   public static int getNumberOfStepsStep() {
     return numberOfStepsStep;
   }
 
-  /** @return The sizeFactorInitial. */
+  /**
+   * @return The sizeFactorInitial.
+   */
   public static int getSizeFactorInitial() {
     return sizeFactorInitial;
   }
 
-  /** @return The sizeFactorFinal. */
+  /**
+   * @return The sizeFactorFinal.
+   */
   public static int getSizeFactorFinal() {
     return sizeFactorFinal;
   }
 
-  /** @return The sizeFactorStep. */
+  /**
+   * @return The sizeFactorStep.
+   */
   public static int getSizeFactorStep() {
     return sizeFactorStep;
   }
 
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  
+  /**
+   * @param parFirstBie A FirstBIESelector.
+   * @param parFirstBieBoundaryFormulation A FirstBIEFormulation.
+   * @param parFirstBieDomainFormulation A FirstBIEFormulation.
+   */
+  public static void setFirstBieFormulations(FirstBieSelector parFirstBie,
+      FirstBieFormulation parFirstBieBoundaryFormulation, 
+      FirstBieFormulation parFirstBieDomainFormulation) {
+
+    firstBie = parFirstBie;
+    firstBieBoundaryFormulation = parFirstBieBoundaryFormulation;
+    firstBieDomainFormulation = parFirstBieDomainFormulation;
+
+  }
 
   /**
-   * @param pFirstBie A FirstBIESelector.
-   * @param pFirstBieBoundaryFormulation A FirstBIEFormulation.
-   * @param pFirstBieDomainFormulation A FirstBIEFormulation.
+   * @param parSecondBie A SecondBIESelector.
+   * @param parSecondBieBoundaryFormulation A SecondBIEFormulation.
+   * @param parSecondBieDomainFormulation A SecondBIEFormulation.
    */
-  public static void setFirstBIEFormulations(FirstBIESelector pFirstBie,
-      FirstBIEFormulation pFirstBieBoundaryFormulation, FirstBIEFormulation pFirstBieDomainFormulation) {
+  public static void setSecondBieFormulations(SecondBieSelector parSecondBie,
+      SecondBieFormulation parSecondBieBoundaryFormulation, 
+      SecondBieFormulation parSecondBieDomainFormulation) {
 
-    firstBie = pFirstBie;
-    firstBieBoundaryFormulation = pFirstBieBoundaryFormulation;
-    firstBieDomainFormulation = pFirstBieDomainFormulation;
+    secondBie = parSecondBie;
+    secondBieBoundaryFormulation = parSecondBieBoundaryFormulation;
+    secondBieDomainFormulation = parSecondBieDomainFormulation;
 
   }
 
   /**
-   * @param pSecondBie A SecondBIESelector.
-   * @param pSecondBieBoundaryFormulation A SecondBIEFormulation.
-   * @param pSecondBieDomainFormulation A SecondBIEFormulation.
+   * @param parNonLinearInitialField A String.
    */
-  public static void setSecondBIEFormulations(SecondBIESelector pSecondBie,
-      SecondBIEFormulation pSecondBieBoundaryFormulation, SecondBIEFormulation pSecondBieDomainFormulation) {
-
-    secondBie = pSecondBie;
-    secondBieBoundaryFormulation = pSecondBieBoundaryFormulation;
-    secondBieDomainFormulation = pSecondBieDomainFormulation;
-
+  public static void setBiesInitialField(String parNonLinearInitialField) {
+    nonLinearInitialField = parNonLinearInitialField;
   }
 
-  /** @param pNonLinearInitialField A String. */
-  public static void setBIEsInitialField(String pNonLinearInitialField) {
-
-    nonLinearInitialField = pNonLinearInitialField;
-
-  }
-
-  /** @return The firstBie. */
-  public static FirstBIESelector getFirstBie() {
+  /**
+   * @return The firstBie.
+   */
+  public static FirstBieSelector getFirstBie() {
     return firstBie;
   }
 
-  /** @return The firstBieBoundaryFormulation. */
-  public static FirstBIEFormulation getFirstBieBoundaryFormulation() {
+  /**
+   * @return The firstBieBoundaryFormulation.
+   */
+  public static FirstBieFormulation getFirstBieBoundaryFormulation() {
     return firstBieBoundaryFormulation;
   }
 
-  /** @return The firstBieDomainFormulation. */
-  public static FirstBIEFormulation getFirstBieDomainFormulation() {
+  /**
+   * @return The firstBieDomainFormulation.
+   */
+  public static FirstBieFormulation getFirstBieDomainFormulation() {
     return firstBieDomainFormulation;
   }
 
-  /** @return The secondBie. */
-  public static SecondBIESelector getSecondBie() {
+  /**
+   * @return The secondBie.
+   */
+  public static SecondBieSelector getSecondBie() {
     return secondBie;
   }
 
-  /** @return The secondBieBoundaryFormulation. */
-  public static SecondBIEFormulation getSecondBieBoundaryFormulation() {
+  /**
+   * @return The secondBieBoundaryFormulation.
+   */
+  public static SecondBieFormulation getSecondBieBoundaryFormulation() {
     return secondBieBoundaryFormulation;
   }
 
-  /** @return The secondBieDomainFormulation. */
-  public static SecondBIEFormulation getSecondBieDomainFormulation() {
+  /**
+   * @return The secondBieDomainFormulation.
+   */
+  public static SecondBieFormulation getSecondBieDomainFormulation() {
     return secondBieDomainFormulation;
   }
 
-  /** @return The nonLinearInitialField. */
+  /**
+   * @return The nonLinearInitialField.
+   */
   public static String getNonLinearInitialField() {
     return nonLinearInitialField;
   }
 
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-  /** */
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+  // -------------------------------------------------------------------------------
+    
+  /**
+   * Select numerical method.
+   */
   public enum MethodSelector {
     AUTO, BEM, FEM;
   }
 
-  /** */
-  public enum FirstBIEFormulation {
+  /**
+   * Options for first BIE formulation in BEM analysis.
+   */
+  public enum FirstBieFormulation {
     C, ICPV, SR, NONE;
   }
 
-  /** */
-  public enum FirstBIESelector {
+  /**
+   * Options for first BIE in BEM analysis.
+   */
+  public enum FirstBieSelector {
     SBIE, NONE;
   }
 
-  /** */
-  public enum SecondBIEFormulation {
+  /**
+   * Options for second BIE formulation in BEM analysis.
+   */
+  public enum SecondBieFormulation {
     C, BR, SR, NONE;
   }
 
-  /** */
-  public enum SecondBIESelector {
+  /**
+   * Options for second BIE in BEM analysis.
+   */
+  public enum SecondBieSelector {
     IVBIE, DIVBIE, NONE;
   }
 
-  /** */
+  /**
+   * Options for boundary elements continuity in BEM analysis.
+   */
   public enum BoundaryContinuity {
-    IMPOSE_CONTINUITY, IMPOSE_DISCONTINUITY, IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS, AS_DEFINED_BY_MODEL;
+    IMPOSE_CONTINUITY, IMPOSE_DISCONTINUITY, 
+    IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS, AS_DEFINED_BY_MODEL;
   }
 
-  /** */
+  /**
+   * Options for internal cells continuity in BEM analysis.
+   */
   public enum DomainContinuity {
-    IMPOSE_CONTINUITY, IMPOSE_DISCONTINUITY, IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES, IMPOSE_DISCONTINUITY_ONLY_IN_DOMAIN, AS_DEFINED_BY_MODEL;
+    IMPOSE_CONTINUITY, IMPOSE_DISCONTINUITY, IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES, 
+    IMPOSE_DISCONTINUITY_ONLY_IN_DOMAIN, AS_DEFINED_BY_MODEL;
   }
 
-  /** */
+  /**
+   * Options for 2D elements geometry.
+   */
   public enum ElementsGeometry2DSelector {
     TRIANGULAR, QUADRILATERAL, NONE;
   }
 
-  /** */
+  /**
+   * Options for 3D elements geometry.
+   */
   public enum ElementsGeometry3DSelector {
     NONE;
   }
 
-  /** */
+  /**
+   * Options for BEM assembler.
+   */
   public enum AssemblerSelector {
 
     EXPLICIT, IMPLICIT, IMPLICITR;
 
-    /** @return A BemAssembler. */
+    /**
+     * @return A BemAssembler.
+     */
     public static BemAssembler create() {
 
       if (Solver.getBemAssembler().equals(EXPLICIT)) {
@@ -1046,7 +1230,9 @@ public class Solver {
 
   }
 
-  /** */
+  /**
+   * A list of pre-defined models to be selected.
+   */
   public enum ModelSelector {
 
     // ---------------
@@ -1055,7 +1241,20 @@ public class Solver {
 
     // - 2D Elasticity
 
-    FEM_PERFORATED_STRIP_4, FEM_CIRCULAR_NOTCHED_STRIP_4, FEM_THREE_POINT_BENDING_2, FEM_THREE_POINT_BENDING_TYPE1, FEM_THREE_POINT_BENDING_TYPE2, FEM_THREE_POINT_BENDING_TYPE3, FEM_FOUR_POINT_BENDING_TYPE1, FEM_PRESSURIZED_CYLINDER_4, FEM_TENSION_TEST_SPECIMEN_4, FEM_RECTANGULAR_STRIP_1, FEM_RECTANGULAR_STRIP_2, FEM_RECTANGULAR_STRIP_4, FEM_DAMAGED_BEAM, FEM_3_POINT_BENDING_NOTCHED_BEAM,
+    FEM_PERFORATED_STRIP_4, 
+    FEM_CIRCULAR_NOTCHED_STRIP_4,
+    FEM_THREE_POINT_BENDING_2,
+    FEM_THREE_POINT_BENDING_TYPE1,
+    FEM_THREE_POINT_BENDING_TYPE2,
+    FEM_THREE_POINT_BENDING_TYPE3,
+    FEM_FOUR_POINT_BENDING_TYPE1,
+    FEM_PRESSURIZED_CYLINDER_4,
+    FEM_TENSION_TEST_SPECIMEN_4,
+    FEM_RECTANGULAR_STRIP_1,
+    FEM_RECTANGULAR_STRIP_2,
+    FEM_RECTANGULAR_STRIP_4,
+    FEM_DAMAGED_BEAM,
+    FEM_3_POINT_BENDING_NOTCHED_BEAM,
 
     // ---------------
     // ----- BEM -----
@@ -1063,7 +1262,11 @@ public class Solver {
 
     // - Plates
 
-    BEM_REISSNER_RECTANGULAR_PLATE, BEM_REISSNER_PSEUDOMUSHROOM_PLATEI, BEM_REISSNER_PSEUDOMUSHROOM_PLATEII, BEM_REISSNER_PSEUDOMUSHROOM_PLATEIII, BEM_REISSNER_PSEUDOMUSHROOM_PLATEIV,
+    BEM_REISSNER_RECTANGULAR_PLATE,
+    BEM_REISSNER_PSEUDOMUSHROOM_PLATEI,
+    BEM_REISSNER_PSEUDOMUSHROOM_PLATEII,
+    BEM_REISSNER_PSEUDOMUSHROOM_PLATEIII,
+    BEM_REISSNER_PSEUDOMUSHROOM_PLATEIV,
 
     // - 2D Potential
 
@@ -1075,15 +1278,42 @@ public class Solver {
 
     // - 2D Elasticity
 
-    BEM_PERFORATED_STRIP_1, BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_I, BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_II, BEM_PERFORATED_STRIP_4, BEM_RECTANGULAR_STRIP_1, BEM_RECTANGULAR_STRIP_2, BEM_RECTANGULAR_STRIP_4, BEM_DAMAGED_BEAM, BEM_PRESSURIZED_CYLINDER_4, BEM_STRIP_MULTIPLE_HOLES_4, BEM_VNOTCHED_STRIP_2, BEM_MODELVI, BEM_MODELIX, BEM_TENSION_TEST_SPECIMEN_4, BEM_TWO_NOTCHED_STRIP, BEM_TWO_NOTCHED_STRIP_2, BEM_CRACK_OPENING_TYPE_I, BEM_RECTANGULAR_NOTCHED_STRIP, BEM_3_POINT_BENDING_NOTCHED_BEAM, BEM_CSDA_EX00, BEM_CSDA_EX01, BEM_CSDA_EX02, BEM_CSDA_EX03, BEM_CSDA_EX04, BEM_CSDA_EX05, BEM_CSDA_EX06,
+    BEM_PERFORATED_STRIP_1,
+    BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_I,
+    BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_II,
+    BEM_PERFORATED_STRIP_4,
+    BEM_RECTANGULAR_STRIP_1,
+    BEM_RECTANGULAR_STRIP_2,
+    BEM_RECTANGULAR_STRIP_4,
+    BEM_DAMAGED_BEAM,
+    BEM_PRESSURIZED_CYLINDER_4,
+    BEM_STRIP_MULTIPLE_HOLES_4,
+    BEM_VNOTCHED_STRIP_2,
+    BEM_MODELVI,
+    BEM_MODELIX,
+    BEM_TENSION_TEST_SPECIMEN_4,
+    BEM_TWO_NOTCHED_STRIP,
+    BEM_TWO_NOTCHED_STRIP_2,
+    BEM_CRACK_OPENING_TYPE_I,
+    BEM_RECTANGULAR_NOTCHED_STRIP,
+    BEM_3_POINT_BENDING_NOTCHED_BEAM,
 
     // - 2D Elasticity Infinite Domain
 
-    BEM_I_TUNNEL1, BEM_I_CIRCULAR_TUNNEL, BEM_I_CIRCULAR_TUNNEL_4, BEM_I_CIRCULAR_TUNNEL_REGIONSWELLING,
+    BEM_I_TUNNEL1,
+    BEM_I_CIRCULAR_TUNNEL,
+    BEM_I_CIRCULAR_TUNNEL_4,
+    BEM_I_CIRCULAR_TUNNEL_REGIONSWELLING,
 
     // - 3D Elasticity
 
-    BEM_3D_RECTANGULAR_STRIP_8, BEM_3D_PERFORATED_STRIP_8, BEM_3D_PRESSURIZED_CYLINDER_4,
+    BEM_3D_RECTANGULAR_STRIP_8,
+    BEM_3D_PERFORATED_STRIP_8,
+    BEM_3D_PRESSURIZED_CYLINDER_4, 
+    
+    // - Strong Discontinuity analysis 
+    
+    BEM_CSDA_PETERSSON1981,
 
   }
 
