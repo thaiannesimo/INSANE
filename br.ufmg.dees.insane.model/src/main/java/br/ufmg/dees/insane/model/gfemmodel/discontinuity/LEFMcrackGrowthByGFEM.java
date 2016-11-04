@@ -184,8 +184,10 @@ public class LEFMcrackGrowthByGFEM {
 	// For SIF calculation
 	private stressMethod stressMethod;
 	private computeInteractionIntegral interacIntegral;
-	//Integration order for element that contains the crack tip 
-	int[] io = {15, 15};
+	
+	//Total Crack propagation length
+	private double totalCrackLenghLast = 0;
+	private double totalCrackLenghFirst = 0;
 	
 	/**
 	 * Defines the fracture mode.
@@ -1112,6 +1114,8 @@ public class LEFMcrackGrowthByGFEM {
 								firstPoint.getY() + this.crackIncrement * Math.sin(firstPointCrackData.get(1)), 0);
 						secondElementPoint = (IPoint3d) currentFirstPointElem.getElementValues(label + "-" + LEFMcrackGrowthByGFEM.ELM_SECOND_POINT);
 	
+						this.totalCrackLenghFirst += this.crackIncrement;
+						
 						//if current element is FirstElemOnOuterBoundary, so we have to stop the crack first point near to outer boundary of the problem
 						if (this.isFirstElemOnOuterBoundary) {
 							double distance = ComputationalGeometry.PointToLineDistance(this.FirstElemOnOuterBoundEdges.getNodes().get(0), 
@@ -1501,6 +1505,7 @@ public class LEFMcrackGrowthByGFEM {
 					firstElementPoint = (IPoint3d) currentLastPointElem.getElementValues(label + "-" + LEFMcrackGrowthByGFEM.ELM_FIRST_POINT);
 					secondElementPoint = new IPoint3d(lastPoint.getX() + this.crackIncrement * Math.cos(lastPointCrackData.get(1)),
 							lastPoint.getY() + this.crackIncrement * Math.sin(lastPointCrackData.get(1)), 0);
+					this.totalCrackLenghLast += this.crackIncrement;
 					
 					//if current element is LastElemOnOuterBoundary, so we have to stop the crack last point near to outer boundary of the problem
 					if (this.isLastElemOnOuterBoundary) {
@@ -1845,6 +1850,7 @@ public class LEFMcrackGrowthByGFEM {
 	 */	
 	public void setsCohesion(Element element) {
 		int nPoints = element.getShape().getLineShape().getNumberOfNodes();		
+		nPoints = 4;
 		
 		IPoint3d pIni = (IPoint3d) element.getElementValues(label + "-" + LEFMcrackGrowthByGFEM.ELM_FIRST_POINT);
 		IPoint3d pFin = (IPoint3d) element.getElementValues(label + "-" + LEFMcrackGrowthByGFEM.ELM_SECOND_POINT);
@@ -2938,13 +2944,45 @@ public class LEFMcrackGrowthByGFEM {
 		double theta = 0;
 		computeInteractionIntegral interacIntegral;
 		stressMethod stressMeth;
+		double KI = 0;
+		double KII = 0;
+		double KIII = 0;
+		double Kc = this.model.getMaterialsList().get(0).getMaterialValues("FRACTURE_TOUGHNESS");
+		
+		String pointName = "";
+		if (firstOrLastPoint == 1) {
+		  pointName = "First CrackTip Point";
+    } else if (firstOrLastPoint == 2) {
+      pointName = "Last CrackTip Point";
+    }
 		
 		if (this.fractureMode == 1 || this.fractureMode == 2) {
 			int[] fracModes = {this.fractureMode};
 			interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model);
-			System.out.println("modeI SIF is " + interacIntegral.getInteractionIntegral().get(0));
-			double Kc = this.model.getMaterialsList().get(0).getMaterialValues("FRACTURE_TOUGHNESS");
-			if (interacIntegral.getInteractionIntegral().get(0) >= Kc) {
+			if (firstOrLastPoint == 1) {
+			  //First crack tip
+			  if (this.totalCrackLenghFirst > 0) {
+			    //we have to use corresponding method that deals with crack surface tractions
+			    interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
+			    KI = interacIntegral.getInteractIntegTractionCrack().get(this.fractureMode - 1);
+			    
+			  } else if (this.totalCrackLenghFirst == 0) {
+          KI = interacIntegral.getInteractionIntegral().get(this.fractureMode - 1);
+        }
+			} else if (firstOrLastPoint == 2) {
+			  //Last crack tip
+        if (this.totalCrackLenghLast > 0) {
+          //we have to use corresponding method that deals with crack surface tractions
+          interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
+          KI = interacIntegral.getInteractIntegTractionCrack().get(this.fractureMode - 1);
+          
+        } else if (this.totalCrackLenghLast == 0) {
+          KI = interacIntegral.getInteractionIntegral().get(this.fractureMode - 1);
+        }
+      }
+			System.out.println("mode " + Integer.toString(this.fractureMode) + " SIF of the " + pointName + " is " + KI);
+			
+			if (KI >= Kc) {
 				canPropagate = 1;
 				theta = theta0;
 				CrackPropagationData.add(canPropagate);
@@ -2956,14 +2994,68 @@ public class LEFMcrackGrowthByGFEM {
 		}
 		
 		if (this.fractureMode == 4) {
-			double Kc = this.model.getMaterialsList().get(0).getMaterialValues("FRACTURE_TOUGHNESS");
 			int[] fracModes = {1, 2};
 			interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model);
-			double KI = interacIntegral.getInteractionIntegral().get(0);
-			double KII = interacIntegral.getInteractionIntegral().get(1);
-			System.out.println("modeI SIF is " + KI);
-			System.out.println("modeII SIF is " + KII);
-//			if ((Math.pow(KI, 2) + Math.pow(KII, 2)) >= Math.pow(Kc, 2)) {
+			if (firstOrLastPoint == 1) {
+			  //First crack tip
+        if (this.totalCrackLenghFirst > 0) {
+          //we have to use corresponding method that deals with crack surface tractions
+          interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
+          KI = interacIntegral.getInteractIntegTractionCrack().get(0);
+          KII = interacIntegral.getInteractIntegTractionCrack().get(1);
+          
+        } else if (this.totalCrackLenghFirst == 0) {
+          KI = interacIntegral.getInteractionIntegral().get(0);
+          KII = interacIntegral.getInteractionIntegral().get(1);
+        }
+      } else if (firstOrLastPoint == 2) {
+        //Last crack tip
+        if (this.totalCrackLenghLast > 0) {
+          //we have to use corresponding method that deals with crack surface tractions
+          interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
+          KI = interacIntegral.getInteractIntegTractionCrack().get(0);
+          KII = interacIntegral.getInteractIntegTractionCrack().get(1);
+          
+        } else if (this.totalCrackLenghLast == 0) {
+          KI = interacIntegral.getInteractionIntegral().get(0);
+          KII = interacIntegral.getInteractionIntegral().get(1);
+        }
+      }
+			System.out.println("modeI SIF of the " + pointName + " is " + KI);
+			System.out.println("modeII SIF of the " + pointName + " is " + KII);
+			
+			if ((Math.pow(KI, 2) + Math.pow(KII, 2)) >= Math.pow(Kc, 2)) {
+				canPropagate = 1;
+				double ratio = KII / KI  ;
+				double A = -2.0 * (ratio); 
+				double B = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
+		
+				theta = 2.0 * Math.atan2(A, B);
+				theta = theta + this.lastTheta0; 
+				System.out.println("Theta of the " + pointName + " is " + theta);
+				
+				CrackPropagationData.add(canPropagate);
+				CrackPropagationData.add(theta);
+				
+			} else {
+				CrackPropagationData.add(canPropagate);
+				theta = theta0;
+			}
+			
+			
+//			//Stress method approach
+//			ArrayList<Element> elem = new ArrayList<Element>();
+//			if (firstOrLastPoint == 1) {
+//				elem.add(this.firstElement);
+//			} else if (firstOrLastPoint == 2) {
+//				elem.add(this.lastElement);
+//			}
+//			stressMeth = new stressMethod(point, theta0, elem, model);
+//			double KI_SM = stressMeth.getKI();
+//			double KII_SM = stressMeth.getKII();
+//			System.out.println("modeI SIF is, stress method " + KI_SM);
+//			System.out.println("modeII SIF is, stress method " + KII_SM);
+//			if ((Math.pow(KI_SM, 2) + Math.pow(KII_SM, 2)) >= Math.pow(Kc, 2)) {
 //				canPropagate = 1;
 //				double ratio = KII / KI  ;
 //				double A = -2.0 * (ratio); 
@@ -2973,6 +3065,16 @@ public class LEFMcrackGrowthByGFEM {
 //				theta = theta + this.lastTheta0; 
 //				System.out.println("theta is " + theta);
 //				
+//				
+//				
+//				ratio = KII_SM / KI_SM  ;
+//				A = -2.0 * (ratio); 
+//				B = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
+//		
+//				theta = 2.0 * Math.atan2(A, B);
+//				theta = theta + this.lastTheta0; 
+//				System.out.println("theta is, stress method " + theta);
+//				
 //				CrackPropagationData.add(canPropagate);
 //				CrackPropagationData.add(theta);
 //				
@@ -2980,52 +3082,15 @@ public class LEFMcrackGrowthByGFEM {
 //				CrackPropagationData.add(canPropagate);
 //				theta = theta0;
 //			}
-//			
-//			
-			ArrayList<Element> elem = new ArrayList<Element>();
-			if (firstOrLastPoint == 1) {
-				elem.add(this.firstElement);
-			} else if (firstOrLastPoint == 2) {
-				elem.add(this.lastElement);
-			}
-			stressMeth = new stressMethod(point, theta0, elem, model);
-			double KI_SM = stressMeth.getKI();
-			double KII_SM = stressMeth.getKII();
-			System.out.println("modeI SIF is, stress method " + KI_SM);
-			System.out.println("modeII SIF is, stress method " + KII_SM);
-			if ((Math.pow(KI_SM, 2) + Math.pow(KII_SM, 2)) >= Math.pow(Kc, 2)) {
-				canPropagate = 1;
-				double ratio = KII / KI  ;
-				double A = -2.0 * (ratio); 
-				double B = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
-		
-				theta = 2.0 * Math.atan2(A, B);
-				theta = theta + this.lastTheta0; 
-				System.out.println("theta is " + theta);
-				
-				
-				
-				ratio = KII_SM / KI_SM  ;
-				A = -2.0 * (ratio); 
-				B = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
-		
-				theta = 2.0 * Math.atan2(A, B);
-				theta = theta + this.lastTheta0; 
-				System.out.println("theta is, stress method " + theta);
-				
-				CrackPropagationData.add(canPropagate);
-				CrackPropagationData.add(theta);
-				
-			} else {
-				CrackPropagationData.add(canPropagate);
-				theta = theta0;
-			}
 		}
 		
 		if (firstOrLastPoint == 1) {
 			this.firstTheta0 = theta;
+			System.out.println("Toal crack incrementation of the " + pointName + " is: " + this.totalCrackLenghFirst);
+			
 		} else if (firstOrLastPoint == 2) {
 			this.lastTheta0 = theta;
+			System.out.println("Toal crack incrementation of the " + pointName + " is: " + this.totalCrackLenghLast);
 		}
 		
 		return CrackPropagationData;

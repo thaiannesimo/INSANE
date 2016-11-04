@@ -953,15 +953,6 @@ public final class ComputationalGeometry {
 			return null;
 		}
 		
-//		double xi = ((x3 - x4) * (x1*y2 - y1*x2) - (x1 - x2) * (x3*y4 - y3*x4)) / d;
-//		double yi = ((y3 - y4) * (x1*y2 - y1*x2) - (y1 - y2) * (x3*y4 - y3*x4)) / d;
-//		
-////		if ((xi >= 0.0d) && (xi <= 1.0d) && (yi >= 0.0d) && (yi <= 1.0d)) {
-//			return (new IPoint3d(xi, yi));
-//		}
-//		
-//		return null;
-		
 		double det1And2 = det(x1, y1, x2, y2);
 		double det3And4 = det(x3, y3, x4, y4);
 		double x1LessX2 = x1 - x2;
@@ -1007,22 +998,7 @@ public final class ComputationalGeometry {
 		return ((xi >= 0.0d) && (xi <= 1.0d) && (yi >= 0.0d) && (yi <= 1.0d));
 	}
 	
-	// Following code are stolen from: http://www.geeksforgeeks.org/check-if-two-given-line-segments-intersect/
-	/**
-	 * Given three colinear points p, q, r, the function checks if point q lies on line segment 'pr'
-	 * @param p
-	 * @param q
-	 * @param r
-	 * @return boolean
-	 */
-//	public static boolean isOnSegment(IPoint3d p, IPoint3d q, IPoint3d r) {
-//	    if (q.getX() <= Math.max(p.getX(), r.getX()) && q.getX() >= Math.min(p.getX(), r.getX()) &&
-//	        q.getY() <= Math.max(p.getY(), r.getY()) && q.getY() >= Math.min(p.getY(), r.getY())) {
-//	    	return true;
-//	    }
-//	    return false;
-//	}
-	
+	// Following code are stolen from: http://www.geeksforgeeks.org/check-if-two-given-line-segments-intersect/	
 	/**
 	 * To find orientation of ordered triplet (p, q, r). The function returns following values
 	 * 0 --> p, q and r are colinear
@@ -1224,5 +1200,43 @@ public final class ComputationalGeometry {
 		
 		return isBelow;
 	}
+	
+	/**
+   * Returns intersection point of a circle with a line.
+   * @param pointA
+   * @param pointB
+   * @param center circle center
+   * @param radius
+   * @return IPoint3d intersection
+   * @see http://stackoverflow.com/questions/13053061/circle-line-intersection-points
+   */
+	public static IPoint3d getCircleLineIntersectionPoint(IPoint3d pointA, IPoint3d pointB, IPoint3d center, double radius) {
+  double baX = pointB.getX() - pointA.getX();
+  double baY = pointB.getY() - pointA.getY();
+  double caX = center.getX() - pointA.getX();
+  double caY = center.getY() - pointA.getY();
+
+  double a = baX * baX + baY * baY;
+  double bBy2 = baX * caX + baY * caY;
+  double c = caX * caX + caY * caY - radius * radius;
+
+  double pBy2 = bBy2 / a;
+  double q = c / a;
+
+  double disc = pBy2 * pBy2 - q;
+  // if disc == 0 ... dealt with later
+  double tmpSqrt = Math.sqrt(disc);
+  double abScalingFactor1 = -pBy2 + tmpSqrt;
+//  double abScalingFactor2 = -pBy2 - tmpSqrt;
+
+  IPoint3d p1 = new IPoint3d(pointA.getX() - baX * abScalingFactor1, pointA.getY()
+          - baY * abScalingFactor1);
+//  if (disc == 0) { // abScalingFactor1 == abScalingFactor2
+      return p1;
+//  }
+//  IPoint3d p2 = new IPoint3d(pointA.getX() - baX * abScalingFactor2, pointA.getY()
+//          - baY * abScalingFactor2);
+//  return Arrays.asList(p1, p2);
+}
 	
 } // end of this class
