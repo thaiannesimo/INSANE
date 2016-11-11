@@ -57,8 +57,8 @@ public class BemPotentialRectangularStrip extends BemModelInstance {
 
   // ----------------------------------------------
 
-  private static int nunFactorlessElementsLength = 1;
-  private static int nunFactorlessElementsHeight = 1;
+  private static int nunFactorlessElementsLength = 3;
+  private static int nunFactorlessElementsHeight = 3;
 
   // ----------------------------------------------
 
