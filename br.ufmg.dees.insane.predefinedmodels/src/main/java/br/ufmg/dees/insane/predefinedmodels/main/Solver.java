@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.predefinedmodels.main;
 import br.ufmg.dees.insane.analysismodel.BemHeatTransfer2D;
 import br.ufmg.dees.insane.analysismodel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.assembler.BemAssembler;
+import br.ufmg.dees.insane.assembler.BemAssemblerPotential;
 import br.ufmg.dees.insane.assembler.BemExplicit;
 import br.ufmg.dees.insane.assembler.BemImplicit;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterMukherjee;
@@ -55,17 +56,17 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_PETERSSON1981;
+  private static ModelSelector problem = ModelSelector.BEM_POTENTIAL_RECTANGULAR_STRIP;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
 
-  private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
-  private static int threadsToAssembly = 8;
+  private static AssemblerSelector assembler = AssemblerSelector.POTENTIAL;
+  private static int threadsToAssembly = 1;
 
   // -------------------------------------------------------------------------------
 
-  private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;
+  private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   private static String analysis = AnalysisSelector.AUTO;
 
@@ -88,11 +89,11 @@ public class Solver {
 
   private static FirstBieSelector firstBie = FirstBieSelector.SBIE;
   private static FirstBieFormulation firstBieBoundaryFormulation = FirstBieFormulation.C;
-  private static FirstBieFormulation firstBieDomainFormulation = FirstBieFormulation.C;
+  private static FirstBieFormulation firstBieDomainFormulation = FirstBieFormulation.NONE;
 
-  private static SecondBieSelector secondBie = SecondBieSelector.IVBIE;
+  private static SecondBieSelector secondBie = SecondBieSelector.NONE;
   private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.NONE;
-  private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.C;
+  private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.NONE;
 
   private static String nonLinearInitialField = Degeneration.IVAR;
 
@@ -122,20 +123,20 @@ public class Solver {
   // same approximation.
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
-  private static String shapeType2D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;
+  private static String shapeType2D = ShapeTypeSelector.NONE;
   private static String shapeType3D = ShapeTypeSelector.NONE;
 
   private static ElementsGeometry2DSelector elementsGeometry2D = 
-      ElementsGeometry2DSelector.QUADRILATERAL;
+      ElementsGeometry2DSelector.NONE;
   
   private static ElementsGeometry3DSelector elementsGeometry3D = 
       ElementsGeometry3DSelector.NONE;
 
   // -------------------------------------------------------------------------------
 
-  private static boolean domainDiscretization = true;
+  private static boolean domainDiscretization = false;
 
-  private static boolean progressiveCellActivation = true;
+  private static boolean progressiveCellActivation = false;
 
   private static boolean allowStrayNodes = false;
 
@@ -1206,13 +1207,16 @@ public class Solver {
    */
   public enum AssemblerSelector {
 
-    EXPLICIT, IMPLICIT, IMPLICITR;
+    POTENTIAL, EXPLICIT, IMPLICIT, IMPLICITR;
 
     /**
      * @return A BemAssembler.
      */
     public static BemAssembler create() {
 
+      if (Solver.getBemAssembler().equals(POTENTIAL)) {
+        return new BemAssemblerPotential();
+      }
       if (Solver.getBemAssembler().equals(EXPLICIT)) {
         return new BemExplicit();
       }
