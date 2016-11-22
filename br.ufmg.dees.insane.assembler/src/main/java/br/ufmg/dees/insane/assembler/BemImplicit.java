@@ -1193,12 +1193,12 @@ public class BemImplicit extends BemAssembler {
     if (!ccp.isInternal()) {
       getFirstBIEFormulation(ccp).contributionForDiagonalTerms((BemModel) getModel(), 
           matrices.get(mAdisp), matrices.get(mBdisp), ccp, element, coefficients);
-      assembleBIEClassicTerms(BemElement.FIRST_BIE, Node.EQUATIONS, matrices.get(mAdisp), 
+      assembleBieClassicTerms(BemElement.FIRST_BIE, Node.EQUATIONS, matrices.get(mAdisp), 
           matrices.get(mBdisp), matrices.get(mQdisp), ccp, element, ccpElements, coefficients, 1.0);
     } else {
       getFirstBIEFormulation(ccp).contributionForDiagonalTerms((BemModel) getModel(), 
           matrices.get(mAidisp), matrices.get(mBidisp), ccp, element, coefficients);
-      assembleBIEClassicTerms(BemElement.FIRST_BIE, Node.EQUATIONS, matrices.get(mAidisp), 
+      assembleBieClassicTerms(BemElement.FIRST_BIE, Node.EQUATIONS, matrices.get(mAidisp), 
           matrices.get(mBidisp), matrices.get(mQidisp), 
           ccp, element, ccpElements, coefficients, -1.0);
     }
@@ -1239,7 +1239,7 @@ public class BemImplicit extends BemAssembler {
 
     if (formulation.equals(BemProblemDriver.CLASSICAL) 
         || formulation.equals(BemProblemDriver.SELFREGULAR)) {
-      assembleBIEClassicTerms(BemElement.SECOND_BIE, Node.DIVEQUATIONS, 
+      assembleBieClassicTerms(BemElement.SECOND_BIE, Node.DIVEQUATIONS, 
           matrices.get(mAs), matrices.get(mBs), matrices.get(mQs), 
           ccp, element, ccpElements, coefficients, -1.0);
     }

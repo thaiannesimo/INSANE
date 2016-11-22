@@ -351,9 +351,9 @@ public abstract class BemAssembler implements Assembler {
    * 
    * @param bieKey The current BIE key.
    * @param eqs The eqs key.
-   * @param mA A IMatrix.
-   * @param mB A IMatrix.
-   * @param mQ A IMatrix.
+   * @param matA A IMatrix.
+   * @param matB A IMatrix.
+   * @param matQ A IMatrix.
    * @param ccp Current collocation point.
    * @param element Current integration element.
    * @param ccpElements A list with all the boundary elements which share ccp.
@@ -361,8 +361,9 @@ public abstract class BemAssembler implements Assembler {
    *          collocation point at cp.
    * @param sign A double.
    */
-  public void assembleBIEClassicTerms(String bieKey, String eqs, IMatrix mA, IMatrix mB, IMatrix mQ, BemNode ccp,
-      BemElement element, ArrayList<BemElement> ccpElements, HashMap<String, IMatrix> coefficients, double sign) {
+  public void assembleBieClassicTerms(String bieKey, String eqs,
+      IMatrix matA, IMatrix matB, IMatrix matQ, BemNode ccp, BemElement element,
+      ArrayList<BemElement> ccpElements, HashMap<String, IMatrix> coefficients, double sign) {
 
     ArrayList<Integer> ccpEquations = ccp.getNodeValues(eqs).getIntPointValue();
 
@@ -374,52 +375,55 @@ public abstract class BemAssembler implements Assembler {
       // ---------------------------------------------------------
       // ---------------------------------------------------------
 
-      IMatrix mU = coefficients.get(bieKey + BemElement.FIRST_KERNEL);
-      IMatrix mT = coefficients.get(bieKey + BemElement.SECOND_KERNEL);
+      IMatrix matU = coefficients.get(bieKey + BemElement.FIRST_KERNEL);
+      IMatrix matT = coefficients.get(bieKey + BemElement.SECOND_KERNEL);
 
       for (int alpha = 0; alpha < element.getIncidence().size(); alpha++) {
 
         // (* 'cen' = current element node. *)
         ElementNode cen = element.getIncidence().get(alpha);
 
-        ArrayList<Integer> cenEquations = cen.getNode().getNodeValues(Node.EQUATIONS).getIntPointValue();
-        ArrayList<Integer> cenExpEquations = cen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
+        ArrayList<Integer> cenEquations = cen.getNode().getNodeValues(Node.EQUATIONS)
+            .getIntPointValue();
+        
+        ArrayList<Integer> cenExpEquations = cen.getElementNodeValues(ElementNode.EQUATIONS)
+            .getIntPointValue();
 
         for (int k = 0; k < ccpEquations.size(); k++) {
           for (int r = 0; r < cenExpEquations.size(); r++) {
 
-            // ----------------------------------------------------------------------------------------------
+            // --------------------------------------------------------------------------------
             // (* Checking if the element node "alpha"'s node is restrained in
-            // the "r" DOF direction. *)
+            //    the "r" DOF direction. *)
 
-            // >> (* DISPLACEMENT PRESCRIBED. *)
+            // >> (* DISPLACEMENT. *)
             if (cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
-              mB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1,
-                  -mT.getElement(k, cenExpEquations.size() * alpha + r));
+              matB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1,
+                  -matT.getElement(k, cenExpEquations.size() * alpha + r));
             }
 
-            // >> (* DISPLACEMENT NOT PRESCRIBED. *)
+            // >> (* DISPLACEMENT. *)
             if (!cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
-              mA.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1,
-                  sign * mT.getElement(k, cenExpEquations.size() * alpha + r));
+              matA.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1,
+                  sign * matT.getElement(k, cenExpEquations.size() * alpha + r));
             }
 
-            // --------------------------------------------------------------------------------------------------
+            // --------------------------------------------------------------------------------
             // (* Checking if the element node "alpha" has tractions prescribed
-            // in the "r" DOF direction. *)
+            //    in the "r" DOF direction. *)
 
             // >> (* TRACTION PRESCRIBED. *)
             if (cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
               if (!cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
-                mB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1,
-                    mU.getElement(k, cenExpEquations.size() * alpha + r));
+                matB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1,
+                    matU.getElement(k, cenExpEquations.size() * alpha + r));
               }
             }
 
-            // >> (* TRACTION NOT PRESCRIBED. *)
+            // >> (* TRACTION PRESCRIBED. *)
             if (!cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
-              mA.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1,
-                  sign * -mU.getElement(k, cenExpEquations.size() * alpha + r));
+              matA.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1,
+                  sign * -matU.getElement(k, cenExpEquations.size() * alpha + r));
             }
           }
         }
@@ -433,12 +437,12 @@ public abstract class BemAssembler implements Assembler {
       // ---------------------------------------------------------
       // ---------------------------------------------------------
 
-      IMatrix mRijk = coefficients.get(bieKey + BemElement.THIRD_KERNEL);
+      IMatrix matRijk = coefficients.get(bieKey + BemElement.THIRD_KERNEL);
 
       for (int i = 0; i < element.getIncidence().size(); i++) {
         for (int k = 0; k < ccpEquations.size(); k++) {
 
-          // ---------------------------------------------------------------------------------------------------------------
+          // --------------------------------------------------------------------------------
           // (* Adding contribution of internal elements which approximate
           // prescribed conditions on the B matrices. *)
 
@@ -447,23 +451,23 @@ public abstract class BemAssembler implements Assembler {
             ArrayList<Integer> cenExpEquations = element.getIncidence().get(i)
                 .getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
             for (int r = 0; r < cenExpEquations.size(); r++) {
-              mB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1,
-                  mRijk.getElement(k, cenExpEquations.size() * i + r));
+              matB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1,
+                  matRijk.getElement(k, cenExpEquations.size() * i + r));
             }
 
           }
 
-          // ---------------------------------------------------------------------------------------------------------------
+          // --------------------------------------------------------------------------------
           // (* Adding contribution of internal elements which approximate a
           // initial field on the Q matrices. *)
 
           if (element.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
 
-            ArrayList<Integer> cenDIVEquations = element.getIncidence().get(i).getNode()
+            ArrayList<Integer> cenDivEquations = element.getIncidence().get(i).getNode()
                 .getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
-            for (int r = 0; r < cenDIVEquations.size(); r++) {
-              mQ.addElement(ccpEquations.get(k) - 1, cenDIVEquations.get(r) - 1,
-                  mRijk.getElement(k, cenDIVEquations.size() * i + r));
+            for (int r = 0; r < cenDivEquations.size(); r++) {
+              matQ.addElement(ccpEquations.get(k) - 1, cenDivEquations.get(r) - 1,
+                  matRijk.getElement(k, cenDivEquations.size() * i + r));
             }
 
           }

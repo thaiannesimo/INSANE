@@ -210,7 +210,7 @@ public class BemAssemblerPotential extends BemAssembler {
       getFirstBIEFormulation(ccp).contributionForDiagonalTerms((BemModel) getModel(), 
           mCuu, mCup, ccp, element, coefficients);
 
-      assembleBIEClassicTerms(BemElement.FIRST_BIE, Node.EQUATIONS, mCuu, mCup, null, 
+      assembleBieClassicTerms(BemElement.FIRST_BIE, Node.EQUATIONS, mCuu, mCup, null, 
           ccp, element, ccpElements, coefficients, 1.0);
 
     }
