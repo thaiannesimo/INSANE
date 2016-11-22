@@ -57,8 +57,8 @@ public class BemPotentialRectangularStrip extends BemModelInstance {
 
   // ----------------------------------------------
 
-  private static int nunFactorlessElementsLength = 3;
-  private static int nunFactorlessElementsHeight = 3;
+  private static int nunFactorlessElementsLength = 1;
+  private static int nunFactorlessElementsHeight = 1;
 
   // ----------------------------------------------
 
@@ -102,8 +102,8 @@ public class BemPotentialRectangularStrip extends BemModelInstance {
     ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
 
     GeometryCorner ca = new GeometryCorner("a", Mesh.BPV_T, new IPoint3d(0.0, 0.0));
-    GeometryCorner cb = new GeometryCorner("b", Mesh.BPV_F, new IPoint3d(length, 0.0));
-    GeometryCorner cc = new GeometryCorner("c", Mesh.BPV_F, new IPoint3d(length, height));
+    GeometryCorner cb = new GeometryCorner("b", Mesh.BPV_T, new IPoint3d(length, 0.0));
+    GeometryCorner cc = new GeometryCorner("c", Mesh.BPV_T, new IPoint3d(length, height));
     GeometryCorner cd = new GeometryCorner("d", Mesh.BPV_T, new IPoint3d(0.0, height));
 
     cornersGeometryI.add(ca);
@@ -116,7 +116,7 @@ public class BemPotentialRectangularStrip extends BemModelInstance {
     edgesGeometryI.add(new GeometryLine("A", Mesh.BPV_F, ca, cb, 
         nunFactorlessElementsHeight, Shapes.LINEAR));
     
-    edgesGeometryI.add(new GeometryLine("B", Mesh.BPV_F, cb, cc, 
+    edgesGeometryI.add(new GeometryLine("B", Mesh.BPV_T, cb, cc, 
         nunFactorlessElementsLength, Shapes.LINEAR));
     
     edgesGeometryI.add(new GeometryLine("C", Mesh.BPV_F, cc, cd, 
@@ -157,6 +157,7 @@ public class BemPotentialRectangularStrip extends BemModelInstance {
     double[] dq = new double[] { 0.0 };
     double[] du = new double[] { 300.0 };
     BemLoadings.applyConstantLoad(dq, Geometry.getGeometryEdge("A", edgesGeometryI), model);
+    BemLoadings.applyConstantDisp(dq, Geometry.getGeometryEdge("B", edgesGeometryI), model);
     BemLoadings.applyConstantLoad(dq, Geometry.getGeometryEdge("C", edgesGeometryI), model);
     BemLoadings.applyConstantDisp(du, Geometry.getGeometryEdge("D", edgesGeometryI), model);
 
