@@ -223,9 +223,10 @@ public class BemAssemblerPotential extends BemAssembler {
 
     if (!ccp.isInternal()) {
       
+      // TODO
       // (* Constant potential technique: *)
-      getFirstBIEFormulation(ccp).contributionForDiagonalTerms((BemModel) getModel(), 
-          matCuu, matCup, ccp, element, coefficients);
+      // getFirstBIEFormulation(ccp).contributionForDiagonalTerms((BemModel) getModel(), 
+      //    matCuu, matCup, ccp, element, coefficients);
 
       assembleBieClassicTerms(BemElement.FIRST_BIE, Node.EQUATIONS, ccp, element,
           ccpElements, coefficients);
@@ -361,9 +362,6 @@ public class BemAssemblerPotential extends BemAssembler {
                 -1.0 * this.matCup.getElement(row, en2ExpEq - 1));
             this.matCup.setElement(row, en1ExpEq - 1, -1.0 * aux);
             this.matCup.setElement(row, en2ExpEq - 1, 0.0);
-              
-            print("\n * Unknown flux before and after CP " + bn.getLabel() 
-                + ". Results for this variable may not be accurate.\n");
               
           }
 
@@ -513,8 +511,7 @@ public class BemAssemblerPotential extends BemAssembler {
 
         if (element.isInternal()) {
 
-          vecInternalPotential.add(getInternalElementContribution(
-              element, coefficients, BemElement.FIRST_BIE + BemElement.THIRD_KERNEL));
+          // TODO
 
         }
       }
@@ -532,65 +529,25 @@ public class BemAssemblerPotential extends BemAssembler {
    * @param coefficients A matrix to hold the coefficients with the collocation
    *          point at cp.
    * @param bieKey The current BIE key.
-   * @return The contribution of this (internal) element.
+   * @return The contribution of this boundary element.
    */
   private IVector getBoundaryElementContribution(BemElement be, 
       HashMap<String, IMatrix> coefficients, String bieKey) {
 
     IMatrix m1 = coefficients.get(bieKey + BemElement.FIRST_KERNEL);
     IMatrix m2 = coefficients.get(bieKey + BemElement.SECOND_KERNEL);
-    IVector potential = new IVector(m1.getNumRow());
+    IVector potential = new IVector(1);
 
     for (int j = 0; j < be.getIncidence().size(); j++) {
 
       ElementNode cen = be.getIncidence().get(j);
-      int cenDoF = cen.getNumberOfDegreesOfFreedom();
 
-      for (int k = 0; k < cenDoF; k++) {
-        for (int i = 0; i < m1.getNumRow(); i++) {
+      double du = cen.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+      double dt = cen.getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue(0);
+      double dm1 = m1.getElement(0, j);
+      double dm2 = m2.getElement(0, j);
+      potential.addElement(0, dt * dm1 - du * dm2);
 
-          double du = cen.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k);
-          double dt = cen.getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue(k);
-          double dm1 = m1.getElement(i, (cenDoF * j) + k);
-          double dm2 = m2.getElement(i, (cenDoF * j) + k);
-          potential.addElement(i, dt * dm1 - du * dm2);
-
-        }
-      }
-    }
-
-    return potential;
-
-  }
-
-  /**
-   * Gets the contribution of a (internal) element.
-   * 
-   * @param e The internal element to be integrated.
-   * @param coefficients A matrix to hold the coefficients with the collocation
-   *          point at cp.
-   * @param matrixKey The current matrix key.
-   * @return The contribution of this (internal) element.
-   */
-  private IVector getInternalElementContribution(BemElement be, 
-      HashMap<String, IMatrix> coefficients, String matrixKey) {
-
-    IMatrix m1 = coefficients.get(matrixKey);
-    IVector potential = new IVector(m1.getNumRow());
-
-    for (int j = 0; j < be.getIncidence().size(); j++) {
-
-      ArrayList<Double> dpv = be.getElementNodeInternalElementField(be.getIncidence().get(j));
-
-      if (dpv != null) {
-        for (int k = 0; k < dpv.size(); k++) {
-          for (int i = 0; i < m1.getNumRow(); i++) {
-            double ds = dpv.get(k);
-            double dfs = m1.getElement(i, (dpv.size() * j) + k);
-            potential.addElement(i, ds * dfs);
-          }
-        }
-      }
     }
 
     return potential;

@@ -89,7 +89,7 @@ public class Solver {
 
   private static FirstBieSelector firstBie = FirstBieSelector.SBIE;
   private static FirstBieFormulation firstBieBoundaryFormulation = FirstBieFormulation.C;
-  private static FirstBieFormulation firstBieDomainFormulation = FirstBieFormulation.NONE;
+  private static FirstBieFormulation firstBieDomainFormulation = FirstBieFormulation.C;
 
   private static SecondBieSelector secondBie = SecondBieSelector.NONE;
   private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.NONE;
@@ -139,6 +139,8 @@ public class Solver {
   private static boolean progressiveCellActivation = false;
 
   private static boolean allowStrayNodes = false;
+  
+  private static boolean internalPoints = true;
 
   // -------------------------------------------------------------------------------
 
@@ -925,6 +927,13 @@ public class Solver {
    */
   public static boolean getProgressiveCellActivation() {
     return progressiveCellActivation;
+  }
+  
+  /**
+   * @return The internalPoints.
+   */
+  public static boolean getInternalPoints() {
+    return internalPoints;
   }
 
   /**

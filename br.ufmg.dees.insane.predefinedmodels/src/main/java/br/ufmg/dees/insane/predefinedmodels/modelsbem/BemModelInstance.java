@@ -120,6 +120,11 @@ public abstract class BemModelInstance {
     if (Solver.getAllowStrayNodes()) { 
       setUpInternalControlNodesForTests(model); 
     }
+    
+    if (Solver.getInternalPoints()) { 
+      setUpInternalPoints(model); 
+    }
+
 
     setDifferentMaterialOnNodesDgn(model);
 
@@ -208,6 +213,12 @@ public abstract class BemModelInstance {
    * @param model A BemModel.
    */
   public void setUpInternalControlNodesForTests(BemModel model) {
+  }
+  
+  /**
+   * @param model A BemModel.
+   */
+  public void setUpInternalPoints(BemModel model) {   
   }
 
   /**

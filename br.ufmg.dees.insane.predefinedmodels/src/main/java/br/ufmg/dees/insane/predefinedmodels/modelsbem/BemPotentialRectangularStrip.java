@@ -29,7 +29,9 @@ package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 import br.ufmg.dees.insane.analysismodel.BemPlanePotential;
 import br.ufmg.dees.insane.fundamentalsolution.Potential2D;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
@@ -57,8 +59,8 @@ public class BemPotentialRectangularStrip extends BemModelInstance {
 
   // ----------------------------------------------
 
-  private static int nunFactorlessElementsLength = 1;
-  private static int nunFactorlessElementsHeight = 1;
+  private static int nunFactorlessElementsLength = 3;
+  private static int nunFactorlessElementsHeight = 3;
 
   // ----------------------------------------------
 
@@ -192,27 +194,31 @@ public class BemPotentialRectangularStrip extends BemModelInstance {
 
   }
 
+  
   @Override
-  public void setUpInternalControlNodesForTests(BemModel model) {
+  public void setUpInternalPoints(BemModel model) {
+    
+    int nodesCount = 1;
+    
+    ArrayList<IPoint3d> internalPoints = new ArrayList<IPoint3d>();
+    
+    internalPoints.add(new IPoint3d(length / 2.0, height / 2.0));
+    internalPoints.add(new IPoint3d(1.0 * length / 3.0, 1.0 * height / 3.0));
+    internalPoints.add(new IPoint3d(2.0 * length / 3.0, 1.0 * height / 3.0));
+    internalPoints.add(new IPoint3d(1.0 * length / 3.0, 2.0 * height / 3.0));
+    internalPoints.add(new IPoint3d(2.0 * length / 3.0, 2.0 * height / 3.0));
 
-    ArrayList<GeometryEdge> internalNodesGeometricElements = new ArrayList<GeometryEdge>();
-
-    IPoint3d al = new IPoint3d(0.0, height / 2.0);
-    IPoint3d bm = new IPoint3d(length / 2.0, height / 2.0);
-    IPoint3d ar = new IPoint3d(length, height / 2.0);
-
-    IPoint3d rd = new IPoint3d(length / 2.0, 0.0);
-    IPoint3d sm = new IPoint3d(length / 2.0, height / 2.0);
-    IPoint3d ru = new IPoint3d(length / 2.0, height);
-
-    internalNodesGeometricElements.add(new GeometryLine("HL", al, bm));
-    internalNodesGeometricElements.add(new GeometryLine("HR", ar, bm));
-    internalNodesGeometricElements.add(new GeometryLine("VD", rd, sm));
-    internalNodesGeometricElements.add(new GeometryLine("VU", ru, sm));
-
-    StrayNodes.meshGeometricElementsForInternalControlPoints(3, 10, 
-        model, internalNodesGeometricElements);
-
+    for (IPoint3d p : internalPoints) {
+      
+      BemNode ip = new BemNode(p);
+      ip.setLabel("IP" + nodesCount);
+      ip.setInternal(true);
+      ip.setDetached(true);
+      model.add(ip);
+      nodesCount++;
+      
+    }
+    
   }
 
 }
