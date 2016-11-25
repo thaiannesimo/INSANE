@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.assembler;
 
+import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.DiagonalTermsClassical;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
@@ -35,6 +36,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -48,24 +50,30 @@ import java.util.ListIterator;
  * @since November 2016
  */
 public class BemAssemblerPotential extends BemAssembler {
-   
+  
   /**
-   * Represents the matrix [A] in the system: [A]{x} = [B]{y} = {f},
-   * derived from the potential boundary integral equation, after 
-   * reorganization of system [H]{u} = [G]{q}, taking into account the
-   * boundary prescribed values. Holds the coefficients associated to 
-   * the UNKNOWN variables at the boundary of the model.
+   * Represents the matrix [H] in the system: [H]{u} = [G]{q},
+   * derived from the potential boundary integral equation and
+   * holding the coefficients associated to potential boundary
+   * values.
+   * After reorganization, taking into account the boundary
+   * conditions, it represents the matrix [A] in the
+   * system: [A]{x} = [B]{y} = {f}, holding the coefficients
+   * associated to the UNKNOWN variables at the boundary.
    */
-  private IMatrix mCuu;
+  private IMatrix matCuu;
 
   /**
-   * Represents the matrix [B] in the system: [A]{x} = [B]{y} = {f},
-   * derived from the potential boundary integral equation, after 
-   * reorganization of system [H]{u} = [G]{q}, taking into account the
-   * boundary prescribed values. Holds the coefficients associated to 
-   * the KNOWN variables at the boundary of the model.
+   * Represents the matrix [G] in the system: [H]{u} = [G]{q},
+   * derived from the potential boundary integral equation and
+   * holding the coefficients associated to potential derivatives
+   * boundary values.
+   * After reorganization, taking into account the boundary
+   * conditions, it represents the matrix [B] in the
+   * system: [A]{x} = [B]{y} = {f}, holding the coefficients
+   * associated to the KNOWN variables at the boundary.
    */
-  private IMatrix mCup;
+  private IMatrix matCup;
 
   /**
    * Represents the vector {x} in the system: [A]{x} = [B]{y} = {f},
@@ -73,38 +81,38 @@ public class BemAssemblerPotential extends BemAssembler {
    * calculated values of the UNKNOWN boundary variables after the solution
    * of this assembler.
    */
-  private IVector vXu;
+  private IVector vecXu;
   
   @Override
   public IMatrix getCuu() {
-    return mCuu;
+    return matCuu;
   }
 
   @Override
   public IMatrix getCup() {
-    return mCup;
+    return matCup;
   }
 
   @Override
   public IVector getXu() {
-    return vXu;
+    return vecXu;
   }
   
   @Override
-  public void setCuu(IMatrix mCuu) {
-    this.mCuu = mCuu;
+  public void setCuu(IMatrix matCuu) {
+    this.matCuu = matCuu;
   }
 
   @Override
-  public void setCup(IMatrix mCup) {
-    this.mCup = mCup;
+  public void setCup(IMatrix matCup) {
+    this.matCup = matCup;
   }
 
   @Override
-  public void setXu(IVector vXu) {
+  public void setXu(IVector vecXu) {
 
-    ((BemModel) getModel()).setBoundarySolutionOnNodes(vXu);
-    this.vXu = vXu;
+    ((BemModel) getModel()).setBoundarySolutionOnNodes(vecXu);
+    this.vecXu = vecXu;
 
   }
   
@@ -155,14 +163,12 @@ public class BemAssemblerPotential extends BemAssembler {
       }
     }
 
-    IMatrix matA = new IMatrix(numBoundaryVar, numBoundaryVar);
-    this.mCuu = matA;
+    this.matCuu = new IMatrix(numBoundaryVar, numBoundaryVar);
 
-    IMatrix matB = new IMatrix(numBoundaryVar, numExpBoundaryVar);
-    this.mCup = matB;
+    this.matCup = new IMatrix(numBoundaryVar, numExpBoundaryVar);
 
     IVector vx = new IVector(numBoundaryVar);
-    this.vXu = vx;
+    this.vecXu = vx;
 
     setSizeOfXu(numBoundaryVar);
 
@@ -175,10 +181,18 @@ public class BemAssemblerPotential extends BemAssembler {
 
     BemModel model = ((BemModel) getModel());
     ArrayList<BemElement> ccpElements = model.getNodeBoundaryElements(ccp);
+    
+    int ccpEq = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue().get(0);
 
     // (* Direct calculation of free term c: *)
-    getFirstBIEFormulation(ccp)
-      .contributionForBoundaryDiagonalClassicalFreeTerm(mCuu, mCup, ccp, ccpElements);
+    if (getFirstBIEFormulation(ccp) instanceof DiagonalTermsClassical) {
+      
+      IMatrix matFreeTerm = ((DiagonalTermsClassical) getFirstBIEFormulation(ccp))
+          .getFreeTermCij(ccp, ccpElements);     
+      
+      this.matCuu.addElement(ccpEq - 1, ccpEq - 1, matFreeTerm.getElement(0, 0));
+      
+    }
 
     for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
       BemElement element = (BemElement) el.next();
@@ -187,8 +201,11 @@ public class BemAssemblerPotential extends BemAssembler {
         assembleFirstBie(ccp, element, ccpElements);
 
       }
+      
     }
-
+    
+    reorganizeRowMatricesForBoundaryConditions(ccpEq - 1);
+         
   }
 
   /**
@@ -208,14 +225,224 @@ public class BemAssemblerPotential extends BemAssembler {
       
       // (* Constant potential technique: *)
       getFirstBIEFormulation(ccp).contributionForDiagonalTerms((BemModel) getModel(), 
-          mCuu, mCup, ccp, element, coefficients);
+          matCuu, matCup, ccp, element, coefficients);
 
-      assembleBieClassicTerms(BemElement.FIRST_BIE, Node.EQUATIONS, mCuu, mCup, null, 
-          ccp, element, ccpElements, coefficients, 1.0);
+      assembleBieClassicTerms(BemElement.FIRST_BIE, Node.EQUATIONS, ccp, element,
+          ccpElements, coefficients);
 
     }
 
-  } 
+  }
+  
+  /**
+   * Assemble the matrix system of the potential BIE for the boundary nodes.
+   * 
+   * @param bieKey The current BIE key.
+   * @param eqs The eqs key.
+
+   * @param ccp Current collocation point.
+   * @param element Current integration element.
+   * @param ccpElements A list with all the boundary elements which share ccp.
+   * @param coefficients A matrix which holds the coefficients with the
+   *          collocation point at cp.
+   */
+  public void assembleBieClassicTerms(String bieKey, String eqs, BemNode ccp, BemElement element,
+      ArrayList<BemElement> ccpElements, HashMap<String, IMatrix> coefficients) {
+
+    int ccpEquation = ccp.getNodeValues(eqs).getIntPointValue().get(0);
+
+    if (!element.isInternal()) {
+
+      // ---------------------------------------------------------
+      // ---------------------------------------------------------
+      // CLASSIC FORMULATION BOUNDARY INTEGRATION TERMS
+      // ---------------------------------------------------------
+      // ---------------------------------------------------------
+
+      IMatrix matU = coefficients.get(bieKey + BemElement.FIRST_KERNEL);
+      IMatrix matT = coefficients.get(bieKey + BemElement.SECOND_KERNEL);
+
+      for (int alpha = 0; alpha < element.getIncidence().size(); alpha++) {
+
+        // (* 'cen' = current element node. *)
+        ElementNode cen = element.getIncidence().get(alpha);
+
+        int cenEquation = cen.getNode().getNodeValues(Node.EQUATIONS)
+            .getIntPointValue().get(0);
+        
+        int cenExpEquation = cen.getElementNodeValues(ElementNode.EQUATIONS)
+            .getIntPointValue().get(0);
+        
+        this.matCuu.addElement(ccpEquation - 1, cenEquation - 1, matT.getElement(0, alpha));
+        
+        this.matCup.addElement(ccpEquation - 1, cenExpEquation - 1, matU.getElement(0, alpha));
+              
+      }
+
+    } else {
+
+      // ---------------------------------------------------------
+      // ---------------------------------------------------------
+      // CLASSIC FORMULATION DOMAIN INTEGRATION TERMS
+      // ---------------------------------------------------------
+      // ---------------------------------------------------------
+      
+      // TODO
+      
+    }
+  }
+  
+  /**
+   * Reorganizes rows of matrices Cuu and Cup to change Cuu from [H] to [A]
+   * and Cpu from [G] to [B].
+   * @param row A integer with the number of row which is being reorganized.
+   */
+  private void reorganizeRowMatricesForBoundaryConditions(int row) {
+    
+    // Case 1 - Known: flux before and after ccp, unknown: potential on ccp.
+    // Case 2 - Known: potential on ccp and flux before ccp, unknown: flux after ccp.
+    // Case 3 - Known: potential on ccp and flux after ccp, unknown: flux before ccp.
+    // Case 4 - Known: potential on ccp, unknown: flux before and after ccp.
+    
+    BemModel model = ((BemModel) getModel());
+    
+    for (Iterator<Node> nodes = model.getNodesList().iterator(); nodes.hasNext();) {
+      
+      BemNode bn = (BemNode) nodes.next();
+      if (bn.isActive() && !bn.isInternal()) {
+        
+        int bnEq = bn.getNodeValues(Node.EQUATIONS).getIntPointValue().get(0);
+        
+        ArrayList<BemElement> bnElements = model.getNodeBoundaryElements(bn);
+        
+        ElementNode en1 = bnElements.get(0).getIncidence()
+            .get(bnElements.get(0).coincidesWithWhichIncidence(bn));
+          
+        int en1ExpEq = en1.getElementNodeValues(ElementNode.EQUATIONS)
+              .getIntPointValue().get(0);
+          
+        ElementNode en2 = bnElements.get(1).getIncidence()
+            .get(bnElements.get(1).coincidesWithWhichIncidence(bn));
+          
+        int en2ExpEq = en2.getElementNodeValues(ElementNode.EQUATIONS)
+            .getIntPointValue().get(0);
+        
+        if (bn.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(0)) {
+          
+          double aux = this.matCuu.getElement(row, bnEq - 1);
+            
+          if (!en1.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(0)
+              && en2.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED)
+              .getBooleanPointValue(0)) {
+                       
+            this.matCuu.setElement(row, bnEq - 1,
+                -1.0 * this.matCup.getElement(row, en1ExpEq - 1));
+            this.matCup.setElement(row, en1ExpEq - 1, -1.0 * aux);
+              
+          }
+            
+          if (en1.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(0)
+              && !en2.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED)
+              .getBooleanPointValue(0)) {
+                       
+            this.matCuu.setElement(row, bnEq - 1,
+                -1.0 * this.matCup.getElement(row, en2ExpEq - 1));
+            this.matCup.setElement(row, en2ExpEq - 1, -1.0 * aux);
+              
+          }
+            
+          if (!en1.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(0)
+              && !en2.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED)
+              .getBooleanPointValue(0)) {
+                       
+            this.matCuu.setElement(row, bnEq - 1,
+                -1.0 * this.matCup.getElement(row, en1ExpEq - 1));
+            this.matCuu.addElement(row, bnEq - 1,
+                -1.0 * this.matCup.getElement(row, en2ExpEq - 1));
+            this.matCup.setElement(row, en1ExpEq - 1, -1.0 * aux);
+            this.matCup.setElement(row, en2ExpEq - 1, 0.0);
+              
+            print("\n * Unknown flux before and after CP " + bn.getLabel() 
+                + ". Results for this variable may not be accurate.\n");
+              
+          }
+
+        } else {
+            
+          if (!en1.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(0)
+              || !en2.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED)
+              .getBooleanPointValue(0)) {
+              
+            print("\n * Undefined b. c.: potential and flux before or after CP " + bn.getLabel() 
+                + " unknown.\n");
+              
+          }
+            
+        }
+        
+      }     
+
+    }  
+    
+  }
+  
+  @Override
+  public IVector getXp() {
+
+    IVector vecXp = new IVector(getiSizeExpEqElementNodesDoF());
+
+    for (Element e : getModel().getElementsList()) {
+
+      BemElement be = (BemElement) e;
+
+      // For discontinuous elements (not checked):
+      // be.setElementPrescribedConditionsOnMapElementNodesMap();
+
+      if (be.isActive()) {
+        if (!be.isInternal()) {
+
+          for (int i = 0; i < be.getIncidence().size(); i++) {
+            ElementNode elmnode = be.getIncidence().get(i);
+            BemNode node = (BemNode) elmnode.getNode();
+            
+            int row = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(0) - 1;
+
+            if (elmnode
+                .getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(0)) {
+              
+              double dq = ((DoublePointValues) elmnode.getElementNodeValues()
+                  .get(ElementNode.DUAL_VARIABLE)).getDoublePointValue(0);
+              
+              vecXp.setElement(row, dq);
+              
+            } else if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(0)) {
+              
+              double du = 0.0;
+              
+              if (node.getNodeValues().containsKey(Node.PRE_STATE_VARIABLE)) {
+                du = ((DoublePointValues) node.getNodeValues()
+                    .get(Node.PRE_STATE_VARIABLE)).getDoublePointValue(0);
+              }
+              
+              node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(0, du);
+
+              vecXp.setElement(row, du);
+
+            }
+
+          }
+
+        } else {
+
+          // TODO
+          
+        }
+      }
+    }
+
+    return vecXp;
+
+  }
   
   @Override
   public void evaluateVariables(double f1, double f2) {
@@ -374,33 +601,6 @@ public class BemAssemblerPotential extends BemAssembler {
   public IVector getNu() {
 
     IVector vnu = new IVector(getSizeOfXu());
-
-    BemModel model = ((BemModel) getModel());
-
-    if (model.hasConstantDomainLoad()) {
-      IVector load = model.getConstantDomainLoadValue();
-      for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
-        final BemNode ccp = (BemNode) nl.next();
-        ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
-        if (!ccp.isInternal() && ccp.isActive()) {
-          for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
-            BemElement element = (BemElement) el.next();
-            if (!element.isInternal() && element.isActive()) {
-              HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
-              element.getC(ccp, coefficients, BemElement.FIRST_BIE + BemElement.CDLTB_KERNEL);
-              for (int alpha = 0; alpha < element.getIncidence().size(); alpha++) {
-                IMatrix matP = coefficients
-                    .get(BemElement.FIRST_BIE + BemElement.CDLTB_KERNEL)
-                    .getMatrix(0, alpha * load.getSize(), load.getSize(), 
-                        alpha * load.getSize() + load.getSize());
-                IVector aux = matP.mul(load);
-                vnu.add2(aux, ccpEquations.get(0) - 1);
-              }
-            }
-          }
-        }
-      }
-    }
 
     return vnu;
 

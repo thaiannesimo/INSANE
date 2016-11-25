@@ -396,13 +396,13 @@ public abstract class BemAssembler implements Assembler {
             // (* Checking if the element node "alpha"'s node is restrained in
             //    the "r" DOF direction. *)
 
-            // >> (* DISPLACEMENT. *)
+            // >> (* DISPLACEMENT PRESCRIBED. *)
             if (cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
               matB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1,
                   -matT.getElement(k, cenExpEquations.size() * alpha + r));
             }
 
-            // >> (* DISPLACEMENT. *)
+            // >> (* DISPLACEMENT NOT PRESCRIBED. *)
             if (!cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
               matA.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1,
                   sign * matT.getElement(k, cenExpEquations.size() * alpha + r));
@@ -420,7 +420,7 @@ public abstract class BemAssembler implements Assembler {
               }
             }
 
-            // >> (* TRACTION PRESCRIBED. *)
+            // >> (* TRACTION NOT PRESCRIBED. *)
             if (!cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
               matA.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1,
                   sign * -matU.getElement(k, cenExpEquations.size() * alpha + r));
