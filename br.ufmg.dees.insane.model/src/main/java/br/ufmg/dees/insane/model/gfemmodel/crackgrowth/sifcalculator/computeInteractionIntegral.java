@@ -602,8 +602,6 @@ public class computeInteractionIntegral {
         //Loop over crack Gauss points
         ListIterator<Degeneration> gns = elem.getDegenerations().listIterator();
         gns = ((GFemElement) elem).getCracksIntegrationPoints().get(keys.get(i)).listIterator();
-        //Loop over Element Gauss points
-        ListIterator<Degeneration> gnsAux = elem.getDegenerations().listIterator();
         while (gns.hasNext()) {
           Degeneration degeneration = gns.next();
           double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
@@ -625,6 +623,8 @@ public class computeInteractionIntegral {
             //for negative side of the crack
             double[] neighborGaussNegative = null;
             IPoint3d natCoordsInGlobal = null;
+            //Loop over Element Gauss points
+            ListIterator<Degeneration> gnsAux = elem.getDegenerations().listIterator();
             while (gnsAux.hasNext()) {
               degeneration = gnsAux.next();
               double[] natCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
@@ -759,7 +759,8 @@ public class computeInteractionIntegral {
               
               I1 = (AuxStress.getElement(2) * dUdxCplus.getElement(0, 0) * m2Cplus + AuxStress.getElement(1) * dUdxCplus.getElement(1, 0) * m2Cplus) * 
                   qValuePositive * degeneration.getRepresentation().getWeight() * jacPositive;
-            } else if (neighborGaussNegative != null) {
+            }
+            if (neighborGaussNegative != null) {
               AuxStress = this.getAuxStress(elem, neighborGaussNegative, this.fractureModes[k]);
               
               I2 = (AuxStress.getElement(2) * dUdxCminus.getElement(0, 0) * m2Cminus + AuxStress.getElement(1) * dUdxCminus.getElement(1, 0) * m2Cminus) * 

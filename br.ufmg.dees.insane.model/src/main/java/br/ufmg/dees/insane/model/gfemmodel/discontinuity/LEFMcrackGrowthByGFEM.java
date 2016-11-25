@@ -2976,6 +2976,7 @@ public class LEFMcrackGrowthByGFEM {
           interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
           KI = interacIntegral.getInteractIntegTractionCrack().get(this.fractureMode - 1);
           
+          
         } else if (this.totalCrackLenghLast == 0) {
           KI = interacIntegral.getInteractionIntegral().get(this.fractureMode - 1);
         }
