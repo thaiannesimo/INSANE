@@ -138,7 +138,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   /** {@inheritDoc} */
   public void setLocalAssembler(Assembler asb) {
     this.localAssembler = asb;
-    asb.init();
+    if (this.iterNumber == 1) {
+      asb.init();
+    }
   }
 
   /**
@@ -166,7 +168,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     IPoint3d crackTipPoint = new IPoint3d(5.0, 20.0, 0.0);
     double integRadius = 2.0;
     int[] fractureModes = { 1, 2 };
-
+    
     // solving global problem
     if (globalAssembler.getSizeOfXu() != 0) {
       System.out.println("\nSolving Global, 1st step");
@@ -269,34 +271,33 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       }
     }
     // end solve global problem
-
+    
     for (int glIter = 0; glIter < this.getGlobalLocalIterations(); glIter++) {
       this.iterNumber = glIter + 1;
       System.out.println("\n---------------------------------------------");
       System.out.println("----  Global-Local iteration number " + String.format("%02d", this.iterNumber) + "   ----");
       System.out.println("---------------------------------------------");
-
-      if (this.iterNumber > 1) {
-        ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
-        fatherInfo = this.getFatherInfo();
-        // this.setLocalInGlobal(fatherInfo);
-        // this.removeLocalInGlobal(fatherInfo);
-        // this.eraseGFemGlobalDofs();
-        this.setStepGLForFather(fatherInfo);
-      }
+      
+//      if (this.iterNumber > 1) {
+//        ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
+//        fatherInfo = this.getFatherInfo();
+//        // this.setLocalInGlobal(fatherInfo);
+//        // this.removeLocalInGlobal(fatherInfo);
+//        // this.eraseGFemGlobalDofs();
+//        this.setStepGLForFather(fatherInfo);
+//      }
 
       for (int j = 0; j < localAssemblerList.size(); j++) {
         int locNum = j + 1;
         System.out.println("\nSolving Local, 2nd step\nLocal problem number " + locNum);
 
         this.setLocalAssembler(localAssemblerList.get(j));
-
+        
         // LOCAL PROBLEM
         if (localAssembler.getSizeOfXu() != 0) {
           // System.out.println("Solving for Load Combination " +
           // loadCombination.getLabel());
 
-          // if (this.iterNumber <= 1) {
           // begin - init local elements in GFemElement
           for (int i = 0; i < localAssembler.getModel().getNumberOfElements(); i++) {
             ArrayList<Element> localElements = new ArrayList<Element>();
@@ -324,20 +325,25 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             localElements.get(i).setElementValues("GLOBAL_ELEMENT_LABEL", e.getLabel());
           }
           // }
+          
+          //
+          if (this.iterNumber > 1) {
+            for (int i = 0; i < localAssembler.getModel().getElementsList().size(); i++) {
+              GFemElement fatherElem = (GFemElement)
+              localAssembler.getModel().getElementsList().get(i).getElementValues("GLOBAL_ELEMENT");
+              fatherElem.setElementValues(fatherElem.STEP_GL, 2);
+            }
+          }
+          //
 
           sel.setBVector(new IVector(localAssembler.getSizeOfXu()));
 
           IVector v = localAssembler.getNp();
           sel.addToBVector(v);
           sel.addToBVector(localAssembler.getEp());
-          // if (this.iterNumber > 1) {
-          // for (int i = 0; i <
-          // localAssembler.getModel().getElementsList().size(); i++) {
-          // GFemElement fatherElem = (GFemElement)
-          // localAssembler.getModel().getElementsList().get(i).getElementValues("GLOBAL_ELEMENT");
-          // fatherElem.setElementValues(fatherElem.STEP_GL, 2);
-          // }
-          // }
+          
+
+          
           sel.addToBVector(this.getLocalCupXp());
           IMatrix cuu = localAssembler.getCuu();
           sel.setAMatrix(cuu);
@@ -415,23 +421,22 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       // begin enterlude
 
       ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
-
+      
       fatherInfo = this.getFatherInfo();
+//      if (this.iterNumber == 1) {
+        this.setLocalInGlobal(fatherInfo);
+//      }
 
-      this.setLocalInGlobal(fatherInfo);
-
-      // if (this.iterNumber > 1) {
-      // this.eraseGFemGlobalDofs();
-      //// this.updateGLNodalDisplacement();
-      // }
+       if (this.iterNumber > 1) {
+         this.eraseGFemGlobalDofs();
+      // this.updateGLNodalDisplacement();
+       }
 
       this.createGLDofs();
       globalAssembler.numberEquations();
       // rps
-      if (globalAssembler instanceof GFemAssemblerSparse) { // createGLDofs()
-                                                            // changes the
-                                                            // sparse pattern.
-                                                            // Thus, rebuild it.
+      if (globalAssembler instanceof GFemAssemblerSparse) { // createGLDofs() changes the
+                                                            // sparse pattern. Thus, rebuild it.
         ((GFemAssemblerSparse) globalAssembler).setSparseDS();
       }
       // rps
@@ -1085,6 +1090,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     GFemElement e = (GFemElement) globalAssembler.getModel().getElementsList().get(0);
     IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
     int problemDimension = cN.getNumCol();
+    
+    // GL cycle number
+    String glCycle = "-" + String.format("%02d", this.iterNumber);
 
     for (int k = 0; k < this.globalAssembler.getModel().getNumberOfNodes(); k++) {
       for (int m = 0; m < this.globalEnrichedNodes.size(); m++) {
@@ -1098,17 +1106,17 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
           if (problemDimension == 2) {
             if (this.globalAssembler.getModel().getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
-              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl1");
+              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl1" + glCycle);
               ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
               ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
               ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
 
-              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl2");
+              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl2" + glCycle);
               ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
               ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
               ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
 
-              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl3");
+              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl3" + glCycle);
               ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
               ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
               ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
@@ -1118,12 +1126,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
               // fatherElement.getIncidence().get(k).getNumberOfDegreesOfFreedom()
               // -
               // fatherElement.getIncidence().get(k).getNumberOfEnrichedDOF();
-              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl1");
+              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl1" + glCycle);
               ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
               ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
               ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
 
-              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl2");
+              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl2" + glCycle);
               ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
               ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
               ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
@@ -1135,17 +1143,17 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             // fatherElement.getIncidence().get(k).getNumberOfDegreesOfFreedom()
             // -
             // fatherElement.getIncidence().get(k).getNumberOfEnrichedDOF();
-            ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl1");
+            ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl1" + glCycle);
             ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
             ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
             ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
 
-            ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl2");
+            ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl2" + glCycle);
             ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
             ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
             ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
 
-            ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl3");
+            ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl3" + glCycle);
             ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
             ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
             ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
@@ -1168,6 +1176,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
     int problemDimension = cN.getNumCol();
     listOfElement = new ArrayList<GFemElement>();
+    
+    // GL cycle number
+    String glCycle = "-" + String.format("%02d", this.iterNumber);
 
     for (int i = 0; i < this.globalAssembler.getModel().getNumberOfNodes(); i++) {
       for (int j = 0; j < this.globalEnrichedNodes.size(); j++) {
@@ -1298,9 +1309,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 newDofLabel.addPointValue("Rx");
                 newDofLabel.addPointValue("Ry");
                 for (int k = 3; k < numberOfNodalDofLabels; k++) {
-                  if (!currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl1")
-                      && !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl2")
-                      && !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl3")) {
+                  if (!currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl1" + glCycle)
+                      && !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl2" + glCycle)
+                      && !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl3" + glCycle)) {
                     newDofLabel.addPointValue(currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel());
                   }
                 }
@@ -1330,9 +1341,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 newDofLabel.addPointValue("dx");
                 newDofLabel.addPointValue("dy");
                 for (int k = 2; k < numberOfNodalDofLabels; k++) {
-                  if (!currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl1")
-                      && !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl2")
-                      && !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl3")) {
+                  if (!currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl1" + glCycle)
+                      && !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl2" + glCycle)) {
                     newDofLabel.addPointValue(currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel());
                   }
                 }
@@ -1345,9 +1355,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
               newDofLabel.addPointValue("dy");
               newDofLabel.addPointValue("dz");
               for (int k = 3; k < numberOfNodalDofLabels; k++) {
-                if (!currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl1")
-                    && !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl2")
-                    && !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl3")) {
+                if (!currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl1" + glCycle)
+                    && !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl2" + glCycle)
+                    && !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl3" + glCycle)) {
                   newDofLabel.addPointValue(currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel());
                 }
               }
@@ -1557,15 +1567,16 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           fatherInfo.get(j).remove(0);
           if (this.iterNumber == 1) {
             ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
-          }
-          //
-          // depois de descobrir o label dos filhos eu busco os filhos atrav�s
-          // dos v�rios modelos locais
-          ArrayList<String> sonListString = fatherInfo.get(j);
-          ArrayList<Element> sonListElement = this.stringToElement(sonListString);
-
-          for (int m = 0; m < sonListElement.size(); m++) {
-            ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).add(sonListElement.get(m));
+          
+            //
+            // depois de descobrir o label dos filhos eu busco os filhos atrav�s
+            // dos v�rios modelos locais
+            ArrayList<String> sonListString = fatherInfo.get(j);
+            ArrayList<Element> sonListElement = this.stringToElement(sonListString);
+  
+            for (int m = 0; m < sonListElement.size(); m++) {
+              ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).add(sonListElement.get(m));
+            }
           }
         }
       }
