@@ -742,7 +742,7 @@ public class BemElement extends ParametricElement {
 
     if (this.getElementValues().get(Element.LAMBDA) == null) {
       double[] lb = null;
-      if (shape instanceof BL2 || shape instanceof BL3) {
+      if (shape instanceof BL1 || shape instanceof BL2 || shape instanceof BL3) {
         lb = new double[2];
         for (int i = 0; i < 2; i++) {
           lb[i] = 1.0;

@@ -503,7 +503,7 @@ public class BemImplicit extends BemAssembler {
     model.setInternalDisplacementSolutionOnNodes(this
         .evaluateSolutionVector(mNui, getXp().scale2(f1)));
 
-    model.evaluateThirdBIEUsingElasticRelationship(BemProblemDriver.INTERNAL_VARIABLE);
+    model.evaluateThirdBieUsingElasticRelationship(BemProblemDriver.INTERNAL_VARIABLE);
 
   }
 
@@ -1888,11 +1888,11 @@ public class BemImplicit extends BemAssembler {
 
     if (pd.getSecondBieKey() != BemProblemDriver.NONE 
         && pd.getSecondBIEBoundaryFormulationKey() == BemProblemDriver.NONE) {
-      model.extrapolateToBoundaryNodesSecondAndThirdBIE();
+      model.extrapolateToBoundaryNodesSecondAndThirdBie();
     }
 
     if (model.getGeometricNodesList().size() != 0) {
-      model.extrapolateToGeometricNodesSecondAndThirdBIE();
+      model.extrapolateToGeometricNodesSecondAndThirdBie();
       model.extrapolateToGeometricNodesStateVariables();
     }
 
@@ -1913,9 +1913,9 @@ public class BemImplicit extends BemAssembler {
     boolean updated = false;
 
     //ArrayList<BemElement> newbes = CellActivatorCriteria.check(model);
-    if (model.getCellGC() != null) {
+    if (model.getCellGenCrit() != null) {
 
-      ArrayList<BemElement> newbes = model.getCellGC().check(model);
+      ArrayList<BemElement> newbes = model.getCellGenCrit().check(model);
 
       if (newbes.size() != 0) {
         ((BemModel) getModel()).activateGivenInternalElements(newbes);

@@ -379,7 +379,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
   }
 
   @Override
-  public double getAnalyticalIntegrationMaterialConstant(HashMap<String, Double> matValues) {
+  public double getAnalyticalIntegrationConstant(HashMap<String, Double> matValues, double le) {
 
     double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));
     double dNu = getPoissonCoefficient(matValues.get("POISSON"));
@@ -388,7 +388,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 
     double c1 = ((3.0 - 4.0 * dNu)) / (8.0 * Math.PI * dG * (1.0 - dNu));
 
-    return c1;
+    return le * c1;
 
   }
 

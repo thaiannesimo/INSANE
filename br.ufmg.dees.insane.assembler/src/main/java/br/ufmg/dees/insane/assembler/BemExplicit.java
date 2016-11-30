@@ -137,7 +137,7 @@ public class BemExplicit extends BemAssembler {
 
     if (pd.getSecondBieKey() != BemProblemDriver.NONE) {
       this.evaluateSecondBIE();
-      model.evaluateThirdBIEUsingElasticRelationship(pd.getSecondBieKey());
+      model.evaluateThirdBieUsingElasticRelationship(pd.getSecondBieKey());
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -148,7 +148,7 @@ public class BemExplicit extends BemAssembler {
 
     if (pd.getSecondBieKey() != BemProblemDriver.NONE
         && pd.getSecondBIEBoundaryFormulationKey() == BemProblemDriver.NONE) {
-      model.extrapolateToBoundaryNodesSecondAndThirdBIE();
+      model.extrapolateToBoundaryNodesSecondAndThirdBie();
     }
 
   }

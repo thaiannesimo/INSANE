@@ -583,6 +583,23 @@ public class BemAssemblerPotential extends BemAssembler {
     return vnu;
 
   }
+  
+  @Override
+  public void update() throws Exception {
+
+    // -------------------------------------------------------------------------
+    // (* Extrapolating potential values to geometric nodes *)
+
+    BemModel model = ((BemModel) getModel());
+    if (model.getGeometricNodesList().size() != 0) {
+      model.extrapolateToGeometricNodesStateVariables();
+    }
+
+    // -------------------------------------------------------------------------
+
+    getModel().update();
+
+  }
 
   // ---------------------------------------------------------------------------------------
   // ---------------------------------------------------------------------------------------

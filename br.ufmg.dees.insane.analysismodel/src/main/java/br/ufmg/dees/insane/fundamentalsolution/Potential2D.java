@@ -143,9 +143,11 @@ public class Potential2D extends FundamentalSolution {
   }
   
   @Override
-  public double getAnalyticalIntegrationMaterialConstant(HashMap<String, Double> matValues) {
+  public double getAnalyticalIntegrationConstant(HashMap<String, Double> matValues, double le) {
+    
+    double c1 = (le / (2.0 * Math.PI)) * (Math.log(2.0 / le) + 1.0);
 
-    return 1.0;
+    return c1;
 
   }
 

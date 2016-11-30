@@ -45,6 +45,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -152,6 +153,31 @@ public class BemConstantElement extends BemElement {
         node.setNodeValues(Node.RESTRAINTS, bpvNode);
 
         elmNode.setElementNodeValues(ElementNode.TRACTION_PRESCRIBED, bpvElNode);
+        
+        // Setting pre-state variable (valid only for linear or constant variation):
+        
+        for (int k = 0; k < enDoF; k++) {
+          
+          if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k)
+              && this.getIncidence().get(0).getNode().getNodeValues()
+                  .containsKey(Node.PRE_STATE_VARIABLE)
+              && this.getIncidence().get(1).getNode().getNodeValues()
+                  .containsKey(Node.PRE_STATE_VARIABLE)) {
+            
+            double u1 = ((DoublePointValues) getIncidence().get(0).getNode().getNodeValues()
+                .get(Node.PRE_STATE_VARIABLE)).getDoublePointValue(0);
+            double u2 = ((DoublePointValues) getIncidence().get(1).getNode().getNodeValues()
+                .get(Node.PRE_STATE_VARIABLE)).getDoublePointValue(0);
+            
+            DoublePointValues preState = new DoublePointValues();
+            preState.addPointValue(0.5 * (u1 + u2));
+        
+            node.setNodeValues(Node.PRE_STATE_VARIABLE, preState);
+            
+            
+          }
+          
+        }
         
       }
       
