@@ -316,70 +316,91 @@ public class BemAssemblerPotential extends BemAssembler {
         
         ArrayList<BemElement> bnElements = model.getNodeBoundaryElements(bn);
         
-        ElementNode en1 = bnElements.get(0).getIncidence()
-            .get(bnElements.get(0).coincidesWithWhichIncidence(bn));
-          
-        int en1ExpEq = en1.getElementNodeValues(ElementNode.EQUATIONS)
-              .getIntPointValue().get(0);
-          
-        ElementNode en2 = bnElements.get(1).getIncidence()
-            .get(bnElements.get(1).coincidesWithWhichIncidence(bn));
-          
-        int en2ExpEq = en2.getElementNodeValues(ElementNode.EQUATIONS)
-            .getIntPointValue().get(0);
+        if (bnElements.size() > 1) {
         
-        if (bn.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(0)) {
+          ElementNode en1 = bnElements.get(0).getIncidence()
+              .get(bnElements.get(0).coincidesWithWhichIncidence(bn));
           
-          double aux = this.matCuu.getElement(row, bnEq - 1);
+          int en1ExpEq = en1.getElementNodeValues(ElementNode.EQUATIONS)
+                .getIntPointValue().get(0);
+          
+          ElementNode en2 = bnElements.get(1).getIncidence()
+              .get(bnElements.get(1).coincidesWithWhichIncidence(bn));
+          
+          int en2ExpEq = en2.getElementNodeValues(ElementNode.EQUATIONS)
+              .getIntPointValue().get(0);
+        
+          if (bn.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(0)) {
+          
+            double aux = this.matCuu.getElement(row, bnEq - 1);
             
-          if (!en1.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(0)
-              && en2.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED)
-              .getBooleanPointValue(0)) {
+            if (!en1.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(0)
+                && en2.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED)
+                .getBooleanPointValue(0)) {
                        
-            this.matCuu.setElement(row, bnEq - 1,
-                -1.0 * this.matCup.getElement(row, en1ExpEq - 1));
-            this.matCup.setElement(row, en1ExpEq - 1, -1.0 * aux);
+              this.matCuu.setElement(row, bnEq - 1,
+                  -1.0 * this.matCup.getElement(row, en1ExpEq - 1));
+              this.matCup.setElement(row, en1ExpEq - 1, -1.0 * aux);
               
-          }
+            }
             
-          if (en1.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(0)
-              && !en2.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED)
-              .getBooleanPointValue(0)) {
+            if (en1.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(0)
+                && !en2.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED)
+                .getBooleanPointValue(0)) {
                        
-            this.matCuu.setElement(row, bnEq - 1,
-                -1.0 * this.matCup.getElement(row, en2ExpEq - 1));
-            this.matCup.setElement(row, en2ExpEq - 1, -1.0 * aux);
+              this.matCuu.setElement(row, bnEq - 1,
+                  -1.0 * this.matCup.getElement(row, en2ExpEq - 1));
+              this.matCup.setElement(row, en2ExpEq - 1, -1.0 * aux);
               
-          }
+            }
             
-          if (!en1.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(0)
-              && !en2.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED)
-              .getBooleanPointValue(0)) {
+            if (!en1.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(0)
+                && !en2.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED)
+                .getBooleanPointValue(0)) {
                        
-            this.matCuu.setElement(row, bnEq - 1,
-                -1.0 * this.matCup.getElement(row, en1ExpEq - 1));
-            this.matCuu.addElement(row, bnEq - 1,
-                -1.0 * this.matCup.getElement(row, en2ExpEq - 1));
-            this.matCup.setElement(row, en1ExpEq - 1, -1.0 * aux);
-            this.matCup.setElement(row, en2ExpEq - 1, 0.0);
+              this.matCuu.setElement(row, bnEq - 1,
+                  -1.0 * this.matCup.getElement(row, en1ExpEq - 1));
+              this.matCuu.addElement(row, bnEq - 1,
+                  -1.0 * this.matCup.getElement(row, en2ExpEq - 1));
+              this.matCup.setElement(row, en1ExpEq - 1, -1.0 * aux);
+              this.matCup.setElement(row, en2ExpEq - 1, 0.0);
               
-          }
+            }
 
-        } else {
+          } else {
             
-          if (!en1.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(0)
-              || !en2.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED)
-              .getBooleanPointValue(0)) {
+            if (!en1.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(0)
+                || !en2.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED)
+                .getBooleanPointValue(0)) {
               
-            print("\n * Undefined b. c.: potential and flux before or after CP " + bn.getLabel() 
-                + " unknown.\n");
+              print("\n * Undefined b. c.: potential and flux before or after CP " + bn.getLabel() 
+                  + " unknown.\n");
               
+            }
+            
           }
+        
+        } else if (bnElements.size() == 1) {
+          
+          if (bn.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(0)) {
             
+            ElementNode en = bnElements.get(0).getIncidence()
+                .get(bnElements.get(0).coincidesWithWhichIncidence(bn));
+            
+            int enExpEq = en.getElementNodeValues(ElementNode.EQUATIONS)
+                  .getIntPointValue().get(0);
+            
+            double aux = this.matCuu.getElement(row, bnEq - 1);
+            this.matCuu.setElement(row, bnEq - 1,
+                -1.0 * this.matCup.getElement(row, enExpEq - 1));
+            this.matCup.setElement(row, enExpEq - 1, -1.0 * aux);
+            
+          }
+          
         }
         
-      }     
-
+      }
+      
     }  
     
   }

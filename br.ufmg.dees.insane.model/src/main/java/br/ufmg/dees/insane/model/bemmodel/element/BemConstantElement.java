@@ -112,7 +112,10 @@ public class BemConstantElement extends BemElement {
         }
       }
 
-      node.setPoint(new IPoint3d(nodeCoords));
+      node.setPoint(new IPoint3d(nodeCoords));     
+
+      elmNode = new ElementNode();
+      elmNode.setNode(node);
       
       // (* NEXT CODE NEEDS GENERALIZATION FOR 3D CASE. IT ALSO NEEDS TO BE REVIWED:
       //    HERE IS NOT A GOOD PLACE TO DEFINE THE BOUNDARY CONDITIONS.
@@ -127,27 +130,28 @@ public class BemConstantElement extends BemElement {
         
         // constant (2D) boundary elements:
         
-        BooleanPointValues bpv0 = (BooleanPointValues) this.getIncidence().get(0)
-            .getNode().getNodeValues(Node.RESTRAINTS);
+        int enDoF = this.getIncidence().get(0)
+            .getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getSize();
         
-        BooleanPointValues bpv1 = (BooleanPointValues) this.getIncidence().get(1).getNode()
-            .getNodeValues(Node.RESTRAINTS);
+        BooleanPointValues bpvElNode = new BooleanPointValues();
+        BooleanPointValues bpvNode = new BooleanPointValues();
         
-        BooleanPointValues bpvN = new BooleanPointValues();
-        
-        if (bpv0.getPointValue(0) && bpv1.getBooleanPointValue(0)) {
-          bpvN.addPointValue(true);
-        } else {
-          bpvN.addPointValue(false);
+        for (int k = 0; k < enDoF; k++) {
+          
+          if (this.getIncidence().get(0)
+              .getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(k)) {
+            bpvElNode.addPointValue(true);
+            bpvNode.addPointValue(false);
+          } else {
+            bpvElNode.addPointValue(false);
+            bpvNode.addPointValue(true);
+          }
+          
         }
         
-        if (bpv0.getPointValue(1) && bpv1.getBooleanPointValue(1)) {
-          bpvN.addPointValue(true);
-        } else {
-          bpvN.addPointValue(false);
-        }
-        
-        node.setNodeValues(Node.RESTRAINTS, bpv1);
+        node.setNodeValues(Node.RESTRAINTS, bpvNode);
+
+        elmNode.setElementNodeValues(ElementNode.TRACTION_PRESCRIBED, bpvElNode);
         
       }
       
@@ -188,9 +192,6 @@ public class BemConstantElement extends BemElement {
       defineGeometricShape();
       setGeometricIncidences(this.getIncidence());
       this.getIncidence().clear();
-
-      elmNode = new ElementNode();
-      elmNode.setNode(node);
       this.getIncidence().add(elmNode);
 
     }

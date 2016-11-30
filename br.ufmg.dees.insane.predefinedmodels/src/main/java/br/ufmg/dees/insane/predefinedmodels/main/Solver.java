@@ -122,7 +122,7 @@ public class Solver {
   // For it to work properly, in some cases it is needed to set the
   // same approximation.
 
-  private static String shapeType1D = ShapeTypeSelector.LINEAR;
+  private static String shapeType1D = ShapeTypeSelector.CONSTANT;
   private static String shapeType2D = ShapeTypeSelector.NONE;
   private static String shapeType3D = ShapeTypeSelector.NONE;
 

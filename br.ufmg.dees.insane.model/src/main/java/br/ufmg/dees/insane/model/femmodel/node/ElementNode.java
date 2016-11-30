@@ -209,6 +209,16 @@ public class ElementNode extends Node implements java.io.Serializable {
   public void setElementNodeValues(HashMap<String, Object> elementNodeValues) {
     this.elementNodeValues = elementNodeValues;
   }
+  
+  /**
+   * Sets a point value at a key of ElementNode Values.
+   * 
+   * @param key The key to set the point values.
+   * @param pv The ElementNode point values to set.
+   */
+  public void setElementNodeValues(String key, PointValues pv) {
+    this.elementNodeValues.put(key, pv);
+  }
 
   /**
    * Returns true if it has the point values for the key.
