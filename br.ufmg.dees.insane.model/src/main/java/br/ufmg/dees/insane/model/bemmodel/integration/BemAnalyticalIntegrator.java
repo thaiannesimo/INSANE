@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
- * A class which is responsible for 1D weakly and Strongly singular
+ * A class which for 1D weakly and Strongly singular
  * integrations.
  * 
  * @author Filipe Emanuel and Rodrigo Peixoto
