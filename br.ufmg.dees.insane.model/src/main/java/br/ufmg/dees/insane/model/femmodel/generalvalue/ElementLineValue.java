@@ -127,7 +127,7 @@ public class ElementLineValue extends ElementValue implements java.io.Serializab
         break;
       case 2:
         // elementRestAnalysisModelLabel = "Line_2D";
-        elementRestAnalysisModelLabel = "Line_2D_PlaneStressMfree";
+        elementRestAnalysisModelLabel = "Line2DPlaneStressMfree";
         break;
       case 3:
         elementRestAnalysisModelLabel = "Line_3D";
