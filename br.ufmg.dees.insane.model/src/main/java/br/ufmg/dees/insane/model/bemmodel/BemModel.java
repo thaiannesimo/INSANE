@@ -892,6 +892,28 @@ public class BemModel extends Model implements java.io.Serializable {
     return nie;
 
   }
+  
+  /** This method gets a list constant elements (internal or boundary)
+   * which contains the given node in its geometry.
+   * @param node A BemNode.
+   * @return A list of elements.*/
+  public ArrayList<BemElement> getListOfConstantElementsSharingANode(BemNode node) {
+
+    ArrayList<BemElement> ne = new ArrayList<BemElement>();
+
+    for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
+      BemElement be = (BemElement) el.next();
+
+      if (!be.containNodeAsIncidence(node) && be.coincidesWithAnElementBoundaryPoint(node)
+          && (be instanceof BemConstantElement)) {
+        ne.add(be);
+      }
+
+    }
+
+    return ne;
+
+  }
 
   /** This method extrapolates to geometric nodes
    * (nodes which defines the geometry of constant elements, but is not an incidence)
@@ -961,7 +983,7 @@ public class BemModel extends Model implements java.io.Serializable {
       double avrgR = 0.0;
 
       ListIterator<BemElement> constElems =
-          getListOfConstantInternalElementsSharingANode(node).listIterator();
+          getListOfConstantElementsSharingANode(node).listIterator();
       
       while (constElems.hasNext()) {
 
@@ -986,6 +1008,12 @@ public class BemModel extends Model implements java.io.Serializable {
 
       if (avrgR != 0.0) {
         exDispl.scale(1.0 / avrgR);
+      }
+      
+      for (int k = 0; k < exDispl.getSize(); k++) {
+        if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k)) {
+          exDispl.setElement(k, node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(k));
+        }
       }
 
       setSolutionOnNode(node, exDispl, Node.STATE_VARIABLE);
