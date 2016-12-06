@@ -1096,8 +1096,17 @@ public class BemImplicit extends BemAssembler {
     setmMs(mMs);
     endSecondTimer();
 
-    startSecondTimer("Evaluating [mEeoinv] matrix... ");
-    IMatrix mMsinv = mMs.inverse();
+    startSecondTimer("Evaluating [mMsinv] matrix... ");
+    IMatrix mMsinv = new IMatrix(mMs.getNumRow(), mMs.getNumCol());
+    double det = mMs.determinantLU();
+    if (det == 0.0) {
+      print("\n\n ***** MATRIX [mMs] IS SINGULAR ***** \n\n"
+          + "       Its inverse was setted as identity \n"
+          + "       Displacement results should not be considered. \n\n");
+      mMsinv.setIdentity();
+    } else {
+      mMsinv.set(mMs.inverse());
+    }
     endSecondTimer();
 
     mMxmMsinv = new IMatrix(mMx);
@@ -1912,7 +1921,6 @@ public class BemImplicit extends BemAssembler {
 
     boolean updated = false;
 
-    //ArrayList<BemElement> newbes = CellActivatorCriteria.check(model);
     if (model.getCellGC() != null) {
 
       ArrayList<BemElement> newbes = model.getCellGC().check(model);
@@ -2329,7 +2337,18 @@ public class BemImplicit extends BemAssembler {
     mMsLocal.followedByBottom(msR);
     msCLocal.followedByBottom(msRC);
     mMsLocal.followedByAtRight(msCLocal);
-    IMatrix mMsinv = mMsLocal.inverse();
+    
+    IMatrix mMsinv = new IMatrix(mMsLocal.getNumRow(), mMsLocal.getNumCol());
+    double det = mMsLocal.determinantLU();
+    if (det == 0.0) {
+      print("\n\n ***** MATRIX [mMs] IS SINGULAR ***** \n\n"
+          + "       Its inverse was setted as identity \n"
+          + "       Displacement results should not be considered. \n\n");
+      mMsinv.setIdentity();
+    } else {
+      mMsinv.set(mMsLocal.inverse());
+    }
+
     // --------------
     if (isStrainInitialField) {
       msR.mulInMultipleThreads(iSubCnodesOld);

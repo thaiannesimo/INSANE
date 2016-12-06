@@ -100,12 +100,12 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 3;
+  private static Integer discretizationFactorInitial = 4;
   private static Integer discretizationFactorFinal = 4;
   private static Integer discretizationFactorStep = 1;
 
   private static Integer numberOfStepsInitial = 70;
-  private static Integer numberOfStepsFinal = 70;
+  private static Integer numberOfStepsFinal = 110;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
