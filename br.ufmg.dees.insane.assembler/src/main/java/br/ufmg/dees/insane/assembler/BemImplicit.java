@@ -1099,7 +1099,7 @@ public class BemImplicit extends BemAssembler {
     startSecondTimer("Evaluating [mMsinv] matrix... ");
     IMatrix mMsinv = new IMatrix(mMs.getNumRow(), mMs.getNumCol());
     double det = mMs.determinantLU();
-    if (det == 0.0) {
+    if (Math.abs(det) < 1e-20) {
       print("\n\n ***** MATRIX [mMs] IS SINGULAR ***** \n\n"
           + "       Its inverse was setted as identity \n"
           + "       Displacement results should not be considered. \n\n");
@@ -2340,7 +2340,7 @@ public class BemImplicit extends BemAssembler {
     
     IMatrix mMsinv = new IMatrix(mMsLocal.getNumRow(), mMsLocal.getNumCol());
     double det = mMsLocal.determinantLU();
-    if (det == 0.0) {
+    if (Math.abs(det) < 1e-20) {
       print("\n\n ***** MATRIX [mMs] IS SINGULAR ***** \n\n"
           + "       Its inverse was setted as identity \n"
           + "       Displacement results should not be considered. \n\n");

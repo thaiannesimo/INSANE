@@ -83,7 +83,7 @@ public class MaterialSelector {
 
       if (Solver.getMaterial().equals(M_ELASTOPLASTIC_VON_MISES)) {
         model.add(new VonMises());
-        model.add(new VonMises());
+//        model.add(new VonMises());
         return;
       }
 
