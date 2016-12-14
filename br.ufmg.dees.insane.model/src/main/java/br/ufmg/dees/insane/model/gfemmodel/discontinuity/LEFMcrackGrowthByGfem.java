@@ -2983,7 +2983,7 @@ public class LEFMcrackGrowthByGfem {
       }
 			System.out.println("mode " + Integer.toString(this.fractureMode) + " SIF of the " + pointName + " is " + KI);
 			
-			if (KI >= Kc) {
+			if (Math.abs(KI) >= Kc) {
 				canPropagate = 1;
 				theta = theta0;
 				CrackPropagationData.add(canPropagate);
