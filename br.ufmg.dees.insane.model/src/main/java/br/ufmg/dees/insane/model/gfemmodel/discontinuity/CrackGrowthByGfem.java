@@ -166,7 +166,6 @@ public class CrackGrowthByGfem {
     this.theta0 = theta;
 
     this.enrichmentDiscontinuous.setLabel(label + "-discEnr");
-    this.enrichmentDiscontinuous.setDiscontinuity(this);
 
     this.enrichmentNearTipI.setLabel(label + "-nearTipIEnr");
     this.enrichmentNearTipI.setDiscontinuity(this, this.getLastPoint(), this.q, this.lambda, this.theta0);
@@ -181,7 +180,6 @@ public class CrackGrowthByGfem {
     parY.add(2);
     parZ.add(0);
     parZ.add(0);
-    this.enrichmentPoly.setDiscontinuity(this, parX, parY, parZ);
 
     this.buildNotch();
   }
@@ -764,7 +762,6 @@ public class CrackGrowthByGfem {
     this.elements = model.getElementsList();
 
     this.enrichmentDiscontinuous.setLabel(label + "-discEnr");
-    this.enrichmentDiscontinuous.setDiscontinuity(this);
 
     this.enrichmentNearTipI.setLabel(label + "-nearTipIEnr");
     this.enrichmentNearTipI.setDiscontinuity(this, this.getLastPoint(), this.q, this.lambda, this.theta0);
@@ -779,7 +776,6 @@ public class CrackGrowthByGfem {
     parY.add(2);
     parZ.add(0);
     parZ.add(0);
-    this.enrichmentPoly.setDiscontinuity(this, parX, parY, parZ);
 
     this.buildCrack(element);
   }

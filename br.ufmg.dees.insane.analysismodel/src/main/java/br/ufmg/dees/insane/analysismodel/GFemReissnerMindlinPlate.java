@@ -45,11 +45,13 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     super();
   }
 
+  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "GFemReissnerMindlinPlate";
   }
 
+  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c) {
     int nNos = dG.getNumCol();
@@ -72,8 +74,10 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     return b;
   }
 
+  /** {@inheritDoc} */
   @Override
-  public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+  public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c,
+      IMatrix u) {
     int nNos = dG.getNumCol();
     IMatrix b = new IMatrix(5, (3 * nNos));
     int j = 0;
@@ -94,7 +98,7 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     return b;
   }
 
-  @Override
+  /** {@inheritDoc} */
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
     int nNos = dG.getNumCol();
     IMatrix b = new IMatrix(5, (3 * nNos));
@@ -116,6 +120,7 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     return b;
   }
 
+  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
     int nDoF = n.getNumCol();
@@ -128,15 +133,19 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     return matrixN;
   }
 
-  // @Override
-  // public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
-  // int nDoF = n.getSize();
-  // IMatrix matrixN = new IMatrix(3, (3 * nDoF));
-  // for (int i = 0; i < nDoF; i++) {
-  // for (int j = 0; j < 3; j++) {
-  // matrixN.setElement(j, (3 * i) + j, (n.getElement(i)));
-  // }
-  // }
-  // return matrixN;
-  // }
+  public IMatrix getStateVariablesOperator(IMatrix matrixD, IMatrix n) {
+		int nNodes = matrixD.getNumCol();
+		IMatrix matrixDn = new IMatrix(6, (3 * nNodes));
+		int j = 0;
+		for (int i = 0; i < matrixD.getNumCol(); i++) {
+			matrixDn.setElement(0, j, matrixD.getElement(0, i));
+			matrixDn.setElement(1, j, matrixD.getElement(1, i));
+			matrixDn.setElement(2, (j + 1), matrixD.getElement(0, i));
+			matrixDn.setElement(3, (j + 1), matrixD.getElement(1, i));
+			matrixDn.setElement(4, (j + 2), matrixD.getElement(0, i));
+			matrixDn.setElement(5, (j + 2), matrixD.getElement(1, i));
+			j = j + 3;
+		}
+		return matrixDn;
+	}
 }
