@@ -45,8 +45,8 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.computeInteractionIntegral;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.stressMethod;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.ComputeInteractionIntegral;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeII;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
@@ -182,8 +182,8 @@ public class LEFMcrackGrowthByGfem {
 	private ArrayList<IPoint3d> initialFirstPoints = new ArrayList<IPoint3d>();
 	
 	// For SIF calculation
-	private stressMethod stressMethod;
-	private computeInteractionIntegral interacIntegral;
+	private StressMethod stressMethod;
+	private ComputeInteractionIntegral interacIntegral;
 	
 	//Total Crack propagation length
 	private double totalCrackLenghLast = 0;
@@ -2942,8 +2942,8 @@ public class LEFMcrackGrowthByGfem {
 		ArrayList<Double> CrackPropagationData = new ArrayList<Double>(); 
 		double canPropagate = 0;
 		double theta = 0;
-		computeInteractionIntegral interacIntegral;
-		stressMethod stressMeth;
+		ComputeInteractionIntegral interacIntegral;
+		StressMethod stressMeth;
 		double KI = 0;
 		double KII = 0;
 		double KIII = 0;
@@ -2958,12 +2958,12 @@ public class LEFMcrackGrowthByGfem {
 		
 		if (this.fractureMode == 1 || this.fractureMode == 2) {
 			int[] fracModes = {this.fractureMode};
-			interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model);
+			interacIntegral = new ComputeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model);
 			if (firstOrLastPoint == 1) {
 			  //First crack tip
 			  if (this.totalCrackLenghFirst > 0) {
 			    //we have to use corresponding method that deals with crack surface tractions
-			    interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
+			    interacIntegral = new ComputeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
 			    KI = interacIntegral.getInteractIntegTractionCrack().get(this.fractureMode - 1);
 			    
 			  } else if (this.totalCrackLenghFirst == 0) {
@@ -2973,7 +2973,7 @@ public class LEFMcrackGrowthByGfem {
 			  //Last crack tip
         if (this.totalCrackLenghLast > 0) {
           //we have to use corresponding method that deals with crack surface tractions
-          interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
+          interacIntegral = new ComputeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
           KI = interacIntegral.getInteractIntegTractionCrack().get(this.fractureMode - 1);
           
           
@@ -2996,12 +2996,12 @@ public class LEFMcrackGrowthByGfem {
 		
 		if (this.fractureMode == 4) {
 			int[] fracModes = {1, 2};
-			interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model);
+			interacIntegral = new ComputeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model);
 			if (firstOrLastPoint == 1) {
 			  //First crack tip
         if (this.totalCrackLenghFirst > 0) {
           //we have to use corresponding method that deals with crack surface tractions
-          interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
+          interacIntegral = new ComputeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
           KI = interacIntegral.getInteractIntegTractionCrack().get(0);
           KII = interacIntegral.getInteractIntegTractionCrack().get(1);
           
@@ -3013,7 +3013,7 @@ public class LEFMcrackGrowthByGfem {
         //Last crack tip
         if (this.totalCrackLenghLast > 0) {
           //we have to use corresponding method that deals with crack surface tractions
-          interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
+          interacIntegral = new ComputeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
           KI = interacIntegral.getInteractIntegTractionCrack().get(0);
           KII = interacIntegral.getInteractIntegTractionCrack().get(1);
           
@@ -3833,19 +3833,19 @@ public class LEFMcrackGrowthByGfem {
 		this.enrichedNodesByNearTipFuncFirstPoint = enrichedNodesByNearTipFunc;
 	}
 	
-	public stressMethod getStressMethod() {
+	public StressMethod getStressMethod() {
 		return stressMethod;
 	}
 
-	public void setStressMethod(stressMethod stressMethod) {
+	public void setStressMethod(StressMethod stressMethod) {
 		this.stressMethod = stressMethod;
 	}
 	
-	public computeInteractionIntegral getInteracIntegral() {
+	public ComputeInteractionIntegral getInteracIntegral() {
 		return interacIntegral;
 	}
 
-	public void setInteracIntegral(computeInteractionIntegral interacIntegral) {
+	public void setInteracIntegral(ComputeInteractionIntegral interacIntegral) {
 		this.interacIntegral = interacIntegral;
 	}
 

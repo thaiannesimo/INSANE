@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
  * @see A comparison of stress intensity factors obtained through crack closure integral
  * and other approaches using eXtended EFGM, Muthu et al, Comput Mech (2013) 52:587�605
  */
-public class stressMethod {
+public class StressMethod {
 	private Model model;
 	private double thetaCrack;
 	private IPoint3d crackTipPoint;
@@ -54,14 +54,14 @@ public class stressMethod {
 	double radius;
 	double deltaTheta;
 	
-	public stressMethod (IPoint3d crackTip, double theta, ArrayList<Element> listOfCrackTipElements, Model model) {	
+	public StressMethod (IPoint3d crackTip, double theta, ArrayList<Element> listOfCrackTipElements, Model model) {	
 		this.crackTipPoint = crackTip;
 		this.thetaCrack = theta;
 		this.model = model;
 		this.listOfCrackTipElements = listOfCrackTipElements;
 	}
 	
-	public stressMethod (IPoint3d crackTip, double theta, ArrayList<Element> listOfCrackTipElements, Model model, double radius, double deltaTheta) {	
+	public StressMethod (IPoint3d crackTip, double theta, ArrayList<Element> listOfCrackTipElements, Model model, double radius, double deltaTheta) {	
 		this.crackTipPoint = crackTip;
 		this.thetaCrack = theta;
 		this.model = model;

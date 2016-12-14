@@ -60,7 +60,7 @@ import br.ufmg.dees.insane.util.pointvalues.PointValues;
  * @see Modeling fracture in Mindlin–Reissner plates with the extended finite element method, Dolbow et al, 2000
  * @see An extended finite element method with discontinuous enrichment for applied mechanics, John Dolbow_PhD dissertation, 1999 
  */
-public class computeInteractionIntegral {
+public class ComputeInteractionIntegral {
 	private Model model;
 //	private crackData crackData;
 	private double thetaCrack;
@@ -69,7 +69,7 @@ public class computeInteractionIntegral {
 	private int[] fractureModes;
 	int firstOrLastPoint;
 
-	public computeInteractionIntegral (IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes, Model model) {	
+	public ComputeInteractionIntegral (IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes, Model model) {	
 		this.crackTipPoint = crackTip;
 		this.thetaCrack = theta;
 		this.integRadius = integrationRadius;
@@ -77,7 +77,7 @@ public class computeInteractionIntegral {
 		this.model = model;
 	}
 	
-	public computeInteractionIntegral (IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes, Model model, int firstOrLastPoint) {  
+	public ComputeInteractionIntegral (IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes, Model model, int firstOrLastPoint) {  
     this.crackTipPoint = crackTip;
     this.thetaCrack = theta;
     this.integRadius = integrationRadius;
@@ -203,14 +203,14 @@ public class computeInteractionIntegral {
 				}
 //				dU1dx.mul(origDerivedShapeFunction, disp);
 				dU1dx.mul(puGlobalDerivedShapeFunc, disp);// dU1dx(1, 1) is du1/dx, dU1dx(1, 2) is du1/dy,
-												                          // dU1dx(2, 1) is du2/dx, dU1dx(2, 2) is du2/dy
+												  // dU1dx(2, 1) is du2/dx, dU1dx(2, 2) is du2/dy
 				
 				// COMPUTE DERIVATIVES OF WEIGHT FUNCTION Q 
 		    double dqdx = 0.0; 
 		    double dqdy = 0.0;
 				for (int i = 0; i < element.getIncidence().size(); i++) {
 					dqdx += puGlobalDerivedShapeFunc.getElement(0, i) * q.get(i);  // derivative of q w.r.t global x
-		      dqdy += puGlobalDerivedShapeFunc.getElement(1, i) * q.get(i);  // derivative of q w.r.t global y
+		            dqdy += puGlobalDerivedShapeFunc.getElement(1, i) * q.get(i);  // derivative of q w.r.t global y
 				}
 				dqdx1 =  dqdx * Math.cos(alpha) + dqdy * Math.sin(alpha);
 		    dqdx2 = -dqdx * Math.sin(alpha) + dqdy * Math.cos(alpha);
@@ -277,153 +277,6 @@ public class computeInteractionIntegral {
 		}
 		return InteractionIntegral;
 	}
-	
-	 public ArrayList<Double> getInteractionIntegral_new() throws Exception {
-	    ArrayList<Double> InteractionIntegral = new ArrayList<Double>();
-	    double[] I = {0, 0};
-	    double dqdx1, dqdx2;
-	    // inclination angle and rotation matrix
-	    IMatrix r = new IMatrix(2, 2);
-	    double alpha = thetaCrack;//this.getCrackData().getCrackDirectionAngle();
-	    r.setElement(0, 0, Math.cos(alpha));
-	    r.setElement(0, 1, Math.sin(alpha));
-	    r.setElement(1, 0, -Math.sin(alpha)); 
-	    r.setElement(1, 1, Math.cos(alpha));
-	    
-	    IMatrix rTranspose = r.transpose3();
-	    
-	      // LOOP ON ELEMENTS IN THE INTEGRATION DOMAIN
-	    //radius of interaction integral domain
-	    double radius = this.integRadius * Math.sqrt(this.getMyArea(this.getCrackTipElement()));
-	    ListIterator<Element> elements = this.getElementsIntIntegral2(radius).listIterator();
-//	    ArrayList<Double> crackTipPoint = this.getCrackData().getCrackTipPoint();
-	    while (elements.hasNext()) {
-	      Element element = elements.next();
-	      ArrayList<Double> q = new ArrayList<Double>();
-	      for (int i = 0; i < element.getIncidence().size(); i++) {
-	        double xp = element.getIncidence().get(i).getX();
-	        double yp = element.getIncidence().get(i).getY();
-	        double rad = Math.sqrt(Math.pow((this.crackTipPoint.getX() - xp), 2) + Math.pow((this.crackTipPoint.getY() - yp), 2));
-	        if (rad <= radius) {
-	          q.add(1.0);
-	        } else {
-	          q.add(0.0);
-	        }
-	      }
-	      
-	      //Displacement
-	      IVector dispVector = new IVector(element.getStateVariables());
-	      //Loop over Element Gauss points
-	      ListIterator<Degeneration> gns = element.getDegenerations().listIterator();
-	      //number of Gauss points in each element
-	      Shape shape = element.getShape();
-	      IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
-	      while (gns.hasNext()) {
-	        Degeneration degeneration = gns.next();
-	        double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-	        IMatrix origDerivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cN);
-
-	        // calculating jacobian
-	        int jacobianNumRows = origDerivedShapeFunction.getNumRow();
-	        int jacobianNumCol = cN.getNumCol();
-	        IMatrix jacobian = new IMatrix(jacobianNumRows, jacobianNumCol);
-	        jacobian.mul(origDerivedShapeFunction, cN);
-
-	        // inverse of jacobian
-	        IMatrix j1 = new IMatrix(jacobianNumRows, jacobianNumCol);
-	        j1.setElement(0, 0, jacobian.getElement(1, 1));
-	        j1.setElement(0, 1, -1.0 * jacobian.getElement(1, 0));
-	        j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
-	        j1.setElement(1, 1, jacobian.getElement(0, 0));
-	        j1.transpose();
-	        j1.setScale(1.0 / jacobian.determinantLU());
-	        
-	        // calculating PUGlobalDerived
-	        IMatrix puGlobalDerivedShapeFunc = new IMatrix(2, origDerivedShapeFunction.getNumCol());
-	        puGlobalDerivedShapeFunc.mul(j1, origDerivedShapeFunction);
-	        
-	        
-	        IMatrix dU1dx = new IMatrix(2, 2);
-	        //Converting displacement vector to a matrix
-	        IMatrix disp = new IMatrix(4, 2);
-	        for (int j = 0; j < disp.getNumRow(); j++) {
-	          disp.setElement(j, 0, dispVector.getElement(2 * j));
-	          disp.setElement(j, 1, dispVector.getElement(2 * j + 1));
-	        }
-	        dU1dx.mul(puGlobalDerivedShapeFunc, disp);// dU1dx(1, 1) is du1/dx, dU1dx(1, 2) is du1/dy,
-	                              // dU1dx(2, 1) is du2/dx, dU1dx(2, 2) is du2/dy
-	        
-	        // COMPUTE DERIVATIVES OF WEIGHT FUNCTION Q 
-	            double dqdx = 0.0; 
-	            double dqdy = 0.0;
-	        for (int i = 0; i < element.getIncidence().size(); i++) {
-	          dqdx += puGlobalDerivedShapeFunc.getElement(0, i) * q.get(i);  // derivative of q w.r.t global x
-	                dqdy += puGlobalDerivedShapeFunc.getElement(1, i) * q.get(i);  // derivative of q w.r.t global y
-	        }
-	        dqdx1 =  dqdx * Math.cos(alpha) + dqdy * Math.sin(alpha);
-	            dqdx2 = -dqdx * Math.sin(alpha) + dqdy * Math.cos(alpha);
-
-	        // COMPUTE THE STRESS OF ELEM AT GAUSS POINT GP
-//	        IVector epsilon = element.getPointInternalVariables(degeneration);//matrixB.mul(disp);
-	        IVector sigma = element.getPointDualInternalVariables(naturalCoords);//.getC().mul(epsilon);
-
-	        // TRANSFORM THESE TERMS OF STATE (1) TO LOCAL CRACK TIP COORDINATE SYSTEM
-	        // using formula : (rot_matrix)*H*(rot_matrix)' 
-	        IMatrix rdu1dx = r.mul2(dU1dx);                        
-	        IMatrix LocalGradDisp = rdu1dx.mul2(rTranspose);          
-
-	        IVector LocalSigma = new IVector(3);
-	        double C2T = Math.cos(2 * alpha) ;
-	        double S2T = Math.sin(2 * alpha) ;
-
-	        LocalSigma.setElement(0, 0.5 * (sigma.getElement(0) + sigma.getElement(1)) + 
-	            0.5 * (sigma.getElement(0) - sigma.getElement(1)) * C2T + sigma.getElement(2) * S2T );
-	        LocalSigma.setElement(1, 0.5 * (sigma.getElement(0) + sigma.getElement(1)) - 
-	            0.5 * (sigma.getElement(0) - sigma.getElement(1)) * C2T - sigma.getElement(2) * S2T );
-	        LocalSigma.setElement(2, sigma.getElement(2) * C2T - 0.5 * (sigma.getElement(0) - sigma.getElement(1)) * S2T);
-
-	        // COMPUTATION OF COMPONENTS OF THE AUXILIARY FIELD
-	        IVector AuxEps = new IVector(3);
-	        IVector AuxStress = new IVector(3);
-	        IMatrix AuxGradDisp = new IMatrix(2, 2);
-	        
-	        // loop on modes
-	        for (int k = 0; k < this.fractureModes.length; k++) {
-	          AuxEps = this.getAuxEps_new(element, naturalCoords, this.fractureModes[k]);
-	          AuxStress = this.getAuxStress_new(element, naturalCoords, this.fractureModes[k]);
-	          AuxGradDisp = this.getAuxGradDisp_new(element, naturalCoords, this.fractureModes[k]);
-
-	          // compute the interaction strain energy W(1,2)= sigma_{ij}*epsilon_{ij}    
-	          double W = LocalSigma.getElement(0) * AuxEps.getElement(0) + 
-	              2 * LocalSigma.getElement(2) * AuxEps.getElement(2) + LocalSigma.getElement(1)*AuxEps.getElement(1);
-	          // computing terms in the interaction integral ...
-	          double I1 = (LocalSigma.getElement(0) * AuxGradDisp.getElement(0, 0) + LocalSigma.getElement(2) * AuxGradDisp.getElement(1, 0)) * dqdx1 + 
-	              (LocalSigma.getElement(2) * AuxGradDisp.getElement(0, 0) + LocalSigma.getElement(1) * AuxGradDisp.getElement(1, 0)) * dqdx2;
-
-	          double I2 = (AuxStress.getElement(0) * LocalGradDisp.getElement(0, 0) + AuxStress.getElement(2) * LocalGradDisp.getElement(1, 0)) * dqdx1 +
-	                (AuxStress.getElement(2) * LocalGradDisp.getElement(0, 0) + AuxStress.getElement(1) * LocalGradDisp.getElement(1, 0)) * dqdx2;
-	          
-	          I[k] += (I1 + I2 - W * dqdx1) * degeneration.getRepresentation().getWeight() * jacobian.determinantLU();
-	        }
-	      }
-	      
-	    } // end of loop over elements over integration circle
-	    double E = 0;
-	    if (this.getCrackTipElement().getAnalysisModel() instanceof GFemPlaneStress) {
-	      E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase());
-	    } else if (this.getCrackTipElement().getAnalysisModel() instanceof GFemPlaneStrain) {
-	      E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase()) / 
-	          (1 - Math.pow(this.getCrackTipElement().getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"), 2));
-	    }
-	    for (int i = 0; i < I.length; i++) {
-	      if (i == 0) {
-	        InteractionIntegral.add(E * I[0] / 2);
-	      } else if (i == 1) {
-	        InteractionIntegral.add(E * I[1] / 2);
-	      }
-	    }
-	    return InteractionIntegral;
-	  }
 	
 	/**
 	 * compute the interaction integral for Reissner-Mindlin plate to calculate the SIF.
@@ -644,7 +497,7 @@ public class computeInteractionIntegral {
 			} else if (i == 1) {
 				InteractionIntegral.add(E * Math.pow(thickness, 3) * mult * I[1] / (24 * Math.PI));
 			} else if (i == 2) {
-				InteractionIntegral.add(mu * thickness * mult * I[2] / (12 * Math.PI));
+				InteractionIntegral.add(10 * mu * thickness * mult * I[2] / (12 * Math.PI));
 			}
 		}
 		return InteractionIntegral;
@@ -1896,179 +1749,4 @@ public class computeInteractionIntegral {
 	public void setModel(Model model) {
 		this.model = model;
 	}
-	
-	 public IVector getAuxEps_new(Element e, double[] g, int n) {
-	    IVector auxEpsilon = new IVector(3);
-	    double E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase());
-	    double nu = this.getModel().getMaterialsList().get(0).getMaterialValues("POISSON");
-	    double[] crackTipCoords = {this.crackTipPoint.getX(), this.crackTipPoint.getY()};
-	    double[] natCoordsInCartesian = e.getCartesianPointCoords(g).getVector();
-	    double r = this.geometricProperties(crackTipCoords, natCoordsInCartesian).get(0);
-	    double theta = this.geometricProperties(crackTipCoords, natCoordsInCartesian).get(1);
-	    theta = theta - this.thetaCrack;
-	    if (theta > Math.PI) {
-	      theta = theta - 2 * Math.PI;
-	    } else if (theta < -Math.PI) {
-	      theta = theta + 2 * Math.PI;
-	    }
-	    double SQR = Math.sqrt(r);
-	    double CT = Math.cos(theta);
-	    double ST = Math.sin(theta);
-	    double CT2 = Math.cos(theta / 2);
-	    double ST2 = Math.sin(theta / 2);
-
-	    // derivatives of r and theta w.r.t local coordinate system
-	    double drdx = CT;
-	    double drdy = ST;
-	    double dtdx = -ST / r;
-	    double dtdy = CT / r;
-	    // the Kolosov coefficient
-	    double K = 0;
-	    if (e.getAnalysisModel() instanceof PlaneStress) {
-	      K = (3 - nu) / (1 + nu);
-	    } else if (e.getAnalysisModel() instanceof PlaneStrain) {
-	      K = 3 - 4 * nu;
-	    }
-	    double mu = E / (2 * (1 + nu));
-
-	    double FACDisp = Math.sqrt(1 / (2 * Math.PI)) / (2 * mu);
-
-	    double du1dr, du1dt, du2dr, du2dt;
-	    if (n == 1) {
-	      // mode I
-	      du1dr = FACDisp * 0.5 / SQR * CT2 * (K - CT);
-	      du1dt = FACDisp * SQR * (-0.5 * ST2 * (K - CT) + CT2 * ST);
-
-	      du2dr = FACDisp * 0.5 / SQR * ST2 * (K - CT);
-	      du2dt = FACDisp * SQR * (0.5 * CT2 * (K - CT) + ST2 * ST);
-
-	      // compute strain vector of auxiliary field
-	      auxEpsilon.setElement(0, du1dr * drdx + du1dt * dtdx); // epsilon_xx
-	      auxEpsilon.setElement(1, du2dr * drdy + du2dt * dtdy); // epsilon_yy
-	      auxEpsilon.setElement(2, (0.5) * ((du1dr * drdy + du1dt * dtdy) 
-	          + (du2dr * drdx + du2dt * dtdx))); // epsilon_xy
-
-	    } else if (n == 2) {
-	      // mode II
-	      du1dr = FACDisp * 0.5 / SQR * ST2 * (K + 2 + CT);
-	      du1dt = FACDisp * SQR * (0.5 * CT2 * (K + 2 + CT) - ST2 * ST);
-
-	      du2dr = -FACDisp * 0.5 * (1 / SQR) * CT2 * (K - 2 + CT);
-	      du2dt = -FACDisp * SQR * (-0.5 * ST2 * (K - 2 + CT) - CT2 * ST);
-
-	      // compute strain vector of auxiliary field
-	      auxEpsilon.setElement(0, du1dr * drdx + du1dt * dtdx); // epsilon_xx
-	      auxEpsilon.setElement(1, du2dr * drdy + du2dt * dtdy); // epsilon_yy
-	      auxEpsilon.setElement(2, (0.5) * ((du1dr * drdy + du1dt * dtdy) 
-	          + (du2dr * drdx + du2dt * dtdx))); // epsilon_xy
-	    }
-
-	    return auxEpsilon;
-	  }
-
-	  public IVector getAuxStress_new(Element e, double[] g, int n) {
-	    IVector auxStress = new IVector(3);
-	    double[] crackTipCoords = {this.crackTipPoint.getX(), this.crackTipPoint.getY()};
-	    double[] natCoordsInCartesian = e.getCartesianPointCoords(g).getVector();
-	    double r = this.geometricProperties(crackTipCoords, natCoordsInCartesian).get(0);
-	    double theta = this.geometricProperties(crackTipCoords, natCoordsInCartesian).get(1);
-	    theta = theta - this.thetaCrack;
-	    if (theta > Math.PI) {
-	      theta = theta - 2 * Math.PI;
-	    } else if (theta < -Math.PI) {
-	      theta = theta + 2 * Math.PI;
-	    }
-	    
-	    double CT2 = Math.cos(theta / 2);
-	    double ST2 = Math.sin(theta / 2);
-	    double C3T2 = Math.cos(3 * theta / 2);
-	    double S3T2 = Math.sin(3 * theta / 2);
-
-	    double FACStress = 1 / (Math.sqrt(2 * (Math.PI) * r));
-
-	    if (n == 1) {
-	      // mode I
-	      // compute stress vector
-	      auxStress.setElement(0, FACStress * CT2 * (1. - ST2 * S3T2)); // sigma_xx
-	      auxStress.setElement(1, FACStress * CT2 * (1. + ST2 * S3T2)); // sigma_yy
-	      auxStress.setElement(2, FACStress * ST2 * CT2 * C3T2); // sigma_xy
-
-	    } else if (n == 2) {
-	      // mode II
-	      auxStress.setElement(0, -FACStress * ST2 * (2. + CT2 * C3T2)); // sigma_xx
-	      auxStress.setElement(1, FACStress * ST2 * CT2 * C3T2); // sigma_yy
-	      auxStress.setElement(2, FACStress * CT2 * (1. - ST2 * S3T2)); // sigma_xy
-	    }
-
-	    return auxStress;
-	  }
-
-	  public IMatrix getAuxGradDisp_new(Element e, double[] g, int n) {
-	    IMatrix auxGradDips = new IMatrix(2, 2);
-	    double E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase());
-	    double nu = this.getModel().getMaterialsList().get(0).getMaterialValues("POISSON");
-	    double[] crackTipCoords = {this.crackTipPoint.getX(), this.crackTipPoint.getY()};
-	    double[] natCoordsInCartesian = e.getCartesianPointCoords(g).getVector();
-	    double r = this.geometricProperties(crackTipCoords, natCoordsInCartesian).get(0);
-	    double theta = this.geometricProperties(crackTipCoords, natCoordsInCartesian).get(1);
-	    theta = theta - this.thetaCrack;
-	    if (theta > Math.PI) {
-	      theta = theta - 2 * Math.PI;
-	    } else if (theta < -Math.PI) {
-	      theta = theta + 2 * Math.PI;
-	    }
-	    
-	    double SQR = Math.sqrt(r);
-	    double CT = Math.cos(theta);
-	    double ST = Math.sin(theta);
-	    double CT2 = Math.cos(theta / 2);
-	    double ST2 = Math.sin(theta / 2);
-
-	    // derivatives of r and theta w.r.t local coordinate system
-	    double drdx = CT;
-	    double drdy = ST;
-	    double dtdx = -ST / r;
-	    double dtdy = CT / r;
-	    // the Kolosov coefficient
-	    double K = 0;
-	    if (e.getAnalysisModel() instanceof PlaneStress) {
-	      K = (3 - nu) / (1 + nu);
-	    } else if (e.getAnalysisModel() instanceof PlaneStrain) {
-	      K = 3 - 4 * nu;
-	    }
-	    double mu = E / (2 * (1 + nu));
-
-	    double FACDisp = Math.sqrt(1 / (2 * Math.PI)) / (2 * mu);
-
-	    double du1dr, du1dt, du2dr, du2dt;
-	    if (n == 1) {
-	      // mode I
-	      du1dr = FACDisp * 0.5 / SQR * CT2 * (K - CT);
-	      du1dt = FACDisp * SQR * (-0.5 * ST2 * (K - CT) + CT2 * ST);
-
-	      du2dr = FACDisp * 0.5 / SQR * ST2 * (K - CT);
-	      du2dt = FACDisp * SQR * (0.5 * CT2 * (K - CT) + ST2 * ST);
-
-	      // compute derivative of displacement field of auxiliary field
-	      auxGradDips.setElement(0, 0, du1dr * drdx + du1dt * dtdx);
-	      auxGradDips.setElement(0, 1, du1dr * drdy + du1dt * dtdy);
-	      auxGradDips.setElement(1, 0, du2dr * drdx + du2dt * dtdx);
-	      auxGradDips.setElement(1, 1, du2dr * drdy + du2dt * dtdy);
-
-	    } else if (n == 2) {
-	      // mode II
-	      du1dr = FACDisp * 0.5 / SQR * ST2 * (K + 2 + CT);
-	      du1dt = FACDisp * SQR * (0.5 * CT2 * (K + 2 + CT) - ST2 * ST);
-
-	      du2dr = -FACDisp * 0.5 * (1 / SQR) * CT2 * (K - 2 + CT);
-	      du2dt = -FACDisp * SQR * (-0.5 * ST2 * (K - 2 + CT) - CT2 * ST);
-
-	      // compute derivative of displacement field of auxiliary field
-	      auxGradDips.setElement(0, 0, du1dr * drdx + du1dt * dtdx);
-	      auxGradDips.setElement(0, 1, du1dr * drdy + du1dt * dtdy);
-	      auxGradDips.setElement(1, 0, du2dr * drdx + du2dt * dtdx);
-	      auxGradDips.setElement(1, 1, du2dr * drdy + du2dt * dtdy);
-	    }
-	    return auxGradDips;
-	  }
 }
