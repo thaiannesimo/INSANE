@@ -52,6 +52,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudHexahedralCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudNodalIntegrationCell;
@@ -1696,7 +1697,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public void setProblemDriver() {
     if (this.problemDriver.getLabel().equals("GFemParametric")
-        || this.problemDriver.getLabel().equals("GFEMPhysicallyNonLinear")) {
+        || this.problemDriver.getLabel().equals(GFemPhysicallyNonLinear.class.getSimpleName())) {
       // changing simple shape to enriched shape
       Shape oldShape = this.getShape(); // store the old shape
       Shape newShape = new EnrichedShape(); // make the new shape (now the
