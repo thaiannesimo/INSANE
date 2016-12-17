@@ -119,6 +119,15 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_DAMAGED_BEAM)) {
       modI = new BemDamagedBeam();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_3POINT_BENDING_BEAM)) {
+      modI = new BemThreePointBending();
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_L_PANEL)) {
+      modI = new BemLPanel();
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_SIMPLE_BEAM)) {
+      modI = new BemSimpleBeam();
+    }
 
     // ----------------------------------------------------------------
 
