@@ -64,9 +64,9 @@ public class BemSimpleBeam extends BemModelInstance {
 
   // ----------------------------------------------
 
-  private static double lb = 10;
+  private static double w = 40.0;
   
-  private static Double l = 420.0;
+  private static Double l = 440.0;
   private static Double h = 100.0;
   private static Double t = 50.0;
 
@@ -74,9 +74,9 @@ public class BemSimpleBeam extends BemModelInstance {
   
   //----------------------------------------------
   
-  private static int neLb = 1;
-  private static int neL = 8;
-  private static int neH = 4;
+  private static int neW = 1;
+  private static int neL = 1;
+  private static int neH = 2;
   
   //----------------------------------------------
 
@@ -130,6 +130,8 @@ public class BemSimpleBeam extends BemModelInstance {
       Integer discretizationFactor) {
 
     // Instantiating geometry corners:
+    
+    double lb = 0.5 * (l - w);
 
     ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
 
@@ -167,19 +169,19 @@ public class BemSimpleBeam extends BemModelInstance {
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
-    GeometryEdge edgeC01C02 = new GeometryLine("edgeC01C02", Mesh.BPV_FF, c01, c02, neLb, 
+    GeometryEdge edgeC01C02 = new GeometryLine("edgeC01C02", Mesh.BPV_FF, c01, c02, neL, 
         Shapes.LINEAR);
     edgesGeometryI.add(edgeC01C02);
     
-    GeometryEdge edgeC02C03 = new GeometryLine("edgeC02C03", Mesh.BPV_FF, c02, c03, neL, 
+    GeometryEdge edgeC02C03 = new GeometryLine("edgeC02C03", Mesh.BPV_FF, c02, c03, neW, 
         Shapes.LINEAR);
     edgesGeometryI.add(edgeC02C03);
     
-    GeometryEdge edgeC03C04 = new GeometryLine("edgeC03C04", Mesh.BPV_FF, c03, c04, neL, 
+    GeometryEdge edgeC03C04 = new GeometryLine("edgeC03C04", Mesh.BPV_FF, c03, c04, neW, 
         Shapes.LINEAR);
     edgesGeometryI.add(edgeC03C04);
     
-    GeometryEdge edgeC04C05 = new GeometryLine("edgeC04C05", Mesh.BPV_FF, c04, c05, neLb, 
+    GeometryEdge edgeC04C05 = new GeometryLine("edgeC04C05", Mesh.BPV_FF, c04, c05, neL, 
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC04C05);
     
@@ -187,19 +189,19 @@ public class BemSimpleBeam extends BemModelInstance {
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC05C06);
     
-    GeometryEdge edgeC06C07 = new GeometryLine("edgeC06C07", Mesh.BPV_FF, c06, c07, neLb, 
+    GeometryEdge edgeC06C07 = new GeometryLine("edgeC06C07", Mesh.BPV_FF, c06, c07, neL, 
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC06C07);
     
-    GeometryEdge edgeC07C08 = new GeometryLine("edgeC07C08", Mesh.BPV_FF, c07, c08, neL, 
+    GeometryEdge edgeC07C08 = new GeometryLine("edgeC07C08", Mesh.BPV_FF, c07, c08, neW, 
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC07C08);
     
-    GeometryEdge edgeC08C09 = new GeometryLine("edgeC08C09", Mesh.BPV_FF, c08, c09, neL, 
+    GeometryEdge edgeC08C09 = new GeometryLine("edgeC08C09", Mesh.BPV_FF, c08, c09, neW, 
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC08C09);
     
-    GeometryEdge edgeC09C10 = new GeometryLine("edgeC09C10", Mesh.BPV_FF, c09, c10, neLb, 
+    GeometryEdge edgeC09C10 = new GeometryLine("edgeC09C10", Mesh.BPV_FF, c09, c10, neL, 
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC09C10);
     
@@ -220,14 +222,22 @@ public class BemSimpleBeam extends BemModelInstance {
     
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
-    GeometrySurface internalFaceA = new GeometrySurface("surfaceA", 
+    //GeometrySurface internalFaceA = new GeometrySurface("surfacefA", 
+    //    edgeC01C02, edgeC02C09, edgeC09C10, edgeC10C01, +1, +1, +1, +1);
+    
+    GeometrySurface internalFaceB = new GeometrySurface("surfaceB", 
         edgeC02C03, edgeC03C08, edgeC08C09, edgeC02C09, +1, +1, +1, -1);
 
-    GeometrySurface internalFaceB = new GeometrySurface("surfacefB", 
+    GeometrySurface internalFaceC = new GeometrySurface("surfacefC", 
         edgeC03C04, edgeC04C07, edgeC07C08, edgeC03C08, +1, +1, +1, -1);
+    
+    //GeometrySurface internalFaceD = new GeometrySurface("surfacefD", 
+    //    edgeC04C05, edgeC05C06, edgeC06C07, edgeC04C07, +1, +1, +1, -1);
 
-    surfacesGeometryI.add(internalFaceA);
+    //surfacesGeometryI.add(internalFaceA);
     surfacesGeometryI.add(internalFaceB);
+    surfacesGeometryI.add(internalFaceC);
+    //surfacesGeometryI.add(internalFaceD);
 
     BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, 
         cornersGeometryI, edgesGeometryI, surfacesGeometryI);
@@ -259,20 +269,14 @@ public class BemSimpleBeam extends BemModelInstance {
 
     // ------------------------------------
     
-    double force = q / (l * t);
+    double force = q / (w * t);
     double[] dload = new double[] {0.0, -1.0 * force};
-
-    BemLoadings.applyConstantLoad(dload, 
-        Geometry.getGeometryEdge("edgeC06C07", boundaryGeometry), model);
     
     BemLoadings.applyConstantLoad(dload, 
         Geometry.getGeometryEdge("edgeC07C08", boundaryGeometry), model);
     
     BemLoadings.applyConstantLoad(dload, 
         Geometry.getGeometryEdge("edgeC08C09", boundaryGeometry), model);
-    
-    BemLoadings.applyConstantLoad(dload, 
-        Geometry.getGeometryEdge("edgeC09C10", boundaryGeometry), model);
 
     // ------------------------------------
 

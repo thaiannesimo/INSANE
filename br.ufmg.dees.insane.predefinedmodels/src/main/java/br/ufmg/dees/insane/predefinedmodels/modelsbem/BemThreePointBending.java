@@ -65,7 +65,7 @@ public class BemThreePointBending extends BemModelInstance {
   private static double ft = 3.33;
   private static double gf = 0.124;
   
-  private static double chLength = 40.0;
+  private static double chLength = 10.0;
 
   // ----------------------------------------------
 
@@ -125,7 +125,8 @@ public class BemThreePointBending extends BemModelInstance {
       MaterialSelector.setLinearElastic(model, 0, dE, dNu);
       return true;
     }
-    if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {
+    if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU) 
+        || Solver.getMaterial().equals(MaterialSelector.M_OLIVER)) {
       double[] param = new double[] {(ft / Math.sqrt(dE)), 0.999, 
           chLength * ft / (gf * Math.sqrt(dE))};
       MaterialSelector.setExponentialSimoJu(model, 0, dE, dNu, param);
@@ -177,8 +178,8 @@ public class BemThreePointBending extends BemModelInstance {
     GeometryCorner c11 = new GeometryCorner("c11", new IPoint3d(l1, h1)); 
     cornersGeometryI.add(c11);
     
-    //GeometryCorner c12 = new GeometryCorner("c12", new IPoint3d(l1 + l2, h1)); 
-    //cornersGeometryI.add(c12);
+    GeometryCorner c12 = new GeometryCorner("c12", new IPoint3d(l1 + l2, h1)); 
+    cornersGeometryI.add(c12);
     
     // Instantiating geometry edges:
 
@@ -227,11 +228,11 @@ public class BemThreePointBending extends BemModelInstance {
     GeometryEdge edgeC10C11 = new GeometryLine("edgeC10C11", c10, c11, neL1, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC10C11);
     
-    //GeometryEdge edgeC11C12 = new GeometryLine("edgeC11C12", c11, c12, neL2, Shapes.LINEAR); 
-    //edgesGeometryI.add(edgeC11C12);
+    GeometryEdge edgeC11C12 = new GeometryLine("edgeC11C12", c11, c12, neL2, Shapes.LINEAR); 
+    edgesGeometryI.add(edgeC11C12);
     
-    //GeometryEdge edgeC12C05 = new GeometryLine("edgeC12C05", c12, c05, neL3, Shapes.LINEAR); 
-    //edgesGeometryI.add(edgeC12C05);
+    GeometryEdge edgeC12C05 = new GeometryLine("edgeC12C05", c12, c05, neL3, Shapes.LINEAR); 
+    edgesGeometryI.add(edgeC12C05);
     
     GeometryEdge edgeC02C11 = new GeometryLine("edgeC02C11", c02, c11, neH1, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC02C11);
@@ -239,11 +240,11 @@ public class BemThreePointBending extends BemModelInstance {
     GeometryEdge edgeC11C08 = new GeometryLine("edgeC11C08", c11, c08, neH2, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC11C08);
     
-    //GeometryEdge edgeC03C12 = new GeometryLine("edgeC03C12", c03, c12, neH1, Shapes.LINEAR); 
-    //edgesGeometryI.add(edgeC03C12);
+    GeometryEdge edgeC03C12 = new GeometryLine("edgeC03C12", c03, c12, neH1, Shapes.LINEAR); 
+    edgesGeometryI.add(edgeC03C12);
     
-    //GeometryEdge edgeC12C07 = new GeometryLine("edgeC12C07", c12, c07, neH2, Shapes.LINEAR); 
-    //edgesGeometryI.add(edgeC12C07);
+    GeometryEdge edgeC12C07 = new GeometryLine("edgeC12C07", c12, c07, neH2, Shapes.LINEAR); 
+    edgesGeometryI.add(edgeC12C07);
     
     // Instantiating geometry surfaces:
     
@@ -255,24 +256,24 @@ public class BemThreePointBending extends BemModelInstance {
     GeometrySurface internalFaceB = new GeometrySurface("surfacefB", 
         edgeC10C11, edgeC11C08, edgeC08C09, edgeC09C10, +1, +1, +1, +1);
     
-    //GeometrySurface internalFaceC = new GeometrySurface("surfaceC", 
-    //    edgeC02C03, edgeC03C12, edgeC11C12, edgeC02C11, +1, +1, -1, -1);
+    GeometrySurface internalFaceC = new GeometrySurface("surfaceC", 
+        edgeC02C03, edgeC03C12, edgeC11C12, edgeC02C11, +1, +1, -1, -1);
     
-    //GeometrySurface internalFaceD = new GeometrySurface("surfaceD", 
-    //    edgeC11C12, edgeC12C07, edgeC07C08, edgeC11C08, +1, +1, +1, -1);
+    GeometrySurface internalFaceD = new GeometrySurface("surfaceD", 
+        edgeC11C12, edgeC12C07, edgeC07C08, edgeC11C08, +1, +1, +1, -1);
     
-    //GeometrySurface internalFaceE = new GeometrySurface("surfaceE", 
-    //    edgeC03C04, edgeC04C05, edgeC12C05, edgeC03C12, +1, +1, -1, -1);
+    GeometrySurface internalFaceE = new GeometrySurface("surfaceE", 
+        edgeC03C04, edgeC04C05, edgeC12C05, edgeC03C12, +1, +1, -1, -1);
     
-    //GeometrySurface internalFaceF = new GeometrySurface("surfaceF", 
-    //    edgeC12C05, edgeC05C06, edgeC06C07, edgeC12C07, +1, +1, +1, -1);
+    GeometrySurface internalFaceF = new GeometrySurface("surfaceF", 
+        edgeC12C05, edgeC05C06, edgeC06C07, edgeC12C07, +1, +1, +1, -1);
 
     surfacesGeometryI.add(internalFaceA);
     surfacesGeometryI.add(internalFaceB);
-    //surfacesGeometryI.add(internalFaceC);
-    //surfacesGeometryI.add(internalFaceD);
-    //surfacesGeometryI.add(internalFaceE);
-    //surfacesGeometryI.add(internalFaceF);
+    surfacesGeometryI.add(internalFaceC);
+    surfacesGeometryI.add(internalFaceD);
+    surfacesGeometryI.add(internalFaceE);
+    surfacesGeometryI.add(internalFaceF);
 
     BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, 
         cornersGeometryI, edgesGeometryI, surfacesGeometryI);
@@ -301,7 +302,7 @@ public class BemThreePointBending extends BemModelInstance {
 
     // ------------------------------------
     
-    double force = q / (l1 * t);
+    double force = q / (2.0 * l1 * t);
     double[] dload = new double[] {0.0, -1.0 * force};
 
     BemLoadings.applyConstantLoad(dload, 

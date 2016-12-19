@@ -233,8 +233,9 @@ public class SLFICMOliver extends IsotropicConstitutiveModelFilter implements Se
     IVector dam = new IVector(dv);
     cv.put(Degeneration.DAMAGE_VALUES, dam);
 
-    double[] consVar = new double[1];
+    double[] consVar = new double[2];
     consVar[0] = curEqvStrain;
+    consVar[1] = curSdamage;
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
   }
@@ -255,8 +256,9 @@ public class SLFICMOliver extends IsotropicConstitutiveModelFilter implements Se
    * @return Returns the constitutive variables labels.
    */
   public String[] getConstitutiveVariablesLabels() {
-    String[] labels = new String[1];
+    String[] labels = new String[2];
     labels[0] = "EquivalentStrain";
+    labels[1] = "Damage";
     return labels;
   }
 

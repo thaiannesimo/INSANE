@@ -55,7 +55,7 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_PERFORATED_STRIP_4;
+  private static ModelSelector problem = ModelSelector.BEM_SIMPLE_BEAM;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
@@ -65,13 +65,13 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static String material = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
+  private static String material = MaterialSelector.M_OLIVER;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   private static String analysis = AnalysisSelector.AUTO;
 
   private static String solverType = AnalysisSelector.CROUT;
 
-  private static String iterativeStrategy = IterativeStrategySelector.LOAD_CONTROL;
+  private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
   private static int maxNumberOfIterations = 100000;
   private static double convergenceTolerance = 1E-4;
@@ -100,12 +100,12 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 3;
-  private static Integer discretizationFactorFinal = 4;
+  private static Integer discretizationFactorInitial = 0;
+  private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 70;
-  private static Integer numberOfStepsFinal = 110;
+  private static Integer numberOfStepsInitial = 30;
+  private static Integer numberOfStepsFinal = 30;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -121,8 +121,8 @@ public class Solver {
   // For it to work properly, in some cases it is needed to set the
   // same approximation.
 
-  private static String shapeType1D = ShapeTypeSelector.QUADRATIC;
-  private static String shapeType2D = ShapeTypeSelector.QUADRATIC;
+  private static String shapeType1D = ShapeTypeSelector.LINEAR;
+  private static String shapeType2D = ShapeTypeSelector.LINEAR;
   private static String shapeType3D = ShapeTypeSelector.NONE;
 
   private static ElementsGeometry2DSelector elementsGeometry2D = 
@@ -135,7 +135,7 @@ public class Solver {
 
   private static boolean domainDiscretization = true;
 
-  private static boolean progressiveCellActivation = true;
+  private static boolean progressiveCellActivation = false;
 
   private static boolean allowStrayNodes = false;
 
