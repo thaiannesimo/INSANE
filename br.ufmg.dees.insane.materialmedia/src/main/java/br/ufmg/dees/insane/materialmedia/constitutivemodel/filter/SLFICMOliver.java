@@ -126,6 +126,10 @@ public class SLFICMOliver extends IsotropicConstitutiveModelFilter implements Se
     Tensor strainTensor2 = new Tensor(strainTensor);
     Tensor delta = new Tensor(elasticTensor.ijklDOTkl(strainTensor1));
     Tensor deltaL = new Tensor(delta.ijDOTij(strainTensor2));
+    if (deltaL.getElement(0, 0) < 0.0) {
+      // System.out.print("\n\n ***** Negative value during evaluation of equiv. strain ***** \n\n");
+      deltaL.scale(-1.0);
+    }
     double value = Math.sqrt(deltaL.getTensor().getElement(0, 0));
     return value;
   }

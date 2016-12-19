@@ -104,8 +104,8 @@ public class Solver {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 30;
-  private static Integer numberOfStepsFinal = 30;
+  private static Integer numberOfStepsInitial = 100;
+  private static Integer numberOfStepsFinal = 100;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -135,7 +135,7 @@ public class Solver {
 
   private static boolean domainDiscretization = true;
 
-  private static boolean progressiveCellActivation = false;
+  private static boolean progressiveCellActivation = true;
 
   private static boolean allowStrayNodes = false;
 

@@ -75,12 +75,12 @@ public class BemSimpleBeam extends BemModelInstance {
   //----------------------------------------------
   
   private static int neW = 1;
-  private static int neL = 1;
-  private static int neH = 2;
+  private static int neL = 10;
+  private static int neH = 5;
   
   //----------------------------------------------
 
-  private static Double[] dispCtrlParameters = new Double[] { 8., 2., -0.1 };
+  private static Double[] dispCtrlParameters = new Double[] { 8., 2., -0.2 };
 
   // ----------------------------------------------
 
@@ -222,8 +222,8 @@ public class BemSimpleBeam extends BemModelInstance {
     
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
-    //GeometrySurface internalFaceA = new GeometrySurface("surfacefA", 
-    //    edgeC01C02, edgeC02C09, edgeC09C10, edgeC10C01, +1, +1, +1, +1);
+    GeometrySurface internalFaceA = new GeometrySurface("surfacefA", 
+        edgeC01C02, edgeC02C09, edgeC09C10, edgeC10C01, +1, +1, +1, +1);
     
     GeometrySurface internalFaceB = new GeometrySurface("surfaceB", 
         edgeC02C03, edgeC03C08, edgeC08C09, edgeC02C09, +1, +1, +1, -1);
@@ -231,13 +231,13 @@ public class BemSimpleBeam extends BemModelInstance {
     GeometrySurface internalFaceC = new GeometrySurface("surfacefC", 
         edgeC03C04, edgeC04C07, edgeC07C08, edgeC03C08, +1, +1, +1, -1);
     
-    //GeometrySurface internalFaceD = new GeometrySurface("surfacefD", 
-    //    edgeC04C05, edgeC05C06, edgeC06C07, edgeC04C07, +1, +1, +1, -1);
+    GeometrySurface internalFaceD = new GeometrySurface("surfacefD", 
+        edgeC04C05, edgeC05C06, edgeC06C07, edgeC04C07, +1, +1, +1, -1);
 
-    //surfacesGeometryI.add(internalFaceA);
+    surfacesGeometryI.add(internalFaceA);
     surfacesGeometryI.add(internalFaceB);
     surfacesGeometryI.add(internalFaceC);
-    //surfacesGeometryI.add(internalFaceD);
+    surfacesGeometryI.add(internalFaceD);
 
     BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, 
         cornersGeometryI, edgesGeometryI, surfacesGeometryI);
