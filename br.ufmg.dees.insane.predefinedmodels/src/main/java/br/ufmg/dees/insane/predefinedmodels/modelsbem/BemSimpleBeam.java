@@ -54,33 +54,31 @@ public class BemSimpleBeam extends BemModelInstance {
 
   // ----------------------------------------------
 
-  private static double dE = 30000.0;
+  private static double dE = 20000.0;
   private static double dNu = 0.2;
   
-  private static double ft = 3.33;
-  private static double gf = 0.124;
-  
-  private static double chLength = 40.0;
+  private static double eo = 120e-6;
+  private static double ef = 7e-3;
 
   // ----------------------------------------------
 
   private static double w = 40.0;
   
-  private static Double l = 440.0;
+  private static Double l = 450.0;
   private static Double h = 100.0;
-  private static Double t = 50.0;
+  private static Double t = 100.0;
 
   private static double q = 1000.;
   
   //----------------------------------------------
   
   private static int neW = 1;
-  private static int neL = 10;
-  private static int neH = 5;
+  private static int neL = 7;
+  private static int neH = 6;
   
   //----------------------------------------------
 
-  private static Double[] dispCtrlParameters = new Double[] { 8., 2., -0.2 };
+  private static Double[] dispCtrlParameters = new Double[] { 8., 2., -0.01 };
 
   // ----------------------------------------------
 
@@ -116,8 +114,7 @@ public class BemSimpleBeam extends BemModelInstance {
     }
     if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU) 
         || Solver.getMaterial().equals(MaterialSelector.M_OLIVER)) {
-      double[] param = new double[] {(ft / Math.sqrt(dE)), 0.999, 
-          chLength * ft / (gf * Math.sqrt(dE))};
+      double[] param = new double[] {eo, 0.999, 1.0 / (ef - eo)};
       MaterialSelector.setExponentialSimoJu(model, 0, dE, dNu, param);
       return true;
     }
