@@ -80,11 +80,11 @@ public class BemThreePointBending extends BemModelInstance {
   
   //----------------------------------------------
   
-  private static int neL1 = 1;
-  private static int neL2 = 2;
-  private static int neL3 = 45;
-  private static int neH1 = 10;
-  private static int neH2 = 10;
+  private static int neL1 = 1; //1
+  private static int neL2 = 4; //4
+  private static int neL3 = 45; //45
+  private static int neH1 = 10; //10
+  private static int neH2 = 10; //10
   
   //----------------------------------------------
 

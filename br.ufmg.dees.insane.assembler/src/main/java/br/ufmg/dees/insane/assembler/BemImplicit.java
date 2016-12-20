@@ -1099,10 +1099,23 @@ public class BemImplicit extends BemAssembler {
     startSecondTimer("Evaluating [mMsinv] matrix... ");
     IMatrix mMsinv = new IMatrix(mMs.getNumRow(), mMs.getNumCol());
     double det = mMs.determinantLU();
-    if (Math.abs(det) < 1e-20) {
+    if (Math.abs(det) == 0.0) {
       print("\n\n ***** MATRIX [mMs] IS SINGULAR ***** \n\n"
-          + "       Its inverse was setted as identity \n"
+          + "       Its inverse was setted as identity (det = " + det + ").\n" 
           + "       Displacement results should not be considered. \n\n");
+      int[] nullRows = mMs.searchForNullRows();
+      int[] nullCols = mMs.searchForNullCols();
+      print("       Null rows:\n"
+          + "       ");
+      for (int i = 0; i < nullRows.length; i++) {
+        print(nullRows[i] + " ");
+      }
+      print("\n       Null columns:\n"
+          + "       ");
+      for (int i = 0; i < nullCols.length; i++) {
+        print(nullCols[i] + " ");
+      }
+      print("\n\n");
       mMsinv.setIdentity();
     } else {
       mMsinv.set(mMs.inverse());
@@ -2340,10 +2353,23 @@ public class BemImplicit extends BemAssembler {
     
     IMatrix mMsinv = new IMatrix(mMsLocal.getNumRow(), mMsLocal.getNumCol());
     double det = mMsLocal.determinantLU();
-    if (Math.abs(det) < 1e-20) {
+    if (Math.abs(det) == 0.0) {
       print("\n\n ***** MATRIX [mMs] IS SINGULAR ***** \n\n"
-          + "       Its inverse was setted as identity \n"
+          + "       Its inverse was setted as identity (det = " + det + ").\n"
           + "       Displacement results should not be considered. \n\n");
+      int[] nullRows = mMs.searchForNullRows();
+      int[] nullCols = mMs.searchForNullCols();
+      print("       Null rows:\n"
+          + "       ");
+      for (int i = 0; i < nullRows.length; i++) {
+        print(nullRows[i] + " ");
+      }
+      print("\n       Null columns:\n"
+          + "       ");
+      for (int i = 0; i < nullCols.length; i++) {
+        print(nullCols[i] + " ");
+      }
+      print("\n\n");
       mMsinv.setIdentity();
     } else {
       mMsinv.set(mMsLocal.inverse());
