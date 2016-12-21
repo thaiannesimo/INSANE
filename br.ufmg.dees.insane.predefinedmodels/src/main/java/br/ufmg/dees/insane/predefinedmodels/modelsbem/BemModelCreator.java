@@ -69,7 +69,10 @@ public class BemModelCreator {
     // ----------------------------------------------------------------
 
     if (Solver.getProblem().equals(ModelSelector.BEM_POTENTIAL_RECTANGULAR_STRIP)) {
-      modI = new BemPotentialRectangularStrip();
+      modI = new BemPotentialRectangularStrip();  
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_POTENTIAL_CYLINDER)) {
+      modI = new BemPotentialCylinder();
     }
     if (Solver.getProblem().equals(ModelSelector.BEM_POTENTIAL_3D_BAR)) {
       modI = new BemPotential3DBar();

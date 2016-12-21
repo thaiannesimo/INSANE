@@ -51,12 +51,12 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  public static final String MAIN_FOLDER = "C:\\INSANE\\ARQUIVOS\\";
+  public static final String MAIN_FOLDER = "/home/users/insane/mateus/git/insane";
 
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_POTENTIAL_RECTANGULAR_STRIP;
+  private static ModelSelector problem = ModelSelector.BEM_POTENTIAL_CYLINDER;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
@@ -101,8 +101,8 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 0;
-  private static Integer discretizationFactorFinal = 0;
+  private static Integer discretizationFactorInitial = 4;
+  private static Integer discretizationFactorFinal = 4;
   private static Integer discretizationFactorStep = 1;
 
   private static Integer numberOfStepsInitial = 80;
@@ -1284,6 +1284,7 @@ public class Solver {
     // - 2D Potential
 
     BEM_POTENTIAL_RECTANGULAR_STRIP,
+    BEM_POTENTIAL_CYLINDER,
 
     // - 3D Potential
 
