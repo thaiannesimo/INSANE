@@ -61,7 +61,7 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
-  private static int threadsToAssembly = 4;
+  private static int threadsToAssembly = 8;
 
   // -------------------------------------------------------------------------------
 

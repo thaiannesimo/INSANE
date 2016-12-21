@@ -1098,13 +1098,15 @@ public class BemImplicit extends BemAssembler {
 
     startSecondTimer("Evaluating [mMsinv] matrix... ");
     IMatrix mMsinv = new IMatrix(mMs.getNumRow(), mMs.getNumCol());
-    double det = mMs.determinantLU();
-    if (Math.abs(det) == 0.0) {
+    int[] nullRows = mMs.searchForNullRows();
+    int[] nullCols = mMs.searchForNullCols();
+    //double det = mMs.determinantLU();
+    //print("\n\n Determinant of [mMs] = " + det);
+    if (nullRows.length != 0 || nullCols.length != 0) {
+      double det = mMs.determinantLU();
       print("\n\n ***** MATRIX [mMs] IS SINGULAR ***** \n\n"
           + "       Its inverse was setted as identity (det = " + det + ").\n" 
           + "       Displacement results should not be considered. \n\n");
-      int[] nullRows = mMs.searchForNullRows();
-      int[] nullCols = mMs.searchForNullCols();
       print("       Null rows:\n"
           + "       ");
       for (int i = 0; i < nullRows.length; i++) {
@@ -2352,13 +2354,15 @@ public class BemImplicit extends BemAssembler {
     mMsLocal.followedByAtRight(msCLocal);
     
     IMatrix mMsinv = new IMatrix(mMsLocal.getNumRow(), mMsLocal.getNumCol());
-    double det = mMsLocal.determinantLU();
-    if (Math.abs(det) == 0.0) {
+    int[] nullRows = mMs.searchForNullRows();
+    int[] nullCols = mMs.searchForNullCols();
+    //double det = mMs.determinantLU();
+    //print("\n\n Determinant of [mMs] = " + det);
+    if (nullRows.length != 0 || nullCols.length != 0) {
+      double det = mMs.determinantLU();
       print("\n\n ***** MATRIX [mMs] IS SINGULAR ***** \n\n"
-          + "       Its inverse was setted as identity (det = " + det + ").\n"
+          + "       Its inverse was setted as identity (det = " + det + ").\n" 
           + "       Displacement results should not be considered. \n\n");
-      int[] nullRows = mMs.searchForNullRows();
-      int[] nullCols = mMs.searchForNullCols();
       print("       Null rows:\n"
           + "       ");
       for (int i = 0; i < nullRows.length; i++) {

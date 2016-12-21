@@ -82,7 +82,7 @@ public class BemThreePointBending extends BemModelInstance {
   
   private static int neL1 = 1; //1
   private static int neL2 = 4; //4
-  private static int neL3 = 45; //45
+  private static int neL3 = 25; //45
   private static int neH1 = 10; //10
   private static int neH2 = 10; //10
   
@@ -127,8 +127,9 @@ public class BemThreePointBending extends BemModelInstance {
     }
     if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU) 
         || Solver.getMaterial().equals(MaterialSelector.M_OLIVER)) {
-      double[] param = new double[] {(ft / Math.sqrt(dE)), 0.999, 
-          chLength * ft / (gf * Math.sqrt(dE))};
+      double ro = (ft / Math.sqrt(dE));
+      double pa = 1.0 / ((gf / (ro * ro * chLength)) - 0.5);
+      double[] param = new double[] {ro, 1.0, pa / ro};
       MaterialSelector.setExponentialSimoJu(model, 0, dE, dNu, param);
       return true;
     }
