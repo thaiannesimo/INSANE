@@ -65,7 +65,7 @@ public class BemThreePointBending extends BemModelInstance {
   private static double ft = 3.33;
   private static double gf = 0.124;
   
-  private static double chLength = 10.0;
+  private static double chLength = 13.0;
 
   // ----------------------------------------------
 
@@ -128,8 +128,8 @@ public class BemThreePointBending extends BemModelInstance {
     if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU) 
         || Solver.getMaterial().equals(MaterialSelector.M_OLIVER)) {
       double ro = (ft / Math.sqrt(dE));
-      double pa = 1.0 / ((gf / (ro * ro * chLength)) - 0.5);
-      double[] param = new double[] {ro, 1.0, pa / ro};
+      double beta = chLength * ro / gf;
+      double[] param = new double[] {ro, 1.0, beta};
       MaterialSelector.setExponentialSimoJu(model, 0, dE, dNu, param);
       return true;
     }
