@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -58,6 +59,15 @@ public class NonLocalDataManager extends ModelDataManager {
    * @param model fem model.
    */
   public NonLocalDataManager(FemModel model) {
+    this.setModel(model);
+  }
+  
+  /**
+   * The constructor of this class.
+   * 
+   * @param model bem model.
+   */
+  public NonLocalDataManager(BemModel model) {
     this.setModel(model);
   }
 
