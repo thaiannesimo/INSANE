@@ -27,12 +27,14 @@
 package br.ufmg.dees.insane.model.bemmodel;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.modeldatamanager.NonLocalDataManager;
 import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunction;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
@@ -53,7 +55,7 @@ public class NonLocalBemModel extends BemModel implements Serializable {
   /**
    * (non-Javadoc).
    * 
-   * @see br.ufmg.dees.insane.model.femmodel.FemModel#init()
+   * @see br.ufmg.dees.insane.model.bemmodel.BemModel#init()
    */
   public void init() {
     // initializing the model
@@ -83,8 +85,14 @@ public class NonLocalBemModel extends BemModel implements Serializable {
    * @return a double with the area (or volume) of influence.
    */
   private double getNodeVolumeOfInfluence(BemNode bn) {
-    //TODO
-    return 0.0;
+    double volum = 0.0;
+    ArrayList<BemElement> elems = this.getNodeActiveInternalElements(bn);
+    if (elems.size() != 0) {
+      for (int i = 0; i < elems.size(); i++) {
+        volum = volum + (elems.get(i).getElementVolume() / elems.get(i).getIncidence().size());
+      }
+    }   
+    return volum;
   }
 
   /**

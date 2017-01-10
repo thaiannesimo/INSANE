@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
 
-/**  */
+/** A class to represent a rectangular strip under traction. */
 public class BemRectangularStrip4 extends BemModelInstance {
 
   // ----------------------------------------------
@@ -64,9 +64,13 @@ public class BemRectangularStrip4 extends BemModelInstance {
 
   private static double dE = 20000.0 * a;
   private static double dNu = 0.2;
+  
+  private static double ft = 2.0;
+  private static double gf = 0.1;
+  private static double chLength = 40.0;
 
-  private static Double length = 1.0 * a;
-  private static Double height = 1.0 * a;
+  private static Double length = 100.0 * a;
+  private static Double height = 100.0 * a;
 
   private static int nunFactorlessElementsL = 1;
   private static int nunFactorlessElementsH = 1;
@@ -78,8 +82,11 @@ public class BemRectangularStrip4 extends BemModelInstance {
 
   private static double[] matMazParams0 = new double[] { 0.00011, 0.99, 1500.0 };
   private static double[] matMazParams1 = new double[] { 0.00008, 0.99, 1500.0 };
+  
+  private static double[] matSimoJuParams = new double[] { ft / Math.sqrt(dE), 1.0, 
+      chLength * ft / (gf * Math.sqrt(dE))};
 
-  private static Double[] dispCtrlParameters = new Double[] { 2., 1., +0.001 * a };
+  private static Double[] dispCtrlParameters = new Double[] { 2., 1., +0.3 * a };
 
   private static String[] particElem = new String[] { "E5" };
 
@@ -89,20 +96,20 @@ public class BemRectangularStrip4 extends BemModelInstance {
 
   private static RectangularStripLoads load = RectangularStripLoads.UNIFORM_TRACTION_I;
 
-  // ---------------------------------------------------------------------------------------------------------------
-  // ---------------------------------------------------------------------------------------------------------------
-  // ---------------------------------------------------------------------------------------------------------------
+  // -----------------------------------------------------------------------------------
+  // -----------------------------------------------------------------------------------
+  // -----------------------------------------------------------------------------------
 
   @Override
   public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
       Integer discretizationFactor) {
 
-    // ---------------------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------
     // The essential boundary conditions should not be changed here.
     // If there is an interest in running a similar problem with different
     // essential boundary conditions
     // it is recommended to duplicate this class and change the copy only.
-    // ---------------------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------
 
     // Instantiating geometry corners:
 
@@ -356,9 +363,9 @@ public class BemRectangularStrip4 extends BemModelInstance {
 
   }
 
-  // ---------------------------------------------------------------------------------------------------------------
-  // ---------------------------------------------------------------------------------------------------------------
-  // ---------------------------------------------------------------------------------------------------------------
+  //-----------------------------------------------------------------------------------
+  //-----------------------------------------------------------------------------------
+  //-----------------------------------------------------------------------------------
 
   @Override
   public void setModelIdentification(BemModel model) {
@@ -399,7 +406,7 @@ public class BemRectangularStrip4 extends BemModelInstance {
       return true;
     }
     if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {
-      MaterialSelector.setExponentialSimoJu(model, 0, dE, dNu, new double[] { 0.0145, 0.999, 15.0 });
+      MaterialSelector.setExponentialSimoJu(model, 0, dE, dNu, matSimoJuParams);
       return true;
     }
     if (Solver.getMaterial().equals(MaterialSelector.M_CARREIRA_CHU_BOONE_INGRAFFEA)) {
