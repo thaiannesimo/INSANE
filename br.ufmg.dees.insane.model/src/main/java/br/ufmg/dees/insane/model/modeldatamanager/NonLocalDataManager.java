@@ -61,15 +61,6 @@ public class NonLocalDataManager extends ModelDataManager {
   public NonLocalDataManager(FemModel model) {
     this.setModel(model);
   }
-  
-  /**
-   * The constructor of this class.
-   * 
-   * @param model bem model.
-   */
-  public NonLocalDataManager(BemModel model) {
-    this.setModel(model);
-  }
 
   /**
    * Initialize.

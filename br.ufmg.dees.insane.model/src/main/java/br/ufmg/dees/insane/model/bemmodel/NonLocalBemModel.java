@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.modeldatamanager.BemNonLocalDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.NonLocalDataManager;
 import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunction;
 
@@ -58,13 +59,10 @@ public class NonLocalBemModel extends BemModel implements Serializable {
    * @see br.ufmg.dees.insane.model.bemmodel.BemModel#init()
    */
   public void init() {
-    // initializing the model
     super.init();
-    // setting the cartesian coords used in nonlocal model.
     ListIterator<Node> nodes = this.getNodesList().listIterator();
     while (nodes.hasNext()) {
       BemNode bn = (BemNode) nodes.next();
-      bn.getDgn().getRepresentation().setCartesianCoords(bn.getPoint());
       // setting the averaging function used in nonlocal model.
       bn.getDgn().getRepresentation().setConstitutiveVariables(Degeneration.ALPHA, 
           this.getDistributionFunction());
@@ -74,7 +72,7 @@ public class NonLocalBemModel extends BemModel implements Serializable {
           this.getNodeVolumeOfInfluence(bn));     
     }
     // initializing the nonlocal domain
-    domain = new NonLocalDataManager(this);
+    domain = new BemNonLocalDataManager(this);
     domain.setDimL(distributionFunction.getDimL());
     domain.init();
   }
