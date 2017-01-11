@@ -880,7 +880,7 @@ public class BemElement extends ParametricElement {
     for (int i = 0; i < bp.length; i++) {
       bpExp[i] = bp[i];
     }    
-    bpExp[bp.length + 1] = bp[0];
+    bpExp[bp.length] = bp[0];
 
     if (getShape() instanceof BT1 || getShape() instanceof BT3 
         || getShape() instanceof BQ1 || getShape() instanceof BQ4) {

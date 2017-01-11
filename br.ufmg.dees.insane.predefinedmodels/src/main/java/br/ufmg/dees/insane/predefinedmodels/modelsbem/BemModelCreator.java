@@ -27,8 +27,10 @@
 package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.NonLocalBemModel;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.ConstModelType;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.ModelSelector;
 import br.ufmg.dees.insane.solution.Solution;
 
@@ -161,7 +163,13 @@ public class BemModelCreator {
     
     long startTime = System.currentTimeMillis();
     
-    BemModel model = new BemModel();
+    BemModel model = null;
+    
+    if (Solver.getConstitutiveModelType().equals(ConstModelType.NON_LOCAL)) {
+      model = new NonLocalBemModel();
+    } else if (Solver.getConstitutiveModelType().equals(ConstModelType.LOCAL)) {
+      model = new BemModel();
+    }
 
     modI.create(model, solution, discretizationFactor, sfactor);
     

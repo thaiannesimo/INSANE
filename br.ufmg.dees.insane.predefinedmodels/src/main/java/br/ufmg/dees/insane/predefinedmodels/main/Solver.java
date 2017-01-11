@@ -65,8 +65,14 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static String material = MaterialSelector.M_SIMO_JU;
+  private static String material = MaterialSelector.M_SIMO_JU;  
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
+  
+  private static ConstModelType cmt = ConstModelType.NON_LOCAL;
+  private static DistributionFunction df = DistributionFunction.GAUSSIAN;
+  private static double nonLocalDimL = 20.0;
+  private static double nonLocalConst = 0.5;
+  
   private static String analysis = AnalysisSelector.AUTO;
 
   private static String solverType = AnalysisSelector.CROUT;
@@ -100,8 +106,8 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 0;
-  private static Integer discretizationFactorFinal = 5;
+  private static Integer discretizationFactorInitial = 2;
+  private static Integer discretizationFactorFinal = 2;
   private static Integer discretizationFactorStep = 1;
 
   private static Integer numberOfStepsInitial = 60;
@@ -637,6 +643,20 @@ public class Solver {
   public static boolean getJumpStartLoad() {
     return jumpStartLoad;
   }
+  
+  /**
+   * @return The L dimension for non-local constitutive models distribution.
+   */
+  public static double getNonLocalDimL() {
+    return nonLocalDimL;
+  }
+  
+  /**
+   * @return The constant for non-local constitutive models distribution.
+   */
+  public static double getNonLocalConstant() {
+    return nonLocalConst;
+  }
 
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
@@ -713,6 +733,20 @@ public class Solver {
    * */
   public static ModelSelector getProblem() {
     return problem;
+  }
+  
+  /**
+   * @return The constitutive model type (local x non-local).
+   * */
+  public static ConstModelType getConstitutiveModelType() {
+    return cmt;
+  }
+  
+  /**
+   * @return The distribution function for non-local constitutive models.
+   * */
+  public static DistributionFunction getDistributionFunction() {
+    return df;
   }
 
   // -------------------------------------------------------------------------------
@@ -1227,6 +1261,30 @@ public class Solver {
       throw new UnsupportedOperationException();
 
     }
+
+  }
+  
+  /**
+   * A list with constitutive models types (local x non-local).
+   */
+  public enum ConstModelType {
+
+    LOCAL,
+    NON_LOCAL,
+
+  }
+  
+  /**
+   * A list with distribution functions for non-local constitutive models.
+   */
+  public enum DistributionFunction {
+
+    BELL,
+    CONSTANT,
+    GAUSSIAN,
+    LINEAR,
+    STEP,
+    NONE,
 
   }
 
