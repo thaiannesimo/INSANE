@@ -62,7 +62,7 @@ public class FillHedsFromNodesData {
    */
   public static void fillNodesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap,
       OMElement modelElement, String ns) throws Exception {
-    if (!heModel.getId().equals("BemModel")) {
+    if (!heModel.getId().equals("BemModel") && !heModel.getId().equals("NonLocalBemModel")) {
       // Read "<NodesList ...>"
       OMElement nodesListElement = modelElement.getFirstChildWithName(new QName(ns, "NodeList"));
       fillFEMNodesListFromFile(heModel, verticesMap, nodesListElement, ns);
