@@ -39,7 +39,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * A class representing a NonLocal FEM model.
+ * A class representing a NonLocal BEM model.
  *
  * @author Rodrigo Peixoto.
  * @since January 2017

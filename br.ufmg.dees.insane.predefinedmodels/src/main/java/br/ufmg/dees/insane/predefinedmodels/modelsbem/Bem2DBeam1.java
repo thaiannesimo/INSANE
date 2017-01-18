@@ -51,20 +51,20 @@ import java.util.ArrayList;
 /** This class represents a three point bending of a beam, under plane stress analysis model. */
 public class Bem2DBeam1 extends BemModelInstance {
 
-  private static double dE = 20000.0;
+  private static double dE = 30000.0;
   private static double dNu = 0.2;
 
-  private static double ft = 2.5;
-  private static double gf = 0.1;
+  private static double ft = 3.3;
+  private static double gf = 0.124;
   
   private static double chLength = 10.0;
 
   private static Double l = 240.0;
-  private static Double h = 60.0;
+  private static Double h = 80.0;
   private static double w = 20.0;
   private static double t = 50.0;
 
-  private static int neH = 3;
+  private static int neH = 4;
   private static int neL = 12;
   private static int neW = 1;
 

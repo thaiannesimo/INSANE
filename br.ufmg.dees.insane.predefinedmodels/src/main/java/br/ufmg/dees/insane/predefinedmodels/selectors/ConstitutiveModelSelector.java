@@ -121,8 +121,16 @@ public class ConstitutiveModelSelector {
         return;
       }
 
-      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_OLIVER)) {
+      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_OLIVER) 
+          && Solver.getConstitutiveModelType().equals(ConstModelType.LOCAL)) {
         model.add(ConstitutiveModel.createInstance("SLFICM_Oliver", ""));
+        return;
+      }
+      
+      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_OLIVER) 
+          && Solver.getConstitutiveModelType().equals(ConstModelType.NON_LOCAL)) {
+        model.add(ConstitutiveModel.createInstance("SLFICM_NonLocal_Oliver", ""));
+        setDistributionFunction(model);
         return;
       }
 
