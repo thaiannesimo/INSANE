@@ -232,8 +232,8 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
         if (cloud.get(0).getLabel().equals(cloud.get(cloud.size() - 1).getLabel())) {
 
-          //internal cloud 
-          coordI = cloud.get(cloud.size() - 1).getCoords();
+          //internal cloud - 18/01/18 de (cloud.size() - 1) a (cloud.size() - 2)  
+          coordI = cloud.get(cloud.size() - 2).getCoords();
           sinalAnterior = sigAngle(coordI, coordJ, coordK);
 
         } else {
@@ -347,7 +347,8 @@ public class Polygonal extends Geometry implements InfluenceDomain {
         if (cloud.get(0).getLabel().equals(cloud.get(cloud.size() - 1).getLabel())) {
        
           nuvInterna = 1;
-          coordI = cloud.get(cloud.size() - 1).getCoords();
+         // 18/01/18 de (cloud.size() - 1) a (cloud.size() - 2)  
+          coordI = cloud.get(cloud.size() - 2).getCoords();
       
         } else {
 
@@ -588,7 +589,8 @@ public class Polygonal extends Geometry implements InfluenceDomain {
         if (cloud.get(0).getLabel().equals(cloud.get(cloud.size() - 1).getLabel())) {
           //internal cloud 
           nuvInterna = 1;
-          coordI = cloud.get(cloud.size() - 1).getCoords();
+          // 18/01/18 de (cloud.size() - 1) a (cloud.size() - 2)  
+          coordI = cloud.get(cloud.size() - 2).getCoords();
         } else {
           //Border cloud 
           nuvInterna = 0;
