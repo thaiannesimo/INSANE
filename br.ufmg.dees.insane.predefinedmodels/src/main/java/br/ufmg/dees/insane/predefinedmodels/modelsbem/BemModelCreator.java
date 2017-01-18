@@ -121,6 +121,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_DAMAGED_BEAM)) {
       modI = new BemDamagedBeam();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_2D_BEAM1)) {
+      modI = new Bem2DBeam1();
+    }
 
     // ----------------------------------------------------------------
 

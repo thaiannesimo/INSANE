@@ -55,7 +55,7 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_RECTANGULAR_STRIP_4;
+  private static ModelSelector problem = ModelSelector.BEM_2D_BEAM1;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
@@ -65,10 +65,10 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static String material = MaterialSelector.M_SIMO_JU;  
+  private static String material = MaterialSelector.M_OLIVER;  
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
-  private static ConstModelType cmt = ConstModelType.NON_LOCAL;
+  private static ConstModelType cmt = ConstModelType.LOCAL;
   private static DistributionFunction df = DistributionFunction.GAUSSIAN;
   private static double nonLocalDimL = 20.0;
   private static double nonLocalConst = 0.5;
@@ -110,8 +110,8 @@ public class Solver {
   private static Integer discretizationFactorFinal = 1;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 60;
-  private static Integer numberOfStepsFinal = 60;
+  private static Integer numberOfStepsInitial = 50;
+  private static Integer numberOfStepsFinal = 50;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -1355,6 +1355,7 @@ public class Solver {
     BEM_CRACK_OPENING_TYPE_I,
     BEM_RECTANGULAR_NOTCHED_STRIP,
     BEM_3_POINT_BENDING_NOTCHED_BEAM,
+    BEM_2D_BEAM1,
 
     // - 2D Elasticity Infinite Domain
 
