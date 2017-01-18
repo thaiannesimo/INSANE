@@ -576,8 +576,10 @@ public class HpCloudParametric extends SolidMech {
       f.scale(integrationCoef);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = 8 * degsd.size();
-
+      
+      MfreeNode nodeAux =  degsd.get(0);
+	  int dgDOF = degsd.size() * nodeAux.getNumberOfDegreesOfFreedom();
+      
       // System.out.println("dgDOF:" + dgDOF);
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
