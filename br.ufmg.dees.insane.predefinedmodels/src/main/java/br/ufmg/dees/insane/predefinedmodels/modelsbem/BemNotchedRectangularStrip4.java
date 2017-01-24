@@ -68,12 +68,12 @@ public class BemNotchedRectangularStrip4 extends BemModelInstance {
   
   private static double refReg = 40.0;
 
-  private static int neH = 2;
-  private static int neL = 2;
+  private static int neH = 5;
+  private static int neL = 5;
   private static int neNotch = 1;
-  private static int neRefReg = 1;
+  private static int neRefReg = 2;
 
-  private static Double[] dispCtrlParameters = new Double[] { 5., 2., +0.1};
+  private static Double[] dispCtrlParameters = new Double[] { 5., 2., +0.2};
 
   // -----------------------------------------------------------------------------------
   // -----------------------------------------------------------------------------------
