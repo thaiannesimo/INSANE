@@ -1027,7 +1027,7 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof MazarsMaterial) {
       return MazarsMaterial.class.getSimpleName();
     }
-    if (mat instanceof MazarsMaterial) {
+    if (mat instanceof MazarsMicropolarMaterial) {
       return MazarsMicropolarMaterial.class.getSimpleName();
     }
     if (mat instanceof MazarsLemaitreMaterial) {
