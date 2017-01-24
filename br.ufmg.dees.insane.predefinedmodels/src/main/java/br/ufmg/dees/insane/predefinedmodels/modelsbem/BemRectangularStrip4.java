@@ -40,7 +40,6 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.ConstModelType;
 import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
@@ -423,7 +422,8 @@ public class BemRectangularStrip4 extends BemModelInstance {
           10000.0, 1.0, 3000.0 });
       return true;
     }
-    if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {
+    if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU) 
+        || Solver.getMaterial().equals(MaterialSelector.M_OLIVER)) {
       MaterialSelector.setExponentialSimoJu(model, 0, dE, dNu, matSimoJuParams);
       return true;
     }

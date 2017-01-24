@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.analysismodel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.assembler.BemAssembler;
 import br.ufmg.dees.insane.assembler.BemExplicit;
 import br.ufmg.dees.insane.assembler.BemImplicit;
+import br.ufmg.dees.insane.assembler.NonLocalBemImplicit;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterMukherjee;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterStandard;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -55,22 +56,22 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_2D_BEAM2;
+  private static ModelSelector problem = ModelSelector.BEM_NOTCHED_RECTANGULAR_STRIP_4;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
 
-  private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
+  private static AssemblerSelector assembler = AssemblerSelector.NONLOCAL_IMPLICIT;
   private static int threadsToAssembly = 8;
 
   // -------------------------------------------------------------------------------
 
-  private static String material = MaterialSelector.M_OLIVER;  
+  private static String material = MaterialSelector.M_SIMO_JU;  
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
-  private static ConstModelType cmt = ConstModelType.LOCAL;
+  private static ConstModelType cmt = ConstModelType.NON_LOCAL;
   private static DistributionFunction df = DistributionFunction.GAUSSIAN;
-  private static double nonLocalDimL = 0.1;
+  private static double nonLocalDimL = 1000.;
   private static double nonLocalConst = 0.5;
   
   private static String analysis = AnalysisSelector.AUTO;
@@ -106,12 +107,12 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 0;
-  private static Integer discretizationFactorFinal = 0;
+  private static Integer discretizationFactorInitial = 1;
+  private static Integer discretizationFactorFinal = 2;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 100;
-  private static Integer numberOfStepsFinal = 100;
+  private static Integer numberOfStepsInitial = 60;
+  private static Integer numberOfStepsFinal = 60;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -237,6 +238,20 @@ public class Solver {
     AnalysisSelector.checkMethodType();
     AnalysisSelector.checkAnalysisType();
     ConstitutiveModelSelector.checkConstitutiveModelType();
+    
+    if (!getBemAssembler().equals(AssemblerSelector.NONLOCAL_IMPLICIT) 
+        && getConstitutiveModelType().equals(ConstModelType.NON_LOCAL)) {
+      System.out.print("\nA non-local constitutive model requires "
+          + "a non-local assembler. \n\n");
+      throw new UnsupportedOperationException();
+    }
+    
+    if (getBemAssembler().equals(AssemblerSelector.NONLOCAL_IMPLICIT) 
+        && !getConstitutiveModelType().equals(ConstModelType.NON_LOCAL)) {
+      System.out.print("\nA non-local assembler is not compatible "
+          + "with local constitutive models. \n\n");
+      throw new UnsupportedOperationException();
+    }
 
     if (!getFirstBieDomainFormulation().equals(FirstBieFormulation.C)
         && !getFirstBieDomainFormulation().equals(FirstBieFormulation.SR) 
@@ -1240,7 +1255,7 @@ public class Solver {
    */
   public enum AssemblerSelector {
 
-    EXPLICIT, IMPLICIT, IMPLICITR;
+    EXPLICIT, IMPLICIT, IMPLICITR, NONLOCAL_IMPLICIT;
 
     /**
      * @return A BemAssembler.
@@ -1255,6 +1270,9 @@ public class Solver {
       }
       if (Solver.getBemAssembler().equals(IMPLICITR)) {
         return new BemImplicit(new BemImplicitAdapterMukherjee());
+      }
+      if (Solver.getBemAssembler().equals(NONLOCAL_IMPLICIT)) {
+        return new NonLocalBemImplicit();
       }
 
       System.out.print("\n\nUndefined BemAssembler. \n\n");
@@ -1343,6 +1361,7 @@ public class Solver {
     BEM_RECTANGULAR_STRIP_1,
     BEM_RECTANGULAR_STRIP_2,
     BEM_RECTANGULAR_STRIP_4,
+    BEM_NOTCHED_RECTANGULAR_STRIP_4,
     BEM_DAMAGED_BEAM,
     BEM_PRESSURIZED_CYLINDER_4,
     BEM_STRIP_MULTIPLE_HOLES_4,

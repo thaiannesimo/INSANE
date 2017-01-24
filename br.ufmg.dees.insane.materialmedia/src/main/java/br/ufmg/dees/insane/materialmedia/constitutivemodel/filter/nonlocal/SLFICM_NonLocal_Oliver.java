@@ -72,7 +72,7 @@ public class SLFICM_NonLocal_Oliver extends SLFICMOliver implements NonLocalAppr
    */
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
-    this.updateLocalVariables(e, am, mat, cv, previous);
+
     this.updateNonLocalVariables(e, am, mat, cv, previous);
 
     double eqvStrain = (Double) cv.get(SLFICMOliver.EQUIVALENT_STRAIN);

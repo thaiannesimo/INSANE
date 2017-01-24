@@ -100,6 +100,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_4)) {
       modI = new BemRectangularStrip4();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_NOTCHED_RECTANGULAR_STRIP_4)) {
+      modI = new BemNotchedRectangularStrip4();
+    }
     if (Solver.getProblem().equals(ModelSelector.BEM_PRESSURIZED_CYLINDER_4)) {
       modI = new BemPressurizedCylinder4();
     }

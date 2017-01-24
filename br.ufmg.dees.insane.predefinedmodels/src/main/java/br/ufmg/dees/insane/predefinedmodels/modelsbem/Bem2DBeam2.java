@@ -84,7 +84,7 @@ public class Bem2DBeam2 extends BemModelInstance {
 
     ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
 
-    GeometryCorner c01 = new GeometryCorner("c01", Mesh.BPV_FF, new IPoint3d(0.0, 0.0)); 
+    GeometryCorner c01 = new GeometryCorner("c01", Mesh.BPV_TF, new IPoint3d(0.0, 0.0)); 
     cornersGeometryI.add(c01);
     
     GeometryCorner c02 = new GeometryCorner("c02", Mesh.BPV_FF, new IPoint3d(+1.0 * w, 0.0)); 
@@ -146,7 +146,7 @@ public class Bem2DBeam2 extends BemModelInstance {
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC07C08);
     
-    GeometryEdge edgeC08C01 = new GeometryLine("edgeC08C01", Mesh.BPV_FF, c08, c01, neH2, 
+    GeometryEdge edgeC08C01 = new GeometryLine("edgeC08C01", Mesh.BPV_TF, c08, c01, neH2, 
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC08C01);
 
