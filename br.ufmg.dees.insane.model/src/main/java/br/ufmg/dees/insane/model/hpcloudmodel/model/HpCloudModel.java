@@ -78,19 +78,19 @@ public class HpCloudModel extends MfreeModel {
   private final ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
 
   /** The Mesh Free Boundary Elements. */
-  private HashMap<String, ArrayList<Element>> mfBoundaryElements = new HashMap<String, ArrayList<Element>>(2);
+ // private HashMap<String, ArrayList<Element>> mfBoundaryElements = new HashMap<String, ArrayList<Element>>(2);
 
   /** The Mesh Free Boundary Nodes. */
-  private HashMap<String, ArrayList<MfreeNode>> mfBoundaryNodes = new HashMap<String, ArrayList<MfreeNode>>(2);
+ // private HashMap<String, ArrayList<MfreeNode>> mfBoundaryNodes = new HashMap<String, ArrayList<MfreeNode>>(2);
   /** This MfreeModel's Nodes list. */
 
-  private ArrayList<MfreeNode> mfNodes = new ArrayList<MfreeNode>();
+ // private ArrayList<MfreeNode> mfNodes = new ArrayList<MfreeNode>();
   /** A list of protected inner boundaries. */
-  private List<Segment> listOfSegments = new ArrayList<Segment>();
+ // private List<Segment> listOfSegments = new ArrayList<Segment>();
 
   /** This MfreeModel's Elements list. */
   // private TreeSet<Element> mfElements = new TreeSet<Element>();
-  private ArrayList<Element> mfElements = new ArrayList<Element>();
+ // private ArrayList<Element> mfElements = new ArrayList<Element>();
 
   /** A HpCloudMfreeCell's elements list. */
   // private TreeSet<Element> mfElements = new TreeSet<Element>();
@@ -99,10 +99,10 @@ public class HpCloudModel extends MfreeModel {
 
   // private TreeSet<InfluenceDomain> influenceDomains = new
   // TreeSet<InfluenceDomain>();
-  private ArrayList<InfluenceDomain> influenceDomains = new ArrayList<InfluenceDomain>();
+ // private ArrayList<InfluenceDomain> influenceDomains = new ArrayList<InfluenceDomain>();
 
   /** This MfreeModel's shape. */
-  private MfreeShape mfShape;
+ // private MfreeShape mfShape;
 
   /** This Hp-cloud's enriched shape function. */
   private HpCloudEnrichedShape hpCloudEnrichedShape;
