@@ -60,20 +60,18 @@ public class BemNotchedRectangularStrip4 extends BemModelInstance {
   private static double gf = 0.1;
   private static double chLength = 10.0;
 
-  private static Double length = 100.0;
+  private static Double length = 200.0;
   private static Double height = 100.0;  
-  private static Double notch = 20.0;
+ 
+  private static double width = 50.0;
   
-  private static double width = 30.0;
+  private static double notchRatio = 0.33;
   
-  private static double refReg = 40.0;
+  private static int neL = 30;
+  private static int neNotch = 5;
+  private static int neComp = 10;
 
-  private static int neH = 5;
-  private static int neL = 5;
-  private static int neNotch = 1;
-  private static int neRefReg = 2;
-
-  private static Double[] dispCtrlParameters = new Double[] { 5., 2., +0.2};
+  private static Double[] dispCtrlParameters = new Double[] { 2., 1., +0.8};
 
   // -----------------------------------------------------------------------------------
   // -----------------------------------------------------------------------------------
@@ -84,103 +82,71 @@ public class BemNotchedRectangularStrip4 extends BemModelInstance {
       Integer discretizationFactor) {
     
     // Instantiating geometry corners:
+    
+    double notchTip = height * (1.0 - notchRatio);
 
     ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
     
-    GeometryCorner c01 = new GeometryCorner("c01", Mesh.BPV_FF,  new IPoint3d(0.0, 0.0));
+    GeometryCorner c01 = new GeometryCorner("c01", Mesh.BPV_TT,  new IPoint3d(0.0, 0.0));
     cornersGeometryI.add(c01);
     
-    GeometryCorner c02 = new GeometryCorner("c02", Mesh.BPV_FT, new IPoint3d(notch, 0.0));
+    GeometryCorner c02 = new GeometryCorner("c02", Mesh.BPV_FT, new IPoint3d(length, 0.0));
     cornersGeometryI.add(c02);
     
-    GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_TT, new IPoint3d(length, 0.0));
+    GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_FF, new IPoint3d(length, notchTip));
     cornersGeometryI.add(c03);
     
-    GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_TF, new IPoint3d(length, refReg));
+    GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_FF, new IPoint3d(length, height));
     cornersGeometryI.add(c04);
     
-    GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_TF, new IPoint3d(length, height));
+    GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_FF, new IPoint3d(0.0, height));
     cornersGeometryI.add(c05);
     
-    GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_FF, new IPoint3d(notch, height));
+    GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_TF, new IPoint3d(0.0, notchTip));
     cornersGeometryI.add(c06);
-    
-    GeometryCorner c07 = new GeometryCorner("c07", Mesh.BPV_FF, new IPoint3d(0.0, height));
-    cornersGeometryI.add(c07);
-    
-    GeometryCorner c08 = new GeometryCorner("c08", Mesh.BPV_FF, new IPoint3d(0.0, refReg));
-    cornersGeometryI.add(c08);
-    
-    GeometryCorner c09 = new GeometryCorner("c09", new IPoint3d(notch, refReg));
-    cornersGeometryI.add(c09);
 
     // Instantiating geometry edges:
-    
-    int neA = neL - neNotch;
-    int neB = neH - neRefReg;
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
     
-    GeometryEdge e0102 = new GeometryLine("edge0102", Mesh.BPV_FF, c01, c02, neNotch, 
+    GeometryEdge e0102 = new GeometryLine("edge0102", Mesh.BPV_FT, c01, c02, neL, 
         Shapes.LINEAR);
     edgesGeometryI.add(e0102);
     
-    GeometryEdge e0203 = new GeometryLine("edge0203", Mesh.BPV_FT, c02, c03, neA, 
+    GeometryEdge e0203 = new GeometryLine("edge0203", Mesh.BPV_FF, c02, c03, neComp, 
         Shapes.LINEAR);
     edgesGeometryI.add(e0203);
     
-    GeometryEdge e0304 = new GeometryLine("edge0304", Mesh.BPV_TF, c03, c04, neRefReg, 
+    GeometryEdge e0304 = new GeometryLine("edge0304", Mesh.BPV_FF, c03, c04, neNotch, 
         Shapes.LINEAR);
     edgesGeometryI.add(e0304);
     
-    GeometryEdge e0405 = new GeometryLine("edge0405", Mesh.BPV_TF, c04, c05, neB, 
+    GeometryEdge e0405 = new GeometryLine("edge0405", Mesh.BPV_FF, c04, c05, neL, 
         Shapes.LINEAR);
     edgesGeometryI.add(e0405);
     
-    GeometryEdge e0506 = new GeometryLine("edge0506", Mesh.BPV_FF, c05, c06, neA, 
+    GeometryEdge e0506 = new GeometryLine("edge0506", Mesh.BPV_FF, c05, c06, neNotch, 
         Shapes.LINEAR);
     edgesGeometryI.add(e0506);
     
-    GeometryEdge e0607 = new GeometryLine("edge0607", Mesh.BPV_FF, c06, c07, neNotch, 
+    GeometryEdge e0601 = new GeometryLine("edge0607", Mesh.BPV_TF, c06, c01, neComp, 
         Shapes.LINEAR);
-    edgesGeometryI.add(e0607);
+    edgesGeometryI.add(e0601);
     
-    GeometryEdge e0708 = new GeometryLine("edge0708", Mesh.BPV_FF, c07, c08, neB, 
-        Shapes.LINEAR);
-    edgesGeometryI.add(e0708);
-    
-    GeometryEdge e0801 = new GeometryLine("edge0801", Mesh.BPV_FF, c08, c01, neRefReg, 
-        Shapes.LINEAR);
-    edgesGeometryI.add(e0801);
-    
-    GeometryEdge e0809 = new GeometryLine("edge0809", c08, c09, neNotch, 
-        Shapes.LINEAR);
-    edgesGeometryI.add(e0809);
-    
-    GeometryEdge e0904 = new GeometryLine("edge0904", c09, c04, neA, Shapes.LINEAR);
-    edgesGeometryI.add(e0904);
-    
-    GeometryEdge e0209 = new GeometryLine("edge0209", c02, c09, neRefReg, Shapes.LINEAR);
-    edgesGeometryI.add(e0209);
-    
-    GeometryEdge e0906 = new GeometryLine("edge0906", c09, c06, neB, Shapes.LINEAR);
-    edgesGeometryI.add(e0906);
+    GeometryEdge e0603 = new GeometryLine("edge0603", c06, c03, neL, Shapes.LINEAR);
+    edgesGeometryI.add(e0603);
 
     // Instantiating geometry surfaces:
 
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
     
-    GeometrySurface surfA = new GeometrySurface("sA", e0102, e0209, e0809, e0801, +1, +1, -1, +1);
+    GeometrySurface surfA = new GeometrySurface("sA", e0102, e0203, e0603, e0601,
+        +1, +1, -1, +1);
     surfacesGeometryI.add(surfA);
     
-    GeometrySurface surfB = new GeometrySurface("sB", e0203, e0304, e0904, e0209, +1, +1, -1, -1);
+    GeometrySurface surfB = new GeometrySurface("sB", e0603, e0304, e0405, e0506,
+        +1, +1, +1, +1);
     surfacesGeometryI.add(surfB);
-    
-    GeometrySurface surfC = new GeometrySurface("sC", e0904, e0405, e0506, e0906, +1, +1, +1, -1);
-    surfacesGeometryI.add(surfC);
-    
-    GeometrySurface surfD = new GeometrySurface("sD", e0809, e0906, e0607, e0708, +1, +1, +1, +1);
-    surfacesGeometryI.add(surfD);
 
     // Instantiating geometry to mesh:
 
@@ -203,20 +169,20 @@ public class BemNotchedRectangularStrip4 extends BemModelInstance {
     
     // Traction prescribed:
     
-    double[] load1 = new double[] { 0.0, 1000.0 / (length * width) };   
+    double[] load1 = new double[] { 1000.0 / (height * width), 0.0 };   
         
-    BemLoadings.applyConstantLoad(load1, Geometry.getGeometryEdge("edge0506", 
+    BemLoadings.applyConstantLoad(load1, Geometry.getGeometryEdge("edge0203", 
         mesh.get(0).getEdgesGeometry()), model);
-    BemLoadings.applyConstantLoad(load1, Geometry.getGeometryEdge("edge0607", 
+    BemLoadings.applyConstantLoad(load1, Geometry.getGeometryEdge("edge0304", 
         mesh.get(0).getEdgesGeometry()), model);
     
     // Displacement prescribed:
     
-    //double[] disp1 = new double[] { 0.0, +0.1 };
+    //double[] disp1 = new double[] { +1.0, +0.0 };
     
-    //BemLoadings.applyConstantDisp(disp1, Geometry.getGeometryEdge("edge0506", 
+    //BemLoadings.applyConstantDisp(disp1, Geometry.getGeometryEdge("edge0203", 
     //    mesh.get(0).getEdgesGeometry()), model);
-    //BemLoadings.applyConstantDisp(disp1, Geometry.getGeometryEdge("edge0607", 
+    //BemLoadings.applyConstantDisp(disp1, Geometry.getGeometryEdge("edge0304", 
     //    mesh.get(0).getEdgesGeometry()), model);
 
   }
@@ -228,9 +194,8 @@ public class BemNotchedRectangularStrip4 extends BemModelInstance {
   @Override
   public void setModelIdentification(BemModel model) {
 
-    model.setLabel(model.getLabel() + "_" + "L" + length.intValue() + "H" + height.intValue() 
-        + "Notch" + notch.intValue());
-    setFactorLessCode("" + neL + neH);
+    model.setLabel(model.getLabel() + "_" + "L" + length.intValue() + "H" + height.intValue());
+    setFactorLessCode("");
 
   }
 

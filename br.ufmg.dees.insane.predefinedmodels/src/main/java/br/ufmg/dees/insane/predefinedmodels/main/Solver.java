@@ -71,7 +71,7 @@ public class Solver {
   
   private static ConstModelType cmt = ConstModelType.NON_LOCAL;
   private static DistributionFunction df = DistributionFunction.GAUSSIAN;
-  private static double nonLocalDimL = 1000.;
+  private static double nonLocalDimL = 30.;
   private static double nonLocalConst = 0.5;
   
   private static String analysis = AnalysisSelector.AUTO;
@@ -108,11 +108,11 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static Integer discretizationFactorInitial = 0;
-  private static Integer discretizationFactorFinal = 2;
+  private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 100;
-  private static Integer numberOfStepsFinal = 100;
+  private static Integer numberOfStepsInitial = 200;
+  private static Integer numberOfStepsFinal = 200;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
