@@ -66,6 +66,10 @@ import java.util.Arrays;
  * @since 22/04/2008
  * @version 27/11/2012, last modification april 2016
  */
+/**
+ * @author Lapo
+ *
+ */
 public class Tensor implements Serializable {
 
   private static final long serialVersionUID = 1L;
@@ -1343,6 +1347,101 @@ public class Tensor implements Serializable {
       }
     }
     t.setValue(c);
+    return t;
+  }
+  
+  
+  /**
+   * Performs the tensor contraction Cijkl = Aijmn Bmnkl, between this 
+   * tensor and the informed tensor.
+   * @param b a fourth order tensor   
+   * @return a fourth order tensor
+   */
+  public Tensor ijmnDOTmnkl(Tensor b) {
+    return this.ijmnDOTmnkl(this, b);
+  }
+  
+  
+  /**
+   * Performs the tensor contraction Cijkl = Aijmn Bmnkl between the informed tensors.
+   * @param a a fourth order tensor
+   * @param b a fourth order tensor
+   * @return a fourth order tensor
+   */
+  public Tensor ijmnDOTmnkl(Tensor a, Tensor b) {
+    int dimI = a.getDimension()[0];
+    int dimJ = a.getDimension()[1];
+    int dimM = a.getDimension()[2];
+    int dimN = a.getDimension()[3];
+    
+    int dimK = b.getDimension()[2];
+    int dimL = b.getDimension()[3];
+    
+    int[] dim = {dimI, dimJ, dimK, dimL};
+    
+    Tensor t = new Tensor(4, dim);
+    for (int i = 1; i < dimI + 1; i++) {
+      for (int j = 1; j < dimJ + 1; j++) {
+        for (int k = 1; k < dimK + 1; k++) {
+          for (int l = 1; l < dimL + 1; l++) {
+            double c = 0;
+            for (int m = 1; m < dimM + 1; m++) {
+              for (int n = 1; n < dimN + 1; n++) {
+                c += a.getValue(i, j, m, n) * b.getValue(m, n, k, l);
+              } //Loop n
+            } //Loop m
+            t.setValue(i, j, k, dimL, c);
+          } //Loop l
+        } //Loop k
+      } //Loop j
+    }//Loop i
+    return t;
+  }
+  
+  /**
+   * Performs the tensor contraction Cijkl = Aijmn Bklmn, between this 
+   * tensor and the informed tensor.
+   * @param b a fourth order tensor   
+   * @return a fourth order tensor
+   */
+  public Tensor ijmnDOTklmn(Tensor b) {
+    return this.ijmnDOTklmn(this, b);
+  }
+  
+  
+  /**
+   * Performs the tensor contraction Cijkl = Aijmn Bklmn between the informed tensors.
+   * @param a a fourth order tensor
+   * @param b a fourth order tensor
+   * @return a fourth order tensor
+   */
+  public Tensor ijmnDOTklmn(Tensor a, Tensor b) {
+    int dimI = a.getDimension()[0];
+    int dimJ = a.getDimension()[1];
+    int dimM = a.getDimension()[2];
+    int dimN = a.getDimension()[3];
+    
+    int dimK = b.getDimension()[0];
+    int dimL = b.getDimension()[1];
+    
+    int[] dim = {dimI, dimJ, dimK, dimL};
+    
+    Tensor t = new Tensor(4, dim);
+    for (int i = 1; i < dimI + 1; i++) {
+      for (int j = 1; j < dimJ + 1; j++) {
+        for (int k = 1; k < dimK + 1; k++) {
+          for (int l = 1; l < dimL + 1; l++) {
+            double c = 0;
+            for (int m = 1; m < dimM + 1; m++) {
+              for (int n = 1; n < dimN + 1; n++) {
+                c += a.getValue(i, j, m, n) * b.getValue(k, l, m, n);
+              } //Loop n
+            } //Loop m
+            t.setValue(i, j, k, dimL, c);
+          } //Loop l
+        } //Loop k
+      } //Loop j
+    }//Loop i
     return t;
   }
 
