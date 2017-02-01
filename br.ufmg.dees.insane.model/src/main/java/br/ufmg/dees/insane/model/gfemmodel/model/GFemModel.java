@@ -407,6 +407,14 @@ public class GFemModel extends FemModel {
 	
 	/**
 	 * Method responsible for evaluating the cracks propagation for LEFMcrackGrowthByGfem
+=======
+	public ArrayList<LEFMcrackGrowthByGFEM> getDiscontinuitiesLEFMcrack() {
+		return discontinuitiesLEFMcrack;
+	}
+	
+	/**
+	 * Method responsible for evaluating the cracks propagation for LEFMcrackGrowthByGFEM
+>>>>>>> branch 'GFEM_GlobalLocal' of http://git.insane.dees.ufmg.br/insane/insane.git
 	 * @throws Exception 
 	 */
 	private void evaluateCracksPropagationLEFM() throws Exception {

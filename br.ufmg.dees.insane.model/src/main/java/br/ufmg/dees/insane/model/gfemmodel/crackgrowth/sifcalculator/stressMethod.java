@@ -32,10 +32,12 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a stress method to calculate SIF for LEFM.
@@ -44,7 +46,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
  * @see A comparison of stress intensity factors obtained through crack closure integral
  * and other approaches using eXtended EFGM, Muthu et al, Comput Mech (2013) 52:587�605
  */
-public class StressMethod {
+public class stressMethod {
 	private Model model;
 	private double thetaCrack;
 	private IPoint3d crackTipPoint;
@@ -54,14 +56,14 @@ public class StressMethod {
 	double radius;
 	double deltaTheta;
 	
-	public StressMethod (IPoint3d crackTip, double theta, ArrayList<Element> listOfCrackTipElements, Model model) {	
+	public stressMethod (IPoint3d crackTip, double theta, ArrayList<Element> listOfCrackTipElements, Model model) {	
 		this.crackTipPoint = crackTip;
 		this.thetaCrack = theta;
 		this.model = model;
 		this.listOfCrackTipElements = listOfCrackTipElements;
 	}
 	
-	public StressMethod (IPoint3d crackTip, double theta, ArrayList<Element> listOfCrackTipElements, Model model, double radius, double deltaTheta) {	
+	public stressMethod (IPoint3d crackTip, double theta, ArrayList<Element> listOfCrackTipElements, Model model, double radius, double deltaTheta) {	
 		this.crackTipPoint = crackTip;
 		this.thetaCrack = theta;
 		this.model = model;

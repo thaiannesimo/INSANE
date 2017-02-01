@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
@@ -275,11 +275,11 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 
     EnrichmentType enrichment = combinable.getEnrichmentMap().get(enrichmentList.get(enrIndex));
 
-    if (enrichment instanceof CrackEnrichmentMode1) {
-      ArrayList<Double> initialPoint = ((CrackEnrichmentMode1) enrichment).getInitialPoint();
-      double lambda = ((CrackEnrichmentMode1) enrichment).getLambda();
-      double q = ((CrackEnrichmentMode1) enrichment).getQ();
-      double theta0 = ((CrackEnrichmentMode1) enrichment).getTheta0();
+    if (enrichment instanceof CrackEnrichmentModeI) {
+      ArrayList<Double> initialPoint = ((CrackEnrichmentModeI) enrichment).getInitialPoint();
+      double lambda = ((CrackEnrichmentModeI) enrichment).getLambda();
+      double q = ((CrackEnrichmentModeI) enrichment).getQ();
+      double theta0 = ((CrackEnrichmentModeI) enrichment).getTheta0();
 
       int numRows = 1;
       int numColumns = dominion + 3;
@@ -597,11 +597,11 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
   private void updateEnrPropertiesPanel(String enr) {
     EnrichmentType enrichment = combinable.getEnrichmentMap().get(enrichmentList.get(enrIndex));
 
-    if (enrichment instanceof CrackEnrichmentMode1) {
-      ArrayList<Double> initialPoint = ((CrackEnrichmentMode1) enrichment).getInitialPoint();
-      double lambda = ((CrackEnrichmentMode1) enrichment).getLambda();
-      double q = ((CrackEnrichmentMode1) enrichment).getQ();
-      double theta0 = ((CrackEnrichmentMode1) enrichment).getTheta0();
+    if (enrichment instanceof CrackEnrichmentModeI) {
+      ArrayList<Double> initialPoint = ((CrackEnrichmentModeI) enrichment).getInitialPoint();
+      double lambda = ((CrackEnrichmentModeI) enrichment).getLambda();
+      double q = ((CrackEnrichmentModeI) enrichment).getQ();
+      double theta0 = ((CrackEnrichmentModeI) enrichment).getTheta0();
 
       int numRows = 1;
       int numColumns = dominion + 3;
@@ -862,7 +862,7 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
       try {
         EnrichmentType enrichment = combinable.getEnrichmentMap().get(enrichmentList.get(enrIndex));
 
-        if (enrichment instanceof CrackEnrichmentMode1) {
+        if (enrichment instanceof CrackEnrichmentModeI) {
           ArrayList<Double> initialPoint = new ArrayList<Double>();
           double lambda;
           double q;
@@ -878,10 +878,10 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
           q = (Double) table.getComponentValue(0, (dominion + 1));
           theta0 = (Double) table.getComponentValue(0, (dominion + 2));
 
-          ((CrackEnrichmentMode1) enrichment).setInitialPoint(initialPoint);
-          ((CrackEnrichmentMode1) enrichment).setLambda(lambda);
-          ((CrackEnrichmentMode1) enrichment).setQ(q);
-          ((CrackEnrichmentMode1) enrichment).setTheta0(theta0);
+          ((CrackEnrichmentModeI) enrichment).setInitialPoint(initialPoint);
+          ((CrackEnrichmentModeI) enrichment).setLambda(lambda);
+          ((CrackEnrichmentModeI) enrichment).setQ(q);
+          ((CrackEnrichmentModeI) enrichment).setTheta0(theta0);
 
         } else if (enrichment instanceof GlobalLocalEnrichment) {
 

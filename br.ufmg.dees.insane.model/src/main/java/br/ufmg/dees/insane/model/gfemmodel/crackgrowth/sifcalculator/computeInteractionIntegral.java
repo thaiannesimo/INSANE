@@ -1,3 +1,4 @@
+
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
@@ -60,7 +61,7 @@ import br.ufmg.dees.insane.util.pointvalues.PointValues;
  * @see Modeling fracture in Mindlin–Reissner plates with the extended finite element method, Dolbow et al, 2000
  * @see An extended finite element method with discontinuous enrichment for applied mechanics, John Dolbow_PhD dissertation, 1999 
  */
-public class ComputeInteractionIntegral {
+public class computeInteractionIntegral {
 	private Model model;
 //	private crackData crackData;
 	private double thetaCrack;
@@ -69,7 +70,7 @@ public class ComputeInteractionIntegral {
 	private int[] fractureModes;
 	int firstOrLastPoint;
 
-	public ComputeInteractionIntegral (IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes, Model model) {	
+	public computeInteractionIntegral (IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes, Model model) {	
 		this.crackTipPoint = crackTip;
 		this.thetaCrack = theta;
 		this.integRadius = integrationRadius;
@@ -77,7 +78,7 @@ public class ComputeInteractionIntegral {
 		this.model = model;
 	}
 	
-	public ComputeInteractionIntegral (IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes, Model model, int firstOrLastPoint) {  
+	public computeInteractionIntegral (IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes, Model model, int firstOrLastPoint) {  
     this.crackTipPoint = crackTip;
     this.thetaCrack = theta;
     this.integRadius = integrationRadius;

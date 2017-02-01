@@ -52,6 +52,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 	/** The discontinuity represented by this discontinuous enrichment. */
 	private LEFMcrackGrowthByGfem discontinuityLEFM;
 	private DiscontinuityByGfem discontinuity;
+
 	private String discontinuityType;
 
 	@Override
@@ -238,7 +239,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 	 */
 	public void setDiscontinuity(DiscontinuityByGfem discontinuity) {
 		this.discontinuity = discontinuity;
-		this.discontinuityType = "DiscontinuityByGfem";
+		this.discontinuityType = "DiscontinuityByGfem";		
 	}
 
 	@Override
