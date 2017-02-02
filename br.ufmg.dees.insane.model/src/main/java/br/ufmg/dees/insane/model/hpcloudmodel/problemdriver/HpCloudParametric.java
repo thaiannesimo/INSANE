@@ -575,11 +575,21 @@ public class HpCloudParametric extends SolidMech {
       double integrationCoef = (weight * jac * intFactor * (e.getElmCoefficient()));
       f.scale(integrationCoef);
 
+      Iterator<MfreeNode> dgNodes2 = degsd.iterator();
+      
+      int dgDOF = 0; 
+      
+      while (dgNodes2.hasNext()) {
+        MfreeNode node = dgNodes2.next();
+        //System.out.println(node.getLabel());
+        int nDOF = node.getNumberOfDegreesOfFreedom();
+        dgDOF += nDOF;
+      }
+      
+      
       Iterator<MfreeNode> dgNodes = degsd.iterator();
       
-      MfreeNode nodeAux =  degsd.get(0);
-	  int dgDOF = degsd.size() * nodeAux.getNumberOfDegreesOfFreedom();
-      
+     
       // System.out.println("dgDOF:" + dgDOF);
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
