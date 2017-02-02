@@ -1534,6 +1534,37 @@ public class Tensor implements Serializable {
   // }
   // return t;
   // }
+  
+  
+  /**
+   * Performs the tensorial product between this second-order tensor 
+   * and the informed second-order tensor, resulting in the following 
+   * fourth-order tensor:
+   * 
+   * C_ijkl = A_ik B_lj
+   * 
+   * @param b a second-order tensor
+   * @return a fourth-order tensor 
+   */
+  public Tensor ikVEClj(Tensor b) {
+    int dimI = this.getDimension()[0];
+    int dimK = this.getDimension()[1];
+    int dimL = b.getDimension()[0];
+    int dimJ = b.getDimension()[1];
+    int[] dim = { dimI, dimJ, dimK, dimL };
+
+    Tensor t = new Tensor(4, dim);
+    for (int i = 1; i < dimI + 1; i++) {
+      for (int j = 1; j < dimJ + 1; j++) {
+        for (int k = 1; k < dimK + 1; k++) {
+          for (int l = 1; l < dimL + 1; l++) {
+            t.setValue(i, j, k, l, this.getValue(i, k) * b.getValue(l, j));
+          }
+        }
+      }
+    }
+    return t;
+  }
 
   /**
    * This method return the result of a product between two third order tensors
