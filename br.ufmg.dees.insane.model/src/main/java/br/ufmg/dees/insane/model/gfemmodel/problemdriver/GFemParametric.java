@@ -74,7 +74,7 @@ import java.util.ListIterator;
  * A class defining a Gfem Parametric solid mech problem driver.
  * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
- * @since October 2010
+ * @since October 2010, last modified January 2017
  */
 public class GFemParametric extends SolidMech {
 
@@ -726,10 +726,10 @@ public class GFemParametric extends SolidMech {
 		for (int i = 0; i < keys.size(); i++) {
 			IPoint3d pIni = null;
 			IPoint3d pFin = null;
-			if (((GFemElement) e).getDiscontinuityType().equals("DiscontinuityByGfem")) {
+			if (((GFemElement) e).getDiscontinuityType().equals(DiscontinuityByGfem.class.getSimpleName())) {
 				pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
 				pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
-			} else if (((GFemElement) e).getDiscontinuityType().equals("LEFMcrackGrowthByGfem")) {
+			} else if (((GFemElement) e).getDiscontinuityType().equals(LEFMcrackGrowthByGfem.class.getSimpleName())) {
 				pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT);
 				pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT);
 			}
@@ -782,12 +782,12 @@ public class GFemParametric extends SolidMech {
 					dofLabels = e.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
 					int m = 0;
 					for (int k = 0; k < dofLabels.getSize(); k++) {
-						if (((GFemElement) e).getDiscontinuityType().equals("DiscontinuityByGfem")) {
+						if (((GFemElement) e).getDiscontinuityType().equals(DiscontinuityByGfem.class.getSimpleName())) {
 							if (dofLabels.getStringPointValue(k).contains("-" + keys.get(i) + "-")) {							
 								nCrack.setColumn(column, n.getColumn(dominion * j + m));
 								m++;
 							}
-						} else if (((GFemElement) e).getDiscontinuityType().equals("LEFMcrackGrowthByGfem")) {
+						} else if (((GFemElement) e).getDiscontinuityType().equals(LEFMcrackGrowthByGfem.class.getSimpleName())) {
 							if (dofLabels.getStringPointValue(k).contains(keys.get(i) + "-")) {							
 								nCrack.setColumn(column, n.getColumn(dominion * j + m));
 								m++;

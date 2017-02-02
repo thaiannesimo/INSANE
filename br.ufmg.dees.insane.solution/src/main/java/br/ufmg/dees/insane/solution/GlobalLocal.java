@@ -90,11 +90,7 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
  * A class representing a Linear Solver using a Global-Local strategy.
  * 
  * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira, Mohammad Malekan
-<<<<<<< HEAD
  * @since June 2011, last modified November 2016
-=======
- * @since June 2011, last modified July 2016
->>>>>>> branch 'GFEM_GlobalLocal' of http://git.insane.dees.ufmg.br/insane/insane.git
  */
 public class GlobalLocal extends Solution implements Observer, Serializable {
 
@@ -284,14 +280,14 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       System.out.println("----  Global-Local iteration number " + String.format("%02d", this.iterNumber) + "   ----");
       System.out.println("---------------------------------------------");
       
-//      if (this.iterNumber > 1) {
-//        ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
-//        fatherInfo = this.getFatherInfo();
-//        // this.setLocalInGlobal(fatherInfo);
-//        // this.removeLocalInGlobal(fatherInfo);
-//        // this.eraseGFemGlobalDofs();
-//        this.setStepGLForFather(fatherInfo);
-//      }
+//        if (this.iterNumber > 1) {
+//          ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
+//          fatherInfo = this.getFatherInfo();
+//          // this.setLocalInGlobal(fatherInfo);
+//          // this.removeLocalInGlobal(fatherInfo);
+//          // this.eraseGFemGlobalDofs();
+//          this.setStepGLForFather(fatherInfo);
+//        }
 
       for (int j = 0; j < localAssemblerList.size(); j++) {
         int locNum = j + 1;
@@ -429,9 +425,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
       
       fatherInfo = this.getFatherInfo();
-//      if (this.iterNumber == 1) {
+//        if (this.iterNumber == 1) {
         this.setLocalInGlobal(fatherInfo);
-//      }
+//        }
 
        if (this.iterNumber > 1) {
          this.eraseGFemGlobalDofs();

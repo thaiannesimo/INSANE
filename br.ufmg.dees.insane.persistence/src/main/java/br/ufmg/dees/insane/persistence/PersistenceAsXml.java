@@ -539,7 +539,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
 
     if (model instanceof GFemModel) {
-      fillDiscontinuityByGfemListFromFile(fileName);
+      fillDiscontinuityByGFEMListFromFile(fileName);
       fillIsWithCrackPropagationFromFile(fileName);
     }
   }
@@ -7785,7 +7785,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    *           The exception.
    */
   @SuppressWarnings("unchecked")
-  public void fillDiscontinuityByGfemListFromFile(String fileName) throws Exception {
+  public void fillDiscontinuityByGFEMListFromFile(String fileName) throws Exception {
     try {
       OMElement root = readXmlFile(fileName);
       String ns = root.getNamespace().getNamespaceURI();
@@ -8244,7 +8244,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof GFemModel) {
       if (((GFemModel) model).getDiscontinuities().size() != 0
           || ((GFemModel) model).getDiscontinuitiesLEFMcrack().size() != 0) {
-        fillFileFromDiscontinuitiesByGfemInputData();
+        fillFileFromDiscontinuitiesByGFEMInputData();
       }
       if (((GFemModel) model).isWithCrackPropagation()) {
         fillFileFromIsWithCrackPropagation();
@@ -8280,7 +8280,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof GFemModel) {
       if (((GFemModel) model).getDiscontinuities().size() != 0
           || ((GFemModel) model).getDiscontinuitiesLEFMcrack().size() != 0) {
-        fillFileFromDiscontinuitiesByGfemOutputData();
+        fillFileFromDiscontinuitiesByGFEMOutputData();
       }
       if (((GFemModel) model).isWithCrackPropagation()) {
         fillFileFromIsWithCrackPropagation();
@@ -10978,7 +10978,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   /**
    * This Method fill a xml file with discontinuities by GFEM input data.
    */
-  public void fillFileFromDiscontinuitiesByGfemInputData() {
+  public void fillFileFromDiscontinuitiesByGFEMInputData() {
 
     try {
       // Creating format
@@ -11162,7 +11162,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   /**
    * This Method fill a xml file with discontinuities by GFEM output data.
    */
-  public void fillFileFromDiscontinuitiesByGfemOutputData() {
+  public void fillFileFromDiscontinuitiesByGFEMOutputData() {
 
     try {
       // Creating format
@@ -11456,8 +11456,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           StringPointValues spvDOFLabels = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
           positionsOfInterest.clear();
           for (int i = 0; i < spvDOFLabels.getSize(); i++) {
-            if (!spvDOFLabels.getPointValue(i).contains("DiscontinuityByGfem")
-                || !spvDOFLabels.getPointValue(i).contains("LEFMcrackGrowthByGfem")) {
+            if (!spvDOFLabels.getPointValue(i).contains("DiscontinuityByGFEM")
+                || !spvDOFLabels.getPointValue(i).contains("LEFMcrackGrowthByGFEM")) {
               positionsOfInterest.add(i);
             }
           }
@@ -15002,8 +15002,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   StringPointValues spvDOFLabels = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
                   positionsOfInterest.clear();
                   for (int i = 0; i < spvDOFLabels.getSize(); i++) {
-                    if (!spvDOFLabels.getPointValue(i).contains("DiscontinuityByGfem")
-                        || !spvDOFLabels.getPointValue(i).contains("LEFMcrackGrowthByGfem")) {
+                    if (!spvDOFLabels.getPointValue(i).contains("DiscontinuityByGFEM")
+                        || !spvDOFLabels.getPointValue(i).contains("LEFMcrackGrowthByGFEM")) {
                       positionsOfInterest.add(i);
                     }
                   }

@@ -114,6 +114,8 @@ public class GFemElement extends ParametricElement {
   public static final String LOCAL_TWINS = "LOCAL_TWINS";
 
   private String discontinuityType;
+  
+  private String discontTypeLabel;
 
   /**
    * The key informing who is the global element from local element.
@@ -1654,12 +1656,12 @@ public class GFemElement extends ParametricElement {
       degreesOfFreedom = this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE);
       int k = 0;
       for (int j = 0; j < dofLabels.getSize(); j++) {
-        if (discontinuityType.equals("DiscontinuityByGfem")) {
+        if (discontinuityType.equals(DiscontinuityByGfem.class.getSimpleName())) {
           if (dofLabels.getStringPointValue(j).contains("-" + crackLabel + "-")) {
             crackDOFs.setElement(dominion * i + k, degreesOfFreedom.getDoublePointValue(j));
             k++;
           }
-        } else if (discontinuityType.equals("LEFMcrackGrowthByGfem")) {
+        } else if (discontinuityType.equals(LEFMcrackGrowthByGfem.class.getSimpleName())) {
           if (dofLabels.getStringPointValue(j).contains(crackLabel + "-")) {
             crackDOFs.setElement(dominion * i + k, degreesOfFreedom.getDoublePointValue(j));
             k++;
@@ -1671,11 +1673,11 @@ public class GFemElement extends ParametricElement {
     IVector globalDisplacements = n.mul(crackDOFs);
     IPoint3d pIni = null;
     IPoint3d pFin = null;
-    if (discontinuityType.equals("DiscontinuityByGfem")) {
+    if (discontinuityType.equals(DiscontinuityByGfem.class.getSimpleName())) {
       pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
       pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
 
-    } else if (discontinuityType.equals("LEFMcrackGrowthByGfem")) {
+    } else if (discontinuityType.equals(LEFMcrackGrowthByGfem.class.getSimpleName())) {
       pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT);
       pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT);
     }
@@ -1703,12 +1705,20 @@ public class GFemElement extends ParametricElement {
 
     return localDisplacements;
   }
-
+  
   public String getDiscontinuityType() {
     return discontinuityType;
   }
 
   public void setDiscontinuityType(String discontinuityType) {
     this.discontinuityType = discontinuityType;
+  }
+  
+  public String getDiscontTypeLabel() {
+    return discontTypeLabel;
+  }
+
+  public void setDiscontTypeLabel(String discontTypeLabel) {
+    this.discontTypeLabel = discontTypeLabel;
   }
 }

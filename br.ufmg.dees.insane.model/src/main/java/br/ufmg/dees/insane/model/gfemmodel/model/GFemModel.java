@@ -41,7 +41,7 @@ import java.util.ListIterator;
  * Class representing a GFEM model.
  * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
- * @since March 2011
+ * @since March 2011, last modified January 2017
  */
 public class GFemModel extends FemModel { 
 	
@@ -121,14 +121,14 @@ public class GFemModel extends FemModel {
 	public void update() throws Exception {
 		super.update();		
 		if (withCrackPropagation) {
-			if (this.getDiscontinuityType().equals("DiscontinuityByGfem")) {
+			if (this.getDiscontinuityType().equals(DiscontinuityByGfem.class.getSimpleName())) {
 				this.evaluateCracksPropagation();
 				if (!onlyOneCrack) {
 					this.evaluateCracksNucleation();	
 				} else if (this.discontinuities.size() == 0) {
 					this.evaluateCracksNucleation();
 				}
-			} else if (this.getDiscontinuityType().equals("LEFMcrackGrowthByGfem")) {
+			} else if (this.getDiscontinuityType().equals(LEFMcrackGrowthByGfem.class.getSimpleName())) {
 				this.evaluateCracksPropagationLEFM();
 				if (!this.isOnlyOneCrack()) {
 					this.evaluateCracksNucleation();	
@@ -407,15 +407,6 @@ public class GFemModel extends FemModel {
 	
 	/**
 	 * Method responsible for evaluating the cracks propagation for LEFMcrackGrowthByGfem
-=======
-	public ArrayList<LEFMcrackGrowthByGFEM> getDiscontinuitiesLEFMcrack() {
-		return discontinuitiesLEFMcrack;
-	}
-	
-	/**
-	 * Method responsible for evaluating the cracks propagation for LEFMcrackGrowthByGFEM
->>>>>>> branch 'GFEM_GlobalLocal' of http://git.insane.dees.ufmg.br/insane/insane.git
-	 * @throws Exception 
 	 */
 	private void evaluateCracksPropagationLEFM() throws Exception {
 		for (int i = 0; i < discontinuitiesLEFMcrack.size(); i++) {
