@@ -965,5 +965,107 @@ public class TensorTestDotProducts extends TestCase {
 
     assertEquals(192.0, c.getValue(), 0.0);
   }
+  
+  public void testIjmnDoTmnklTensor() {
+    
+    System.out.println("-------------------------------------------------");
+    System.out.println("TEST: ijmnDOTmnkl");
+    
+    int[] dimA = { 2, 2, 2, 2 };
+    int[] dimB = { 2, 2, 1, 1 };
+    
+    Tensor a = new Tensor(4, dimA);
+    a.setValue(1, 1, 1, 1, 1.0);
+    a.setValue(1, 1, 1, 2, 2.0);
+    a.setValue(1, 1, 2, 1, 3.0);
+    a.setValue(1, 1, 2, 2, 4.0);
+    
+    a.setValue(1, 2, 1, 1, 5.0);
+    a.setValue(1, 2, 1, 2, 6.0);
+    a.setValue(1, 2, 2, 1, 7.0);
+    a.setValue(1, 2, 2, 2, 8.0);
+    
+    a.setValue(2, 1, 1, 1, 9.0);
+    a.setValue(2, 1, 1, 2, 10.0);
+    a.setValue(2, 1, 2, 1, 11.0);
+    a.setValue(2, 1, 2, 2, 12.0);
+    
+    a.setValue(2, 2, 1, 1, 13.0);
+    a.setValue(2, 2, 1, 2, 14.0);
+    a.setValue(2, 2, 2, 1, 15.0);
+    a.setValue(2, 2, 2, 2, 16.0);
+    
+    Tensor b = new Tensor(4, dimB);
+    b.setValue(1, 1, 1, 1, 1.0);
+    b.setValue(1, 2, 1, 1, 2.0);
+    b.setValue(2, 1, 1, 1, 3.0);
+    b.setValue(2, 2, 1, 1, 4.0);
+    
+    Tensor c = a.ijmnDOTmnkl(b);
+    
+    System.out.println("a = " + a + " ");
+    System.out.println("b = " + b + " ");
+    System.out.println("c = " + c + " ");
+    System.out.println("-------------------------------------------------");
 
+    assertEquals(30.0, c.getValue(1, 1, 1, 1), 0.0);
+    assertEquals(70.0, c.getValue(1, 2, 1, 1), 0.0);
+    assertEquals(110.0, c.getValue(2, 1, 1, 1), 0.0);
+    assertEquals(150.0, c.getValue(2, 2, 1, 1), 0.0);
+    
+    
+  }
+  
+public void testIjmnDoTklmnTensor() {
+    
+    System.out.println("-------------------------------------------------");
+    System.out.println("TEST: ijmnDOTklmn");
+    
+    int[] dimA = { 2, 2, 2, 2 };
+    int[] dimB = { 1, 1, 2, 2 };
+    
+    Tensor a = new Tensor(4, dimA);
+    a.setValue(1, 1, 1, 1, 1.0);
+    a.setValue(1, 1, 1, 2, 2.0);
+    a.setValue(1, 1, 2, 1, 3.0);
+    a.setValue(1, 1, 2, 2, 4.0);
+    
+    a.setValue(1, 2, 1, 1, 5.0);
+    a.setValue(1, 2, 1, 2, 6.0);
+    a.setValue(1, 2, 2, 1, 7.0);
+    a.setValue(1, 2, 2, 2, 8.0);
+    
+    a.setValue(2, 1, 1, 1, 9.0);
+    a.setValue(2, 1, 1, 2, 10.0);
+    a.setValue(2, 1, 2, 1, 11.0);
+    a.setValue(2, 1, 2, 2, 12.0);
+    
+    a.setValue(2, 2, 1, 1, 13.0);
+    a.setValue(2, 2, 1, 2, 14.0);
+    a.setValue(2, 2, 2, 1, 15.0);
+    a.setValue(2, 2, 2, 2, 16.0);
+    
+    Tensor b = new Tensor(4, dimB);
+    b.setValue(1, 1, 1, 1, 1.0);
+    b.setValue(1, 1, 1, 2, 2.0);
+    b.setValue(1, 1, 2, 1, 3.0);
+    b.setValue(1, 1, 2, 2, 4.0);
+    
+    Tensor c = a.ijmnDOTklmn(b);
+    
+    System.out.println("a = " + a + " ");
+    System.out.println("b = " + b + " ");
+    System.out.println("c = " + c + " ");
+    System.out.println("-------------------------------------------------");
+
+    assertEquals(30.0, c.getValue(1, 1, 1, 1), 0.0);
+    assertEquals(70.0, c.getValue(1, 2, 1, 1), 0.0);
+    assertEquals(110.0, c.getValue(2, 1, 1, 1), 0.0);
+    assertEquals(150.0, c.getValue(2, 2, 1, 1), 0.0);
+    
+    
+  }
+
+  
+  
 }

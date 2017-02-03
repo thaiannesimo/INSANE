@@ -407,15 +407,15 @@ public class BemRectangularStrip4 extends BemModelInstance {
           new double[] { 0.00002, 0.05, 0.05, 20.0, 2.0, 0.0, 0.02 });
       return true;
     }
-    if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT)) {
-      double dE = 37000.0;
-      double dNu = 0.2;
-      double ft = 3.0;
-      double gf = 0.069;
-      double[] param = new double[] { (ft / Math.sqrt(dE)), 0.0, gf };
-      MaterialSelector.setExponentialForCSDASimoJu(model, 0, dE, dNu, param);
-      return true;
-    }
+//    if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT)) {
+//      double dE = 37000.0;
+//      double dNu = 0.2;
+//      double ft = 3.0;
+//      double gf = 0.069;
+//      double[] param = new double[] { (ft / Math.sqrt(dE)), 0.0, gf };
+//      MaterialSelector.setExponentialForCSDASimoJu(model, 0, dE, dNu, param);
+//      return true;
+//    }
 
     return false;
 

@@ -65,6 +65,7 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
 
   @Override
   public void execute() throws Exception {
+    
     int tempCount = 1;
 
     x = assembler.getXu();
@@ -86,7 +87,10 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
     stepCount++;
 
     currentIteration = 1;
+    
     for (int j = 0; j < numMaxIterations; j++) {
+      
+      System.out.print(".");
 
       if (toleranceControl.isControled()) {
         tolerance = toleranceControl.getTolerance(tolerance, j);
@@ -120,6 +124,7 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
       this.f = assembler.getFp();
 
       boolean updatedAssembler = solverAdapter.updateAssemblerForNewNodes(loadFactorTotal);
+      
       if (updatedAssembler) {
         this.setProportionalLoad(this.getAssembler().setProportionalLoad());
         this.setConstantLoad(this.getAssembler().setConstantLoad());
@@ -157,17 +162,19 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
       this.hasChanged();
       this.setChanged();
       this.notifyObservers();
+      
       if (!convResult) {
         if (tempCount == 50) {
           tempCount = 0;
-          System.out.println("\nStep = " + stepCount + "; Iter. = " + currentIteration + "; Error = " + currentError);
+          System.out.println("\nStep = " + stepCount + "; Iter. = " 
+              + currentIteration + "; Error = " + currentError);
         }
         currentIteration++;
         tempCount++;
       } else {
         System.out.println("\nStep " + stepCount + " converged after " + currentIteration + " iter."
-            + "\nLoad factor incr = " + (this.loadFactorTotal - this.initialLoadFactor) + "\nTotal load factor = "
-            + this.loadFactorTotal + "\n");
+            + "\nLoad factor incr = " + (this.loadFactorTotal - this.initialLoadFactor) 
+            + "\nTotal load factor = " + this.loadFactorTotal + "\n");
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         return;

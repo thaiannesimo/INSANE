@@ -35,8 +35,6 @@
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>
     </dependency>
-    <!-- <dependency> <groupId>br.ufmg.dees.insane</groupId> <artifactId>help</artifactId> 
-      <version>1.0-SNAPSHOT</version> <type>jar</type> </dependency> -->
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
       <artifactId>geometry</artifactId>
@@ -104,19 +102,19 @@
     </dependency>
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>analysisModel</artifactId>
+      <artifactId>analysismodel</artifactId>
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>
     </dependency>
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>continuousPointModel</artifactId>
+      <artifactId>continuouspointmodel</artifactId>
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>
     </dependency>
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>materialMedia</artifactId>
+      <artifactId>materialmedia</artifactId>
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>
     </dependency>
