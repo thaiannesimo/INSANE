@@ -805,12 +805,19 @@ public class FemAssembler implements Assembler, Serializable {
      * The vector X of nodal values is decomposed as U = (Uc Um Us Up), where Uc
      * are unconstrained dofs, Um master dofs, Us slave dofs, and Up constrained
      * (prescribed) dofs, with the following expression for the system
-     * equation<br> <br> | Kcc Kcm Kcs Kcp | |Uc| |Fc| <br> | Kmc Kmm Kms Kmp |
-     * |Um| = |Fm| <br> | Ksc Ksm Kss Ksp | |Us| |Fs| <br> | Kpc Kpm Kps Kpp |
-     * |Up| |Fu| <br>
+     * equation
+     * <br> 
+     * <br> | Kcc Kcm Kcs Kcp | |Uc|   |Fc| 
+     * <br> | Kmc Kmm Kms Kmp | |Um| = |Fm| 
+     * <br> | Ksc Ksm Kss Ksp | |Us|   |Fs| 
+     * <br> | Kpc Kpm Kps Kpp | |Up|   |Fu| 
+     * <br>
      * 
-     * Eliminating the slave dofs, the system is expressed as <br> <br> |Kuu Kup
-     * | |Uu| = |Fp|<br> |Kpu Kpp | |Up| |Fu|<br>
+     * Eliminating the slave dofs, the system is expressed as 
+     * <br> 
+     * <br> |Kuu Kup | |Uu| = |Fp|
+     * <br> |Kpu Kpp | |Up|   |Fu|
+     * <br>
      * 
      * or
      * 
@@ -846,7 +853,6 @@ public class FemAssembler implements Assembler, Serializable {
           node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
           this.setSizeOfX(this.getSizeOfX() + 1);
         }
-        // this.setSizeOfX(this.getSizeOfX() + 1);
       }
     }
 
