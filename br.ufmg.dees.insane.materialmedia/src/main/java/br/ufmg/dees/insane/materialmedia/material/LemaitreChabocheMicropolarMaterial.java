@@ -120,8 +120,12 @@ public class LemaitreChabocheMicropolarMaterial extends Material
     /*
      * Returns the 6 x 6 matrix of material values
      * 
-     * | E v v Lt eta eta | | v E v eta Lt eta | | v v E eta eta Lf | | Lf alpha
-     * alpha G 0 0 | | alpha Lf alpha 0 G 0 | | alpha alpha Lf 0 0 G |
+     * | E v v Lt eta eta | 
+     * | v E v eta Lt eta | 
+     * | v v E eta eta Lf | 
+     * | Lf alpha alpha G 0 0 | 
+     * | alpha Lf alpha 0 G 0 | 
+     * | alpha alpha Lf 0 0 G |
      */
 
     double elasticity = 0.0;
