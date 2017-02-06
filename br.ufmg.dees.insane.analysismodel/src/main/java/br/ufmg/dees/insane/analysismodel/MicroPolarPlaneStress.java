@@ -149,14 +149,24 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
      * Returns the fourth-order tensor with dimension 6 that performs the
      * operation
      * 
-     * | sxx sxy 0 0 0 0 | | exx exy 0 0 0 0 | | syx syy 0 0 0 0 | | eyx eyy 0 0
-     * 0 0 | | 0 0 0 0 0 0 | = E | 0 0 ezz 0 0 0 | | 0 0 0 0 0 mxz/Lf| | 0 0 0 0
-     * 0 kxz*Lf| | 0 0 0 0 0 myz/Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 0 | | 0 0 0
-     * 0 0 0 |
+     * | sxx sxy 0 0 0   0   |     | exx exy  0  0 0   0   | 
+     * | syx syy 0 0 0   0   |     | eyx eyy  0  0 0   0   | 
+     * |  0   0  0 0 0   0   | = E |  0   0  ezz 0 0   0   | 
+     * |  0   0  0 0 0 mxz/Lf|     |  0   0   0  0 0 kxz*Lf| 
+     * |  0   0  0 0 0 myz/Lf|     |  0   0   0  0 0 kyz*Lf| 
+     * |  0   0  0 0 0   0   |     |  0   0   0  0 0   0   |
      * 
-     * The only non-zero components of this tensor are: E1111 = E/(1-v^2) E1122
-     * = Ev/(1-v^2) E2211 = Ev/(1-v^2) E2222 = E/(1-v^2) E1212 = G + a E1221 = G
-     * - a E2112 = G - a E2121 = G + a E4646 = 2G E5656 = 2G
+     * The only non-zero components of this tensor are: 
+     * E1111 = E/(1-v^2) 
+     * E1122 = Ev/(1-v^2) 
+     * E2211 = Ev/(1-v^2) 
+     * E2222 = E/(1-v^2) 
+     * E1212 = G + a 
+     * E1221 = G - a 
+     * E2112 = G - a 
+     * E2121 = G + a 
+     * E4646 = 2G 
+     * E5656 = 2G
      */
 
     Tensor s = new Tensor(4, 6);
