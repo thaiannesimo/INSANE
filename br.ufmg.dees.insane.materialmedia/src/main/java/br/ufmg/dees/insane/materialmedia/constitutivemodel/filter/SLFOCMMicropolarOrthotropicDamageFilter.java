@@ -26,10 +26,14 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
+import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GeneralizedContinuum;
+import br.ufmg.dees.insane.materialmedia.material.OrthotropicDamageMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.DeBorstMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -44,7 +48,7 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
  * @since february 2017
  *
  */
-public class SLFOCMMicropolarOrthotropicDamageFilter extends SLFConstitutiveModelFilter {
+public class SLFOCMMicropolarOrthotropicDamageFilter extends SLFConstitutiveModelFilter implements Serializable {
 
   /**
    * 
@@ -78,7 +82,7 @@ public class SLFOCMMicropolarOrthotropicDamageFilter extends SLFConstitutiveMode
   /**
    * Defines if the medium is in a damaged state of not. 
    */
-  public static final String IS_DAMAGE = "IS_DAMAGE";
+  public static final String IS_MAX_EIGENVALUE_POSITIVE = "IS_MAX_EIGENVALUE_POSITIVE";
 
   /**
    * 
@@ -92,54 +96,59 @@ public class SLFOCMMicropolarOrthotropicDamageFilter extends SLFConstitutiveMode
    */
   @Override
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    //Scalar damage variable
-    double damage = (Double) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.SDAMAGE);
-    double w1 = Math.sqrt(1.0 - damage);
-    //Micropolar elastic tensors
-    Tensor elasticTensorA = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs(), 1));
-    Tensor elasticTensorC = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs(), 2));
-    /*
-     * The second-order squared integrity tensor 
-     * 
-     * w = | sqrt(1 - D)  0  0 |
-     *     |     0        1  0 |
-     *     |     0        0  1 |
-     * 
-     * The damage is supposed to develop in the direction of the maximum 
-     * positive eigenvalue of the symmetric part of the deformation tensor. 
-     */
-    int position = (int) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.MAX_EIGENVALUE_POSITION);
-    Tensor w = Tensor.secondOrdId();
-    if (position != 0) {
-      w.setValue(position, position, w1); 
+
+    if (!(boolean) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.IS_MAX_EIGENVALUE_POSITIVE)) {
+      return new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
+    } else {
+      //Scalar damage variable
+      double damage = (Double) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.SDAMAGE);
+      double w1 = Math.sqrt(1.0 - damage);
+      //Micropolar elastic tensors
+      Tensor elasticTensorA = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs(), 1));
+      Tensor elasticTensorC = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs(), 2));
+      /*
+       * The second-order squared integrity tensor 
+       * 
+       * w = | sqrt(1 - D)  0  0 |
+       *     |     0        1  0 |
+       *     |     0        0  1 |
+       * 
+       * The damage is supposed to develop in the direction of the maximum 
+       * positive eigenvalue of the symmetric part of the deformation tensor. 
+       */
+      int position = (int) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.MAX_EIGENVALUE_POSITION);
+      Tensor w = Tensor.secondOrdId();
+      if (position != 0) {
+        w.setValue(position, position, w1); 
+      }
+
+      /*
+       * The fourth-order integrity tensor, obtained as a 
+       * product-type symmetrization of the stress tensor 
+       * using a second-order integrity tensor as:
+       * 
+       * alpha_ijkl = w_ik w_lj
+       */
+      Tensor alpha = w.ikVEClj(w);
+
+      Tensor secantTensor = new Tensor(4, 6);
+      Tensor secantTensorA = new Tensor(4, 3);
+      Tensor secantTensorC = new Tensor(4, 3);
+
+      /*
+       * Secant tensor as: 
+       * 
+       * As = alpha * A0 * alphaT, As_ijkl = alpha_ijmn A0_mnrs alpha_klrs
+       * 
+       */
+      secantTensorA = alpha.ijmnDOTmnkl(elasticTensorA.ijmnDOTklmn(alpha));
+      secantTensorC = alpha.ijmnDOTmnkl(elasticTensorC.ijmnDOTklmn(alpha));
+
+      ((GeneralizedContinuum) am).setSubTensor(secantTensor, secantTensorA, 1);
+      ((GeneralizedContinuum) am).setSubTensor(secantTensor, secantTensorC, 2);
+
+      return secantTensor;
     }
-
-    /*
-     * The fourth-order integrity tensor, obtained as a 
-     * product-type symmetrization of the stress tensor 
-     * using a second-order integrity tensor as:
-     * 
-     * alpha_ijkl = w_ik w_lj
-     */
-    Tensor alpha = w.ikVEClj(w);
-
-    Tensor secantTensor = new Tensor(4, 6);
-    Tensor secantTensorA = new Tensor(4, 3);
-    Tensor secantTensorC = new Tensor(4, 3);
-
-    /*
-     * Secant tensor as: 
-     * 
-     * As = alpha * A0 * alphaT, As_ijkl = alpha_ijmn A0_mnrs alpha_klrs
-     * 
-     */
-    secantTensorA = alpha.ijmnDOTmnkl(elasticTensorA.ijmnDOTklmn(alpha));
-    secantTensorC = alpha.ijmnDOTmnkl(elasticTensorC.ijmnDOTklmn(alpha));
-
-    ((GeneralizedContinuum) am).setSubTensor(secantTensor, secantTensorA, 1);
-    ((GeneralizedContinuum) am).setSubTensor(secantTensor, secantTensorC, 2);
-
-    return secantTensor;
   }
 
   /* (non-Javadoc)
@@ -147,98 +156,103 @@ public class SLFOCMMicropolarOrthotropicDamageFilter extends SLFConstitutiveMode
    */
   @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    // Scalar damage variable
-    double damage = (double) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.SDAMAGE);
-    //Micropolar elastic tensors
-    Tensor elasticTensorA = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs(), 1));
-    Tensor elasticTensorC = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs(), 2));
-    //Micropolar deformation operators
-    //    Tensor generalizedStrainTensor = (Tensor) cv.get(SLFOCMMicropolarOrthotropicDamageFIlter.GENERALIZED_STRAIN_TENSOR);
-    //    Tensor gamma = ((GeneralizedContinuum) am).getSubTensor(generalizedStrainTensor, 1);
-    //    Tensor kappa = ((GeneralizedContinuum) am).getSubTensor(generalizedStrainTensor, 2);
-    Tensor gamma = (Tensor) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.LOCAL_STRAIN_TENSOR);
-    Tensor kappa = (Tensor) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.LOCAL_MICROCURVATURE_TENSOR);
 
-    /*
-     * The second-order squared integrity tensor 
-     * 
-     * w = | sqrt(1 - D)  0  0 |
-     *     |     0        1  0 |
-     *     |     0        0  1 |
-     * 
-     * The damage is supposed to develop in the direction of the maximum 
-     * positive eigenvalue of the symmetric part of the deformation tensor. 
-     */
-    int position = (int) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.MAX_EIGENVALUE_POSITION);
-    Tensor w = Tensor.secondOrdId();
-    if (position != 0) {
-      w.setValue(position, position, Math.sqrt(1.0) - damage); 
+    if (!(boolean) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.IS_MAX_EIGENVALUE_POSITIVE)) {
+      return new Tensor(2, 6);
+    } else {
+      // Scalar damage variable
+      double damage = (double) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.SDAMAGE);
+      //Micropolar elastic tensors
+      Tensor elasticTensorA = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs(), 1));
+      Tensor elasticTensorC = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs(), 2));
+      //Micropolar deformation operators
+      //    Tensor generalizedStrainTensor = (Tensor) cv.get(SLFOCMMicropolarOrthotropicDamageFIlter.GENERALIZED_STRAIN_TENSOR);
+      //    Tensor gamma = ((GeneralizedContinuum) am).getSubTensor(generalizedStrainTensor, 1);
+      //    Tensor kappa = ((GeneralizedContinuum) am).getSubTensor(generalizedStrainTensor, 2);
+      Tensor gamma = (Tensor) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.LOCAL_STRAIN_TENSOR);
+      Tensor kappa = (Tensor) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.LOCAL_MICROCURVATURE_TENSOR);
+
+      /*
+       * The second-order squared integrity tensor 
+       * 
+       * w = | sqrt(1 - D)  0  0 |
+       *     |     0        1  0 |
+       *     |     0        0  1 |
+       * 
+       * The damage is supposed to develop in the direction of the maximum 
+       * positive eigenvalue of the symmetric part of the deformation tensor. 
+       */
+      int position = (int) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.MAX_EIGENVALUE_POSITION);
+      Tensor w = Tensor.secondOrdId();
+      if (position != 0) {
+        w.setValue(position, position, Math.sqrt(1.0) - damage); 
+      }
+
+      /*
+       * Derivative with respect to the damage variable of the 
+       * second-order squared integrity tensor:
+       * 
+       * dw = | - 1 / (2 sqrt(1 - D))  0  0  |
+       *      |            0           0  0  |
+       *      |            0           0  0  |
+       * 
+       * The damage is supposed to develop in the direction of the maximum 
+       * positive eigenvalue of the symmetric part of the deformation tensor. 
+       */
+      Tensor dw = new Tensor(2, 3);
+      if (position != 0) {
+        dw.setValue(position, position, - 1.0 / (2.0 * Math.sqrt(1.0 - damage)));
+      }
+
+      /*
+       * The fourth-order integrity tensor, obtained as a 
+       * product-type symmetrization of the stress tensor 
+       * using a second-order integrity tensor as:
+       * 
+       * alpha_ijkl = w_ik w_lj
+       */
+      Tensor alpha = w.ikVEClj(w);
+
+      /*
+       * The derivative of the tensor alpha
+       * 
+       * dalpha_ijkl = dw_ik w_lj + w_ik dw_lj
+       * 
+       */
+      Tensor dalpha = dw.ikVEClj(w);
+      dalpha.add(w.ikVEClj(dw));
+
+      /*
+       * Directions of degradation of the constitutive operators:
+       * 
+       * Ma* = dalpha * A0 * alphaT + alpha * A0 * dalphaT, 
+       * Ma*_ijkl = dalpha_ijmn A0_mnrs * alpha_klrs + alpha_ijmn A0_mnrs * dalpha_klrs
+       * 
+       */
+      Tensor Ma = new Tensor(4, 3);
+      Ma = dalpha.ijmnDOTmnkl(elasticTensorA.ijmnDOTklmn(alpha));
+      Ma.add(alpha.ijmnDOTmnkl(elasticTensorA.ijmnDOTklmn(dalpha)));
+      Tensor Mc = new Tensor(4, 3);
+      Mc = dalpha.ijmnDOTmnkl(elasticTensorC.ijmnDOTklmn(alpha));
+      Mc.add(alpha.ijmnDOTmnkl(elasticTensorC.ijmnDOTklmn(dalpha)));
+
+      /*
+       * The directions of degradation of the degrading part 
+       * of the stress and couple-stress tensors:
+       * 
+       * ma* = Ma* * gamma, mc* = Mc* * kappa
+       * 
+       */
+      Tensor ma = Ma.ijklDOTkl(gamma);
+      Tensor mc = Mc.ijklDOTkl(kappa);
+
+      Tensor m = new Tensor(2, 6);
+
+      ((GeneralizedContinuum) am).setSubTensor(m, ma, 1);
+      ((GeneralizedContinuum) am).setSubTensor(m, mc, 2);
+
+      return m; 
     }
-
-    /*
-     * Derivative with respect to the damage variable of the 
-     * second-order squared integrity tensor:
-     * 
-     * dw = | - 1 / (2 sqrt(1 - D))  0  0  |
-     *      |            0           0  0  |
-     *      |            0           0  0  |
-     * 
-     * The damage is supposed to develop in the direction of the maximum 
-     * positive eigenvalue of the symmetric part of the deformation tensor. 
-     */
-    Tensor dw = new Tensor(2, 3);
-    if (position != 0) {
-      dw.setValue(position, position, - 1.0 / (2.0 * Math.sqrt(1.0 - damage)));
-    }
-
-    /*
-     * The fourth-order integrity tensor, obtained as a 
-     * product-type symmetrization of the stress tensor 
-     * using a second-order integrity tensor as:
-     * 
-     * alpha_ijkl = w_ik w_lj
-     */
-    Tensor alpha = w.ikVEClj(w);
-
-    /*
-     * The derivative of the tensor alpha
-     * 
-     * dalpha_ijkl = dw_ik w_lj + w_ik dw_lj
-     * 
-     */
-    Tensor dalpha = dw.ikVEClj(w);
-    dalpha.add(w.ikVEClj(dw));
-
-    /*
-     * Directions of degradation of the constitutive operators:
-     * 
-     * Ma* = dalpha * A0 * alphaT + alpha * A0 * dalphaT, 
-     * Ma*_ijkl = dalpha_ijmn A0_mnrs * alpha_klrs + alpha_ijmn A0_mnrs * dalpha_klrs
-     * 
-     */
-    Tensor Ma = new Tensor(4, 3);
-    Ma = dalpha.ijmnDOTmnkl(elasticTensorA.ijmnDOTklmn(alpha));
-    Ma.add(alpha.ijmnDOTmnkl(elasticTensorA.ijmnDOTklmn(dalpha)));
-    Tensor Mc = new Tensor(4, 3);
-    Mc = dalpha.ijmnDOTmnkl(elasticTensorC.ijmnDOTklmn(alpha));
-    Mc.add(alpha.ijmnDOTmnkl(elasticTensorC.ijmnDOTklmn(dalpha)));
-
-    /*
-     * The directions of degradation of the degrading part 
-     * of the stress and couple-stress tensors:
-     * 
-     * ma* = Ma* * gamma, mc* = Mc* * kappa
-     * 
-     */
-    Tensor ma = Ma.ijklDOTkl(gamma);
-    Tensor mc = Mc.ijklDOTkl(kappa);
-
-    Tensor m = new Tensor(2, 6);
-
-    ((GeneralizedContinuum) am).setSubTensor(m, ma, 1);
-    ((GeneralizedContinuum) am).setSubTensor(m, mc, 2);
-
-    return m;
   }
 
   /* (non-Javadoc)
@@ -246,10 +260,14 @@ public class SLFOCMMicropolarOrthotropicDamageFilter extends SLFConstitutiveMode
    */
   @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    Tensor n = new Tensor(2, 6);
-    int position = (int) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.MAX_EIGENVALUE_POSITION);
-    n.setValue(position, position, 1.0);
-    return n;
+    if (!(boolean) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.IS_MAX_EIGENVALUE_POSITIVE)) {
+      return new Tensor(2, 6);
+    } else {
+      Tensor n = new Tensor(2, 6);
+      int position = (int) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.MAX_EIGENVALUE_POSITION);
+      n.setValue(position, position, 1.0);
+      return n;
+    }
   }
 
   /* (non-Javadoc)
@@ -283,17 +301,6 @@ public class SLFOCMMicropolarOrthotropicDamageFilter extends SLFConstitutiveMode
      * strain tensor.
      */
     IEigenvalueDecomposition eigDec = new IEigenvalueDecomposition(aux);
-    IMatrix eigVecMatrix = eigDec.getV();
-    eigVecMatrix.transpose();
-    //Transformation matrix
-    IMatrix transfMatrix = ((GeneralizedContinuum) am).getGeneralizedStrainTransformationMatrix(eigVecMatrix);
-    cv.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, transfMatrix);
-    //Local deformation tensors
-    IVector localGeneralizedStrainVec = ((IMatrix) cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX)).mul(e);
-    Tensor localGeneralizedStrainTensor = new Tensor(2, 6);
-    localGeneralizedStrainTensor.setTensor(am.getActiveInternalVariablesTensor(localGeneralizedStrainVec));
-    cv.put(SLFOCMMicropolarOrthotropicDamageFilter.LOCAL_STRAIN_TENSOR, ((GeneralizedContinuum) am).getSubTensor(localGeneralizedStrainTensor, 1));
-    cv.put(SLFOCMMicropolarOrthotropicDamageFilter.LOCAL_MICROCURVATURE_TENSOR, ((GeneralizedContinuum) am).getSubTensor(localGeneralizedStrainTensor, 2));
 
     /*
      * The maximum positive eigenvalue. If the maximum eigenvalue is 
@@ -306,14 +313,39 @@ public class SLFOCMMicropolarOrthotropicDamageFilter extends SLFConstitutiveMode
       double aux2 = eigValMatrix.getElement(i, i);
       if (aux2 >= maxEig && aux2 > 0.0) {
         maxEig = aux2;
-        maxEigPos = i;
+        maxEigPos = i + 1;
       }
     }
     if (maxEig < 0.0) {
       maxEigPos = 0;
+      cv.put(SLFOCMMicropolarOrthotropicDamageFilter.IS_MAX_EIGENVALUE_POSITIVE, false);
+    } else {
+      cv.put(SLFOCMMicropolarOrthotropicDamageFilter.IS_MAX_EIGENVALUE_POSITIVE, true);
     }
     cv.put(SLFOCMMicropolarOrthotropicDamageFilter.MAX_EIGENVALUE_POSITION, maxEigPos);
     cv.put(SLFOCMMicropolarOrthotropicDamageFilter.MAX_EIGENVALUE, maxEig);
+
+    //Transformation matrix
+    if ((boolean) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.IS_MAX_EIGENVALUE_POSITIVE)) {
+      IMatrix eigVecMatrix = eigDec.getV();
+      eigVecMatrix.transpose();
+      IMatrix transfMatrix = ((GeneralizedContinuum) am).getGeneralizedStrainTransformationMatrix(eigVecMatrix);
+      cv.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, transfMatrix);
+      //Local deformation tensors
+      IVector localGeneralizedStrainVec = ((IMatrix) cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX)).mul(e);
+      Tensor localGeneralizedStrainTensor = new Tensor(2, 6);
+      localGeneralizedStrainTensor.setTensor(am.getActiveInternalVariablesTensor(localGeneralizedStrainVec));
+      cv.put(SLFOCMMicropolarOrthotropicDamageFilter.LOCAL_STRAIN_TENSOR, ((GeneralizedContinuum) am).getSubTensor(localGeneralizedStrainTensor, 1));
+      cv.put(SLFOCMMicropolarOrthotropicDamageFilter.LOCAL_MICROCURVATURE_TENSOR, ((GeneralizedContinuum) am).getSubTensor(localGeneralizedStrainTensor, 2));
+    } else {
+      int nIntVar = am.getNumberOfInternalVariables();
+      IMatrix transfMatrix = new IMatrix(nIntVar, nIntVar);
+      transfMatrix.setIdentity();
+      cv.put(SLFOCMMicropolarOrthotropicDamageFilter.TRANSFORMATION_MATRIX, transfMatrix);
+      cv.put(SLFOCMMicropolarOrthotropicDamageFilter.LOCAL_STRAIN_TENSOR, ((GeneralizedContinuum) am).getSubTensor(generalizeStrainTensor, 1));
+      cv.put(SLFOCMMicropolarOrthotropicDamageFilter.LOCAL_MICROCURVATURE_TENSOR, ((GeneralizedContinuum) am).getSubTensor(generalizeStrainTensor, 2));
+    }
+
 
     // Computing the historical variable.
     double preMaxStrain = (Double) previous.get(SLFOCMMicropolarOrthotropicDamageFilter.KAPPA);
@@ -336,11 +368,151 @@ public class SLFOCMMicropolarOrthotropicDamageFilter extends SLFConstitutiveMode
    */
   protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) {
-    // TODO Auto-generated method stub
-    
+    /*
+     * In this model the loading function relates the maximum positive 
+     * eigenvalue of the symmetric part of the strain tensor with an 
+     * hystorical variable of the material 
+     * 
+     * f = maxPosEig - K0
+     * 
+     */
+
+    double curMaxPosEigVal = (double) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.MAX_EIGENVALUE);
+    double curSDAMAGE = 0.0;
+    double curTDamage = 0.0;
+    double prevSDAMAGE = (Double) previous.get(SLFOCMMicropolarOrthotropicDamageFilter.SDAMAGE);
+
+    double k0 = ((OrthotropicDamageMicropolarMaterial) mat).getDamageLaw().getKappa0();
+    double kcur = (Double) cv.get(SLFOCMMicropolarOrthotropicDamageFilter.KAPPA);
+    double kprev = (Double) previous.get(SLFOCMMicropolarOrthotropicDamageFilter.KAPPA);
+
+    double f = curMaxPosEigVal - kcur;
+    double kp = kcur - kprev;
+    double fp = f - ((Double) previous.get(SLFOCMMicropolarOrthotropicDamageFilter.LOADING_FUNCTION));
+
+    if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && Math.abs(kcur - k0) < UnifiedConstitutiveModelFilter.ZERO) {
+      // Elastic behavior
+      curSDAMAGE = ((OrthotropicDamageMicropolarMaterial) mat).getDamage(curMaxPosEigVal);
+      curTDamage = ((OrthotropicDamageMicropolarMaterial) mat).getInelasticModulus(curMaxPosEigVal);
+    } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
+      // Loading with damage
+      curSDAMAGE = ((OrthotropicDamageMicropolarMaterial) mat).getDamage(curMaxPosEigVal);
+      curTDamage = ((OrthotropicDamageMicropolarMaterial) mat).getInelasticModulus(curMaxPosEigVal);
+    } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
+      // Unloading
+      curSDAMAGE = prevSDAMAGE;
+      curTDamage = 0.0;
+    } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
+      // Reloading
+      curSDAMAGE = prevSDAMAGE;
+      curTDamage = 0.0;
+    } else {
+      // Loading with damage
+      curSDAMAGE = ((OrthotropicDamageMicropolarMaterial) mat).getDamage(curMaxPosEigVal);
+      curTDamage = ((OrthotropicDamageMicropolarMaterial) mat).getInelasticModulus(curMaxPosEigVal);
+    }
+
+    cv.put(SLFOCMMicropolarOrthotropicDamageFilter.LOADING_FUNCTION, f);
+    cv.put(SLFOCMMicropolarOrthotropicDamageFilter.SDAMAGE, curSDAMAGE);
+    cv.put(SLFOCMMicropolarOrthotropicDamageFilter.TDAMAGE, curTDamage);
+
+    double[] consVar = new double[2];
+    consVar[0] = curMaxPosEigVal;
+    consVar[1] = curSDAMAGE;
+    IVector aux = new IVector(consVar);
+    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
+
   }
-  
-  
+
+  @Override
+  public int getNumberOfPreviousVariables() {
+    return 10;
+  }
+
+  @Override
+  public int getNumberOfVariables() {
+    return 10;
+  }
+
+  @Override
+  public String[] getConstitutiveVariablesLabels() {
+    String[] labels = new String[2];
+    labels[0] = "MaxEigenvalue";
+    labels[1] = "Damage";
+    return labels;
+  }
+
+  /* (non-Javadoc)
+   * @see br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysismodel.AnalysisModel, br.ufmg.dees.insane.materialmedia.material.Material)
+   */
+  @Override
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+
+    //Previous values
+    int nIntVar = am.getNumberOfInternalVariables();
+    IMatrix transMatrixPrevious = new IMatrix(nIntVar, nIntVar);
+    transMatrixPrevious.setIdentity();
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.TRANSFORMATION_MATRIX, transMatrixPrevious);
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.LOCAL_STRAIN_TENSOR, new Tensor(2, 3));
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.LOCAL_MICROCURVATURE_TENSOR, new Tensor(2, 3));
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.SDAMAGE, new Double(0.0));
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.TDAMAGE, new Double(0.0));
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.KAPPA, ((OrthotropicDamageMicropolarMaterial) mat).getDamageLaw().getKappa0());
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.MAX_EIGENVALUE, new Double(0.0));
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.MAX_EIGENVALUE_POSITION, new Integer(0));
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.IS_MAX_EIGENVALUE_POSITIVE, false);
+
+    //Current values
+    IMatrix transMatrixCurrent = new IMatrix(nIntVar, nIntVar);
+    transMatrixCurrent.setIdentity();
+    cv.put(SLFOCMMicropolarOrthotropicDamageFilter.TRANSFORMATION_MATRIX, transMatrixCurrent);
+    cv.put(SLFOCMMicropolarOrthotropicDamageFilter.LOCAL_STRAIN_TENSOR, new Tensor(2, 3));
+    cv.put(SLFOCMMicropolarOrthotropicDamageFilter.LOCAL_MICROCURVATURE_TENSOR, new Tensor(2, 3));
+    cv.put(SLFOCMMicropolarOrthotropicDamageFilter.SDAMAGE, new Double(0.0));
+    cv.put(SLFOCMMicropolarOrthotropicDamageFilter.TDAMAGE, new Double(0.0));
+    cv.put(SLFOCMMicropolarOrthotropicDamageFilter.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SLFOCMMicropolarOrthotropicDamageFilter.KAPPA, ((OrthotropicDamageMicropolarMaterial) mat).getDamageLaw().getKappa0());
+    cv.put(SLFOCMMicropolarOrthotropicDamageFilter.MAX_EIGENVALUE, new Double(0.0));
+    cv.put(SLFOCMMicropolarOrthotropicDamageFilter.MAX_EIGENVALUE_POSITION, new Integer(0));
+    cv.put(SLFOCMMicropolarOrthotropicDamageFilter.IS_MAX_EIGENVALUE_POSITIVE, false);
+    
+    cv.put(Degeneration.IVAR, new IVector(am.getInternalVariablesLabels().length));
+    cv.put(Degeneration.DIVAR, new IVector(am.getDualInternalVariablesLabels().length));
+    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
+  }
+
+  /* (non-Javadoc)
+   * @see br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter#update(java.util.HashMap, java.util.HashMap)
+   */
+  @Override
+  public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.TRANSFORMATION_MATRIX, 
+        cv.get(SLFOCMMicropolarOrthotropicDamageFilter.TRANSFORMATION_MATRIX));
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.LOCAL_STRAIN_TENSOR, 
+        cv.get(SLFOCMMicropolarOrthotropicDamageFilter.LOCAL_STRAIN_TENSOR));
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.LOCAL_MICROCURVATURE_TENSOR, 
+        cv.get(SLFOCMMicropolarOrthotropicDamageFilter.LOCAL_MICROCURVATURE_TENSOR));
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.SDAMAGE, 
+        cv.get(SLFOCMMicropolarOrthotropicDamageFilter.SDAMAGE));
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.TDAMAGE, 
+        cv.get(SLFOCMMicropolarOrthotropicDamageFilter.TDAMAGE));
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.LOADING_FUNCTION, 
+        cv.get(SLFOCMMicropolarOrthotropicDamageFilter.LOADING_FUNCTION));
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.KAPPA, 
+        cv.get(SLFOCMMicropolarOrthotropicDamageFilter.KAPPA));
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.MAX_EIGENVALUE, 
+        cv.get(SLFOCMMicropolarOrthotropicDamageFilter.MAX_EIGENVALUE));
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.MAX_EIGENVALUE_POSITION, 
+        cv.get(SLFOCMMicropolarOrthotropicDamageFilter.MAX_EIGENVALUE_POSITION));
+    previous.put(SLFOCMMicropolarOrthotropicDamageFilter.IS_MAX_EIGENVALUE_POSITIVE, 
+        cv.get(SLFOCMMicropolarOrthotropicDamageFilter.IS_MAX_EIGENVALUE_POSITIVE));
+  }
+
+
+
+
+
 
 
 
