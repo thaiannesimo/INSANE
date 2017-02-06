@@ -279,12 +279,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
         // System.out.println(" Strain Energy = " + strainEnergy);
         // System.out.println("Degrees of freedom = " + nGL);
       }
+      
       IVector desl = assembler.getX();
       IVector forc = assembler.getE();
       double strainEnergy = (desl.dot(forc)) / 2;
       System.out.println("Strain Energy = " + strainEnergy);
        
-      computeInteractionIntegral interacIntegral;
+/*      computeInteractionIntegral interacIntegral;
       double thetaCrack = 0.0;//3.14159265359;
       IPoint3d crackTipPoint = new IPoint3d(5.0, 5.0, 0.0);
       double integRadius = 2.0;
@@ -342,7 +343,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 		b[0] = 5.0001;
 		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
 		abc = eGlobal.getPointDualInternalVariables(a);
-		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);*/
 
     } else {
 
