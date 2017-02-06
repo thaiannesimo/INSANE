@@ -82,34 +82,34 @@ public class MfreeModel extends FemModel {
 
   /** This MfreeModel's Nodes list. */
   // private TreeSet<MfreeNode> mfNodes = new TreeSet<MfreeNode>();
-  private ArrayList<MfreeNode> mfNodes = new ArrayList<MfreeNode>();
+  protected ArrayList<MfreeNode> mfNodes = new ArrayList<MfreeNode>();
 
   /** This MfreeModel's Elements list. */
   // private TreeSet<Element> mfElements = new TreeSet<Element>();
-  private ArrayList<Element> mfElements = new ArrayList<Element>();
+  protected ArrayList<Element> mfElements = new ArrayList<Element>();
 
   /** This MfreeModel's InfluenceDomain list. */
   // private TreeSet<InfluenceDomain> influenceDomains = new
   // TreeSet<InfluenceDomain>();
-  private ArrayList<InfluenceDomain> influenceDomains = new ArrayList<InfluenceDomain>();
+  protected ArrayList<InfluenceDomain> influenceDomains = new ArrayList<InfluenceDomain>();
 
   /** This MfreeModel's shape. */
-  private MfreeShape mfShape;
+  protected MfreeShape mfShape;
 
   /** This MfreeModel's crack treatment. */
   private int mfCrack;
 
   /** A list of protected inner boundaries. */
-  private List<Segment> listOfSegments = new ArrayList<Segment>();
+  protected List<Segment> listOfSegments = new ArrayList<Segment>();
 
   /** This MfreeModel's restraints list. */
   private final ArrayList<FemValues> restraints = new ArrayList<FemValues>();
 
   /** The Mesh Free Boundary Elements. */
-  private HashMap<String, ArrayList<Element>> mfBoundaryElements = new HashMap<String, ArrayList<Element>>(2);
+  protected HashMap<String, ArrayList<Element>> mfBoundaryElements = new HashMap<String, ArrayList<Element>>(2);
 
   /** The Mesh Free Boundary Nodes. */
-  private HashMap<String, ArrayList<MfreeNode>> mfBoundaryNodes = new HashMap<String, ArrayList<MfreeNode>>(2);
+  protected HashMap<String, ArrayList<MfreeNode>> mfBoundaryNodes = new HashMap<String, ArrayList<MfreeNode>>(2);
 
   /**
    * The key for essential boundaries conditions, like prescribed displacements.
