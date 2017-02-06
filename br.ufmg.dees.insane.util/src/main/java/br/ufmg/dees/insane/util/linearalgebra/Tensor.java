@@ -1390,7 +1390,7 @@ public class Tensor implements Serializable {
                 c += a.getValue(i, j, m, n) * b.getValue(m, n, k, l);
               } //Loop n
             } //Loop m
-            t.setValue(i, j, k, dimL, c);
+            t.setValue(i, j, k, l, c);
           } //Loop l
         } //Loop k
       } //Loop j
@@ -1437,7 +1437,7 @@ public class Tensor implements Serializable {
                 c += a.getValue(i, j, m, n) * b.getValue(k, l, m, n);
               } //Loop n
             } //Loop m
-            t.setValue(i, j, k, dimL, c);
+            t.setValue(i, j, k, l, c);
           } //Loop l
         } //Loop k
       } //Loop j
