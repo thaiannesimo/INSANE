@@ -34,7 +34,8 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMicropolarLemaitreChaboche;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMMicropolarOrthotropicDamageFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMMicropolarOrthotropicDamageFilterA;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMMicropolarOrthotropicDamageFilterB;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -252,7 +253,10 @@ public class OrthotropicDamageMicropolarMaterial extends DamageableMaterial
   @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
     if (constModel instanceof UCMSingleLoadingFunction) {
-      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFOCMMicropolarOrthotropicDamageFilter) {
+      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFOCMMicropolarOrthotropicDamageFilterA) {
+        return true;
+      }
+      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFOCMMicropolarOrthotropicDamageFilterB) {
         return true;
       }
     }
