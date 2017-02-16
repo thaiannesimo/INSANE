@@ -183,7 +183,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       for (int i = 0; i < globalAssembler.getModel().getNumberOfElements(); i++) {
         ArrayList<Element> localElements = new ArrayList<Element>();
         localElements.add(globalAssembler.getModel().getElementsList().get(i));
-        ((GFemElement) globalAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS",
+        globalAssembler.getModel().getElementsList().get(i).setElementValues("LOCAL_ELEMENTS",
             localElements);
       }
       // end - creating ArrayList with labels
@@ -308,7 +308,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           for (int i = 0; i < localAssembler.getModel().getNumberOfElements(); i++) {
             ArrayList<Element> localElements = new ArrayList<Element>();
             localElements.add(localAssembler.getModel().getElementsList().get(i));
-            ((GFemElement) localAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS",
+            localAssembler.getModel().getElementsList().get(i).setElementValues("LOCAL_ELEMENTS",
                 localElements);
           }
           // end - creating ArrayList with labels
