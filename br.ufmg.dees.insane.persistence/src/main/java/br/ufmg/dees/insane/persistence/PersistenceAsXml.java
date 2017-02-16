@@ -307,7 +307,6 @@ import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.GlobalLocal;
-import br.ufmg.dees.insane.solution.GlobalLocalNonLinear;
 //import br.ufmg.dees.insane.solution.GlobalLocalThreeScale;
 import br.ufmg.dees.insane.solution.InfluenceLine;
 import br.ufmg.dees.insane.solution.ModalSolution;
@@ -539,7 +538,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
 
     if (model instanceof GFemModel) {
-      fillDiscontinuityByGfemListFromFile(fileName);
+      fillDiscontinuityByGFEMListFromFile(fileName);
       fillIsWithCrackPropagationFromFile(fileName);
     }
   }
@@ -1031,9 +1030,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         // "class"))).trim().equals("GlobalLocalThreeScale")) {
         // solution = new GlobalLocalThreeScale();
         // ((GlobalLocalThreeScale) solution).setGlobalPath(fileName);
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocalNonLinear")) {
-        solution = new GlobalLocalNonLinear();
-        ((GlobalLocalNonLinear) solution).setGlobalPath(fileName);
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim()
           .equals(BemSteadyState.class.getSimpleName())) {
         solution = new BemSteadyState();
@@ -1108,11 +1104,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         for (int i = 0; i < cont; i++) {
           gen.add(stk.nextToken());
         }
-        if (solution instanceof GlobalLocal) {
-          ((GlobalLocal) solution).setGlobalEnrichedNodes(gen);
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setGlobalEnrichedNodes(gen);
-        }
+        ((GlobalLocal) solution).setGlobalEnrichedNodes(gen);
       }
 
       // Read "<LocalEnricher ...>"
@@ -1125,11 +1117,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         for (int i = 0; i < cont; i++) {
           gen.add(stk.nextToken());
         }
-        if (solution instanceof GlobalLocal) {
-          ((GlobalLocal) solution).setLocalEnricher(gen);
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setLocalEnricher(gen);
-        }
+        ((GlobalLocal) solution).setLocalEnricher(gen);
       }
 
       // Read "<LocalPath ...>"
@@ -1142,22 +1130,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         for (int i = 0; i < cont; i++) {
           gen.add(stk.nextToken());
         }
-        if (solution instanceof GlobalLocal) {
-          ((GlobalLocal) solution).setLocalPath(gen);
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setLocalPath(gen);
-        }
+        ((GlobalLocal) solution).setLocalPath(gen);
       }
 
       // Read "<GlobalLocalEnrichmentType ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalLocalEnrichmentType"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        if (solution instanceof GlobalLocal) {
-          ((GlobalLocal) solution).setEnrichmentType(text);
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setEnrichmentType(text);
-        }
+        ((GlobalLocal) solution).setEnrichmentType(text);
       }
 
       // //Sub-local
@@ -1213,6 +1193,95 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         printSteps = 1;
       }
 
+      // //Implementations for the SIF calculations
+      // crackData crackData;
+      // crackData = new crackData();
+      // // Read "<crackTipPoint ...>"
+      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
+      // "crackTipPoint"));
+      // if (!(xmlElement == null)) {
+      // text = xmlElement.getText().trim();
+      // ArrayList<Double> crackTipPointCoordinates = new ArrayList<Double>();
+      // StringTokenizer stk = new StringTokenizer(text, " ");
+      // int cont = stk.countTokens();
+      // for (int i = 0; i < cont; i++) {
+      // crackTipPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+      // }
+      // ((crackData) crackData).setCrackTipPoint(crackTipPointCoordinates);
+      // }
+      //
+      // // Read "<numberOfElementLayers ...>"
+      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
+      // "numberOfElementLayers"));
+      // if (!(xmlElement == null)) {
+      // text = xmlElement.getText().trim();
+      // ((J_integralPath)
+      // J_path).setNumberOfElementLayers(Integer.parseInt(text));
+      // }
+      //
+      // // Read "<crackDirectionAngle ...>"
+      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
+      // "crackDirectionAngle"));
+      // if (!(xmlElement == null)) {
+      // text = xmlElement.getText().trim();
+      // ((crackData)
+      // crackData).setCrackDirectionAngle(Double.parseDouble(text));
+      // }
+      //
+      // Read "<elementsIntersectedByCrack ...>"
+      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
+      // "elementsIntersectedByCrack"));
+      // if (!(xmlElement == null)) {
+      // text = xmlElement.getText().trim();
+      // ArrayList<String> elementsPassedByCrack = new ArrayList<String>();
+      // StringTokenizer stk = new StringTokenizer(text, " ");
+      // int cont = stk.countTokens();
+      // for (int i = 0; i < cont; i++) {
+      // elementsPassedByCrack.add(stk.nextToken());
+      // }
+      // ((crackData)
+      // crackData).setElemIntersectedByCrack(elementsPassedByCrack);
+      // }
+      //
+      // // Read "<crackModes ...>"
+      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
+      // "crackModes"));
+      // if (!(xmlElement == null)) {
+      // text = xmlElement.getText().trim();
+      // StringTokenizer stk = new StringTokenizer(text, " ");
+      // int cont = stk.countTokens();
+      // int[] crackModes = new int[cont];
+      // for (int i = 0; i < cont; i++) {
+      // crackModes[i] = Integer.parseInt(stk.nextToken());
+      // }
+      // ((crackData) crackData).setCrackModes(crackModes);
+      // }
+      //
+      // // Read "<analyticKI ...>"
+      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
+      // "InteractIntegRadiusMultiplier"));
+      // if (!(xmlElement == null)) {
+      // text = xmlElement.getText().trim();
+      // ((crackData)
+      // crackData).setIntegralRadiusMultiplier(Double.parseDouble(text));
+      // }
+      //
+      // stressMethod stressMethod = new stressMethod();
+      // stressMethod.setCrackData(crackData);
+      // stressMethod.setModel(this.model);
+      //
+      // interacInteg = new computeInteractionIntegral();
+      // interacInteg.setModel(this.model);
+      // interacInteg.setCrackData(crackData);
+      // if ((solElement.getAttributeValue(new QName(null,
+      // "class"))).trim().equals("LEFMcrackPropagationEquilibriumPath")) {
+      // ((LEFMcrackPropagationEquilibriumPath)
+      // solution).setStressMethod(stressMethod);
+      // ((LEFMcrackPropagationEquilibriumPath)
+      // solution).setInteracIntegral(interacInteg);
+      // }
+      // end of Implementations for the SIF calculations
+
       // Read "<Step ...>"
       OMElement stepElement = solElement.getFirstChildWithName(new QName(ns, "Step"));
       if (!(stepElement == null)) {
@@ -1220,7 +1289,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphson")) {
           step = new StandardNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim()
-            .equals("StandardNewtonRaphsonBem")) {
+            .equals("StandardNewtonRaphson_BEM")) {
           step = new StandardNewtonRaphsonBem();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModifiedNewtonRaphson")) {
           step = new ModifiedNewtonRaphson();
@@ -1312,12 +1381,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         // "class"))).trim().equals("LEFMcrackPropagationEquilibriumPath")) {
         // ((LEFMcrackPropagationEquilibriumPath) solution).setStep(step);
         // } else {
-        
-        if (solution instanceof StaticEquilibriumPath) {
-          ((StaticEquilibriumPath) solution).setStep(step);
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setStep(step);
-        }
+        ((StaticEquilibriumPath) solution).setStep(step);
         // }
       } // end of reading step
 
@@ -1325,11 +1389,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       OMElement toleranceControlElement = solElement.getFirstChildWithName(new QName(ns, "ToleranceControl"));
       if (!(toleranceControlElement == null)) {
         toleranceControl = new ToleranceControl();
-        if (solution instanceof StaticEquilibriumPath) {
-          toleranceControl.setCurrentTolerance(((StaticEquilibriumPath) solution).getStep().getTolerance());
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          toleranceControl.setCurrentTolerance(((GlobalLocalNonLinear) solution).getStep().getTolerance());
-        }
+        toleranceControl.setCurrentTolerance(((StaticEquilibriumPath) solution).getStep().getTolerance());
         toleranceControl.setControled(true);
 
         // Read "<IncrementalFactor ...>"
@@ -1439,215 +1499,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         // ((LEFMcrackPropagationEquilibriumPath)
         // solution).setIterativeStrategy(isVector);
         // } else {
-        
-        if (solution instanceof StaticEquilibriumPath) {
-          ((StaticEquilibriumPath) solution).setIterativeStrategy(isVector);
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setIterativeStrategy(isVector);
-        }
-        
+        ((StaticEquilibriumPath) solution).setIterativeStrategy(isVector);
         // }
       } // end of if (!(iterStragListElement==null)){
-      
-      //************************************************************************************
-      //Fill step and IterativeStrategy for Local problem, as a part of GlobalLocalNonLinear analysis
-      // Read "<StepLocal ...>"
-      stepElement = solElement.getFirstChildWithName(new QName(ns, "StepLocal"));
-      if (!(stepElement == null)) {
-        step = null;
-        if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphson")) {
-          step = new StandardNewtonRaphson();
-        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim()
-            .equals("StandardNewtonRaphsonBem")) {
-          step = new StandardNewtonRaphsonBem();
-        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModifiedNewtonRaphson")) {
-          step = new ModifiedNewtonRaphson();
-        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim()
-            .equals("OrthogonalResidueStandardNewtonRaphson")) {
-          step = new OrthogonalResidueStandardNewtonRaphson();
-        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim()
-            .equals("MfreeStandardNewtonRaphson")) {
-          step = new MfreeStandardNewtonRaphson();
-        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonMls")) {
-          step = new StandardNewtonRaphsonMls();
-        } else {
-          throw new Exception("Invalid Step Class");
-        }
-
-        // setting the solver adapter
-        if (this.model instanceof GFemModel) {
-          step.setSolverAdapter(new GfemSolverAdapter());
-        } else if (this.model instanceof BemModel) {
-          step.setSolverAdapter(new BemSolverAdapter());
-        } else if (this.model instanceof FemModel) {
-          step.setSolverAdapter(new FemSolverAdapter());
-        }
-
-        // Read "<NumMaxIterations ...>"
-        xmlElement = stepElement.getFirstChildWithName(new QName(ns, "NumMaxIterationsLocal"));
-        if (!(xmlElement == null)) {
-          text = xmlElement.getText().trim();
-          step.setNumMaxIterations(Integer.parseInt(text));
-        }
-
-        // Read "<Tolerance ...>"
-        xmlElement = stepElement.getFirstChildWithName(new QName(ns, "ToleranceLocal"));
-        if (!(xmlElement == null)) {
-          text = xmlElement.getText().trim();
-          step.setTolerance(Double.parseDouble(text));
-        }
-
-        // Read "<ConvergenceType ...>"
-        xmlElement = stepElement.getFirstChildWithName(new QName(ns, "ConvergenceTypeLocal"));
-        if (!(xmlElement == null)) {
-          text = xmlElement.getText().trim();
-          step.setConvType(Byte.parseByte(text));
-        }
-
-        // Read "<EquilibriumType ...>"
-        xmlElement = stepElement.getFirstChildWithName(new QName(ns, "EquilibriumTypeLocal"));
-        if (!(xmlElement == null)) {
-          text = xmlElement.getText().trim();
-          try {
-            step.setEquilibriumType(Byte.parseByte(text));
-          } catch (NumberFormatException e) {
-            text = text.toLowerCase();
-            if (text.equals("tangent")) {
-              step.setEquilibriumType((byte) 1);
-            } else if (text.equals("secant")) {
-              step.setEquilibriumType((byte) 2);
-            } else if (text.equals("initial")) {
-              step.setEquilibriumType((byte) 3);
-            } else {
-              throw new Exception("Invalid Direction Control");
-            }
-          }
-        }
-
-        // Read "<LoadFactorMultiplierLocal ...>"
-        xmlElement = stepElement.getFirstChildWithName(new QName(ns, "LoadFactorMultiplierLocal"));
-        if (!(xmlElement == null)) {
-          text = xmlElement.getText().trim();
-          step.setLoadFactorMultiplier(Double.parseDouble(text));
-        } else {
-          step.setLoadFactorMultiplier(1.0);
-        }
-        
-        ((GlobalLocalNonLinear) solution).setStepLocal(step);
-      } // end of reading step
-
-      // Read "<ToleranceControl ...>"
-      toleranceControlElement = solElement.getFirstChildWithName(new QName(ns, "ToleranceControlLocal"));
-      if (!(toleranceControlElement == null)) {
-        toleranceControl = new ToleranceControl();
-        toleranceControl.setCurrentTolerance(((GlobalLocalNonLinear) solution).getStepLocal().getTolerance());
-        toleranceControl.setControled(true);
-
-        // Read "<IncrementalFactor ...>"
-        xmlElement = toleranceControlElement.getFirstChildWithName(new QName(ns, "IncrementalFactorLocal"));
-        if (!(xmlElement == null)) {
-          text = xmlElement.getText().trim();
-          toleranceControl.setIncFactor(Double.parseDouble(text));
-        }
-
-        // Read "<IterationControl ...>"
-        xmlElement = toleranceControlElement.getFirstChildWithName(new QName(ns, "IterationControlLocal"));
-        if (!(xmlElement == null)) {
-          text = xmlElement.getText().trim();
-          toleranceControl.setIterationControl(Integer.parseInt(text));
-        }
-
-        // Read "<ToleranceLimit ...>"
-        xmlElement = toleranceControlElement.getFirstChildWithName(new QName(ns, "ToleranceLimitLocal"));
-        if (!(xmlElement == null)) {
-          text = xmlElement.getText().trim();
-          toleranceControl.setToleranceLimit(Double.parseDouble(text));
-        }
-
-        ((GlobalLocalNonLinear) solution).getStepLocal().setToleranceControl(toleranceControl);
-      } // end of reading step
-
-      // Read "<IterativeStrategyList ...>"
-      iterStragListElement = solElement.getFirstChildWithName(new QName(ns, "IterativeStrategyListLocal"));
-      if (!(iterStragListElement == null)) {
-        isList = new ArrayList<IterativeStrategy>();
-        // read each IterativeStrategy
-        Iterator<OMElement> iterStragListIter = iterStragListElement.getChildElements();
-        while (iterStragListIter.hasNext()) {
-          OMElement isNode = iterStragListIter.next();
-
-          if (!(isNode == null) && (isNode.getLocalName().trim().equals("IterativeStrategyLocal"))) {
-            is = null;
-            String isClass = (isNode.getAttributeValue(new QName(null, "class"))).trim();
-            String isLoadFactor = (isNode.getAttributeValue(new QName(null, "LoadFactorLocal"))).trim();
-            if (isClass.equals("CilindricalArcLengthControl")) {
-              is = new CilindricalArcLengthControl();
-            } else if (isClass.equals("InitialOrthogonalArcLengthControl")) {
-              is = new InitialOrthogonalArcLengthControl();
-            } else if (isClass.equals("UpdateOrthogonalArcLengthControl")) {
-              is = new UpdateOrthogonalArcLengthControl();
-            } else if (isClass.equals("DisplacementControl")) {
-              is = new DisplacementControl();
-            } else if (isClass.equals("MfreeDisplacementControl")) {
-              is = new MfreeDisplacementControl();
-            } else if (isClass.equals("GeneralizedDisplacementControl")) {
-              is = new GeneralizedDisplacementControl();
-            } else if (isClass.equals("MfreeGeneralizedDisplacementControl")) {
-              is = new MfreeGeneralizedDisplacementControl();
-            } else if (isClass.equals("LoadControl")) {
-              is = new LoadControl();
-            } else if (isClass.equals("OrthogonalResidueControl")) {
-              is = new OrthogonalResidueControl();
-            } else if (isClass.equals("WorkControl")) {
-              is = new WorkControl();
-            } else {
-              throw new Exception("Invalid IterativeStrategy Class");
-            }
-
-            // Read "<LoadFactor ...>"
-            xmlElement = isNode.getFirstChildWithName(new QName(ns, "LoadFactorLocal"));
-            if (!(xmlElement == null)) {
-            }
-
-            // Read "<NodeControl ...>"
-            xmlElement = isNode.getFirstChildWithName(new QName(ns, "NodeControlLocal"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              ((DisplacementControl) is).setNodeControl(text);
-            }
-
-            // Read "<DirectionControl ...>"
-            xmlElement = isNode.getFirstChildWithName(new QName(ns, "DirectionControlLocal"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              try {
-                ((DisplacementControl) is).setDirectionControl(Integer.parseInt(text));
-              } catch (NumberFormatException e) {
-                text = text.toLowerCase();
-                if (text.equals("x")) {
-                  ((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_X);
-                } else if (text.equals("y")) {
-                  ((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_Y);
-                } else if (text.equals("z")) {
-                  ((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_Z);
-                } else {
-                  throw new Exception("Invalid Direction Control");
-                }
-              }
-            }
-            is.setLoadFactor(Double.parseDouble(isLoadFactor));
-            isList.add(is);
-          } // end of if
-        } // end of while (iterStragListIter.hasNext())
-
-        isVector = new IterativeStrategy[isList.size()];
-        for (int i = 0; i < isList.size(); i++) {
-          isVector[i] = isList.get(i);
-        }
-        ((GlobalLocalNonLinear) solution).setIterativeStrategyLocal(isVector);
-      }
-    //End of "Fill step and IterativeStrategy ....
-    //************************************************************************************
 
       // Read "<ReturnMappingAlgorithm ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "ReturnMappingAlgorithm"));
@@ -7785,7 +7639,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    *           The exception.
    */
   @SuppressWarnings("unchecked")
-  public void fillDiscontinuityByGfemListFromFile(String fileName) throws Exception {
+  public void fillDiscontinuityByGFEMListFromFile(String fileName) throws Exception {
     try {
       OMElement root = readXmlFile(fileName);
       String ns = root.getNamespace().getNamespaceURI();
@@ -7802,7 +7656,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         while (discontinuityListIter.hasNext()) {
           OMElement discontinuityNode = discontinuityListIter.next();
           if (!(discontinuityNode == null) && (discontinuityNode.getLocalName().trim().equals("Discontinuity"))) {
-            if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("DiscontinuityByGfem")) {
+            if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("DiscontinuityByGFEM")) {
               DiscontinuityType = discontinuityNode.getAttributeValue(new QName(null, "class")).trim();
               String label = "";
               IPoint3d firstPoint = null;
@@ -7847,7 +7701,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   .add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
               ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
             }
-            if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("LEFMcrackGrowthByGfem")) {
+            if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("LEFMcrackGrowthByGFEM")) {
               DiscontinuityType = discontinuityNode.getAttributeValue(new QName(null, "class")).trim();
               String label = "";
               IPoint3d firstPoint = null;
@@ -7948,8 +7802,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 crackIncrement = Double.parseDouble(text);
               }
 
-              ((GFemModel) model).getDiscontinuitiesLEFMcrack()
-                  .add(new LEFMcrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, firstQ,
+              ((GFemModel) model).getDiscontinuitiesLEFMcrack().add(new LEFMcrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, firstQ,
                       firstLambda, lastTheta0, lastQ, lastLambda, fracModes, integRadiusMult, singleOrDoubleCrackTip,
                       crackIncrement));
               ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
@@ -8244,7 +8097,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof GFemModel) {
       if (((GFemModel) model).getDiscontinuities().size() != 0
           || ((GFemModel) model).getDiscontinuitiesLEFMcrack().size() != 0) {
-        fillFileFromDiscontinuitiesByGfemInputData();
+        fillFileFromDiscontinuitiesByGFEMInputData();
       }
       if (((GFemModel) model).isWithCrackPropagation()) {
         fillFileFromIsWithCrackPropagation();
@@ -8280,7 +8133,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof GFemModel) {
       if (((GFemModel) model).getDiscontinuities().size() != 0
           || ((GFemModel) model).getDiscontinuitiesLEFMcrack().size() != 0) {
-        fillFileFromDiscontinuitiesByGfemOutputData();
+        fillFileFromDiscontinuitiesByGFEMOutputData();
       }
       if (((GFemModel) model).isWithCrackPropagation()) {
         fillFileFromIsWithCrackPropagation();
@@ -10978,7 +10831,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   /**
    * This Method fill a xml file with discontinuities by GFEM input data.
    */
-  public void fillFileFromDiscontinuitiesByGfemInputData() {
+  public void fillFileFromDiscontinuitiesByGFEMInputData() {
 
     try {
       // Creating format
@@ -10987,7 +10840,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fsym.setDecimalSeparator('.');
       fmt.setDecimalFormatSymbols(fsym);
 
-      if (DiscontinuityType.equals("DiscontinuityByGfem")) {
+      if (DiscontinuityType.equals("DiscontinuityByGFEM")) {
         // All the objects which will be serializes are referenced here
         DiscontinuityByGfem discontinuity;
 
@@ -11040,7 +10893,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
 
         } // End of creating elements "Discontinuity"
-      } else if (DiscontinuityType.equals("LEFMcrackGrowthByGfem")) {
+      } else if (DiscontinuityType.equals("LEFMcrackGrowthByGFEM")) {
         // All the objects which will be serializes are referenced here
         LEFMcrackGrowthByGfem discontinuity;
 
@@ -11051,8 +10904,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         elmModel.addChild(elmDiscontinuityList);
 
         // Creating DOM elements "Discontinuity"
-        ListIterator<LEFMcrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuitiesLEFMcrack()
-            .listIterator();
+        ListIterator<LEFMcrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuitiesLEFMcrack().listIterator();
         while (discontinuities.hasNext()) {
           discontinuity = discontinuities.next();
           // Creating element "Discontinuity"
@@ -11162,7 +11014,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   /**
    * This Method fill a xml file with discontinuities by GFEM output data.
    */
-  public void fillFileFromDiscontinuitiesByGfemOutputData() {
+  public void fillFileFromDiscontinuitiesByGFEMOutputData() {
 
     try {
       // Creating format
@@ -11171,7 +11023,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fsym.setDecimalSeparator('.');
       fmt.setDecimalFormatSymbols(fsym);
 
-      if (DiscontinuityType.equals("DiscontinuityByGfem")) {
+      if (DiscontinuityType.equals("DiscontinuityByGFEM")) {
         // All the objects which will be serializes are referenced here
         DiscontinuityByGfem discontinuity;
 
@@ -11242,7 +11094,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
         } // End of creating elements "Discontinuity"
 
-      } else if (DiscontinuityType.equals("LEFMcrackGrowthByGfem")) {
+      } else if (DiscontinuityType.equals("LEFMcrackGrowthByGFEM")) {
         // All the objects which will be serializes are referenced here
         LEFMcrackGrowthByGfem discontinuity;
 
@@ -11456,8 +11308,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           StringPointValues spvDOFLabels = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
           positionsOfInterest.clear();
           for (int i = 0; i < spvDOFLabels.getSize(); i++) {
-            if (!spvDOFLabels.getPointValue(i).contains("DiscontinuityByGfem")
-                || !spvDOFLabels.getPointValue(i).contains("LEFMcrackGrowthByGfem")) {
+            if (!spvDOFLabels.getPointValue(i).contains("DiscontinuityByGFEM")
+                || !spvDOFLabels.getPointValue(i).contains("LEFMcrackGrowthByGFEM")) {
               positionsOfInterest.add(i);
             }
           }
@@ -13454,48 +13306,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         0.0);
                   }
                 }
-              } else if (this.getSolution() instanceof GlobalLocalNonLinear) {
-                // if (model instanceof GFemModel || model instanceof MfreeModel
-                // || model instanceof BemModel) {
-                if (model instanceof GFemModel) {
-                  int nRows;
-                  if (elm instanceof CompositeElement) {
-                    nRows = ((CompositeAnalysisModel) elm.getAnalysisModel()).getParentAnalysisModel()
-                        .getNumberOfInternalVariables();
-                  } else {
-                    nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
-                  }
-                  int nCols = elm.getDegenerations().size();
-                  intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
-                  intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
-                }
-                if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables()
-                    .containsKey(Degeneration.DAMAGE_VALUES)) {
-                  int nRows = ((IVector) elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables()
-                      .get(Degeneration.DAMAGE_VALUES)).getSize();
-                  if (model instanceof BemModel && (elm instanceof BemConstantElement)) {
-                    int nCols = ((BemConstantElement) elm).getGeometricIncidences().size();
-                    intDamageVar = ((BemConstantElement) elm).getExtrapolatedVerticesValues(Degeneration.DAMAGE_VALUES,
-                        nRows, nCols, true, 1.0, 0.0);
-                  } else {
-                    int nCols = elm.getDegenerations().size();
-                    intDamageVar = elm.getExtrapolatedValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0);
-                  }
-                }
-
-                if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables()
-                    .containsKey(Degeneration.CONSTITUTIVE_VARIABLES)) {
-                  int nRows = elm.getConstitutiveModel().getConstitutiveVariablesLabels().length;
-                  if (model instanceof BemModel && (elm instanceof BemConstantElement)) {
-                    int nCols = ((BemConstantElement) elm).getGeometricIncidences().size();
-                    constVar = ((BemConstantElement) elm).getExtrapolatedVerticesValues(
-                        Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0, 0.0);
-                  } else {
-                    int nCols = elm.getDegenerations().size();
-                    constVar = elm.getExtrapolatedValues(Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0,
-                        0.0);
-                  }
-                }
               } else if (this.getSolution() instanceof GlobalLocal) {
                 intVar = elm.getNodalPointInternalVariables();
                 intDualVar = elm.getNodalPointDualInternalVariables();
@@ -14484,73 +14294,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                     0.0);
               }
 
-            } else if (this.getSolution() instanceof GlobalLocalNonLinear) {
-              int nRows;
-              nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
-              
-              ListIterator<GFemElement> le = ((ArrayList<GFemElement>) elm.getElementValues("LOCAL_ELEMENTS"))
-                  .listIterator();
-              int colCounter = 0;
-              while (le.hasNext()) {
-                Element locElement = le.next();                
-                int nCols = locElement.getDegenerations().size();
-                colCounter += nCols;
-              }
-              
-              intVar = new IMatrix(nRows, colCounter);
-              intDualVar = new IMatrix(nRows, colCounter);
-              int counter = 0;
-              le = ((ArrayList<GFemElement>) elm.getElementValues("LOCAL_ELEMENTS")).listIterator();
-              while (le.hasNext()) {
-                Element locElement = le.next();                
-                IMatrix intVarLoc = null;
-                IMatrix intDualVarLoc = null;
-                
-                int nCols = locElement.getDegenerations().size();
-                intVarLoc = locElement.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
-                intDualVarLoc = locElement.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
-                
-                for (int i = 0; i < intVarLoc.getNumRow(); i++) {
-                  for (int j = 0; j < intVarLoc.getNumCol(); j++) {
-                    intVar.setElement(i, j + counter, intVarLoc.getElement(i, j));
-                  }
-                }
-                for (int i = 0; i < intDualVarLoc.getNumRow(); i++) {
-                  for (int j = 0; j < intDualVarLoc.getNumCol(); j++) {
-                    intDualVar.setElement(i, j + counter, intDualVarLoc.getElement(i, j));
-                  }
-                }
-                
-                if (locElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables()
-                    .containsKey(Degeneration.DAMAGE_VALUES)) {
-                  nRows = ((IVector) locElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables()
-                      .get(Degeneration.DAMAGE_VALUES)).getSize();
-                  intDamageVar = new IMatrix(nRows, colCounter);
-                  IMatrix intDamageVarLoc = null;
-                  intDamageVarLoc = locElement.getExtrapolatedValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0);
-                  for (int i = 0; i < intDamageVarLoc.getNumRow(); i++) {
-                    for (int j = 0; j < intDamageVarLoc.getNumCol(); j++) {
-                      intDamageVar.setElement(i, j + counter, intDamageVarLoc.getElement(i, j));
-                    }
-                  }
-                }
-
-                if (locElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables()
-                    .containsKey(Degeneration.CONSTITUTIVE_VARIABLES)) {
-                  nRows = locElement.getConstitutiveModel().getConstitutiveVariablesLabels().length;
-                  constVar = new IMatrix(nRows, colCounter);
-                  IMatrix constVarLoc = null;
-                  constVarLoc = locElement.getExtrapolatedValues(Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0, 0.0);
-                  for (int i = 0; i < constVarLoc.getNumRow(); i++) {
-                    for (int j = 0; j < constVarLoc.getNumCol(); j++) {
-                      constVar.setElement(i, j + counter, constVarLoc.getElement(i, j));
-                    }
-                  }
-                }
-                
-                counter += intVarLoc.getNumCol();
-              }
-
             } else if (this.getSolution() instanceof GlobalLocal) {
               // IPoint3d crackTip = ((GlobalLocal)
               // this.getSolution()).getCrackTip();
@@ -15002,8 +14745,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   StringPointValues spvDOFLabels = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
                   positionsOfInterest.clear();
                   for (int i = 0; i < spvDOFLabels.getSize(); i++) {
-                    if (!spvDOFLabels.getPointValue(i).contains("DiscontinuityByGfem")
-                        || !spvDOFLabels.getPointValue(i).contains("LEFMcrackGrowthByGfem")) {
+                    if (!spvDOFLabels.getPointValue(i).contains("DiscontinuityByGFEM")
+                        || !spvDOFLabels.getPointValue(i).contains("LEFMcrackGrowthByGFEM")) {
                       positionsOfInterest.add(i);
                     }
                   }
@@ -15440,12 +15183,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else if (solution instanceof GlobalLocal) {
         this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + model.getLabel()
             + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-      } else if (solution instanceof GlobalLocalNonLinear) {
-        this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-"
-            + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + "-LOAD_COMBINATION-" +
-            fmt.format((q + 1)) + ".xml");
       }
-      
     } else {
 
       File newdirPath = new File(path);
