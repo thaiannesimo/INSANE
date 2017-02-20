@@ -60,6 +60,7 @@ import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -314,8 +315,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           // end - creating ArrayList with labels
 
           localAssembler.addLoading(this.loadCombinationList.get(j));
-          if ((localAssembler instanceof GFemAssembler) && (this.restraintCombinationList.get(j) != null)) {
-            ((GFemAssembler) localAssembler).addRestraints(restraintCombinationList.get(j));
+          if ((this.restraintCombinationList.get(j) != null)) {
+            ((FemAssembler) localAssembler).addRestraints(restraintCombinationList.get(j));
           }
 
           // setting information from global elements to local elements

@@ -451,7 +451,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   /** Define the DiscontinuityType. */
   String DiscontinuityType = "";
-  GFemElement element;
+ 
 
   /**
    * Initialize this persistence.
@@ -5731,7 +5731,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               if (model instanceof HpCloudModel) {
                 Element paramElement = elm.getParametricElm();
                 ((HpCloudModel) model).addMfreeElement(elm);
-                // ((HpCloudModel) model).addGeneralCell(elm);
+               //  model.add(elm);
                 if (paramElement instanceof HpQuadrilateralCell) {
                   ((HpQuadrilateralCell) paramElement).setCrackTreatment(((HpCloudModel) this.model).getMfCrack());
                   ((HpQuadrilateralCell) paramElement).setParametricElm(elm); // acrescentado
