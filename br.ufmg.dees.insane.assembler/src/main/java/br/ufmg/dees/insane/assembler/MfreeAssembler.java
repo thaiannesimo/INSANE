@@ -189,13 +189,42 @@ public class MfreeAssembler extends FemAssembler {
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
         if (!node.nodeValuesContainsKey(Node.RESTRAINTS)
             || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
-          this.setSizeOfXu(this.getSizeOfXu() + 1);
-          node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
+          /*
+           * Check if the dof is slave. If so, it is not numbered. Its number is
+           * assigned outside the first loop over the nodes, when all the other
+           * dofs have already been defined.
+           */
+          // TODO slave dofs are assumed to be externally unconstrained
+          if (!node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF)
+              || node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i).equals("false")) { // No
+                                                                                                     // master-slave
+            this.setSizeOfXu(this.getSizeOfXu() + 1);
+            node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
+            this.setSizeOfX(this.getSizeOfX() + 1);
+          }
+          // Constrained dof
         } else {
           this.setSizeOfXp(this.getSizeOfXp() + 1);
           node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
+          this.setSizeOfX(this.getSizeOfX() + 1);
         }
-        this.setSizeOfX(this.getSizeOfX() + 1);
+      }
+    }
+    
+    /*
+     * Slave dofs numbering. To each slave dof, the number of the correspondent
+     * master dof is assigned
+     */
+    for (int k = 0; k < listNodes.size(); k++) {
+      node = listNodes.get(k);
+      // Loop over the dofs of the selected node
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) == 0
+            && node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF)) {
+          String masterLabel = node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i);
+          int masterEq = this.getModel().getNode(masterLabel).getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, masterEq);
+        }
       }
     }
 
@@ -1004,17 +1033,21 @@ public class MfreeAssembler extends FemAssembler {
     Iterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().iterator();
     MfreeNode node;
     int j = 0;
+    int k = 0;
     while (nodes.hasNext()) {
       node = nodes.next();
       if (node.nodeValuesContainsKey(MfreeNode.MLS_PARAMETERS)) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-          if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
-            aux.setElement(j, node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i));
-            j++;
+          k = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          if (k > 0) {
+            aux.setElement(k - 1, node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i));
+          }
+//          if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
+//            aux.setElement(j, node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i));
+//            j++;
           }
         }
       }
-    }
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       Iterator<MfreeNode> boundaryNodes = ((MfreeModel) getModel())
