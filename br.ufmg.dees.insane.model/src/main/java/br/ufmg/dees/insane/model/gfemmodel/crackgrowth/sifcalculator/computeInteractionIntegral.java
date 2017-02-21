@@ -1,4 +1,3 @@
-
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
@@ -116,7 +115,7 @@ public class computeInteractionIntegral {
       // LOOP ON ELEMENTS IN THE INTEGRATION DOMAIN
     //radius of interaction integral domain
     double radius = this.integRadius * Math.sqrt(this.getMyArea(this.getCrackTipElement()));
-    ListIterator<Element> elements = this.getElementsIntIntegral(radius).listIterator();
+    ListIterator<Element> elements = this.getElementsIntIntegral2(radius).listIterator();
   //  ArrayList<Double> crackTipPoint = this.getCrackData().getCrackTipPoint();
     while (elements.hasNext()) {
       Element element = elements.next();
@@ -161,7 +160,7 @@ public class computeInteractionIntegral {
       while (gns.hasNext()) {
         Degeneration degeneration = gns.next();
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-  //      IVector origShapeFunc = shape.getOriginalShape().getShapeFunction(naturalCoords, cN);
+//        IVector origShapeFunc = shape.getOriginalShape().getShapeFunction(naturalCoords, cN);
         IMatrix origDerivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cN);
   //      IMatrix shapeFunction = ((EnrichedShape) shape).getShapeFunction(naturalCoords, element);
   //      IMatrix derivedShapeFunc = ((EnrichedShape) shape).getDerivedShapeFunction(naturalCoords, element);
@@ -202,8 +201,8 @@ public class computeInteractionIntegral {
             count++;
           }
         }
-  //      dU1dx.mul(origDerivedShapeFunction, disp);
-        dU1dx.mul(puGlobalDerivedShapeFunc, disp);// dU1dx(1, 1) is du1/dx, dU1dx(1, 2) is du1/dy,
+        dU1dx.mul(origDerivedShapeFunction, disp);
+//        dU1dx.mul(puGlobalDerivedShapeFunc, disp);// dU1dx(1, 1) is du1/dx, dU1dx(1, 2) is du1/dy,
                                                   // dU1dx(2, 1) is du2/dx, dU1dx(2, 2) is du2/dy
         
         // COMPUTE DERIVATIVES OF WEIGHT FUNCTION Q 
@@ -217,24 +216,24 @@ public class computeInteractionIntegral {
         dqdx2 = -dqdx * Math.sin(alpha) + dqdy * Math.cos(alpha);
   
         // COMPUTE THE STRESS OF ELEM AT GAUSS POINT GP
-  //      IVector sigma = element.getPointDualInternalVariables(naturalCoords);
-        IVector LocalSigma = element.getPointDualInternalVariables(naturalCoords);
+        IVector sigma = element.getPointDualInternalVariables(naturalCoords);
+//        IVector LocalSigma = element.getPointDualInternalVariables(naturalCoords);
   
         // TRANSFORM THESE TERMS OF STATE (1) TO LOCAL CRACK TIP COORDINATE SYSTEM
         // using formula : (rot_matrix)*H*(rot_matrix)' 
-  //      IMatrix rdu1dx = r.mul2(dU1dx);                        
-  //      IMatrix LocalGradDisp = rdu1dx.mul2(rTranspose); 
-        IMatrix LocalGradDisp = dU1dx;
+        IMatrix rdu1dx = r.mul2(dU1dx);                        
+        IMatrix LocalGradDisp = rdu1dx.mul2(rTranspose); 
+//        IMatrix LocalGradDisp = dU1dx;
   
-  //      IVector LocalSigma = new IVector(3);
-  //      double C2T = Math.cos(2 * alpha) ;
-  //      double S2T = Math.sin(2 * alpha) ;
-  //
-  //      LocalSigma.setElement(0, 0.5 * (sigma.getElement(0) + sigma.getElement(1)) + 
-  //          0.5 * (sigma.getElement(0) - sigma.getElement(1)) * C2T + sigma.getElement(2) * S2T );
-  //      LocalSigma.setElement(1, 0.5 * (sigma.getElement(0) + sigma.getElement(1)) - 
-  //          0.5 * (sigma.getElement(0) - sigma.getElement(1)) * C2T - sigma.getElement(2) * S2T );
-  //      LocalSigma.setElement(2, sigma.getElement(2) * C2T - 0.5 * (sigma.getElement(0) - sigma.getElement(1)) * S2T);
+        IVector LocalSigma = new IVector(3);
+        double C2T = Math.cos(2 * alpha) ;
+        double S2T = Math.sin(2 * alpha) ;
+  
+        LocalSigma.setElement(0, 0.5 * (sigma.getElement(0) + sigma.getElement(1)) + 
+            0.5 * (sigma.getElement(0) - sigma.getElement(1)) * C2T + sigma.getElement(2) * S2T );
+        LocalSigma.setElement(1, 0.5 * (sigma.getElement(0) + sigma.getElement(1)) - 
+            0.5 * (sigma.getElement(0) - sigma.getElement(1)) * C2T - sigma.getElement(2) * S2T );
+        LocalSigma.setElement(2, sigma.getElement(2) * C2T - 0.5 * (sigma.getElement(0) - sigma.getElement(1)) * S2T);
   
         // COMPUTATION OF COMPONENTS OF THE AUXILIARY FIELD
         IVector AuxEps = new IVector(3);
@@ -440,7 +439,7 @@ public class computeInteractionIntegral {
   public ArrayList<Double> getInteractionIntegralPlate() throws Exception {
     ArrayList<Double> InteractionIntegral = new ArrayList<Double>();
     double[] I = {0, 0, 0};
-    double mult = 10.0;
+    double mult = 1.0;
     double E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase());
     double nu = this.getModel().getMaterialsList().get(0).getMaterialValues("POISSON");
     double thickness = this.getModel().getDegenerationsList().get(0).getGeometricProperties().getThickness();
@@ -462,7 +461,7 @@ public class computeInteractionIntegral {
     r.setElement(2, 1, Math.sin(alpha) * Math.sin(alpha));
     r.setElement(2, 2, Math.pow(Math.cos(alpha), 2) - Math.pow(Math.sin(alpha), 2));    
     
-  //  IMatrix rTranspose = r.transpose3();
+    IMatrix rTranspose = r.transpose3();
     
       // LOOP ON ELEMENTS IN THE INTEGRATION DOMAIN
     //radius of interaction integral domain
@@ -553,14 +552,14 @@ public class computeInteractionIntegral {
         }
         
         // COMPUTE WEIGHT FUNCTION Q FOR GAUSS POINT
-            double qValue = 0.0; 
-            for (int i = 0; i < element.getIncidence().size(); i++) {
-              qValue += origShapeFunc.getElement(i) * q.get(i);
+        double qValue = 0.0; 
+        for (int i = 0; i < element.getIncidence().size(); i++) {
+          qValue += origShapeFunc.getElement(i) * q.get(i);
         }
         
         // COMPUTE DERIVATIVES OF WEIGHT FUNCTION Q 
-            double dqdx = 0.0; 
-            double dqdy = 0.0;
+        double dqdx = 0.0; 
+        double dqdy = 0.0;
         for (int i = 0; i < element.getIncidence().size(); i++) {
           dqdx += puGlobalDerivedShapeFunc.getElement(0, i) * q.get(i);  // derivative of q w.r.t global x
           dqdy += puGlobalDerivedShapeFunc.getElement(1, i) * q.get(i);  // derivative of q w.r.t global y
@@ -569,22 +568,30 @@ public class computeInteractionIntegral {
         dqdx2 = -dqdx * Math.sin(alpha) + dqdy * Math.cos(alpha);
   
         // COMPUTE THE STRESS OF ELEM AT GAUSS POINT GP
+//        IVector sigma = element.getPointDualInternalVariables(naturalCoords);//.getC().mul(epsilon);
         IVector LocalSigma = element.getPointDualInternalVariables(naturalCoords);//.getC().mul(epsilon);
   
         // TRANSFORM THESE TERMS OF STATE (1) TO LOCAL CRACK TIP COORDINATE SYSTEM
         // using formula : (rot_matrix)*H*(rot_matrix)' 
-  //      IMatrix rdu1dx = r.mul2(dU1dx);                       
+        IMatrix dU1dx_temp = new IMatrix(3, 3);
+        for (int j = 0; j < dU1dx.getNumRow(); j++) {
+          for (int k = 0; k < dU1dx.getNumCol(); k++) {
+            dU1dx_temp.setElement(j, k, dU1dx.getElement(j, k));
+          }
+        }
+//        IMatrix rdu1dx = r.mul2(dU1dx_temp);
+//        IMatrix LocalGradDisp = rdu1dx.mul2(rTranspose);
         IMatrix LocalGradDisp = dU1dx;//rdu1dx.mul2(rTranspose);          
   
-  ////      IVector LocalSigma = new IVector(5);
-  //      double C2T = Math.cos(2 * alpha) ;
-  //      double S2T = Math.sin(2 * alpha) ;
-  //
-  //      LocalSigma.setElement(0, 0.5 * (sigma.getElement(0) + sigma.getElement(1)) + 
-  //          0.5 * (sigma.getElement(0) - sigma.getElement(1)) * C2T + sigma.getElement(2) * S2T );
-  //      LocalSigma.setElement(1, 0.5 * (sigma.getElement(0) + sigma.getElement(1)) - 
-  //          0.5 * (sigma.getElement(0) - sigma.getElement(1)) * C2T - sigma.getElement(2) * S2T );
-  //      LocalSigma.setElement(2, sigma.getElement(2) * C2T - 0.5 * (sigma.getElement(0) - sigma.getElement(1)) * S2T);
+//        IVector LocalSigma = new IVector(5);
+//        double C2T = Math.cos(2 * alpha) ;
+//        double S2T = Math.sin(2 * alpha) ;
+//  
+//        LocalSigma.setElement(0, 0.5 * (sigma.getElement(0) + sigma.getElement(1)) + 
+//            0.5 * (sigma.getElement(0) - sigma.getElement(1)) * C2T + sigma.getElement(2) * S2T );
+//        LocalSigma.setElement(1, 0.5 * (sigma.getElement(0) + sigma.getElement(1)) - 
+//            0.5 * (sigma.getElement(0) - sigma.getElement(1)) * C2T - sigma.getElement(2) * S2T );
+//        LocalSigma.setElement(2, sigma.getElement(2) * C2T - 0.5 * (sigma.getElement(0) - sigma.getElement(1)) * S2T);
   
         // COMPUTATION OF COMPONENTS OF THE AUXILIARY FIELD
         IVector AuxEps = new IVector(5);
@@ -1170,10 +1177,10 @@ public class computeInteractionIntegral {
     double dtdxL = -ST / r;
     double dtdyL = CT / r;
     
-  //  double drdx = drdxL;
-  //  double drdy = drdyL;
-  //  double dtdx = dtdxL;
-  //  double dtdy = dtdyL;
+    double drdx = drdxL;
+    double drdy = drdyL;
+    double dtdx = dtdxL;
+    double dtdy = dtdyL;
   
     // derivatives of local x and y w.r.t global coordinate system
     double dxdX = Math.cos(this.thetaCrack);
@@ -1182,10 +1189,10 @@ public class computeInteractionIntegral {
     double dydY = Math.cos(this.thetaCrack);
     
     // derivatives of r and theta w.r.t global coordinate system
-    double drdx = drdxL * dxdX + drdyL * dydX;
-    double drdy = drdxL * dxdY + drdyL * dydY;
-    double dtdx = dtdxL * dxdX + dtdyL * dydX;
-    double dtdy = dtdxL * dxdY + dtdyL * dydY;
+//    drdx = drdxL * dxdX + drdyL * dydX;
+//    drdy = drdxL * dxdY + drdyL * dydY;
+//    dtdx = dtdxL * dxdX + dtdyL * dydX;
+//    dtdy = dtdxL * dxdY + dtdyL * dydY;
   
     // the Kolosov coefficient
     double K = 0;
@@ -1309,10 +1316,10 @@ public class computeInteractionIntegral {
     double dtdxL = -ST / r;
     double dtdyL = CT / r;
   
-  //  double drdx = drdxL;
-  //  double drdy = drdyL;
-  //  double dtdx = dtdxL;
-  //  double dtdy = dtdyL;
+    double drdx = drdxL;
+    double drdy = drdyL;
+    double dtdx = dtdxL;
+    double dtdy = dtdyL;
   
     // derivatives of local x and y w.r.t global coordinate system
     double dxdX = Math.cos(this.thetaCrack);
@@ -1321,10 +1328,10 @@ public class computeInteractionIntegral {
     double dydY = Math.cos(this.thetaCrack);
     
     // derivatives of r and theta w.r.t global coordinate system
-    double drdx = drdxL * dxdX + drdyL * dydX;
-    double drdy = drdxL * dxdY + drdyL * dydY;
-    double dtdx = dtdxL * dxdX + dtdyL * dydX;
-    double dtdy = dtdxL * dxdY + dtdyL * dydY;
+//    drdx = drdxL * dxdX + drdyL * dydX;
+//    drdy = drdxL * dxdY + drdyL * dydY;
+//    dtdx = dtdxL * dxdX + dtdyL * dydX;
+//    dtdy = dtdxL * dxdY + dtdyL * dydY;
     
     // the Kolosov coefficient
     double K = 0;
