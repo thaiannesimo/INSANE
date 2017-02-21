@@ -280,14 +280,14 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       System.out.println("----  Global-Local iteration number " + String.format("%02d", this.iterNumber) + "   ----");
       System.out.println("---------------------------------------------");
       
-//        if (this.iterNumber > 1) {
+        if (this.iterNumber > 1) {
 //          ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
 //          fatherInfo = this.getFatherInfo();
-//          // this.setLocalInGlobal(fatherInfo);
-//          // this.removeLocalInGlobal(fatherInfo);
-//          // this.eraseGFemGlobalDofs();
+          // this.setLocalInGlobal(fatherInfo);
+          // this.removeLocalInGlobal(fatherInfo);
+           this.eraseGFemGlobalDofs();
 //          this.setStepGLForFather(fatherInfo);
-//        }
+        }
 
       for (int j = 0; j < localAssemblerList.size(); j++) {
         int locNum = j + 1;
@@ -426,13 +426,13 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       
       fatherInfo = this.getFatherInfo();
 //        if (this.iterNumber == 1) {
-        this.setLocalInGlobal(fatherInfo);
+          this.setLocalInGlobal(fatherInfo);
 //        }
 
-       if (this.iterNumber > 1) {
-         this.eraseGFemGlobalDofs();
-      // this.updateGLNodalDisplacement();
-       }
+//       if (this.iterNumber > 1) {
+//         this.eraseGFemGlobalDofs();
+//      // this.updateGLNodalDisplacement();
+//       }
 
       this.createGLDofs();
       globalAssembler.numberEquations();
@@ -1391,13 +1391,13 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         }
       }
     }
-    for (int k = 0; k < listOfElement.size(); k++) {
-      System.out.println(listOfElement.get(k).getLabel());
-      for (int l = 0; l < listOfElement.get(k).getStateVariables().length; l++) {
-        System.out.print(listOfElement.get(k).getStateVariables()[l] + " ");
-      }
-      System.out.println("\n");
-    }
+//    for (int k = 0; k < listOfElement.size(); k++) {
+//      System.out.println(listOfElement.get(k).getLabel());
+//      for (int l = 0; l < listOfElement.get(k).getStateVariables().length; l++) {
+//        System.out.print(listOfElement.get(k).getStateVariables()[l] + " ");
+//      }
+//      System.out.println("\n");
+//    }
   }
 
   @SuppressWarnings("unchecked")
