@@ -131,13 +131,12 @@ public class GlobalLocalNonLinear extends EquilibriumPath implements Observer, S
   private ArrayList<LoadCombination> loadCombinationList = new ArrayList<LoadCombination>();
   private ValueCombination restraintCombination;
   private ArrayList<ValueCombination> restraintCombinationList = new ArrayList<ValueCombination>();
-  private int iterNumber;
+//  private int iterNumber;
   // private ArrayList<Integer> localElements;
   private ArrayList<String> globalEnrichedNodes;
   // if information "0" local comes from global element
   private ArrayList<String> localEnricherList;
   private String enrichmentType;
-  private ArrayList<GFemElement> listOfElement;
   private IPoint3d crackTipPoint;
 
   /** {@inheritDoc} */
@@ -159,7 +158,7 @@ public class GlobalLocalNonLinear extends EquilibriumPath implements Observer, S
   /** {@inheritDoc} */
   public void setLocalAssembler(Assembler asb) {
     this.localAssembler = asb;
-    if (this.iterNumber == 1) {
+    if (this.getCurrentStep() == 1) {
       asb.init();
     }
   }
@@ -235,6 +234,7 @@ public class GlobalLocalNonLinear extends EquilibriumPath implements Observer, S
       System.out.println("Solving for Load Combination " + loadCombination.getLabel());
 
       // Persisting initial conditions
+      step.setAssembler(globalAssembler);
       step.getAssembler().setXp();
       this.setCurrentStep(0);
       step.setLabel(this.getCurrentStep());
@@ -265,7 +265,7 @@ public class GlobalLocalNonLinear extends EquilibriumPath implements Observer, S
           LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
           step.getAssembler().addLoading(lcomb);
           step.getAssembler().update();
-          this.setCurrentStep(this.getCurrentStep() + 1);
+//          this.setCurrentStep(this.getCurrentStep() + 1);
         }
         
         //***********************************************************************
@@ -309,7 +309,7 @@ public class GlobalLocalNonLinear extends EquilibriumPath implements Observer, S
             }
             
             //
-            if (this.iterNumber > 1) {
+            if (this.getCurrentStep() > 1) {
               for (int i = 0; i < localAssembler.getModel().getElementsList().size(); i++) {
                 GFemElement fatherElem = (GFemElement)
                 localAssembler.getModel().getElementsList().get(i).getElementValues("GLOBAL_ELEMENT");
@@ -317,42 +317,43 @@ public class GlobalLocalNonLinear extends EquilibriumPath implements Observer, S
               }
             }
             
-            
-            if (((GFemModel) step.getAssembler().getModel()).isWithCrackPropagation()) {
-              this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
-              this.step.setConstantLoad(this.getAssembler().setConstantLoad());
+            //Starting solver for local problem
+            stepLocal.setAssembler(localAssembler);
+            if (((GFemModel) stepLocal.getAssembler().getModel()).isWithCrackPropagation()) {
+              this.stepLocal.setProportionalLoad(this.getAssembler().setProportionalLoad());
+              this.stepLocal.setConstantLoad(this.getAssembler().setConstantLoad());
             }
 
-            System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
+//            System.out.println("\n stepLocal: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
 
-            iterativeStrategy[cont].setStep(step);
-            step.setLabel(this.getCurrentStep());
-            step.execute();
-            step.getAssembler().setIterationEnd();
-            if (!(step.getConvergence())) {
+            iterativeStrategyLocal[cont].setStep(stepLocal);
+            stepLocal.setLabel(this.getCurrentStep());
+            stepLocal.execute();
+            stepLocal.getAssembler().setIterationEnd();
+            if (!(stepLocal.getConvergence())) {
               break;
             } else {
-              LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
-              step.getAssembler().addLoading(lcomb);
-              step.getAssembler().update();
-              this.setCurrentStep(this.getCurrentStep() + 1);
+              LoadCombination lcomb = stepLocal.getAssembler().getModel().getLoadCombinationsList().get(0);
+              stepLocal.getAssembler().addLoading(lcomb);
+              stepLocal.getAssembler().update();
+//              this.setCurrentStep(this.getCurrentStep() + 1);
             }
 
-            localAssembler.update();
+//            localAssembler.update();
 
-            IVector desl = localAssembler.getXu();
+            IVector desl = stepLocal.getAssembler().getXu();
             // Internal forces
-            IVector forc = localAssembler.getFp();
+            IVector forc = stepLocal.getAssembler().getFp();
             double strainEnergy = (desl.dot(forc)) / 2;
             System.out.println("Strain Energy, 2nd step = " + strainEnergy);
 
           } else {
-            Iterator<LoadCombination> it = this.localAssembler.getModel().getLoadCombinationsList().iterator();
+            Iterator<LoadCombination> it = stepLocal.getAssembler().getModel().getLoadCombinationsList().iterator();
             while (it.hasNext()) {
-              localAssembler.initLoading();
+              stepLocal.getAssembler().initLoading();
               System.out.println("Solving for Load Combination " + loadCombination.getLabel());
 
-              localAssembler.update();
+              stepLocal.getAssembler().update();
             }
           }
           // end solve local problem
@@ -364,30 +365,22 @@ public class GlobalLocalNonLinear extends EquilibriumPath implements Observer, S
         fatherInfo = this.getFatherInfo();
         this.setLocalInGlobal(fatherInfo);
 
-         if (this.iterNumber > 1) {
+         if (this.getCurrentStep() > 1) {
            this.eraseGFemGlobalDofs();
         // this.updateGLNodalDisplacement();
          }
 
         this.createGLDofs();
-        globalAssembler.numberEquations();
-        // rps
-        if (globalAssembler instanceof GFemAssemblerSparse) { // createGLDofs() changes the
-                                                              // sparse pattern. Thus, rebuild it.
-          ((GFemAssemblerSparse) globalAssembler).setSparseDS();
-        }
-        // rps
+        step.getAssembler().numberEquations();
         
         // BACK to global solution
-        if (globalAssembler.getSizeOfXu() != 0) {
+        if (step.getAssembler().getSizeOfXu() != 0) {
           System.out.println("\n\nSolving Global-Local, 3rd step");
           
           if (((GFemModel) step.getAssembler().getModel()).isWithCrackPropagation()) {
             this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
             this.step.setConstantLoad(this.getAssembler().setConstantLoad());
           }
-
-          System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
 
           iterativeStrategy[cont].setStep(step);
           step.setLabel(this.getCurrentStep());
@@ -399,36 +392,28 @@ public class GlobalLocalNonLinear extends EquilibriumPath implements Observer, S
             LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
             step.getAssembler().addLoading(lcomb);
             step.getAssembler().update();
-            this.setCurrentStep(this.getCurrentStep() + 1);
+//            this.setCurrentStep(this.getCurrentStep() + 1);
           }
 
 
-          globalAssembler.update();
+//          globalAssembler.update();
 
-          IVector desl = globalAssembler.getX();
-          IVector forc = globalAssembler.getE();
+          IVector desl = step.getAssembler().getX();
+          IVector forc = step.getAssembler().getE();
           double strainEnergy = (desl.dot(forc)) / 2;
           System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
 
         } else {
-          Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
+          Iterator<LoadCombination> it = this.step.getAssembler().getModel().getLoadCombinationsList().iterator();
           while (it.hasNext()) {
-            globalAssembler.initLoading();
+            step.getAssembler().initLoading();
             System.out.println("Solving for Load Combination " + loadCombination.getLabel());
 
-            globalAssembler.update();
+            step.getAssembler().update();
           }
         }
         
-        
-        
-        
       } while (this.getCurrentStep() <= this.getNumMaxSteps());
-
-      IVector desl = globalAssembler.getXu();
-      IVector forc = globalAssembler.getFp();
-      double strainEnergy = (desl.dot(forc)) / 2;
-      System.out.println("Strain Energy, 1st step = " + strainEnergy + "\n");
 
     } else {
       Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
@@ -440,24 +425,6 @@ public class GlobalLocalNonLinear extends EquilibriumPath implements Observer, S
       }
     }
     // end solve global problem
-    
-    for (int glIter = 0; glIter < this.iterNumber; glIter++) {
-      this.iterNumber = glIter + 1;
-      System.out.println("\n---------------------------------------------");
-      System.out.println("----  Global-Local iteration number " + String.format("%02d", this.iterNumber) + "   ----");
-      System.out.println("---------------------------------------------");
-      
-//      if (this.iterNumber > 1) {
-//        ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
-//        fatherInfo = this.getFatherInfo();
-//        // this.setLocalInGlobal(fatherInfo);
-//        // this.removeLocalInGlobal(fatherInfo);
-//        // this.eraseGFemGlobalDofs();
-//        this.setStepGLForFather(fatherInfo);
-//      }
-
-
-    }
   }
 
   /**
@@ -1037,7 +1004,7 @@ public class GlobalLocalNonLinear extends EquilibriumPath implements Observer, S
     int problemDimension = cN.getNumCol();
     
     // GL cycle number
-    String glCycle = "-" + String.format("%02d", this.iterNumber);
+    String glCycle = "-" + String.format("%02d", this.getCurrentStep());
 
     for (int k = 0; k < this.globalAssembler.getModel().getNumberOfNodes(); k++) {
       for (int m = 0; m < this.globalEnrichedNodes.size(); m++) {
@@ -1120,10 +1087,10 @@ public class GlobalLocalNonLinear extends EquilibriumPath implements Observer, S
     GFemElement e = (GFemElement) globalAssembler.getModel().getElementsList().get(0);
     IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
     int problemDimension = cN.getNumCol();
-    listOfElement = new ArrayList<GFemElement>();
+//    listOfElement = new ArrayList<GFemElement>();
     
     // GL cycle number
-    String glCycle = "-" + String.format("%02d", this.iterNumber);
+    String glCycle = "-" + String.format("%02d", this.getCurrentStep());
 
     for (int i = 0; i < this.globalAssembler.getModel().getNumberOfNodes(); i++) {
       for (int j = 0; j < this.globalEnrichedNodes.size(); j++) {
@@ -1322,25 +1289,25 @@ public class GlobalLocalNonLinear extends EquilibriumPath implements Observer, S
             currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
           }
 
-          if (listOfElement.size() == 0) {
-            listOfElement.add(auxElemGlobal);
-          } else {
-            for (int k = 0; k < listOfElement.size(); k++) {
-              if (!listOfElement.get(k).getLabel().equals(auxElemGlobal.getLabel())) {
-                listOfElement.add(auxElemGlobal);
-              }
-            }
-          }
+//          if (listOfElement.size() == 0) {
+//            listOfElement.add(auxElemGlobal);
+//          } else {
+//            for (int k = 0; k < listOfElement.size(); k++) {
+//              if (!listOfElement.get(k).getLabel().equals(auxElemGlobal.getLabel())) {
+//                listOfElement.add(auxElemGlobal);
+//              }
+//            }
+//          }
         }
       }
     }
-    for (int k = 0; k < listOfElement.size(); k++) {
-      System.out.println(listOfElement.get(k).getLabel());
-      for (int l = 0; l < listOfElement.get(k).getStateVariables().length; l++) {
-        System.out.print(listOfElement.get(k).getStateVariables()[l] + " ");
-      }
-      System.out.println("\n");
-    }
+//    for (int k = 0; k < listOfElement.size(); k++) {
+//      System.out.println(listOfElement.get(k).getLabel());
+//      for (int l = 0; l < listOfElement.get(k).getStateVariables().length; l++) {
+//        System.out.print(listOfElement.get(k).getStateVariables()[l] + " ");
+//      }
+//      System.out.println("\n");
+//    }
   }
 
   @SuppressWarnings("unchecked")
@@ -1510,7 +1477,7 @@ public class GlobalLocalNonLinear extends EquilibriumPath implements Observer, S
           // removendo o primeiro elemento da lista - sobra s� os elementos
           // filhos
           fatherInfo.get(j).remove(0);
-          if (this.iterNumber == 1) {
+          if (this.getCurrentStep() == 1) {
             ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
           
             //

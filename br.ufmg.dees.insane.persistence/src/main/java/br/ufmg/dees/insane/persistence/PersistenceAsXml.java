@@ -1233,11 +1233,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim()
             .equals("StandardNewtonRaphsonMls")) {
           step = new StandardNewtonRaphsonMls();
-          // } else if ((stepElement.getAttributeValue(new QName(null,
-          // "class"))).trim().equals("LEFMcrackPropagationStep")) {
-          // step = new LEFMcrackPropagationStep();
-          // ((LEFMcrackPropagationStep) step).setStressMethod(stressMethod);
-          // ((LEFMcrackPropagationStep) step).setInteracIntegral(interacInteg);
         } else {
           throw new Exception("Invalid Step Class");
         }
@@ -1307,11 +1302,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         } else {
           step.setLoadFactorMultiplier(1.0);
         }
-
-        // if ((solElement.getAttributeValue(new QName(null,
-        // "class"))).trim().equals("LEFMcrackPropagationEquilibriumPath")) {
-        // ((LEFMcrackPropagationEquilibriumPath) solution).setStep(step);
-        // } else {
         
         if (solution instanceof StaticEquilibriumPath) {
           ((StaticEquilibriumPath) solution).setStep(step);
@@ -1433,12 +1423,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         for (int i = 0; i < isList.size(); i++) {
           isVector[i] = isList.get(i);
         }
-
-        // if ((solElement.getAttributeValue(new QName(null,
-        // "class"))).trim().equals("LEFMcrackPropagationEquilibriumPath")) {
-        // ((LEFMcrackPropagationEquilibriumPath)
-        // solution).setIterativeStrategy(isVector);
-        // } else {
         
         if (solution instanceof StaticEquilibriumPath) {
           ((StaticEquilibriumPath) solution).setIterativeStrategy(isVector);
@@ -1449,8 +1433,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         // }
       } // end of if (!(iterStragListElement==null)){
       
-      //************************************************************************************
+
+      //**********************************************************************************************
       //Fill step and IterativeStrategy for Local problem, as a part of GlobalLocalNonLinear analysis
+      //**********************************************************************************************
       // Read "<StepLocal ...>"
       stepElement = solElement.getFirstChildWithName(new QName(ns, "StepLocal"));
       if (!(stepElement == null)) {
@@ -1646,8 +1632,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
         ((GlobalLocalNonLinear) solution).setIterativeStrategyLocal(isVector);
       }
-    //End of "Fill step and IterativeStrategy ....
-    //************************************************************************************
+      //End of "Fill step and IterativeStrategy ....
+      //************************************************************************************
 
       // Read "<ReturnMappingAlgorithm ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "ReturnMappingAlgorithm"));
@@ -1970,9 +1956,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           model = new XFemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("GFemModel")) {
           model = new GFemModel();
-          // } else if ((modelElement.getAttributeValue(new QName(null,
-          // "class"))).trim().equals("GFemModelLEFMDiscontinuity")) {
-          // model = new GFemModelLEFMDiscontinuity();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("BemModel")) {
           model = new BemModel();
         } else {
