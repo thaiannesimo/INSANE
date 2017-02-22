@@ -45,10 +45,6 @@ import java.util.Observer;
 public abstract class Solution extends Observable {
 
   private int solverType;
-  private int GlobalSolverType;
-  private int LocalSolverType;
-  private int GlobalLocalSolverType;
-  private int GlobalLocalIterations;
 
   /**
    * Solves the discretized equation Ax" + Bx' + Cx = R - F.
