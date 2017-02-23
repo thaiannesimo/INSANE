@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricScni;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.xfemmodel.xfemproblemdriver.CohesiveCrackProblemDriver;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -46,7 +47,7 @@ import java.util.ArrayList;
  * A class defining a problem driver. AX" + BX' + CX = R - F
  *
  * @author Luciana Camara, Roque Pitangueira, Flavio Fonseca
- * @since May 2005
+ * @since May 2005, last modified february 2017
  */
 public abstract class ProblemDriver implements Serializable {
 
@@ -62,6 +63,7 @@ public abstract class ProblemDriver implements Serializable {
    */
   public abstract String getLabel();
 
+  
   /**
    * Returns the local stiffness.
    * 
@@ -86,6 +88,16 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the A values
    */
   public abstract IMatrix getA(Element e);
+  
+  /**
+   * Mounts the problem equation matrix A.
+   * 
+   * @param sd the support domain for which the matrix will be mounted
+   * @return the matrix with the A values
+   */
+  public IMatrix getA(SupportDomain sd) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's matrix B.
@@ -305,6 +317,7 @@ public abstract class ProblemDriver implements Serializable {
    */
   public abstract IMatrix getTotalC(Element e) throws Exception;
 
+  
   /**
    * A method to obtain a descritive text for the state variable.
    * 
