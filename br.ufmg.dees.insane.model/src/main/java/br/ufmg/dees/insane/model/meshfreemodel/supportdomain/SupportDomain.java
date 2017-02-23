@@ -1,0 +1,208 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
+
+/**
+ * A class representing a support domain (SD) for a meshfree model. A 
+ * SD refers to a specific integration point. The main characteristic 
+ * of a SD is to contain a set of nodes; a node belong to the SD if the 
+ * integration point associated to the SD itself is contained in the 
+ * influence domain of the node. 
+ * 
+ * @author Lapo Gori
+ * @since february 2017
+ *
+ */
+public class SupportDomain implements Serializable {
+  
+  /**
+   * The label of this support domain.
+   */
+  private String label;
+  
+  /**
+   * The nodes contained in this support domain. 
+   */
+  private ArrayList<Node> nodesList = new ArrayList<Node>();
+  
+  /**
+   * The analysis model of this support domain.
+   */
+  private AnalysisModel analysisModel;
+  
+  /**
+   * The global analysis model of this support domain.
+   */
+  private AnalysisModel globalAnalysisModel;
+  
+  /**
+   * The problem driver of this support domain.
+   */
+  private ProblemDriver problemDriver;
+  
+  /**
+   * The constitutive model of this support domain.
+   */
+  private ConstitutiveModel constitutiveModel;
+  
+  /**
+   * The shape function of this support domain.
+   */
+  private MfreeShape shape;
+
+  /**
+   * Returns the label of this support domain.
+   * @return the label
+   */
+  public String getLabel() {
+    return label;
+  }
+
+  /**
+   * Set the label of this support domain.
+   * @param label the label to set
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
+
+  /**
+   * Returns the nodes list of this support domain.
+   * @return the nodesList
+   */
+  public ArrayList<Node> getNodesList() {
+    return nodesList;
+  }
+
+  /**
+   * Set the nodes list of this support domain.
+   * @param nodesList the nodesList to set
+   */
+  public void setNodesList(ArrayList<Node> nodesList) {
+    this.nodesList = nodesList;
+  }
+  
+  /**
+   * Add a node to the nodes list of this support domain.
+   * @param node the node to be added
+   */
+  public void addNode(Node node) {
+    this.nodesList.add(node);
+  }
+
+  /**
+   * Returns the analysis model of this support domain.
+   * @return the analysisModel
+   */
+  public AnalysisModel getAnalysisModel() {
+    return analysisModel;
+  }
+
+  /**
+   * Set the analysis model of this support domain.
+   * @param analysisModel the analysisModel to set
+   */
+  public void setAnalysisModel(AnalysisModel analysisModel) {
+    this.analysisModel = analysisModel;
+  }
+
+  /**
+   * Returns the global analysis model of this support domain.
+   * @return the globalAnalysisModel
+   */
+  public AnalysisModel getGlobalAnalysisModel() {
+    return globalAnalysisModel;
+  }
+
+  /**
+   * Set the global analysis model of this support domain.
+   * @param globalAnalysisModel the globalAnalysisModel to set
+   */
+  public void setGlobalAnalysisModel(AnalysisModel globalAnalysisModel) {
+    this.globalAnalysisModel = globalAnalysisModel;
+  }
+
+  /**
+   * Returns the problem driver of this support domain.
+   * @return the problemDriver
+   */
+  public ProblemDriver getProblemDriver() {
+    return problemDriver;
+  }
+
+  /**
+   * Set the problem driver of this support domain.
+   * @param problemDriver the problemDriver to set
+   */
+  public void setProblemDriver(ProblemDriver problemDriver) {
+    this.problemDriver = problemDriver;
+  }
+
+  /**
+   * Returns the constitutive model of this support domain.
+   * @return the constitutiveModel
+   */
+  public ConstitutiveModel getConstitutiveModel() {
+    return constitutiveModel;
+  }
+
+  /**
+   * Set the problem driver of this support domain.
+   * @param constitutiveModel the constitutiveModel to set
+   */
+  public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
+    this.constitutiveModel = constitutiveModel;
+  }
+
+  /**
+   * Returns the shape function of this support domain.
+   * @return the shape
+   */
+  public MfreeShape getShape() {
+    return shape;
+  }
+
+  /**
+   * Set the shape function of this support domain.
+   * @param shape the shape to set
+   */
+  public void setShape(MfreeShape shape) {
+    this.shape = shape;
+  }
+  
+  
+
+}
