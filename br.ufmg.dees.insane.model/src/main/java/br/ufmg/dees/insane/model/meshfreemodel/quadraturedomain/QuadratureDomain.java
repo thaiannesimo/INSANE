@@ -33,7 +33,8 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 
 /**
  * A class representing a quadrature (or integration) domain 
- * for a meshfree model. 
+ * for a meshfree model. The main characteristic of a quadrature 
+ * domain is to contain a set of integration points. 
  * 
  * @author Lapo Gori
  * @since february 2017
