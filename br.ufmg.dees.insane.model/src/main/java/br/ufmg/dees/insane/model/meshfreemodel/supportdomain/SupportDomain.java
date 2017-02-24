@@ -31,9 +31,11 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * A class representing a support domain (SD) for a meshfree model. A 
@@ -52,6 +54,11 @@ public class SupportDomain implements Serializable {
    * The label of this support domain.
    */
   private String label;
+  
+  /**
+   * The degeneration of this support domain.
+   */
+  private Degeneration degeneration;
   
   /**
    * The nodes contained in this support domain. 
@@ -97,6 +104,22 @@ public class SupportDomain implements Serializable {
    */
   public void setLabel(String label) {
     this.label = label;
+  }
+
+  /**
+   * Returns the degeneration of this support domain.
+   * @return the degeneration
+   */
+  public Degeneration getDegeneration() {
+    return degeneration;
+  }
+
+  /**
+   * Set the degeneration of this support domain.
+   * @param degeneration the degeneration to set
+   */
+  public void setDegeneration(Degeneration degeneration) {
+    this.degeneration = degeneration;
   }
 
   /**
@@ -201,6 +224,24 @@ public class SupportDomain implements Serializable {
    */
   public void setShape(MfreeShape shape) {
     this.shape = shape;
+  }
+
+  /**
+   * Returns the number of degrees of freedom of this support domain.
+   * @return the number of degrees of freedom
+   */
+  public int getNumberOfDegreesOfFreedom() {
+    return this.getAnalysisModel().getNumberOfDOF(this.getNodesList().size());
+  }
+
+  /**
+   * Returns the stiffness matrix of this support domain in the 
+   * global coordinates system.
+   * @return the stiffness matrix of this support domain in the global coordinates system
+   * @throws Exception an exception can be thrown
+   */
+  public IMatrix getC() throws Exception {
+    return this.getProblemDriver().getC(this);
   }
   
   

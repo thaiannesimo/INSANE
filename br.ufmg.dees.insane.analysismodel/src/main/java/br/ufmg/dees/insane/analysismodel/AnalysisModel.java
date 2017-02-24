@@ -87,6 +87,8 @@ public abstract class AnalysisModel implements Serializable {
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     throw new UnsupportedOperationException("Operation not supported");
   }
+  
+  
 
   /**
    * Mounts the matrix of the material properties for the analysis model type.

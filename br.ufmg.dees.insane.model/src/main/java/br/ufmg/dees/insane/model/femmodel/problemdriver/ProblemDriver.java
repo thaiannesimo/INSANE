@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricScni;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.QuadratureDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.xfemmodel.xfemproblemdriver.CohesiveCrackProblemDriver;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -106,6 +107,16 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the B values
    */
   public abstract IMatrix getB(Element e);
+  
+  /**
+   * Mounts the problem equation matrix B.
+   * 
+   * @param sd the support domain for which the matrix will be mounted
+   * @return the matrix with the B values
+   */
+  public IMatrix getB(SupportDomain sd) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's matrix C.
@@ -115,6 +126,18 @@ public abstract class ProblemDriver implements Serializable {
    * @throws Exception An Exception can be thrown
    */
   public abstract IMatrix getC(Element e) throws Exception;
+  
+  /**
+   * Mounts the problem equation matrix C.
+   * 
+   * @param sd the support domain for which the matrix will be mounted
+   * @param qd the quadrature domain containing the integration point associated to sd
+   * @return the matrix with the C values
+   * @throws Exception 
+   */
+  public IMatrix getC(SupportDomain sd, QuadratureDomain qd) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's matrix R.
@@ -123,6 +146,16 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the R values
    */
   public abstract IVector getE(Element e);
+  
+  /**
+   * Mounts the problem equation vector R.
+   * 
+   * @param sd the support domain for which the vector will be mounted
+   * @return the vector with the R values
+   */
+  public IVector getE(SupportDomain sd) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's matrix F.
@@ -132,6 +165,16 @@ public abstract class ProblemDriver implements Serializable {
    * @throws Exception An Exception can be thrown
    */
   public abstract IVector getF(Element e) throws Exception;
+  
+  /**
+   * Mounts the problem equation vector F.
+   * 
+   * @param sd the support domain for which the vector will be mounted
+   * @return the vector with the F values
+   */
+  public IVector getF(SupportDomain sd) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's force vector R (force restraints' vector for
