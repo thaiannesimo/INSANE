@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.QuadratureDomain;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -89,6 +90,12 @@ public class SupportDomain implements Serializable {
    * The shape function of this support domain.
    */
   private MfreeShape shape;
+
+  /**
+   * The quadrature domain which this support domain is 
+   * associated to.
+   */
+  private QuadratureDomain quadratureDomain;
 
   /**
    * Returns the label of this support domain.
@@ -227,6 +234,23 @@ public class SupportDomain implements Serializable {
   }
 
   /**
+   * Returns the quadrature domain which this support domain 
+   * is associated to.
+   * @return the quadratureDomain
+   */
+  public QuadratureDomain getQuadratureDomain() {
+    return quadratureDomain;
+  }
+
+  /**
+   * Set the quadrature domain which this support domain is assocaited to.
+   * @param quadratureDomain the quadratureDomain to set
+   */
+  public void setQuadratureDomain(QuadratureDomain quadratureDomain) {
+    this.quadratureDomain = quadratureDomain;
+  }
+
+  /**
    * Returns the number of degrees of freedom of this support domain.
    * @return the number of degrees of freedom
    */
@@ -241,7 +265,7 @@ public class SupportDomain implements Serializable {
    * @throws Exception an exception can be thrown
    */
   public IMatrix getC() throws Exception {
-    return this.getProblemDriver().getC(this);
+    return this.getProblemDriver().getC(this, this.quadratureDomain);
   }
   
   
