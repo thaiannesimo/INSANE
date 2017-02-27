@@ -30,6 +30,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * A class representing a quadrature (or integration) domain 
@@ -165,6 +166,39 @@ public abstract class QuadratureDomain implements Serializable {
    */
   public void setIntegrationOrder(int[] integrationOrder) {
     this.integrationOrder = integrationOrder;
+  }
+  
+  /**
+   * Returns the Jacobian of the transformation of 
+   * this quadrature domain.
+   * @return the Jacobian
+   */
+  public abstract double getJacobianTransformation();
+  
+  /**
+   * Returns the integration factor associated to the coordinate system. 
+   * The default value is 1.0; in case of area coordinates for triangular 
+   * domains it will be 1/2,  while for volume coordinates in tetrahedral 
+   * domains it will be 1/6.
+   * @return the integration factor associated to the coordinates system
+   */
+  public double getCoordIntegrationFactor() {
+    return 1.0;
+  }
+
+  public IMatrix getLocalCartesianVerticesCoordsMatrix() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /**
+   * Returns the cartesian coordinates of the vertices of this quadrature 
+   * domain, evaluated in the global coordinates system of the model.
+   * @return the cartesian coordinates of the vertices of this quadrature domain
+   */
+  public IMatrix getGlobalCartesianVerticesCoordsMatrix() {
+    // TODO Auto-generated method stub
+    return null;
   }
 
 }
