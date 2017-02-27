@@ -91,15 +91,16 @@ public class MeshfreeSolidMechProbDriver extends SolidMech {
     
     //The nodal cartesian coordinates of the support domain
     //TODO
-    IMatrix cartesianNodalCoordsMatrix = sd.getLocalCartesianNodalCoordsMatrix();;
+//    IMatrix cartesianNodalCoordsMatrix = qd.getLocalCartesianNodalCoordsMatrix();
+    IMatrix cartesianVerticesCoordsMatrix = qd.getGlobalCartesianVerticesCoordsMatrix();
     
     //The transformation matrix of the support domain between local and global axes
     //TODO
-    IMatrix matrixT = sd.getAnalysisModel().getTransformationMatrix(derivedShapeFunctions, cartesianNodalCoordsMatrix);
+    IMatrix matrixT = sd.getAnalysisModel().getTransformationMatrix(derivedShapeFunctions, cartesianVerticesCoordsMatrix);
     
     //The internal variables operator
     IMatrix matrixB = sd.getAnalysisModel().getInternalVariablesOperator(derivedShapeFunctions, 
-        secondDerivedShapeFunctions, shapeFunctions, cartesianNodalCoordsMatrix);
+        secondDerivedShapeFunctions, shapeFunctions);
     //Modify the matrix B with proper material parameters, if necessary
     matrixB = sd.getDegeneration().internalVariableOperatorModifier(matrixB);
     matrixB.mul(matrixT);
@@ -115,26 +116,21 @@ public class MeshfreeSolidMechProbDriver extends SolidMech {
      * The integration factor, depending on the geometrical properties of the degeneration 
      * (e.g., the thickness of a plane model).
      */
-    double intFactor = sd.getAnalysisModel().getIntegrationFactor(shapeFunctions, cartesianNodalCoordsMatrix,
+    double intFactor = sd.getAnalysisModel().getIntegrationFactor(shapeFunctions, cartesianVerticesCoordsMatrix,
         sd.getDegeneration().getGeometricProperties());
     
     //The integration weight of the degeneration associated to the support domain
     double weight = sd.getDegeneration().getRepresentation().getWeight();
     
-    /*
-     * Lo Jacobiano e l'altro coefficiente di integrazione, che dipendono entrambi 
-     * dalla cella di integrazione, potrebbero essere spostati al livello 
-     * superiore dentro l'Assembler?
-     */
-    
     //The Jacobian of transformation of the quadrature cell
-    double jac = sd.getAnalysisModel().getJacobianTransformation(derivedShapeFunctions, cartesianNodalCoordsMatrix);
+//    double jac = sd.getAnalysisModel().getJacobianTransformation(derivedShapeFunctions, cartesianNodalCoordsMatrix);
+    double jac = qd.getJacobianTransformation();
     /*
      * The integration factor associated to the kind of integration cell. 
      * Is different from one only for triangular (1/2) and tetrahedral (1/6)
      * cells (i.e., the ones that use area or volume coordinates)?
      */
-    double coeff = sd.getElmCoefficient();
+    double coeff = qd.getCoordIntegrationFactor();
     
     stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
     
@@ -157,231 +153,6 @@ public class MeshfreeSolidMechProbDriver extends SolidMech {
   public IVector getF(SupportDomain sd) {
     // TODO Auto-generated method stub
     return super.getF(sd);
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getA(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IMatrix getA(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getB(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IMatrix getB(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getC(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IMatrix getC(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getE(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IVector getE(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getF(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IVector getF(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getRpm(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IVector getRpm(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getRNm(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IVector getRNm(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getIncrementalRNmComplementary(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IVector getIncrementalRNmComplementary(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getTotalRNmComplementary(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IVector getTotalRNmComplementary(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getRNmComplementary(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IVector getRNmComplementary(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getRpmCauchy(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IVector getRpmCauchy(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getQlm(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IVector getQlm(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getCpm(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IMatrix getCpm(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getCnm(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IMatrix getCnm(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getIncrementalCnm(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IMatrix getIncrementalCnm(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getTotalCnm(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IMatrix getTotalCnm(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getCpn(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IMatrix getCpn(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getCpmCauchy(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IMatrix getCpmCauchy(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getGlm(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IMatrix getGlm(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getIncrementalA(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IMatrix getIncrementalA(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getIncrementalB(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IMatrix getIncrementalB(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getIncrementalC(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IMatrix getIncrementalC(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getTotalA(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IMatrix getTotalA(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getTotalB(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IMatrix getTotalB(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getTotalC(br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public IMatrix getTotalC(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
   }
 
   /* (non-Javadoc)
