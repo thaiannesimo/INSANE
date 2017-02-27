@@ -88,7 +88,9 @@ public abstract class ProblemDriver implements Serializable {
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the A values
    */
-  public abstract IMatrix getA(Element e);
+  public IMatrix getA(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
   
   /**
    * Mounts the problem equation matrix A.
@@ -106,7 +108,9 @@ public abstract class ProblemDriver implements Serializable {
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the B values
    */
-  public abstract IMatrix getB(Element e);
+  public IMatrix getB(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
   
   /**
    * Mounts the problem equation matrix B.
@@ -125,7 +129,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the C values
    * @throws Exception An Exception can be thrown
    */
-  public abstract IMatrix getC(Element e) throws Exception;
+  public IMatrix getC(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
   
   /**
    * Mounts the problem equation matrix C.
@@ -145,7 +151,9 @@ public abstract class ProblemDriver implements Serializable {
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the R values
    */
-  public abstract IVector getE(Element e);
+  public IVector getE(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
   
   /**
    * Mounts the problem equation vector R.
@@ -164,7 +172,9 @@ public abstract class ProblemDriver implements Serializable {
    * @param e The element for which the matrix will be mounted
    * @throws Exception An Exception can be thrown
    */
-  public abstract IVector getF(Element e) throws Exception;
+  public IVector getF(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
   
   /**
    * Mounts the problem equation vector F.
@@ -183,7 +193,9 @@ public abstract class ProblemDriver implements Serializable {
    * @param e The element for which the vector will be mounted
    * @return a vector with the R values
    */
-  public abstract IVector getRpm(Element e);
+  public IVector getRpm(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's force vector R (force restraints' vector for
@@ -192,7 +204,9 @@ public abstract class ProblemDriver implements Serializable {
    * @param e The element for which the vector will be mounted
    * @return a vector with the R values
    */
-  public abstract IVector getRNm(Element e);
+  public IVector getRNm(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's incremental form of the complementary force
@@ -202,7 +216,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a vector with the R values
    * @throws Exception
    */
-  public abstract IVector getIncrementalRNmComplementary(Element e) throws Exception;
+  public IVector getIncrementalRNmComplementary(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's incremental form of the complementary force
@@ -212,7 +228,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a vector with the R values
    * @throws Exception
    */
-  public abstract IVector getTotalRNmComplementary(Element e) throws Exception;
+  public IVector getTotalRNmComplementary(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's complementary force vector R (force
@@ -222,7 +240,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a vector with the R values
    * @throws Exception
    */
-  public abstract IVector getRNmComplementary(Element e) throws Exception;
+  public IVector getRNmComplementary(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's vector R (restraints' vector for penalty
@@ -231,7 +251,9 @@ public abstract class ProblemDriver implements Serializable {
    * @param e The element for which the vector will be mounted
    * @return a vector with the R values
    */
-  public abstract IVector getRpmCauchy(Element e);
+  public IVector getRpmCauchy(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's vector force Q (restraints' vector for
@@ -240,7 +262,9 @@ public abstract class ProblemDriver implements Serializable {
    * @param e The element for which the vector will be mounted
    * @return a vector with the Q values
    */
-  public abstract IVector getQlm(Element e);
+  public IVector getQlm(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's matrix Cpm (restraints' matrix for Penalty
@@ -250,7 +274,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the Cpm values
    * @throws Exception exception for this method
    */
-  public abstract IMatrix getCpm(Element e) throws Exception;
+  public IMatrix getCpm(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's matrix Nt.(n.C.B) (restraints' matrix for
@@ -260,7 +286,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the CNm values
    * @throws Exception exception for this method
    */
-  public abstract IMatrix getCnm(Element e) throws Exception;
+  public IMatrix getCnm(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's incremental matrix Cnm from Nitsche's method.
@@ -269,7 +297,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the Cnm values
    * @throws Exception An Exception can be thrown
    */
-  public abstract IMatrix getIncrementalCnm(Element e) throws Exception;
+  public IMatrix getIncrementalCnm(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's total matrix C from Nitsche's method.
@@ -278,7 +308,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the Cnm values
    * @throws Exception An Exception can be thrown
    */
-  public abstract IMatrix getTotalCnm(Element e) throws Exception;
+  public IMatrix getTotalCnm(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's matrix beta.Nt.N (restraints' matrix for
@@ -288,7 +320,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the NtN values
    * @throws Exception exception for this method
    */
-  public abstract IMatrix getCpn(Element e) throws Exception;
+  public IMatrix getCpn(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's matrix C (restraints' matrix for Penalty
@@ -298,7 +332,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the C values
    * @throws Exception exception for this method
    */
-  public abstract IMatrix getCpmCauchy(Element e) throws Exception;
+  public IMatrix getCpmCauchy(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's matrix Glm (restraints' matrix G for Lagrange
@@ -308,7 +344,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the Glm values
    * @throws Exception exception for this method
    */
-  public abstract IMatrix getGlm(Element e) throws Exception;
+  public IMatrix getGlm(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's incremental matrix A.
@@ -316,7 +354,9 @@ public abstract class ProblemDriver implements Serializable {
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the A values
    */
-  public abstract IMatrix getIncrementalA(Element e);
+  public IMatrix getIncrementalA(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's incremental matrix B.
@@ -324,7 +364,9 @@ public abstract class ProblemDriver implements Serializable {
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the B values
    */
-  public abstract IMatrix getIncrementalB(Element e);
+  public IMatrix getIncrementalB(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's incremental matrix C.
@@ -333,7 +375,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the C values
    * @throws Exception An Exception can be thrown
    */
-  public abstract IMatrix getIncrementalC(Element e) throws Exception;
+  public IMatrix getIncrementalC(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's total matrix A.
@@ -341,7 +385,9 @@ public abstract class ProblemDriver implements Serializable {
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the A values
    */
-  public abstract IMatrix getTotalA(Element e);
+  public IMatrix getTotalA(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's total matrix B.
@@ -349,7 +395,9 @@ public abstract class ProblemDriver implements Serializable {
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the B values
    */
-  public abstract IMatrix getTotalB(Element e);
+  public IMatrix getTotalB(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's total matrix C.
@@ -358,7 +406,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the C values
    * @throws Exception An Exception can be thrown
    */
-  public abstract IMatrix getTotalC(Element e) throws Exception;
+  public IMatrix getTotalC(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   
   /**
