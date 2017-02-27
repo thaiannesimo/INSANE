@@ -192,8 +192,7 @@ public abstract class QuadratureDomain implements Serializable {
    * @return the cartesian local coordinates of the vertices of this quadrature domain
    */
   public IMatrix getLocalCartesianVerticesCoordsMatrix() {
-    // TODO Auto-generated method stub
-    return null;
+    throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
@@ -202,8 +201,7 @@ public abstract class QuadratureDomain implements Serializable {
    * @return the cartesian coordinates of the vertices of this quadrature domain
    */
   public IMatrix getGlobalCartesianVerticesCoordsMatrix() {
-    // TODO Auto-generated method stub
-    return null;
+    throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
@@ -211,9 +209,6 @@ public abstract class QuadratureDomain implements Serializable {
    * and global coordinates systems.
    * @return the transformation matrix of this quadrature domain
    */
-  public IMatrix getTransformationMatrix() {
-    // TODO Auto-generated method stub
-    return null;
-  }
+  public abstract IMatrix getTransformationMatrix();
 
 }
