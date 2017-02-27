@@ -186,6 +186,11 @@ public abstract class QuadratureDomain implements Serializable {
     return 1.0;
   }
 
+  /**
+   * Returns the cartesian coordinates of the vertices of this quadrature 
+   * domain, evaluated in the local coordinates system of the quadrature domain.
+   * @return the cartesian local coordinates of the vertices of this quadrature domain
+   */
   public IMatrix getLocalCartesianVerticesCoordsMatrix() {
     // TODO Auto-generated method stub
     return null;
@@ -197,6 +202,16 @@ public abstract class QuadratureDomain implements Serializable {
    * @return the cartesian coordinates of the vertices of this quadrature domain
    */
   public IMatrix getGlobalCartesianVerticesCoordsMatrix() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /**
+   * Return the transformation matrix of this quadrature domain, between local 
+   * and global coordinates systems.
+   * @return the transformation matrix of this quadrature domain
+   */
+  public IMatrix getTransformationMatrix() {
     // TODO Auto-generated method stub
     return null;
   }

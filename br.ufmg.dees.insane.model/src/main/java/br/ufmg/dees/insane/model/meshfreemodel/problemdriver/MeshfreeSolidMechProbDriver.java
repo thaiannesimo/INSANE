@@ -89,14 +89,14 @@ public class MeshfreeSolidMechProbDriver extends SolidMech {
     IMatrix secondDerivedShapeFunctions = (IMatrix) sd.getDegeneration()
         .getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS_SECOND_DERIVATIVE);
     
-    //The nodal cartesian coordinates of the support domain
-    //TODO
-//    IMatrix cartesianNodalCoordsMatrix = qd.getLocalCartesianNodalCoordsMatrix();
-    IMatrix cartesianVerticesCoordsMatrix = qd.getGlobalCartesianVerticesCoordsMatrix();
-    
-    //The transformation matrix of the support domain between local and global axes
-    //TODO
-    IMatrix matrixT = sd.getAnalysisModel().getTransformationMatrix(derivedShapeFunctions, cartesianVerticesCoordsMatrix);
+    /*
+     * The transformation matrix of the quadrature domain between local and global axes. 
+     * For meshfree models such matrix can be asked directly to the quadrature domain. 
+     * The QD can eventually call a method in the AnalysisModel; however, the QD already 
+     * contains the informations on the geometry of the domain and its parametrization, 
+     * that have not to be calculated in the problem driver.
+     */
+    IMatrix matrixT = qd.getTransformationMatrix();
     
     //The internal variables operator
     IMatrix matrixB = sd.getAnalysisModel().getInternalVariablesOperator(derivedShapeFunctions, 
@@ -114,16 +114,15 @@ public class MeshfreeSolidMechProbDriver extends SolidMech {
     
     /*
      * The integration factor, depending on the geometrical properties of the degeneration 
-     * (e.g., the thickness of a plane model).
+     * and on the analysis model (e.g., the thickness of a plane model).
      */
-    double intFactor = sd.getAnalysisModel().getIntegrationFactor(shapeFunctions, cartesianVerticesCoordsMatrix,
-        sd.getDegeneration().getGeometricProperties());
+    //TODO Only the axisymmetric models use the nodes/vertices coordinates
+    double intFactor = sd.getAnalysisModel().getIntegrationFactor(sd.getDegeneration().getGeometricProperties());
     
     //The integration weight of the degeneration associated to the support domain
     double weight = sd.getDegeneration().getRepresentation().getWeight();
     
     //The Jacobian of transformation of the quadrature cell
-//    double jac = sd.getAnalysisModel().getJacobianTransformation(derivedShapeFunctions, cartesianNodalCoordsMatrix);
     double jac = qd.getJacobianTransformation();
     /*
      * The integration factor associated to the kind of integration cell. 

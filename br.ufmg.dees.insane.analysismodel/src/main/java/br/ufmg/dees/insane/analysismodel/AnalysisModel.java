@@ -376,6 +376,16 @@ public abstract class AnalysisModel implements Serializable {
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     throw new UnsupportedOperationException("Operation not supported");
   }
+  
+  /**
+   * Returns the integration factor according to analysis model type.
+   * 
+   * @param gps The GeometricProperties of Degeneration
+   * @return The integration factor according to analysis model type
+   */
+  public double getIntegrationFactor(GeometricProperties gps) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Returns the jacobian transformation according to analysis model type.
@@ -1523,6 +1533,8 @@ public abstract class AnalysisModel implements Serializable {
   public Tensor getSkewDeviatoricProjector() {
     throw new UnsupportedOperationException("Operation not supported");
   }
+
+  
 
   
 
