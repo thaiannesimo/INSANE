@@ -67,76 +67,7 @@ public class GFemElement extends ParametricElement {
 
   private static final long serialVersionUID = 1L;
 
-  /**
-   * The key talking for do values interpolation (load, restraints, ...) from
-   * element shape function.
-   */
-  public static final String VALUES_INTERPOLATION_FROM_ELEMENT = "VALUES_INTERPOLATION_FROM_ELEMENT";
-
-  /**
-   * The key informing who is the global element from local element.
-   */
-  public static final String GLOBAL_ELEMENT = "GLOBAL_ELEMENT";
-
-  /**
-   * The key informing who are the local element from global element.
-   */
-  public static final String LOCAL_ELEMENTS = "LOCAL_ELEMENTS";
-
-  /**
-   * The key informing how boundary from global element will transfer to local
-   * element. 0->don't transfer any information 1->transfer original Dirichlet
-   * boundary 2->transfer original Neumann boundary 3->transfer Dirichlet global
-   * answer 4->transfer Neumann global answer 5->transfer Dirichlet and Neumann
-   * global answer
-   */
-  public static final String BOUNDARY_INFORMATION = "BOUNDARY_INFORMATION";
-
-  /**
-   * The key informing in which step the element is been analysed. step
-   * 1-->global analysis step 2-->local analysis step 3-->global analysis using
-   * local enrichment
-   */
-  public static final String STEP_GL = "STEP_GL";
-
-  /**
-   * The key informing what is the local name that the element is inside.
-   * null-->global element (no information about local) something-->the name of
-   * the local model (which was informed in input file)
-   */
-  public static final String LOCAL_NAME = "LOCAL_NAME";
-
-  /**
-   * The key informing what local elements are twins with the slave local
-   * element. null-->global element (no information about local)
-   * something-->twins elements
-   */
-  public static final String LOCAL_TWINS = "LOCAL_TWINS";
-
   private String discontinuityType;
-
-  /**
-   * The key informing who is the global element from local element.
-   */
-  public static final String SUB_GLOBAL_ELEMENT = "SUB_GLOBAL_ELEMENT";
-
-  /**
-   * The key informing who are the sub-local element from local element.
-   */
-  public static final String SUB_LOCAL_ELEMENTS = "SUB_LOCAL_ELEMENTS";
-
-  /**
-   * The key informing in which step the element is been analysed. step
-   * 2-->Sub-local analysis step 3-->local analysis using sub-local enrichment
-   */
-  public static final String STEP_GL_SUB = "STEP_GL_SUB";
-
-  /**
-   * The key informing what is the subLocal name that the element is inside.
-   * null-->local element (no information about subLocal) something-->the name
-   * of the subLocal model (which was informed in input file)
-   */
-  public static final String SUB_LOCAL_NAME = "SUB_LOCAL_NAME";
 
   /**
    * Return the Internal Variables in a provided point.
