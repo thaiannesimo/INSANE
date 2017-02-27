@@ -1558,7 +1558,7 @@ public class HpCloudParametric extends SolidMech {
   protected IVector getN(Element e) {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
     // AnalysisModel globalAnalysisModel = ((HpCloudMfreeCell)
-    // e).getParametricElm().getGlobalAnalysisModel();
+   //  e).getParametricElm().getGlobalAnalysisModel();
     // AnalysisModel boundaryElementAnalysisModel = ((HpCloudMfreeCell)
     // e).getParametricElm().getAnalysisModel();
     AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
@@ -1572,7 +1572,7 @@ public class HpCloudParametric extends SolidMech {
     IMatrix prescribedT = new IMatrix(nod, d);
     for (int dir = 0; dir < d; ++dir) {
       for (int node = 0; node < nod; ++node) {
-        // Node n = e.getParametricElm().getNode(node).getNode();
+     //    Node n = e.getParametricElm().getNode(node).getNode();
         Node n = e.getNode(node).getNode();
         prescribedT.addElement(node, dir, n.getNodeValues(Node.PRE_DUAL_VARIABLE).getDoublePointValue(dir));
       }
