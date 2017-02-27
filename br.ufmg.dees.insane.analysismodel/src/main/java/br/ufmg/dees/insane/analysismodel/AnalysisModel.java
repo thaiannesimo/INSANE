@@ -68,10 +68,27 @@ public abstract class AnalysisModel implements Serializable {
    * @param n The vector containing shape functions in natural coordinates.
    * @param c The matrix containing nodal coordinates in cartesian system.
    * @return The matrix representing the transformation between internal
-   *         variable and state variable (B)
+   *         variable and state variable (usually indicated as B)
    */
   public abstract IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
 
+  /**
+   * Returns the Internal Variable Operator matrix related to analysis model
+   * type (Ex: matrix B).
+   * 
+   * @param derivedShapeFunctions the matrix containing the local (or global, in case of 
+   *        meshfree models) derivatives of the shape functions
+   * @param secondDerivedShapeFunctions the matrix containing the local (or global, in case 
+   *        of meshfree models) second derivatives of the shape functions
+   * @param shapeFunctions the vector containing the shape functions
+   * @return the matrix representing the transformation between internal variables and state 
+   *         variables (usually indicated as B)
+   */
+  public IMatrix getInternalVariablesOperator(IMatrix derivedShapeFunctions, IMatrix secondDerivedShapeFunctions,
+      IVector shapeFunctions) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
   /**
    * Returns the Internal Variable operator matrix related to analysis model
    * type.
@@ -82,7 +99,7 @@ public abstract class AnalysisModel implements Serializable {
    * @param c The matrix containing nodal coordinates.
    * @param u The vector containing the nodal state variables
    * @return The matrix representing the transformation between internal
-   *         variable and state variable (B)
+   *         variable and state variable (usually indicated as B)
    */
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     throw new UnsupportedOperationException("Operation not supported");
@@ -1506,5 +1523,7 @@ public abstract class AnalysisModel implements Serializable {
   public Tensor getSkewDeviatoricProjector() {
     throw new UnsupportedOperationException("Operation not supported");
   }
+
+  
 
 }
