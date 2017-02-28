@@ -324,51 +324,51 @@ public class HpCloudModel extends MfreeModel {
       // this.getMfreeNode(elem.getIncidence().get(ie).getLabel()).addElement(elem);
       // }
 
-//      // Sets the list of coupling elements to this cell
-//      if (getGlobalAnalysisModel().getDominion() == 2) {
-//        if (cell instanceof HpQuadrilateralCell) {
-//          ((HpQuadrilateralCell) cell).setCouplingElementsList(getElementsList());
-//        } else if (cell instanceof QuadrilateralCell) {
-//          ((QuadrilateralCell) cell).setCouplingElementsList(getElementsList());
-//        } else if (cell instanceof TriangularCell) {
-//          ((TriangularCell) cell).setCouplingElementsList(getElementsList());
-//        }
-//      } else {
-//        ((HexahedralCell) cell).setCouplingElementsList(getElementsList());
-//      }
-//      // Instead, finds which coupling element is associated to this cell
-//      j = getElementsList().listIterator();
-//      boolean foundElement;
-//
-//      if (count <= getElementsList().size() && getElementsList().size() > 0) {
-//        do {
-//          Element couplingElement = j.next();
-//          ArrayList<ElementNode> incidence = couplingElement.getIncidence();
-//          foundElement = true;
-//          int cellNumNodes = cell.getIncidence().size();
-//          int index = incidence.size() / cellNumNodes;
-//          for (int ie = 0; ie < cellNumNodes; ie++) {
-//            foundElement = foundElement && (incidence.get(index * ie).getNode().getLabel()
-//                .equalsIgnoreCase(cell.getIncidence().get(ie).getNode().getLabel()));
-//          }
-//          if (foundElement) {
-//            if (getGlobalAnalysisModel().getDominion() == 2) {
-//              if (cell instanceof QuadrilateralCell) {
-//                ((QuadrilateralCell) cell).setCouplingElement(couplingElement);
-//              } else if (cell instanceof TriangularCell) {
-//                ((TriangularCell) cell).setCouplingElement(couplingElement);
-//              }
-//            } else {
-//              ((HexahedralCell) cell).setCouplingElement(couplingElement);
-//            }
-//            count++;
-//            // System.out.println("Coupling element " + ((QuadrilateralCell)
-//            // cell).getCouplingElement().getLabel() + " belongs to cell " +
-//            // cell.getLabel());
-//          } // endif
-//        } while (j.hasNext() && !foundElement);
-//      }
-      // cell.init();
+      // Sets the list of coupling elements to this cell
+      if (getGlobalAnalysisModel().getDominion() == 2) {
+        if (cell instanceof HpQuadrilateralCell) {
+          ((HpQuadrilateralCell) cell).setCouplingElementsList(getElementsList());
+        } else if (cell instanceof QuadrilateralCell) {
+          ((QuadrilateralCell) cell).setCouplingElementsList(getElementsList());
+        } else if (cell instanceof TriangularCell) {
+          ((TriangularCell) cell).setCouplingElementsList(getElementsList());
+        }
+      } else {
+        ((HexahedralCell) cell).setCouplingElementsList(getElementsList());
+      }
+      // Instead, finds which coupling element is associated to this cell
+      j = getElementsList().listIterator();
+      boolean foundElement;
+
+      if (count <= getElementsList().size() && getElementsList().size() > 0) {
+        do {
+          Element couplingElement = j.next();
+          ArrayList<ElementNode> incidence = couplingElement.getIncidence();
+          foundElement = true;
+          int cellNumNodes = cell.getIncidence().size();
+          int index = incidence.size() / cellNumNodes;
+          for (int ie = 0; ie < cellNumNodes; ie++) {
+            foundElement = foundElement && (incidence.get(index * ie).getNode().getLabel()
+                .equalsIgnoreCase(cell.getIncidence().get(ie).getNode().getLabel()));
+          }
+          if (foundElement) {
+            if (getGlobalAnalysisModel().getDominion() == 2) {
+              if (cell instanceof QuadrilateralCell) {
+                ((QuadrilateralCell) cell).setCouplingElement(couplingElement);
+              } else if (cell instanceof TriangularCell) {
+                ((TriangularCell) cell).setCouplingElement(couplingElement);
+              }
+            } else {
+              ((HexahedralCell) cell).setCouplingElement(couplingElement);
+            }
+            count++;
+            // System.out.println("Coupling element " + ((QuadrilateralCell)
+            // cell).getCouplingElement().getLabel() + " belongs to cell " +
+            // cell.getLabel());
+          } // endif
+        } while (j.hasNext() && !foundElement);
+      }
+       cell.init();
       general.init();
 
       // System.out.println();

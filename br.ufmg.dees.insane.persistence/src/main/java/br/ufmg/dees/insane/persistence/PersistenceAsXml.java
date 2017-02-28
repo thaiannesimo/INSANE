@@ -5731,7 +5731,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               if (model instanceof HpCloudModel) {
                 Element paramElement = elm.getParametricElm();
                 ((HpCloudModel) model).addMfreeElement(elm);
-                model.add(elm);
+               // model.add(elm);
                 if (paramElement instanceof HpQuadrilateralCell) {
                   ((HpQuadrilateralCell) paramElement).setCrackTreatment(((HpCloudModel) this.model).getMfCrack());
                   ((HpQuadrilateralCell) paramElement).setParametricElm(elm); // acrescentado

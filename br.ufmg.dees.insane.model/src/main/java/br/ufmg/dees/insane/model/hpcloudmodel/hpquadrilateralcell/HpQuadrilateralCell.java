@@ -802,8 +802,7 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
         // ArrayList<Degeneration> cellDegeneration = this.getDegenerations();
         // this.getParametricElm();
         enrichedShape.setElement(superElement);
-        meshFreeValues.put(Degeneration.SHAPE_FUNCTIONS, enrichedShape.getShapeFunction(xq, degsd, couplingElement,
-            parametricElement, parametricElement.getAnalysisModel()));
+        meshFreeValues.put(Degeneration.SHAPE_FUNCTIONS, enrichedShape.getShapeFunction(xq, degsd, couplingElement, parametricElement, parametricElement.getAnalysisModel()));
         //////////////////////////////////////////////////////////////////////////////////////////////////////
 
         if ((i == 0 || i == (this.getIntegrationOrder()[0] - 1))
