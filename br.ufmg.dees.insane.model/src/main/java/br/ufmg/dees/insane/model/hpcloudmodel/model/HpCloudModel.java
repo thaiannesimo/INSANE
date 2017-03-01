@@ -368,7 +368,7 @@ public class HpCloudModel extends MfreeModel {
           } // endif
         } while (j.hasNext() && !foundElement);
       }
-       cell.init();
+   //    cell.init();
       general.init();
 
       // System.out.println();

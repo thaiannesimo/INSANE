@@ -86,8 +86,8 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 																							// global element
 		((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements2); // setting the
 																															// global element
-		GFemElement father = ((GFemElement) localElement.getElementValues("GLOBAL_ELEMENT"));
-		father.setElementValues(father.STEP_GL, 2);
+		ParametricElement father = ((ParametricElement) localElement.getElementValues("GLOBAL_ELEMENT"));
+		father.setElementValues(ParametricElement.STEP_GL, 2);
 
 		// --/--passing the coordinate of g from global to local
 		double[] natCoord = localElement.getNaturalCoords(new IPoint3d(a, b, c)).getCoords();
