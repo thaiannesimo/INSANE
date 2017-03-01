@@ -28,14 +28,25 @@ package br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
- * A class representing a quadrature (or integration) domain 
- * for a meshfree model. The main characteristic of a quadrature 
- * domain is to contain a set of integration points. 
+ * A class representing a quadrature (or integration) domain for a meshfree model. 
+ * The main characteristic of a quadrature domain is to contain a set of integration 
+ * points. A quadrature domain is composed by a list of integration cells, i.e., 
+ * instances of the class IntegrationCell. Each integration point is associated to 
+ * an integration cell. This list is necessary for MLPG and PIM quadrature domain, 
+ * which, in general, are not as simple as the ones of the EFG method. 
+ * Due to accuracy reasons, the quadrature domains of an MLPG model are further 
+ * divided in sub-domains, each one containing its own integration points. 
+ * In two-dimensional PIM models, each quadrature domain is composed by a set 
+ * of segments which the numerical integration is performed on. Three-dimensional 
+ * PIM quadrature domains are instead composed by a set of surfaces. 
+ * The simplest approach is for EFG models, where each quadrature domain is composed 
+ * by a single integration cell. 
  * 
  * @author Lapo Gori
  * @since february 2017
@@ -52,10 +63,15 @@ public abstract class QuadratureDomain implements Serializable {
   private String label;
   
   /**
+   * The list of integration cells of this quadrature domain.
+   */
+  private ArrayList<IntegrationCell> integrationCells = new ArrayList<IntegrationCell>();
+  
+  /**
    * The list of degenerations (i.e., integration points) of this 
    * quadrature domain.
    */
-  private ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
+//  private ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
   
   /**
    * Indicates if this quadrature domain is crossed by the 
@@ -93,31 +109,63 @@ public abstract class QuadratureDomain implements Serializable {
   }
 
   /**
+   * Returns the list of integration cells of this quadrature domain.
+   * @return the list of integration cells of this quadrature domain
+   */
+  public ArrayList<IntegrationCell> getIntegrationCells() {
+    return integrationCells;
+  }
+
+  /**
+   * Set the list of integrations cells of this quadrature domain.
+   * @param integrationCells the integrationCells to set
+   */
+  public void setIntegrationCells(ArrayList<IntegrationCell> integrationCells) {
+    this.integrationCells = integrationCells;
+  }
+  
+  /**
+   * Add an integration cell to the list of integration cells of this 
+   * quadrature domain.
+   * @param intCell the cell to be added to the list
+   */
+  public void addIntegrationCell(IntegrationCell intCell) {
+    this.integrationCells.add(intCell);
+  }
+
+  /**
    * Add a degeneration to this quadrature domain, cloned from the model.
    * @param dg the degeneration to be cloned from the model
    */
-  public abstract void addDegeneration(Degeneration dg);
+//  public abstract void addDegeneration(Degeneration dg);
   
   /**
    * Returns the degenerations list.
    * @return the degenerations
    */
-  public ArrayList<Degeneration> getDegenerations() {
-    return degenerations;
-  }
+//  public ArrayList<Degeneration> getDegenerations() {
+//    return degenerations;
+//  }
 
   /**
    * Set the degenerations list.
    * @param degenerations the degenerations to set
    */
-  public void setDegenerations(ArrayList<Degeneration> degenerations) {
-    this.degenerations = degenerations;
-  }
+//  public void setDegenerations(ArrayList<Degeneration> degenerations) {
+//    this.degenerations = degenerations;
+//  }
   
   /**
    * Inits the degenerations of this quadrature domain.
    */
-  public abstract void initDegenerations();
+  public void initDegenerations() {
+    ListIterator<IntegrationCell> intCells = this.integrationCells.listIterator();
+    IntegrationCell intCell;
+    while (intCells.hasNext()) {
+      intCell = intCells.next();
+      intCell.initDegenerations(this.integrationOrder);
+    }
+  }
   
   /**
    * Inits this quadrature domain.
@@ -168,47 +216,6 @@ public abstract class QuadratureDomain implements Serializable {
     this.integrationOrder = integrationOrder;
   }
   
-  /**
-   * Returns the Jacobian of the transformation of 
-   * this quadrature domain.
-   * @return the Jacobian
-   */
-  public abstract double getJacobianTransformation();
   
-  /**
-   * Returns the integration factor associated to the coordinate system. 
-   * The default value is 1.0; in case of area coordinates for triangular 
-   * domains it will be 1/2,  while for volume coordinates in tetrahedral 
-   * domains it will be 1/6.
-   * @return the integration factor associated to the coordinates system
-   */
-  public double getCoordIntegrationFactor() {
-    return 1.0;
-  }
-
-  /**
-   * Returns the cartesian coordinates of the vertices of this quadrature 
-   * domain, evaluated in the local coordinates system of the quadrature domain.
-   * @return the cartesian local coordinates of the vertices of this quadrature domain
-   */
-  public IMatrix getLocalCartesianVerticesCoordsMatrix() {
-    throw new UnsupportedOperationException("Operation not supported");
-  }
-
-  /**
-   * Returns the cartesian coordinates of the vertices of this quadrature 
-   * domain, evaluated in the global coordinates system of the model.
-   * @return the cartesian coordinates of the vertices of this quadrature domain
-   */
-  public IMatrix getGlobalCartesianVerticesCoordsMatrix() {
-    throw new UnsupportedOperationException("Operation not supported");
-  }
-
-  /**
-   * Return the transformation matrix of this quadrature domain, between local 
-   * and global coordinates systems.
-   * @return the transformation matrix of this quadrature domain
-   */
-  public abstract IMatrix getTransformationMatrix();
 
 }

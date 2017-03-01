@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.QuadratureDomain;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -92,10 +93,10 @@ public class SupportDomain implements Serializable {
   private MfreeShape shape;
 
   /**
-   * The quadrature domain which this support domain is 
+   * The integration cell which this support domain is 
    * associated to.
    */
-  private QuadratureDomain quadratureDomain;
+  private IntegrationCell integrationCell;
 
   /**
    * Returns the label of this support domain.
@@ -234,20 +235,20 @@ public class SupportDomain implements Serializable {
   }
 
   /**
-   * Returns the quadrature domain which this support domain 
+   * Returns the integration cell which this support domain 
    * is associated to.
-   * @return the quadratureDomain
+   * @return the integration cell to which this support domain is associated to
    */
-  public QuadratureDomain getQuadratureDomain() {
-    return quadratureDomain;
+  public IntegrationCell getIntegrationCell() {
+    return integrationCell;
   }
 
   /**
-   * Set the quadrature domain which this support domain is assocaited to.
-   * @param quadratureDomain the quadratureDomain to set
+   * Set the integration cell which this support domain is associated to.
+   * @param intCell the integration cell to set
    */
-  public void setQuadratureDomain(QuadratureDomain quadratureDomain) {
-    this.quadratureDomain = quadratureDomain;
+  public void setIntegrationCell(IntegrationCell intCell) {
+    this.integrationCell = intCell;
   }
 
   /**
@@ -265,7 +266,7 @@ public class SupportDomain implements Serializable {
    * @throws Exception an exception can be thrown
    */
   public IMatrix getC() throws Exception {
-    return this.getProblemDriver().getC(this, this.quadratureDomain);
+    return this.getProblemDriver().getC(this, this.integrationCell);
   }
   
   

@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.QuadratureDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -307,16 +308,27 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     while (quadratureDomains.hasNext()) {
       qd = quadratureDomains.next();
       
-      //The list of integration points/support domains
-      ListIterator<Degeneration> degenerations = qd.getDegenerations().listIterator();
-      SupportDomain sd;
-      while (degenerations.hasNext()) {
-        sd = (SupportDomain) degenerations.next().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
-        //The equations of the nodes of this support domain
-        int[] redEquations = this.getElementEquations(sd);
-        //The stiffness matrix of this support domain
-        IMatrix c = sd.getC();
+      //The list of integration cells
+      ListIterator<IntegrationCell> intCells = qd.getIntegrationCells().listIterator();
+      IntegrationCell intCell;
+      while (intCells.hasNext()) {
+        intCell = intCells.next();
+        
+        //The list of integration points/support domains
+        ListIterator<Degeneration> degenerations = intCell.getDegenerations().listIterator();
+        SupportDomain sd;
+        while (degenerations.hasNext()) {
+          sd = (SupportDomain) degenerations.next().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+          
+          //The equations of the nodes of this support domain
+          int[] redEquations = this.getElementEquations(sd);
+          //The stiffness matrix of this support domain
+          IMatrix c = sd.getC();
+          
+        }
       }
+      
+
       
       
       

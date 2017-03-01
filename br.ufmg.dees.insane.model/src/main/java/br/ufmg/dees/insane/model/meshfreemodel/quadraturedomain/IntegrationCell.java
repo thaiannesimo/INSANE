@@ -1,0 +1,228 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain;
+
+import java.util.ArrayList;
+import java.util.ListIterator;
+
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
+/**
+ * A class representing an integration cell for a meshfree model.
+ * @author Lapo Gori
+ * @since february 2017
+ *
+ */
+public abstract class IntegrationCell {
+  
+  /**
+   * The label of this integration cell.
+   */
+  private String label;
+  
+  /**
+   * The list of degenerations of this integration cell.
+   */
+  private ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
+  
+  /**
+   * The incidence of this integration cell.
+   */
+  private ArrayList<IPoint3d> incidence = new ArrayList<IPoint3d>();
+  
+  /**
+   * The Lagrangean shape function associated to this integration cell.
+   */
+  private Shape shape;
+  
+  /**
+   * The analysis model of this integration cell.
+   */
+  private AnalysisModel analisysModel;
+
+  /**
+   * Returns the label of this integration cell.
+   * @return the label of this integration cell
+   */
+  public String getLabel() {
+    return label;
+  }
+
+  /**
+   * Set the label of this integration cell.
+   * @param label the label to set
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
+
+  /**
+   * Returns the list of degenerations of this integration cell.
+   * @return the list of degenerations of this integration cell
+   */
+  public ArrayList<Degeneration> getDegenerations() {
+    return degenerations;
+  }
+
+  /**
+   * Set the list of degenerations of this integration cell.
+   * @param degenerations the list of degenerations to set
+   */
+  public void setDegenerations(ArrayList<Degeneration> degenerations) {
+    this.degenerations = degenerations;
+  }
+  
+  /**
+   * Add a degeneration to the list.
+   * @param dg the degeneration to be added
+   */
+  public void addDegeneration(Degeneration dg) {
+    this.degenerations.add(dg);
+  }
+
+  /**
+   * Returns the incidence of this integration cell.
+   * @return the incidence of this integration cell
+   */
+  public ArrayList<IPoint3d> getIncidence() {
+    return incidence;
+  }
+
+  /**
+   * Set the incidence of this integration cell.
+   * @param incidence the incidence to set
+   */
+  public void setIncidence(ArrayList<IPoint3d> incidence) {
+    this.incidence = incidence;
+  }
+  
+  /**
+   * Add a vertex to the incidence of this integration cell.
+   * @param vertex the vertex to be added to the incidence
+   */
+  public void addVertex(IPoint3d vertex) {
+    this.incidence.add(vertex);
+  }
+
+  /**
+   * Returns the shape function of this integration cell.
+   * @return the shape function of this integration cell
+   */
+  public Shape getShape() {
+    return shape;
+  }
+
+  /**
+   * Set the shape function of this integration cell.
+   * @param shape the shape function to set
+   */
+  public void setShape(Shape shape) {
+    this.shape = shape;
+  }
+  
+  /**
+   * Returns the analysis model of this integration cell.
+   * @return the analisys model of this integration cell
+   */
+  public AnalysisModel getAnalisysModel() {
+    return analisysModel;
+  }
+
+  /**
+   * Set the analysis model of this integration cell.
+   * @param analisysModel the analysis model to set
+   */
+  public void setAnalisysModel(AnalysisModel analisysModel) {
+    this.analisysModel = analisysModel;
+  }
+
+  /**
+   * Returns the Jacobian of the transformation of 
+   * this quadrature domain.
+   * @return the Jacobian
+   */
+  public abstract double getJacobianTransformation();
+  
+  /**
+   * Returns the integration factor associated to the coordinate system. 
+   * The default value is 1.0; in case of area coordinates for triangular 
+   * domains it will be 1/2,  while for volume coordinates in tetrahedral 
+   * domains it will be 1/6.
+   * @return the integration factor associated to the coordinates system
+   */
+  public double getCoordIntegrationFactor() {
+    return 1.0;
+  }
+
+  /**
+   * Returns the cartesian coordinates of the vertices of this integration 
+   * cell, evaluated in the local coordinates system of the integration cell.
+   * @return the cartesian local coordinates of the vertices of this integration cell
+   */
+  public IMatrix getLocalCartesianVerticesCoordsMatrix() {
+    return this.getAnalisysModel().getLocalCartesianNodalCoordsMatrix(
+        this.getGlobalCartesianVerticesCoordsMatrix());
+  }
+
+  /**
+   * Returns the cartesian coordinates of the vertices of this integration cell, 
+   * evaluated in the global coordinates system of the model.
+   * @return the cartesian coordinates of the vertices of this integration cell
+   */
+  public IMatrix getGlobalCartesianVerticesCoordsMatrix() {
+    IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalisysModel().getGeometricDominion());
+    ListIterator<IPoint3d> vertices = this.getIncidence().listIterator();
+    IPoint3d vertex;
+    int position = 0;
+    while (vertices.hasNext()) {
+      vertex = vertices.next();
+      for (int i = 0; i < this.getAnalisysModel().getGeometricDominion(); i++) {
+        cN.setElement(position, i, vertex.getCoords()[i]);
+      }
+      position++;
+    }
+    return cN;
+  }
+
+  /**
+   * Inits the degenerations of this integration cell.
+   * @param integrationOrder the integration order of this integration cell
+   */
+  public abstract void initDegenerations(int[] integrationOrder);
+
+  /**
+   * Return the transformation matrix of this quadrature domain, between local 
+   * and global coordinates systems.
+   * @return the transformation matrix of this quadrature domain
+   */
+//  public abstract IMatrix getTransformationMatrix();
+
+}

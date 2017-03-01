@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.SolidMech;
+import br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.QuadratureDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -74,7 +75,7 @@ public class MeshfreeSolidMechProbDriver extends SolidMech {
    * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getC(br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain)
    */
   @Override
-  public IMatrix getC(SupportDomain sd, QuadratureDomain qd) throws Exception {
+  public IMatrix getC(SupportDomain sd, IntegrationCell intCell) throws Exception {
     
     //The number of DOFs of the support domain, defining the size of the stiffness matrix
     int numberOfDegreesOfFreedom = sd.getNumberOfDegreesOfFreedom();
@@ -90,13 +91,15 @@ public class MeshfreeSolidMechProbDriver extends SolidMech {
         .getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS_SECOND_DERIVATIVE);
     
     /*
-     * The transformation matrix of the quadrature domain between local and global axes. 
-     * For meshfree models such matrix can be asked directly to the quadrature domain. 
+     * The transformation matrix of the integration cell between local and global axes. 
+     * For meshfree models such matrix can be asked directly to the integration cell? 
      * The QD can eventually call a method in the AnalysisModel; however, the QD already 
      * contains the informations on the geometry of the domain and its parametrization, 
      * that have not to be calculated in the problem driver.
      */
-    IMatrix matrixT = qd.getTransformationMatrix();
+//    IMatrix matrixT = intCell.getTransformationMatrix();
+    IMatrix matrixT = sd.getAnalysisModel().getTransformationMatrix(derivedShapeFunctions, 
+        intCell.getGlobalCartesianVerticesCoordsMatrix());
     
     //The internal variables operator
     IMatrix matrixB = sd.getAnalysisModel().getInternalVariablesOperator(derivedShapeFunctions, 
@@ -123,13 +126,13 @@ public class MeshfreeSolidMechProbDriver extends SolidMech {
     double weight = sd.getDegeneration().getRepresentation().getWeight();
     
     //The Jacobian of transformation of the quadrature cell
-    double jac = qd.getJacobianTransformation();
+    double jac = intCell.getJacobianTransformation();
     /*
      * The integration factor associated to the kind of integration cell. 
      * Is different from one only for triangular (1/2) and tetrahedral (1/6)
      * cells (i.e., the ones that use area or volume coordinates)?
      */
-    double coeff = qd.getCoordIntegrationFactor();
+    double coeff = intCell.getCoordIntegrationFactor();
     
     stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
     

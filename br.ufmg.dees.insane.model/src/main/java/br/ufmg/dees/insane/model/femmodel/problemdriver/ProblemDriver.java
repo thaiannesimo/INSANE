@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricScni;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.QuadratureDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.xfemmodel.xfemproblemdriver.CohesiveCrackProblemDriver;
@@ -137,11 +138,11 @@ public abstract class ProblemDriver implements Serializable {
    * Mounts the problem equation matrix C.
    * 
    * @param sd the support domain for which the matrix will be mounted
-   * @param qd the quadrature domain containing the integration point associated to sd
+   * @param intCell the integration cell containing the integration point associated to sd
    * @return the matrix with the C values
    * @throws Exception 
    */
-  public IMatrix getC(SupportDomain sd, QuadratureDomain qd) throws Exception {
+  public IMatrix getC(SupportDomain sd, IntegrationCell intCell) throws Exception {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
