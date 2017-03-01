@@ -370,7 +370,7 @@ public class HpCloudModel extends MfreeModel {
       }
    //    cell.init();
       general.init();
-
+      
       // System.out.println();
 
       // Evaluates the cell's nodes shape functions
