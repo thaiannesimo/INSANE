@@ -43,7 +43,21 @@ import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 /**
- * A class representing an assembler for a meshfree model.
+ * A class representing an assembler for a meshfree model equation Ax" + Bx' + Cx = R - F
+ * partitioned in the form
+ * <br>
+ * <br>
+ * | Auu | Aup | |X"u| | Buu | Bup | |X'u| | Cuu | Cup | |Xu| |Rp| |Fp| <br>
+ * |--------|-------| |---| + |-------|-------| |---| + |-------|-------| |--| =
+ * |--| - |--| <br>
+ * | Apu | App | |X"p| | Bpu | Bpp | |X'p| | Cpu | Cpp | |Xp| |Ru| |Fu| <br>
+ * 
+ * <p>or, when using the Lagrange Multipliers Constraint Imposition Method:
+ * 
+ * <p>| Cuu | G | | Xu | |Rp | |Fp| <br>
+ * |-------|-------| |-------| = |---| - |--| <br>
+ * | G^T | 0 | |Lambda | |Qlm| |0 | <br>.
+ *
  * @author Lapo Gori
  * @since february 2017
  *
@@ -88,7 +102,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
    * @see br.ufmg.dees.insane.assembler.Assembler#setModel(br.ufmg.dees.insane.model.Model)
    */
   @Override
-  public void setModel(Model a) {
+  public void setModel(Model model) {
     // TODO Auto-generated method stub
 
   }
@@ -300,8 +314,12 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     //Inizialization of the stiffness matrix
     IMatrix kr = new IMatrix(sizeOfXu, sizeOfXu);
     
+    /*
+     * Getting the contribution to the stiffness matrix of the support domains
+     */
     //The list of quadrature domains.
-    ListIterator<QuadratureDomain> quadratureDomains = this.model.getQuadratureDomains().listIterator();
+    ListIterator<QuadratureDomain> quadratureDomains = this.model
+        .getQuadratureDomains().listIterator();
     QuadratureDomain qd;
     
     //Loop over the quadrature domains
@@ -318,23 +336,47 @@ public class MeshfreeAssembler implements Assembler, Serializable {
         ListIterator<Degeneration> degenerations = intCell.getDegenerations().listIterator();
         SupportDomain sd;
         while (degenerations.hasNext()) {
-          sd = (SupportDomain) degenerations.next().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+          sd = (SupportDomain) degenerations.next().getMeshFreeValues()
+              .get(Degeneration.SUPPORT_DOMAIN);
           
           //The equations of the nodes of this support domain
           int[] redEquations = this.getElementEquations(sd);
           //The stiffness matrix of this support domain
-          IMatrix c = sd.getC();
-          
+          IMatrix suppDomStiffness = sd.getC();
+          //Adding the support domain stiffness matrix to the model stiffness matrix
+          for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
+            int coeffA = redEquations[i];
+            for (int j = 0; j < sd.getNumberOfDegreesOfFreedom(); j++) {
+              int coeffB = redEquations[j];
+              if (coeffA > 0 && coeffB > 0) {
+                kr.setElement(coeffA - 1, coeffB - 1, kr.getElement(coeffA - 1, coeffB - 1) 
+                    + suppDomStiffness.getElement(i, j));
+              }
+            }
+          }
+        } //End degenerations loop
+      } //End integration cells loop
+    } //End quadrature domains loop
+    
+    /*
+     * Getting the contribution to the stiffness matrix of the nodal stiffness
+     */
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+    Node node;
+    while (nodes.hasNext()) {
+      node = nodes.next();
+      if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+          int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          if (pos > 0) {
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) 
+                + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+          }
         }
       }
-      
-
-      
-      
-      
     }
     
-    return null;
+    return kr;
   }
 
   /* (non-Javadoc)
