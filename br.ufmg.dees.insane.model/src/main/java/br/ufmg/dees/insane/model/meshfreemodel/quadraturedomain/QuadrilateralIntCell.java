@@ -26,10 +26,10 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain;
 
-import javax.swing.RepaintManager;
-
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 
@@ -41,22 +41,21 @@ import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
  */
 public class QuadrilateralIntCell extends IntegrationCell {
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.IntegrationCell#getJacobianTransformation()
-   */
   @Override
-  public double getJacobianTransformation() {
-    // TODO Auto-generated method stub
-    return 0;
+  public double getJacobianTransformation(Degeneration dg) {
+    //The natural coordinates of the degeneration
+    double[] point = dg.getRepresentation().getNaturalcoords().toDouble();
+    //The cartesian coordinates of the vertices of this quadrilateral integration cell
+    IMatrix coords = this.getLocalCartesianVerticesCoordsMatrix();
+    //The derived shape functions of this quadrilateral cell
+    IMatrix derivedShape = this.getShape().getDerivedShapeFunction(point, coords);
+    return this.getAnalisysModel().getJacobianTransformation(derivedShape, coords);
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.IntegrationCell#initDegenerations(int[])
-   */
   @Override
   public void initDegenerations(int[] integrationOrder) {
     //A counter for the number of degenerations
-    int k = 1;
+    int counter = 1;
     //Instance of the class GaussPoint
     IntegrationPoint ip = new GaussPoint();
     //Loops over the integration points
@@ -79,8 +78,8 @@ public class QuadrilateralIntCell extends IntegrationCell {
         representation.setAnalysisModel(this.getAnalisysModel());
         representation.setCm(this.getConstitutiveModel());
         //Assign the representation to a degeneration
-        this.getDegenerations().get(k - 1).setRepresentation(representation);
-        this.getDegenerations().get(k - 1).setLabel("IP-" + k);
+        this.getDegenerations().get(counter - 1).setRepresentation(representation);
+        this.getDegenerations().get(counter - 1).setLabel("IP-" + counter);
       }
     }
 
