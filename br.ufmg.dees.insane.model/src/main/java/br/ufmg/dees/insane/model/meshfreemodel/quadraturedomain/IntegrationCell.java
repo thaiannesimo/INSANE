@@ -208,7 +208,15 @@ public abstract class IntegrationCell {
    * @param dg the degeneration at which the Jacobian transformation matrix must be evaluated
    * @return the Jacobian
    */
-  public abstract double getJacobianTransformation(Degeneration dg);
+  public double getJacobianTransformation(Degeneration dg) {
+    //The natural coordinates of the degeneration
+    double[] point = dg.getRepresentation().getNaturalcoords().toDouble();
+    //The cartesian coordinates of the vertices of this quadrilateral integration cell
+    IMatrix coords = this.getLocalCartesianVerticesCoordsMatrix();
+    //The derived shape functions of this quadrilateral cell
+    IMatrix derivedShape = this.getShape().getDerivedShapeFunction(point, coords);
+    return this.getAnalisysModel().getJacobianTransformation(derivedShape, coords);
+  }
   
   /**
    * Returns the integration factor associated to the coordinate system. 
