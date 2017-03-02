@@ -97,7 +97,6 @@ public class MeshfreeSolidMechProbDriver extends SolidMech {
      * contains the informations on the geometry of the domain and its parametrization, 
      * that have not to be calculated in the problem driver.
      */
-//    IMatrix matrixT = intCell.getTransformationMatrix();
     IMatrix matrixT = sd.getAnalysisModel().getTransformationMatrix(derivedShapeFunctions, 
         intCell.getGlobalCartesianVerticesCoordsMatrix());
     
@@ -120,13 +119,14 @@ public class MeshfreeSolidMechProbDriver extends SolidMech {
      * and on the analysis model (e.g., the thickness of a plane model).
      */
     //TODO Only the axisymmetric models use the nodes/vertices coordinates
-    double intFactor = sd.getAnalysisModel().getIntegrationFactor(sd.getDegeneration().getGeometricProperties());
+    double intFactor = sd.getAnalysisModel().getIntegrationFactor(sd.getDegeneration()
+        .getGeometricProperties());
     
     //The integration weight of the degeneration associated to the support domain
     double weight = sd.getDegeneration().getRepresentation().getWeight();
     
-    //The Jacobian of transformation of the quadrature cell
-    double jac = intCell.getJacobianTransformation();
+    //The Jacobian of transformation of the integration cell
+    double jac = intCell.getJacobianTransformation(sd.getDegeneration());
     /*
      * The integration factor associated to the kind of integration cell. 
      * Is different from one only for triangular (1/2) and tetrahedral (1/6)
