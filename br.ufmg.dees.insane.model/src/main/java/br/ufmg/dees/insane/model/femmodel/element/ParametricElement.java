@@ -27,9 +27,13 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
+import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
@@ -278,5 +282,78 @@ public abstract class ParametricElement extends Element {
       Degeneration degeneration = mps.next();
       degeneration.setIterationEnd();
     }
+  }
+  
+  /**
+   * Verify if the element contains some node with Global Local Enrichment.
+   * 
+   * @return if exist some node with Global Local enrichment returns true
+   */
+  public boolean isEnrichedAsGlobalLocal() {
+    boolean isEnriched = false;
+    for (int i = 0; i < this.getIncidence().size(); i++) {
+      for (int j = 0; j < this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE").size(); j++) {
+        if (this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE")
+            .get(j) instanceof GlobalLocalEnrichment) {
+          isEnriched = true;
+        }
+      }
+    }
+    return isEnriched;
+  }
+
+  /**
+   * Verify if the element contains some node with Global Local Enrichment.
+   * 
+   * @return if exist some node with Global Local enrichment returns true
+   */
+  public ArrayList<ElementNode> getNodesWithGLEnrichment() {
+    ArrayList<ElementNode> nodesEnriched = new ArrayList<ElementNode>();
+    for (int i = 0; i < this.getIncidence().size(); i++) {
+      for (int j = 0; j < this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE").size(); j++) {
+        if (this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE")
+            .get(j) instanceof GlobalLocalEnrichment) {
+          nodesEnriched.add(this.getIncidence().get(i));
+        }
+      }
+    }
+    return nodesEnriched;
+  }
+
+  /**
+   * Verifies if the element is in step 3 from Global Local Analysis.
+   * 
+   * @return true = element in step 3, false = element in step 1 or 2.
+   */
+  public boolean isStep3() {
+    boolean answer = false;
+    if ((this.elementValuesContainsKey("GLOBAL_ELEMENT"))) {
+      if (((ParametricElement) this.getElementValues("GLOBAL_ELEMENT")).elementValuesContainsKey("STEP_GL")) {
+        int step = ((Integer) ((ParametricElement) this.getElementValues("GLOBAL_ELEMENT")).getElementValues("STEP_GL"));
+        if (step == 3) {
+          answer = true;
+        }
+      }
+    }
+    return answer;
+  }
+
+  /**
+   * Verifies if the element is in step 3 from Local-SubLocal Analysis.
+   * 
+   * @return true = element in step 3, false = element in step 2.
+   */
+  public boolean isStep3SubLocal() {
+    boolean answer = false;
+    if ((this.elementValuesContainsKey("SUB_GLOBAL_ELEMENT"))) {
+      if (((ParametricElement) this.getElementValues("SUB_GLOBAL_ELEMENT")).elementValuesContainsKey("STEP_GL_SUB")) {
+        int step = ((Integer) ((ParametricElement) this.getElementValues("SUB_GLOBAL_ELEMENT"))
+            .getElementValues("STEP_GL_SUB"));
+        if (step == 3) {
+          answer = true;
+        }
+      }
+    }
+    return answer;
   }
 }

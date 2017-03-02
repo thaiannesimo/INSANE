@@ -431,8 +431,12 @@ public class GFemAssembler extends FemAssembler {
     IVector efv = new IVector(this.getSizeOfXu());
     efv.zero();
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+   
+   
     while (elements.hasNext()) {
       Element element = elements.next();
+      System.out.println("elementLabel:" + element.getLabel());
+      
       int[] redEquations = this.getElementEquations(element);
       IVector e = element.getE();
       // Adding elements' equivalent DualVariable vector to model's

@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Hexahedral;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femmodel.element.Tetrahedral;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -467,7 +468,7 @@ public abstract class EquivalentNodalValue {
   public IVector getGFemEquivalentNodalValues() {
 
     IVector feq;
-    if (((GFemElement) this.element).isStep3()) {
+    if (((ParametricElement) this.element).isStep3()) {
       feq = new IVector(((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT")).getNumberOfDegreesOfFreedom());
     } else {
       feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
