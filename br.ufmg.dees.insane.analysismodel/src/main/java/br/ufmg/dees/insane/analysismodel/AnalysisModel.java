@@ -74,7 +74,9 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the Internal Variable Operator matrix related to analysis model
-   * type (Ex: matrix B).
+   * type (Ex: matrix B). This method doesn't require the use of the nodal 
+   * coordinates. The nodal coordinates for the formation of the B matrix are 
+   * requested only by axisymmetric models.
    * 
    * @param derivedShapeFunctions the matrix containing the local (or global, in case of 
    *        meshfree models) derivatives of the shape functions
