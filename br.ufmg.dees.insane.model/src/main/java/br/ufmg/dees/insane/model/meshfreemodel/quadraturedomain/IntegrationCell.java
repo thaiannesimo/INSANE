@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -54,7 +55,8 @@ public abstract class IntegrationCell {
   private ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
   
   /**
-   * The incidence of this integration cell.
+   * The incidence of this integration cell, i.e., an list of 
+   * ordered nodes.
    */
   private ArrayList<IPoint3d> incidence = new ArrayList<IPoint3d>();
   
@@ -67,7 +69,19 @@ public abstract class IntegrationCell {
    * The analysis model of this integration cell.
    */
   private AnalysisModel analisysModel;
+  
+  /**
+   * The constitutive model associated to this integration cell.
+   */
+  private ConstitutiveModel constitutiveModel;
 
+  /**
+   * Creates a new empty IntegrationCell object.
+   */
+  public IntegrationCell() {
+    
+  }
+  
   /**
    * Returns the label of this integration cell.
    * @return the label of this integration cell
@@ -105,7 +119,7 @@ public abstract class IntegrationCell {
    * @param dg the degeneration to be added
    */
   public void addDegeneration(Degeneration dg) {
-    this.degenerations.add(dg);
+    //TODO //Vedere l'uso del metodo clone() e perché non è definito direttamente in Degeneration
   }
 
   /**
@@ -162,6 +176,22 @@ public abstract class IntegrationCell {
    */
   public void setAnalisysModel(AnalysisModel analisysModel) {
     this.analisysModel = analisysModel;
+  }
+
+  /**
+   * Returns the constitutive model of this integration cell.
+   * @return the constitutive model of this integration cell
+   */
+  public ConstitutiveModel getConstitutiveModel() {
+    return constitutiveModel;
+  }
+
+  /**
+   * Set the constitutive model of this integration cell.
+   * @param constitutiveModel the constitutive model to set
+   */
+  public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
+    this.constitutiveModel = constitutiveModel;
   }
 
   /**
@@ -224,5 +254,15 @@ public abstract class IntegrationCell {
    * @return the transformation matrix of this quadrature domain
    */
 //  public abstract IMatrix getTransformationMatrix();
+  
+  /**
+   * Instance factory for the class IntegrationCell.
+   * 
+   * @param st the string label of the integration cell to be created
+   * @return an instance of an inherited class of IntegrationCell
+   */
+  public static IntegrationCell createInstance(String st) {
+    return null;
+  }
 
 }
