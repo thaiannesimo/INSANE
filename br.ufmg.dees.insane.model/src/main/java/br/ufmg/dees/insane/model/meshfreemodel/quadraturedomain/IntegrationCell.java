@@ -32,6 +32,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -119,7 +120,14 @@ public abstract class IntegrationCell {
    * @param dg the degeneration to be added
    */
   public void addDegeneration(Degeneration dg) {
-    //TODO //Vedere l'uso del metodo clone() e perché non è definito direttamente in Degeneration
+    if (dg instanceof PrescribedDegeneration) {
+      try {
+        this.getDegenerations().add((Degeneration) ((PrescribedDegeneration) dg).clone());
+      } catch (CloneNotSupportedException exception) {
+        // TODO Auto-generated catch block
+        exception.printStackTrace();
+      }
+    }
   }
 
   /**
@@ -197,9 +205,10 @@ public abstract class IntegrationCell {
   /**
    * Returns the Jacobian of the transformation of 
    * this quadrature domain.
+   * @param dg the degeneration at which the Jacobian transformation matrix must be evaluated
    * @return the Jacobian
    */
-  public abstract double getJacobianTransformation();
+  public abstract double getJacobianTransformation(Degeneration dg);
   
   /**
    * Returns the integration factor associated to the coordinate system. 
@@ -247,13 +256,6 @@ public abstract class IntegrationCell {
    * @param integrationOrder the integration order of this integration cell
    */
   public abstract void initDegenerations(int[] integrationOrder);
-
-  /**
-   * Return the transformation matrix of this quadrature domain, between local 
-   * and global coordinates systems.
-   * @return the transformation matrix of this quadrature domain
-   */
-//  public abstract IMatrix getTransformationMatrix();
   
   /**
    * Instance factory for the class IntegrationCell.
