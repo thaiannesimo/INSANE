@@ -31,7 +31,6 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * A class representing a quadrature (or integration) domain for a meshfree model. 
@@ -143,7 +142,20 @@ public abstract class QuadratureDomain implements Serializable {
    * Inits this quadrature domain.
    */
   public void init() {
-    //TODO
+    
+    this.initDegenerations();
+    ListIterator<IntegrationCell> intCells = this.integrationCells.listIterator();
+    IntegrationCell intCell;
+    while (intCells.hasNext()) {
+      intCell = intCells.next();
+      ListIterator<Degeneration> degenerations = intCell.getDegenerations().listIterator();
+      Degeneration deg;
+      while (degenerations.hasNext()) {
+        deg = degenerations.next();
+        deg.init();
+      }
+    }
+    
   }
   
   /**
