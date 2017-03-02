@@ -68,12 +68,6 @@ public abstract class QuadratureDomain implements Serializable {
   private ArrayList<IntegrationCell> integrationCells = new ArrayList<IntegrationCell>();
   
   /**
-   * The list of degenerations (i.e., integration points) of this 
-   * quadrature domain.
-   */
-//  private ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
-  
-  /**
    * Indicates if this quadrature domain is crossed by the 
    * boundary of the physical domain of the problem.
    */
@@ -132,28 +126,6 @@ public abstract class QuadratureDomain implements Serializable {
   public void addIntegrationCell(IntegrationCell intCell) {
     this.integrationCells.add(intCell);
   }
-
-  /**
-   * Add a degeneration to this quadrature domain, cloned from the model.
-   * @param dg the degeneration to be cloned from the model
-   */
-//  public abstract void addDegeneration(Degeneration dg);
-  
-  /**
-   * Returns the degenerations list.
-   * @return the degenerations
-   */
-//  public ArrayList<Degeneration> getDegenerations() {
-//    return degenerations;
-//  }
-
-  /**
-   * Set the degenerations list.
-   * @param degenerations the degenerations to set
-   */
-//  public void setDegenerations(ArrayList<Degeneration> degenerations) {
-//    this.degenerations = degenerations;
-//  }
   
   /**
    * Inits the degenerations of this quadrature domain.
