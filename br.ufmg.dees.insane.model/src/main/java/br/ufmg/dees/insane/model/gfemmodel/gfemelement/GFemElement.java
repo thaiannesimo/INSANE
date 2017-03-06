@@ -83,7 +83,7 @@ public class GFemElement extends ParametricElement {
     boolean isStep3 = false;
     String globalLocalType = null;
     if (this.elementValuesContainsKey("GLOBAL_ELEMENT")) {
-      if (((GFemElement) this).isStep3()) {
+      if (this.isStep3()) {
         isStep3 = true;
         globalLocalType = "GlobalLocal";
       } else {
@@ -91,7 +91,7 @@ public class GFemElement extends ParametricElement {
       }
     }
     if (this.elementValuesContainsKey("SUB_GLOBAL_ELEMENT")) {
-      if (((GFemElement) this).isStep3SubLocal()) {
+      if (((ParametricElement) this).isStep3SubLocal()) {
         isStep3 = true;
         globalLocalType = "GlobalLocalThreeScale";
       } else {
@@ -306,7 +306,7 @@ public class GFemElement extends ParametricElement {
     IVector displ = new IVector(this.getStateVariables());
     boolean isStep3 = false;
     if (this.elementValuesContainsKey("GLOBAL_ELEMENT")) {
-      if (((GFemElement) this).isStep3()) {
+      if (((ParametricElement) this).isStep3()) {
         isStep3 = true;
       } else {
         isStep3 = false;
@@ -399,7 +399,7 @@ public class GFemElement extends ParametricElement {
     IVector dualVariable = null;
     boolean isStep3 = false;
     if (e.elementValuesContainsKey("GLOBAL_ELEMENT")) {
-      if (((GFemElement) e).isStep3()) {
+      if (((ParametricElement) e).isStep3()) {
         isStep3 = true;
       } else {
         isStep3 = false;
