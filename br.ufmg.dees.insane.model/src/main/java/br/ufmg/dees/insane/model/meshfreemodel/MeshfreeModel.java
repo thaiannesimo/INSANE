@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.QuadratureDomain;
 
 /**
+ * A class representing a generic model for a meshfree method.
  * @author Lapo Gori
  * @since february 2017
  *
@@ -39,9 +40,17 @@ import br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.QuadratureDomain
 public class MeshfreeModel extends Model {
 
   /**
-   * The list of quadrature domains of this model. 
+   * The list of quadrature domains of this model. It doesn't contains the 
+   * quadrature domains of the boundary of the physical domain of the model. 
    */
   private ArrayList<QuadratureDomain> quadratureDomains = new ArrayList<QuadratureDomain>();
+  
+  /**
+   * The list of quadrature domains placed on the essential boundary of the 
+   * domain of the problem.
+   */
+  private ArrayList<QuadratureDomain> essentialBoundaryQuadratureDomains = 
+      new ArrayList<QuadratureDomain>();
   
   /**
    * Returns the list of quadrature domains of this model.
@@ -65,6 +74,36 @@ public class MeshfreeModel extends Model {
    */
   public void addQuadratureDomain(QuadratureDomain qd) {
     this.quadratureDomains.add(qd);
+  }
+
+  /**
+   * Returns the list of the quadrature domains placed on the 
+   * essential boundary of the problem.
+   * @return the list of quadrature domains placed on the essential boundary of the problem
+   */
+  public ArrayList<QuadratureDomain> getEssentialBoundaryQuadratureDomains() {
+    return essentialBoundaryQuadratureDomains;
+  }
+
+  /**
+   * Set the list of quadrature domains placed on the essential 
+   * boundary of the problem.
+   * @param essentialBoundaryQuadratureDomains the list of essential boundary quadrature 
+   *        domains to set
+   */
+  public void setEssentialBoundaryQuadratureDomains(ArrayList<QuadratureDomain> 
+        essentialBoundaryQuadratureDomains) {
+    this.essentialBoundaryQuadratureDomains = essentialBoundaryQuadratureDomains;
+  }
+  
+  /**
+   * Add a quadrature domain to the list of essential boundary quadrature 
+   * domains of this model.
+   * @param qd the quadrature domain to be added to the list of essential 
+   *        boundary quadrature domains
+   */
+  public void addEssentialBoundaryQuadratureDomain(QuadratureDomain qd) {
+    this.essentialBoundaryQuadratureDomains.add(qd);
   }
 
   /* (non-Javadoc)
