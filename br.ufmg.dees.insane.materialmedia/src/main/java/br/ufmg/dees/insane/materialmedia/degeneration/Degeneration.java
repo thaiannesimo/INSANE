@@ -128,6 +128,17 @@ public abstract class Degeneration implements Serializable {
 
   /** The list of material points of this Degeneration. */
   private ArrayList<MaterialPoint> materialPoints = new ArrayList<MaterialPoint>();
+  
+  /** The mesh free values of this Degeneration. */
+  private HashMap<String, Object> meshFreeValues;
+  
+  /** Constructs a Prescribed Degeneration. */
+  public Degeneration() {
+    // this.meshFreeValues = new HashMap<String, Object>(3);
+    // this.setDegenerationValues(Degeneration.COUPLING_ELEMENT, 0.0);
+    // this.setDegenerationValues(Degeneration.SHAPE_FUNCTIONS, 0.0);
+    // this.setDegenerationValues(Degeneration.SUPPORT_DOMAIN, 0.0);
+  }
 
   /**
    * Returns the label of this Degeneration.
@@ -520,17 +531,6 @@ public abstract class Degeneration implements Serializable {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
-  /** The mesh free values of this Degeneration. */
-  private HashMap<String, Object> meshFreeValues;
-
-  /** Constructs a Prescribed Degeneration. */
-  public Degeneration() {
-    // this.meshFreeValues = new HashMap<String, Object>(3);
-    // this.setDegenerationValues(Degeneration.COUPLING_ELEMENT, 0.0);
-    // this.setDegenerationValues(Degeneration.SHAPE_FUNCTIONS, 0.0);
-    // this.setDegenerationValues(Degeneration.SUPPORT_DOMAIN, 0.0);
-  }
-
   /**
    * Returns the degeneration values.
    * 
@@ -544,10 +544,10 @@ public abstract class Degeneration implements Serializable {
    * Stores a value into the degeneration map.
    * 
    * @param key The key of the map
-   * @param o The value to be stored
+   * @param obj The value to be stored
    */
-  public void setMeshFreeValues(String key, Object o) {
-    meshFreeValues.put(key, o);
+  public void setMeshFreeValues(String key, Object obj) {
+    meshFreeValues.put(key, obj);
   }
 
   /**
@@ -555,6 +555,10 @@ public abstract class Degeneration implements Serializable {
    */
   public void setMeshFreeValues(HashMap<String, Object> map) {
     meshFreeValues = map;
+  }
+  
+  public void findSupportDomain() {
+    //TODO
   }
 
   /**
