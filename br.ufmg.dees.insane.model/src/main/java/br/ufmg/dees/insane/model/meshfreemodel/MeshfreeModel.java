@@ -53,6 +53,16 @@ public class MeshfreeModel extends Model {
       new ArrayList<QuadratureDomain>();
   
   /**
+   * Indicates the scheme adopted for the suppor nodes selection stategy.
+   */
+  private String supportNodesSelectionScheme;
+  
+  /**
+   * Indicates the strategy adopted for the protected boundaries treatment.
+   */
+  private String protectedBoundaryTreatment;
+  
+  /**
    * Returns the list of quadrature domains of this model.
    * @return the quadratureDomains
    */
@@ -106,6 +116,38 @@ public class MeshfreeModel extends Model {
     this.essentialBoundaryQuadratureDomains.add(qd);
   }
 
+  /**
+   * Returns the scheme adopted for the support nodes selection.
+   * @return the scheme for the support node selection
+   */
+  public String getSupportNodesSelectionScheme() {
+    return supportNodesSelectionScheme;
+  }
+
+  /**
+   * Set the scheme adopted for the support nodes selection.
+   * @param supportNodesSelectionScheme the scheme for the support nodes selection to set
+   */
+  public void setSupportNodesSelectionScheme(String supportNodesSelectionScheme) {
+    this.supportNodesSelectionScheme = supportNodesSelectionScheme;
+  }
+
+  /**
+   * Returns the strategy adopted for the protected boundaries treatment.
+   * @return the strategy adopted for the protected boundaries treatment
+   */
+  public String getProtectedBoundaryTreatment() {
+    return protectedBoundaryTreatment;
+  }
+
+  /**
+   * Set the strategy for the protected boundaries treatment.
+   * @param protectedBoundaryTreatment the strategy for the protected boundaries treatment to set
+   */
+  public void setProtectedBoundaryTreatment(String protectedBoundaryTreatment) {
+    this.protectedBoundaryTreatment = protectedBoundaryTreatment;
+  }
+
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.model.Model#init()
    */
@@ -115,6 +157,12 @@ public class MeshfreeModel extends Model {
 
   }
 
+  public void initSupportDomains() {
+    
+    //TODO
+    
+  }
+  
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.model.Model#clean()
    */
