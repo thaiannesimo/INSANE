@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.topology;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.util.xfem.Segment;
+
 /**
  * A class representing the topology of the boundary of 
  * the problem domain.
@@ -34,5 +37,36 @@ package br.ufmg.dees.insane.model.meshfreemodel.topology;
  *
  */
 public class BoundaryTopology {
+  
+  /**
+   * The data structure of the boundary.
+   */
+  private HalfEdgeDataStructure halfEdgeDataStr;
+
+  /**
+   * Returns the data structure of the boundary.
+   * @return the data structure of the boundary
+   */
+  public HalfEdgeDataStructure getHalfEdgeDataStr() {
+    return halfEdgeDataStr;
+  }
+
+  /**
+   * Set the data structure of the boundary.
+   * @param halfEdgeDataStr the data structure to set
+   */
+  public void setHalfEdgeDataStr(HalfEdgeDataStructure halfEdgeDataStr) {
+    this.halfEdgeDataStr = halfEdgeDataStr;
+  }
+  
+  /**
+   * Check if the provided segment intersect the boundary.
+   * @param sg a segment
+   * @return true if the segment intersect the boundary, false otherwise
+   */
+  public boolean checkIntersection(Segment sg) {
+    //TODO
+    return false;
+  }
 
 }

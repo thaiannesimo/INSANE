@@ -30,6 +30,7 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.QuadratureDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.topology.BoundaryTopology;
 
 /**
  * A class representing a generic model for a meshfree method.
@@ -61,6 +62,13 @@ public class MeshfreeModel extends Model {
    * Indicates the strategy adopted for the protected boundaries treatment.
    */
   private String protectedBoundaryTreatment;
+  
+  
+  
+  /**
+   * The topological structure of the boundary of the domain.
+   */
+  private BoundaryTopology boundaryTopology;
   
   /**
    * Returns the list of quadrature domains of this model.
@@ -146,6 +154,22 @@ public class MeshfreeModel extends Model {
    */
   public void setProtectedBoundaryTreatment(String protectedBoundaryTreatment) {
     this.protectedBoundaryTreatment = protectedBoundaryTreatment;
+  }
+
+  /**
+   * Returns the topological structure of the boundary of the domain.
+   * @return the topological structure of the domain boundary
+   */
+  public BoundaryTopology getBoundaryTopology() {
+    return boundaryTopology;
+  }
+
+  /**
+   * Set the topological structure of the domain boundary.
+   * @param boundaryTopology the topological structure to set
+   */
+  public void setBoundaryTopology(BoundaryTopology boundaryTopology) {
+    this.boundaryTopology = boundaryTopology;
   }
 
   /* (non-Javadoc)
