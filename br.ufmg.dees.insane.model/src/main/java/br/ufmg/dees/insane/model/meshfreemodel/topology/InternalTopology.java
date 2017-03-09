@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.model.mfreemodel.topology;
+package br.ufmg.dees.insane.model.meshfreemodel.topology;
 
 /**
  * A class representing the internal topology of the domain.
