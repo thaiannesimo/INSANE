@@ -318,16 +318,16 @@ public class MeshfreeAssembler implements Assembler, Serializable {
      * Getting the contribution to the stiffness matrix of the support domains
      */
     //The list of quadrature domains.
-    ListIterator<IntegrationDomain> quadratureDomains = this.model
+    ListIterator<IntegrationDomain> integrationDomains = this.model
         .getQuadratureDomains().listIterator();
-    IntegrationDomain qd;
+    IntegrationDomain intDom;
     
     //Loop over the quadrature domains
-    while (quadratureDomains.hasNext()) {
-      qd = quadratureDomains.next();
+    while (integrationDomains.hasNext()) {
+      intDom = integrationDomains.next();
       
       //The list of integration cells
-      ListIterator<IntegrationCell> intCells = qd.getIntegrationCells().listIterator();
+      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
       IntegrationCell intCell;
       while (intCells.hasNext()) {
         intCell = intCells.next();
@@ -340,7 +340,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
               .get(Degeneration.SUPPORT_DOMAIN);
           
           //The equations of the nodes of this support domain
-          int[] redEquations = this.getElementEquations(sd);
+          int[] redEquations = this.getSupportDomainEquations(sd);
           //The stiffness matrix of this support domain
           IMatrix suppDomStiffness = sd.getC();
           //Adding the support domain stiffness matrix to the model stiffness matrix
@@ -1036,7 +1036,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
 
   }
   
-  private int[] getElementEquations(SupportDomain sd) {
+  private int[] getSupportDomainEquations(SupportDomain sd) {
     // TODO Auto-generated method stub
     return null;
   }
