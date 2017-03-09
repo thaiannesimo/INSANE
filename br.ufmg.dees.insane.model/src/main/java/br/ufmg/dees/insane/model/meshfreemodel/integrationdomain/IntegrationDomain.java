@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain;
+package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -33,47 +33,47 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 
 /**
- * A class representing a quadrature (or integration) domain for a meshfree model. 
- * The main characteristic of a quadrature domain is to contain a set of integration 
- * points. A quadrature domain is composed by a list of integration cells, i.e., 
+ * A class representing an integration domain for a meshfree model. 
+ * The main characteristic of a integration domain is to contain a set of integration 
+ * points. A integration domain is composed by a list of integration cells, i.e., 
  * instances of the class IntegrationCell. Each integration point is associated to 
- * an integration cell. This list is necessary for MLPG and PIM quadrature domain, 
+ * an integration cell. This list is necessary for MLPG and PIM integration domain, 
  * which, in general, are not as simple as the ones of the EFG method. 
- * Due to accuracy reasons, the quadrature domains of an MLPG model are further 
+ * Due to accuracy reasons, the integration domains of an MLPG model are further 
  * divided in sub-domains, each one containing its own integration points. 
- * In two-dimensional PIM models, each quadrature domain is composed by a set 
+ * In two-dimensional PIM models, each integration domain is composed by a set 
  * of segments which the numerical integration is performed on. Three-dimensional 
- * PIM quadrature domains are instead composed by a set of surfaces. 
- * The simplest approach is for EFG models, where each quadrature domain is composed 
+ * PIM integration domains are instead composed by a set of surfaces. 
+ * The simplest approach is for EFG models, where each integration domain is composed 
  * by a single integration cell. 
  * 
  * @author Lapo Gori
  * @since february 2017
  *
  */
-public abstract class QuadratureDomain implements Serializable {
+public abstract class IntegrationDomain implements Serializable {
 
 
   private static final long serialVersionUID = 1L;
   
   /**
-   * The label of this quadrature domain.
+   * The label of this integration domain.
    */
   private String label;
   
   /**
-   * The list of integration cells of this quadrature domain.
+   * The list of integration cells of this integration domain.
    */
   private ArrayList<IntegrationCell> integrationCells = new ArrayList<IntegrationCell>();
   
   /**
-   * Indicates if this quadrature domain is crossed by the 
+   * Indicates if this integration domain is crossed by the 
    * boundary of the physical domain of the problem.
    */
   private boolean isCrossed;
 
   /**
-   * The integration order of this quadrature domain. 
+   * The integration order of this integration domain. 
    * For  EFG models (or PIM based on global weak forms) it indicates the 
    * integration points in the cell. 
    * For MLPG models (or PIM based on local weak forms) it indicates the 
@@ -86,7 +86,7 @@ public abstract class QuadratureDomain implements Serializable {
   
   
   /**
-   * Returns the label of this quadrature domain.
+   * Returns the label of this integration domain.
    * @return the label
    */
   public String getLabel() {
@@ -94,7 +94,7 @@ public abstract class QuadratureDomain implements Serializable {
   }
 
   /**
-   * Set the label of this quadrature domain.
+   * Set the label of this integration domain.
    * @param label the label to set
    */
   public void setLabel(String label) {
@@ -102,15 +102,15 @@ public abstract class QuadratureDomain implements Serializable {
   }
 
   /**
-   * Returns the list of integration cells of this quadrature domain.
-   * @return the list of integration cells of this quadrature domain
+   * Returns the list of integration cells of this integration domain.
+   * @return the list of integration cells of this integration domain
    */
   public ArrayList<IntegrationCell> getIntegrationCells() {
     return integrationCells;
   }
 
   /**
-   * Set the list of integrations cells of this quadrature domain.
+   * Set the list of integrations cells of this integration domain.
    * @param integrationCells the integrationCells to set
    */
   public void setIntegrationCells(ArrayList<IntegrationCell> integrationCells) {
@@ -119,7 +119,7 @@ public abstract class QuadratureDomain implements Serializable {
   
   /**
    * Add an integration cell to the list of integration cells of this 
-   * quadrature domain.
+   * integration domain.
    * @param intCell the cell to be added to the list
    */
   public void addIntegrationCell(IntegrationCell intCell) {
@@ -127,7 +127,7 @@ public abstract class QuadratureDomain implements Serializable {
   }
   
   /**
-   * Inits the degenerations of this quadrature domain.
+   * Inits the degenerations of this integration domain.
    */
   public void initDegenerations() {
     ListIterator<IntegrationCell> intCells = this.integrationCells.listIterator();
@@ -139,7 +139,7 @@ public abstract class QuadratureDomain implements Serializable {
   }
   
   /**
-   * Inits this quadrature domain.
+   * Inits this integration domain.
    */
   public void init() {
     
@@ -159,16 +159,16 @@ public abstract class QuadratureDomain implements Serializable {
   }
   
   /**
-   * Assigns the initial state of this quadrature domain.
+   * Assigns the initial state of this integration domain.
    */
   public void assignInitialState(){
     //TODO
   }
 
   /**
-   * Return the quadrature domain condition with respect 
+   * Return the integration domain condition with respect 
    * to the boundary of the physical domain of the problem; true if the 
-   * quadrature domain is crossed, false otherwise.
+   * integration domain is crossed, false otherwise.
    * @return the isCrossed
    */
   public boolean isCrossed() {
@@ -176,7 +176,7 @@ public abstract class QuadratureDomain implements Serializable {
   }
 
   /**
-   * Set the condition of this quadrature domain with respect 
+   * Set the condition of this integration domain with respect 
    * to the boundary of the physical domain of the problem.
    * @param isCrossed the isCrossed to set
    */
@@ -185,7 +185,7 @@ public abstract class QuadratureDomain implements Serializable {
   }
 
   /**
-   * Set the integration order of this quadrature domain.
+   * Set the integration order of this integration domain.
    * @return the integrationOrder
    */
   public int[] getIntegrationOrder() {
@@ -193,7 +193,7 @@ public abstract class QuadratureDomain implements Serializable {
   }
 
   /**
-   * Returns the integration order of this quadrature domain. 
+   * Returns the integration order of this integration domain. 
    * @param integrationOrder the integrationOrder to set
    */
   public void setIntegrationOrder(int[] integrationOrder) {

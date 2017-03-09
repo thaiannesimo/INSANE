@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
-import br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.IntegrationCell;
-import br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.QuadratureDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -318,9 +318,9 @@ public class MeshfreeAssembler implements Assembler, Serializable {
      * Getting the contribution to the stiffness matrix of the support domains
      */
     //The list of quadrature domains.
-    ListIterator<QuadratureDomain> quadratureDomains = this.model
+    ListIterator<IntegrationDomain> quadratureDomains = this.model
         .getQuadratureDomains().listIterator();
-    QuadratureDomain qd;
+    IntegrationDomain qd;
     
     //Loop over the quadrature domains
     while (quadratureDomains.hasNext()) {

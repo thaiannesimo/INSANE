@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.meshfreemodel;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.QuadratureDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SuppNodesSelectionStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.BoundaryTopology;
 
@@ -45,14 +45,14 @@ public class MeshfreeModel extends Model {
    * The list of quadrature domains of this model. It doesn't contains the 
    * quadrature domains of the boundary of the physical domain of the model. 
    */
-  private ArrayList<QuadratureDomain> quadratureDomains = new ArrayList<QuadratureDomain>();
+  private ArrayList<IntegrationDomain> quadratureDomains = new ArrayList<IntegrationDomain>();
   
   /**
    * The list of quadrature domains placed on the essential boundary of the 
    * domain of the problem.
    */
-  private ArrayList<QuadratureDomain> essentialBoundaryQuadratureDomains = 
-      new ArrayList<QuadratureDomain>();
+  private ArrayList<IntegrationDomain> essentialBoundaryQuadratureDomains = 
+      new ArrayList<IntegrationDomain>();
   
   /**
    * Indicates the scheme adopted for the suppor nodes selection stategy.
@@ -78,7 +78,7 @@ public class MeshfreeModel extends Model {
    * Returns the list of quadrature domains of this model.
    * @return the quadratureDomains
    */
-  public ArrayList<QuadratureDomain> getQuadratureDomains() {
+  public ArrayList<IntegrationDomain> getQuadratureDomains() {
     return quadratureDomains;
   }
 
@@ -86,7 +86,7 @@ public class MeshfreeModel extends Model {
    * Set the list of quadrature domains of this model.
    * @param quadratureDomains the quadratureDomains to set
    */
-  public void setQuadratureDomains(ArrayList<QuadratureDomain> quadratureDomains) {
+  public void setQuadratureDomains(ArrayList<IntegrationDomain> quadratureDomains) {
     this.quadratureDomains = quadratureDomains;
   }
   
@@ -94,7 +94,7 @@ public class MeshfreeModel extends Model {
    * Add a quadrature domain to the quadrature domains list of this model.
    * @param qd the quadrature domain to be added to the model
    */
-  public void addQuadratureDomain(QuadratureDomain qd) {
+  public void addQuadratureDomain(IntegrationDomain qd) {
     this.quadratureDomains.add(qd);
   }
 
@@ -103,7 +103,7 @@ public class MeshfreeModel extends Model {
    * essential boundary of the problem.
    * @return the list of quadrature domains placed on the essential boundary of the problem
    */
-  public ArrayList<QuadratureDomain> getEssentialBoundaryQuadratureDomains() {
+  public ArrayList<IntegrationDomain> getEssentialBoundaryQuadratureDomains() {
     return essentialBoundaryQuadratureDomains;
   }
 
@@ -113,7 +113,7 @@ public class MeshfreeModel extends Model {
    * @param essentialBoundaryQuadratureDomains the list of essential boundary quadrature 
    *        domains to set
    */
-  public void setEssentialBoundaryQuadratureDomains(ArrayList<QuadratureDomain> 
+  public void setEssentialBoundaryQuadratureDomains(ArrayList<IntegrationDomain> 
         essentialBoundaryQuadratureDomains) {
     this.essentialBoundaryQuadratureDomains = essentialBoundaryQuadratureDomains;
   }
@@ -124,7 +124,7 @@ public class MeshfreeModel extends Model {
    * @param qd the quadrature domain to be added to the list of essential 
    *        boundary quadrature domains
    */
-  public void addEssentialBoundaryQuadratureDomain(QuadratureDomain qd) {
+  public void addEssentialBoundaryQuadratureDomain(IntegrationDomain qd) {
     this.essentialBoundaryQuadratureDomains.add(qd);
   }
 
