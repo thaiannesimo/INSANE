@@ -30,6 +30,7 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.meshfreemodel.quadraturedomain.QuadratureDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SuppNodesSelectionStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.BoundaryTopology;
 
 /**
@@ -63,7 +64,10 @@ public class MeshfreeModel extends Model {
    */
   private String protectedBoundaryTreatment;
   
-  
+  /**
+   * The selection strategy for the support nodes selection.
+   */
+  private SuppNodesSelectionStrategy suppNodesSelectionStrategy;
   
   /**
    * The topological structure of the boundary of the domain.
@@ -154,6 +158,22 @@ public class MeshfreeModel extends Model {
    */
   public void setProtectedBoundaryTreatment(String protectedBoundaryTreatment) {
     this.protectedBoundaryTreatment = protectedBoundaryTreatment;
+  }
+
+  /**
+   * Returns the object representing the selection strategy for the support nodes.
+   * @return the object representing the selection strategy for the support nodes
+   */
+  public SuppNodesSelectionStrategy getSuppNodesSelectionStrategy() {
+    return suppNodesSelectionStrategy;
+  }
+
+  /**
+   * Set the object representing the selection strategy for the support nodes.
+   * @param suppNodesSelectionStrategy the object representing the selection strategy to set
+   */
+  public void setSuppNodesSelectionStrategy(SuppNodesSelectionStrategy suppNodesSelectionStrategy) {
+    this.suppNodesSelectionStrategy = suppNodesSelectionStrategy;
   }
 
   /**
