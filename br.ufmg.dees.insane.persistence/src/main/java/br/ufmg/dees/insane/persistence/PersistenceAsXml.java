@@ -1050,7 +1050,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       OMElement xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumMaxSteps"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        ((EquilibriumPath) solution).setNumMaxSteps(Integer.parseInt(text));
+        if (solution instanceof EquilibriumPath) {
+          ((EquilibriumPath) solution).setNumMaxSteps(Integer.parseInt(text));
+        } else if (solution instanceof GlobalLocalNonLinear) {
+          ((GlobalLocalNonLinear) solution).setNumMaxSteps(Integer.parseInt(text));
+        }
       }
 
       // Read "<SolverType ...>"
@@ -1065,14 +1069,22 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalSolverType"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        ((GlobalLocal) solution).setGlobalSolverType(Integer.parseInt(text));
+        if (solution instanceof GlobalLocal) {
+          ((GlobalLocal) solution).setGlobalSolverType(Integer.parseInt(text));
+        } else if (solution instanceof GlobalLocalNonLinear) {
+          ((GlobalLocalNonLinear) solution).setGlobalSolverType(Integer.parseInt(text));
+        }
       }
 
       // Read "<LocalSolverType ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "LocalSolverType"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        ((GlobalLocal) solution).setLocalSolverType(Integer.parseInt(text));
+        if (solution instanceof GlobalLocal) {
+          ((GlobalLocal) solution).setLocalSolverType(Integer.parseInt(text));
+        } else if (solution instanceof GlobalLocalNonLinear) {
+          ((GlobalLocalNonLinear) solution).setLocalSolverType(Integer.parseInt(text));
+        }
       }
 
       // // Read "<SubLocalSolverType ...>"
