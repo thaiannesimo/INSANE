@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.meshfreemodel;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SuppNodesSelectionStrategy;
@@ -41,6 +42,25 @@ import br.ufmg.dees.insane.model.meshfreemodel.topology.BoundaryTopology;
  */
 public class MeshfreeModel extends Model {
 
+  /**
+   * This object represents the data structure of the internal domain as 
+   * provided by the input file. This should contain the regions of the 
+   * domain with their attributes. This object must be filled by the class 
+   * PersistenceAsXml. It is used by a data manager to fill the meshfree model.
+   */
+  private HalfEdgeDataStructure initialDomainTopology;
+  
+  /**
+   * This object represents the data structure of the boundary of the 
+   * domain. 
+   */
+  private HalfEdgeDataStructure initialBoundaryTopology;
+  
+  /**
+   * The topological structure of the boundary of the domain.
+   */
+  private BoundaryTopology boundaryTopology;
+  
   /**
    * The list of quadrature domains of this model. It doesn't contains the 
    * quadrature domains of the boundary of the physical domain of the model. 
@@ -76,11 +96,38 @@ public class MeshfreeModel extends Model {
    */
   private SuppNodesSelectionStrategy suppNodesSelectionStrategy;
   
-  /**
-   * The topological structure of the boundary of the domain.
-   */
-  private BoundaryTopology boundaryTopology;
   
+  
+  /**
+   * Returns the initial topology of the domain. 
+   * @return the initialDomainTopology
+   */
+  public HalfEdgeDataStructure getInitialDomainTopology() {
+    return initialDomainTopology;
+  }
+
+  /**
+   * 
+   * @param initialDomainTopology the initialDomainTopology to set
+   */
+  public void setInitialDomainTopology(HalfEdgeDataStructure initialDomainTopology) {
+    this.initialDomainTopology = initialDomainTopology;
+  }
+
+  /**
+   * @return the initialBoundaryTopology
+   */
+  public HalfEdgeDataStructure getInitialBoundaryTopology() {
+    return initialBoundaryTopology;
+  }
+
+  /**
+   * @param initialBoundaryTopology the initialBoundaryTopology to set
+   */
+  public void setInitialBoundaryTopology(HalfEdgeDataStructure initialBoundaryTopology) {
+    this.initialBoundaryTopology = initialBoundaryTopology;
+  }
+
   /**
    * Returns the list of integration domains of this model.
    * @return the integration domains of this problem
