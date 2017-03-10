@@ -319,7 +319,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
      */
     //The list of quadrature domains.
     ListIterator<IntegrationDomain> integrationDomains = this.model
-        .getQuadratureDomains().listIterator();
+        .getIntegrationDomains().listIterator();
     IntegrationDomain intDom;
     
     //Loop over the quadrature domains
