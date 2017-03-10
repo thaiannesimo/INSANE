@@ -58,7 +58,8 @@ public class MeshfreeModel extends Model {
    * The list of quadrature domains placed on the essential boundary of the 
    * domain of the problem.
    */
-  private ArrayList<IntegrationDomain> naturalBoundaryIntegrationDomains = new ArrayList<IntegrationDomain>();
+  private ArrayList<IntegrationDomain> naturalBoundaryIntegrationDomains = new 
+      ArrayList<IntegrationDomain>();
   
   /**
    * Indicates the scheme adopted for the suppor nodes selection stategy.
@@ -125,7 +126,7 @@ public class MeshfreeModel extends Model {
   }
   
   /**
-   * Add a quadrature domain to the list of essential boundary integration 
+   * Add an integration domain to the list of essential boundary integration 
    * domains of this model.
    * @param qd the integration domain to be added to the list of essential 
    *        boundary integration domains
@@ -153,8 +154,14 @@ public class MeshfreeModel extends Model {
     this.naturalBoundaryIntegrationDomains = naturalBoundaryIntegrationDomains;
   }
   
-  public void addNaturalBoundaryIntegrationDomain() {
-    
+  /**
+   * Add an integration domain to the list of natural boundary integration 
+   * domains of the model.
+   * @param intDom the integration domain to be added to the list of natural 
+   *        boundary integration domains
+   */
+  public void addNaturalBoundaryIntegrationDomain(IntegrationDomain intDom) {
+    this.naturalBoundaryIntegrationDomains.add(intDom);
   }
 
   /**
