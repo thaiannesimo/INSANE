@@ -45,14 +45,20 @@ public class MeshfreeModel extends Model {
    * The list of quadrature domains of this model. It doesn't contains the 
    * quadrature domains of the boundary of the physical domain of the model. 
    */
-  private ArrayList<IntegrationDomain> quadratureDomains = new ArrayList<IntegrationDomain>();
+  private ArrayList<IntegrationDomain> integrationDomains = new ArrayList<IntegrationDomain>();
   
   /**
    * The list of quadrature domains placed on the essential boundary of the 
    * domain of the problem.
    */
-  private ArrayList<IntegrationDomain> essentialBoundaryQuadratureDomains = 
+  private ArrayList<IntegrationDomain> essentialBoundaryIntegrationDomains = 
       new ArrayList<IntegrationDomain>();
+  
+  /**
+   * The list of quadrature domains placed on the essential boundary of the 
+   * domain of the problem.
+   */
+  private ArrayList<IntegrationDomain> naturalBoundaryIntegrationDomains = new ArrayList<IntegrationDomain>();
   
   /**
    * Indicates the scheme adopted for the suppor nodes selection stategy.
@@ -75,57 +81,80 @@ public class MeshfreeModel extends Model {
   private BoundaryTopology boundaryTopology;
   
   /**
-   * Returns the list of quadrature domains of this model.
-   * @return the quadratureDomains
+   * Returns the list of integration domains of this model.
+   * @return the integration domains of this problem
    */
-  public ArrayList<IntegrationDomain> getQuadratureDomains() {
-    return quadratureDomains;
+  public ArrayList<IntegrationDomain> getIntegrationDomains() {
+    return integrationDomains;
   }
 
   /**
-   * Set the list of quadrature domains of this model.
-   * @param quadratureDomains the quadratureDomains to set
+   * Set the list of integration domains of this model.
+   * @param integrationDomains the integration domains to set
    */
-  public void setQuadratureDomains(ArrayList<IntegrationDomain> quadratureDomains) {
-    this.quadratureDomains = quadratureDomains;
+  public void setIntegrationDomains(ArrayList<IntegrationDomain> integrationDomains) {
+    this.integrationDomains = integrationDomains;
   }
   
   /**
-   * Add a quadrature domain to the quadrature domains list of this model.
-   * @param qd the quadrature domain to be added to the model
+   * Add a quadrature domain to the integration domains list of this model.
+   * @param qd the integration domain to be added to the model
    */
-  public void addQuadratureDomain(IntegrationDomain qd) {
-    this.quadratureDomains.add(qd);
+  public void addIntegrationDomain(IntegrationDomain qd) {
+    this.integrationDomains.add(qd);
   }
 
   /**
-   * Returns the list of the quadrature domains placed on the 
+   * Returns the list of the integration domains placed on the 
    * essential boundary of the problem.
-   * @return the list of quadrature domains placed on the essential boundary of the problem
+   * @return the list of integration domains placed on the essential boundary of the problem
    */
-  public ArrayList<IntegrationDomain> getEssentialBoundaryQuadratureDomains() {
-    return essentialBoundaryQuadratureDomains;
+  public ArrayList<IntegrationDomain> getEssentialBoundaryIntegrationDomains() {
+    return essentialBoundaryIntegrationDomains;
   }
 
   /**
-   * Set the list of quadrature domains placed on the essential 
+   * Set the list of integration domains placed on the essential 
    * boundary of the problem.
-   * @param essentialBoundaryQuadratureDomains the list of essential boundary quadrature 
+   * @param essentialBoundaryIntegrationDomains the list of essential boundary integration 
    *        domains to set
    */
-  public void setEssentialBoundaryQuadratureDomains(ArrayList<IntegrationDomain> 
-        essentialBoundaryQuadratureDomains) {
-    this.essentialBoundaryQuadratureDomains = essentialBoundaryQuadratureDomains;
+  public void setEssentialBoundaryIntegrationDomains(ArrayList<IntegrationDomain> 
+        essentialBoundaryIntegrationDomains) {
+    this.essentialBoundaryIntegrationDomains = essentialBoundaryIntegrationDomains;
   }
   
   /**
-   * Add a quadrature domain to the list of essential boundary quadrature 
+   * Add a quadrature domain to the list of essential boundary integration 
    * domains of this model.
-   * @param qd the quadrature domain to be added to the list of essential 
-   *        boundary quadrature domains
+   * @param qd the integration domain to be added to the list of essential 
+   *        boundary integration domains
    */
-  public void addEssentialBoundaryQuadratureDomain(IntegrationDomain qd) {
-    this.essentialBoundaryQuadratureDomains.add(qd);
+  public void addEssentialBoundaryIntegrationDomain(IntegrationDomain qd) {
+    this.essentialBoundaryIntegrationDomains.add(qd);
+  }
+
+  /**
+   * Returns the list of the integration domains placed on the 
+   * natural boundary of the problem.
+   * @return the list of natural boundary integration domains
+   */
+  public ArrayList<IntegrationDomain> getNaturalBoundaryIntegrationDomains() {
+    return naturalBoundaryIntegrationDomains;
+  }
+
+  /**
+   * Set the list of integration domains places on the natural
+   * boundary of the problem.
+   * @param naturalBoundaryIntegrationDomains the natural boundary integation domains to set
+   */
+  public void setNaturalBoundaryIntegrationDomains(ArrayList<IntegrationDomain> 
+        naturalBoundaryIntegrationDomains) {
+    this.naturalBoundaryIntegrationDomains = naturalBoundaryIntegrationDomains;
+  }
+  
+  public void addNaturalBoundaryIntegrationDomain() {
+    
   }
 
   /**
