@@ -51,6 +51,7 @@ import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.MesostructureModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
@@ -148,7 +149,7 @@ public class SolverClass implements Runnable {
         } else {
           a = new BemImplicit();
         }
-      } else if (p.getModel() instanceof FemModel) {
+      } else if (p.getModel() instanceof FemModel || p.getModel() instanceof MesostructureModel) {
         if (p.getSolution().getSolverType() == 9) {
           a = new FemAssemblerSkyline();
         } else if (p.getSolution().getSolverType() == 100) {
