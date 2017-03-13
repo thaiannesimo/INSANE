@@ -281,6 +281,7 @@ import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2D;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2DShifted;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape3DShifted;
+import br.ufmg.dees.insane.model.particlemodel.ParticleModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.BellShapedFunctionDirection;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.CrackGrowthDirectionLaw;
@@ -1722,6 +1723,39 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           model = new GFemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("BemModel")) {
           model = new BemModel();
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("ParticleModel")) {
+          model = new ParticleModel();
+          // Read "<ParticleParameters...>"
+          OMElement ppElement = modelElement.getFirstChildWithName(new QName(ns, "ParticleParameters"));
+          // Read sieve bounds
+          OMElement xmlElement = ppElement.getFirstChildWithName(new QName(ns, "MaxSieveSize"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            ((ParticleModel) model).setMaxSieveSize(Double.parseDouble(text));
+          }
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, "MinSieveSize"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            ((ParticleModel) model).setMinSieveSize(Double.parseDouble(text));
+          }
+          // Read volume fraction
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, "VolumeFraction"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            ((ParticleModel) model).setVolumeFraction(Double.parseDouble(text));
+          }
+          // Read gamma factor (matrix width around particle)
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, "Gamma"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            ((ParticleModel) model).setGamma(Double.parseDouble(text));
+          }
+          // Read particle type
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, "ParticleType"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            ((ParticleModel) model).setParticleType(text);
+          }         
         } else {
           Exception e = new Exception("Invalid Model Class");
           IConsole.println(e.getMessage());
