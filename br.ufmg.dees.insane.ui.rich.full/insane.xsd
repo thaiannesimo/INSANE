@@ -271,7 +271,8 @@
         <xs:element name="MaxSieveSize" type="xs:double" />
         <xs:element name="MinSieveSize" type="xs:double" />
         <xs:element name="VolumeFraction" type="xs:double" />
-        <xs:element name="Gamma" type="xs:double" />
+        <xs:element name="MatrixWidthFactor" type="xs:double" />
+        <xs:element name="FullerCurveExp" type="xs:double" />
         <xs:element name="ParticleType" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
