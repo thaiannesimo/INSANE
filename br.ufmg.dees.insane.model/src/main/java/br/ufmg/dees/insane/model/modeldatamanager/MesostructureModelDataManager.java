@@ -80,17 +80,31 @@ public class MesostructureModelDataManager extends ModelDataManager {
     if (this.getModel().getGlobalAnalysisModel() instanceof Plane) {
       // # BEGIN TAKE PROCESS #
       double remainingArea = 0;
-      double domainArea = 1000;
+      double domainArea = 1E6;
       for (int i = 0; i < gradingInterval.size(); i++) {
         // Picking the grading segment
         double currentSieveSize = gradingInterval.get(i);
         double nextSieveSize = gradingInterval.get(i + 1);
-        // Computing the volume of particles to be generated in the grading segment
-        double passingPercentage = getPassingPercentage(currentSieveSize, nextSieveSize,
+        // Computing the area of particles to be generated in the grading segment
+        double currentPassingPercentage = getPassingPercentage(currentSieveSize,
             ((MesostructureModel) this.getModel()).getMaxSieveSize(),
             ((MesostructureModel) this.getModel()).getMinSieveSize(),
             ((MesostructureModel) this.getModel()).getFullerExp());
-        double passingArea = passingPercentage * ((MesostructureModel) this.getModel()).getVolumeFraction()
+        double nextPassingPercentage = getPassingPercentage(nextSieveSize,
+            ((MesostructureModel) this.getModel()).getMaxSieveSize(),
+            ((MesostructureModel) this.getModel()).getMinSieveSize(),
+            ((MesostructureModel) this.getModel()).getFullerExp());
+        double maxPassingPercentage = getPassingPercentage(((MesostructureModel) this.getModel()).getMaxSieveSize(),
+            ((MesostructureModel) this.getModel()).getMaxSieveSize(),
+            ((MesostructureModel) this.getModel()).getMinSieveSize(),
+            ((MesostructureModel) this.getModel()).getFullerExp());
+        double minPassingPercentage = getPassingPercentage(((MesostructureModel) this.getModel()).getMinSieveSize(),
+            ((MesostructureModel) this.getModel()).getMaxSieveSize(),
+            ((MesostructureModel) this.getModel()).getMinSieveSize(),
+            ((MesostructureModel) this.getModel()).getFullerExp());        
+        double segmentPassingPercentage = (currentPassingPercentage - nextPassingPercentage) / 
+            (maxPassingPercentage - minPassingPercentage);
+        double passingArea = segmentPassingPercentage * ((MesostructureModel) this.getModel()).getVolumeFraction()
             * domainArea;
         double currentArea = passingArea + remainingArea;
         remainingArea = currentArea;
@@ -99,15 +113,15 @@ public class MesostructureModelDataManager extends ModelDataManager {
         while (remainingArea >= particleArea) {
           // Generating a random size particle
           double eta = Math.random();
-          double currentDimension = nextSieveSize + eta * (currentSieveSize - nextSieveSize);
-          Particle particle = createParticle(((MesostructureModel) this.getModel()).getParticleType(), currentDimension);
-          // Computing the particle's volume and subtracting it from the remaining volume
+          double currentSize = nextSieveSize + eta * (currentSieveSize - nextSieveSize);
+          Particle particle = createParticle(((MesostructureModel) this.getModel()).getParticleType(), currentSize);
+          // Computing the particle's area and subtracting it from the remaining area
           particleArea = particle.getArea();
           
           // # BEGIN PLACE PROCESS #
           // TODO Colocar a particula
           
-          remainingArea = remainingArea - particleArea;
+          remainingArea -= particleArea;
           particleList.add(particle);
         }
       }
@@ -122,7 +136,7 @@ public class MesostructureModelDataManager extends ModelDataManager {
         double currentSieveSize = gradingInterval.get(i);
         double nextSieveSize = gradingInterval.get(i + 1);
         // Computing the volume of particles to be generated in the grading segment
-        double passingPercentage = getPassingPercentage(currentSieveSize, nextSieveSize,
+        double passingPercentage = getPassingPercentage(currentSieveSize,
             ((MesostructureModel) this.getModel()).getMaxSieveSize(),
             ((MesostructureModel) this.getModel()).getMinSieveSize(),
             ((MesostructureModel) this.getModel()).getFullerExp());
@@ -166,7 +180,8 @@ public class MesostructureModelDataManager extends ModelDataManager {
     Double minSieveSize = ((MesostructureModel) this.getModel()).getMinSieveSize();
     int maxSieveIndex = sievesList.indexOf(maxSieveSize);
     int minSieveIndex = sievesList.indexOf(minSieveSize);
-    ArrayList<Double> gradingInterval = new ArrayList<Double>(sievesList.subList(maxSieveIndex, minSieveIndex + 1));
+    ArrayList<Double> gradingInterval = new ArrayList<Double>(sievesList.subList(maxSieveIndex, 
+        minSieveIndex + 1));
     return gradingInterval;
   }
 
@@ -180,10 +195,10 @@ public class MesostructureModelDataManager extends ModelDataManager {
    * @param n The exponent of the granulometric formula. (0.45 < n < 0.70 see
    *          Wriggers e Moftah (2006)).
    */
-  public double getPassingPercentage(double currentSieveSize, double nextSieveSize, 
-      double maxSieveSize, double minSieveSize, double n) {
+  public double getPassingPercentage(double currentSieveSize, double maxSieveSize, 
+      double minSieveSize, double n) {
     double p;
-    p = Math.pow((currentSieveSize - nextSieveSize) / (maxSieveSize - minSieveSize), n);
+    p = Math.pow(currentSieveSize / (maxSieveSize - minSieveSize), n);
     return p;
   }
   
