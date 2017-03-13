@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.model.particlemodel;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleModelDataManager;
 
@@ -55,6 +57,9 @@ public class ParticleModel extends FemModel {
   
   /** The type of particles used. Ex: SphericalParticle. */
   private String particleType;
+  
+  /** List of materials of the particles. */
+  private ArrayList<String> materials;
   
   /** The data manager. */
   private ParticleModelDataManager dataManager;
@@ -132,6 +137,14 @@ public class ParticleModel extends FemModel {
 
   public void setParticleType(String particleType) {
     this.particleType = particleType;
+  }
+
+  public ArrayList<String> getMaterials() {
+    return materials;
+  }
+
+  public void setMaterials(ArrayList<String> materials) {
+    this.materials = materials;
   }
 
   public ParticleModelDataManager getDataManager() {

@@ -54,6 +54,9 @@ public abstract class Particle {
 
   /** The particle's volume. */
   private double volume;
+  
+  /** The particle's area. */ 
+  private double area;
 
   /** The particle's material. */
   private Material material;
@@ -131,6 +134,24 @@ public abstract class Particle {
    */
   public void setVolume(double volume) {
     this.volume = volume;
+  }
+
+  /**
+   * Returns the area of the particle center.
+   * 
+   * @return area The area of the particle.
+   */
+  public double getArea() {
+    return area;
+  }
+
+  /**
+   * Sets the area of the particle center.
+   * 
+   * @param area The area of the particle.
+   */
+  public void setArea(double area) {
+    this.area = area;
   }
 
   /**

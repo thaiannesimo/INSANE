@@ -76,5 +76,12 @@ public class SphericalParticle extends Particle {
     volume = 4 / 3 * Math.PI * Math.pow(this.getCharacteristicDimension(), 3);
     return volume;
   }
+  
+  @Override
+  public double getArea() {
+    double volume;
+    volume = 1 / 2 * Math.PI * Math.pow(this.getCharacteristicDimension(), 2);
+    return volume;
+  }
 
 }
