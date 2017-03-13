@@ -1,0 +1,222 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.model.modeldatamanager;
+
+import br.ufmg.dees.insane.analysismodel.Plane;
+import br.ufmg.dees.insane.analysismodel.Solid;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.model.mesostructuremodel.Particle;
+import br.ufmg.dees.insane.model.mesostructuremodel.MesostructureModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.Sieves;
+import br.ufmg.dees.insane.model.mesostructuremodel.SphericalParticle;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+/**
+ * This class represents a data manager for random particle distributions. The
+ * class uses a stochastic heuristic algorithm (take-and-place algorithm) to
+ * create and position particles inside a domain, one-by-one.
+ * 
+ * @author Humberto Monteiro
+ *
+ */
+public class MesostructureModelDataManager extends ModelDataManager {
+
+  /** A list of placed particles. */
+  private ArrayList<Particle> particleList;
+  
+  /** The half edge data structure of the model. Used to perform geometrical checks. */
+  private HalfEdgeDataStructure heds;
+     
+  /** The default constructor. */
+  public MesostructureModelDataManager() {
+    
+  }
+  
+  /** A constructor for the particle data manager. */
+  public MesostructureModelDataManager(MesostructureModel model) {
+    this.setModel(model);
+  }
+
+  @Override
+  public void init() {
+    // TODO Auto-generated method stub
+    takeAndPlace();
+
+  }
+  
+  public void takeAndPlace() {
+    ArrayList<Double> gradingInterval = getGradingInterval();
+    // Two dimensional problem
+    if (this.getModel().getGlobalAnalysisModel() instanceof Plane) {
+      // # BEGIN TAKE PROCESS #
+      double remainingArea = 0;
+      double domainArea = 1000;
+      for (int i = 0; i < gradingInterval.size(); i++) {
+        // Picking the grading segment
+        double currentSieveSize = gradingInterval.get(i);
+        double nextSieveSize = gradingInterval.get(i + 1);
+        // Computing the volume of particles to be generated in the grading segment
+        double passingPercentage = getPassingPercentage(currentSieveSize, nextSieveSize,
+            ((MesostructureModel) this.getModel()).getMaxSieveSize(),
+            ((MesostructureModel) this.getModel()).getMinSieveSize(),
+            ((MesostructureModel) this.getModel()).getFullerExp());
+        double passingArea = passingPercentage * ((MesostructureModel) this.getModel()).getVolumeFraction()
+            * domainArea;
+        double currentArea = passingArea + remainingArea;
+        remainingArea = currentArea;
+        double particleArea = 0;
+        // While the remaining area is greater than a single particle in the grading segment, create new particles
+        while (remainingArea >= particleArea) {
+          // Generating a random size particle
+          double eta = Math.random();
+          double currentDimension = nextSieveSize + eta * (currentSieveSize - nextSieveSize);
+          Particle particle = createParticle(((MesostructureModel) this.getModel()).getParticleType(), currentDimension);
+          // Computing the particle's volume and subtracting it from the remaining volume
+          particleArea = particle.getArea();
+          
+          // # BEGIN PLACE PROCESS #
+          // TODO Colocar a particula
+          
+          remainingArea = remainingArea - particleArea;
+          particleList.add(particle);
+        }
+      }
+
+      // Three dimensional problem
+    } else if (this.getModel().getGlobalAnalysisModel() instanceof Solid) {
+      // # BEGIN TAKE PROCESS #
+      double remainingVolume = 0;
+      double domainVolume = 100;
+      for (int i = 0; i < gradingInterval.size(); i++) {
+        // Picking the grading segment
+        double currentSieveSize = gradingInterval.get(i);
+        double nextSieveSize = gradingInterval.get(i + 1);
+        // Computing the volume of particles to be generated in the grading segment
+        double passingPercentage = getPassingPercentage(currentSieveSize, nextSieveSize,
+            ((MesostructureModel) this.getModel()).getMaxSieveSize(),
+            ((MesostructureModel) this.getModel()).getMinSieveSize(),
+            ((MesostructureModel) this.getModel()).getFullerExp());
+        double passingVolume = passingPercentage * ((MesostructureModel) this.getModel()).getVolumeFraction()
+            * domainVolume;
+        double currentVolume = passingVolume + remainingVolume;
+        remainingVolume = currentVolume;
+        double particleVolume = 0;
+        // While the remaining volume is greater than a single particle in the grading segment, create new particles
+        while (remainingVolume >= particleVolume) {
+          // Generating a random size particle
+          double eta = Math.random();
+          double currentDimension = nextSieveSize + eta * (currentSieveSize - nextSieveSize);
+          Particle particle = createParticle(((MesostructureModel) this.getModel()).getParticleType(), currentDimension);
+          // Computing the particle's volume and subtracting it from the remaining volume
+          particleVolume = particle.getVolume();
+          // # BEGIN PLACE PROCESS #
+          // TODO Colocar a particula
+          
+          remainingVolume = remainingVolume - particleVolume;
+          particleList.add(particle);
+        }
+      }
+
+    }
+
+  }
+  
+  public void fillHalfEdgeDataStructure(MesostructureModel model) {
+    
+  }
+  
+  /**
+   * Returns a list containing the grading interval based on the inputed sieves sizes.
+   * 
+   * @return gradingInterval List containing the sieves.
+   */
+  public ArrayList<Double> getGradingInterval() {
+    ArrayList<Double> sievesList = Sieves.getCompleteSieveSerie();
+    Double maxSieveSize = ((MesostructureModel) this.getModel()).getMaxSieveSize();
+    Double minSieveSize = ((MesostructureModel) this.getModel()).getMinSieveSize();
+    int maxSieveIndex = sievesList.indexOf(maxSieveSize);
+    int minSieveIndex = sievesList.indexOf(minSieveSize);
+    ArrayList<Double> gradingInterval = new ArrayList<Double>(sievesList.subList(maxSieveIndex, minSieveIndex + 1));
+    return gradingInterval;
+  }
+
+  /**
+   * Returns the passing percentage of particles through a sieve size. The
+   * computation is based on a Fuller's type granulometric curve.
+   * 
+   * @param currentSieveSize The size of the current sieve.
+   * @param maxSieveSize The maximum sieve size of the particle distribution.
+   * @param minSieveSize The minimum sieve size of the particle distribution.
+   * @param n The exponent of the granulometric formula. (0.45 < n < 0.70 see
+   *          Wriggers e Moftah (2006)).
+   */
+  public double getPassingPercentage(double currentSieveSize, double nextSieveSize, 
+      double maxSieveSize, double minSieveSize, double n) {
+    double p;
+    p = Math.pow((currentSieveSize - nextSieveSize) / (maxSieveSize - minSieveSize), n);
+    return p;
+  }
+  
+  /**
+   * Creates a particle with some prescribed properties.
+   * 
+   * @param type The particle's type (geometry).
+   * @param characteristicDimension The characteristic dimension of the particle.
+   */
+  public Particle createParticle(String type, double characteristicDimension) {
+    Particle particle = null;
+    if (type.equals(SphericalParticle.class.getSimpleName())) {
+      particle = new SphericalParticle(characteristicDimension);      
+    }
+    return particle;
+  }
+  
+  /**
+   * Creates a particle with some prescribed properties.
+   * 
+   * @param type The particle's type (geometry).
+   * @param characteristicDimension The characteristic dimension of the particle.
+   * @param position The position of the particle center.
+   * @param material The material of the particle.
+   * @param constModel The constitutive model of the particle.
+   */
+  public Particle createParticle(String type, IPoint3d position, double characteristicDimension, 
+      Material material, ConstitutiveModel constModel) {
+    Particle particle = null;
+    if (type.equals(SphericalParticle.class.getSimpleName())) {
+      particle = new SphericalParticle(position, characteristicDimension, material, constModel);      
+    }
+    return particle;
+  }
+
+}
