@@ -47,10 +47,6 @@ public class GFemModel extends FemModel {
 	
 	private static final long serialVersionUID = 1L;
 	
-	private double penaltyParameter;
-	
-	private double kappaParameter;
-	
 	private final ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
 	
 	/** This FemModel's current restraintCombination. */
@@ -280,38 +276,7 @@ public class GFemModel extends FemModel {
 		this.currentRestraintCombination = lc;
 	}
 	
-	/**
-	 * Gets the penalty parameter.
-	 * @return penalty parameter
-	 */
-	public double getPenaltyParameter() {
-		return penaltyParameter;
-	}
-	
-	/**
-	 * Gets the kappa.
-	 * @return kappa
-	 */
-	public double getKappaParameter() {
-		return this.kappaParameter;
-	}
-	
-	/**
-	 * Sets the kappa.
-	 * @param kappa kappa
-	 */
-	public void setKappaParameter(double kappa) {
-		this.kappaParameter = kappa;
-	}
 
-	/**
-	 * Sets the penalty parameter.
-	 * @param penaltyParameter penalty parameter
-	 */
-	public void setPenaltyParameter(double penaltyParameter) {
-		this.penaltyParameter = penaltyParameter;
-	}
-	
 	
 //	public AnalysisModel getAnalysisModel(String a) {
 //		AnalysisModel am;

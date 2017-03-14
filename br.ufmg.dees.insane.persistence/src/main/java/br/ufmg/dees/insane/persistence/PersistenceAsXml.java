@@ -492,6 +492,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof HpCloudModel) {
       fillEnrichmentListFromFile(fileName);
     }
+
     fillProblemDriverFromFile(fileName);
     fillGlobalAnalysisModelFromFile(fileName);
     fillConstraintImpositionMethodFromFile(fileName);
@@ -507,6 +508,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillInfluenceDomainListFromFile(fileName);
       fillMfreeNodesListFromFile(fileName);
       fillPenaltyParameterFromFile(fileName);
+      fillKappaCauchyFromFile(fileName);
     }
     fillMaterialsListFromFile(fileName);
     fillDegenerationListFromFile(fileName);
@@ -5627,9 +5629,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
               if (text.equals("Element")) {
-                ((GFemElement) elm).setElementValues("VALUES_INTERPOLATION_FROM_ELEMENT", true);
+                ((ParametricElement) elm).setElementValues("VALUES_INTERPOLATION_FROM_ELEMENT", true);
               } else if (text.equals("ElementValue")) {
-                ((GFemElement) elm).setElementValues("VALUES_INTERPOLATION_FROM_ELEMENT", false);
+                ((ParametricElement) elm).setElementValues("VALUES_INTERPOLATION_FROM_ELEMENT", false);
               } else {
                 throw new Exception("Invalid ValueInterpolationFrom Element");
               }
@@ -11839,7 +11841,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               }
             }
 
-            if (((GFemElement) auxElemGlobal).isStep3()) {
+            if (((ParametricElement) auxElemGlobal).isStep3()) {
               auxElemGlobal.setElementValues(auxElemGlobal.STEP_GL, 2);
             }
             IVector naturalCoordsInGlobalCoords = auxElement.getCartesianPointCoords(naturalCoords);
@@ -11847,7 +11849,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 naturalCoordsInGlobalCoords, cN, auxElement.getIncidence());
             IMatrix shape = ((EnrichedShape) auxElement.getShape()).getShapeFunction(naturalCoords, auxElement);
             IMatrix n = auxElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
-            if (((GFemElement) auxElemGlobal).isStep3()) {
+            if (((ParametricElement) auxElemGlobal).isStep3()) {
               auxElemGlobal.setElementValues(auxElemGlobal.STEP_GL, 3);
             }
 
@@ -14651,8 +14653,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
           if (this.getSolution() instanceof GlobalLocal) {
             if (((GlobalLocal) this.getSolution()).getGlobalLocalIterations() > 1) {
-              if (((GFemElement) elm).isStep3()) {
-                elm.setElementValues(((GFemElement) elm).STEP_GL, 2);
+              if (((ParametricElement) elm).isStep3()) {
+                elm.setElementValues(((ParametricElement) elm).STEP_GL, 2);
               }
             }
           }

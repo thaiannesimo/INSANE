@@ -45,6 +45,10 @@ public class FemModel extends Model implements java.io.Serializable {
 
   private static final long serialVersionUID = 1L;
 
+  private double penaltyParameter;
+  
+  private double kappaParameter;
+  
   @Override
   public void init() {
     this.initKeys();
@@ -143,4 +147,36 @@ public class FemModel extends Model implements java.io.Serializable {
     return keys;
   }
 
+  /**
+   * Gets the penalty parameter.
+   * @return penalty parameter
+   */
+  public double getPenaltyParameter() {
+    return penaltyParameter;
+  }
+  
+  /**
+   * Gets the kappa.
+   * @return kappa
+   */
+  public double getKappaParameter() {
+    return this.kappaParameter;
+  }
+  
+  /**
+   * Sets the kappa.
+   * @param kappa kappa
+   */
+  public void setKappaParameter(double kappa) {
+    this.kappaParameter = kappa;
+  }
+
+  /**
+   * Sets the penalty parameter.
+   * @param penaltyParameter penalty parameter
+   */
+  public void setPenaltyParameter(double penaltyParameter) {
+    this.penaltyParameter = penaltyParameter;
+  }
+  
 }
