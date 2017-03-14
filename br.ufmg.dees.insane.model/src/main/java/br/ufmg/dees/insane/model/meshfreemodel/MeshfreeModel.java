@@ -29,10 +29,13 @@ package br.ufmg.dees.insane.model.meshfreemodel;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SuppNodesSelectionStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.BoundaryTopology;
+import br.ufmg.dees.insane.model.meshfreemodel.topology.InternalTopology;
+import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistribution;
 
 /**
  * A class representing a generic model for a meshfree method.
@@ -43,6 +46,11 @@ import br.ufmg.dees.insane.model.meshfreemodel.topology.BoundaryTopology;
 public class MeshfreeModel extends Model {
 
   /**
+   * This object represents the strategy for the nodal distribution.
+   */
+  private NodalDistribution nodalDistribution;
+  
+  /**
    * This object represents the data structure of the internal domain as 
    * provided by the input file. This should contain the regions of the 
    * domain with their attributes. This object must be filled by the class 
@@ -52,9 +60,14 @@ public class MeshfreeModel extends Model {
   
   /**
    * This object represents the data structure of the boundary of the 
-   * domain. 
+   * domain as provided by the input file.
    */
-  private HalfEdgeDataStructure initialBoundaryTopology;
+  private Boundary initialBoundaryTopology;
+  
+  /**
+   * The topological structure of the domain of this model.
+   */
+  private InternalTopology internalTopology;
   
   /**
    * The topological structure of the boundary of the domain.
@@ -99,35 +112,85 @@ public class MeshfreeModel extends Model {
   
   
   /**
+   * Returns the strategy for the nodal distribution.
+   * @return the strategy for the nodal distribution
+   */
+  public NodalDistribution getNodalDistribution() {
+    return nodalDistribution;
+  }
+
+  /**
+   * Set the strategy for the nodal distribution.
+   * @param nodalDistribution the nodal distribution stategy to set
+   */
+  public void setNodalDistribution(NodalDistribution nodalDistribution) {
+    this.nodalDistribution = nodalDistribution;
+  }
+
+  /**
    * Returns the initial topology of the domain. 
-   * @return the initialDomainTopology
+   * @return the initial topology of the domain
    */
   public HalfEdgeDataStructure getInitialDomainTopology() {
     return initialDomainTopology;
   }
 
   /**
-   * 
-   * @param initialDomainTopology the initialDomainTopology to set
+   * Set the initial topology of the domain.
+   * @param initialDomainTopology the initial topology to set
    */
   public void setInitialDomainTopology(HalfEdgeDataStructure initialDomainTopology) {
     this.initialDomainTopology = initialDomainTopology;
   }
 
   /**
-   * @return the initialBoundaryTopology
+   * Returns the initial topology of the domain boundary.
+   * @return the initial topology of the domain boundary
    */
-  public HalfEdgeDataStructure getInitialBoundaryTopology() {
+  public Boundary getInitialBoundaryTopology() {
     return initialBoundaryTopology;
   }
 
   /**
-   * @param initialBoundaryTopology the initialBoundaryTopology to set
+   * Set the initial topology of the domain boundary.
+   * @param initialBoundaryTopology the initial topology of the domain boundary to set
    */
-  public void setInitialBoundaryTopology(HalfEdgeDataStructure initialBoundaryTopology) {
+  public void setInitialBoundaryTopology(Boundary initialBoundaryTopology) {
     this.initialBoundaryTopology = initialBoundaryTopology;
   }
 
+  /**
+   * Returns the topological structure of the domain of this model.
+   * @return the topological structure of the domain of this model
+   */
+  public InternalTopology getInternalTopology() {
+    return internalTopology;
+  }
+
+  /**
+   * Set the topological structure of the domain of this model.
+   * @param internalTopology the topological structure to set
+   */
+  public void setInternalTopology(InternalTopology internalTopology) {
+    this.internalTopology = internalTopology;
+  }
+
+  /**
+   * Returns the topological structure of the boundary of the domain.
+   * @return the topological structure of the domain boundary
+   */
+  public BoundaryTopology getBoundaryTopology() {
+    return boundaryTopology;
+  }
+
+  /**
+   * Set the topological structure of the domain boundary.
+   * @param boundaryTopology the topological structure to set
+   */
+  public void setBoundaryTopology(BoundaryTopology boundaryTopology) {
+    this.boundaryTopology = boundaryTopology;
+  }
+  
   /**
    * Returns the list of integration domains of this model.
    * @return the integration domains of this problem
@@ -257,22 +320,6 @@ public class MeshfreeModel extends Model {
    */
   public void setSuppNodesSelectionStrategy(SuppNodesSelectionStrategy suppNodesSelectionStrategy) {
     this.suppNodesSelectionStrategy = suppNodesSelectionStrategy;
-  }
-
-  /**
-   * Returns the topological structure of the boundary of the domain.
-   * @return the topological structure of the domain boundary
-   */
-  public BoundaryTopology getBoundaryTopology() {
-    return boundaryTopology;
-  }
-
-  /**
-   * Set the topological structure of the domain boundary.
-   * @param boundaryTopology the topological structure to set
-   */
-  public void setBoundaryTopology(BoundaryTopology boundaryTopology) {
-    this.boundaryTopology = boundaryTopology;
   }
 
   /* (non-Javadoc)

@@ -32,6 +32,9 @@ package br.ufmg.dees.insane.model.meshfreemodel.topology;
  * @since march 2017
  *
  */
-public class InternalTopology {
+public abstract class InternalTopology {
+  
+  
+  public abstract void init();
 
 }
