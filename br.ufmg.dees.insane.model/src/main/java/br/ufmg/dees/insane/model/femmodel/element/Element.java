@@ -1585,13 +1585,13 @@ public abstract class Element implements Serializable, Comparable<Element> {
     // coordinates
     // increment
 
-    double tol = 1.0e-8; // Tolerance for convergence
+    double tol = 1.0e-10; // Tolerance for convergence
     int numberOfIterations = 100;
     for (int j = 0; j < numberOfIterations; j++) {
       IMatrix tangent = shape.getDerivedShapeFunction(stepRST.toDoubleArray(), cn);
       tangent.mul(cn);
       double detOfTangent = tangent.determinantLU();
-      if (Math.abs(detOfTangent) < 1.0e-8) {
+      if (Math.abs(detOfTangent) < 1.0e-10) {
         System.out.println("*** Warning @ getNaturalCoords(@Element # " + this.getLabel()
             + "): determinant of this matrix (" + tangent.getNumRow() + "x" + tangent.getNumCol() + ") = "
             + detOfTangent + " < 10^-8 at (" + aPoint.getX() + "," + aPoint.getY() + ")");
