@@ -453,6 +453,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   /** Define the DiscontinuityType. */
   String DiscontinuityType = "";
   GFemElement element;
+  //globl-local step counter, for crack propagation using GFEM
+  private int step_GL_counter = 0;
 
   /**
    * Initialize this persistence.
@@ -1037,9 +1039,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim()
           .equals(BemSteadyState.class.getSimpleName())) {
         solution = new BemSteadyState();
-        // } else if ((solElement.getAttributeValue(new QName(null,
-        // "class"))).trim().equals("LEFMcrackPropagationEquilibriumPath")) {
-        // solution = new LEFMcrackPropagationEquilibriumPath();
       } else {
         throw new Exception("Invalid Solution Class");
       }
@@ -1054,6 +1053,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           ((EquilibriumPath) solution).setNumMaxSteps(Integer.parseInt(text));
         } else if (solution instanceof GlobalLocalNonLinear) {
           ((GlobalLocalNonLinear) solution).setNumMaxSteps(Integer.parseInt(text));
+        } else if (solution instanceof GlobalLocal) {
+          ((GlobalLocal) solution).setNumMaxSteps(Integer.parseInt(text));
         }
       }
 
@@ -15493,9 +15494,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         this.serializeTreeIntoXMLDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-MODE-"
             + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
       } else if (solution instanceof GlobalLocal) {
-        this.serializeTreeIntoXMLDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-"
-            + fmt.format((q + 1)) + ".xml");
-        fileName += "-GlobalEnriched";
+        //for quasi-static globalLocal analysis, as a part of two-scale crack propagation
+        if (((GlobalLocal) solution).getNumMaxSteps() == 1) {
+          this.serializeTreeIntoXMLDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-"
+              + fmt.format((q + 1)) + ".xml");
+          fileName += "-GlobalEnriched";
+        } else {
+          if (q % 2 == 0) {
+            //step 1 of global-Local analysis
+            this.serializeTreeIntoXMLDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-"
+                + "001-STEP-" + fmt.format((step_GL_counter + 1)) + ".xml");
+            step_GL_counter++;
+          } else {
+            //step 3 of global-Local analysis
+            this.serializeTreeIntoXMLDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-GlobalEnriched" + 
+                "-LOAD_COMBINATION-" + "001-STEP-" + fmt.format((step_GL_counter)) + ".xml");
+          }
+          q++;
+        }
       }
       this.setChanged();
       this.notifyObservers();

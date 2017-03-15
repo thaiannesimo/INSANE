@@ -688,42 +688,6 @@ public class GFemParametric extends SolidMech {
 		return (finalMassMatrix);
 	}
 
-	// /** {@inheritDoc} */
-	// @Override
-	// public IMatrix getA(Element e) {
-	// int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
-	// IMatrix finalMassMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-	// AnalysisModel analysisModel = e.getAnalysisModel();
-	// NaturalCoordsShape shape = (NaturalCoordsShape) e.getShape();
-	// IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
-	// IMatrix points = shape.getIntegrationPointsNaturalCoords();
-	// IVector weights = shape.getIntegrationPointsWeights();
-	//
-	// for (int i = 0; i < weights.getSize(); i++) {
-	// double weight = weights.getElement(i);
-	// double[] naturalCoords = new double[points.getNumRow()];
-	// points.getColumn(i, naturalCoords);
-	// IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-	// IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-	// IMatrix matrixN = analysisModel.getStateVariablesOperator(derivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-	// //calculating the {N.transpose() * N} product
-	// IMatrix massMatrix = new IMatrix(matrixN.getNumCol(), matrixN.getNumCol());
-	// massMatrix.mulTransposeLeft(matrixN, matrixN);
-	// //rotating from local axis to global axis
-	// IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
-	// massMatrix.mul(matrixT);
-	// matrixT.transpose();
-	// matrixT.mul(massMatrix);
-	// //scaling by integration factor, jacobian, rho and weight
-	// double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, e.getDegenerations().get(0).getGeometricProperties());
-	// double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-	// double rho = e.getDegenerations().get(0).getMaterial().getMaterialValues(Material.DENSITY);
-	// matrixT.scale(intFactor * jac * rho * weight);
-	// //adding to element's matrix
-	// finalMassMatrix.add(matrixT);
-	// }
-	// return (finalMassMatrix);
-	// }
 
 	/** {@inheritDoc} */
 	@Override
@@ -769,42 +733,6 @@ public class GFemParametric extends SolidMech {
 		return (finalDampingMatrix);
 	}
 
-	// /** {@inheritDoc} */
-	// @Override
-	// public IMatrix getB(Element e) {
-	// int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
-	// IMatrix finalDampMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-	// AnalysisModel analysisModel = e.getAnalysisModel();
-	// NaturalCoordsShape shape = (NaturalCoordsShape) e.getShape();
-	// IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
-	// IMatrix points = shape.getIntegrationPointsNaturalCoords();
-	// IVector weights = shape.getIntegrationPointsWeights();
-	//
-	// for (int i = 0; i < weights.getSize(); i++) {
-	// double weight = weights.getElement(i);
-	// double[] naturalCoords = new double[points.getNumRow()];
-	// points.getColumn(i, naturalCoords);
-	// IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-	// IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-	// IMatrix matrixN = analysisModel.getStateVariablesOperator(derivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-	// //calculating the {N.transpose() * N} product
-	// IMatrix dampMatrix = new IMatrix(matrixN.getNumCol(), matrixN.getNumCol());
-	// dampMatrix.mulTransposeLeft(matrixN, matrixN);
-	// //rotating from local axis to global axis
-	// IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
-	// dampMatrix.mul(matrixT);
-	// matrixT.transpose();
-	// matrixT.mul(dampMatrix);
-	// //scaling by integration factor, jacobian, damping factor and weight
-	// double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, e.getDegenerations().get(0).getGeometricProperties());
-	// double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-	// double dampFactor = e.getDegenerations().get(0).getMaterial().getMaterialValues(Material.DAMPING_FACTOR);
-	// matrixT.scale(intFactor * jac * dampFactor * weight);
-	// //adding to element's matrix
-	// finalDampMatrix.add(matrixT);
-	// }
-	// return finalDampMatrix;
-	// }
 
 	/** {@inheritDoc} */
 	@Override
