@@ -57,8 +57,7 @@ public class ControlSequencesDialogCommand implements Command {
   @Override
   public void execute() {
 
-    if (((InternalInterfaceXyzPlot) intFrame.getOwner().getActiveInternalFrame())
-        .getModel() != null) {
+    if (((InternalInterfaceXyzPlot) intFrame.getOwner().getActiveInternalFrame()).getModel() != null) {
 
       ControlSequencesDialog dlg = new ControlSequencesDialog(
           ((InternalInterfaceXyzPlot) intFrame.getOwner().getActiveInternalFrame()));
