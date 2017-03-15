@@ -108,13 +108,13 @@ public class ElementLineValue extends ElementValue implements java.io.Serializab
     if (modelLabel.equalsIgnoreCase("HpCloudModel")) {
       switch (dominion) {
       case 1:
-        elementRestAnalysisModelLabel = "Line_1D";
+        elementRestAnalysisModelLabel = "Line1D";
         break;
       case 2:
-        elementRestAnalysisModelLabel = "Line_2D";
+        elementRestAnalysisModelLabel = "Line2D";
         break;
       case 3:
-        elementRestAnalysisModelLabel = "Line_3D";
+        elementRestAnalysisModelLabel = "Line3D";
         break;
       default:
         break;
@@ -123,14 +123,14 @@ public class ElementLineValue extends ElementValue implements java.io.Serializab
     } else if (modelLabel.equalsIgnoreCase("MfreeModel")) {
       switch (dominion) {
       case 1:
-        elementRestAnalysisModelLabel = "Line_1D";
+        elementRestAnalysisModelLabel = "Line1D";
         break;
       case 2:
         // elementRestAnalysisModelLabel = "Line_2D";
-        elementRestAnalysisModelLabel = "Line_2D_PlaneStressMfree";
+        elementRestAnalysisModelLabel = "Line2DPlaneStressMfree";
         break;
       case 3:
-        elementRestAnalysisModelLabel = "Line_3D";
+        elementRestAnalysisModelLabel = "Line3D";
         break;
       default:
         break;
