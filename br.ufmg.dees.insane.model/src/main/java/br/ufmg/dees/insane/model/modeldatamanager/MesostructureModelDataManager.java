@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.analysismodel.Solid;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -39,6 +40,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -69,18 +72,59 @@ public class MesostructureModelDataManager extends ModelDataManager {
 
   @Override
   public void init() {
+    // -----------------------
+    // domínio para testes
+    ArrayList<IPoint3d> domain =  new ArrayList<IPoint3d>();
+    // coord vertices
+    double[] v1 = {0,0,0};
+    double[] v2 = {1000,0,0};
+    double[] v3 = {1000,1000,0};
+    double[] v4 = {0,1000,0};    
+    // tranformando p IPoint
+    IPoint3d pt1 = new IPoint3d(v1);
+    IPoint3d pt2 = new IPoint3d(v2);
+    IPoint3d pt3 = new IPoint3d(v3);
+    IPoint3d pt4 = new IPoint3d(v4);
+    // gerando domínio
+    domain.set(1,pt1);
+    domain.set(2,pt2);
+    domain.set(3,pt3);
+    domain.set(4,pt4);
+    // ----------------------
+    ComputationalGeometry.getExtremePoints(domain);
     // TODO Auto-generated method stub
     takeAndPlace();
 
   }
   
   public void takeAndPlace() {
+    // -----------------------
+    // domínio para testes
+    ArrayList<IPoint3d> domain =  new ArrayList<IPoint3d>();
+    // coord vertices
+    double[] v1 = {0,0,0};
+    double[] v2 = {1000,0,0};
+    double[] v3 = {1000,1000,0};
+    double[] v4 = {0,1000,0};    
+    // tranformando p IPoint
+    IPoint3d pt1 = new IPoint3d(v1);
+    IPoint3d pt2 = new IPoint3d(v2);
+    IPoint3d pt3 = new IPoint3d(v3);
+    IPoint3d pt4 = new IPoint3d(v4);
+    // gerando domínio
+    domain.set(0,pt1);
+    domain.set(1,pt2);
+    domain.set(3,pt3);
+    domain.set(4,pt4);
+    // ----------------------
+    ComputationalGeometry.getExtremePoints(domain);
+    
     ArrayList<Double> gradingInterval = getGradingInterval();
     // Two dimensional problem
     if (this.getModel().getGlobalAnalysisModel() instanceof Plane) {
       // # BEGIN TAKE PROCESS #
       double remainingArea = 0;
-      double domainArea = 1E6;
+      double domainArea = 1E6; //ComputationalGeometry.crossProduct(p1, p2, p3);
       for (int i = 0; i < gradingInterval.size(); i++) {
         // Picking the grading segment
         double currentSieveSize = gradingInterval.get(i);
@@ -112,14 +156,15 @@ public class MesostructureModelDataManager extends ModelDataManager {
         // While the remaining area is greater than a single particle in the grading segment, create new particles
         while (remainingArea >= particleArea) {
           // Generating a random size particle
-          double eta = Math.random();
-          double currentSize = nextSieveSize + eta * (currentSieveSize - nextSieveSize);
+          double eta1 = Math.random();
+          double currentSize = nextSieveSize + eta1 * (currentSieveSize - nextSieveSize);
           Particle particle = createParticle(((MesostructureModel) this.getModel()).getParticleType(), currentSize);
           // Computing the particle's area and subtracting it from the remaining area
           particleArea = particle.getArea();
           
           // # BEGIN PLACE PROCESS #
-          // TODO Colocar a particula
+          double eta2 = Math.random();
+          //--- teste
           
           remainingArea -= particleArea;
           particleList.add(particle);
