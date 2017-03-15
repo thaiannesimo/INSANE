@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.geometry.computationalgeometry;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPolygon;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -38,6 +39,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.ListIterator;
 
 /**
  * A class for computational geometry.
@@ -1002,6 +1004,71 @@ public final class ComputationalGeometry {
     } else {
       return null;
     }
+  }
+  
+  public static ArrayList<IPoint3d> getExtremePoints(ArrayList<? extends IPoint3d> vertices) {
+    Iterator iterator = vertices.iterator();
+    double x0 = 0;
+    double y0 = 0;
+    double z0 = 0;
+    IPoint3d origin = new IPoint3d(x0, y0, z0);
+    IPoint3d min = origin;
+    IPoint3d max = origin;
+    while (iterator.hasNext()) {
+      double rMin = min.distance(origin);
+      double phiMin = Math.acos(min.getZ() / rMin);
+      double thetaMin = Math.acos(min.getY() / (rMin * Math.cos(phiMin)));
+      IPoint3d point = (IPoint3d) iterator.next();
+      double r = point.distance(origin);
+      double phi = Math.acos(point.getZ() / r);
+      double theta = Math.acos(point.getY() / (r * Math.cos(phi)));
+      if (point.getZ() != min.getZ()) {
+        if (r < rMin && phi < phiMin && theta < thetaMin ) {
+          min = point;
+        }
+      } else if (r < rMin && theta < thetaMin) {
+        min = point;
+      }
+    }
+    while (iterator.hasNext()) {
+      double rMax = max.distance(origin);
+      double phiMax = Math.acos(max.getZ() / rMax);
+      double thetaMax = Math.acos(max.getY() / (rMax * Math.cos(phiMax)));
+      IPoint3d point = (IPoint3d) iterator.next();
+      double r = point.distance(origin);
+      double phi = Math.acos(point.getZ() / r);
+      double theta = Math.acos(point.getY() / (r * Math.cos(phi)));
+      if (point.getZ() != max.getZ()) {
+        if (r < rMax && phi < phiMax && theta < thetaMax ) {
+          max = point;
+        }
+      } else if (r < rMax && theta < thetaMax) {
+        max = point;
+      }
+    }
+    ArrayList<IPoint3d> extremePoints = new ArrayList<IPoint3d>();
+    extremePoints.add(min);
+    extremePoints.add(max);
+    
+    return extremePoints; 
+    
+//   Iterator iterator =  vertices.iterator();
+//   double previousX = 0;
+//   double previousY = 0;
+//   double previousZ = 0;
+//   while (iterator.hasNext()) {
+//    IPoint3d point = (IPoint3d) iterator.next();
+//    double currentX = point.getX();
+//    double currentY = point.getY();
+//    double currentZ = point.getZ();
+//    double[] min = {0,0,0};
+//    double[] max = {0,0,0};
+//    if (currentX < previousX && currentY < previousY && currentZ < previousZ) {
+//      min[0] = currentX;
+//      min[1] = currentY;
+//      min[2] = currentZ;  
+//    }
+      
   }
 
 } // end of this class
