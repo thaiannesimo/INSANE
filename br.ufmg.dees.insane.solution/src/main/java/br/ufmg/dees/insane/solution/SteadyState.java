@@ -245,7 +245,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       assembler.setNu(sel.getBVector());
       assembler.setXp();
-//      assembler.update();
+      assembler.update();
 
       // IVector desl = assembler.getX();
       // IVector forc = assembler.getE();
@@ -284,65 +284,64 @@ public class SteadyState extends Solution implements Observer, Serializable {
       double strainEnergy = (desl.dot(forc)) / 2;
       System.out.println("Strain Energy = " + strainEnergy);
        
-      computeInteractionIntegral interacIntegral;
-      double thetaCrack = 0.0;//3.14159265359;
-      IPoint3d crackTipPoint = new IPoint3d(5.0, 5.0, 0.0);
-      double integRadius = 2.0;
-      int[] fractureModes = {1, 2};
-      interacIntegral = new computeInteractionIntegral(crackTipPoint, thetaCrack, integRadius, fractureModes, this.assembler.getModel());
-      System.out.println("mode I SIF = " + interacIntegral.getInteractionIntegralPlate().get(0));
-      System.out.println("mode II SIF = " + interacIntegral.getInteractionIntegralPlate().get(1));
-//      System.out.println("mode III SIF = " + interacIntegral.getInteractionIntegralPlate().get(2));
-      
-      stressMethod stressMeth;
-      ArrayList<Element> listOfCrackTipElements = new ArrayList<Element>();
-      listOfCrackTipElements.add(assembler.getModel().getElement("E1295"));
-      listOfCrackTipElements.add(assembler.getModel().getElement("E1438"));
-      stressMeth = new stressMethod(crackTipPoint, thetaCrack, listOfCrackTipElements, this.assembler.getModel(), 0, 0.5);
-      System.out.println("modeI SIF is, stress method " + stressMeth.getKiPlate());
-      System.out.println("modeII SIF is, stress method " + stressMeth.getKiiPlate());
+//      computeInteractionIntegral interacIntegral;
+//      double thetaCrack = 3.14159265359;
+//      IPoint3d crackTipPoint = new IPoint3d(8.5, 0.5, 0.0);
+//      double integRadius = 2.0;
+//      int[] fractureModes = {1, 2};
+//      interacIntegral = new computeInteractionIntegral(crackTipPoint, thetaCrack, integRadius, fractureModes, this.assembler.getModel());
+//      System.out.println("mode I SIF = " + interacIntegral.getInteractionIntegral().get(0));
+//      System.out.println("mode II SIF = " + interacIntegral.getInteractionIntegral().get(1));
+////      System.out.println("mode III SIF = " + interacIntegral.getInteractionIntegralPlate().get(2));
+//      
+//      stressMethod stressMeth;
+//      ArrayList<Element> listOfCrackTipElements = new ArrayList<Element>();
+//      listOfCrackTipElements.add(assembler.getModel().getElement("E92"));
+//      stressMeth = new stressMethod(crackTipPoint, thetaCrack, listOfCrackTipElements, this.assembler.getModel(), 0, 0.5);
+//      System.out.println("\nmodeI SIF is, stress method " + stressMeth.getKI());
+//      System.out.println("modeII SIF is, stress method " + stressMeth.getKII());
 //      System.out.println("modeIII SIF is, stress method " + stressMeth.getKiiiPlate());
       
-        System.out.println("\n\nGlobal stresses\n================");
-		GFemElement eGlobal = ((GFemElement) assembler.getModel().getElement("E1431"));
-		
-		double[] b = {5.2, 20, 0};
-		double[] a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-		IVector abc = eGlobal.getPointDualInternalVariables(a);
-		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-		b[0] = 5.15;
-		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-		abc = eGlobal.getPointDualInternalVariables(a);
-		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-		b[0] = 5.05;
-		eGlobal = ((GFemElement) assembler.getModel().getElement("E1438"));
-		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-		abc = eGlobal.getPointDualInternalVariables(a);
-		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-		b[0] = 5.02;
-		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-		abc = eGlobal.getPointDualInternalVariables(a);
-		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-		b[0] = 5.01;
-		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-		abc = eGlobal.getPointDualInternalVariables(a);
-		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-		b[0] = 5.005;
-		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-		abc = eGlobal.getPointDualInternalVariables(a);
-		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-		b[0] = 5.001;
-		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-		abc = eGlobal.getPointDualInternalVariables(a);
-		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-		b[0] = 5.0005;
-		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-		abc = eGlobal.getPointDualInternalVariables(a);
-		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-		b[0] = 5.0001;
-		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-		abc = eGlobal.getPointDualInternalVariables(a);
-		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//        System.out.println("\n\nGlobal stresses\n================");
+//		GFemElement eGlobal = ((GFemElement) assembler.getModel().getElement("E1431"));
+//		
+//		double[] b = {5.2, 20, 0};
+//		double[] a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//		IVector abc = eGlobal.getPointDualInternalVariables(a);
+//		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//		b[0] = 5.15;
+//		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//		abc = eGlobal.getPointDualInternalVariables(a);
+//		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//		b[0] = 5.05;
+//		eGlobal = ((GFemElement) assembler.getModel().getElement("E1438"));
+//		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//		abc = eGlobal.getPointDualInternalVariables(a);
+//		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//		b[0] = 5.02;
+//		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//		abc = eGlobal.getPointDualInternalVariables(a);
+//		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//		b[0] = 5.01;
+//		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//		abc = eGlobal.getPointDualInternalVariables(a);
+//		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//		b[0] = 5.005;
+//		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//		abc = eGlobal.getPointDualInternalVariables(a);
+//		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//		b[0] = 5.001;
+//		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//		abc = eGlobal.getPointDualInternalVariables(a);
+//		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//		b[0] = 5.0005;
+//		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//		abc = eGlobal.getPointDualInternalVariables(a);
+//		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+//		b[0] = 5.0001;
+//		a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//		abc = eGlobal.getPointDualInternalVariables(a);
+//		System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
 
     } else {
 
