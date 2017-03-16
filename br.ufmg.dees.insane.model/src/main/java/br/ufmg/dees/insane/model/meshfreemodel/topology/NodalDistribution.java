@@ -43,6 +43,11 @@ public abstract class NodalDistribution {
    */
   private HalfEdgeDataStructure originalHalfEdgeDataStructure;
   
+  /**
+   * The new data structure after the triangulation.
+   */
+  private HalfEdgeDataStructure newHalfEdgeDataStructure;
+  
   
   public NodalDistribution() {
     // TODO Auto-generated constructor stub
@@ -66,6 +71,22 @@ public abstract class NodalDistribution {
    */
   public void setOriginalHalfEdgeDataStructure(HalfEdgeDataStructure originalHalfEdgeDataStructure) {
     this.originalHalfEdgeDataStructure = originalHalfEdgeDataStructure;
+  }
+
+  /**
+   * Returns the new data structure of the model.
+   * @return the new data structure of the model.
+   */
+  public HalfEdgeDataStructure getNewHalfEdgeDataStructure() {
+    return newHalfEdgeDataStructure;
+  }
+
+  /**
+   * Set the new data structure of the model.
+   * @param newHalfEdgeDataStructure the new data structure to set
+   */
+  public void setNewHalfEdgeDataStructure(HalfEdgeDataStructure newHalfEdgeDataStructure) {
+    this.newHalfEdgeDataStructure = newHalfEdgeDataStructure;
   }
 
   public abstract void generateNodes();
