@@ -388,13 +388,38 @@ public class Vertex implements Serializable {
   }
   
   /**
-   * 
-   * @param face
-   * @return
+   * A method that evaluates if a point belong to the informed face. 
+   * The condition is evaluated with the "winding number method". The 
+   * code is adapted from "http://geomalgorithms.com".
+   * This version works only for 2D cases.
+   * @param face a face
+   * @return true if the vertex is inside the face
    */
   public Boolean isInside(Face face) {
     // TODO Auto-generated method stub
     return null;
+  }
+  
+  /**
+   * 
+   * @param p0
+   * @param p1
+   * @return
+   */
+  private boolean isLeft(IPoint3d p0, IPoint3d p1) {
+    
+    //The point of this vertex
+    IPoint3d p2 = this.getCoords();
+    
+    double orientedArea = (p1.getX() - p0.getX()) * (p2.getY() - p0.getY()) 
+        - (p2.getX() - p0.getX()) * (p1.getY() - p0.getY());
+    
+    if (orientedArea > 0) {
+      return true;
+    }
+    
+    return false;
+    
   }
 
   // Mudanca do original.
