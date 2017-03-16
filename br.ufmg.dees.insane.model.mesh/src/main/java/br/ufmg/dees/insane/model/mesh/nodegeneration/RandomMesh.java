@@ -95,7 +95,7 @@ public class RandomMesh extends Mesh {
   /**
    * A method to generate the mesh.
    */
-  public void generateMesh2() {
+  public void generateMesh() {
 
     Boundary boundary = new Boundary(originalDataStructure);
     boundary.divideBoundary(elementSize);
@@ -125,7 +125,10 @@ public class RandomMesh extends Mesh {
 
   }
   
-  public void generateMesh() {
+  /**
+   * Test triangolazione per facce
+   */
+  public void generateMesh2() {
     
     Boundary boundary = new Boundary(originalDataStructure);
     boundary.divideBoundary(elementSize);
