@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.model.mesostructuremodel.MesostructureModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.Sieves;
 import br.ufmg.dees.insane.model.mesostructuremodel.SphericalParticle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -72,52 +73,17 @@ public class MesostructureModelDataManager extends ModelDataManager {
 
   @Override
   public void init() {
-    // -----------------------
-    // domínio para testes
-    ArrayList<IPoint3d> domain =  new ArrayList<IPoint3d>();
-    // coord vertices
-    double[] v1 = {0,0,0};
-    double[] v2 = {1000,0,0};
-    double[] v3 = {1000,1000,0};
-    double[] v4 = {0,1000,0};    
-    // tranformando p IPoint
-    IPoint3d pt1 = new IPoint3d(v1);
-    IPoint3d pt2 = new IPoint3d(v2);
-    IPoint3d pt3 = new IPoint3d(v3);
-    IPoint3d pt4 = new IPoint3d(v4);
-    // gerando domínio
-    domain.set(1,pt1);
-    domain.set(2,pt2);
-    domain.set(3,pt3);
-    domain.set(4,pt4);
-    // ----------------------
-    ComputationalGeometry.getExtremePoints(domain);
     // TODO Auto-generated method stub
     takeAndPlace();
 
   }
   
   public void takeAndPlace() {
-    // -----------------------
-    // domínio para testes
-    ArrayList<IPoint3d> domain =  new ArrayList<IPoint3d>();
-    // coord vertices
-    double[] v1 = {0,0,0};
-    double[] v2 = {1000,0,0};
-    double[] v3 = {1000,1000,0};
-    double[] v4 = {0,1000,0};    
-    // tranformando p IPoint
-    IPoint3d pt1 = new IPoint3d(v1);
-    IPoint3d pt2 = new IPoint3d(v2);
-    IPoint3d pt3 = new IPoint3d(v3);
-    IPoint3d pt4 = new IPoint3d(v4);
-    // gerando domínio
-    domain.set(0,pt1);
-    domain.set(1,pt2);
-    domain.set(3,pt3);
-    domain.set(4,pt4);
-    // ----------------------
-    ComputationalGeometry.getExtremePoints(domain);
+    // Pegar o contorno do dominio
+    // Extrair as coordenadas min e max para gerar a localizacao da particula
+    // ---- teste
+    IPoint3d coordMax = new IPoint3d(1000,1000,0);
+    IPoint3d coordMin = new IPoint3d(0,0,0);
     
     ArrayList<Double> gradingInterval = getGradingInterval();
     // Two dimensional problem
@@ -165,6 +131,11 @@ public class MesostructureModelDataManager extends ModelDataManager {
           // # BEGIN PLACE PROCESS #
           double eta2 = Math.random();
           //--- teste
+          IVector v1 = coordMax.toVector().sub2(coordMin.toVector());
+          v1.scale(eta2);
+          IVector positionVector = coordMin.toVector().add2(v1);
+          IPoint3d position = new IPoint3d(positionVector);
+              
           
           remainingArea -= particleArea;
           particleList.add(particle);
