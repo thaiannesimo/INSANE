@@ -386,6 +386,16 @@ public class Vertex implements Serializable {
 
     return isInside;
   }
+  
+  /**
+   * 
+   * @param face
+   * @return
+   */
+  public Boolean isInside(Face face) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
   // Mudanca do original.
   /**
@@ -432,4 +442,6 @@ public class Vertex implements Serializable {
 
     return dist;
   }
+
+  
 }
