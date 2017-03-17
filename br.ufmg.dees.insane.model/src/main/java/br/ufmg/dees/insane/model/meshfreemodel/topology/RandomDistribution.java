@@ -176,7 +176,7 @@ public class RandomDistribution extends NodalDistribution {
             //The edge associated to the selected half-edge
             edge = halfEdge.getEdge();
             //Checking if the mid point of the edge is inside the originalFace
-            isInside = edge.getCenter().isInside(originalFace); //TODO //create this method
+            isInside = edge.getCenter().isInsideWn(originalFace); //TODO //create this method
 
             if (isInside) {
               HashMap<String, Object> values = (HashMap<String, Object>) originalFace.getValues().clone();
