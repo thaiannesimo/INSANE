@@ -308,6 +308,7 @@ import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.GlobalLocalNonLinear;
+import br.ufmg.dees.insane.solution.GlobalLocalQuasiStatic;
 //import br.ufmg.dees.insane.solution.GlobalLocalThreeScale;
 import br.ufmg.dees.insane.solution.InfluenceLine;
 import br.ufmg.dees.insane.solution.ModalSolution;
@@ -1033,6 +1034,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         // "class"))).trim().equals("GlobalLocalThreeScale")) {
         // solution = new GlobalLocalThreeScale();
         // ((GlobalLocalThreeScale) solution).setGlobalPath(fileName);
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocalQuasiStatic")) {
+        solution = new GlobalLocalQuasiStatic();
+        ((GlobalLocalQuasiStatic) solution).setGlobalPath(fileName);
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocalNonLinear")) {
         solution = new GlobalLocalNonLinear();
         ((GlobalLocalNonLinear) solution).setGlobalPath(fileName);
@@ -1054,7 +1058,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         } else if (solution instanceof GlobalLocalNonLinear) {
           ((GlobalLocalNonLinear) solution).setNumMaxSteps(Integer.parseInt(text));
         } else if (solution instanceof GlobalLocal) {
-          ((GlobalLocal) solution).setNumMaxSteps(Integer.parseInt(text));
+          ((GlobalLocalQuasiStatic) solution).setNumMaxSteps(Integer.parseInt(text));
         }
       }
 
@@ -15493,26 +15497,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         fmt.applyPattern("000");
         this.serializeTreeIntoXMLDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-MODE-"
             + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
-      } else if (solution instanceof GlobalLocal) {
+        
+      } else if (solution instanceof GlobalLocalQuasiStatic) {
         //for quasi-static globalLocal analysis, as a part of two-scale crack propagation
-        if (((GlobalLocal) solution).getNumMaxSteps() == 1) {
+        if (q % 2 == 0) {
+          //step 1 of global-Local analysis
           this.serializeTreeIntoXMLDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-"
-              + fmt.format((q + 1)) + ".xml");
-          fileName += "-GlobalEnriched";
+              + "001-STEP-" + fmt.format((step_GL_counter + 1)) + ".xml");
+          step_GL_counter++;
         } else {
-          if (q % 2 == 0) {
-            //step 1 of global-Local analysis
-            this.serializeTreeIntoXMLDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-"
-                + "001-STEP-" + fmt.format((step_GL_counter + 1)) + ".xml");
-            step_GL_counter++;
-          } else {
-            //step 3 of global-Local analysis
-            this.serializeTreeIntoXMLDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-GlobalEnriched" + 
-                "-LOAD_COMBINATION-" + "001-STEP-" + fmt.format((step_GL_counter)) + ".xml");
-          }
-          q++;
+          //step 3 of global-Local analysis
+          this.serializeTreeIntoXMLDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-GlobalEnriched" + 
+              "-LOAD_COMBINATION-" + "001-STEP-" + fmt.format((step_GL_counter)) + ".xml");
         }
-      }
+        q++;        
+      } else if (solution instanceof GlobalLocal) {
+        this.serializeTreeIntoXMLDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-"
+            + fmt.format((q + 1)) + ".xml");
+        fileName += "-GlobalEnriched";
+      } 
       this.setChanged();
       this.notifyObservers();
     } // end of else
