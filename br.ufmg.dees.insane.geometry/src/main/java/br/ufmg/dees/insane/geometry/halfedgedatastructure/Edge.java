@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.geometry.halfedgedatastructure;
 
 import br.ufmg.dees.insane.util.geometry.Curve;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.io.Serializable;
 import java.util.HashMap;
@@ -290,6 +291,20 @@ public class Edge implements Serializable, Comparable<Edge> {
     double dy = this.getVStart().getCoords().getY() - this.getVEnd().getCoords().getY();
     double dz = this.getVStart().getCoords().getZ() - this.getVEnd().getCoords().getZ();
     return Math.sqrt(dx * dx + dy * dy + dz * dz);
+  }
+  
+  /**
+   * Returns the mid point of this vertex.
+   * 
+   * @return the mid point of this vertex
+   */
+  public Vertex getMidPoint() {
+    
+    IPoint3d point = new IPoint3d((this.vStart.getCoords().getX() + this.vEnd.getCoords().getX()) / 2.0, 
+        (this.vStart.getCoords().getY() + this.vEnd.getCoords().getY()) / 2.0, 
+        (this.vStart.getCoords().getZ() + this.vEnd.getCoords().getZ()) / 2.0);
+    
+    return new Vertex("", point);
   }
 
   /**
