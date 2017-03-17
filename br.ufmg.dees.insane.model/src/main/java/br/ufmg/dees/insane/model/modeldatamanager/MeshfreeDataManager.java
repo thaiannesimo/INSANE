@@ -26,8 +26,6 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
-import br.ufmg.dees.insane.model.meshfreemodel.topology.InternalTopology;
-
 /**
  * A class representing a data manager for meshfree models.
  * @author Lapo Gori
