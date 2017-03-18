@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SuppNodesSelectionS
 import br.ufmg.dees.insane.model.meshfreemodel.topology.BoundaryTopology;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.InternalTopology;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistribution;
+import br.ufmg.dees.insane.model.modeldatamanager.MeshfreeDataManager;
 
 /**
  * A class representing a generic model for a meshfree method.
@@ -45,6 +46,13 @@ import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistribution;
  */
 public class MeshfreeModel extends Model {
 
+  /**
+   * The data manager of this meshfree model. This object drives 
+   * the nodes generation inside the domain and the integration 
+   * cells construction. 
+   */
+  private MeshfreeDataManager dataManager;
+  
   /**
    * This object represents the strategy for the nodal distribution.
    */
@@ -111,6 +119,22 @@ public class MeshfreeModel extends Model {
   
   
   
+  /**
+   * Returns the data manager of this model.
+   * @return the data manager of this model
+   */
+  public MeshfreeDataManager getDataManager() {
+    return dataManager;
+  }
+
+  /**
+   * Set the data manager of this model.
+   * @param dataManager the data manager to set
+   */
+  public void setDataManager(MeshfreeDataManager dataManager) {
+    this.dataManager = dataManager;
+  }
+
   /**
    * Returns the strategy for the nodal distribution.
    * @return the strategy for the nodal distribution
