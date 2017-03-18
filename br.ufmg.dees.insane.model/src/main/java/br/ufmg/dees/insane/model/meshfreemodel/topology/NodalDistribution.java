@@ -89,6 +89,9 @@ public abstract class NodalDistribution {
     this.newHalfEdgeDataStructure = newHalfEdgeDataStructure;
   }
 
+  /**
+   * Generates the field nodes of the domain.
+   */
   public abstract void generateNodes();
 
 }

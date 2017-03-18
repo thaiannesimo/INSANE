@@ -79,6 +79,7 @@ public class RandomDistribution extends NodalDistribution {
     this.subdivisionSize = subdivisionSize;
   }
 
+  //TODO //To be reviewed when the triangulation by faces will be available
   @Override
   public void generateNodes() {
 
