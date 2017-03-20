@@ -70,16 +70,26 @@ public class MeshfreeModel extends Model {
    * This object represents the data structure of the boundary of the 
    * domain as provided by the input file.
    */
+  //TODO ????????????????????????????
   private Boundary initialBoundaryTopology;
+  
+  /**
+   * This object represents the data structure of the domain, as 
+   * provided by the data manager after the node generation and 
+   * redefinition of the half-edge data structure.
+   */
+  private HalfEdgeDataStructure domainTopology;
   
   /**
    * The topological structure of the domain of this model.
    */
+  //TODO ????????????????????????????
   private InternalTopology internalTopology;
   
   /**
    * The topological structure of the boundary of the domain.
    */
+   //TODO ????????????????????????????
   private BoundaryTopology boundaryTopology;
   
   /**
@@ -181,6 +191,22 @@ public class MeshfreeModel extends Model {
    */
   public void setInitialBoundaryTopology(Boundary initialBoundaryTopology) {
     this.initialBoundaryTopology = initialBoundaryTopology;
+  }
+
+  /**
+   * Returns the domain topology.
+   * @return the domain topology
+   */
+  public HalfEdgeDataStructure getDomainTopology() {
+    return domainTopology;
+  }
+
+  /**
+   * Set the domain topology.
+   * @param domainTopology the domain topology to set
+   */
+  public void setDomainTopology(HalfEdgeDataStructure domainTopology) {
+    this.domainTopology = domainTopology;
   }
 
   /**

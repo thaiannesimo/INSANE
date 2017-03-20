@@ -106,8 +106,7 @@ public class RandomDistribution extends NodalDistribution {
     do {
       inverted.add(cavendish.getNewDataStructure().getVerticesList().get(ind));
       ind += -1;
-    } 
-    while (ind >= 0);
+    } while (ind >= 0);
 
     //Constrained Delaunay triangulation
     double tol = this.subdivisionSize * 0.000000001;

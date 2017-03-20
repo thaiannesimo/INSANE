@@ -64,7 +64,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
   private HashMap<String, Object> nodeValues;
 
   /** The labels of this Node. */
-  private static HashMap<String, String> nodeLabels = new HashMap<String, String>(3);;
+  private static HashMap<String, String> nodeLabels = new HashMap<String, String>(3);
 
   /* The possible keys for the Map. */
 
