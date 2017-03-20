@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -60,6 +61,11 @@ public abstract class IntegrationDomain implements Serializable {
    * The label of this integration domain.
    */
   private String label;
+  
+  /**
+   * The values of this integration domain.
+   */
+  private HashMap<String, Object> values = new HashMap<String, Object>();
   
   /**
    * The list of integration cells of this integration domain.
@@ -99,6 +105,20 @@ public abstract class IntegrationDomain implements Serializable {
    */
   public void setLabel(String label) {
     this.label = label;
+  }
+
+  /**
+   * @return the values
+   */
+  public HashMap<String, Object> getValues() {
+    return values;
+  }
+
+  /**
+   * @param values the values to set
+   */
+  public void setValues(HashMap<String, Object> values) {
+    this.values = values;
   }
 
   /**
