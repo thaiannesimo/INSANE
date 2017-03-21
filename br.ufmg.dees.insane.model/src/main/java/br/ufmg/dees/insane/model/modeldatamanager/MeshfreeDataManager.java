@@ -124,9 +124,18 @@ public class MeshfreeDataManager extends ModelDataManager {
   @Override
   public void init() {
     // TODO Auto-generated method stub
+    System.out.println("----------------------------------------------------");
+    System.out.println("Initialization of the meshfree data manager");
+    long startTimeTot = System.currentTimeMillis();
     
     //Activation of the nodes distribution
+    System.out.println("Generation of the nodes and the background mesh");
+    long startTime1 = System.currentTimeMillis();
+    
     this.nodalDistribution.generateNodes();
+    
+    long endTime1 = System.currentTimeMillis();
+    System.out.println(endTime1 - startTime1 + " ms");
     
     //Adding the new domain topology to the model
     this.getModel().setDomainTopology(this.nodalDistribution.getNewHalfEdgeDataStructure());
@@ -135,11 +144,23 @@ public class MeshfreeDataManager extends ModelDataManager {
     this.setNodesList();
     
     //Generation of the integration domains
+    System.out.println("Generation of the integration domains");
+    startTime1 = System.currentTimeMillis();
+    
     this.getIntegrationDomainsStrategy().setDomainDataStructure(this.getModel()
         .getDomainTopology());
     this.getIntegrationDomainsStrategy().setModel(this.getModel());
     this.getIntegrationDomainsStrategy().generateIntegrationDomains();
+    
+    endTime1 = System.currentTimeMillis();
+    System.out.println(endTime1 - startTime1 + " ms");
   
+    
+    long endTimeTot = System.currentTimeMillis();
+    System.out.println("----------------------------------------------------");
+    System.out.println("Total time:");
+    System.out.println(endTimeTot - startTimeTot + " ms");
+    System.out.println("----------------------------------------------------");
 
   }
   
