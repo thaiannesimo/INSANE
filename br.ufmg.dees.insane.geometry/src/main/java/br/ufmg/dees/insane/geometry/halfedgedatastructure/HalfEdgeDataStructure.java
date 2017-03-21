@@ -2224,4 +2224,49 @@ public class HalfEdgeDataStructure implements Serializable {
       }
     }
   }
-}
+  
+  /**
+   * Returns the boundary edges within this HalfEdgeDataStructure.
+   * 
+   * @return boundaryEdges List containing the boundary edges
+   */
+  public ArrayList<Edge> getBoundaryEdges() {
+    ArrayList<Edge> boundaryEdges = new ArrayList<Edge>();
+    for (int i = 0; i < this.getEdgesList().size(); i++) {
+      Edge edge = this.getEdgesList().get(i);
+      for (int j = 0; j < edge.getHalfEdgesList().size(); j++) {
+        HalfEdge halfEdge = edge.getHalfEdgesList().get(j);
+        Loop loop = halfEdge.getLoop();
+        Face face = loop.getFace();
+        if (face == null) {
+          boundaryEdges.add(edge);
+        }
+      }  
+    }   
+    return boundaryEdges;
+  }
+  
+  /**
+   * Returns the boundary edges within a list of edges.
+   * 
+   * @param edges A list with edges.
+   * @return boundaryEdges List containing the boundary edges
+   */
+  public ArrayList<Edge> getBoundaryEdges(ArrayList<Edge> edges) {
+    ArrayList<Edge> boundaryEdges = new ArrayList<Edge>();
+    for (int i = 0; i < edges.size(); i++) {
+      Edge edge = edges.get(i);
+      for (int j = 0; j < edge.getHalfEdgesList().size(); j++) {
+        HalfEdge halfEdge = edge.getHalfEdgesList().get(j);
+        Loop loop = halfEdge.getLoop();
+        Face face = loop.getFace();
+        if (face == null) {
+          boundaryEdges.add(edge);
+        }
+      }  
+    }   
+    return boundaryEdges;
+  }
+  
+  
+} // end class
