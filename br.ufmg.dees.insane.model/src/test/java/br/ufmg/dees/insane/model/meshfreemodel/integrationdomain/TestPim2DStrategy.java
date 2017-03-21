@@ -140,7 +140,7 @@ public class TestPim2DStrategy {
     Vertex v3 = this.intDomStrategy.getDomainDataStructure().getVertex("v3");
     
     System.out.println("----------------------------------------");
-    System.out.println("Testing the class Pim_2D_Strategy");
+    System.out.println("Testing the class Pim2dStrategy");
     String string1 = "Data structure composed by a single triangle with vertices: \n";
     string1 += "v1 = (" + v1.getCoords().getX() + ", " + v1.getCoords().getY() + ") \n";
     string1 += "v2 = (" + v2.getCoords().getX() + ", " + v2.getCoords().getY() + ") \n";
