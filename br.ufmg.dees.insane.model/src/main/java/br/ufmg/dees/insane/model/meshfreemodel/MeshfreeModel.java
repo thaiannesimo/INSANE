@@ -127,7 +127,23 @@ public class MeshfreeModel extends Model {
    */
   private SuppNodesSelectionStrategy suppNodesSelectionStrategy;
   
+  /**
+   * A key for the analysis model definition in the 
+   * values of the half-edge data structure.
+   */
+  public static final String ANALYSIS_MODEL = "ANALYSIS_MODEL";
   
+  /**
+   * A key for the constitutive model definition in the 
+   * values of the half-edge data structure.
+   */
+  public static final String CONSTITUTIVE_MODEL = "CONSTITUTIVE_MODEL";
+  
+  /**
+   * A key for the material definition in the 
+   * values of the half-edge data structure.
+   */
+  public static final String MATERIAL = "MATERIAL";
   
   /**
    * Returns the data manager of this model.
