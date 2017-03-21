@@ -58,7 +58,7 @@ public class MesostructureModelDataManager extends ModelDataManager {
   /** A list of placed particles. */
   private ArrayList<Particle> particleList;
   
-  /** The half edge data structure of the model. Used to perform geometrical checks. */
+  /** The half edge data structure of the model. Used to perform geometric checks. */
   private HalfEdgeDataStructure heds;
      
   /** The default constructor. */
@@ -78,23 +78,31 @@ public class MesostructureModelDataManager extends ModelDataManager {
 
   }
   
-  public void takeAndPlace() {
+  public ArrayList<Particle> takeAndPlace() {
     // Pegar o contorno do dominio
+    IPoint3d p1 = new IPoint3d(0, 0, 0);
+    IPoint3d p2 = new IPoint3d(1000, 0, 0);
+    IPoint3d p3 = new IPoint3d(1000, 1000, 0);
+    IPoint3d p4 = new IPoint3d(0, 1000, 0);
     // Extrair as coordenadas min e max para gerar a localizacao da particula
     // ---- teste
     IPoint3d coordMax = new IPoint3d(1000,1000,0);
     IPoint3d coordMin = new IPoint3d(0,0,0);
     
     ArrayList<Double> gradingInterval = getGradingInterval();
+    
     // Two dimensional problem
     if (this.getModel().getGlobalAnalysisModel() instanceof Plane) {
+      
       // # BEGIN TAKE PROCESS #
       double remainingArea = 0;
       double domainArea = 1E6; //ComputationalGeometry.crossProduct(p1, p2, p3);
       for (int i = 0; i < gradingInterval.size(); i++) {
+        
         // Picking the grading segment
         double currentSieveSize = gradingInterval.get(i);
         double nextSieveSize = gradingInterval.get(i + 1);
+        
         // Computing the area of particles to be generated in the grading segment
         double currentPassingPercentage = getPassingPercentage(currentSieveSize,
             ((MesostructureModel) this.getModel()).getMaxSieveSize(),
@@ -116,15 +124,19 @@ public class MesostructureModelDataManager extends ModelDataManager {
             (maxPassingPercentage - minPassingPercentage);
         double passingArea = segmentPassingPercentage * ((MesostructureModel) this.getModel()).getVolumeFraction()
             * domainArea;
+        
         double currentArea = passingArea + remainingArea;
         remainingArea = currentArea;
         double particleArea = 0;
+        
         // While the remaining area is greater than a single particle in the grading segment, create new particles
         while (remainingArea >= particleArea) {
+          
           // Generating a random size particle
           double eta1 = Math.random();
           double currentSize = nextSieveSize + eta1 * (currentSieveSize - nextSieveSize);
           Particle particle = createParticle(((MesostructureModel) this.getModel()).getParticleType(), currentSize);
+          
           // Computing the particle's area and subtracting it from the remaining area
           particleArea = particle.getArea();
           
@@ -135,6 +147,8 @@ public class MesostructureModelDataManager extends ModelDataManager {
           v1.scale(eta2);
           IVector positionVector = coordMin.toVector().add2(v1);
           IPoint3d position = new IPoint3d(positionVector);
+          
+          
               
           
           remainingArea -= particleArea;
@@ -178,6 +192,8 @@ public class MesostructureModelDataManager extends ModelDataManager {
       }
 
     }
+    
+    return null;
 
   }
   
