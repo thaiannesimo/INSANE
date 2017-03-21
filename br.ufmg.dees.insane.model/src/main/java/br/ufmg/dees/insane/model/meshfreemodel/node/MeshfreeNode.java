@@ -57,6 +57,16 @@ public class MeshfreeNode extends Node {
     super(p);
     // TODO Auto-generated constructor stub
   }
+  
+  /**
+   * Constructs a meshfree node from the 
+   * vertex associated to it.
+   * @param ver the vertex associated to the node
+   */
+  public MeshfreeNode(Vertex ver) {
+    super(ver.getCoords());
+    this.vertex = ver;
+  }
 
   /**
    * The vertex associated to this node.
