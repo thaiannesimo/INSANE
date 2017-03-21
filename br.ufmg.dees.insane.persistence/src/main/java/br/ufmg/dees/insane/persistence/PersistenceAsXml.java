@@ -1761,7 +1761,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             text = xmlElement.getText().trim();
             ((MesostructureModel) model).setMatrixWidthFactor(Double.parseDouble(text));
           }
-          // Read gamma factor (matrix width around particle)
+          // Read Fuller curve exponent
           xmlElement = ppElement.getFirstChildWithName(new QName(ns, "FullerCurveExp"));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
