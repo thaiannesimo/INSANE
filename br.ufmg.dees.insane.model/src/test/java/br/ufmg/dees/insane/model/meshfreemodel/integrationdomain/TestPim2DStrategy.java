@@ -117,7 +117,7 @@ public class TestPim2DStrategy {
     this.model = new MeshfreeModel();
     
     //Creating the integration domain strategy
-    this.intDomStrategy = new Pim_2D_Strategy();
+    this.intDomStrategy = new Pim2dStrategy();
     intDomStrategy.setModel(this.model);
     
     //Setting the integration order

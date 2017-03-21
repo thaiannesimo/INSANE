@@ -47,7 +47,7 @@ import java.util.ListIterator;
  * @since march 2017
  *
  */
-public class Pim_2D_Strategy extends IntegrationDomainStrategy {
+public class Pim2dStrategy extends IntegrationDomainStrategy {
 
   @Override
   public void generateIntegrationDomains() {
