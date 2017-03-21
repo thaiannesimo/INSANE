@@ -158,7 +158,7 @@ public class TestPim2DStrategy {
     System.out.println("Testing the domains area: ");
     System.out.println("Domain 1: " + area1);
     System.out.println("Domain 2: " + area2);
-    System.out.println("Domain 3: " + area3);
+    System.out.println("Domain 3: " + area3 + "\n");
     
     //Testing the area of the domains
     assertEquals(4.5, (double) dom1.getValues().get(IntegrationDomain.DOMAIN_AREA), 0.001);
@@ -181,6 +181,8 @@ public class TestPim2DStrategy {
     IPoint3d dom3Cell1Vert2 = dom3.getIntegrationCells().get(0).getIncidence().get(1);
     IPoint3d dom3Cell2Vert1 = dom3.getIntegrationCells().get(1).getIncidence().get(0);
     IPoint3d dom3Cell2Vert2 = dom3.getIntegrationCells().get(1).getIncidence().get(1);
+    
+    //Testing the first domain
     
     if (dom1Cell1Vert1.getX() == 4.5 & dom1Cell1Vert1.getY() == 0.0) {
       assertTrue(dom1Cell1Vert1.getX() == 4.5 & dom1Cell1Vert1.getY() == 0.0);
@@ -218,6 +220,90 @@ public class TestPim2DStrategy {
       assertTrue(dom1Cell2Vert2.getX() == 4.0 & dom1Cell2Vert2.getY() == 1.0);
     } else if (dom1Cell2Vert2.getX() == 1.5 & dom1Cell2Vert2.getY() == 1.5) {
       assertTrue(dom1Cell2Vert2.getX() == 1.5 & dom1Cell2Vert2.getY() == 1.5);
+    } else {
+      fail("Failing in testing the integration cells vertices");
+    }
+    
+    //Testing the second domain
+    
+    if (dom2Cell1Vert1.getX() == 4.5 & dom2Cell1Vert1.getY() == 0.0) {
+      assertTrue(dom2Cell1Vert1.getX() == 4.5 & dom2Cell1Vert1.getY() == 0.0);
+    } else if (dom2Cell1Vert1.getX() == 4.0 & dom2Cell1Vert1.getY() == 1.0) {
+      assertTrue(dom2Cell1Vert1.getX() == 4.0 & dom2Cell1Vert1.getY() == 1.0);
+    } else if (dom2Cell1Vert1.getX() == 6.0 & dom2Cell1Vert1.getY() == 1.5) {
+      assertTrue(dom2Cell1Vert1.getX() == 6.0 & dom2Cell1Vert1.getY() == 1.5);
+    } else {
+      fail("Failing in testing the integration cells vertices");
+    }
+    
+    if (dom2Cell1Vert2.getX() == 4.5 & dom2Cell1Vert2.getY() == 0.0) {
+      assertTrue(dom2Cell1Vert2.getX() == 4.5 & dom2Cell1Vert2.getY() == 0.0);
+    } else if (dom2Cell1Vert2.getX() == 4.0 & dom2Cell1Vert2.getY() == 1.0) {
+      assertTrue(dom2Cell1Vert2.getX() == 4.0 & dom2Cell1Vert2.getY() == 1.0);
+    } else if (dom2Cell1Vert2.getX() == 6.0 & dom2Cell1Vert2.getY() == 1.5) {
+      assertTrue(dom2Cell1Vert2.getX() == 6.0 & dom2Cell1Vert2.getY() == 1.5);
+    } else {
+      fail("Failing in testing the integration cells vertices");
+    }
+    
+    if (dom2Cell2Vert1.getX() == 4.5 & dom2Cell2Vert1.getY() == 0.0) {
+      assertTrue(dom2Cell2Vert1.getX() == 4.5 & dom2Cell2Vert1.getY() == 0.0);
+    } else if (dom2Cell2Vert1.getX() == 4.0 & dom2Cell2Vert1.getY() == 1.0) {
+      assertTrue(dom2Cell2Vert1.getX() == 4.0 & dom2Cell2Vert1.getY() == 1.0);
+    } else if (dom2Cell2Vert1.getX() == 6.0 & dom2Cell2Vert1.getY() == 1.5) {
+      assertTrue(dom2Cell2Vert1.getX() == 6.0 & dom2Cell2Vert1.getY() == 1.5);
+    } else {
+      fail("Failing in testing the integration cells vertices");
+    }
+    
+    if (dom2Cell2Vert2.getX() == 4.5 & dom2Cell2Vert2.getY() == 0.0) {
+      assertTrue(dom2Cell2Vert2.getX() == 4.5 & dom2Cell2Vert2.getY() == 0.0);
+    } else if (dom2Cell2Vert2.getX() == 4.0 & dom2Cell2Vert2.getY() == 1.0) {
+      assertTrue(dom2Cell2Vert2.getX() == 4.0 & dom2Cell2Vert2.getY() == 1.0);
+    } else if (dom2Cell2Vert2.getX() == 6.0 & dom2Cell2Vert2.getY() == 1.5) {
+      assertTrue(dom2Cell2Vert2.getX() == 6.0 & dom2Cell2Vert2.getY() == 1.5);
+    } else {
+      fail("Failing in testing the integration cells vertices");
+    }
+    
+    //Testing the third domain
+    
+    if (dom3Cell1Vert1.getX() == 1.5 & dom3Cell1Vert1.getY() == 1.5) {
+      assertTrue(dom3Cell1Vert1.getX() == 1.5 & dom3Cell1Vert1.getY() == 1.5);
+    } else if (dom3Cell1Vert1.getX() == 4.0 & dom3Cell1Vert1.getY() == 1.0) {
+      assertTrue(dom3Cell1Vert1.getX() == 4.0 & dom3Cell1Vert1.getY() == 1.0);
+    } else if (dom3Cell1Vert1.getX() == 6.0 & dom3Cell1Vert1.getY() == 1.5) {
+      assertTrue(dom3Cell1Vert1.getX() == 6.0 & dom3Cell1Vert1.getY() == 1.5);
+    } else {
+      fail("Failing in testing the integration cells vertices");
+    }
+    
+    if (dom3Cell1Vert2.getX() == 1.5 & dom3Cell1Vert2.getY() == 1.5) {
+      assertTrue(dom3Cell1Vert2.getX() == 1.5 & dom3Cell1Vert2.getY() == 1.5);
+    } else if (dom3Cell1Vert2.getX() == 4.0 & dom3Cell1Vert2.getY() == 1.0) {
+      assertTrue(dom3Cell1Vert2.getX() == 4.0 & dom3Cell1Vert2.getY() == 1.0);
+    } else if (dom3Cell1Vert2.getX() == 6.0 & dom3Cell1Vert2.getY() == 1.5) {
+      assertTrue(dom3Cell1Vert2.getX() == 6.0 & dom3Cell1Vert2.getY() == 1.5);
+    } else {
+      fail("Failing in testing the integration cells vertices");
+    }
+    
+    if (dom3Cell2Vert1.getX() == 1.5 & dom3Cell2Vert1.getY() == 1.5) {
+      assertTrue(dom3Cell2Vert1.getX() == 1.5 & dom3Cell2Vert1.getY() == 1.5);
+    } else if (dom3Cell2Vert1.getX() == 4.0 & dom3Cell2Vert1.getY() == 1.0) {
+      assertTrue(dom3Cell2Vert1.getX() == 4.0 & dom3Cell2Vert1.getY() == 1.0);
+    } else if (dom3Cell2Vert1.getX() == 6.0 & dom3Cell2Vert1.getY() == 1.5) {
+      assertTrue(dom3Cell2Vert1.getX() == 6.0 & dom3Cell2Vert1.getY() == 1.5);
+    } else {
+      fail("Failing in testing the integration cells vertices");
+    }
+    
+    if (dom3Cell2Vert2.getX() == 1.5 & dom3Cell2Vert2.getY() == 1.5) {
+      assertTrue(dom3Cell2Vert2.getX() == 1.5 & dom3Cell2Vert2.getY() == 1.5);
+    } else if (dom3Cell2Vert2.getX() == 4.0 & dom3Cell2Vert2.getY() == 1.0) {
+      assertTrue(dom3Cell2Vert2.getX() == 4.0 & dom3Cell2Vert2.getY() == 1.0);
+    } else if (dom3Cell2Vert2.getX() == 6.0 & dom3Cell2Vert2.getY() == 1.5) {
+      assertTrue(dom3Cell2Vert2.getX() == 6.0 & dom3Cell2Vert2.getY() == 1.5);
     } else {
       fail("Failing in testing the integration cells vertices");
     }
