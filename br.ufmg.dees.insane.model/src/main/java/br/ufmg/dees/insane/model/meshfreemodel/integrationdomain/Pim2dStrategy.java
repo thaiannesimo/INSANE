@@ -35,8 +35,8 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.PimMeshfreeModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
 import java.util.ListIterator;
 
 /**
@@ -148,7 +148,48 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
       labelIndex++;
       
     } //End loop over the vertices
-
+    
+    /*
+     * Generation of the background integration domains based on the triangular faces
+     */
+    
+    //Counter for the domain label
+    int backLabelIndex = 1;
+    
+    //Loop over the triangular faces
+    ListIterator<Face> triFaces = this.getDomainDataStructure().getFacesList().listIterator();
+    Face triFace;
+    
+    while (triFaces.hasNext()) {
+      triFace = triFaces.next();
+      
+      //An instance of the class IntegrationDomain
+      IntegrationDomain backIntDom = new IntegrationDomain("BDom-" + Integer.toString(backLabelIndex));
+      
+      //An instance of the class IntegrationCell
+      TriangularIntCell backIntCell = new TriangularIntCell();
+      
+      //Setting the parameters of the cell
+      backIntCell.setAnalisysModel((AnalysisModel) triFace.getValues().get(MeshfreeModel.ANALYSIS_MODEL));
+      backIntCell.setConstitutiveModel((ConstitutiveModel) triFace.getValues().get(MeshfreeModel.CONSTITUTIVE_MODEL));
+      backIntCell.setMaterial((Material) triFace.getValues().get(MeshfreeModel.MATERIAL));
+      
+      //Adding the vertices
+      Loop loop = triFace.getLoopList().getFirst();
+      ListIterator<HalfEdge> halfEdges = loop.getHalfEdgeList().listIterator();
+      HalfEdge halfEdge;
+      while (halfEdges.hasNext()) {
+        halfEdge = halfEdges.next();
+        backIntCell.addVertex(halfEdge.getVertex().getCoords());
+      }
+      
+      //Adding the cell to the domain
+      backIntDom.addIntegrationCell(backIntCell);
+      
+      //Adding the domain to the list in the model
+      ((PimMeshfreeModel) this.getModel()).getBackgroundIntegrationDomains().add(backIntDom);
+        
+    } //End of the cycle over the faces
   }
 
 }
