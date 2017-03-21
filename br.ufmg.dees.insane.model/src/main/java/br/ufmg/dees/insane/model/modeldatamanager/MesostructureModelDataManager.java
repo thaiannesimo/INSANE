@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.mesostructuremodel.Particle;
@@ -43,6 +44,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.LinkedList;
 import java.util.List;
 
 /**
@@ -74,20 +76,14 @@ public class MesostructureModelDataManager extends ModelDataManager {
   @Override
   public void init() {
     // TODO Auto-generated method stub
+    fillHalfEdgeDataStructure();
     takeAndPlace();
 
   }
   
   public ArrayList<Particle> takeAndPlace() {
-    // Pegar o contorno do dominio
-    IPoint3d p1 = new IPoint3d(0, 0, 0);
-    IPoint3d p2 = new IPoint3d(1000, 0, 0);
-    IPoint3d p3 = new IPoint3d(1000, 1000, 0);
-    IPoint3d p4 = new IPoint3d(0, 1000, 0);
-    // Extrair as coordenadas min e max para gerar a localizacao da particula
-    // --- teste
-    IPoint3d coordMax = new IPoint3d(1000,1000,0);
-    IPoint3d coordMin = new IPoint3d(0,0,0);
+    
+
     
     ArrayList<Double> gradingInterval = getGradingInterval();
     
@@ -143,10 +139,7 @@ public class MesostructureModelDataManager extends ModelDataManager {
           // # BEGIN PLACE PROCESS #
           double eta2 = Math.random();
           //--- teste
-          IVector v1 = coordMax.toVector().sub2(coordMin.toVector());
-          v1.scale(eta2);
-          IVector positionVector = coordMin.toVector().add2(v1);
-          IPoint3d position = new IPoint3d(positionVector);
+
           
           
               
@@ -197,8 +190,28 @@ public class MesostructureModelDataManager extends ModelDataManager {
 
   }
   
-  public void fillHalfEdgeDataStructure(MesostructureModel model) {
+  /**
+   * Fill the Half Edge Data Structure of the model. The HEDS will be used to perform geometric
+   * operations.
+   */
+  public void fillHalfEdgeDataStructure() {
+    this.heds = new HalfEdgeDataStructure();
     
+    //Fill vertices list
+    int numNodes = this.getModel().getNodesList().size();
+    for (int i = 0; i < numNodes; i++) {
+      String id = this.getModel().getNodesList().get(i).getLabel();
+      double[] coordsVector = this.getModel().getNodesList().get(i).getCoords();
+      IPoint3d coordsIpoint = new IPoint3d(coordsVector); 
+      Vertex vertex = new Vertex(id, coordsIpoint);
+      this.heds.getVerticesList().add(i, vertex);
+    }
+    
+    // Fill edge, loop and face lists 
+    int numElem = this.getModel().getElementsList().size();
+    for (int j = 0; j < numElem; j++) {
+      heds.fillModelFromAFace(this.heds.getVerticesList(), "F" + (j + 1));
+    }  
   }
   
   /**
