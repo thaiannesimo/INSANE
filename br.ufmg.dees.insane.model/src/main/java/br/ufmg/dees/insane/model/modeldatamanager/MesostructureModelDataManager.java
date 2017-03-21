@@ -85,7 +85,7 @@ public class MesostructureModelDataManager extends ModelDataManager {
     IPoint3d p3 = new IPoint3d(1000, 1000, 0);
     IPoint3d p4 = new IPoint3d(0, 1000, 0);
     // Extrair as coordenadas min e max para gerar a localizacao da particula
-    // ---- teste
+    // --- teste
     IPoint3d coordMax = new IPoint3d(1000,1000,0);
     IPoint3d coordMin = new IPoint3d(0,0,0);
     
