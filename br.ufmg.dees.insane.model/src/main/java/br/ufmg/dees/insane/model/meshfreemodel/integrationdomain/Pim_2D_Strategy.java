@@ -26,11 +26,15 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.model.femmodel.shape.L2;
+import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ListIterator;
@@ -48,24 +52,29 @@ public class Pim_2D_Strategy extends IntegrationDomainStrategy {
   @Override
   public void generateIntegrationDomains() {
     
+    //Counter for the domain label
+    int labelIndex = 1;
+    
     //Loop over the vertices of the data structure
     ListIterator<Vertex> vertices = this.getDomainDataStructure().getVerticesList().listIterator();
-    Vertex vertex;
-    
+    Vertex vertex;  
     while (vertices.hasNext()) {
+      //The selected vertex
       vertex = vertices.next();
+      
+      //Construction of the integration domain
+      IntegrationDomain domain = new IntegrationDomain(Integer.toString(labelIndex));
+      
+      //Setting some variables
+      Face face;
+      IPoint3d[] triangleVertices = new IPoint3d[2]; //The other two vertices of the triangle
+      IPoint3d centroid; //The centroid of the triangle
+      IPoint3d midP1; //The mid point of an edge
+      IPoint3d midP2; //The mid point of an edge
+      double area = 0.0; //The area of the domain
       
       //Loop over the faces connected by this vertex
       ListIterator<Face> faces = this.getDomainDataStructure().getFaces(vertex).listIterator();
-      Face face;
-      //The other two vertices of the triangle
-      IPoint3d[] triangleVertices = new IPoint3d[2];
-      //The centroid of the triangle and the mid points of the edges
-      IPoint3d centroid;
-      IPoint3d midP1;
-      IPoint3d midP2;
-      
-      //Loop over the faces connected to this vertex
       while (faces.hasNext()) {
         face = faces.next();
         
@@ -95,9 +104,50 @@ public class Pim_2D_Strategy extends IntegrationDomainStrategy {
         midP2 = new IPoint3d((vertex.getCoords().getX() + triangleVertices[1].getX()) / 2.0, 
             (vertex.getCoords().getY() + triangleVertices[1].getY()) / 2.0);
         
+        //The area of the integration domain
+        area += Math.abs(vertex.getCoords().getX() * (midP1.getY() - centroid.getY()) 
+            + midP1.getX() * (centroid.getY() - vertex.getCoords().getY()) 
+            + centroid.getX() * (vertex.getCoords().getY() - midP1.getY())) / 2.0 ;
+        area += Math.abs(vertex.getCoords().getX() * (centroid.getY() - midP2.getY()) 
+            + centroid.getX() * (midP2.getY() - vertex.getCoords().getY()) 
+            + midP2.getX() * (vertex.getCoords().getY() - centroid.getY())) / 2.0 ;
         
-      }
-    }
+        //Generation of the two one-dimensional integration cells of this face
+        UnidimensionalIntCell cell1 = new UnidimensionalIntCell();
+        cell1.setAnalisysModel((AnalysisModel) face.getValue(MeshfreeModel.ANALYSIS_MODEL));
+        cell1.setConstitutiveModel((ConstitutiveModel) face.getValue(MeshfreeModel.CONSTITUTIVE_MODEL));
+        cell1.setMaterial((Material) face.getValue(MeshfreeModel.MATERIAL));
+        cell1.addVertex(midP1);
+        cell1.addVertex(centroid);
+        cell1.setShape(new L2());
+        
+        UnidimensionalIntCell cell2 = new UnidimensionalIntCell();
+        cell2.setAnalisysModel((AnalysisModel) face.getValue(MeshfreeModel.ANALYSIS_MODEL));
+        cell2.setConstitutiveModel((ConstitutiveModel) face.getValue(MeshfreeModel.CONSTITUTIVE_MODEL));
+        cell2.setMaterial((Material) face.getValue(MeshfreeModel.MATERIAL));
+        cell2.addVertex(centroid);
+        cell2.addVertex(midP2);
+        cell2.setShape(new L2());
+        
+        //Adding the cells to the domain
+        domain.addIntegrationCell(cell1);
+        domain.addIntegrationCell(cell2);
+        
+      } //End loop over the faces connected to the vertex
+      
+      //Setting the area into the integration domain values
+      domain.setValue(IntegrationDomain.DOMAIN_AREA, area);
+      
+      //Setting the integration order
+      domain.setIntegrationOrder(this.getIntegrationOrder());
+      
+      //Adding the domain to the list in the model
+      this.getModel().addIntegrationDomain(domain);
+      
+      //Updating the counter for the domain label
+      labelIndex++;
+      
+    } //End loop over the vertices
 
   }
 
