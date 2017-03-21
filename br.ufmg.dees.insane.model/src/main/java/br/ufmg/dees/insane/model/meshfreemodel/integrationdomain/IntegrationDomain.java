@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
  * @since february 2017
  *
  */
-public abstract class IntegrationDomain implements Serializable {
+public class IntegrationDomain implements Serializable {
 
 
   private static final long serialVersionUID = 1L;
@@ -90,6 +90,33 @@ public abstract class IntegrationDomain implements Serializable {
    */
   private int[] integrationOrder;
   
+  /**
+   * The string for the map values associated to the area of the 
+   * integration cell.
+   */
+  public static final String DOMAIN_AREA = "DOMAIN_AREA";
+  
+  /**
+   * The string for the map values associated to the volume of the 
+   * integration cell.
+   */
+  public static final String DOMAIN_VOLUME = "DOMAIN_VOLUME";
+  
+  /**
+   * Constructs an empty integration domain.
+   */
+  public IntegrationDomain() {
+ 
+  }
+  
+  /**
+   * Constructs an integration domain and set 
+   * its label.
+   * @param id the label of the integration domain
+   */
+  public IntegrationDomain(String id) {
+    this.label = id;
+  }
   
   /**
    * Returns the label of this integration domain.
@@ -107,18 +134,38 @@ public abstract class IntegrationDomain implements Serializable {
     this.label = label;
   }
 
-  /**
+  /**Returns the values of the integration domain.
    * @return the values
    */
   public HashMap<String, Object> getValues() {
     return values;
   }
+  
+  /**
+   * Returns true if the attribute values contains 
+   * the informed key.
+   * @param key the key
+   * @return true if values contains the informed key, false otherwise
+   */
+  public boolean valuesContainsKey(String key) {
+    return this.values.containsKey(key);
+  }
 
   /**
+   * Set the values of this integration domain.
    * @param values the values to set
    */
   public void setValues(HashMap<String, Object> values) {
     this.values = values;
+  }
+  
+  /**
+   * Stores a value into the map.
+   * @param key the key associated to the object to be stored
+   * @param ob the object to be stored
+   */
+  public void setValue(String key, Object ob) {
+    this.values.put(key, ob);
   }
 
   /**
