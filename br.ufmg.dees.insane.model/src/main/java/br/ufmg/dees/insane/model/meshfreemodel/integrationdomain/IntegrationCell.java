@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -75,6 +76,11 @@ public abstract class IntegrationCell {
    * The constitutive model associated to this integration cell.
    */
   private ConstitutiveModel constitutiveModel;
+  
+  /**
+   * The material associated to this integration cell.
+   */
+  private Material material;
 
   /**
    * Creates a new empty IntegrationCell object.
@@ -200,6 +206,22 @@ public abstract class IntegrationCell {
    */
   public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
     this.constitutiveModel = constitutiveModel;
+  }
+
+  /**
+   * Returns the material associated to this integration cell.
+   * @return the material associated to this integration cell
+   */
+  public Material getMaterial() {
+    return material;
+  }
+
+  /**
+   * Set the material associated to this integration cell.
+   * @param material the material to set
+   */
+  public void setMaterial(Material material) {
+    this.material = material;
   }
 
   /**
