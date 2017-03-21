@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.geometry.halfedgedatastructure;
 import br.ufmg.dees.insane.util.geometry.Curve;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
@@ -322,5 +323,30 @@ public class Edge implements Serializable, Comparable<Edge> {
     // }
 
     return isSimilar;
+  }
+  
+  /**
+   * Return the two half edges of this edge.
+   * 
+   * @return heList The list with the half edges.
+   */
+  public ArrayList<HalfEdge> getHalfEdgesList() {
+    ArrayList<HalfEdge> heList = new ArrayList<>();
+    heList.add(this.leftHalfEdge);
+    heList.add(this.rightHalfEdge);
+    return heList;
+  }
+  
+  /**
+   * Return the two half edges of some edge.
+   * 
+   * @param edge The edge.
+   * @return heList The list with the half edges.
+   */
+  public ArrayList<HalfEdge> getHalfEdgesList(Edge edge) {
+    ArrayList<HalfEdge> heList = new ArrayList<>();
+    heList.add(edge.getLeftHalfEdge());
+    heList.add(edge.getRightHalfEdge());
+    return heList;
   }
 }
