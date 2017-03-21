@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 
 /**
  * A class representing a strategy for the integration domains 
@@ -38,11 +39,41 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 public abstract class IntegrationDomainStrategy {
   
   /**
+   * The meshfree model which this integration domain 
+   * strategy is associated to.
+   */
+  private MeshfreeModel model;
+  
+  /**
    * The data structure of the domain.
    */
   private HalfEdgeDataStructure domainDataStructure;
   
+  /**
+   * The integration order for the integration cells.
+   */
+  private int[] integrationOrder;
   
+  
+  /**
+   * Returns the models which this integration domain 
+   * strategy is associated to.
+   * @return the model which this integration domain strategy is associated to
+   */
+  public MeshfreeModel getModel() {
+    return model;
+  }
+
+
+  /**
+   * Set the model which this integration domain strategy is associated to.
+   * @param model the model to set
+   */
+  public void setModel(MeshfreeModel model) {
+    this.model = model;
+  }
+
+
   /**
    * Returns the data structure of the domain.
    * @return the data structure of the domain
@@ -59,6 +90,24 @@ public abstract class IntegrationDomainStrategy {
   public void setDomainDataStructure(HalfEdgeDataStructure heds) {
     this.domainDataStructure = heds;
   }
+
+  /**
+   * Returns the integration order of the integration cells.
+   * @return the integration order of the cells
+   */
+  public int[] getIntegrationOrder() {
+    return integrationOrder;
+  }
+
+
+  /**
+   * Set the integration order of the cells.
+   * @param integrationOrder the integration order to set
+   */
+  public void setIntegrationOrder(int[] integrationOrder) {
+    this.integrationOrder = integrationOrder;
+  }
+
 
   /**
    * Generates the integration domains according to the 
