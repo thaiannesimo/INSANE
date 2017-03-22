@@ -81,18 +81,6 @@ public class MeshfreeModel extends Model {
   private HalfEdgeDataStructure domainTopology;
   
   /**
-   * The topological structure of the domain of this model.
-   */
-  //TODO ????????????????????????????
-  private InternalTopology internalTopology;
-  
-  /**
-   * The topological structure of the boundary of the domain.
-   */
-   //TODO ????????????????????????????
-  private BoundaryTopology boundaryTopology;
-  
-  /**
    * The list of quadrature domains of this model. It doesn't contains the 
    * quadrature domains of the boundary of the physical domain of the model. 
    */
@@ -223,38 +211,6 @@ public class MeshfreeModel extends Model {
    */
   public void setDomainTopology(HalfEdgeDataStructure domainTopology) {
     this.domainTopology = domainTopology;
-  }
-
-  /**
-   * Returns the topological structure of the domain of this model.
-   * @return the topological structure of the domain of this model
-   */
-  public InternalTopology getInternalTopology() {
-    return internalTopology;
-  }
-
-  /**
-   * Set the topological structure of the domain of this model.
-   * @param internalTopology the topological structure to set
-   */
-  public void setInternalTopology(InternalTopology internalTopology) {
-    this.internalTopology = internalTopology;
-  }
-
-  /**
-   * Returns the topological structure of the boundary of the domain.
-   * @return the topological structure of the domain boundary
-   */
-  public BoundaryTopology getBoundaryTopology() {
-    return boundaryTopology;
-  }
-
-  /**
-   * Set the topological structure of the domain boundary.
-   * @param boundaryTopology the topological structure to set
-   */
-  public void setBoundaryTopology(BoundaryTopology boundaryTopology) {
-    this.boundaryTopology = boundaryTopology;
   }
   
   /**
