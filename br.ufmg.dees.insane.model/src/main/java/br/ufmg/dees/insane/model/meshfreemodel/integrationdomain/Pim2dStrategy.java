@@ -149,6 +149,7 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
       
     } //End loop over the vertices
     
+    
     /*
      * Generation of the background integration domains based on the triangular faces
      */
