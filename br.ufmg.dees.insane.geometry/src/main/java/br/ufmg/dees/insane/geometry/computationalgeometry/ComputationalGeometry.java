@@ -41,8 +41,8 @@ import java.util.List;
 
 /**
  * A class for computational geometry.
- * @author Samuel Silva Penna, Leandro Lopes da Silva
- * @since 17/10/2006
+ * @author Samuel Silva Penna, Leandro Lopes da Silva, Mohammad Malekan
+ * @since 17/10/2006, last modified November 2016 
  */
 public final class ComputationalGeometry {
 
