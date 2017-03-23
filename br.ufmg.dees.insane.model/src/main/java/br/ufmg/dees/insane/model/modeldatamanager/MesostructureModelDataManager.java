@@ -29,11 +29,13 @@ package br.ufmg.dees.insane.model.modeldatamanager;
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.mesostructuremodel.Particle;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.mesostructuremodel.MesostructureModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.Sieves;
 import br.ufmg.dees.insane.model.mesostructuremodel.SphericalParticle;
@@ -87,11 +89,16 @@ public class MesostructureModelDataManager extends ModelDataManager {
     
     ArrayList<Double> gradingInterval = getGradingInterval();
     
-    // Two dimensional problem
+    // TWO DIMENSIONAL PROBLEM
     if (this.getModel().getGlobalAnalysisModel() instanceof Plane) {
       
       // # BEGIN TAKE PROCESS #
       double remainingArea = 0;
+      
+      // Picking the domain
+      ArrayList<Edge> boundary = this.heds.getBoundaryEdges();
+      
+      
       double domainArea = 1E6; //ComputationalGeometry.crossProduct(p1, p2, p3);
       for (int i = 0; i < gradingInterval.size(); i++) {
         
@@ -196,6 +203,7 @@ public class MesostructureModelDataManager extends ModelDataManager {
    */
   public void fillHalfEdgeDataStructure() {
     this.heds = new HalfEdgeDataStructure();
+    LinkedList<Vertex> vertices = new LinkedList<Vertex>();
     
     //Fill vertices list
     int numNodes = this.getModel().getNodesList().size();
@@ -209,8 +217,13 @@ public class MesostructureModelDataManager extends ModelDataManager {
     
     // Fill edge, loop and face lists 
     int numElem = this.getModel().getElementsList().size();
-    for (int j = 0; j < numElem; j++) {
-      heds.fillModelFromAFace(this.heds.getVerticesList(), "F" + (j + 1));
+    for (int i = 0; i < numElem; i++) {
+      ArrayList<ElementNode> incidence = this.getModel().getElementsList().get(i).getIncidence();
+      for (int j = 0; j < incidence.size(); j++) {
+        Vertex vertex = this.heds.getVerticesList().get(Integer.parseInt(incidence.get(j).getLabel()) - 1);
+        vertices.add(vertex);        
+      }
+      heds.fillHalfEdgeDataStructureFromFace(vertices, Integer.toString(i + 1));
     }  
   }
   
