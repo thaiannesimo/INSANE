@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SuppNodesSelectionStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.BoundaryTopology;
@@ -114,6 +115,11 @@ public class MeshfreeModel extends Model {
    * The selection strategy for the support nodes selection.
    */
   private SuppNodesSelectionStrategy suppNodesSelectionStrategy;
+  
+  
+  private ArrayList<FemValues> mfreeLoadings = new ArrayList<FemValues>();
+  
+  private ArrayList<FemValues> mfreeRestraints = new ArrayList<FemValues>();
   
   /**
    * A key for the analysis model definition in the 
