@@ -227,7 +227,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
           IVector v = globalAssembler.getNp();
           sel.addToBVector(v);
           sel.addToBVector(globalAssembler.getEp());
-          sel.getBVector().scale(mult);
+//          sel.getBVector().scale(mult);
           sel.addToBVector(this.getCupXp());
           IMatrix cuu = globalAssembler.getCuu();
           sel.setAMatrix(cuu);
@@ -311,7 +311,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
         }
       }
       // end solve global problem
-
+      
       for (int glIter = 0; glIter < this.getGlobalLocalIterations(); glIter++) {
         this.iterNumber = glIter + 1;
         System.out.println("\n---------------------------------------------");
@@ -391,7 +391,9 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
             IVector v = localAssembler.getNp();
             sel.addToBVector(v);
             sel.addToBVector(localAssembler.getEp());
-            sel.getBVector().scale(mult);
+            if (this.stepNumber > 1) {
+              sel.getBVector().scale(mult);
+            }
             sel.addToBVector(this.getLocalCupXp());
             IMatrix cuu = localAssembler.getCuu();
             sel.setAMatrix(cuu);
@@ -437,11 +439,11 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
             localAssembler.setXp();
             localAssembler.update();
 
-            IVector desl = localAssembler.getXu();
-            // Internal forces
-            IVector forc = localAssembler.getFp();
-            double strainEnergy = (desl.dot(forc)) / 2;
-            System.out.println("Strain Energy, 2nd step = " + strainEnergy);
+//            IVector desl = localAssembler.getXu();
+//            // Internal forces
+//            IVector forc = localAssembler.getFp();
+//            double strainEnergy = (desl.dot(forc)) / 2;
+//            System.out.println("Strain Energy, 2nd step = " + strainEnergy);
 
           } else {
             Iterator<LoadCombination> it = this.localAssembler.getModel().getLoadCombinationsList().iterator();
@@ -509,7 +511,9 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
           IVector v = globalAssembler.getNp();
           sel.addToBVector(v);
           sel.addToBVector(globalAssembler.getEp());
-          sel.getBVector().scale(mult);
+          if (this.stepNumber > 1) {
+            sel.getBVector().scale(mult);
+          }
           sel.addToBVector(this.getCupXp());
           IMatrix cuu = globalAssembler.getCuu();
           sel.setAMatrix(cuu);
@@ -562,10 +566,10 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
           globalAssembler.setXp();
           globalAssembler.update();
 
-          IVector desl = globalAssembler.getX();
-          IVector forc = globalAssembler.getE();
-          double strainEnergy = (desl.dot(forc)) / 2;
-          System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
+//          IVector desl = globalAssembler.getX();
+//          IVector forc = globalAssembler.getE();
+//          double strainEnergy = (desl.dot(forc)) / 2;
+//          System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
 
           // integRadius = 0.1;
           // interacIntegral = new computeInteractionIntegral(crackTipPoint,
@@ -1341,9 +1345,12 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
             if (problemDimension == 2) {
               if (this.globalAssembler.getModel().getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
                 StringPointValues newDofLabel = new StringPointValues();
-                newDofLabel.addPointValue("W");
-                newDofLabel.addPointValue("Rx");
-                newDofLabel.addPointValue("Ry");
+                String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+                String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+                String dof3 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(3);
+                newDofLabel.addPointValue(dof1);
+                newDofLabel.addPointValue(dof2);
+                newDofLabel.addPointValue(dof3);
                 currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
                 BooleanPointValues newRestraints = new BooleanPointValues();
                 newRestraints.addPointValue(false);
@@ -1382,8 +1389,10 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
                 }
               } else {
                 StringPointValues newDofLabel = new StringPointValues();
-                newDofLabel.addPointValue("dx");
-                newDofLabel.addPointValue("dy");
+                String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+                String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+                newDofLabel.addPointValue(dof1);
+                newDofLabel.addPointValue(dof2);
                 currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
                 BooleanPointValues newRestraints = new BooleanPointValues();
                 newRestraints.addPointValue(false);
@@ -1421,9 +1430,12 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
             }
             if (problemDimension == 3) {
               StringPointValues newDofLabel = new StringPointValues();
-              newDofLabel.addPointValue("dx");
-              newDofLabel.addPointValue("dy");
-              newDofLabel.addPointValue("dz");
+              String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+              String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+              String dof3 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(3);
+              newDofLabel.addPointValue(dof1);
+              newDofLabel.addPointValue(dof2);
+              newDofLabel.addPointValue(dof3);
               currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
               BooleanPointValues newRestraints = new BooleanPointValues();
               newRestraints.addPointValue(false);
@@ -1467,9 +1479,12 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
             // enrichment for this node
             if (problemDimension == 2) {
               if (this.globalAssembler.getModel().getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
-                newDofLabel.addPointValue("W");
-                newDofLabel.addPointValue("Rx");
-                newDofLabel.addPointValue("Ry");
+                String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+                String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+                String dof3 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(3);
+                newDofLabel.addPointValue(dof1);
+                newDofLabel.addPointValue(dof2);
+                newDofLabel.addPointValue(dof3);
                 for (int k = 3; k < numberOfNodalDofLabels; k++) {
                   if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1" + glStep)
                       && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2" + glStep)
@@ -1507,8 +1522,10 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
                 }
 
               } else {
-                newDofLabel.addPointValue("dx");
-                newDofLabel.addPointValue("dy");
+                String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+                String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+                newDofLabel.addPointValue(dof1);
+                newDofLabel.addPointValue(dof2);
                 for (int k = 2; k < numberOfNodalDofLabels; k++) {
                   if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1" + glStep)
                       && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2" + glStep)) {
@@ -1520,9 +1537,12 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
               }
             }
             if (problemDimension == 3) {
-              newDofLabel.addPointValue("dx");
-              newDofLabel.addPointValue("dy");
-              newDofLabel.addPointValue("dz");
+              String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+              String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+              String dof3 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(3);
+              newDofLabel.addPointValue(dof1);
+              newDofLabel.addPointValue(dof2);
+              newDofLabel.addPointValue(dof3);
               for (int k = 3; k < numberOfNodalDofLabels; k++) {
                 if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1" + glStep)
                     && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2" + glStep)
@@ -1717,8 +1737,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
           // removendo o primeiro elemento da lista - sobra s� os elementos
           // filhos
           fatherInfo.get(j).remove(0);
-          // if (this.getNumMaxSteps() == 1) {
-          if (this.iterNumber == 1) {
+          if (this.iterNumber == 1 && this.stepNumber == 1) {
             ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
 
             // depois de descobrir o label dos filhos eu busco os filhos atrav�s
@@ -1730,25 +1749,6 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
               ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).add(sonListElement.get(m));
             }
           }
-          // } else {
-          // if (this.stepNumber == 1) {
-          // ((ArrayList<Element>)
-          // fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
-          //
-          // // depois de descobrir o label dos filhos eu busco os filhos
-          // atrav�s
-          // // dos v�rios modelos locais
-          // ArrayList<String> sonListString = fatherInfo.get(j);
-          // ArrayList<Element> sonListElement =
-          // this.stringToElement(sonListString);
-          //
-          // for (int m = 0; m < sonListElement.size(); m++) {
-          // ((ArrayList<Element>)
-          // fatherElement.getElementValues("LOCAL_ELEMENTS")).add(sonListElement.get(m));
-          // }
-          // }
-          // }
-
         }
       }
     }
