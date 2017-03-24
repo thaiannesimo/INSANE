@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.MeshfreeValues;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SuppNodesSelectionStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.BoundaryTopology;
@@ -116,10 +117,31 @@ public class MeshfreeModel extends Model {
    */
   private SuppNodesSelectionStrategy suppNodesSelectionStrategy;
   
+  /**
+   * The initial list of loadings as provided by the input file. 
+   * This object should be processed by the data manager to fill 
+   * the list of current loading, applied on the integration domains 
+   * and nodes of the model. 
+   */
+  private ArrayList<MeshfreeValues> initialMfreeLoadings = new ArrayList<MeshfreeValues>();
   
-  private ArrayList<FemValues> mfreeLoadings = new ArrayList<FemValues>();
+  /**
+   * The list of restraints as provided by the input file. This 
+   * object should be processed by the data manager to fill the 
+   * list of current restraints, applied to he integration domains 
+   * and nodes of the model.
+   */
+  private ArrayList<MeshfreeValues> initialMfreeRestraints = new ArrayList<MeshfreeValues>();
   
-  private ArrayList<FemValues> mfreeRestraints = new ArrayList<FemValues>();
+  /**
+   * The list of loadings of the model.
+   */
+  private ArrayList<MeshfreeValues> mfreeLoadings = new ArrayList<MeshfreeValues>();
+  
+  /**
+   * The list of restraints of the model.
+   */
+  private ArrayList<MeshfreeValues> mfreeRestraints = new ArrayList<MeshfreeValues>();
   
   /**
    * A key for the analysis model definition in the 
@@ -348,6 +370,70 @@ public class MeshfreeModel extends Model {
    */
   public void setSuppNodesSelectionStrategy(SuppNodesSelectionStrategy suppNodesSelectionStrategy) {
     this.suppNodesSelectionStrategy = suppNodesSelectionStrategy;
+  }
+
+  /**
+   * Returns the initial list of loadings.
+   * @return the initial list of loadings
+   */
+  public ArrayList<MeshfreeValues> getInitialMfreeLoadings() {
+    return initialMfreeLoadings;
+  }
+
+  /**
+   * Set the initial list of loadings.
+   * @param initialMfreeLoadings the initial list of loadings to set
+   */
+  public void setInitialMfreeLoadings(ArrayList<MeshfreeValues> initialMfreeLoadings) {
+    this.initialMfreeLoadings = initialMfreeLoadings;
+  }
+
+  /**
+   * Returns the initial list of restraints.
+   * @return the initial list of restraints
+   */
+  public ArrayList<MeshfreeValues> getInitialMfreeRestraints() {
+    return initialMfreeRestraints;
+  }
+
+  /**
+   * Set the initial list of restraints.
+   * @param initialMfreeRestraints the initial list of restraints to set
+   */
+  public void setInitialMfreeRestraints(ArrayList<MeshfreeValues> initialMfreeRestraints) {
+    this.initialMfreeRestraints = initialMfreeRestraints;
+  }
+
+  /**
+   * Returns the list of loadings of the model.
+   * @return the list of loadings of the model
+   */
+  public ArrayList<MeshfreeValues> getMfreeLoadings() {
+    return mfreeLoadings;
+  }
+
+  /**
+   * Set the list of loadings of the model.
+   * @param mfreeLoadings the list of loadings to set
+   */
+  public void setMfreeLoadings(ArrayList<MeshfreeValues> mfreeLoadings) {
+    this.mfreeLoadings = mfreeLoadings;
+  }
+
+  /**
+   * Returns the list of restraints of the model.
+   * @return the list of restraints
+   */
+  public ArrayList<MeshfreeValues> getMfreeRestraints() {
+    return mfreeRestraints;
+  }
+
+  /**
+   * Set the list of restraints of the model.
+   * @param mfreeRestraints the list of restraints to set
+   */
+  public void setMfreeRestraints(ArrayList<MeshfreeValues> mfreeRestraints) {
+    this.mfreeRestraints = mfreeRestraints;
   }
 
   /* (non-Javadoc)
