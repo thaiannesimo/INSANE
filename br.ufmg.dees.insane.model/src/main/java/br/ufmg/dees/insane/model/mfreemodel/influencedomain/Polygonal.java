@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.mfreemodel.influencedomain;
 
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -1166,7 +1167,8 @@ public class Polygonal extends Geometry implements InfluenceDomain {
       vertices.add(cloud.get(i).getPoint());
     }
 
-    if (x.isPointInPolygon2(vertices)) {
+    //26.03.17 test to verify if this compútqtionqlgeometry method works 
+    if (ComputationalGeometry.isPointInOrOnPolygon(x, vertices)) {
 
       isInside = true;
 
