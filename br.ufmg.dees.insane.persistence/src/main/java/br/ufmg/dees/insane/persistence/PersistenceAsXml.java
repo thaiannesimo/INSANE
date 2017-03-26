@@ -5656,6 +5656,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elm.setElementValues("GLOBAL_ELEMENT", text);
               String elmLabel = (String) xmlElement.getText().trim();
               elm.setElementValues("GLOBAL_ELEMENT_LABEL", elmLabel);
+            
+            // Deb - tentando entender o GlobalLocal 
+            System.out.println("PersistenceAsXml linha 5660 - elm " + elmID); 
+            System.out.println("GLOBAL_ELEMENT" + text);
+            System.out.println("GLOBAL_ELEMENT_LABEL" + elmLabel);
             } // end of Read "<GlobalElement ...>"
 
             // Read "<SubGlobalElement ...>"

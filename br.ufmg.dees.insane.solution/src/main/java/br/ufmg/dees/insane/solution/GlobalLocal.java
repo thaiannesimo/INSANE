@@ -186,6 +186,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         localElements.add(globalAssembler.getModel().getElementsList().get(i));
         globalAssembler.getModel().getElementsList().get(i).setElementValues("LOCAL_ELEMENTS",
             localElements);
+        
+        System.out.println("GlobalLocal linha 190 => add elemento global na sua lista de localelements " + "LOCAL_ELEMENTS size = 1: " + localElements.get(0).getLabel());
+     
       }
       // end - creating ArrayList with labels
 
@@ -1565,19 +1568,17 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
       // Informing who are the sonElement to the fatherElements
 
-      // percorre o fatherInfo pra ver se o elemento � enriquecido
+      // percorre o fatherInfo pra ver se o elemento  é  enriquecido
       for (int j = 0; j < fatherInfo.size(); j++) {
-        // se o elemento deve ser enriquecido eu descubro qual s�o os filhos
+        // se o elemento deve ser enriquecido eu descubro qual são os filhos
         if (fatherInfo.get(j).get(0) == fatherElement.getLabel()) {
-          // removendo o primeiro elemento da lista - sobra s� os elementos
-          // filhos
+          // removendo o primeiro elemento da lista - sobra  somente os elementos filhos
           fatherInfo.get(j).remove(0);
           if (this.iterNumber == 1) {
             ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
           
             //
-            // depois de descobrir o label dos filhos eu busco os filhos atrav�s
-            // dos v�rios modelos locais
+            // depois de descobrir o label dos filhos eu busco os filhos através dos varios modelos locais
             ArrayList<String> sonListString = fatherInfo.get(j);
             ArrayList<Element> sonListElement = this.stringToElement(sonListString);
   
@@ -1665,6 +1666,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     for (int i = 0; i < sonListString.size(); i++) {
       for (int j = 0; j < this.localAssemblerList.size(); j++) {
         for (int k = 0; k < this.localAssemblerList.get(j).getModel().getElementsList().size(); k++) {
+          System.out.println("GlobalLocal StringToElement: Entrei no for");
           if (sonListString.get(i) == this.localAssemblerList.get(j).getModel().getElementsList().get(k).getLabel()) {
             sonListElement.add(this.localAssemblerList.get(j).getModel().getElementsList().get(k));
           }
