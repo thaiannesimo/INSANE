@@ -1082,13 +1082,19 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             newLine.add(fatherElementLabel);
             newLineElm.add(fatherElement);
 
-            newLine.add(localAssembler.getModel().getElementsList().get(j).getLabel());
-            newLineElm.add(localAssembler.getModel().getElementsList().get(j));
-
+          //  newLine.add(localAssembler.getModel().getElementsList().get(j).getLabel());
+            newLine.add(((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(j).getLabel());
+           
+          //  newLineElm.add(localAssembler.getModel().getElementsList().get(j));
+            newLineElm.add(((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(j));
+            
             ArrayList<Element> createMainTwin = new ArrayList<Element>();
-            createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
-            localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
-
+         //   createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
+            createMainTwin.add(((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(j));
+            
+          //  localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
+            ((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
+            
             fatherInfo.add(newLine);
             fatherInfoElm.add(newLineElm);
           }
@@ -1099,14 +1105,21 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
           newLine.add(fatherElementLabel);
           newLineElm.add(fatherElement);
-
-          newLine.add(localAssembler.getModel().getElementsList().get(j).getLabel());
-          newLineElm.add(localAssembler.getModel().getElementsList().get(j));
-
+          
+          //newLine.add(localAssembler.getModel().getElementsList().get(j).getLabel());
+          //newLineElm.add(localAssembler.getModel().getElementsList().get(j));
+       
+          newLine.add(((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(j).getLabel());
+          newLineElm.add(((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(j));
+          
           ArrayList<Element> createMainTwin = new ArrayList<Element>();
-          createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
-          localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
-
+         // createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
+          
+          createMainTwin.add(  ((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(j));
+          
+         // localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
+          ((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
+         
           fatherInfo.add(newLine);
           fatherInfoElm.add(newLineElm);
 
