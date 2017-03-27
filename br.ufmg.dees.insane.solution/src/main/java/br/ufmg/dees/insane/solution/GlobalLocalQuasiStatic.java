@@ -439,11 +439,11 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
             localAssembler.setXp();
             localAssembler.update();
 
-//            IVector desl = localAssembler.getXu();
-//            // Internal forces
-//            IVector forc = localAssembler.getFp();
-//            double strainEnergy = (desl.dot(forc)) / 2;
-//            System.out.println("Strain Energy, 2nd step = " + strainEnergy);
+            IVector desl = localAssembler.getXu();
+            // Internal forces
+            IVector forc = localAssembler.getFp();
+            double strainEnergy = (desl.dot(forc)) / 2;
+            System.out.println("Strain Energy, 2nd step = " + strainEnergy);
 
           } else {
             Iterator<LoadCombination> it = this.localAssembler.getModel().getLoadCombinationsList().iterator();
@@ -474,23 +474,16 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
 
         fatherInfo = this.getFatherInfo();
         this.setLocalInGlobal(fatherInfo);
-
-        this.createGLDofs();
-        globalAssembler.numberEquations();
-        // rps
-        if (globalAssembler instanceof GFemAssemblerSparse) { // createGLDofs()
-                                                              // changes the
-                                                              // sparse pattern.
-                                                              // Thus, rebuild
-                                                              // it.
-          ((GFemAssemblerSparse) globalAssembler).setSparseDS();
-        }
-        // rps
-
         // end - setting elements from fatherInfo labels and informing the node
         // about the GlobalLocal enrichment
-
+        this.createGLDofs();
         // ends enterlude
+        
+        globalAssembler.numberEquations();
+        // createGLDofs() changes the  sparse pattern. Thus, rebuild it.
+        if (globalAssembler instanceof GFemAssemblerSparse) { 
+          ((GFemAssemblerSparse) globalAssembler).setSparseDS();
+        }
 
         // BACK to global solution
         if (globalAssembler.getSizeOfXu() != 0) {
@@ -566,10 +559,10 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
           globalAssembler.setXp();
           globalAssembler.update();
 
-//          IVector desl = globalAssembler.getX();
-//          IVector forc = globalAssembler.getE();
-//          double strainEnergy = (desl.dot(forc)) / 2;
-//          System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
+          IVector desl = globalAssembler.getX();
+          IVector forc = globalAssembler.getE();
+          double strainEnergy = (desl.dot(forc)) / 2;
+          System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
 
           // integRadius = 0.1;
           // interacIntegral = new computeInteractionIntegral(crackTipPoint,
@@ -990,7 +983,6 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
     // ArrayList<ArrayList<String>>();
 
     for (int i = 0; i < localAssembler.getModel().getNumberOfElements(); i++) {
-
       // setting the local model name in a certain local element
       String localName = localAssembler.getModel().getLabel();
       ((GFemElement) localAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_NAME", localName);
@@ -1006,7 +998,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
 
           if (fatherInfo.get(j).get(0) == fatherElementLabel) {
 
-            // verifica se � um dos elementos locked
+            // verifying one of the locked elements
             boolean locked = false;
             for (int k = 0; k < elementsLocked.size(); k++) {
               if (fatherElementLabel == elementsLocked.get(k)) {
@@ -1014,13 +1006,11 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
               }
             }
 
-            // se n�o for um dos elementos locked
+            // if it isn't one of the locked elements
             if (locked == false) {
               fatherInfo.get(j).add(localAssembler.getModel().getElementsList().get(i).getLabel());
             }
-
             createLine = false;
-
           }
         }
 
@@ -1038,7 +1028,6 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
         fatherInfo.add(newLine);
       }
     }
-
     return fatherInfo;
   }
 
@@ -1049,7 +1038,6 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
     ArrayList<ArrayList<Element>> fatherInfoElm = new ArrayList<ArrayList<Element>>();
 
     for (int i = 0; i < this.localAssemblerList.size(); i++) {
-
       Assembler localAssembler = this.localAssemblerList.get(i);
 
       ArrayList<String> elementsLocked = new ArrayList<String>();
@@ -1084,7 +1072,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
 
             if (fatherInfo.get(k).get(0) == fatherElementLabel) {
 
-              // verifica se � um dos elementos locked
+              // verifying one of the locked elements
               boolean locked = false;
               for (int m = 0; m < elementsLocked.size(); m++) {
                 if (fatherElementLabel == elementsLocked.get(m)) {
@@ -1102,7 +1090,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
                 }
               }
 
-              // se n�o for um dos elementos locked
+              // if it isn't one of the locked elements
               if (locked == false) {
                 fatherInfo.get(k).add(localAssembler.getModel().getElementsList().get(j).getLabel());
                 fatherInfoElm.get(k).add(localAssembler.getModel().getElementsList().get(j));
@@ -1119,9 +1107,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
                 }
 
               }
-
               createLine = false;
-
             }
           }
 
@@ -1159,11 +1145,9 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
 
           fatherInfo.add(newLine);
           fatherInfoElm.add(newLineElm);
-
         }
       }
     }
-
     return fatherInfo;
   }
 
@@ -1532,8 +1516,6 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
                     newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
                   }
                 }
-                currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-
               }
             }
             if (problemDimension == 3) {
@@ -1551,6 +1533,8 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
                 }
               }
             }
+            currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+            
             BooleanPointValues newRestraints = new BooleanPointValues();
             for (int k = 0; k < newDofLabel.getSize(); k++) {
               newRestraints.addPointValue(false);
@@ -1767,8 +1751,6 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
       fatherElement.setElementValues(fatherElement.STEP_GL, 2);
 
       // Informing who are the sonElement to the fatherElements
-
-      // percorre o fatherInfo pra ver se o elemento � enriquecido
       for (int j = 0; j < fatherInfo.size(); j++) {
         // se o elemento deve ser enriquecido eu descubro qual s�o os
         // filhos
@@ -1777,17 +1759,6 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
           // elementos filhos
           fatherInfo.get(j).remove(0);
           ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
-          //
-          // depois de descobrir o label dos filhos eu busco os filhos
-          // atrav�s dos v�rios modelos locais
-          // ArrayList<String> sonListString = fatherInfo.get(j);
-          // ArrayList<Element> sonListElement =
-          // this.stringToElement(sonListString);
-
-          // for (int m = 0; m < sonListElement.size(); m++) {
-          // ((ArrayList<Element>)
-          // fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
-          // }
         }
       }
     }
@@ -1802,17 +1773,12 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
       fatherElement.setElementValues(fatherElement.STEP_GL, 2);
 
       // Informing who are the sonElement to the fatherElements
-
-      // percorre o fatherInfo pra ver se o elemento � enriquecido
       for (int j = 0; j < fatherInfo.size(); j++) {
         // se o elemento deve ser enriquecido eu descubro qual s�o os filhos
         if (fatherInfo.get(j).get(0) == fatherElement.getLabel()) {
           // removendo o primeiro elemento da lista - sobra s� os elementos
           // filhos
           fatherInfo.get(j).remove(0);
-          //
-          // depois de descobrir o label dos filhos eu busco os filhos atrav�s
-          // dos v�rios modelos locais
           ArrayList<String> sonListString = fatherInfo.get(j);
           ArrayList<Element> sonListElement = this.stringToElement(sonListString);
 

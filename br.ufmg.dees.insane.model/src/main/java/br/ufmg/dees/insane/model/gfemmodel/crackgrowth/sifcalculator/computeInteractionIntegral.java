@@ -35,20 +35,16 @@ import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
 /**
  * A class to compute Interaction integral, I, aiming to calculate mode i & ii SIF for planes stress and
@@ -115,7 +111,7 @@ public class computeInteractionIntegral {
       // LOOP ON ELEMENTS IN THE INTEGRATION DOMAIN
     //radius of interaction integral domain
     double radius = this.integRadius * Math.sqrt(this.getMyArea(this.getCrackTipElement()));
-    ListIterator<Element> elements = this.getElementsIntIntegral2(radius).listIterator();
+    ListIterator<Element> elements = this.getElementsIntIntegral(radius).listIterator();
   //  ArrayList<Double> crackTipPoint = this.getCrackData().getCrackTipPoint();
     while (elements.hasNext()) {
       Element element = elements.next();
