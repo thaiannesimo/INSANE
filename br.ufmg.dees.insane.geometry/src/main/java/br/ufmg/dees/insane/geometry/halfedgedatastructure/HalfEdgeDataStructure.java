@@ -2302,15 +2302,15 @@ public class HalfEdgeDataStructure implements Serializable {
     for (i = 0; i < vertices.size(); i++) {
       
       // Checking if the current vertex is already inside the verticeList.
-      if (checkVertex(vertices.get(i), this.getVerticesList())) {
-        Vertex v = (searchVertex(vertices.get(i), this.getVerticesList()));
-        int cont = vertices.indexOf(vertices.get(i));
-        vertices.remove(vertices.get(i));
-        vertices.add(cont, v);
-      } else {
-        this.getVerticesList().add(vertices.get(i));
-      }
-      
+//      if (checkVertex(vertices.get(i), this.getVerticesList())) {
+//        Vertex v = (searchVertex(vertices.get(i), this.getVerticesList()));
+//        int cont = vertices.indexOf(vertices.get(i));
+//        vertices.remove(vertices.get(i));
+//        vertices.add(cont, v);
+//      } else {
+//        this.getVerticesList().add(vertices.get(i));
+//      }
+//      
       // Creating the data structure.
       if ((i + 1) == vertices.size()) { // last vertex
         
@@ -2318,9 +2318,9 @@ public class HalfEdgeDataStructure implements Serializable {
         edge = new Edge(vertices.get(i), vertices.getFirst());
         
         /* Checking if the current edge is already inside the edgeList.
-         * If the edge already exists, its rightHalfEdge, which is the
-         * internal HE or the HE associated to the face loop, was set 
-         * previously.
+         * If the edge already exists, its rightHalfEdge (which is the
+         * internal HE or the HE associated to the face loop), has 
+         * already been set.
          */
         if (checkEdge(edge, this.getEdgesList())) {
           
@@ -2343,7 +2343,6 @@ public class HalfEdgeDataStructure implements Serializable {
           he = new HalfEdge(vertices.get(i), loop, edge);
           edge.setRightHalfEdge(he);
           loop.getHalfEdgeList().add(he);
-          this.getEdgesList().add(edge);
           edges.add(edge);
         }
       } else { // other vertices
@@ -2361,18 +2360,51 @@ public class HalfEdgeDataStructure implements Serializable {
           he = new HalfEdge(vertices.get(i), loop, edge);
           edge.setRightHalfEdge(he);
           loop.getHalfEdgeList().add(he);
-          this.getEdgesList().add(edge);
           edges.add(edge);
         }
       }
-
+      // --- check
+      System.out.println("\n" + (i + 1) + "a aresta");
+      System.out.println("VStart: " + edge.getVStart().getId() + " VEnd: " + edge.getVEnd().getId());
+      System.out.println("Edge: " + edge.getId());
+      System.out.println("RightHalfEdge: " + edge.getRightHalfEdge().toString());
+      System.out.println("RightHalfEdgeLoop: " + edge.getRightHalfEdge().getLoop().getId());
+      System.out.println("LeftHalfEdge: " + edge.getLeftHalfEdge().toString());
+      if (edge.getLeftHalfEdge().getLoop() == null) {
+        System.out.println("LeftHalfEdgeLoop: null") ;
+      } else {
+        System.out.println("LeftHalfEdgeLoop: " + edge.getLeftHalfEdge().getLoop().getId());
+      }
+      
     }
     // Creating a face
     Face face = new Face(id, loop);
     loop.setFace(face);
-    this.getFacesList().add(face);
     faces.add(face);
+    
+    // --- check
+    System.out.println("\nFace: " + face.getId());
+    System.out.println("FaceLoop: " + loop.getId());
   }
   
-  
+  /**
+   * Returns the list of vertices of a face.
+   * 
+   * @return faceVertices The vertices of the face.
+   */
+  public ArrayList<Vertex> getVerticesFromFace(Face face) {
+    ArrayList<Vertex> faceVertices = new ArrayList<Vertex>();
+    LinkedList<Loop> loops = face.getLoopList();
+    for (int j = 0; j < loops.size(); j++) {
+      Loop loop = loops.get(j);
+      List<HalfEdge> halfEdges = loop.getHalfEdgeList();
+      for (int k = 0; k < halfEdges.size(); k++) {
+        HalfEdge halfEdge = halfEdges.get(k);
+        Vertex vertex = halfEdge.getVertex();
+        faceVertices.add(vertex);
+      }
+    }
+    return faceVertices;
+  }
+
 } // end class
