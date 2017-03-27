@@ -123,6 +123,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   private String enrichmentType;
   private boolean isWithCrackPropagationLocal = false;
   private int totalNumGLcycles = 0;
+  private int GL_Iterations = 0;
   private IPoint3d crackTipPoint;
 
   /** {@inheritDoc} */
@@ -312,7 +313,14 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
       }
       // end solve global problem
       
+//      if (this.stepNumber == 1) {
+//        GL_Iterations = 10;
+//      } else {
+//        GL_Iterations = this.getGlobalLocalIterations();
+//      }
+      
       for (int glIter = 0; glIter < this.getGlobalLocalIterations(); glIter++) {
+//      for (int glIter = 0; glIter < GL_Iterations; glIter++) {
         this.iterNumber = glIter + 1;
         System.out.println("\n---------------------------------------------");
         System.out.println("----  Global-Local iteration number " + String.format("%02d", this.iterNumber) + "   ----");
@@ -385,6 +393,14 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
                 ((GFemModel) this.getLocalAssembler().getModel()).setWithCrackPropagation(true);
               }
             }
+//            if (this.stepNumber == 1) {
+//              if (this.iterNumber < this.GL_Iterations) {
+//                ((GFemModel) this.getLocalAssembler().getModel()).setWithCrackPropagation(false);
+//              } else {
+//                ((GFemModel) this.getLocalAssembler().getModel()).setWithCrackPropagation(true);
+//              } 
+//            }
+            
             //
 
             sel.setBVector(new IVector(localAssembler.getSizeOfXu()));

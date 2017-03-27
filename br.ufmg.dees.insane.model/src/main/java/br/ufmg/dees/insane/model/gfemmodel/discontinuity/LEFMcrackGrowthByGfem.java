@@ -2825,24 +2825,24 @@ public class LEFMcrackGrowthByGfem {
           if (enrichmentArray.get(k).getLabel().equals(enrichmentCrackI.getLabel())) {
             ((CrackEnrichmentModeI) enrichmentArray.get(k)).setInitialPoint(crackTip);
           }
-          if (enrichmentArray.get(k).getLabel().equals(enrichmentCrackII.getLabel())) {
-            ((CrackEnrichmentModeII) enrichmentArray.get(k)).setInitialPoint(crackTip);
-          }
+//          if (enrichmentArray.get(k).getLabel().equals(enrichmentCrackII.getLabel())) {
+//            ((CrackEnrichmentModeII) enrichmentArray.get(k)).setInitialPoint(crackTip);
+//          }
         }
       }
       // Assigns crack enrichment mode I for last point
       if (nodesToBeEnrichedByCrackEnrModeILastPoint.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
         ((ArrayList<EnrichmentType>) nodesToBeEnrichedByCrackEnrModeILastPoint.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE)).add(enrichmentCrackI);
-        ((ArrayList<EnrichmentType>) nodesToBeEnrichedByCrackEnrModeILastPoint.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE)).add(enrichmentCrackII);
+//        ((ArrayList<EnrichmentType>) nodesToBeEnrichedByCrackEnrModeILastPoint.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE)).add(enrichmentCrackII);
       } else {
         ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
         enrich.add(enrichmentCrackI);
-        enrich.add(enrichmentCrackII);
+//        enrich.add(enrichmentCrackII);
         nodesToBeEnrichedByCrackEnrModeILastPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
       }
       
       enrichmentCrackI.setInitialPoint(crackTip);
-      enrichmentCrackII.setInitialPoint(crackTip);
+//      enrichmentCrackII.setInitialPoint(crackTip);
       
       // Includes DOFLabels relating to crack enrichment mode I for last point
       if (nodesToBeEnrichedByCrackEnrModeILastPoint.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
@@ -2850,10 +2850,10 @@ public class LEFMcrackGrowthByGfem {
           ((StringPointValues) nodesToBeEnrichedByCrackEnrModeILastPoint.get(i).getNodeValues().get(Node.DOF_LABELS))
           .addPointValue(label + "-crackModeIEnrP2-" + dOFLabels.get(j));
         }
-        for (int j = 0; j < dOFLabels.size(); j++) {
-          ((StringPointValues) nodesToBeEnrichedByCrackEnrModeILastPoint.get(i).getNodeValues().get(Node.DOF_LABELS))
-          .addPointValue(label + "-crackModeIIEnrP2-" + dOFLabels.get(j));
-        }
+//        for (int j = 0; j < dOFLabels.size(); j++) {
+//          ((StringPointValues) nodesToBeEnrichedByCrackEnrModeILastPoint.get(i).getNodeValues().get(Node.DOF_LABELS))
+//          .addPointValue(label + "-crackModeIIEnrP2-" + dOFLabels.get(j));
+//        }
       } else {
         StringPointValues spvDOFLabels = new StringPointValues();
         for (int j = 0; j < dOFLabels.size(); j++) {
@@ -2862,14 +2862,14 @@ public class LEFMcrackGrowthByGfem {
         for (int j = 0; j < dOFLabels.size(); j++) {
           spvDOFLabels.addPointValue(label + "-crackModeIEnrP2-" + dOFLabels.get(j));
         }
-        for (int j = 0; j < dOFLabels.size(); j++) {
-          spvDOFLabels.addPointValue(label + "-crackModeIIEnrP2-" + dOFLabels.get(j));
-        }
+//        for (int j = 0; j < dOFLabels.size(); j++) {
+//          spvDOFLabels.addPointValue(label + "-crackModeIIEnrP2-" + dOFLabels.get(j));
+//        }
         nodesToBeEnrichedByCrackEnrModeILastPoint.get(i).setNodeValues(Node.DOF_LABELS, spvDOFLabels);  
       }
       
-    int enrDOFsizeNode = 2 * dOFLabels.size();
-//      int enrDOFsizeNode = dOFLabels.size();
+//      int enrDOFsizeNode = 2 * dOFLabels.size();
+      int enrDOFsizeNode = dOFLabels.size();
       
       // Includes restraint relating to crack enrichment mode I for last point
       if (nodesToBeEnrichedByCrackEnrModeILastPoint.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
@@ -3352,38 +3352,39 @@ public class LEFMcrackGrowthByGfem {
           newDofLabel.addPointValue(dof2);
           newDofLabel.addPointValue(dof3);
           for (int k = 3; k < numberOfNodalDofLabels; k++) {
-            for (int j = 0; j < enrichLabels.size(); j++) {
-              for (int i = 0; i < newDofLabel.getSize(); i++) {
-                if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + enrichLabels.get(j) + newDofLabel.getDoublePointValue(i))) {
-                  newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
-                }
-              }
-            }
-//            if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP2-" + dof1) && 
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP2-" + dof2) &&
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP2-" + dof3) &&
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP2-" + dof1) && 
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP2-" + dof2) &&
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP2-" + dof3) &&
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP1-" + dof1) &&
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP1-" + dof2) && 
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP1-" + dof3) &&
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP1-" + dof1) && 
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP1-" + dof2) &&
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP1-" + dof3) &&
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP1-" + dof1) && 
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP1-" + dof2) &&
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP1-" + dof3) &&
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP2-" + dof1) && 
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP2-" + dof2) &&
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP2-" + dof3) &&
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnr-" + dof1) && 
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnr-" + dof2) &&
-//                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnr-" + dof3)) {
-//              newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
+            //I tried to use the following for loop to remove nodal dofs, but I had 'Java heap space' problem.
+            //If your machine has enough amount of RAM, feel free to use this for loop instead of if condition.
+//            for (int j = 0; j < enrichLabels.size(); j++) {
+//              for (int i = 0; i < newDofLabel.getSize(); i++) {
+//                if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + enrichLabels.get(j) + newDofLabel.getDoublePointValue(i))) {
+//                  newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
+//                }
+//              }
 //            }
-          }
-        
+            if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP2-" + dof1) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP2-" + dof2) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP2-" + dof3) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP2-" + dof1) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP2-" + dof2) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP2-" + dof3) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP1-" + dof1) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP1-" + dof2) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP1-" + dof3) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP1-" + dof1) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP1-" + dof2) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP1-" + dof3) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP1-" + dof1) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP1-" + dof2) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP1-" + dof3) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP2-" + dof1) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP2-" + dof2) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP2-" + dof3) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnr-" + dof1) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnr-" + dof2) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnr-" + dof3)) {
+              newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
+            }
+          } 
         } else {
           String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
           String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
@@ -3796,8 +3797,8 @@ public class LEFMcrackGrowthByGfem {
 //            KII = interacIntegral.getInteractionIntegral().get(1);
 //          }
 //        }
-//        System.out.println("modeI SIF of the " + pointName + " is " + KI);
-//        System.out.println("modeII SIF of the " + pointName + " is " + KII);
+        System.out.println("modeI SIF of the " + pointName + " is " + KI);
+        System.out.println("modeII SIF of the " + pointName + " is " + KII);
         
         if ((Math.pow(KI, 2) + Math.pow(KII, 2)) >= Math.pow(Kc, 2)) {
           canPropagate = 1;
@@ -3862,7 +3863,7 @@ public class LEFMcrackGrowthByGfem {
           CrackPropagationData.add(theta);
           
           System.out.println("Theta of the " + pointName + " is, interctInteg: " + Math.toDegrees(theta_2));
-          System.out.println("Theta of the " + pointName + " is, interctInteg_new: " + Math.toDegrees(theta_1));
+//          System.out.println("Theta of the " + pointName + " is, interctInteg_new: " + Math.toDegrees(theta_1));
           
         } 
         else {
@@ -3905,7 +3906,7 @@ public class LEFMcrackGrowthByGfem {
 //          CrackPropagationData.add(canPropagate);
 //          CrackPropagationData.add(theta);
           
-          System.out.println("Theta of the " + pointName + " is, stress method: " + Math.toDegrees(theta_s));
+//          System.out.println("Theta of the " + pointName + " is, stress method: " + Math.toDegrees(theta_s));
           
         }
 //        else {
