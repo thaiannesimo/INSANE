@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.geometry.computationalgeometry;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -1024,11 +1025,56 @@ public final class ComputationalGeometry {
     double dot2 = p1p2.dot(p1p2);
     IVector proj = p1p2.scale2(dot1/dot2);
     
-    IVector p4 = p1.add2(proj);
+    IVector p4 = p1.sub2(proj);
     
     IPoint3d pp = new IPoint3d(p4);
     
     return pp;
   }
+  
+  /**
+   * Checks whether a circle (represented by its center and radius) is completely 
+   * inside a polygon.
+   *  
+   * @param center The circle's center.
+   * @param radius The circle's radio.
+   * @param polygon List of boundary edges of the polygon.
+   * @return true or false 
+   */
+  public static boolean checkCircleInsidePolygon(IPoint3d center, double radius, ArrayList<Edge> polygon) {
+    boolean isInside = false;
+    for (int i = 0; i < polygon.size(); i++) {
+      Edge boundaryEdge = polygon.get(i);
+      IPoint3d linePoint1 = boundaryEdge.getVStart().getCoords();
+      IPoint3d linePoint2 = boundaryEdge.getVEnd().getCoords(); 
+      IPoint3d projectionPoint = getProjectionPoint(linePoint1, linePoint2, center);
+      double distance = center.distance(projectionPoint);
+      if (distance > radius) {
+        isInside = true;
+      }      
+    }
+    return isInside;
+  }
+  
+  /**
+   * Checks whether a circle (represented by its center and radius) overlaps 
+   * another circle (literally overlaps or simply touches the other one).
+   *  
+   * @param center1 The first circle's center.
+   * @param radius1 The first circle's radio.
+   * @param center2 The second circle's center.
+   * @param radius2 The second circle's radio.
+   * @return true or false 
+   */
+  public static boolean checkCircleOverlapCircle(IPoint3d center1, double radius1, 
+      IPoint3d center2, double radius2 ) {
+    boolean overlap = false;
+    double distance = center1.distance(center2);
+    if (distance <= radius1 + radius2) {
+      overlap = true;
+    }
+    return overlap;
+  }
+  
     
 } // end of this class
