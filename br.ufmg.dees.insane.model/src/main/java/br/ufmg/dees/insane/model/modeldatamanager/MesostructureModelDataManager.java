@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
@@ -84,9 +85,7 @@ public class MesostructureModelDataManager extends ModelDataManager {
   }
   
   public ArrayList<Particle> takeAndPlace() {
-    
-
-    
+        
     ArrayList<Double> gradingInterval = getGradingInterval();
     
     // TWO DIMENSIONAL PROBLEM
@@ -98,8 +97,15 @@ public class MesostructureModelDataManager extends ModelDataManager {
       // Picking the domain
       ArrayList<Edge> boundary = this.heds.getBoundaryEdges();
       
-      
-      double domainArea = 1E6; //ComputationalGeometry.crossProduct(p1, p2, p3);
+      // Getting the domain area
+      double domainArea = 0;
+      for (int i = 0; i < this.heds.getFacesList().size(); i++) {
+        Face face = this.heds.getFacesList().get(i);
+        ArrayList<Vertex> faceVertices = this.heds.getVerticesFromFace(face);
+        double faceArea = ComputationalGeometry.crossProduct(faceVertices.get(0), faceVertices.get(1),faceVertices.get(faceVertices.size()-1));
+        domainArea += faceArea;    
+      }
+     
       for (int i = 0; i < gradingInterval.size(); i++) {
         
         // Picking the grading segment
@@ -145,7 +151,7 @@ public class MesostructureModelDataManager extends ModelDataManager {
           
           // # BEGIN PLACE PROCESS #
           double eta2 = Math.random();
-          //--- teste
+          
 
           
           
@@ -157,39 +163,39 @@ public class MesostructureModelDataManager extends ModelDataManager {
       }
 
       // Three dimensional problem
-    } else if (this.getModel().getGlobalAnalysisModel() instanceof Solid) {
-      // # BEGIN TAKE PROCESS #
-      double remainingVolume = 0;
-      double domainVolume = 100;
-      for (int i = 0; i < gradingInterval.size(); i++) {
-        // Picking the grading segment
-        double currentSieveSize = gradingInterval.get(i);
-        double nextSieveSize = gradingInterval.get(i + 1);
-        // Computing the volume of particles to be generated in the grading segment
-        double passingPercentage = getPassingPercentage(currentSieveSize,
-            ((MesostructureModel) this.getModel()).getMaxSieveSize(),
-            ((MesostructureModel) this.getModel()).getMinSieveSize(),
-            ((MesostructureModel) this.getModel()).getFullerExp());
-        double passingVolume = passingPercentage * ((MesostructureModel) this.getModel()).getVolumeFraction()
-            * domainVolume;
-        double currentVolume = passingVolume + remainingVolume;
-        remainingVolume = currentVolume;
-        double particleVolume = 0;
-        // While the remaining volume is greater than a single particle in the grading segment, create new particles
-        while (remainingVolume >= particleVolume) {
-          // Generating a random size particle
-          double eta = Math.random();
-          double currentDimension = nextSieveSize + eta * (currentSieveSize - nextSieveSize);
-          Particle particle = createParticle(((MesostructureModel) this.getModel()).getParticleType(), currentDimension);
-          // Computing the particle's volume and subtracting it from the remaining volume
-          particleVolume = particle.getVolume();
-          // # BEGIN PLACE PROCESS #
-          // TODO Colocar a particula
-          
-          remainingVolume = remainingVolume - particleVolume;
-          particleList.add(particle);
-        }
-      }
+//    } else if (this.getModel().getGlobalAnalysisModel() instanceof Solid) {
+//      // # BEGIN TAKE PROCESS #
+//      double remainingVolume = 0;
+//      double domainVolume = 100;
+//      for (int i = 0; i < gradingInterval.size(); i++) {
+//        // Picking the grading segment
+//        double currentSieveSize = gradingInterval.get(i);
+//        double nextSieveSize = gradingInterval.get(i + 1);
+//        // Computing the volume of particles to be generated in the grading segment
+//        double passingPercentage = getPassingPercentage(currentSieveSize,
+//            ((MesostructureModel) this.getModel()).getMaxSieveSize(),
+//            ((MesostructureModel) this.getModel()).getMinSieveSize(),
+//            ((MesostructureModel) this.getModel()).getFullerExp());
+//        double passingVolume = passingPercentage * ((MesostructureModel) this.getModel()).getVolumeFraction()
+//            * domainVolume;
+//        double currentVolume = passingVolume + remainingVolume;
+//        remainingVolume = currentVolume;
+//        double particleVolume = 0;
+//        // While the remaining volume is greater than a single particle in the grading segment, create new particles
+//        while (remainingVolume >= particleVolume) {
+//          // Generating a random size particle
+//          double eta = Math.random();
+//          double currentDimension = nextSieveSize + eta * (currentSieveSize - nextSieveSize);
+//          Particle particle = createParticle(((MesostructureModel) this.getModel()).getParticleType(), currentDimension);
+//          // Computing the particle's volume and subtracting it from the remaining volume
+//          particleVolume = particle.getVolume();
+//          // # BEGIN PLACE PROCESS #
+//          // TODO Colocar a particula
+//          
+//          remainingVolume = remainingVolume - particleVolume;
+//          particleList.add(particle);
+//        }
+//      } // end else if tridimensional prob
 
     }
     
@@ -203,7 +209,6 @@ public class MesostructureModelDataManager extends ModelDataManager {
    */
   public void fillHalfEdgeDataStructure() {
     this.heds = new HalfEdgeDataStructure();
-    LinkedList<Vertex> vertices = new LinkedList<Vertex>();
     
     //Fill vertices list
     int numNodes = this.getModel().getNodesList().size();
@@ -218,12 +223,14 @@ public class MesostructureModelDataManager extends ModelDataManager {
     // Fill edge, loop and face lists 
     int numElem = this.getModel().getElementsList().size();
     for (int i = 0; i < numElem; i++) {
+      LinkedList<Vertex> vertices = new LinkedList<Vertex>();
       ArrayList<ElementNode> incidence = this.getModel().getElementsList().get(i).getIncidence();
       for (int j = 0; j < incidence.size(); j++) {
         Vertex vertex = this.heds.getVerticesList().get(Integer.parseInt(incidence.get(j).getLabel()) - 1);
         vertices.add(vertex);        
       }
       heds.fillHalfEdgeDataStructureFromFace(vertices, Integer.toString(i + 1));
+      System.out.println(heds.getSummary());
     }  
   }
   
