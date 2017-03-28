@@ -31,12 +31,9 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.MeshfreeValues;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SuppNodesSelectionStrategy;
-import br.ufmg.dees.insane.model.meshfreemodel.topology.BoundaryTopology;
-import br.ufmg.dees.insane.model.meshfreemodel.topology.InternalTopology;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistribution;
 import br.ufmg.dees.insane.model.modeldatamanager.MeshfreeDataManager;
 
@@ -83,20 +80,25 @@ public class MeshfreeModel extends Model {
   private HalfEdgeDataStructure domainTopology;
   
   /**
-   * The list of quadrature domains of this model. It doesn't contains the 
-   * quadrature domains of the boundary of the physical domain of the model. 
+   * The list of integration domains of this model. It doesn't contains the 
+   * integration domains of the boundary of the physical domain of the model. 
    */
   private ArrayList<IntegrationDomain> integrationDomains = new ArrayList<IntegrationDomain>();
   
   /**
-   * The list of quadrature domains placed on the essential boundary of the 
+   * The list of integration domains of this model placed on the boundary.
+   */
+  private ArrayList<IntegrationDomain> boundaryIntegrationDomains = new ArrayList<IntegrationDomain>();
+  
+  /**
+   * The list of integration domains placed on the essential boundary of the 
    * domain of the problem.
    */
   private ArrayList<IntegrationDomain> essentialBoundaryIntegrationDomains = 
       new ArrayList<IntegrationDomain>();
   
   /**
-   * The list of quadrature domains placed on the essential boundary of the 
+   * The list of integration domains placed on the essential boundary of the 
    * domain of the problem.
    */
   private ArrayList<IntegrationDomain> naturalBoundaryIntegrationDomains = new 
@@ -263,6 +265,31 @@ public class MeshfreeModel extends Model {
    */
   public void addIntegrationDomain(IntegrationDomain qd) {
     this.integrationDomains.add(qd);
+  }
+
+  /**
+   * Returns the boundary integration domains of this model.
+   * @return the boundary integration domains
+   */
+  public ArrayList<IntegrationDomain> getBoundaryIntegrationDomains() {
+    return boundaryIntegrationDomains;
+  }
+
+  /**
+   * Set the boundary integration domains of this model.
+   * @param boundaryIntegrationDomains the boundary integration domains to set
+   */
+  public void setBoundaryIntegrationDomains(ArrayList<IntegrationDomain> boundaryIntegrationDomains) {
+    this.boundaryIntegrationDomains = boundaryIntegrationDomains;
+  }
+  
+  /**
+   * Add an integration domain to the list of boundary integration 
+   * domains of this model.
+   * @param id the integration domain to add
+   */
+  public void addBoundaryIntegrationDomain(IntegrationDomain id) {
+    this.boundaryIntegrationDomains.add(id);
   }
 
   /**
