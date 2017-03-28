@@ -178,6 +178,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     double integRadius = 2.0;
     int[] fractureModes = { 1, 2 };
     
+    ArrayList<Element> realLocalElements; 
+    
+     
     // solving global problem
     if (globalAssembler.getSizeOfXu() != 0) {
       System.out.println("\nSolving Global, 1st step");
@@ -305,28 +308,28 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
         this.setLocalAssembler(localAssemblerList.get(j));
         
+        //Débora 27/03/2017
+        //This is necessary because mfreemodels have mfreelementslist and gfemmodels have elementslist 
+        if(localAssembler instanceof HpCloudAssembler){
+          realLocalElements = ((HpCloudModel) localAssembler.getModel()).getMfreeElementsList();
+        } else {
+          realLocalElements = localAssembler.getModel().getElementsList();
+        }
+        
         // LOCAL PROBLEM
         if (localAssembler.getSizeOfXu() != 0) {
           // System.out.println("Solving for Load Combination " +
           // loadCombination.getLabel());
 
           // begin - init local elements in GFemElement
-          for (int i = 0; i < ((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().size(); i++) {
+          //Débora 27/03/2017 - adapted to allow hpcloudmodels 
+          for (int i = 0; i < realLocalElements.size(); i++) {
             ArrayList<Element> localElements = new ArrayList<Element>();
-            localElements.add(((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(i));
-            ((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(i).setElementValues("LOCAL_ELEMENTS",
-                localElements);
+            localElements.add(realLocalElements.get(i));
+            realLocalElements.get(i).setElementValues("LOCAL_ELEMENTS", localElements);
           }
 
-//          // begin - init local elements in GFemElement
-//          for (int i = 0; i < localAssembler.getModel().getNumberOfElements(); i++) {
-//            ArrayList<Element> localElements = new ArrayList<Element>();
-//            localElements.add(localAssembler.getModel().getElementsList().get(i));
-//            localAssembler.getModel().getElementsList().get(i).setElementValues("LOCAL_ELEMENTS",
-//                localElements);
-//          }  
-          
-       
+      
           // end - creating ArrayList with labels
 
           localAssembler.addLoading(this.loadCombinationList.get(j));
@@ -335,17 +338,17 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           }
 
           // setting information from global elements to local elements
-          ArrayList<Element> localElements = ((HpCloudModel) localAssembler.getModel()).getMfreeElementsList();
+         // ArrayList<Element> localElements = ((HpCloudModel) localAssembler.getModel()).getMfreeElementsList();
         
-          for (int i = 0; i < localElements.size(); i++) {
-            String s = ((String) localElements.get(i).getElementValues("GLOBAL_ELEMENT_LABEL"));
+          for (int i = 0; i < realLocalElements.size(); i++) {
+            String s = ((String) realLocalElements.get(i).getElementValues("GLOBAL_ELEMENT_LABEL"));
             // String s = ((String)
             // localElements.get(i).getElementValues("GLOBAL_ELEMENT"));
             // getting element with label e
             Element e = globalAssembler.getModel().getElement(s);
             // putting information inside the local element
-            localElements.get(i).setElementValues("GLOBAL_ELEMENT", e);
-            localElements.get(i).setElementValues("GLOBAL_ELEMENT_LABEL", e.getLabel());
+            realLocalElements.get(i).setElementValues("GLOBAL_ELEMENT", e);
+            realLocalElements.get(i).setElementValues("GLOBAL_ELEMENT_LABEL", e.getLabel());
           }
           // }
           
@@ -988,7 +991,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       }
       
       //Débora 27-03-17 - teste para ver se funciona com hpcloudnolocal
-      
       ArrayList<Element> elemList = new ArrayList<Element>();
       
       if(localAssembler instanceof HpCloudAssembler){
@@ -1005,26 +1007,26 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         Element fatherElement;
         String fatherElementLabel;    
        
-        if(localAssembler instanceof HpCloudAssembler){
+      //  if(localAssembler instanceof HpCloudAssembler){
           
-        ((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(j).setElementValues("LOCAL_NAME", localName);
+          elemList.get(j).setElementValues("LOCAL_NAME", localName);
 
         //organizar estes cast. tem um erro !!!!!!  no GFEM é um gfemelement que aparece... aqui está retornando um String. => problema com elementslist e mfreelementslist
           // getting the global element from the current element
-         fatherElement = ((GFemElement) (((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(j)).getElementValues("GLOBAL_ELEMENT"));
+         fatherElement = (Element) elemList.get(j).getElementValues("GLOBAL_ELEMENT");
          fatherElementLabel = fatherElement.getLabel();
           
-        } else {
+       // } else {
           
-          ((GFemElement) localAssembler.getModel().getElementsList().get(j)).setElementValues("LOCAL_NAME", localName);
-
-          // getting the global element from the current element
-          fatherElement = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(j))
-              .getElementValues("GLOBAL_ELEMENT"));
-          fatherElementLabel = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(j))
-              .getElementValues("GLOBAL_ELEMENT")).getLabel();   
-          
-        }
+//          ((GFemElement) localAssembler.getModel().getElementsList().get(j)).setElementValues("LOCAL_NAME", localName);
+//
+//          // getting the global element from the current element
+//          fatherElement = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(j))
+//              .getElementValues("GLOBAL_ELEMENT"));
+//          fatherElementLabel = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(j))
+//              .getElementValues("GLOBAL_ELEMENT")).getLabel();   
+//          
+//        }
         
 
         boolean createLine = true;
@@ -1043,7 +1045,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                   while (contElm < numDiv) {
                     Element mainElementTwin = fatherInfoElm.get(k).get(contElm + 1);
                     ((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS"))
-                        .add(localAssembler.getModel().getElementsList().get(j));
+                        .add(elemList.get(j));
                     contElm++;
                   }
                   if (contElm == numDiv) {
@@ -1054,18 +1056,18 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
               // se n�o for um dos elementos locked
               if (locked == false) {
-                fatherInfo.get(k).add(localAssembler.getModel().getElementsList().get(j).getLabel());
-                fatherInfoElm.get(k).add(localAssembler.getModel().getElementsList().get(j));
+                fatherInfo.get(k).add(elemList.get(j).getLabel());
+                fatherInfoElm.get(k).add(elemList.get(j));
 
                 // Element mainElementTwin = fatherInfoElm.get(k).get(contElm);
                 Element mainElementTwin = localAssembler.getModel().getElementsList().get(j);
                 if (((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS")) != null) {
                   ((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS"))
-                      .add(localAssembler.getModel().getElementsList().get(j));
+                      .add(elemList.get(j));
                 } else {
                   ArrayList<Element> createMainTwin = new ArrayList<Element>();
                   createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
-                  localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
+                  elemList.get(j).setElementValues("LOCAL_TWINS", createMainTwin);
                 }
 
               }
@@ -1083,17 +1085,17 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             newLineElm.add(fatherElement);
 
           //  newLine.add(localAssembler.getModel().getElementsList().get(j).getLabel());
-            newLine.add(((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(j).getLabel());
+            newLine.add(elemList.get(j).getLabel());
            
           //  newLineElm.add(localAssembler.getModel().getElementsList().get(j));
-            newLineElm.add(((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(j));
+            newLineElm.add(elemList.get(j));
             
             ArrayList<Element> createMainTwin = new ArrayList<Element>();
          //   createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
-            createMainTwin.add(((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(j));
+            createMainTwin.add(elemList.get(j));
             
           //  localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
-            ((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
+            elemList.get(j).setElementValues("LOCAL_TWINS", createMainTwin);
             
             fatherInfo.add(newLine);
             fatherInfoElm.add(newLineElm);
@@ -1109,16 +1111,16 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           //newLine.add(localAssembler.getModel().getElementsList().get(j).getLabel());
           //newLineElm.add(localAssembler.getModel().getElementsList().get(j));
        
-          newLine.add(((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(j).getLabel());
-          newLineElm.add(((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(j));
+          newLine.add(elemList.get(j).getLabel());
+          newLineElm.add(elemList.get(j));
           
           ArrayList<Element> createMainTwin = new ArrayList<Element>();
          // createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
           
-          createMainTwin.add(  ((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(j));
+          createMainTwin.add(elemList.get(j));
           
          // localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
-          ((HpCloudModel) localAssembler.getModel()).getMfreeElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
+          elemList.get(j).setElementValues("LOCAL_TWINS", createMainTwin);
          
           fatherInfo.add(newLine);
           fatherInfoElm.add(newLineElm);

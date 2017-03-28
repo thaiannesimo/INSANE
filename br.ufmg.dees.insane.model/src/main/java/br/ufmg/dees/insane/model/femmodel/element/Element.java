@@ -1544,7 +1544,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public void setElementValues(String key, Object obj) {
    
-    System.out.println("Classe Element linha 1547 " + "key: "+ key + " " + "ObjectClass: " + obj.getClass());
+   // System.out.println("Classe Element linha 1547 " + "key: "+ key + " " + "ObjectClass: " + obj.getClass());
            
     this.elementValues.put(key, obj);
   }
@@ -1566,7 +1566,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * @return The node point values.
    */
   public Object getElementValues(String key) {
-    System.out.println("Element getElementValues: key: " + key);
+  //  System.out.println("Element getElementValues: key: " + key);
     return elementValues.get(key);
   }
 
