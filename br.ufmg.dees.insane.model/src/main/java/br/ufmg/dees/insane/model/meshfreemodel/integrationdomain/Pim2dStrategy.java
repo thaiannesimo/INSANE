@@ -27,16 +27,20 @@
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ExtractBoundaryEdges;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.PimMeshfreeModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
@@ -80,7 +84,7 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
       vertex = vertices.next();
       
       //Construction of the integration domain
-      IntegrationDomain domain = new IntegrationDomain("SDom-" + Integer.toString(labelIndex));
+      IntegrationDomain domain = new IntegrationDomain("SD-" + Integer.toString(labelIndex));
       
       //Setting some variables
       Face face;
@@ -185,7 +189,7 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
       triFace = triFaces.next();
       
       //An instance of the class IntegrationDomain
-      IntegrationDomain backIntDom = new IntegrationDomain("BDom-" + Integer.toString(labelIndex));
+      IntegrationDomain backIntDom = new IntegrationDomain("BGD-" + Integer.toString(labelIndex));
       
       //An instance of the class IntegrationCell
       TriangularIntCell backIntCell = new TriangularIntCell();
@@ -214,7 +218,12 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
   }
   
   private void generateBoundaryDomains() {
-    // TODO Auto-generated method stub
+    
+    //The list of boundary edges
+    ExtractBoundaryEdges exBoundary = new ExtractBoundaryEdges(this.getModel().getDomainTopology());
+    
+    //List iterator for the boundary edges
+    ListIterator<Edge> edges = exBoundary.getBoundaryEdges().listIterator();
     
   }
 
