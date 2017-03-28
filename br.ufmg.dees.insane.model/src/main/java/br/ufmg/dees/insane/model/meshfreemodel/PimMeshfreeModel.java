@@ -43,7 +43,7 @@ public class PimMeshfreeModel extends MeshfreeModel {
    * model to integrate the vector of nodal forces. Usually a 
    * set of triangular domains.
    */
-  private ArrayList<IntegrationDomain> backgroundIntegrationDomains;
+  private ArrayList<IntegrationDomain> backgroundIntegrationDomains = new ArrayList<IntegrationDomain>();
   
   /**
    * Construct a PIM meshfree model.

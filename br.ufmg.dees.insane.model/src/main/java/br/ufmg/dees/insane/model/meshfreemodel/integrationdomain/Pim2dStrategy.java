@@ -52,6 +52,23 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
   @Override
   public void generateIntegrationDomains() {
     
+    //Generation of the smoothing domains
+    this.generateSmoothingDomains();
+    
+    //Generation of the background integration domains based on the triangular faces
+    this.generateBackgroundDomains();
+    
+    //Generation of the boundary domains
+    this.generateBoundaryDomains();
+  }
+
+  /**
+   * Generates the smoothing domains of a planar PIM model. Each 
+   * domain is represented by unidimensional integration cells, 
+   * created using the background triangulation of the model domain.
+   */
+  private void generateSmoothingDomains() {
+    
     //Counter for the domain label
     int labelIndex = 1;
     
@@ -63,7 +80,7 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
       vertex = vertices.next();
       
       //Construction of the integration domain
-      IntegrationDomain domain = new IntegrationDomain(Integer.toString(labelIndex));
+      IntegrationDomain domain = new IntegrationDomain("SDom-" + Integer.toString(labelIndex));
       
       //Setting some variables
       Face face;
@@ -148,14 +165,17 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
       labelIndex++;
       
     } //End loop over the vertices
-    
-    
-    /*
-     * Generation of the background integration domains based on the triangular faces
-     */
+  }
+  
+  /**
+   * Generates the triangular background integration domains of a 
+   * planar PIM model. These domains are used to integrate the vector 
+   * of nodal forces.
+   */
+  private void generateBackgroundDomains() {
     
     //Counter for the domain label
-    int backLabelIndex = 1;
+    int labelIndex = 1;
     
     //Loop over the triangular faces
     ListIterator<Face> triFaces = this.getDomainDataStructure().getFacesList().listIterator();
@@ -165,7 +185,7 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
       triFace = triFaces.next();
       
       //An instance of the class IntegrationDomain
-      IntegrationDomain backIntDom = new IntegrationDomain("BDom-" + Integer.toString(backLabelIndex));
+      IntegrationDomain backIntDom = new IntegrationDomain("BDom-" + Integer.toString(labelIndex));
       
       //An instance of the class IntegrationCell
       TriangularIntCell backIntCell = new TriangularIntCell();
@@ -191,6 +211,11 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
       ((PimMeshfreeModel) this.getModel()).getBackgroundIntegrationDomains().add(backIntDom);
         
     } //End of the cycle over the faces
+  }
+  
+  private void generateBoundaryDomains() {
+    // TODO Auto-generated method stub
+    
   }
 
 }
