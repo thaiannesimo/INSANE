@@ -27,8 +27,10 @@
 package br.ufmg.dees.insane.geometry.halfedgedatastructure.construction;
 
 import java.util.ArrayList;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 
 /**
@@ -78,9 +80,36 @@ public class ExtractBoundaryEdges {
     this.heds = heds;
   }
   
+  /**
+   * Returns the list of boundary edges of the informed 
+   * half-edge data structure.
+   * @return an half-edge data structure
+   */
   public ArrayList<Edge> getBoundaryEdges() {
-    //TODO
-    return null;
+    
+    //Initialization of the list of boundary edges
+    ArrayList<Edge> boundaryEdges = new ArrayList<Edge>();
+    
+    //Iterator for the edges of the half-edge data structure
+    ListIterator<Edge> edges = this.heds.getEdgesList().listIterator();
+    Edge edge;
+    
+    //The half-edges of an edge
+    HalfEdge rhed;
+    HalfEdge lhed;
+    
+    while (edges.hasNext()) {
+      edge = edges.next();
+      rhed = edge.getRightHalfEdge();
+      lhed = edge.getLeftHalfEdge();
+      
+      if ((rhed.getLoop().getFace() != null & lhed.getLoop().getFace() == null) 
+          || (rhed.getLoop().getFace() == null & lhed.getLoop().getFace() != null)) {
+        boundaryEdges.add(edge);
+      }
+    }
+    
+    return boundaryEdges;
   }
 
 }
