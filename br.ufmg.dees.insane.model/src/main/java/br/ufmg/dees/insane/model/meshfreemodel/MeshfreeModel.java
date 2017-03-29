@@ -189,7 +189,7 @@ public class MeshfreeModel extends Model {
 
   /**
    * Set the strategy for the nodal distribution.
-   * @param nodalDistribution the nodal distribution stategy to set
+   * @param nodalDistribution the nodal distribution strategy to set
    */
   public void setNodalDistribution(NodalDistribution nodalDistribution) {
     this.nodalDistribution = nodalDistribution;
