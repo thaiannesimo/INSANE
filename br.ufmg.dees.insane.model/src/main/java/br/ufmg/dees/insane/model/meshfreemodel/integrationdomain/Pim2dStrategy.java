@@ -40,7 +40,6 @@ import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.PimMeshfreeModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
