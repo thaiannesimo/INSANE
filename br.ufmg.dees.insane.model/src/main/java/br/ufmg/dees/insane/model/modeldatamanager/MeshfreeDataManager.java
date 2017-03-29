@@ -92,7 +92,7 @@ public class MeshfreeDataManager extends ModelDataManager {
   
   @Override
   public void init() {
-    // TODO Auto-generated method stub
+    
     System.out.println("----------------------------------------------------");
     System.out.println("Initialization of the meshfree data manager");
     long startTimeTot = System.currentTimeMillis();
