@@ -54,6 +54,11 @@ public abstract class IntegrationDomainStrategy {
    */
   private int[] integrationOrder;
   
+  /**
+   * The integration order for the cells on the boundary.
+   */
+  private int[] boundaryInterationOrder;
+  
   
   /**
    * Returns the models which this integration domain 
@@ -106,6 +111,24 @@ public abstract class IntegrationDomainStrategy {
    */
   public void setIntegrationOrder(int[] integrationOrder) {
     this.integrationOrder = integrationOrder;
+  }
+
+
+  /**
+   * Returns the integration order for the cells on the boundary.
+   * @return the integration order of the cells on the boundary
+   */
+  public int[] getBoundaryInterationOrder() {
+    return boundaryInterationOrder;
+  }
+
+
+  /**
+   * Set the integration order for the cells on the boundary.
+   * @param boundaryInterationOrder the integration order to set
+   */
+  public void setBoundaryInterationOrder(int[] boundaryInterationOrder) {
+    this.boundaryInterationOrder = boundaryInterationOrder;
   }
 
 
