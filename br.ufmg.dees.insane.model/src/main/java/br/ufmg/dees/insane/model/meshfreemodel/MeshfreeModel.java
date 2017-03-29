@@ -463,12 +463,16 @@ public class MeshfreeModel extends Model {
     this.mfreeRestraints = mfreeRestraints;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.Model#init()
-   */
   @Override
   public void init() {
     // TODO Auto-generated method stub
+    
+    /*
+     * Initialization of the data manager. This provides the nodes generation in 
+     * the domain, as well as the integration domain creation, depending on the 
+     * peculiar model.
+     */
+    this.dataManager.init();
 
   }
 
