@@ -64,10 +64,6 @@ import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.computeInteractionIntegral;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.stressMethod;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.computeInteractionIntegral;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.stressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableGlobalLocalEnrichment;
@@ -124,7 +120,6 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   private boolean isWithCrackPropagationLocal = false;
   private int totalNumGLcycles = 0;
   private int GL_Iterations = 0;
-  private IPoint3d crackTipPoint;
 
   /** {@inheritDoc} */
   public Assembler getAssembler() {
@@ -176,11 +171,6 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   /** {@inheritDoc} */
   @Override
   public void execute() throws Exception {
-    computeInteractionIntegral interacIntegral;
-    double thetaCrack = 0.0;// 3.14159265359;
-    IPoint3d crackTipPoint = new IPoint3d(5.0, 20.0, 0.0);
-    double integRadius = 2.0;
-    int[] fractureModes = { 1, 2 };
 
     for (int stpNum = 0; stpNum < this.getNumMaxSteps(); stpNum++) {
       this.stepNumber = stpNum + 1;
@@ -858,14 +848,6 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
 
   public void setEnrichmentType(String enrichmentType) {
     this.enrichmentType = enrichmentType;
-  }
-
-  public IPoint3d getCrackTipPoint() {
-    return crackTipPoint;
-  }
-
-  public void setCrackTipPoint(IPoint3d crackTipPoint) {
-    this.crackTipPoint = crackTipPoint;
   }
 
   /**
