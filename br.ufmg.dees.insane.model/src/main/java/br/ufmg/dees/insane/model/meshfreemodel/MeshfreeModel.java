@@ -91,6 +91,15 @@ public class MeshfreeModel extends Model {
   private ArrayList<IntegrationDomain> boundaryIntegrationDomains = new ArrayList<IntegrationDomain>();
   
   /**
+   * The list of integration domains (both internal or on the boundary) interested by 
+   * natural boundary conditions. This list should be filled by the assembler inside 
+   * the method "addLoading": once a support domain is endowed with a certain load, 
+   * the integration domain which the support domain belongs to is added to this list. 
+   * This should save some time during the assembly phase.
+   */
+  private ArrayList<IntegrationDomain> naturalIntegrationDomains = new ArrayList<IntegrationDomain>();
+  
+  /**
    * The list of integration domains placed on the essential boundary of the 
    * domain of the problem.
    */
@@ -101,6 +110,7 @@ public class MeshfreeModel extends Model {
    * The list of integration domains placed on the essential boundary of the 
    * domain of the problem.
    */
+  //TODO ????????????????????? serve?
   private ArrayList<IntegrationDomain> naturalBoundaryIntegrationDomains = new 
       ArrayList<IntegrationDomain>();
   
@@ -290,6 +300,32 @@ public class MeshfreeModel extends Model {
    */
   public void addBoundaryIntegrationDomain(IntegrationDomain id) {
     this.boundaryIntegrationDomains.add(id);
+  }
+
+  /**
+   * Returns the list of integration domains interested by 
+   * natural boundary conditions. 
+   * @return the list of integration domains interested by natural boundary conditions
+   */
+  public ArrayList<IntegrationDomain> getNaturalIntegrationDomains() {
+    return naturalIntegrationDomains;
+  }
+
+  /**
+   * Set the list of integration domains interested by natural boundary conditions.
+   * @param naturalIntegrationDomains the list to set
+   */
+  public void setNaturalIntegrationDomains(ArrayList<IntegrationDomain> naturalIntegrationDomains) {
+    this.naturalIntegrationDomains = naturalIntegrationDomains;
+  }
+  
+  /**
+   * Add an integration domain to the list of integration domains interested 
+   * by natural boundary conditions.
+   * @param intDom the integration domain to be added
+   */
+  public void addNaturalIntegrationDomain(IntegrationDomain intDom) {
+    this.naturalIntegrationDomains.add(intDom);
   }
 
   /**
