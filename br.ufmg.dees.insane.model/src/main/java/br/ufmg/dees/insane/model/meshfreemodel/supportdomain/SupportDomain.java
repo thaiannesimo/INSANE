@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a support domain (SD) for a meshfree model. A 
@@ -272,6 +273,15 @@ public class SupportDomain implements Serializable {
    */
   public IMatrix getC() throws Exception {
     return this.getProblemDriver().getC(this, this.integrationCell);
+  }
+  
+  /**
+   * Returns the vector of equivalent nodal forces of this 
+   * support domain in the global coordinates system.
+   * @return the vector fo equivalent nodal forces
+   */
+  public IVector getE() {
+    return this.getProblemDriver().getE(this, this.integrationCell);
   }
   
   
