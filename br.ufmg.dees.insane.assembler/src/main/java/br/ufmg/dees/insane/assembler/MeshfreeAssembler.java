@@ -305,9 +305,6 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     return null;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getCuu()
-   */
   @Override
   public IMatrix getCuu() throws Exception {
     
@@ -559,13 +556,63 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     return null;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getEp()
-   */
+
   @Override
   public IVector getEp() {
-    // TODO Auto-generated method stub
-    return null;
+    
+    //Initialize the vector of nodal forces
+    IVector fv = new IVector(this.sizeOfXu);
+    
+    //---------------------------------------------------------
+    //Getting the contribution of the applied load
+    
+    /*
+     * Getting the list of integration domains interested by natural 
+     * boundary conditions. They can be both internal of boundary domains. 
+     */
+    ListIterator<IntegrationDomain> integrationDomains = this.model
+        .getNaturalIntegrationDomains().listIterator();
+    IntegrationDomain intDom;
+    
+    //Loop over the integration domains
+    while (integrationDomains.hasNext()) {
+      intDom = integrationDomains.next();
+      
+      //Loop over the integration cells of an integration domain
+      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+      IntegrationCell intCell;
+      while (intCells.hasNext()) {
+        intCell = intCells.next();
+        
+        //Loop over the support domains
+        ListIterator<Degeneration> degenerations = intCell.getDegenerations().listIterator();
+        SupportDomain sd;
+        while (degenerations.hasNext()) {
+          sd = (SupportDomain) degenerations.next().getMeshFreeValues()
+              .get(Degeneration.SUPPORT_DOMAIN);
+          
+          //The equations of the nodes of this support domain
+          int[] equations = this.getSupportDomainEquations(sd);
+          
+          //The vector of nodal forces of this support domain
+          IVector ep = sd.getE();
+          
+          //Adding the contributions of this support domain to the global vector
+          for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
+            int coeffA = equations[i];
+            if (coeffA > 0) {
+              fv.setElement(coeffA - 1, fv.getElement(coeffA - 1) + ep.getElement(i));
+            }
+          } 
+        }
+      }
+    }
+    //---------------------------------------------------------
+    //Getting the contribution of the natural boundary
+    //TODO
+    
+    //---------------------------------------------------------
+    return fv;
   }
 
   /* (non-Javadoc)
