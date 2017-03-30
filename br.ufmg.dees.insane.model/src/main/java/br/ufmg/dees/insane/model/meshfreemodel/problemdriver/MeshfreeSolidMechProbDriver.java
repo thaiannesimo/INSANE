@@ -71,9 +71,6 @@ public class MeshfreeSolidMechProbDriver extends SolidMech {
     return super.getB(sd);
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getC(br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain)
-   */
   @Override
   public IMatrix getC(SupportDomain sd, IntegrationCell intCell) throws Exception {
     
@@ -139,13 +136,10 @@ public class MeshfreeSolidMechProbDriver extends SolidMech {
     return stiffnessMatrix;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getE(br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain)
-   */
   @Override
-  public IVector getE(SupportDomain sd) {
+  public IVector getE(SupportDomain sd, IntegrationCell intCell) {
     // TODO Auto-generated method stub
-    return super.getE(sd);
+    return super.getE(sd, intCell);
   }
 
   /* (non-Javadoc)
