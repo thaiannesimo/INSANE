@@ -63,14 +63,14 @@ public class MeshfreeModel extends Model {
    * domain with their attributes. This object must be filled by the class 
    * PersistenceAsXml. It is used by a data manager to fill the meshfree model.
    */
-  private HalfEdgeDataStructure initialDomainTopology;
+  private HalfEdgeDataStructure inputDomainTopology;
   
   /**
    * This object represents the data structure of the boundary of the 
    * domain as provided by the input file.
    */
   //TODO ????????????????????????????
-  private Boundary initialBoundaryTopology;
+  private Boundary inputBoundaryTopology;
   
   /**
    * This object represents the data structure of the domain, as 
@@ -206,35 +206,35 @@ public class MeshfreeModel extends Model {
   }
 
   /**
-   * Returns the initial topology of the domain. 
-   * @return the initial topology of the domain
+   * Returns the input topology of the domain. 
+   * @return the input topology of the domain
    */
-  public HalfEdgeDataStructure getInitialDomainTopology() {
-    return initialDomainTopology;
+  public HalfEdgeDataStructure getInputDomainTopology() {
+    return inputDomainTopology;
   }
 
   /**
-   * Set the initial topology of the domain.
-   * @param initialDomainTopology the initial topology to set
+   * Set the input topology of the domain.
+   * @param inputDomainTopology the input topology to set
    */
-  public void setInitialDomainTopology(HalfEdgeDataStructure initialDomainTopology) {
-    this.initialDomainTopology = initialDomainTopology;
+  public void setInputDomainTopology(HalfEdgeDataStructure inputDomainTopology) {
+    this.inputDomainTopology = inputDomainTopology;
   }
 
   /**
-   * Returns the initial topology of the domain boundary.
-   * @return the initial topology of the domain boundary
+   * Returns the input topology of the domain boundary.
+   * @return the input topology of the domain boundary
    */
-  public Boundary getInitialBoundaryTopology() {
-    return initialBoundaryTopology;
+  public Boundary getInputBoundaryTopology() {
+    return inputBoundaryTopology;
   }
 
   /**
-   * Set the initial topology of the domain boundary.
-   * @param initialBoundaryTopology the initial topology of the domain boundary to set
+   * Set the input topology of the domain boundary.
+   * @param inputBoundaryTopology the input topology of the domain boundary to set
    */
-  public void setInitialBoundaryTopology(Boundary initialBoundaryTopology) {
-    this.initialBoundaryTopology = initialBoundaryTopology;
+  public void setInputBoundaryTopology(Boundary inputBoundaryTopology) {
+    this.inputBoundaryTopology = inputBoundaryTopology;
   }
 
   /**
