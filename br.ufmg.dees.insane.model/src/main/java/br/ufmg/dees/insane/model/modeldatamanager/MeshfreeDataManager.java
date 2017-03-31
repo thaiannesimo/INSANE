@@ -171,10 +171,14 @@ public class MeshfreeDataManager extends ModelDataManager {
     while (vertices.hasNext()) {
       //A vertex
       vertex = vertices.next();
+      
       //The instance of Node to be filled
-      node = new MeshfreeNode(vertex);
-      //The label of the node
-      node.setLabel("nd-" + Integer.toString(index));
+      node = new MeshfreeNode(vertex.getCoords());
+      
+      //The label of the node, copied by the label of the vertex
+      //node.setLabel("nd-" + Integer.toString(index));
+      node.setLabel(vertex.getId());
+      
       /*
        * The DOFs labels of this node according to the global analysis model.
        * Here the labels assigned are the ones of the global analysis model; 
@@ -187,6 +191,13 @@ public class MeshfreeDataManager extends ModelDataManager {
       
       //Adding the node to the model
       this.getModel().add(node);
+      
+      /*
+       * Adding this node to the values list of the correspondent vertex. 
+       * This is done to ease the support nodes search.
+       */
+      vertex.getValues().put(MeshfreeModel.NODE, node);
+      
     }
     
     long endTime = System.currentTimeMillis();

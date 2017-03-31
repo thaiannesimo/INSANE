@@ -174,6 +174,12 @@ public class MeshfreeModel extends Model {
   public static final String MATERIAL = "MATERIAL";
   
   /**
+   * A key for the node definition in the values list 
+   * of a vertex of the half-edge data structure.
+   */
+  public static final String NODE = "NODE";
+  
+  /**
    * Returns the data manager of this model.
    * @return the data manager of this model
    */
