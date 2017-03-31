@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.MeshfreeValues;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.MeshfreeValuesTest;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SuppNodesSelectionStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
