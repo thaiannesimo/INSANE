@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.MeshfreeValues;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SuppNodesSelectionStrategy;
-import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistribution;
+import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
 import br.ufmg.dees.insane.model.modeldatamanager.MeshfreeDataManager;
 
 /**
@@ -55,7 +55,7 @@ public class MeshfreeModel extends Model {
   /**
    * This object represents the strategy for the nodal distribution.
    */
-  private NodalDistribution nodalDistribution;
+  private NodalDistributionStrategy nodalDistributionStrategy;
   
   /**
    * This object represents the data structure of the internal domain as 
@@ -193,16 +193,16 @@ public class MeshfreeModel extends Model {
    * Returns the strategy for the nodal distribution.
    * @return the strategy for the nodal distribution
    */
-  public NodalDistribution getNodalDistribution() {
-    return nodalDistribution;
+  public NodalDistributionStrategy getNodalDistributionStrategy() {
+    return nodalDistributionStrategy;
   }
 
   /**
    * Set the strategy for the nodal distribution.
    * @param nodalDistribution the nodal distribution strategy to set
    */
-  public void setNodalDistribution(NodalDistribution nodalDistribution) {
-    this.nodalDistribution = nodalDistribution;
+  public void setNodalDistributionStrategy(NodalDistributionStrategy nodalDistribution) {
+    this.nodalDistributionStrategy = nodalDistribution;
   }
 
   /**

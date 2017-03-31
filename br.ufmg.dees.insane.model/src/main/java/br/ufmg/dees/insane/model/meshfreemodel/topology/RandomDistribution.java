@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.model.mesh.nodegeneration.Cavendish;
  * @since march 2017
  *
  */
-public class RandomDistribution extends NodalDistribution {
+public class RandomDistribution extends NodalDistributionStrategy {
 
   /**
    * The size adopted for the triangulation.
@@ -55,12 +55,7 @@ public class RandomDistribution extends NodalDistribution {
   private double subdivisionSize;
 
   public RandomDistribution() {
-    // TODO Auto-generated constructor stub
-  }
-
-  public RandomDistribution(HalfEdgeDataStructure dataStructure) {
-    super(dataStructure);
-    // TODO Auto-generated constructor stub
+    super();
   }
 
   /**
@@ -81,13 +76,13 @@ public class RandomDistribution extends NodalDistribution {
 
   //TODO //To be reviewed when the triangulation by faces will be available
   @Override
-  public void generateNodes() {
+  public HalfEdgeDataStructure generateNodes(HalfEdgeDataStructure heds) {
 
     /*
      * Initialization of an instance of the class Boundary with 
      * the original data structure of the model.
      */
-    Boundary boundary = new Boundary(this.getOriginalHalfEdgeDataStructure());
+    Boundary boundary = new Boundary(heds);
 
     //Division of the boundary
     boundary.divideBoundary(this.subdivisionSize);
@@ -116,23 +111,23 @@ public class RandomDistribution extends NodalDistribution {
 
     delaunay.applyBoundaryRestrictions(boundary);
     
-    HalfEdgeDataStructure aux = delaunay.fillHalfEdge();
+    HalfEdgeDataStructure newHeds = delaunay.fillHalfEdge();
     
     /*
      * Transferring the values of the original data structure to the new one.
      */
-    this.transferFacesValues(aux);
+    this.transferFacesValues(newHeds, heds);
 
-    this.setNewHalfEdgeDataStructure(aux);
+    return newHeds;
 
   }
 
   /**
    * Transfers the attributes of the original data structure to the informed 
    * one.
-   * @param heds the new data structure
+   * @param newHeds the new data structure
    */
-  private void transferFacesValues(HalfEdgeDataStructure heds) {
+  private void transferFacesValues(HalfEdgeDataStructure newHeds, HalfEdgeDataStructure oldHeds) {
 
     /*
      * Transferring the attributes of the original data structure to the new one. 
@@ -141,7 +136,7 @@ public class RandomDistribution extends NodalDistribution {
      * the values of that face are transferred to the considered face.
      */
     
-    ListIterator<Face> faces = heds.getFacesList().listIterator();
+    ListIterator<Face> faces = newHeds.getFacesList().listIterator();
     ListIterator<Loop> loops;
     ListIterator<HalfEdge> halfEdges;
     Loop loop;
@@ -156,7 +151,7 @@ public class RandomDistribution extends NodalDistribution {
       //A face of the new data structure
       face = faces.next();
       //List iterator for the faces of the original data structure
-      originalFaces = this.getOriginalHalfEdgeDataStructure().getFacesList().listIterator();
+      originalFaces = oldHeds.getFacesList().listIterator();
 
       while (originalFaces.hasNext() & !isInside) { //Cycle over the original faces
         //A face of the original data structure
@@ -179,7 +174,8 @@ public class RandomDistribution extends NodalDistribution {
             isInside = edge.getMidPoint().isInsideWn(originalFace); 
 
             if (isInside) {
-              HashMap<String, Object> values = (HashMap<String, Object>) originalFace.getValues().clone();
+              HashMap<String, Object> values = (HashMap<String, Object>) originalFace
+                  .getValues().clone();
               face.setValues(values);
             }
 
