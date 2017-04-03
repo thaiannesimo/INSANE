@@ -30,7 +30,6 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementValue;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
@@ -69,17 +68,17 @@ public class Values implements Serializable {
   /**
    * A set of line values.
    */
-  private ArrayList<ElementValue> lineValues;
+  private ArrayList<DomainValue> lineValues;
   
   /**
    * A set of area values.
    */
-  private ArrayList<ElementValue> areaValues;
+  private ArrayList<DomainValue> areaValues;
   
   /**
    * A set of volume values.
    */
-  private ArrayList<ElementValue> volumeValues;
+  private ArrayList<DomainValue> volumeValues;
   
   /**
    * Constructs the set of values.
@@ -88,9 +87,9 @@ public class Values implements Serializable {
     this.nodalValues = new HashMap<Node, PointValues>();
     
     this.pointValues = new ArrayList<PointValue>();
-    this.lineValues = new ArrayList<ElementValue>();
-    this.areaValues = new ArrayList<ElementValue>();
-    this.volumeValues = new ArrayList<ElementValue>();
+    this.lineValues = new ArrayList<DomainValue>();
+    this.areaValues = new ArrayList<DomainValue>();
+    this.volumeValues = new ArrayList<DomainValue>();
   }
 
   /**
@@ -181,7 +180,7 @@ public class Values implements Serializable {
    * Returns the list of line values.
    * @return the list of line values
    */
-  public ArrayList<ElementValue> getLineValues() {
+  public ArrayList<DomainValue> getLineValues() {
     return lineValues;
   }
 
@@ -189,7 +188,7 @@ public class Values implements Serializable {
    * Set the list of line values.
    * @param lineValues the list of line values to set
    */
-  public void setLineValues(ArrayList<ElementValue> lineValues) {
+  public void setLineValues(ArrayList<DomainValue> lineValues) {
     this.lineValues = lineValues;
   }
 
@@ -197,7 +196,7 @@ public class Values implements Serializable {
    * Add a line value to the list.
    * @param lineV the line value to be added to the list
    */
-  public void addLineValue(ElementValue lineV) {
+  public void addLineValue(DomainValue lineV) {
     this.lineValues.add(lineV);
   }
   
@@ -205,7 +204,7 @@ public class Values implements Serializable {
    * Returns the list of area values.
    * @return the list of area values
    */
-  public ArrayList<ElementValue> getAreaValues() {
+  public ArrayList<DomainValue> getAreaValues() {
     return areaValues;
   }
   
@@ -213,7 +212,7 @@ public class Values implements Serializable {
    * Set the list of area values.
    * @param areaValues the list of area values to set
    */
-  public void setAreaValues(ArrayList<ElementValue> areaValues) {
+  public void setAreaValues(ArrayList<DomainValue> areaValues) {
     this.areaValues = areaValues;
   }
 
@@ -221,7 +220,7 @@ public class Values implements Serializable {
    * Add an area value to the list.
    * @param areaV the area value to be added to the list
    */
-  public void addAreaValue(ElementValue areaV) {
+  public void addAreaValue(DomainValue areaV) {
     this.areaValues.add(areaV);
   }
   
@@ -229,7 +228,7 @@ public class Values implements Serializable {
    * Returns the list of volume values.
    * @return the list of volume values
    */
-  public ArrayList<ElementValue> getVolumeValues() {
+  public ArrayList<DomainValue> getVolumeValues() {
     return volumeValues;
   }
 
@@ -237,7 +236,7 @@ public class Values implements Serializable {
    * Set the list of volume values.
    * @param volumeValues the list of volume values to set
    */
-  public void setVolumeValues(ArrayList<ElementValue> volumeValues) {
+  public void setVolumeValues(ArrayList<DomainValue> volumeValues) {
     this.volumeValues = volumeValues;
   }
   
@@ -245,7 +244,7 @@ public class Values implements Serializable {
    * Add a volume value to the list.
    * @param volumeV the volume value to be added to the list
    */
-  public void addVolumeValues(ElementValue volumeV) {
+  public void addVolumeValues(DomainValue volumeV) {
     this.volumeValues.add(volumeV);
   }
 }
