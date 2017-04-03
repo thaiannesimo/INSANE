@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.values.PointValue;
  * @author Lapo Gori
  * @since april 2017
  */
-public class DomainValue {
+public abstract class DomainValue {
   
   /**
    * The label of this domain value.
@@ -53,11 +53,7 @@ public class DomainValue {
    * A point value representing this domain value.
    */
   private PointValue pointValue;
-  
-  /**
-   * A list of point values defining this domain value.
-   */
-  private ArrayList<PointValue> value;
+ 
   
   /**
    * A shape function describing the variation of this value in the domain.
@@ -138,7 +134,6 @@ public class DomainValue {
    * Construct an empty domain value. 
    */
   public DomainValue() {
-    this.value = new ArrayList<PointValue>();
   }
   
   /**
@@ -147,7 +142,6 @@ public class DomainValue {
    */
   public DomainValue(String nature) {
     this.nature = nature;
-    this.value = new ArrayList<PointValue>();
   }
   
   /**
@@ -159,21 +153,6 @@ public class DomainValue {
   public DomainValue(String id, String nature) {
     this.id = id;
     this.nature = nature;
-    this.value = new ArrayList<PointValue>();
-  }
-  
-  /**
-   * Construct a domain value and set its attributes.
-   * @param id the id of this domain value
-   * @param nature the nature of this domain value
-   * @param value the value of this domain value
-   * @param shape the shape of this domain value
-   */
-  public DomainValue(String id, String nature, ArrayList<PointValue> value, Shape shape) {
-    this.id = id;
-    this.nature = nature;
-    this.value = value;
-    this.shape = shape;
   }
 
   /**
@@ -223,45 +202,10 @@ public class DomainValue {
   public void setPointValue(PointValue pointValue) {
     this.pointValue = pointValue;
   }
-
-  /**
-   * Return the list of point values defining this domain value.
-   * @return the list of point values
-   */
-  public ArrayList<PointValue> getValue() {
-    return value;
-  }
-
-  /**
-   * Set the list of point values defining this domain value.
-   * @param value the list of point values to set
-   */
-  public void setValue(ArrayList<PointValue> value) {
-    this.value = value;
-  }
   
   /**
-   * Add a point value to the list of point values defining 
-   * this domain value.
-   * @param value the point value to be added to the list
+   * Init this domain value.
    */
-  public void addValue(PointValue value) {
-    this.value.add(value);
-  }
+  public abstract void init();
 
-  /**
-   * Returns the shape defining this domain value.
-   * @return the shape defining this domain value
-   */
-  public Shape getShape() {
-    return shape;
-  }
-
-  /**
-   * Set the shape defining this domain value.
-   * @param shape the shape to set
-   */
-  public void setShape(Shape shape) {
-    this.shape = shape;
-  }
 }
