@@ -31,7 +31,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.MeshfreeValues;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.MeshfreeValuesTest;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SuppNodesSelectionStrategy;
@@ -136,7 +136,7 @@ public class MeshfreeModel extends Model {
    * the list of current loading, applied on the integration domains 
    * and nodes of the model. 
    */
-  private ArrayList<MeshfreeValues> initialMfreeLoadings = new ArrayList<MeshfreeValues>();
+  private ArrayList<Values> initialMfreeLoadings = new ArrayList<Values>();
   
   /**
    * The list of restraints as provided by the input file. This 
@@ -144,17 +144,17 @@ public class MeshfreeModel extends Model {
    * list of current restraints, applied to he integration domains 
    * and nodes of the model.
    */
-  private ArrayList<MeshfreeValues> initialMfreeRestraints = new ArrayList<MeshfreeValues>();
+  private ArrayList<Values> initialMfreeRestraints = new ArrayList<Values>();
   
   /**
    * The list of loadings of the model.
    */
-  private ArrayList<MeshfreeValues> mfreeLoadings = new ArrayList<MeshfreeValues>();
+  private ArrayList<Values> mfreeLoadings = new ArrayList<Values>();
   
   /**
    * The list of restraints of the model.
    */
-  private ArrayList<MeshfreeValues> mfreeRestraints = new ArrayList<MeshfreeValues>();
+  private ArrayList<Values> mfreeRestraints = new ArrayList<Values>();
   
   /**
    * A key for the analysis model definition in the 
@@ -446,7 +446,7 @@ public class MeshfreeModel extends Model {
    * Returns the initial list of loadings.
    * @return the initial list of loadings
    */
-  public ArrayList<MeshfreeValues> getInitialMfreeLoadings() {
+  public ArrayList<Values> getInitialMfreeLoadings() {
     return initialMfreeLoadings;
   }
 
@@ -454,7 +454,7 @@ public class MeshfreeModel extends Model {
    * Set the initial list of loadings.
    * @param initialMfreeLoadings the initial list of loadings to set
    */
-  public void setInitialMfreeLoadings(ArrayList<MeshfreeValues> initialMfreeLoadings) {
+  public void setInitialMfreeLoadings(ArrayList<Values> initialMfreeLoadings) {
     this.initialMfreeLoadings = initialMfreeLoadings;
   }
 
@@ -462,7 +462,7 @@ public class MeshfreeModel extends Model {
    * Returns the initial list of restraints.
    * @return the initial list of restraints
    */
-  public ArrayList<MeshfreeValues> getInitialMfreeRestraints() {
+  public ArrayList<Values> getInitialMfreeRestraints() {
     return initialMfreeRestraints;
   }
 
@@ -470,7 +470,7 @@ public class MeshfreeModel extends Model {
    * Set the initial list of restraints.
    * @param initialMfreeRestraints the initial list of restraints to set
    */
-  public void setInitialMfreeRestraints(ArrayList<MeshfreeValues> initialMfreeRestraints) {
+  public void setInitialMfreeRestraints(ArrayList<Values> initialMfreeRestraints) {
     this.initialMfreeRestraints = initialMfreeRestraints;
   }
 
@@ -478,7 +478,7 @@ public class MeshfreeModel extends Model {
    * Returns the list of loadings of the model.
    * @return the list of loadings of the model
    */
-  public ArrayList<MeshfreeValues> getMfreeLoadings() {
+  public ArrayList<Values> getMfreeLoadings() {
     return mfreeLoadings;
   }
 
@@ -486,7 +486,7 @@ public class MeshfreeModel extends Model {
    * Set the list of loadings of the model.
    * @param mfreeLoadings the list of loadings to set
    */
-  public void setMfreeLoadings(ArrayList<MeshfreeValues> mfreeLoadings) {
+  public void setMfreeLoadings(ArrayList<Values> mfreeLoadings) {
     this.mfreeLoadings = mfreeLoadings;
   }
 
@@ -494,7 +494,7 @@ public class MeshfreeModel extends Model {
    * Returns the list of restraints of the model.
    * @return the list of restraints
    */
-  public ArrayList<MeshfreeValues> getMfreeRestraints() {
+  public ArrayList<Values> getMfreeRestraints() {
     return mfreeRestraints;
   }
 
@@ -502,7 +502,7 @@ public class MeshfreeModel extends Model {
    * Set the list of restraints of the model.
    * @param mfreeRestraints the list of restraints to set
    */
-  public void setMfreeRestraints(ArrayList<MeshfreeValues> mfreeRestraints) {
+  public void setMfreeRestraints(ArrayList<Values> mfreeRestraints) {
     this.mfreeRestraints = mfreeRestraints;
   }
 

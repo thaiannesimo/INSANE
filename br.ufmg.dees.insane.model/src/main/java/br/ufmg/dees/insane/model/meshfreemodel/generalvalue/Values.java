@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.util.values.PointValue;
  * @since march 2017
  *
  */
-public class MeshfreeValues implements Serializable {
+public class Values implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -84,7 +84,7 @@ public class MeshfreeValues implements Serializable {
   /**
    * Constructs the set of values.
    */
-  public MeshfreeValues() {
+  public Values() {
     this.nodalValues = new HashMap<Node, PointValues>();
     
     this.pointValues = new ArrayList<PointValue>();
