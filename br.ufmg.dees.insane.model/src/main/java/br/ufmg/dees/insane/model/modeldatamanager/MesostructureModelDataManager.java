@@ -49,6 +49,9 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.ListIterator;
+
+import org.netlib.util.booleanW;
 
 /**
  * This class represents a data manager for random particle distributions. The
@@ -95,7 +98,15 @@ public class MesostructureModelDataManager extends ModelDataManager {
       double remainingArea = 0;
       
       // Picking the domain
-      ArrayList<Edge> boundary = this.heds.getBoundaryEdges();
+      ArrayList<Edge> boundaryEdges = this.heds.getBoundaryEdges();
+      ArrayList<Vertex> boundaryVertices = new ArrayList<>(this.heds.getVerticesList(boundaryEdges));
+      
+      // Getting the domain bounding box
+      double[] boundBox = ComputationalGeometry.getBoundingBoxCoordinates(boundaryVertices);
+      double minX = boundBox[0];
+      double maxX = boundBox[1];
+      double minY = boundBox[2];
+      double maxY = boundBox[3];
       
       // Getting the domain area
       double domainArea = 0;
@@ -139,29 +150,72 @@ public class MesostructureModelDataManager extends ModelDataManager {
         double particleArea = 0;
         
         // While the remaining area is greater than a single particle in the grading segment, create new particles
-        while (remainingArea >= particleArea) {
-          
-          // Generating a random size particle
-          double eta1 = Math.random();
-          double currentSize = nextSieveSize + eta1 * (currentSieveSize - nextSieveSize);
-          Particle particle = createParticle(((MesostructureModel) this.getModel()).getParticleType(), currentSize);
-          
-          // Computing the particle's area and subtracting it from the remaining area
-          particleArea = particle.getArea();
-          
+        placeLoop: while (remainingArea >= particleArea) {
+                    
           // # BEGIN PLACE PROCESS #
-          double eta2 = Math.random();
+          // Generating a random position inside the domain bounding box
+          double randX = Math.random();
+          double randY = Math.random();
           
-
+          // Random coords. for the position of the particle
+          double coordX = minX + randX * (maxX - minX);
+          double coordY = minY + randY * (maxY - minY);
+          IPoint3d position = new IPoint3d(coordX, coordY, 0);
           
-          
+          // Checking if the generated coordinates are inside the original domain
+          boundaryVertices = new ArrayList<>(this.heds.getVerticesList(boundaryEdges));
+          boolean isPointInside = ComputationalGeometry.isPointInPolygon2(position, 
+              boundaryVertices);
+          if (isPointInside) {
+            
+            // Generating a random size particle
+            double randSize = Math.random();
+            double currentSize = nextSieveSize + randSize * (currentSieveSize - nextSieveSize);
+            Particle particle = createParticle(((MesostructureModel) this.getModel()).getParticleType(), currentSize);
+            particleArea = particle.getArea();
+            
+            // Checking if the generated particle is completely inside the domain.
+            boolean isParticleInside = ComputationalGeometry.checkCircleInsidePolygon(particle.getPosition(), particle.getCharacteristicDimension(), boundaryEdges);
+            if (isParticleInside) {
               
+              ListIterator<Particle> particleListIter = particleList.listIterator();
+              while (particleListIter.hasNext()) {
+                Particle particleFromList = particleListIter.next();
+                if (particleFromList != null) {                 
+                  // Checking if there are any overlapping.
+                  IPoint3d center1 = particleFromList.getPosition();
+                  double radius1 = particleFromList.getCharacteristicDimension();
+                  IPoint3d center2 = particle.getPosition();
+                  double radius2 = particle.getCharacteristicDimension();
+                  boolean overlap = ComputationalGeometry.checkCircleOverlapCircle(center1, radius1, center2, radius2);
+                  if (overlap) {
+                    remainingArea -= particleArea;
+                    particleList.add(particle);
+                  } else {
+                    break;
+                    
+                  } // end if overlap
+                  
+                } // end if particle null
+                
+              } // end while particlListIterator  
+              
+            } else {
+              continue placeLoop;
+              
+            } // end if isParticleInside
+            
+          } else {
+            continue placeLoop;
+            
+          } // end if isPointInside
           
-          remainingArea -= particleArea;
-          particleList.add(particle);
-        }
-      }
+        } // end while remaningArea
+        
+      } // end for gradingInterval
 
+      
+      
       // Three dimensional problem
 //    } else if (this.getModel().getGlobalAnalysisModel() instanceof Solid) {
 //      // # BEGIN TAKE PROCESS #
@@ -197,7 +251,8 @@ public class MesostructureModelDataManager extends ModelDataManager {
 //        }
 //      } // end else if tridimensional prob
 
-    }
+      
+    } // end if 2D or 3D
     
     return null;
 
