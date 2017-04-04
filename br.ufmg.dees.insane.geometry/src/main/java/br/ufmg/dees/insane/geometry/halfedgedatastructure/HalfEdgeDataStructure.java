@@ -38,9 +38,11 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.L3Curve;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.awt.geom.GeneralPath;
 import java.io.Serializable;
+import java.lang.reflect.Array;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -2406,5 +2408,22 @@ public class HalfEdgeDataStructure implements Serializable {
     }
     return faceVertices;
   }
+  
+  /**
+   * Returns the vertices of an edge passed as a parameter.
+   * 
+   * @param edge The edge.
+   * @return edgeVertices List containing the start and end vertices
+   * of the edge.
+   */
+  public ArrayList<Vertex> getVerticesFromEdge(Edge edge) {
+    ArrayList<Vertex> edgeVertices = new ArrayList<Vertex>();
+    edgeVertices.add(edge.getVStart());
+    edgeVertices.add(edge.getVEnd());
+    
+    return edgeVertices;
+  }
+  
+  
 
 } // end class
