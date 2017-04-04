@@ -349,4 +349,35 @@ public class Edge implements Serializable, Comparable<Edge> {
     heList.add(edge.getRightHalfEdge());
     return heList;
   }
+  
+  /**
+   * Returns the vertices of this edge.
+   * 
+   * @param edge This edge.
+   * @return edgeVertices List containing the start and end vertices
+   * of the edge.
+   */
+  public ArrayList<Vertex> getVerticesList() {
+    ArrayList<Vertex> edgeVertices = new ArrayList<Vertex>();
+    edgeVertices.add(this.getVStart());
+    edgeVertices.add(this.getVEnd());
+    
+    return edgeVertices;
+  }
+  
+  /**
+   * Returns the vertices of an edge passed as a parameter.
+   * 
+   * @param edge The edge.
+   * @return edgeVertices List containing the start and end vertices
+   * of the edge.
+   */
+  public ArrayList<Vertex> getVerticesList(Edge edge) {
+    ArrayList<Vertex> edgeVertices = new ArrayList<Vertex>();
+    edgeVertices.add(edge.getVStart());
+    edgeVertices.add(edge.getVEnd());
+    
+    return edgeVertices;
+  }
+  
 }
