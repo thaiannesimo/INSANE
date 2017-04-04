@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.values.PointValue;
  * @author Lapo Gori
  * @since april 2017
  */
-public class DomainFieldValue extends DomainValue {
+public abstract class DomainFieldValue extends DomainValue {
   
   /**
    * A list of point values defining this domain value.
@@ -148,12 +148,6 @@ public class DomainFieldValue extends DomainValue {
    */
   public void setIntegrationOrder(int[] integrationOrder) {
     this.integrationOrder = integrationOrder;
-  }
-
-  @Override
-  public void init() {
-    // TODO Auto-generated method stub
-    
   }
   
   

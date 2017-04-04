@@ -205,7 +205,8 @@ public abstract class DomainValue {
   
   /**
    * Init this domain value.
+   * @param dominion the dominion of the domain analysis model where the value lies.
    */
-  public abstract void init();
+  public abstract void init(int dominion);
 
 }
