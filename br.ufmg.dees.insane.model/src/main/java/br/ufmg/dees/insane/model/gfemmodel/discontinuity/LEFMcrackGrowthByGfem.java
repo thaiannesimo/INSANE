@@ -33,18 +33,11 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CrackingConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
-import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
-import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
-import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.computeInteractionIntegral;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.stressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeI;
@@ -54,13 +47,8 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
-import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
-import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
-import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -210,8 +198,6 @@ public class LEFMcrackGrowthByGfem {
   private double crackIncrement;
   
   private int stepCounter = 0;
-  
-  private double deltaThetaLimit = Math.toRadians(20);
   
   /**
    * The default constructor of this Discontinuity.
@@ -3416,6 +3402,8 @@ public class LEFMcrackGrowthByGfem {
     double KII = 0;
     double KIII = 0;
     double Kc = this.model.getMaterialsList().get(0).getMaterialValues("FRACTURE_TOUGHNESS");
+    //The change in direction angle is limited to the following variable.
+    double deltaThetaLimit = Math.toRadians(20);
   
     String pointName = "";
     if (firstOrLastPoint == 1) {
@@ -3524,34 +3512,34 @@ public class LEFMcrackGrowthByGfem {
           }
           
           if (firstOrLastPoint == 1) {
-            if (Math.abs(this.firstTheta0 - theta) > this.deltaThetaLimit) {
+            if (Math.abs(this.firstTheta0 - theta) > deltaThetaLimit) {
               if (this.firstTheta0 >= 0) {
                 if (theta > this.firstTheta0) {
-                  theta = this.firstTheta0 + this.deltaThetaLimit;
+                  theta = this.firstTheta0 + deltaThetaLimit;
                 } else if (theta_1 < this.firstTheta0) {
-                  theta = this.firstTheta0 - this.deltaThetaLimit;                
+                  theta = this.firstTheta0 - deltaThetaLimit;                
                 } 
               } else {
                 if (theta > this.firstTheta0) {
-                  theta = this.firstTheta0 + this.deltaThetaLimit;                
+                  theta = this.firstTheta0 + deltaThetaLimit;                
                 } else if (theta < this.firstTheta0) {
-                  theta = this.firstTheta0 - this.deltaThetaLimit;                
+                  theta = this.firstTheta0 - deltaThetaLimit;                
                 }
               }
             }
           } else if (firstOrLastPoint == 2) {
-            if (Math.abs(this.lastTheta0 - theta) > this.deltaThetaLimit) {
+            if (Math.abs(this.lastTheta0 - theta) > deltaThetaLimit) {
               if (this.lastTheta0 >= 0) {
                 if (theta > this.lastTheta0) {
-                  theta = this.lastTheta0 + this.deltaThetaLimit;
+                  theta = this.lastTheta0 + deltaThetaLimit;
                 } else if (theta < this.lastTheta0) {
-                  theta = this.lastTheta0 - this.deltaThetaLimit;                
+                  theta = this.lastTheta0 - deltaThetaLimit;                
                 } 
               } else {
                 if (theta > this.lastTheta0) {
-                  theta = this.lastTheta0 + this.deltaThetaLimit;                
+                  theta = this.lastTheta0 + deltaThetaLimit;                
                 } else if (theta < this.lastTheta0) {
-                  theta = this.lastTheta0 - this.deltaThetaLimit;                
+                  theta = this.lastTheta0 - deltaThetaLimit;                
                 }
               }
             }
@@ -3664,34 +3652,34 @@ public class LEFMcrackGrowthByGfem {
           }
           
           if (firstOrLastPoint == 1) {
-            if (Math.abs(this.firstTheta0 - theta_1) > this.deltaThetaLimit) {
+            if (Math.abs(this.firstTheta0 - theta_1) > deltaThetaLimit) {
               if (this.firstTheta0 >= 0) {
                 if (theta_1 > this.firstTheta0) {
-                  theta_1 = this.firstTheta0 + this.deltaThetaLimit;
+                  theta_1 = this.firstTheta0 + deltaThetaLimit;
                 } else if (theta_1 < this.firstTheta0) {
-                  theta_1 = this.firstTheta0 - this.deltaThetaLimit;                
+                  theta_1 = this.firstTheta0 - deltaThetaLimit;                
                 } 
               } else {
                 if (theta_1 > this.firstTheta0) {
-                  theta_1 = this.firstTheta0 + this.deltaThetaLimit;                
+                  theta_1 = this.firstTheta0 + deltaThetaLimit;                
                 } else if (theta_1 < this.firstTheta0) {
-                  theta_1 = this.firstTheta0 - this.deltaThetaLimit;                
+                  theta_1 = this.firstTheta0 - deltaThetaLimit;                
                 }
               }
             }
           } else if (firstOrLastPoint == 2) {
-            if (Math.abs(this.lastTheta0 - theta_1) > this.deltaThetaLimit) {
+            if (Math.abs(this.lastTheta0 - theta_1) > deltaThetaLimit) {
               if (this.lastTheta0 >= 0) {
                 if (theta_1 > this.lastTheta0) {
-                  theta_1 = this.lastTheta0 + this.deltaThetaLimit;
+                  theta_1 = this.lastTheta0 + deltaThetaLimit;
                 } else if (theta_1 < this.lastTheta0) {
-                  theta_1 = this.lastTheta0 - this.deltaThetaLimit;                
+                  theta_1 = this.lastTheta0 - deltaThetaLimit;                
                 } 
               } else {
                 if (theta_1 > this.lastTheta0) {
-                  theta_1 = this.lastTheta0 + this.deltaThetaLimit;                
+                  theta_1 = this.lastTheta0 + deltaThetaLimit;                
                 } else if (theta_1 < this.lastTheta0) {
-                  theta_1 = this.lastTheta0 - this.deltaThetaLimit;                
+                  theta_1 = this.lastTheta0 - deltaThetaLimit;                
                 }
               }
             }
