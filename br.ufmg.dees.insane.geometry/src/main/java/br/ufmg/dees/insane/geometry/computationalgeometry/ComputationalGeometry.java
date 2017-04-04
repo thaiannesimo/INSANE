@@ -1076,5 +1076,129 @@ public final class ComputationalGeometry {
     return overlap;
   }
   
+  /**
+   * Returns the bounding box of a polygon (hence for 2D analysis), i.e., 
+   * the minimum and maximum X and Y coordinates of the polygon. 
+   * (Sorts the vertices by X and Y coords. and returns the extremes of the list)
+   * 
+   * @param polygon List containing the boundary edges of a polygon.
+   * @return extremeVertices List containing the extremun coords of the boundary.
+   */
+  public static ArrayList<IPoint3d> getBoundingBoxPoints(ArrayList<Edge> polygon) {
+    ArrayList<Vertex> boundaryVertices = new ArrayList<Vertex>();
+    for (int i = 0; i < polygon.size(); i++) {
+      Edge edge = polygon.get(i);
+      boundaryVertices.add(edge.getVStart());
+      boundaryVertices.add(edge.getVEnd());
+    }
+    // Sort by X
+    ArrayList<Vertex> sortedBoundaryByX = new ArrayList<Vertex>(boundaryVertices);
+    sortBySelectionX(sortedBoundaryByX);
+    // Sort by Y
+    ArrayList<Vertex> sortedBoundaryByY = new ArrayList<Vertex>(boundaryVertices);
+    sortBySelectionX(sortedBoundaryByY);
+    
+    // Min and max X coord.
+    double minX = sortedBoundaryByX.get(0).getCoords().toVector().getElement(0);
+    double maxX = sortedBoundaryByX.get(sortedBoundaryByX.size() - 1)
+        .getCoords().toVector().getElement(0);
+    // Min and max Y coord.
+    double minY = sortedBoundaryByY.get(0).getCoords().toVector().getElement(1);
+    double maxY = sortedBoundaryByY.get(sortedBoundaryByY.size() - 1)
+        .getCoords().toVector().getElement(1);
+    
+    // List containing the extreme coordinates
+    ArrayList<IPoint3d> extremeVertices = new ArrayList<IPoint3d>();
+    IPoint3d min = new IPoint3d(minX, minY, 0);
+    IPoint3d max = new IPoint3d(maxX, maxY, 0);
+    extremeVertices.add(min);
+    extremeVertices.add(max);
+    
+    return extremeVertices; 
+  }
+  
+  /**
+   * Returns the bounding box of a polygon (hence for 2D analysis), i.e., 
+   * the minimum and maximum X and Y coordinates of the polygon. 
+   * (Sorts the vertices by X and Y coords. and returns the extremes of the list)
+   * 
+   * @param polygon List containing the boundary vertices of a polygon.
+   * @return extremeVertices List containing the extremun coords of the boundary.
+   */
+  public static double[] getBoundingBoxCoordinates(ArrayList<Vertex> polygon) {
+
+    ArrayList<Vertex> aux = new ArrayList<Vertex>(polygon);
+    
+    // Sort by X
+    ArrayList<Vertex> sortedBoundaryByX = sortBySelectionX(polygon);
+    
+    // Sort by Y
+    ArrayList<Vertex> sortedBoundaryByY = sortBySelectionY(aux);
+    
+    // Min and max X coord.
+    double minX = sortedBoundaryByX.get(0).getCoords().toVector().getElement(0);
+    double maxX = sortedBoundaryByX.get(sortedBoundaryByX.size() - 1)
+        .getCoords().toVector().getElement(0);
+    // Min and max Y coord.
+    double minY = sortedBoundaryByY.get(0).getCoords().toVector().getElement(1);
+    double maxY = sortedBoundaryByY.get(sortedBoundaryByY.size() - 1)
+        .getCoords().toVector().getElement(1);
+    
+    // List containing the extreme coordinates
+    double[] extremeVertices = {minX, maxX, minY, maxY};
+    
+    return extremeVertices; 
+  }
+  
+  /**
+   * Returns true if the given point is inside the boundary of the
+   * given polygon. 
+   * Identical to isPointInPolygon(), but this method receive
+   * a list of Vertex's, instead of IPoint3d's. 
+   * 
+   * @param point The point to check.
+   * @param vertices The polygon to check.
+   * @return true if the point is inside the boundary, false otherwise. 
+   */
+  public static boolean isPointInPolygon2(IPoint3d point, List<? extends Vertex> vertices) {
+    
+    int verticesNum = vertices.size();
+
+    if (verticesNum < 3) {
+      return false;
+    }
+
+    IPoint3d pInitial;
+    IPoint3d pFinal;
+    for (int i = 0; i < vertices.size(); i++) {
+      pInitial = vertices.get(i).getCoords();
+      if ((i + 1) != vertices.size()) {
+        pFinal = vertices.get(i + 1).getCoords();
+      } else {
+        pFinal = vertices.get(0).getCoords();
+      }
+      if (isPointOnStraightLine(point, pInitial, pFinal)) {
+        return false;
+      }
+    }
+
+    double px = point.getX();
+    double py = point.getY();
+    boolean oddNodes = false;
+    double x2 = vertices.get(verticesNum - 1).getCoords().getX();
+    double y2 = vertices.get(verticesNum - 1).getCoords().getY();
+    double x1, y1;
+    for (int i = 0; i < verticesNum; x2 = x1, y2 = y1, ++i) {
+      x1 = vertices.get(i).getCoords().getX();
+      y1 = vertices.get(i).getCoords().getY();
+      if (((y1 < py) && (y2 >= py)) || (y1 >= py) && (y2 < py)) {
+        if ((py - y1) / (y2 - y1) * (x2 - x1) < (px - x1)) {
+          oddNodes = !oddNodes;
+        }
+      }
+    }
+    return oddNodes;
+  }
+  
     
 } // end of this class
