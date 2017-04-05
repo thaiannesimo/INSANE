@@ -131,30 +131,28 @@ public class MeshfreeModel extends Model {
   private SuppNodesSelectionStrategy suppNodesSelectionStrategy;
   
   /**
-   * The initial list of loadings as provided by the input file. 
-   * This object should be processed by the data manager to fill 
-   * the list of current loading, applied on the integration domains 
-   * and nodes of the model. 
+   * The list of loading of this meshfree model, as provided 
+   * by the input file and processed by the data manager.
    */
-  private ArrayList<Values> initialMfreeLoadings = new ArrayList<Values>();
+  private ArrayList<Values> meshfreeLoadings = new ArrayList<Values>();
   
   /**
-   * The list of restraints as provided by the input file. This 
-   * object should be processed by the data manager to fill the 
-   * list of current restraints, applied to he integration domains 
-   * and nodes of the model.
+   * The list of restraints of this meshfree model, as provided 
+   * by the input file and processed by the data manager.
    */
-  private ArrayList<Values> initialMfreeRestraints = new ArrayList<Values>();
+  private ArrayList<Values> meshfreeRestraints = new ArrayList<Values>();
   
   /**
-   * The list of loadings of the model.
+   * The list of current loads applied to this meshfree model, 
+   * as indicated by the loads combination that is being analyzed.
    */
-  private ArrayList<Values> mfreeLoadings = new ArrayList<Values>();
+  private ArrayList<Values> currentMeshfreeLoadings = new ArrayList<Values>();
   
   /**
-   * The list of restraints of the model.
+   * The list of current restraints applied to this meshfree model, 
+   * as indicated by the restraints combination that is being analyzed.
    */
-  private ArrayList<Values> mfreeRestraints = new ArrayList<Values>();
+  private ArrayList<Values> currentMeshfreeRestraints = new ArrayList<Values>();
   
   /**
    * A key for the analysis model definition in the 
@@ -443,51 +441,76 @@ public class MeshfreeModel extends Model {
   }
 
   /**
-   * Returns the initial list of loadings.
-   * @return the initial list of loadings
+   * Returns the list of loadings.
+   * @return the list of loadings
    */
-  public ArrayList<Values> getInitialMfreeLoadings() {
-    return initialMfreeLoadings;
+  public ArrayList<Values> getMeshfreeLoadings() {
+    return meshfreeLoadings;
   }
 
   /**
-   * Set the initial list of loadings.
-   * @param initialMfreeLoadings the initial list of loadings to set
+   * Set the list of loadings.
+   * @param initialMfreeLoadings the list of loadings to set
    */
-  public void setInitialMfreeLoadings(ArrayList<Values> initialMfreeLoadings) {
-    this.initialMfreeLoadings = initialMfreeLoadings;
+  public void setMeshfreeLoadings(ArrayList<Values> initialMfreeLoadings) {
+    this.meshfreeLoadings = initialMfreeLoadings;
+  }
+  
+  /**
+   * Add a set of values to the list of loads of this meshfree model.
+   * @param values the values to add to the list
+   */
+  public void addMeshfreeLoading(Values values) {
+    this.meshfreeLoadings.add(values);
   }
 
   /**
-   * Returns the initial list of restraints.
-   * @return the initial list of restraints
+   * Returns the list of restraints.
+   * @return the list of restraints
    */
-  public ArrayList<Values> getInitialMfreeRestraints() {
-    return initialMfreeRestraints;
+  public ArrayList<Values> getMeshfreeRestraints() {
+    return meshfreeRestraints;
   }
 
   /**
-   * Set the initial list of restraints.
-   * @param initialMfreeRestraints the initial list of restraints to set
+   * Set the list of restraints.
+   * @param initialMfreeRestraints the list of restraints to set
    */
-  public void setInitialMfreeRestraints(ArrayList<Values> initialMfreeRestraints) {
-    this.initialMfreeRestraints = initialMfreeRestraints;
+  public void setMeshfreeRestraints(ArrayList<Values> initialMfreeRestraints) {
+    this.meshfreeRestraints = initialMfreeRestraints;
+  }
+  
+  /**
+   * Add a set of values to the list of restraints of this meshfree model.
+   * @param values the values to be added to the list
+   */
+  public void addMeshfreeRestraint(Values values) {
+    this.meshfreeRestraints.add(values);
   }
 
   /**
-   * Returns the list of loadings of the model.
-   * @return the list of loadings of the model
+   * Returns the list of current loadings of the model.
+   * @return the list of current loadings of the model
    */
-  public ArrayList<Values> getMfreeLoadings() {
-    return mfreeLoadings;
+  public ArrayList<Values> getCurrentMeshfreeLoadings() {
+    return currentMeshfreeLoadings;
   }
 
   /**
-   * Set the list of loadings of the model.
-   * @param mfreeLoadings the list of loadings to set
+   * Set the list of current loadings of the model.
+   * @param mfreeLoadings the list of current loadings to set
    */
-  public void setMfreeLoadings(ArrayList<Values> mfreeLoadings) {
-    this.mfreeLoadings = mfreeLoadings;
+  public void setCurrentMeshfreeLoadings(ArrayList<Values> mfreeLoadings) {
+    this.currentMeshfreeLoadings = mfreeLoadings;
+  }
+  
+  /**
+   * Add a set of values to the list of current loadings of 
+   * this meshfree model.
+   * @param values the valus to be added to the list
+   */
+  public void addCurrentMeshfreeLoading(Values values) {
+    this.currentMeshfreeLoadings.add(values);
   }
 
   /**
@@ -495,7 +518,7 @@ public class MeshfreeModel extends Model {
    * @return the list of restraints
    */
   public ArrayList<Values> getMfreeRestraints() {
-    return mfreeRestraints;
+    return currentMeshfreeRestraints;
   }
 
   /**
@@ -503,7 +526,16 @@ public class MeshfreeModel extends Model {
    * @param mfreeRestraints the list of restraints to set
    */
   public void setMfreeRestraints(ArrayList<Values> mfreeRestraints) {
-    this.mfreeRestraints = mfreeRestraints;
+    this.currentMeshfreeRestraints = mfreeRestraints;
+  }
+  
+  /**
+   * Add a set of values to the list of current restaints of this 
+   * meshfree model.
+   * @param values the values to be added to the list
+   */
+  public void addCurrentmeshfreeRestraint(Values values) {
+    this.currentMeshfreeRestraints.add(values);
   }
 
   @Override
