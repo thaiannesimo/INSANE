@@ -78,6 +78,10 @@ public abstract class Degeneration implements Serializable {
   /* The keys for mesh free data */
 
   public static final String SUPPORT_DOMAIN = "SUPPORT_DOMAIN";
+  
+  public static final String INTEGRATION_CELL = "INTEGRATION_CELL";
+  
+  public static final String DOMAIN_VALUE = "DOMAIN_VALUE";
 
   public static final String SHAPE_FUNCTIONS = "SHAPE_FUNCTIONS";
   
