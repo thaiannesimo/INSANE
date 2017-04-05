@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -246,5 +247,23 @@ public class Values implements Serializable {
    */
   public void addVolumeValues(DomainVolumeValue volumeV) {
     this.volumeValues.add(volumeV);
+  }
+  
+  /**
+   * Returns a list iterator for all the DomainValue objects 
+   * contained in the lists of this Values class.
+   * @return a list iterator
+   */
+  public ListIterator<DomainValue> getDomainValues() {
+    
+    //Creating a list containing all the domain values
+    ArrayList<DomainValue> values = new ArrayList<DomainValue>();
+    values.addAll(this.pointValues);
+    values.addAll(this.lineValues);
+    values.addAll(this.areaValues);
+    values.addAll(this.volumeValues);
+    
+    return values.listIterator();
+    
   }
 }

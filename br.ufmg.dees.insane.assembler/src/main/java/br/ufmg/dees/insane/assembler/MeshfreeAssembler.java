@@ -34,6 +34,8 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
@@ -556,64 +558,117 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     return null;
   }
 
-
   @Override
   public IVector getEp() {
     
     //Initialize the vector of nodal forces
     IVector fv = new IVector(this.sizeOfXu);
     
-    //---------------------------------------------------------
-    //Getting the contribution of the applied load
+    //----------------------------------------------------
+    //Getting the contributions of the applied loads
     
-    /*
-     * Getting the list of integration domains interested by natural 
-     * boundary conditions. They can be both internal of boundary domains. 
-     */
-    ListIterator<IntegrationDomain> integrationDomains = this.model
-        .getNaturalIntegrationDomains().listIterator();
-    IntegrationDomain intDom;
+    //Loop over the list of values defining the loads
+    ListIterator<Values> valuesList = this.model.getCurrentMeshfreeLoadings().listIterator();
+    Values valuesSet;
     
-    //Loop over the integration domains
-    while (integrationDomains.hasNext()) {
-      intDom = integrationDomains.next();
+    while (valuesList.hasNext()) {
+      valuesSet = valuesList.next();
       
-      //Loop over the integration cells of an integration domain
-      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
-      IntegrationCell intCell;
-      while (intCells.hasNext()) {
-        intCell = intCells.next();
+      //Loop over the lists of domain values contained in the Values object
+      ListIterator<DomainValue> domainValues = valuesSet.getDomainValues();
+      DomainValue domainValue;
+      
+      while (domainValues.hasNext()) {
+        domainValue = domainValues.next();
         
-        //Loop over the support domains
-        ListIterator<Degeneration> degenerations = intCell.getDegenerations().listIterator();
+        //Loop over the integration points/support domains of each domain value
+        ListIterator<Degeneration> integrationPoints = domainValue.getIntegrationPoints()
+            .listIterator();
         SupportDomain sd;
-        while (degenerations.hasNext()) {
-          sd = (SupportDomain) degenerations.next().getMeshFreeValues()
-              .get(Degeneration.SUPPORT_DOMAIN);
+        
+        while (integrationPoints.hasNext()) {
+          sd = (SupportDomain) integrationPoints.next().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
           
+          //The vector of equivalent nodal forces associated to this support domain
+          IVector sdEqNodalForces = sd.getE();
           //The equations of the nodes of this support domain
           int[] equations = this.getSupportDomainEquations(sd);
-          
-          //The vector of nodal forces of this support domain
-          IVector ep = sd.getE();
-          
           //Adding the contributions of this support domain to the global vector
           for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
             int coeffA = equations[i];
             if (coeffA > 0) {
-              fv.setElement(coeffA - 1, fv.getElement(coeffA - 1) + ep.getElement(i));
+              fv.setElement(coeffA - 1, fv.getElement(coeffA - 1) + sdEqNodalForces.getElement(i));
             }
-          } 
-        }
-      }
-    }
-    //---------------------------------------------------------
+          } //End loop support domain degrees of freedom
+        } //End loop over integration points of a domain value
+      } //End loop over the domain values of a set of values
+    } //End loop over the sets of values of this load combination
+    
+    //----------------------------------------------------
     //Getting the contribution of the natural boundary
     //TODO
+    //----------------------------------------------------
     
-    //---------------------------------------------------------
     return fv;
   }
+  
+//  @Override
+//  public IVector getEp() {
+//    
+//    //Initialize the vector of nodal forces
+//    IVector fv = new IVector(this.sizeOfXu);
+//    
+//    //---------------------------------------------------------
+//    //Getting the contribution of the applied load
+//    
+//    /*
+//     * Getting the list of integration domains interested by natural 
+//     * boundary conditions. They can be both internal of boundary domains. 
+//     */
+//    ListIterator<IntegrationDomain> integrationDomains = this.model
+//        .getNaturalIntegrationDomains().listIterator();
+//    IntegrationDomain intDom;
+//    
+//    //Loop over the integration domains
+//    while (integrationDomains.hasNext()) {
+//      intDom = integrationDomains.next();
+//      
+//      //Loop over the integration cells of an integration domain
+//      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+//      IntegrationCell intCell;
+//      while (intCells.hasNext()) {
+//        intCell = intCells.next();
+//        
+//        //Loop over the support domains
+//        ListIterator<Degeneration> degenerations = intCell.getDegenerations().listIterator();
+//        SupportDomain sd;
+//        while (degenerations.hasNext()) {
+//          sd = (SupportDomain) degenerations.next().getMeshFreeValues()
+//              .get(Degeneration.SUPPORT_DOMAIN);
+//          
+//          //The equations of the nodes of this support domain
+//          int[] equations = this.getSupportDomainEquations(sd);
+//          
+//          //The vector of nodal forces of this support domain
+//          IVector ep = sd.getE();
+//          
+//          //Adding the contributions of this support domain to the global vector
+//          for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
+//            int coeffA = equations[i];
+//            if (coeffA > 0) {
+//              fv.setElement(coeffA - 1, fv.getElement(coeffA - 1) + ep.getElement(i));
+//            }
+//          } 
+//        }
+//      }
+//    }
+//    //---------------------------------------------------------
+//    //Getting the contribution of the natural boundary
+//    //TODO
+//    
+//    //---------------------------------------------------------
+//    return fv;
+//  }
 
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.assembler.Assembler#getEu()

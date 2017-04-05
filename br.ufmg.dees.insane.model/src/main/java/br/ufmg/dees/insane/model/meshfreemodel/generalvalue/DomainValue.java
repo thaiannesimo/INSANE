@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.values.PointValue;
 
@@ -208,5 +209,11 @@ public abstract class DomainValue {
    * @param dominion the dominion of the domain analysis model where the value lies.
    */
   public abstract void init(int dominion);
+  
+  /**
+   * Returns the integration points associated to this domain value.
+   * @return
+   */
+  public abstract ArrayList<Degeneration> getIntegrationPoints();
 
 }

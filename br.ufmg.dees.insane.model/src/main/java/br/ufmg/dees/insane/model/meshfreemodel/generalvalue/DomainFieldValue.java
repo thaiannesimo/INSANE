@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.util.values.PointValue;
 
@@ -149,6 +150,13 @@ public abstract class DomainFieldValue extends DomainValue {
   public void setIntegrationOrder(int[] integrationOrder) {
     this.integrationOrder = integrationOrder;
   }
+
+  @Override
+  public ArrayList<Degeneration> getIntegrationPoints() {
+    return this.getIntCell().getDegenerations();
+  }
+  
+  
   
   
 

@@ -26,6 +26,10 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+
 /**
  * @author Lapo Gori
  * @since 5 de abr de 2017
@@ -65,5 +69,16 @@ public class DomainPointValue extends DomainValue {
     // TODO Auto-generated method stub
 
   }
+
+  /* (non-Javadoc)
+   * @see br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue#getIntegrationPoints()
+   */
+  @Override
+  public ArrayList<Degeneration> getIntegrationPoints() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+  
+  
 
 }
