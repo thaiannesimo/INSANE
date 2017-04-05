@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
@@ -96,11 +97,17 @@ public class SupportDomain implements Serializable {
    */
   private MfreeShape shape;
 
-  /**
-   * The integration cell which this support domain is 
-   * associated to.
-   */
-  private IntegrationCell integrationCell;
+//  /**
+//   * The integration cell which this support domain is 
+//   * associated to.
+//   */
+//  private IntegrationCell integrationCell;
+//  
+//  /**
+//   * The domain value which this support domain is associated 
+//   * to. This is used only when the support domain is associated to 
+//   */
+//  private DomainValue domainValue;
 
   /**
    * Returns the label of this support domain.
@@ -238,22 +245,22 @@ public class SupportDomain implements Serializable {
     this.shape = shape;
   }
 
-  /**
-   * Returns the integration cell which this support domain 
-   * is associated to.
-   * @return the integration cell to which this support domain is associated to
-   */
-  public IntegrationCell getIntegrationCell() {
-    return integrationCell;
-  }
-
-  /**
-   * Set the integration cell which this support domain is associated to.
-   * @param intCell the integration cell to set
-   */
-  public void setIntegrationCell(IntegrationCell intCell) {
-    this.integrationCell = intCell;
-  }
+//  /**
+//   * Returns the integration cell which this support domain 
+//   * is associated to.
+//   * @return the integration cell to which this support domain is associated to
+//   */
+//  public IntegrationCell getIntegrationCell() {
+//    return integrationCell;
+//  }
+//
+//  /**
+//   * Set the integration cell which this support domain is associated to.
+//   * @param intCell the integration cell to set
+//   */
+//  public void setIntegrationCell(IntegrationCell intCell) {
+//    this.integrationCell = intCell;
+//  }
 
   /**
    * Returns the number of degrees of freedom of this support domain.
@@ -270,7 +277,8 @@ public class SupportDomain implements Serializable {
    * @throws Exception an exception can be thrown
    */
   public IMatrix getC() throws Exception {
-    return this.getProblemDriver().getC(this, this.integrationCell);
+    return this.getProblemDriver().getC(this, (IntegrationCell) this.getDegeneration()
+        .getMeshFreeValues().get(Degeneration.INTEGRATION_CELL));
   }
   
   /**
@@ -279,7 +287,8 @@ public class SupportDomain implements Serializable {
    * @return the vector of equivalent nodal forces
    */
   public IVector getE() {
-    return this.getProblemDriver().getE(this, this.integrationCell);
+    return this.getProblemDriver().getE(this, (IntegrationCell) this.getDegeneration()
+        .getMeshFreeValues().get(Degeneration.INTEGRATION_CELL));
   }
   
   
