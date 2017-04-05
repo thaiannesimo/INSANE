@@ -63,22 +63,22 @@ public class Values implements Serializable {
   /**
    * A set of point values.
    */
-  private ArrayList<PointValue> pointValues;
+  private ArrayList<DomainPointValue> pointValues;
   
   /**
    * A set of line values.
    */
-  private ArrayList<DomainValue> lineValues;
+  private ArrayList<DomainLineValue> lineValues;
   
   /**
    * A set of area values.
    */
-  private ArrayList<DomainValue> areaValues;
+  private ArrayList<DomainAreaValue> areaValues;
   
   /**
    * A set of volume values.
    */
-  private ArrayList<DomainValue> volumeValues;
+  private ArrayList<DomainVolumeValue> volumeValues;
   
   /**
    * Constructs the set of values.
@@ -86,10 +86,10 @@ public class Values implements Serializable {
   public Values() {
     this.nodalValues = new HashMap<Node, PointValues>();
     
-    this.pointValues = new ArrayList<PointValue>();
-    this.lineValues = new ArrayList<DomainValue>();
-    this.areaValues = new ArrayList<DomainValue>();
-    this.volumeValues = new ArrayList<DomainValue>();
+    this.pointValues = new ArrayList<DomainPointValue>();
+    this.lineValues = new ArrayList<DomainLineValue>();
+    this.areaValues = new ArrayList<DomainAreaValue>();
+    this.volumeValues = new ArrayList<DomainVolumeValue>();
   }
 
   /**
@@ -156,7 +156,7 @@ public class Values implements Serializable {
    * Returns the list of point values.
    * @return the list of point values
    */
-  public ArrayList<PointValue> getPointValues() {
+  public ArrayList<DomainPointValue> getPointValues() {
     return pointValues;
   }
 
@@ -164,7 +164,7 @@ public class Values implements Serializable {
    * Set the list of point values.
    * @param pointValues the list of point values to set
    */
-  public void setPointValues(ArrayList<PointValue> pointValues) {
+  public void setPointValues(ArrayList<DomainPointValue> pointValues) {
     this.pointValues = pointValues;
   }
 
@@ -172,7 +172,7 @@ public class Values implements Serializable {
    * Add a point value to the list.
    * @param pv the point values to add
    */
-  public void addPointValue(PointValue pv) {
+  public void addPointValue(DomainPointValue pv) {
     this.pointValues.add(pv);
   }
   
@@ -180,7 +180,7 @@ public class Values implements Serializable {
    * Returns the list of line values.
    * @return the list of line values
    */
-  public ArrayList<DomainValue> getLineValues() {
+  public ArrayList<DomainLineValue> getLineValues() {
     return lineValues;
   }
 
@@ -188,7 +188,7 @@ public class Values implements Serializable {
    * Set the list of line values.
    * @param lineValues the list of line values to set
    */
-  public void setLineValues(ArrayList<DomainValue> lineValues) {
+  public void setLineValues(ArrayList<DomainLineValue> lineValues) {
     this.lineValues = lineValues;
   }
 
@@ -196,7 +196,7 @@ public class Values implements Serializable {
    * Add a line value to the list.
    * @param lineV the line value to be added to the list
    */
-  public void addLineValue(DomainValue lineV) {
+  public void addLineValue(DomainLineValue lineV) {
     this.lineValues.add(lineV);
   }
   
@@ -204,7 +204,7 @@ public class Values implements Serializable {
    * Returns the list of area values.
    * @return the list of area values
    */
-  public ArrayList<DomainValue> getAreaValues() {
+  public ArrayList<DomainAreaValue> getAreaValues() {
     return areaValues;
   }
   
@@ -212,7 +212,7 @@ public class Values implements Serializable {
    * Set the list of area values.
    * @param areaValues the list of area values to set
    */
-  public void setAreaValues(ArrayList<DomainValue> areaValues) {
+  public void setAreaValues(ArrayList<DomainAreaValue> areaValues) {
     this.areaValues = areaValues;
   }
 
@@ -220,7 +220,7 @@ public class Values implements Serializable {
    * Add an area value to the list.
    * @param areaV the area value to be added to the list
    */
-  public void addAreaValue(DomainValue areaV) {
+  public void addAreaValue(DomainAreaValue areaV) {
     this.areaValues.add(areaV);
   }
   
@@ -228,7 +228,7 @@ public class Values implements Serializable {
    * Returns the list of volume values.
    * @return the list of volume values
    */
-  public ArrayList<DomainValue> getVolumeValues() {
+  public ArrayList<DomainVolumeValue> getVolumeValues() {
     return volumeValues;
   }
 
@@ -236,7 +236,7 @@ public class Values implements Serializable {
    * Set the list of volume values.
    * @param volumeValues the list of volume values to set
    */
-  public void setVolumeValues(ArrayList<DomainValue> volumeValues) {
+  public void setVolumeValues(ArrayList<DomainVolumeValue> volumeValues) {
     this.volumeValues = volumeValues;
   }
   
@@ -244,7 +244,7 @@ public class Values implements Serializable {
    * Add a volume value to the list.
    * @param volumeV the volume value to be added to the list
    */
-  public void addVolumeValues(DomainValue volumeV) {
+  public void addVolumeValues(DomainVolumeValue volumeV) {
     this.volumeValues.add(volumeV);
   }
 }
