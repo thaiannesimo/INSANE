@@ -242,7 +242,7 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
     cNmod.setElement(7, 1, (cN.getElement(3, 1) + cN.getElement(0, 1)) / 2.0);
 
     jacobian.mul(dl, cNmod);
-    double detJ = jacobian.determinantLU();
+    double detJ = jacobian.determinantLu();
     return detJ;
   }
 

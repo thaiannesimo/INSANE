@@ -58,7 +58,7 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
   @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor m = this.getInelasticGrad(am, mat, cv);
-    Tensor mb = this.getElasticTensor(am, mat, cv).ijklDOTkl(m);
+    Tensor mb = this.getElasticTensor(am, mat, cv).ijkldotkl(m);
     mb.scale(-1.0);
     return mb;
   }
@@ -66,7 +66,7 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
   @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = this.getInelasticGrad(am, mat, cv);
-    Tensor nb = this.getElasticTensor(am, mat, cv).ijklDOTkl(n);
+    Tensor nb = this.getElasticTensor(am, mat, cv).ijkldotkl(n);
     return nb;
   }
 
@@ -155,7 +155,7 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     d.getTensor().setIdentity();
     d.scale(-(1.0 / 3.0) * tr);
     Tensor s = sig.add2(d);
-    Tensor fi = s.ijDOTij(s);
+    Tensor fi = s.ijdotij(s);
     fi.scale(1.0 / 2.0);
     return fi.getElement(0, 0);
   }
@@ -213,8 +213,8 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     d.getTensor().setIdentity();
     d.scale(-(1.0 / 3.0) * tr);
     Tensor s = sig.add2(d);
-    Tensor fi = s.ikDOTkj(s);
-    Tensor J3 = s.ijDOTij(fi);
+    Tensor fi = s.ikdotkj(s);
+    Tensor J3 = s.ijdotij(fi);
     J3.scale(1.0 / 3.0);
     return J3.getElement(0, 0);
 
@@ -238,7 +238,7 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
       Tensor s = sig.add2(d);
       Tensor f = new Tensor(2);
       f.getTensor().setIdentity();
-      Tensor t = s.ikDOTkj(s).add2(f.scale(-2.0 * j2 / 3.0));
+      Tensor t = s.ikdotkj(s).add2(f.scale(-2.0 * j2 / 3.0));
       return t;
     }
     return sig;
@@ -333,8 +333,8 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     Tensor d = new Tensor(2);
     d.getTensor().setIdentity();
     Tensor i = new Tensor(4);
-    i.setTensor((d.ikVECjl(d)).getTensor());
-    Tensor aux = d.ijVECkl(d);
+    i.setTensor((d.ikvecjl(d)).getTensor());
+    Tensor aux = d.ijveckl(d);
     Tensor ii = i.sub3(aux.scale2(1.0 / 3.0));
     double c1 = ((Ottosen) mat).getc1();
     double c2 = ((Ottosen) mat).getc2();
@@ -344,7 +344,7 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     Tensor dJ3ds = this.getdJ3ds(am, mat, cv);
     Tensor d2J2ds2 = this.getd2J2ds2(am, mat, cv);// Tensor d2J2ds2 =
                                                   // dJ2ds.ijVECkl(dJ2ds);
-    Tensor d2J3ds2 = (ii.ijklDOTkl(dJ2ds)).ijVECkl(dJ2ds).scale2(2.0 / 9.0);
+    Tensor d2J3ds2 = (ii.ijkldotkl(dJ2ds)).ijveckl(dJ2ds).scale2(2.0 / 9.0);
 
     double cos3thetha = Math.cos(3.0 * this.gettheta(am, mat, cv));
     if (cos3thetha <= 0) {
@@ -360,13 +360,13 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
       double aux6 = Math.pow(j2, 3.0) * Math.sqrt(1 - Math.pow(c2 * cos3thetha, 2.0));
       Tensor aux7 = dJ2ds.scale2(-3.0 * j2 * j2 * Math.sqrt(1 - Math.pow(c2 * cos3thetha, 2.0)));
       Tensor aux8 = aux4.scale2(3.0 * c2 * cos3thetha * Math.sqrt(3.0 / Math.sqrt(1 - Math.pow(c2 * cos3thetha, 2.0))));
-      Tensor aux9 = (aux7.add2(aux8)).ijVECkl(aux4);
+      Tensor aux9 = (aux7.add2(aux8)).ijveckl(aux4);
       double aux10 = Math.pow(Math.pow(j2, 3.0) * Math.sqrt(1 - Math.pow(c2 * cos3thetha, 2.0)), 2.0);
 
       Tensor dhds = (aux5.scale2(aux6)).add2(aux9.scale2(aux10));
 
       Tensor aux11 = dhds.scale2(Math.sin(Math.PI / 3.0 - (Math.acos(-c2 * cos3thetha)) / 3.0));
-      Tensor aux12 = dgds.ijVECkl(aux4).scale2(1.0 / Math.pow(j2, 3.0) * Math.sqrt(1 - Math.pow(c2 * cos3thetha, 2.0)));
+      Tensor aux12 = dgds.ijveckl(aux4).scale2(1.0 / Math.pow(j2, 3.0) * Math.sqrt(1 - Math.pow(c2 * cos3thetha, 2.0)));
       Tensor dlds = (aux11.add2(aux12)).scale(c1 * c2 * Math.sqrt(3.0) / 2.0);
 
       return dlds;
@@ -383,13 +383,13 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
       double aux6 = Math.pow(j2, 3.0) * Math.sqrt(1 - Math.pow(c2 * cos3thetha, 2.0));
       Tensor aux7 = dJ2ds.scale2(-3.0 * j2 * j2 * Math.sqrt(1 - Math.pow(c2 * cos3thetha, 2.0)));
       Tensor aux8 = aux4.scale2(3.0 * c2 * cos3thetha * Math.sqrt(3.0 / Math.sqrt(1 - Math.pow(c2 * cos3thetha, 2.0))));
-      Tensor aux9 = (aux7.add2(aux8)).ijVECkl(aux4);
+      Tensor aux9 = (aux7.add2(aux8)).ijveckl(aux4);
       double aux10 = Math.pow(Math.pow(j2, 3.0) * Math.sqrt(1 - Math.pow(c2 * cos3thetha, 2.0)), 2.0);
 
       Tensor dhds = (aux5.scale2(aux6)).add2(aux9.scale2(aux10));
 
       Tensor aux11 = dhds.scale2(Math.sin((Math.acos(c2 * cos3thetha)) / 3.0));
-      Tensor aux12 = dgds.ijVECkl(aux4).scale2(1.0 / Math.pow(j2, 3.0) * Math.sqrt(1 - Math.pow(c2 * cos3thetha, 2.0)));
+      Tensor aux12 = dgds.ijveckl(aux4).scale2(1.0 / Math.pow(j2, 3.0) * Math.sqrt(1 - Math.pow(c2 * cos3thetha, 2.0)));
       Tensor dlds = (aux11.add2(aux12)).scale(c1 * c2 * Math.sqrt(3.0) / 2.0);
 
       return dlds;
@@ -403,7 +403,7 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     Tensor n = this.getInelasticGrad(am, mat, cv);
     Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
 
-    Tensor dH = n.ijDOTij(elasticTensor.ijklDOTkl(m));
+    Tensor dH = n.ijdotij(elasticTensor.ijkldotkl(m));
 
     Tensor h = new Tensor(0);
     double alpha = ((IVector) cv.get(SLFEPCMOttosen.ALPHA)).getElement(0);
@@ -652,7 +652,7 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
 
     Tensor aux1 = d2J2ds2.scale2(a);
     Tensor aux2 = dlds2.scale2(sigma * Math.sqrt(j2));
-    Tensor aux3 = dlds.ijVECkl(dJ2ds).scale2(sigma / (Math.sqrt(j2)));
+    Tensor aux3 = dlds.ijveckl(dJ2ds).scale2(sigma / (Math.sqrt(j2)));
     Tensor aux4 = d2J2ds2.scale2(-sigma * lambda / (4.0 * Math.pow(j2, 1.5)));
     Tensor aux5 = d2J2ds2.scale2(sigma * lambda / (2.0 * Math.sqrt(j2)));
     Tensor dgds = aux1.add2(aux2.add2(aux3.add2(aux4.add2(aux5))));
@@ -663,7 +663,7 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     Tensor aux9 = dI1ds.scale2(sigma * b);
     Tensor dhds = aux6.add2(aux7.add2(aux8.add2(aux9))).scale2(-1.0 / (2.0 * Math.pow(h, 3.0)));
 
-    Tensor d2fds2 = (dgds.scale2(h / 2.0)).add2(g.ijVECkl(dhds.scale2(1.0 / 2.0)));
+    Tensor d2fds2 = (dgds.scale2(h / 2.0)).add2(g.ijveckl(dhds.scale2(1.0 / 2.0)));
     return am.reduceToMatrix(d2fds2);
   }
 

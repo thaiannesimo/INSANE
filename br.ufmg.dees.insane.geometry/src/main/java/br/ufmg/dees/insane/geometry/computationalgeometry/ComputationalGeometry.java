@@ -503,7 +503,7 @@ public final class ComputationalGeometry {
     m.setElement(2, 0, p3.getCoords().getX());
     m.setElement(2, 1, p3.getCoords().getY());
     m.setElement(2, 2, 1);
-    return m.determinantLU();
+    return m.determinantLu();
   }
 
   /**
@@ -644,7 +644,7 @@ public final class ComputationalGeometry {
     m.setElement(2, 0, p3.getX());
     m.setElement(2, 1, p3.getY());
     m.setElement(2, 2, 1);
-    return m.determinantLU();
+    return m.determinantLu();
   }
 
   /**

@@ -189,7 +189,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
       } else if (this.getGlobalSolverType() == 4) { // Babuska Method with PCCG
-        sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+        sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 
       } else if (this.getGlobalSolverType() == 200) { // SuiteSparse
         double[] w = new double[sel.getBVector().getSize()];
@@ -325,7 +325,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
           } else if (this.getLocalSolverType() == 4) { // Babuska Method with
                                                        // PCCG
-            sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+            sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 
           } else if (this.getLocalSolverType() == 200) { // SuiteSparse
             double[] w = new double[sel.getBVector().getSize()];
@@ -480,7 +480,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
         } else if (this.getGlobalLocalSolverType() == 4) { // Babuska Method
                                                            // with PCCG
-          sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+          sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 
         } else if (this.getGlobalLocalSolverType() == 200) { // SuiteSparse
           double[] w = new double[sel.getBVector().getSize()];

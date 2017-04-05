@@ -377,7 +377,7 @@ public class EnrichedShape extends Shape implements Serializable {
         j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
         j1.setElement(1, 1, jacobian.getElement(0, 0));
         j1.transpose();
-        j1.setScale(1.0 / jacobian.determinantLU());
+        j1.setScale(1.0 / jacobian.determinantLu());
       } else if (problemDimension == 3) {
         j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2)))
             - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
@@ -399,7 +399,7 @@ public class EnrichedShape extends Shape implements Serializable {
             - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
         j1.transpose();
-        j1.setScale((1.0 / (jacobian.determinantLU())));
+        j1.setScale((1.0 / (jacobian.determinantLu())));
       }
     } else {
       j1 = new IMatrix(1, 1);

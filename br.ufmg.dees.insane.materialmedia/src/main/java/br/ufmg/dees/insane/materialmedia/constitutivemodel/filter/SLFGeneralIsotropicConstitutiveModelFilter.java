@@ -71,7 +71,7 @@ public class SLFGeneralIsotropicConstitutiveModelFilter extends SLFConstitutiveM
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor secantDirection = this.getSecantDegradation(am, mat, cv);
     Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFGeneralIsotropicConstitutiveModelFilter.STRAIN_TENSOR)));
-    Tensor m = new Tensor(secantDirection.ijklDOTkl(strainTensor));
+    Tensor m = new Tensor(secantDirection.ijkldotkl(strainTensor));
     return m;
   }
 

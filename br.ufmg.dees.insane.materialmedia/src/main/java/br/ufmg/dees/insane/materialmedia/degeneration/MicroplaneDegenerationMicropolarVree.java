@@ -85,12 +85,12 @@ public class MicroplaneDegenerationMicropolarVree extends MicroplaneDegeneration
         mp.getMaterial().getPt());
     Tensor curvature = ((Micromorphic) this.getRepresentation().getAnalysisModel())
         .getCoupleStressOrCurvaturesTensor(dgstrain);
-    Tensor gamaV = v.ijDOTij(strain);
-    Tensor gamaD = dev.ijkDOTij(strain);
-    Tensor gamaTSkewSym = tSkewSym.negate(tSkewSym).ijkDOTij(strain);
-    Tensor kappaN = nn.ijDOTij(curvature);
-    Tensor kappaTSym = tSym.ijkDOTij(curvature);
-    Tensor kappaTSkewSym = tSkewSym.negate(tSkewSym).ijkDOTij(curvature);
+    Tensor gamaV = v.ijdotij(strain);
+    Tensor gamaD = dev.ijkdotij(strain);
+    Tensor gamaTSkewSym = tSkewSym.negate(tSkewSym).ijkdotij(strain);
+    Tensor kappaN = nn.ijdotij(curvature);
+    Tensor kappaTSym = tSym.ijkdotij(curvature);
+    Tensor kappaTSkewSym = tSkewSym.negate(tSkewSym).ijkdotij(curvature);
     mpintvar.setElement(0, ((MicroplanePointMicropolar) mp.getContinuousPointModel()).toMatrix(gamaV).getElement(0, 0));
     mpintvar.setElement(1, ((MicroplanePointMicropolar) mp.getContinuousPointModel()).toMatrix(gamaD).getElement(0, 0));
     mpintvar.setElement(2, ((MicroplanePointMicropolar) mp.getContinuousPointModel()).toMatrix(gamaD).getElement(1, 0));
@@ -117,13 +117,13 @@ public class MicroplaneDegenerationMicropolarVree extends MicroplaneDegeneration
         ((MicroplanePointMicropolar) mp.getContinuousPointModel()).toMatrix(kappaTSkewSym).getElement(2, 0));
     mp.setConstitutiveVariables(MicroplaneConstModelMicropolar.STRAINS, mpintvar);
     Tensor aux1 = gamaV.scale(3.0 * ((PolarMicroplaneDamage) mp.getMaterial()).getK0K1());
-    Tensor aux2 = (gamaD.iDOTi(gamaD)).scale(1.5 * ((PolarMicroplaneDamage) mp.getMaterial()).getK2());
-    Tensor aux3 = (gamaTSkewSym.iDOTi(gamaTSkewSym)).scale(1.5 * ((PolarMicroplaneDamage) mp.getMaterial()).getK2());
+    Tensor aux2 = (gamaD.idoti(gamaD)).scale(1.5 * ((PolarMicroplaneDamage) mp.getMaterial()).getK2());
+    Tensor aux3 = (gamaTSkewSym.idoti(gamaTSkewSym)).scale(1.5 * ((PolarMicroplaneDamage) mp.getMaterial()).getK2());
     double aux4 = aux1.getElement(0, 0)
         + Math.sqrt(aux1.getElement(0, 0) * aux1.getElement(0, 0) + (aux2.getElement(0, 0) + aux3.getElement(0, 0)));
     mp.setConstitutiveVariables(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN, aux4);
-    Tensor aux5 = (kappaTSym.iDOTi(kappaTSym)).scale(1.5 * ((PolarMicroplaneDamage) mp.getMaterial()).getK2());
-    Tensor aux6 = (kappaTSkewSym.iDOTi(kappaTSkewSym)).scale(1.5 * ((PolarMicroplaneDamage) mp.getMaterial()).getK2());
+    Tensor aux5 = (kappaTSym.idoti(kappaTSym)).scale(1.5 * ((PolarMicroplaneDamage) mp.getMaterial()).getK2());
+    Tensor aux6 = (kappaTSkewSym.idoti(kappaTSkewSym)).scale(1.5 * ((PolarMicroplaneDamage) mp.getMaterial()).getK2());
     mp.setConstitutiveVariables(MicroplaneConstModelMicropolar.EQUIVALENT_CURVATURE,
         Math.sqrt(aux5.getElement(0, 0) + aux6.getElement(0, 0)));
     return mpintvar;

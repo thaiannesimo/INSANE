@@ -61,7 +61,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
     Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMSimoJu.STRAIN_TENSOR)));
-    Tensor m = new Tensor(elasticTensor.ijklDOTkl(strainTensor));
+    Tensor m = new Tensor(elasticTensor.ijkldotkl(strainTensor));
     m.scale(-1.0);
     return m;
   }
@@ -70,7 +70,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
     Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMSimoJu.STRAIN_TENSOR)));
-    Tensor stressTensor = new Tensor(elasticTensor.ijklDOTkl(strainTensor));
+    Tensor stressTensor = new Tensor(elasticTensor.ijkldotkl(strainTensor));
     double eqvs = (Double) cv.get(SLFICMSimoJu.EQUIVALENT_STRAIN);
     Tensor n;
     if (eqvs > 0) {
@@ -100,8 +100,8 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
     Tensor strainTensor1 = new Tensor(strainTensor);
     Tensor strainTensor2 = new Tensor(strainTensor);
-    Tensor delta = new Tensor(elasticTensor.ijklDOTkl(strainTensor1));
-    Tensor deltaL = new Tensor(delta.ijDOTij(strainTensor2));
+    Tensor delta = new Tensor(elasticTensor.ijkldotkl(strainTensor1));
+    Tensor deltaL = new Tensor(delta.ijdotij(strainTensor2));
     double value = Math.sqrt(deltaL.getTensor().getElement(0, 0));
     return value;
   }

@@ -136,6 +136,10 @@ public abstract class DistributionFunction {
     return functionsList;
   }
 
+  /**
+   * Returns the ArrayfunctionsName.
+   * @return the ArrayfunctionsName
+   */
   public static String[] getArrayfunctionsName() {
     String[] functionslabel = new String[5];
     functionslabel[0] = "BellDistribution";
@@ -146,6 +150,11 @@ public abstract class DistributionFunction {
     return functionslabel;
   }
 
+  /**
+   * Returns the name of instance.
+   * @param label the instance label
+   * @return the name of instance
+   */
   public static Object getNameOfInstance(String label) {
 
     // TODO Auto-generated method stub

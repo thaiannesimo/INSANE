@@ -218,7 +218,7 @@ public class CentralDifference extends DirectIntegration {
       nextX = sel.getXVector();
 
     } else if (this.getSolverType() == 4) { // Babuska Method
-      sel.babuskaSolverWithPCCGDiag(kTilde, fTilde);
+      sel.babuskaSolverWithPccgDiag(kTilde, fTilde);
       nextX = sel.getXVector();
 
     } else {
@@ -329,7 +329,7 @@ public class CentralDifference extends DirectIntegration {
 
     } else if (this.getSolverType() == 4) { // Babuska Method
       // sel.babuskaSolverWithPCCGDiag(this.getAuu(), f);
-      sel.babuskaSolverWithPCCGDiag(mm, f);
+      sel.babuskaSolverWithPccgDiag(mm, f);
       this.setSecondDerivedX(sel.getXVector());
 
     } else {

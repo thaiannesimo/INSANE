@@ -85,12 +85,12 @@ public class MicroplaneDegenerationMicropolarSimo extends MicroplaneDegeneration
         mp.getMaterial().getPt());
     Tensor curvature = ((Micromorphic) this.getRepresentation().getAnalysisModel())
         .getCoupleStressOrCurvaturesTensor(dgstrain);
-    Tensor gamaV = v.ijDOTij(strain);
-    Tensor gamaD = dev.ijkDOTij(strain);
-    Tensor gamaTSkewSym = tSkewSym.negate(tSkewSym).ijkDOTij(strain);
-    Tensor kappaN = nn.ijDOTij(curvature);
-    Tensor kappaTSym = tSym.ijkDOTij(curvature);
-    Tensor kappaTSkewSym = tSkewSym.negate(tSkewSym).ijkDOTij(curvature);
+    Tensor gamaV = v.ijdotij(strain);
+    Tensor gamaD = dev.ijkdotij(strain);
+    Tensor gamaTSkewSym = tSkewSym.negate(tSkewSym).ijkdotij(strain);
+    Tensor kappaN = nn.ijdotij(curvature);
+    Tensor kappaTSym = tSym.ijkdotij(curvature);
+    Tensor kappaTSkewSym = tSkewSym.negate(tSkewSym).ijkdotij(curvature);
     mpintvar.setElement(0, ((MicroplanePointMicropolar) mp.getContinuousPointModel()).toMatrix(gamaV).getElement(0, 0));
     mpintvar.setElement(1, ((MicroplanePointMicropolar) mp.getContinuousPointModel()).toMatrix(gamaD).getElement(0, 0));
     mpintvar.setElement(2, ((MicroplanePointMicropolar) mp.getContinuousPointModel()).toMatrix(gamaD).getElement(1, 0));
@@ -123,11 +123,11 @@ public class MicroplaneDegenerationMicropolarSimo extends MicroplaneDegeneration
     Tensor etPhiSym = new Tensor(((PolarMicroplaneDamage) mp.getMaterial()).getEtphiSym());
     Tensor etPhiSkewSym = new Tensor(((PolarMicroplaneDamage) mp.getMaterial()).getEtphiSkw());
     Tensor evuTerm = (evu.scale(3.0 * gamaV.getElement(0, 0))).scale(gamaV.getElement(0, 0));
-    Tensor eduTerm = gamaD.iDOTi(gamaD).scale(3.0 * edu.getElement(0, 0));
-    Tensor etuSkewSymTerm = gamaTSkewSym.iDOTi(gamaTSkewSym).scale(3.0 * etuSkewSym.getElement(0, 0));
+    Tensor eduTerm = gamaD.idoti(gamaD).scale(3.0 * edu.getElement(0, 0));
+    Tensor etuSkewSymTerm = gamaTSkewSym.idoti(gamaTSkewSym).scale(3.0 * etuSkewSym.getElement(0, 0));
     Tensor enPhiTerm = (enPhi.scale(3.0 * kappaN.getElement(0, 0))).scale(kappaN.getElement(0, 0));
-    Tensor etPhiSymTerm = kappaTSym.iDOTi(kappaTSym).scale(3.0 * etPhiSym.getElement(0, 0));
-    Tensor etPhiSkewSymTerm = kappaTSkewSym.iDOTi(kappaTSkewSym).scale(3.0 * etPhiSkewSym.getElement(0, 0));
+    Tensor etPhiSymTerm = kappaTSym.idoti(kappaTSym).scale(3.0 * etPhiSym.getElement(0, 0));
+    Tensor etPhiSkewSymTerm = kappaTSkewSym.idoti(kappaTSkewSym).scale(3.0 * etPhiSkewSym.getElement(0, 0));
     Tensor aux1 = (evuTerm.add2(eduTerm)).add2(etuSkewSymTerm);
     mp.setConstitutiveVariables(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN, Math.sqrt(aux1.getElement(0, 0)));
     Tensor aux3 = (enPhiTerm.add2(etPhiSymTerm)).add2(etPhiSkewSymTerm);

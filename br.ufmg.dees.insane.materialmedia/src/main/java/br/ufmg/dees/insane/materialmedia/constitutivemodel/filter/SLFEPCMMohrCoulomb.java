@@ -177,7 +177,7 @@ public class SLFEPCMMohrCoulomb extends SLFEPCMDruckerPrager implements Serializ
     aux.setElement(1, 1, -(1.0 / 3.0) * tr);
     aux.setElement(2, 2, -(1.0 / 3.0) * tr);
     Tensor s = sig.add2(aux);
-    Tensor fi = s.ijDOTij(s);
+    Tensor fi = s.ijdotij(s);
     fi.scale(1.0 / 2.0);
     return fi.getElement(0, 0);
   }
@@ -225,8 +225,8 @@ public class SLFEPCMMohrCoulomb extends SLFEPCMDruckerPrager implements Serializ
     d.getTensor().setIdentity();
     d.scale(-(1.0 / 3.0) * tr);
     Tensor s = sig.add2(d);
-    Tensor fi = s.ikDOTkj(s);
-    Tensor J3 = s.ijDOTij(fi);
+    Tensor fi = s.ikdotkj(s);
+    Tensor J3 = s.ijdotij(fi);
     J3.scale(1.0 / 3.0);
     return J3.getElement(0, 0);
   }
@@ -248,7 +248,7 @@ public class SLFEPCMMohrCoulomb extends SLFEPCMDruckerPrager implements Serializ
       Tensor s = sig.add2(d);
       Tensor f = new Tensor(2);
       f.getTensor().setIdentity();
-      Tensor t = s.ikDOTkj(s).add2(f.scale(-2.0 * j2 / 3.0));
+      Tensor t = s.ikdotkj(s).add2(f.scale(-2.0 * j2 / 3.0));
       return t;
     }
     return sig;
@@ -653,15 +653,15 @@ public class SLFEPCMMohrCoulomb extends SLFEPCMDruckerPrager implements Serializ
     double qvm = Math.sqrt(3.0 * this.getJ2(cv));
 
     Tensor n = this.getInelasticGrad(am, mat, cv).scale2(Math.sqrt(2.0 / 3.0));
-    Tensor nn = n.ijVECkl(n);
+    Tensor nn = n.ijveckl(n);
 
     Tensor d = new Tensor(2);
     d.getTensor().setIdentity();
     Tensor is = new Tensor(4);
-    is.setTensor((d.ikVECjl(d)).getTensor());
-    Tensor ii = d.ijVECkl(d);
+    is.setTensor((d.ikvecjl(d)).getTensor());
+    Tensor ii = d.ijveckl(d);
     Tensor id = is.add2(ii.scale(-1.0 / 3.0));
-    Tensor aux2 = id.sub3(nn.ijVECkl(nn));
+    Tensor aux2 = id.sub3(nn.ijveckl(nn));
     Tensor d2fds2 = new Tensor(4);
 
     double dGamma = (Double) cv.get(SLFEPCMMohrCoulomb.PLASTIC_MULTIPLIER);

@@ -93,7 +93,7 @@ public class MicroplanePointMicropolar extends MicroplanePoint {
     n.setElement(1, 0, normal.getElement(1));
     n.setElement(2, 0, normal.getElement(2));
     Tensor iDev = dev.deviatoricIdentity();
-    dev = dev.iDOTijkl(n, iDev);
+    dev = dev.idotijkl(n, iDev);
     return dev;
   }
 
@@ -110,7 +110,7 @@ public class MicroplanePointMicropolar extends MicroplanePoint {
     n.setElement(1, 0, normal.getElement(1));
     n.setElement(2, 0, normal.getElement(2));
     Tensor iDev = devt.deviatoricIdentity();
-    devt = devt.ijklDOTl(iDev, n);
+    devt = devt.ijkldotl(iDev, n);
     return devt;
   }
 
@@ -140,7 +140,7 @@ public class MicroplanePointMicropolar extends MicroplanePoint {
     n.setElement(1, 0, normal.getElement(1));
     n.setElement(2, 0, normal.getElement(2));
     Tensor iSym = tanSym.symmetricIdentity();
-    tanSym = tanSym.iDOTijkl(n, iSym);
+    tanSym = tanSym.idotijkl(n, iSym);
     Tensor aux = (n.kroneckerProduct(n)).kroneckerProduct(n);
     tanSym.sub2(aux);
     return tanSym;
@@ -159,7 +159,7 @@ public class MicroplanePointMicropolar extends MicroplanePoint {
     n.setElement(1, 0, normal.getElement(1));
     n.setElement(2, 0, normal.getElement(2));
     Tensor iAntiSym = tanAntiSym.antiSymmetricIdentity();
-    tanAntiSym = tanAntiSym.iDOTijkl(n, iAntiSym);
+    tanAntiSym = tanAntiSym.idotijkl(n, iAntiSym);
     return tanAntiSym;
   }
 

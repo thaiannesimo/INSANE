@@ -464,7 +464,7 @@ public class Solid extends AnalysisModel implements Serializable {
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
     jacobian.mul(dl, cN);
-    return jacobian.determinantLU();
+    return jacobian.determinantLu();
   }
 
   /**
@@ -504,7 +504,7 @@ public class Solid extends AnalysisModel implements Serializable {
     b.setElement(2, 2, (((a.getElement(0, 0)) * (a.getElement(1, 1))) - ((a.getElement(0, 1)) * (a.getElement(1, 0)))));
 
     b.transpose();
-    b.setScale((1.0 / (a.determinantLU())));
+    b.setScale((1.0 / (a.determinantLu())));
 
     return b;
   }

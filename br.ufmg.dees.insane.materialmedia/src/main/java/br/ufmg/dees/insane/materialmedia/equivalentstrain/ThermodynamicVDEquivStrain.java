@@ -67,7 +67,7 @@ public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Seri
     eD.setValue(1, splitStrain.getElement(1));
     eD.setValue(2, splitStrain.getElement(2));
     eD.setValue(3, splitStrain.getElement(3));
-    double tEd = (eD.iDOTi(eD)).getValue();
+    double tEd = (eD.idoti(eD)).getValue();
     double aux1 = (3.0 * gMIC * tEd);
     double aux2 = (aux0 + aux1);
     return aux2;
