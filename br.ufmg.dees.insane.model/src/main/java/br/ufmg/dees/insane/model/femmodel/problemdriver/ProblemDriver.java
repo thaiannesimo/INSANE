@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricScni;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
@@ -160,10 +161,10 @@ public abstract class ProblemDriver implements Serializable {
    * Mounts the problem equation vector R.
    * 
    * @param sd the support domain for which the vector will be mounted
-   * @param intCell the integration cell containing the integration point associated to sd
+   * @param domainValue the domain value which this sd is associated to
    * @return the vector with the R values
    */
-  public IVector getE(SupportDomain sd, IntegrationCell intCell) {
+  public IVector getE(SupportDomain sd, DomainValue domainValue) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 

@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.SolidMech;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
@@ -137,9 +138,13 @@ public class MeshfreeSolidMechProbDriver extends SolidMech {
   }
 
   @Override
-  public IVector getE(SupportDomain sd, IntegrationCell intCell) {
+  public IVector getE(SupportDomain sd, DomainValue domainValue) {
+    
+    //Initializing the vector of equivalent nodal loads of the informed support domain
+    IVector eqLoad = new IVector(sd.getNumberOfDegreesOfFreedom());
+    
     // TODO Auto-generated method stub
-    return super.getE(sd, intCell);
+    return super.getE(sd, domainValue);
   }
 
   /* (non-Javadoc)
