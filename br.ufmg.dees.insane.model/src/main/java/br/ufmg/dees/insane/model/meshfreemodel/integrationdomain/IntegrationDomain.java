@@ -196,7 +196,7 @@ public class IntegrationDomain implements Serializable {
   /**
    * Inits the degenerations of this integration domain. This method 
    * creates the proper number of degeneration of each integration cells, 
-   * then set their values.
+   * then set their representations.
    */
   public void initDegenerations() {
     ListIterator<IntegrationCell> intCells = this.integrationCells.listIterator();
@@ -211,11 +211,20 @@ public class IntegrationDomain implements Serializable {
   }
   
   /**
-   * Inits this integration domain.
+   * Inits this integration domain. First it generates the 
+   * degenerations and their representations; then, it calls 
+   * the method init of each degeneration.
    */
   public void init() {
     
+    //Generation of the degenerations and their representations
     this.initDegenerations();
+    
+    /*
+     * Loop over the integrations cells of this integrations domain 
+     * and over their integrations points, in order to call the method 
+     * init of each degeneration.
+     */
     ListIterator<IntegrationCell> intCells = this.integrationCells.listIterator();
     IntegrationCell intCell;
     while (intCells.hasNext()) {
@@ -227,7 +236,6 @@ public class IntegrationDomain implements Serializable {
         deg.init();
       }
     }
-    
   }
   
   /**
