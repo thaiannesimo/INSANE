@@ -59,14 +59,14 @@ public class MicroplanePointOzbolt extends MicroplanePoint {
   @Override
   public String[] getInternalVariablesLabels() {
     // EPSILONvol, EPSILONdev, EPSILONtan1, EPSILONtan2, EPSILONtan3
-    String[] dlabels = { "\u03b5vol", "\u03b5dev", "\u03b5tanM", "\u03b5tanL" };
+    String[] dlabels = { "εvol", "εdev", "εtanM", "εtanL" };
     return dlabels;
   }
 
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAvol, SIGMAdev, SIGMAtan1, SIGMAtan2, SIGMAtan3
-    String[] tlabels = { "\u03c3vol", "\u03c3dev", "\u03c3tanM", "\u03c3tanL" };
+    String[] tlabels = { "σvol", "σdev", "σtanM", "σtanL" };
     return tlabels;
   }
 
