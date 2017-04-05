@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -53,9 +53,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  */
 public class SupportDomain implements Serializable {
   
-  /**
-   * .
-   */
   private static final long serialVersionUID = 1L;
 
   /**
@@ -64,14 +61,15 @@ public class SupportDomain implements Serializable {
   private String label;
   
   /**
-   * The degeneration of this support domain.
+   * The degeneration which this support domain 
+   * is associated to.
    */
   private Degeneration degeneration;
   
   /**
    * The nodes contained in this support domain. 
    */
-  private ArrayList<Node> nodesList = new ArrayList<Node>();
+  private ArrayList<MeshfreeNode> nodesList = new ArrayList<MeshfreeNode>();
   
   /**
    * The analysis model of this support domain.
@@ -140,7 +138,7 @@ public class SupportDomain implements Serializable {
    * Returns the nodes list of this support domain.
    * @return the nodesList
    */
-  public ArrayList<Node> getNodesList() {
+  public ArrayList<MeshfreeNode> getNodesList() {
     return nodesList;
   }
 
@@ -148,7 +146,7 @@ public class SupportDomain implements Serializable {
    * Set the nodes list of this support domain.
    * @param nodesList the nodesList to set
    */
-  public void setNodesList(ArrayList<Node> nodesList) {
+  public void setNodesList(ArrayList<MeshfreeNode> nodesList) {
     this.nodesList = nodesList;
   }
   
@@ -156,7 +154,7 @@ public class SupportDomain implements Serializable {
    * Add a node to the nodes list of this support domain.
    * @param node the node to be added
    */
-  public void addNode(Node node) {
+  public void addNode(MeshfreeNode node) {
     this.nodesList.add(node);
   }
 
@@ -278,7 +276,7 @@ public class SupportDomain implements Serializable {
   /**
    * Returns the vector of equivalent nodal forces of this 
    * support domain in the global coordinates system.
-   * @return the vector fo equivalent nodal forces
+   * @return the vector of equivalent nodal forces
    */
   public IVector getE() {
     return this.getProblemDriver().getE(this, this.integrationCell);
