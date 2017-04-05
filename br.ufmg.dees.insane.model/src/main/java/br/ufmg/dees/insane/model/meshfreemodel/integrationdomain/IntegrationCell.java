@@ -288,6 +288,26 @@ public abstract class IntegrationCell {
   public abstract void initDegenerations(int[] integrationOrder);
   
   /**
+   * Creates the proper number of degenerations inside this integration cell, 
+   * based on the informed integration order.
+   * @param integrationOrder the integration order of this integration cell
+   */
+  public void createDegenerations(int[] integrationOrder) {
+    
+    int dgNumber = integrationOrder[0];
+    if (integrationOrder[1] != 0) {
+      dgNumber = dgNumber * integrationOrder[1];
+    }
+    if (integrationOrder[2] != 0) {
+      dgNumber = dgNumber * integrationOrder[2];
+    }
+    for (int i = 1; i < dgNumber; i++) {
+      this.addDegeneration(this.getDegenerations().get(0));
+    }
+    
+  }
+  
+  /**
    * Instance factory for the class IntegrationCell.
    * 
    * @param st the string label of the integration cell to be created
