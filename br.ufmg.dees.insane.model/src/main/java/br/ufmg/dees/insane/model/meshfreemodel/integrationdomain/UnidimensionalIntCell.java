@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
@@ -64,6 +65,9 @@ public class UnidimensionalIntCell extends IntegrationCell {
       //Assign the representation to a degeneration
       this.getDegenerations().get(counter - 1).setRepresentation(representation);
       this.getDegenerations().get(counter - 1).setLabel("IP-" + counter); 
+      //Assign this integration cell to this degeneration
+      this.getDegenerations().get(counter - 1).getMeshFreeValues()
+            .put(Degeneration.INTEGRATION_CELL, this);
       counter++;
     }
   }
