@@ -287,8 +287,8 @@ public class SupportDomain implements Serializable {
    * @return the vector of equivalent nodal forces
    */
   public IVector getE() {
-    return this.getProblemDriver().getE(this, (IntegrationCell) this.getDegeneration()
-        .getMeshFreeValues().get(Degeneration.INTEGRATION_CELL));
+    return this.getProblemDriver().getE(this, (DomainValue) this.getDegeneration()
+        .getMeshFreeValues().get(Degeneration.DOMAIN_VALUE));
   }
   
   
