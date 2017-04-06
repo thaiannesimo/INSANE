@@ -1801,12 +1801,12 @@ public class LEFMcrackGrowthByGfem {
         // nodes to be enriched by nearTip function for last point
         ArrayList<Node> nodesToBeEnrichedByNearTipFuncLastPoint = new ArrayList<Node>();
         
-        if (this.enrichedNodesByNearTipFuncLastPoint.size() > 0) {
-          for (int i = 0; i < this.enrichedNodesByNearTipFuncLastPoint.size(); i++) {
-            Node currentNode = this.enrichedNodesByNearTipFuncLastPoint.get(i);
-            this.removeNodeFromList(currentNode, "LastPoint");
-          }
-        }
+//        if (this.enrichedNodesByNearTipFuncLastPoint.size() > 0) {
+//          for (int i = 0; i < this.enrichedNodesByNearTipFuncLastPoint.size(); i++) {
+//            Node currentNode = this.enrichedNodesByNearTipFuncLastPoint.get(i);
+//            this.removeNodeFromList(currentNode, "LastPoint");
+//          }
+//        }
         
         if (!this.lastElement.isSplit()) {
           for (int i = 0; i < this.lastElement.getIncidence().size(); i++) {
@@ -3464,8 +3464,8 @@ public class LEFMcrackGrowthByGfem {
         KI = interacIntegral.getInteractionIntegralPlate().get(0);
         KII = interacIntegral.getInteractionIntegralPlate().get(1);
         
-//      System.out.println("modeI SIF of the " + pointName + " is " + KI);
-//      System.out.println("modeII SIF of the " + pointName + " is " + KII);
+        System.out.println("modeI SIF of the " + pointName + " is " + KI);
+        System.out.println("modeII SIF of the " + pointName + " is " + KII);
         
         if ((Math.pow(KI, 2) + Math.pow(KII, 2)) >= Math.pow(Kc, 2)) {
           canPropagate = 1;
@@ -3534,7 +3534,176 @@ public class LEFMcrackGrowthByGfem {
                   theta = this.lastTheta0 + deltaThetaLimit;
                 } else if (theta < this.lastTheta0) {
                   theta = this.lastTheta0 - deltaThetaLimit;                
+                }
+              } else {
+                if (theta > this.lastTheta0) {
+                  theta = this.lastTheta0 + deltaThetaLimit;                
+                } else if (theta < this.lastTheta0) {
+                  theta = this.lastTheta0 - deltaThetaLimit;                
+                }
+              }
+            }
+          }
+          System.out.println("Theta of the \"" + pointName + "\" is " + Math.toDegrees(theta));
+          System.out.println("Theta of the \"" + pointName + "\" is (new) " + Math.toDegrees(theta_1));
+          
+//          CrackPropagationData.add(canPropagate);
+//          CrackPropagationData.add(theta);
+
+          //Stress method approach
+          ArrayList<Element> elem = new ArrayList<Element>();
+          if (firstOrLastPoint == 1) {
+            elem.add(this.firstElement);
+          } else if (firstOrLastPoint == 2) {
+            elem.add(this.lastElement);
+          }
+          stressMeth = new stressMethod(point, theta0, elem, model, 0.15, 0.75);
+          double KI_SM = stressMeth.getKiPlate();
+          double KII_SM = stressMeth.getKiiPlate();
+          System.out.println("modeI SIF of the " + pointName + " is, stress method: " + KI_SM);
+          System.out.println("modeII SIF of the " + pointName + " is, stress method: " + KII_SM);
+//          if ((Math.pow(KI_SM, 2) + Math.pow(KII_SM, 2)) >= Math.pow(Kc, 2)) {
+//            canPropagate = 1;
+            ratio = KII_SM / KI_SM;
+            A = -2.0 * (ratio); 
+            B = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
+        
+            double theta_s = 2.0 * Math.atan2(A, B);
+            if (firstOrLastPoint == 1) {
+              theta_s = theta_s + this.firstTheta0;
+            } else if (firstOrLastPoint == 2) {
+              theta_s = theta_s + this.lastTheta0;
+            }
+            if (theta_s > (2 * Math.PI)) {
+              double value = theta_s % (2 * Math.PI);
+              theta_s = value * (2 * Math.PI);
+              value = theta_s % (2 * Math.PI);
+              theta_s = value * (2 * Math.PI);
+            }
+//            System.out.println("Theta of the " + pointName + " is, stress method: " + Math.toDegrees(theta_s));
+//          }
+            
+            theta = theta_s;
+            if (firstOrLastPoint == 1) {
+              if (Math.abs(this.firstTheta0 - theta) > deltaThetaLimit) {
+                if (this.firstTheta0 >= 0) {
+                  if (theta > this.firstTheta0) {
+                    theta = this.firstTheta0 + deltaThetaLimit;
+                  } else if (theta_1 < this.firstTheta0) {
+                    theta = this.firstTheta0 - deltaThetaLimit;                
+                  } 
+                } else {
+                  if (theta > this.firstTheta0) {
+                    theta = this.firstTheta0 + deltaThetaLimit;                
+                  } else if (theta < this.firstTheta0) {
+                    theta = this.firstTheta0 - deltaThetaLimit;                
+                  }
+                }
+              }
+            } else if (firstOrLastPoint == 2) {
+              if (Math.abs(this.lastTheta0 - theta) > deltaThetaLimit) {
+                if (this.lastTheta0 >= 0) {
+                  if (theta > this.lastTheta0) {
+                    theta = this.lastTheta0 + deltaThetaLimit;
+                  } else if (theta < this.lastTheta0) {
+                    theta = this.lastTheta0 - deltaThetaLimit;                
+                  }
+                } else {
+                  if (theta > this.lastTheta0) {
+                    theta = this.lastTheta0 + deltaThetaLimit;                
+                  } else if (theta < this.lastTheta0) {
+                    theta = this.lastTheta0 - deltaThetaLimit;                
+                  }
+                }
+              }
+            }
+            System.out.println("Theta of the " + pointName + " is, stress method: " + Math.toDegrees(theta));
+            
+            CrackPropagationData.add(canPropagate);
+            CrackPropagationData.add(theta);
+            
+        } else {
+          CrackPropagationData.add(canPropagate);
+          theta = theta0;
+        }
+      } else if (this.fractureMode == 5) {
+        int[] fracModes = {1, 2};
+        interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model);
+        
+        KI = interacIntegral.getInteractionIntegralPlate().get(0);
+        KIII = interacIntegral.getInteractionIntegralPlate().get(2);
+        
+      System.out.println("modeI SIF of the " + pointName + " is " + KI);
+      System.out.println("modeIII SIF of the " + pointName + " is " + KIII);
+        
+        if ((Math.pow(KI, 2) + Math.pow(KIII, 2)) >= Math.pow(Kc, 2)) {
+          canPropagate = 1;
+          
+          double ratio = KII / KI;
+          double A = -2.0 * (ratio);
+          double B = 0;
+//          if (KII > 0) {
+//            B = 1.0 - Math.sqrt(1.0 + 8.0 * ratio * ratio);
+//          } else if (KII < 0) {
+            B = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
+//          }
+          theta = 2.0 * Math.atan2(A, B);
+          
+          if (theta > (2 * Math.PI)) {
+            double value = theta % (2 * Math.PI);
+            theta = value * (2 * Math.PI);
+            value = theta % (2 * Math.PI);
+            theta = value * (2 * Math.PI);
+          }
+          
+          double ratio_1 = KI / KII;
+          double B_1 = 0;
+          if (KII > 0) {
+            B_1 = 0.25 * (ratio_1 - Math.sqrt(ratio_1 * ratio_1 + 8));
+          } else if (KII < 0) {
+            B_1 = 0.25 * (ratio_1 + Math.sqrt(ratio_1 * ratio_1 + 8));
+          }
+          double theta_1 = 2.0 * Math.atan(B_1);
+          
+          if (theta_1 > (2 * Math.PI)) {
+            double value = theta_1 % (2 * Math.PI);
+            theta_1 = value * (2 * Math.PI);
+            value = theta_1 % (2 * Math.PI);
+            theta_1 = value * (2 * Math.PI);
+          }
+          
+          if (firstOrLastPoint == 1) {
+            theta += this.firstTheta0;
+            theta_1 += this.firstTheta0;
+          } else if (firstOrLastPoint == 2) {
+            theta += this.lastTheta0;
+            theta_1 += this.lastTheta0;
+          }
+          
+          if (firstOrLastPoint == 1) {
+            if (Math.abs(this.firstTheta0 - theta) > deltaThetaLimit) {
+              if (this.firstTheta0 >= 0) {
+                if (theta > this.firstTheta0) {
+                  theta = this.firstTheta0 + deltaThetaLimit;
+                } else if (theta_1 < this.firstTheta0) {
+                  theta = this.firstTheta0 - deltaThetaLimit;                
                 } 
+              } else {
+                if (theta > this.firstTheta0) {
+                  theta = this.firstTheta0 + deltaThetaLimit;                
+                } else if (theta < this.firstTheta0) {
+                  theta = this.firstTheta0 - deltaThetaLimit;                
+                }
+              }
+            }
+          } else if (firstOrLastPoint == 2) {
+            if (Math.abs(this.lastTheta0 - theta) > deltaThetaLimit) {
+              if (this.lastTheta0 >= 0) {
+                if (theta > this.lastTheta0) {
+                  theta = this.lastTheta0 + deltaThetaLimit;
+                } else if (theta < this.lastTheta0) {
+                  theta = this.lastTheta0 - deltaThetaLimit;                
+                }
               } else {
                 if (theta > this.lastTheta0) {
                   theta = this.lastTheta0 + deltaThetaLimit;                
@@ -3549,51 +3718,10 @@ public class LEFMcrackGrowthByGfem {
           
           CrackPropagationData.add(canPropagate);
           CrackPropagationData.add(theta);
-
-          //Stress method approach
-//          ArrayList<Element> elem = new ArrayList<Element>();
-//          if (firstOrLastPoint == 1) {
-//            elem.add(this.firstElement);
-//          } else if (firstOrLastPoint == 2) {
-//            elem.add(this.lastElement);
-//          }
-//          stressMeth = new stressMethod(point, theta0, elem, model, 0.075, 0.55);
-//          double KI_SM = stressMeth.getKiPlate();
-//          double KII_SM = stressMeth.getKiiPlate();
-////          System.out.println("modeI SIF of the " + pointName + " is, stress method: " + KI_SM);
-////          System.out.println("modeII SIF of the " + pointName + " is, stress method: " + KII_SM);
-////          if ((Math.pow(KI_SM, 2) + Math.pow(KII_SM, 2)) >= Math.pow(Kc, 2)) {
-////            canPropagate = 1;
-//            ratio = KII_SM / KI_SM;
-//            A = -2.0 * (ratio); 
-//            B = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
-//        
-//            double theta_s = 2.0 * Math.atan2(A, B);
-//            if (firstOrLastPoint == 1) {
-//              theta_s = theta_s + this.firstTheta0;
-//            } else if (firstOrLastPoint == 2) {
-//              theta_s = theta_s + this.lastTheta0;
-//            }
-//            if (theta_s > (2 * Math.PI)) {
-//              double value = theta_s % (2 * Math.PI);
-//              theta_s = value * (2 * Math.PI);
-//              value = theta_s % (2 * Math.PI);
-//              theta_s = value * (2 * Math.PI);
-//            }
-            
-//            CrackPropagationData.add(canPropagate);
-//            CrackPropagationData.add(theta);
-            
-//            System.out.println("Theta of the " + pointName + " is, stress method: " + Math.toDegrees(theta_s));
-           
-//          }
-          
         } else {
           CrackPropagationData.add(canPropagate);
           theta = theta0;
         }
-      } else if (this.fractureMode == 5) {
-        
       } else if (this.fractureMode == 6) {
         
       }
@@ -3650,7 +3778,10 @@ public class LEFMcrackGrowthByGfem {
             value = theta_2 % (2 * Math.PI);
             theta_2 = value * (2 * Math.PI);
           }
+          System.out.println("Theta of the \"" + pointName + "\" is, interctInteg: " + Math.toDegrees(theta_1));
+          System.out.println("Theta of the \"" + pointName + "\" is, interctInteg_new: " + Math.toDegrees(theta_2));
           
+//          theta_1 = theta_2;
           if (firstOrLastPoint == 1) {
             if (Math.abs(this.firstTheta0 - theta_1) > deltaThetaLimit) {
               if (this.firstTheta0 >= 0) {
@@ -3689,8 +3820,7 @@ public class LEFMcrackGrowthByGfem {
           theta = theta_1;
           CrackPropagationData.add(theta);
           
-          System.out.println("Theta of the \"" + pointName + "\" is, interctInteg: " + Math.toDegrees(theta_1));
-          System.out.println("Theta of the \"" + pointName + "\" is, interctInteg_new: " + Math.toDegrees(theta_2));
+          
         
         
         //Stress method approach
