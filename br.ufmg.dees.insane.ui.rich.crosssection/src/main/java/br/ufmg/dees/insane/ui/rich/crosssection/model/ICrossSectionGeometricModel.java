@@ -118,6 +118,7 @@ public class ICrossSectionGeometricModel extends CrossSectionGeometricModel impl
   }
 
   /**
+   * Returns the wThic.
    * @return the wThic
    */
   public double getWThic() {
@@ -125,6 +126,7 @@ public class ICrossSectionGeometricModel extends CrossSectionGeometricModel impl
   }
 
   /**
+   * Sets the wThic.
    * @param thic the wThic to set
    */
   public void setWThic(double thic) {
@@ -132,6 +134,7 @@ public class ICrossSectionGeometricModel extends CrossSectionGeometricModel impl
   }
 
   /**
+   * Returns the fThic.
    * @return the fThic
    */
   public double getFThic() {
@@ -139,6 +142,7 @@ public class ICrossSectionGeometricModel extends CrossSectionGeometricModel impl
   }
 
   /**
+   * Sets the fThic.
    * @param thic the fThic to set
    */
   public void setFThic(double thic) {
@@ -146,6 +150,7 @@ public class ICrossSectionGeometricModel extends CrossSectionGeometricModel impl
   }
 
   /**
+   * Returns the wLen.
    * @return the wLen
    */
   public double getWLen() {
@@ -153,6 +158,7 @@ public class ICrossSectionGeometricModel extends CrossSectionGeometricModel impl
   }
 
   /**
+   * Sets the wLen.
    * @param len the wLen to set
    */
   public void setWLen(double len) {
@@ -160,6 +166,7 @@ public class ICrossSectionGeometricModel extends CrossSectionGeometricModel impl
   }
 
   /**
+   * Returns the fLen.
    * @return the fLen
    */
   public double getFLen() {
@@ -167,6 +174,7 @@ public class ICrossSectionGeometricModel extends CrossSectionGeometricModel impl
   }
 
   /**
+   * Sets the fLen.
    * @param len the fLen to set
    */
   public void setFLen(double len) {

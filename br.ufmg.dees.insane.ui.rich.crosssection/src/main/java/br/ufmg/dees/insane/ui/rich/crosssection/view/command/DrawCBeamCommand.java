@@ -42,8 +42,7 @@ public class DrawCBeamCommand implements Command {
   private InternalInterfaceCrossSection parent;
 
   /**
-   * the {@link Constructor#}.
-   * 
+   * Constructor.   * 
    * @param parent the internal interface
    */
   public DrawCBeamCommand(InternalInterfaceCrossSection parent) {
@@ -51,9 +50,7 @@ public class DrawCBeamCommand implements Command {
 
   }
 
-  /**
-   * 
-   */
+  @Override
   public void execute() {
 
     DrawCBeamDialog dlg = new DrawCBeamDialog(parent, false);

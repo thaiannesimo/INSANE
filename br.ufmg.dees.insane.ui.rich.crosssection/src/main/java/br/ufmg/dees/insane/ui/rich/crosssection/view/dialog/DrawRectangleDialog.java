@@ -157,7 +157,7 @@ public class DrawRectangleDialog extends JDialog {
 
       public void actionPerformed(ActionEvent event) {
 
-        ((CrossSectionController) ((IView) intFrame.getView()).getController()).clearCS();
+        ((CrossSectionController) ((IView) intFrame.getView()).getController()).clearCs();
         ((IView) intFrame.getView()).getDrawingArea().recompose();
 
         double b = Double.parseDouble(fieldForBase.getText());
@@ -210,6 +210,7 @@ public class DrawRectangleDialog extends JDialog {
   }
 
   /**
+   * Returns the state.
    * @return the state
    */
   public CrossSectionViewState getState() {
@@ -217,6 +218,7 @@ public class DrawRectangleDialog extends JDialog {
   }
 
   /**
+   * Sets the state.
    * @param state the state to set
    */
   public void setState(CrossSectionViewState state) {
