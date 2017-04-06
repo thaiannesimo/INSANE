@@ -40,8 +40,7 @@ import java.util.LinkedList;
 /**
  * The mesh refinement class.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since July, 2015.
  */
 public class LineBasedMesh extends Mesh {
@@ -77,6 +76,7 @@ public class LineBasedMesh extends Mesh {
   }
 
   /**
+   * Returns the range.
    * @return the range
    */
   public double getRange() {
@@ -84,27 +84,15 @@ public class LineBasedMesh extends Mesh {
   }
 
   /**
+   * Returns the rate.
    * @return the rate
    */
   public double getRate() {
     return rate;
   }
 
-  // /**
-  // * @return the originalMesh
-  // */
-  // public HalfEdgeDataStructure getOriginalMesh() {
-  // return originalMesh;
-  // }
-
-  // /**
-  // * @return the newDataStructure
-  // */
-  // public HalfEdgeDataStructure getNewDataStructure() {
-  // return newDataStructure;
-  // }
-
   /**
+   * Returns the new mesh.
    * @return the new mesh
    */
   public HalfEdgeDataStructure getNewMesh() {
@@ -112,6 +100,7 @@ public class LineBasedMesh extends Mesh {
   }
 
   /**
+   * Returns originalDataStructure.
    * @return originalDataStructure
    */
   public HalfEdgeDataStructure getOriginalDataStructure() {
@@ -119,6 +108,7 @@ public class LineBasedMesh extends Mesh {
   }
 
   /**
+   * Returns newDataStructure.
    * @return newDataStructure
    */
   public HalfEdgeDataStructure getNewDataStructure() {
@@ -126,6 +116,7 @@ public class LineBasedMesh extends Mesh {
   }
 
   /**
+   * Returns outerEdges.
    * @return outerEdges
    */
   public ArrayList<Edge> getOuterEdges() {
@@ -133,7 +124,8 @@ public class LineBasedMesh extends Mesh {
   }
 
   /**
-   * @param outerEdges
+   * Sets outerEdges.
+   * @param outerEdges outerEdges
    */
   public void setOuterEdges(ArrayList<Edge> outerEdges) {
     this.outerEdges = outerEdges;
@@ -144,27 +136,13 @@ public class LineBasedMesh extends Mesh {
    */
   public void generateMesh() {
 
-    // double tStart = new Date().getTime();
-
     VariableDistanceBoundary boundary = new VariableDistanceBoundary(originalDataStructure, list, range, size, rate,
         smoothLevel);
     boundary.divideBoundary();
 
-    // double tEnd = new Date().getTime();
-    // double executionTime = (tEnd - tStart) / 1000.0;
-    // System.out.println("boundary: " + executionTime);
-
-    // tStart = new Date().getTime();
-
     VariableDistanceCavendish cavendish = new VariableDistanceCavendish(boundary);
     cavendish.fillNodes();
-    cavendish.fillHEDS();
-
-    // tEnd = new Date().getTime();
-    // executionTime = (tEnd - tStart) / 1000.0;
-    // System.out.println("cavendish: " + executionTime);
-
-    // tStart = new Date().getTime();
+    cavendish.fillHeds();
 
     LinkedList<Vertex> inverted = new LinkedList<Vertex>();
     int i = cavendish.getNewDataStructure().getVerticesList().size() - 1;
@@ -173,29 +151,13 @@ public class LineBasedMesh extends Mesh {
       i += -1;
     } while (i >= 0);
 
-    // tEnd = new Date().getTime();
-    // executionTime = (tEnd - tStart) / 1000.0;
-    // System.out.println("invert: " + executionTime);
-
-    // tStart = new Date().getTime();
-
     double tol = boundary.getMinDist() * 0.000000001;
     ConstrainedDelaunay delaunay = new ConstrainedDelaunay(inverted);
     delaunay.setTolerance(tol);
     delaunay.compute();
 
-    // tEnd = new Date().getTime();
-    // executionTime = (tEnd - tStart) / 1000.0;
-    // System.out.println("delaunay: " + executionTime);
-
-    // tStart = new Date().getTime();
-
     delaunay.applyBoundaryRestrictions(boundary);
     newDataStructure = delaunay.fillHalfEdge();
-
-    // tEnd = new Date().getTime();
-    // executionTime = (tEnd - tStart) / 1000.0;
-    // System.out.println("remove: " + executionTime);
 
   }
 

@@ -60,7 +60,8 @@ public class Divisions {
    * @return The number of divisions of the edge.
    */
   public static double[] getReferences(Edge edge) {
-    double d1 = 1.0, dn = 1.0;
+    double d1 = 1.0;
+    double dn = 1.0;
     if (edge.getValues().containsKey("d1")) {
       d1 = (Double) edge.getValue("d1");
     }
@@ -116,6 +117,7 @@ public class Divisions {
                   .isTheSame(edge.getVStart()))
               || (edge.getLeftHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge().getVEnd()
                   .isTheSame(edge.getVEnd()))) {
+            //does nothing
           } else {
             setNumberOfDivisions(edge.getLeftHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge(), divisions);
           }
@@ -141,6 +143,7 @@ public class Divisions {
                   .isTheSame(edge.getVStart()))
               || (edge.getRightHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge().getVEnd()
                   .isTheSame(edge.getVEnd()))) {
+            //does nothing
           } else {
             setNumberOfDivisions(edge.getRightHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge(), divisions);
           }
