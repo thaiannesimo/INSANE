@@ -141,10 +141,6 @@ public class RestraintsStateComposer implements Composable {
         double dyv = 0.0;
         double dzv = 0.0;
 
-        double xv = 0.0;
-        double yv = 0.0;
-        double zv = 0.0;
-
         if (vertex.getKeys().contains(meshVisualizable.getXKey())) {
           dxv = ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
         }
@@ -154,10 +150,10 @@ public class RestraintsStateComposer implements Composable {
         if (vertex.getKeys().contains(meshVisualizable.getZKey())) {
           dzv = ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
         }
-
-        xv = vertex.getCoords().getX() + dxv;
-        yv = vertex.getCoords().getY() + dyv;
-        zv = vertex.getCoords().getZ() + dzv;
+        
+        double xv = vertex.getCoords().getX() + dxv;
+        double yv = vertex.getCoords().getY() + dyv;
+        double zv = vertex.getCoords().getZ() + dzv;
 
         // Restraints DX
         if (rdx) {
@@ -249,10 +245,6 @@ public class RestraintsStateComposer implements Composable {
         double dyv = 0.0;
         double dzv = 0.0;
 
-        double xv = 0.0;
-        double yv = 0.0;
-        double zv = 0.0;
-
         if (vertex.getKeys().contains(meshVisualizable.getXKey())) {
           dxv = ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
         }
@@ -263,9 +255,9 @@ public class RestraintsStateComposer implements Composable {
           dzv = ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
         }
 
-        xv = vertex.getCoords().getX() + dxv;
-        yv = vertex.getCoords().getY() + dyv;
-        zv = vertex.getCoords().getZ() + dzv;
+        double xv = vertex.getCoords().getX() + dxv;
+        double yv = vertex.getCoords().getY() + dyv;
+        double zv = vertex.getCoords().getZ() + dzv;
 
         // Restraints DX
         if (rdx) {
@@ -336,6 +328,11 @@ public class RestraintsStateComposer implements Composable {
   }
 
   @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
+  @Override
   public void selectAll() {
 
   }
@@ -393,11 +390,6 @@ public class RestraintsStateComposer implements Composable {
 
   @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 

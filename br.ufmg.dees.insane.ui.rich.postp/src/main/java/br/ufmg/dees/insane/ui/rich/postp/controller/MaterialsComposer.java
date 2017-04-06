@@ -326,7 +326,6 @@ public class MaterialsComposer implements Composable {
 
     gl.glEnable(GL2.GL_DEPTH_TEST);
     for (int k = 0; k < this.facesDraw.size(); k++) {
-      FaceDraw face = ((FaceDraw) this.facesDraw.get(k));
 
       // if (selectedFaces.contains(face.getRepresents())) {
       // face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
@@ -339,6 +338,7 @@ public class MaterialsComposer implements Composable {
       gl.glPolygonOffset(0.6f, 0.6f);
       // double[] factor = new double[10];
       // gl.glGetDoublev(GL2.GL_POLYGON_OFFSET_FACTOR,factor,0);
+      FaceDraw face = ((FaceDraw) this.facesDraw.get(k));
       face.setIntensity(materialsVisualizable.getIntensity());
       face.draw(gl);
       gl.glDisable(GL2.GL_POLYGON_OFFSET_FILL);
@@ -467,6 +467,11 @@ public class MaterialsComposer implements Composable {
   }
 
   @Override
+  public void select(Point p) {
+    // TODO Auto-generated method stub
+  }
+
+  @Override
   public void selectAll() {
     ListIterator<Face> fcs = modelFemMesh.getFacesList().listIterator();
     while (fcs.hasNext()) {
@@ -542,11 +547,6 @@ public class MaterialsComposer implements Composable {
 
   @Override
   public void deSelectAll() {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(Point p) {
     // TODO Auto-generated method stub
   }
 

@@ -60,6 +60,7 @@ import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
 /**
+ * VectorResultsElements Dialog.
  * @author Samuel Penna, Roque Pitangueira
  */
 public class VectorResultsElementsDialog extends JDialog {
