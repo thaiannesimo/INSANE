@@ -103,7 +103,7 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
       sel.preconditionedConjugateGradientsSolver(sel.getAMatrix(), sel.getBVector());
       break;
     case 4:
-      sel.babuskaSolverWithPCCGDiag(sel.getAMatrix(), sel.getBVector());
+      sel.babuskaSolverWithPccgDiag(sel.getAMatrix(), sel.getBVector());
       break;
     default:
       sel.croutSolver();

@@ -177,7 +177,7 @@ public class computeInteractionIntegral {
         j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
         j1.setElement(1, 1, jacobian.getElement(0, 0));
         j1.transpose();
-        j1.setScale(1.0 / jacobian.determinantLU());
+        j1.setScale(1.0 / jacobian.determinantLu());
         
         // calculating PUGlobalDerived
         double jac = element.getAnalysisModel().getJacobianTransformation(origDerivedShapeFunction, cN);
@@ -332,7 +332,7 @@ public class computeInteractionIntegral {
           j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
           j1.setElement(1, 1, jacobian.getElement(0, 0));
           j1.transpose();
-          j1.setScale(1.0 / jacobian.determinantLU());
+          j1.setScale(1.0 / jacobian.determinantLu());
           
           // calculating PUGlobalDerived
           IMatrix puGlobalDerivedShapeFunc = new IMatrix(2, origDerivedShapeFunction.getNumCol());
@@ -399,7 +399,7 @@ public class computeInteractionIntegral {
             double I2 = (AuxStress.getElement(0) * LocalGradDisp.getElement(0, 0) + AuxStress.getElement(2) * LocalGradDisp.getElement(1, 0)) * dqdx1 +
                   (AuxStress.getElement(2) * LocalGradDisp.getElement(0, 0) + AuxStress.getElement(1) * LocalGradDisp.getElement(1, 0)) * dqdx2;
             
-            I[k] += (I1 + I2 - W * dqdx1) * degeneration.getRepresentation().getWeight() * jacobian.determinantLU();
+            I[k] += (I1 + I2 - W * dqdx1) * degeneration.getRepresentation().getWeight() * jacobian.determinantLu();
           }
         }
         
@@ -523,7 +523,7 @@ public class computeInteractionIntegral {
         j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
         j1.setElement(1, 1, jacobian.getElement(0, 0));
         j1.transpose();
-        j1.setScale(1.0 / jacobian.determinantLU());
+        j1.setScale(1.0 / jacobian.determinantLu());
         
         // calculating PUGlobalDerived
         IMatrix puGlobalDerivedShapeFunc = new IMatrix(2, origDerivedShapeFunction.getNumCol());
@@ -616,7 +616,7 @@ public class computeInteractionIntegral {
             
             double I3 = (LocalSigma.getElement(3) * AuxGradDispPlate.getElement(1, 0) + LocalSigma.getElement(4) * AuxGradDispPlate.getElement(2, 0)) * qValue;
             
-            I[k] += (I1 + I2 - W * dqdx1 + I3) * degeneration.getRepresentation().getWeight() * jacobian.determinantLU();
+            I[k] += (I1 + I2 - W * dqdx1 + I3) * degeneration.getRepresentation().getWeight() * jacobian.determinantLu();
             
           } else if (k == 2) {
             AuxEps = this.getAuxEpsPlate(element, naturalCoords, 3);
@@ -636,7 +636,7 @@ public class computeInteractionIntegral {
             
             double I3 = (AuxShear.getElement(0) * LocalGradDisp.getElement(1, 0) + AuxShear.getElement(1) * LocalGradDisp.getElement(2, 0)) * qValue;;
             
-            I[2] += (I1 + I2 - W * dqdx1 - I3) * degeneration.getRepresentation().getWeight() * jacobian.determinantLU();
+            I[2] += (I1 + I2 - W * dqdx1 - I3) * degeneration.getRepresentation().getWeight() * jacobian.determinantLu();
           } 
         }
         

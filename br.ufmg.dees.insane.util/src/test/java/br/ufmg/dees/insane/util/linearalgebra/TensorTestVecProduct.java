@@ -28,7 +28,7 @@ public class TensorTestVecProduct {
     b.setValue(2, 1, 7);
     b.setValue(2, 2, 8);
 
-    Tensor c = a.ijVECkl(b);
+    Tensor c = a.ijveckl(b);
 
     assertEquals(5, c.getValue(1, 1, 1, 1), 0.0);
     assertEquals(6, c.getValue(1, 1, 1, 2), 0.0);
@@ -84,7 +84,7 @@ public class TensorTestVecProduct {
     b.setValue(3, 1, 2, 8.0);
     b.setValue(3, 1, 3, 9.0);
 
-    Tensor c = a.mijVECnkl(b);
+    Tensor c = a.mijvecnkl(b);
 
     assertEquals(1.0, c.getValue(1, 1, 1, 1, 1, 1), 0.0);
     assertEquals(2.0, c.getValue(1, 1, 1, 1, 1, 2), 0.0);
@@ -187,7 +187,7 @@ public class TensorTestVecProduct {
     b.setValue(2, 1, 7.0);
     b.setValue(2, 2, 8.0);
     
-    Tensor c = a.ikVEClj(b);
+    Tensor c = a.ikveclj(b);
     
     System.out.println("a = " + a + " ");
     System.out.println("b = " + b + " ");

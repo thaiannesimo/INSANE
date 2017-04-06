@@ -135,17 +135,17 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
     Tensor nn = ((MicroplanePointMicropolar) am).getNormalInternalVariableOperator(normal);
     Tensor aux1 = (v.kroneckerProduct(v)).scale(
         ((PolarMicroplaneDamage) mat).getEvu() * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
-    Tensor aux2 = (dev.ijkDOTimn(dev)).scale(
+    Tensor aux2 = (dev.ijkdotimn(dev)).scale(
         ((PolarMicroplaneDamage) mat).getEdu() * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
     Tensor tanSym = ((MicroplanePointMicropolar) am).getTanSymInternalVariableOperator(normal);
     Tensor tanSkewSym = ((MicroplanePointMicropolar) am).getTanSkewSymInternalVariableOperator(normal);
-    Tensor aux4 = (tanSkewSym.ijkDOTimn(tanSkewSym)).scale(((PolarMicroplaneDamage) mat).getEtuSkw()
+    Tensor aux4 = (tanSkewSym.ijkdotimn(tanSkewSym)).scale(((PolarMicroplaneDamage) mat).getEtuSkw()
         * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
     csU = (aux1.add2(aux2)).add2(aux4);
     cv.put(MicroplaneConstModelMicropolar.EU_SECANT, csU);
     Tensor aux6 = (nn.kroneckerProduct(nn)).scale(((PolarMicroplaneDamage) mat).getEnphi());
-    Tensor aux7 = (tanSym.ijkDOTimn(tanSym)).scale(((PolarMicroplaneDamage) mat).getEtphiSym());
-    Tensor aux8 = (tanSkewSym.ijkDOTimn(tanSkewSym)).scale(((PolarMicroplaneDamage) mat).getEtphiSkw());
+    Tensor aux7 = (tanSym.ijkdotimn(tanSym)).scale(((PolarMicroplaneDamage) mat).getEtphiSym());
+    Tensor aux8 = (tanSkewSym.ijkdotimn(tanSkewSym)).scale(((PolarMicroplaneDamage) mat).getEtphiSkw());
     csPHI = (aux6.add2(aux7)).add2(aux8).scale(1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE));
     cv.put(MicroplaneConstModelMicropolar.EPHI_SECANT, csPHI);
   }

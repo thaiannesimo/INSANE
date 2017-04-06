@@ -137,10 +137,10 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 
     Tensor fGrad = this.getFGrad(am, mat, cv);
     // Tensor aux = fGrad.nmDOTnmijkl(dCdL);
-    Tensor aux = dCdL.pqijklDOTpq(fGrad);
+    Tensor aux = dCdL.pqijkldotpq(fGrad);
 
     Tensor str = (Tensor) cv.get(SLFOCMPseudoRankine.EFF_STRESS_EIGENVALUES);
-    Tensor m = aux.ijklDOTkl(str);
+    Tensor m = aux.ijkldotkl(str);
     // m.scale(0.0);
 
     return m;
@@ -180,8 +180,8 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
     Tensor n = this.getFGrad(am, mat, cv);
     Tensor m = this.getFGrad(am, mat, cv);
     Tensor dYdL = this.getDYDL(am, mat, cv);
-    Tensor aux = dYdL.ijklDOTkl(m);
-    double f = (n.ijDOTij(aux)).getElement(0, 0);
+    Tensor aux = dYdL.ijkldotkl(m);
+    double f = (n.ijdotij(aux)).getElement(0, 0);
 
     double dr = getDerivedHistoryFactor(am, mat, cv);
 
@@ -189,7 +189,7 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
     double dwdk = dr - f;
 
     dwdk = dwdk + this.getLoadingFunctionPotential(am, mat, cv)
-        .ijDOTij(this.getSecantTensor(am, mat, cv).ijklDOTkl(this.getInelasticPotential(am, mat, cv))).getElement(0, 0);
+        .ijdotij(this.getSecantTensor(am, mat, cv).ijkldotkl(this.getInelasticPotential(am, mat, cv))).getElement(0, 0);
 
     // System.out.print("f1: "+f);
     // System.out.print(" dr: "+dr);
@@ -215,7 +215,7 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
     Tensor dydw = this.getDYDW(am, mat, cv);
     Tensor dwdl = this.getDWDL(am, mat, cv);
     Tensor dYdL = new Tensor(4);
-    dYdL = dydw.ijnmDOTnmkl(dwdl);
+    dYdL = dydw.ijnmdotnmkl(dwdl);
     return dYdL;
   }
 
@@ -361,7 +361,7 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
     alpha.setValue(1, 3, 1, 3, Math.sqrt(fi1 * fi3));
 
     Tensor strain = (Tensor) cv.get(SLFOCMPseudoRankine.STRAIN_EIGENVALUES);
-    Tensor effStrain = alpha.ijklDOTkl(strain);
+    Tensor effStrain = alpha.ijkldotkl(strain);
 
     return effStrain;
   }
@@ -390,10 +390,10 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
     IMatrix transMatrix = am.getStrainTransformationMatrix(eigenvectors);
     cv.put(SLFOCMPseudoRankinePlaneStress.TRANSFORMATION_MATRIX, transMatrix);
 
-    Tensor stress = this.getSecantTensor(am, mat, cv).ijklDOTkl(strainEigenvalues);
+    Tensor stress = this.getSecantTensor(am, mat, cv).ijkldotkl(strainEigenvalues);
     cv.put(SLFOCMPseudoRankinePlaneStress.STRESS_EIGENVALUES, stress);
 
-    Tensor effStress = this.getElasticTensor(am, mat, cv).ijklDOTkl(effStrain);
+    Tensor effStress = this.getElasticTensor(am, mat, cv).ijkldotkl(effStrain);
     cv.put(SLFOCMPseudoRankinePlaneStress.EFF_STRESS_EIGENVALUES, effStress);
 
     Tensor ymod = this.getYMod(am, mat, cv);
@@ -524,7 +524,7 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
     damT.setElement(4, 4, df2);
     damT.setElement(8, 8, df3);
     Tensor m = this.getFGrad(am, mat, cv);
-    double dr = (vol.ijDOTij((dL.ijklDOTkl((damT.ijklDOTkl(m)))))).getElement(0, 0);
+    double dr = (vol.ijdotij((dL.ijkldotkl((damT.ijkldotkl(m)))))).getElement(0, 0);
 
     return dr;
   }

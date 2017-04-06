@@ -225,7 +225,7 @@ public class WilsonTheta extends DirectIntegration {
       deltaX = sel.getXVector();
 
     } else if (this.getSolverType() == 4) { // Babuska Method
-      sel.babuskaSolverWithPCCGDiag(kTilde, deltaFTilde);
+      sel.babuskaSolverWithPccgDiag(kTilde, deltaFTilde);
       deltaX = sel.getXVector();
 
     } else {
@@ -343,7 +343,7 @@ public class WilsonTheta extends DirectIntegration {
 
     } else if (this.getSolverType() == 4) { // Babuska Method
       // sel.babuskaSolverWithPCCGDiag(this.getAuu(), f);
-      sel.babuskaSolverWithPCCGDiag(mm, f);
+      sel.babuskaSolverWithPccgDiag(mm, f);
       this.setSecondDerivedX(sel.getXVector());
 
     } else {

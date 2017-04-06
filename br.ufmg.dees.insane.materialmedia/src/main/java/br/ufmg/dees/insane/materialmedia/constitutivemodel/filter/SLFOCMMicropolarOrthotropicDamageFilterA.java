@@ -129,7 +129,7 @@ public class SLFOCMMicropolarOrthotropicDamageFilterA extends SLFConstitutiveMod
        * 
        * alpha_ijkl = w_ik w_lj
        */
-      Tensor alpha = w.ikVEClj(w);
+      Tensor alpha = w.ikveclj(w);
 
       Tensor secantTensor = new Tensor(4, 6);
       Tensor secantTensorA = new Tensor(4, 3);
@@ -141,8 +141,8 @@ public class SLFOCMMicropolarOrthotropicDamageFilterA extends SLFConstitutiveMod
        * As = alpha * A0 * alphaT, As_ijkl = alpha_ijmn A0_mnrs alpha_klrs
        * 
        */
-      secantTensorA = alpha.ijmnDOTmnkl(elasticTensorA.ijmnDOTklmn(alpha));
-      secantTensorC = alpha.ijmnDOTmnkl(elasticTensorC.ijmnDOTklmn(alpha));
+      secantTensorA = alpha.ijmndotmnkl(elasticTensorA.ijmndotklmn(alpha));
+      secantTensorC = alpha.ijmndotmnkl(elasticTensorC.ijmndotklmn(alpha));
 
       ((GeneralizedContinuum) am).setSubTensor(secantTensor, secantTensorA, 1);
       ((GeneralizedContinuum) am).setSubTensor(secantTensor, secantTensorC, 2);
@@ -211,7 +211,7 @@ public class SLFOCMMicropolarOrthotropicDamageFilterA extends SLFConstitutiveMod
        * 
        * alpha_ijkl = w_ik w_lj
        */
-      Tensor alpha = w.ikVEClj(w);
+      Tensor alpha = w.ikveclj(w);
 
       /*
        * The derivative of the tensor alpha
@@ -219,8 +219,8 @@ public class SLFOCMMicropolarOrthotropicDamageFilterA extends SLFConstitutiveMod
        * dalpha_ijkl = dw_ik w_lj + w_ik dw_lj
        * 
        */
-      Tensor dalpha = dw.ikVEClj(w);
-      dalpha.add(w.ikVEClj(dw));
+      Tensor dalpha = dw.ikveclj(w);
+      dalpha.add(w.ikveclj(dw));
 
       /*
        * Directions of degradation of the constitutive operators:
@@ -230,11 +230,11 @@ public class SLFOCMMicropolarOrthotropicDamageFilterA extends SLFConstitutiveMod
        * 
        */
       Tensor Ma = new Tensor(4, 3);
-      Ma = dalpha.ijmnDOTmnkl(elasticTensorA.ijmnDOTklmn(alpha));
-      Ma.add(alpha.ijmnDOTmnkl(elasticTensorA.ijmnDOTklmn(dalpha)));
+      Ma = dalpha.ijmndotmnkl(elasticTensorA.ijmndotklmn(alpha));
+      Ma.add(alpha.ijmndotmnkl(elasticTensorA.ijmndotklmn(dalpha)));
       Tensor Mc = new Tensor(4, 3);
-      Mc = dalpha.ijmnDOTmnkl(elasticTensorC.ijmnDOTklmn(alpha));
-      Mc.add(alpha.ijmnDOTmnkl(elasticTensorC.ijmnDOTklmn(dalpha)));
+      Mc = dalpha.ijmndotmnkl(elasticTensorC.ijmndotklmn(alpha));
+      Mc.add(alpha.ijmndotmnkl(elasticTensorC.ijmndotklmn(dalpha)));
 
       /*
        * The directions of degradation of the degrading part 
@@ -243,8 +243,8 @@ public class SLFOCMMicropolarOrthotropicDamageFilterA extends SLFConstitutiveMod
        * ma* = Ma* * gamma, mc* = Mc* * kappa
        * 
        */
-      Tensor ma = Ma.ijklDOTkl(gamma);
-      Tensor mc = Mc.ijklDOTkl(kappa);
+      Tensor ma = Ma.ijkldotkl(gamma);
+      Tensor mc = Mc.ijkldotkl(kappa);
 
       Tensor m = new Tensor(2, 6);
 

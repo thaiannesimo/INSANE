@@ -267,8 +267,8 @@ public class IPoint3d implements Serializable, Cloneable {
   }
 
   /**
-   * @param s
-   *          scale
+   * Sets the scale.
+   * @param s scale
    */
   public void scale(double s) {
     this.x = this.x * s;
@@ -277,24 +277,24 @@ public class IPoint3d implements Serializable, Cloneable {
   }
 
   /**
-   * @param x
-   *          the x to set
+   * Sets the X coord.
+   * @param x the x to set
    */
   public void setX(double x) {
     this.x = x;
   }
 
   /**
-   * @param y
-   *          the y to set
+   * Sets the Y coord.
+   * @param y the y to set
    */
   public void setY(double y) {
     this.y = y;
   }
 
   /**
-   * @param z
-   *          the z to set
+   * Sets the Z coord.
+   * @param z the z to set
    */
   public void setZ(double z) {
     this.z = z;
@@ -419,7 +419,8 @@ public class IPoint3d implements Serializable, Cloneable {
     boolean oddNodes = false;
     double x2 = vertices.get(verticesNum - 1).getX();
     double y2 = vertices.get(verticesNum - 1).getY();
-    double x1, y1;
+    double x1;
+    double y1;
     for (int i = 0; i < verticesNum; x2 = x1, y2 = y1, ++i) {
       x1 = vertices.get(i).getX();
       y1 = vertices.get(i).getY();

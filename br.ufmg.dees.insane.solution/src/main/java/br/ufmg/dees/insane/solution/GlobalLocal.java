@@ -207,9 +207,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       } else if (this.GlobalSolverType == 3) { // Pre-Conditioned Conjugate
                                                // Gradients method
         sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
-
-      } else if (this.GlobalSolverType == 4) { // Babuska Method
-        sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+      } else if (this.getGlobalSolverType() == 4) { // Babuska Method with PCCG
+        sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 
       } else if (this.GlobalSolverType == 200) { // SuiteSparse
         double[] w = new double[sel.getBVector().getSize()];
@@ -358,8 +357,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                                                   // Gradients method
             sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
-          } else if (this.LocalSolverType == 4) { // Babuska Method
-            sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+          } else if (this.getLocalSolverType() == 4) { // Babuska Method with PCCG
+            sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 
           } else if (this.LocalSolverType == 200) { // SuiteSparse
             double[] w = new double[sel.getBVector().getSize()];
@@ -469,14 +468,11 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         } else if (this.GlobalLocalSolverType == 2) { // Crout method
           sel.croutSolver(cuu, sel.getBVector());
 
-        } else if (this.GlobalLocalSolverType == 3) { // Pre-Conditioned
-                                                      // Conjugate Gradients
-                                                      // method
+        } else if (this.GlobalLocalSolverType == 3) { // PCCG method
           sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
-        } else if (this.GlobalLocalSolverType == 4) { // Babuska Method with
-                                                      // PCCG
-          sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+        } else if (this.getGlobalLocalSolverType() == 4) { // Babuska Method with PCCG
+          sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 
         } else if (this.GlobalLocalSolverType == 200) { // SuiteSparse
           double[] w = new double[sel.getBVector().getSize()];

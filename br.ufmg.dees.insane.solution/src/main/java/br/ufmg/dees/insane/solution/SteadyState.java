@@ -163,7 +163,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       String solverName = new String();
       if (this.getSolverType() == 1) { // Babuska Method with Pre-Conditioned
                                        // Conjugate Gradients
-        sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+        sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
         solverName = "babuskaSolverWithPCCGDiag";
       } else if (this.getSolverType() == 2) { // Babuska Method with Crout
         sel.babuskaSolverWithCrout(cuu, sel.getBVector());
@@ -176,7 +176,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       } else if (this.getSolverType() == 4) { // Babuska Method with with
                                               // Pre-Conditioned Conjugate
                                               // Gradients and Cholesky
-        sel.babuskaSolverWithPCCGCholInc(cuu, sel.getBVector());
+        sel.babuskaSolverWithPccgCholInc(cuu, sel.getBVector());
         solverName = "babuskaSolverWithPCCGCholInc";
 
       } else if (this.getSolverType() == 5) { // Cholesky Method

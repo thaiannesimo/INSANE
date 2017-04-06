@@ -102,7 +102,7 @@ public class AccelerationSuperposition extends ModeSuperposition {
       this.getX().set(sel.getXVector());
 
     } else if (this.getSolverType() == 4) { // Babuska Method
-      sel.babuskaSolverWithPCCGDiag(this.getCuu(), this.getEndForces());
+      sel.babuskaSolverWithPccgDiag(this.getCuu(), this.getEndForces());
       this.getX().set(sel.getXVector());
 
     } else {

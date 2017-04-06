@@ -208,8 +208,8 @@ public class GlobalLocalThreeScale extends Solution implements Observer, Seriali
 			} else if (this.GlobalSolverType == 3) { // Pre-Conditioned Conjugate Gradients method
 				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
-			} else if (this.GlobalSolverType == 4) { // Babuska Method
-				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+			} else if (this.GlobalSolverType == 4) { // Babuska Method with PCCG
+        sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 
 			}  else if (this.getGlobalSolverType() == 200) { // SuiteSparse
 				double[] w = new double[sel.getBVector().getSize()];
@@ -317,8 +317,8 @@ public class GlobalLocalThreeScale extends Solution implements Observer, Seriali
 				} else if (this.LocalSolverType == 3) { // Pre-Conditioned Conjugate Gradients method
 					sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
-				} else if (this.LocalSolverType == 4) { // Babuska Method
-					sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+				} else if (this.LocalSolverType == 4) { // Babuska Method with PCCG
+	        sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 
 				} else if (this.LocalSolverType == 200) { // SuiteSparse
 					double[] w = new double[sel.getBVector().getSize()];
@@ -427,8 +427,8 @@ public class GlobalLocalThreeScale extends Solution implements Observer, Seriali
 					} else if (this.SubLocalSolverType == 3) { // Pre-Conditioned Conjugate Gradients method
 						sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
-					} else if (this.SubLocalSolverType == 4) { // Babuska Method
-						sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+					} else if (this.SubLocalSolverType == 4) { // Babuska Method with PCCG
+		        sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 
 					} else if (this.SubLocalSolverType == 200) { // SuiteSparse
 						double[] w = new double[sel.getBVector().getSize()];
@@ -526,8 +526,8 @@ public class GlobalLocalThreeScale extends Solution implements Observer, Seriali
 				} else if (this.LocalSolverType == 3) { // Pre-Conditioned Conjugate Gradients method
 					sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
-				} else if (this.LocalSolverType == 4) { // Babuska Method
-					sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+				} else if (this.LocalSolverType == 4) { // Babuska Method with PCCG
+	        sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 
 				} else if (this.getLocalSolverType() == 200) { // SuiteSparse
 					double[] w = new double[sel.getBVector().getSize()];
@@ -632,7 +632,7 @@ public class GlobalLocalThreeScale extends Solution implements Observer, Seriali
 				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
 			} else if (this.GlobalLocalSolverType == 4) { // Babuska Method with PCCG
-				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+        sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 
 			}  else if (this.getGlobalLocalSolverType() == 200) { // SuiteSparse
 				double[] w = new double[sel.getBVector().getSize()];

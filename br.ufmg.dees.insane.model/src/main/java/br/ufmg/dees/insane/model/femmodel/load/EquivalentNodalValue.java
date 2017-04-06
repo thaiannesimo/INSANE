@@ -1122,7 +1122,7 @@ public abstract class EquivalentNodalValue {
     for (int j = 0; j < numberOfIterations; j++) {
       IMatrix tangent = shape.getDerivedShapeFunction(stepRST.toDoubleArray(), cn);
       tangent.mul(cn);
-      double detOfTangent = tangent.determinantLU();
+      double detOfTangent = tangent.determinantLu();
       if (Math.abs(detOfTangent) < 1.0e-8) {
         System.out.println("*** Warning @ getNaturalCoords(@Element # " + this.getElement().getLabel()
             + "): determinant of this matrix (" + tangent.getNumRow() + "x" + tangent.getNumCol() + ") = "

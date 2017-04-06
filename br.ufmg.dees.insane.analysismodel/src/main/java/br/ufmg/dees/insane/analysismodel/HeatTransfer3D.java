@@ -105,7 +105,7 @@ public class HeatTransfer3D extends HeatTransfer {
     cof.setElement(2, 1, m21);
     cof.setElement(2, 2, m22);
     cof.transpose();
-    double det = jac.determinantLU();
+    double det = jac.determinantLu();
     cof.scale(1 / det);
     return cof;
   }

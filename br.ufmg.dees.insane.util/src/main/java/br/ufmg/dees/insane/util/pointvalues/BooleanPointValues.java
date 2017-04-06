@@ -69,34 +69,35 @@ public class BooleanPointValues extends PointValues implements Serializable {
   }
 
   @Override
-  public ArrayList<Double> getDoublePointValue() {
-    return null;
-  }
-
-  @Override
-  public ArrayList<Integer> getIntPointValue() {
-    return null;
-  }
-
-  @Override
-  public ArrayList<Boolean> getBooleanPointValue() {
-    return this.booleanPointValue;
-  }
-
-  @Override
   public Boolean getPointValue(int i) {
     return this.booleanPointValue.get(i);
+  }
+  
+  @Override
+  public ArrayList<Double> getDoublePointValue() {
+    return null;
   }
 
   @Override
   public double getDoublePointValue(int i) {
     return 0;
   }
+  
+  @Override
+  public ArrayList<Integer> getIntPointValue() {
+    return null;
+  }
 
   @Override
   public int getIntPointValue(int i) {
     return 0;
   }
+  
+  @Override
+  public ArrayList<Boolean> getBooleanPointValue() {
+    return this.booleanPointValue;
+  }
+
 
   @Override
   public boolean getBooleanPointValue(int i) {
@@ -108,22 +109,23 @@ public class BooleanPointValues extends PointValues implements Serializable {
   }
 
   @Override
+  public void setPointValueAsDouble(int i, double d) {
+  }
+
+  
+  @Override
   public void setPointValueAsInt(ArrayList<Integer> ipv) {
   }
 
+  @Override
+  public void setPointValueAsInt(int i, int integer) {
+  }
+  
   @Override
   public void setPointValueAsBoolean(ArrayList<Boolean> bpv) {
     for (int i = 0; i < booleanPointValue.size(); i++) {
       this.booleanPointValue.set(i, bpv.get(i));
     }
-  }
-
-  @Override
-  public void setPointValueAsDouble(int i, double d) {
-  }
-
-  @Override
-  public void setPointValueAsInt(int i, int integer) {
   }
 
   @Override

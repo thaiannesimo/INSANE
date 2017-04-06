@@ -62,8 +62,8 @@ public class UCMMLFBiDissipativeModel extends UnifiedConstitutiveModel implement
     Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
     Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
     Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv);
-    Tensor delta = new Tensor(damageGrad.mijVECnkl(loadingGrad));
-    Tensor deltaL = new Tensor(hardSoft.nmDOTnmijkl(delta));
+    Tensor delta = new Tensor(damageGrad.mijvecnkl(loadingGrad));
+    Tensor deltaL = new Tensor(hardSoft.nmdotnmijkl(delta));
     tangentOperator = new Tensor(secantOperator.add2(deltaL));
     r = am.reduceToMatrix(tangentOperator);
     // IMatrix rt = new IMatrix(r);

@@ -252,12 +252,9 @@ public class SkylineMatrix extends IMatrix implements Serializable, Cloneable {
   }
 
   /**
-   * This method returns a full double[][] matrix corresponding to this matrix
-   * stored in skyline profile.
-   * 
+   * Returns a full double[][] matrix corresponding to this matrix stored in skyline profile.
    * @return a full squared matrix
    */
-  @Override
   public double[][] getMatrix() {
     int n = this.getNumRow();
     double[][] full = new double[n][n];
@@ -297,8 +294,18 @@ public class SkylineMatrix extends IMatrix implements Serializable, Cloneable {
    */
   public IVector ldltSolver(IVector y, int modex) {
     /* local variables */
-    int kn, kl, ku, kh, k, ic, klt, ki, nd, kk;
-    double b, c;
+    int kn;
+    int kl;
+    int ku;
+    int kh;
+    int k;
+    int ic;
+    int klt;
+    int ki;
+    int nd;
+    int kk;
+    double b;
+    double c;
 
     /* Matrix factorization */
     int[] maxa = this.height;

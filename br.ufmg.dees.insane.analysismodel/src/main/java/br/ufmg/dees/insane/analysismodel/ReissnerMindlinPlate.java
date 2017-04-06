@@ -323,7 +323,7 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
     jacobian.mul(dl, cN);
-    double detJ = jacobian.determinantLU();
+    double detJ = jacobian.determinantLu();
     return detJ;
   }
 
@@ -379,7 +379,7 @@ public class ReissnerMindlinPlate extends Plate implements Serializable {
     b.setElement(1, 0, ((-1) * (a.getElement(0, 1))));
     b.setElement(1, 1, a.getElement(0, 0));
     b.transpose();
-    b.setScale(1 / a.determinantLU());
+    b.setScale(1 / a.determinantLu());
     return (b);
   }
 

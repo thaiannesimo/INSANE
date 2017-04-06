@@ -277,8 +277,8 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
                                                    // Gradients method
             sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
     
-          } else if (this.GlobalSolverType == 4) { // Babuska Method
-            sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+          } else if (this.GlobalSolverType == 4) { // Babuska Method with PCCG
+            sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
     
           } else if (this.GlobalSolverType == 200) { // SuiteSparse
             double[] w = new double[sel.getBVector().getSize()];
@@ -422,8 +422,8 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
                                                   // Gradients method
             sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
     
-          } else if (this.LocalSolverType == 4) { // Babuska Method
-            sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+          } else if (this.LocalSolverType == 4) { // Babuska Method with PCCG
+            sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
     
           } else if (this.LocalSolverType == 200) { // SuiteSparse
             double[] w = new double[sel.getBVector().getSize()];

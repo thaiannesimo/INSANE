@@ -144,7 +144,7 @@ public class ContactPlaneSolid extends ContactAnalysisModel {
     dL.add(dl, 0, 0);
     jacobian.mul(dL, cN);
     jacobian.setElement(2, 2, 1);
-    double detJ = jacobian.determinantLU();
+    double detJ = jacobian.determinantLu();
     return detJ;
   }
 

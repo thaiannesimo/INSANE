@@ -69,6 +69,11 @@ public class IntPointValues extends PointValues implements Serializable {
   }
 
   @Override
+  public Integer getPointValue(int i) {
+    return this.intPointValue.get(i);
+  }
+  
+  @Override
   public ArrayList<Double> getDoublePointValue() {
     ArrayList<Double> aux = new ArrayList<Double>();
     for (int i = 0; i < intPointValue.size(); i++) {
@@ -78,28 +83,23 @@ public class IntPointValues extends PointValues implements Serializable {
   }
 
   @Override
+  public double getDoublePointValue(int i) {
+    return this.intPointValue.get(i);
+  }
+  
+  @Override
   public ArrayList<Integer> getIntPointValue() {
     return this.intPointValue;
   }
 
   @Override
-  public ArrayList<Boolean> getBooleanPointValue() {
-    return null;
-  }
-
-  @Override
-  public Integer getPointValue(int i) {
-    return this.intPointValue.get(i);
-  }
-
-  @Override
-  public double getDoublePointValue(int i) {
-    return this.intPointValue.get(i);
-  }
-
-  @Override
   public int getIntPointValue(int i) {
     return intPointValue.get(i);
+  }
+  
+  @Override
+  public ArrayList<Boolean> getBooleanPointValue() {
+    return null;
   }
 
   @Override
@@ -117,22 +117,22 @@ public class IntPointValues extends PointValues implements Serializable {
   }
 
   @Override
+  public void setPointValueAsDouble(int i, double d) {
+    this.intPointValue.set(i, (int) d);
+  }
+  
+  @Override
   public void setPointValueAsInt(ArrayList<Integer> ipv) {
     this.intPointValue = ipv;
   }
 
   @Override
-  public void setPointValueAsBoolean(ArrayList<Boolean> bpv) {
-  }
-
-  @Override
-  public void setPointValueAsDouble(int i, double d) {
-    this.intPointValue.set(i, (int) d);
-  }
-
-  @Override
   public void setPointValueAsInt(int i, int integer) {
     this.intPointValue.set(i, integer);
+  }
+  
+  @Override
+  public void setPointValueAsBoolean(ArrayList<Boolean> bpv) {
   }
 
   @Override

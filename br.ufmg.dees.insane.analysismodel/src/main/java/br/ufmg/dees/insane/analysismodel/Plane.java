@@ -104,7 +104,7 @@ public abstract class Plane extends AnalysisModel {
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(2, 2);
     jacobian.mul(dl, cN);
-    double detJ = jacobian.determinantLU();
+    double detJ = jacobian.determinantLu();
     return detJ;
   }
 
@@ -134,7 +134,7 @@ public abstract class Plane extends AnalysisModel {
     b.setElement(1, 0, -1.0 * a.getElement(0, 1));
     b.setElement(1, 1, a.getElement(0, 0));
     b.transpose();
-    b.setScale(1.0 / a.determinantLU());
+    b.setScale(1.0 / a.determinantLu());
     return b;
   }
 
