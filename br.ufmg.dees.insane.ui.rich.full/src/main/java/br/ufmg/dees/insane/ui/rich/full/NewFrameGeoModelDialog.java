@@ -65,7 +65,11 @@ public class NewFrameGeoModelDialog extends JDialog implements ActionListener {
   private static final long serialVersionUID = 1L;
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
-  private CmdButton btnNewFrameModel, btnFrame, btnBeam, btnTruss, btnGrid;
+  private CmdButton btnNewFrameModel;
+  private CmdButton btnFrame;
+  private CmdButton btnBeam;
+  private CmdButton btnTruss;
+  private CmdButton btnGrid;
   private JButton saveToButton;
   private JFileChooser fileChooser = new JFileChooser();
   private String modelPath;
@@ -75,7 +79,8 @@ public class NewFrameGeoModelDialog extends JDialog implements ActionListener {
   private ResourceBundle bundle;
   private int w;
   private int frameChs = 0;
-  private Command cmdNewFrameMdl, cmdBuildedMdls;
+  private Command cmdNewFrameMdl;
+  private Command cmdBuildedMdls;
   private final NewFrameGeoModelDialog dlg;
 
   /**
@@ -132,7 +137,6 @@ public class NewFrameGeoModelDialog extends JDialog implements ActionListener {
    * @return panelButtons
    */
   private JPanel getPanelButtons() {
-    Dimension dimButtons = new Dimension(250, 250);
 
     JPanel panelButtons = new JPanel();
     this.setDimensionComponent(panelButtons, new Dimension(w, 510));
@@ -141,6 +145,7 @@ public class NewFrameGeoModelDialog extends JDialog implements ActionListener {
     btnNewFrameModel = new CmdButton(bundle.getString("btnNew"));
     Icon imgNew = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     btnNewFrameModel.setIcon(imgNew);
+    Dimension dimButtons = new Dimension(250, 250);
     this.setDimensionComponent(btnNewFrameModel, dimButtons);
     btnNewFrameModel.removeListeners();
     btnNewFrameModel.setCommand(cmdNewFrameMdl);
@@ -268,6 +273,7 @@ public class NewFrameGeoModelDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns panel.
    * @return panel
    */
   private JPanel getSaveButtons() {
@@ -276,14 +282,12 @@ public class NewFrameGeoModelDialog extends JDialog implements ActionListener {
     this.setDimensionComponent(savePanel, new Dimension(w - 10, 75));
     savePanel.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Path"),
         BorderFactory.createEmptyBorder(1, 1, 1, 1)));
-    this.
-
-        saveToButton = new JButton();
+    this.saveToButton = new JButton();
     modelPathTextField = new JTextField();
-    Dimension dimButton = new Dimension(90, 23);
     saveToButton.setText(bundle.getString("btnNew"));
     saveToButton.setFont(new Font("Arial", Font.PLAIN, 12));
     savePanel.add(saveToButton);
+    Dimension dimButton = new Dimension(90, 23);
     this.setDimensionComponent(saveToButton, dimButton);
     saveToButton.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent event) {
@@ -333,7 +337,6 @@ public class NewFrameGeoModelDialog extends JDialog implements ActionListener {
     comp.setMaximumSize(dim);
   }
 
-  /** Method which executes the desired action to each command. */
   @Override
   public void actionPerformed(ActionEvent evt) {
     CommandHolder obj = (CommandHolder) evt.getSource();

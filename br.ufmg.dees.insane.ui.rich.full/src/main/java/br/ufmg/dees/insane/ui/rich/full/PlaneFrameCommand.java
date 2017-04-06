@@ -37,23 +37,22 @@ import java.io.File;
 import javax.swing.JFileChooser;
 
 /**
+ * PlaneFrameCommand class.
  * @author Samuel Silva Penna
- * 
  */
 public class PlaneFrameCommand implements Command {
 
   private InsaneInterface frame;
 
   /**
+   * Constructor.
    * @param parent the parent insane interface
    */
   public PlaneFrameCommand(InsaneInterface parent) {
     this.frame = parent;
   }
 
-  /**
-   * The execute method.
-   */
+  @Override
   public void execute() {
     JFileChooser fileChooser = new JFileChooser();
     fileChooser.setSelectedFile(new File("Model"));
