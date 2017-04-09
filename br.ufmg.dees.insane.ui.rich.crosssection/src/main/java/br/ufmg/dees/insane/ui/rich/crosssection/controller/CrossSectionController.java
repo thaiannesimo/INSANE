@@ -62,11 +62,11 @@ public class CrossSectionController extends Controller {
 
   private CrossSectionGeometricModel model;
 
-  private EdgesComposerCS edgesComposer;
+  private EdgesComposerCs edgesComposer;
 
-  private FacesComposerCS facesComposer;
+  private FacesComposerCs facesComposer;
 
-  private VertexComposerCS verticesComposer;
+  private VertexComposerCs verticesComposer;
 
   private CentroidComposer centroidComposer;
 
@@ -102,16 +102,16 @@ public class CrossSectionController extends Controller {
   public synchronized void init() {
     this.clearComposers();
 
-    facesComposer = new FacesComposerCS(view, model);
+    facesComposer = new FacesComposerCs(view, model);
     this.getComposers().add(facesComposer);
 
     ((FaceVisualizable) facesComposer.getVisualizable()).getColorBodyList().put("colorCrossSection",
         ((FaceVisualizable) facesComposer.getVisualizable()).getColor());
 
-    edgesComposer = new EdgesComposerCS(view, model);
+    edgesComposer = new EdgesComposerCs(view, model);
     this.getComposers().add(edgesComposer);
 
-    verticesComposer = new VertexComposerCS(view, model);
+    verticesComposer = new VertexComposerCs(view, model);
     this.getComposers().add(verticesComposer);
 
     centroidComposer = new CentroidComposer(view, model);
@@ -330,42 +330,42 @@ public class CrossSectionController extends Controller {
   /**
    * @return the edgesComposer
    */
-  public EdgesComposerCS getEdgesComposer() {
+  public EdgesComposerCs getEdgesComposer() {
     return edgesComposer;
   }
 
   /**
    * @param edgesComposer the edgesComposer to set
    */
-  public void setEdgesComposer(EdgesComposerCS edgesComposer) {
+  public void setEdgesComposer(EdgesComposerCs edgesComposer) {
     this.edgesComposer = edgesComposer;
   }
 
   /**
    * @return the facesComposer
    */
-  public FacesComposerCS getFacesComposer() {
+  public FacesComposerCs getFacesComposer() {
     return facesComposer;
   }
 
   /**
    * @param facesComposer the facesComposer to set
    */
-  public void setFacesComposer(FacesComposerCS facesComposer) {
+  public void setFacesComposer(FacesComposerCs facesComposer) {
     this.facesComposer = facesComposer;
   }
 
   /**
    * @return the verticesComposer
    */
-  public VertexComposerCS getVertexComposer() {
+  public VertexComposerCs getVertexComposer() {
     return verticesComposer;
   }
 
   /**
    * @param verticesComposer the verticesComposer to set
    */
-  public void setVertexComposer(VertexComposerCS verticesComposer) {
+  public void setVertexComposer(VertexComposerCs verticesComposer) {
     this.verticesComposer = verticesComposer;
   }
 

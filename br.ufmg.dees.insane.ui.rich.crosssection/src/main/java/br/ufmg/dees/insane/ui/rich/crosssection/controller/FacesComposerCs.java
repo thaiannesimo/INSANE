@@ -66,7 +66,7 @@ import java.util.LinkedList;
  * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
  * @since 01 Jan 2009
  */
-public class FacesComposerCS implements Composable {
+public class FacesComposerCs implements Composable {
 
   private CrossSectionGeometricModel crossSection;
   private DrawingArea da;
@@ -89,7 +89,7 @@ public class FacesComposerCS implements Composable {
    * @param view the view
    * @param crossSection the cross section
    */
-  public FacesComposerCS(CrossSectionView view, CrossSectionGeometricModel crossSection) {
+  public FacesComposerCs(CrossSectionView view, CrossSectionGeometricModel crossSection) {
     this.view = view;
     this.faceVisualizable = ((CrossSectionViewState) view.getViewState()).getFaceVisualizable();
     this.da = (DrawingArea) ((CrossSectionView) this.view).getDrawingArea();

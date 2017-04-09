@@ -57,7 +57,7 @@ import java.util.LinkedList;
  * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
  * @since 10 Jan 2009
  */
-public class EdgesComposerCS implements Composable {
+public class EdgesComposerCs implements Composable {
 
   private CrossSectionGeometricModel crossSection;
   private DrawingArea da;
@@ -73,7 +73,7 @@ public class EdgesComposerCS implements Composable {
    * @param view the view
    * @param crossSection the model
    */
-  public EdgesComposerCS(CrossSectionView view, CrossSectionGeometricModel crossSection) {
+  public EdgesComposerCs(CrossSectionView view, CrossSectionGeometricModel crossSection) {
     this.view = view;
     this.visualizable = ((CrossSectionViewState) view.getViewState()).getEdgeVisualizable();
     this.da = (DrawingArea) ((CrossSectionView) this.view).getDrawingArea();

@@ -54,7 +54,7 @@ import java.util.Locale;
  * @author Vilela, Carlos & Cordeiro, Debora
  * @since 17 out 2008
  */
-public class VertexComposerCS implements Composable {
+public class VertexComposerCs implements Composable {
 
   private CrossSectionGeometricModel crossSection;
   private DrawingArea da;
@@ -74,7 +74,7 @@ public class VertexComposerCS implements Composable {
    * @param view the view
    * @param crossSection the crossSection
    */
-  public VertexComposerCS(IView view, CrossSectionGeometricModel crossSection) {
+  public VertexComposerCs(IView view, CrossSectionGeometricModel crossSection) {
     this.view = view;
     this.vertexVisualizable = ((CrossSectionViewState) view.getViewState()).getVertexVisualizable();
     this.da = (DrawingArea) ((IView) this.view).getDrawingArea();
