@@ -177,8 +177,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
       this.setStepNumber((int) this.stepNumber);
 
       System.out.println("\n---------------------------------------------------------------");
-      System.out.println("----------------         Step number " + String.format("%02d", (int) this.stepNumber)
-          + "        ----------------");
+      System.out.println("----------------         Step number " + String.format("%02d", (int) this.stepNumber) + "        ----------------");
       System.out.println("---------------------------------------------------------------");
 
       // scale for crack propagation multiple steps

@@ -3403,7 +3403,7 @@ public class LEFMcrackGrowthByGfem {
     double KIII = 0;
     double Kc = this.model.getMaterialsList().get(0).getMaterialValues("FRACTURE_TOUGHNESS");
     //The change in direction angle is limited to the following variable.
-    double deltaThetaLimit = Math.toRadians(20);
+    double deltaThetaLimit = Math.toRadians(10);
   
     String pointName = "";
     if (firstOrLastPoint == 1) {
@@ -3467,7 +3467,7 @@ public class LEFMcrackGrowthByGfem {
         System.out.println("modeI SIF of the " + pointName + " is " + KI);
         System.out.println("modeII SIF of the " + pointName + " is " + KII);
         
-        if ((Math.pow(KI, 2) + Math.pow(KII, 2)) >= Math.pow(Kc, 2)) {
+        if ((Math.pow(KI, 2) + Math.pow(KII, 2)) >= Math.pow(Kc, 2) && KII != 0.0) {
           canPropagate = 1;
           
           double ratio = KII / KI;
@@ -3557,12 +3557,12 @@ public class LEFMcrackGrowthByGfem {
           } else if (firstOrLastPoint == 2) {
             elem.add(this.lastElement);
           }
-          stressMeth = new stressMethod(point, theta0, elem, model, 0.15, 0.75);
+          stressMeth = new stressMethod(point, theta0, elem, model, 0.2, 0.85);
           double KI_SM = stressMeth.getKiPlate();
           double KII_SM = stressMeth.getKiiPlate();
           System.out.println("modeI SIF of the " + pointName + " is, stress method: " + KI_SM);
           System.out.println("modeII SIF of the " + pointName + " is, stress method: " + KII_SM);
-//          if ((Math.pow(KI_SM, 2) + Math.pow(KII_SM, 2)) >= Math.pow(Kc, 2)) {
+          if ((Math.pow(KI_SM, 2) + Math.pow(KII_SM, 2)) >= Math.pow(Kc, 2)) {
 //            canPropagate = 1;
             ratio = KII_SM / KI_SM;
             A = -2.0 * (ratio); 
@@ -3618,6 +3618,7 @@ public class LEFMcrackGrowthByGfem {
               }
             }
             System.out.println("Theta of the " + pointName + " is, stress method: " + Math.toDegrees(theta));
+          }
             
             CrackPropagationData.add(canPropagate);
             CrackPropagationData.add(theta);
@@ -3633,13 +3634,13 @@ public class LEFMcrackGrowthByGfem {
         KI = interacIntegral.getInteractionIntegralPlate().get(0);
         KIII = interacIntegral.getInteractionIntegralPlate().get(2);
         
-      System.out.println("modeI SIF of the " + pointName + " is " + KI);
-      System.out.println("modeIII SIF of the " + pointName + " is " + KIII);
+        System.out.println("modeI SIF of the " + pointName + " is " + KI);
+        System.out.println("modeIII SIF of the " + pointName + " is " + KIII);
         
-        if ((Math.pow(KI, 2) + Math.pow(KIII, 2)) >= Math.pow(Kc, 2)) {
+        if ((Math.pow(KI, 2) + Math.pow(KIII, 2)) >= Math.pow(Kc, 2) && KIII != 0.0) {
           canPropagate = 1;
           
-          double ratio = KII / KI;
+          double ratio = KIII / KI;
           double A = -2.0 * (ratio);
           double B = 0;
 //          if (KII > 0) {
@@ -3656,7 +3657,7 @@ public class LEFMcrackGrowthByGfem {
             theta = value * (2 * Math.PI);
           }
           
-          double ratio_1 = KI / KII;
+          double ratio_1 = KI / KIII;
           double B_1 = 0;
           if (KII > 0) {
             B_1 = 0.25 * (ratio_1 - Math.sqrt(ratio_1 * ratio_1 + 8));
@@ -3718,6 +3719,7 @@ public class LEFMcrackGrowthByGfem {
           
           CrackPropagationData.add(canPropagate);
           CrackPropagationData.add(theta);
+          
         } else {
           CrackPropagationData.add(canPropagate);
           theta = theta0;
