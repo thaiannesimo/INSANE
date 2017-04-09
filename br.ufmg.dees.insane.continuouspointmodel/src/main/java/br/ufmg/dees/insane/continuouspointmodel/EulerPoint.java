@@ -97,14 +97,14 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
   @Override
   public String[] getInternalVariablesLabels() {
     // EPSILONxx, GAMAxy, GAMAxz
-    String[] dLabels = { "\u03b5xx", "\u03b3xy", "\u03b3xz" };
+    String[] dLabels = { "εxx", "γxy", "γxz" };
     return dLabels;
   }
 
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAxx, TAUxy, TAUxz
-    String[] tLabels = { "\u03c3xx", "\u03c4xy", "\u03c4xz" };
+    String[] tLabels = { "σxx", "τxy", "τxz" };
     return tLabels;
   }
 

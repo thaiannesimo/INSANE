@@ -70,6 +70,7 @@ public class EdgesComposerCs implements Composable {
   private GLUT glut = new GLUT();
 
   /**
+   * Constructor.
    * @param view the view
    * @param crossSection the model
    */
@@ -326,6 +327,7 @@ public class EdgesComposerCs implements Composable {
   }
 
   /**
+   * Returns the crossSection.
    * @return the crossSection
    */
   public CrossSectionGeometricModel getCrossSection() {
@@ -333,6 +335,7 @@ public class EdgesComposerCs implements Composable {
   }
 
   /**
+   * Sets the crossSection.
    * @param crossSection the crossSection to set
    */
   public void setCrossSection(CrossSectionGeometricModel crossSection) {

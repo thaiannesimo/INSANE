@@ -43,6 +43,7 @@ public class MeshGeneratingCommand implements Command {
   private InternalInterface parent;
 
   /**
+   * Constructor.
    * @param parent the Internal Interface
    */
   public MeshGeneratingCommand(InternalInterface parent) {

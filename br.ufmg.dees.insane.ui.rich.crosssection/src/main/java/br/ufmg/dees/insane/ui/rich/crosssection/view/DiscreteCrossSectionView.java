@@ -36,9 +36,7 @@ import com.jogamp.opengl.GLProfile;
 
 /**
  * The view.
- * 
  * @author Debora Cordeiro
- *
  */
 public class DiscreteCrossSectionView extends IView {
 
@@ -46,15 +44,13 @@ public class DiscreteCrossSectionView extends IView {
 
   /**
    * The constructor of this class.
-   * 
    * @param parent the interface
    */
   public DiscreteCrossSectionView(InternalInterfaceDiscreteCrossSection parent) {
     this.parent = parent;
     super.setViewState(new DiscreteCrossSectionViewState());
 
-    // Get the default OpenGL profile, reflecting the best for your running
-    // platform
+    // Get the default OpenGL profile, reflecting the best for your running platform
     GLProfile glp = GLProfile.getDefault();
     // Specifies a set of OpenGL capabilities, based on your profile.
     GLCapabilities caps = new GLCapabilities(glp);
@@ -71,6 +67,7 @@ public class DiscreteCrossSectionView extends IView {
   }
 
   /**
+   * Returns the parent.
    * @return the parent
    */
   public InternalInterfaceDiscreteCrossSection getParent() {
@@ -78,6 +75,7 @@ public class DiscreteCrossSectionView extends IView {
   }
 
   /**
+   * Set coords.
    * @param x coord x
    * @param y coord y
    * @param z coord z

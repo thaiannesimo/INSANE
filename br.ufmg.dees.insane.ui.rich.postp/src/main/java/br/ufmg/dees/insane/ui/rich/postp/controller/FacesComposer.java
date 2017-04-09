@@ -464,6 +464,11 @@ public class FacesComposer implements Composable {
   }
 
   @Override
+  public void select(Point p) {
+    // TODO Auto-generated method stub
+  }
+  
+  @Override
   public void selectAll() {
     ListIterator<Face> fcs = modelFemMesh.getFacesList().listIterator();
     while (fcs.hasNext()) {
@@ -539,11 +544,6 @@ public class FacesComposer implements Composable {
 
   @Override
   public void deSelectAll() {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(Point p) {
     // TODO Auto-generated method stub
   }
 

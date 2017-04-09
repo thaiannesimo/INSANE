@@ -186,6 +186,7 @@ public class MaterialPointComposer implements Composable {
   }
 
   /**
+   * Returns the model.
    * @return the model
    */
   public DiscreteCrossSectionModel getModel() {
@@ -193,6 +194,7 @@ public class MaterialPointComposer implements Composable {
   }
 
   /**
+   * Sets the model.
    * @param model the model to set
    */
   public void setModel(DiscreteCrossSectionModel model) {
@@ -213,7 +215,6 @@ public class MaterialPointComposer implements Composable {
 
   /**
    * Sets the crossSection's data structure.
-   * 
    * @param dataStructure the {@link HalfEdgeDataStructure}
    */
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
@@ -222,7 +223,6 @@ public class MaterialPointComposer implements Composable {
 
   /**
    * Gets the crossSection's data structure.
-   * 
    * @return this.crossSection.getDataStructure()
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -230,6 +230,7 @@ public class MaterialPointComposer implements Composable {
   }
 
   /**
+   * Returns the view.
    * @return the view
    */
   public IView getView() {
@@ -237,6 +238,7 @@ public class MaterialPointComposer implements Composable {
   }
 
   /**
+   * Sets the view.
    * @param view the view to set
    */
   public void setView(IView view) {

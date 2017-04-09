@@ -66,8 +66,6 @@ public class VertexComposerCs implements Composable {
   private GLUT glut = new GLUT();
   public static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
 
-  // ****************************************************************************
-
   /**
    * This is the default constructor.
    * 
@@ -82,8 +80,6 @@ public class VertexComposerCs implements Composable {
     this.crossSection = crossSection;
     vertexVisualizable.setSelectable(true);
   }
-
-  // ****************************************************************************
 
   @Override
   public void compose() {
@@ -100,23 +96,17 @@ public class VertexComposerCs implements Composable {
     }
   }
 
-  // ****************************************************************************
-
   @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  // ****************************************************************************
-
   @Override
   public String getLabel() {
 
     return VERTEX_COMPOSER;
   }
-
-  // ****************************************************************************
 
   @Override
   public void select(Point p) {
@@ -159,8 +149,6 @@ public class VertexComposerCs implements Composable {
     da.recompose();
 
   }
-
-  // ****************************************************************************
 
   @Override
   public void display(GLAutoDrawable drawable) {
@@ -222,43 +210,29 @@ public class VertexComposerCs implements Composable {
 
   }
 
-  // ****************************************************************************
-
   @Override
   public boolean isOn() {
     return true;
   }
 
-  // ****************************************************************************
-
   @Override
   public void setIsOn(boolean arg0) {
     // TODO Auto-generated method stub
-
   }
-
-  // ****************************************************************************
 
   public void unSelectAll() {
     // TODO Auto-generated method stub
-
   }
-
-  // ****************************************************************************
 
   @Override
   public Visualizable getVisualizable() {
     return vertexVisualizable;
   }
 
-  // ****************************************************************************
-
   @Override
   public void setVisualizable(Visualizable arg0) {
 
   }
-
-  // ****************************************************************************
 
   @Override
   public void deSelectAll() {
@@ -266,11 +240,8 @@ public class VertexComposerCs implements Composable {
     da.recompose();
   }
 
-  // ****************************************************************************
-
   /**
    * Return the vertexList.
-   * 
    * @return the vertexList
    */
   public ArrayList<PointDraw> getVertexList() {
@@ -278,6 +249,7 @@ public class VertexComposerCs implements Composable {
   }
 
   /**
+   * Returns the crossSection.
    * @return the crossSection
    */
   public CrossSectionGeometricModel getCrossSection() {
@@ -285,6 +257,7 @@ public class VertexComposerCs implements Composable {
   }
 
   /**
+   * Sets the crossSection.
    * @param crossSection the crossSection to set
    */
   public void setCrossSection(CrossSectionGeometricModel crossSection) {
@@ -299,7 +272,6 @@ public class VertexComposerCs implements Composable {
 
   /**
    * Sets the crossSection's data structure.
-   * 
    * @param dataStructure the {@link HalfEdgeDataStructure}
    */
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
@@ -309,7 +281,6 @@ public class VertexComposerCs implements Composable {
 
   /**
    * Gets the crossSection's data structure.
-   * 
    * @return this.crossSection.getDataStructure()
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -317,6 +288,7 @@ public class VertexComposerCs implements Composable {
   }
 
   /**
+   * Sets VertexList.
    * @param vertexList the vertexList to set
    */
   public void setVertexList(ArrayList<PointDraw> vertexList) {
