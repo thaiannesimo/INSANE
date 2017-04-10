@@ -1352,9 +1352,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
             .get(super.getDiscontinuitiesKeys().get(i))).get(1).getCoords();
         String label = super.getDiscontinuitiesKeys().get(i);
 
-        if (((GFemModel) model).getDiscontinuityType().equals("DiscontinuityByGFEM")) {
+        if (((GFemModel) model).getDiscontinuityType().equals("DiscontinuityByGfem")) {
           ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
-        } else if (((GFemModel) model).getDiscontinuityType().equals("crackGrowthByGFEM")) {
+        } else if (((GFemModel) model).getDiscontinuityType().equals("CrackGrowthByGfem")) {
           ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
         }
 

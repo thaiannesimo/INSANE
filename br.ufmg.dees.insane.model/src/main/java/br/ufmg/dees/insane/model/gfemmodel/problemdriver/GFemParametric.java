@@ -808,10 +808,10 @@ public class GFemParametric extends SolidMech {
     for (int i = 0; i < keys.size(); i++) {
       IPoint3d pIni = null;
       IPoint3d pFin = null;
-      if (((GFemElement) e).getDiscontinuityType().equals("DiscontinuityByGFEM")) {
+      if (((GFemElement) e).getDiscontinuityType().equals("DiscontinuityByGfem")) {
         pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
         pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
-      } else if (((GFemElement) e).getDiscontinuityType().equals("crackgrowthByGFEM")) {
+      } else if (((GFemElement) e).getDiscontinuityType().equals("CrackgrowthByGfem")) {
         pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + CrackGrowthByGfem.ELM_FIRST_POINT);
         pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + CrackGrowthByGfem.ELM_SECOND_POINT);
       }

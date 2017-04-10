@@ -1366,10 +1366,10 @@ public class GFemElement extends ParametricElement {
     IVector globalDisplacements = n.mul(crackDOFs);
     IPoint3d pIni = null;
     IPoint3d pFin = null;
-    if (discontinuityType.equals("DiscontinuityByGFEM")) {
+    if (discontinuityType.equals("DiscontinuityByGfem")) {
       pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
       pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
-    } else if (discontinuityType.equals("crackgrowthByGFEM")) {
+    } else if (discontinuityType.equals("CrackgrowthByGfem")) {
       pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + CrackGrowthByGfem.ELM_FIRST_POINT);
       pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + CrackGrowthByGfem.ELM_SECOND_POINT);
     }

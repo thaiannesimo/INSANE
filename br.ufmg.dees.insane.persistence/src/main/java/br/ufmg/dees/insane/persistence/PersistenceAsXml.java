@@ -453,9 +453,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private boolean inputData = false;
 
   /** Define the DiscontinuityType. */
-  String DiscontinuityType = "";
+  String DiscontinuityType = "DiscontinuityByGfem"; //Kelson
   GFemElement element;
-  /** Required parameters for crackEnrichment class for crackGrowthByGFEM. */
+  /** Required parameters for crackEnrichment class for CrackGrowthByGfem. */
   private double qCrack;
   private double theta0;
   private double lambda;
@@ -7444,8 +7444,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         while (discontinuityListIter.hasNext()) {
           OMElement discontinuityNode = discontinuityListIter.next();
           if (!(discontinuityNode == null) && (discontinuityNode.getLocalName().trim().equals("Discontinuity"))) {
-            if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("DiscontinuityByGFEM")
-                || discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("crackGrowthByGFEM")) {
+            if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("DiscontinuityByGfem")
+                || discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackGrowthByGfem")) {
               DiscontinuityType = discontinuityNode.getAttributeValue(new QName(null, "class")).trim();
               String label = "";
               IPoint3d firstPoint = null;
@@ -7480,12 +7480,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
               } // end of Read "<SecondPoint ...>"
 
-              if (DiscontinuityType.equals("DiscontinuityByGFEM")) {
+              if (DiscontinuityType.equals("DiscontinuityByGfem")) {
                 ((GFemModel) model).getDiscontinuities()
                     .add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
                 ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
                 ((GFemElement) this.element).setDiscontinuityType(DiscontinuityType);
-              } else if (DiscontinuityType.equals("crackGrowthByGFEM")) {
+              } else if (DiscontinuityType.equals("CrackGrowthByGfem")) {
                 ((GFemModel) model).getDiscontinuities1().add(new CrackGrowthByGfem(firstPoint, secondPoint, label,
                     model, this.qCrack, this.lambda, this.theta0));
                 ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
@@ -10492,7 +10492,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fsym.setDecimalSeparator('.');
       fmt.setDecimalFormatSymbols(fsym);
 
-      if (DiscontinuityType.equals("DiscontinuityByGFEM")) {
+      if (DiscontinuityType.equals("DiscontinuityByGfem")) {
         // All the objects which will be serializes are referenced here
         DiscontinuityByGfem discontinuity;
 
@@ -10537,7 +10537,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
 
         } // End of creating elements "Discontinuity"
-      } else if (DiscontinuityType.equals("crackGrowthByGFEM")) {
+      } else if (DiscontinuityType.equals("CrackGrowthByGfem")) {
         // All the objects which will be serializes are referenced here
         CrackGrowthByGfem discontinuity;
 
@@ -10603,7 +10603,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fsym.setDecimalSeparator('.');
       fmt.setDecimalFormatSymbols(fsym);
 
-      if (DiscontinuityType.equals("DiscontinuityByGFEM")) {
+      if (DiscontinuityType.equals("DiscontinuityByGfem")) {
         // All the objects which will be serializes are referenced here
         DiscontinuityByGfem discontinuity;
 
@@ -10665,7 +10665,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
 
         } // End of creating elements "Discontinuity"
-      } else if (DiscontinuityType.equals("crackGrowthByGFEM")) {
+      } else if (DiscontinuityType.equals("CrackGrowthByGfem")) {
         // All the objects which will be serializes are referenced here
         CrackGrowthByGfem discontinuity;
 
@@ -10814,8 +10814,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           StringPointValues spvDOFLabels = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
           positionsOfInterest.clear();
           for (int i = 0; i < spvDOFLabels.getSize(); i++) {
-            if (!spvDOFLabels.getPointValue(i).contains("DiscontinuityByGFEM")
-                || !spvDOFLabels.getPointValue(i).contains("crackGrowthByGFEM")) {
+            if (!spvDOFLabels.getPointValue(i).contains("DiscontinuityByGfem")
+                || !spvDOFLabels.getPointValue(i).contains("CrackGrowthByGfem")) {
               positionsOfInterest.add(i);
             }
           }
@@ -13550,8 +13550,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   StringPointValues spvDOFLabels = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
                   positionsOfInterest.clear();
                   for (int i = 0; i < spvDOFLabels.getSize(); i++) {
-                    if (!spvDOFLabels.getPointValue(i).contains("DiscontinuityByGFEM")
-                        || !spvDOFLabels.getPointValue(i).contains("crackGrowthByGFEM")) {
+                    if (!spvDOFLabels.getPointValue(i).contains("DiscontinuityByGfem")
+                        || !spvDOFLabels.getPointValue(i).contains("CrackGrowthByGfem")) {
                       positionsOfInterest.add(i);
                     }
                   }
