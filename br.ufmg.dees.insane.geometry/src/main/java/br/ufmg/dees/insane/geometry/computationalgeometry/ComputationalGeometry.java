@@ -1118,8 +1118,9 @@ public final class ComputationalGeometry {
   }
   
   /**
-   * Returns the bounding box of a polygon (hence for 2D analysis), i.e., 
-   * the minimum and maximum X and Y coordinates of the polygon. 
+   * Returns the bounding box of a polygon , i.e., the minimum and maximum X 
+   * and Y coordinates of the polygon. 2D Only.
+   * 
    * (Sorts the vertices by X and Y coords. and returns the extremes of the list)
    * 
    * @param polygon List containing the boundary vertices of a polygon.
@@ -1153,6 +1154,7 @@ public final class ComputationalGeometry {
   /**
    * Returns true if the given point is inside the boundary of the
    * given polygon. 
+   * 
    * Identical to isPointInPolygon(), but this method receive
    * a list of Vertex's, instead of IPoint3d's. 
    * 
@@ -1200,38 +1202,73 @@ public final class ComputationalGeometry {
     return oddNodes;
   }
   
-  public static boolean intersects2(IPoint3d initialPoint1, IPoint3d finalPoint1, IPoint3d initialPoint2, IPoint3d finalPoint2) {
-   
-    return true;
+  /**
+   * Tests if the line segment from (initialPoint1) to (finalPoint1) intersects
+   * the line segment from (initialPoint2) to (finalPoint2). 2D Only.
+   * 
+   * <p>ADAPTED FROM: Achin Kumar 
+   * 
+   * <p>http://vinsol.com/blog/2016/08/04/ray-casting-algorithm/
+   * 
+   * <p>https://github.com/Infernus666/RayCast-android 
+   * 
+   * @param initialPoint1
+   *            the coordinates of the beginning of the first
+   *            specified line segment
+   * @param finalPoint1
+   *            the coordinates of the end of the first specified
+   *            line segment
+   * @param initialPoint2
+   *            the coordinates of the beginning of the second
+   *            specified line segment
+   * @param finalPoint2
+   *            the coordinates of the end of the second specified
+   *            line segment
+   * @return <code>true</code> if the first specified line segment and the
+   *         second specified line segment intersect each other;
+   *         <code>false</code> otherwise.
+   */
+  public static boolean intersects2(IPoint3d initialPoint1, IPoint3d finalPoint1, 
+      IPoint3d initialPoint2, IPoint3d finalPoint2) {
+    int checkLine1AndInitPoint2 = getRelativePosition(initialPoint1, finalPoint1, initialPoint2);
+    int checkLine1AndFinalPoint2 = getRelativePosition(initialPoint1, finalPoint1, finalPoint2);
+    int checkLine2AndInitPoint1 = getRelativePosition(initialPoint2, finalPoint2, initialPoint1);
+    int checkLine2AndFinalPoint1 = getRelativePosition(initialPoint2, finalPoint2, finalPoint1);
+    boolean intersect = ((checkLine1AndInitPoint2 * checkLine1AndFinalPoint2) <= 0) 
+        && ((checkLine2AndInitPoint1 * checkLine2AndFinalPoint1 <= 0));
+    
+    return intersect;
   }
   
   /**
-   * Returns an indicator of where the specified point (PX,&nbsp;PY) lies with
-   * respect to the line segment from (X1,&nbsp;Y1) to (X2,&nbsp;Y2). The
+   * Returns an indicator of where the specified point (PX,PY) lies with
+   * respect to the line segment from (X1,Y1) to (X2,Y2). The
    * return value can be either 1, -1, or 0 and indicates in which direction
-   * the specified line must pivot around its first endpoint, (X1,&nbsp;Y1),
-   * in order to point at the specified point (PX,&nbsp;PY).
-   * <p>
-   * A return value of 1 indicates that the line segment must turn in the
+   * the specified line must pivot around its first endpoint, (X1,Y1),
+   * in order to point at the specified point (PX,PY). 2D Only.
+   * 
+   * <p>A return value of 1 indicates that the line segment must turn in the
    * direction that takes the positive X axis towards the negative Y axis. In
    * the default coordinate system used by Java 2D, this direction is
    * counterclockwise.
-   * <p>
-   * A return value of -1 indicates that the line segment must turn in the
+   * 
+   * <p>A return value of -1 indicates that the line segment must turn in the
    * direction that takes the positive X axis towards the positive Y axis. In
    * the default coordinate system, this direction is clockwise.
-   * <p>
-   * A return value of 0 indicates that the point lies exactly on the line
+   *
+   * <p>A return value of 0 indicates that the point lies exactly on the line
    * segment. Note that an indicator value of 0 is rare and not useful for
    * determining colinearity because of floating point rounding issues.
-   * <p>
-   * If the point is colinear with the line segment, but not between the
+   *
+   * <p>If the point is colinear with the line segment, but not between the
    * endpoints, then the value will be -1 if the point lies
-   * "beyond (X1,&nbsp;Y1)" or 1 if the point lies "beyond (X2,&nbsp;Y2)".
-   * <p>
-   * ADAPTED FROM: Achin Kumar <p>
-   * http://vinsol.com/blog/2016/08/04/ray-casting-algorithm/<p>
-   * https://github.com/Infernus666/RayCast-android 
+   * "beyond (X1,Y1)" or 1 if the point lies "beyond (X2,Y2)".
+   * 
+   * <p>ADAPTED FROM: Achin Kumar 
+   * 
+   * <p>http://vinsol.com/blog/2016/08/04/ray-casting-algorithm/
+   * 
+   * <p>https://github.com/Infernus666/RayCast-android 
    * 
    * @param linePoint1
    *            the coordinates of the beginning of the specified
@@ -1285,11 +1322,40 @@ public final class ComputationalGeometry {
     return (check < 0) ? -1 : ((check > 0) ? 1 : 0);
   }
   
+  /**
+   * Assuming that the passed edges form a closed polygon, this method
+   * tells whether the given point lies inside or outside the polygon
+   * using the Ray Casting Method. 2D only.
+   * 
+   * <p>ADAPTED FROM: Achin Kumar 
+   * 
+   * <p>http://vinsol.com/blog/2016/08/04/ray-casting-algorithm/
+   * 
+   * <p>https://github.com/Infernus666/RayCast-android 
+   *
+   * @param polygon List with the polygon edges.
+   * @param point The point which one would like to check
+   * @return <code>true</code> if the point is inside the polygon.
+   *         <code>false</code> otherwise.
+   */
   public static boolean isPointInPolygonByRayCast(ArrayList<Edge> polygon, IPoint3d point) {
+    IPoint3d pointInInfinity = new IPoint3d(Double.MAX_VALUE, point.getY());
+    int intersectionCount = 0;
+        
+    for (Edge edge : polygon) {
+      IPoint3d initialPoint1 = edge.getVStart().getCoords();
+      IPoint3d finalPoint1 = edge.getVEnd().getCoords();
+      
+      if (intersects2(initialPoint1, finalPoint1, point, pointInInfinity)) {
+        intersectionCount++;   
+      }
+    }
     
-    return true;
+    System.out.println("Intersections: " + intersectionCount);
+    
+    // If intersectionCount is even the point is outside the polygon; 
+    // if it is odd, the point lies inside the polygon.
+    return (intersectionCount % 2 != 0);    
   }
-  
-  
-    
+     
 } // end of this class
