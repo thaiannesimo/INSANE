@@ -1658,7 +1658,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
     LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
     heList = dataStructure.getHalfEdgesToFace(eList);
 
-    if (dataStructure.verifyFaceHE(heList)) {
+    if (dataStructure.verifyFaceHe(heList)) {
       ConstructFace opMF = new ConstructFace(dataStructure);
       opMF.addFace(heList);
       controller.setModel(dataStructure);
