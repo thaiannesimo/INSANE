@@ -1055,8 +1055,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         text = xmlElement.getText().trim();
         if (solution instanceof EquilibriumPath) {
           ((EquilibriumPath) solution).setNumMaxSteps(Integer.parseInt(text));
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setNumMaxSteps(Integer.parseInt(text));
         } else if (solution instanceof GlobalLocal) {
           ((GlobalLocalQuasiStatic) solution).setNumMaxSteps(Integer.parseInt(text));
         }
@@ -1112,7 +1110,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalLocalIterations"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
+        if (solution instanceof GlobalLocal) {
         ((GlobalLocal) solution).setGlobalLocalIterations(Integer.parseInt(text));
+        }
       }
 
       // Read "<GlobalEnrichedNodes ...>"
@@ -1334,7 +1334,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         toleranceControl = new ToleranceControl();
         if (solution instanceof StaticEquilibriumPath) {
           toleranceControl.setCurrentTolerance(((StaticEquilibriumPath) solution).getStep().getTolerance());
-        } else if (solution instanceof GlobalLocalNonLinear) {
+        }  else if (solution instanceof GlobalLocalNonLinear) {
           toleranceControl.setCurrentTolerance(((GlobalLocalNonLinear) solution).getStep().getTolerance());
         }
         toleranceControl.setControled(true);
@@ -1537,6 +1537,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
         
         ((GlobalLocalNonLinear) solution).setStepLocal(step);
+        
       } // end of reading step
 
       // Read "<ToleranceControl ...>"
@@ -8366,6 +8367,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
       }
       //
+      
 
       if (solution instanceof InfluenceLine) {
         // Creating element "Increment"
@@ -8514,6 +8516,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         elmFinalLoadFactor.addChild(
             fac.createOMText(String.valueOf((((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal()))));
         elmSolution.addChild(elmFinalLoadFactor);
+
 
       } else if (solution instanceof DynamicEquilibriumPath) {
         // Creating element "StepStartTime"
@@ -12759,6 +12762,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * This Method fill a xml file with nodes output data.
    */
   // @SuppressWarnings("unchecked")
+  @SuppressWarnings("unchecked")
   public void fillFileFromElementsOutputData() {
     try {
       // Creating formator
@@ -13454,48 +13458,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         0.0);
                   }
                 }
-              } else if (this.getSolution() instanceof GlobalLocalNonLinear) {
-                // if (model instanceof GFemModel || model instanceof MfreeModel
-                // || model instanceof BemModel) {
-                if (model instanceof GFemModel) {
-                  int nRows;
-                  if (elm instanceof CompositeElement) {
-                    nRows = ((CompositeAnalysisModel) elm.getAnalysisModel()).getParentAnalysisModel()
-                        .getNumberOfInternalVariables();
-                  } else {
-                    nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
-                  }
-                  int nCols = elm.getDegenerations().size();
-                  intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
-                  intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
-                }
-                if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables()
-                    .containsKey(Degeneration.DAMAGE_VALUES)) {
-                  int nRows = ((IVector) elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables()
-                      .get(Degeneration.DAMAGE_VALUES)).getSize();
-                  if (model instanceof BemModel && (elm instanceof BemConstantElement)) {
-                    int nCols = ((BemConstantElement) elm).getGeometricIncidences().size();
-                    intDamageVar = ((BemConstantElement) elm).getExtrapolatedVerticesValues(Degeneration.DAMAGE_VALUES,
-                        nRows, nCols, true, 1.0, 0.0);
-                  } else {
-                    int nCols = elm.getDegenerations().size();
-                    intDamageVar = elm.getExtrapolatedValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0);
-                  }
-                }
-
-                if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables()
-                    .containsKey(Degeneration.CONSTITUTIVE_VARIABLES)) {
-                  int nRows = elm.getConstitutiveModel().getConstitutiveVariablesLabels().length;
-                  if (model instanceof BemModel && (elm instanceof BemConstantElement)) {
-                    int nCols = ((BemConstantElement) elm).getGeometricIncidences().size();
-                    constVar = ((BemConstantElement) elm).getExtrapolatedVerticesValues(
-                        Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0, 0.0);
-                  } else {
-                    int nCols = elm.getDegenerations().size();
-                    constVar = elm.getExtrapolatedValues(Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0,
-                        0.0);
-                  }
-                }
+              
               } else if (this.getSolution() instanceof GlobalLocal) {
                 intVar = elm.getNodalPointInternalVariables();
                 intDualVar = elm.getNodalPointDualInternalVariables();
@@ -15511,7 +15474,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               "-LOAD_COMBINATION-" + "001-STEP-" + fmt.format((step_GL_counter)) + ".xml");
         }
         q++;        
-      } else if (solution instanceof GlobalLocal) {
+      }  else if (solution instanceof GlobalLocal) {
         this.serializeTreeIntoXMLDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-"
             + fmt.format((q + 1)) + ".xml");
         fileName += "-GlobalEnriched";
