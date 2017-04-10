@@ -199,7 +199,7 @@ public abstract class HeatTransfer extends AnalysisModel {
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(dl.getNumRow(), dl.getNumRow());
     jacobian.mul(dl, cN);
-    double detJ = jacobian.determinantLU();
+    double detJ = jacobian.determinantLu();
     return detJ;
   }
 

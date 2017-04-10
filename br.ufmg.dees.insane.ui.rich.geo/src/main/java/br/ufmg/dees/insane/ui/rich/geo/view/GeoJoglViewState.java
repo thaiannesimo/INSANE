@@ -66,6 +66,7 @@ public class GeoJoglViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Returns the vertexVisualizable.
    * @return the vertexVisualizable
    */
   public VertexVisualizable getVertexVisualizable() {
@@ -73,6 +74,7 @@ public class GeoJoglViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets VertexVisualizable.
    * @param vertexVisualizable the vertexVisualizable to set
    */
   public void setVertexVisualizable(VertexVisualizable vertexVisualizable) {
@@ -80,6 +82,7 @@ public class GeoJoglViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Returns the edgeVisualizable.
    * @return the edgeVisualizable
    */
   public EdgeVisualizable getEdgeVisualizable() {
@@ -87,6 +90,7 @@ public class GeoJoglViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets EdgeVisualizable.
    * @param edgeVisualizable the edgeVisualizable to set
    */
   public void setEdgeVisualizable(EdgeVisualizable edgeVisualizable) {
@@ -94,6 +98,7 @@ public class GeoJoglViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Returns the faceVisualizable.
    * @return the faceVisualizable
    */
   public FaceVisualizable getFaceVisualizable() {
@@ -101,6 +106,7 @@ public class GeoJoglViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets FaceVisualizable.
    * @param faceVisualizable the faceVisualizable to set
    */
   public void setFaceVisualizable(FaceVisualizable faceVisualizable) {

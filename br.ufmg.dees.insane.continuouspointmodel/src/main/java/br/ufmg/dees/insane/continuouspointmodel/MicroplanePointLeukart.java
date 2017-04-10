@@ -37,9 +37,7 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
  * @since 15/04/2008
  * @version 05/12/2012, last modified December 2012
  */
-public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da
-                                                              // clase para
-                                                              // MicroplanePointModelLeukart
+public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da clase para MicroplanePointModelLeukart
 
   private static final long serialVersionUID = 1L;
 
@@ -81,47 +79,47 @@ public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da
   /**
    * Returns the deviatoric projection third order tensor.
    * 
-   * The Unit Testing was performed in this method. (OK!)
+   * <p>The Unit Testing was performed in this method. (OK!)
    * 
    * @param normal A vector representing the normal of one microplane.
    * @return The deviatoric projection third order tensor.
    */
   public Tensor getDevInternalVariableOperator(IVector normal) {
-    Tensor dev = new Tensor(3);
     Tensor n = new Tensor(1);
     n.setValue(1, normal.getElement(0));
     n.setValue(2, normal.getElement(1));
     n.setValue(3, normal.getElement(2));
     Tensor iDev = new Tensor(4);
     iDev = iDev.deviatoricIdentity();
-    dev = n.iDOTijkl(iDev);
+    Tensor dev = new Tensor(3);
+    dev = n.idotijkl(iDev);
     return dev;
   }
 
   /**
    * Returns the deviatoric projection transpose third order tensor.
    * 
-   * The Unit Testing was performed in this method. (OK!)
+   * <p>The Unit Testing was performed in this method. (OK!)
    * 
    * @param normal A vector representing the normal of one microplane.
    * @return The deviatoric projection transpose third order tensor.
    */
   public Tensor getDevTransposeInternalVariableOperator(IVector normal) {
-    Tensor devT = new Tensor(3);
     Tensor n = new Tensor(1);
     n.setValue(1, normal.getElement(0));
     n.setValue(2, normal.getElement(1));
     n.setValue(3, normal.getElement(2));
     Tensor iDev = new Tensor(4);
     iDev = iDev.deviatoricIdentity();
-    devT = iDev.ijklDOT2l(n);
+    Tensor devT = new Tensor(3);
+    devT = iDev.ijkldot2l(n);
     return devT;
   }
 
   /**
    * Returns the volumetric projection tensor.
    * 
-   * The Unit Testing was performed in this method. (OK!)
+   * <p>The Unit Testing was performed in this method. (OK!)
    * 
    * @return The volumetric projection tensor.
    */
@@ -137,7 +135,7 @@ public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da
   /**
    * Returns the product between two volumetric projection tensors.
    * 
-   * The Unit Testing was performed in this method. (OK!)
+   * <p>The Unit Testing was performed in this method. (OK!)
    * 
    * @return The fourth order volumetric tensor.
    */

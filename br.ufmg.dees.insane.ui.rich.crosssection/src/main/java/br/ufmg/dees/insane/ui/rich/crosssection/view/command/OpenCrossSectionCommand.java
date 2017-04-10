@@ -78,6 +78,7 @@ public class OpenCrossSectionCommand implements Command {
   }
 
   /**
+   * Constructor.
    * @param parent The InternalInterface
    * @param frame The frame that calls this command and will be closed
    */
@@ -87,11 +88,7 @@ public class OpenCrossSectionCommand implements Command {
     this.hasDialog = true;
   }
 
-  /**
-   * Calls the file chooser and opens a stored model.
-   * 
-   * @see gui.command.Command#execute()
-   */
+  @Override
   public void execute() {
     owner.addInternalFrame(new InternalInterfaceDegeneration());
     owner.getItemSave().setVisible(true);

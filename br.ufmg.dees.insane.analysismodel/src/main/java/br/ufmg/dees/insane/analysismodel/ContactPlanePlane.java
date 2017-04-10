@@ -137,7 +137,7 @@ public class ContactPlanePlane extends ContactAnalysisModel {
 
     IMatrix jacobian = new IMatrix(2, 2);
     jacobian.mul(dl, cN);
-    double detJ = jacobian.determinantLU();
+    double detJ = jacobian.determinantLu();
     return detJ;
   }
 

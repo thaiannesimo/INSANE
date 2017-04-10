@@ -45,8 +45,7 @@ import javax.swing.WindowConstants;
  * The dialog to warn the user that the mesh is being generated and to cancel
  * the process with desired.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since March, 2015.
  */
 public class GeneratingMeshDialog extends JDialog implements ActionListener, Runnable {
@@ -59,17 +58,14 @@ public class GeneratingMeshDialog extends JDialog implements ActionListener, Run
   /**
    * Default constructor.
    * 
-   * @param parent
-   * @param thread
-   * @param modal
+   * @param parent parent
+   * @param thread thread
+   * @param modal modal
    */
   public GeneratingMeshDialog(InternalInterface parent, Thread thread, boolean modal) {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.thread = thread;
-    // this.bundle =
-    // ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
-    // intFrame.getOwner().getLocale());
   }
 
   /**
@@ -147,13 +143,6 @@ public class GeneratingMeshDialog extends JDialog implements ActionListener, Run
       }
     });
 
-    // double tStart = new Date().getTime();
-    // double tEnd;
-    //
-    // do {
-    // tEnd = new Date().getTime();
-    // } while (tEnd - tStart < 500);
-
     throw new RuntimeException();
 
   }
@@ -173,12 +162,9 @@ public class GeneratingMeshDialog extends JDialog implements ActionListener, Run
     thread = null;
   }
 
-  /**
-   * @param e
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
 }

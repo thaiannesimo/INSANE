@@ -33,8 +33,7 @@ import java.util.LinkedList;
 /**
  * A class to represent a hole in a plane region.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since February, 2015.
  */
 public class Hole {
@@ -52,6 +51,7 @@ public class Hole {
   }
 
   /**
+   * Returns boundaryNodes.
    * @return boundaryNodes
    */
   public LinkedList<IPoint3d> getBoundaryNodes() {
@@ -59,7 +59,8 @@ public class Hole {
   }
 
   /**
-   * @param boundaryNodes The boundaryNodes to be set.
+   * Sets boundaryNodes.
+   * @param boundaryNodes The boundaryNodes to be set
    */
   public void setBoundaryNodes(LinkedList<IPoint3d> boundaryNodes) {
     this.boundaryNodes = boundaryNodes;

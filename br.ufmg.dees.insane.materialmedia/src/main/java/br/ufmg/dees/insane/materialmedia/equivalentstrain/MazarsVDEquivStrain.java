@@ -68,7 +68,7 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
     eD.setValue(1, splitStrain.getElement(1));
     eD.setValue(2, splitStrain.getElement(2));
     eD.setValue(3, splitStrain.getElement(3));
-    double tEd = (eD.iDOTi(eD)).getValue();
+    double tEd = (eD.idoti(eD)).getValue();
     if (tEd > this.zero) {
       aux1 = (6.0 * tEd);
     } else {
@@ -98,7 +98,7 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
     eD.setValue(1, splitStrain.getElement(1));
     eD.setValue(2, splitStrain.getElement(2));
     eD.setValue(3, splitStrain.getElement(3));
-    double tEd = (eD.iDOTi(eD)).getValue();
+    double tEd = (eD.idoti(eD)).getValue();
     Tensor aux2 = new Tensor(1);
     if (tEd > this.zero) {
       Tensor aux0 = eD.scale(6.0);

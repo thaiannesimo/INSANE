@@ -66,7 +66,7 @@ import java.util.LinkedList;
  * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
  * @since 01 Jan 2009
  */
-public class FacesComposerCS implements Composable {
+public class FacesComposerCs implements Composable {
 
   private CrossSectionGeometricModel crossSection;
   private DrawingArea da;
@@ -89,7 +89,7 @@ public class FacesComposerCS implements Composable {
    * @param view the view
    * @param crossSection the cross section
    */
-  public FacesComposerCS(CrossSectionView view, CrossSectionGeometricModel crossSection) {
+  public FacesComposerCs(CrossSectionView view, CrossSectionGeometricModel crossSection) {
     this.view = view;
     this.faceVisualizable = ((CrossSectionViewState) view.getViewState()).getFaceVisualizable();
     this.da = (DrawingArea) ((CrossSectionView) this.view).getDrawingArea();
@@ -571,6 +571,7 @@ public class FacesComposerCS implements Composable {
   }
 
   /**
+   * Returns the crossSection.
    * @return the crossSection
    */
   public CrossSectionGeometricModel getCrossSection() {
@@ -578,6 +579,7 @@ public class FacesComposerCS implements Composable {
   }
 
   /**
+   * Sets the crossSection.
    * @param crossSection the crossSection to set
    */
   public void setCrossSection(CrossSectionGeometricModel crossSection) {
@@ -595,7 +597,7 @@ public class FacesComposerCS implements Composable {
     // private GLU glu;
 
     /**
-     * 
+     * Constructor.
      * @param gl gl
      * @param glu glu
      */
@@ -605,7 +607,7 @@ public class FacesComposerCS implements Composable {
     }
 
     /**
-     * 
+     * begin method.
      * @param type type
      */
     public void begin(int type) {
@@ -613,14 +615,14 @@ public class FacesComposerCS implements Composable {
     }
 
     /**
-     * 
+     * end method.
      */
     public void end() {
       gl.glEnd();
     }
 
     /**
-     * 
+     * vertex method.
      * @param vertexData vertexData
      */
     public void vertex(Object vertexData) {
@@ -636,7 +638,7 @@ public class FacesComposerCS implements Composable {
     }
 
     /**
-     * 
+     * vertexData method.
      * @param vertexData vertexData
      * @param polygonData polygonData
      */
@@ -671,6 +673,7 @@ public class FacesComposerCS implements Composable {
     }
 
     /**
+     * combineData method.
      * @param coords coords
      * @param data Object[] data
      * @param weight weight
@@ -682,6 +685,7 @@ public class FacesComposerCS implements Composable {
     }
 
     /**
+     * error method.
      * @param errnum the number of the error
      */
     public void error(int errnum) {
@@ -693,6 +697,7 @@ public class FacesComposerCS implements Composable {
     }
 
     /**
+     * beginData method.
      * @param type type
      * @param polygonData polygonData
      */
@@ -701,18 +706,21 @@ public class FacesComposerCS implements Composable {
     }
 
     /**
+     * endData method.
      * @param polygonData polygonData
      */
     public void endData(Object polygonData) {
     }
 
     /**
+     * edgeFlag method.
      * @param boundaryEdge the boundary edge
      */
     public void edgeFlag(boolean boundaryEdge) {
     }
 
     /**
+     * edgeFlagData method.
      * @param boundaryEdge the boundary edge
      * @param polygonData polygonData
      */
@@ -720,6 +728,7 @@ public class FacesComposerCS implements Composable {
     }
 
     /**
+     * errorData method.
      * @param errnum the number of the error
      * @param polygonData polygonData
      */

@@ -40,7 +40,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * 
  * A class to evaluate force and displacement diagrams in a given plane frame
  * bar.
  * 

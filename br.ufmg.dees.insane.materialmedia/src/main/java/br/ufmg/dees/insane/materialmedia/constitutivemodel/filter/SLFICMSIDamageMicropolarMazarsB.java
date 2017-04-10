@@ -97,7 +97,7 @@ IsotropicConstitutiveModelFilter implements Serializable {
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor generalizedElasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		Tensor generalizedStrainTensor = new Tensor(((Tensor) cv.get(SLFICMSIDamageMicropolarMazarsB.GENERALIZED_STRAIN_TENSOR)));
-		Tensor m = new Tensor(generalizedElasticTensor.ijklDOTkl(generalizedStrainTensor));
+		Tensor m = new Tensor(generalizedElasticTensor.ijkldotkl(generalizedStrainTensor));
 		m.scale(-1.0);
 		return m;
 	}
@@ -184,7 +184,7 @@ IsotropicConstitutiveModelFilter implements Serializable {
 			es += aux;
 		}
 
-		es = es + (kappa.ijDOTij(kappa)).getElement(0, 0);
+		es = es + (kappa.ijdotij(kappa)).getElement(0, 0);
 		es = Math.sqrt(es);
 		return es;
 	}

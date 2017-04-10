@@ -90,6 +90,7 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
   }
 
   /**
+   * Returns the pointList.
    * @return the pointList
    */
   public ArrayList<IPoint3d> getPointList() {
@@ -97,6 +98,7 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
   }
 
   /**
+   * Sets the pointList.
    * @param pointList the pointList to set
    */
   public void setPointList(ArrayList<IPoint3d> pointList) {

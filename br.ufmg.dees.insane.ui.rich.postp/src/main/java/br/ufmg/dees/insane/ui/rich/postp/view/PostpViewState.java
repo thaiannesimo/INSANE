@@ -418,6 +418,7 @@ public class PostpViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Returns the diagramViewState.
    * @return the diagramViewState
    */
   public DiagramVisualizable getDiagramViewState() {
@@ -425,6 +426,7 @@ public class PostpViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the diagramViewState.
    * @param diagramViewState the diagramViewState to set
    */
   public void setDiagramViewState(DiagramVisualizable diagramViewState) {
@@ -485,6 +487,7 @@ public class PostpViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Returns if the background is default.
    * @return true or false
    */
   public boolean isBackgroundDefault() {
@@ -492,6 +495,7 @@ public class PostpViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets if the background is default.
    * @param isBackgroundDefault true or false
    */
   public void setBackgroundDefault(boolean isBackgroundDefault) {

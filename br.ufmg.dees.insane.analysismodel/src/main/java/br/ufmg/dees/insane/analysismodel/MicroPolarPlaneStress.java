@@ -971,7 +971,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     id.setValue(1, 1, 1.0);
     id.setValue(2, 2, 1.0);
 
-    Tensor pV = id.ijVECkl(id);
+    Tensor pV = id.ijveckl(id);
 
     return pV.scale(1.0 / 2.0);
 

@@ -229,13 +229,15 @@ public class DiagramsComposer implements Composable {
       DiagramDraw fD = (DiagramDraw) diagramDraw.get(i);
       // Face f = (Face) fD.getRepresents();
 
-      ArrayList<IPoint3d> pointsList = fD.getPoints();
-      LinkedList<double[]> coordsList = new LinkedList<double[]>();
       double[] temp = new double[3];
       temp[0] = fD.getVi().getX();
       temp[1] = fD.getVi().getY();
       temp[2] = fD.getVi().getZ();
+      
+      LinkedList<double[]> coordsList = new LinkedList<double[]>();
       coordsList.add(temp);
+      
+      ArrayList<IPoint3d> pointsList = fD.getPoints();
       for (int j = 0; j < pointsList.size(); j++) {
         IPoint3d p = fD.toGlobal(pointsList.get(j));
         temp = new double[3];

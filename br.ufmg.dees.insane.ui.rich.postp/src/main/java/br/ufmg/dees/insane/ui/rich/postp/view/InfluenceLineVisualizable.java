@@ -240,6 +240,7 @@ public class InfluenceLineVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Returns if the isDiagram is On or Off.
    * @return the isDiagramOnOff
    */
   public boolean isDiagramOnOff() {
@@ -247,6 +248,7 @@ public class InfluenceLineVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets the isDiagram On or Off.
    * @param isDiagramOnOff the isDiagramOnOff to set
    */
   public void setDiagramOnOff(boolean isDiagramOnOff) {

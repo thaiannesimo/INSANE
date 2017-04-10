@@ -612,7 +612,7 @@ public class ElementLoadsComposer implements Composable {
                       face.getLoopList().get(0).getHalfEdgeList().get(3).getVertex().getCoords().getY());
 
                   j.mul(dl, cn);
-                  detJ = j.determinantLU();
+                  detJ = j.determinantLu();
 
                   area = 2 * 2 * detJ;
 
@@ -657,7 +657,7 @@ public class ElementLoadsComposer implements Composable {
                       face.getLoopList().get(0).getHalfEdgeList().get(2).getVertex().getCoords().getY());
 
                   j.mul(dl, cn);
-                  detJ = j.determinantLU();
+                  detJ = j.determinantLu();
 
                   area = 2 * 2 * detJ;
 

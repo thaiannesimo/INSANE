@@ -213,6 +213,23 @@ public class VerticesComposer implements Composable {
   }
 
   @Override
+  public void select(IPoint3d p) {
+    if (vertexVisualizable.isSelectable()) {
+      for (int i = 0; i < verticesDraw.size(); i++) {
+        PointDraw draw = (PointDraw) verticesDraw.get(i);
+        if (draw.contains(p) && !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+          controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
+          controller.getSelections().add((Vertex) draw.getRepresents());
+        } else if (draw.contains(p) && controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+          controller.getSelectedVerticesList().remove((Vertex) draw.getRepresents());
+          controller.getSelections().remove((Vertex) draw.getRepresents());
+        }
+      } // end of "for"
+      da.recompose();
+    } // end of "if"
+  }
+  
+  @Override
   public void selectAll() {
     if (vertexVisualizable.isSelectable()) {
       for (int i = 0; i < verticesDraw.size(); i++) {
@@ -243,6 +260,7 @@ public class VerticesComposer implements Composable {
   }
 
   /**
+   * Returns if is selected.
    * @return true or false
    */
   public boolean isSelected() {
@@ -300,23 +318,6 @@ public class VerticesComposer implements Composable {
   @Override
   public void removeAll() {
     // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(IPoint3d p) {
-    if (vertexVisualizable.isSelectable()) {
-      for (int i = 0; i < verticesDraw.size(); i++) {
-        PointDraw draw = (PointDraw) verticesDraw.get(i);
-        if (draw.contains(p) && !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
-          controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-          controller.getSelections().add((Vertex) draw.getRepresents());
-        } else if (draw.contains(p) && controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
-          controller.getSelectedVerticesList().remove((Vertex) draw.getRepresents());
-          controller.getSelections().remove((Vertex) draw.getRepresents());
-        }
-      } // end of "for"
-      da.recompose();
-    } // end of "if"
   }
 
   @Override

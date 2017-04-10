@@ -37,11 +37,10 @@ import java.util.ArrayList;
 /**
  * The constructor of line based mesh refinement.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since July, 2015.
  */
-public class LBRefinementMeshConstructor implements Runnable {
+public class LbRefinementMeshConstructor implements Runnable {
 
   private Controller controller;
   private HalfEdgeDataStructure originalDataStructure = null;
@@ -63,7 +62,7 @@ public class LBRefinementMeshConstructor implements Runnable {
    * @param rate The rate of the refinement.
    * @param smoothLevel The smoothLevel to be set.
    */
-  public LBRefinementMeshConstructor(Controller controller, HalfEdgeDataStructure originalMesh,
+  public LbRefinementMeshConstructor(Controller controller, HalfEdgeDataStructure originalMesh,
       ArrayList<IPoint3d> list, double range, double rate, double smoothLevel) {
     super();
     this.controller = controller;
@@ -88,6 +87,7 @@ public class LBRefinementMeshConstructor implements Runnable {
   }
 
   /**
+   * Returns originalDataStructure.
    * @return originalDataStructure
    */
   public HalfEdgeDataStructure getOriginalDataStructure() {
@@ -95,6 +95,7 @@ public class LBRefinementMeshConstructor implements Runnable {
   }
 
   /**
+   * Returns newDataStructure.
    * @return newDataStructure
    */
   public HalfEdgeDataStructure getNewDataStructure() {

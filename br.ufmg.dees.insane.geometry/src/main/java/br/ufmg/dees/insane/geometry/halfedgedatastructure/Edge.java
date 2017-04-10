@@ -54,6 +54,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   private boolean isOuterEdge = false;
 
   /**
+   * Returns the isOuterEdge.
    * @return the isOuterEdge
    */
   public boolean isOuterEdge() {
@@ -61,6 +62,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * Sets the isOuterEdge.
    * @param isOuterEdge the isOuterEdge to set
    */
   public void setOuterEdge(boolean isOuterEdge) {
@@ -233,6 +235,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * Returns the shapeCurve.
    * @return the shapeCurve
    */
   public Curve getShapeCurve() {
@@ -240,6 +243,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * Sets the shapeCurve.
    * @param shapeCurve the shapeCurve to set
    */
   public void setShapeCurve(Curve shapeCurve) {
@@ -247,6 +251,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * Returns the values.
    * @return the values
    */
   public HashMap<String, Object> getValues() {
@@ -264,6 +269,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * Sets the values.
    * @param values the values to set
    */
   public void setValues(HashMap<String, Object> values) {
@@ -306,7 +312,6 @@ public class Edge implements Serializable, Comparable<Edge> {
     return 1;
   }
 
-  // Mudanca do original.
   /**
    * A method to analyze if two edges are similar.
    * 
@@ -316,10 +321,6 @@ public class Edge implements Serializable, Comparable<Edge> {
   public boolean isSimilarTo(Edge edge) {
     boolean isSimilar = (this.getVStart().isTheSame(edge.getVStart()) && this.getVEnd().isTheSame(edge.getVEnd()))
         || (this.getVStart().isTheSame(edge.getVEnd()) && this.getVEnd().isTheSame(edge.getVStart()));
-
-    // if (this.shapeCurve != null && isSimilar) {
-    // isSimilar = this.shapeCurve.isSimilar(edge.getShapeCurve());
-    // }
 
     return isSimilar;
   }

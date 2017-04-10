@@ -117,6 +117,7 @@ public class DiagramSelectionCommand implements Command {
   }
 
   /**
+   * Returns the model.
    * @return the model
    */
   public HalfEdgeDataStructure getModel() {
@@ -124,6 +125,7 @@ public class DiagramSelectionCommand implements Command {
   }
 
   /**
+   * Sets the model.
    * @param model the model to set
    */
   public void setModel(HalfEdgeDataStructure model) {

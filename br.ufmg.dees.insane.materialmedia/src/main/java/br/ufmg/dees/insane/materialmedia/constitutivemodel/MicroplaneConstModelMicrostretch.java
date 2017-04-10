@@ -295,11 +295,11 @@ public abstract class MicroplaneConstModelMicrostretch extends MicroplaneConstMo
     Tensor nn = ((MicroplanePointMicrostretch) am).getNormalInternalVariableOperator(normal);
     Tensor aux1 = (v.kroneckerProduct(v)).scale(((StretchPolarMicroplaneDamage) mat).getEvu()
         * (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN)));
-    Tensor aux2 = (dev.ijkDOTimn(dev)).scale(((StretchPolarMicroplaneDamage) mat).getEdu()
+    Tensor aux2 = (dev.ijkdotimn(dev)).scale(((StretchPolarMicroplaneDamage) mat).getEdu()
         * (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN)));
     Tensor tanSym = ((MicroplanePointMicrostretch) am).getTanSymInternalVariableOperator(normal);
     Tensor tanSkewSym = ((MicroplanePointMicrostretch) am).getTanSkewSymInternalVariableOperator(normal);
-    Tensor aux4 = (tanSkewSym.ijkDOTimn(tanSkewSym)).scale(((StretchPolarMicroplaneDamage) mat).getEtuSkw()
+    Tensor aux4 = (tanSkewSym.ijkdotimn(tanSkewSym)).scale(((StretchPolarMicroplaneDamage) mat).getEtuSkw()
         * (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN)));
     csU = (aux1.add2(aux2)).add2(aux4);
     cv.put(MicroplaneConstModelMicrostretch.EU_SECANT, csU);
@@ -307,8 +307,8 @@ public abstract class MicroplaneConstModelMicrostretch extends MicroplaneConstMo
     csSIGMAEXP = (aux5).scale(1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN));
     cv.put(MicroplaneConstModelMicrostretch.ESIGMAEXP_SECANT, csSIGMAEXP);
     Tensor aux6 = (nn.kroneckerProduct(nn)).scale(((StretchPolarMicroplaneDamage) mat).getEnphi());
-    Tensor aux7 = (tanSym.ijkDOTimn(tanSym)).scale(((StretchPolarMicroplaneDamage) mat).getEtphiSym());
-    Tensor aux8 = (tanSkewSym.ijkDOTimn(tanSkewSym)).scale(((StretchPolarMicroplaneDamage) mat).getEtphiSkw());
+    Tensor aux7 = (tanSym.ijkdotimn(tanSym)).scale(((StretchPolarMicroplaneDamage) mat).getEtphiSym());
+    Tensor aux8 = (tanSkewSym.ijkdotimn(tanSkewSym)).scale(((StretchPolarMicroplaneDamage) mat).getEtphiSkw());
     csPHI = (aux6.add2(aux7)).add2(aux8).scale(1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_CURVATURE));
     cv.put(MicroplaneConstModelMicrostretch.EPHI_SECANT, csPHI);
     csMICROSTRESS.setElement(0, 0, (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN))

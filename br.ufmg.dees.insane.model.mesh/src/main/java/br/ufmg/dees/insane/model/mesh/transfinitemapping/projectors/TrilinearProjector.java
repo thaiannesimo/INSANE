@@ -71,7 +71,9 @@ public class TrilinearProjector extends Projector {
     double v = ((double) j) / d;
     double w = ((double) k) / d;
 
-    double x, y, z;
+    double x;
+    double y;
+    double z;
 
     if (u == 1) {
 

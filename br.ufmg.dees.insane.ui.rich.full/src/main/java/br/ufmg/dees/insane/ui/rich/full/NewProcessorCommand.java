@@ -89,6 +89,7 @@ public class NewProcessorCommand implements Command {
         this.intFrame.setCurrentProcessing(q);
         newdirPath = new File(this.intFrame.getPath() + File.separator + "Processing-" + fmt.format(q));
         if (newdirPath.mkdir()) {
+          //does nothing
         }
 
         frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_PROCESSOR);
@@ -123,14 +124,13 @@ public class NewProcessorCommand implements Command {
    * @param femAssembler assembler
    */
   private void solver(FemModel femModel, Solution solution, FemAssembler femAssembler) {
-    int nError = 0;
 
-    PersistenceAsXml pXML = new PersistenceAsXml();
-    pXML.setModel(femModel);
-    pXML.setSolution(solution);
+    PersistenceAsXml pXml = new PersistenceAsXml();
+    pXml.setModel(femModel);
+    pXml.setSolution(solution);
     String path = newdirPath.getAbsolutePath();
     String modelName = this.intFrame.getModelName();
-    pXML.setPath(path);
+    pXml.setPath(path);
     String m = "";
     if (modelName.contains(".")) {
       m = modelName.substring(0, modelName.indexOf("."));
@@ -140,11 +140,11 @@ public class NewProcessorCommand implements Command {
 
     m += "-Processing-" + String.valueOf(fmt.format(q));
 
-    pXML.setFileName(m);
+    pXml.setFileName(m);
 
-    final ShowConsoleWriter console = new ShowConsoleWriter(frame, pXML);
+    final ShowConsoleWriter console = new ShowConsoleWriter(frame, pXml);
     final Thread t1 = new Thread(console);
-    final InnerSolver s = new InnerSolver(pXML, femAssembler, intFrame);
+    final InnerSolver s = new InnerSolver(pXml, intFrame);
     console.setCurrentThread(s);
     t1.start();
     s.start();
@@ -172,6 +172,7 @@ public class NewProcessorCommand implements Command {
     };
     n.start();
 
+    int nError = 0;
     if (nError == 0) {
       frame.getStatusBar().getPostBtn().setEnabled(true);
 

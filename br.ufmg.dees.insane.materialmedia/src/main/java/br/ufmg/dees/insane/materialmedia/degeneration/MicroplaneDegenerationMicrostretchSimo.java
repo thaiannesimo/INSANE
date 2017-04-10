@@ -98,13 +98,13 @@ public class MicroplaneDegenerationMicrostretchSimo extends MicroplaneDegenerati
     Tensor microexpansion = new Tensor(dgstrain.getElement(18));
     Tensor gradMicroexpansion = ((Micromorphic) this.getRepresentation().getAnalysisModel())
         .getMicroforceOrGradMicroexpansionTensor(dgstrain);
-    Tensor gamaV = v.ijDOTij(strain);
-    Tensor gamaD = dev.ijkDOTij(strain);
-    Tensor gamaTSkewSym = tSkewSym.negate(tSkewSym).ijkDOTij(strain);
-    Tensor kappaN = nn.ijDOTij(curvature);
-    Tensor kappaTSym = tSym.ijkDOTij(curvature);
-    Tensor kappaTSkewSym = tSkewSym.negate(tSkewSym).ijkDOTij(curvature);
-    Tensor phiGrad = gradMicroexpansion.iDOTi(((MicroplanePoint) mp.getContinuousPointModel()).toTensor(normalMatrix));
+    Tensor gamaV = v.ijdotij(strain);
+    Tensor gamaD = dev.ijkdotij(strain);
+    Tensor gamaTSkewSym = tSkewSym.negate(tSkewSym).ijkdotij(strain);
+    Tensor kappaN = nn.ijdotij(curvature);
+    Tensor kappaTSym = tSym.ijkdotij(curvature);
+    Tensor kappaTSkewSym = tSkewSym.negate(tSkewSym).ijkdotij(curvature);
+    Tensor phiGrad = gradMicroexpansion.idoti(((MicroplanePoint) mp.getContinuousPointModel()).toTensor(normalMatrix));
     mpintvar.setElement(0,
         ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(gamaV).getElement(0, 0));
     mpintvar.setElement(1,
@@ -148,11 +148,11 @@ public class MicroplaneDegenerationMicrostretchSimo extends MicroplaneDegenerati
     Tensor ePhiGrad = new Tensor(((StretchPolarMicroplaneDamage) mp.getMaterial()).getEphiGrad());
     Tensor ePhiGamma = new Tensor(((StretchPolarMicroplaneDamage) mp.getMaterial()).getEphiGamma());
     Tensor evuTerm = (evu.scale(3.0 * gamaV.getElement(0, 0))).scale(gamaV.getElement(0, 0));
-    Tensor eduTerm = gamaD.iDOTi(gamaD).scale(3.0 * edu.getElement(0, 0));
-    Tensor etuSkewSymTerm = gamaTSkewSym.iDOTi(gamaTSkewSym).scale(3.0 * etuSkewSym.getElement(0, 0));
+    Tensor eduTerm = gamaD.idoti(gamaD).scale(3.0 * edu.getElement(0, 0));
+    Tensor etuSkewSymTerm = gamaTSkewSym.idoti(gamaTSkewSym).scale(3.0 * etuSkewSym.getElement(0, 0));
     Tensor enPhiTerm = (enPhi.scale(3.0 * kappaN.getElement(0, 0))).scale(kappaN.getElement(0, 0));
-    Tensor etPhiSymTerm = kappaTSym.iDOTi(kappaTSym).scale(3.0 * etPhiSym.getElement(0, 0));
-    Tensor etPhiSkewSymTerm = kappaTSkewSym.iDOTi(kappaTSkewSym).scale(3.0 * etPhiSkewSym.getElement(0, 0));
+    Tensor etPhiSymTerm = kappaTSym.idoti(kappaTSym).scale(3.0 * etPhiSym.getElement(0, 0));
+    Tensor etPhiSkewSymTerm = kappaTSkewSym.idoti(kappaTSkewSym).scale(3.0 * etPhiSkewSym.getElement(0, 0));
     Tensor ePhiTerm = (ePhi.scale(3.0 * microexpansion.getElement(0, 0))).scale(microexpansion.getElement(0, 0));
     Tensor ePhiGradTerm = (ePhiGrad.scale(3.0 * phiGrad.getElement(0, 0))).scale(phiGrad.getElement(0, 0));
     Tensor ePhiGammaTerm = (ePhiGamma.scale(6.0 * microexpansion.getElement(0, 0))).scale(gamaV.getElement(0, 0));

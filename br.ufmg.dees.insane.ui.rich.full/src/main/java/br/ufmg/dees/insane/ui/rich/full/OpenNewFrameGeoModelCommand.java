@@ -49,8 +49,8 @@ import javax.swing.JOptionPane;
 import javax.swing.WindowConstants;
 
 /**
+ * OpenNewFrameGeoModelCommand class.
  * @author Jale
- * 
  */
 public class OpenNewFrameGeoModelCommand implements Command {
 
@@ -62,6 +62,7 @@ public class OpenNewFrameGeoModelCommand implements Command {
   private boolean hasDialog;
 
   /**
+   * Constructor.
    * @param parent The InternalInterface
    */
   public OpenNewFrameGeoModelCommand(InsaneInterface parent) {
@@ -70,6 +71,7 @@ public class OpenNewFrameGeoModelCommand implements Command {
   }
 
   /**
+   * Constructor.
    * @param parent The InternalInterface
    * @param dialog The NewStartMenuDialog
    */
@@ -134,6 +136,7 @@ public class OpenNewFrameGeoModelCommand implements Command {
         objAux = stream.readObject();
         stream.close();
       } catch (Exception exc) {
+        //does nothing
       }
 
       if (objAux instanceof GeoJoglFile) {
@@ -244,6 +247,7 @@ public class OpenNewFrameGeoModelCommand implements Command {
   }
 
   /**
+   * Sets the frame.
    * @param frame the frame to set
    */
   public void setFrame(InsaneInterface frame) {

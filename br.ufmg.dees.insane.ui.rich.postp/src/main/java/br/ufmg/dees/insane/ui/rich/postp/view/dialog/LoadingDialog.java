@@ -124,7 +124,7 @@ public final class LoadingDialog extends JDialog {
    */
   public void approvedPerform() {
     try {
-
+      //does nothing?
     } catch (Exception err) {
       Toolkit.getDefaultToolkit().beep();
       this.setVisible(false);

@@ -192,7 +192,7 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
       Tensor aux1 = ((UnifiedConstitutiveModel) mp.getCm()).getFilter().getSecantTensor(mp.getContinuousPointModel(),
           mp.getMaterial(), mp.getConstitutiveVariables());
       Tensor aux2 = aux1.scale2(mp.getWgt());
-      aux.ijklADDijkl(aux, aux2);
+      aux.ijkladdijkl(aux, aux2);
     }
     Tensor aux3 = aux.scale2(factor);
     IMatrix aux4 = repr.getAnalysisModel().reduceToMatrix(aux3);
@@ -214,7 +214,7 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
       Tensor aux1 = mp.getCm().mountCtTensor(mp.getContinuousPointModel(), mp.getMaterial(),
           mp.getConstitutiveVariables());
       Tensor aux2 = aux1.scale2(mp.getWgt());
-      aux.ijklADDijkl(aux, aux2);
+      aux.ijkladdijkl(aux, aux2);
     }
     Tensor aux3 = aux.scale2(factor);
     IMatrix aux4 = repr.getAnalysisModel().reduceToMatrix(aux3);

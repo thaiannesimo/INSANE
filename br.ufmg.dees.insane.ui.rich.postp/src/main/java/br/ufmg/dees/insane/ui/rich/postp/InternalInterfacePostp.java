@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAn
 import javax.swing.event.InternalFrameListener;
 
 /**
+ * InternalInterfacePostp.
  * @author Samuel Penna, Roque Pitangueira
  * @since 29/10/2008
  */
@@ -57,13 +58,13 @@ public abstract class InternalInterfacePostp extends InsaneInternalInterface imp
     InternalInterfacePostp in = new GeneralInternalInterfacePostp();
 
     if (combinable instanceof FramedStaticLinearAnalysis) {
-
+      //does nothing?
     } else if (combinable instanceof FramedStaticPhisicallyNonLinearAnalysis) {
-
+      //does nothing?
     } else if (combinable instanceof FramedDynamicLinearModalAnalysis) {
-
+      //does nothing?
     } else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
-
+      //does nothing?
     } else {
       in = new GeneralInternalInterfacePostp();
     }

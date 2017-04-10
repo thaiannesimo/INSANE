@@ -65,7 +65,7 @@ public abstract class MicroplaneDegenerationLeukart extends MicroplaneDegenerati
     IMatrix def = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(v, this.getMaterial().getPt());
     Tensor strain = ((MicroplanePointLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toTensor(def);
     Tensor cs = ((MicroplanePointLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toTensor(this.mountCs());
-    Tensor s = cs.ijklDOTkl(strain);
+    Tensor s = cs.ijkldotkl(strain);
     IMatrix st = ((MicroplanePointLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(s);
     IVector aux = this.getRepresentation().getAnalysisModel().getDualInternalVariablesVector(st,
         this.getMaterialPoint(0).getMaterial().getPt());
