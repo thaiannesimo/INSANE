@@ -163,25 +163,22 @@ public class MesostructureModelDataManager extends ModelDataManager {
           IPoint3d position = new IPoint3d(coordX, coordY, 0);
           
           // Checking if the generated coordinates are inside the original domain
-          boundaryVertices = new ArrayList<>(this.heds.getVerticesList(boundaryEdges));
-          boolean isPointInside = ComputationalGeometry.isPointInPolygon2(position, 
-              boundaryVertices);
+          boolean isPointInside = ComputationalGeometry.isPointInPolygonByRayCast(boundaryEdges, position);
           if (isPointInside) {
-            
             // Generating a random size particle
             double randSize = Math.random();
             double currentSize = nextSieveSize + randSize * (currentSieveSize - nextSieveSize);
             Particle particle = createParticle(((MesostructureModel) this.getModel()).getParticleType(), currentSize);
+            particle.setPosition(position);
             particleArea = particle.getArea();
             
             // Checking if the generated particle is completely inside the domain.
             boolean isParticleInside = ComputationalGeometry.checkCircleInsidePolygon(particle.getPosition(), particle.getCharacteristicDimension(), boundaryEdges);
             if (isParticleInside) {
-              
               ListIterator<Particle> particleListIter = particleList.listIterator();
               while (particleListIter.hasNext()) {
                 Particle particleFromList = particleListIter.next();
-                if (particleFromList != null) {                 
+                if (particleFromList != null) { 
                   // Checking if there are any overlapping.
                   IPoint3d center1 = particleFromList.getPosition();
                   double radius1 = particleFromList.getCharacteristicDimension();
