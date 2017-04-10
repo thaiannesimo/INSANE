@@ -37,18 +37,17 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
 /**
  * A class to perform the transfinite meshing.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since April, 2015.
  */
 public class DivideAndCreateMeshCommand implements Command {
 
   private InternalInterface intFrame;
   private Controller controller;
-  // private DrawingArea da;
 
   /**
-   * @param parent
+   * Constructor.
+   * @param parent parent InternalInterface
    */
   public DivideAndCreateMeshCommand(InternalInterface parent) {
     this.intFrame = parent;
