@@ -198,14 +198,14 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     threads[0] = new Thread() {
       @Override
       public void run() {
-        dxp = solverAdapter.getXP(cuu, p);
+        dxp = solverAdapter.getXp(cuu, p);
       }
     };
 
     threads[1] = new Thread() {
       @Override
       public void run() {
-        dxq = solverAdapter.getXQ(cuu, q);
+        dxq = solverAdapter.getXq(cuu, q);
       }
     };
 
@@ -274,13 +274,13 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
   @Override
   public IVector getXP() {
-    dxp = this.solverAdapter.getXP(this.cuu, this.p);
+    dxp = this.solverAdapter.getXp(this.cuu, this.p);
     return dxp;
   }
 
   @Override
   public IVector getXQ() throws Exception {
-    dxq = this.solverAdapter.getXQ(this.cuu, this.q);
+    dxq = this.solverAdapter.getXq(this.cuu, this.q);
     return dxq;
   }
 

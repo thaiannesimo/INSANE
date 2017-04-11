@@ -39,14 +39,14 @@ import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 public class FemSolverAdapter extends SolverAdapter {
 
   @Override
-  public IVector getXP(IMatrix c, IVector p) {
+  public IVector getXp(IMatrix c, IVector p) {
     LinearEquationSystems sel = new LinearEquationSystems();
     IVector res = sel.croutSolver(c, p);
     return res;
   }
 
   @Override
-  public IVector getXQ(IMatrix c, IVector q) {
+  public IVector getXq(IMatrix c, IVector q) {
     LinearEquationSystems sel = new LinearEquationSystems();
     IVector res = sel.croutSolver(c, q);
     return res;

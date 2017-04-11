@@ -108,13 +108,13 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 
   @Override
   public IVector getXP() {
-    dxp = this.solverAdapter.getXP(this.cuu, this.p);
+    dxp = this.solverAdapter.getXp(this.cuu, this.p);
     return dxp;
   }
 
   @Override
   public IVector getXQ() throws Exception {
-    dxq = this.solverAdapter.getXP(this.cuu, this.q);
+    dxq = this.solverAdapter.getXp(this.cuu, this.q);
     return dxq;
   }
 

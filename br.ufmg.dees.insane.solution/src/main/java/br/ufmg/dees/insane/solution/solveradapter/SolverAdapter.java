@@ -47,7 +47,7 @@ public abstract class SolverAdapter {
    * @param p The vector p.
    * @return The xp vector.
    */
-  public abstract IVector getXP(IMatrix c, IVector p);
+  public abstract IVector getXp(IMatrix c, IVector p);
 
   /**
    * Evaluates and returns the dxq vector.
@@ -56,7 +56,7 @@ public abstract class SolverAdapter {
    * @param q The current vector q.
    * @return The dxq vector.
    */
-  public abstract IVector getXQ(IMatrix c, IVector q);
+  public abstract IVector getXq(IMatrix c, IVector q);
 
   /**
    * Initializes the solver adaptor variables.
@@ -82,12 +82,18 @@ public abstract class SolverAdapter {
     return false;
   }
 
-  /** @return the assembler */
+  /**
+   * Returns the assembler.
+   * @return the assembler
+   **/
   public Assembler getAssembler() {
     return assembler;
   }
 
-  /** @param assembler the assembler to set */
+  /**
+   * Sets the assembler.
+   * @param assembler the assembler to set
+   **/
   public void setAssembler(Assembler assembler) {
     this.assembler = assembler;
   }
