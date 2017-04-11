@@ -2366,17 +2366,17 @@ public class HalfEdgeDataStructure implements Serializable {
         }
       }
       // --- check
-      System.out.println("\n" + (i + 1) + "a aresta");
-      System.out.println("VStart: " + edge.getVStart().getId() + " VEnd: " + edge.getVEnd().getId());
-      System.out.println("Edge: " + edge.getId());
-      System.out.println("RightHalfEdge: " + edge.getRightHalfEdge().toString());
-      System.out.println("RightHalfEdgeLoop: " + edge.getRightHalfEdge().getLoop().getId());
-      System.out.println("LeftHalfEdge: " + edge.getLeftHalfEdge().toString());
-      if (edge.getLeftHalfEdge().getLoop() == null) {
-        System.out.println("LeftHalfEdgeLoop: null") ;
-      } else {
-        System.out.println("LeftHalfEdgeLoop: " + edge.getLeftHalfEdge().getLoop().getId());
-      }
+//      System.out.println("\n" + (i + 1) + "a aresta");
+//      System.out.println("VStart: " + edge.getVStart().getId() + " VEnd: " + edge.getVEnd().getId());
+//      System.out.println("Edge: " + edge.getId());
+//      System.out.println("RightHalfEdge: " + edge.getRightHalfEdge().toString());
+//      System.out.println("RightHalfEdgeLoop: " + edge.getRightHalfEdge().getLoop().getId());
+//      System.out.println("LeftHalfEdge: " + edge.getLeftHalfEdge().toString());
+//      if (edge.getLeftHalfEdge().getLoop() == null) {
+//        System.out.println("LeftHalfEdgeLoop: null") ;
+//      } else {
+//        System.out.println("LeftHalfEdgeLoop: " + edge.getLeftHalfEdge().getLoop().getId());
+//      }
       
     }
     // Creating a face
@@ -2385,8 +2385,8 @@ public class HalfEdgeDataStructure implements Serializable {
     faces.add(face);
     
     // --- check
-    System.out.println("\nFace: " + face.getId());
-    System.out.println("FaceLoop: " + loop.getId());
+//    System.out.println("\nFace: " + face.getId());
+//    System.out.println("FaceLoop: " + loop.getId());
   }
   
   /**
