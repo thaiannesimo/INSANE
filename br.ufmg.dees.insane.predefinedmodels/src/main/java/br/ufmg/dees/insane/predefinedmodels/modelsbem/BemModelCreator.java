@@ -98,6 +98,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_4)) {
       modI = new BemRectangularStrip4();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_TEST)) {
+      modI = new BemRectangularStripTest();
+    }
     if (Solver.getProblem().equals(ModelSelector.BEM_PRESSURIZED_CYLINDER_4)) {
       modI = new BemPressurizedCylinder4();
     }
@@ -154,6 +157,9 @@ public class BemModelCreator {
     }
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_ARREAINGRAFFEA1982)) {
       modI = new BemCsdaArreaIngraffea1982();
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_RECTANGULAR_STRIP_TEST)) {
+      modI = new BemCsdaRectangularStripTest();
     }
 
     // ----------------------------------------------------------------

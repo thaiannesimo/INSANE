@@ -113,7 +113,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
       
       // ---------- Cells generation interruption: needs improvement ----------
 
-      if (node.getPoint().getY() > 290.0) {
+      if (node.getPoint().getY() > 90.0 || node.getPoint().getX() > 90.0) {
         return false;
       }
       
@@ -192,7 +192,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     }
     if (!stopGrowingElementSize) {
       refDirection.scale(newElementScaleFactor);
-      newElementScaleFactor = newElementScaleFactor * 1.001;
+      newElementScaleFactor = newElementScaleFactor * 1.000;
     }
     
     // -------------------------------------------------------------

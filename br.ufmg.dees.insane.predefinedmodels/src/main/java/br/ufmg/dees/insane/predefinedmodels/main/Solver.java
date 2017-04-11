@@ -55,13 +55,13 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_ARREAINGRAFFEA1982;
-  private static MethodSelector method = MethodSelector.AUTO;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_RECTANGULAR_STRIP_TEST;
+  private static MethodSelector method = MethodSelector.BEM;
 
   // -------------------------------------------------------------------------------
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
-  private static int threadsToAssembly = 8;
+  private static int threadsToAssembly = 1;
 
   // -------------------------------------------------------------------------------
 
@@ -73,8 +73,8 @@ public class Solver {
 
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
-  private static int maxNumberOfIterations = 100000;
-  private static double convergenceTolerance = 1E-4;
+  private static int maxNumberOfIterations = 10000;
+  private static double convergenceTolerance = 1E-3;
   private static int convergenceType = 1;
 
   private static boolean toleranceControl = false;
@@ -104,8 +104,8 @@ public class Solver {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 160;
-  private static Integer numberOfStepsFinal = 160;
+  private static Integer numberOfStepsInitial = 100;
+  private static Integer numberOfStepsFinal = 100;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -135,7 +135,7 @@ public class Solver {
 
   private static boolean domainDiscretization = true;
 
-  private static boolean progressiveCellActivation = true;
+  private static boolean progressiveCellActivation =true;
 
   private static boolean allowStrayNodes = false;
 
@@ -1285,6 +1285,7 @@ public class Solver {
     BEM_RECTANGULAR_STRIP_1,
     BEM_RECTANGULAR_STRIP_2,
     BEM_RECTANGULAR_STRIP_4,
+    BEM_RECTANGULAR_STRIP_TEST,
     BEM_DAMAGED_BEAM,
     BEM_PRESSURIZED_CYLINDER_4,
     BEM_STRIP_MULTIPLE_HOLES_4,
@@ -1314,7 +1315,8 @@ public class Solver {
     // - Strong Discontinuity analysis 
     
     BEM_CSDA_PETERSSON1981,
-    BEM_CSDA_ARREAINGRAFFEA1982
+    BEM_CSDA_ARREAINGRAFFEA1982,
+    BEM_CSDA_RECTANGULAR_STRIP_TEST
 
   }
 
