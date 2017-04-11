@@ -305,23 +305,23 @@ public class NodalLoadsComposer implements Composable {
                 }
               } // end loop of vertices
 
-              HashMap<String, DoublePointValues> mapEN = loading.getInitialEquivalentNodalLoads();
-              ArrayList<String> listEN = new ArrayList<String>();
-              listEN.addAll(mapEN.keySet());
+              HashMap<String, DoublePointValues> mapEn = loading.getInitialEquivalentNodalLoads();
+              ArrayList<String> listEn = new ArrayList<String>();
+              listEn.addAll(mapEn.keySet());
 
               Edge edge = new Edge();
 
-              Iterator<Edge> itrEN = this.edges.iterator();
-              while (itrEN.hasNext()) {
-                edge = itrEN.next();
+              Iterator<Edge> itrEn = this.edges.iterator();
+              while (itrEn.hasNext()) {
+                edge = itrEn.next();
 
                 // loads of the current edge
-                if (mapEN.get(edge.getId() + "-I") != null) {
+                if (mapEn.get(edge.getId() + "-I") != null) {
                   vertex = edge.getVStart();
 
                   if (!attributesViewState.getVertexVisualizable().getInvisibleList().contains(vertex)) {
 
-                    DoublePointValues value = mapEN.get(edge.getId() + "-I");
+                    DoublePointValues value = mapEn.get(edge.getId() + "-I");
 
                     HashMap<String, Double> vdMap = new HashMap<String, Double>();
 
@@ -487,12 +487,12 @@ public class NodalLoadsComposer implements Composable {
                     }
                   }
                 }
-                if (mapEN.get(edge.getId() + "-F") != null) {
+                if (mapEn.get(edge.getId() + "-F") != null) {
                   vertex = edge.getVEnd();
 
                   if (!attributesViewState.getVertexVisualizable().getInvisibleList().contains(vertex)) {
 
-                    DoublePointValues value = mapEN.get(edge.getId() + "-F");
+                    DoublePointValues value = mapEn.get(edge.getId() + "-F");
 
                     HashMap<String, Double> vdMap = new HashMap<String, Double>();
 
@@ -664,6 +664,7 @@ public class NodalLoadsComposer implements Composable {
         }
       }
     } catch (Exception e) {
+      //TODO
     }
   }
 
@@ -686,6 +687,11 @@ public class NodalLoadsComposer implements Composable {
     // TODO Auto-generated method stub
   }
 
+  @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
   @Override
   public void selectAll() {
 
@@ -745,11 +751,6 @@ public class NodalLoadsComposer implements Composable {
 
   @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 

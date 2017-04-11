@@ -66,8 +66,7 @@ import java.util.ListIterator;
 /**
  * The class compose the element loads.
  * 
- * @author Samuel Silva Penna,Debora Coelho Cordeiro, Fernanda Mello, Tulio
- *         Antunes
+ * @author Samuel Silva Penna,Debora Coelho Cordeiro, Fernanda Mello, Tulio Antunes
  * @since 13 November 2009 Last Update: December 2012.
  */
 public class ElementLoadsComposer implements Composable {
@@ -580,10 +579,6 @@ public class ElementLoadsComposer implements Composable {
                 // required
                 if (face.getLoopList().get(0).getHalfEdgeList().size() == 4) {
                   IMatrix dl = new IMatrix(2, 4);
-                  IMatrix cn = new IMatrix(4, 2);
-                  IMatrix j = new IMatrix(2, 2);
-                  double detJ;
-                  double area;
 
                   dl.setElement(0, 0, -0.25);
                   dl.setElement(0, 1, 0.25);
@@ -594,6 +589,7 @@ public class ElementLoadsComposer implements Composable {
                   dl.setElement(1, 2, 0.25);
                   dl.setElement(1, 3, 0.25);
 
+                  IMatrix cn = new IMatrix(4, 2);
                   cn.setElement(0, 0,
                       face.getLoopList().get(0).getHalfEdgeList().get(0).getVertex().getCoords().getX());
                   cn.setElement(0, 1,
@@ -611,20 +607,17 @@ public class ElementLoadsComposer implements Composable {
                   cn.setElement(3, 1,
                       face.getLoopList().get(0).getHalfEdgeList().get(3).getVertex().getCoords().getY());
 
+                  IMatrix j = new IMatrix(2, 2);
                   j.mul(dl, cn);
-                  detJ = j.determinantLu();
+                  double detJ = j.determinantLu();
 
-                  area = 2 * 2 * detJ;
+                  double area = 2 * 2 * detJ;
 
                   delta1 = (0.2 * Math.pow(area, 0.5)) / 4;
 
                   heigth = 0.5 * 0.2 * Math.pow(area, 0.5);
                 } else if (face.getLoopList().get(0).getHalfEdgeList().size() == 3) {
                   IMatrix dl = new IMatrix(2, 4);
-                  IMatrix cn = new IMatrix(4, 2);
-                  IMatrix j = new IMatrix(2, 2);
-                  double detJ;
-                  double area;
 
                   dl.setElement(0, 0, -0.25);
                   dl.setElement(0, 1, 0.25);
@@ -635,6 +628,7 @@ public class ElementLoadsComposer implements Composable {
                   dl.setElement(1, 2, 0.25);
                   dl.setElement(1, 3, 0.25);
 
+                  IMatrix cn = new IMatrix(4, 2);
                   cn.setElement(0, 0,
                       face.getLoopList().get(0).getHalfEdgeList().get(0).getVertex().getCoords().getX());
                   cn.setElement(0, 1,
@@ -656,10 +650,11 @@ public class ElementLoadsComposer implements Composable {
                   cn.setElement(3, 1,
                       face.getLoopList().get(0).getHalfEdgeList().get(2).getVertex().getCoords().getY());
 
+                  IMatrix j = new IMatrix(2, 2);
                   j.mul(dl, cn);
-                  detJ = j.determinantLu();
+                  double detJ = j.determinantLu();
 
-                  area = 2 * 2 * detJ;
+                  double area = 2 * 2 * detJ;
 
                   delta1 = (0.1 * Math.pow(area, 0.5)) / 4;
 
@@ -885,6 +880,7 @@ public class ElementLoadsComposer implements Composable {
         }
       }
     } catch (Exception e) {
+      //TODO
     }
   }
 
@@ -949,14 +945,11 @@ public class ElementLoadsComposer implements Composable {
     double y = 0;
     double z = 0;
     for (int i = 0; i < verticesList.size(); i++) {
-      // IMatrix m = new IMatrix(4, 4);
-      // m = this.view.getViewStateJOGL().getGeoTransform().getMatrix();
       IMatrix pt = new IMatrix(1, 4);
       pt.setElement(0, 0, (verticesList.get(i)).getCoords().getX());
       pt.setElement(0, 1, (verticesList.get(i)).getCoords().getY());
       pt.setElement(0, 2, (verticesList.get(i)).getCoords().getZ());
       pt.setElement(0, 3, 1);
-      // pt.mul(m);
       x += pt.getElement(0, 0);
       y += pt.getElement(0, 1);
       z += pt.getElement(0, 2);
@@ -969,6 +962,11 @@ public class ElementLoadsComposer implements Composable {
     // TODO Auto-generated method stub
   }
 
+  @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
   @Override
   public void selectAll() {
 
@@ -1007,61 +1005,30 @@ public class ElementLoadsComposer implements Composable {
   }
 
   @Override
-  public void select(IPoint3d p) {
-    // TODO Auto-generated method stub
-  }
-
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#getLabel()
-   * @return label
-   */
   public String getLabel() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#isOn()
-   * @return true or false
-   */
+  @Override
   public boolean isOn() {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#setIsOn(boolean)
-   * @param isOn true or false
-   */
+  @Override
   public void setIsOn(boolean isOn) {
     // TODO Auto-generated method stub
 
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#setVisualizable(br.ufmg.dees.insane.commons.visualizable.Visualizable)
-   * @param visualizable visualizable
-   */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.elementLoadVisualizable = (ElementLoadVisualizable) visualizable;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#getVisualizable()
-   * @return visualizable
-   */
+  @Override
   public Visualizable getVisualizable() {
-
     return elementLoadVisualizable;
   }
 

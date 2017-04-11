@@ -95,14 +95,6 @@ public class ReleasesComposer implements Composable {
   @Override
 
   public void compose() {
-    // if (this.releasesVisualizable.isOn() && !this.viewState.isInAction()) {
-    // if (((MeshJOGLPrepController) ((IViewJOGL)
-    // view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
-    // restraintsCompose();
-    // } else {
-    // restraintsComposeSelection();
-    // }
-    // }
     if (this.releasesVisualizable.isOn()) {
       releasesCompose();
     }
@@ -112,13 +104,6 @@ public class ReleasesComposer implements Composable {
    * The method compose the String.
    */
   private void releasesCompose() {
-    // ViewStateJOGL viewState;
-    //
-    // try {
-    // viewState = meshViewState;
-    // } catch (NullPointerException e) {
-    // viewState = attributesViewState;
-    // }
 
     releasesDraw = new ArrayList<ReleaseDraw>();
     Edge edge = new Edge();
@@ -323,6 +308,11 @@ public class ReleasesComposer implements Composable {
   }
 
   @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
+  @Override
   public void selectAll() {
 
   }
@@ -381,11 +371,6 @@ public class ReleasesComposer implements Composable {
 
   @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 

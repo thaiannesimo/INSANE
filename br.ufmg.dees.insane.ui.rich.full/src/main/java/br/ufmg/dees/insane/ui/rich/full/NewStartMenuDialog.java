@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.ui.rich.full;
 import br.ufmg.dees.insane.commons.CmdButton;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuildUpCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuiltUpCommand;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.command.OpenCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXmlCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
@@ -174,7 +174,7 @@ public class NewStartMenuDialog extends JFrame {
     this.toolLinarPreDefModels.removeListeners();
     this.toolLinarPreDefModels.addActionListener(frame);
     this.toolLinarPreDefModels.setEnabled(true);
-    this.toolLinarPreDefModels.setCommand(new OpenBuildUpCommand(frame, this));
+    this.toolLinarPreDefModels.setCommand(new OpenBuiltUpCommand(frame, this));
     this.panel.add(this.toolLinarPreDefModels);
 
     JLabel lb3 = new JLabel("Predefined");

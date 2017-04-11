@@ -90,15 +90,6 @@ public class PreDiscplacementsComposer implements Composable {
   @Override
 
   public void compose() {
-    // if (this.preDisplacementsVisualizable.isOn() &&
-    // !this.viewState.isInAction()) {
-    // if (((MeshJOGLPrepController) ((IViewJOGL)
-    // view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
-    // restraintsCompose();
-    // } else {
-    // restraintsComposeSelection();
-    // }
-    // }
     if (this.preDisplacementsVisualizable.isOn()) {
       preDisplacementsCompose();
     }
@@ -108,22 +99,12 @@ public class PreDiscplacementsComposer implements Composable {
    * The method compose the String.
    */
   private void preDisplacementsCompose() {
-    // ViewStateJOGL viewState;
-    //
-    // try {
-    // viewState = meshViewState;
-    // } catch (NullPointerException e) {
-    // viewState = attributesViewState;
-    // }
     preDisplacementsDraw = new ArrayList<PreDisplacementDraw>();
     Vertex vertex = new Vertex();
 
     Iterator<Vertex> itr = this.vertices.iterator();
     while (itr.hasNext()) {
       vertex = itr.next();
-      // if
-      // (!viewState.getVertexVisualizable().getInvisibleList().contains(vertex))
-      // {
       double rdx = 0.0;
       double rdy = 0.0;
       double rdz = 0.0;
@@ -278,6 +259,11 @@ public class PreDiscplacementsComposer implements Composable {
   }
 
   @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
+  @Override
   public void selectAll() {
 
   }
@@ -336,11 +322,6 @@ public class PreDiscplacementsComposer implements Composable {
 
   @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 

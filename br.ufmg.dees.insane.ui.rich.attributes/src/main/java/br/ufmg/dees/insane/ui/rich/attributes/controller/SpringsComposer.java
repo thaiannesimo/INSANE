@@ -90,14 +90,6 @@ public class SpringsComposer implements Composable {
   @Override
 
   public void compose() {
-    // if (this.springsVisualizable.isOn() && !this.viewState.isInAction()) {
-    // if (((MeshJOGLPrepController) ((IViewJOGL)
-    // view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
-    // restraintsCompose();
-    // } else {
-    // restraintsComposeSelection();
-    // }
-    // }
     if (this.springsVisualizable.isOn()) {
       springsCompose();
     }
@@ -107,13 +99,6 @@ public class SpringsComposer implements Composable {
    * The method compose the String.
    */
   private void springsCompose() {
-    // ViewStateJOGL viewState;
-    //
-    // try {
-    // viewState = meshViewState;
-    // } catch (NullPointerException e) {
-    // viewState = attributesViewState;
-    // }
 
     springsDraw = new ArrayList<SpringDraw>();
     Vertex vertex = new Vertex();
@@ -121,9 +106,7 @@ public class SpringsComposer implements Composable {
     Iterator<Vertex> itr = this.vertices.iterator();
     while (itr.hasNext()) {
       vertex = itr.next();
-      // if
-      // (!viewState.getVertexVisualizable().getInvisibleList().contains(vertex))
-      // {
+      
       double rdx = 0.0;
       double rdy = 0.0;
       double rdz = 0.0;
@@ -231,6 +214,11 @@ public class SpringsComposer implements Composable {
   }
 
   @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
+  @Override
   public void selectAll() {
 
   }
@@ -289,11 +277,6 @@ public class SpringsComposer implements Composable {
 
   @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 

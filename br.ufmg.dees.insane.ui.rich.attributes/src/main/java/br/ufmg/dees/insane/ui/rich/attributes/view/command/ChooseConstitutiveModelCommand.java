@@ -41,6 +41,7 @@ public class ChooseConstitutiveModelCommand implements Command {
   private InternalInterfaceAttributes intFrame;
 
   /**
+   * Constructor.
    * @param parent The parent InternalInterface
    */
   public ChooseConstitutiveModelCommand(InternalInterfaceAttributes parent) {
