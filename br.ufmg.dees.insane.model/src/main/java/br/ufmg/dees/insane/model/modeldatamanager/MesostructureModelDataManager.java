@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.model.mesostructuremodel.SphericalParticle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -50,6 +51,7 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
+import java.util.Locale;
 
 import org.netlib.util.booleanW;
 
@@ -64,7 +66,7 @@ import org.netlib.util.booleanW;
 public class MesostructureModelDataManager extends ModelDataManager {
 
   /** A list of placed particles. */
-  private ArrayList<Particle> particleList;
+  private ArrayList<Particle> particleList = new ArrayList<>();
   
   /** The half edge data structure of the model. Used to perform geometric checks. */
   private HalfEdgeDataStructure heds;
@@ -84,6 +86,7 @@ public class MesostructureModelDataManager extends ModelDataManager {
     // TODO Auto-generated method stub
     fillHalfEdgeDataStructure();
     takeAndPlace();
+    getPlaceProcessSummary();
 
   }
   
@@ -118,6 +121,11 @@ public class MesostructureModelDataManager extends ModelDataManager {
       }
      
       for (int i = 0; i < gradingInterval.size(); i++) {
+        
+        // Checking if all the sieves were used
+        if ((i + 1) == gradingInterval.size()) {
+          break;
+        }
         
         // Picking the grading segment
         double currentSieveSize = gradingInterval.get(i);
@@ -164,7 +172,9 @@ public class MesostructureModelDataManager extends ModelDataManager {
           
           // Checking if the generated coordinates are inside the original domain
           boolean isPointInside = ComputationalGeometry.isPointInPolygonByRayCast(boundaryEdges, position);
+          
           if (isPointInside) {
+            
             // Generating a random size particle
             double randSize = Math.random();
             double currentSize = nextSieveSize + randSize * (currentSieveSize - nextSieveSize);
@@ -174,28 +184,37 @@ public class MesostructureModelDataManager extends ModelDataManager {
             
             // Checking if the generated particle is completely inside the domain.
             boolean isParticleInside = ComputationalGeometry.checkCircleInsidePolygon(particle.getPosition(), particle.getCharacteristicDimension(), boundaryEdges);
+            
             if (isParticleInside) {
-              ListIterator<Particle> particleListIter = particleList.listIterator();
+              
+              // First particle (just add it to the list and start again)
+              if (this.particleList.size() == 0) {
+                this.particleList.add(particle);
+                continue placeLoop;
+              }
+              
+              // For the other particles, check the overlapping
+              ListIterator<Particle> particleListIter = this.particleList.listIterator();
               while (particleListIter.hasNext()) {
                 Particle particleFromList = particleListIter.next();
-                if (particleFromList != null) { 
-                  // Checking if there are any overlapping.
-                  IPoint3d center1 = particleFromList.getPosition();
-                  double radius1 = particleFromList.getCharacteristicDimension();
-                  IPoint3d center2 = particle.getPosition();
-                  double radius2 = particle.getCharacteristicDimension();
-                  boolean overlap = ComputationalGeometry.checkCircleOverlapCircle(center1, radius1, center2, radius2);
-                  if (overlap) {
-                    remainingArea -= particleArea;
-                    particleList.add(particle);
-                  } else {
-                    break;
-                    
-                  } // end if overlap
-                  
-                } // end if particle null
                 
-              } // end while particlListIterator  
+                // Checking if there are overlapping.
+                IPoint3d center1 = particleFromList.getPosition();
+                double radius1 = particleFromList.getCharacteristicDimension();
+                IPoint3d center2 = particle.getPosition();
+                double radius2 = particle.getCharacteristicDimension();
+                boolean overlap = ComputationalGeometry.checkCircleOverlapCircle(center1, radius1, center2, radius2);
+                
+                // If the current particle overlap any already placed particle in the list, break this inner loop
+                if (overlap) {
+                  break;                
+                } // end if overlap
+                
+              } // end while particlListIterator
+              
+              // Add the particle to the list and subtract the particle's area from the remaining area
+              remainingArea -= particleArea;
+              this.particleList.add(particle);
               
             } else {
               continue placeLoop;
@@ -282,14 +301,14 @@ public class MesostructureModelDataManager extends ModelDataManager {
         vertices.add(vertex);        
       }
       heds.fillHalfEdgeDataStructureFromFace(vertices, Integer.toString(i + 1));
-      System.out.println(heds.getSummary());
     }  
+    System.out.println(heds.getSummary());
   }
   
   /**
    * Returns a list containing the grading interval based on the inputed sieves sizes.
    * 
-   * @return gradingInterval List containing the sieves.
+   * @return The list containing the sieves.
    */
   public ArrayList<Double> getGradingInterval() {
     ArrayList<Double> sievesList = Sieves.getCompleteSieveSerie();
@@ -311,6 +330,7 @@ public class MesostructureModelDataManager extends ModelDataManager {
    * @param minSieveSize The minimum sieve size of the particle distribution.
    * @param n The exponent of the granulometric formula. (0.45 < n < 0.70 see
    *          Wriggers e Moftah (2006)).
+   * @return The passing percentage of particles.
    */
   public double getPassingPercentage(double currentSieveSize, double maxSieveSize, 
       double minSieveSize, double n) {
@@ -324,6 +344,7 @@ public class MesostructureModelDataManager extends ModelDataManager {
    * 
    * @param type The particle's type (geometry).
    * @param characteristicDimension The characteristic dimension of the particle.
+   * @return A particle.
    */
   public Particle createParticle(String type, double characteristicDimension) {
     Particle particle = null;
@@ -341,6 +362,7 @@ public class MesostructureModelDataManager extends ModelDataManager {
    * @param position The position of the particle center.
    * @param material The material of the particle.
    * @param constModel The constitutive model of the particle.
+   * @return A particle.
    */
   public Particle createParticle(String type, IPoint3d position, double characteristicDimension, 
       Material material, ConstitutiveModel constModel) {
@@ -349,6 +371,35 @@ public class MesostructureModelDataManager extends ModelDataManager {
       particle = new SphericalParticle(position, characteristicDimension, material, constModel);      
     }
     return particle;
+  }
+  
+  public void getPlaceProcessSummary() {
+    NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.GERMANY);
+    numberFormat.setMaximumFractionDigits(3);
+    numberFormat.setMinimumFractionDigits(3);
+    
+    String summary = "\n *** List of Placed Particles ***\n";
+
+    summary += "\n Number of particles: " + this.particleList.size() + "\n";
+    
+    for (int i = 0; i < this.particleList.size(); i++) {
+      Particle p = this.particleList.get(i);
+      summary += "\n " + (i + 1) + " " + numberFormat.format(p.getPosition().getX()) 
+          + " " + numberFormat.format(p.getPosition().getY()) + " " 
+          + numberFormat.format(p.getPosition().getZ()) + " " 
+          + numberFormat.format(p.getCharacteristicDimension());  
+    }
+    
+//    for (int i = 0; i < this.particleList.size(); i++) {
+//      Particle p = this.particleList.get(i);
+//      summary += "\n (" + (i + 1) + ") " + "center: " + "[" + numberFormat.format(p.getPosition().getX()) 
+//          + "; " + numberFormat.format(p.getPosition().getY()) + "; " 
+//          + numberFormat.format(p.getPosition().getZ()) + "]" 
+//          + " size: " + numberFormat.format(p.getCharacteristicDimension());  
+//    }
+//    
+    System.out.println(summary);
+       
   }
 
 }
