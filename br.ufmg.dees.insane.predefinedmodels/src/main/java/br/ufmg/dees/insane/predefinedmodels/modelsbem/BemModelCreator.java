@@ -155,6 +155,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_ARREAINGRAFFEA1982)) {
       modI = new BemCsdaArreaIngraffea1982();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_SHI2000)) {
+      modI = new BemCsdaShi2000();
+    }
 
     // ----------------------------------------------------------------
 
