@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class Loop implements Serializable {
 
-  /**   */
   private static final long serialVersionUID = 1L;
 
   private LinkedList<HalfEdge> halfEdgeList = new LinkedList<HalfEdge>();

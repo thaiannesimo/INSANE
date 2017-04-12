@@ -112,9 +112,7 @@ public class PreStrainComposer implements Composable {
               edge.getVStart().getCoords().getZ() },
           { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ() } };
       IMatrix matrix = new IMatrix(m);
-      // if
-      // (!attributesViewState.getVertexVisualizable().getInvisibleList().contains(vertices))
-      // {
+      
       double rdxi = 0.0;
       double rdyi = 0.0;
       double rdzi = 0.0;
@@ -358,6 +356,11 @@ public class PreStrainComposer implements Composable {
   }
 
   @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
+  @Override
   public void selectAll() {
 
   }
@@ -420,11 +423,6 @@ public class PreStrainComposer implements Composable {
   }
 
   @Override
-  public void select(IPoint3d p) {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
   public void display(GLAutoDrawable dr) {
     if (!(this.view.getViewState().isInAction())) {
       GL2 gl = dr.getGL().getGL2();
@@ -436,4 +434,5 @@ public class PreStrainComposer implements Composable {
       }
     }
   }
+  
 }

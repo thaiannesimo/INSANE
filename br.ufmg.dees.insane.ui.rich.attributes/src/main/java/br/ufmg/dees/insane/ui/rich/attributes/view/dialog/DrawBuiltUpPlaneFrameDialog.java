@@ -61,7 +61,7 @@ import javax.swing.border.TitledBorder;
  * @since 10 October 2012
  */
 
-public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListener {
+public class DrawBuiltUpPlaneFrameDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // labels
@@ -77,8 +77,8 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
   private DecimalField fieldVCoordX;
   private DecimalField fieldVCoordY;
   private DecimalField fieldVCoordZ;
-  private DecimalField fieldDX;
-  private DecimalField fieldDY;
+  private DecimalField fieldDx;
+  private DecimalField fieldDy;
   private DecimalField fieldSubHorizontal;
   private DecimalField fieldSubVertical;
 
@@ -110,7 +110,7 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
    * 
    * @param parent the parent
    */
-  public DrawBuildUpPlaneFrameDialog(InsaneInterface parent) {
+  public DrawBuiltUpPlaneFrameDialog(InsaneInterface parent) {
     this.owner = parent;
     this.dataStructure = new HalfEdgeDataStructure();
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl");
@@ -205,11 +205,11 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
     labelDistX.setBounds(10, 15, 60, 25);
 
     // field distance x
-    fieldDX = new DecimalField();
-    fieldDX.setText("0.0");
-    fieldDX.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelDistances.add(fieldDX);
-    fieldDX.setBounds(75, 15, 50, 25);
+    fieldDx = new DecimalField();
+    fieldDx.setText("0.0");
+    fieldDx.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelDistances.add(fieldDx);
+    fieldDx.setBounds(75, 15, 50, 25);
 
     // label distance y
     labelDistY = new JLabel();
@@ -219,11 +219,11 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
     labelDistY.setBounds(135, 15, 60, 25);
 
     // field distance y
-    fieldDY = new DecimalField();
-    fieldDY.setText("0.0");
-    fieldDY.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelDistances.add(fieldDY);
-    fieldDY.setBounds(190, 15, 50, 25);
+    fieldDy = new DecimalField();
+    fieldDy.setText("0.0");
+    fieldDy.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelDistances.add(fieldDy);
+    fieldDy.setBounds(190, 15, 50, 25);
 
     // panel subdivisions
     panelSubdivisions = new JPanel();
@@ -284,8 +284,8 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
         }
 
         try {
-          dx = Double.parseDouble(fieldDX.getText());
-          dy = Double.parseDouble(fieldDY.getText());
+          dx = Double.parseDouble(fieldDx.getText());
+          dy = Double.parseDouble(fieldDy.getText());
         } catch (NumberFormatException nfe) {
           dx = 0;
           dy = 0;
@@ -345,8 +345,8 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
    * This method creates the new frame wall.
    */
   private void create() {
-    InitHeds opMVFS = new InitHeds(dataStructure);
-    opMVFS.addVertex(vCoords);
+    InitHeds opMvfs = new InitHeds(dataStructure);
+    opMvfs.addVertex(vCoords);
     v = dataStructure.getVertex(vCoords);
 
     if ((v != null) & (dx > 0) & (subVertical > 0) & (dy > 0) & (subHorizontal > 0)) {
@@ -356,27 +356,29 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
 
           // Creates the vertices of the rectangles
           LinkedList<Vertex> vList = new LinkedList<Vertex>();
-          ConstructEdge opME = new ConstructEdge(dataStructure);
-          IPoint3d p1, p2, p3, p4;
-          Vertex a1, a2, a3, a4;
+          ConstructEdge opMe = new ConstructEdge(dataStructure);
+          Vertex a1;
+          Vertex a2;
+          Vertex a3;
+          Vertex a4;
 
-          p1 = new IPoint3d(x + (dx) * (j - 1), y + (dy) * (i - 1), z);
-          p2 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, z);
-          p3 = new IPoint3d(p2.getX(), p1.getY(), z);
-          p4 = new IPoint3d(p1.getX(), p2.getY(), z);
+          IPoint3d p1 = new IPoint3d(x + (dx) * (j - 1), y + (dy) * (i - 1), z);
+          IPoint3d p2 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, z);
+          IPoint3d p3 = new IPoint3d(p2.getX(), p1.getY(), z);
+          IPoint3d p4 = new IPoint3d(p1.getX(), p2.getY(), z);
 
           if ((j == 1) & (i == 1)) {
             vList.add(v);
 
-            opMVFS.addVertex(p3);
+            opMvfs.addVertex(p3);
             a3 = dataStructure.getVerticesList().getLast();
             vList.add(a3);
 
-            opMVFS.addVertex(p2);
+            opMvfs.addVertex(p2);
             a2 = dataStructure.getVerticesList().getLast();
             vList.add(a2);
 
-            opMVFS.addVertex(p4);
+            opMvfs.addVertex(p4);
             a4 = dataStructure.getVerticesList().getLast();
             vList.add(a4);
           }
@@ -385,11 +387,11 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
             a1 = dataStructure.getVertex(p1);
             vList.add(a1);
 
-            opMVFS.addVertex(p3);
+            opMvfs.addVertex(p3);
             a3 = dataStructure.getVerticesList().getLast();
             vList.add(a3);
 
-            opMVFS.addVertex(p2);
+            opMvfs.addVertex(p2);
             a2 = dataStructure.getVerticesList().getLast();
             vList.add(a2);
 
@@ -404,11 +406,11 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
             a3 = dataStructure.getVertex(p3);
             vList.add(a3);
 
-            opMVFS.addVertex(p2);
+            opMvfs.addVertex(p2);
             a2 = dataStructure.getVerticesList().getLast();
             vList.add(a2);
 
-            opMVFS.addVertex(p4);
+            opMvfs.addVertex(p4);
             a4 = dataStructure.getVerticesList().getLast();
             vList.add(a4);
           }
@@ -420,7 +422,7 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
             a3 = dataStructure.getVertex(p3);
             vList.add(a3);
 
-            opMVFS.addVertex(p2);
+            opMvfs.addVertex(p2);
             a2 = dataStructure.getVerticesList().getLast();
             vList.add(a2);
 
@@ -431,32 +433,32 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
           // Create the edges of the rectangles
           if ((j == 1) & (i == 1)) {
 
-            opME.addEdge(vList.get(1), vList.get(2));
+            opMe.addEdge(vList.get(1), vList.get(2));
 
-            opME.addEdge(vList.get(2), vList.get(3));
+            opMe.addEdge(vList.get(2), vList.get(3));
 
-            opME.addEdge(vList.get(3), vList.get(0));
+            opMe.addEdge(vList.get(3), vList.get(0));
           }
 
           if ((j > 1) & (i == 1)) {
 
-            opME.addEdge(vList.get(1), vList.get(2));
+            opMe.addEdge(vList.get(1), vList.get(2));
 
-            opME.addEdge(vList.get(2), vList.get(3));
+            opMe.addEdge(vList.get(2), vList.get(3));
           }
 
           if ((j == 1) & (i > 1)) {
-            opME.addEdge(vList.get(1), vList.get(2));
+            opMe.addEdge(vList.get(1), vList.get(2));
 
-            opME.addEdge(vList.get(2), vList.get(3));
+            opMe.addEdge(vList.get(2), vList.get(3));
 
-            opME.addEdge(vList.get(3), vList.get(0));
+            opMe.addEdge(vList.get(3), vList.get(0));
           }
 
           if ((j > 1) & (i > 1)) {
-            opME.addEdge(vList.get(1), vList.get(2));
+            opMe.addEdge(vList.get(1), vList.get(2));
 
-            opME.addEdge(vList.get(2), vList.get(3));
+            opMe.addEdge(vList.get(2), vList.get(3));
           }
         }
       }

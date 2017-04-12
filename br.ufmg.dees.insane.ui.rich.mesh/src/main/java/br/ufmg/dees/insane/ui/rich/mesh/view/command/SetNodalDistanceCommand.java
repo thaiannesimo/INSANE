@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SetNodalDistanceNonSelectedD
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SetNodalDistanceSelectedDialog;
 
 /**
+ * SetNodalDistance Command.
  * @author gabriel
  * 
  */
@@ -43,7 +44,8 @@ public class SetNodalDistanceCommand implements Command {
   private Controller controller;
 
   /**
-   * @param parent
+   * Constructor.
+   * @param parent parent InternalInterface
    */
   public SetNodalDistanceCommand(InternalInterface parent) {
     this.intFrame = parent;

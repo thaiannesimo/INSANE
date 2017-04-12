@@ -56,7 +56,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @see Modeling fracture in Mindlin–Reissner plates with the extended finite element method, Dolbow et al, 2000
  * @see An extended finite element method with discontinuous enrichment for applied mechanics, John Dolbow_PhD dissertation, 1999 
  */
-public class stressIntensityFactors {
+public class StressIntensityFactors {
   private Model model;
   //private crackData crackData;
   private double thetaCrack;
@@ -65,7 +65,7 @@ public class stressIntensityFactors {
   private int[] fractureModes;
   int firstOrLastPoint;
   
-  public stressIntensityFactors (IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes, Model model) { 
+  public StressIntensityFactors (IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes, Model model) { 
     this.crackTipPoint = crackTip;
     this.thetaCrack = theta;
     this.integRadius = integrationRadius;
@@ -73,7 +73,7 @@ public class stressIntensityFactors {
     this.model = model;
   }
   
-  public stressIntensityFactors (IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes, Model model, int firstOrLastPoint) {  
+  public StressIntensityFactors (IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes, Model model, int firstOrLastPoint) {  
     this.crackTipPoint = crackTip;
     this.thetaCrack = theta;
     this.integRadius = integrationRadius;

@@ -36,18 +36,17 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DefineRefiningGenerateMeshDi
 /**
  * A class to perform the transfinite meshing.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since April, 2015.
  */
 public class GenerateRandomMeshVariableDistanceCommand implements Command {
 
   private InternalInterface intFrame;
   private Controller controller;
-  // DrawingArea da;
 
   /**
-   * @param parent
+   * Constructor.
+   * @param parent parent InternalInterface
    */
   public GenerateRandomMeshVariableDistanceCommand(InternalInterface parent) {
     this.intFrame = parent;

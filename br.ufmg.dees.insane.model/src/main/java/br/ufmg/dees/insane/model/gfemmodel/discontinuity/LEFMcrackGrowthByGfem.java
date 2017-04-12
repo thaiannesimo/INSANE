@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.stressIntensityFactors;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.stressMethod;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressIntensityFactors;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeII;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
@@ -165,8 +165,8 @@ public class LEFMcrackGrowthByGfem {
   private ArrayList<IPoint3d> allPoints = new ArrayList<IPoint3d>();
   
   // For SIF calculation
-  private stressMethod stressMethod;
-  private stressIntensityFactors interacIntegral;
+  private StressMethod stressMethod;
+  private StressIntensityFactors interacIntegral;
   
   //Total Crack propagation length
   private double totalCrackLenghLast = 0;
@@ -3314,8 +3314,8 @@ public class LEFMcrackGrowthByGfem {
     ArrayList<Double> CrackPropagationData = new ArrayList<Double>(); 
     double canPropagate = 0;
     double theta = 0;
-    stressIntensityFactors interacIntegral;
-    stressMethod stressMeth;
+    StressIntensityFactors interacIntegral;
+    StressMethod stressMeth;
     double KI = 0;
     double KII = 0;
     double KIII = 0;
@@ -3332,7 +3332,7 @@ public class LEFMcrackGrowthByGfem {
     
     if (this.fractureMode == 1 || this.fractureMode == 2 || this.fractureMode == 3) {
       int[] fracModes = {this.fractureMode};
-      interacIntegral = new stressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, model);
+      interacIntegral = new StressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, model);
       if (this.model.getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
 //        if (firstOrLastPoint == 1) {
 //          //First crack tip
@@ -3376,7 +3376,7 @@ public class LEFMcrackGrowthByGfem {
     } else if (this.fractureMode == 4) {
       int[] fracModes = {1, 2};
       if (this.model.getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
-        interacIntegral = new stressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, model);
+        interacIntegral = new StressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, model);
         KI = interacIntegral.getInteractionIntegralPlate().get(0);
         KII = interacIntegral.getInteractionIntegralPlate().get(1);
 //        System.out.println("modeI SIF of the " + pointName + " is " + KI);
@@ -3502,7 +3502,7 @@ public class LEFMcrackGrowthByGfem {
         }
       } else {
         if (this.fractureMode == 4) {
-          interacIntegral = new stressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, model);
+          interacIntegral = new StressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, model);
           KI = interacIntegral.getInteractionIntegral().get(0);
           KII = interacIntegral.getInteractionIntegral().get(1);
 //          System.out.println("modeI SIF of the " + pointName + " is " + KI);
@@ -3887,19 +3887,19 @@ public class LEFMcrackGrowthByGfem {
     this.enrichedNodesByNearTipFuncFirstPoint = enrichedNodesByNearTipFunc;
   }
   
-  public stressMethod getStressMethod() {
+  public StressMethod getStressMethod() {
     return stressMethod;
   }
   
-  public void setStressMethod(stressMethod stressMethod) {
+  public void setStressMethod(StressMethod stressMethod) {
     this.stressMethod = stressMethod;
   }
   
-  public stressIntensityFactors getInteracIntegral() {
+  public StressIntensityFactors getInteracIntegral() {
     return interacIntegral;
   }
   
-  public void setInteracIntegral(stressIntensityFactors interacIntegral) {
+  public void setInteracIntegral(StressIntensityFactors interacIntegral) {
     this.interacIntegral = interacIntegral;
   }
   

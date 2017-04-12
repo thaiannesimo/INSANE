@@ -76,7 +76,7 @@ public class BemSolverAdapter extends SolverAdapter {
   }
 
   @Override
-  public IVector getXP(IMatrix c, IVector p) {
+  public IVector getXp(IMatrix c, IVector p) {
 
     // if (print) { System.out.print(" - Due to P \n"); }
 
@@ -117,7 +117,7 @@ public class BemSolverAdapter extends SolverAdapter {
   }
 
   @Override
-  public IVector getXQ(IMatrix c, IVector q) {
+  public IVector getXq(IMatrix c, IVector q) {
 
     // if (print) { System.out.print(" - Due to Q \n"); }
 

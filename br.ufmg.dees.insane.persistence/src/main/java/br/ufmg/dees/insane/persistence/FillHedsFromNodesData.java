@@ -649,8 +649,8 @@ public class FillHedsFromNodesData {
               vertex1 = verticesMap.get(nodeLabel);
 
               ArrayList<String> facesID = new ArrayList<String>();
-              for (int i = 0; i < vertex1.getFacesID().size(); ++i) {
-                facesID.add(vertex1.getFacesID().get(i));
+              for (int i = 0; i < vertex1.getFacesId().size(); ++i) {
+                facesID.add(vertex1.getFacesId().get(i));
               }
 
               ArrayList<String> keys = new ArrayList<String>();
@@ -664,7 +664,7 @@ public class FillHedsFromNodesData {
               }
 
               vertex = new Vertex();
-              vertex.setFacesID(facesID);
+              vertex.setFacesId(facesID);
               vertex.setKeys(keys);
               vertex.setValues(values);
 

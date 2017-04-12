@@ -129,7 +129,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -161,7 +161,7 @@ public class FillHedsFromElementsData {
 
               for (int i = 0; i < voronoiVertices.size(); i++) {
                 Vertex v = verticesMap.get(voronoiVertices.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -172,7 +172,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -182,7 +182,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -195,7 +195,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -219,7 +219,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -239,7 +239,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -252,7 +252,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -265,7 +265,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -278,7 +278,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -291,7 +291,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -317,12 +317,12 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size() - 1; i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               // identifying the last vertex
               Vertex v = verticesMap.get(incidence.get(incidence.size() - 1));
-              v.getFacesID().add(label);
+              v.getFacesId().add(label);
 
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
@@ -343,13 +343,13 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size() - 4; i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               // identifying the other vertices
               for (int i = (incidence.size() - 4); i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
               }
 
               createFace(heModel, vList, label, solid);
@@ -362,12 +362,12 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size() - 1; i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               // identifying the last vertex
               Vertex v = verticesMap.get(incidence.get(incidence.size() - 1));
-              v.getFacesID().add(label);
+              v.getFacesId().add(label);
 
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
@@ -377,12 +377,12 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size() - 1; i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               // identifying the last vertex
               Vertex v = verticesMap.get(incidence.get(incidence.size() - 1));
-              v.getFacesID().add(label);
+              v.getFacesId().add(label);
 
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
@@ -401,7 +401,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -416,7 +416,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -427,7 +427,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -438,7 +438,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -449,7 +449,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -460,7 +460,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -471,7 +471,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -482,7 +482,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -493,12 +493,12 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size() - 1; i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               // identifying the last vertex
               Vertex v = verticesMap.get(incidence.get(incidence.size() - 1));
-              v.getFacesID().add(label);
+              v.getFacesId().add(label);
 
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
@@ -508,7 +508,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -519,7 +519,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -530,7 +530,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -541,12 +541,12 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size() - 1; i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               // identifying the last vertex
               Vertex v = verticesMap.get(incidence.get(incidence.size() - 1));
-              v.getFacesID().add(label);
+              v.getFacesId().add(label);
 
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
@@ -556,7 +556,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -567,12 +567,12 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size() - 1; i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               // identifying the last vertex
               Vertex v = verticesMap.get(incidence.get(incidence.size() - 1));
-              v.getFacesID().add(label);
+              v.getFacesId().add(label);
 
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
@@ -582,7 +582,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -593,7 +593,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -604,12 +604,12 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size() - 1; i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               // identifying the last vertex
               Vertex v = verticesMap.get(incidence.get(incidence.size() - 1));
-              v.getFacesID().add(label);
+              v.getFacesId().add(label);
 
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
@@ -619,7 +619,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -630,7 +630,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -641,7 +641,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -652,7 +652,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -664,7 +664,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -675,7 +675,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -686,7 +686,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -697,7 +697,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -708,12 +708,12 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size() - 1; i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               // identifying the last vertex
               Vertex v = verticesMap.get(incidence.get(incidence.size() - 1));
-              v.getFacesID().add(label);
+              v.getFacesId().add(label);
 
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
@@ -723,7 +723,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -742,7 +742,7 @@ public class FillHedsFromElementsData {
               solid.setValue("Shape", "H8");
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
               }
 
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
@@ -799,7 +799,7 @@ public class FillHedsFromElementsData {
               solid.setValue("Shape", "H20");
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
               }
 
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
@@ -874,7 +874,7 @@ public class FillHedsFromElementsData {
               solid.setValue("Shape", "Tetra4");
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
               }
 
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
@@ -907,7 +907,7 @@ public class FillHedsFromElementsData {
               solid.setValue("Shape", "Tetra10");
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
               }
 
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
@@ -952,7 +952,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -960,9 +960,9 @@ public class FillHedsFromElementsData {
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L3")) {
               solid.setValue("Shape", "L3");
 
-              verticesMap.get(incidence.get(0)).getFacesID().add(label);
-              verticesMap.get(incidence.get(1)).getFacesID().add(label);
-              verticesMap.get(incidence.get(2)).getFacesID().add(label);
+              verticesMap.get(incidence.get(0)).getFacesId().add(label);
+              verticesMap.get(incidence.get(1)).getFacesId().add(label);
+              verticesMap.get(incidence.get(2)).getFacesId().add(label);
 
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               vList.add(verticesMap.get(incidence.get(0)));
@@ -977,10 +977,10 @@ public class FillHedsFromElementsData {
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L4")) {
               solid.setValue("Shape", "L4");
 
-              verticesMap.get(incidence.get(0)).getFacesID().add(label);
-              verticesMap.get(incidence.get(1)).getFacesID().add(label);
-              verticesMap.get(incidence.get(2)).getFacesID().add(label);
-              verticesMap.get(incidence.get(3)).getFacesID().add(label);
+              verticesMap.get(incidence.get(0)).getFacesId().add(label);
+              verticesMap.get(incidence.get(1)).getFacesId().add(label);
+              verticesMap.get(incidence.get(2)).getFacesId().add(label);
+              verticesMap.get(incidence.get(3)).getFacesId().add(label);
 
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               vList.add(verticesMap.get(incidence.get(0)));
@@ -1003,7 +1003,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -1011,9 +1011,9 @@ public class FillHedsFromElementsData {
                 .equals("ParametricElement.Bar.ContactL3")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ContactL3")) {
               solid.setValue("Shape", "ContactL3");
-              verticesMap.get(incidence.get(0)).getFacesID().add(label);
-              verticesMap.get(incidence.get(1)).getFacesID().add(label);
-              verticesMap.get(incidence.get(2)).getFacesID().add(label);
+              verticesMap.get(incidence.get(0)).getFacesId().add(label);
+              verticesMap.get(incidence.get(1)).getFacesId().add(label);
+              verticesMap.get(incidence.get(2)).getFacesId().add(label);
 
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               vList.add(verticesMap.get(incidence.get(0)));
@@ -1028,10 +1028,10 @@ public class FillHedsFromElementsData {
                 .equals("ParametricElement.Bar.ContactL4")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ContactL4")) {
               solid.setValue("Shape", "ContactL4");
-              verticesMap.get(incidence.get(0)).getFacesID().add(label);
-              verticesMap.get(incidence.get(1)).getFacesID().add(label);
-              verticesMap.get(incidence.get(2)).getFacesID().add(label);
-              verticesMap.get(incidence.get(3)).getFacesID().add(label);
+              verticesMap.get(incidence.get(0)).getFacesId().add(label);
+              verticesMap.get(incidence.get(1)).getFacesId().add(label);
+              verticesMap.get(incidence.get(2)).getFacesId().add(label);
+              verticesMap.get(incidence.get(3)).getFacesId().add(label);
 
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               vList.add(verticesMap.get(incidence.get(0)));
@@ -1054,7 +1054,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -1066,7 +1066,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -1078,7 +1078,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -1090,7 +1090,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -1102,7 +1102,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -1112,7 +1112,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -1123,7 +1123,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -1133,7 +1133,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -1141,9 +1141,9 @@ public class FillHedsFromElementsData {
                 .equals("ParametricElement.BemElement.BL3")) {
               solid.setValue("Shape", "BL3");
 
-              verticesMap.get(incidence.get(0)).getFacesID().add(label);
-              verticesMap.get(incidence.get(2)).getFacesID().add(label);
-              verticesMap.get(incidence.get(1)).getFacesID().add(label);
+              verticesMap.get(incidence.get(0)).getFacesId().add(label);
+              verticesMap.get(incidence.get(2)).getFacesId().add(label);
+              verticesMap.get(incidence.get(1)).getFacesId().add(label);
 
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               vList.add(verticesMap.get(incidence.get(0)));
@@ -1165,7 +1165,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -1176,7 +1176,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -1189,7 +1189,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -1203,7 +1203,7 @@ public class FillHedsFromElementsData {
               solid.setValue("Shape", "BQ8");
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
               }
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               vList.add(verticesMap.get(incidence.get(0)));
@@ -1225,7 +1225,7 @@ public class FillHedsFromElementsData {
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
@@ -1233,9 +1233,9 @@ public class FillHedsFromElementsData {
                 .equals("ParametricElement.BemCell.BL3")) {
               solid.setValue("Shape", "BL3");
 
-              verticesMap.get(incidence.get(0)).getFacesID().add(label);
-              verticesMap.get(incidence.get(2)).getFacesID().add(label);
-              verticesMap.get(incidence.get(1)).getFacesID().add(label);
+              verticesMap.get(incidence.get(0)).getFacesId().add(label);
+              verticesMap.get(incidence.get(2)).getFacesId().add(label);
+              verticesMap.get(incidence.get(1)).getFacesId().add(label);
 
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               vList.add(verticesMap.get(incidence.get(0)));
@@ -1253,7 +1253,7 @@ public class FillHedsFromElementsData {
 
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
               }
 
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
@@ -1303,7 +1303,7 @@ public class FillHedsFromElementsData {
               solid.setValue("Shape", "BH20");
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
-                v.getFacesID().add(label);
+                v.getFacesId().add(label);
               }
 
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
@@ -1828,7 +1828,7 @@ public class FillHedsFromElementsData {
 
         for (int i = 0; i < vertices.size(); i++) {
           Vertex v = vertices.get(i);
-          double cont = v.getFacesID().size();
+          double cont = v.getFacesId().size();
           for (int j = 0; j < intVar.getSize(); j++) {
             String key = intVar.getPointValue(j);
             if (v.getValues().containsKey(key)) {

@@ -120,16 +120,16 @@ public class FillHedsFromElementLayersData {
                   LinkedList<Vertex> vList = new LinkedList<Vertex>();
                   for (int i = 0; i < incidence.size(); i++) {
                     Vertex v = verticesMap.get(incidence.get(i));
-                    v.getFacesID().add(label);
+                    v.getFacesId().add(label);
                     vList.add(v);
                   }
                   createFace(heModel, vList, label, solid);
                 } else if (text.equals("L3")) {
                   solid.setValue("Shape", "L3");
 
-                  verticesMap.get(incidence.get(0)).getFacesID().add(label);
-                  verticesMap.get(incidence.get(1)).getFacesID().add(label);
-                  verticesMap.get(incidence.get(2)).getFacesID().add(label);
+                  verticesMap.get(incidence.get(0)).getFacesId().add(label);
+                  verticesMap.get(incidence.get(1)).getFacesId().add(label);
+                  verticesMap.get(incidence.get(2)).getFacesId().add(label);
 
                   LinkedList<Vertex> vList = new LinkedList<Vertex>();
                   vList.add(verticesMap.get(incidence.get(0)));
@@ -143,10 +143,10 @@ public class FillHedsFromElementLayersData {
 
                 } else if (text.equals("L4")) {
                   solid.setValue("Shape", "L4");
-                  verticesMap.get(incidence.get(0)).getFacesID().add(label);
-                  verticesMap.get(incidence.get(1)).getFacesID().add(label);
-                  verticesMap.get(incidence.get(2)).getFacesID().add(label);
-                  verticesMap.get(incidence.get(3)).getFacesID().add(label);
+                  verticesMap.get(incidence.get(0)).getFacesId().add(label);
+                  verticesMap.get(incidence.get(1)).getFacesId().add(label);
+                  verticesMap.get(incidence.get(2)).getFacesId().add(label);
+                  verticesMap.get(incidence.get(3)).getFacesId().add(label);
 
                   LinkedList<Vertex> vList = new LinkedList<Vertex>();
                   vList.add(verticesMap.get(incidence.get(0)));
@@ -412,7 +412,7 @@ public class FillHedsFromElementLayersData {
 
         for (int i = 0; i < vertices.size(); i++) {
           Vertex v = vertices.get(i);
-          double cont = v.getFacesID().size();
+          double cont = v.getFacesId().size();
           for (int j = 0; j < intVar.getSize(); j++) {
             String key = intVar.getPointValue(j);
             if (v.getValues().containsKey(key)) {

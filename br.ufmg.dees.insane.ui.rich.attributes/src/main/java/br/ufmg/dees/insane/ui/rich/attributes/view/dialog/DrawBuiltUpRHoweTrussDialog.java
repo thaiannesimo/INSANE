@@ -61,7 +61,7 @@ import javax.swing.border.TitledBorder;
  * @since 10 October 2012
  */
 
-public class DrawBuildUpRHoweTrussDialog extends JDialog implements ActionListener {
+public class DrawBuiltUpRHoweTrussDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // labels
@@ -92,8 +92,11 @@ public class DrawBuildUpRHoweTrussDialog extends JDialog implements ActionListen
   private HalfEdgeDataStructure dataStructure;
   private ResourceBundle bundle;
 
-  private double x, y, z;
-  private double length, height;
+  private double x;
+  private double y;
+  private double z;
+  private double length;
+  private double height;
   private int sub;
 
   private IPoint3d vCoords;
@@ -103,14 +106,12 @@ public class DrawBuildUpRHoweTrussDialog extends JDialog implements ActionListen
    * 
    * @param parent the parent
    */
-  public DrawBuildUpRHoweTrussDialog(InsaneInterface parent) {
+  public DrawBuiltUpRHoweTrussDialog(InsaneInterface parent) {
     this.owner = parent;
     this.dataStructure = new HalfEdgeDataStructure();
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl");
     initComponents();
   }
-
-  // ****************************************************************************
 
   /**
    * Initializes the components of the dialog.
@@ -299,36 +300,38 @@ public class DrawBuildUpRHoweTrussDialog extends JDialog implements ActionListen
   private void create() {
 
     // creates the solid subdivision before the loop
-    InitHeds opMVFS = new InitHeds(dataStructure);
-    opMVFS.addVertex(vCoords);
+    InitHeds opMvfs = new InitHeds(dataStructure);
+    opMvfs.addVertex(vCoords);
 
     // Create the truss
-    ConstructEdge opME = new ConstructEdge(dataStructure);
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
     double dx = length / sub;
 
     for (int j = 1; j <= sub; j++) {
       LinkedList<Vertex> vList = new LinkedList<Vertex>();
-      IPoint3d p1, p2, p3, p4;
-      Vertex a1, a2, a3, a4;
+      Vertex a1;
+      Vertex a2;
+      Vertex a3;
+      Vertex a4;
 
-      p1 = new IPoint3d(x + dx * (j - 1), y, z);
-      p2 = new IPoint3d(x + dx * (j), y, z);
-      p3 = new IPoint3d(x + dx * (j), y + height, z);
-      p4 = new IPoint3d(x + dx * (j - 1), y + height, z);
+      IPoint3d p1 = new IPoint3d(x + dx * (j - 1), y, z);
+      IPoint3d p2 = new IPoint3d(x + dx * (j), y, z);
+      IPoint3d p3 = new IPoint3d(x + dx * (j), y + height, z);
+      IPoint3d p4 = new IPoint3d(x + dx * (j - 1), y + height, z);
 
       if (j == 1) {
         a1 = dataStructure.getVertex(p1);
         vList.add(a1);
 
-        opMVFS.addVertex(p2);
+        opMvfs.addVertex(p2);
         a2 = dataStructure.getVerticesList().getLast();
         vList.add(a2);
 
-        opMVFS.addVertex(p3);
+        opMvfs.addVertex(p3);
         a3 = dataStructure.getVerticesList().getLast();
         vList.add(a3);
 
-        opMVFS.addVertex(p4);
+        opMvfs.addVertex(p4);
         a4 = dataStructure.getVerticesList().getLast();
         vList.add(a4);
       }
@@ -336,11 +339,11 @@ public class DrawBuildUpRHoweTrussDialog extends JDialog implements ActionListen
         a1 = dataStructure.getVertex(p1);
         vList.add(a1);
 
-        opMVFS.addVertex(p2);
+        opMvfs.addVertex(p2);
         a2 = dataStructure.getVerticesList().getLast();
         vList.add(a2);
 
-        opMVFS.addVertex(p3);
+        opMvfs.addVertex(p3);
         a3 = dataStructure.getVerticesList().getLast();
         vList.add(a3);
 
@@ -351,11 +354,11 @@ public class DrawBuildUpRHoweTrussDialog extends JDialog implements ActionListen
         a1 = dataStructure.getVertex(p1);
         vList.add(a1);
 
-        opMVFS.addVertex(p2);
+        opMvfs.addVertex(p2);
         a2 = dataStructure.getVerticesList().getLast();
         vList.add(a2);
 
-        opMVFS.addVertex(p3);
+        opMvfs.addVertex(p3);
         a3 = dataStructure.getVerticesList().getLast();
         vList.add(a3);
 
@@ -365,42 +368,42 @@ public class DrawBuildUpRHoweTrussDialog extends JDialog implements ActionListen
 
       // create the edges
       if (j == 1) {
-        opME.addEdge(vList.get(0), vList.get(1));
+        opMe.addEdge(vList.get(0), vList.get(1));
 
-        opME.addEdge(vList.get(1), vList.get(2));
+        opMe.addEdge(vList.get(1), vList.get(2));
 
-        opME.addEdge(vList.get(2), vList.get(3));
+        opMe.addEdge(vList.get(2), vList.get(3));
 
-        opME.addEdge(vList.get(3), vList.get(0));
+        opMe.addEdge(vList.get(3), vList.get(0));
 
-        opME.addEdge(vList.get(0), vList.get(2));
+        opMe.addEdge(vList.get(0), vList.get(2));
       }
       if ((j <= (sub / 2)) & (j != 1)) {
-        opME.addEdge(vList.get(0), vList.get(1));
+        opMe.addEdge(vList.get(0), vList.get(1));
 
-        opME.addEdge(vList.get(1), vList.get(2));
+        opMe.addEdge(vList.get(1), vList.get(2));
 
-        opME.addEdge(vList.get(2), vList.get(3));
+        opMe.addEdge(vList.get(2), vList.get(3));
 
-        opME.addEdge(vList.get(0), vList.get(2));
+        opMe.addEdge(vList.get(0), vList.get(2));
       }
       if ((j > (sub / 2)) & (j != sub)) {
-        opME.addEdge(vList.get(0), vList.get(1));
+        opMe.addEdge(vList.get(0), vList.get(1));
 
-        opME.addEdge(vList.get(1), vList.get(2));
+        opMe.addEdge(vList.get(1), vList.get(2));
 
-        opME.addEdge(vList.get(2), vList.get(3));
+        opMe.addEdge(vList.get(2), vList.get(3));
 
-        opME.addEdge(vList.get(3), vList.get(1));
+        opMe.addEdge(vList.get(3), vList.get(1));
       }
       if (j == sub) {
-        opME.addEdge(vList.get(0), vList.get(1));
+        opMe.addEdge(vList.get(0), vList.get(1));
 
-        opME.addEdge(vList.get(1), vList.get(2));
+        opMe.addEdge(vList.get(1), vList.get(2));
 
-        opME.addEdge(vList.get(2), vList.get(3));
+        opMe.addEdge(vList.get(2), vList.get(3));
 
-        opME.addEdge(vList.get(3), vList.get(1));
+        opMe.addEdge(vList.get(3), vList.get(1));
       }
     }
   } // end of create

@@ -61,7 +61,7 @@ import javax.swing.border.TitledBorder;
  * @since 10 October 2012
  */
 
-public class DrawBuildUpFCylindricalShellDialog extends JDialog implements ActionListener {
+public class DrawBuiltUpFCylindricalShellDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // labels
@@ -99,15 +99,19 @@ public class DrawBuildUpFCylindricalShellDialog extends JDialog implements Actio
 
   private int subHor;
   private int subVer;
-  private double x, y, z;
-  private double size, angle, ray;
+  private double x;
+  private double y;
+  private double z;
+  private double size;
+  private double angle;
+  private double ray;
 
   /**
    * The Constructor method for this class.
    * 
    * @param parent the parent
    */
-  public DrawBuildUpFCylindricalShellDialog(InsaneInterface parent) {
+  public DrawBuiltUpFCylindricalShellDialog(InsaneInterface parent) {
     this.owner = parent;
     this.dataStructure = new HalfEdgeDataStructure();
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl");
@@ -353,45 +357,41 @@ public class DrawBuildUpFCylindricalShellDialog extends JDialog implements Actio
 
     dy = size / subHor;
 
-    ConstructEdge opME = new ConstructEdge(dataStructure);
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
     for (int i = 1; i <= subHor; i++) {
       for (int j = 1; j <= subVer; j++) {
         LinkedList<Vertex> vList = new LinkedList<Vertex>();
-        IPoint3d p1 = new IPoint3d();
-        IPoint3d p2 = new IPoint3d();
-        IPoint3d p3 = new IPoint3d();
-        IPoint3d p4 = new IPoint3d();
 
         // create the vertices
-        p1 = new IPoint3d(x + dy * (i - 1), y + ray * Math.sin(dangle * (j - 1)), z + ray * Math.cos(dangle * (j - 1)));
-        p3 = new IPoint3d(x + dy * (i), y + ray * Math.sin(dangle * (j)), z + ray * Math.cos(dangle * (j)));
-        p2 = new IPoint3d(p1.getX(), p3.getY(), p3.getZ());
-        p4 = new IPoint3d(p3.getX(), p1.getY(), p1.getZ());
+        IPoint3d p1 = new IPoint3d(x + dy * (i - 1), y + ray * Math.sin(dangle * (j - 1)), z + ray * Math.cos(dangle * (j - 1)));
+        IPoint3d p3 = new IPoint3d(x + dy * (i), y + ray * Math.sin(dangle * (j)), z + ray * Math.cos(dangle * (j)));
+        IPoint3d p2 = new IPoint3d(p1.getX(), p3.getY(), p3.getZ());
+        IPoint3d p4 = new IPoint3d(p3.getX(), p1.getY(), p1.getZ());
 
         if (((angle == 360) || (angle == -360)) & (j == subVer)) {
           p2 = new IPoint3d(x + dy * (i - 1), y, z + ray);
           p3 = new IPoint3d(x + dy * (i), y, z + ray);
         }
 
-        InitHeds opMVFS = new InitHeds(dataStructure);
+        InitHeds opMvfs = new InitHeds(dataStructure);
 
         if ((j == 1) & (i == 1)) {
-          opMVFS.addVertex(p1);
+          opMvfs.addVertex(p1);
           vList.add(dataStructure.getVerticesList().getLast());
 
-          opMVFS.addVertex(p2);
+          opMvfs.addVertex(p2);
           vList.add(dataStructure.getVerticesList().getLast());
 
-          opMVFS.addVertex(p3);
+          opMvfs.addVertex(p3);
           vList.add(dataStructure.getVerticesList().getLast());
 
-          opMVFS.addVertex(p4);
+          opMvfs.addVertex(p4);
           vList.add(dataStructure.getVerticesList().getLast());
 
-          opME.addEdge(vList.get(0), vList.get(1));
-          opME.addEdge(vList.get(1), vList.get(2));
-          opME.addEdge(vList.get(2), vList.get(3));
-          opME.addEdge(vList.get(3), vList.get(0));
+          opMe.addEdge(vList.get(0), vList.get(1));
+          opMe.addEdge(vList.get(1), vList.get(2));
+          opMe.addEdge(vList.get(2), vList.get(3));
+          opMe.addEdge(vList.get(3), vList.get(0));
 
         }
 
@@ -401,31 +401,31 @@ public class DrawBuildUpFCylindricalShellDialog extends JDialog implements Actio
           if ((j == subVer) & ((angle == 360) || (angle == -360))) {
             vList.add(dataStructure.getVertex(p2));
             vList.add(dataStructure.getVertex(p3));
-            opME.addEdge(vList.get(0), vList.get(1));
+            opMe.addEdge(vList.get(0), vList.get(1));
           } else {
-            opMVFS.addVertex(p2);
+            opMvfs.addVertex(p2);
             vList.add(dataStructure.getVerticesList().getLast());
-            opMVFS.addVertex(p3);
+            opMvfs.addVertex(p3);
             vList.add(dataStructure.getVerticesList().getLast());
-            opME.addEdge(vList.get(0), vList.get(1));
-            opME.addEdge(vList.get(1), vList.get(2));
+            opMe.addEdge(vList.get(0), vList.get(1));
+            opMe.addEdge(vList.get(1), vList.get(2));
           }
 
           vList.add(dataStructure.getVertex(p4));
-          opME.addEdge(vList.get(2), vList.get(3));
+          opMe.addEdge(vList.get(2), vList.get(3));
         }
 
         if ((i > 1) & (j == 1)) {
           vList.add(dataStructure.getVertex(p1));
           vList.add(dataStructure.getVertex(p2));
-          opMVFS.addVertex(p3);
+          opMvfs.addVertex(p3);
           vList.add(dataStructure.getVerticesList().getLast());
-          opMVFS.addVertex(p4);
+          opMvfs.addVertex(p4);
           vList.add(dataStructure.getVerticesList().getLast());
 
-          opME.addEdge(vList.get(1), vList.get(2));
-          opME.addEdge(vList.get(2), vList.get(3));
-          opME.addEdge(vList.get(3), vList.get(0));
+          opMe.addEdge(vList.get(1), vList.get(2));
+          opMe.addEdge(vList.get(2), vList.get(3));
+          opMe.addEdge(vList.get(3), vList.get(0));
         }
 
         if ((i > 1) & (j > 1)) {
@@ -434,12 +434,12 @@ public class DrawBuildUpFCylindricalShellDialog extends JDialog implements Actio
           if ((j == subVer) & ((angle == 360) || (angle == -360))) {
             vList.add(dataStructure.getVertex(p3));
           } else {
-            opMVFS.addVertex(p3);
+            opMvfs.addVertex(p3);
             vList.add(dataStructure.getVerticesList().getLast());
-            opME.addEdge(vList.get(1), vList.get(2));
+            opMe.addEdge(vList.get(1), vList.get(2));
           }
           vList.add(dataStructure.getVertex(p4));
-          opME.addEdge(vList.get(2), vList.get(3));
+          opMe.addEdge(vList.get(2), vList.get(3));
         }
 
       }

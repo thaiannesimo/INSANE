@@ -58,7 +58,8 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
   private static final long serialVersionUID = 1L;
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
-  private JButton btnOk, btnCancel;
+  private JButton btnOk;
+  private JButton btnCancel;
   private boolean existName;
   private int optionButton = CANCEL_OPTION;
   private JTextField txtfName;
@@ -79,9 +80,9 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
   public CreateNewLineLoadDialog(InternalInterface intFrame, LoadingElementsDistributedDialog dlg) {
     this.dlg = dlg;
     this.lineLoads = dlg.getLineLoads();
-    dlg.updateLineLoadsID();
-    this.lineLoadNames = dlg.getAllLineLoadsID();
-    this.allLoadNames = dlg.getAllLoadID();
+    dlg.updateLineLoadsId();
+    this.lineLoadNames = dlg.getAllLineLoadsId();
+    this.allLoadNames = dlg.getAllLoadId();
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getLocale());
     this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
         intFrame.getOwner().getLocale());
@@ -92,39 +93,33 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
     this.setModal(true);
   }
 
-  // ****************************************************************************
-
   /** Initializes the components of the dialog. */
   public void initialize() {
-    Dimension dimPanel = new Dimension(290, 35);
-    Dimension dimButtons = new Dimension(85, 25);
-    Dimension dimTxtFields = new Dimension(200, 20);
     Dimension dimLabels = new Dimension(50, 20);
 
     Image ico = Toolkit.getDefaultToolkit()
         .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
 
-    // ----------------------------------------------------------------------
     // Labels
     JLabel lblName = new JLabel(bundle.getString("dlgMaterial_msg9"));
     this.setDimensionComponent(lblName, dimLabels);
 
-    // ----------------------------------------------------------------------
     // TextFields
     int next = (lineLoadNames.size() + 1);
     txtfName = new JTextField(bundle2.getString("dlgCNLLTitle") + " " + next);
+    Dimension dimTxtFields = new Dimension(200, 20);
     this.setDimensionComponent(txtfName, dimTxtFields);
 
-    // ----------------------------------------------------------------------
     // Buttons
     btnOk = new JButton(bundle.getString("btnOk"));
+    Dimension dimButtons = new Dimension(85, 25);
     this.setDimensionComponent(btnOk, dimButtons);
     btnOk.addActionListener(new ActionListener() {
 
       public void actionPerformed(ActionEvent event) {
         if (!nameExist()) {
-          dlg.updateLineLoadsID();
+          dlg.updateLineLoadsId();
           if (lineLoads != null) {
             lineLoads.addItem(txtfName.getText());
             lineLoads.setSelectedItem(txtfName.getText());
@@ -145,10 +140,10 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
     });
     getRootPane().setDefaultButton(btnCancel);
 
-    // ----------------------------------------------------------------------
     // Panels
     JPanel panel1 = new JPanel();
     panel1.setLayout(new FlowLayout(FlowLayout.LEFT));
+    Dimension dimPanel = new Dimension(290, 35);
     this.setDimensionComponent(panel1, dimPanel);
     panel1.add(lblName);
     panel1.add(txtfName);
@@ -159,15 +154,12 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
     panelButtons.add(btnOk);
     panelButtons.add(btnCancel);
 
-    // ----------------------------------------------------------------------
     // The Container
     container = getContentPane();
     container.setLayout(new BorderLayout());
     container.add(BorderLayout.CENTER, panel1);
     container.add(BorderLayout.SOUTH, panelButtons);
   }
-
-  // ****************************************************************************
 
   /**
    * Sets the dimensions for the components.
@@ -182,14 +174,10 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
     comp.setMaximumSize(dim);
   }
 
-  // ****************************************************************************
-
   @Override
   public String getName() {
     return this.txtfName.getText();
   }
-
-  // ****************************************************************************
 
   /**
    * Returns the option_button.
@@ -199,8 +187,6 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
   public int getOptionButton() {
     return this.optionButton;
   }
-
-  // ****************************************************************************
 
   /**
    * Verify if the name of the model load exist.
@@ -226,13 +212,9 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
     return this.existName;
   }
 
-  /**
-   * 
-   * @param e the event
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
-} // end
+}
