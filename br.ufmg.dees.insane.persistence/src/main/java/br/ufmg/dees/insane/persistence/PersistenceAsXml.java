@@ -309,7 +309,7 @@ import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.GlobalLocalNonLinear;
 import br.ufmg.dees.insane.solution.GlobalLocalQuasiStatic;
-//import br.ufmg.dees.insane.solution.GlobalLocalThreeScale;
+import br.ufmg.dees.insane.solution.GlobalLocalThreeScale;
 import br.ufmg.dees.insane.solution.InfluenceLine;
 import br.ufmg.dees.insane.solution.ModalSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
@@ -1030,10 +1030,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocal")) {
         solution = new GlobalLocal();
         ((GlobalLocal) solution).setGlobalPath(fileName);
-        // } else if ((solElement.getAttributeValue(new QName(null,
-        // "class"))).trim().equals("GlobalLocalThreeScale")) {
-        // solution = new GlobalLocalThreeScale();
-        // ((GlobalLocalThreeScale) solution).setGlobalPath(fileName);
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocalThreeScale")) {
+        solution = new GlobalLocalThreeScale();
+        ((GlobalLocalThreeScale) solution).setGlobalPath(fileName);
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocalQuasiStatic")) {
         solution = new GlobalLocalQuasiStatic();
         ((GlobalLocalQuasiStatic) solution).setGlobalPath(fileName);
@@ -1048,7 +1047,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
 
       String text;
-
       // Read "<NumMaxSteps ...>"
       OMElement xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumMaxSteps"));
       if (!(xmlElement == null)) {
@@ -1092,14 +1090,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
       }
 
-      // // Read "<SubLocalSolverType ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "SubLocalSolverType"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // ((GlobalLocalThreeScale)
-      // solution).setSubLocalSolverType(Integer.parseInt(text));
-      // }
+      // Read "<SubLocalSolverType ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "SubLocalSolverType"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((GlobalLocalThreeScale) solution).setSubLocalSolverType(Integer.parseInt(text));
+     }
 
       // Read "<GlobalLocalSolverType ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalLocalSolverType"));
@@ -1112,7 +1108,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalLocalIterations"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        ((GlobalLocal) solution).setGlobalLocalIterations(Integer.parseInt(text));
+        if (solution instanceof GlobalLocal) {
+          ((GlobalLocal) solution).setGlobalLocalIterations(Integer.parseInt(text));
+        } else if (solution instanceof GlobalLocalThreeScale) {
+          ((GlobalLocalThreeScale) solution).setGlobalLocalIterations(Integer.parseInt(text));
+        }
       }
 
       // Read "<GlobalEnrichedNodes ...>"
@@ -1129,6 +1129,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           ((GlobalLocal) solution).setGlobalEnrichedNodes(gen);
         } else if (solution instanceof GlobalLocalNonLinear) {
           ((GlobalLocalNonLinear) solution).setGlobalEnrichedNodes(gen);
+        } else if (solution instanceof GlobalLocalThreeScale) {
+          ((GlobalLocalThreeScale) solution).setGlobalEnrichedNodes(gen);
         }
       }
 
@@ -1146,6 +1148,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           ((GlobalLocal) solution).setLocalEnricher(gen);
         } else if (solution instanceof GlobalLocalNonLinear) {
           ((GlobalLocalNonLinear) solution).setLocalEnricher(gen);
+        } else if (solution instanceof GlobalLocalThreeScale) {
+          ((GlobalLocalThreeScale) solution).setLocalEnricher(gen);
         }
       }
 
@@ -1163,6 +1167,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           ((GlobalLocal) solution).setLocalPath(gen);
         } else if (solution instanceof GlobalLocalNonLinear) {
           ((GlobalLocalNonLinear) solution).setLocalPath(gen);
+        } else if (solution instanceof GlobalLocalThreeScale) {
+          ((GlobalLocalThreeScale) solution).setLocalPath(gen);
         }
       }
 
@@ -1174,51 +1180,50 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           ((GlobalLocal) solution).setEnrichmentType(text);
         } else if (solution instanceof GlobalLocalNonLinear) {
           ((GlobalLocalNonLinear) solution).setEnrichmentType(text);
+        } else if (solution instanceof GlobalLocalThreeScale) {
+          ((GlobalLocalThreeScale) solution).setEnrichmentType(text);
         }
       }
 
-      // //Sub-local
-      // // Read "<SubLocalPath ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "SubLocalPath"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // StringTokenizer stk = new StringTokenizer(text, " ");
-      // ArrayList<String> gen = new ArrayList<String>();
-      // int cont = stk.countTokens();
-      // for (int i = 0; i < cont; i++) {
-      // gen.add(stk.nextToken());
-      // }
-      // ((GlobalLocalThreeScale) solution).setSubLocalPath(gen);
-      // }
-      //
-      // // Read "<LocalEnrichedNodes ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "LocalEnrichedNodes"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // StringTokenizer stk = new StringTokenizer(text, " ");
-      // ArrayList<String> gen = new ArrayList<String>();
-      // int cont = stk.countTokens();
-      // for (int i = 0; i < cont; i++) {
-      // gen.add(stk.nextToken());
-      // }
-      // ((GlobalLocalThreeScale) solution).setLocalEnrichedNodes(gen);
-      // }
-      //
-      // // Read "<SubLocalEnricherList ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "SubLocalEnricherList"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // StringTokenizer stk = new StringTokenizer(text, " ");
-      // ArrayList<String> gen = new ArrayList<String>();
-      // int cont = stk.countTokens();
-      // for (int i = 0; i < cont; i++) {
-      // gen.add(stk.nextToken());
-      // }
-      // ((GlobalLocalThreeScale) solution).setSubLocalEnricher(gen);
-      // }
+      //Sub-local
+      // Read "<SubLocalPath ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "SubLocalPath"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " ");
+        ArrayList<String> gen = new ArrayList<String>();
+        int cont = stk.countTokens();
+        for (int i = 0; i < cont; i++) {
+          gen.add(stk.nextToken());
+        }
+        ((GlobalLocalThreeScale) solution).setSubLocalPath(gen);
+      }
+      
+      // Read "<LocalEnrichedNodes ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "LocalEnrichedNodes"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " ");
+        ArrayList<String> gen = new ArrayList<String>();
+        int cont = stk.countTokens();
+        for (int i = 0; i < cont; i++) {
+          gen.add(stk.nextToken());
+        }
+        ((GlobalLocalThreeScale) solution).setLocalEnrichedNodes(gen);
+      }
+      
+      // Read "<SubLocalEnricherList ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "SubLocalEnricherList"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " ");
+        ArrayList<String> gen = new ArrayList<String>();
+        int cont = stk.countTokens();
+        for (int i = 0; i < cont; i++) {
+          gen.add(stk.nextToken());
+        }
+        ((GlobalLocalThreeScale) solution).setSubLocalEnricher(gen);
+      }
       //
 
       // Read "<PrintSteps ...>"
@@ -14006,8 +14011,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
           }
         } else {
-          // in the case of GFemModel (added to have information from 3rd step
-          // of GlobalLocal analysis)
+          // in the case of GFemModel (added to have information from 3rd step of GlobalLocal analysis)
           OMElement elmElement = fac.createOMElement("Element", "http://www.dees.ufmg.br", null);
           if (elm instanceof FrameElement) {
             String auxShape = elm.getShape().getClass().getSimpleName();
@@ -14551,21 +14555,98 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 counter += intVarLoc.getNumCol();
               }
 
-            } else if (this.getSolution() instanceof GlobalLocal) {
-              // IPoint3d crackTip = ((GlobalLocal)
-              // this.getSolution()).getCrackTip();
+            } else if (this.getSolution() instanceof GlobalLocalThreeScale) {
               Iterator<ElementNode> enIter = elm.getIncidence().iterator();
               int nodeCounter = 0;
-              double[] abc = { 1, 1, 0 };
-              // Element locElem = model.getElementsList().get(0);
-              // IVector intVar1 = ((GFemElement)
-              // model.getElementsList().get(0)).getPointInternalVariables(abc,
-              // locElem);
 
               Element locElement;
               while (enIter.hasNext()) {
-                // intVar = elm.getNodalPointInternalVariables();
-                // intDualVar = elm.getNodalPointDualInternalVariables();
+                ElementNode en = enIter.next();
+                double[] nodeCoords = { en.getCoords()[0], en.getCoords()[1], en.getCoords()[2] };
+                ListIterator<GFemElement> le = ((ArrayList<GFemElement>) elm.getElementValues("SUB_LOCAL_ELEMENTS")).listIterator();
+                boolean stop = false;
+                do {
+                  locElement = le.next();
+                  for (int i = 0; i < locElement.getIncidence().size(); i++) {
+                    if (locElement.getIncidence().get(i).getNode().getCoords()[0] == nodeCoords[0]
+                        && locElement.getIncidence().get(i).getNode().getCoords()[1] == nodeCoords[1]
+                        && locElement.getIncidence().get(i).getNode().getCoords()[2] == nodeCoords[2]) {
+                      stop = true;
+                      break;
+                    }
+                  }
+                } while (le.hasNext() && !stop);
+
+                double[] a = null;
+                // boolean isCrackipPoint = false;
+                if (((GlobalLocal) this.getSolution()).getCrackTipPoint() != null) {
+                  IPoint3d crackTip = ((GlobalLocal) this.getSolution()).getCrackTipPoint();
+                  if (crackTip.getCoords()[0] == nodeCoords[0] && crackTip.getCoords()[1] == nodeCoords[1]
+                      && crackTip.getCoords()[2] == nodeCoords[2]) {
+                    double epsilon = 0.00000001;
+                    if (ComputationalGeometry.isPointInOrOnPolygon(new IPoint3d(nodeCoords[0] + epsilon, nodeCoords[1]),
+                        locElement.getVertices())) {
+                      a = elm.getNaturalCoords(new IPoint3d(nodeCoords[0] + epsilon, nodeCoords[1])).getCoords();
+
+                    } else if (ComputationalGeometry.isPointInOrOnPolygon(
+                        new IPoint3d(nodeCoords[0] + epsilon, nodeCoords[1] + epsilon), locElement.getVertices())) {
+                      a = elm.getNaturalCoords(new IPoint3d(nodeCoords[0] + epsilon, nodeCoords[1] + epsilon))
+                          .getCoords();
+
+                    } else if (ComputationalGeometry.isPointInOrOnPolygon(
+                        new IPoint3d(nodeCoords[0] + epsilon, nodeCoords[1] - epsilon), locElement.getVertices())) {
+                      a = elm.getNaturalCoords(new IPoint3d(nodeCoords[0] + epsilon, nodeCoords[1] - epsilon))
+                          .getCoords();
+
+                    } else if (ComputationalGeometry.isPointInOrOnPolygon(
+                        new IPoint3d(nodeCoords[0], nodeCoords[1] + epsilon), locElement.getVertices())) {
+                      a = elm.getNaturalCoords(new IPoint3d(nodeCoords[0], nodeCoords[1] + epsilon)).getCoords();
+
+                    } else if (ComputationalGeometry.isPointInOrOnPolygon(
+                        new IPoint3d(nodeCoords[0] - epsilon, nodeCoords[1] + epsilon), locElement.getVertices())) {
+                      a = elm.getNaturalCoords(new IPoint3d(nodeCoords[0] - epsilon, nodeCoords[1] + epsilon))
+                          .getCoords();
+
+                    } else if (ComputationalGeometry.isPointInOrOnPolygon(
+                        new IPoint3d(nodeCoords[0] - epsilon, nodeCoords[1]), locElement.getVertices())) {
+                      a = elm.getNaturalCoords(new IPoint3d(nodeCoords[0] - epsilon, nodeCoords[1])).getCoords();
+
+                    } else if (ComputationalGeometry.isPointInOrOnPolygon(
+                        new IPoint3d(nodeCoords[0], nodeCoords[1] - epsilon), locElement.getVertices())) {
+                      a = elm.getNaturalCoords(new IPoint3d(nodeCoords[0], nodeCoords[1] - epsilon)).getCoords();
+
+                    } else if (ComputationalGeometry.isPointInOrOnPolygon(
+                        new IPoint3d(nodeCoords[0] - epsilon, nodeCoords[1] - epsilon), locElement.getVertices())) {
+                      a = elm.getNaturalCoords(new IPoint3d(nodeCoords[0] - epsilon, nodeCoords[1] - epsilon))
+                          .getCoords();
+                    }
+                  } else {
+                    a = elm.getNaturalCoords(new IPoint3d(nodeCoords[0], nodeCoords[1])).getCoords();
+                  }
+                } else {
+                  a = elm.getNaturalCoords(new IPoint3d(nodeCoords[0], nodeCoords[1])).getCoords();
+                }
+                IVector intVarLoc = ((GFemElement) elm).getPointInternalVariables(a, locElement);
+                IVector intDualVarLoc = ((GFemElement) elm).getPointDualInternalVariables(a, locElement);
+
+                int nCols = elm.getIncidence().size();
+                intVar = new IMatrix(intVarLoc.getSize(), nCols);
+                intDualVar = new IMatrix(intDualVarLoc.getSize(), nCols);
+                for (int i = 0; i < intVarLoc.getSize(); i++) {
+                  intVar.setElement(i, nodeCounter, intVarLoc.getElement(i));
+                }
+                for (int i = 0; i < intDualVarLoc.getSize(); i++) {
+                  intDualVar.setElement(i, nodeCounter, intDualVarLoc.getElement(i));
+                }
+                nodeCounter++;
+              }
+              
+            } else if (this.getSolution() instanceof GlobalLocal) {
+              Iterator<ElementNode> enIter = elm.getIncidence().iterator();
+              int nodeCounter = 0;
+
+              Element locElement;
+              while (enIter.hasNext()) {
                 ElementNode en = enIter.next();
                 double[] nodeCoords = { en.getCoords()[0], en.getCoords()[1], en.getCoords()[2] };
                 ListIterator<GFemElement> le = ((ArrayList<GFemElement>) elm.getElementValues("LOCAL_ELEMENTS"))

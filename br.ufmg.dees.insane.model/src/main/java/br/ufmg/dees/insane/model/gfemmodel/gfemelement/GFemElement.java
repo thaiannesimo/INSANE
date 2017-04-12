@@ -56,8 +56,8 @@ import java.util.ListIterator;
 /**
  * A class representing a generalized finite element method.
  * 
- * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
- * @since October 2010
+ * @author Felicio Barros, Phillipe Alves, Roque Pitangueira, Mohammad Malekan
+ * @since October 2010, last modified April 2017
  */
 public class GFemElement extends ParametricElement {
 
@@ -179,26 +179,11 @@ public class GFemElement extends ParametricElement {
           ((EnrichedShape) this.getShape()).getShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
       matrixB = dg.internalVariableOperatorModifier(matrixB);
       return (matrixB.mul(t.mul(displ)));
+      
     } else {
       if (globalLocalType.equals("GlobalLocal")) {
         GFemElement father = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
         father.setElementValues(father.STEP_GL, 2);
-        // IMatrix t =
-        // elm.getAnalysisModel().getTransformationMatrix(((EnrichedShape)
-        // elm.getShape()).getOriginalShape().
-        // getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
-        // this.getCartesianNodalCoordsMatrix());
-        // IMatrix matrixB;
-        // IMatrix dG = ((EnrichedShape)
-        // this.getShape()).getOriginalShape().getDerivedShapeFunction(a,
-        // this.getCartesianNodalCoordsMatrix());
-        // matrixB = this.getAnalysisModel().getInternalVariablesOperator(dG,
-        // elm.getShape().getSecondDerivedShapeFunction(a,
-        // this.getCartesianNodalCoordsMatrix()),
-        // ((EnrichedShape)
-        // this.getShape()).getOriginalShape().getShapeFunction(a,
-        // this.getCartesianNodalCoordsMatrix()),
-        // this.getCartesianNodalCoordsMatrix());
 
         IMatrix t = this.getAnalysisModel().getTransformationMatrix(
             ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
@@ -209,51 +194,9 @@ public class GFemElement extends ParametricElement {
             ((EnrichedShape) this.getShape()).getShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
         matrixB = dg.internalVariableOperatorModifier(matrixB);
 
-        // IVector origShape = ((EnrichedShape)
-        // this.getShape()).getOriginalShape().getShapeFunction(a,
-        // this.getCartesianNodalCoordsMatrix());
         father.setElementValues(father.STEP_GL, 3);
-
-        // if (this.getElementValues("GL_ENRICHED_NODE") != null) {
-        // int probDimension = this.getCartesianNodalCoordsMatrix().getNumCol();
-        // int glEnrNodeNumber =((Integer)
-        // this.getElementValues("GL_ENRICHED_NODE"));
-        // int nodeLabelCounter = 0;
-        // for (int i = 0; i < glEnrNodeNumber; i++) {
-        // int counter =
-        // this.getIncidence().get(i).getNumberOfDegreesOfFreedom();
-        // nodeLabelCounter += counter;
-        // }
-        // IVector displLoc = new IVector(t.getNumCol());
-        // int cnt = 0;
-        // for (int i = 0; i < t.getNumCol(); i++) {
-        // if(i >= nodeLabelCounter) {
-        // if (i == nodeLabelCounter) {
-        // for (int j = 0; j < probDimension; j++) {
-        // displLoc.setElement(cnt, displ.getElement(cnt));
-        // cnt++;
-        // }
-        // for (int j = 0; j < probDimension; j++) {
-        // displLoc.setElement(cnt, displ.getElement(cnt) *
-        // origShape.getElement(glEnrNodeNumber));
-        // cnt++;
-        // }
-        // } else if (i > nodeLabelCounter && i <= (nodeLabelCounter +
-        // probDimension)) {
-        // continue;
-        // }
-        // } else {
-        // if (i <= displ.getSize()) {
-        // displLoc.setElement(cnt, displ.getElement(cnt));
-        // }
-        // cnt++;
-        // }
-        // }
-        // return (matrixB.mul(t.mul(displLoc)));
-        //
-        // } else {
         pointIntVar = matrixB.mul(t.mul(displ));
-        // }
+
       } else if (globalLocalType.equals("GlobalLocalThreeScale")) {
         GFemElement father = ((GFemElement) this.getElementValues("SUB_GLOBAL_ELEMENT"));
 
@@ -373,12 +316,23 @@ public class GFemElement extends ParametricElement {
    *         point
    */
   public IVector getPointInternalVariables(double[] a) {
+    IVector pointIntVar = null;
     IMatrix c = this.getCartesianNodalCoordsMatrix();
     IVector displ = new IVector(this.getStateVariables());
     boolean isStep3 = false;
+    String globalLocalType = null;
     if (this.elementValuesContainsKey("GLOBAL_ELEMENT")) {
       if (((GFemElement) this).isStep3()) {
         isStep3 = true;
+        globalLocalType = "GlobalLocal";
+      } else {
+        isStep3 = false;
+      }
+    }
+    if (this.elementValuesContainsKey("SUB_GLOBAL_ELEMENT")) {
+      if (((GFemElement) this).isStep3SubLocal()) {
+        isStep3 = true;
+        globalLocalType = "GlobalLocalThreeScale";
       } else {
         isStep3 = false;
       }
@@ -394,20 +348,39 @@ public class GFemElement extends ParametricElement {
       matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
 
       return (matrixB.mul(t.mul(displ)));
+      
     } else {
-      GFemElement father = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
-      father.setElementValues(father.STEP_GL, 2);
-      IMatrix t = new IMatrix(this.getNumberOfDegreesOfFreedom(), this.getNumberOfDegreesOfFreedom());
-      t.setIdentity();
-      IMatrix matrixB;
-      IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);
-      IMatrix d2 = this.getShape().getSecondDerivedShapeFunction(a, c);
-      IMatrix n = ((EnrichedShape) this.getShape()).getShapeFunction(a, this);
-      matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
-      matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
-      father.setElementValues(father.STEP_GL, 3);
-
-      return (matrixB.mul(t.mul(displ)));
+      if (globalLocalType.equals("GlobalLocal")) {
+        GFemElement father = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
+        father.setElementValues(father.STEP_GL, 2);
+        IMatrix t = new IMatrix(this.getNumberOfDegreesOfFreedom(), this.getNumberOfDegreesOfFreedom());
+        t.setIdentity();
+        IMatrix matrixB;
+        IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);
+        IMatrix d2 = this.getShape().getSecondDerivedShapeFunction(a, c);
+        IMatrix n = ((EnrichedShape) this.getShape()).getShapeFunction(a, this);
+        matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+        matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+        father.setElementValues(father.STEP_GL, 3);
+  
+        pointIntVar = matrixB.mul(t.mul(displ));
+        
+      } else if (globalLocalType.equals("GlobalLocalThreeScale")) {
+        GFemElement father = ((GFemElement) this.getElementValues("SUB_GLOBAL_ELEMENT"));
+        father.setElementValues(father.STEP_GL_SUB, 2);
+        IMatrix t = new IMatrix(this.getNumberOfDegreesOfFreedom(), this.getNumberOfDegreesOfFreedom());
+        t.setIdentity();
+        IMatrix matrixB;
+        IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);
+        IMatrix d2 = this.getShape().getSecondDerivedShapeFunction(a, c);
+        IMatrix n = ((EnrichedShape) this.getShape()).getShapeFunction(a, this);
+        matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+        matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+        father.setElementValues(father.STEP_GL_SUB, 3);
+  
+        pointIntVar = matrixB.mul(t.mul(displ));
+      }
+      return pointIntVar;
     }
   }
 
@@ -469,15 +442,24 @@ public class GFemElement extends ParametricElement {
     IVector displ = new IVector(this.getStateVariables());
     IVector dualVariable = null;
     boolean isStep3 = false;
-    if (e.elementValuesContainsKey("GLOBAL_ELEMENT")) {
-      if (((GFemElement) e).isStep3()) {
+    String globalLocalType = null;
+    if (this.elementValuesContainsKey("GLOBAL_ELEMENT")) {
+      if (((GFemElement) this).isStep3()) {
         isStep3 = true;
+        globalLocalType = "GlobalLocal";
+      } else {
+        isStep3 = false;
+      }
+    }
+    if (this.elementValuesContainsKey("SUB_GLOBAL_ELEMENT")) {
+      if (((GFemElement) this).isStep3SubLocal()) {
+        isStep3 = true;
+        globalLocalType = "GlobalLocalThreeScale";
       } else {
         isStep3 = false;
       }
     }
     if (!isStep3) {
-
       IMatrix t = new IMatrix(this.getNumberOfDegreesOfFreedom(), this.getNumberOfDegreesOfFreedom());
       t.setIdentity();
 
@@ -505,35 +487,68 @@ public class GFemElement extends ParametricElement {
       dualVariable = e.getDegenerations().get(0).mountDualInternalVariableVector(strain);
 
     } else {
-      GFemElement father = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
-      father.setElementValues(father.STEP_GL, 2);
-      displ = new IVector(e.getStateVariables());
-      IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom());
-      t.setIdentity();
-
-      // a no elemento filho
-      // a em coord global
-      IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
-      Shape originalShape = ((EnrichedShape) e.getShape()).getOriginalShape();
-      IVector originalShapeFunction = originalShape.getShapeFunction(a, cN);
-      IVector locFatherInGlobal = new IVector(cN.getNumCol());
-      locFatherInGlobal.mult(originalShapeFunction, cN);
-
-      // --/--passndo a coordenada g do global para o local
-      double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1)))
-          .getCoords();
-      // --/--
-
-      IMatrix matrixB;
-      IMatrix dG = ((EnrichedShape) e.getShape()).getDerivedShapeFunction(b, e);
-      IMatrix d2 = e.getShape().getSecondDerivedShapeFunction(b, c);
-      IMatrix n = ((EnrichedShape) e.getShape()).getShapeFunction(b, e);
-      matrixB = ((GFemAnalysisModel) e.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
-      matrixB = e.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
-
-      IVector strain = matrixB.mul(t.mul(displ));
-      dualVariable = e.getDegenerations().get(0).mountDualInternalVariableVector(strain);
-      father.setElementValues(father.STEP_GL, 3);
+      if (globalLocalType.equals("GlobalLocal")) {
+        GFemElement father = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
+        father.setElementValues(father.STEP_GL, 2);
+        displ = new IVector(e.getStateVariables());
+        IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom());
+        t.setIdentity();
+  
+        // a no elemento filho
+        // a em coord global
+        IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
+        Shape originalShape = ((EnrichedShape) e.getShape()).getOriginalShape();
+        IVector originalShapeFunction = originalShape.getShapeFunction(a, cN);
+        IVector locFatherInGlobal = new IVector(cN.getNumCol());
+        locFatherInGlobal.mult(originalShapeFunction, cN);
+  
+        // --/--passndo a coordenada g do global para o local
+        double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1)))
+            .getCoords();
+        // --/--
+  
+        IMatrix matrixB;
+        IMatrix dG = ((EnrichedShape) e.getShape()).getDerivedShapeFunction(b, e);
+        IMatrix d2 = e.getShape().getSecondDerivedShapeFunction(b, c);
+        IMatrix n = ((EnrichedShape) e.getShape()).getShapeFunction(b, e);
+        matrixB = ((GFemAnalysisModel) e.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+        matrixB = e.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+  
+        IVector strain = matrixB.mul(t.mul(displ));
+        dualVariable = e.getDegenerations().get(0).mountDualInternalVariableVector(strain);
+        father.setElementValues(father.STEP_GL, 3);
+        
+      } else if (globalLocalType.equals("GlobalLocalThreeScale")) {
+        GFemElement father = ((GFemElement) e.getElementValues("SUB_GLOBAL_ELEMENT"));
+        father.setElementValues(father.STEP_GL_SUB, 2);
+        displ = new IVector(e.getStateVariables());
+        IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom());
+        t.setIdentity();
+  
+        // a no elemento filho
+        // a em coord global
+        IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
+        Shape originalShape = ((EnrichedShape) e.getShape()).getOriginalShape();
+        IVector originalShapeFunction = originalShape.getShapeFunction(a, cN);
+        IVector locFatherInGlobal = new IVector(cN.getNumCol());
+        locFatherInGlobal.mult(originalShapeFunction, cN);
+  
+        // --/--passndo a coordenada g do global para o local
+        double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1)))
+            .getCoords();
+        // --/--
+  
+        IMatrix matrixB;
+        IMatrix dG = ((EnrichedShape) e.getShape()).getDerivedShapeFunction(b, e);
+        IMatrix d2 = e.getShape().getSecondDerivedShapeFunction(b, c);
+        IMatrix n = ((EnrichedShape) e.getShape()).getShapeFunction(b, e);
+        matrixB = ((GFemAnalysisModel) e.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+        matrixB = e.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+  
+        IVector strain = matrixB.mul(t.mul(displ));
+        dualVariable = e.getDegenerations().get(0).mountDualInternalVariableVector(strain);
+        father.setElementValues(father.STEP_GL_SUB, 3);
+      }
     }
 
     return dualVariable;
@@ -1597,8 +1612,7 @@ public class GFemElement extends ParametricElement {
     boolean answer = false;
     if ((this.elementValuesContainsKey("SUB_GLOBAL_ELEMENT"))) {
       if (((GFemElement) this.getElementValues("SUB_GLOBAL_ELEMENT")).elementValuesContainsKey("STEP_GL_SUB")) {
-        int step = ((Integer) ((GFemElement) this.getElementValues("SUB_GLOBAL_ELEMENT"))
-            .getElementValues("STEP_GL_SUB"));
+        int step = ((Integer) ((GFemElement) this.getElementValues("SUB_GLOBAL_ELEMENT")).getElementValues("STEP_GL_SUB"));
         if (step == 3) {
           answer = true;
         }
