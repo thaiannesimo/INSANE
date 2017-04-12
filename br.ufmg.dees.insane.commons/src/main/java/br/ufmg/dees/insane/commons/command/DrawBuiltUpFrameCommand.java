@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  * Command.
  * 
  */
-public class DrawBuildedUpFrameCommand implements Command {
+public class DrawBuiltUpFrameCommand implements Command {
 
   private InternalInterface intFrame;
   private InsaneInterface frame;
@@ -42,17 +42,19 @@ public class DrawBuildedUpFrameCommand implements Command {
   private DrawBuiltUpFrameDialog dlg;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
-  public DrawBuildedUpFrameCommand(InternalInterface parent) {
+  public DrawBuiltUpFrameCommand(InternalInterface parent) {
     this.intFrame = parent;
 
   }
 
   /**
+   * Constructor.
    * @param parent the parent insane interface
    */
-  public DrawBuildedUpFrameCommand(InsaneInterface parent) {
+  public DrawBuiltUpFrameCommand(InsaneInterface parent) {
     this.frame = parent;
     owner = true;
 
@@ -84,6 +86,7 @@ public class DrawBuildedUpFrameCommand implements Command {
   }
 
   /**
+   * DrawBuiltUpFrameDialog.
    * @return dlg
    */
   public DrawBuiltUpFrameDialog getDlg() {
