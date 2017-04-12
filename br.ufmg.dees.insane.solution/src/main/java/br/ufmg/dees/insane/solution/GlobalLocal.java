@@ -64,10 +64,6 @@ import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.computeInteractionIntegral;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.stressMethod;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.computeInteractionIntegral;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.stressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableGlobalLocalEnrichment;
@@ -165,11 +161,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   /** {@inheritDoc} */
   @Override
   public void execute() throws Exception {
-    computeInteractionIntegral interacIntegral;
-    double thetaCrack = 0.0;// 3.14159265359;
-    IPoint3d crackTipPoint = new IPoint3d(5.0, 20.0, 0.0);
-    double integRadius = 2.0;
-    int[] fractureModes = { 1, 2 };
     
     // solving global problem
     if (globalAssembler.getSizeOfXu() != 0) {
@@ -243,14 +234,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       IVector forc = globalAssembler.getFp();
       double strainEnergy = (desl.dot(forc)) / 2;
       System.out.println("Strain Energy, 1st step = " + strainEnergy + "\n");
-
-      // interacIntegral = new computeInteractionIntegral(crackTipPoint,
-      // thetaCrack, integRadius, fractureModes,
-      // this.globalAssembler.getModel());
-      // System.out.println("mode I SIF = " +
-      // interacIntegral.getInteractionIntegral().get(0));
-      // System.out.println("mode II SIF = " +
-      // interacIntegral.getInteractionIntegral().get(1));
 
     } else {
       Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
@@ -508,28 +491,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         IVector forc = globalAssembler.getE();
         double strainEnergy = (desl.dot(forc)) / 2;
         System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
-
-        // integRadius = 0.1;
-        // interacIntegral = new computeInteractionIntegral(crackTipPoint,
-        // thetaCrack, integRadius, fractureModes,
-        // this.globalAssembler.getModel());
-        // System.out.println("mode I SIF = " +
-        // interacIntegral.getInteractionIntegral().get(0));
-        // System.out.println("mode II SIF = " +
-        // interacIntegral.getInteractionIntegral().get(1));
-
-        // if (this.iterNumber > 1) {
-        // if (listOfElement != null) {
-        // for (int k = 0; k < listOfElement.size(); k++) {
-        // System.out.println(listOfElement.get(k).getLabel());
-        // for (int l = 0; l < listOfElement.get(k).getStateVariables().length;
-        // l++) {
-        // System.out.print(listOfElement.get(k).getStateVariables()[l] + " ");
-        // }
-        // System.out.println("\n");
-        // }
-        // }
-        // }
 
       } else {
         Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();

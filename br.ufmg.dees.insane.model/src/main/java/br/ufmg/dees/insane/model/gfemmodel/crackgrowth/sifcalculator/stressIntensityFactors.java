@@ -56,7 +56,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @see Modeling fracture in Mindlin–Reissner plates with the extended finite element method, Dolbow et al, 2000
  * @see An extended finite element method with discontinuous enrichment for applied mechanics, John Dolbow_PhD dissertation, 1999 
  */
-public class computeInteractionIntegral {
+public class stressIntensityFactors {
   private Model model;
   //private crackData crackData;
   private double thetaCrack;
@@ -65,7 +65,7 @@ public class computeInteractionIntegral {
   private int[] fractureModes;
   int firstOrLastPoint;
   
-  public computeInteractionIntegral (IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes, Model model) { 
+  public stressIntensityFactors (IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes, Model model) { 
     this.crackTipPoint = crackTip;
     this.thetaCrack = theta;
     this.integRadius = integrationRadius;
@@ -73,7 +73,7 @@ public class computeInteractionIntegral {
     this.model = model;
   }
   
-  public computeInteractionIntegral (IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes, Model model, int firstOrLastPoint) {  
+  public stressIntensityFactors (IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes, Model model, int firstOrLastPoint) {  
     this.crackTipPoint = crackTip;
     this.thetaCrack = theta;
     this.integRadius = integrationRadius;
@@ -457,7 +457,7 @@ public class computeInteractionIntegral {
     r.setElement(2, 1, Math.sin(alpha) * Math.sin(alpha));
     r.setElement(2, 2, Math.pow(Math.cos(alpha), 2) - Math.pow(Math.sin(alpha), 2));    
     
-    IMatrix rTranspose = r.transpose3();
+//    IMatrix rTranspose = r.transpose3();
     
       // LOOP ON ELEMENTS IN THE INTEGRATION DOMAIN
     //radius of interaction integral domain
@@ -530,7 +530,7 @@ public class computeInteractionIntegral {
         puGlobalDerivedShapeFunc.mul(j1, origDerivedShapeFunction);
         
         IMatrix shapeFunc = ((EnrichedShape) shape).getShapeFunction(naturalCoords, element);
-        IMatrix derviedShapeFunction = ((EnrichedShape) shape).getDerivedShapeFunction(naturalCoords, element);
+//        IMatrix derviedShapeFunction = ((EnrichedShape) shape).getDerivedShapeFunction(naturalCoords, element);
         IMatrix derivedShapeFunc =  ((GFemAnalysisModel) element.getAnalysisModel()).getStateVariablesOperator(origDerivedShapeFunction, shapeFunc);
         
         IVector dUdx = new IVector(6); 

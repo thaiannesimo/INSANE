@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.computeInteractionIntegral;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.stressIntensityFactors;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.stressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeII;
@@ -51,7 +51,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
@@ -59,7 +58,7 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
  * It is written according to DiscontinuityByGFEM class.
  * 
  * @author Mohammad Malekan, Leandro Lopes, Felicio Barros
- * @since June 2016, last modified March 2017
+ * @since June 2016, last modified April 2017
  */
 public class LEFMcrackGrowthByGfem {
   
@@ -128,9 +127,6 @@ public class LEFMcrackGrowthByGfem {
   /** List of enriched nodes to be enriched by via polynomial enrichment function. */
   private ArrayList<Node> enrichedNodesByPolyFunction = new ArrayList<Node>();
   
-  /** The discrete constitutive model. **/
-  private CrackingConstModel discreteConstitutiveModel = new CohesiveCrackConstModel();
-  
   /* The keys */
   /** The first point of discontinuity in the element. */
   public static final String ELM_FIRST_POINT = "ELM_FIRST_POINT";
@@ -170,7 +166,7 @@ public class LEFMcrackGrowthByGfem {
   
   // For SIF calculation
   private stressMethod stressMethod;
-  private computeInteractionIntegral interacIntegral;
+  private stressIntensityFactors interacIntegral;
   
   //Total Crack propagation length
   private double totalCrackLenghLast = 0;
@@ -940,11 +936,11 @@ public class LEFMcrackGrowthByGfem {
       }
       
       //Filling nodesToBeEnrichedByNearTipFuncLastPoint Array
-    //      for (int i = 0; i < lastElemNodes.size(); i++) {
-    //        if (!nodesToBeEnrichedByNearTipFuncLastPoint.contains(lastElemNodes.get(i))) {
-    //          nodesToBeEnrichedByNearTipFuncLastPoint.add(lastElemNodes.get(i));
-    //        }
-    //      }
+      for (int i = 0; i < lastElemNodes.size(); i++) {
+        if (!nodesToBeEnrichedByNearTipFuncLastPoint.contains(lastElemNodes.get(i))) {
+          nodesToBeEnrichedByNearTipFuncLastPoint.add(lastElemNodes.get(i));
+        }
+      }
       
 //      nodesToBeEnrichedByNearTipFuncFirstPoint = new ArrayList<Node>();
 //      nodesToBeEnrichedByNearTipFuncLastPoint = new ArrayList<Node>();
@@ -1011,10 +1007,9 @@ public class LEFMcrackGrowthByGfem {
     
     ArrayList<Node> nodesToBeEnrichedByPoly = new ArrayList<Node>(); 
 //    nodesToBeEnrichedByNearTipFuncLastPoint = new ArrayList<Node>();
-    nodesToBeEnrichedByNearTipFuncFirstPoint = new ArrayList<Node>();
+//    nodesToBeEnrichedByNearTipFuncFirstPoint = new ArrayList<Node>();
     // Enriching the nodes via Heaviside, near tip functions and Polynomial enrichment
-      this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByNearTipFuncFirstPoint, 
-          nodesToBeEnrichedByNearTipFuncLastPoint, nodesToBeEnrichedByPoly);
+    this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByNearTipFuncFirstPoint, nodesToBeEnrichedByNearTipFuncLastPoint, nodesToBeEnrichedByPoly);
   }
   
   /**
@@ -1093,18 +1088,8 @@ public class LEFMcrackGrowthByGfem {
     
     if (currentFirstPointElem == null && currentLastPointElem == null) {
       propagation = false;
-    }
-    
-    stepCounter++;
-    //Remove those nodes from enrichedNodesByHeaviside ArrayList that are far from discontinuity line
-//    if (stepCounter == 1) {
-//      this.removeNodeFromList("Heaviside");
-////      for (int j = 0; j < this.enrichedNodesByHeaviside.size(); j++) {
-////        System.out.println(this.enrichedNodesByHeaviside.get(j).getLabel());
-////      }
-//    }
-    //
-    
+    }  
+    stepCounter++;    
     
     if (currentFirstPointElem != null) {
       // Update first point.
@@ -1121,7 +1106,7 @@ public class LEFMcrackGrowthByGfem {
           secondElementPoint = (IPoint3d) currentFirstPointElem.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT);
   
           this.totalCrackLenghFirst += this.crackIncrement;
-          System.out.println("New firstPoint: (" + firstElementPoint.getX() + ", " + firstElementPoint.getY() + ")");
+//          System.out.println("New firstPoint: (" + firstElementPoint.getX() + ", " + firstElementPoint.getY() + ")");
           
           //if current element is FirstElemOnOuterBoundary, so we have to stop the crack first point near to outer boundary of the problem
           if (this.isFirstElemOnOuterBoundary) {
@@ -1332,69 +1317,7 @@ public class LEFMcrackGrowthByGfem {
                 }
               }
             }
-      
-  //            //there is another element that share this first point
-  //            currentFirstPointElem.setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT, firstElementPoint);
-  //            currentFirstPointElem.setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL, firstPoint);
-  //            lastCurrentFirstPointElem = firstElement;
-  //            
-  //            //here, we look to find another element that shares that first point
-  //            for (int i = 0; i < elements.size(); i++) {
-  //              if (ComputationalGeometry.isPointInOrOnPolygon(firstElementPoint, elements.get(i).getVertices())) {
-  //                elemDiscontinuity.add(elements.get(i));
-  //                elements.get(i).setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT, firstElementPoint);
-  //                elements.get(i).setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT, firstElementPoint);
-  //                this.firstElement = elements.get(i);
-  //                break;
-  //              }
-  //            }
-  //            
-  //            this.allFirstPoints.add((IPoint3d) currentFirstPointElem.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT));
-  //            
-  //            this.allPoints.add((IPoint3d) currentFirstPointElem.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT));
-  //            this.allPoints.add((IPoint3d) currentFirstPointElem.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL));
-  //            
-  //            this.allFirstPoints.add((IPoint3d) firstElement.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT));
-  //            
-  //            this.allPoints.add((IPoint3d) firstElement.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT));
-  //            this.allPoints.add((IPoint3d) firstElement.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT));
-  //          }
-  //            
-  //          } else {
-  //            //new point is inside of another element, we have to find out which one
-  //            for (int i = 0; i < elements.size(); i++) {
-  //              if (ComputationalGeometry.isPointInPolygon(firstElementPoint, elements.get(i).getVertices())) {
-  //                lastCurrentFirstPointElem = currentFirstPointElem;
-  //                lastCurrentFirstPointElem.setSplit(true);
-  //                elemDiscontinuity.add(elements.get(i));
-  //                currentFirstPointElem = elements.get(i);
-  //                currentFirstPointElem.setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT, firstElementPoint);
-  //                
-  //                //finding currentFirstPointElem second point, i.e. the point on its boundary
-  //                for (int j = 0; j < currentElementEdges.size(); j++) {
-  //                  pIni = currentElementEdges.get(j).getNodes().get(0);
-  //                  pFin = currentElementEdges.get(j).getNodes().get(currentElementEdges.get(j).getNodes().size() - 1); 
-  //                  intersection = ComputationalGeometry.intersection(firstElementPoint, secondElementPoint, pIni, pFin);
-  //                  if (intersection != null) {
-  //                    if (intersection.distance(firstElementPoint) < intersection.distance(secondElementPoint)) {
-  //                      currentFirstPointElem.setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT, intersection);
-  //                      lastCurrentFirstPointElem.setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT, intersection);
-  //                      break;
-  //                    }
-  //                  }                   
-  //                } //end of "finding currentFirstPointElem first point..."
-  //                this.firstElement = currentFirstPointElem;
-  //                //adding first & last point to the arrays of points
-  //                this.allFirstPoints.add((IPoint3d) lastCurrentFirstPointElem.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT));
-  //                this.allPoints.add((IPoint3d) lastCurrentFirstPointElem.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT));
-  //                
-  //                this.allFirstPoints.add((IPoint3d) firstElement.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT));
-  //                
-  //                this.allPoints.add((IPoint3d) firstElement.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT));
-  //                this.allPoints.add((IPoint3d) firstElement.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT));
-  //                //end of "adding first & last point..."
-  //                
-  //
+            
             //identifying if this first element is on the outer boundary of the problem or not.
             //if so, we have to define outer edge of this element, to not cross by the first point.
             IPoint3d pointOnEdge = null;
@@ -1533,7 +1456,7 @@ public class LEFMcrackGrowthByGfem {
             lastPoint.getY() + this.crackIncrement * Math.sin(lastPointCrackData.get(1)), 0);
         
         this.totalCrackLenghLast += this.crackIncrement;
-        System.out.println("New secondPoint: (" + secondElementPoint.getX() + ", " + secondElementPoint.getY() + ")");
+//        System.out.println("New secondPoint: (" + secondElementPoint.getX() + ", " + secondElementPoint.getY() + ")");
         
         //if current element is LastElemOnOuterBoundary, so we have to stop the crack last point near to outer boundary of the problem
         if (this.isLastElemOnOuterBoundary) {
@@ -1729,12 +1652,6 @@ public class LEFMcrackGrowthByGfem {
                     } else {
                       secondPoint = intersection;
                     }
-                    
-  //                    if (intersection.distance(secondElementPoint) >= intersection.distance(firstElementPoint)) {
-  //                      elements.get(i).setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT, intersection);
-  //                    } else if (intersection.distance(secondElementPoint) < intersection.distance(firstElementPoint)) {
-  //                      elements.get(i).setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT, intersection);
-  //                    }
                   }
                 }
                 if (firstPoint != null && secondPoint != null) { 
@@ -1801,12 +1718,12 @@ public class LEFMcrackGrowthByGfem {
         // nodes to be enriched by nearTip function for last point
         ArrayList<Node> nodesToBeEnrichedByNearTipFuncLastPoint = new ArrayList<Node>();
         
-//        if (this.enrichedNodesByNearTipFuncLastPoint.size() > 0) {
-//          for (int i = 0; i < this.enrichedNodesByNearTipFuncLastPoint.size(); i++) {
-//            Node currentNode = this.enrichedNodesByNearTipFuncLastPoint.get(i);
-//            this.removeNodeFromList(currentNode, "LastPoint");
-//          }
-//        }
+        if (this.enrichedNodesByNearTipFuncLastPoint.size() > 0) {
+          for (int i = 0; i < this.enrichedNodesByNearTipFuncLastPoint.size(); i++) {
+            Node currentNode = this.enrichedNodesByNearTipFuncLastPoint.get(i);
+            this.removeNodeFromList(currentNode, "LastPoint");
+          }
+        }
         
         if (!this.lastElement.isSplit()) {
           for (int i = 0; i < this.lastElement.getIncidence().size(); i++) {
@@ -1829,7 +1746,7 @@ public class LEFMcrackGrowthByGfem {
           for (int i = 0; i < this.lastElement.getIncidence().size(); i++) {
             if (
                 !nodesNotToBeEnriched.contains(this.lastElement.getIncidence().get(i).getNode()) &&
-//                !enrichedNodesByNearTipFuncLastPoint.contains(this.lastElement.getIncidence().get(i).getNode()) &&
+                !enrichedNodesByNearTipFuncLastPoint.contains(this.lastElement.getIncidence().get(i).getNode()) &&
                 !enrichedNodesByHeaviside.contains(this.lastElement.getIncidence().get(i).getNode())) {
               nodesToBeEnrichedByHeaviside.add(this.lastElement.getIncidence().get(i).getNode());
               enrichedNodesByHeaviside.add(this.lastElement.getIncidence().get(i).getNode());
@@ -1902,6 +1819,7 @@ public class LEFMcrackGrowthByGfem {
     boolean nearTipEnrLast = true;
     boolean nearTipEnrFirst = true;
     
+    //comment those lines that are related to the enrichment types you want to be included in the analysis.
     polyEnr = false;
 //    crackEnrLast = false;
     crackEnrFirst = false;
@@ -3396,14 +3314,14 @@ public class LEFMcrackGrowthByGfem {
     ArrayList<Double> CrackPropagationData = new ArrayList<Double>(); 
     double canPropagate = 0;
     double theta = 0;
-    computeInteractionIntegral interacIntegral;
+    stressIntensityFactors interacIntegral;
     stressMethod stressMeth;
     double KI = 0;
     double KII = 0;
     double KIII = 0;
     double Kc = this.model.getMaterialsList().get(0).getMaterialValues("FRACTURE_TOUGHNESS");
     //The change in direction angle is limited to the following variable.
-    double deltaThetaLimit = Math.toRadians(10);
+    double deltaThetaLimit = Math.toRadians(15);
   
     String pointName = "";
     if (firstOrLastPoint == 1) {
@@ -3414,7 +3332,7 @@ public class LEFMcrackGrowthByGfem {
     
     if (this.fractureMode == 1 || this.fractureMode == 2 || this.fractureMode == 3) {
       int[] fracModes = {this.fractureMode};
-      interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model);
+      interacIntegral = new stressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, model);
       if (this.model.getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
 //        if (firstOrLastPoint == 1) {
 //          //First crack tip
@@ -3440,7 +3358,7 @@ public class LEFMcrackGrowthByGfem {
       } else {
             KI = interacIntegral.getInteractionIntegral().get(this.fractureMode - 1);
       }
-      System.out.println("mode_" + Integer.toString(this.fractureMode) + " SIF of the \"" + pointName + "\" is " + KI);
+//      System.out.println("mode_" + Integer.toString(this.fractureMode) + " SIF of the \"" + pointName + "\" is " + KI);
       
       if (Math.abs(KI) >= Kc) {
         canPropagate = 1;
@@ -3454,22 +3372,18 @@ public class LEFMcrackGrowthByGfem {
       }
       CrackPropagationData.add(canPropagate);
       CrackPropagationData.add(theta);
-    }
     
-    if (this.model.getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
-      if (this.fractureMode == 4) {
-        int[] fracModes = {1, 2};
-        interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model);
-        
+    } else if (this.fractureMode == 4) {
+      int[] fracModes = {1, 2};
+      if (this.model.getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
+        interacIntegral = new stressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, model);
         KI = interacIntegral.getInteractionIntegralPlate().get(0);
         KII = interacIntegral.getInteractionIntegralPlate().get(1);
-        
-        System.out.println("modeI SIF of the " + pointName + " is " + KI);
-        System.out.println("modeII SIF of the " + pointName + " is " + KII);
+//        System.out.println("modeI SIF of the " + pointName + " is " + KI);
+//        System.out.println("modeII SIF of the " + pointName + " is " + KII);
         
         if ((Math.pow(KI, 2) + Math.pow(KII, 2)) >= Math.pow(Kc, 2) && KII != 0.0) {
           canPropagate = 1;
-          
           double ratio = KII / KI;
           double A = -2.0 * (ratio);
           double B = 0;
@@ -3544,52 +3458,107 @@ public class LEFMcrackGrowthByGfem {
               }
             }
           }
-          System.out.println("Theta of the \"" + pointName + "\" is " + Math.toDegrees(theta));
-          System.out.println("Theta of the \"" + pointName + "\" is (new) " + Math.toDegrees(theta_1));
+//          System.out.println("Theta of the \"" + pointName + "\" is " + Math.toDegrees(theta));
+//          System.out.println("Theta of the \"" + pointName + "\" is (new) " + Math.toDegrees(theta_1));
           
-//          CrackPropagationData.add(canPropagate);
-//          CrackPropagationData.add(theta);
+          CrackPropagationData.add(canPropagate);
+          CrackPropagationData.add(theta);
 
-          //Stress method approach
-          ArrayList<Element> elem = new ArrayList<Element>();
-          if (firstOrLastPoint == 1) {
-            elem.add(this.firstElement);
-          } else if (firstOrLastPoint == 2) {
-            elem.add(this.lastElement);
-          }
-          stressMeth = new stressMethod(point, theta0, elem, model, 0.2, 0.85);
-          double KI_SM = stressMeth.getKiPlate();
-          double KII_SM = stressMeth.getKiiPlate();
-          System.out.println("modeI SIF of the " + pointName + " is, stress method: " + KI_SM);
-          System.out.println("modeII SIF of the " + pointName + " is, stress method: " + KII_SM);
-          if ((Math.pow(KI_SM, 2) + Math.pow(KII_SM, 2)) >= Math.pow(Kc, 2)) {
-//            canPropagate = 1;
-            ratio = KII_SM / KI_SM;
-            A = -2.0 * (ratio); 
-            B = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
-        
-            double theta_s = 2.0 * Math.atan2(A, B);
-            if (firstOrLastPoint == 1) {
-              theta_s = theta_s + this.firstTheta0;
-            } else if (firstOrLastPoint == 2) {
-              theta_s = theta_s + this.lastTheta0;
-            }
-            if (theta_s > (2 * Math.PI)) {
-              double value = theta_s % (2 * Math.PI);
-              theta_s = value * (2 * Math.PI);
-              value = theta_s % (2 * Math.PI);
-              theta_s = value * (2 * Math.PI);
-            }
-//            System.out.println("Theta of the " + pointName + " is, stress method: " + Math.toDegrees(theta_s));
+//          //Stress method approach
+//          ArrayList<Element> elem = new ArrayList<Element>();
+//          if (firstOrLastPoint == 1) {
+//            elem.add(this.firstElement);
+//          } else if (firstOrLastPoint == 2) {
+//            elem.add(this.lastElement);
 //          }
+//          stressMeth = new stressMethod(point, theta0, elem, model, 0.2, 0.85);
+//          double KI_SM = stressMeth.getKiPlate();
+//          double KII_SM = stressMeth.getKiiPlate();
+//          System.out.println("modeI SIF of the " + pointName + " is, stress method: " + KI_SM);
+//          System.out.println("modeII SIF of the " + pointName + " is, stress method: " + KII_SM);
+//          if ((Math.pow(KI_SM, 2) + Math.pow(KII_SM, 2)) >= Math.pow(Kc, 2)) {
+////            canPropagate = 1;
+//            ratio = KII_SM / KI_SM;
+//            A = -2.0 * (ratio); 
+//            B = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
+//        
+//            double theta_s = 2.0 * Math.atan2(A, B);
+//            if (firstOrLastPoint == 1) {
+//              theta_s = theta_s + this.firstTheta0;
+//            } else if (firstOrLastPoint == 2) {
+//              theta_s = theta_s + this.lastTheta0;
+//            }
+//            if (theta_s > (2 * Math.PI)) {
+//              double value = theta_s % (2 * Math.PI);
+//              theta_s = value * (2 * Math.PI);
+//              value = theta_s % (2 * Math.PI);
+//              theta_s = value * (2 * Math.PI);
+//            }
+//            System.out.println("Theta of the " + pointName + " is, stress method: " + Math.toDegrees(theta_s));
+//          }            
+        } else {
+          CrackPropagationData.add(canPropagate);
+          theta = theta0;
+        }
+      } else {
+        if (this.fractureMode == 4) {
+          interacIntegral = new stressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, model);
+          KI = interacIntegral.getInteractionIntegral().get(0);
+          KII = interacIntegral.getInteractionIntegral().get(1);
+//          System.out.println("modeI SIF of the " + pointName + " is " + KI);
+//          System.out.println("modeII SIF of the " + pointName + " is " + KII);
+          
+          if ((Math.pow(KI, 2) + Math.pow(KII, 2)) >= Math.pow(Kc, 2)) {
+            canPropagate = 1;
+            double ratio = KII / KI;
+            double A = -2.0 * (ratio);
+            double B = 0;
+      //      if (KII > 0) {
+      //        B = 1.0 - Math.sqrt(1.0 + 8.0 * ratio * ratio);
+      //      } else if (KII < 0) {
+              B = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
+      //      }
+            theta = 2.0 * Math.atan2(A, B);
             
-            theta = theta_s;
+            double ratio_1 = KI / KII;
+            double B_1 = 0;
+            if (KII > 0) {
+              B_1 = 0.25 * (ratio_1 - Math.sqrt(ratio_1 * ratio_1 + 8));
+            } else if (KII < 0) {
+              B_1 = 0.25 * (ratio_1 + Math.sqrt(ratio_1 * ratio_1 + 8));
+            }
+            double theta_2 = 2.0 * Math.atan(B_1);
+            
+            if (firstOrLastPoint == 1) {
+              theta = theta + this.firstTheta0;
+              theta_2 = theta_2 + this.firstTheta0;
+            } else if (firstOrLastPoint == 2) {
+              theta = theta + this.lastTheta0;
+              theta_2 = theta_2 + this.lastTheta0;
+            }
+            
+            if (theta > (2 * Math.PI)) {
+              double value = theta % (2 * Math.PI);
+              theta = value * (2 * Math.PI);
+              value = theta % (2 * Math.PI);
+              theta = value * (2 * Math.PI);
+            }
+            if (theta_2 > (2 * Math.PI)) {
+              double value = theta_2 % (2 * Math.PI);
+              theta_2 = value * (2 * Math.PI);
+              value = theta_2 % (2 * Math.PI);
+              theta_2 = value * (2 * Math.PI);
+            }
+//            System.out.println("Theta of the \"" + pointName + "\" is, interctInteg: " + Math.toDegrees(theta_1));
+//            System.out.println("Theta of the \"" + pointName + "\" is, interctInteg_new: " + Math.toDegrees(theta_2));
+            
+//            theta = theta_2;
             if (firstOrLastPoint == 1) {
               if (Math.abs(this.firstTheta0 - theta) > deltaThetaLimit) {
                 if (this.firstTheta0 >= 0) {
                   if (theta > this.firstTheta0) {
                     theta = this.firstTheta0 + deltaThetaLimit;
-                  } else if (theta_1 < this.firstTheta0) {
+                  } else if (theta < this.firstTheta0) {
                     theta = this.firstTheta0 - deltaThetaLimit;                
                   } 
                 } else {
@@ -3607,7 +3576,7 @@ public class LEFMcrackGrowthByGfem {
                     theta = this.lastTheta0 + deltaThetaLimit;
                   } else if (theta < this.lastTheta0) {
                     theta = this.lastTheta0 - deltaThetaLimit;                
-                  }
+                  } 
                 } else {
                   if (theta > this.lastTheta0) {
                     theta = this.lastTheta0 + deltaThetaLimit;                
@@ -3617,264 +3586,23 @@ public class LEFMcrackGrowthByGfem {
                 }
               }
             }
-            System.out.println("Theta of the " + pointName + " is, stress method: " + Math.toDegrees(theta));
-          }
-            
             CrackPropagationData.add(canPropagate);
             CrackPropagationData.add(theta);
             
-        } else {
-          CrackPropagationData.add(canPropagate);
-          theta = theta0;
-        }
-      } else if (this.fractureMode == 5) {
-        int[] fracModes = {1, 2};
-        interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model);
-        
-        KI = interacIntegral.getInteractionIntegralPlate().get(0);
-        KIII = interacIntegral.getInteractionIntegralPlate().get(2);
-        
-        System.out.println("modeI SIF of the " + pointName + " is " + KI);
-        System.out.println("modeIII SIF of the " + pointName + " is " + KIII);
-        
-        if ((Math.pow(KI, 2) + Math.pow(KIII, 2)) >= Math.pow(Kc, 2) && KIII != 0.0) {
-          canPropagate = 1;
-          
-          double ratio = KIII / KI;
-          double A = -2.0 * (ratio);
-          double B = 0;
-//          if (KII > 0) {
-//            B = 1.0 - Math.sqrt(1.0 + 8.0 * ratio * ratio);
-//          } else if (KII < 0) {
-            B = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
-//          }
-          theta = 2.0 * Math.atan2(A, B);
-          
-          if (theta > (2 * Math.PI)) {
-            double value = theta % (2 * Math.PI);
-            theta = value * (2 * Math.PI);
-            value = theta % (2 * Math.PI);
-            theta = value * (2 * Math.PI);
+          } else {
+            CrackPropagationData.add(canPropagate);
+            theta = theta0;
           }
-          
-          double ratio_1 = KI / KIII;
-          double B_1 = 0;
-          if (KII > 0) {
-            B_1 = 0.25 * (ratio_1 - Math.sqrt(ratio_1 * ratio_1 + 8));
-          } else if (KII < 0) {
-            B_1 = 0.25 * (ratio_1 + Math.sqrt(ratio_1 * ratio_1 + 8));
-          }
-          double theta_1 = 2.0 * Math.atan(B_1);
-          
-          if (theta_1 > (2 * Math.PI)) {
-            double value = theta_1 % (2 * Math.PI);
-            theta_1 = value * (2 * Math.PI);
-            value = theta_1 % (2 * Math.PI);
-            theta_1 = value * (2 * Math.PI);
-          }
-          
-          if (firstOrLastPoint == 1) {
-            theta += this.firstTheta0;
-            theta_1 += this.firstTheta0;
-          } else if (firstOrLastPoint == 2) {
-            theta += this.lastTheta0;
-            theta_1 += this.lastTheta0;
-          }
-          
-          if (firstOrLastPoint == 1) {
-            if (Math.abs(this.firstTheta0 - theta) > deltaThetaLimit) {
-              if (this.firstTheta0 >= 0) {
-                if (theta > this.firstTheta0) {
-                  theta = this.firstTheta0 + deltaThetaLimit;
-                } else if (theta_1 < this.firstTheta0) {
-                  theta = this.firstTheta0 - deltaThetaLimit;                
-                } 
-              } else {
-                if (theta > this.firstTheta0) {
-                  theta = this.firstTheta0 + deltaThetaLimit;                
-                } else if (theta < this.firstTheta0) {
-                  theta = this.firstTheta0 - deltaThetaLimit;                
-                }
-              }
-            }
-          } else if (firstOrLastPoint == 2) {
-            if (Math.abs(this.lastTheta0 - theta) > deltaThetaLimit) {
-              if (this.lastTheta0 >= 0) {
-                if (theta > this.lastTheta0) {
-                  theta = this.lastTheta0 + deltaThetaLimit;
-                } else if (theta < this.lastTheta0) {
-                  theta = this.lastTheta0 - deltaThetaLimit;                
-                }
-              } else {
-                if (theta > this.lastTheta0) {
-                  theta = this.lastTheta0 + deltaThetaLimit;                
-                } else if (theta < this.lastTheta0) {
-                  theta = this.lastTheta0 - deltaThetaLimit;                
-                }
-              }
-            }
-          }
-          System.out.println("Theta of the \"" + pointName + "\" is " + Math.toDegrees(theta));
-          System.out.println("Theta of the \"" + pointName + "\" is (new) " + Math.toDegrees(theta_1));
-          
-          CrackPropagationData.add(canPropagate);
-          CrackPropagationData.add(theta);
-          
-        } else {
-          CrackPropagationData.add(canPropagate);
-          theta = theta0;
-        }
-      } else if (this.fractureMode == 6) {
-        
-      }
-    } else {
-      if (this.fractureMode == 4) {
-        int[] fracModes = {1, 2};
-        interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model);
-        
-        KI = interacIntegral.getInteractionIntegral().get(0);
-        KII = interacIntegral.getInteractionIntegral().get(1);
-
-        System.out.println("modeI SIF of the " + pointName + " is " + KI);
-        System.out.println("modeII SIF of the " + pointName + " is " + KII);
-        
-        if ((Math.pow(KI, 2) + Math.pow(KII, 2)) >= Math.pow(Kc, 2)) {
-          canPropagate = 1;
-          
-          double ratio = KII / KI;
-          double A = -2.0 * (ratio);
-          double B = 0;
-    //      if (KII > 0) {
-    //        B = 1.0 - Math.sqrt(1.0 + 8.0 * ratio * ratio);
-    //      } else if (KII < 0) {
-            B = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
-    //      }
-          double theta_1 = 2.0 * Math.atan2(A, B);
-          
-          double ratio_1 = KI / KII;
-          double B_1 = 0;
-          if (KII > 0) {
-            B_1 = 0.25 * (ratio_1 - Math.sqrt(ratio_1 * ratio_1 + 8));
-          } else if (KII < 0) {
-            B_1 = 0.25 * (ratio_1 + Math.sqrt(ratio_1 * ratio_1 + 8));
-          }
-          double theta_2 = 2.0 * Math.atan(B_1);
-          
-          if (firstOrLastPoint == 1) {
-            theta_1 = theta_1 + this.firstTheta0;
-            theta_2 = theta_2 + this.firstTheta0;
-          } else if (firstOrLastPoint == 2) {
-            theta_1 = theta_1 + this.lastTheta0;
-            theta_2 = theta_2 + this.lastTheta0;
-          }
-          
-          if (theta_1 > (2 * Math.PI)) {
-            double value = theta_1 % (2 * Math.PI);
-            theta_1 = value * (2 * Math.PI);
-            value = theta_1 % (2 * Math.PI);
-            theta_1 = value * (2 * Math.PI);
-          }
-          if (theta_2 > (2 * Math.PI)) {
-            double value = theta_2 % (2 * Math.PI);
-            theta_2 = value * (2 * Math.PI);
-            value = theta_2 % (2 * Math.PI);
-            theta_2 = value * (2 * Math.PI);
-          }
-          System.out.println("Theta of the \"" + pointName + "\" is, interctInteg: " + Math.toDegrees(theta_1));
-          System.out.println("Theta of the \"" + pointName + "\" is, interctInteg_new: " + Math.toDegrees(theta_2));
-          
-//          theta_1 = theta_2;
-          if (firstOrLastPoint == 1) {
-            if (Math.abs(this.firstTheta0 - theta_1) > deltaThetaLimit) {
-              if (this.firstTheta0 >= 0) {
-                if (theta_1 > this.firstTheta0) {
-                  theta_1 = this.firstTheta0 + deltaThetaLimit;
-                } else if (theta_1 < this.firstTheta0) {
-                  theta_1 = this.firstTheta0 - deltaThetaLimit;                
-                } 
-              } else {
-                if (theta_1 > this.firstTheta0) {
-                  theta_1 = this.firstTheta0 + deltaThetaLimit;                
-                } else if (theta_1 < this.firstTheta0) {
-                  theta_1 = this.firstTheta0 - deltaThetaLimit;                
-                }
-              }
-            }
-          } else if (firstOrLastPoint == 2) {
-            if (Math.abs(this.lastTheta0 - theta_1) > deltaThetaLimit) {
-              if (this.lastTheta0 >= 0) {
-                if (theta_1 > this.lastTheta0) {
-                  theta_1 = this.lastTheta0 + deltaThetaLimit;
-                } else if (theta_1 < this.lastTheta0) {
-                  theta_1 = this.lastTheta0 - deltaThetaLimit;                
-                } 
-              } else {
-                if (theta_1 > this.lastTheta0) {
-                  theta_1 = this.lastTheta0 + deltaThetaLimit;                
-                } else if (theta_1 < this.lastTheta0) {
-                  theta_1 = this.lastTheta0 - deltaThetaLimit;                
-                }
-              }
-            }
-          }
-          
-          CrackPropagationData.add(canPropagate);
-          theta = theta_1;
-          CrackPropagationData.add(theta);
-          
-          
-        
-        
-        //Stress method approach
-//        ArrayList<Element> elem = new ArrayList<Element>();
-//        if (firstOrLastPoint == 1) {
-//          elem.add(this.firstElement);
-//        } else if (firstOrLastPoint == 2) {
-//          elem.add(this.lastElement);
-//        }
-//        stressMeth = new stressMethod(point, theta0, elem, model, 0, 0.5);
-//        double KI_SM = stressMeth.getKI();
-//        double KII_SM = stressMeth.getKII();
-////        System.out.println("modeI SIF of the " + pointName + " is, stress method: " + KI_SM);
-////        System.out.println("modeII SIF of the " + pointName + " is, stress method: " + KII_SM);
-//        if ((Math.pow(KI_SM, 2) + Math.pow(KII_SM, 2)) >= Math.pow(Kc, 2)) {
-////          canPropagate = 1;
-//          double ratio = KII_SM / KI_SM;
-//          double A = -2.0 * (ratio); 
-//          double B = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
-//      
-//          double theta_s = 2.0 * Math.atan2(A, B);
-//          if (firstOrLastPoint == 1) {
-//            theta_s = theta + this.firstTheta0;
-//          } else if (firstOrLastPoint == 2) {
-//            theta_s = theta + this.lastTheta0;
-//          }
-//          if (theta_s > (2 * Math.PI)) {
-//            double value = theta_s % (2 * Math.PI);
-//            theta_s = value * (2 * Math.PI);
-//            value = theta_s % (2 * Math.PI);
-//            theta_s = value * (2 * Math.PI);
-//          }
-          
-//          CrackPropagationData.add(canPropagate);
-//          CrackPropagationData.add(theta);
-          
-//          System.out.println("Theta of the " + pointName + " is, stress method: " + Math.toDegrees(theta_s));
-          
-        } else {
-          CrackPropagationData.add(canPropagate);
-          theta = theta0;
         }
       }
     }
     
     if (firstOrLastPoint == 1) {
       this.firstTheta0 = theta;
-      System.out.println("Total crack incrementation of the \"" + pointName + "\" is: " + this.totalCrackLenghFirst);
-      
+//      System.out.println("Total crack incrementation of the \"" + pointName + "\" is: " + this.totalCrackLenghFirst);
     } else if (firstOrLastPoint == 2) {
       this.lastTheta0 = theta;
-      System.out.println("Total crack incrementation of the \"" + pointName + "\" is: " + this.totalCrackLenghLast);
+//      System.out.println("Total crack incrementation of the \"" + pointName + "\" is: " + this.totalCrackLenghLast);
     }
     
     return CrackPropagationData;
@@ -4088,155 +3816,6 @@ public class LEFMcrackGrowthByGfem {
   }
   
   /**
-   * A method to erase extra enrichment functions from the node
-   * @param currentNode
-   * @param label
-   * @param enichmentLabel
-   */
-  public void eraseExtraDofs(Node currentNode, String label, String enichmentLabel){
-    
-    GFemElement e = (GFemElement) model.getElementsList().get(0);
-    IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
-    int problemDimension = cN.getNumCol();
-  
-    ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues("ENRICHMENT_TYPE"); // storing the enrichment matrix
-  int numberOfEnrichTypes = enrichmentArray.size();
-  DoublePointValues stateVariable = new DoublePointValues();
-        
-  if(numberOfEnrichTypes == 1) {
-    if (problemDimension == 2) {
-      if (model.getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
-        StringPointValues newDofLabel = new StringPointValues();
-        PointValues dofLabels = currentNode.getNodeValues(Node.DOF_LABELS);
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(0));
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(1));
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(2));
-        currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-        BooleanPointValues newRestraints = new BooleanPointValues();
-        newRestraints.addPointValue(false);
-        newRestraints.addPointValue(false);
-        newRestraints.addPointValue(false);
-        currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-        ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
-        currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-      } else {
-        StringPointValues newDofLabel = new StringPointValues();
-        PointValues dofLabels = currentNode.getNodeValues(Node.DOF_LABELS);
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(0));
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(1));
-        currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-        BooleanPointValues newRestraints = new BooleanPointValues();
-        newRestraints.addPointValue(false);
-        newRestraints.addPointValue(false);
-        currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-        ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
-        currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-        
-  //          double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
-  //          // nodal enriched displacement
-  //          double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 2);
-  //          double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
-  //          stateVariable.addDoublePointValue(0, finalNodalDisp);           
-  //          
-  //          //2nd dof
-  //          stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
-  //          glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 1);
-  //          finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
-  //          stateVariable.addDoublePointValue(1, finalNodalDisp);
-  //          
-  //          currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-  //          
-  //          for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
-  //            currentNode.setNodeValues(Node.STATE_VARIABLE, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
-  //          }
-        for (int k = 0; k < 2; k++) {
-          stateVariable.addDoublePointValue(k, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
-        }
-        currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-      }
-    }
-    if (problemDimension == 3) {
-      StringPointValues newDofLabel = new StringPointValues();
-      PointValues dofLabels = currentNode.getNodeValues(Node.DOF_LABELS);
-      newDofLabel.addPointValue(dofLabels.getStringPointValue(0));
-      newDofLabel.addPointValue(dofLabels.getStringPointValue(1));
-      newDofLabel.addPointValue(dofLabels.getStringPointValue(2));
-      currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-      BooleanPointValues newRestraints = new BooleanPointValues();
-      newRestraints.addPointValue(false);
-      newRestraints.addPointValue(false);
-      newRestraints.addPointValue(false);
-      currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-      ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
-      currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-    }
-  } else {
-    int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();
-    StringPointValues newDofLabel = new StringPointValues();
-    //there are other enrichment types along with current enrichment for this node
-    if (problemDimension == 2) {
-      if (model.getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
-        PointValues dofLabels = currentNode.getNodeValues(Node.DOF_LABELS);
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(0));
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(1));
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(2));
-        for (int k = 3; k < numberOfNodalDofLabels; k++) {
-          if (!dofLabels.getStringPointValue(k).contains(label)) {
-            newDofLabel.addPointValue(dofLabels.getStringPointValue(k));
-          }
-        }
-        
-      } else {
-        PointValues dofLabels = currentNode.getNodeValues(Node.DOF_LABELS);
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(0));
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(1));
-        
-        for (int k = 0; k < 2; k++) {
-          stateVariable.addDoublePointValue(k, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
-        }
-        
-        int count = 2;
-        for (int k = 2; k < numberOfNodalDofLabels; k++) {
-          if (!dofLabels.getStringPointValue(k).contains(label)) {
-            newDofLabel.addPointValue(dofLabels.getStringPointValue(k));
-            stateVariable.addDoublePointValue(count, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
-            count++;
-          }
-        }
-        currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-        currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-        
-      }
-    }
-    if (problemDimension == 3) {
-      PointValues dofLabels = currentNode.getNodeValues(Node.DOF_LABELS);
-      newDofLabel.addPointValue(dofLabels.getStringPointValue(0));
-      newDofLabel.addPointValue(dofLabels.getStringPointValue(1));
-      newDofLabel.addPointValue(dofLabels.getStringPointValue(2));
-      for (int k = 3; k < numberOfNodalDofLabels; k++) {
-        if (!currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl1") && 
-            !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl2") &&
-            !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl3")) {
-          newDofLabel.addPointValue(currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel());
-          }
-        }
-      }
-      BooleanPointValues newRestraints = new BooleanPointValues();
-      for (int k = 0; k < newDofLabel.getSize(); k++) { 
-        newRestraints.addPointValue(false);
-      }
-      currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-      ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
-      for (int k = 0; k < numberOfEnrichTypes; k++) {
-        if (!enrichmentArray.get(k).getLabel().equals(enichmentLabel)) {
-          newEnrichmentArray.add(enrichmentArray.get(k));
-        }
-      }
-      currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-    }
-  }
-  
-  /**
    * @return the enrichment
    */
   public DiscontinuousEnrichment getEnrichment() {
@@ -4316,11 +3895,11 @@ public class LEFMcrackGrowthByGfem {
     this.stressMethod = stressMethod;
   }
   
-  public computeInteractionIntegral getInteracIntegral() {
+  public stressIntensityFactors getInteracIntegral() {
     return interacIntegral;
   }
   
-  public void setInteracIntegral(computeInteractionIntegral interacIntegral) {
+  public void setInteracIntegral(stressIntensityFactors interacIntegral) {
     this.interacIntegral = interacIntegral;
   }
   
