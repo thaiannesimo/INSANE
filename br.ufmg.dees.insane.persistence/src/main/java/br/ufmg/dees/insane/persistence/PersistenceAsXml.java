@@ -309,7 +309,6 @@ import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.GlobalLocalNonLinear;
 import br.ufmg.dees.insane.solution.GlobalLocalQuasiStatic;
-//import br.ufmg.dees.insane.solution.GlobalLocalThreeScale;
 import br.ufmg.dees.insane.solution.InfluenceLine;
 import br.ufmg.dees.insane.solution.ModalSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
@@ -1030,10 +1029,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocal")) {
         solution = new GlobalLocal();
         ((GlobalLocal) solution).setGlobalPath(fileName);
-        // } else if ((solElement.getAttributeValue(new QName(null,
-        // "class"))).trim().equals("GlobalLocalThreeScale")) {
-        // solution = new GlobalLocalThreeScale();
-        // ((GlobalLocalThreeScale) solution).setGlobalPath(fileName);
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocalQuasiStatic")) {
         solution = new GlobalLocalQuasiStatic();
         ((GlobalLocalQuasiStatic) solution).setGlobalPath(fileName);
@@ -1091,15 +1086,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           ((GlobalLocalNonLinear) solution).setLocalSolverType(Integer.parseInt(text));
         }
       }
-
-      // // Read "<SubLocalSolverType ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "SubLocalSolverType"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // ((GlobalLocalThreeScale)
-      // solution).setSubLocalSolverType(Integer.parseInt(text));
-      // }
 
       // Read "<GlobalLocalSolverType ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalLocalSolverType"));
@@ -1176,50 +1162,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           ((GlobalLocalNonLinear) solution).setEnrichmentType(text);
         }
       }
-
-      // //Sub-local
-      // // Read "<SubLocalPath ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "SubLocalPath"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // StringTokenizer stk = new StringTokenizer(text, " ");
-      // ArrayList<String> gen = new ArrayList<String>();
-      // int cont = stk.countTokens();
-      // for (int i = 0; i < cont; i++) {
-      // gen.add(stk.nextToken());
-      // }
-      // ((GlobalLocalThreeScale) solution).setSubLocalPath(gen);
-      // }
-      //
-      // // Read "<LocalEnrichedNodes ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "LocalEnrichedNodes"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // StringTokenizer stk = new StringTokenizer(text, " ");
-      // ArrayList<String> gen = new ArrayList<String>();
-      // int cont = stk.countTokens();
-      // for (int i = 0; i < cont; i++) {
-      // gen.add(stk.nextToken());
-      // }
-      // ((GlobalLocalThreeScale) solution).setLocalEnrichedNodes(gen);
-      // }
-      //
-      // // Read "<SubLocalEnricherList ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "SubLocalEnricherList"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // StringTokenizer stk = new StringTokenizer(text, " ");
-      // ArrayList<String> gen = new ArrayList<String>();
-      // int cont = stk.countTokens();
-      // for (int i = 0; i < cont; i++) {
-      // gen.add(stk.nextToken());
-      // }
-      // ((GlobalLocalThreeScale) solution).setSubLocalEnricher(gen);
-      // }
-      //
 
       // Read "<PrintSteps ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "PrintSteps"));

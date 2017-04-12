@@ -82,13 +82,7 @@ public class EnrichedShape extends Shape implements Serializable {
 		if (((GFemElement) elementSon).isStep3()) {
 			GFemElement elementFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
 			e = elementFather;
-//			globalLocalType = "GlobalLocal";
 		}
-//		else if (((GFemElement) elementSon).isStep3SubLocal()) {
-//			GFemElement elementFather = ((GFemElement) e.getElementValues("SUB_GLOBAL_ELEMENT"));
-//			e = elementFather;
-//			globalLocalType = "GlobalLocalThreeScale";
-//		}
 
 		IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
 		IVector originalShapeFunction = originalShape.getShapeFunction(g, cN);
@@ -195,29 +189,6 @@ public class EnrichedShape extends Shape implements Serializable {
 								}
 							}
 						}
-//					} else if (globalLocalType.equals("GlobalLocalThreeScale")) {
-//						// Getting the local enricher from current node
-//						ElementNode currentNode = incidence.get(contNode);
-//						String localEnricher = currentNode.getNodeValues("SUB_LOCAL_ENRICHER").getStringPointValue(0);
-//	
-//						if (localEnricher.equalsIgnoreCase("0")) {
-//							(enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-//							nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
-//						} else {
-//							// Getting twins from son element (when there are not
-//							// twins, the twin will be the own element)
-//							ArrayList<Element> twinElements = (ArrayList<Element>) elementSon.getElementValues("LOCAL_TWINS");
-//							for (int i = 0; i < twinElements.size(); i++) {
-//								// Looking for the element that will be the local
-//								// enricher
-//								if (localEnricher.equals(twinElements.get(i).getElementValues("SUB_LOCAL_NAME"))) {
-//									Element elementEnricher = twinElements.get(i);
-//									(enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-//									nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementEnricher);
-//								}
-//							}
-//						}
-//					}
 				}
 
 				// 4.2 - Adding local multipliers in total multipliers

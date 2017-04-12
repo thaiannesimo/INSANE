@@ -152,19 +152,9 @@ public class GFemElement extends ParametricElement {
     double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
     IVector displ = new IVector(this.getStateVariables());
     boolean isStep3 = false;
-    String globalLocalType = null;
     if (this.elementValuesContainsKey("GLOBAL_ELEMENT")) {
       if (((GFemElement) this).isStep3()) {
         isStep3 = true;
-        globalLocalType = "GlobalLocal";
-      } else {
-        isStep3 = false;
-      }
-    }
-    if (this.elementValuesContainsKey("SUB_GLOBAL_ELEMENT")) {
-      if (((GFemElement) this).isStep3SubLocal()) {
-        isStep3 = true;
-        globalLocalType = "GlobalLocalThreeScale";
       } else {
         isStep3 = false;
       }
@@ -180,97 +170,19 @@ public class GFemElement extends ParametricElement {
       matrixB = dg.internalVariableOperatorModifier(matrixB);
       return (matrixB.mul(t.mul(displ)));
     } else {
-      if (globalLocalType.equals("GlobalLocal")) {
-        GFemElement father = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
-        father.setElementValues(father.STEP_GL, 2);
-        // IMatrix t =
-        // elm.getAnalysisModel().getTransformationMatrix(((EnrichedShape)
-        // elm.getShape()).getOriginalShape().
-        // getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
-        // this.getCartesianNodalCoordsMatrix());
-        // IMatrix matrixB;
-        // IMatrix dG = ((EnrichedShape)
-        // this.getShape()).getOriginalShape().getDerivedShapeFunction(a,
-        // this.getCartesianNodalCoordsMatrix());
-        // matrixB = this.getAnalysisModel().getInternalVariablesOperator(dG,
-        // elm.getShape().getSecondDerivedShapeFunction(a,
-        // this.getCartesianNodalCoordsMatrix()),
-        // ((EnrichedShape)
-        // this.getShape()).getOriginalShape().getShapeFunction(a,
-        // this.getCartesianNodalCoordsMatrix()),
-        // this.getCartesianNodalCoordsMatrix());
+      GFemElement father = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
+      father.setElementValues(father.STEP_GL, 2);
 
-        IMatrix t = this.getAnalysisModel().getTransformationMatrix(
-            ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
-        IMatrix matrixB;
-        IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);
-        matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG,
-            this.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
-            ((EnrichedShape) this.getShape()).getShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
-        matrixB = dg.internalVariableOperatorModifier(matrixB);
-
-        // IVector origShape = ((EnrichedShape)
-        // this.getShape()).getOriginalShape().getShapeFunction(a,
-        // this.getCartesianNodalCoordsMatrix());
-        father.setElementValues(father.STEP_GL, 3);
-
-        // if (this.getElementValues("GL_ENRICHED_NODE") != null) {
-        // int probDimension = this.getCartesianNodalCoordsMatrix().getNumCol();
-        // int glEnrNodeNumber =((Integer)
-        // this.getElementValues("GL_ENRICHED_NODE"));
-        // int nodeLabelCounter = 0;
-        // for (int i = 0; i < glEnrNodeNumber; i++) {
-        // int counter =
-        // this.getIncidence().get(i).getNumberOfDegreesOfFreedom();
-        // nodeLabelCounter += counter;
-        // }
-        // IVector displLoc = new IVector(t.getNumCol());
-        // int cnt = 0;
-        // for (int i = 0; i < t.getNumCol(); i++) {
-        // if(i >= nodeLabelCounter) {
-        // if (i == nodeLabelCounter) {
-        // for (int j = 0; j < probDimension; j++) {
-        // displLoc.setElement(cnt, displ.getElement(cnt));
-        // cnt++;
-        // }
-        // for (int j = 0; j < probDimension; j++) {
-        // displLoc.setElement(cnt, displ.getElement(cnt) *
-        // origShape.getElement(glEnrNodeNumber));
-        // cnt++;
-        // }
-        // } else if (i > nodeLabelCounter && i <= (nodeLabelCounter +
-        // probDimension)) {
-        // continue;
-        // }
-        // } else {
-        // if (i <= displ.getSize()) {
-        // displLoc.setElement(cnt, displ.getElement(cnt));
-        // }
-        // cnt++;
-        // }
-        // }
-        // return (matrixB.mul(t.mul(displLoc)));
-        //
-        // } else {
-        pointIntVar = matrixB.mul(t.mul(displ));
-        // }
-      } else if (globalLocalType.equals("GlobalLocalThreeScale")) {
-        GFemElement father = ((GFemElement) this.getElementValues("SUB_GLOBAL_ELEMENT"));
-
-        father.setElementValues(father.STEP_GL_SUB, 2);
-        IMatrix t = this.getAnalysisModel().getTransformationMatrix(
-            ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
-        IMatrix matrixB;
-        IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);
-        matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG,
-            this.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
-            ((EnrichedShape) this.getShape()).getShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
-        matrixB = dg.internalVariableOperatorModifier(matrixB);
-
-        father.setElementValues(father.STEP_GL_SUB, 3);
-
-        pointIntVar = matrixB.mul(t.mul(displ));
-      }
+      IMatrix t = this.getAnalysisModel().getTransformationMatrix(
+          ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
+      IMatrix matrixB;
+      IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);
+      matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG,
+          this.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
+          ((EnrichedShape) this.getShape()).getShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
+      matrixB = dg.internalVariableOperatorModifier(matrixB);
+      father.setElementValues(father.STEP_GL, 3);
+      pointIntVar = matrixB.mul(t.mul(displ));
 
       return pointIntVar;
     }
