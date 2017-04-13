@@ -759,6 +759,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               node.setNodeValues("LOCAL_ENRICHER",
                   new StringPointValues((StringPointValues) n.getNodeValues("LOCAL_ENRICHER")));
             }
+            if (n.getNodeValues().containsKey("SUB_LOCAL_ENRICHER")) {
+              node.setNodeValues("SUB_LOCAL_ENRICHER",
+                  new StringPointValues((StringPointValues) n.getNodeValues("SUB_LOCAL_ENRICHER")));
+            }
             if (n.getNodeValues().containsKey("ENRICHMENT_TYPE")) {
 
               node.setNodeValues("ENRICHMENT_TYPE", n.getArrayNodeValues("ENRICHMENT_TYPE"));
@@ -795,6 +799,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (n.getNodeValues().containsKey("LOCAL_ENRICHER")) {
               node.setNodeValues("LOCAL_ENRICHER",
                   new StringPointValues((StringPointValues) n.getNodeValues("LOCAL_ENRICHER")));
+            }
+            if (n.getNodeValues().containsKey("SUB_LOCAL_ENRICHER")) {
+              node.setNodeValues("SUB_LOCAL_ENRICHER",
+                  new StringPointValues((StringPointValues) n.getNodeValues("SUB_LOCAL_ENRICHER")));
             }
             if (n.getNodeValues().containsKey("ENRICHMENT_TYPE")) {
               node.setNodeValues("ENRICHMENT_TYPE", n.getArrayNodeValues("ENRICHMENT_TYPE"));
@@ -2379,6 +2387,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   // Initializing LOCAL_ENRICHER
                   StringPointValues spv = new StringPointValues();
                   node.setNodeValues(Node.LOCAL_ENRICHER, spv);
+                  // Initializing SUB_LOCAL_ENRICHER
+                  node.setNodeValues(Node.SUB_LOCAL_ENRICHER, spv);
                   // end of ini LOCENRI
 
                 }
@@ -2413,6 +2423,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   // Initializing LOCAL_ENRICHER
                   StringPointValues spv = new StringPointValues();
                   node.setNodeValues(Node.LOCAL_ENRICHER, spv);
+                  // Initializing SUB_LOCAL_ENRICHER
+                  node.setNodeValues(Node.SUB_LOCAL_ENRICHER, spv);
                   // end of ini LOCENRI
                 }
 

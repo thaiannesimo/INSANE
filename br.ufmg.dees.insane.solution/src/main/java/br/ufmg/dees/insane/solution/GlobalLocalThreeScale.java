@@ -66,6 +66,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichmentThreeScale;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableGlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
@@ -123,7 +124,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
 	private ArrayList<String> subLocalPath;
 	//private ArrayList<Integer> localElements;
 	private ArrayList<String> localEnrichedNodes;
-	// if information "0" local comes from global element
+	// if information "0" subLocal comes from local element
 	private ArrayList<String> subLocalEnricherList;
 	
 	/** {@inheritDoc} */
@@ -188,6 +189,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
 				ArrayList<Element> localElements = new ArrayList<Element>();
 				localElements.add(globalAssembler.getModel().getElementsList().get(i));				
 				((GFemElement) globalAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS", localElements);
+				((GFemElement) globalAssembler.getModel().getElementsList().get(i)).setElementValues("SUB_LOCAL_ELEMENTS", localElements);
 			}	
 			//end - creating ArrayList with labels
 			
@@ -202,7 +204,6 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
 			sel.addToBVector(this.getCupXp());
 			IMatrix cuu = globalAssembler.getCuu();
 			sel.setAMatrix(cuu);
-//			solverType = 4;
 			
 			// Choice of the solver:
 			long startTime = System.currentTimeMillis();
@@ -233,9 +234,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
 			long endTime = System.currentTimeMillis();
 			System.out.println("\nSolver took:  " + (endTime - startTime) + "ms");
 			
-			globalAssembler.setXu(sel.getXVector());
-//			System.out.println("Displacement, 1st step:\n" + sel.getXVector());
-			
+			globalAssembler.setXu(sel.getXVector());			
 			sel.setAMatrix(globalAssembler.getCpu());
 			sel.setXVector(globalAssembler.getXu());
 			sel.solverB();
@@ -273,6 +272,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
 			}
 		}
 		//end solve global problem
+		
 		for (int glIter = 0; glIter < this.getGlobalLocalIterations(); glIter++) {
       this.iterNumber = glIter + 1;
       System.out.println("\n---------------------------------------------");
@@ -294,6 +294,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
   					ArrayList<Element> localElements = new ArrayList<Element>();
   					localElements.add(localAssembler.getModel().getElementsList().get(i));				
   					((GFemElement) localAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS", localElements);
+  					((GFemElement) localAssembler.getModel().getElementsList().get(i)).setElementValues("SUB_LOCAL_ELEMENTS", localElements);
   				}	
   				//end - creating ArrayList with labels
   				
@@ -312,9 +313,16 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
   					localElements.get(i).setElementValues("GLOBAL_ELEMENT", e);
   					localElements.get(i).setElementValues("GLOBAL_ELEMENT_LABEL", e.getLabel());
   				}
+  				//
+          if (this.iterNumber > 1) {
+            for (int i = 0; i < localAssembler.getModel().getElementsList().size(); i++) {
+              GFemElement fatherElem = (GFemElement) localAssembler.getModel().getElementsList().get(i).getElementValues("GLOBAL_ELEMENT");
+              fatherElem.setElementValues(fatherElem.STEP_GL, 2);
+            }
+          }
+          //
   
   				sel.setBVector(new IVector(localAssembler.getSizeOfXu()));
-  				
   				IVector v = localAssembler.getNp();
   				sel.addToBVector(v);
   				sel.addToBVector(localAssembler.getEp());
@@ -394,7 +402,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
   			for (int glIterSubLoc = 0; glIterSubLoc < this.getGlobalLocalIterations(); glIterSubLoc++) {
   	      this.iterNumberSubLoc = glIterSubLoc + 1;
   	      System.out.println("\n---------------------------------------------");
-  	      System.out.println("----  Local-SubLocal iteration number " + String.format("%02d", this.iterNumberSubLoc) + "   ----");
+  	      System.out.println("---  Local-SubLocal iteration number " + String.format("%02d", this.iterNumberSubLoc) + "   ---");
   	      System.out.println("---------------------------------------------");
   	      
   	      if (this.iterNumberSubLoc > 1) {
@@ -410,7 +418,8 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
     				if (subLocalAssembler.getSizeOfXu() != 0) {
     					for (int i = 0; i < subLocalAssembler.getModel().getNumberOfElements(); i++) {
     						ArrayList<Element> localElements = new ArrayList<Element>();
-    						localElements.add(subLocalAssembler.getModel().getElementsList().get(i));				
+    						localElements.add(subLocalAssembler.getModel().getElementsList().get(i));
+    						((GFemElement) subLocalAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS", localElements);
     						((GFemElement) subLocalAssembler.getModel().getElementsList().get(i)).setElementValues("SUB_LOCAL_ELEMENTS", localElements);
     					}	
     					//end - creating ArrayList with labels
@@ -430,13 +439,20 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
     						localElements.get(i).setElementValues("SUB_GLOBAL_ELEMENT", e);
     						localElements.get(i).setElementValues("SUB_GLOBAL_ELEMENT_LABEL", e.getLabel());
     					}
-    
+    					//
+              if (this.iterNumberSubLoc > 1) {
+                for (int i = 0; i < subLocalAssembler.getModel().getElementsList().size(); i++) {
+                  GFemElement fatherElem = (GFemElement) subLocalAssembler.getModel().getElementsList().get(i).getElementValues("SUB_GLOBAL_ELEMENT");
+                  fatherElem.setElementValues(fatherElem.STEP_GL_SUB, 2);
+                }
+              }
+              //
+              
     					sel.setBVector(new IVector(subLocalAssembler.getSizeOfXu()));
-    					
     					IVector v = subLocalAssembler.getNp();
     					sel.addToBVector(v);
     					sel.addToBVector(subLocalAssembler.getEp());
-    					sel.addToBVector(this.getLocalCupXp());
+    					sel.addToBVector(this.getSubLocalCupXp());
     					IMatrix cuu = subLocalAssembler.getCuu();
     					sel.setAMatrix(cuu);
     //					solverType = 4;
@@ -473,7 +489,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
     					sel.setXVector(subLocalAssembler.getXu());
     					sel.solverB();
     					sel.subFromBVector(subLocalAssembler.getEu());
-    					sel.addToBVector(this.getLocalCppXp());
+    					sel.addToBVector(this.getSubLocalCppXp());
     					// Subtracting possibles dual variables previously set.
     					sel.subFromBVector(subLocalAssembler.getNu());
     
@@ -509,11 +525,8 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
     			}
   			
     			ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
-    			
-    			fatherInfo = this.getFatherInfo2();
-    			
-    			this.setLocalInGlobal2(fatherInfo);
-    			
+    			fatherInfo = this.getFatherInfo2();    			
+    			this.setLocalInGlobal2(fatherInfo);    			
     			this.createGLDofSubLocal();
     			
     			localAssembler.numberEquations();
@@ -538,7 +551,6 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
     				sel.addToBVector(this.getLocalCupXp());
     				IMatrix cuu = localAssembler.getCuu();
     				sel.setAMatrix(cuu);
-    //				solverType = 4;
     				
     				// Choice of the solver:
     				if (this.LocalSolverType == 1) { // Cholesky method
@@ -567,7 +579,6 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
     				}
     
     				localAssembler.setXu(sel.getXVector());
-    				
     				sel.setAMatrix(localAssembler.getCpu());
     				sel.setXVector(localAssembler.getXu());
     				sel.solverB();
@@ -608,14 +619,11 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
   	  }
 			
   		//begin enterlude
-  		
   		ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
-  		
   		fatherInfo = this.getFatherInfo();
-  		
   		this.setLocalInGlobal(fatherInfo);
-  		
   		this.createGLDofs();
+  		
   		globalAssembler.numberEquations();
   //			System.out.println("Size of X is: " + globalAssembler.getSizeOfX());
   		// rps
@@ -623,9 +631,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
   			((GFemAssemblerSparse) globalAssembler).setSparseDS();
   		}
   		// rps
-  		
   		//end - setting elements from fatherInfo labels and informing the node about the GlobalLocal enrichment
-  	
   		//ends enterlude
   		
   		//BACK to global solution
@@ -643,7 +649,6 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
   			sel.addToBVector(this.getCupXp());
   			IMatrix cuu = globalAssembler.getCuu();
   			sel.setAMatrix(cuu);
-  //			solverType = 4;
   			
   			// Choice of the solver:
   			long startTime = System.currentTimeMillis();
@@ -659,12 +664,12 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
   			} else if (this.GlobalLocalSolverType == 4) { // Babuska Method with PCCG
           sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
   
-  			}  else if (this.getGlobalLocalSolverType() == 200) { // SuiteSparse
+  			}  else if (this.GlobalLocalSolverType == 200) { // SuiteSparse
   				double[] w = new double[sel.getBVector().getSize()];
   				w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
   				sel.setXVector(new IVector(w));
   
-  			} else if (this.getGlobalLocalSolverType() == 201) { // SuiteSparse
+  			} else if (this.GlobalLocalSolverType == 201) { // SuiteSparse
   				double[] w = new double[sel.getBVector().getSize()];
   				w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
   				sel.setXVector(new IVector(w));
@@ -676,7 +681,6 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
   //				System.out.println("Norm 2 Condition Number is = " + cuu.cond());
   			
   			globalAssembler.setXu(sel.getXVector());
-  			
   			sel.setAMatrix(globalAssembler.getCpu());
   			sel.setXVector(globalAssembler.getXu());
   			sel.solverB();
@@ -693,10 +697,6 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
   			IVector forc = globalAssembler.getE();
   			double strainEnergy = (desl.dot(forc)) / 2;
   			System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
-  			
-  //				interacIntegral = new computeInteractionIntegral(crackTipPoint, thetaCrack, integRadius, fractureModes, this.globalAssembler.getModel());
-  //				System.out.println("mode I SIF, 3rd step = " + interacIntegral.getInteractionIntegral_new().get(0));
-  //				System.out.println("mode II SIF, 3rd step = " + interacIntegral.getInteractionIntegral_new().get(1));
   			
   		} else {
   			Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
@@ -753,6 +753,23 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
 		fed.negate();
 		return (fed);
 	}
+	
+	 /**
+   * Returns the Cup*Xp of SubLocal Assembler FemModel.
+   * <p>
+   * The data is stored in the same order of equations.<br>
+   * Ex.: CupXp[0] is related to equation -1.
+   * @return The Cup*Xp of this Assembler FemModel.
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when
+   *         runned by web Service - substitution of system.exit)
+   */
+  private IVector getSubLocalCupXp() throws Exception {
+    IMatrix cup = subLocalAssembler.getCup();
+    IVector fed = new IVector(cup.getNumRow());
+    fed.mul(cup, subLocalAssembler.getXp());
+    fed.negate();
+    return (fed);
+  }
 
 	/**
 	 * Returns the Cpp*Xp of this Assembler FemModel.
@@ -785,6 +802,22 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
 		fed.mul(cpp, localAssembler.getXp());
 		return (fed);
 	}
+	
+	 /**
+   * Returns the Cpp*Xp of subLocalAssembler FemModel.
+   * <p>
+   * The data is stored in the same order of equations.<br>
+   * Ex.: CppXp[0] is related to equation -1.
+   * @return The Cpp*Xp of this Assembler FemModel.
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when
+   *         runned by web Service - substitution of system.exit)
+   */
+  private IVector getSubLocalCppXp() throws Exception {
+    IMatrix cpp = subLocalAssembler.getCpp();
+    IVector fed = new IVector(cpp.getNumRow());
+    fed.mul(cpp, subLocalAssembler.getXp());
+    return (fed);
+  }
 
 	/** {@inheritDoc} */
 	@Override
@@ -1499,15 +1532,15 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
     EnrichmentType enrichGL = null;
     if (this.enrichmentType == null) {
       // default one
-      enrichGL = new GlobalLocalEnrichment();
-      enrichGL.setLabel("GlobalLocalEnrichment");
+      enrichGL = new GlobalLocalEnrichmentThreeScale();
+      enrichGL.setLabel("GlobalLocalEnrichmentThreeScale");
     } else if (this.enrichmentType.equals("SGFEMgl")) {
       enrichGL = new StableGlobalLocalEnrichment();
       enrichGL.setLabel("StableGlobalLocalEnrichment");
       ((StableGlobalLocalEnrichment) enrichGL).setModel((GFemModel) this.subLocalAssembler.getModel());
     } else if (this.enrichmentType.equals("GFEMgl")) {
-      enrichGL = new GlobalLocalEnrichment();
-      enrichGL.setLabel("GlobalLocalEnrichment");
+      enrichGL = new GlobalLocalEnrichmentThreeScale();
+      enrichGL.setLabel("GlobalLocalEnrichmentThreeScale");
     }
 
     ((GFemModel) this.localAssembler.getModel()).add(enrichGL);
@@ -1901,8 +1934,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
           boolean stop = false;
           for (int k = 0; k < this.localAssembler.getModel().getElementsList().size(); k++) {
             for (int l = 0; l < this.localAssembler.getModel().getElementsList().get(k).getIncidence().size(); l++) {
-              if (this.localAssembler.getModel().getElementsList().get(k).getIncidence().get(l).getNode()
-                  .equals(currentNode)) {
+              if (this.localAssembler.getModel().getElementsList().get(k).getIncidence().get(l).getNode().equals(currentNode)) {
                 auxElemGlobal = (GFemElement) this.localAssembler.getModel().getElementsList().get(k);
                 stop = true;
                 break;
@@ -1913,8 +1945,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
             }
           }
 
-          ListIterator<GFemElement> le = ((ArrayList<GFemElement>) auxElemGlobal.getElementValues("SUB_LOCAL_ELEMENTS"))
-              .listIterator();
+          ListIterator<GFemElement> le = ((ArrayList<GFemElement>) auxElemGlobal.getElementValues("SUB_LOCAL_ELEMENTS")).listIterator();
           stop = false;
           GFemElement auxElement = null;
           do {
@@ -2086,30 +2117,26 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
 
                 double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
                 // nodal enriched displacement
-                double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                    .getDoublePointValue(numberOfNodalDofLabels - 3);
+                double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 3);
                 double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
                 stateVariable.addDoublePointValue(0, finalNodalDisp);
 
                 // 2nd dof
                 stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
-                glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                    .getDoublePointValue(numberOfNodalDofLabels - 2);
+                glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 2);
                 finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
                 stateVariable.addDoublePointValue(1, finalNodalDisp);
 
                 // 3rd dof
                 stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(2);
-                glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                    .getDoublePointValue(numberOfNodalDofLabels - 1);
+                glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 1);
                 finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(2);
                 stateVariable.addDoublePointValue(2, finalNodalDisp);
 
                 currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
 
                 for (int k = 3; k < numberOfNodalDofLabels - 3; k++) {
-                  currentNode.setNodeValues(Node.STATE_VARIABLE,
-                      currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+                  currentNode.setNodeValues(Node.STATE_VARIABLE, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
                 }
 
               } else {
@@ -2149,7 +2176,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
             currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
             ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
             for (int k = 0; k < numberOfEnrichTypes; k++) {
-              if (!enrichmentArray.get(k).getLabel().equals("GlobalLocalEnrichment")
+              if (!enrichmentArray.get(k).getLabel().equals("GlobalLocalEnrichmentThreeScale")
                   && !enrichmentArray.get(k).getLabel().equals("StableGlobalLocalEnrichment")) {
                 newEnrichmentArray.add(enrichmentArray.get(k));
               }
@@ -2216,7 +2243,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
     				//
     				//depois de descobrir o label dos filhos eu busco os filhos atrav�s dos v�rios modelos locais
     				ArrayList<String> sonListString = fatherInfo.get(j);
-    				ArrayList<Element> sonListElement = this.stringToElement(sonListString);
+    				ArrayList<Element> sonListElement = this.stringToElement1(sonListString);
     				
     				for (int m = 0; m < sonListElement.size(); m++) {
     					((ArrayList<Element>) fatherElement.getElementValues("SUB_LOCAL_ELEMENTS")).add(sonListElement.get(m));
@@ -2240,6 +2267,20 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
 		}
 		return sonListElement;
 	}
+	
+	 public ArrayList<Element> stringToElement1 (ArrayList<String> sonListString){
+	    ArrayList<Element> sonListElement = new ArrayList<Element>();
+	    for (int i = 0; i < sonListString.size(); i++){
+	      for (int j = 0; j < this.subLocalAssemblerList.size(); j++){
+	        for (int k = 0; k < this.subLocalAssemblerList.get(j).getModel().getElementsList().size(); k++){
+	          if(sonListString.get(i) == this.subLocalAssemblerList.get(j).getModel().getElementsList().get(k).getLabel()){
+	            sonListElement.add(this.subLocalAssemblerList.get(j).getModel().getElementsList().get(k));
+	          }
+	        }
+	      }
+	    }
+	    return sonListElement;
+	  }
 	
 	//b is global coordinate and e1 is the element where global coordinate lies on that
 	@SuppressWarnings("static-access")

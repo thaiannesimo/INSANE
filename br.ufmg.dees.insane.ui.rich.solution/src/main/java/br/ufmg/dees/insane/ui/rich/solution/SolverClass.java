@@ -57,6 +57,7 @@ import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.GlobalLocalNonLinear;
+import br.ufmg.dees.insane.solution.GlobalLocalThreeScale;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -240,7 +241,72 @@ public class SolverClass implements Runnable {
           // finish adding load and restraint
         }
         ((GlobalLocal) p.getSolution()).setLocalAssemblerList(al);
-      
+        
+        al = new ArrayList<Assembler>();
+        // Reading SubLocal Models from file (SubLocal models files may be located at the same folder where Global Model is located)
+        if (p.getSolution() instanceof GlobalLocalThreeScale) {
+          for (int i = 0; i < ((GlobalLocalThreeScale) p.getSolution()).getSubLocalPath().size(); i++) {
+            String currentSubLocalPath = s + ((GlobalLocalThreeScale) p.getSolution()).getSubLocalPath().get(i) + ".xml";
+
+            File file = new File(currentSubLocalPath);
+
+            PersistenceAsXml pl = new PersistenceAsXml();
+            pl.setId("SubLocal");
+            pl.setPath(p.getPath());
+            pl.setSubPath(p.getSubPath());
+            String aux2 = file.getName().replace(".xml", "");
+            pl.setFileName(aux2);
+            pl.fillInsaneFromFile(currentSubLocalPath);
+
+            Assembler currentSubLocalAssembler;
+
+            if (pl.getModel() instanceof XFemModel) {
+              currentSubLocalAssembler = new XFemAssembler();
+            } else if (pl.getModel() instanceof NonLocalFemModel) {
+              currentSubLocalAssembler = new NonLocalFemAssembler();
+            } else if (pl.getModel() instanceof GFemModel) {
+              if (((GlobalLocalThreeScale) p.getSolution()).getLocalSolverType() == 200 || ((GlobalLocalThreeScale) p.getSolution()).getLocalSolverType() == 201) {
+                currentSubLocalAssembler = new GFemAssemblerSparse();
+              } else {
+                currentSubLocalAssembler = new GFemAssembler();
+              }
+            } else {
+              currentSubLocalAssembler = new FemAssembler();
+            }
+
+            pl.init();
+            currentSubLocalAssembler.setModel(pl.getModel());
+            pl.getModel().addObserver(pl);
+
+            // adding SubLocal name
+            pl.getModel().setLabel(((GlobalLocalThreeScale) p.getSolution()).getSubLocalPath().get(i));
+
+            al.add(currentSubLocalAssembler);
+
+            // adding load and restraint combination from SubLocal element
+            Iterator<LoadCombination> itl = pl.getModel().getLoadCombinationsList().iterator();
+
+            while (itl.hasNext()) {
+              LoadCombination loadCombination = itl.next();
+              ((GlobalLocalThreeScale) p.getSolution()).addLoadCombinationList(loadCombination);
+              Iterator<ValueCombination> ite;
+              ValueCombination restraintCombination;
+
+              // adding restraints (related with penalty method)
+              if ((pl.getModel() instanceof GFemModel)
+                  && (!((GFemModel) currentSubLocalAssembler.getModel()).getRestraintCombinationsList().isEmpty())) {
+                ite = ((GFemModel) currentSubLocalAssembler.getModel()).getRestraintCombinationsList().iterator();
+                restraintCombination = ite.next();
+              } else {
+                restraintCombination = null;
+              }
+              ((GlobalLocalThreeScale) p.getSolution()).addRestraintCombinationList(restraintCombination);
+            }
+            // finish adding load and restraint
+          }
+          ((GlobalLocalThreeScale) p.getSolution()).setSubLocalAssemblerList(al);
+        }
+        
       //For GlobalLocalNonLinear analysis
       } else if (p.getSolution() instanceof GlobalLocalNonLinear) {
 

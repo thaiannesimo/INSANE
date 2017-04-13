@@ -67,6 +67,7 @@
 				<xs:element minOccurs="0" ref="GlobalLocalIterations"/>
 				<xs:element minOccurs="0" ref="GlobalLocalEnrichmentType"/>
 				<xs:element minOccurs="0" ref="SubLocalSolverType"/>
+				<xs:element minOccurs="0" ref="SubLocalEnricherList"/>	
 				<xs:element minOccurs="0" ref="LocalEnrichedNodes"/>
 				<xs:element minOccurs="0" ref="SubLocalPath"/>
 				<xs:element minOccurs="0" ref="StepLocal"/>
@@ -275,6 +276,7 @@
 	<xs:element name="GlobalLocalIterations" type="xs:string"/>
 	<xs:element name="GlobalLocalEnrichmentType" type="xs:string"/>
 	<xs:element name="SubLocalSolverType" type="xs:string"/>
+	<xs:element name="SubLocalEnricherList" type="xs:string"/>
 	<xs:element name="LocalEnrichedNodes" type="xs:string"/>
 	<xs:element name="SubLocalPath" type="xs:string"/>
 

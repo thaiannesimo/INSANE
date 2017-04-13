@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeII;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichmentThreeScale;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentModeI;
@@ -75,19 +76,19 @@ public class EnrichedShape extends Shape implements Serializable {
 
 		Element elementSon = e;
 
-		String globalLocalType = "";
+//		String globalLocalType = "";
     // verifying if is global-local step 3 analysis - if is step 3, now the
 		// element is global - to verify if the element is in step 3, observe if
 		// there is more than 1 element son
 		if (((GFemElement) elementSon).isStep3()) {
 			GFemElement elementFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
 			e = elementFather;
-			globalLocalType = "GlobalLocal";
+//			globalLocalType = "GlobalLocal";
 		}
 		else if (((GFemElement) elementSon).isStep3SubLocal()) {
 			GFemElement elementFather = ((GFemElement) e.getElementValues("SUB_GLOBAL_ELEMENT"));
 			e = elementFather;
-			globalLocalType = "GlobalLocalThreeScale";
+//			globalLocalType = "GlobalLocalThreeScale";
 		}
 
 		IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
@@ -146,28 +147,57 @@ public class EnrichedShape extends Shape implements Serializable {
 				ArrayList<ArrayList<Double>> nodalParcialMultipliers = new ArrayList<ArrayList<Double>>();
 				if (enrichmentArray.get(contEnrich) instanceof PolynomialEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentModeI) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof StablePolynomialEnrichment) {
 					((StablePolynomialEnrichment) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentModeI) {
 					((StableCrackEnrichmentModeI) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentModeII) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentModeII) {
 					((StableCrackEnrichmentModeII) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof TrigonometricEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof DiscontinuousEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof NearTipEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
-				} else {
 					
-					if (globalLocalType.equals("GlobalLocal")) {
+				} else if (enrichmentArray.get(contEnrich) instanceof GlobalLocalEnrichmentThreeScale) {
+				  // Getting the local enricher from current node
+          ElementNode currentNode = incidence.get(contNode);
+          String localEnricher = currentNode.getNodeValues("SUB_LOCAL_ENRICHER").getStringPointValue(0);
+
+          if (localEnricher.equalsIgnoreCase("0")) {
+            (enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+            nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+          } else {
+            // Getting twins from son element (when there are not
+            // twins, the twin will be the own element)
+            ArrayList<Element> twinElements = (ArrayList<Element>) elementSon.getElementValues("LOCAL_TWINS");
+            for (int i = 0; i < twinElements.size(); i++) {
+              // Looking for the element that will be the local enricher
+              if (localEnricher.equals(twinElements.get(i).getElementValues("SUB_LOCAL_NAME"))) {
+                Element elementEnricher = twinElements.get(i);
+                (enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+                nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementEnricher);
+              }
+            }
+          }
+        } else {
+//					if (globalLocalType.equals("GlobalLocal")) {
 						// Getting the local enricher from current node
 						ElementNode currentNode = incidence.get(contNode);
 						String localEnricher = currentNode.getNodeValues("LOCAL_ENRICHER").getStringPointValue(0);
@@ -188,28 +218,9 @@ public class EnrichedShape extends Shape implements Serializable {
 								}
 							}
 						}
-					} else if (globalLocalType.equals("GlobalLocalThreeScale")) {
-						// Getting the local enricher from current node
-						ElementNode currentNode = incidence.get(contNode);
-						String localEnricher = currentNode.getNodeValues("SUB_LOCAL_ENRICHER").getStringPointValue(0);
-	
-						if (localEnricher.equalsIgnoreCase("0")) {
-							(enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-							nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
-						} else {
-							// Getting twins from son element (when there are not
-							// twins, the twin will be the own element)
-							ArrayList<Element> twinElements = (ArrayList<Element>) elementSon.getElementValues("LOCAL_TWINS");
-							for (int i = 0; i < twinElements.size(); i++) {
-								// Looking for the element that will be the local enricher
-								if (localEnricher.equals(twinElements.get(i).getElementValues("SUB_LOCAL_NAME"))) {
-									Element elementEnricher = twinElements.get(i);
-									(enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-									nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementEnricher);
-								}
-							}
-						}
-					}
+//					} else if (globalLocalType.equals("GlobalLocalThreeScale")) {
+//						
+//					}
 				}
 
 				// 4.2 - Adding local multipliers in total multipliers
@@ -329,18 +340,18 @@ public class EnrichedShape extends Shape implements Serializable {
 
 		e = (GFemElement) elementSon;
 
-		String globalLocalType = "";
+//		String globalLocalType = "";
 		// Verifing if the element is global local step 3 - if the element is in
 		// step 3, now the element is global - to verify if the element is step
 		// 3, look if the element has more than 1 element son
 		if (((GFemElement) elementSon).isStep3()) {
 			GFemElement elementFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
 			e = elementFather;
-			globalLocalType = "GlobalLocal";
+//			globalLocalType = "GlobalLocal";
     } else if (((GFemElement) elementSon).isStep3SubLocal()) {
       GFemElement elementFather = ((GFemElement) e.getElementValues("SUB_GLOBAL_ELEMENT"));
       e = elementFather;
-      globalLocalType = "GlobalLocalThreeScale";
+//      globalLocalType = "GlobalLocalThreeScale";
     }
 
 		IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
@@ -466,53 +477,85 @@ public class EnrichedShape extends Shape implements Serializable {
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentModeI) {
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof StablePolynomialEnrichment) {
 					((StablePolynomialEnrichment) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentModeI) {
 					((StableCrackEnrichmentModeI) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentModeII) {
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentModeII) {
 					((StableCrackEnrichmentModeII) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof TrigonometricEnrichment) {
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof DiscontinuousEnrichment) {
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof NearTipEnrichment) {
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
-				} else {
+					
+				} else if (enrichmentArray.get(contEnrich) instanceof GlobalLocalEnrichmentThreeScale) {
+				  // Getting current node and verifying what is his localEnricher
+				  ElementNode currentNode = incidence.get(contNode);
+          String localEnricher = currentNode.getNodeValues("SUB_LOCAL_ENRICHER").getStringPointValue(0);
 
-					// Getting current node and verifying what is his localEnricher
-				  if (globalLocalType.equals("GlobalLocal")) {
+          if (localEnricher.equalsIgnoreCase("0")) {
+            (enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+            multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+            xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+            yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+          } else {
+            // Getting twins from element son (if there are not twins the twin is the own element)
+            ArrayList<Element> twinElements = (ArrayList<Element>) elementSon.getElementValues("LOCAL_TWINS");
+            for (int i = 0; i < twinElements.size(); i++) {
+              // Looking for the element that will be the local enricher
+              if (localEnricher.equals(twinElements.get(i).getElementValues("SUB_LOCAL_NAME"))) {
+                Element elementEnricher = twinElements.get(i);
+                (enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+                multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementEnricher);
+                xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+                yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+              }
+            }
+          }
+        } else {
+					  // Getting current node and verifying what is his localEnricher
+//				  if (globalLocalType.equals("GlobalLocal")) {
   					ElementNode currentNode = incidence.get(contNode);
   					String localEnricher = currentNode.getNodeValues("LOCAL_ENRICHER").getStringPointValue(0);
   
@@ -535,30 +578,9 @@ public class EnrichedShape extends Shape implements Serializable {
   							}
   						}
   					}
-				  } else if (globalLocalType.equals("GlobalLocalThreeScale")) {
-				    ElementNode currentNode = incidence.get(contNode);
-            String localEnricher = currentNode.getNodeValues("SUB_LOCAL_ENRICHER").getStringPointValue(0);
-  
-            if (localEnricher.equalsIgnoreCase("0")) {
-              (enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-              multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
-              xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
-              yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
-            } else {
-              // Getting twins from element son (if there are not twins the twin is the own element)
-              ArrayList<Element> twinElements = (ArrayList<Element>) elementSon.getElementValues("LOCAL_TWINS");
-              for (int i = 0; i < twinElements.size(); i++) {
-                // Looking for the element that will be the local enricher
-                if (localEnricher.equals(twinElements.get(i).getElementValues("SUB_LOCAL_NAME"))) {
-                  Element elementEnricher = twinElements.get(i);
-                  (enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-                  multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementEnricher);
-                  xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
-                  yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
-                }
-              }
-            }
-				  }
+//				  } else if (globalLocalType.equals("GlobalLocalThreeScale")) {
+//				    
+//				  }
 				}
 
 				// 4.2 - Adding partial multipliers in total multipliers
