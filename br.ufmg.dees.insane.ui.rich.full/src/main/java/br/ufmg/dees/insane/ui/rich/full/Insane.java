@@ -101,14 +101,14 @@ public class Insane {
     frame.getItemOpen().setCommand(new OpenCommand(frame));
     frame.getItemOpenGeometry().setCommand(new OpenGeoCommand(frame));
     frame.getItemOpenMesh().setCommand(new OpenMeshCommand(frame));
-    frame.getItemOpenJOGLResults().setVisible(false);
+    frame.getItemOpenJoglResults().setVisible(false);
     frame.getItemSave().setVisible(false);
     frame.getItemSaveAs().setVisible(false);
     frame.getItemOpenAttributes().setCommand(new ImportGfemXmlCommand(frame));
     frame.getItemAnsysToInsaneFiles().setCommand(new ImportAnsysFilesCommand(frame));
     frame.getItemAbaqusToInsaneFiles().setCommand(new ImportAbaqusFilesCommand(frame));
     frame.getItemMeshlessnodes().setCommand(new ImportMeshlessNodesCommand(frame));
-    frame.getItemLoadPostpXMLFile().setCommand(new LoadPostpXmlCommand(frame));
+    frame.getItemLoadPostpXmlFile().setCommand(new LoadPostpXmlCommand(frame));
     frame.getItemOpenLinearAnalysisResults().setCommand(new ImportPostpXmlCommand(frame));
     frame.getItemOpenInfluenceLine().setCommand(new LoadPostpXmlCommand(frame));
     frame.getItemOpenModalAnalysisResults().setCommand(new LoadPostpXmlCommand(frame));

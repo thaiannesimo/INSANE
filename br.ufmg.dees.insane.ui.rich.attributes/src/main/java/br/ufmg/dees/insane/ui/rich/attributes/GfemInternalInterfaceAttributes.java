@@ -916,8 +916,8 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
     InsaneInterface frame = (InsaneInterface) this.getOwner();
     frame.getStatusBar().enableStateButtons();
     frame.getStatusBar().setStateButtons();
-    frame.getStatusBar().getKeyBoardButton().setEnabled(true);
-    frame.getStatusBar().getKeyBoardButton().setSelected(false);
+    frame.getStatusBar().getKeyboardButton().setEnabled(true);
+    frame.getStatusBar().getKeyboardButton().setSelected(false);
   }
 
   @Override

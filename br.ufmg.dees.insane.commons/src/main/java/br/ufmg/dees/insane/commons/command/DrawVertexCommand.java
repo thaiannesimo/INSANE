@@ -39,14 +39,11 @@ public class DrawVertexCommand implements Command {
 
   private InternalInterface intFrame;
 
-  // *****************************************************************************
-
   /** This constructor default. */
   public DrawVertexCommand() {
   }
 
   /**
-   * 
    * Default constructor.
    * 
    * @param parent The InternalInterfaceGeo
@@ -54,8 +51,6 @@ public class DrawVertexCommand implements Command {
   public DrawVertexCommand(InternalInterface parent) {
     this.intFrame = parent;
   }
-
-  // ***************************************************************************
 
   /**
    * The execute method.<br>
@@ -76,18 +71,12 @@ public class DrawVertexCommand implements Command {
     ((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
   }
 
-  // ****************************************************************************
-
   /** Impossible to undo - not implemented. */
   public void undo() {
   }
-
-  // ****************************************************************************
-
+  
   /** Impossible to redo - not implemented. */
   public void redo() {
   }
 
-  // ****************************************************************************
-
-} // end of this class
+}

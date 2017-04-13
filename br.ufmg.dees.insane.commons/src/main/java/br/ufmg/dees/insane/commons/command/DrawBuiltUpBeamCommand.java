@@ -42,6 +42,7 @@ public class DrawBuiltUpBeamCommand implements Command {
   private DrawBuiltUpBeamDialog dlg;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
   public DrawBuiltUpBeamCommand(InternalInterface parent) {
@@ -50,6 +51,7 @@ public class DrawBuiltUpBeamCommand implements Command {
   }
 
   /**
+   * Constructor.
    * @param parent the parent insane interface
    */
   public DrawBuiltUpBeamCommand(InsaneInterface parent) {
@@ -83,6 +85,7 @@ public class DrawBuiltUpBeamCommand implements Command {
   }
 
   /**
+   * DrawBuiltUpBeamDialog.
    * @return dlg
    */
   public DrawBuiltUpBeamDialog getDlg() {

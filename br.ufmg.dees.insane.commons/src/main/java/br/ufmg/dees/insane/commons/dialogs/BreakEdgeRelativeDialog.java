@@ -345,7 +345,9 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
             double deltaZ = d * (distZ / lenght);
 
             // creating the new point
-            double x = 0, y = 0, z = 0;
+            double x = 0;
+            double y = 0;
+            double z = 0;
 
             if (radioStart.isSelected()) {
               if (vS.getCoords().getX() > vE.getCoords().getX()) {
@@ -384,20 +386,20 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
             }
 
             IPoint3d p = new IPoint3d(x, y, z);
-            ConstructVertex opMV = new ConstructVertex(dataStructure);
-            opMV.addVertex(p);
+            ConstructVertex opMv = new ConstructVertex(dataStructure);
+            opMv.addVertex(p);
             Vertex v = dataStructure.getVerticesList().getLast();
 
             // removing the original edge
-            ArrayList<Face> facesList = dataStructure.getFacesWithTheEdge(edge);
-            RemoveEdge opKE = new RemoveEdge(dataStructure);
-            opKE.removeEdge(edge.getId());
+            final ArrayList<Face> facesList = dataStructure.getFacesWithTheEdge(edge);
+            RemoveEdge opKe = new RemoveEdge(dataStructure);
+            opKe.removeEdge(edge.getId());
 
             // making the two new edges
-            ConstructEdge opME = new ConstructEdge(dataStructure);
-            opME.addEdge(vS, v);
+            ConstructEdge opMe = new ConstructEdge(dataStructure);
+            opMe.addEdge(vS, v);
             Edge e1 = dataStructure.getEdgesList().getLast();
-            opME.addEdge(v, vE);
+            opMe.addEdge(v, vE);
             Edge e2 = dataStructure.getEdgesList().getLast();
 
             // recreating the faces that use the broken edge (if they exist)
@@ -405,13 +407,13 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 
               // getting the original edges, without the divided edge
               ArrayList<Edge> eList = new ArrayList<Edge>();
-              String id = facesList.get(j).getId();
+              final String id = facesList.get(j).getId();
               for (int k = 0; k < facesList.get(j).getLoopList().size(); k++) {
                 for (int l = 0; l < facesList.get(j).getLoopList().get(k).getHalfEdgeList().size(); l++) {
                   Edge edgeOld = facesList.get(j).getLoopList().get(k).getHalfEdgeList().get(l).getEdge();
-                  double edgeOldID = Double.parseDouble(edgeOld.getId().trim());
-                  double edgeID = Double.parseDouble(edge.getId().trim());
-                  if (edgeOldID != edgeID) {
+                  double edgeOldId = Double.parseDouble(edgeOld.getId().trim());
+                  double edgeId = Double.parseDouble(edge.getId().trim());
+                  if (edgeOldId != edgeId) {
                     eList.add(edgeOld);
                   }
                 }
@@ -424,8 +426,8 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
               // recreating the old face
               LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
               heList = dataStructure.getHalfEdgesToFace(eList);
-              ConstructFace opMF = new ConstructFace(dataStructure);
-              opMF.addFace(heList);
+              ConstructFace opMf = new ConstructFace(dataStructure);
+              opMf.addFace(heList);
               dataStructure.getFacesList().getLast().setIndex(id);
 
             } // end of "for j"
@@ -454,7 +456,7 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
       }
     });
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -466,7 +468,6 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
-} // end
+}

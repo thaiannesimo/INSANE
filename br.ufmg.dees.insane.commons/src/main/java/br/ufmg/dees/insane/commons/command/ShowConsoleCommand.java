@@ -30,13 +30,15 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.util.io.IConsole;
 
 /**
+ * ShowConsole Command.
  * @author Samuel Silva Penna
  *
  */
 public class ShowConsoleCommand implements Command {
 
   /**
-   * Creates new HelpTopicsCommand. * @param parent The parent InsaneInterface
+   * Creates new HelpTopicsCommand.
+   * @param parent The parent InsaneInterface
    */
   public ShowConsoleCommand(InsaneInterface parent) {
 

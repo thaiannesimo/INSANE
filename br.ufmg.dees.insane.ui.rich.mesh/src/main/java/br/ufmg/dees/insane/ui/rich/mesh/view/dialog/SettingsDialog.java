@@ -489,13 +489,13 @@ public class SettingsDialog extends JDialog implements ActionListener {
     fontSizeOptions.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
         if (fontSizeOptions.getSelectedIndex() == 0) {
-          vertexVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_10);
+          vertexVisualizable.setFontOpenGl(GLUT.BITMAP_HELVETICA_10);
           vFontSizeFinal = GLUT.BITMAP_HELVETICA_10;
         } else if (fontSizeOptions.getSelectedIndex() == 1) {
-          vertexVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_12);
+          vertexVisualizable.setFontOpenGl(GLUT.BITMAP_HELVETICA_12);
           vFontSizeFinal = GLUT.BITMAP_HELVETICA_12;
         } else {
-          vertexVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_18);
+          vertexVisualizable.setFontOpenGl(GLUT.BITMAP_HELVETICA_18);
           vFontSizeFinal = GLUT.BITMAP_HELVETICA_18;
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
@@ -806,13 +806,13 @@ public class SettingsDialog extends JDialog implements ActionListener {
     fontSizeOptions.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
         if (fontSizeOptions.getSelectedIndex() == 0) {
-          edgeVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_10);
+          edgeVisualizable.setFontOpenGl(GLUT.BITMAP_HELVETICA_10);
           eFontSizeFinal = GLUT.BITMAP_HELVETICA_10;
         } else if (fontSizeOptions.getSelectedIndex() == 1) {
-          edgeVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_12);
+          edgeVisualizable.setFontOpenGl(GLUT.BITMAP_HELVETICA_12);
           eFontSizeFinal = GLUT.BITMAP_HELVETICA_12;
         } else {
-          edgeVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_18);
+          edgeVisualizable.setFontOpenGl(GLUT.BITMAP_HELVETICA_18);
           eFontSizeFinal = GLUT.BITMAP_HELVETICA_18;
         }
         ((IView) intFrame.getView()).getDrawingArea().recompose();
@@ -1080,7 +1080,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
             vertV.setSelectable(vSelFinal);
             vertV.setMarkSize(vMarkFinal);
             vertV.setCoordsOn(vCoordsFinal);
-            vertV.setFontOpenGL(vFontSizeFinal);
+            vertV.setFontOpenGl(vFontSizeFinal);
             vertV.setColor(vColorUsFinal);
 
             SelectionVisualizable seleV = ((IView) intF.getView()).getViewState().getSelectionVisualizable();
@@ -1092,7 +1092,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
             edgeV.setSelectable(eSelFinal);
             edgeV.setWidth(eWidthFinal);
             vertV.setCtrlPtsOn(eControlFinal);
-            edgeV.setFontOpenGL(eFontSizeFinal);
+            edgeV.setFontOpenGl(eFontSizeFinal);
             edgeV.setColor(eColorUsFinal);
             seleV.setEdgeSelectedColor(eColorSFinal);
 
@@ -1123,7 +1123,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
           vertexVisualizable.setSelectable(vSelFinal);
           vertexVisualizable.setMarkSize(vMarkFinal);
           vertexVisualizable.setCoordsOn(vCoordsFinal);
-          vertexVisualizable.setFontOpenGL(vFontSizeFinal);
+          vertexVisualizable.setFontOpenGl(vFontSizeFinal);
           vertexVisualizable.setColor(vColorUsFinal);
           selectionVisualizable.setVertexSelectedColor(vColorSFinal);
 
@@ -1132,7 +1132,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
           edgeVisualizable.setSelectable(eSelFinal);
           edgeVisualizable.setWidth(eWidthFinal);
           vertexVisualizable.setCtrlPtsOn(eControlFinal);
-          edgeVisualizable.setFontOpenGL(eFontSizeFinal);
+          edgeVisualizable.setFontOpenGl(eFontSizeFinal);
           edgeVisualizable.setColor(eColorUsFinal);
           selectionVisualizable.setEdgeSelectedColor(eColorSFinal);
 
@@ -1176,7 +1176,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
             vertV.setSelectable(vSel);
             vertV.setMarkSize(vMark);
             vertV.setCoordsOn(vCoords);
-            vertV.setFontOpenGL(vFontSize);
+            vertV.setFontOpenGl(vFontSize);
             vertV.setColor(vColorUs);
 
             SelectionVisualizable seleV = ((IView) intF.getView()).getViewState().getSelectionVisualizable();
@@ -1188,7 +1188,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
             edgeV.setSelectable(eSel);
             edgeV.setWidth(eWidth);
             vertV.setCtrlPtsOn(eControl);
-            edgeV.setFontOpenGL(eFontSize);
+            edgeV.setFontOpenGl(eFontSize);
             edgeV.setColor(eColorUs);
             seleV.setEdgeSelectedColor(eColorS);
 
@@ -1219,7 +1219,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
           vertexVisualizable.setSelectable(vSel);
           vertexVisualizable.setMarkSize(vMark);
           vertexVisualizable.setCoordsOn(vCoords);
-          vertexVisualizable.setFontOpenGL(vFontSize);
+          vertexVisualizable.setFontOpenGl(vFontSize);
           vertexVisualizable.setColor(vColorUs);
           selectionVisualizable.setVertexSelectedColor(vColorS);
 
@@ -1228,7 +1228,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
           edgeVisualizable.setSelectable(eSel);
           edgeVisualizable.setWidth(eWidth);
           vertexVisualizable.setCtrlPtsOn(eControl);
-          edgeVisualizable.setFontOpenGL(eFontSize);
+          edgeVisualizable.setFontOpenGl(eFontSize);
           edgeVisualizable.setColor(eColorUs);
           selectionVisualizable.setEdgeSelectedColor(eColorS);
 
@@ -1270,7 +1270,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     vSel = vertexVisualizable.isSelectable();
     vMark = vertexVisualizable.getMarkSize();
     vCoords = vertexVisualizable.isCoordsOn();
-    vFontSize = vertexVisualizable.getFontOpenGL();
+    vFontSize = vertexVisualizable.getFontOpenGl();
     vColorUs = vertexVisualizable.getColor();
     vColorS = selectionVisualizable.getVertexSelectedColor();
 
@@ -1279,7 +1279,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     eSel = edgeVisualizable.isSelectable();
     eWidth = edgeVisualizable.getWidth();
     eControl = vertexVisualizable.isCtrlPtsOn();
-    eFontSize = edgeVisualizable.getFontOpenGL();
+    eFontSize = edgeVisualizable.getFontOpenGl();
     eColorUs = edgeVisualizable.getColor();
     eColorS = selectionVisualizable.getEdgeSelectedColor();
 

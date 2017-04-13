@@ -165,7 +165,7 @@ public class VerticesComposer implements Composable {
       if (this.getVisualizable().isLabelOn() && !((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
         gl.glRasterPos3f((float) (v.getCoords().getX() - delta), (float) (v.getCoords().getY() - delta),
             (float) (v.getCoords().getZ()));
-        glut.glutBitmapString(vertexVisualizable.getFontOpenGL(),
+        glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),
             ((Vertex) verticesDraw.get(i).getRepresents()).getId());
       }
 
@@ -178,7 +178,7 @@ public class VerticesComposer implements Composable {
         numberFormat.setMaximumFractionDigits(3);
 
         gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-        glut.glutBitmapString(vertexVisualizable.getFontOpenGL(),
+        glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),
             "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
 
       }
@@ -192,7 +192,7 @@ public class VerticesComposer implements Composable {
         numberFormat.setMaximumFractionDigits(3);
 
         gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-        glut.glutBitmapString(vertexVisualizable.getFontOpenGL(),
+        glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),
             ((Vertex) verticesDraw.get(i).getRepresents()).getId() + "" + "-" + "(" + numberFormat.format(x) + ", "
                 + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
       }

@@ -39,9 +39,6 @@ import java.util.ArrayList;
  */
 public class FaceStateVisualizable extends FaceVisualizable implements Visualizable, Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   /**

@@ -177,7 +177,7 @@ public class NodalLoadsComposer implements Composable {
 
                     // RESTRAINT DX
                     if (rdx != 0.0) {
-                      Draw draw = new NodalLoadDraw.DX(vertex.getCoords(), this.view, vertex);
+                      Draw draw = new NodalLoadDraw.Dx(vertex.getCoords(), this.view, vertex);
                       draw.setRepresents(vertex);
 
                       if (rdx > 0) {
@@ -196,7 +196,7 @@ public class NodalLoadsComposer implements Composable {
 
                     // RESTRAINT DY
                     if (rdy != 0.0) {
-                      Draw draw = new NodalLoadDraw.DY(vertex.getCoords(), this.view, vertex);
+                      Draw draw = new NodalLoadDraw.Dy(vertex.getCoords(), this.view, vertex);
                       draw.setRepresents(vertex);
 
                       if (rdy > 0) {
@@ -216,7 +216,7 @@ public class NodalLoadsComposer implements Composable {
 
                     // RESTRAINT DZ
                     if (rdz != 0.0) {
-                      Draw draw = new NodalLoadDraw.DZ(vertex.getCoords(), this.view, vertex);
+                      Draw draw = new NodalLoadDraw.Dz(vertex.getCoords(), this.view, vertex);
                       draw.setRepresents(vertex);
 
                       if (rdz > 0) {
@@ -238,9 +238,9 @@ public class NodalLoadsComposer implements Composable {
                       Draw draw;
                       if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
                           .getAnalysisModel() instanceof Plate) {
-                        draw = new NodalLoadDraw.RXPlate(vertex.getCoords(), this.view, vertex);
+                        draw = new NodalLoadDraw.RxPlate(vertex.getCoords(), this.view, vertex);
                       } else {
-                        draw = new NodalLoadDraw.RX(vertex.getCoords(), this.view, vertex);
+                        draw = new NodalLoadDraw.Rx(vertex.getCoords(), this.view, vertex);
                       }
                       draw.setRepresents(vertex);
 
@@ -263,9 +263,9 @@ public class NodalLoadsComposer implements Composable {
                       Draw draw;
                       if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
                           .getAnalysisModel() instanceof Plate) {
-                        draw = new NodalLoadDraw.RYPlate(vertex.getCoords(), this.view, vertex);
+                        draw = new NodalLoadDraw.RyPlate(vertex.getCoords(), this.view, vertex);
                       } else {
-                        draw = new NodalLoadDraw.RY(vertex.getCoords(), this.view, vertex);
+                        draw = new NodalLoadDraw.Ry(vertex.getCoords(), this.view, vertex);
                       }
                       draw.setRepresents(vertex);
 
@@ -285,7 +285,7 @@ public class NodalLoadsComposer implements Composable {
 
                     // Restraint RZ
                     if (rrz != 0.0) {
-                      Draw draw = new NodalLoadDraw.RZ(vertex.getCoords(), this.view, vertex);
+                      Draw draw = new NodalLoadDraw.Rz(vertex.getCoords(), this.view, vertex);
                       draw.setRepresents(vertex);
 
                       if (rrz > 0) {
@@ -361,7 +361,7 @@ public class NodalLoadsComposer implements Composable {
 
                     // RESTRAINT DX
                     if (rdx != 0.0) {
-                      Draw draw = new NodalLoadDraw.DX(vertex.getCoords(), this.view, vertex);
+                      Draw draw = new NodalLoadDraw.Dx(vertex.getCoords(), this.view, vertex);
                       draw.setRepresents(vertex);
 
                       if (rdx > 0) {
@@ -380,7 +380,7 @@ public class NodalLoadsComposer implements Composable {
 
                     // RESTRAINT DY
                     if (rdy != 0.0) {
-                      Draw draw = new NodalLoadDraw.DY(vertex.getCoords(), this.view, vertex);
+                      Draw draw = new NodalLoadDraw.Dy(vertex.getCoords(), this.view, vertex);
                       draw.setRepresents(vertex);
 
                       if (rdy > 0) {
@@ -400,7 +400,7 @@ public class NodalLoadsComposer implements Composable {
 
                     // RESTRAINT DZ
                     if (rdz != 0.0) {
-                      Draw draw = new NodalLoadDraw.DZ(vertex.getCoords(), this.view, vertex);
+                      Draw draw = new NodalLoadDraw.Dz(vertex.getCoords(), this.view, vertex);
                       draw.setRepresents(vertex);
 
                       if (rdz > 0) {
@@ -422,9 +422,9 @@ public class NodalLoadsComposer implements Composable {
                       Draw draw;
                       if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
                           .getAnalysisModel() instanceof Plate) {
-                        draw = new NodalLoadDraw.RXPlate(vertex.getCoords(), this.view, vertex);
+                        draw = new NodalLoadDraw.RxPlate(vertex.getCoords(), this.view, vertex);
                       } else {
-                        draw = new NodalLoadDraw.RX(vertex.getCoords(), this.view, vertex);
+                        draw = new NodalLoadDraw.Rx(vertex.getCoords(), this.view, vertex);
                       }
                       draw.setRepresents(vertex);
 
@@ -447,9 +447,9 @@ public class NodalLoadsComposer implements Composable {
                       Draw draw;
                       if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
                           .getAnalysisModel() instanceof Plate) {
-                        draw = new NodalLoadDraw.RYPlate(vertex.getCoords(), this.view, vertex);
+                        draw = new NodalLoadDraw.RyPlate(vertex.getCoords(), this.view, vertex);
                       } else {
-                        draw = new NodalLoadDraw.RY(vertex.getCoords(), this.view, vertex);
+                        draw = new NodalLoadDraw.Ry(vertex.getCoords(), this.view, vertex);
                       }
                       draw.setRepresents(vertex);
 
@@ -469,7 +469,7 @@ public class NodalLoadsComposer implements Composable {
 
                     // Restraint RZ
                     if (rrz != 0.0) {
-                      Draw draw = new NodalLoadDraw.RZ(vertex.getCoords(), this.view, vertex);
+                      Draw draw = new NodalLoadDraw.Rz(vertex.getCoords(), this.view, vertex);
                       draw.setRepresents(vertex);
 
                       if (rrz > 0) {
@@ -532,7 +532,7 @@ public class NodalLoadsComposer implements Composable {
 
                     // RESTRAINT DX
                     if (rdx != 0.0) {
-                      Draw draw = new NodalLoadDraw.DX(vertex.getCoords(), this.view, vertex);
+                      Draw draw = new NodalLoadDraw.Dx(vertex.getCoords(), this.view, vertex);
                       draw.setRepresents(vertex);
 
                       if (rdx > 0) {
@@ -551,7 +551,7 @@ public class NodalLoadsComposer implements Composable {
 
                     // RESTRAINT DY
                     if (rdy != 0.0) {
-                      Draw draw = new NodalLoadDraw.DY(vertex.getCoords(), this.view, vertex);
+                      Draw draw = new NodalLoadDraw.Dy(vertex.getCoords(), this.view, vertex);
                       draw.setRepresents(vertex);
 
                       if (rdy > 0) {
@@ -571,7 +571,7 @@ public class NodalLoadsComposer implements Composable {
 
                     // RESTRAINT DZ
                     if (rdz != 0.0) {
-                      Draw draw = new NodalLoadDraw.DZ(vertex.getCoords(), this.view, vertex);
+                      Draw draw = new NodalLoadDraw.Dz(vertex.getCoords(), this.view, vertex);
                       draw.setRepresents(vertex);
 
                       if (rdz > 0) {
@@ -593,9 +593,9 @@ public class NodalLoadsComposer implements Composable {
                       Draw draw;
                       if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
                           .getAnalysisModel() instanceof Plate) {
-                        draw = new NodalLoadDraw.RXPlate(vertex.getCoords(), this.view, vertex);
+                        draw = new NodalLoadDraw.RxPlate(vertex.getCoords(), this.view, vertex);
                       } else {
-                        draw = new NodalLoadDraw.RX(vertex.getCoords(), this.view, vertex);
+                        draw = new NodalLoadDraw.Rx(vertex.getCoords(), this.view, vertex);
                       }
                       draw.setRepresents(vertex);
 
@@ -618,9 +618,9 @@ public class NodalLoadsComposer implements Composable {
                       Draw draw;
                       if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
                           .getAnalysisModel() instanceof Plate) {
-                        draw = new NodalLoadDraw.RYPlate(vertex.getCoords(), this.view, vertex);
+                        draw = new NodalLoadDraw.RyPlate(vertex.getCoords(), this.view, vertex);
                       } else {
-                        draw = new NodalLoadDraw.RY(vertex.getCoords(), this.view, vertex);
+                        draw = new NodalLoadDraw.Ry(vertex.getCoords(), this.view, vertex);
                       }
                       draw.setRepresents(vertex);
 
@@ -640,7 +640,7 @@ public class NodalLoadsComposer implements Composable {
 
                     // Restraint RZ
                     if (rrz != 0.0) {
-                      Draw draw = new NodalLoadDraw.RZ(vertex.getCoords(), this.view, vertex);
+                      Draw draw = new NodalLoadDraw.Rz(vertex.getCoords(), this.view, vertex);
                       draw.setRepresents(vertex);
 
                       if (rrz > 0) {

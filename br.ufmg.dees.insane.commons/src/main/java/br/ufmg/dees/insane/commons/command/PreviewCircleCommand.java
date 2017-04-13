@@ -86,8 +86,6 @@ public class PreviewCircleCommand implements Command {
 
         auxiliarPoints[count] = new IPoint3d(x, y, z);
         count++;
-        // System.out.println("auxpointX: " + x + " pointY: " + y + " pointZ: "
-        // + z);
       }
 
       da.setShape(auxiliarPoints);
@@ -99,21 +97,8 @@ public class PreviewCircleCommand implements Command {
     }
   }
 
-  // /**
-  // * Returns the angle between two vectors.
-  // * @param v1 first vector
-  // * @param v2 second vector
-  // * @return the angle between two vectors
-  // */
-  // private double getAngleBetweenVectors(IVector v1, IVector v2) {
-  // double dot = v1.dot(v2);
-  // double normV1 = v1.norm();
-  // double normV2 = v2.norm();
-  // double angle = Math.toDegrees(Math.acos(dot / (normV1 * normV2)));
-  // return angle;
-  // }
-
   /**
+   * Returns the radius.
    * @return the radius
    */
   public double getRadius() {
@@ -151,4 +136,5 @@ public class PreviewCircleCommand implements Command {
    */
   public void redo() {
   }
+  
 }

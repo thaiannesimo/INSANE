@@ -45,8 +45,7 @@ import javax.swing.WindowConstants;
  * The dialog to warn the user that the mesh is being generated and to cancel
  * the process with desired.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since March, 2015.
  */
 public class XmlDialog extends JDialog implements ActionListener, Runnable {
@@ -61,9 +60,9 @@ public class XmlDialog extends JDialog implements ActionListener, Runnable {
   /**
    * Default constructor.
    * 
-   * @param parent
-   * @param thread
-   * @param modal
+   * @param parent parent
+   * @param thread thread
+   * @param modal modal
    */
   public XmlDialog(InternalInterface parent, Thread thread, boolean modal) {
     super(parent.getOwner(), modal);
@@ -191,11 +190,9 @@ public class XmlDialog extends JDialog implements ActionListener, Runnable {
     thread = null;
   }
 
-  /**
-   * @param e
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
+  
 }

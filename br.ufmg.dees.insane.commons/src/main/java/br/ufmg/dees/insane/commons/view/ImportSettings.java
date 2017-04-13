@@ -1,5 +1,5 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
+* INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -49,7 +49,6 @@ public class ImportSettings {
 
   /**
    * The method return the internalVariableOn.
-   * 
    * @return the internalVariableOn.
    */
   public boolean isInternalVariableOn() {
@@ -58,7 +57,6 @@ public class ImportSettings {
 
   /**
    * Set the internalVariableOn to internalVariableOn.
-   * 
    * @param internalVariableOn the internalVariableOn to set
    */
   public void setInternalVariableOn(boolean internalVariableOn) {
@@ -67,7 +65,6 @@ public class ImportSettings {
 
   /**
    * The method return the internalDualVariableOn.
-   * 
    * @return the internalDualVariableOn.
    */
   public boolean isInternalDualVariableOn() {
@@ -76,7 +73,6 @@ public class ImportSettings {
 
   /**
    * Set the internalDualVariableOn to internalDualVariableOn.
-   * 
    * @param internalDualVariableOn the internalDualVariableOn to set
    */
   public void setInternalDualVariableOn(boolean internalDualVariableOn) {
@@ -85,7 +81,6 @@ public class ImportSettings {
 
   /**
    * The method return the extrapolatedInternalVariableOn.
-   * 
    * @return the extrapolatedInternalVariableOn.
    */
   public boolean isExtrapolatedInternalVariableOn() {
@@ -94,9 +89,7 @@ public class ImportSettings {
 
   /**
    * Set the extrapolatedInternalVariableOn to extrapolatedInternalVariableOn.
-   * 
-   * @param extrapolatedInternalVariableOn the extrapolatedInternalVariableOn to
-   *          set
+   * @param extrapolatedInternalVariableOn the extrapolatedInternalVariableOn to set
    */
   public void setExtrapolatedInternalVariableOn(boolean extrapolatedInternalVariableOn) {
     this.extrapolatedInternalVariableOn = extrapolatedInternalVariableOn;
@@ -104,7 +97,6 @@ public class ImportSettings {
 
   /**
    * The method return the extrapolatedInternalDualVariableOn.
-   * 
    * @return the extrapolatedInternalDualVariableOn.
    */
   public boolean isExtrapolatedInternalDualVariableOn() {
@@ -112,17 +104,15 @@ public class ImportSettings {
   }
 
   /**
-   * Set the extrapolatedInternalDualVariableOn to
-   * extrapolatedInternalDualVariableOn.
-   * 
-   * @param extrapolatedInternalDualVariableOn the
-   *          extrapolatedInternalDualVariableOn to set
+   * Set the extrapolatedInternalDualVariableOn to extrapolatedInternalDualVariableOn.
+   * @param extrapolatedInternalDualVariableOn the extrapolatedInternalDualVariableOn to set
    */
   public void setExtrapolatedInternalDualVariableOn(boolean extrapolatedInternalDualVariableOn) {
     this.extrapolatedInternalDualVariableOn = extrapolatedInternalDualVariableOn;
   }
 
   /**
+   * Return the diagramsOn.
    * @return the diagramsOn
    */
   public boolean isDiagramsOn() {
@@ -130,6 +120,7 @@ public class ImportSettings {
   }
 
   /**
+   * Sets the diagramsOn.
    * @param diagramsOn the diagramsOn to set
    */
   public void setDiagramsOn(boolean diagramsOn) {

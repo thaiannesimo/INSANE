@@ -41,12 +41,12 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
   private static final long serialVersionUID = 1L;
 
   private Color color;
-  private Color colorRX;
-  private Color colorRY;
-  private Color colorRZ;
-  private Color colorMX;
-  private Color colorMY;
-  private Color colorMZ;
+  private Color colorRx;
+  private Color colorRy;
+  private Color colorRz;
+  private Color colorMx;
+  private Color colorMy;
+  private Color colorMz;
   private String label;
   private Color labelColor;
   private String labelFontType;
@@ -68,7 +68,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
   }
 
   @Override
-
   public void setDefault() {
     color = Color.BLUE;
     label = "";
@@ -82,18 +81,17 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
     isOn = false;
     isStateOn = false;
     stateColor = Color.GREEN;
-    colorRX = Color.BLUE;
-    colorRY = Color.RED;
-    colorRZ = Color.GREEN;
-    colorMX = Color.BLUE;
-    colorMY = Color.RED;
-    colorMZ = Color.GREEN;
+    colorRx = Color.BLUE;
+    colorRy = Color.RED;
+    colorRz = Color.GREEN;
+    colorMx = Color.BLUE;
+    colorMy = Color.RED;
+    colorMz = Color.GREEN;
     labelPlace = (byte) 1;
   }
 
   /**
    * The method return the getColor.
-   * 
    * @return the color
    */
   public Color getColor() {
@@ -102,7 +100,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the Color.
-   * 
    * @param color the color to set
    */
   public void setColor(Color color) {
@@ -111,115 +108,102 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getColorRX.
-   * 
    * @return the colorRX
    */
-  public Color getColorRX() {
-    return colorRX;
+  public Color getColorRx() {
+    return colorRx;
   }
 
   /**
    * The method sets the Color.
-   * 
-   * @param colorRX the colorRX to set
+   * @param colorRx the colorRX to set
    */
-  public void setColorRX(Color colorRX) {
-    this.colorRX = colorRX;
+  public void setColorRx(Color colorRx) {
+    this.colorRx = colorRx;
   }
 
   /**
    * The method return the getColorRY.
-   * 
    * @return the colorRY
    */
-  public Color getColorRY() {
-    return colorRY;
+  public Color getColorRy() {
+    return colorRy;
   }
 
   /**
    * The method sets the Color.
-   * 
-   * @param colorRY the colorRY to set
+   * @param colorRy the colorRY to set
    */
-  public void setColorRY(Color colorRY) {
-    this.colorRY = colorRY;
+  public void setColorRy(Color colorRy) {
+    this.colorRy = colorRy;
   }
 
   /**
    * The method return the getColorRZ.
-   * 
    * @return the colorRZ
    */
-  public Color getColorRZ() {
-    return colorRZ;
+  public Color getColorRz() {
+    return colorRz;
   }
 
   /**
    * The method sets the Color.
-   * 
-   * @param colorRZ the colorRZ to set
+   * @param colorRz the colorRZ to set
    */
-  public void setColorRZ(Color colorRZ) {
-    this.colorRZ = colorRZ;
+  public void setColorRz(Color colorRz) {
+    this.colorRz = colorRz;
   }
 
   /**
    * The method return the getColorMX.
-   * 
    * @return the colorMX
    */
-  public Color getColorMX() {
-    return colorMX;
+  public Color getColorMx() {
+    return colorMx;
   }
 
   /**
    * The method sets the Color.
-   * 
-   * @param colorMX the colorMX to set
+   * @param colorMx the colorMX to set
    */
-  public void setColorMX(Color colorMX) {
-    this.colorMX = colorMX;
+  public void setColorMx(Color colorMx) {
+    this.colorMx = colorMx;
   }
 
   /**
    * The method return the getColorMY.
-   * 
    * @return the colorMY
    */
-  public Color getColorMY() {
-    return colorMY;
+  public Color getColorMy() {
+    return colorMy;
   }
 
   /**
    * The method sets the Color.
-   * 
-   * @param colorMY the colorMY to set
+   * @param colorMy the colorMY to set
    */
-  public void setColorMY(Color colorMY) {
-    this.colorMY = colorMY;
+  public void setColorMy(Color colorMy) {
+    this.colorMy = colorMy;
   }
 
   /**
    * The method return the getColorMZ.
-   * 
    * @return the colorMZ
    */
-  public Color getColorMZ() {
-    return colorMZ;
+  public Color getColorMz() {
+    return colorMz;
   }
 
   /**
    * The method sets the Color.
-   * 
-   * @param colorMZ the colorMZ to set
+   * @param colorMz the colorMZ to set
    */
-  public void setColorMZ(Color colorMZ) {
-    this.colorMZ = colorMZ;
+  public void setColorMz(Color colorMz) {
+    this.colorMz = colorMz;
   }
 
   /**
    * The method return the getLabel.
-   * 
    * @return the label
    */
   public String getLabel() {
@@ -228,7 +212,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the String.
-   * 
    * @param label the label to set
    */
   public void setLabel(String label) {
@@ -237,7 +220,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelColor.
-   * 
    * @return the labelColor
    */
   public Color getLabelColor() {
@@ -246,7 +228,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the Color.
-   * 
    * @param labelColor the labelColor to set
    */
   public void setLabelColor(Color labelColor) {
@@ -255,7 +236,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelFontType.
-   * 
    * @return the labelFontType
    */
   public String getLabelFontType() {
@@ -264,7 +244,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the String.
-   * 
    * @param labelFontType the labelFontType to set
    */
   public void setLabelFontType(String labelFontType) {
@@ -273,7 +252,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelSize.
-   * 
    * @return the labelSize
    */
   public int getLabelSize() {
@@ -281,8 +259,7 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
   }
 
   /**
-   * The method sets the int.
-   * 
+   * The method sets the labelSize.
    * @param labelSize the labelSize to set
    */
   public void setLabelSize(int labelSize) {
@@ -291,7 +268,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelStyle.
-   * 
    * @return the labelStyle
    */
   public byte getLabelStyle() {
@@ -300,7 +276,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the byte.
-   * 
    * @param labelStyle the labelStyle to set
    */
   public void setLabelStyle(byte labelStyle) {
@@ -309,7 +284,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the isLabelOn.
-   * 
    * @return the isLabelOn
    */
   public boolean isLabelOn() {
@@ -318,7 +292,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the boolean.
-   * 
    * @param isLabelOn the isLabelOn to set
    */
   public void setLabelOn(boolean isLabelOn) {
@@ -327,7 +300,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the isOn.
-   * 
    * @return the isOn
    */
   public boolean isOn() {
@@ -336,7 +308,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the boolean.
-   * 
    * @param isOn the isOn to set
    */
   public void setIsOn(boolean isOn) {
@@ -345,7 +316,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the isStateOn.
-   * 
    * @return the isStateOn
    */
   public boolean isStateOn() {
@@ -354,7 +324,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the boolean.
-   * 
    * @param isStateOn the isStateOn to set
    */
   public void setStateOn(boolean isStateOn) {
@@ -363,7 +332,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getStateColor.
-   * 
    * @return the stateColor
    */
   public Color getStateColor() {
@@ -372,7 +340,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the Color.
-   * 
    * @param stateColor the stateColor to set
    */
   public void setStateColor(Color stateColor) {
@@ -381,7 +348,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelPlace.
-   * 
    * @return the labelPlace
    */
   public byte getLabelPlace() {
@@ -390,7 +356,6 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the byte.
-   * 
    * @param labelPlace the labelPlace to set
    */
   public void setLabelPlace(byte labelPlace) {
@@ -398,6 +363,7 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Returns the coordsSize.
    * @return the coordsSize
    */
   public int getCoordsSize() {
@@ -405,6 +371,7 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets the coordsSize.
    * @param coordsSize the coordsSize to set
    */
   public void setCoordsSize(int coordsSize) {
@@ -412,6 +379,7 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Returns the isCoordsOn.
    * @return the isCoordsOn
    */
   public boolean isCoordsOn() {
@@ -419,10 +387,11 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets the isCoordsOn.
    * @param isCoordsOn the isCoordsOn to set
    */
   public void setCoordsOn(boolean isCoordsOn) {
     this.isCoordsOn = isCoordsOn;
   }
 
-} // End Of This Class
+}

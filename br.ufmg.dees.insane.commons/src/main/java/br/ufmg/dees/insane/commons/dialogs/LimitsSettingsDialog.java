@@ -190,7 +190,7 @@ public class LimitsSettingsDialog extends JDialog {
       }
     });
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -200,6 +200,7 @@ public class LimitsSettingsDialog extends JDialog {
   }
 
   /**
+   * Returns the state.
    * @return the state
    */
   public ViewState getState() {
@@ -207,6 +208,7 @@ public class LimitsSettingsDialog extends JDialog {
   }
 
   /**
+   * Sets the state.
    * @param state the state to set
    */
   public void setState(ViewState state) {

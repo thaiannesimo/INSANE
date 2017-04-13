@@ -41,6 +41,7 @@ public class DrawRegionNoneSelectedCommand implements Command {
   private InternalInterface parent;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
   public DrawRegionNoneSelectedCommand(InternalInterface parent) {
@@ -48,9 +49,7 @@ public class DrawRegionNoneSelectedCommand implements Command {
 
   }
 
-  /**
-   * 	
-   */
+  @Override
   public void execute() {
     DrawRegionDialog dlg = new DrawRegionDialog(parent, false);
     dlg.setVisible(true);

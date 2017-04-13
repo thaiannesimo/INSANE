@@ -214,7 +214,7 @@ public class VerticesComposer implements Composable {
           gl.glRasterPos3f((float) (visiblePointsDrawList.get(i).getPoint().getX() - delta),
               (float) (visiblePointsDrawList.get(i).getPoint().getY() - delta),
               (float) (visiblePointsDrawList.get(i).getPoint().getZ()));
-          glut.glutBitmapString(vertexVisualizable.getFontOpenGL(),
+          glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),
               ((Vertex) visiblePointsDrawList.get(i).getRepresents()).getId());
         }
 
@@ -227,7 +227,7 @@ public class VerticesComposer implements Composable {
           numberFormat.setMaximumFractionDigits(3);
 
           gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-          glut.glutBitmapString(vertexVisualizable.getFontOpenGL(),
+          glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),
               "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
 
         }

@@ -41,6 +41,7 @@ public class DrawRectangleKeyboardCommand implements Command {
   private InternalInterface parent;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
   public DrawRectangleKeyboardCommand(InternalInterface parent) {
@@ -48,9 +49,7 @@ public class DrawRectangleKeyboardCommand implements Command {
 
   }
 
-  /**
-   * 
-   */
+  @Override
   public void execute() {
     DrawRectangleDialog deg = new DrawRectangleDialog(parent, false);
     deg.setVisible(true);

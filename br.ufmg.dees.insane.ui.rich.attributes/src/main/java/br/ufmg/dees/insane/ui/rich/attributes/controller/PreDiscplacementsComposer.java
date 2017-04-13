@@ -136,39 +136,39 @@ public class PreDiscplacementsComposer implements Composable {
 
       // PREDISPLACEMENT DX
       if (rdx > 0.0) {
-        PreDisplacementDraw draw = new PreDisplacementDraw.DXP(vertex.getCoords(), this.view, vertex);
+        PreDisplacementDraw draw = new PreDisplacementDraw.Dxp(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
       }
 
       if (rdx < 0.0) {
-        PreDisplacementDraw draw = new PreDisplacementDraw.DXN(vertex.getCoords(), this.view, vertex);
+        PreDisplacementDraw draw = new PreDisplacementDraw.Dxn(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
       }
 
       // PREDISPLACEMENT DY
       if (rdy > 0.0) {
-        PreDisplacementDraw draw = new PreDisplacementDraw.DYP(vertex.getCoords(), this.view, vertex);
+        PreDisplacementDraw draw = new PreDisplacementDraw.Dyp(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
       }
 
       if (rdy < 0.0) {
-        PreDisplacementDraw draw = new PreDisplacementDraw.DYN(vertex.getCoords(), this.view, vertex);
+        PreDisplacementDraw draw = new PreDisplacementDraw.Dyn(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
       }
 
       // PREDISPLACEMENT DZ
       if (rdz > 0.0) {
-        PreDisplacementDraw draw = new PreDisplacementDraw.DZP(vertex.getCoords(), this.view, vertex);
+        PreDisplacementDraw draw = new PreDisplacementDraw.Dzp(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
       }
 
       if (rdz < 0.0) {
-        PreDisplacementDraw draw = new PreDisplacementDraw.DZN(vertex.getCoords(), this.view, vertex);
+        PreDisplacementDraw draw = new PreDisplacementDraw.Dzn(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
       }
@@ -178,9 +178,9 @@ public class PreDiscplacementsComposer implements Composable {
         PreDisplacementDraw draw;
         if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
             .getAnalysisModel() instanceof Plate) {
-          draw = new PreDisplacementDraw.RXPlateP(vertex.getCoords(), this.view, vertex);
+          draw = new PreDisplacementDraw.RxPlateP(vertex.getCoords(), this.view, vertex);
         } else {
-          draw = new PreDisplacementDraw.RXP(vertex.getCoords(), this.view, vertex);
+          draw = new PreDisplacementDraw.Rxp(vertex.getCoords(), this.view, vertex);
         }
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
@@ -190,9 +190,9 @@ public class PreDiscplacementsComposer implements Composable {
         PreDisplacementDraw draw;
         if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
             .getAnalysisModel() instanceof Plate) {
-          draw = new PreDisplacementDraw.RXPlateN(vertex.getCoords(), this.view, vertex);
+          draw = new PreDisplacementDraw.RxPlateN(vertex.getCoords(), this.view, vertex);
         } else {
-          draw = new PreDisplacementDraw.RXN(vertex.getCoords(), this.view, vertex);
+          draw = new PreDisplacementDraw.Rxn(vertex.getCoords(), this.view, vertex);
         }
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
@@ -203,9 +203,9 @@ public class PreDiscplacementsComposer implements Composable {
         PreDisplacementDraw draw;
         if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
             .getAnalysisModel() instanceof Plate) {
-          draw = new PreDisplacementDraw.RYPlateP(vertex.getCoords(), this.view, vertex);
+          draw = new PreDisplacementDraw.RyPlateP(vertex.getCoords(), this.view, vertex);
         } else {
-          draw = new PreDisplacementDraw.RYP(vertex.getCoords(), this.view, vertex);
+          draw = new PreDisplacementDraw.Ryp(vertex.getCoords(), this.view, vertex);
         }
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
@@ -215,9 +215,9 @@ public class PreDiscplacementsComposer implements Composable {
         PreDisplacementDraw draw;
         if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
             .getAnalysisModel() instanceof Plate) {
-          draw = new PreDisplacementDraw.RYPlateN(vertex.getCoords(), this.view, vertex);
+          draw = new PreDisplacementDraw.RyPlateN(vertex.getCoords(), this.view, vertex);
         } else {
-          draw = new PreDisplacementDraw.RYN(vertex.getCoords(), this.view, vertex);
+          draw = new PreDisplacementDraw.Ryn(vertex.getCoords(), this.view, vertex);
         }
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
@@ -225,13 +225,13 @@ public class PreDiscplacementsComposer implements Composable {
 
       // PREDISPLACEMENT RZ
       if (rrz > 0.0) {
-        PreDisplacementDraw draw = new PreDisplacementDraw.RZP(vertex.getCoords(), this.view, vertex);
+        PreDisplacementDraw draw = new PreDisplacementDraw.Rzp(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
       }
 
       if (rrz < 0.0) {
-        PreDisplacementDraw draw = new PreDisplacementDraw.RZN(vertex.getCoords(), this.view, vertex);
+        PreDisplacementDraw draw = new PreDisplacementDraw.Rzn(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         preDisplacementsDraw.add(draw);
       }

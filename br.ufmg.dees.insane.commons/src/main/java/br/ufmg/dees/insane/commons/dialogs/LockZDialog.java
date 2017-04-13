@@ -284,8 +284,8 @@ public class LockZDialog extends JDialog implements ActionListener {
       }
     });
 
-  } // end of initComponents
-
+  }
+  
   /**
    * The method disposes this dialog.
    */
@@ -306,4 +306,4 @@ public class LockZDialog extends JDialog implements ActionListener {
     }
   }
 
-} // end
+}

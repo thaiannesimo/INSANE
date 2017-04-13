@@ -122,10 +122,12 @@ class Vector3f {
   }
 
   /**
-   * @return the length of this vector.
+   * Returns the length of this vector.
+   * @return the length of this vector
    */
   public float length() {
     float l = (float) Math.sqrt(x * x + y * y + z * z);
     return l;
   }
+  
 }

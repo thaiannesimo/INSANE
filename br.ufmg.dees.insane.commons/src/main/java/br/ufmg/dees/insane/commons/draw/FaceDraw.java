@@ -32,15 +32,12 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import com.jogamp.opengl.GL2;
-import com.jogamp.opengl.util.texture.TextureData;
 
 import java.awt.Point;
 import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.Shape;
 import java.awt.geom.GeneralPath;
-import java.awt.image.BufferedImage;
-import java.nio.Buffer;
 import java.util.LinkedList;
 
 /**
@@ -58,13 +55,7 @@ public class FaceDraw extends Draw {
   private float intensity = 1.0f;
   private boolean isBlend = false;
 
-  // Atributos
-  private int[] idTexture;
-  private int width, height;
-  private BufferedImage image;
-  private TextureData td;
-  private Buffer buffer;
-  private boolean pass = true;
+  // Attributes
   private boolean texture = false;
 
   /**
@@ -245,6 +236,11 @@ public class FaceDraw extends Draw {
     return ComputationalGeometry.pointInPolygon(p, shape);
   }
 
+  /**
+   * Returns if the given point is contained.
+   * @param p the point to be checked
+   * @return if the given point is contained
+   */
   public boolean contains(IPoint3d p) {
     GeneralPath gp = new GeneralPath();
     gp.moveTo(verticesList.get(0).getCoords().getX(), verticesList.get(0).getCoords().getY());

@@ -40,6 +40,7 @@ import java.awt.Shape;
 import java.util.ArrayList;
 
 /**
+ * CylinderDraw class.
  * @author Debora Cordeiro
  * @since 2010
  */
@@ -146,10 +147,6 @@ public class CylinderDraw extends Draw {
    */
   public IPoint3d rotate(IPoint3d point) {
 
-    // System.out.println("p:" + " x: " + point.getX() + " y : " + point.getY()
-    // + " z : " +
-    // point.getZ());
-
     IPoint3d p = new IPoint3d(point.getX(), point.getY(), point.getZ());
     IVector pVector = p.toVector();
 
@@ -206,6 +203,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Returns the ray.
    * @return the ray
    */
   public double getRay() {
@@ -213,6 +211,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Sets the ray.
    * @param ray the ray to set
    */
   public void setRay(double ray) {
@@ -220,6 +219,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Returns the height.
    * @return the height
    */
   public double getHeight() {
@@ -227,6 +227,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Sets the height.
    * @param height the height to set
    */
   public void setHeight(double height) {
@@ -234,6 +235,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Returns the precision.
    * @return the precision
    */
   public int getPrecision() {
@@ -241,6 +243,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Sets the precision.
    * @param precision the precision to set
    */
   public void setPrecision(int precision) {
@@ -248,6 +251,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Returns the vo.
    * @return the vo
    */
   public IPoint3d getVo() {
@@ -255,6 +259,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Sets the vo.
    * @param vo the vo to set
    */
   public void setVo(IPoint3d vo) {
@@ -262,6 +267,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Returns the m.
    * @return the m
    */
   public IMatrix getM() {
@@ -269,6 +275,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Sets the m.
    * @param m the m to set
    */
   public void setM(IMatrix m) {

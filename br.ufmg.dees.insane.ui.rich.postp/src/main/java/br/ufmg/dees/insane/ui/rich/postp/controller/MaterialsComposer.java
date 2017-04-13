@@ -404,7 +404,7 @@ public class MaterialsComposer implements Composable {
           gl.glColor3i(255, 255, 255);
           gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
           gl.glEnable(GL2.GL_DEPTH_TEST);
-          glut.glutBitmapString(materialsVisualizable.getFontOpenGL(), face.getId());
+          glut.glutBitmapString(materialsVisualizable.getFontOpenGl(), face.getId());
           gl.glDisable(GL2.GL_DEPTH_TEST);
         }
       }

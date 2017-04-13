@@ -61,10 +61,11 @@ public class LayerVisualizable implements Visualizable, Serializable {
   private boolean isBoundarySelectable;
   private ArrayList<Object> invisibleList;
   private HashMap<String, Color> colorBodyList = new HashMap<String, Color>();
-  private int fontOpenGL;
+  private int fontOpenGl;
   private boolean opaqueColors;
 
   /**
+   * Returns the colorBodyList.
    * @return the colorBodyList
    */
   public HashMap<String, Color> getColorBodyList() {
@@ -72,6 +73,7 @@ public class LayerVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets the colorBodyList.
    * @param colorBodyList the colorBodyList to set
    */
   public void setColorBodyList(HashMap<String, Color> colorBodyList) {
@@ -86,7 +88,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
   }
 
   @Override
-
   public void setDefault() {
     color = new Color(0, 0, 255);
     openFaceColor = Color.CYAN;
@@ -104,13 +105,12 @@ public class LayerVisualizable implements Visualizable, Serializable {
     isBlend = false;
     isSelectable = true;
     invisibleList = new ArrayList<Object>();
-    fontOpenGL = GLUT.BITMAP_HELVETICA_12;
+    fontOpenGl = GLUT.BITMAP_HELVETICA_12;
     opaqueColors = true;
   }
 
   /**
    * The method return the getColor.
-   * 
    * @return the color
    */
   public Color getColor() {
@@ -119,7 +119,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the Color.
-   * 
    * @param color the color to set
    */
   public void setColor(Color color) {
@@ -127,6 +126,7 @@ public class LayerVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Returns the openFaceColor.
    * @return the openFaceColor
    */
   public Color getOpenFaceColor() {
@@ -134,6 +134,7 @@ public class LayerVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets the openFaceColor.
    * @param openFaceColor the openFaceColor to set
    */
   public void setOpenFaceColor(Color openFaceColor) {
@@ -142,7 +143,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabel.
-   * 
    * @return the label
    */
   public String getLabel() {
@@ -151,7 +151,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the String.
-   * 
    * @param label the label to set
    */
   public void setLabel(String label) {
@@ -160,7 +159,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelColor.
-   * 
    * @return the labelColor
    */
   public Color getLabelColor() {
@@ -169,7 +167,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the Color.
-   * 
    * @param labelColor the labelColor to set
    */
   public void setLabelColor(Color labelColor) {
@@ -178,7 +175,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelFontType.
-   * 
    * @return the labelFontType
    */
   public String getLabelFontType() {
@@ -187,7 +183,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the String.
-   * 
    * @param labelFontType the labelFontType to set
    */
   public void setLabelFontType(String labelFontType) {
@@ -196,7 +191,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelSize.
-   * 
    * @return the labelSize
    */
   public int getLabelSize() {
@@ -204,8 +198,7 @@ public class LayerVisualizable implements Visualizable, Serializable {
   }
 
   /**
-   * The method sets the int.
-   * 
+   * The method sets the labelSize.
    * @param labelSize the labelSize to set
    */
   public void setLabelSize(int labelSize) {
@@ -214,7 +207,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelStyle.
-   * 
    * @return the labelStyle
    */
   public byte getLabelStyle() {
@@ -223,7 +215,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the byte.
-   * 
    * @param labelStyle the labelStyle to set
    */
   public void setLabelStyle(byte labelStyle) {
@@ -232,7 +223,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the isLabelOn.
-   * 
    * @return the isLabelOn
    */
   public boolean isLabelOn() {
@@ -241,7 +231,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the boolean.
-   * 
    * @param isLabelOn the isLabelOn to set
    */
   public void setLabelOn(boolean isLabelOn) {
@@ -249,6 +238,7 @@ public class LayerVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Returns the isSectionIdOn.
    * @return the isSectionIdOn
    */
   public boolean isSectionIdOn() {
@@ -256,6 +246,7 @@ public class LayerVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets the isSectionIdOn.
    * @param isSectionIdOn the isSectionIdOn to set
    */
   public void setSectionIdOn(boolean isSectionIdOn) {
@@ -264,7 +255,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the isOn.
-   * 
    * @return the isOn
    */
   public boolean isOn() {
@@ -273,7 +263,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the boolean.
-   * 
    * @param isOn the isOn to set
    */
   public void setIsOn(boolean isOn) {
@@ -282,7 +271,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getFillType.
-   * 
    * @return the fillType
    */
   public String getFillType() {
@@ -291,7 +279,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the String.
-   * 
    * @param fillType the fillType to set
    */
   public void setFillType(String fillType) {
@@ -300,7 +287,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getIntensity.
-   * 
    * @return the intensity
    */
   public float getIntensity() {
@@ -309,7 +295,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the float.
-   * 
    * @param intensity the intensity to set
    */
   public void setIntensity(float intensity) {
@@ -318,7 +303,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the isSelectable.
-   * 
    * @return the isSelectable
    */
   public boolean isSelectable() {
@@ -327,7 +311,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the boolean.
-   * 
    * @param isSelectable the isSelectable to set
    */
   public void setSelectable(boolean isSelectable) {
@@ -336,7 +319,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getInvisibleList.
-   * 
    * @return the invisibleList
    */
   public ArrayList<Object> getInvisibleList() {
@@ -345,7 +327,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the ArrayList.
-   * 
    * @param invisibleList the invisibleList to set
    */
   public void setInvisibleList(ArrayList<Object> invisibleList) {
@@ -353,6 +334,7 @@ public class LayerVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Returns the isBoundarySelectable.
    * @return the isBoundarySelectable
    */
   public boolean isBoundarySelectable() {
@@ -360,6 +342,7 @@ public class LayerVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets the isBoundarySelectable.
    * @param isBoundarySelectable the isBoundarySelectable to set
    */
   public void setBoundarySelectable(boolean isBoundarySelectable) {
@@ -368,23 +351,22 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * Return the fontOpenGL.
-   * 
    * @return the fontOpenGL
    */
-  public int getFontOpenGL() {
-    return fontOpenGL;
+  public int getFontOpenGl() {
+    return fontOpenGl;
   }
 
   /**
-   * @param fontOpenGL the fontOpenGL to set
+   * Sets fontOpenGL. 
+   * @param fontOpenGl the fontOpenGL to set
    */
-  public void setFontOpenGL(int fontOpenGL) {
-    this.fontOpenGL = fontOpenGL;
+  public void setFontOpenGl(int fontOpenGl) {
+    this.fontOpenGl = fontOpenGl;
   }
 
   /**
    * Return the opaqueColors.
-   * 
    * @return the opaqueColors
    */
   public boolean isOpaqueColors() {
@@ -392,6 +374,7 @@ public class LayerVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets the opaqueColors.
    * @param opaqueColors the opaqueColors to set
    */
   public void setOpaqueColors(boolean opaqueColors) {
@@ -400,7 +383,6 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * Return the boolean.
-   * 
    * @return the isBlend the boolean.
    */
   public boolean isBlend() {
@@ -409,11 +391,10 @@ public class LayerVisualizable implements Visualizable, Serializable {
 
   /**
    * Set the boolean to isBlend.
-   * 
    * @param isBlend the isBlend to set
    */
   public void setBlend(boolean isBlend) {
     this.isBlend = isBlend;
   }
 
-} // End Of This Class
+}
