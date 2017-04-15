@@ -163,8 +163,9 @@ public class GFemParametric extends SolidMech {
   				}
   			}
   
-  			// add Line Equivalent Node Values for Global Local solution
-  			if (aux.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && !(((GFemElement) aux).isStep3()) && !(((GFemElement) aux).isStep3SubLocal())) {
+  			// add Line Equivalent Node Values for Global-Local and three-scale GFEM solution
+  			if ((aux.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && !(((GFemElement) aux).isStep3())) ||
+  			    (aux.elementValuesContainsKey(GFemElement.SUB_GLOBAL_ELEMENT)  && !(((GFemElement) aux).isStep3SubLocal()))) {
   				// ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) e.getElementValues("BOUNDARY_INFORMATION");
   				EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(aux, null);
   				finalStiffnessMatrixPM.add(equivalenteNodalValues.getStiffnessMatrixPMFromElement());
@@ -229,8 +230,9 @@ public class GFemParametric extends SolidMech {
   				}
   			}
   
-  			// add Line Equivalent Node Values for Global Local solution
-  			if (aux.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && !(((GFemElement) aux).isStep3()) && !(((GFemElement) aux).isStep3SubLocal())) {
+  		  // add Line Equivalent Node Values for Global-Local and three-scale GFEM solution
+        if ((aux.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && !(((GFemElement) aux).isStep3())) ||
+            (aux.elementValuesContainsKey(GFemElement.SUB_GLOBAL_ELEMENT)  && !(((GFemElement) aux).isStep3SubLocal()))) {
   				EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(aux, null);
   				finalStiffnessMatrixPM.add(equivalenteNodalValues.getStiffnessMatrixCauchy());
   			}
@@ -295,7 +297,7 @@ public class GFemParametric extends SolidMech {
   			}
   
   			// add Line Equivalent Node Values for Global Elements
-  			if (((GFemElement) aux).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+  			if (((GFemElement) aux).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) || ((GFemElement) aux).elementValuesContainsKey(GFemElement.SUB_GLOBAL_ELEMENT)) {
   				ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) aux.getElementValues("BOUNDARY_INFORMATION");
   			}
   
@@ -357,9 +359,10 @@ public class GFemParametric extends SolidMech {
   					e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
   				}
   			}
-  
-  			// add Line Equivalent Node Values for Global Local solution
-  			if (aux.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && !(((GFemElement) aux).isStep3()) && !(((GFemElement) aux).isStep3SubLocal())) {
+  		  
+        // add Line Equivalent Node Values for Global-Local and three-scale GFEM solution
+        if ((aux.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && !(((GFemElement) aux).isStep3())) ||
+            (aux.elementValuesContainsKey(GFemElement.SUB_GLOBAL_ELEMENT)  && !(((GFemElement) aux).isStep3SubLocal()))) {
   				EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(aux, null);
   				e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
   			}
@@ -421,9 +424,10 @@ public class GFemParametric extends SolidMech {
   					e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
   				}
   			}
-  
-  			// add Line Equivalent Node Values for Global Local solution
-  			if (aux.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && !(((GFemElement) aux).isStep3()) && !(((GFemElement) aux).isStep3SubLocal())) {
+  		  
+        // add Line Equivalent Node Values for Global-Local and three-scale GFEM solution
+        if ((aux.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && !(((GFemElement) aux).isStep3())) ||
+            (aux.elementValuesContainsKey(GFemElement.SUB_GLOBAL_ELEMENT)  && !(((GFemElement) aux).isStep3SubLocal()))) {
   				EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(aux, null);
   				e1.add(equivalenteNodalValues.getCauchyIntegral());
   			}
@@ -474,13 +478,10 @@ public class GFemParametric extends SolidMech {
     		while (gns.hasNext()) {
     			Degeneration degeneration = gns.next();
     			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-    
     			IMatrix shapeFunction = ((EnrichedShape) shape).getShapeFunction(naturalCoords, aux);
     			IMatrix originalDerivedShapeFunction = ((EnrichedShape) shape).getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-    
     			IMatrix derivedShapeFunction = ((EnrichedShape) shape).getDerivedShapeFunction(naturalCoords, aux);
     			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-    
     			IVector f = new IVector(numberOfDegreesOfFreedom);
     			double intFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
     			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);

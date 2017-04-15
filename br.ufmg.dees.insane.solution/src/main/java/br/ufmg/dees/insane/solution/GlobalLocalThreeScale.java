@@ -591,8 +591,8 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
     				localAssembler.setXp();
     				localAssembler.update();
     				
-    				IVector desl = localAssembler.getX();
-    				IVector forc = localAssembler.getE();
+    				IVector desl = localAssembler.getXu();
+    				IVector forc = localAssembler.getFp();
     				double strainEnergy = (desl.dot(forc)) / 2;
     				System.out.println("Strain Energy, 3rd step from sub-local approach = " + strainEnergy);				
     				
@@ -1560,7 +1560,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
               .getNode(this.localEnrichedNodes.get(m)).getArrayNodeValues("ENRICHMENT_TYPE"));
           enrichmentArray.add(enrichGL);
 
-          Node currentNode = this.getAssembler().getModel().getNode(this.localEnrichedNodes.get(m));
+          Node currentNode = this.localAssembler.getModel().getNode(this.localEnrichedNodes.get(m));
 
           if (problemDimension == 2) {
             if (this.localAssembler.getModel().getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
@@ -1578,6 +1578,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
               ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
               ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
               ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+              
             } else {
               ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl1" + glCycle);
               ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
@@ -1924,8 +1925,8 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
     for (int i = 0; i < this.localAssembler.getModel().getNumberOfNodes(); i++) {
       for (int j = 0; j < this.localEnrichedNodes.size(); j++) {
         if (this.localAssembler.getModel().getNodesList().get(i).getLabel().equals(this.localEnrichedNodes.get(j))) {
-          Node currentNode = this.getAssembler().getModel().getNode(this.localEnrichedNodes.get(j));
-
+          
+          Node currentNode = this.localAssembler.getModel().getNode(this.localEnrichedNodes.get(j));
           // storing the enrichment matrix
           ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues("ENRICHMENT_TYPE");
           int numberOfEnrichTypes = enrichmentArray.size();
