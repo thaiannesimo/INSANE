@@ -7168,7 +7168,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 enrich.setEnrichmentParameterZ(enrichZ);
               }
             }
-            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("StableCrackEnrichmentModeI")) {
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("StableCrackEnrichmentMode1")) {
               enrich = new StableCrackEnrichmentMode1();
               enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
@@ -7217,7 +7217,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               }
             }
             // ---------------------------------------------------------
-            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichmentModeI")) {
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichmentMode1")) {
               enrich = new CrackEnrichmentMode1();
               enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
@@ -7268,7 +7268,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 this.theta0 = theta.get(0);
               }
             }
-            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichmentModeII")) {
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichmentMode2")) {
               enrich = new CrackEnrichmentMode2();
               enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
@@ -7316,7 +7316,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 ((CrackEnrichmentMode2) enrich).setTheta0(theta.get(0));
               }
             }
-            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("StableCrackEnrichmentModeII")) {
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("StableCrackEnrichmentMode2")) {
               enrich = new StableCrackEnrichmentMode2();
               enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
