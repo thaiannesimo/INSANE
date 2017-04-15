@@ -114,7 +114,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   // if information "0" local comes from global element
   private ArrayList<String> localEnricherList;
   private String enrichmentType;
-  private ArrayList<GFemElement> listOfElement;
   private IPoint3d crackTipPoint;
 
   /** {@inheritDoc} */
@@ -162,6 +161,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   @Override
   public void execute() throws Exception {
     
+    this.crackTipPoint = new IPoint3d(250, 20, 0);
     // solving global problem
     if (globalAssembler.getSizeOfXu() != 0) {
       System.out.println("\nSolving Global, 1st step");
@@ -1131,7 +1131,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     GFemElement e = (GFemElement) globalAssembler.getModel().getElementsList().get(0);
     IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
     int problemDimension = cN.getNumCol();
-    listOfElement = new ArrayList<GFemElement>();
     
     // GL cycle number
     String glCycle = "-" + String.format("%02d", this.iterNumber);
@@ -1332,26 +1331,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             }
             currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
           }
-
-          if (listOfElement.size() == 0) {
-            listOfElement.add(auxElemGlobal);
-          } else {
-            for (int k = 0; k < listOfElement.size(); k++) {
-              if (!listOfElement.get(k).getLabel().equals(auxElemGlobal.getLabel())) {
-                listOfElement.add(auxElemGlobal);
-              }
-            }
-          }
         }
       }
     }
-//    for (int k = 0; k < listOfElement.size(); k++) {
-//      System.out.println(listOfElement.get(k).getLabel());
-//      for (int l = 0; l < listOfElement.get(k).getStateVariables().length; l++) {
-//        System.out.print(listOfElement.get(k).getStateVariables()[l] + " ");
-//      }
-//      System.out.println("\n");
-//    }
   }
 
   @SuppressWarnings("unchecked")
