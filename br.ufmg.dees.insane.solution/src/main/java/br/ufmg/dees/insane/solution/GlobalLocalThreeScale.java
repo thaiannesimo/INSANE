@@ -115,7 +115,6 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
 	// if information "0" local comes from global element
 	private ArrayList<String> localEnricherList;
 	private String enrichmentType;
-	private ArrayList<GFemElement> listOfElement;
 	private IPoint3d crackTipPoint;
 	//Sub-local
 	private Assembler subLocalAssembler;
@@ -406,7 +405,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
   	      System.out.println("---------------------------------------------");
   	      
   	      if (this.iterNumberSubLoc > 1) {
-  	         this.eraseGFemGlobalDofs();
+  	         this.eraseGFemGlobalDofSubLocal();
   	      }
     			for (int k = 0; k < subLocalAssemblerList.size(); k++) {
     				int subLocNum = k + 1;
@@ -455,7 +454,6 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
     					sel.addToBVector(this.getSubLocalCupXp());
     					IMatrix cuu = subLocalAssembler.getCuu();
     					sel.setAMatrix(cuu);
-    //					solverType = 4;
     					
     					// Choice of the solver:
     					if (this.SubLocalSolverType == 1) { // Cholesky method
@@ -1564,28 +1562,28 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
 
           if (problemDimension == 2) {
             if (this.localAssembler.getModel().getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
-              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl1" + glCycle);
+              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl1-Sub" + glCycle);
               ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
               ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
               ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
 
-              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl2" + glCycle);
+              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl2-Sub" + glCycle);
               ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
               ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
               ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
 
-              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl3" + glCycle);
+              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl3-Sub" + glCycle);
               ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
               ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
               ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
               
             } else {
-              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl1" + glCycle);
+              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl1-Sub" + glCycle);
               ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
               ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
               ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
 
-              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl2" + glCycle);
+              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl2-Sub" + glCycle);
               ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
               ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
               ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
@@ -1597,17 +1595,17 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
             // fatherElement.getIncidence().get(k).getNumberOfDegreesOfFreedom()
             // -
             // fatherElement.getIncidence().get(k).getNumberOfEnrichedDOF();
-            ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl1" + glCycle);
+            ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl1-Sub" + glCycle);
             ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
             ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
             ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
 
-            ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl2" + glCycle);
+            ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl2-Sub" + glCycle);
             ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
             ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
             ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
 
-            ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl3" + glCycle);
+            ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl3-Sub" + glCycle);
             ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
             ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
             ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
@@ -1679,7 +1677,6 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
             }
           } while (le.hasNext() && !stop);
 
-          IVector nodalDispFromLocalElement = this.giveMeDisplacement(currentNode.getCoords(), auxElement);
           int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();
           DoublePointValues stateVariable = new DoublePointValues();
 
@@ -1702,7 +1699,8 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
                 currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
                 ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
                 currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-
+                
+                IVector nodalDispFromLocalElement = this.giveMeDisplacement(currentNode.getCoords(), auxElement);
                 double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
                 // nodal enriched displacement
                 double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
@@ -1744,6 +1742,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
                 ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
                 currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
 
+                IVector nodalDispFromLocalElement = this.giveMeDisplacement(currentNode.getCoords(), auxElement);
                 double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
                 // nodal enriched displacement
                 double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
@@ -1783,6 +1782,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
               ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
               currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
 
+              IVector nodalDispFromLocalElement = this.giveMeDisplacement(currentNode.getCoords(), auxElement);
               double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
               // nodal enriched displacement
               double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
@@ -1831,6 +1831,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
                   }
                 }
 
+                IVector nodalDispFromLocalElement = this.giveMeDisplacement(currentNode.getCoords(), auxElement);
                 double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
                 // nodal enriched displacement
                 double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
@@ -2109,9 +2110,9 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
                 newDofLabel.addPointValue(dof2);
                 newDofLabel.addPointValue(dof3);
                 for (int k = 3; k < numberOfNodalDofLabels; k++) {
-                  if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1" + glCycle)
-                      && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2" + glCycle)
-                      && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl3" + glCycle)) {
+                  if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1-Sub" + glCycle)
+                      && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2-Sub" + glCycle)
+                      && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl3-Sub" + glCycle)) {
                     newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
                   }
                 }
@@ -2146,8 +2147,8 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
                 newDofLabel.addPointValue(dof1);
                 newDofLabel.addPointValue(dof2);
                 for (int k = 2; k < numberOfNodalDofLabels; k++) {
-                  if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1" + glCycle)
-                      && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2" + glCycle)) {
+                  if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1-Sub" + glCycle)
+                      && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2-Sub" + glCycle)) {
                     newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
                   }
                 }
@@ -2161,9 +2162,9 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
               newDofLabel.addPointValue(dof2);
               newDofLabel.addPointValue(dof3);
               for (int k = 3; k < numberOfNodalDofLabels; k++) {
-                if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1" + glCycle)
-                    && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2" + glCycle)
-                    && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl3" + glCycle)) {
+                if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1-Sub" + glCycle)
+                    && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2-Sub" + glCycle)
+                    && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl3-Sub" + glCycle)) {
                   newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
                 }
               }
@@ -2290,6 +2291,9 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
 		if (((GFemElement) e1).isStep3()) {
 			e2 = ((GFemElement) e1.getElementValues("GLOBAL_ELEMENT"));
 			e2.setElementValues(e2.STEP_GL , 2);
+		} else if (((GFemElement) e1).isStep3SubLocal()) {
+		  e2 = ((GFemElement) e1.getElementValues("SUB_GLOBAL_ELEMENT"));
+      e2.setElementValues(e2.STEP_GL_SUB , 2);
 		}
 		double[] g = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
 		double[] nodalDisplacementOnDouble = e1.getStateVariables();
@@ -2320,6 +2324,8 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
 		}
 		if (((GFemElement) e1).isStep3()) {
 			e2.setElementValues(e2.STEP_GL , 3);
+		} else if (((GFemElement) e1).isStep3SubLocal()) {
+		  e2.setElementValues(e2.STEP_GL_SUB , 3);
 		}
 		return displacement;
 	}

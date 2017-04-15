@@ -81,8 +81,8 @@ public class GlobalLocalEnrichmentThreeScale extends EnrichmentType {
     ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element) localElement.getElementValues("SUB_GLOBAL_ELEMENT")).getElementValues("SUB_LOCAL_ELEMENTS")); 
     ArrayList<Element> tempLocalElements2 = new ArrayList<Element>(); // creating a ArrayList for storing a global element
     tempLocalElements2.add((Element) localElement.getElementValues("SUB_GLOBAL_ELEMENT")); // adding the global element
-    ((Element) localElement.getElementValues("SUB_GLOBAL_ELEMENT")).setElementValues("SUB_LOCAL_ELEMENTS", tempLocalElements2); // setting the
-                                                              // global element
+    // setting the global element
+    ((Element) localElement.getElementValues("SUB_GLOBAL_ELEMENT")).setElementValues("SUB_LOCAL_ELEMENTS", tempLocalElements2);
     GFemElement father = ((GFemElement) localElement.getElementValues("SUB_GLOBAL_ELEMENT"));
     father.setElementValues(father.STEP_GL_SUB, 2);
 
@@ -91,7 +91,6 @@ public class GlobalLocalEnrichmentThreeScale extends EnrichmentType {
     // --/--
 
     IMatrix shapeFunction = ((EnrichedShape) localElement.getShape()).getShapeFunction(natCoord, localElement);
-
     ((Element) localElement.getElementValues("SUB_GLOBAL_ELEMENT")).setElementValues("SUB_LOCAL_ELEMENTS", tempLocalElements);
     father.setElementValues(father.STEP_GL_SUB, 3);
     // end dissimulation

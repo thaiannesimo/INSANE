@@ -166,10 +166,15 @@ public class GFemParametric extends SolidMech {
   			// add Line Equivalent Node Values for Global-Local and three-scale GFEM solution
   			if ((aux.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && !(((GFemElement) aux).isStep3())) ||
   			    (aux.elementValuesContainsKey(GFemElement.SUB_GLOBAL_ELEMENT)  && !(((GFemElement) aux).isStep3SubLocal()))) {
-  				// ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) e.getElementValues("BOUNDARY_INFORMATION");
   				EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(aux, null);
   				finalStiffnessMatrixPM.add(equivalenteNodalValues.getStiffnessMatrixPMFromElement());
   			}
+  			if (aux.elementValuesContainsKey(GFemElement.SUB_GLOBAL_ELEMENT)  && ((GFemElement) aux).isStep3SubLocal()) {
+  			  aux = ((GFemElement) aux.getElementValues("SUB_GLOBAL_ELEMENT"));
+          EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(aux, null);
+          finalStiffnessMatrixPM.add(equivalenteNodalValues.getStiffnessMatrixPMFromElement());
+          break;
+        }
   
   			// add Area Equivalent Node Values
   			if (aux.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT)) {
