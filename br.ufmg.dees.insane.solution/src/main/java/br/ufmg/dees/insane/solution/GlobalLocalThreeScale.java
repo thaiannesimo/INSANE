@@ -588,7 +588,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
     
     				localAssembler.setNu(sel.getBVector());
     				localAssembler.setXp();
-    				localAssembler.update();
+//    				localAssembler.update();
     				
     				IVector desl = localAssembler.getXu();
     				IVector forc = localAssembler.getFp();

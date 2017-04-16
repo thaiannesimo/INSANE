@@ -93,39 +93,73 @@ public class GFemParametric extends SolidMech {
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		while (le.hasNext()) {
 			Element locElem = le.next();
-			ListIterator<Element> subLE = ((ArrayList<Element>) locElem.getElementValues("SUB_LOCAL_ELEMENTS")).listIterator();
-			while (subLE.hasNext()) {
-	      Element aux = subLE.next();
-  			ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
-  			GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
-  			EnrichedShape shape = (EnrichedShape) aux.getShape();
-  			IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
-  			while (gns.hasNext()) {
-  				Degeneration degeneration = gns.next();
-  				double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-  				IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, aux);
-  				IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-  				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, aux);
-  				IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-  				IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-  				matrixB = degeneration.internalVariableOperatorModifier(matrixB);
-  				IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
-  				IMatrix matrixC = degeneration.mountC();
-  				IMatrix k1 = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
-  				k1.mulTransposeLeft(matrixB, matrixC);
-  				stiffnessMatrix.mul(k1, matrixB);
-  				double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-  				double weight = degeneration.getRepresentation().getWeight();
-  				double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
-  				double coeff = aux.getElmCoefficient();
-  				stiffnessMatrix.setScale(weight * jac * integrationFactor * coeff);
-  				IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
-  				stiffnessMatrix.mul(matrixT);
-  				matrixT.transpose();
-  				matrixT.mul(stiffnessMatrix);
-  				finalStiffnessMatrix.add(matrixT);
+//			if (((GFemElement) locElem).isStep3() 
+////			    || (Integer) locElem.getElementValues("STEP_GL") == 3
+//			    ) {
+//			  ListIterator<Degeneration> gns = locElem.getDegenerations().listIterator();
+//        GFemAnalysisModel analysisModel = (GFemAnalysisModel) locElem.getAnalysisModel();
+//        EnrichedShape shape = (EnrichedShape) locElem.getShape();
+//        IMatrix cartesianNodalCoordsMatrix = locElem.getLocalCartesianNodalCoordsMatrix();
+//        while (gns.hasNext()) {
+//          Degeneration degeneration = gns.next();
+//          double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+//          IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, locElem);
+//          IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+//          IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, locElem);
+//          IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+//          IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+//          matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+//          IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
+//          IMatrix matrixC = degeneration.mountC();
+//          IMatrix k1 = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
+//          k1.mulTransposeLeft(matrixB, matrixC);
+//          stiffnessMatrix.mul(k1, matrixB);
+//          double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+//          double weight = degeneration.getRepresentation().getWeight();
+//          double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+//          double coeff = locElem.getElmCoefficient();
+//          stiffnessMatrix.setScale(weight * jac * integrationFactor * coeff);
+//          IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+//          stiffnessMatrix.mul(matrixT);
+//          matrixT.transpose();
+//          matrixT.mul(stiffnessMatrix);
+//          finalStiffnessMatrix.add(matrixT);
+//        }
+//			} else {
+  			ListIterator<Element> subLE = ((ArrayList<Element>) locElem.getElementValues("SUB_LOCAL_ELEMENTS")).listIterator();
+  			while (subLE.hasNext()) {
+  	      Element aux = subLE.next();
+    			ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
+    			GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
+    			EnrichedShape shape = (EnrichedShape) aux.getShape();
+    			IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
+    			while (gns.hasNext()) {
+    				Degeneration degeneration = gns.next();
+    				double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+    				IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, aux);
+    				IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+    				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, aux);
+    				IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+    				IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+    				matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+    				IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
+    				IMatrix matrixC = degeneration.mountC();
+    				IMatrix k1 = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
+    				k1.mulTransposeLeft(matrixB, matrixC);
+    				stiffnessMatrix.mul(k1, matrixB);
+    				double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+    				double weight = degeneration.getRepresentation().getWeight();
+    				double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+    				double coeff = aux.getElmCoefficient();
+    				stiffnessMatrix.setScale(weight * jac * integrationFactor * coeff);
+    				IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+    				stiffnessMatrix.mul(matrixT);
+    				matrixT.transpose();
+    				matrixT.mul(stiffnessMatrix);
+    				finalStiffnessMatrix.add(matrixT);
+    			}
   			}
-			}
+//			}
 		}
 		return (finalStiffnessMatrix);
 	}

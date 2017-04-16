@@ -88,6 +88,11 @@ public class EnrichedShape extends Shape implements Serializable {
 		else if (((GFemElement) elementSon).isStep3SubLocal()) {
 			GFemElement elementFather = ((GFemElement) e.getElementValues("SUB_GLOBAL_ELEMENT"));
 			e = elementFather;
+			if (((GFemElement) e).isStep3()) {
+			  elementSon = e;
+			  GFemElement elemFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
+	      e = elemFather;
+			}
 //			globalLocalType = "GlobalLocalThreeScale";
 		}
 
@@ -351,6 +356,10 @@ public class EnrichedShape extends Shape implements Serializable {
     } else if (((GFemElement) elementSon).isStep3SubLocal()) {
       GFemElement elementFather = ((GFemElement) e.getElementValues("SUB_GLOBAL_ELEMENT"));
       e = elementFather;
+      if (((GFemElement) e).isStep3()) {
+        GFemElement elemFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
+        e = elemFather;
+      }
 //      globalLocalType = "GlobalLocalThreeScale";
     }
 
