@@ -263,12 +263,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       System.out.println("---------------------------------------------");
       
       if (this.iterNumber > 1) {
-//          ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
-//          fatherInfo = this.getFatherInfo();
-        // this.setLocalInGlobal(fatherInfo);
-        // this.removeLocalInGlobal(fatherInfo);
          this.eraseGFemGlobalDofs();
-//          this.setStepGLForFather(fatherInfo);
       }
 
       for (int j = 0; j < localAssemblerList.size(); j++) {
@@ -279,9 +274,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         
         // LOCAL PROBLEM
         if (localAssembler.getSizeOfXu() != 0) {
-          // System.out.println("Solving for Load Combination " +
-          // loadCombination.getLabel());
-
           // begin - init local elements in GFemElement
           for (int i = 0; i < localAssembler.getModel().getNumberOfElements(); i++) {
             ArrayList<Element> localElements = new ArrayList<Element>();
@@ -402,18 +394,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       // begin enterlude
 
       ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
-      
       fatherInfo = this.getFatherInfo();
-//        if (this.iterNumber == 1) {
-          this.setLocalInGlobal(fatherInfo);
-//        }
-
-//       if (this.iterNumber > 1) {
-//         this.eraseGFemGlobalDofs();
-//      // this.updateGLNodalDisplacement();
-//       }
-
+      this.setLocalInGlobal(fatherInfo);
       this.createGLDofs();
+      
       globalAssembler.numberEquations();
       // rps
       if (globalAssembler instanceof GFemAssemblerSparse) { // createGLDofs() changes the
@@ -421,7 +405,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         ((GFemAssemblerSparse) globalAssembler).setSparseDS();
       }
       // rps
-
       // end - setting elements from fatherInfo labels and informing the node
       // about the GlobalLocal enrichment
 
