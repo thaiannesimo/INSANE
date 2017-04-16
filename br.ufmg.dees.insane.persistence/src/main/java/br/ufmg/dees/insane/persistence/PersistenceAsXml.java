@@ -13397,47 +13397,70 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   }
                 }
               } else if (this.getSolution() instanceof GlobalLocalNonLinear) {
-                // if (model instanceof GFemModel || model instanceof MfreeModel
-                // || model instanceof BemModel) {
-                if (model instanceof GFemModel) {
-                  int nRows;
-                  if (elm instanceof CompositeElement) {
-                    nRows = ((CompositeAnalysisModel) elm.getAnalysisModel()).getParentAnalysisModel()
-                        .getNumberOfInternalVariables();
-                  } else {
-                    nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
-                  }
-                  int nCols = elm.getDegenerations().size();
-                  intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
-                  intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
+                int nRows;
+                nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
+                
+                ListIterator<GFemElement> le = ((ArrayList<GFemElement>) elm.getElementValues("LOCAL_ELEMENTS")).listIterator();
+                int colCounter = 0;
+                while (le.hasNext()) {
+                  Element locElement = le.next();                
+                  int nCols = locElement.getDegenerations().size();
+                  colCounter += nCols;
                 }
-                if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables()
-                    .containsKey(Degeneration.DAMAGE_VALUES)) {
-                  int nRows = ((IVector) elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables()
-                      .get(Degeneration.DAMAGE_VALUES)).getSize();
-                  if (model instanceof BemModel && (elm instanceof BemConstantElement)) {
-                    int nCols = ((BemConstantElement) elm).getGeometricIncidences().size();
-                    intDamageVar = ((BemConstantElement) elm).getExtrapolatedVerticesValues(Degeneration.DAMAGE_VALUES,
-                        nRows, nCols, true, 1.0, 0.0);
-                  } else {
-                    int nCols = elm.getDegenerations().size();
-                    intDamageVar = elm.getExtrapolatedValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0);
+                
+                intVar = new IMatrix(nRows, colCounter);
+                intDualVar = new IMatrix(nRows, colCounter);
+                int counter = 0;
+                le = ((ArrayList<GFemElement>) elm.getElementValues("LOCAL_ELEMENTS")).listIterator();
+                while (le.hasNext()) {
+                  Element locElement = le.next();                
+                  IMatrix intVarLoc = null;
+                  IMatrix intDualVarLoc = null;
+                  
+                  int nCols = locElement.getDegenerations().size();
+                  intVarLoc = locElement.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
+                  intDualVarLoc = locElement.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
+                  
+                  for (int i = 0; i < intVarLoc.getNumRow(); i++) {
+                    for (int j = 0; j < intVarLoc.getNumCol(); j++) {
+                      intVar.setElement(i, j + counter, intVarLoc.getElement(i, j));
+                    }
                   }
-                }
-
-                if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables()
-                    .containsKey(Degeneration.CONSTITUTIVE_VARIABLES)) {
-                  int nRows = elm.getConstitutiveModel().getConstitutiveVariablesLabels().length;
-                  if (model instanceof BemModel && (elm instanceof BemConstantElement)) {
-                    int nCols = ((BemConstantElement) elm).getGeometricIncidences().size();
-                    constVar = ((BemConstantElement) elm).getExtrapolatedVerticesValues(
-                        Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0, 0.0);
-                  } else {
-                    int nCols = elm.getDegenerations().size();
-                    constVar = elm.getExtrapolatedValues(Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0,
-                        0.0);
+                  for (int i = 0; i < intDualVarLoc.getNumRow(); i++) {
+                    for (int j = 0; j < intDualVarLoc.getNumCol(); j++) {
+                      intDualVar.setElement(i, j + counter, intDualVarLoc.getElement(i, j));
+                    }
                   }
+                  
+                  if (locElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables()
+                      .containsKey(Degeneration.DAMAGE_VALUES)) {
+                    nRows = ((IVector) locElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables()
+                        .get(Degeneration.DAMAGE_VALUES)).getSize();
+                    intDamageVar = new IMatrix(nRows, colCounter);
+                    IMatrix intDamageVarLoc = null;
+                    intDamageVarLoc = locElement.getExtrapolatedValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0);
+                    for (int i = 0; i < intDamageVarLoc.getNumRow(); i++) {
+                      for (int j = 0; j < intDamageVarLoc.getNumCol(); j++) {
+                        intDamageVar.setElement(i, j + counter, intDamageVarLoc.getElement(i, j));
+                      }
+                    }
+                  }
+                  if (locElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables()
+                      .containsKey(Degeneration.CONSTITUTIVE_VARIABLES)) {
+                    nRows = locElement.getConstitutiveModel().getConstitutiveVariablesLabels().length;
+                    constVar = new IMatrix(nRows, colCounter);
+                    IMatrix constVarLoc = null;
+                    constVarLoc = locElement.getExtrapolatedValues(Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0, 0.0);
+                    for (int i = 0; i < constVarLoc.getNumRow(); i++) {
+                      for (int j = 0; j < constVarLoc.getNumCol(); j++) {
+                        constVar.setElement(i, j + counter, constVarLoc.getElement(i, j));
+                      }
+                    }
+                  }
+                  
+                  counter += intVarLoc.getNumCol();
                 }
+                
               } else if (this.getSolution() instanceof GlobalLocal) {
                 intVar = elm.getNodalPointInternalVariables();
                 intDualVar = elm.getNodalPointDualInternalVariables();
@@ -14430,8 +14453,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               int nRows;
               nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
               
-              ListIterator<GFemElement> le = ((ArrayList<GFemElement>) elm.getElementValues("LOCAL_ELEMENTS"))
-                  .listIterator();
+              ListIterator<GFemElement> le = ((ArrayList<GFemElement>) elm.getElementValues("LOCAL_ELEMENTS")).listIterator();
               int colCounter = 0;
               while (le.hasNext()) {
                 Element locElement = le.next();                
@@ -14494,20 +14516,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               }
 
             } else if (this.getSolution() instanceof GlobalLocal) {
-              // IPoint3d crackTip = ((GlobalLocal)
-              // this.getSolution()).getCrackTip();
               Iterator<ElementNode> enIter = elm.getIncidence().iterator();
               int nodeCounter = 0;
-              double[] abc = { 1, 1, 0 };
-              // Element locElem = model.getElementsList().get(0);
-              // IVector intVar1 = ((GFemElement)
-              // model.getElementsList().get(0)).getPointInternalVariables(abc,
-              // locElem);
-
               Element locElement;
               while (enIter.hasNext()) {
-                // intVar = elm.getNodalPointInternalVariables();
-                // intDualVar = elm.getNodalPointDualInternalVariables();
                 ElementNode en = enIter.next();
                 double[] nodeCoords = { en.getCoords()[0], en.getCoords()[1], en.getCoords()[2] };
                 ListIterator<GFemElement> le = ((ArrayList<GFemElement>) elm.getElementValues("LOCAL_ELEMENTS"))

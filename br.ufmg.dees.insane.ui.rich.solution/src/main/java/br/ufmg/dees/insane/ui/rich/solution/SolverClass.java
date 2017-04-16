@@ -71,8 +71,8 @@ import javax.swing.JOptionPane;
 /**
  * This Class starts the solver in case of non-synchronized process.
  * 
- * @author Samuel Penna, Roque Pitangueira
- * @since 14/12/2006
+ * @author Samuel Penna, Roque Pitangueira, Mohammad Malekan
+ * @since 14/12/2006, last modified April 2017
  */
 public class SolverClass implements Runnable {
 
