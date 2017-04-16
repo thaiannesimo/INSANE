@@ -55,7 +55,7 @@ import java.util.ArrayList;
  * A class representing a general enriched shape.
  * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira, Mohammad Malekan
- * @since October 2010, last modified Aug 2016
+ * @since October 2010, last modified April 2017
  */
 public class EnrichedShape extends Shape implements Serializable {
 
@@ -78,7 +78,6 @@ public class EnrichedShape extends Shape implements Serializable {
 		// verifying if is global-local step 3 analysis - if is step 3, now the
 		// element is global - to verify if the element is in step 3, observe if
 		// there is more than 1 element son
-//		String globalLocalType = "";
 		if (((GFemElement) elementSon).isStep3()) {
 			GFemElement elementFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
 			e = elementFather;
@@ -90,8 +89,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
 		if (((GFemElement) elementSon).isStep3() || ((GFemElement) elementSon).isStep3SubLocal()) {
 			nCgC = elementSon.getCartesianPointCoords(g);
-			// transform global coordinate in local coordinate from father
-			// element --> to get the partition of unity
+			// transform global coordinate in local coordinate from father element --> to get the partition of unity
 			double[] natCoordInGlobalElement = e.getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
 			originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN);
 		}
@@ -99,14 +97,12 @@ public class EnrichedShape extends Shape implements Serializable {
 		int problemDimension = cN.getNumCol();
 
 		ArrayList<ElementNode> incidence = e.getIncidence();
-		// ArrayList<ElementNode> incidence = elementSon.getIncidence();
 		ArrayList<Double> newShapeFunctionX = new ArrayList<Double>();
 		ArrayList<Double> newShapeFunctionY = new ArrayList<Double>();
 		ArrayList<Double> newShapeFunctionZ = new ArrayList<Double>();
 		ArrayList<EnrichmentType> enrichmentArray = new ArrayList<EnrichmentType>();
 
-		// looping nodes and storing multipliers --> multipliers will multiply
-		// the PU
+		// looping nodes and storing multipliers --> multipliers will multiply the PU
 		int numberOfNodes = incidence.size();
 		for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop number of nodes --> contNode=currentNode
 
@@ -124,7 +120,6 @@ public class EnrichedShape extends Shape implements Serializable {
 				newShapeFunctionZ.add(originalShapeFunction.getElement(contNode));
 			}
 			//
-
 			// 2 - Getting the enrichment associates with the current node
 			enrichmentArray = incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE"); // storing the enrichment matrix
 			int numberOfEnrichmentTypes = enrichmentArray.size();
@@ -137,37 +132,39 @@ public class EnrichedShape extends Shape implements Serializable {
 
 			// 4 - Looping in different types of enrichment
 			for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes; contEnrich++) { // loop in types of enrichment
-
-				// 4.1 - Get partial multipliers associated with current
-				// enrichment
+				// 4.1 - Get partial multipliers associated with current enrichment
 				ArrayList<ArrayList<Double>> nodalParcialMultipliers = new ArrayList<ArrayList<Double>>();
 				if (enrichmentArray.get(contEnrich) instanceof PolynomialEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentModeI) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof StablePolynomialEnrichment) {
 					((StablePolynomialEnrichment) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentModeI) {
 					((StableCrackEnrichmentModeI) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentModeII) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentModeII) {
 					((StableCrackEnrichmentModeII) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof TrigonometricEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof DiscontinuousEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof NearTipEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
-				} else {
-					// nodalParcialMultipliers =
-					// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
-					// incidence.get(contNode), elementSon);
 					
-//					if (globalLocalType.equals("GlobalLocal")) {
+				} else {
 						// Getting the local enricher from current node
 						ElementNode currentNode = incidence.get(contNode);
 						String localEnricher = currentNode.getNodeValues("LOCAL_ENRICHER").getStringPointValue(0);
@@ -180,8 +177,7 @@ public class EnrichedShape extends Shape implements Serializable {
 							// twins, the twin will be the own element)
 							ArrayList<Element> twinElements = (ArrayList<Element>) elementSon.getElementValues("LOCAL_TWINS");
 							for (int i = 0; i < twinElements.size(); i++) {
-								// Looking for the element that will be the local
-								// enricher
+								// Looking for the element that will be the local enricher
 								if (localEnricher.equals(twinElements.get(i).getElementValues("LOCAL_NAME"))) {
 									Element elementEnricher = twinElements.get(i);
 									(enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
@@ -235,7 +231,6 @@ public class EnrichedShape extends Shape implements Serializable {
 				//
 			}
 			//
-
 			// 5 - Multiplying PU by multipliers
 			if (problemDimension == 1 && nodalTotalMultipliers.size() > 0) {
 				for (int countMultiplier = 0; countMultiplier < nodalTotalMultipliers.get(0).size(); countMultiplier++) {
@@ -262,7 +257,6 @@ public class EnrichedShape extends Shape implements Serializable {
 				}
 			}
 			//
-
 		}
 
 		// Changing from ArrayList to IMatrix
@@ -323,8 +317,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
 		if (((GFemElement) elementSon).isStep3()) {
 			nCgC = elementSon.getCartesianPointCoords(g);
-			// find global coordinate in local coordinate from father element
-			// --> to get the pu
+			// find global coordinate in local coordinate from father element --> to get the pu
 			double[] natCoordInGlobalElement = e.getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
 			originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN);
 			puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(natCoordInGlobalElement, cN);
@@ -390,12 +383,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
 		// loop nodes adding multipliers contribution of each node
 		int numberOfNodes = incidence.size();
-		for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop																		// in
-																		// nodes
-																		// (cont
-																		// =
-																		// node
-																		// analyzed)
+		for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop in nodes (cont = node analyzed)
 
 			// 1 - Storing PUx, PUy and PUz related to the derived of the PU
 			if (problemDimension == 1) {
@@ -418,18 +406,12 @@ public class EnrichedShape extends Shape implements Serializable {
 			}
 			//
 
-			// 2 - Getting the types of enrichment associated with the current
-			// node
-			enrichmentArray = incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE"); // taking
-																										// all
-																										// types
-																										// of
-																										// enrichments
+			// 2 - Getting the types of enrichment associated with the current node
+			enrichmentArray = incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE"); // taking all types of enrichments
 			int numberOfEnrichmentTypes = enrichmentArray.size();
 			//
 
-			// 3 - Creating total multipliers that will add the partial
-			// multipliers
+			// 3 - Creating total multipliers that will add the partial multipliers
 			ArrayList<ArrayList<Double>> nodalTotalMultipliers = new ArrayList<ArrayList<Double>>();
 			ArrayList<ArrayList<Double>> nodalTotalXDevMultipliers = new ArrayList<ArrayList<Double>>();
 			ArrayList<ArrayList<Double>> nodalTotalYDevMultipliers = new ArrayList<ArrayList<Double>>();
@@ -439,8 +421,7 @@ public class EnrichedShape extends Shape implements Serializable {
 			// 4 - Looping each node and multipling the partial multipliers
 			for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes; contEnrich++) {
 
-				// 4.1 - Getting partial multipliers associated with current
-				// node
+				// 4.1 - Getting partial multipliers associated with current node
 				ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
 				ArrayList<ArrayList<Double>> xDevMultipliers = new ArrayList<ArrayList<Double>>();
 				ArrayList<ArrayList<Double>> yDevMultipliers = new ArrayList<ArrayList<Double>>();
@@ -451,62 +432,61 @@ public class EnrichedShape extends Shape implements Serializable {
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentModeI) {
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof StablePolynomialEnrichment) {
 					((StablePolynomialEnrichment) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentModeI) {
 					((StableCrackEnrichmentModeI) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentModeII) {
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentModeII) {
 					((StableCrackEnrichmentModeII) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof TrigonometricEnrichment) {
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof DiscontinuousEnrichment) {
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
+					
 				} else if (enrichmentArray.get(contEnrich) instanceof NearTipEnrichment) {
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+					
 				} else {
-					// multipliers =
-					// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
-					// incidence.get(contNode), elementSon);
-					// xDevMultipliers =
-					// enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
-					// incidence.get(contNode), elementSon);
-					// yDevMultipliers =
-					// enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
-					// incidence.get(contNode), elementSon);
 
-					// Getting current node and verifying what is his
-					// localEnricher
+					// Getting current node and verifying what is his localEnricher
 					ElementNode currentNode = incidence.get(contNode);
 					String localEnricher = currentNode.getNodeValues("LOCAL_ENRICHER").getStringPointValue(0);
 
@@ -520,8 +500,7 @@ public class EnrichedShape extends Shape implements Serializable {
 						// twins the twin is the own element)
 						ArrayList<Element> twinElements = (ArrayList<Element>) elementSon.getElementValues("LOCAL_TWINS");
 						for (int i = 0; i < twinElements.size(); i++) {
-							// Looking for the element that will be the local
-							// enricher
+							// Looking for the element that will be the local enricher
 							if (localEnricher.equals(twinElements.get(i).getElementValues("LOCAL_NAME"))) {
 								Element elementEnricher = twinElements.get(i);
 								(enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
@@ -535,7 +514,6 @@ public class EnrichedShape extends Shape implements Serializable {
 				}
 
 				// 4.2 - Adding partial multipliers in total multipliers
-
 				if (problemDimension == 1) {
 					if (nodalTotalMultipliers.size() > 0) {
 						ArrayList<Double> tempX = new ArrayList<Double>();
@@ -626,55 +604,32 @@ public class EnrichedShape extends Shape implements Serializable {
 			}
 			if (problemDimension == 2 && nodalTotalXDevMultipliers.size() > 0 && nodalTotalYDevMultipliers.size() > 0) {
 				for (int countMultiplier = 0; countMultiplier < nodalTotalXDevMultipliers.get(0).size(); countMultiplier++) {
-					// test
+
 					double a = originalShapeFunction.getElement(contNode); // Nu
 					double b = nodalTotalXDevMultipliers.get(0).get(countMultiplier); // u,x
 					double c = puGlobalDerivedShapeFunction.getElement(0, contNode); // Nu,x
 					double d = nodalTotalMultipliers.get(0).get(countMultiplier); // u
-					// double nextXDevShapeValue =
-					// (originalShapeFunction.getElement(contNode) *
-					// nodalTotalXDevMultipliers.get(0).get(countMultiplier)) +
-					// (puGlobalDerivedShapeFunction.getElement(0, contNode) *
-					// nodalTotalMultipliers.get(0).get(countMultiplier));
 					double nextXDevShapeValue = (a * b) + (c * d);
 
-					// test
 					a = originalShapeFunction.getElement(contNode); // Nu
 					b = nodalTotalYDevMultipliers.get(0).get(countMultiplier); // u,y
 					c = puGlobalDerivedShapeFunction.getElement(1, contNode); // Nu,y
 					d = nodalTotalMultipliers.get(0).get(countMultiplier); // u
-					// double nextYDevShapeValue =
-					// (originalShapeFunction.getElement(contNode) *
-					// nodalTotalYDevMultipliers.get(0).get(countMultiplier)) +
-					// (puGlobalDerivedShapeFunction.getElement(1, contNode) *
-					// nodalTotalMultipliers.get(0).get(countMultiplier));
 					double nextYDevShapeValue = (a * b) + (c * d);
 
 					newXDerivedShapeFunction0.add(nextXDevShapeValue);
 					newYDerivedShapeFunction0.add(nextYDevShapeValue);
 
-					// test
 					a = originalShapeFunction.getElement(contNode); // Nv
 					b = nodalTotalXDevMultipliers.get(1).get(countMultiplier); // v,x
 					c = puGlobalDerivedShapeFunction.getElement(0, contNode); // Nv,x
 					d = nodalTotalMultipliers.get(1).get(countMultiplier); // v
-					// nextXDevShapeValue =
-					// (originalShapeFunction.getElement(contNode) *
-					// nodalTotalXDevMultipliers.get(1).get(countMultiplier)) +
-					// (puGlobalDerivedShapeFunction.getElement(0, contNode) *
-					// nodalTotalMultipliers.get(1).get(countMultiplier));
 					nextXDevShapeValue = (a * b) + (c * d);
 
-					// test
 					a = originalShapeFunction.getElement(contNode); // Nv
 					b = nodalTotalYDevMultipliers.get(1).get(countMultiplier); // v,y
 					c = puGlobalDerivedShapeFunction.getElement(1, contNode); // Nv,y
 					d = nodalTotalMultipliers.get(1).get(countMultiplier); // v
-					// nextYDevShapeValue =
-					// (originalShapeFunction.getElement(contNode) *
-					// nodalTotalYDevMultipliers.get(1).get(countMultiplier)) +
-					// (puGlobalDerivedShapeFunction.getElement(1, contNode) *
-					// nodalTotalMultipliers.get(1).get(countMultiplier));
 					nextYDevShapeValue = (a * b) + (c * d);
 
 					newXDerivedShapeFunction1.add(nextXDevShapeValue);
@@ -815,6 +770,31 @@ public class EnrichedShape extends Shape implements Serializable {
 		this.originalShape = originalShape;
 	}
 
+ @Override
+  public IVector getShapeFunction(double[] g, IMatrix cn) {
+    IVector shapeFunc = this.originalShape.getShapeFunction(g, cn);
+    return shapeFunc;
+  }
+
+  /**
+   * Returns the original shape (PU shape from original FEM shape).
+   * 
+   * @return The OriginalShape (PU shape from original FEM shape).
+   */
+  public Shape getOriginalShape() {
+    return this.originalShape;
+  }
+  
+  @Override
+  public Shape getLineShape() {
+    return this.originalShape.getLineShape();
+  }
+
+  @Override
+  public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
+    return this.originalShape.getLines(incidence);
+  }
+	  
 	@Override
 	public Shape getAreaShape() {
 		// TODO Auto-generated method stub
@@ -831,16 +811,6 @@ public class EnrichedShape extends Shape implements Serializable {
 	public Element getElement() {
 		// TODO Auto-generated method stub
 		return null;
-	}
-
-	@Override
-	public Shape getLineShape() {
-		return this.originalShape.getLineShape();
-	}
-
-	@Override
-	public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
-		return this.originalShape.getLines(incidence);
 	}
 
 	@Override
@@ -866,20 +836,4 @@ public class EnrichedShape extends Shape implements Serializable {
 		// TODO Auto-generated method stub
 		return false;
 	}
-
-	@Override
-	public IVector getShapeFunction(double[] g, IMatrix cn) {
-		IVector shapeFunc = this.originalShape.getShapeFunction(g, cn);
-		return shapeFunc;
-	}
-
-	/**
-	 * Returns the original shape (PU shape from original FEM shape).
-	 * 
-	 * @return The OriginalShape (PU shape from original FEM shape).
-	 */
-	public Shape getOriginalShape() {
-		return this.originalShape;
-	}
-
 }
