@@ -179,6 +179,7 @@ public class GlobalLocalThreeScale extends GlobalLocal implements Observer, Seri
 	@Override
 	public void execute() throws Exception {
 		
+	  this.crackTipPoint = new IPoint3d(250, 20, 0);
 		//solving global problem
 		if (globalAssembler.getSizeOfXu() != 0) {
 			System.out.println("\nSolving Global, 1st step");
