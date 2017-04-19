@@ -39,7 +39,7 @@ public class BemCsdaRectangularStripTest extends BemModelInstance {
 
   private static Double length = 1.0 * a;
   private static Double height = 1.0 * a;
-  private static double meshSize = 20.0;
+  private static double meshSize = 25.0;
   private static double halfHeight = height/2;
 
   private static int neLgreatherEdge = 1;
