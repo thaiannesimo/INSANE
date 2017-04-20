@@ -55,7 +55,7 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_RECTANGULAR_STRIP_TEST;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_ARREAINGRAFFEA1982;
   private static MethodSelector method = MethodSelector.BEM;
 
   // -------------------------------------------------------------------------------
@@ -104,8 +104,8 @@ public class Solver {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 10;
-  private static Integer numberOfStepsFinal = 10;
+  private static Integer numberOfStepsInitial = 100;
+  private static Integer numberOfStepsFinal = 100;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
