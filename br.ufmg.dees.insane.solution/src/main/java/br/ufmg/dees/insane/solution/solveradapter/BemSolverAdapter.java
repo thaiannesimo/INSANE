@@ -175,6 +175,8 @@ public class BemSolverAdapter extends SolverAdapter {
     de = new IVector(e.getSize());
     ep = new IVector(e.getSize());
     deq = new IVector(e.getSize());
+    
+    ((BemImplicit) getAssembler()).trackDiscontinuity();
 
   }
 

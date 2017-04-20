@@ -603,8 +603,57 @@ public class BemImplicit extends BemAssembler {
   /**
    * @return A IVector.
    */
-  public IVector getStrainSolutionVector() {
+  public IVector getStrainSolutionVector() {   
     return ((BemModel) getModel()).getSecondVariableFromActiveInitialFieldNodes(Degeneration.IVAR);
+  }
+  
+  public void trackDiscontinuity() {
+    
+    BemModel model = (BemModel) getModel();
+    
+    for (Node n : getModel().getNodesList()) {
+      BemNode bn = (BemNode) n;
+      if (model.nodeActiveInitialField(bn)) {
+
+        // ------------------
+
+        ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
+
+        if (nodeElements.size() == 1 
+            && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont 
+            && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
+
+          try {
+            ((BemDegenerationForCsda) bn.getDgn()).checkAndActivateDiscontinuity();
+          } catch (Exception e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+          }
+
+          if (((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
+            
+            System.out.println("\n *** DISCONTINUITY ACTIVATED IN ELEMENT " 
+                + nodeElements.get(0).getLabel() + " ***");
+            
+            ((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+                .trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn())
+                  .getDiscontinuityNormalVector());
+            
+            ((BemDegenerationForCsda) bn.getDgn())
+                .setGeometricGradientVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+                  .getGradPhiVector());
+            
+          }
+
+        }
+
+        // ------------------
+
+
+      }
+
+    }
+    
   }
 
   /**
@@ -810,30 +859,30 @@ public class BemImplicit extends BemAssembler {
 
           // ------------------
 
-          ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
-
-          if (nodeElements.size() == 1 
-              && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont 
-              && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
-
-            ((BemDegenerationForCsda) bn.getDgn()).checkAndActivateDiscontinuity();
-
-            if (((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
-              
-              System.out.println("\n *** DISCONTINUITY ACTIVATED IN ELEMENT " 
-                  + nodeElements.get(0).getLabel() + " ***");
-              
-              ((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-                  .trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn())
-                    .getDiscontinuityNormalVector());
-              
-              ((BemDegenerationForCsda) bn.getDgn())
-                  .setGeometricGradientVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-                    .getGradPhiVector());
-              
-            }
-
-          }
+//          ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
+//
+//          if (nodeElements.size() == 1 
+//              && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont 
+//              && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
+//
+//            ((BemDegenerationForCsda) bn.getDgn()).checkAndActivateDiscontinuity();
+//
+//            if (((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
+//              
+//              System.out.println("\n *** DISCONTINUITY ACTIVATED IN ELEMENT " 
+//                  + nodeElements.get(0).getLabel() + " ***");
+//              
+//              ((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+//                  .trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn())
+//                    .getDiscontinuityNormalVector());
+//              
+//              ((BemDegenerationForCsda) bn.getDgn())
+//                  .setGeometricGradientVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+//                    .getGradPhiVector());
+//              
+//            }
+//
+//          }
 
           // ------------------
 
