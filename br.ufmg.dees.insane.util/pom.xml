@@ -16,6 +16,13 @@
   
   <dependencies>
     
+    <!-- Insane dependencies -->
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>images</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    
     <!-- Other dependencies -->
     <dependency>
       <groupId>com.googlecode.matrix-toolkits-java</groupId>
