@@ -53,17 +53,16 @@ public abstract class TemperatureDraw extends Draw {
   /**
    * Inner class DY.
    */
-  public static class Dxp extends TemperatureDraw {
+  public static class DxP extends TemperatureDraw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param m the Matrix m
      * @param represents represents
      */
-    public Dxp(IPoint3d vo, IView view, Object represents, IMatrix m) {
+    public DxP(IPoint3d vo, IView view, Object represents, IMatrix m) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -97,13 +96,14 @@ public abstract class TemperatureDraw extends Draw {
       }
 
       // Center Arrows
+
       IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
       p1 = translate(p1);
       p1 = rotate(p1);
       p1 = translateBack(p1);
-
+      
       double delta = this.getDelta();
-      IPoint3d p20 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3, this.getVo().getZ());
+      IPoint3d p20 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - this.getDelta() / 3, this.getVo().getZ());
       p20 = translate(p20);
       p20 = rotate(p20);
       p20 = translateBack(p20);
@@ -114,8 +114,7 @@ public abstract class TemperatureDraw extends Draw {
       for (int i = 0; i < 360; i += 18) {
 
         double degInRad = 2.0 * Math.PI * i / 360.0;
-        IPoint3d p2 = new IPoint3d(this.getVo().getX() + Math.sin(degInRad) / 50,
-            this.getVo().getY() - delta / 3 - degInRad / 30, this.getVo().getZ());
+        IPoint3d p2 = new IPoint3d(this.getVo().getX() + Math.sin(degInRad) / 50, this.getVo().getY() - delta / 3 - degInRad / 30, this.getVo().getZ());
 
         p2 = translate(p2);
         p2 = rotate(p2);
@@ -128,14 +127,12 @@ public abstract class TemperatureDraw extends Draw {
       gl.glEnd();
       gl.glBegin(GL2.GL_LINES);
 
-      IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() - delta / 3,
-          this.getVo().getZ());
+      IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() - delta / 3, this.getVo().getZ());
       p3 = translate(p3);
       p3 = rotate(p3);
       p3 = translateBack(p3);
 
-      IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() - delta / 3,
-          this.getVo().getZ());
+      IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() - delta / 3, this.getVo().getZ());
       p4 = translate(p4);
       p4 = rotate(p4);
       p4 = translateBack(p4);
@@ -164,8 +161,7 @@ public abstract class TemperatureDraw extends Draw {
 
       for (int i = 0; i < 360; i += 18) {
         double degInRad = 2.0 * Math.PI * i / 360.0;
-        IPoint3d p6 = new IPoint3d(this.getVo().getX() + delta + Math.sin(degInRad) / 50,
-            this.getVo().getY() - delta / 3 - degInRad / 30, this.getVo().getZ());
+        IPoint3d p6 = new IPoint3d(this.getVo().getX() + delta + Math.sin(degInRad) / 50, this.getVo().getY() - delta / 3 - degInRad / 30, this.getVo().getZ());
 
         p6 = translate(p6);
         p6 = rotate(p6);
@@ -178,14 +174,12 @@ public abstract class TemperatureDraw extends Draw {
       gl.glEnd();
       gl.glBegin(GL2.GL_LINES);
 
-      IPoint3d p7 = new IPoint3d(this.getVo().getX() + (delta / 10) + delta, this.getVo().getY() - delta / 3,
-          this.getVo().getZ());
+      IPoint3d p7 = new IPoint3d(this.getVo().getX() + (delta / 10) + delta, this.getVo().getY() - delta / 3, this.getVo().getZ());
       p7 = translate(p7);
       p7 = rotate(p7);
       p7 = translateBack(p7);
 
-      IPoint3d p8 = new IPoint3d(this.getVo().getX() - (delta / 10) + delta, this.getVo().getY() - delta / 3,
-          this.getVo().getZ());
+      IPoint3d p8 = new IPoint3d(this.getVo().getX() - (delta / 10) + delta, this.getVo().getY() - delta / 3, this.getVo().getZ());
       p8 = translate(p8);
       p8 = rotate(p8);
       p8 = translateBack(p8);
@@ -214,8 +208,7 @@ public abstract class TemperatureDraw extends Draw {
 
       for (int i = 0; i < 360; i += 18) {
         double degInRad = 2.0 * Math.PI * i / 360.0;
-        IPoint3d p10 = new IPoint3d(this.getVo().getX() - delta + Math.sin(degInRad) / 50,
-            this.getVo().getY() - delta / 3 - degInRad / 30, this.getVo().getZ());
+        IPoint3d p10 = new IPoint3d(this.getVo().getX() - delta + Math.sin(degInRad) / 50, this.getVo().getY() - delta / 3 - degInRad / 30, this.getVo().getZ());
 
         p10 = translate(p10);
         p10 = rotate(p10);
@@ -228,14 +221,12 @@ public abstract class TemperatureDraw extends Draw {
       gl.glEnd();
       gl.glBegin(GL2.GL_LINES);
 
-      IPoint3d p11 = new IPoint3d(this.getVo().getX() + (delta / 10) - delta, this.getVo().getY() - delta / 3,
-          this.getVo().getZ());
+      IPoint3d p11 = new IPoint3d(this.getVo().getX() + (delta / 10) - delta, this.getVo().getY() - delta / 3, this.getVo().getZ());
       p11 = translate(p11);
       p11 = rotate(p11);
       p11 = translateBack(p11);
 
-      IPoint3d p12 = new IPoint3d(this.getVo().getX() - (delta / 10) - delta, this.getVo().getY() - delta / 3,
-          this.getVo().getZ());
+      IPoint3d p12 = new IPoint3d(this.getVo().getX() - (delta / 10) - delta, this.getVo().getY() - delta / 3, this.getVo().getZ());
       p12 = translate(p12);
       p12 = rotate(p12);
       p12 = translateBack(p12);
@@ -262,18 +253,20 @@ public abstract class TemperatureDraw extends Draw {
   }
 
   /**
-   * Returns Intensity = 0.
+   * Returns intensity.
    * @return 0
    */
   protected float getIntensity() {
+
     return 0;
   }
 
   /**
-   * Returns Blend = false.
+   * Returns if is blend.
    * @return false
    */
   private static boolean isBlend() {
+
     return false;
   }
 
@@ -300,19 +293,16 @@ public abstract class TemperatureDraw extends Draw {
 
   @Override
   public Point getLocation() {
-
     return null;
   }
 
   @Override
   public Shape getRotatedBounds() {
-
     return null;
   }
 
   @Override
   public void setLocation(Point loc) {
-
   }
 
   /**
@@ -333,7 +323,6 @@ public abstract class TemperatureDraw extends Draw {
 
   /**
    * Translates.
-   * 
    * @param p p
    * @return translated point
    */
@@ -344,7 +333,6 @@ public abstract class TemperatureDraw extends Draw {
 
   /**
    * Transforms a point from global to local coordinate system.
-   * 
    * @param point A point in global coordinate system
    * @return The point in global coordinate system.
    */
@@ -361,7 +349,6 @@ public abstract class TemperatureDraw extends Draw {
 
   /**
    * Translates back.
-   * 
    * @param p p
    * @return back translated point
    */
@@ -371,7 +358,7 @@ public abstract class TemperatureDraw extends Draw {
   }
 
   /**
-   * Returns the m.
+   * Returns the m matrix.
    * @return the m
    */
   public IMatrix getM() {
@@ -379,7 +366,7 @@ public abstract class TemperatureDraw extends Draw {
   }
 
   /**
-   * Sets the m.
+   * Sets the m matrix.
    * @param m the m to set
    */
   public void setM(IMatrix m) {

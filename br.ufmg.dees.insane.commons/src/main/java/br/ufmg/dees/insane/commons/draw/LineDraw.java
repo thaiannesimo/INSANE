@@ -57,7 +57,6 @@ public class LineDraw extends Draw {
 
   /**
    * The constructor of this class.
-   * 
    * @param pi the initial point.
    * @param pf the final point.
    */
@@ -69,7 +68,6 @@ public class LineDraw extends Draw {
 
   /**
    * The constructor of this class.
-   * 
    * @param pi the initial point.
    * @param pf the final point.
    * @param view the view.
@@ -267,7 +265,6 @@ public class LineDraw extends Draw {
 
   /**
    * Return the IPoint3d.
-   * 
    * @return the pi the IPoint3d.
    */
   public IPoint3d getPi() {
@@ -276,7 +273,6 @@ public class LineDraw extends Draw {
 
   /**
    * Set the IPoint3d to pi.
-   * 
    * @param pi the pi to set
    */
   public void setPi(IPoint3d pi) {
@@ -285,7 +281,6 @@ public class LineDraw extends Draw {
 
   /**
    * Return the IPoint3d.
-   * 
    * @return the pf the IPoint3d.
    */
   public IPoint3d getPf() {
@@ -294,7 +289,6 @@ public class LineDraw extends Draw {
 
   /**
    * Set the IPoint3d to pf.
-   * 
    * @param pf the pf to set
    */
   public void setPf(IPoint3d pf) {
@@ -303,7 +297,6 @@ public class LineDraw extends Draw {
 
   /**
    * Return the float.
-   * 
    * @return the width the float.
    */
   public float getWidth() {
@@ -312,7 +305,6 @@ public class LineDraw extends Draw {
 
   /**
    * Set the float to width.
-   * 
    * @param width the width to set
    */
   public void setWidth(float width) {
@@ -321,7 +313,6 @@ public class LineDraw extends Draw {
 
   /**
    * Return the float.
-   * 
    * @return the intensity the float.
    */
   public float getIntensity() {
@@ -330,7 +321,6 @@ public class LineDraw extends Draw {
 
   /**
    * Set the float to intensity.
-   * 
    * @param intensity the intensity to set
    */
   public void setIntensity(float intensity) {
@@ -339,7 +329,6 @@ public class LineDraw extends Draw {
 
   /**
    * Return the boolean.
-   * 
    * @return the isBlend the boolean.
    */
   public boolean isBlend() {
@@ -348,7 +337,6 @@ public class LineDraw extends Draw {
 
   /**
    * Set the boolean to isBlend.
-   * 
    * @param isBlend the isBlend to set
    */
   public void setBlend(boolean isBlend) {
@@ -356,8 +344,8 @@ public class LineDraw extends Draw {
   }
 
   /**
-   * Returns if is stipple.
-   * @return if is stipple
+   * Return if is stipple.
+   * @return stipple
    */
   public boolean isStippled() {
     return isStippled;
