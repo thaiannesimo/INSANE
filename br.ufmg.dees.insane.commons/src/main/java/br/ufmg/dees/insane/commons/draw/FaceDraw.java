@@ -31,14 +31,15 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+import com.jogamp.opengl.GL2;
+
 import java.awt.Point;
 import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.Shape;
 import java.awt.geom.GeneralPath;
-import java.util.LinkedList;
 
-import com.jogamp.opengl.GL2;
+import java.util.LinkedList;
 
 /**
  * The class represents a face draw.
@@ -252,5 +253,5 @@ public class FaceDraw extends Draw {
   public void setBlend(boolean isBlend) {
     this.isBlend = isBlend;
   }
-  
+
 }
