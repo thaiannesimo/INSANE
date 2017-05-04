@@ -176,7 +176,7 @@ public class StaticDistributionfunctionsDialog extends JDialog implements Action
     this.cmbNonLocalMedia = new JComboBox<String>(nonLocalFunctionsLabel);
     cmbNonLocalMedia.setBounds(10, 15, 160, 30);
     cmbNonLocalMedia.setSelectedIndex(0);
-    ((NonLocalStaticAnalysis) combinable).InitFunctions(cmbNonLocalMedia.getSelectedItem().toString());
+    ((NonLocalStaticAnalysis) combinable).initFunctions(cmbNonLocalMedia.getSelectedItem().toString());
     cmbNonLocalMedia.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
         updatesFunctionsLabel();
@@ -226,7 +226,7 @@ public class StaticDistributionfunctionsDialog extends JDialog implements Action
     propertiesPanel.setBounds(201, 0, 290, 130);
     propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgNonLocalFunction_msg3")));
 
-    ((NonLocalStaticAnalysis) combinable).InitFunctions(cmbNonLocalMedia.getSelectedItem().toString());
+    ((NonLocalStaticAnalysis) combinable).initFunctions(cmbNonLocalMedia.getSelectedItem().toString());
 
     ArrayList<String> keys = new ArrayList<String>();
     HashMap<String, Double> pDefaultValuesFromCombinable = ((NonLocalStaticAnalysis) combinable).getFunctionsMap();
@@ -314,7 +314,7 @@ public class StaticDistributionfunctionsDialog extends JDialog implements Action
   public void actionPerformed(ActionEvent e) {
     if (e.getSource() == btnApply) {
       btnApply.setEnabled(false);
-      ((NonLocalStaticAnalysis) combinable).InitFunctions(cmbNonLocalMedia.getSelectedItem().toString());
+      ((NonLocalStaticAnalysis) combinable).initFunctions(cmbNonLocalMedia.getSelectedItem().toString());
       int cont = ((NonLocalStaticAnalysis) combinable).getFunctionsMap().size();
       Double[] value = new Double[cont];
       for (int i = 0; i < cont; i++) {
@@ -378,7 +378,7 @@ public class StaticDistributionfunctionsDialog extends JDialog implements Action
    * @param functionlabel functionlabel
    */
   public void updateTable(String functionlabel) {
-    this.function = ((NonLocalStaticAnalysis) combinable).InitFunctions(cmbNonLocalMedia.getSelectedItem().toString());
+    this.function = ((NonLocalStaticAnalysis) combinable).initFunctions(cmbNonLocalMedia.getSelectedItem().toString());
     pDefaultValues = function.getParametersMap();
     ArrayList<String> keys = new ArrayList<String>();
     Iterator<String> itr = this.pDefaultValues.keySet().iterator();
