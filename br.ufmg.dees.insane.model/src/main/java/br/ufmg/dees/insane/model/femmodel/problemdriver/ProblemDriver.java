@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.fundamentalsolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
@@ -38,9 +41,6 @@ import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudPhysicallyNon
 import br.ufmg.dees.insane.model.xfemmodel.xfemproblemdriver.CohesiveCrackProblemDriver;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.io.Serializable;
-import java.util.ArrayList;
 
 /**
  * A class defining a problem driver. AX" + BX' + CX = R - F
@@ -430,6 +430,9 @@ public abstract class ProblemDriver implements Serializable {
     ipds.add(new FluidFlow());
     ipds.add(new Frame());
     ipds.add(new FrameGeometricallyNonLinear());
+    ipds.add(new GeometricallyPhysicallyNonLinearCR());
+    ipds.add(new GeometricallyNonLinearEulerLStrainPlaneFrameModelCR());
+    ipds.add(new GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR());
     ipds.add(new GeometricallyNonLinearTl());
     ipds.add(new GeometricallyNonLinearUl());
     ipds.add(new KirchhoffThinPlate());
@@ -465,14 +468,14 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals("FrameGeometricallyNonLinear")) {
       return new FrameGeometricallyNonLinear();
     }
-    if (s.equals("GeometricallyNonLinearPlaneFrameModel1")) {
-      return new GeometricallyNonLinearPlaneFrameModel1();
+    if (s.equals("GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR")) {
+      return new GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR();
     }
-    if (s.equals("GeometricallyNonLinearPlaneFrameModel2")) {
-      return new GeometricallyNonLinearPlaneFrameModel2();
+    if (s.equals("GeometricallyNonLinearEulerLStrainPlaneFrameModelCR")) {
+      return new GeometricallyNonLinearEulerLStrainPlaneFrameModelCR();
     }
-    if (s.equals("GeometricallyNonLinearPlaneFrameModel3")) {
-      return new GeometricallyNonLinearPlaneFrameModel3();
+    if (s.equals("GeometricallyPhysicallyNonLinearCR")) {
+      return new GeometricallyPhysicallyNonLinearCR();
     }
     if (s.equals("GeometricallyNonLinearTL")) {
       return new GeometricallyNonLinearTl();

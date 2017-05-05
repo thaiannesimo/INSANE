@@ -1452,6 +1452,7 @@
         <xs:element ref="Incidence" />
         <xs:element ref="AnalysisModel" />
         <xs:element minOccurs="0" ref="IntegrationOrder" />
+        <xs:element minOccurs="0" ref="IntegrationPointType" />
         <xs:element minOccurs="0" ref="ConstitutiveModel" />
         <xs:element minOccurs="0" ref="ElementInternalValues" />
         <xs:element minOccurs="0" ref="ElmDegenerations" />
@@ -2453,4 +2454,10 @@
   <xs:element name="Internal" type="xs:boolean" />
   <!-- Bem Model end -->
 
+
+    <xs:element name="NewElement" type="xs:string"></xs:element>
+
+    <xs:element name="NewElement1" type="xs:string"></xs:element>
+
+    <xs:element name="IntegrationPointType" type="xs:string"></xs:element>
 </xs:schema>

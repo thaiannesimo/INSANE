@@ -276,6 +276,9 @@ public abstract class ContinuousPointModel {
     if (EulerPoint.class.getSimpleName().equals(continuousPModel)) {
       cpm = new EulerPoint();
     }
+    if (EulerPoint.class.getSimpleName().equals(continuousPModel)) {
+      cpm = new EulerPoint2D();
+    }
     if (KirchhoffPlatePoint.class.getSimpleName().equals(continuousPModel)) {
       cpm = new KirchhoffPlatePoint();
     }

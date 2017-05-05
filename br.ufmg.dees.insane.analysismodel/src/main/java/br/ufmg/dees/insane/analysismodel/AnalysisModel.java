@@ -1145,6 +1145,8 @@ public abstract class AnalysisModel implements Serializable {
     amModelList.add(new SpaceFrame());
     amModelList.add(new SpaceTruss());
     amModelList.add(new TimoshenkoSpaceFrame());
+    amModelList.add(new CoRotationalEulerLStrainPlaneFrameModel());
+    amModelList.add(new CoRotationalEulerNLStrainPlaneFrameModel());
     return amModelList;
   }
 
@@ -1187,6 +1189,8 @@ public abstract class AnalysisModel implements Serializable {
     iams.add(new SpaceFrame());
     iams.add(new SpaceTruss());
     iams.add(new TimoshenkoSpaceFrame());
+    iams.add(new CoRotationalEulerLStrainPlaneFrameModel());
+    iams.add(new CoRotationalEulerNLStrainPlaneFrameModel());
     return iams;
   }
 
@@ -1251,6 +1255,12 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(CkzPlaneShell.class.getSimpleName())) {
       return new CkzPlaneShell();
     }
+    if (s.equals(CoRotationalEulerLStrainPlaneFrameModel.class.getSimpleName())) {
+      return new CoRotationalEulerLStrainPlaneFrameModel();
+    }
+    if (s.equals(CoRotationalEulerNLStrainPlaneFrameModel.class.getSimpleName())) {
+      return new CoRotationalEulerNLStrainPlaneFrameModel();
+    } 
     if (s.equals(CowperKirchhoffPlate.class.getSimpleName())) {
       return new CowperKirchhoffPlate();
     }

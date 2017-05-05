@@ -44,8 +44,6 @@ import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
 
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -204,6 +202,7 @@ import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
+import br.ufmg.dees.insane.model.femmodel.element.CoRotationalBar;
 import br.ufmg.dees.insane.model.femmodel.element.CompositeElement;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.FrameElement;
@@ -258,8 +257,8 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrich
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudHexahedralCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudMfreeCell;
@@ -340,8 +339,8 @@ import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
-import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.solution.step.ToleranceControl;
 import br.ufmg.dees.insane.util.eigenvaluesolver.InverseIteration;
@@ -385,6 +384,7 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and
@@ -5176,15 +5176,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             elm = Element.createInstance(elmID);
             elm.setShape(model.getShape(shapeID));
             elm.setMyProblemDriver(model.getProblemDriver());
-            if (elmID.equals("ParametricElement.Bar")) {
+            if (elmID.equals("ParametricElement.CoRotationalBar")) {
               // Read "<IntegrationPointType>" para Elements do tipo
-              // "ParametricElement.Bar"
+              // "ParametricElement.CoRotationalBar"
               xmlElement = elementNode.getFirstChildWithName(new QName(ns, "IntegrationPointType"));
               if (!(xmlElement == null)) {
                 text = xmlElement.getText().trim();
-                ((Bar) elm).setIntegrationPointType(Integer.parseInt(text));
+                ((CoRotationalBar) elm).setIntegrationPointType(Integer.parseInt(text));
               } else {
-                ((Bar) elm).setIntegrationPointType(0);
+                ((CoRotationalBar) elm).setIntegrationPointType(0);
               }
               // end a Read "<IntegrationPointType>"
             }

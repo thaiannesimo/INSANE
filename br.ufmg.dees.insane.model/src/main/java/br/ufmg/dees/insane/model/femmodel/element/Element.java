@@ -1865,11 +1865,15 @@ public abstract class Element implements Serializable, Comparable<Element> {
     if (s.equals("ParametricElement.Bar")) {
       return new Bar();
     }
-
+    if (s.equals("ParametricElement.CoRotationalBar")) {
+      return new CoRotationalBar();
+    }
     if (s.equals("FrameElement")) {
       return new FrameElement();
     }
-
+    if (s.equals("CoRotationalFrameElement")) {
+      return new CoRotationalFrameElement();
+    }
     if (s.equals("ThinPlateElementQuadrilateral")) {
       return new ThinPlateElementQuadrilateral();
     }
