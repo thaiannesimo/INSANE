@@ -1574,7 +1574,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public IPoint3d getNaturalCoords(IPoint3d aPoint) {
     IMatrix cn = this.getCartesianNodalCoordsMatrix(); // Nodes Coordinates
-    IMatrix dl = shape.getDerivedShapeFunction(new double[3], cn); // Local
+    IMatrix dl = shape.getGeometricDerivedShapeFunction(new double[3], cn); // Local
     // derivatives
     int numberOfComponents = dl.getNumRow();
     IVector stepXYZ = aPoint.toVector(); // Cartesian coordinates
@@ -1586,15 +1586,15 @@ public abstract class Element implements Serializable, Comparable<Element> {
     // increment
 
     double tol = 1.0e-10; // Tolerance for convergence
-    int numberOfIterations = 100;
+    int numberOfIterations = 10;
     for (int j = 0; j < numberOfIterations; j++) {
-      IMatrix tangent = shape.getDerivedShapeFunction(stepRST.toDoubleArray(), cn);
+      IMatrix tangent = shape.getGeometricDerivedShapeFunction(stepRST.toDoubleArray(), cn);
       tangent.mul(cn);
       double detOfTangent = tangent.determinantLu();
-      if (Math.abs(detOfTangent) < 1.0e-10) {
+      if (Math.abs(detOfTangent) < tol) {
         System.out.println("*** Warning @ getNaturalCoords(@Element # " + this.getLabel()
             + "): determinant of this matrix (" + tangent.getNumRow() + "x" + tangent.getNumCol() + ") = "
-            + detOfTangent + " < 10^-8 at (" + aPoint.getX() + "," + aPoint.getY() + ")");
+            + detOfTangent + " < " + tol + " at (" + aPoint.getX() + "," + aPoint.getY() + ")");
       }
       IMatrix inverseOfTangent = tangent.pseudoInverse();
 
