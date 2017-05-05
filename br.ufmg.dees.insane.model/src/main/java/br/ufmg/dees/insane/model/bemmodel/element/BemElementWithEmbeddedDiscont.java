@@ -373,6 +373,15 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
         }
       }
     }
+    
+    // ----------
+    
+    double det = matrixDxDeta.determinantLU();
+    if (Math.abs(det) < 1e-6) {
+      System.out.println("Matrix DxDeta: det = " + det);
+    }
+    
+    // ----------
 
     IMatrix matrixInvDxDeta = new IMatrix(matrixDxDeta.inverse());
 

@@ -457,6 +457,16 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     } else {
 
       IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
+      
+      // ----------
+      
+      double det = dfdu.determinantLU();
+      if (Math.abs(det) < 1e-6) {
+        System.out.println("Matrix dfdu: det = " + det);
+      }
+      
+      // ----------
+      
       IMatrix invDfDu = dfdu.inverse();
       
       IMatrix mdPhi = ((BemAnalysisModel) am)
