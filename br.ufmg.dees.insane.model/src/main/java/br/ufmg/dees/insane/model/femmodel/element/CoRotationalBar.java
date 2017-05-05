@@ -94,8 +94,10 @@ public class CoRotationalBar extends Bar {
    */
   public double getL() {
     IMatrix displacement = this.getCartesianNodalDisplacementsMatrix();
-    double auxL1 = Math.pow(this.getL0X() + displacement.getElement(1, 0) - displacement.getElement(0, 0), 2);
-    double auxL2 = Math.pow(this.getL0Y() + displacement.getElement(1, 1) - displacement.getElement(0, 1), 2);
+    double auxL1 = Math
+        .pow(this.getL0X() + displacement.getElement(1, 0) - displacement.getElement(0, 0), 2);
+    double auxL2 = Math
+        .pow(this.getL0Y() + displacement.getElement(1, 1) - displacement.getElement(0, 1), 2);
     double l = Math.pow(auxL1 + auxL2, 0.5);
     return l;
   }
@@ -368,7 +370,8 @@ public class CoRotationalBar extends Bar {
 
     double nc = dg.getRepresentation().getNaturalcoords().getCsi1();
     
-    IVector v = ((GeometricallyNonLinearAnalysisModel) am).getInternalVariablesVector(u, cn, nc, coRotRot);
+    IVector v = ((GeometricallyNonLinearAnalysisModel) am)
+        .getInternalVariablesVector(u, cn, nc, coRotRot);
 
     return v;
   }

@@ -432,7 +432,7 @@ public abstract class ProblemDriver implements Serializable {
     ipds.add(new FrameGeometricallyNonLinear());
     ipds.add(new GeometricallyPhysicallyNonLinearCR());
     ipds.add(new GeometricallyNonLinearEulerLStrainPlaneFrameModelCR());
-    ipds.add(new GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR());
+    ipds.add(new GeometricallynonlineareulernlstrainplaneframemodelCorotational());
     ipds.add(new GeometricallyNonLinearTl());
     ipds.add(new GeometricallyNonLinearUl());
     ipds.add(new KirchhoffThinPlate());
@@ -469,7 +469,7 @@ public abstract class ProblemDriver implements Serializable {
       return new FrameGeometricallyNonLinear();
     }
     if (s.equals("GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR")) {
-      return new GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR();
+      return new GeometricallynonlineareulernlstrainplaneframemodelCorotational();
     }
     if (s.equals("GeometricallyNonLinearEulerLStrainPlaneFrameModelCR")) {
       return new GeometricallyNonLinearEulerLStrainPlaneFrameModelCR();

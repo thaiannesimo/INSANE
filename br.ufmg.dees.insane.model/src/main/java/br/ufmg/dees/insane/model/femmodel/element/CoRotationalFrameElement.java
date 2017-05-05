@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.CoRotationalPlaneFrame;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.GeometricallyNonLinearEulerLStrainPlaneFrameModelCR;
-import br.ufmg.dees.insane.model.femmodel.problemdriver.GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.GeometricallynonlineareulernlstrainplaneframemodelCorotational;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -101,8 +101,10 @@ public class CoRotationalFrameElement extends FrameElement {
    */
   public double getL() {
     IMatrix displacement = this.getCartesianNodalDisplacementsMatrix();
-    double auxL1 = Math.pow(this.getL0X() + displacement.getElement(1, 0) - displacement.getElement(0, 0), 2);
-    double auxL2 = Math.pow(this.getL0Y() + displacement.getElement(1, 1) - displacement.getElement(0, 1), 2);
+    double auxL1 = Math
+        .pow(this.getL0X() + displacement.getElement(1, 0) - displacement.getElement(0, 0), 2);
+    double auxL2 = Math
+        .pow(this.getL0Y() + displacement.getElement(1, 1) - displacement.getElement(0, 1), 2);
     double l = Math.pow(auxL1 + auxL2, 0.5);
     return l;
   }
@@ -415,12 +417,14 @@ public class CoRotationalFrameElement extends FrameElement {
 
     IVector initialForces = new IVector(6);
     
-    if (this.getProblemDriver() instanceof GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR) {
-      initialForces = ((GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR) this.getProblemDriver()).getF(this);
+    if (this.getProblemDriver() instanceof GeometricallynonlineareulernlstrainplaneframemodelCorotational) {
+      initialForces = ((GeometricallynonlineareulernlstrainplaneframemodelCorotational)
+          this.getProblemDriver()).getF(this);
     }
     
     if (this.getProblemDriver() instanceof GeometricallyNonLinearEulerLStrainPlaneFrameModelCR) {
-      initialForces = ((GeometricallyNonLinearEulerLStrainPlaneFrameModelCR) this.getProblemDriver()).getF(this);
+      initialForces = ((GeometricallyNonLinearEulerLStrainPlaneFrameModelCR)
+          this.getProblemDriver()).getF(this);
     }
     
     IMatrix forces = new IMatrix(2, 2);

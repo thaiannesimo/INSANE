@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @author Jonatas Medeiros, Joao Felipe Melo, and Roque Pitangueira
  * @since May 2010, last modified May 2017
  */
-public class GeometricallyNonLinearEulerLStrainPlaneFrameModelCR extends GeometricallyNonLinearPlaneFrameModelCR {
+public class GeometricallyNonLinearEulerLStrainPlaneFrameModelCR extends GeometricallynonlinearplaneframemodelCorotational {
 
   private static final long serialVersionUID = 1L;
 

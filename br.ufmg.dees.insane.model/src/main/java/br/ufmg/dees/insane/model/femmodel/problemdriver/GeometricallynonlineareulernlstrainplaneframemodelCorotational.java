@@ -43,7 +43,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @author Jonatas Medeiros, Joao Felipe Melo, and Roque Pitangueira
  * @since May 2010, last modified May 2017
  */
-public class GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR extends GeometricallyNonLinearPlaneFrameModelCR {
+public class GeometricallynonlineareulernlstrainplaneframemodelCorotational 
+    extends GeometricallynonlinearplaneframemodelCorotational {
 
   private static final long serialVersionUID = 1L;
 
@@ -52,7 +53,8 @@ public class GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR extends Geomet
     return "GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR";
   }
 
-
+  /** {@inheritDoc}
+  */  
   public IMatrix getConstitutiveStiffnessMatrix(Element e) {
     
     FrameElement e1 = (FrameElement) e;
@@ -81,17 +83,22 @@ public class GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR extends Geomet
     kelasticaux1.setElement(0, 2, ((a * lo) / 30) * (4 * thetaZ2 - thetaZ1));
 
     kelasticaux1.setElement(1, 0, ((a * lo) / 30) * (4 * thetaZ1 - thetaZ2));
-    kelasticaux1.setElement(1, 1, 4 * i + ((a * lo * lo) / (900)) * (16 * thetaZ12 - 8 * thetaZ1 * thetaZ2 + thetaZ22));
-    kelasticaux1.setElement(1, 2, 2 * i + ((a * lo * lo) / (900)) * (4 * thetaZ1 - thetaZ2) * (4 * thetaZ2 - thetaZ1));
+    kelasticaux1.setElement(1, 1, 4 * i + ((a * lo * lo) / (900)) 
+        * (16 * thetaZ12 - 8 * thetaZ1 * thetaZ2 + thetaZ22));
+    kelasticaux1.setElement(1, 2, 2 * i + ((a * lo * lo) / (900)) 
+        * (4 * thetaZ1 - thetaZ2) * (4 * thetaZ2 - thetaZ1));
 
     kelasticaux1.setElement(2, 0, ((a * lo) / 30) * (4 * thetaZ2 - thetaZ1));
-    kelasticaux1.setElement(2, 1, 2 * i + ((a * lo * lo) / (900)) * (4 * thetaZ1 - thetaZ2) * (4 * thetaZ2 - thetaZ1));
-    kelasticaux1.setElement(2, 2, 4 * i + ((a * lo * lo) / (900)) * (16 * thetaZ22 - 8 * thetaZ1 * thetaZ2 + thetaZ12));
+    kelasticaux1.setElement(2, 1, 2 * i + ((a * lo * lo) / (900)) 
+        * (4 * thetaZ1 - thetaZ2) * (4 * thetaZ2 - thetaZ1));
+    kelasticaux1.setElement(2, 2, 4 * i + ((a * lo * lo) / (900)) 
+        * (16 * thetaZ22 - 8 * thetaZ1 * thetaZ2 + thetaZ12));
 
     double scalar = elasticity / lo;
     kelasticaux1.scale(scalar);
 
-    IMatrix coRotTransfMatrix = ((GeometricallyNonLinearAnalysisModel) am).getCoRotationalTransformationMatrix(u, cn, alfa);
+    IMatrix coRotTransfMatrix = ((GeometricallyNonLinearAnalysisModel) am)
+        .getCoRotationalTransformationMatrix(u, cn, alfa);
     
     IMatrix coRotTransfMatrixTranspose = coRotTransfMatrix.transpose3();
 
@@ -102,20 +109,23 @@ public class GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR extends Geomet
     return kelastic;
   }
 
-
+  /** {@inheritDoc}
+  */  
   public IMatrix getGeometricStiffnessMatrix(Element e) {
     
     FrameElement e1 = (FrameElement) e;
-    double elasticity = e1.getPropertiesArray()[1];
-    double iz = e1.getPropertiesArray()[6];
+    double elasticity;
+    elasticity = e1.getPropertiesArray()[1];
+    double iz;
+    iz = e1.getPropertiesArray()[6];
     double a = e1.getPropertiesArray()[7];
     
     double l = ((CoRotationalFrameElement) e).getL();
     double lo = ((CoRotationalFrameElement) e).getL0();
-    
-    double alfa = ((CoRotationalFrameElement) e).getAlfa();
-    
-    AnalysisModel am = e.getAnalysisModel();
+    double alfa;
+    alfa = ((CoRotationalFrameElement) e).getAlfa();
+    AnalysisModel am;
+    am = e.getAnalysisModel();
     
     IVector thetas = ((CoRotationalFrameElement) e).getCoRotatedRotations();
     double thetaZ1 = thetas.getElement(0);
@@ -127,10 +137,17 @@ public class GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR extends Geomet
     double thetaZ23 = thetaZ2 * thetaZ2 * thetaZ2;
 
     double u2 = l - lo;
-
-    double fc1 = elasticity * a * (u2 / lo + (2 * thetaZ12 - thetaZ1 * thetaZ2 + 2 * thetaZ22) / 30);
-    double fc2 = elasticity * ((a * u2 / 30) * (4 * thetaZ1 - thetaZ2) + a * (lo / 900) * (8 * thetaZ13 - 6 * thetaZ12 * thetaZ2 + 9 * thetaZ1 * thetaZ22 - 2 * thetaZ23) + (2 * iz / lo) * (2 * thetaZ1 + thetaZ2));
-    double fc3 = elasticity * ((a * u2 / 30) * (4 * thetaZ2 - thetaZ1) + a * (lo / 900) * (8 * thetaZ23 - 6 * thetaZ22 * thetaZ1 + 9 * thetaZ12 * thetaZ2 - 2 * thetaZ13) + (2 * iz / lo) * (2 * thetaZ2 + thetaZ1));
+    double fc1;
+    double fc2;
+    double fc3;
+    fc1 = elasticity * a * (u2 / lo + (2 * thetaZ12 - thetaZ1 
+        * thetaZ2 + 2 * thetaZ22) / 30);
+    fc2 = elasticity * ((a * u2 / 30) * (4 * thetaZ1 - thetaZ2) 
+        + a * (lo / 900) * (8 * thetaZ13 - 6 * thetaZ12 * thetaZ2 
+            + 9 * thetaZ1 * thetaZ22 - 2 * thetaZ23) + (2 * iz / lo) * (2 * thetaZ1 + thetaZ2));
+    fc3 = elasticity * ((a * u2 / 30) * (4 * thetaZ2 - thetaZ1) 
+        + a * (lo / 900) * (8 * thetaZ23 - 6 * thetaZ22 * thetaZ1 
+            + 9 * thetaZ12 * thetaZ2 - 2 * thetaZ13) + (2 * iz / lo) * (2 * thetaZ2 + thetaZ1));
 
     IMatrix r = ((GeometricallyNonLinearAnalysisModel) am).getR(alfa);
     IMatrix z = ((GeometricallyNonLinearAnalysisModel) am).getZ(alfa);
@@ -159,7 +176,8 @@ public class GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR extends Geomet
     return kg;
   }
   
-
+  /** {@inheritDoc}
+  */  
   public IMatrix getHigherOrderGeometricStiffnessMatrix(Element e) {
     
     FrameElement e1 = (FrameElement) e;
@@ -184,7 +202,8 @@ public class GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR extends Geomet
 
     double u2 = l - lo;
     
-    double generalizedNormalStress = elasticity * a * ((u2 / lo) + (thetaZ12 / 15) + (thetaZ22 / 15) - (thetaZ1 * thetaZ2 / 30)); 
+    double generalizedNormalStress = elasticity * a * ((u2 / lo) 
+        + (thetaZ12 / 15) + (thetaZ22 / 15) - (thetaZ1 * thetaZ2 / 30)); 
     
     IMatrix derivativeMatrix = new IMatrix(3, 3);
     
@@ -195,7 +214,8 @@ public class GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR extends Geomet
     
     derivativeMatrix.scale(generalizedNormalStress * lo / 30);
 
-    IMatrix coRotTransf = ((GeometricallyNonLinearAnalysisModel) am).getCoRotationalTransformationMatrix(u, cn, alfa);
+    IMatrix coRotTransf = ((GeometricallyNonLinearAnalysisModel) am)
+        .getCoRotationalTransformationMatrix(u, cn, alfa);
 
     IMatrix coRotTransfTranspose = coRotTransf.transpose3();
 
@@ -206,7 +226,8 @@ public class GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR extends Geomet
     return khigherorder;
   }
 
-
+  /** {@inheritDoc}
+  */  
   public IVector getF(Element e) {
     
     FrameElement e1 = (FrameElement) e;
@@ -231,9 +252,14 @@ public class GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR extends Geomet
 
     double u2 = l - lo;
 
-    double fc1 = elasticity * a * (u2 / lo + (2 * thetaZ12 - thetaZ1 * thetaZ2 + 2 * thetaZ22) / 30);
-    double fc2 = elasticity * ((a * u2 / 30) * (4 * thetaZ1 - thetaZ2) + a * (lo / 900) * (8 * thetaZ13 - 6 * thetaZ12 * thetaZ2 + 9 * thetaZ1 * thetaZ22 - 2 * thetaZ23) + (2 * iz / lo) * (2 * thetaZ1 + thetaZ2));
-    double fc3 = elasticity * ((a * u2 / 30) * (4 * thetaZ2 - thetaZ1) + a * (lo / 900) * (8 * thetaZ23 - 6 * thetaZ22 * thetaZ1 + 9 * thetaZ12 * thetaZ2 - 2 * thetaZ13) + (2 * iz / lo) * (2 * thetaZ2 + thetaZ1));
+    double fc1 = elasticity * a * (u2 / lo 
+        + (2 * thetaZ12 - thetaZ1 * thetaZ2 + 2 * thetaZ22) / 30);
+    double fc2 = elasticity * ((a * u2 / 30) * (4 * thetaZ1 - thetaZ2) 
+        + a * (lo / 900) * (8 * thetaZ13 - 6 * thetaZ12 * thetaZ2 
+            + 9 * thetaZ1 * thetaZ22 - 2 * thetaZ23) + (2 * iz / lo) * (2 * thetaZ1 + thetaZ2));
+    double fc3 = elasticity * ((a * u2 / 30) * (4 * thetaZ2 - thetaZ1) 
+        + a * (lo / 900) * (8 * thetaZ23 - 6 * thetaZ22 * thetaZ1 
+            + 9 * thetaZ12 * thetaZ2 - 2 * thetaZ13) + (2 * iz / lo) * (2 * thetaZ2 + thetaZ1));
     
     IVector flocal = new IVector(6);
     flocal.zero();
@@ -245,7 +271,8 @@ public class GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR extends Geomet
     flocal.setElement(4, -(fc2 + fc3) / l);
     flocal.setElement(5, fc3);
 
-    IMatrix ttranspose = new IMatrix(((GeometricallyNonLinearAnalysisModel) am).getTransformationMatrix(alfa));
+    IMatrix ttranspose = new IMatrix(((GeometricallyNonLinearAnalysisModel) am)
+        .getTransformationMatrix(alfa));
     ttranspose.transpose();
 
     IVector f = new IVector(6);
