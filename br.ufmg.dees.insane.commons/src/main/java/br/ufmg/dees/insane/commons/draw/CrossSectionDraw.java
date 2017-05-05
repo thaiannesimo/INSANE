@@ -40,7 +40,6 @@ import java.util.LinkedList;
 
 /**
  * This class is extended by every draw that represents a cross section.
- * 
  * @author Debora Cordeiro
  * @since 2008
  */
@@ -55,7 +54,6 @@ public class CrossSectionDraw extends Draw {
 
   /**
    * This method obtains a list of points from a vertices list.
-   * 
    * @param verticesList the vertices list.
    * @return pointsList the points list.
    */

@@ -41,7 +41,6 @@ import java.util.ArrayList;
 
 /**
  * This class makes a load line draw.
- * 
  * @author Penna, Samuel
  * @since May 2008
  */
@@ -97,17 +96,17 @@ public class DiagramDraw extends Draw {
 
       gl.glEnd();
       gl.glFlush();
+
     }
+
   }
 
   /**
    * Transforms a point from local to global coordinate system.
-   * 
    * @param point A point in local coordinate system
    * @return The point in global coordinate system.
    */
   public IPoint3d toGlobal(IPoint3d point) {
-    // delta value;
     double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit() * pixelSize;
 
     double scale = 1.0;
@@ -134,7 +133,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * The method return the rotationMatrix.
-   * 
    * @return the rotationMatrix.
    */
   public IMatrix getRotationMatrix() {
@@ -143,7 +141,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * Set the rotationMatrix to rotationMatrix.
-   * 
    * @param rotationMatrix the rotationMatrix to set
    */
   public void setRotationMatrix(IMatrix rotationMatrix) {
@@ -152,7 +149,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * The method return the factor.
-   * 
    * @return the factor.
    */
   public double getFactor() {
@@ -161,7 +157,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * Set the factor to factor.
-   * 
    * @param factor the factor to set
    */
   public void setFactor(double factor) {
@@ -170,7 +165,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * The method return the size.
-   * 
    * @return the size.
    */
   public int getPixelSize() {
@@ -179,7 +173,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * Set the size to size.
-   * 
    * @param size the size to set
    */
   public void setPixelSize(int size) {
@@ -188,7 +181,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * The method return the color.
-   * 
    * @return the color.
    */
   public Color getColor() {
@@ -197,7 +189,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * Set the color to color.
-   * 
    * @param color the color to set
    */
   public void setColor(Color color) {
@@ -206,7 +197,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * The method return the width.
-   * 
    * @return the width.
    */
   public float getWidth() {
@@ -215,7 +205,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * Set the width to width.
-   * 
    * @param width the width to set
    */
   public void setWidth(float width) {
@@ -224,7 +213,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * The method return the fillOnOff.
-   * 
    * @return the fillOnOff.
    */
   public boolean isFillOnOff() {
@@ -233,7 +221,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * Set the fillOnOff to fillOnOff.
-   * 
    * @param fillOnOff the fillOnOff to set
    */
   public void setFillOnOff(boolean fillOnOff) {
@@ -242,7 +229,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * The method return the lineOnOff.
-   * 
    * @return the lineOnOff.
    */
   public boolean isLineOnOff() {
@@ -251,7 +237,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * Set the lineOnOff to lineOnOff.
-   * 
    * @param lineOnOff the lineOnOff to set
    */
   public void setLineOnOff(boolean lineOnOff) {
@@ -290,7 +275,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * Return the ArrayList.
-   * 
    * @return the points the ArrayList.
    */
   public ArrayList<IPoint3d> getPoints() {
@@ -299,7 +283,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * Set the ArrayList to points.
-   * 
    * @param points the points to set
    */
   public void setPoints(ArrayList<IPoint3d> points) {
@@ -308,7 +291,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * Return the IPoint3d.
-   * 
    * @return the vi the IPoint3d.
    */
   public IPoint3d getVi() {
@@ -317,7 +299,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * Set the IPoint3d to vi.
-   * 
    * @param vi the vi to set
    */
   public void setVi(IPoint3d vi) {
@@ -326,7 +307,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * Return the IPoint3d.
-   * 
    * @return the vf the IPoint3d.
    */
   public IPoint3d getVf() {
@@ -335,7 +315,6 @@ public class DiagramDraw extends Draw {
 
   /**
    * Set the IPoint3d to vf.
-   * 
    * @param vf the vf to set
    */
   public void setVf(IPoint3d vf) {

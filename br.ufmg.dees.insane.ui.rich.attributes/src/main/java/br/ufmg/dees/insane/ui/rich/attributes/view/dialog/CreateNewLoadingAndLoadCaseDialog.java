@@ -175,7 +175,7 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 
           loadCase.setScalarFunction(function);
 
-          if (!combinable.getValidStepsFromINSANE()[0].equals("Not Supported")) {
+          if (!combinable.getValidStepsFromInsane()[0].equals("Not Supported")) {
             loadCase.setIsIncremental(true);
           }
 

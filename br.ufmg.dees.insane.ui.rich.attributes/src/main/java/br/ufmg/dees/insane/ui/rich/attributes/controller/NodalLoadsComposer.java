@@ -110,7 +110,7 @@ public class NodalLoadsComposer implements Composable {
       LoadCombination loadCombinationUtil = null;
 
       // the directions
-      ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();
+      ArrayList<String> directions = combinable.getAnalysisModelDofLabels().getPointValue();
 
       for (int f = 0; f < combinable.getLoadCombinations().size(); f++) {
         if (combinable.getLoadCombinations().get(f).getLabel()

@@ -37,7 +37,6 @@ import java.awt.Shape;
 /**
  * XMarkDraw class.
  * @author gabriel
- *
  */
 public class XMarkDraw extends Draw {
 
@@ -52,7 +51,7 @@ public class XMarkDraw extends Draw {
 
   /**
    * Constructor.
-   * @param p center point
+   * @param p point
    * @param s size
    */
   public XMarkDraw(IPoint3d p, double s) {
@@ -86,7 +85,10 @@ public class XMarkDraw extends Draw {
 
   }
 
-  @Override
+  /**
+   * Sets location.
+   * @param loc location
+   */
   public void setLocation(Point loc) {
 
   }

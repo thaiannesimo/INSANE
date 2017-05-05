@@ -44,7 +44,6 @@ import java.util.LinkedList;
 
 /**
  * The class represents a face draw.
- * 
  * @author Samuel Penna, Carlos Belém.
  * @since December 2008
  * @version 29/12/2008
@@ -58,7 +57,6 @@ public class ExtrudedFaceDraw extends Draw {
 
   /**
    * The constructor of this class.
-   * 
    * @param verticesList the face vertices.
    * @param view the view.
    * @param represents the represents.
@@ -72,8 +70,9 @@ public class ExtrudedFaceDraw extends Draw {
 
   @Override
   public void draw(GL2 gl) {
-    
+
     double t = (Double) face.getValue("Thickness") * 20;
+
     IPoint3d aux = verticesList.get(0).getCoords();
     final IPoint3d p1 = new IPoint3d(aux.getX(), aux.getY(), aux.getZ() + t / 2.0);
     aux = verticesList.get(1).getCoords();
@@ -102,7 +101,7 @@ public class ExtrudedFaceDraw extends Draw {
     gl.glColor3f(colors[0], colors[1], colors[2]);
 
     double[] normal = new double[3];
-    // Front
+    // Frente
     normal = ComputationalGeometry.crossProductSpaceNormalized(p4, p1, p2);
     gl.glNormal3d(normal[0], normal[1], normal[2]);
     gl.glTexCoord2f(0.0f, 0.0f);
@@ -114,7 +113,7 @@ public class ExtrudedFaceDraw extends Draw {
     gl.glTexCoord2f(0.0f, 1.0f);
     gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
 
-    // Back
+    // Costas
     normal = ComputationalGeometry.crossProductSpaceNormalized(p14, p11, p12);
     gl.glNormal3d(normal[0], normal[1], normal[2]);
     gl.glTexCoord2f(0.0f, 0.0f);
@@ -126,7 +125,7 @@ public class ExtrudedFaceDraw extends Draw {
     gl.glTexCoord2f(0.0f, 1.0f);
     gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
 
-    // Below
+    // Fundo
     normal = ComputationalGeometry.crossProductSpaceNormalized(p11, p1, p2);
     gl.glNormal3d(normal[0], normal[1], normal[2]);
     gl.glTexCoord2f(0.0f, 0.0f);
@@ -138,7 +137,7 @@ public class ExtrudedFaceDraw extends Draw {
     gl.glTexCoord2f(0.0f, 1.0f);
     gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
 
-    // Top
+    // Topo
     normal = ComputationalGeometry.crossProductSpaceNormalized(p14, p4, p3);
     gl.glNormal3d(normal[0], normal[1], normal[2]);
     gl.glTexCoord2f(0.0f, 0.0f);
@@ -259,7 +258,6 @@ public class ExtrudedFaceDraw extends Draw {
 
   /**
    * Returns the draw bounds in device units.
-   * 
    * @return the draw bounds
    */
   public Rectangle getBounds() {
@@ -296,7 +294,6 @@ public class ExtrudedFaceDraw extends Draw {
 
   /**
    * Return the LinkedList.
-   * 
    * @return the verticesList the LinkedList.
    */
   public LinkedList<Vertex> getVerticesList() {
@@ -305,7 +302,6 @@ public class ExtrudedFaceDraw extends Draw {
 
   /**
    * Set the LinkedList to verticesList.
-   * 
    * @param verticesList the verticesList to set
    */
   public void setVerticesList(LinkedList<Vertex> verticesList) {
@@ -314,7 +310,6 @@ public class ExtrudedFaceDraw extends Draw {
 
   /**
    * Return the double[].
-   * 
    * @return the normal the double[].
    */
   public double[] getNormal() {
@@ -323,7 +318,6 @@ public class ExtrudedFaceDraw extends Draw {
 
   /**
    * Set the double[] to normal.
-   * 
    * @param normal the normal to set
    */
   public void setNormal(double[] normal) {

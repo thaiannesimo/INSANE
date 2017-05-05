@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.parser.transcriptor.modeldata;
 
 /**
  * A class that represents the data model of ANSYS.
- * 
  * @author Igor Silva & Samuel Penna
  * @since 14/12/2011
  */
@@ -48,63 +47,59 @@ public class TranscriptionModel {
 
   /**
    * The constructor of this class.
-   * 
-   * @param nos nodes
-   * @param materiais materials
-   * @param secoes sections
-   * @param elementos elements
-   * @param elementosTipos element types
+   * @param nodes nodes
+   * @param materials materials
+   * @param sections sections
+   * @param elements elements
+   * @param elementTypes element types
    * @param classe class
-   * @param problema problem
-   * @param analise analysis
+   * @param problem problem
+   * @param analysis analysis
    * @param car load.
    */
-  public TranscriptionModel(NodeTranscription[] nos, MaterialTranscription[] materiais, SectionTranscription[] secoes,
-      ElementTranscription[] elementos, ElementTypeTranscription[] elementosTipos, String classe, String problema,
-      String analise, LoadingTranscription[] car) {
-    this.nodes = nos;
-    this.materials = materiais;
-    this.sections = secoes;
-    this.elements = elementos;
-    this.elementsTypes = elementosTipos;
+  public TranscriptionModel(NodeTranscription[] nodes, MaterialTranscription[] materials, SectionTranscription[] sections, ElementTranscription[] elements, ElementTypeTranscription[] elementTypes,
+      String classe, String problem, String analysis, LoadingTranscription[] car) {
+    this.nodes = nodes;
+    this.materials = materials;
+    this.sections = sections;
+    this.elements = elements;
+    this.elementsTypes = elementTypes;
     this.classC = classe;
-    this.problemP = problema;
-    this.analysis = analise;
+    this.problemP = problem;
+    this.analysis = analysis;
     this.car = car;
   }
 
   /**
    * The constructor of this class.
-   * 
    * @param nN num nodes
    * @param nM num materials
    * @param nS num sections
    * @param nE n um elements
    * @param nC num
    * @param classe class
-   * @param problema problem
-   * @param analise analysis
+   * @param problem problem
+   * @param analysis analysis
    */
-  public TranscriptionModel(int nN, int nM, int nS, int nE, int nC, String classe, String problema, String analise) {
+  public TranscriptionModel(int nN, int nM, int nS, int nE, int nC, String classe, String problem, String analysis) {
     this.nodes = new NodeTranscription[nN];
     this.materials = new MaterialTranscription[nM];
     this.sections = new SectionTranscription[nS];
     this.elements = new ElementTranscription[nE];
     this.car = new LoadingTranscription[nC];
     this.classC = classe;
-    this.problemP = problema;
-    this.analysis = analise;
+    this.problemP = problem;
+    this.analysis = analysis;
   }
 
   /**
    * The constructor of this class.
-   * 
-   * @param classe calss
-   * @param problema problem
+   * @param classe class
+   * @param problem problem
    */
-  public TranscriptionModel(String classe, String problema) {
+  public TranscriptionModel(String classe, String problem) {
     this.classC = classe;
-    this.problemP = problema;
+    this.problemP = problem;
   }
 
   /**
@@ -115,6 +110,7 @@ public class TranscriptionModel {
   }
 
   /**
+   * getNode method.
    * @param id id
    * @return node
    */
@@ -128,6 +124,7 @@ public class TranscriptionModel {
   }
 
   /**
+   * getMaterial method.
    * @param id id
    * @return material
    */
@@ -141,6 +138,7 @@ public class TranscriptionModel {
   }
 
   /**
+   * getElement method.
    * @param id id
    * @return element
    */
@@ -154,6 +152,7 @@ public class TranscriptionModel {
   }
 
   /**
+   * getElementType method.
    * @param id id
    * @return element
    */
@@ -167,8 +166,9 @@ public class TranscriptionModel {
   }
 
   /**
+   * getSection method.
    * @param id id
-   * @return sectioons
+   * @return sections
    */
   public SectionTranscription getSection(String id) {
     for (int i = 0; i < sections.length; i++) {
@@ -180,6 +180,7 @@ public class TranscriptionModel {
   }
 
   /**
+   * getEnrichment method.
    * @param id id
    * @return enrichement
    */
@@ -196,6 +197,15 @@ public class TranscriptionModel {
   }
 
   /**
+   * Return the EnrichedTranscription[].
+   * @return the enrichment the EnrichedTranscription[].
+   */
+  public EnrichedTranscription[] getEnrichment() {
+    return enrichment;
+  }
+
+  /**
+   * setNode method.
    * @param p position
    * @param n node
    */
@@ -206,6 +216,7 @@ public class TranscriptionModel {
   }
 
   /**
+   * setMaterial method.
    * @param p position
    * @param m material
    */
@@ -216,6 +227,7 @@ public class TranscriptionModel {
   }
 
   /**
+   * setSection method.
    * @param p position
    * @param s sections
    */
@@ -226,6 +238,7 @@ public class TranscriptionModel {
   }
 
   /**
+   * setElement method.
    * @param p position
    * @param el element
    */
@@ -236,6 +249,7 @@ public class TranscriptionModel {
   }
 
   /**
+   * setLoading method.
    * @param p positions
    * @param c loading
    */
@@ -247,7 +261,6 @@ public class TranscriptionModel {
 
   /**
    * Return the NodeTranscription[].
-   * 
    * @return the nodes the NodeTranscription[].
    */
   public NodeTranscription[] getNodes() {
@@ -256,7 +269,6 @@ public class TranscriptionModel {
 
   /**
    * Set the NodeTranscription[] to nodes.
-   * 
    * @param nodes the nodes to set
    */
   public void setNodes(NodeTranscription[] nodes) {
@@ -265,7 +277,6 @@ public class TranscriptionModel {
 
   /**
    * Return the MaterialTranscription[].
-   * 
    * @return the materials the MaterialTranscription[].
    */
   public MaterialTranscription[] getMaterials() {
@@ -274,7 +285,6 @@ public class TranscriptionModel {
 
   /**
    * Set the MaterialTranscription[] to materials.
-   * 
    * @param materials the materials to set
    */
   public void setMaterials(MaterialTranscription[] materials) {
@@ -283,7 +293,6 @@ public class TranscriptionModel {
 
   /**
    * Return the SectionTranscription[].
-   * 
    * @return the sections the SectionTranscription[].
    */
   public SectionTranscription[] getSections() {
@@ -292,7 +301,6 @@ public class TranscriptionModel {
 
   /**
    * Set the SectionTranscription[] to sections.
-   * 
    * @param sections the sections to set
    */
   public void setSections(SectionTranscription[] sections) {
@@ -301,7 +309,6 @@ public class TranscriptionModel {
 
   /**
    * Return the ElementTranscription[].
-   * 
    * @return the elements the ElementTranscription[].
    */
   public ElementTranscription[] getElements() {
@@ -310,7 +317,6 @@ public class TranscriptionModel {
 
   /**
    * Set the ElementTranscription[] to elements.
-   * 
    * @param elements the elements to set
    */
   public void setElements(ElementTranscription[] elements) {
@@ -319,7 +325,6 @@ public class TranscriptionModel {
 
   /**
    * Return the ElementTypeTranscription[].
-   * 
    * @return the elementsTypes the ElementTypeTranscription[].
    */
   public ElementTypeTranscription[] getElementsTypes() {
@@ -328,7 +333,6 @@ public class TranscriptionModel {
 
   /**
    * Set the ElementTypeTranscription[] to elementsTypes.
-   * 
    * @param elementsTypes the elementsTypes to set
    */
   public void setElementsTypes(ElementTypeTranscription[] elementsTypes) {
@@ -336,17 +340,7 @@ public class TranscriptionModel {
   }
 
   /**
-   * Return the EnrichedTranscription[].
-   * 
-   * @return the enrichment the EnrichedTranscription[].
-   */
-  public EnrichedTranscription[] getEnrichment() {
-    return enrichment;
-  }
-
-  /**
    * Set the EnrichedTranscription[] to enrichment.
-   * 
    * @param enrichment the enrichment to set
    */
   public void setEnrichment(EnrichedTranscription[] enrichment) {
@@ -355,7 +349,6 @@ public class TranscriptionModel {
 
   /**
    * Return the String.
-   * 
    * @return the classC the String.
    */
   public String getClassC() {
@@ -364,7 +357,6 @@ public class TranscriptionModel {
 
   /**
    * Set the String to classC.
-   * 
    * @param classC the classC to set
    */
   public void setClassC(String classC) {
@@ -373,7 +365,6 @@ public class TranscriptionModel {
 
   /**
    * Return the String.
-   * 
    * @return the problemP the String.
    */
   public String getProblemP() {
@@ -382,7 +373,6 @@ public class TranscriptionModel {
 
   /**
    * Set the String to problemP.
-   * 
    * @param problemP the problemP to set
    */
   public void setProblemP(String problemP) {
@@ -391,7 +381,6 @@ public class TranscriptionModel {
 
   /**
    * Return the String.
-   * 
    * @return the analysis the String.
    */
   public String getAnalysis() {
@@ -400,7 +389,6 @@ public class TranscriptionModel {
 
   /**
    * Set the String to analysis.
-   * 
    * @param analysis the analysis to set
    */
   public void setAnalysis(String analysis) {
@@ -409,7 +397,6 @@ public class TranscriptionModel {
 
   /**
    * Return the LoadingTranscription[].
-   * 
    * @return the car the LoadingTranscription[].
    */
   public LoadingTranscription[] getCar() {
@@ -418,7 +405,6 @@ public class TranscriptionModel {
 
   /**
    * Set the LoadingTranscription[] to car.
-   * 
    * @param car the car to set
    */
   public void setCar(LoadingTranscription[] car) {

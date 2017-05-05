@@ -1,5 +1,5 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
+ * INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -56,7 +56,6 @@ public abstract class LoadDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
@@ -109,14 +108,12 @@ public abstract class LoadDraw extends Draw {
         p2 = rotate(p2);
         p2 = translateBack(p2);
 
-        IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY() - delta / 10,
-            this.getVo().getZ());
+        IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY() - delta / 10, this.getVo().getZ());
         p3 = translate(p3);
         p3 = rotate(p3);
         p3 = translateBack(p3);
 
-        IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY() + delta / 10,
-            this.getVo().getZ());
+        IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY() + delta / 10, this.getVo().getZ());
         p4 = translate(p4);
         p4 = rotate(p4);
         p4 = translateBack(p4);
@@ -142,14 +139,12 @@ public abstract class LoadDraw extends Draw {
         p2 = rotate(p2);
         p2 = translateBack(p2);
 
-        IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY() - delta / 10,
-            this.getVo().getZ());
+        IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY() - delta / 10, this.getVo().getZ());
         p3 = translate(p3);
         p3 = rotate(p3);
         p3 = translateBack(p3);
 
-        IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY() + delta / 10,
-            this.getVo().getZ());
+        IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY() + delta / 10, this.getVo().getZ());
         p4 = translate(p4);
         p4 = rotate(p4);
         p4 = translateBack(p4);
@@ -183,7 +178,6 @@ public abstract class LoadDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param m the Matrix m
@@ -236,14 +230,12 @@ public abstract class LoadDraw extends Draw {
         p2 = rotate(p2);
         p2 = translateBack(p2);
 
-        IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() - delta / 3,
-            this.getVo().getZ());
+        IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() - delta / 3, this.getVo().getZ());
         p3 = translate(p3);
         p3 = rotate(p3);
         p3 = translateBack(p3);
 
-        IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() - delta / 3,
-            this.getVo().getZ());
+        IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() - delta / 3, this.getVo().getZ());
         p4 = translate(p4);
         p4 = rotate(p4);
         p4 = translateBack(p4);
@@ -269,14 +261,12 @@ public abstract class LoadDraw extends Draw {
         p2 = rotate(p2);
         p2 = translateBack(p2);
 
-        IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() + delta / 3,
-            this.getVo().getZ());
+        IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() + delta / 3, this.getVo().getZ());
         p3 = translate(p3);
         p3 = rotate(p3);
         p3 = translateBack(p3);
 
-        IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() + delta / 3,
-            this.getVo().getZ());
+        IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() + delta / 3, this.getVo().getZ());
         p4 = translate(p4);
         p4 = rotate(p4);
         p4 = translateBack(p4);
@@ -309,7 +299,6 @@ public abstract class LoadDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param m the Matrix m
@@ -362,14 +351,12 @@ public abstract class LoadDraw extends Draw {
         p2 = rotate(p2);
         p2 = translateBack(p2);
 
-        IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(),
-            this.getVo().getZ() - delta / 3);
+        IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(), this.getVo().getZ() - delta / 3);
         p3 = translate(p3);
         p3 = rotate(p3);
         p3 = translateBack(p3);
 
-        IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(),
-            this.getVo().getZ() - delta / 3);
+        IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(), this.getVo().getZ() - delta / 3);
         p4 = translate(p4);
         p4 = rotate(p4);
         p4 = translateBack(p4);
@@ -394,14 +381,12 @@ public abstract class LoadDraw extends Draw {
         p2 = rotate(p2);
         p2 = translateBack(p2);
 
-        IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(),
-            this.getVo().getZ() + delta / 3);
+        IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(), this.getVo().getZ() + delta / 3);
         p3 = translate(p3);
         p3 = rotate(p3);
         p3 = translateBack(p3);
 
-        IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(),
-            this.getVo().getZ() + delta / 3);
+        IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(), this.getVo().getZ() + delta / 3);
         p4 = translate(p4);
         p4 = rotate(p4);
         p4 = translateBack(p4);
@@ -435,7 +420,6 @@ public abstract class LoadDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param m the Matrix m
@@ -487,14 +471,12 @@ public abstract class LoadDraw extends Draw {
         p2 = rotate(p2);
         p2 = translateBack(p2);
 
-        IPoint3d p3 = new IPoint3d(this.getVo().getX() + 5 * delta / 3, this.getVo().getY() - delta / 10,
-            this.getVo().getZ());
+        IPoint3d p3 = new IPoint3d(this.getVo().getX() + 5 * delta / 3, this.getVo().getY() - delta / 10, this.getVo().getZ());
         p3 = translate(p3);
         p3 = rotate(p3);
         p3 = translateBack(p3);
 
-        IPoint3d p4 = new IPoint3d(this.getVo().getX() + 5 * delta / 3, this.getVo().getY() + delta / 10,
-            this.getVo().getZ());
+        IPoint3d p4 = new IPoint3d(this.getVo().getX() + 5 * delta / 3, this.getVo().getY() + delta / 10, this.getVo().getZ());
         p4 = translate(p4);
         p4 = rotate(p4);
         p4 = translateBack(p4);
@@ -504,14 +486,12 @@ public abstract class LoadDraw extends Draw {
         p5 = rotate(p5);
         p5 = translateBack(p5);
 
-        IPoint3d p6 = new IPoint3d(this.getVo().getX() + 4 * delta / 3, this.getVo().getY() - delta / 10,
-            this.getVo().getZ());
+        IPoint3d p6 = new IPoint3d(this.getVo().getX() + 4 * delta / 3, this.getVo().getY() - delta / 10, this.getVo().getZ());
         p6 = translate(p6);
         p6 = rotate(p6);
         p6 = translateBack(p6);
 
-        IPoint3d p7 = new IPoint3d(this.getVo().getX() + 4 * delta / 3, this.getVo().getY() + delta / 10,
-            this.getVo().getZ());
+        IPoint3d p7 = new IPoint3d(this.getVo().getX() + 4 * delta / 3, this.getVo().getY() + delta / 10, this.getVo().getZ());
         p7 = translate(p7);
         p7 = rotate(p7);
         p7 = translateBack(p7);
@@ -540,14 +520,12 @@ public abstract class LoadDraw extends Draw {
         p2 = rotate(p2);
         p2 = translateBack(p2);
 
-        IPoint3d p3 = new IPoint3d(this.getVo().getX() - 5 * delta / 3, this.getVo().getY() - delta / 10,
-            this.getVo().getZ());
+        IPoint3d p3 = new IPoint3d(this.getVo().getX() - 5 * delta / 3, this.getVo().getY() - delta / 10, this.getVo().getZ());
         p3 = translate(p3);
         p3 = rotate(p3);
         p3 = translateBack(p3);
 
-        IPoint3d p4 = new IPoint3d(this.getVo().getX() - 5 * delta / 3, this.getVo().getY() + delta / 10,
-            this.getVo().getZ());
+        IPoint3d p4 = new IPoint3d(this.getVo().getX() - 5 * delta / 3, this.getVo().getY() + delta / 10, this.getVo().getZ());
         p4 = translate(p4);
         p4 = rotate(p4);
         p4 = translateBack(p4);
@@ -557,14 +535,12 @@ public abstract class LoadDraw extends Draw {
         p5 = rotate(p5);
         p5 = translateBack(p5);
 
-        IPoint3d p6 = new IPoint3d(this.getVo().getX() - 4 * delta / 3, this.getVo().getY() - delta / 10,
-            this.getVo().getZ());
+        IPoint3d p6 = new IPoint3d(this.getVo().getX() - 4 * delta / 3, this.getVo().getY() - delta / 10, this.getVo().getZ());
         p6 = translate(p6);
         p6 = rotate(p6);
         p6 = translateBack(p6);
 
-        IPoint3d p7 = new IPoint3d(this.getVo().getX() - 4 * delta / 3, this.getVo().getY() + delta / 10,
-            this.getVo().getZ());
+        IPoint3d p7 = new IPoint3d(this.getVo().getX() - 4 * delta / 3, this.getVo().getY() + delta / 10, this.getVo().getZ());
         p7 = translate(p7);
         p7 = rotate(p7);
         p7 = translateBack(p7);
@@ -602,7 +578,6 @@ public abstract class LoadDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param m the Matrix m
@@ -654,14 +629,12 @@ public abstract class LoadDraw extends Draw {
         p2 = rotate(p2);
         p2 = translateBack(p2);
 
-        IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() + 5 * delta / 3,
-            this.getVo().getZ());
+        IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() + 5 * delta / 3, this.getVo().getZ());
         p3 = translate(p3);
         p3 = rotate(p3);
         p3 = translateBack(p3);
 
-        IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() + 5 * delta / 3,
-            this.getVo().getZ());
+        IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() + 5 * delta / 3, this.getVo().getZ());
         p4 = translate(p4);
         p4 = rotate(p4);
         p4 = translateBack(p4);
@@ -671,14 +644,12 @@ public abstract class LoadDraw extends Draw {
         p5 = rotate(p5);
         p5 = translateBack(p5);
 
-        IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() + 4 * delta / 3,
-            this.getVo().getZ());
+        IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() + 4 * delta / 3, this.getVo().getZ());
         p6 = translate(p6);
         p6 = rotate(p6);
         p6 = translateBack(p6);
 
-        IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() + 4 * delta / 3,
-            this.getVo().getZ());
+        IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() + 4 * delta / 3, this.getVo().getZ());
         p7 = translate(p7);
         p7 = rotate(p7);
         p7 = translateBack(p7);
@@ -708,14 +679,12 @@ public abstract class LoadDraw extends Draw {
         p2 = rotate(p2);
         p2 = translateBack(p2);
 
-        IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() - 5 * delta / 3,
-            this.getVo().getZ());
+        IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() - 5 * delta / 3, this.getVo().getZ());
         p3 = translate(p3);
         p3 = rotate(p3);
         p3 = translateBack(p3);
 
-        IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() - 5 * delta / 3,
-            this.getVo().getZ());
+        IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() - 5 * delta / 3, this.getVo().getZ());
         p4 = translate(p4);
         p4 = rotate(p4);
         p4 = translateBack(p4);
@@ -725,14 +694,12 @@ public abstract class LoadDraw extends Draw {
         p5 = rotate(p5);
         p5 = translateBack(p5);
 
-        IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() - 4 * delta / 3,
-            this.getVo().getZ());
+        IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() - 4 * delta / 3, this.getVo().getZ());
         p6 = translate(p6);
         p6 = rotate(p6);
         p6 = translateBack(p6);
 
-        IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() - 4 * delta / 3,
-            this.getVo().getZ());
+        IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() - 4 * delta / 3, this.getVo().getZ());
         p7 = translate(p7);
         p7 = rotate(p7);
         p7 = translateBack(p7);
@@ -771,7 +738,6 @@ public abstract class LoadDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param m the Matrix m
@@ -823,14 +789,12 @@ public abstract class LoadDraw extends Draw {
         p2 = rotate(p2);
         p2 = translateBack(p2);
 
-        IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() + 5 * delta / 3,
-            this.getVo().getZ());
+        IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() + 5 * delta / 3, this.getVo().getZ());
         p3 = translate(p3);
         p3 = rotate(p3);
         p3 = translateBack(p3);
 
-        IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() + 5 * delta / 3,
-            this.getVo().getZ());
+        IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() + 5 * delta / 3, this.getVo().getZ());
         p4 = translate(p4);
         p4 = rotate(p4);
         p4 = translateBack(p4);
@@ -840,14 +804,12 @@ public abstract class LoadDraw extends Draw {
         p5 = rotate(p5);
         p5 = translateBack(p5);
 
-        IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() + 4 * delta / 3,
-            this.getVo().getZ());
+        IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() + 4 * delta / 3, this.getVo().getZ());
         p6 = translate(p6);
         p6 = rotate(p6);
         p6 = translateBack(p6);
 
-        IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() + 4 * delta / 3,
-            this.getVo().getZ());
+        IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() + 4 * delta / 3, this.getVo().getZ());
         p7 = translate(p7);
         p7 = rotate(p7);
         p7 = translateBack(p7);
@@ -877,14 +839,12 @@ public abstract class LoadDraw extends Draw {
         p2 = rotate(p2);
         p2 = translateBack(p2);
 
-        IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() - 5 * delta / 3,
-            this.getVo().getZ());
+        IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() - 5 * delta / 3, this.getVo().getZ());
         p3 = translate(p3);
         p3 = rotate(p3);
         p3 = translateBack(p3);
 
-        IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() - 5 * delta / 3,
-            this.getVo().getZ());
+        IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() - 5 * delta / 3, this.getVo().getZ());
         p4 = translate(p4);
         p4 = rotate(p4);
         p4 = translateBack(p4);
@@ -894,14 +854,12 @@ public abstract class LoadDraw extends Draw {
         p5 = rotate(p5);
         p5 = translateBack(p5);
 
-        IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() - 4 * delta / 3,
-            this.getVo().getZ());
+        IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() - 4 * delta / 3, this.getVo().getZ());
         p6 = translate(p6);
         p6 = rotate(p6);
         p6 = translateBack(p6);
 
-        IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() - 4 * delta / 3,
-            this.getVo().getZ());
+        IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() - 4 * delta / 3, this.getVo().getZ());
         p7 = translate(p7);
         p7 = rotate(p7);
         p7 = translateBack(p7);
@@ -940,7 +898,6 @@ public abstract class LoadDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param m the Matrix m
@@ -992,14 +949,12 @@ public abstract class LoadDraw extends Draw {
         p2 = rotate(p2);
         p2 = translateBack(p2);
 
-        IPoint3d p3 = new IPoint3d(this.getVo().getX() + 5 * delta / 3, this.getVo().getY() - delta / 10,
-            this.getVo().getZ());
+        IPoint3d p3 = new IPoint3d(this.getVo().getX() + 5 * delta / 3, this.getVo().getY() - delta / 10, this.getVo().getZ());
         p3 = translate(p3);
         p3 = rotate(p3);
         p3 = translateBack(p3);
 
-        IPoint3d p4 = new IPoint3d(this.getVo().getX() + 5 * delta / 3, this.getVo().getY() + delta / 10,
-            this.getVo().getZ());
+        IPoint3d p4 = new IPoint3d(this.getVo().getX() + 5 * delta / 3, this.getVo().getY() + delta / 10, this.getVo().getZ());
         p4 = translate(p4);
         p4 = rotate(p4);
         p4 = translateBack(p4);
@@ -1009,14 +964,12 @@ public abstract class LoadDraw extends Draw {
         p5 = rotate(p5);
         p5 = translateBack(p5);
 
-        IPoint3d p6 = new IPoint3d(this.getVo().getX() + 4 * delta / 3, this.getVo().getY() - delta / 10,
-            this.getVo().getZ());
+        IPoint3d p6 = new IPoint3d(this.getVo().getX() + 4 * delta / 3, this.getVo().getY() - delta / 10, this.getVo().getZ());
         p6 = translate(p6);
         p6 = rotate(p6);
         p6 = translateBack(p6);
 
-        IPoint3d p7 = new IPoint3d(this.getVo().getX() + 4 * delta / 3, this.getVo().getY() + delta / 10,
-            this.getVo().getZ());
+        IPoint3d p7 = new IPoint3d(this.getVo().getX() + 4 * delta / 3, this.getVo().getY() + delta / 10, this.getVo().getZ());
         p7 = translate(p7);
         p7 = rotate(p7);
         p7 = translateBack(p7);
@@ -1045,14 +998,12 @@ public abstract class LoadDraw extends Draw {
         p2 = rotate(p2);
         p2 = translateBack(p2);
 
-        IPoint3d p3 = new IPoint3d(this.getVo().getX() - 5 * delta / 3, this.getVo().getY() - delta / 10,
-            this.getVo().getZ());
+        IPoint3d p3 = new IPoint3d(this.getVo().getX() - 5 * delta / 3, this.getVo().getY() - delta / 10, this.getVo().getZ());
         p3 = translate(p3);
         p3 = rotate(p3);
         p3 = translateBack(p3);
 
-        IPoint3d p4 = new IPoint3d(this.getVo().getX() - 5 * delta / 3, this.getVo().getY() + delta / 10,
-            this.getVo().getZ());
+        IPoint3d p4 = new IPoint3d(this.getVo().getX() - 5 * delta / 3, this.getVo().getY() + delta / 10, this.getVo().getZ());
         p4 = translate(p4);
         p4 = rotate(p4);
         p4 = translateBack(p4);
@@ -1062,14 +1013,12 @@ public abstract class LoadDraw extends Draw {
         p5 = rotate(p5);
         p5 = translateBack(p5);
 
-        IPoint3d p6 = new IPoint3d(this.getVo().getX() - 4 * delta / 3, this.getVo().getY() - delta / 10,
-            this.getVo().getZ());
+        IPoint3d p6 = new IPoint3d(this.getVo().getX() - 4 * delta / 3, this.getVo().getY() - delta / 10, this.getVo().getZ());
         p6 = translate(p6);
         p6 = rotate(p6);
         p6 = translateBack(p6);
 
-        IPoint3d p7 = new IPoint3d(this.getVo().getX() - 4 * delta / 3, this.getVo().getY() + delta / 10,
-            this.getVo().getZ());
+        IPoint3d p7 = new IPoint3d(this.getVo().getX() - 4 * delta / 3, this.getVo().getY() + delta / 10, this.getVo().getZ());
         p7 = translate(p7);
         p7 = rotate(p7);
         p7 = translateBack(p7);
@@ -1107,7 +1056,6 @@ public abstract class LoadDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param m the Matrix m
@@ -1159,14 +1107,12 @@ public abstract class LoadDraw extends Draw {
         p2 = rotate(p2);
         p2 = translateBack(p2);
 
-        IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(),
-            this.getVo().getZ() + 5 * delta / 3);
+        IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(), this.getVo().getZ() + 5 * delta / 3);
         p3 = translate(p3);
         p3 = rotate(p3);
         p3 = translateBack(p3);
 
-        IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(),
-            this.getVo().getZ() + 5 * delta / 3);
+        IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(), this.getVo().getZ() + 5 * delta / 3);
         p4 = translate(p4);
         p4 = rotate(p4);
         p4 = translateBack(p4);
@@ -1176,14 +1122,12 @@ public abstract class LoadDraw extends Draw {
         p5 = rotate(p5);
         p5 = translateBack(p5);
 
-        IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(),
-            this.getVo().getZ() + 4 * delta / 3);
+        IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(), this.getVo().getZ() + 4 * delta / 3);
         p6 = translate(p6);
         p6 = rotate(p6);
         p6 = translateBack(p6);
 
-        IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(),
-            this.getVo().getZ() + 4 * delta / 3);
+        IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(), this.getVo().getZ() + 4 * delta / 3);
         p7 = translate(p7);
         p7 = rotate(p7);
         p7 = translateBack(p7);
@@ -1212,14 +1156,12 @@ public abstract class LoadDraw extends Draw {
         p2 = rotate(p2);
         p2 = translateBack(p2);
 
-        IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(),
-            this.getVo().getZ() - 5 * delta / 3);
+        IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(), this.getVo().getZ() - 5 * delta / 3);
         p3 = translate(p3);
         p3 = rotate(p3);
         p3 = translateBack(p3);
 
-        IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(),
-            this.getVo().getZ() - 5 * delta / 3);
+        IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(), this.getVo().getZ() - 5 * delta / 3);
         p4 = translate(p4);
         p4 = rotate(p4);
         p4 = translateBack(p4);
@@ -1229,14 +1171,12 @@ public abstract class LoadDraw extends Draw {
         p5 = rotate(p5);
         p5 = translateBack(p5);
 
-        IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(),
-            this.getVo().getZ() - 4 * delta / 3);
+        IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(), this.getVo().getZ() - 4 * delta / 3);
         p6 = translate(p6);
         p6 = rotate(p6);
         p6 = translateBack(p6);
 
-        IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(),
-            this.getVo().getZ() - 4 * delta / 3);
+        IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(), this.getVo().getZ() - 4 * delta / 3);
         p7 = translate(p7);
         p7 = rotate(p7);
         p7 = translateBack(p7);
@@ -1316,6 +1256,7 @@ public abstract class LoadDraw extends Draw {
 
       // Draw Arrows
       double delta = this.getDelta();
+
       IPoint3d p1 = new IPoint3d(this.getVo().getX() + delta, this.getVo().getY(), this.getVo().getZ());
       p1 = translate(p1);
       p1 = rotate(p1);
@@ -1326,14 +1267,12 @@ public abstract class LoadDraw extends Draw {
       p2 = rotate(p2);
       p2 = translateBack(p2);
 
-      IPoint3d p3 = new IPoint3d(this.getVo().getX() + 2 * delta / 3, this.getVo().getY() + delta / 10,
-          this.getVo().getZ());
+      IPoint3d p3 = new IPoint3d(this.getVo().getX() + 2 * delta / 3, this.getVo().getY() + delta / 10, this.getVo().getZ());
       p3 = translate(p3);
       p3 = rotate(p3);
       p3 = translateBack(p3);
 
-      IPoint3d p4 = new IPoint3d(this.getVo().getX() + 2 * delta / 3, this.getVo().getY() - delta / 10,
-          this.getVo().getZ());
+      IPoint3d p4 = new IPoint3d(this.getVo().getX() + 2 * delta / 3, this.getVo().getY() - delta / 10, this.getVo().getZ());
       p4 = translate(p4);
       p4 = rotate(p4);
       p4 = translateBack(p4);
@@ -1366,7 +1305,6 @@ public abstract class LoadDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param m the Matrix m
@@ -1407,6 +1345,7 @@ public abstract class LoadDraw extends Draw {
 
       // Draw Arrows
       double delta = this.getDelta();
+      
       IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta, this.getVo().getZ());
       p1 = translate(p1);
       p1 = rotate(p1);
@@ -1417,14 +1356,12 @@ public abstract class LoadDraw extends Draw {
       p2 = rotate(p2);
       p2 = translateBack(p2);
 
-      IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() + 2 * delta / 3,
-          this.getVo().getZ());
+      IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() + 2 * delta / 3, this.getVo().getZ());
       p3 = translate(p3);
       p3 = rotate(p3);
       p3 = translateBack(p3);
 
-      IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() + 2 * delta / 3,
-          this.getVo().getZ());
+      IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() + 2 * delta / 3, this.getVo().getZ());
       p4 = translate(p4);
       p4 = rotate(p4);
       p4 = translateBack(p4);
@@ -1457,7 +1394,6 @@ public abstract class LoadDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param m the Matrix m
@@ -1498,6 +1434,7 @@ public abstract class LoadDraw extends Draw {
 
       // Draw Arrows
       double delta = this.getDelta();
+      
       IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() + delta);
       p1 = translate(p1);
       p1 = rotate(p1);
@@ -1508,14 +1445,12 @@ public abstract class LoadDraw extends Draw {
       p2 = rotate(p2);
       p2 = translateBack(p2);
 
-      IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(),
-          this.getVo().getZ() + 2 * delta / 3);
+      IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(), this.getVo().getZ() + 2 * delta / 3);
       p3 = translate(p3);
       p3 = rotate(p3);
       p3 = translateBack(p3);
 
-      IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(),
-          this.getVo().getZ() + 2 * delta / 3);
+      IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(), this.getVo().getZ() + 2 * delta / 3);
       p4 = translate(p4);
       p4 = rotate(p4);
       p4 = translateBack(p4);
@@ -1542,18 +1477,20 @@ public abstract class LoadDraw extends Draw {
   }
 
   /**
-   * Gets Intensity = 0.
+   * Returns intensity.
    * @return 0
    */
   protected float getIntensity() {
+
     return 0;
   }
 
   /**
-   * Returns blend = false. 
+   * Returns if is blend.
    * @return false
    */
   private static boolean isBlend() {
+
     return false;
   }
 
@@ -1580,19 +1517,16 @@ public abstract class LoadDraw extends Draw {
 
   @Override
   public Point getLocation() {
-
     return null;
   }
 
   @Override
   public Shape getRotatedBounds() {
-
     return null;
   }
 
   @Override
   public void setLocation(Point loc) {
-
   }
 
   /**
@@ -1613,7 +1547,6 @@ public abstract class LoadDraw extends Draw {
 
   /**
    * Translates.
-   * 
    * @param p p
    * @return translated point
    */
@@ -1624,7 +1557,6 @@ public abstract class LoadDraw extends Draw {
 
   /**
    * Transforms a point from global to local coordinate system.
-   * 
    * @param point A point in global coordinate system
    * @return The point in global coordinate system.
    */
@@ -1641,7 +1573,6 @@ public abstract class LoadDraw extends Draw {
 
   /**
    * Translates back.
-   * 
    * @param p p
    * @return back translated point
    */
@@ -1651,7 +1582,7 @@ public abstract class LoadDraw extends Draw {
   }
 
   /**
-   * Returns the m.
+   * Returns the m matrix.
    * @return the m
    */
   public IMatrix getM() {
@@ -1659,7 +1590,7 @@ public abstract class LoadDraw extends Draw {
   }
 
   /**
-   * Sets the m.
+   * Sets the m matrix.
    * @param m the m to set
    */
   public void setM(IMatrix m) {

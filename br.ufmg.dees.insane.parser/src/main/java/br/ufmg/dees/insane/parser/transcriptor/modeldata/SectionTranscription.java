@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.parser.transcriptor.modeldata;
 
 /**
  * A class that represents the section in the model of ANSYS.
- * 
  * @author Igor Silva & Samuel Penna
  * @since 14/12/2011
  */
@@ -47,7 +46,6 @@ public class SectionTranscription {
 
   /**
    * The constructor of this class.
-   * 
    * @param a area
    * @param ix inertia x
    * @param iy inertia y
@@ -58,8 +56,7 @@ public class SectionTranscription {
    * @param classe class
    * @param mat material
    */
-  public SectionTranscription(double a, double ix, double iy, double iz, String id, double h, double t, String classe,
-      MaterialTranscription mat) {
+  public SectionTranscription(double a, double ix, double iy, double iz, String id, double h, double t, String classe, MaterialTranscription mat) {
     super();
     this.a = a;
     this.ix = ix;
@@ -74,7 +71,6 @@ public class SectionTranscription {
 
   /**
    * The constructor of this class.
-   * 
    * @param id id
    * @param mat material
    */
@@ -100,7 +96,6 @@ public class SectionTranscription {
 
   /**
    * Return the double.
-   * 
    * @return the a the double.
    */
   public double getA() {
@@ -109,7 +104,6 @@ public class SectionTranscription {
 
   /**
    * Set the double to a.
-   * 
    * @param a the a to set
    */
   public void setA(double a) {
@@ -118,7 +112,6 @@ public class SectionTranscription {
 
   /**
    * Return the double.
-   * 
    * @return the ix the double.
    */
   public double getIx() {
@@ -127,7 +120,6 @@ public class SectionTranscription {
 
   /**
    * Set the double to ix.
-   * 
    * @param ix the ix to set
    */
   public void setIx(double ix) {
@@ -136,7 +128,6 @@ public class SectionTranscription {
 
   /**
    * Return the double.
-   * 
    * @return the iy the double.
    */
   public double getIy() {
@@ -145,7 +136,6 @@ public class SectionTranscription {
 
   /**
    * Set the double to iy.
-   * 
    * @param iy the iy to set
    */
   public void setIy(double iy) {
@@ -154,7 +144,6 @@ public class SectionTranscription {
 
   /**
    * Return the double.
-   * 
    * @return the iz the double.
    */
   public double getIz() {
@@ -163,7 +152,6 @@ public class SectionTranscription {
 
   /**
    * Set the double to iz.
-   * 
    * @param iz the iz to set
    */
   public void setIz(double iz) {
@@ -172,7 +160,6 @@ public class SectionTranscription {
 
   /**
    * Return the String.
-   * 
    * @return the id the String.
    */
   public String getId() {
@@ -181,7 +168,6 @@ public class SectionTranscription {
 
   /**
    * Set the String to id.
-   * 
    * @param id the id to set
    */
   public void setId(String id) {
@@ -190,7 +176,6 @@ public class SectionTranscription {
 
   /**
    * Return the double.
-   * 
    * @return the h the double.
    */
   public double getH() {
@@ -199,7 +184,6 @@ public class SectionTranscription {
 
   /**
    * Set the double to h.
-   * 
    * @param h the h to set
    */
   public void setH(double h) {
@@ -208,7 +192,6 @@ public class SectionTranscription {
 
   /**
    * Return the double.
-   * 
    * @return the t the double.
    */
   public double getT() {
@@ -217,7 +200,6 @@ public class SectionTranscription {
 
   /**
    * Set the double to t.
-   * 
    * @param t the t to set
    */
   public void setT(double t) {
@@ -226,7 +208,6 @@ public class SectionTranscription {
 
   /**
    * Return the String.
-   * 
    * @return the classe the String.
    */
   public String getClasse() {
@@ -235,7 +216,6 @@ public class SectionTranscription {
 
   /**
    * Set the String to classe.
-   * 
    * @param classe the classe to set
    */
   public void setClasse(String classe) {
@@ -244,7 +224,6 @@ public class SectionTranscription {
 
   /**
    * Return the MaterialTranscription.
-   * 
    * @return the mat the MaterialTranscription.
    */
   public MaterialTranscription getMat() {
@@ -253,7 +232,6 @@ public class SectionTranscription {
 
   /**
    * Set the MaterialTranscription to mat.
-   * 
    * @param mat the mat to set
    */
   public void setMat(MaterialTranscription mat) {

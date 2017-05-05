@@ -55,7 +55,6 @@ public class PointDraw extends Draw {
 
   /**
    * The constructor of this class.
-   * 
    * @param point the point.
    */
   public PointDraw(IPoint3d point) {
@@ -64,7 +63,6 @@ public class PointDraw extends Draw {
 
   /**
    * The constructor of this class.
-   * 
    * @param point the point.
    * @param view the view.
    * @param represents the represents.
@@ -180,7 +178,6 @@ public class PointDraw extends Draw {
 
   /**
    * Return the int.
-   * 
    * @return the size the int.
    */
   public int getSize() {
@@ -189,7 +186,6 @@ public class PointDraw extends Draw {
 
   /**
    * Set the int to size.
-   * 
    * @param size the size to set
    */
   public void setSize(int size) {
@@ -198,7 +194,6 @@ public class PointDraw extends Draw {
 
   /**
    * Return the IPoint3d.
-   * 
    * @return the point the IPoint3d.
    */
   public IPoint3d getPoint() {
@@ -207,7 +202,6 @@ public class PointDraw extends Draw {
 
   /**
    * Set the IPoint3d to point.
-   * 
    * @param point the point to set
    */
   public void setPoint(IPoint3d point) {

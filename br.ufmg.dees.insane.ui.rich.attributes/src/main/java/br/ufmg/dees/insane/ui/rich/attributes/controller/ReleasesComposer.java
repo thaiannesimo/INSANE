@@ -160,7 +160,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE DX
       if (rdxi) {
-        ReleaseDraw draw = new ReleaseDraw.Dxi(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.DxI(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         releasesDraw.add(draw);
@@ -168,7 +168,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE DY
       if (rdyi) {
-        ReleaseDraw draw = new ReleaseDraw.Dyi(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.DyI(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         releasesDraw.add(draw);
@@ -176,7 +176,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE DZ
       if (rdzi) {
-        ReleaseDraw draw = new ReleaseDraw.Dzi(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.DzI(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         draw.setAngles(combinable.getRotationAngles(matrix));
@@ -185,7 +185,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE RX
       if (rrxi) {
-        ReleaseDraw draw = new ReleaseDraw.Rxi(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.RxI(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         draw.setAngles(combinable.getRotationAngles(matrix));
@@ -194,7 +194,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE RY
       if (rryi) {
-        ReleaseDraw draw = new ReleaseDraw.Ryi(edge, this.view);
+        ReleaseDraw draw = new ReleaseDraw.RyI(edge, this.view);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         draw.setAngles(combinable.getRotationAngles(matrix));
@@ -203,7 +203,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE RZ
       if (rrzi) {
-        ReleaseDraw draw = new ReleaseDraw.Rzi(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.RzI(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         releasesDraw.add(draw);
@@ -236,7 +236,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE DX
       if (rdxf) {
-        ReleaseDraw draw = new ReleaseDraw.Dxf(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.DxF(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         releasesDraw.add(draw);
@@ -244,7 +244,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE DY
       if (rdyf) {
-        ReleaseDraw draw = new ReleaseDraw.Dyf(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.DyF(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         releasesDraw.add(draw);
@@ -252,7 +252,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE DZ
       if (rdzf) {
-        ReleaseDraw draw = new ReleaseDraw.Dzf(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.DzF(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         draw.setAngles(combinable.getRotationAngles(matrix));
@@ -261,7 +261,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE RX
       if (rrxf) {
-        ReleaseDraw draw = new ReleaseDraw.Rxf(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.RxF(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         draw.setAngles(combinable.getRotationAngles(matrix));
@@ -270,7 +270,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE RY
       if (rryf) {
-        ReleaseDraw draw = new ReleaseDraw.Ryf(edge, this.view);
+        ReleaseDraw draw = new ReleaseDraw.RyF(edge, this.view);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         draw.setAngles(combinable.getRotationAngles(matrix));
@@ -279,7 +279,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE RZ
       if (rrzf) {
-        ReleaseDraw draw = new ReleaseDraw.Rzf(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.RzF(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         releasesDraw.add(draw);

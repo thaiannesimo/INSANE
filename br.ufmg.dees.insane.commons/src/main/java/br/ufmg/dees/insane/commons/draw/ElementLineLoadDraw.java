@@ -51,7 +51,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   private double scaleFactor;
   private double valueA;
   private double valueB;
-  private double lenght;
+  private double length;
 
   /**
    * Inner class DX.
@@ -60,7 +60,6 @@ public abstract class ElementLineLoadDraw extends Draw {
 
     /**
      * The constructor of this class.
-     * 
      * @param list list
      * @param vLocal local
      * @param view v
@@ -71,8 +70,7 @@ public abstract class ElementLineLoadDraw extends Draw {
      * @param valueB b
      * @param lenght l.
      */
-    public Dx(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
-        double scaleFactor, double valueA, double valueB, double lenght) {
+    public Dx(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
       this.setList(list);
       this.setView(view);
       this.setRepresents(represents);
@@ -80,7 +78,7 @@ public abstract class ElementLineLoadDraw extends Draw {
       this.setScaleFactor(scaleFactor);
       this.setValueA(valueA);
       this.setValueB(valueB);
-      this.setLenght(lenght);
+      this.setLength(lenght);
       this.setListLocal(vLocal);
     }
 
@@ -109,7 +107,6 @@ public abstract class ElementLineLoadDraw extends Draw {
 
     /**
      * The constructor of this class.
-     * 
      * @param list list
      * @param vLocal local
      * @param view v
@@ -120,8 +117,7 @@ public abstract class ElementLineLoadDraw extends Draw {
      * @param valueB b
      * @param lenght l.
      */
-    public Dy(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
-        double scaleFactor, double valueA, double valueB, double lenght) {
+    public Dy(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
       this.setList(list);
       this.setView(view);
       this.setRepresents(represents);
@@ -129,7 +125,7 @@ public abstract class ElementLineLoadDraw extends Draw {
       this.setScaleFactor(scaleFactor);
       this.setValueA(valueA);
       this.setValueB(valueB);
-      this.setLenght(lenght);
+      this.setLength(lenght);
       this.setListLocal(vLocal);
     }
 
@@ -158,7 +154,6 @@ public abstract class ElementLineLoadDraw extends Draw {
 
     /**
      * The constructor of this class.
-     * 
      * @param list list
      * @param vLocal local
      * @param view v
@@ -169,8 +164,7 @@ public abstract class ElementLineLoadDraw extends Draw {
      * @param valueB b
      * @param lenght l.
      */
-    public Dz(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
-        double scaleFactor, double valueA, double valueB, double lenght) {
+    public Dz(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
       this.setList(list);
       this.setView(view);
       this.setRepresents(represents);
@@ -178,7 +172,7 @@ public abstract class ElementLineLoadDraw extends Draw {
       this.setScaleFactor(scaleFactor);
       this.setValueA(valueA);
       this.setValueB(valueB);
-      this.setLenght(lenght);
+      this.setLength(lenght);
       this.setListLocal(vLocal);
     }
 
@@ -208,7 +202,6 @@ public abstract class ElementLineLoadDraw extends Draw {
 
     /**
      * The constructor of this class.
-     * 
      * @param list list
      * @param vLocal local
      * @param view v
@@ -219,8 +212,7 @@ public abstract class ElementLineLoadDraw extends Draw {
      * @param valueB b
      * @param lenght l.
      */
-    public Rx(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
-        double scaleFactor, double valueA, double valueB, double lenght) {
+    public Rx(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
       this.setList(list);
       this.setView(view);
       this.setRepresents(represents);
@@ -228,7 +220,7 @@ public abstract class ElementLineLoadDraw extends Draw {
       this.setScaleFactor(scaleFactor);
       this.setValueA(valueA);
       this.setValueB(valueB);
-      this.setLenght(lenght);
+      this.setLength(lenght);
       this.setListLocal(vLocal);
     }
 
@@ -257,7 +249,6 @@ public abstract class ElementLineLoadDraw extends Draw {
 
     /**
      * The constructor of this class.
-     * 
      * @param list list
      * @param vLocal local
      * @param view v
@@ -268,8 +259,7 @@ public abstract class ElementLineLoadDraw extends Draw {
      * @param valueB b
      * @param lenght l.
      */
-    public RxPlate(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
-        double scaleFactor, double valueA, double valueB, double lenght) {
+    public RxPlate(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
       this.setList(list);
       this.setView(view);
       this.setRepresents(represents);
@@ -277,7 +267,7 @@ public abstract class ElementLineLoadDraw extends Draw {
       this.setScaleFactor(scaleFactor);
       this.setValueA(valueA);
       this.setValueB(valueB);
-      this.setLenght(lenght);
+      this.setLength(lenght);
       this.setListLocal(vLocal);
     }
 
@@ -305,7 +295,6 @@ public abstract class ElementLineLoadDraw extends Draw {
 
     /**
      * The constructor of this class.
-     * 
      * @param list list
      * @param vLocal local
      * @param view v
@@ -316,8 +305,7 @@ public abstract class ElementLineLoadDraw extends Draw {
      * @param valueB b
      * @param lenght l.
      */
-    public Ry(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
-        double scaleFactor, double valueA, double valueB, double lenght) {
+    public Ry(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
       this.setList(list);
       this.setView(view);
       this.setRepresents(represents);
@@ -325,7 +313,7 @@ public abstract class ElementLineLoadDraw extends Draw {
       this.setScaleFactor(scaleFactor);
       this.setValueA(valueA);
       this.setValueB(valueB);
-      this.setLenght(lenght);
+      this.setLength(lenght);
       this.setListLocal(vLocal);
     }
 
@@ -353,7 +341,6 @@ public abstract class ElementLineLoadDraw extends Draw {
 
     /**
      * The constructor of this class.
-     * 
      * @param list list
      * @param vLocal local
      * @param view v
@@ -364,8 +351,7 @@ public abstract class ElementLineLoadDraw extends Draw {
      * @param valueB b
      * @param lenght l.
      */
-    public RyPlate(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
-        double scaleFactor, double valueA, double valueB, double lenght) {
+    public RyPlate(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
       this.setList(list);
       this.setView(view);
       this.setRepresents(represents);
@@ -373,7 +359,7 @@ public abstract class ElementLineLoadDraw extends Draw {
       this.setScaleFactor(scaleFactor);
       this.setValueA(valueA);
       this.setValueB(valueB);
-      this.setLenght(lenght);
+      this.setLength(lenght);
       this.setListLocal(vLocal);
     }
 
@@ -402,7 +388,6 @@ public abstract class ElementLineLoadDraw extends Draw {
 
     /**
      * The constructor of this class.
-     * 
      * @param list list
      * @param vLocal local
      * @param view v
@@ -413,8 +398,7 @@ public abstract class ElementLineLoadDraw extends Draw {
      * @param valueB b
      * @param lenght l.
      */
-    public Rz(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m,
-        double scaleFactor, double valueA, double valueB, double lenght) {
+    public Rz(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
       this.setList(list);
       this.setView(view);
       this.setRepresents(represents);
@@ -422,7 +406,7 @@ public abstract class ElementLineLoadDraw extends Draw {
       this.setScaleFactor(scaleFactor);
       this.setValueA(valueA);
       this.setValueB(valueB);
-      this.setLenght(lenght);
+      this.setLength(lenght);
       this.setListLocal(vLocal);
     }
 
@@ -446,7 +430,6 @@ public abstract class ElementLineLoadDraw extends Draw {
 
   /**
    * Transforms a point from global to local coordinate system.
-   * 
    * @param point A point in global coordinate system
    * @return The point in global coordinate system.
    */
@@ -467,11 +450,11 @@ public abstract class ElementLineLoadDraw extends Draw {
    * @return value.
    */
   public double getHeightInDrawUnits(double x) {
-    return (valueA + ((valueB - valueA) / lenght) * (x - listLocal.get(0))) * scaleFactor;
+    return (valueA + ((valueB - valueA) / length) * (x - listLocal.get(0))) * scaleFactor;
   }
 
   /**
-   * Returns the m.
+   * Returns the m matrix.
    * @return the m
    */
   public IMatrix getM() {
@@ -543,19 +526,19 @@ public abstract class ElementLineLoadDraw extends Draw {
   }
 
   /**
-   * Returns the lenght.
-   * @return the lenght
+   * Returns the length.
+   * @return the length
    */
-  public double getLenght() {
-    return lenght;
+  public double getLength() {
+    return length;
   }
 
   /**
-   * Sets the lenght.
-   * @param lenght the lenght to set
+   * Sets the length.
+   * @param length the length to set
    */
-  public void setLenght(double lenght) {
-    this.lenght = lenght;
+  public void setLength(double length) {
+    this.length = length;
   }
 
   /**
@@ -575,7 +558,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   }
 
   /**
-   * Sets m.
+   * Sets the m matrix.
    * @param m the m to set
    */
   public void setM(IMatrix m) {
