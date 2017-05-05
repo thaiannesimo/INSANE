@@ -54,16 +54,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class DXP.
    */
-  public static class Dxp extends PreStrainDraw {
+  public static class DxP extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Dxp(Edge e, IView view, Object represents) {
+    public DxP(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -82,16 +81,13 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
 
-      // origin point
+      // line 1
       IPoint3d vo = this.getE().getVStart().getCoords();
-      
-      // computing the points of this draw
       double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
       IPoint3d p0 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
       IPoint3d p1 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 6.0, vo.getZ()), false);
       IPoint3d p2 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ()), false);
 
-      // line 1
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -99,11 +95,11 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // line 2
       IPoint3d p3 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 2, vo.getY() - delta / 30.0, vo.getZ()), false);
       IPoint3d p4 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 2, vo.getY() - delta / 6.0, vo.getZ()), false);
       IPoint3d p5 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 2, vo.getY() - delta / 3.0, vo.getZ()), false);
 
-      // line 2
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -111,12 +107,12 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // square
       IPoint3d p6 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 2 - delta / 30.0, vo.getY() - delta / 30.0, vo.getZ()), false);
       IPoint3d p7 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 2 - delta / 30.0, vo.getY() + delta / 30.0, vo.getZ()), false);
       IPoint3d p8 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 2 + delta / 30.0, vo.getY() + delta / 30.0, vo.getZ()), false);
       IPoint3d p9 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 2 + delta / 30.0, vo.getY() - delta / 30.0, vo.getZ()), false);
 
-      // square
       gl.glBegin(GL2.GL_LINE_LOOP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
@@ -154,16 +150,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class DX.
    */
-  public static class Dxn extends PreStrainDraw {
+  public static class DxN extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Dxn(Edge e, IView view, Object represents) {
+    public DxN(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -181,17 +176,14 @@ public abstract class PreStrainDraw extends Draw {
       gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
-      
-      // origin point
-      IPoint3d vo = this.getE().getVStart().getCoords();
 
-      // computing the points of this draw
+      // line 1
+      IPoint3d vo = this.getE().getVStart().getCoords();
       double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
       IPoint3d p0 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
       IPoint3d p1 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 6.0, vo.getZ()), false);
       IPoint3d p2 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ()), false);
 
-      // line 1
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -199,11 +191,11 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // line 2
       IPoint3d p3 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 2, vo.getY() - delta / 30.0, vo.getZ()), false);
       IPoint3d p4 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 2, vo.getY() - delta / 6.0, vo.getZ()), false);
       IPoint3d p5 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 2, vo.getY() - delta / 3.0, vo.getZ()), false);
 
-      // line 2
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -211,12 +203,12 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // square
       IPoint3d p6 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 2 - delta / 30.0, vo.getY() - delta / 30.0, vo.getZ()), false);
       IPoint3d p7 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 2 - delta / 30.0, vo.getY() + delta / 30.0, vo.getZ()), false);
       IPoint3d p8 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 2 + delta / 30.0, vo.getY() + delta / 30.0, vo.getZ()), false);
       IPoint3d p9 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 2 + delta / 30.0, vo.getY() - delta / 30.0, vo.getZ()), false);
 
-      // square
       gl.glBegin(GL2.GL_LINE_LOOP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
@@ -254,16 +246,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class DY.
    */
-  public static class Dyp extends PreStrainDraw {
+  public static class DyP extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Dyp(Edge e, IView view, Object represents) {
+    public DyP(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -282,16 +273,13 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
 
-      // origin point
+      // line 1
       IPoint3d vo = this.getE().getVStart().getCoords();
-
-      // computing the points of this draw
       double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
       IPoint3d p0 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
       IPoint3d p1 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 6.0, vo.getY(), vo.getZ()), false);
       IPoint3d p2 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 3.0, vo.getY(), vo.getZ()), false);
 
-      // line 1
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -299,11 +287,11 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // line 2
       IPoint3d p3 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 30.0, vo.getY() + delta / 2, vo.getZ()), false);
       IPoint3d p4 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 6.0, vo.getY() + delta / 2, vo.getZ()), false);
       IPoint3d p5 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 3.0, vo.getY() + delta / 2, vo.getZ()), false);
 
-      // line 2
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -311,12 +299,12 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // square
       IPoint3d p6 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 30.0, vo.getY() + delta / 2 - delta / 30.0, vo.getZ()), false);
       IPoint3d p7 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 30.0, vo.getY() + delta / 2 - delta / 30.0, vo.getZ()), false);
       IPoint3d p8 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 30.0, vo.getY() + delta / 2 + delta / 30.0, vo.getZ()), false);
       IPoint3d p9 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 30.0, vo.getY() + delta / 2 + delta / 30.0, vo.getZ()), false);
 
-      // square
       gl.glBegin(GL2.GL_LINE_LOOP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
@@ -354,16 +342,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class DY.
    */
-  public static class Dyn extends PreStrainDraw {
+  public static class DyN extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Dyn(Edge e, IView view, Object represents) {
+    public DyN(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -382,16 +369,13 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
 
-      // origin point
+      // line 1
       IPoint3d vo = this.getE().getVStart().getCoords();
-
-      // computing the points of this draw
       double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
       IPoint3d p0 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
       IPoint3d p1 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 6.0, vo.getY(), vo.getZ()), false);
       IPoint3d p2 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 3.0, vo.getY(), vo.getZ()), false);
 
-      // line 1
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -399,11 +383,11 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // line 2
       IPoint3d p3 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 30.0, vo.getY() - delta / 2, vo.getZ()), false);
       IPoint3d p4 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 6.0, vo.getY() - delta / 2, vo.getZ()), false);
       IPoint3d p5 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 3.0, vo.getY() - delta / 2, vo.getZ()), false);
 
-      // line 2
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -411,12 +395,12 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // square
       IPoint3d p6 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 30.0, vo.getY() - delta / 2 + delta / 30.0, vo.getZ()), false);
       IPoint3d p7 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 30.0, vo.getY() - delta / 2 + delta / 30.0, vo.getZ()), false);
       IPoint3d p8 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 30.0, vo.getY() - delta / 2 - delta / 30.0, vo.getZ()), false);
       IPoint3d p9 = this.toGlobalI(new IPoint3d(vo.getX() - delta / 30.0, vo.getY() - delta / 2 - delta / 30.0, vo.getZ()), false);
 
-      // square
       gl.glBegin(GL2.GL_LINE_LOOP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
@@ -454,16 +438,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class DZ.
    */
-  public static class Dzp extends PreStrainDraw {
+  public static class DzP extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Dzp(Edge e, IView view, Object represents) {
+    public DzP(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -482,16 +465,13 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
 
-      // origin point
+      // line 1
       IPoint3d vo = this.getE().getVStart().getCoords();
-
-      // computing the points of this draw
       double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
       IPoint3d p0 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
       IPoint3d p1 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 6.0, vo.getZ()), false);
       IPoint3d p2 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ()), false);
 
-      // line 1
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -499,11 +479,11 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // line 2
       IPoint3d p3 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 30.0, vo.getZ() + delta / 2), false);
       IPoint3d p4 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 6.0, vo.getZ() + delta / 2), false);
       IPoint3d p5 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ() + delta / 2), false);
 
-      // line 2
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -511,12 +491,12 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // square
       IPoint3d p6 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 30.0, vo.getZ() + delta / 2 + delta / 30.0), false);
       IPoint3d p7 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() + delta / 30.0, vo.getZ() + delta / 2 + delta / 30.0), false);
       IPoint3d p8 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() + delta / 30.0, vo.getZ() + delta / 2 - delta / 30.0), false);
       IPoint3d p9 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 30.0, vo.getZ() + delta / 2 - delta / 30.0), false);
 
-      // square
       gl.glBegin(GL2.GL_LINE_LOOP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
@@ -554,16 +534,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class DZ.
    */
-  public static class Dzn extends PreStrainDraw {
+  public static class DzN extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Dzn(Edge e, IView view, Object represents) {
+    public DzN(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -582,16 +561,13 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
 
-      // origin point
+      // line 1
       IPoint3d vo = this.getE().getVStart().getCoords();
-
-      // computing the points of this draw
       double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
       IPoint3d p0 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
       IPoint3d p1 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 6.0, vo.getZ()), false);
       IPoint3d p2 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ()), false);
 
-      // line 1
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -599,11 +575,11 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // line 2
       IPoint3d p3 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 30.0, vo.getZ() - delta / 2), false);
       IPoint3d p4 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 6.0, vo.getZ() - delta / 2), false);
       IPoint3d p5 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ() - delta / 2), false);
 
-      // line 2
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -611,12 +587,12 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // square
       IPoint3d p6 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 30.0, vo.getZ() - delta / 2 - delta / 30.0), false);
       IPoint3d p7 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() + delta / 30.0, vo.getZ() - delta / 2 - delta / 30.0), false);
       IPoint3d p8 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() + delta / 30.0, vo.getZ() - delta / 2 + delta / 30.0), false);
       IPoint3d p9 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 30.0, vo.getZ() - delta / 2 + delta / 30.0), false);
 
-      // square
       gl.glBegin(GL2.GL_LINE_LOOP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
@@ -654,16 +630,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class RX.
    */
-  public static class Rxp extends PreStrainDraw {
+  public static class RxP extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Rxp(Edge e, IView view, Object represents) {
+    public RxP(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -725,16 +700,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class RX.
    */
-  public static class Rxn extends PreStrainDraw {
+  public static class RxN extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Rxn(Edge e, IView view, Object represents) {
+    public RxN(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -795,16 +769,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class RY.
    */
-  public static class Ryn extends PreStrainDraw {
+  public static class RyN extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Ryn(Edge e, IView view, Object represents) {
+    public RyN(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -865,16 +838,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class RY.
    */
-  public static class Ryp extends PreStrainDraw {
+  public static class RyP extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Ryp(Edge e, IView view, Object represents) {
+    public RyP(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -936,16 +908,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class RZ.
    */
-  public static class Rzp extends PreStrainDraw {
+  public static class RzP extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Rzp(Edge e, IView view, Object represents) {
+    public RzP(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -1007,16 +978,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class RZ.
    */
-  public static class Rzn extends PreStrainDraw {
+  public static class RzN extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Rzn(Edge e, IView view, Object represents) {
+    public RzN(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -1076,16 +1046,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class DXP.
    */
-  public static class Dxpf extends PreStrainDraw {
+  public static class DxPf extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Dxpf(Edge e, IView view, Object represents) {
+    public DxPf(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -1104,16 +1073,13 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
 
-      // origin point
+      // line 1
       IPoint3d vo = this.getE().getVEnd().getCoords();
-
-      // computing the points of this draw
       double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
       IPoint3d p0 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
       IPoint3d p1 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 6.0, vo.getZ()), false);
       IPoint3d p2 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ()), false);
 
-      // line 1
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -1121,11 +1087,11 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // line 2
       IPoint3d p3 = this.toGlobalF(new IPoint3d(vo.getX() + delta / 2, vo.getY() - delta / 30.0, vo.getZ()), false);
       IPoint3d p4 = this.toGlobalF(new IPoint3d(vo.getX() + delta / 2, vo.getY() - delta / 6.0, vo.getZ()), false);
       IPoint3d p5 = this.toGlobalF(new IPoint3d(vo.getX() + delta / 2, vo.getY() - delta / 3.0, vo.getZ()), false);
 
-      // line 2
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -1133,12 +1099,12 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // square
       IPoint3d p6 = this.toGlobalF(new IPoint3d(vo.getX() + delta / 2 - delta / 30.0, vo.getY() - delta / 30.0, vo.getZ()), false);
       IPoint3d p7 = this.toGlobalF(new IPoint3d(vo.getX() + delta / 2 - delta / 30.0, vo.getY() + delta / 30.0, vo.getZ()), false);
       IPoint3d p8 = this.toGlobalF(new IPoint3d(vo.getX() + delta / 2 + delta / 30.0, vo.getY() + delta / 30.0, vo.getZ()), false);
       IPoint3d p9 = this.toGlobalF(new IPoint3d(vo.getX() + delta / 2 + delta / 30.0, vo.getY() - delta / 30.0, vo.getZ()), false);
 
-      // square
       gl.glBegin(GL2.GL_LINE_LOOP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
@@ -1176,16 +1142,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class DX.
    */
-  public static class Dxnf extends PreStrainDraw {
+  public static class DxNf extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Dxnf(Edge e, IView view, Object represents) {
+    public DxNf(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -1204,16 +1169,13 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
 
-      // origin point
+      // line 1
       IPoint3d vo = this.getE().getVEnd().getCoords();
-
-      // computing the points of this draw
       double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
       IPoint3d p0 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
       IPoint3d p1 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 6.0, vo.getZ()), false);
       IPoint3d p2 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ()), false);
 
-      // line 1
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -1221,11 +1183,11 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // line 2
       IPoint3d p3 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 2, vo.getY() - delta / 30.0, vo.getZ()), false);
       IPoint3d p4 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 2, vo.getY() - delta / 6.0, vo.getZ()), false);
       IPoint3d p5 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 2, vo.getY() - delta / 3.0, vo.getZ()), false);
 
-      // line 2
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -1233,12 +1195,12 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // square
       IPoint3d p6 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 2 - delta / 30.0, vo.getY() - delta / 30.0, vo.getZ()), false);
       IPoint3d p7 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 2 - delta / 30.0, vo.getY() + delta / 30.0, vo.getZ()), false);
       IPoint3d p8 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 2 + delta / 30.0, vo.getY() + delta / 30.0, vo.getZ()), false);
       IPoint3d p9 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 2 + delta / 30.0, vo.getY() - delta / 30.0, vo.getZ()), false);
 
-      // square
       gl.glBegin(GL2.GL_LINE_LOOP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
@@ -1276,16 +1238,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class DY.
    */
-  public static class Dypf extends PreStrainDraw {
+  public static class DyPf extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Dypf(Edge e, IView view, Object represents) {
+    public DyPf(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -1304,16 +1265,13 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
 
-      // origin point
+      // line 1
       IPoint3d vo = this.getE().getVEnd().getCoords();
-
-      // computing the points of this draw
       double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
       IPoint3d p0 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
       IPoint3d p1 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 6.0, vo.getY(), vo.getZ()), false);
       IPoint3d p2 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 3.0, vo.getY(), vo.getZ()), false);
 
-      // line 1
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -1321,11 +1279,11 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // line 2
       IPoint3d p3 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 30.0, vo.getY() + delta / 2, vo.getZ()), false);
       IPoint3d p4 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 6.0, vo.getY() + delta / 2, vo.getZ()), false);
       IPoint3d p5 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 3.0, vo.getY() + delta / 2, vo.getZ()), false);
 
-      // line 2
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -1333,12 +1291,12 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // square
       IPoint3d p6 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 30.0, vo.getY() + delta / 2 - delta / 30.0, vo.getZ()), false);
       IPoint3d p7 = this.toGlobalF(new IPoint3d(vo.getX() + delta / 30.0, vo.getY() + delta / 2 - delta / 30.0, vo.getZ()), false);
       IPoint3d p8 = this.toGlobalF(new IPoint3d(vo.getX() + delta / 30.0, vo.getY() + delta / 2 + delta / 30.0, vo.getZ()), false);
       IPoint3d p9 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 30.0, vo.getY() + delta / 2 + delta / 30.0, vo.getZ()), false);
 
-      // square
       gl.glBegin(GL2.GL_LINE_LOOP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
@@ -1376,16 +1334,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class DY.
    */
-  public static class Dynf extends PreStrainDraw {
+  public static class DyNf extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Dynf(Edge e, IView view, Object represents) {
+    public DyNf(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -1404,16 +1361,13 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
 
-      // origin point
+      // line 1
       IPoint3d vo = this.getE().getVEnd().getCoords();
-
-      // computing the points of this draw
       double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
       IPoint3d p0 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
       IPoint3d p1 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 6.0, vo.getY(), vo.getZ()), false);
       IPoint3d p2 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 3.0, vo.getY(), vo.getZ()), false);
 
-      // line 1
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -1421,11 +1375,11 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // line 2
       IPoint3d p3 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 30.0, vo.getY() - delta / 2, vo.getZ()), false);
       IPoint3d p4 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 6.0, vo.getY() - delta / 2, vo.getZ()), false);
       IPoint3d p5 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 3.0, vo.getY() - delta / 2, vo.getZ()), false);
 
-      // line 2
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -1433,12 +1387,12 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // square
       IPoint3d p6 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 30.0, vo.getY() - delta / 2 + delta / 30.0, vo.getZ()), false);
       IPoint3d p7 = this.toGlobalF(new IPoint3d(vo.getX() + delta / 30.0, vo.getY() - delta / 2 + delta / 30.0, vo.getZ()), false);
       IPoint3d p8 = this.toGlobalF(new IPoint3d(vo.getX() + delta / 30.0, vo.getY() - delta / 2 - delta / 30.0, vo.getZ()), false);
       IPoint3d p9 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 30.0, vo.getY() - delta / 2 - delta / 30.0, vo.getZ()), false);
 
-      // square
       gl.glBegin(GL2.GL_LINE_LOOP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
@@ -1476,16 +1430,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class DZ.
    */
-  public static class Dzpf extends PreStrainDraw {
+  public static class DzPf extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Dzpf(Edge e, IView view, Object represents) {
+    public DzPf(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -1504,16 +1457,13 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
 
-      // origin point
+      // line 1
       IPoint3d vo = this.getE().getVEnd().getCoords();
-
-      // computing the points of this draw
       double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
       IPoint3d p0 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
       IPoint3d p1 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 6.0, vo.getZ()), false);
       IPoint3d p2 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ()), false);
 
-      // line 1
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -1521,11 +1471,11 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // line 2
       IPoint3d p3 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 30.0, vo.getZ() + delta / 2), false);
       IPoint3d p4 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 6.0, vo.getZ() + delta / 2), false);
       IPoint3d p5 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ() + delta / 2), false);
 
-      // line 2
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -1533,12 +1483,12 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // square
       IPoint3d p6 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 30.0, vo.getZ() + delta / 2 + delta / 30.0), false);
       IPoint3d p7 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() + delta / 30.0, vo.getZ() + delta / 2 + delta / 30.0), false);
       IPoint3d p8 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() + delta / 30.0, vo.getZ() + delta / 2 - delta / 30.0), false);
       IPoint3d p9 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 30.0, vo.getZ() + delta / 2 - delta / 30.0), false);
 
-      // square
       gl.glBegin(GL2.GL_LINE_LOOP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
@@ -1576,16 +1526,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class DZ.
    */
-  public static class Dznf extends PreStrainDraw {
+  public static class DzNf extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Dznf(Edge e, IView view, Object represents) {
+    public DzNf(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -1604,16 +1553,13 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
 
-      // origin point
+      // line 1
       IPoint3d vo = this.getE().getVEnd().getCoords();
-
-      // computing the points of this draw
       double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
       IPoint3d p0 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
       IPoint3d p1 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 6.0, vo.getZ()), false);
       IPoint3d p2 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ()), false);
 
-      // line 1
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -1621,11 +1567,11 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // line 2
       IPoint3d p3 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 30.0, vo.getZ() - delta / 2), false);
       IPoint3d p4 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 6.0, vo.getZ() - delta / 2), false);
       IPoint3d p5 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ() - delta / 2), false);
 
-      // line 2
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -1633,12 +1579,12 @@ public abstract class PreStrainDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // square
       IPoint3d p6 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 30.0, vo.getZ() - delta / 2 - delta / 30.0), false);
       IPoint3d p7 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() + delta / 30.0, vo.getZ() - delta / 2 - delta / 30.0), false);
       IPoint3d p8 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() + delta / 30.0, vo.getZ() - delta / 2 + delta / 30.0), false);
       IPoint3d p9 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 30.0, vo.getZ() - delta / 2 + delta / 30.0), false);
 
-      // square
       gl.glBegin(GL2.GL_LINE_LOOP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
@@ -1676,16 +1622,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class RX.
    */
-  public static class Rxpf extends PreStrainDraw {
+  public static class RxPf extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Rxpf(Edge e, IView view, Object represents) {
+    public RxPf(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -1747,16 +1692,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class RX.
    */
-  public static class Rxnf extends PreStrainDraw {
+  public static class RxNf extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Rxnf(Edge e, IView view, Object represents) {
+    public RxNf(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -1817,16 +1761,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class RY.
    */
-  public static class Rynf extends PreStrainDraw {
+  public static class RyNf extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Rynf(Edge e, IView view, Object represents) {
+    public RyNf(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -1887,16 +1830,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class RY.
    */
-  public static class Rypf extends PreStrainDraw {
+  public static class RyPf extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Rypf(Edge e, IView view, Object represents) {
+    public RyPf(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -1958,16 +1900,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class RZ.
    */
-  public static class Rzpf extends PreStrainDraw {
+  public static class RzPf extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Rzpf(Edge e, IView view, Object represents) {
+    public RzPf(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -1988,7 +1929,7 @@ public abstract class PreStrainDraw extends Draw {
         IPoint3d p = this.toGlobalF(new IPoint3d(vo.getX() + x, vo.getY() + y, vo.getZ()), false);
         plist.add(p);
       }
-      
+
       Color color = new Color(0.25f, 0.70f, 0.25f);
       float[] colors = new float[3];
       color.getRGBColorComponents(colors);
@@ -2002,7 +1943,6 @@ public abstract class PreStrainDraw extends Draw {
       IPoint3d p0 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
       IPoint3d p1 = this.toGlobalF(new IPoint3d(vo.getX() + 1.5 * delta / 2, vo.getY(), vo.getZ()), false);
       IPoint3d p2 = this.toGlobalF(new IPoint3d(vo.getX() + 1.5 * delta / 2 * Math.cos(Math.PI / 8.0), vo.getY() + 1.5 * delta / 2 * Math.sin(Math.PI / 8.0), vo.getZ()), false);
-
 
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
@@ -2030,16 +1970,15 @@ public abstract class PreStrainDraw extends Draw {
   /**
    * Inner class RZ.
    */
-  public static class Rznf extends PreStrainDraw {
+  public static class RzNf extends PreStrainDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public Rznf(Edge e, IView view, Object represents) {
+    public RzNf(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -2122,7 +2061,7 @@ public abstract class PreStrainDraw extends Draw {
   }
 
   /**
-   * Returns the m.
+   * Returns the m matrix.
    * @return the m
    */
   public IMatrix getM() {
@@ -2130,7 +2069,7 @@ public abstract class PreStrainDraw extends Draw {
   }
 
   /**
-   * Sets the m.
+   * Sets the m matrix.
    * @param m the m to set
    */
   public void setM(IMatrix m) {
@@ -2171,18 +2110,15 @@ public abstract class PreStrainDraw extends Draw {
   @Override
   public void setLocation(Point loc) {
     // TODO Auto-generated method stub
-
   }
 
   @Override
   public void setOrientation(int orient) {
     // TODO Auto-generated method stub
-
   }
 
   /**
    * Transforms a point from local to global coordinate system.
-   * 
    * @param point A point in local coordinate system
    * @param r A boolean to an extra rotation
    * @return The point in global coordinate system.
@@ -2216,7 +2152,6 @@ public abstract class PreStrainDraw extends Draw {
 
   /**
    * Transforms a point from local to global coordinate system.
-   * 
    * @param point A point in local coordinate system
    * @param r A boolean to an extra rotation
    * @return The point in global coordinate system.
@@ -2250,7 +2185,6 @@ public abstract class PreStrainDraw extends Draw {
 
   /**
    * Transforms a point from local to global coordinate system.
-   * 
    * @param p A point in local coordinate system
    * @param rot local rotation matrix
    * @param edge edge

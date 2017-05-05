@@ -218,7 +218,6 @@ public class ConeDraw extends Draw {
 
   /**
    * Transforms a point from global to local coordinate system.
-   * 
    * @param point A point in global coordinate system
    * @return The point in global coordinate system.
    */
@@ -236,7 +235,6 @@ public class ConeDraw extends Draw {
 
   /**
    * Translates.
-   * 
    * @param p p
    * @return translated point
    */
@@ -247,7 +245,6 @@ public class ConeDraw extends Draw {
 
   /**
    * Translates back.
-   * 
    * @param p p
    * @return back translated point
    */
@@ -257,7 +254,7 @@ public class ConeDraw extends Draw {
   }
 
   /**
-   * Returns the m.
+   * Return the m matrix.
    * @return the m
    */
   public IMatrix getM() {
@@ -265,7 +262,7 @@ public class ConeDraw extends Draw {
   }
 
   /**
-   * Sets the m.
+   * Sets the m matrix.
    * @param m the m to set
    */
   public void setM(IMatrix m) {

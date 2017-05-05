@@ -146,7 +146,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
         intFrame.getOwner().getLocale());
     this.loadingsId = combinable.getLoadingsLabels();
     this.w = 600;
-    this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
+    this.leftList = combinable.getAnalysisModelDofLabels().getPointValue();
     if (faceList == null) {
       this.loadingsArray = new JComboBox[3];
     } else {

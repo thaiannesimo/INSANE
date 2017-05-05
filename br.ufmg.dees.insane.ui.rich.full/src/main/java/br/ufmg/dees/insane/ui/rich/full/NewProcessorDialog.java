@@ -121,7 +121,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
       solutionStrategiesId.add("Not Supported");
     }
 
-    this.stepsId = combinable.getValidStepsFromINSANE();
+    this.stepsId = combinable.getValidStepsFromInsane();
 
     this.leftList = new ArrayList<String>(10);
     this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",

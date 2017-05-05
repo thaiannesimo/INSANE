@@ -54,7 +54,6 @@ public abstract class RestraintsDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
@@ -67,23 +66,23 @@ public abstract class RestraintsDraw extends Draw {
 
     @Override
     public void draw(GL2 gl) {
-
       gl.glLineWidth(1.0f);
 
       gl.glPolygonMode(GL2.GL_FRONT, GL2.GL_FILL);
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
 
+      // side 1
+      Color color = new Color(10, 50, 200);
+      float[] colors = new float[3];
+      color.getRGBColorComponents(colors);
+
       // computing the points of this draw
       double delta = this.getDeltaScale() * ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
       IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
       IPoint3d p1 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() - ((delta / 2.0)), this.getVo().getZ() + (delta / 2.0));
       IPoint3d p2 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() + ((delta / 2.0)), this.getVo().getZ() + (delta / 2.0));
-      
-      // side 1
-      Color color = new Color(10, 50, 200);
-      float[] colors = new float[3];
-      color.getRGBColorComponents(colors);
+
       double[] normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p1, p2);
       gl.glBegin(GL2.GL_POLYGON);
       gl.glNormal3d(normal[0], normal[1], normal[2]);
@@ -198,7 +197,6 @@ public abstract class RestraintsDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
@@ -218,16 +216,17 @@ public abstract class RestraintsDraw extends Draw {
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
 
+      // side 1
+      Color color = new Color(180, 15, 15);
+      float[] colors = new float[3];
+      color.getRGBColorComponents(colors);
+
       // computing the points of this draw
       double delta = this.getDeltaScale() * ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
       IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
       IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() - delta, this.getVo().getZ() + (delta / 2.0));
       IPoint3d p2 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() - delta, this.getVo().getZ() + (delta / 2.0));
 
-      // side 1
-      Color color = new Color(180, 15, 15);
-      float[] colors = new float[3];
-      color.getRGBColorComponents(colors);
       double[] normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p1, p2);
       gl.glBegin(GL2.GL_POLYGON);
       gl.glNormal3d(normal[0], normal[1], normal[2]);
@@ -341,7 +340,6 @@ public abstract class RestraintsDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
@@ -361,16 +359,17 @@ public abstract class RestraintsDraw extends Draw {
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
 
+      // side 1
+      Color color = new Color(15, 180, 15);
+      float[] colors = new float[3];
+      color.getRGBColorComponents(colors);
+
       // computing the points of this draw
       double delta = this.getDeltaScale() * ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
       IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
       IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() - (delta / 2.0), this.getVo().getZ() - delta);
       IPoint3d p2 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() - (delta / 2.0), this.getVo().getZ() - delta);
 
-      // side 1
-      Color color = new Color(15, 180, 15);
-      float[] colors = new float[3];
-      color.getRGBColorComponents(colors);
       double[] normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p1, p2);
       gl.glBegin(GL2.GL_POLYGON);
       gl.glNormal3d(normal[0], normal[1], normal[2]);
@@ -484,7 +483,6 @@ public abstract class RestraintsDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
@@ -497,7 +495,7 @@ public abstract class RestraintsDraw extends Draw {
 
     @Override
     public void draw(GL2 gl) {
-      
+
       Color color = new Color(0.25f, 0.25f, 1.0f);
       float[] colors = new float[3];
       color.getRGBColorComponents(colors);
@@ -548,7 +546,6 @@ public abstract class RestraintsDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
@@ -612,7 +609,6 @@ public abstract class RestraintsDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
@@ -625,6 +621,7 @@ public abstract class RestraintsDraw extends Draw {
 
     @Override
     public void draw(GL2 gl) {
+
       Color color = new Color(1.0f, 0.25f, 0.25f);
       float[] colors = new float[3];
       color.getRGBColorComponents(colors);
@@ -641,7 +638,7 @@ public abstract class RestraintsDraw extends Draw {
       IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY(), this.getVo().getZ() + (delta / 2.0));
       IPoint3d p2 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY(), this.getVo().getZ() - (delta / 2.0));
       IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY(), this.getVo().getZ() - (delta / 2.0));
-      
+
       // side 1
       double[] normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p1, p2);
       gl.glBegin(GL2.GL_POLYGON);
@@ -675,7 +672,6 @@ public abstract class RestraintsDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
@@ -688,7 +684,6 @@ public abstract class RestraintsDraw extends Draw {
 
     @Override
     public void draw(GL2 gl) {
-
       Color color = new Color(1.0f, 0.25f, 0.25f);
       float[] colors = new float[3];
       color.getRGBColorComponents(colors);
@@ -698,7 +693,7 @@ public abstract class RestraintsDraw extends Draw {
       gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
-
+      
       // computing the points of this draw
       double delta = this.getDeltaScale() * ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
       IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - (delta / 2.0), this.getVo().getZ() + (delta / 2.0));
@@ -739,7 +734,6 @@ public abstract class RestraintsDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
@@ -844,7 +838,6 @@ public abstract class RestraintsDraw extends Draw {
   @Override
   public void setOrientation(int orient) {
     // TODO Auto-generated method stub
-
   }
 
   /**

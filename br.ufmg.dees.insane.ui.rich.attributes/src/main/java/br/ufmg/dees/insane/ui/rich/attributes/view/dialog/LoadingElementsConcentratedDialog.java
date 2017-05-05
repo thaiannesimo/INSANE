@@ -120,7 +120,7 @@ public class LoadingElementsConcentratedDialog extends JDialog implements Action
     this.combinable = intFrame.getCombinable();
     this.loadingsId = combinable.getLoadingsLabels();
     this.concLoadId = new ArrayList<String>();
-    this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
+    this.leftList = combinable.getAnalysisModelDofLabels().getPointValue();
     numberFormat = NumberFormat.getNumberInstance(Locale.UK);
     numberFormat.setMaximumFractionDigits(3);
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
