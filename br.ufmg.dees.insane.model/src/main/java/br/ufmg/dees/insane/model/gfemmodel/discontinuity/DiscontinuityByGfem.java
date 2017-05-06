@@ -26,6 +26,10 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CrackingConstModel;
@@ -43,6 +47,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableDiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -54,10 +59,6 @@ import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.ListIterator;
 
 /**
  * A class representing a discontinuity by GFEM.
@@ -82,9 +83,9 @@ public class DiscontinuityByGfem {
   /** The element that contains the last point of this discontinuity. */
   private Element lastElement;
 
-  /** The discontinuous enrichment. */
-  private DiscontinuousEnrichment enrichment = new DiscontinuousEnrichment();
-
+  /** The discontinuous enrichments. */
+  private DiscontinuousEnrichment enrichment1 = new DiscontinuousEnrichment();
+  private StableDiscontinuousEnrichment enrichment2 = new StableDiscontinuousEnrichment();
   /** The Model. */
   private Model model;
 
@@ -100,6 +101,10 @@ public class DiscontinuityByGfem {
   /** The discrete constitutive model. **/
   private CrackingConstModel discreteConstitutiveModel = new CohesiveCrackConstModel();
 
+  /** The string that distinguishes the approaches used in GFEM when a notch is built**/
+  
+  private String approach; 
+  
   /* The keys */
 
   /** The first point of discontinuity in the element. */
@@ -117,12 +122,38 @@ public class DiscontinuityByGfem {
 
   /**
    * The constructor of a "linear" Discontinuity (Suitable to represent a
+   * notch under the approaches of Stable GFEM and Standard GFEM).
+   * 
+   * @param firstPoint The first point of this linear Discontinuity (notch).
+   * @param lastPoint The last point of this linear Discontinuity (notch).
+   * @param label Discontinuity's label.
+   * @param model The Model.
+   * @param approach The String that distinguishes the approach of GFEM used. 
+   */
+  public DiscontinuityByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model, String approach) {
+    this.firstPoint = firstPoint;
+    this.lastPoint = lastPoint;
+    this.label = label;
+    this.model = model;
+    this.elements = model.getElementsList();
+    this.approach = approach;
+    this.enrichment1.setLabel(label);
+    this.enrichment1.setDiscontinuity(this);
+    this.enrichment2.setLabel(label);
+    this.enrichment2.setDiscontinuity(this);
+
+    this.buildNotch();
+  }
+  
+  /**
+   * The constructor of a "linear" Discontinuity (Suitable to represent a
    * notch).
    * 
    * @param firstPoint The first point of this linear Discontinuity (notch).
    * @param lastPoint The last point of this linear Discontinuity (notch).
    * @param label Discontinuity's label.
    * @param model The Model.
+   * @param approach The String that distinguishes the approach of GFEM used. 
    */
   public DiscontinuityByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model) {
     this.firstPoint = firstPoint;
@@ -130,12 +161,14 @@ public class DiscontinuityByGfem {
     this.label = label;
     this.model = model;
     this.elements = model.getElementsList();
-
-    this.enrichment.setLabel(label);
-    this.enrichment.setDiscontinuity(this);
+    this.enrichment1.setLabel(label);
+    this.enrichment1.setDiscontinuity(this);
+    this.enrichment2.setLabel(label);
+    this.enrichment2.setDiscontinuity(this);
 
     this.buildNotch();
   }
+
 
   /**
    * Build a notch through the representation of a "linear" Discontinuity by the
@@ -660,9 +693,10 @@ public class DiscontinuityByGfem {
     this.model = model;
     this.elements = model.getElementsList();
 
-    this.enrichment.setLabel(label);
-    this.enrichment.setDiscontinuity(this);
-
+    this.enrichment1.setLabel(label);
+    this.enrichment1.setDiscontinuity(this);
+    this.enrichment2.setLabel(label);
+    this.enrichment2.setDiscontinuity(this);
     this.buildCrack(element);
   }
 
@@ -1539,7 +1573,14 @@ public class DiscontinuityByGfem {
   @SuppressWarnings("unchecked")
   private void enrichingNodes(ArrayList<Node> nodesToBeEnriched) {
     ArrayList<String> dOFLabels = elements.get(0).getAnalysisModel().getDOFLabels().getPointValue();
-
+    EnrichmentType enrichment = null;
+    if (this.getApproach().trim().equals("Standard")){
+      enrichment = this.enrichment1;
+    } else { if (this.getApproach().trim().equals("Stable")){
+      enrichment = this.enrichment2;
+    }
+    }
+   
     for (int i = 0; i < nodesToBeEnriched.size(); i++) {
       // Assigns enrichment.
       if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
@@ -2046,14 +2087,28 @@ public class DiscontinuityByGfem {
    * @return the enrichment
    */
   public DiscontinuousEnrichment getEnrichment() {
-    return enrichment;
+    return enrichment1;
   }
 
   /**
    * @param enrichment the enrichment to set
    */
   public void setEnrichment(DiscontinuousEnrichment enrichment) {
-    this.enrichment = enrichment;
+    this.enrichment1 = enrichment;
+  }
+  
+  /**
+   * @return the stable enrichment
+   */
+  public StableDiscontinuousEnrichment getStableEnrichment() {
+    return enrichment2;
+  }
+
+  /**
+   * @param enrichment the table enrichment to set
+   */
+  public void setStableEnrichment(StableDiscontinuousEnrichment enrichment) {
+    this.enrichment2 = enrichment;
   }
 
   /**
@@ -2097,5 +2152,22 @@ public class DiscontinuityByGfem {
   public void setEnrichedNodes(ArrayList<Node> enrichedNodes) {
     this.enrichedNodes = enrichedNodes;
   }
+  
+  /**
+   * @return GFEM's approach
+   */
+
+  public String getApproach() {
+    return approach;
+  }
+  
+  /**
+   * @param approach GFEM's approach used to built the discontinuity
+   */
+
+  public void setApproach(String approach) {
+    this.approach = approach;
+  }
+  
 
 }
