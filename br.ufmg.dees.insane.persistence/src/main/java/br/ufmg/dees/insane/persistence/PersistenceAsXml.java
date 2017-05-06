@@ -7478,10 +7478,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   secondPoint.setZ(Double.parseDouble(stk.nextToken()));
                 }
               } // end of Read "<SecondPoint ...>"
-
+              
+              //Read the approach type of analysis in case of a Discontinuity by GFEM
+              
               if (discontinuityType.equals("DiscontinuityByGfem")) {
-                ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
-              } else if (discontinuityType.equals("crackGrowthByGfem")) {
+                xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "Approach"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  String approach = new String();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  approach = stk.nextToken();
+                  ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model, approach));
+                   }
+                 } else if (discontinuityType.equals("crackGrowthByGfem")) {
                 ((GFemModel) model).getDiscontinuities1().add(new CrackGrowthByGfem(firstPoint, secondPoint, label, model, this.qCrack, this.lambda, this.theta0));               
               }
             } 
@@ -10532,6 +10541,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
           elmDiscontinuity.addChild(elmSecondPoint);  
         } 
+        
+        //Creating element approach of GFEM analysis:
+        OMElement elmApproach = fac.createOMElement("Approach", "http://www.dees.ufmg.br", null);
+        elmApproach.addChild(fac.createOMText(discontinuity.getApproach()));
+        elmDiscontinuity.addChild(elmApproach);
 
       } // End of creating elements "Discontinuity"
 
@@ -10661,7 +10675,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
           elmDiscontinuity.addChild(elmSecondPoint);  
         } 
-
+        
         // Creating elements "pathPoint"
         allPoints = discontinuity.getAllPoints();
         if (allPoints != null) {
