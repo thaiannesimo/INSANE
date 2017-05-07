@@ -444,43 +444,86 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     //    the "direct discontinuity case". For bifurcation analysis, it needs
     //    to return the appropriate tangent operator. Modifications done. - R. Peixoto.    
 
+//    Representation repr = this.getRepresentation();
+//    AnalysisModel am = repr.getAnalysisModel();
+//    
+//    IMatrix et = repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
+//    et = am.modifyDualInternalVariablesOperator(et, this.getGeometricProperties());
+//
+//    if (!this.getDiscontActiveStatus()) {
+//      
+//      return et;
+//      
+//    } else {
+//
+//      IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
+//      
+//      // -----
+//      
+//      double det = dfdu.determinantLU();
+//      
+//      if (Math.abs(det) < 1e-6) {
+//        System.out.print(
+//            "\n\n Singularity in matrix [dfdu] \n"
+//            + "Determinant = " + det + "\n\n");
+//        throw new UnsupportedOperationException();
+//      }
+//      
+//      // -----      
+//      
+//      IMatrix invDfDu = dfdu.inverse();
+//      
+//      IMatrix mdPhi = ((BemAnalysisModel) am)
+//          .getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
+//      
+//      IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
+//      mbNcT.transpose(); 
+//      
+//      IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
+//      
+//      et.scale(-1.0);
+//      
+//      IMatrix matrixAux1 = new IMatrix(matrixEo.add2(et));
+//      IMatrix matrixAux2 = new IMatrix(mbNcT.mul2(matrixAux1));
+//      IMatrix matrixAux3 = new IMatrix(invDfDu.mul2(matrixAux2));
+//      IMatrix matrixAux4 = new IMatrix(mdPhi.mul2(matrixAux3));
+//      matrixAux4.scale(-1.0);
+//      IMatrix matrixI = new IMatrix(matrixAux4.getNumRow(), matrixAux4.getNumCol());
+//      matrixI.setIdentity();
+//      matrixEo.mul(matrixI.add2(matrixAux4));
+//      
+//      return matrixEo;
+//
+//    }
+    
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
-    
-    IMatrix et = repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
-    et = am.modifyDualInternalVariablesOperator(et, this.getGeometricProperties());
 
-    if (!this.getDiscontActiveStatus()) {
-      
-      return et;
-      
-    } else {
+    IMatrix mEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
+
+    if (this.getDiscontActiveStatus()) {
 
       IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
       IMatrix invDfDu = dfdu.inverse();
-      
-      IMatrix mdPhi = ((BemAnalysisModel) am)
-          .getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
-      
+      IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
       IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
-      mbNcT.transpose(); 
-      
-      IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
-      
-      et.scale(-1.0);
-      
-      IMatrix matrixAux1 = new IMatrix(matrixEo.add2(et));
-      IMatrix matrixAux2 = new IMatrix(mbNcT.mul2(matrixAux1));
-      IMatrix matrixAux3 = new IMatrix(invDfDu.mul2(matrixAux2));
-      IMatrix matrixAux4 = new IMatrix(mdPhi.mul2(matrixAux3));
-      matrixAux4.scale(-1.0);
-      IMatrix matrixI = new IMatrix(matrixAux4.getNumRow(), matrixAux4.getNumCol());
-      matrixI.setIdentity();
-      matrixEo.mul(matrixI.add2(matrixAux4));
-      
-      return matrixEo;
+      mbNcT.transpose();
+      IMatrix mInterfaceEt = repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
+      mInterfaceEt = am.modifyDualInternalVariablesOperator(mInterfaceEt, this.getGeometricProperties());
+
+      mInterfaceEt.scale(-1.0);
+      IMatrix mAux1 = new IMatrix(mEo.add2(mInterfaceEt));
+      IMatrix mAux2 = new IMatrix(mbNcT.mul2(mAux1));
+      IMatrix mAux3 = new IMatrix(invDfDu.mul2(mAux2));
+      IMatrix mAux4 = new IMatrix(mDPhi.mul2(mAux3));
+      mAux4.scale(-1.0);
+      IMatrix mI = new IMatrix(mAux4.getNumRow(), mAux4.getNumCol());
+      mI.setIdentity();
+      mEo.mul(mI.add2(mAux4));
 
     }
+
+    return mEo;
 
   }
 
