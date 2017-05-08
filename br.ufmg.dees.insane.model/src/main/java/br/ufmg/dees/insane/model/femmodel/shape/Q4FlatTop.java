@@ -41,12 +41,12 @@ public class Q4FlatTop extends Q4 implements Serializable {
 
   private static final long serialVersionUID = 1L;
   
-  public IVector getShapeFunction(double[] g, IMatrix cN) {
+  public IVector getGeometricShapeFunction(double[] g, IMatrix cN) {
     return super.getShapeFunction(g, cN);
   }
 
   @Override
-  public IVector getGeometricShapeFunction(double[] g, IMatrix cN) {
+  public IVector getShapeFunction(double[] g, IMatrix cN) {
     double a = g[0];
     double b = g[1];
 
@@ -204,12 +204,12 @@ public class Q4FlatTop extends Q4 implements Serializable {
     return (n);
   }
 
-  public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
+  public IMatrix getGeometricDerivedShapeFunction(double[] g, IMatrix cN) {
     return super.getDerivedShapeFunction(g, cN);
   }
   
   @Override
-  public IMatrix getGeometricDerivedShapeFunction(double[] g, IMatrix cN) {
+  public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
     double a = g[0];
     double b = g[1];
 
@@ -223,7 +223,7 @@ public class Q4FlatTop extends Q4 implements Serializable {
     
     //derivatives with respect to the xi (i.e. a)
     double dl0 = 0;
-    if (((a >= -1 && a <= -0.5) && (b >= -1 && b <= -0.5)) || (a <= 1 && a >= 0.5) || (b <= 1 && b >= 0.5)) {
+    if (((a >= -1 && a <= -0.5) && (b >= -1 && b <= -0.5)) || ((a <= 1 && a >= 0.5) || (b <= 1 && b >= 0.5))) {
       dl0 = 0;
       
     } else if ((a >= -1 && a <= -0.5) && (b > -0.5 && b < 0.5)) {
@@ -238,7 +238,7 @@ public class Q4FlatTop extends Q4 implements Serializable {
     }
     
     double dl1 = 0;
-    if (((a >= -1 && a <= -0.5) || (b <= 1 && b >= 0.5)) || (a <= 1 && a >= 0.5) && (b >= -1 && b <= -0.5)) {
+    if (((a >= -1 && a <= -0.5) || (b <= 1 && b >= 0.5)) || ((a <= 1 && a >= 0.5) && (b >= -1 && b <= -0.5))) {
       dl1 = 0;
     
     } else if ((a > -0.5 && a < 0.5) && (b >= -1 && b <= -0.5)) {
@@ -268,7 +268,7 @@ public class Q4FlatTop extends Q4 implements Serializable {
     }
     
     double dl3 = 0;
-    if (((a >= 0.5 && a <= 1) || (b >= -1 && b <= -0.5)) || (a >= -1 && a <= -0.5) && (b >= 0.5 && b <= 1)) {
+    if (((a >= 0.5 && a <= 1) || (b >= -1 && b <= -0.5)) || ((a >= -1 && a <= -0.5) && (b >= 0.5 && b <= 1))) {
       dl3 = 0;
     
     }else if ((a >= -1 && a <= -0.5) && (b > -0.5 && b < 0.5)) {
@@ -283,7 +283,7 @@ public class Q4FlatTop extends Q4 implements Serializable {
     
     //derivatives with respect to the eta (i.e. b)
     double dl4 = 0;
-    if (((a >= -1 && a <= -0.5) && (b >= -1 && b <= -0.5)) || (a <= 1 && a >= 0.5) || (b <= 1 && b >= 0.5)) {
+    if (((a >= -1 && a <= -0.5) && (b >= -1 && b <= -0.5)) || ((a <= 1 && a >= 0.5) || (b <= 1 && b >= 0.5))) {
       dl4 = 0;
       
     } else if ((a >= -1 && a <= -0.5) && (b > -0.5 && b < 0.5)) {
@@ -298,7 +298,7 @@ public class Q4FlatTop extends Q4 implements Serializable {
     }
     
     double dl5 = 0;
-    if (((a >= -1 && a <= -0.5) || (b <= 1 && b >= 0.5)) || (a <= 1 && a >= 0.5) && (b >= -1 && b <= -0.5)) {
+    if (((a >= -1 && a <= -0.5) || (b <= 1 && b >= 0.5)) || ((a <= 1 && a >= 0.5) && (b >= -1 && b <= -0.5))) {
       dl5 = 0;
     
     } else if ((a > -0.5 && a < 0.5) && (b >= -1 && b <= -0.5)) {
@@ -313,7 +313,7 @@ public class Q4FlatTop extends Q4 implements Serializable {
     }
     
     double dl6 = 0;
-    if (((a >= -1 && a <= -0.5) || (b >= -1 && b <= -0.5)) || (a <= 1 && a >= 0.5) && (b >= 0.5 && b <= 1)) {
+    if (((a >= -1 && a <= -0.5) || (b >= -1 && b <= -0.5)) || ((a <= 1 && a >= 0.5) && (b >= 0.5 && b <= 1))) {
       dl6 = 0;
     
     } else if ((a > -0.5 && a < 0.5) && (b >= 0.5 && b <= 1)) {
@@ -328,7 +328,7 @@ public class Q4FlatTop extends Q4 implements Serializable {
     }
     
     double dl7 = 0;
-    if (((a >= 0.5 && a <= 1) || (b >= -1 && b <= -0.5)) || (a >= -1 && a <= -0.5) && (b >= 0.5 && b <= 1)) {
+    if (((a >= 0.5 && a <= 1) || (b >= -1 && b <= -0.5)) || ((a >= -1 && a <= -0.5) && (b >= 0.5 && b <= 1))) {
       dl7 = 0;
     
     } else if ((a >= -1 && a <= -0.5) && (b > -0.5 && b < 0.5)) {
@@ -344,7 +344,7 @@ public class Q4FlatTop extends Q4 implements Serializable {
     
     //sigma = 0.1
 //    double dl0 = 0;
-//    if (((a >= -1 && a <= -0.8) && (b >= -1 && b <= -0.8)) || (a <= 1 && a >= 0.8) || (b <= 1 && b >= 0.8)) {
+//    if (((a >= -1 && a <= -0.8) && (b >= -1 && b <= -0.8)) || ((a <= 1 && a >= 0.8) || (b <= 1 && b >= 0.8))) {
 //      dl0 = 0;
 //      
 //    } else if ((a >= -1 && a <= -0.8) && (b > -0.5 && b < 0.8)) {
@@ -359,7 +359,7 @@ public class Q4FlatTop extends Q4 implements Serializable {
 //    }
 //    
 //    double dl1 = 0;
-//    if (((a >= -1 && a <= -0.8) || (b <= 1 && b >= 0.8)) || (a <= 1 && a >= 0.8) && (b >= -1 && b <= -0.8)) {
+//    if (((a >= -1 && a <= -0.8) || (b <= 1 && b >= 0.8)) || ((a <= 1 && a >= 0.8) && (b >= -1 && b <= -0.8))) {
 //      dl1 = 0;
 //    
 //    } else if ((a > -0.8 && a < 0.8) && (b >= -1 && b <= -0.8)) {
@@ -374,7 +374,7 @@ public class Q4FlatTop extends Q4 implements Serializable {
 //    }
 //    
 //    double dl2 = 0;
-//    if (((a >= -1 && a <= -0.8) || (b >= -1 && b <= -0.8)) || (a <= 1 && a >= 0.8) && (b >= 0.8 && b <= 1)) {
+//    if (((a >= -1 && a <= -0.8) || (b >= -1 && b <= -0.8)) || ((a <= 1 && a >= 0.8) && (b >= 0.8 && b <= 1))) {
 //      dl2 = 0;
 //    
 //    } else if ((a > -0.8 && a < 0.8) && (b >= 0.8 && b <= 1)) {
@@ -389,7 +389,7 @@ public class Q4FlatTop extends Q4 implements Serializable {
 //    }
 //    
 //    double dl3 = 0;
-//    if (((a >= 0.8 && a <= 1) || (b >= -1 && b <= -0.8)) || (a >= -1 && a <= -0.8) && (b >= 0.8 && b <= 1)) {
+//    if (((a >= 0.8 && a <= 1) || (b >= -1 && b <= -0.8)) || ((a >= -1 && a <= -0.8) && (b >= 0.8 && b <= 1))) {
 //      dl3 = 0;
 //    
 //    }else if ((a >= -1 && a <= -0.8) && (b > -0.8 && b < 0.8)) {
@@ -405,7 +405,7 @@ public class Q4FlatTop extends Q4 implements Serializable {
 //    
 //    //derivatives with respect to the eta (i.e. b)
 //    double dl4 = 0;
-//    if (((a >= -1 && a <= -0.8) && (b >= -1 && b <= -0.8)) || (a <= 1 && a >= 0.8) || (b <= 1 && b >= 0.8)) {
+//    if (((a >= -1 && a <= -0.8) && (b >= -1 && b <= -0.8)) || ((a <= 1 && a >= 0.8) || (b <= 1 && b >= 0.8))) {
 //      dl4 = 0;
 //      
 //    } else if ((a >= -1 && a <= -0.8) && (b > -0.8 && b < 0.8)) {
@@ -420,7 +420,7 @@ public class Q4FlatTop extends Q4 implements Serializable {
 //    }
 //    
 //    double dl5 = 0;
-//    if (((a >= -1 && a <= -0.8) || (b <= 1 && b >= 0.8)) || (a <= 1 && a >= 0.8) && (b >= -1 && b <= -0.8)) {
+//    if (((a >= -1 && a <= -0.8) || (b <= 1 && b >= 0.8)) || ((a <= 1 && a >= 0.8) && (b >= -1 && b <= -0.8))) {
 //      dl5 = 0;
 //    
 //    } else if ((a > -0.8 && a < 0.8) && (b >= -1 && b <= -0.8)) {
@@ -435,7 +435,7 @@ public class Q4FlatTop extends Q4 implements Serializable {
 //    }
 //    
 //    double dl6 = 0;
-//    if (((a >= -1 && a <= -0.8) || (b >= -1 && b <= -0.8)) || (a <= 1 && a >= 0.8) && (b >= 0.8 && b <= 1)) {
+//    if (((a >= -1 && a <= -0.8) || (b >= -1 && b <= -0.8)) || ((a <= 1 && a >= 0.8) && (b >= 0.8 && b <= 1))) {
 //      dl6 = 0;
 //    
 //    } else if ((a > -0.8 && a < 0.8) && (b >= 0.8 && b <= 1)) {
@@ -450,7 +450,7 @@ public class Q4FlatTop extends Q4 implements Serializable {
 //    }
 //    
 //    double dl7 = 0;
-//    if (((a >= 0.8 && a <= 1) || (b >= -1 && b <= -0.8)) || (a >= -1 && a <= -0.8) && (b >= 0.8 && b <= 1)) {
+//    if (((a >= 0.8 && a <= 1) || (b >= -1 && b <= -0.8)) || ((a >= -1 && a <= -0.8) && (b >= 0.8 && b <= 1))) {
 //      dl7 = 0;
 //    
 //    } else if ((a >= -1 && a <= -0.8) && (b > -0.8 && b < 0.8)) {
