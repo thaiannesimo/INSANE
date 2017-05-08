@@ -106,7 +106,7 @@ public class NewProcessorCommand implements Command {
         persistence.setPath(path);
         path += File.separator + modelName + ".xml";
         persistence.fillFileFromModelInputData();
-        persistence.serializeTreeIntoXMLDocument(path);
+        persistence.serializeTreeIntoXmlDocument(path);
 
         this.solver((FemModel) femModel, solution, (FemAssembler) solution.getAssembler());
       }

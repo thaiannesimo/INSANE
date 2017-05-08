@@ -202,7 +202,7 @@ public class FemAnalysis implements Observer {
     (new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath)).mkdirs();
     persistence.fillFileFromModelInputData();
     persistence
-        .serializeTreeIntoXMLDocument(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\input_" + modelId2 + ".xml");
+        .serializeTreeIntoXmlDocument(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\input_" + modelId2 + ".xml");
 
   }
 

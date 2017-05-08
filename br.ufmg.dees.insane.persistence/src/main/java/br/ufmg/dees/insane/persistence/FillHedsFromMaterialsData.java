@@ -40,30 +40,28 @@ import br.ufmg.dees.insane.materialmedia.material.PseudoRankineDamage;
 import br.ufmg.dees.insane.materialmedia.material.Steel;
 import br.ufmg.dees.insane.materialmedia.material.StretchPolarMicroplaneDamage;
 
-import org.apache.axiom.om.OMElement;
-
 import java.util.ArrayList;
 import java.util.Iterator;
 
 import javax.xml.namespace.QName;
 
+import org.apache.axiom.om.OMElement;
+
 /**
+ * FillHedsFromMaterialsData class.
  * @author Samuel Silva Penna
- *
  */
 public class FillHedsFromMaterialsData {
 
   /**
    * This method fill the material list.
-   * 
    * @param materialListElement tag.
    * @param ns namespace.
    * @param heModel data structure.
    * @throws Exception e.
    */
   @SuppressWarnings("unchecked")
-  public static void fillMaterialsListFromFile(HalfEdgeDataStructure heModel, OMElement materialListElement, String ns)
-      throws Exception {
+  public static void fillMaterialsListFromFile(HalfEdgeDataStructure heModel, OMElement materialListElement, String ns) throws Exception {
     // todos os labels dos materiais existentes no modelo.
     ArrayList<String> materialsList = new ArrayList<String>();
     String label = "";
@@ -502,8 +500,7 @@ public class FillHedsFromMaterialsData {
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaMicroexpansionGrad"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              heModel.setValue(label + "-" + StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_GRAD,
-                  Double.parseDouble(text));
+              heModel.setValue(label + "-" + StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_GRAD, Double.parseDouble(text));
             }
             // Read "<BetaStrainMic ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaStrainMic"));
@@ -521,8 +518,7 @@ public class FillHedsFromMaterialsData {
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaMicroexpansionGrad"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              heModel.setValue(label + "-" + StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_GRAD,
-                  Double.parseDouble(text));
+              heModel.setValue(label + "-" + StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_GRAD, Double.parseDouble(text));
             }
             // Read "<k0StrainMic ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0StrainMic"));
@@ -540,8 +536,7 @@ public class FillHedsFromMaterialsData {
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0MicroexpansionGrad"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              heModel.setValue(label + "-" + StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD,
-                  Double.parseDouble(text));
+              heModel.setValue(label + "-" + StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD, Double.parseDouble(text));
             }
             // Read "<AlfaStrain ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaStrain"));
@@ -693,8 +688,7 @@ public class FillHedsFromMaterialsData {
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "InitialCrackShearStiffness"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              heModel.setValue(label + "-" + ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS,
-                  Double.parseDouble(text));
+              heModel.setValue(label + "-" + ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, Double.parseDouble(text));
             }
           } // end of read each Material
         } // end of while (materialListIter.hasNext())
