@@ -33,7 +33,6 @@ import java.io.Serializable;
 
 /**
  * A class defining a Displacement Control.
- * 
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
@@ -91,9 +90,7 @@ public class MfreeDisplacementControl extends DisplacementControl implements Ite
 
   /**
    * Creates new Displacement Control with given attributes.
-   * 
-   * @param loadFactor the displacement adopted to the Displacement Control
-   *          Strategy
+   * @param loadFactor the displacement adopted to the Displacement Control Strategy
    * @param nodeControl node label
    * @param directionControl direction
    */
@@ -105,8 +102,7 @@ public class MfreeDisplacementControl extends DisplacementControl implements Ite
 
   @Override
   public double getPredictor() {
-    int eqCtrl = getStep().getAssembler().getModel().getNode(getNodeControl()).getNodeValues(Node.EQUATIONS)
-        .getIntPointValue(getDirectionControl() - 1);
+    int eqCtrl = getStep().getAssembler().getModel().getNode(getNodeControl()).getNodeValues(Node.EQUATIONS).getIntPointValue(getDirectionControl() - 1);
     // IVector xp = ((MfreeStandardNewtonRaphson) this.step).getDxpMfree();
     double dxp = ((MfreeStandardNewtonRaphson) getStep()).getDxpMfree().getElement(eqCtrl - 1);
     double lambda = getLoadFactor() / dxp;
@@ -117,8 +113,7 @@ public class MfreeDisplacementControl extends DisplacementControl implements Ite
 
   @Override
   public double getCorrector() throws Exception {
-    int eqCtrl = getStep().getAssembler().getModel().getNode(getNodeControl()).getNodeValues(Node.EQUATIONS)
-        .getIntPointValue(getDirectionControl() - 1);
+    int eqCtrl = getStep().getAssembler().getModel().getNode(getNodeControl()).getNodeValues(Node.EQUATIONS).getIntPointValue(getDirectionControl() - 1);
     double dxq = ((MfreeStandardNewtonRaphson) getStep()).getDxqMfree().getElement(eqCtrl - 1);
     double dxp = ((MfreeStandardNewtonRaphson) getStep()).getDxpMfree().getElement(eqCtrl - 1);
     double lambda = -dxq / dxp;
