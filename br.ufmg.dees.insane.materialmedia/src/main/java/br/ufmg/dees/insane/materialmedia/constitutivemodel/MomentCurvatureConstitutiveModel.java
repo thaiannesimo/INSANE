@@ -71,14 +71,26 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 
     IVector expanded = am.expandVector(e);
 
-    IMatrix xi = new IMatrix(6, 6);
-    xi.setElement(0, 0, expanded.getElement(0));
-    xi.setElement(1, 1, expanded.getElement(1));
-    xi.setElement(2, 2, expanded.getElement(2));
-    xi.setElement(3, 3, expanded.getElement(3));
-    xi.setElement(4, 4, expanded.getElement(4));
-    xi.setElement(5, 5, expanded.getElement(5));
-
+    // The xi(2x2) option was added by João Felipe in 07/05/2017, in order to account for
+    // physically-geometrically nonlinear analysis of plane frames. A more robust solution
+    // would be checking the generalized stress-strain laws that each element possess.
+    
+    IMatrix xi;
+    
+    if (expanded.getSize() == 2) {
+      xi = new IMatrix(2, 2);
+      xi.setElement(0, 0, expanded.getElement(0));
+      xi.setElement(1, 1, expanded.getElement(1));
+    } else {
+      xi = new IMatrix(6, 6);
+      xi.setElement(0, 0, expanded.getElement(0));
+      xi.setElement(1, 1, expanded.getElement(1));
+      xi.setElement(2, 2, expanded.getElement(2));
+      xi.setElement(3, 3, expanded.getElement(3));
+      xi.setElement(4, 4, expanded.getElement(4));
+      xi.setElement(5, 5, expanded.getElement(5));
+    }
+    
     IMatrix matSecant = mat.getPs(xi);
     IMatrix matTangent = mat.getPt(xi);
 

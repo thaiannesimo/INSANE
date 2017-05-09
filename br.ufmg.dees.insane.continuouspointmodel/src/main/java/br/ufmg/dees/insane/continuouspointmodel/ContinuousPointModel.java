@@ -108,7 +108,8 @@ public abstract class ContinuousPointModel {
    * @return the transformation matrix
    */
   public IMatrix getMaterialDirectionMatrix(double angle) {
-    IMatrix transformation = new IMatrix(this.getNumberOfInternalVariables(), this.getNumberOfInternalVariables());
+    IMatrix transformation = new IMatrix(this.getNumberOfInternalVariables(), 
+        this.getNumberOfInternalVariables());
     transformation.setIdentity();
     return transformation;
   }
@@ -276,7 +277,7 @@ public abstract class ContinuousPointModel {
     if (EulerPoint.class.getSimpleName().equals(continuousPModel)) {
       cpm = new EulerPoint();
     }
-    if (EulerPoint.class.getSimpleName().equals(continuousPModel)) {
+    if (EulerPoint2D.class.getSimpleName().equals(continuousPModel)) {
       cpm = new EulerPoint2D();
     }
     if (KirchhoffPlatePoint.class.getSimpleName().equals(continuousPModel)) {

@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.analysismodel;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import java.util.ArrayList;
 
@@ -37,7 +36,7 @@ import java.util.ArrayList;
  * @author Joao Felipe Melo and Roque Pitangueira
  * @since May 2017
  */
-public class CoRotationalPlaneFrame extends GeometricallyNonLinearAnalysisModel {
+public class CoRotationalPlaneFrame extends GeometricallynonlinearAnalysismodel {
 
   private static final long serialVersionUID = 1L;
   
@@ -76,13 +75,13 @@ public class CoRotationalPlaneFrame extends GeometricallyNonLinearAnalysisModel 
   
   @Override
   public String[] getDualInternalVariablesLabels() {
-    String[] dlabels = {"GeneralizedStress_Nx", "GeneralizedStress_Mz"};
+    String[] dlabels = {"Nx", "Mz"};
     return dlabels;
   }
 
   @Override
   public String[] getInternalVariablesLabels() {
-    String[] dlabels = {"GeneralizedStrain_ea", "GeneralizedStrain_kappaz"};
+    String[] dlabels = {"Epsilon_x", "Kappa_z"};
     return dlabels;
   }
   
@@ -152,9 +151,8 @@ public class CoRotationalPlaneFrame extends GeometricallyNonLinearAnalysisModel 
   }
   
   /**
-   * 
-   * @param cn nodal coordinates
-   * @return lox
+   * @param cn nodal coordinates.
+   * @return lox the initial x-projection of the element.
    */
   public double getL0X(IMatrix cn) {
     double lox = (cn.getElement(1, 0) - cn.getElement(0, 0));
@@ -162,9 +160,8 @@ public class CoRotationalPlaneFrame extends GeometricallyNonLinearAnalysisModel 
   }
   
   /**
-   * 
-   * @param cn nodal coordinates
-   * @return loy
+   * @param cn nodal coordinates.
+   * @return loy the initial y-projection of the element.
    */
   public double getL0Y(IMatrix cn) {
     double loy = (cn.getElement(1, 1) - cn.getElement(0, 1));
@@ -172,35 +169,30 @@ public class CoRotationalPlaneFrame extends GeometricallyNonLinearAnalysisModel 
   }
   
   /**
-   * 
-   * @param cn nodal coordinates
-   * @return lo
+   * @param cn nodal coordinates.
+   * @return lo the initial lenght of the element.
    */
   public double getL0(IMatrix cn) {
     double lox = this.getL0X(cn);
     double loy = this.getL0Y(cn);
-    double l = Math.pow((lox * lox) + (loy * loy), 0.5);
-    return l;
+    return Math.pow((lox * lox) + (loy * loy), 0.5);
   }
   
   /**
-   * 
-   * @param u displacements
-   * @param cn nodal coordinates
-   * @return l
+   * @param u displacements.
+   * @param cn nodal coordinates.
+   * @return l the actual lenght of the element.
    */
   public double getL(IMatrix u, IMatrix cn) {
     double auxL1 = Math.pow(this.getL0X(cn) + u.getElement(1, 0) - u.getElement(0, 0), 2);
     double auxL2 = Math.pow(this.getL0Y(cn) + u.getElement(1, 1) - u.getElement(0, 1), 2);
-    double l = Math.pow(auxL1 + auxL2, 0.5);
-    return l;
+    return Math.pow(auxL1 + auxL2, 0.5);
   }
   
   /**
-   * 
-   * @param u displacements
-   * @param cn nodal coordinates
-   * @return the axial deformation taken from the corotated configuration
+   * @param u displacements.
+   * @param cn nodal coordinates.
+   * @return the axial deformation taken from the corotated configuration.
    */
   public double getCoRotatedAxialDeformation(IMatrix u, IMatrix cn) {
     return this.getL(u, cn) - this.getL0(cn);
@@ -261,11 +253,10 @@ public class CoRotationalPlaneFrame extends GeometricallyNonLinearAnalysisModel 
     return t;
   }
   
-/**
- * 
- * @param alfa
- * @return
- */
+  /**
+   * @param alfa the angle of the element.
+   * @return the r vector.
+   */
   public IMatrix getR(double alfa) {
 
     double s = Math.sin(alfa);
@@ -281,11 +272,10 @@ public class CoRotationalPlaneFrame extends GeometricallyNonLinearAnalysisModel 
     return r;
   }
   
-/**
- * 
- * @param alfa
- * @return
- */
+  /**
+   * @param alfa the angle of the element.
+   * @return the z vector
+   */
   public IMatrix getZ(double alfa) {
 
     double s = Math.sin(alfa);
@@ -302,71 +292,11 @@ public class CoRotationalPlaneFrame extends GeometricallyNonLinearAnalysisModel 
   }
   
   /**
-   * 
-   * @param cn nodal coordinates
-   * @return jacobian
+   * @param cn nodal coordinates.
+   * @return jacobian the jacobian transformation of a unidimentional element.
    */
   public double getJacobianTransformation(IMatrix cn) {
     return this.getL0(cn) / 2;
   }
-  
-  @Override
-  public IMatrix getInternalVariablesOperator(IMatrix u, IMatrix cn, double nc, IVector quadrants) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IVector getInternalVariablesVector(IMatrix u, IMatrix cn, double nc, IVector quadrants) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-  
-  @Override
-  public double getIntegrationFactor() {
-    // TODO Auto-generated method stub
-    return 1;
-  } 
-  
-//  @Override
-//  publicetInternalVariablesOperator(IMatrix u, IMatrix cn, double nc, IVector quadrants){
-//    // TODO Auto-generated method stub
-//    return null;
-//  }
-//
-//  @Override
-//  public IVector getInternalVariablesVector(IMatrix u, IMatrix cn, double nc, IVector quadrants) {
-//    // TODO Auto-generated method stub
-//    return null;
-//  }
-//  
-//  @Override
-//  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-//    // TODO Auto-generated method stub
-//    return null;
-//  }
-//  
-//  @Override
-//  public IMatrix getDualInternalVariablesOperator(IMatrix e) {
-//    // TODO Auto-generated method stub
-//    return null;
-//  }
-
-//  @Override
-//  public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
-//    // TODO Auto-generated method stub
-//    return null;
-//  }
-//  @Override
-//  public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
-//    // TODO Auto-generated method stub
-//    return null;
-//  }
-
-//  @Override
-//  public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
-//    // TODO Auto-generated method stub
-//    return null;
-//  }
-
+ 
 }

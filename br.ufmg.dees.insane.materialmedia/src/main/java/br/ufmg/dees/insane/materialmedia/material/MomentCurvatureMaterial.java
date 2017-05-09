@@ -109,24 +109,39 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
 
   @Override
   public IMatrix getPt(IMatrix e) {
-    IMatrix pt = new IMatrix(6, 6);
-    if (this.getLawEA() != null) {
-      pt.setElement(0, 0, this.getLawEA().getTangentModulus(e.getElement(0, 0)));
-    }
-    if (this.getLawEIy() != null) {
-      pt.setElement(1, 1, this.getLawEIy().getTangentModulus(e.getElement(4, 4)));
-    }
-    if (this.getLawEIz() != null) {
-      pt.setElement(2, 2, this.getLawEIz().getTangentModulus(e.getElement(5, 5)));
-    }
-    if (this.getLawGAy() != null) {
-      pt.setElement(3, 3, this.getLawGAy().getTangentModulus(e.getElement(1, 1)));
-    }
-    if (this.getLawGAz() != null) {
-      pt.setElement(4, 4, this.getLawGAz().getTangentModulus(e.getElement(2, 2)));
-    }
-    if (this.getLawGJ() != null) {
-      pt.setElement(5, 5, this.getLawGJ().getTangentModulus(e.getElement(3, 3)));
+    
+    // The pt(2x2) option was added by João Felipe in 07/05/2017, in order to account for
+    // physically-geometrically nonlinear analysis of plane frames. A more robust solution
+    // would be checking the generalized stress-strain laws that each element possess.
+    IMatrix pt;
+    if (e.getNumCol() == 2) {
+      pt = new IMatrix(2, 2);
+      if (this.getLawEA() != null) {
+        pt.setElement(0, 0, this.getLawEA().getSecantModulus(e.getElement(0, 0)));
+      }
+      if (this.getLawEIz() != null) {
+        pt.setElement(1, 1, this.getLawEIz().getSecantModulus(e.getElement(1, 1)));
+      }
+    } else {
+      pt = new IMatrix(6, 6);
+      if (this.getLawEA() != null) {
+        pt.setElement(0, 0, this.getLawEA().getTangentModulus(e.getElement(0, 0)));
+      }
+      if (this.getLawEIy() != null) {
+        pt.setElement(1, 1, this.getLawEIy().getTangentModulus(e.getElement(4, 4)));
+      }
+      if (this.getLawEIz() != null) {
+        pt.setElement(2, 2, this.getLawEIz().getTangentModulus(e.getElement(5, 5)));
+      }
+      if (this.getLawGAy() != null) {
+        pt.setElement(3, 3, this.getLawGAy().getTangentModulus(e.getElement(1, 1)));
+      }
+      if (this.getLawGAz() != null) {
+        pt.setElement(4, 4, this.getLawGAz().getTangentModulus(e.getElement(2, 2)));
+      }
+      if (this.getLawGJ() != null) {
+        pt.setElement(5, 5, this.getLawGJ().getTangentModulus(e.getElement(3, 3)));
+      }
     }
     return pt;
   }
@@ -158,24 +173,41 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
 
   @Override
   public IMatrix getPs(IMatrix e) {
-    IMatrix ps = new IMatrix(6, 6);
-    if (this.getLawEA() != null) {
-      ps.setElement(0, 0, this.getLawEA().getSecantModulus(e.getElement(0, 0)));
-    }
-    if (this.getLawEIy() != null) {
-      ps.setElement(1, 1, this.getLawEIy().getSecantModulus(e.getElement(4, 4)));
-    }
-    if (this.getLawEIz() != null) {
-      ps.setElement(2, 2, this.getLawEIz().getSecantModulus(e.getElement(5, 5)));
-    }
-    if (this.getLawGAy() != null) {
-      ps.setElement(3, 3, this.getLawGAy().getSecantModulus(e.getElement(1, 1)));
-    }
-    if (this.getLawGAz() != null) {
-      ps.setElement(4, 4, this.getLawGAz().getSecantModulus(e.getElement(2, 2)));
-    }
-    if (this.getLawGJ() != null) {
-      ps.setElement(5, 5, this.getLawGJ().getSecantModulus(e.getElement(3, 3)));
+    
+    // The ps(2x2) option was added by João Felipe in 07/05/2017, in order to account for
+    // physically-geometrically nonlinear analysis of plane frames. A more robust solution
+    // would be checking the generalized stress-strain laws that each element possess.
+    
+    IMatrix ps;
+    
+    if (e.getNumCol() == 2) {
+      ps = new IMatrix(2, 2);
+      if (this.getLawEA() != null) {
+        ps.setElement(0, 0, this.getLawEA().getSecantModulus(e.getElement(0, 0)));
+      }
+      if (this.getLawEIz() != null) {
+        ps.setElement(1, 1, this.getLawEIz().getSecantModulus(e.getElement(1, 1)));
+      }
+    } else {
+      ps = new IMatrix(6, 6);
+      if (this.getLawEA() != null) {
+        ps.setElement(0, 0, this.getLawEA().getSecantModulus(e.getElement(0, 0)));
+      }
+      if (this.getLawEIy() != null) {
+        ps.setElement(1, 1, this.getLawEIy().getSecantModulus(e.getElement(4, 4)));
+      }
+      if (this.getLawEIz() != null) {
+        ps.setElement(2, 2, this.getLawEIz().getSecantModulus(e.getElement(5, 5)));
+      }
+      if (this.getLawGAy() != null) {
+        ps.setElement(3, 3, this.getLawGAy().getSecantModulus(e.getElement(1, 1)));
+      }
+      if (this.getLawGAz() != null) {
+        ps.setElement(4, 4, this.getLawGAz().getSecantModulus(e.getElement(2, 2)));
+      }
+      if (this.getLawGJ() != null) {
+        ps.setElement(5, 5, this.getLawGJ().getSecantModulus(e.getElement(3, 3)));
+      }
     }
     return ps;
   }

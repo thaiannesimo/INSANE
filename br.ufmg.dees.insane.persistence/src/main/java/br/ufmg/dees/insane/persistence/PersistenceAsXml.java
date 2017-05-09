@@ -70,6 +70,7 @@ import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuouspointmodel.EulerPoint;
+import br.ufmg.dees.insane.continuouspointmodel.EulerPoint2D;
 import br.ufmg.dees.insane.continuouspointmodel.KirchhoffPlaneShellPoint;
 import br.ufmg.dees.insane.continuouspointmodel.KirchhoffPlatePoint;
 import br.ufmg.dees.insane.continuouspointmodel.MembranePoint;
@@ -4671,10 +4672,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 .equals("MicroplaneDegenerationMicropolarSimo")) {
               MicroplaneDegenerationMicropolar mdg = new MicroplaneDegenerationMicropolarSimo();
               dg = mdg;
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("CrossSection")) {
+            } else if (degenerationNode.getAttributeValue(new QName(null, 
+                "class")).trim().equals("CrossSection")) {
               CrossSection csdg = new CrossSection();
               dg = csdg;
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("Thickness")) {
+            } else if (degenerationNode.getAttributeValue(new QName(null, 
+                "class")).trim().equals("Thickness")) {
               Thickness csdg = new Thickness();
               dg = csdg;
             } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim()
@@ -4789,6 +4792,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   } else if (text.equals("EulerPoint")) {
                     if (model.getContinuousPointModel(text) == null) {
                       cpm = new EulerPoint();
+                      model.add(cpm);
+                    }
+                  } else if (text.equals("EulerPoint2D")) {
+                    if (model.getContinuousPointModel(text) == null) {
+                      cpm = new EulerPoint2D();
                       model.add(cpm);
                     }
                   } else if (text.equals("ReissnerMindlinPlatePoint")) {
@@ -7751,7 +7759,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     fillFileFromGlobalAnalysisModel();
     fillFileFromIntegrationScheme();
     fillFileFromMaterial();
-    fillFileFromDegenerations();
+     fillFileFromDegenerations();
     if (model instanceof GFemModel) {
       fillFileFromEnrichments();
     }

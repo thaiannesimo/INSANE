@@ -84,7 +84,8 @@ public abstract class AnalysisModel implements Serializable {
    * @return The matrix representing the transformation between internal
    *         variable and state variable (B)
    */
-  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+  public IMatrix getInternalVariablesOperator(IMatrix d, 
+      IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
@@ -350,11 +351,11 @@ public abstract class AnalysisModel implements Serializable {
    * Returns the integration factor according to analysis model type.
    * 
    * @param n The vector containing the shape functions.
-   * @param cN The matrix containing the nodal coordinates in cartesian system.
+   * @param cn The matrix containing the nodal coordinates in cartesian system.
    * @param gps The GeometricProperties of Degeneration.
    * @return The integration factor according to analysis model type.
    */
-  public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
+  public double getIntegrationFactor(IVector n, IMatrix cn, GeometricProperties gps) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
@@ -362,10 +363,10 @@ public abstract class AnalysisModel implements Serializable {
    * Returns the jacobian transformation according to analysis model type.
    * 
    * @param dl The matrix containing local derivates of shape functions.
-   * @param cN The matrix containing the nodal coordinates in cartesian system.
+   * @param cn The matrix containing the nodal coordinates in cartesian system.
    * @return The jacobian transformation according to analysis model type.
    */
-  public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
+  public double getJacobianTransformation(IMatrix dl, IMatrix cn) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
@@ -374,11 +375,11 @@ public abstract class AnalysisModel implements Serializable {
    * to this AnalysisModel type.
    * 
    * @param dl the matrix containing the natural derivates in a point.
-   * @param cN The matrix containing the nodal coordinates in cartesian system.
+   * @param cn The matrix containing the nodal coordinates in cartesian system.
    * @return The transformation matrix between local and global axis accordingly
    *         to this AnalysisModel type.
    */
-  public abstract IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN);
+  public abstract IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn);
 
   /**
    * Returns the transformation matrix between local and global axis accordingly
@@ -456,10 +457,10 @@ public abstract class AnalysisModel implements Serializable {
    * 
    * @param dl The matrix containing the values of shape function derived and
    *          evalueted in provided points.
-   * @param cN The matrix containing nodal coordinates in cartesian system.
+   * @param cn The matrix containing nodal coordinates in cartesian system.
    * @return The local stiffness matrix for the type of FrameAnalysisModel.
    */
-  public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
+  public IMatrix getRotationMatrix(IMatrix dl, IMatrix cn) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
@@ -468,10 +469,10 @@ public abstract class AnalysisModel implements Serializable {
    * 
    * @param dl The matrix containing the values of shape function derived and
    *          evalueted in provided points.
-   * @param cN The matrix containing nodal coordinates in cartesian system.
+   * @param cn The matrix containing nodal coordinates in cartesian system.
    * @return The local stiffness matrix for the type of FrameAnalysisModel.
    */
-  public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
+  public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cn) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
@@ -481,10 +482,10 @@ public abstract class AnalysisModel implements Serializable {
    * 
    * @param dl The matrix containing the values of shape function derived and
    *          evalueted in provided points.
-   * @param cN The matrix containing nodal coordinates in cartesian system.
+   * @param cn The matrix containing nodal coordinates in cartesian system.
    * @return The local stiffness matrix for the type of FrameAnalysisModel.
    */
-  public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
+  public double[] getSpaceAngles(IMatrix dl, IMatrix cn) {
     return new double[3];
   }
 
@@ -515,11 +516,11 @@ public abstract class AnalysisModel implements Serializable {
    * Returns the number of degrees of freedom.
    * 
    * @param s The DOF label string.
-   * @param nDOF The number of DOF of an specified node (elements which have
+   * @param ndof The number of DOF of an specified node (elements which have
    *          different dofs per nodes. ex: Heterosis elements).
    * @return the index of the DOF label.
    */
-  public abstract int getDOFindex(String s, int nDOF);
+  public abstract int getDOFindex(String s, int ndof);
 
   /**
    * Checks if the analysismodel contains a DOF label.
@@ -967,7 +968,8 @@ public abstract class AnalysisModel implements Serializable {
    * @return The matrix representing the transformation between internal
    *         variable and state variable (B)
    */
-  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, 
+      IMatrix d2, IVector n, IMatrix c) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
@@ -1006,7 +1008,8 @@ public abstract class AnalysisModel implements Serializable {
    * @param u The vector containing the nodal state variables
    * @return the Almansi Internal Variables
    */
-  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, 
+      IVector n, IMatrix c, IMatrix u) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
@@ -1145,8 +1148,8 @@ public abstract class AnalysisModel implements Serializable {
     amModelList.add(new SpaceFrame());
     amModelList.add(new SpaceTruss());
     amModelList.add(new TimoshenkoSpaceFrame());
-    amModelList.add(new CoRotationalEulerLStrainPlaneFrameModel());
-    amModelList.add(new CoRotationalEulerNLStrainPlaneFrameModel());
+    amModelList.add(new CoRotationaleulerlstrainplaneframemodel());
+    amModelList.add(new CoRotationaleulernlstrainplaneframemodel());
     return amModelList;
   }
 
@@ -1189,8 +1192,8 @@ public abstract class AnalysisModel implements Serializable {
     iams.add(new SpaceFrame());
     iams.add(new SpaceTruss());
     iams.add(new TimoshenkoSpaceFrame());
-    iams.add(new CoRotationalEulerLStrainPlaneFrameModel());
-    iams.add(new CoRotationalEulerNLStrainPlaneFrameModel());
+    iams.add(new CoRotationaleulerlstrainplaneframemodel());
+    iams.add(new CoRotationaleulernlstrainplaneframemodel());
     return iams;
   }
 
@@ -1255,11 +1258,11 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(CkzPlaneShell.class.getSimpleName())) {
       return new CkzPlaneShell();
     }
-    if (s.equals(CoRotationalEulerLStrainPlaneFrameModel.class.getSimpleName())) {
-      return new CoRotationalEulerLStrainPlaneFrameModel();
+    if (s.equals(CoRotationaleulerlstrainplaneframemodel.class.getSimpleName())) {
+      return new CoRotationaleulerlstrainplaneframemodel();
     }
-    if (s.equals(CoRotationalEulerNLStrainPlaneFrameModel.class.getSimpleName())) {
-      return new CoRotationalEulerNLStrainPlaneFrameModel();
+    if (s.equals(CoRotationaleulernlstrainplaneframemodel.class.getSimpleName())) {
+      return new CoRotationaleulernlstrainplaneframemodel();
     } 
     if (s.equals(CowperKirchhoffPlate.class.getSimpleName())) {
       return new CowperKirchhoffPlate();
@@ -1471,9 +1474,7 @@ public abstract class AnalysisModel implements Serializable {
   /**
    * Return the bulk modulus of a material accoding to this analysis model. The
    * present method referes to a general three-dimensional case, with
-   * 
    * K = E / 3(1-2V)
-   * 
    * This method must be overrided in case of reduced analysis models.
    * 
    * @param elasticity The elastic modulus of the material

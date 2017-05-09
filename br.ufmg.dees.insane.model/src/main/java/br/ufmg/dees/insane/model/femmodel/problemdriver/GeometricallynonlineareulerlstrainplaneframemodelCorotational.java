@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.GeometricallyNonLinearAnalysisModel;
+import br.ufmg.dees.insane.analysismodel.GeometricallynonlinearAnalysismodel;
 import br.ufmg.dees.insane.model.femmodel.element.CoRotationalFrameElement;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.FrameElement;
@@ -43,15 +43,18 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @author Jonatas Medeiros, Joao Felipe Melo, and Roque Pitangueira
  * @since May 2010, last modified May 2017
  */
-public class GeometricallyNonLinearEulerLStrainPlaneFrameModelCR extends GeometricallynonlinearplaneframemodelCorotational {
+public class GeometricallynonlineareulerlstrainplaneframemodelCorotational 
+    extends GeometricallynonlinearplaneframemodelCorotational {
 
   private static final long serialVersionUID = 1L;
 
   @Override
   public String getLabel() {
-    return "GeometricallyNonLinearEulerLStrainPlaneFrameModelCR";
+    return "GeometricallynonlineareulerlstrainplaneframemodelCorotational";
   }
-  
+
+  /** {@inheritDoc}
+  */  
   public IMatrix getConstitutiveStiffnessMatrix(Element e) {
     
     FrameElement e1 = (FrameElement) e;
@@ -119,7 +122,8 @@ public class GeometricallyNonLinearEulerLStrainPlaneFrameModelCR extends Geometr
     return kelastic;
   }
 
-  @Override
+  /** {@inheritDoc}
+  */  
   public IMatrix getGeometricStiffnessMatrix(Element e) {
 
     FrameElement e1 = (FrameElement) e;
@@ -148,29 +152,45 @@ public class GeometricallyNonLinearEulerLStrainPlaneFrameModelCR extends Geometr
     double thetaZ1 = coRotRot.getElement(0);
     double thetaZ2 = coRotRot.getElement(1);
 
-    double u2 = ((GeometricallyNonLinearAnalysisModel) am).getCoRotatedAxialDeformation(u, cn);
+    double u2 = ((GeometricallynonlinearAnalysismodel) am).getCoRotatedAxialDeformation(u, cn);
 
     IMatrix kg = new IMatrix(6, 6);
 
-    kg.setElement(0, 0, ((ea * s2 * u2) / (l * lo)) - ((12 * ei * c * s * (thetaZ1 + thetaZ2)) / (l2 * lo)));
-    kg.setElement(0, 1, ((6 * ei * (c2 - s2) * (thetaZ1 + thetaZ2)) / (l2 * lo)) - ((ea * c * s * u2) / (l * lo)));
-    kg.setElement(0, 3, ((12 * ei * c * s * (thetaZ1 + thetaZ2)) / (l2 * lo)) - ((ea * s2 * u2) / (l * lo)));
-    kg.setElement(0, 4, ((ea * c * s * u2) / (l * lo)) - ((6 * ei * (c2 - s2) * (thetaZ1 + thetaZ2)) / (l2 * lo)));
+    kg.setElement(0, 0, ((ea * s2 * u2) / (l * lo)) 
+        - ((12 * ei * c * s * (thetaZ1 + thetaZ2)) / (l2 * lo)));
+    kg.setElement(0, 1, ((6 * ei * (c2 - s2) * (thetaZ1 + thetaZ2)) 
+        / (l2 * lo)) - ((ea * c * s * u2) / (l * lo)));
+    kg.setElement(0, 3, ((12 * ei * c * s * (thetaZ1 + thetaZ2)) 
+        / (l2 * lo)) - ((ea * s2 * u2) / (l * lo)));
+    kg.setElement(0, 4, ((ea * c * s * u2) / (l * lo)) 
+        - ((6 * ei * (c2 - s2) * (thetaZ1 + thetaZ2)) / (l2 * lo)));
 
-    kg.setElement(1, 0, ((6 * ei * (c2 - s2) * (thetaZ1 + thetaZ2)) / (l2 * lo)) - ((ea * c * s * u2) / (l * lo)));
-    kg.setElement(1, 1, ((ea * c2 * u2) / (l * lo)) + ((12 * ei * c * s * (thetaZ1 + thetaZ2)) / (l2 * lo)));
-    kg.setElement(1, 3, ((ea * c * s * u2) / (l * lo)) - ((6 * ei * (c2 - s2) * (thetaZ1 + thetaZ2)) / (l2 * lo)));
-    kg.setElement(1, 4, (-(ea * c2 * u2) / (l * lo)) - ((12 * ei * c * s * (thetaZ1 + thetaZ2)) / (l2 * lo)));
+    kg.setElement(1, 0, ((6 * ei * (c2 - s2) * (thetaZ1 + thetaZ2)) 
+        / (l2 * lo)) - ((ea * c * s * u2) / (l * lo)));
+    kg.setElement(1, 1, ((ea * c2 * u2) / (l * lo)) 
+        + ((12 * ei * c * s * (thetaZ1 + thetaZ2)) / (l2 * lo)));
+    kg.setElement(1, 3, ((ea * c * s * u2) / (l * lo)) 
+        - ((6 * ei * (c2 - s2) * (thetaZ1 + thetaZ2)) / (l2 * lo)));
+    kg.setElement(1, 4, (-(ea * c2 * u2) / (l * lo)) 
+        - ((12 * ei * c * s * (thetaZ1 + thetaZ2)) / (l2 * lo)));
 
-    kg.setElement(3, 0, ((12 * ei * c * s * (thetaZ1 + thetaZ2)) / (l2 * lo)) - ((ea * s2 * u2) / (l * lo)));
-    kg.setElement(3, 1, ((ea * c * s * u2) / (l * lo)) - ((6 * ei * (c2 - s2) * (thetaZ1 + thetaZ2)) / (l2 * lo)));
-    kg.setElement(3, 3, ((ea * s2 * u2) / (l * lo)) - ((12 * ei * c * s * (thetaZ1 + thetaZ2)) / (l2 * lo)));
-    kg.setElement(3, 4, ((6 * ei * (c2 - s2) * (thetaZ1 + thetaZ2)) / (l2 * lo)) - ((ea * c * s * u2) / (l * lo)));
+    kg.setElement(3, 0, ((12 * ei * c * s * (thetaZ1 + thetaZ2)) 
+        / (l2 * lo)) - ((ea * s2 * u2) / (l * lo)));
+    kg.setElement(3, 1, ((ea * c * s * u2) / (l * lo)) 
+        - ((6 * ei * (c2 - s2) * (thetaZ1 + thetaZ2)) / (l2 * lo)));
+    kg.setElement(3, 3, ((ea * s2 * u2) / (l * lo)) 
+        - ((12 * ei * c * s * (thetaZ1 + thetaZ2)) / (l2 * lo)));
+    kg.setElement(3, 4, ((6 * ei * (c2 - s2) * (thetaZ1 + thetaZ2)) 
+        / (l2 * lo)) - ((ea * c * s * u2) / (l * lo)));
 
-    kg.setElement(4, 0, ((ea * c * s * u2) / (l * lo)) - ((6 * ei * (c2 - s2) * (thetaZ1 + thetaZ2)) / (l2 * lo)));
-    kg.setElement(4, 1, (-(ea * c2 * u2) / (l * lo)) - ((12 * ei * c * s * (thetaZ1 + thetaZ2)) / (l2 * lo)));
-    kg.setElement(4, 3, ((6 * ei * (c2 - s2) * (thetaZ1 + thetaZ2)) / (l2 * lo)) - ((ea * c * s * u2) / (l * lo)));
-    kg.setElement(4, 4, ((ea * c2 * u2) / (l * lo)) + ((12 * ei * c * s * (thetaZ1 + thetaZ2)) / (l2 * lo)));
+    kg.setElement(4, 0, ((ea * c * s * u2) / (l * lo)) 
+        - ((6 * ei * (c2 - s2) * (thetaZ1 + thetaZ2)) / (l2 * lo)));
+    kg.setElement(4, 1, (-(ea * c2 * u2) / (l * lo)) 
+        - ((12 * ei * c * s * (thetaZ1 + thetaZ2)) / (l2 * lo)));
+    kg.setElement(4, 3, ((6 * ei * (c2 - s2) * (thetaZ1 + thetaZ2)) 
+        / (l2 * lo)) - ((ea * c * s * u2) / (l * lo)));
+    kg.setElement(4, 4, ((ea * c2 * u2) / (l * lo)) 
+        + ((12 * ei * c * s * (thetaZ1 + thetaZ2)) / (l2 * lo)));
 
     return kg;
   }
@@ -206,7 +226,8 @@ public class GeometricallyNonLinearEulerLStrainPlaneFrameModelCR extends Geometr
     flocal.setElement(5, (2 * ei * (thetaZ1 + 2 * thetaZ2)) / lo);
 
     double alfa = ((CoRotationalFrameElement) e).getAlfa();
-    IMatrix ttranspose = new IMatrix(((GeometricallyNonLinearAnalysisModel) am).getTransformationMatrix(alfa));
+    IMatrix ttranspose = new IMatrix(((GeometricallynonlinearAnalysismodel) am)
+        .getTransformationMatrix(alfa));
     ttranspose.transpose();
 
     IVector f = new IVector(6);

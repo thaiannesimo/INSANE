@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.GeometricallyNonLinearAnalysisModel;
+import br.ufmg.dees.insane.analysismodel.GeometricallynonlinearAnalysismodel;
 import br.ufmg.dees.insane.model.femmodel.element.CoRotationalFrameElement;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.FrameElement;
@@ -50,7 +50,7 @@ public class GeometricallynonlineareulernlstrainplaneframemodelCorotational
 
 
   public String getLabel() {
-    return "GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR";
+    return "GeometricallynonlineareulernlstrainplaneframemodelCorotational";
   }
 
   /** {@inheritDoc}
@@ -97,7 +97,7 @@ public class GeometricallynonlineareulernlstrainplaneframemodelCorotational
     double scalar = elasticity / lo;
     kelasticaux1.scale(scalar);
 
-    IMatrix coRotTransfMatrix = ((GeometricallyNonLinearAnalysisModel) am)
+    IMatrix coRotTransfMatrix = ((GeometricallynonlinearAnalysismodel) am)
         .getCoRotationalTransformationMatrix(u, cn, alfa);
     
     IMatrix coRotTransfMatrixTranspose = coRotTransfMatrix.transpose3();
@@ -149,8 +149,8 @@ public class GeometricallynonlineareulernlstrainplaneframemodelCorotational
         + a * (lo / 900) * (8 * thetaZ23 - 6 * thetaZ22 * thetaZ1 
             + 9 * thetaZ12 * thetaZ2 - 2 * thetaZ13) + (2 * iz / lo) * (2 * thetaZ2 + thetaZ1));
 
-    IMatrix r = ((GeometricallyNonLinearAnalysisModel) am).getR(alfa);
-    IMatrix z = ((GeometricallyNonLinearAnalysisModel) am).getZ(alfa);
+    IMatrix r = ((GeometricallynonlinearAnalysismodel) am).getR(alfa);
+    IMatrix z = ((GeometricallynonlinearAnalysismodel) am).getZ(alfa);
 
     IMatrix rtranspose = new IMatrix(r);
     rtranspose.transpose();
@@ -214,7 +214,7 @@ public class GeometricallynonlineareulernlstrainplaneframemodelCorotational
     
     derivativeMatrix.scale(generalizedNormalStress * lo / 30);
 
-    IMatrix coRotTransf = ((GeometricallyNonLinearAnalysisModel) am)
+    IMatrix coRotTransf = ((GeometricallynonlinearAnalysismodel) am)
         .getCoRotationalTransformationMatrix(u, cn, alfa);
 
     IMatrix coRotTransfTranspose = coRotTransf.transpose3();
@@ -271,7 +271,7 @@ public class GeometricallynonlineareulernlstrainplaneframemodelCorotational
     flocal.setElement(4, -(fc2 + fc3) / l);
     flocal.setElement(5, fc3);
 
-    IMatrix ttranspose = new IMatrix(((GeometricallyNonLinearAnalysisModel) am)
+    IMatrix ttranspose = new IMatrix(((GeometricallynonlinearAnalysismodel) am)
         .getTransformationMatrix(alfa));
     ttranspose.transpose();
 

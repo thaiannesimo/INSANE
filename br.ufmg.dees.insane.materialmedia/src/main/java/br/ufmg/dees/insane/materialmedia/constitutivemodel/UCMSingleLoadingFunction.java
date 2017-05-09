@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCM_UnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSpaceFrameFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.Slfocmplaneframefilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -116,6 +117,7 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
     tangentOperator = new Tensor(secantOperator.add2(deltaL));
     IMatrix r = cpm.reduceToMatrix(tangentOperator);
     if (this.getFilter() instanceof SLFOCMSpaceFrameFilter
+        || this.getFilter() instanceof Slfocmplaneframefilter
         || this.getFilter() instanceof SLFEPCM_UnidimensionalPlasticity) {
       IMatrix pointCoords = new IMatrix(3, 1);
       IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));

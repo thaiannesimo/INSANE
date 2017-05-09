@@ -430,8 +430,8 @@ public abstract class ProblemDriver implements Serializable {
     ipds.add(new FluidFlow());
     ipds.add(new Frame());
     ipds.add(new FrameGeometricallyNonLinear());
-    ipds.add(new GeometricallyPhysicallyNonLinearCR());
-    ipds.add(new GeometricallyNonLinearEulerLStrainPlaneFrameModelCR());
+    ipds.add(new GeometricallyphysicallynonlinearCorotational());
+    ipds.add(new GeometricallynonlineareulerlstrainplaneframemodelCorotational());
     ipds.add(new GeometricallynonlineareulernlstrainplaneframemodelCorotational());
     ipds.add(new GeometricallyNonLinearTl());
     ipds.add(new GeometricallyNonLinearUl());
@@ -468,14 +468,14 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals("FrameGeometricallyNonLinear")) {
       return new FrameGeometricallyNonLinear();
     }
-    if (s.equals("GeometricallyNonLinearEulerNLStrainPlaneFrameModelCR")) {
+    if (s.equals("GeometricallynonlineareulernlstrainplaneframemodelCorotational")) {
       return new GeometricallynonlineareulernlstrainplaneframemodelCorotational();
     }
-    if (s.equals("GeometricallyNonLinearEulerLStrainPlaneFrameModelCR")) {
-      return new GeometricallyNonLinearEulerLStrainPlaneFrameModelCR();
+    if (s.equals("GeometricallynonlineareulerlstrainplaneframemodelCorotational")) {
+      return new GeometricallynonlineareulerlstrainplaneframemodelCorotational();
     }
-    if (s.equals("GeometricallyPhysicallyNonLinearCR")) {
-      return new GeometricallyPhysicallyNonLinearCR();
+    if (s.equals("GeometricallyphysicallynonlinearCorotational")) {
+      return new GeometricallyphysicallynonlinearCorotational();
     }
     if (s.equals("GeometricallyNonLinearTL")) {
       return new GeometricallyNonLinearTl();

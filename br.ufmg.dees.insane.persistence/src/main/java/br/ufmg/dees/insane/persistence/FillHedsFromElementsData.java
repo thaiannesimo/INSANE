@@ -1049,16 +1049,30 @@ public class FillHedsFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ParametricElement.Bar.HermiteL2")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("HermiteL2")) {
+                || elementNode.getAttributeValue(new 
+                    QName(null, "class")).trim().equals("HermiteL2")) {
               solid.setValue("Shape", "HermiteL2");
-              LinkedList<Vertex> vList = new LinkedList<Vertex>();
+              LinkedList<Vertex> vlist = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
                 v.getFacesId().add(label);
-                vList.add(v);
+                vlist.add(v);
               }
-              createFace(heModel, vList, label, solid);
+              createFace(heModel, vlist, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
+                .equals("Bar.CoRotationalBar.HermiteL2")
+                || elementNode.getAttributeValue(new 
+                    QName(null, "class")).trim().equals("HermiteL2")) {
+              solid.setValue("Shape", "HermiteL2");
+              LinkedList<Vertex> vlist = new LinkedList<Vertex>();
+              for (int i = 0; i < incidence.size(); i++) {
+                Vertex v = verticesMap.get(incidence.get(i));
+                v.getFacesId().add(label);
+                vlist.add(v);
+              }
+              createFace(heModel, vlist, label, solid);
+            } 
+            else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ThinPlateElement.ThinPlateElementQuadrilateral.MZC")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.MZC")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("MZC")) {
@@ -1108,6 +1122,16 @@ public class FillHedsFromElementsData {
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("FrameElement.LinearCubic1DCart")) {
+              solid.setValue("Shape", "LinearCubic1DCart");
+              LinkedList<Vertex> vList = new LinkedList<Vertex>();
+              for (int i = 0; i < incidence.size(); i++) {
+                Vertex v = verticesMap.get(incidence.get(i));
+                v.getFacesId().add(label);
+                vList.add(v);
+              }
+              createFace(heModel, vList, label, solid);
+            } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
+                .equals("CoRotationalFrameElement.LinearCubic1DCart")) {
               solid.setValue("Shape", "LinearCubic1DCart");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {

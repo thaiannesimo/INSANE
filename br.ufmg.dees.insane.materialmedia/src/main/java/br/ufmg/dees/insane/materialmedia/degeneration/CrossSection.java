@@ -54,14 +54,17 @@ public class CrossSection extends Degeneration implements Serializable {
 
   @Override
   public IMatrix mountC() throws Exception {
-    IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(),
+    IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel()
+        .getNumberOfDualInternalVariables(),
         this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
     while (mps.hasNext()) {
       MaterialPoint mpt = mps.next();
       mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
-      mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, this.getMPInternalVariables(mpt.getLabel(),
-          (IVector) this.getRepresentation().getConstitutiveVariables().get(CrossSection.GENERALIZED_STRAINS)));
+      mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, 
+          this.getMPInternalVariables(mpt.getLabel(),
+          (IVector) this.getRepresentation().getConstitutiveVariables()
+          .get(CrossSection.GENERALIZED_STRAINS)));
       IMatrix aux4 = mpt.getCm().mountC(mpt.getContinuousPointModel(), mpt.getMaterial(),
           mpt.getConstitutiveVariables());
       aux4.setScale(mpt.getVolumeValue());
@@ -72,7 +75,8 @@ public class CrossSection extends Degeneration implements Serializable {
 
   @Override
   public IMatrix mountCt() throws Exception {
-    IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(),
+    IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel()
+        .getNumberOfDualInternalVariables(),
         this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
     while (mps.hasNext()) {
@@ -87,7 +91,8 @@ public class CrossSection extends Degeneration implements Serializable {
 
   @Override
   public IMatrix mountCs() throws Exception {
-    IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(),
+    IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel()
+        .getNumberOfDualInternalVariables(),
         this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
     while (mps.hasNext()) {
@@ -150,7 +155,8 @@ public class CrossSection extends Degeneration implements Serializable {
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR,
         new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR,
-        new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables()));
+        new IVector(this.getRepresentation().getAnalysisModel()
+            .getNumberOfDualInternalVariables()));
 
   }
 

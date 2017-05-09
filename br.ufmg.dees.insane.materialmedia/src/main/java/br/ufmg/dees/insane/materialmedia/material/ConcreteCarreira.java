@@ -71,7 +71,8 @@ public class ConcreteCarreira extends Concrete implements Serializable {
    * @param ni ni
    * @param shearfactor shearfactor
    */
-  public ConcreteCarreira(double e0, double fc, double ec, double ft, double et, double ni, double shearfactor) {
+  public ConcreteCarreira(double e0, double fc, double ec, 
+      double ft, double et, double ni, double shearfactor) {
     this.setLabel("ConcreteCarreira");
     this.setMaterialValues(new HashMap<String, Double>(7, 1));
     this.setMaterialValues(Concrete.E0, e0);
@@ -153,14 +154,16 @@ public class ConcreteCarreira extends Concrete implements Serializable {
 
     double x = 0;
     if (e11 > 0) {
-      x = (ft * kt / et) * (((-kt * Math.pow((e11 / et), kt)) / Math.pow((kt - 1.0 + Math.pow((e11 / et), kt)), 2.0))
+      x = (ft * kt / et) * (((-kt * Math.pow((e11 / et), kt)) 
+          / Math.pow((kt - 1.0 + Math.pow((e11 / et), kt)), 2.0))
           + 1.0 / (kt - 1.0 + Math.pow((e11 / et), kt)));
       if (x == 0) {
         x = ZERO;
       }
     }
     if (e11 <= 0) {
-      x = (fc * kc / ec) * (((-kc * Math.pow((-e11 / ec), kc)) / Math.pow((kc - 1.0 + Math.pow((-e11 / ec), kc)), 2.0))
+      x = (fc * kc / ec) * (((-kc * Math.pow((-e11 / ec), kc)) 
+          / Math.pow((kc - 1.0 + Math.pow((-e11 / ec), kc)), 2.0))
           + 1.0 / (kc - 1.0 + Math.pow((-e11 / ec), kc)));
       if (x == 0) {
         x = ZERO;
@@ -277,7 +280,8 @@ public class ConcreteCarreira extends Concrete implements Serializable {
 
     // Tra��o
     if (e11 > 0) {
-      x = 1.0 - (1.0 / (e0 * (e11))) * ((ft * kt * (e11 / et)) / (kt - 1.0 + Math.pow(e11 / et, kt)));
+      x = 1.0 - (1.0 / (e0 * (e11))) * ((ft * kt * (e11 / et)) 
+          / (kt - 1.0 + Math.pow(e11 / et, kt)));
     }
 
     if (e11 == 0) {
@@ -286,7 +290,8 @@ public class ConcreteCarreira extends Concrete implements Serializable {
 
     // Compress�o
     if (e11 < 0.0) {
-      x = 1.0 - (1.0 / (e0 * (-e11))) * ((fc * kc * ((-e11) / ec)) / (kc - 1.0 + Math.pow(-e11 / ec, kc)));
+      x = 1.0 - (1.0 / (e0 * (-e11))) * ((fc * kc * ((-e11) / ec)) 
+          / (kc - 1.0 + Math.pow(-e11 / ec, kc)));
     }
 
     if (Math.abs(e11) < ZERO) {

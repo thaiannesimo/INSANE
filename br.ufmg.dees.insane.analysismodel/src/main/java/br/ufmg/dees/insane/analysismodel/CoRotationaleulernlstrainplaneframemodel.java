@@ -38,28 +38,28 @@ import java.io.Serializable;
  * @author Joao Felipe Melo, Roque Pitangueira
  * @since May 2017
  */
-public class CoRotationalEulerNLStrainPlaneFrameModel extends CoRotationalEulerPlaneFrameModel implements Serializable {
+public class CoRotationaleulernlstrainplaneframemodel 
+    extends CoRotationaleulerplaneframemodel implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   @Override
   public String getLabel() {
-    return "CoRotationalEulerNLStrainPlaneFrameModel";
+    return "CoRotationaleulernlstrainplaneframemodel";
   }
   
   /**
    *  Constructs a CoRotationalNonLinearEulerPlaneFrame analysis model.
    */
-  public CoRotationalEulerNLStrainPlaneFrameModel() {
+  public CoRotationaleulernlstrainplaneframemodel() {
   }
 
   /**
-   * 
-   * @param u displacements
-   * @param cn nodal coordinates
-   * @param nc natural coordinate
-   * @param coRotRot co-rotated rotations
-   * @return matrix B
+   * @param u displacements.
+   * @param cn nodal coordinates.
+   * @param nc natural coordinate.
+   * @param coRotRot co-rotated rotations.
+   * @return matrix B the strain-displacement matrix.
    */
   public IMatrix getInternalVariablesOperator(IMatrix u, IMatrix cn, double nc, IVector coRotRot) {
     

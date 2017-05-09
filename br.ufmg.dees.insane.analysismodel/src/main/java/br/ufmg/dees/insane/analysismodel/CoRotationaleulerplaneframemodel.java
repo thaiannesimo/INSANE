@@ -36,22 +36,23 @@ import java.io.Serializable;
  * 
  * @author Joao Felipe Melo and Roque Pitangueira
  * @since May 2017
- *
  */
-public class CoRotationalEulerPlaneFrameModel extends CoRotationalPlaneFrame implements Serializable {
+public class CoRotationaleulerplaneframemodel 
+    extends CoRotationalPlaneFrame implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /**
    * Constucts a  CoRotationalNonLinearEulerPlaneFrameModel analysis model.
    */
-  public CoRotationalEulerPlaneFrameModel() {
+  public CoRotationaleulerplaneframemodel() {
   }
-    
+
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(2, 2);
     d.setElement(0, 0, e.getElement(0, 0));
+    d.setElement(1, 1, e.getElement(1, 1));
     return d;
   }
 

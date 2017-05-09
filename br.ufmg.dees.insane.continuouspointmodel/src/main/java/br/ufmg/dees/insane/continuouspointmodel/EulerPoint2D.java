@@ -33,7 +33,7 @@ import java.io.Serializable;
 
 
 /**
- * 
+ * A continuous point for 2D Euler-Bernoulli beams.
  * @author Joao Felipe Melo, Roque Pitangueira
  * @since May, 2017
  *
@@ -66,14 +66,14 @@ public class EulerPoint2D extends EulerPoint implements Serializable {
   @Override
   public String[] getInternalVariablesLabels() {
     //EPSILONxx
-    String[] dlabels = {"\u03b5xx"};
+    String[] dlabels = {"Epsilon_x"};
     return dlabels;
   }
 
   @Override
   public String[] getDualInternalVariablesLabels() {
     //SIGMAxx
-    String[] tlabels =  {"\u03c3xx"};
+    String[] tlabels = {"Nx"};
     return tlabels;
   }
   
@@ -105,5 +105,4 @@ public class EulerPoint2D extends EulerPoint implements Serializable {
     return tensor;
   }
   
-
 }

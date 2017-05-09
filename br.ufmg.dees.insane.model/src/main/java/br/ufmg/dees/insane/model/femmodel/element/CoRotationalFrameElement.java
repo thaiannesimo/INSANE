@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.femmodel.element;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.CoRotationalPlaneFrame;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.femmodel.problemdriver.GeometricallyNonLinearEulerLStrainPlaneFrameModelCR;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.GeometricallynonlineareulerlstrainplaneframemodelCorotational;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.GeometricallynonlineareulernlstrainplaneframemodelCorotational;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -61,7 +61,7 @@ public class CoRotationalFrameElement extends FrameElement {
   }
   
   /**
-   * It initiates the variables in common with Bar and the QUADRANT_TRACKING variable.
+   * It initiates the variables in common with Bar plus the QUADRANT_TRACKING variable.
    */
   public void init() {
     super.init();
@@ -69,6 +69,7 @@ public class CoRotationalFrameElement extends FrameElement {
   }
 
   /**
+   * Returns the initial X-projection of the element.
    * @return lox 
    */
   private double getL0X() {
@@ -78,6 +79,7 @@ public class CoRotationalFrameElement extends FrameElement {
   }
 
   /**
+   * Returns the initial Y-projection of the element.
    * @return loy
    */
   private double getL0Y() {
@@ -87,6 +89,7 @@ public class CoRotationalFrameElement extends FrameElement {
   }
 
   /**
+   * returns the initial lenght of the element.
    * @return lo
    */
   public double getL0() {
@@ -97,6 +100,7 @@ public class CoRotationalFrameElement extends FrameElement {
   }
 
   /**
+   * Returns the actual length of the element.
    * @return l
    */
   public double getL() {
@@ -110,6 +114,7 @@ public class CoRotationalFrameElement extends FrameElement {
   }
 
   /**
+   * Returns the initial global angle of the element.
    * @return alfa initial
    */
   public double getAlfaZero() {
@@ -139,9 +144,10 @@ public class CoRotationalFrameElement extends FrameElement {
       }
     }     
     return ao;
-    }
+  }
   
   /**
+   * Returns the global angle of the element.
    * @return alfa
    */
   public double getAlfa() {
@@ -180,6 +186,7 @@ public class CoRotationalFrameElement extends FrameElement {
   }
   
   /**
+   * Returns the trigonometric quadrant of the angle informed. 
    * @param angle angle in radians
    * @return the angle's quadrant (1, 2, 3 or 4)
    */
@@ -289,7 +296,7 @@ public class CoRotationalFrameElement extends FrameElement {
   }
   
   /**
-   * 
+   * Returns the quadrant tracking vector of the element.
    * @return Quadrant Tracking vector
    */
   public IVector getQuadrantTracking() {
@@ -297,7 +304,7 @@ public class CoRotationalFrameElement extends FrameElement {
   }
 
   /**
-   * 
+   * Returns a vector with the rotations measured from the co-rotated configuration.
    * @return returns the rotations of the nodes from the co-rotated configuration
    */
   public IVector getCoRotatedRotations() {
@@ -316,6 +323,7 @@ public class CoRotationalFrameElement extends FrameElement {
   }
     
   /**
+   * Returns the angle corrector.
    * @param a angle in radians
    * @return corrector may be 0, -2*PI or +2*PI
    */
@@ -417,13 +425,15 @@ public class CoRotationalFrameElement extends FrameElement {
 
     IVector initialForces = new IVector(6);
     
-    if (this.getProblemDriver() instanceof GeometricallynonlineareulernlstrainplaneframemodelCorotational) {
+    if (this.getProblemDriver() 
+        instanceof GeometricallynonlineareulernlstrainplaneframemodelCorotational) {
       initialForces = ((GeometricallynonlineareulernlstrainplaneframemodelCorotational)
           this.getProblemDriver()).getF(this);
     }
     
-    if (this.getProblemDriver() instanceof GeometricallyNonLinearEulerLStrainPlaneFrameModelCR) {
-      initialForces = ((GeometricallyNonLinearEulerLStrainPlaneFrameModelCR)
+    if (this.getProblemDriver() 
+        instanceof GeometricallynonlineareulerlstrainplaneframemodelCorotational) {
+      initialForces = ((GeometricallynonlineareulerlstrainplaneframemodelCorotational)
           this.getProblemDriver()).getF(this);
     }
     

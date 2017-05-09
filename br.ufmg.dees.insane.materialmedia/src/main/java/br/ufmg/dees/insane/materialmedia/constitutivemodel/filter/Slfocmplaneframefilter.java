@@ -43,7 +43,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
-public class SLFOCMPlaneFrameFilter extends MLFConstitutiveModelFilter implements Serializable {
+public class Slfocmplaneframefilter extends MLFConstitutiveModelFilter implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -60,7 +60,7 @@ public class SLFOCMPlaneFrameFilter extends MLFConstitutiveModelFilter implement
   public static final String STRESS = "STRESS";
 
   /** Constructs this Constitutive Model. */
-  public SLFOCMPlaneFrameFilter() {
+  public Slfocmplaneframefilter() {
 
   }
 
@@ -70,7 +70,8 @@ public class SLFOCMPlaneFrameFilter extends MLFConstitutiveModelFilter implement
    * @param cv The constitutives variables.
    * @return the secant tensor.
    */
-  public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+  public Tensor getElasticTensor(ContinuousPointModel cpm, 
+      Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(4);
     double e0 = 0.0;
     if (mat instanceof Steel) {
@@ -82,10 +83,12 @@ public class SLFOCMPlaneFrameFilter extends MLFConstitutiveModelFilter implement
     return elasticTensor;
   }
 
-  /** {@inheritDoc} */
-  public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+  /** {@inheritDoc} 
+  */
+  public Tensor getSecantTensor(ContinuousPointModel cpm, 
+      Material mat, HashMap<Object, Object> cv) {
     Tensor secantTensor = new Tensor(4);
-    double w = (Double) cv.get(SLFOCMPlaneFrameFilter.SDAMAGE);
+    double w = (Double) cv.get(Slfocmplaneframefilter.SDAMAGE);
     double e0 = 0.0;
     if (mat instanceof Steel) {
       e0 = mat.getMaterialValues(Steel.ELASTICITY);
@@ -97,51 +100,58 @@ public class SLFOCMPlaneFrameFilter extends MLFConstitutiveModelFilter implement
   }
   
 
-  /** {@inheritDoc} */
-  public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+  /** {@inheritDoc} 
+  */
+  public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, 
+      HashMap<Object, Object> cv) {
     Tensor elasticTensor = this.getElasticTensor(cpm, mat, cv);
     elasticTensor.scale(-1.0);
     elasticTensor.setElement(0, 4, 0.0);
     elasticTensor.setElement(0, 8, 0.0);
-    Tensor strainTensor = (Tensor) cv.get(SLFOCMPlaneFrameFilter.STRAIN_TENSOR);
+    Tensor strainTensor = (Tensor) cv.get(Slfocmplaneframefilter.STRAIN_TENSOR);
     Tensor m = new Tensor(elasticTensor.ijkldotkl(strainTensor));
     return m;
   }
 
-  /** {@inheritDoc} */
-  public Tensor getLoadingFunctionPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+  /** {@inheritDoc} 
+  */
+  public Tensor getLoadingFunctionPotential(ContinuousPointModel cpm, 
+      Material mat, HashMap<Object, Object> cv) {
     Tensor n = new Tensor(2);
-    double curEQVStrain = (Double) cv.get(SLFOCMPlaneFrameFilter.EQUIVALENT_STRAIN);
-    double x = 1.0 * Math.signum(curEQVStrain);
+    double cureqvstrain = (Double) cv.get(Slfocmplaneframefilter.EQUIVALENT_STRAIN);
+    double x = 1.0 * Math.signum(cureqvstrain);
     n.setElement(0, 0, x);
     return n;
   }
 
-  /** {@inheritDoc} */
-  public Tensor getHardeningSofteningPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+  /** {@inheritDoc} 
+  */
+  public Tensor getHardeningSofteningPotential(
+      ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(0);
-    double dwdk = (Double) cv.get(SLFOCMPlaneFrameFilter.TDAMAGE);
+    double dwdk = (Double) cv.get(Slfocmplaneframefilter.TDAMAGE);
     h.setElement(0, 0, dwdk);
     return h;
   }
 
 
-  /**
-   * {@inheritDoc}
-   * 
-   * @throws Exception
+  /** {@inheritDoc}
+   * @throws Exception an Exception can be thrown
    */
-  public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-    cv.put(SLFOCMPlaneFrameFilter.STRAINS, e);
+  public void updateConstitutivesVariables(
+      IVector e, ContinuousPointModel cpm, Material mat, 
+      HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    cv.put(Slfocmplaneframefilter.STRAINS, e);
     IVector strains = e;
     Tensor strainTensor = getActiveInternalVariablesTensor(strains);
     double eqvs = strainTensor.getElement(0, 0);
-    cv.put(SLFOCMPlaneFrameFilter.STRAIN_TENSOR, strainTensor);
-    cv.put(SLFOCMPlaneFrameFilter.EQUIVALENT_STRAIN, eqvs);
+    cv.put(Slfocmplaneframefilter.STRAIN_TENSOR, strainTensor);
+    cv.put(Slfocmplaneframefilter.EQUIVALENT_STRAIN, eqvs);
     this.unLoadLaw(e, null, mat, cv, previous);
   }
 
   /**
+   * Gets the active variable tensor.
    * @param e vector
    * @return tensor
    */
@@ -161,55 +171,64 @@ public class SLFOCMPlaneFrameFilter extends MLFConstitutiveModelFilter implement
    * @param previous constitutive variables.
    * @throws Exception exception
    */
-  protected void unLoadLaw(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-    double eqvs = (Double) cv.get(SLFOCMPlaneFrameFilter.EQUIVALENT_STRAIN);
-    double cW1 = ((Damageable) mat).getDamage(eqvs);
-    double cDW1 = ((Damageable) mat).getInelasticModulus(eqvs);
-    cv.put(SLFOCMPlaneFrameFilter.SDAMAGE, cW1);
-    cv.put(SLFOCMPlaneFrameFilter.TDAMAGE, cDW1);
+  protected void unLoadLaw(IVector e, ContinuousPointModel cpm, 
+      Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    double eqvs = (Double) cv.get(Slfocmplaneframefilter.EQUIVALENT_STRAIN);
+    double cw1 = ((Damageable) mat).getDamage(eqvs);
+    double cdw1 = ((Damageable) mat).getInelasticModulus(eqvs);
+    cv.put(Slfocmplaneframefilter.SDAMAGE, cw1);
+    cv.put(Slfocmplaneframefilter.TDAMAGE, cdw1);
   }
 
-  /** {@inheritDoc} */
+  /** {@inheritDoc} 
+  */
   public int getNumberOfPreviousVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
+  /** {@inheritDoc} 
+  */
   public int getNumberOfVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
-  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {
-    previous.put(SLFOCMPlaneFrameFilter.COORDS, new IPoint3d());
-    previous.put(SLFOCMPlaneFrameFilter.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SLFOCMPlaneFrameFilter.SDAMAGE, new Double(0.0));
-    previous.put(SLFOCMPlaneFrameFilter.TDAMAGE, new Double(0.0));
+  /** {@inheritDoc} 
+  */
+  public void init(HashMap<Object, Object> previous, 
+      HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {
+    previous.put(Slfocmplaneframefilter.COORDS, new IPoint3d());
+    previous.put(Slfocmplaneframefilter.EQUIVALENT_STRAIN, new Double(0.0));
+    previous.put(Slfocmplaneframefilter.SDAMAGE, new Double(0.0));
+    previous.put(Slfocmplaneframefilter.TDAMAGE, new Double(0.0));
     Tensor strp = new Tensor(2);
-    previous.put(SLFOCMPlaneFrameFilter.STRAIN_TENSOR, strp);
+    previous.put(Slfocmplaneframefilter.STRAIN_TENSOR, strp);
 
-    previous.put(SLFOCMPlaneFrameFilter.LOADING_FUNCTION, new Double(0.0));
-    previous.put(SLFOCMPlaneFrameFilter.KAPPA, 0.0);
+    previous.put(Slfocmplaneframefilter.LOADING_FUNCTION, new Double(0.0));
+    previous.put(Slfocmplaneframefilter.KAPPA, 0.0);
 
-    cv.put(SLFOCMPlaneFrameFilter.COORDS, new IPoint3d());
-    cv.put(SLFOCMPlaneFrameFilter.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SLFOCMPlaneFrameFilter.SDAMAGE, new Double(0.0));
-    cv.put(SLFOCMPlaneFrameFilter.TDAMAGE, new Double(0.0));
+    cv.put(Slfocmplaneframefilter.COORDS, new IPoint3d());
+    cv.put(Slfocmplaneframefilter.EQUIVALENT_STRAIN, new Double(0.0));
+    cv.put(Slfocmplaneframefilter.SDAMAGE, new Double(0.0));
+    cv.put(Slfocmplaneframefilter.TDAMAGE, new Double(0.0));
     Tensor strcv = new Tensor(2);
-    cv.put(SLFOCMPlaneFrameFilter.STRAIN_TENSOR, strcv);
+    cv.put(Slfocmplaneframefilter.STRAIN_TENSOR, strcv);
 
-    cv.put(SLFOCMPlaneFrameFilter.LOADING_FUNCTION, new Double(0.0));
-    cv.put(SLFOCMPlaneFrameFilter.KAPPA, 0.0);
+    cv.put(Slfocmplaneframefilter.LOADING_FUNCTION, new Double(0.0));
+    cv.put(Slfocmplaneframefilter.KAPPA, 0.0);
   }
 
-  /** {@inheritDoc} */
+  /** {@inheritDoc} 
+  */
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-    previous.put(SLFOCMPlaneFrameFilter.EQUIVALENT_STRAIN, cv.get(SLFOCMPlaneFrameFilter.EQUIVALENT_STRAIN));
-    previous.put(SLFOCMPlaneFrameFilter.SDAMAGE, cv.get(SLFOCMPlaneFrameFilter.SDAMAGE));
-    previous.put(SLFOCMPlaneFrameFilter.TDAMAGE, cv.get(SLFOCMPlaneFrameFilter.TDAMAGE));
-    previous.put(SLFOCMPlaneFrameFilter.STRAIN_TENSOR, cv.get(SLFOCMPlaneFrameFilter.STRAIN_TENSOR));
-    previous.put(SLFOCMPlaneFrameFilter.LOADING_FUNCTION, cv.get(SLFOCMPlaneFrameFilter.LOADING_FUNCTION));
-    previous.put(SLFOCMPlaneFrameFilter.KAPPA, cv.get(SLFOCMPlaneFrameFilter.KAPPA));
+    previous.put(Slfocmplaneframefilter.EQUIVALENT_STRAIN, 
+        cv.get(Slfocmplaneframefilter.EQUIVALENT_STRAIN));
+    previous.put(Slfocmplaneframefilter.SDAMAGE, cv.get(Slfocmplaneframefilter.SDAMAGE));
+    previous.put(Slfocmplaneframefilter.TDAMAGE, cv.get(Slfocmplaneframefilter.TDAMAGE));
+    previous.put(Slfocmplaneframefilter.STRAIN_TENSOR, 
+        cv.get(Slfocmplaneframefilter.STRAIN_TENSOR));
+    previous.put(Slfocmplaneframefilter.LOADING_FUNCTION, 
+        cv.get(Slfocmplaneframefilter.LOADING_FUNCTION));
+    previous.put(Slfocmplaneframefilter.KAPPA, cv.get(Slfocmplaneframefilter.KAPPA));
   }
 
 }

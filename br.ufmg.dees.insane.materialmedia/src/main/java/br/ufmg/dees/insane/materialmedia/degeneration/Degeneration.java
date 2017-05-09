@@ -351,7 +351,8 @@ public abstract class Degeneration implements Serializable {
     pointCoords.setElement(0, 0, mp.getPoint().getX());
     pointCoords.setElement(1, 0, mp.getPoint().getY());
     pointCoords.setElement(2, 0, mp.getPoint().getZ());
-    IMatrix aux2 = mp.getContinuousPointModel().getInternalVariableOperator(null, null, null, pointCoords);
+    IMatrix aux2 = mp.getContinuousPointModel()
+        .getInternalVariableOperator(null, null, null, pointCoords);
     return aux2.mul(dgintvar);
   }
 
@@ -381,7 +382,8 @@ public abstract class Degeneration implements Serializable {
   public void init() {
     Representation repr = this.getRepresentation();
     repr.init();
-    repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(),
+    repr.getCm().init(repr.getPreviousVariables(), repr
+        .getConstitutiveVariables(), repr.getAnalysisModel(),
         this.getMaterial());
   }
 

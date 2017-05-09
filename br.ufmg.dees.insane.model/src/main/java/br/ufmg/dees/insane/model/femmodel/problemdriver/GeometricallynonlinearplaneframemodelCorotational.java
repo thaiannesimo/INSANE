@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.GeometricallyNonLinearAnalysisModel;
+import br.ufmg.dees.insane.analysismodel.GeometricallynonlinearAnalysismodel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.CoRotationalFrameElement;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -221,7 +221,7 @@ public abstract class GeometricallynonlinearplaneframemodelCorotational extends 
     IMatrix cn = e.getCartesianNodalCoordsMatrix();
     IVector coRotRot = ((CoRotationalFrameElement) e).getCoRotatedRotations();
     double alfa = ((CoRotationalFrameElement) e).getAlfa();
-    IMatrix coRotTransf = ((GeometricallyNonLinearAnalysisModel) am)
+    IMatrix coRotTransf = ((GeometricallynonlinearAnalysismodel) am)
         .getCoRotationalTransformationMatrix(u, cn, alfa);
 
     IMatrix finalStiffnessMatrix = new IMatrix(6, 6);
@@ -235,7 +235,7 @@ public abstract class GeometricallynonlinearplaneframemodelCorotational extends 
 
       double nc = dg.getRepresentation().getNaturalcoords().getCsi1();
 
-      IMatrix b = ((GeometricallyNonLinearAnalysisModel) am)
+      IMatrix b = ((GeometricallynonlinearAnalysismodel) am)
           .getInternalVariablesOperator(u, cn, nc, coRotRot);
 
       IMatrix klocalaux = new IMatrix(3, 2);
@@ -248,7 +248,7 @@ public abstract class GeometricallynonlinearplaneframemodelCorotational extends 
       IMatrix kglobal = new IMatrix(6, 6);
       kglobal.mul(kglobalaux, coRotTransf);
 
-      double jac = ((GeometricallyNonLinearAnalysisModel) am).getJacobianTransformation(cn);
+      double jac = ((GeometricallynonlinearAnalysismodel) am).getJacobianTransformation(cn);
       double weight = dg.getRepresentation().getWeight();
       double coeff = e.getElmCoefficient();
       double integrationCoef = (weight * jac * coeff);

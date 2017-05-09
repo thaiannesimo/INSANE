@@ -36,29 +36,30 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @author Joao Felipe Melo, Roque Pitangueira
  * @since May 2017
  */
-public class CoRotationalEulerLStrainPlaneFrameModel extends CoRotationalEulerPlaneFrameModel {
+public class CoRotationaleulerlstrainplaneframemodel extends CoRotationaleulerplaneframemodel {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc}*/
+  /** {@inheritDoc}
+  */
   @Override
   public String getLabel() {
-    return "CoRotationalEulerLStrainPlaneFrameModel";
+    return "CoRotationaleulerlstrainplaneframemodel";
   }
   
-/**
- *  Constructs a CoRotationalLinearEulerPlaneFrame analysis model.
- */
-  public CoRotationalEulerLStrainPlaneFrameModel() {
+  /**
+  *  Constructs a CoRotationalLinearEulerPlaneFrame analysis model.
+  */
+  public CoRotationaleulerlstrainplaneframemodel() {
   }
   
   /**
    * 
-   * @param u displacements
-   * @param cn nodal coordinates
-   * @param nc natural coordinate
-   * @param coRotRot co-rotated rotations
-   * @return matrix B
+   * @param u displacements.
+   * @param cn nodal coordinates.
+   * @param nc natural coordinate.
+   * @param coRotRot co-rotated rotations.
+   * @return matrix B the strain-displacement matrix.
    */
   public IMatrix getInternalVariablesOperator(IMatrix u, IMatrix cn, double nc, IVector coRotRot) {
     
@@ -77,7 +78,8 @@ public class CoRotationalEulerLStrainPlaneFrameModel extends CoRotationalEulerPl
     
     double u2 = this.getCoRotatedAxialDeformation(u, cn);
     
-    IMatrix b = this.getInternalVariablesOperator(u, cn, nc, coRotRot);
+    IMatrix b;
+    b = this.getInternalVariablesOperator(u, cn, nc, coRotRot);
     
     IVector dc = new IVector(3);
     dc.setElement(0, u2);

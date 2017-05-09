@@ -27,8 +27,7 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.CoRotationalPlaneFrame;
-import br.ufmg.dees.insane.analysismodel.GeometricallyNonLinearAnalysisModel;
+import br.ufmg.dees.insane.analysismodel.GeometricallynonlinearAnalysismodel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -62,34 +61,38 @@ public class CoRotationalBar extends Bar {
   }
 
   /**
+   * Returns the initial X-projection of the element.
    * @return lox 
    */
-  public double getL0X() {
+  private double getL0X() {
     IMatrix coordGlobal = this.getCartesianNodalCoordsMatrix();
     double lox = (coordGlobal.getElement(1, 0) - coordGlobal.getElement(0, 0));
     return lox;
   }
 
   /**
+   * Returns the initial Y-projection of the element.
    * @return loy
    */
-  public double getL0Y() {
+  private double getL0Y() {
     IMatrix coordGlobal = this.getCartesianNodalCoordsMatrix();
     double loy = (coordGlobal.getElement(1, 1) - coordGlobal.getElement(0, 1));
     return loy;
   }
 
   /**
+   * returns the initial lenght of the element.
    * @return lo
    */
   public double getL0() {
     double lox = this.getL0X();
     double loy = this.getL0Y();
-    double lo = Math.pow((lox * lox) + (loy * loy), 0.5);
-    return lo;
+    double l0 = Math.pow((lox * lox) + (loy * loy), 0.5);
+    return l0;
   }
 
   /**
+   * Returns the actual length of the element.
    * @return l
    */
   public double getL() {
@@ -102,34 +105,42 @@ public class CoRotationalBar extends Bar {
     return l;
   }
 
+
   /**
+   * Returns the initial global angle of the element.
    * @return alfa initial
    */
   public double getAlfaZero() {
-    double l0X = this.getL0X();
-    double l0Y = this.getL0Y();
-    double l = Math.pow((l0X * l0X) + (l0Y * l0Y), 0.5);
-    double ao = Math.acos(l0X / l);
-    if (l == 0.0) {
+    double lox = this.getL0X();
+    double loy = this.getL0Y();
+    double lo = Math.pow((lox * lox) + (loy * loy), 0.5);
+
+    double ao = Math.acos(lox / lo);  
+    
+    if (lo == 0.0) {
       ao = 0.0;
     }
-    if (l0X > 0.0) {
-      if (l0Y * l0X < 0.0) {
+    if (lo == 0.0) {
+      ao = 0.0;
+    }
+    if (lox > 0.0) {
+      if (loy * lox < 0.0) {
         ao = -ao;
       }
-    } else if (l0X < 0.0) {
-      if (l0Y * l0X > 0.0) {
+    } else if (lox < 0.0) {
+      if (loy * lox > 0.0) {
         ao = -ao;
       }
-    } else if (l0X == 0.0) {
-      if (l0Y <= 0.0) {
+    } else if (lox == 0.0) {
+      if (loy <= 0.0) {
         ao = (-Math.PI) / 2.0;
       }
-    }
+    }     
     return ao;
   }
   
   /**
+   * Returns the global angle of the element.
    * @return alfa
    */
   public double getAlfa() {
@@ -138,7 +149,7 @@ public class CoRotationalBar extends Bar {
     double ly = this.getL0Y() + displacement.getElement(1, 1) - displacement.getElement(0, 1);
     double l = Math.pow((lx * lx) + (ly * ly), 0.5);
 
-    double a = Math.acos(lx / l) + 0.0; 
+    double a = Math.acos(lx / l); 
     
     if (l == 0.0) {
       a = 0.0;
@@ -158,19 +169,17 @@ public class CoRotationalBar extends Bar {
       if (ly <= 0.0) {
         a = (-Math.PI) / 2.0;
       }
-    }
-    
-    a = a + 0.0;
+    } 
     
     double corrector = this.getAngleCorrector(a);
     
     double correctedAngle = a + corrector;
     
     return correctedAngle;
-    
   }
   
   /**
+   * Returns the trigonometric quadrant of the angle informed. 
    * @param angle angle in radians
    * @return the angle's quadrant (1, 2, 3 or 4)
    */
@@ -211,11 +220,11 @@ public class CoRotationalBar extends Bar {
         if (quadrants.getElement(i - 1) != actualQuadrant) {
           quadrants.setElement(i, actualQuadrant);            
         }
+        
         i = 10;
       }
     }
-    
-    this.setElementValues(CoRotationalBar.QUADRANT_TRACKING, quadrants);
+    this.setElementValues(CoRotationalFrameElement.QUADRANT_TRACKING, quadrants);
   }
   
   /**
@@ -235,7 +244,7 @@ public class CoRotationalBar extends Bar {
     
     double l = Math.pow(lx * lx + ly * ly, 0.5);
     
-    double initialAngle = Math.acos(lx / l) + 0.0;
+    double initialAngle = Math.acos(lx / l);
     
     if (l == 0.0) {
       initialAngle = 0.0;
@@ -276,20 +285,20 @@ public class CoRotationalBar extends Bar {
     
     quadrants.setElement(0, initialQuadrant);
     
-    this.setElementValues(CoRotationalBar.QUADRANT_TRACKING, quadrants);
-    
+    this.setElementValues(CoRotationalFrameElement.QUADRANT_TRACKING, quadrants);
   }
   
   /**
-   * 
+   * Returns the quadrant tracking vector of the element.
    * @return Quadrant Tracking vector
    */
   public IVector getQuadrantTracking() {
-    return (IVector) this.getElementValues(CoRotationalBar.QUADRANT_TRACKING);
+    return (IVector) this.getElementValues(CoRotationalFrameElement.QUADRANT_TRACKING);
   }
   
   /**
-   * @return returns the rotations of the nodes measured from the co-rotated configuration
+   * Returns a vector with the rotations measured from the co-rotated configuration.
+   * @return returns the rotations of the nodes from the co-rotated configuration
    */
   public IVector getCoRotatedRotations() {
     
@@ -305,16 +314,15 @@ public class CoRotationalBar extends Bar {
     
     return coRotatedRotations;
   }
-  
-
-  
+    
   /**
+   * Returns the angle corrector.
    * @param a angle in radians
    * @return corrector may be 0, -2*PI or +2*PI
    */
   public double getAngleCorrector(double a) {
     
-    this.setQuadrantTracking(a + 0.0);
+    this.setQuadrantTracking(a);
     
     double corrector = 0;
 
@@ -353,13 +361,15 @@ public class CoRotationalBar extends Bar {
           corrector = 0;
         }
       }
-      }
+    }
     return corrector;
   }
     
   /**
-   * @param dg degeneration
-   * @return internal variable
+   * Return the Internal Variables in a provided point.
+   * 
+   * @param dg The Degeneration located in the point.
+   * @return The IVector containing the Internal Variables in a provided point
    */
   public IVector getPointInternalVariables(Degeneration dg) {
     
@@ -370,7 +380,7 @@ public class CoRotationalBar extends Bar {
 
     double nc = dg.getRepresentation().getNaturalcoords().getCsi1();
     
-    IVector v = ((GeometricallyNonLinearAnalysisModel) am)
+    IVector v = ((GeometricallynonlinearAnalysismodel) am)
         .getInternalVariablesVector(u, cn, nc, coRotRot);
 
     return v;
