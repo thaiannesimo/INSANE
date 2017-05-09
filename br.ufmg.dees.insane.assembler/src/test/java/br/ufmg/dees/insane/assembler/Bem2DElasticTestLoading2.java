@@ -58,19 +58,18 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
-import junit.framework.TestCase;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import junit.framework.TestCase;
+
 /**
- * A test for some BemAssembler classes. Tests the results of a problem with
- * multiple domain loads which are specified using varied shapes. With the three
- * formulations: ICPV, DCPV and SR.
- * 
+ * A test for some BemAssembler classes. Tests the results of a problem with multiple domain loads which are specified
+ * using varied shapes. With the three formulations: ICPV, DCPV and SR.
  * @since October 2012
  */
-public class Bem2DElasticTestLoadingII extends TestCase {
+public class Bem2DElasticTestLoading2 extends TestCase {
 
   private BemModel model = new BemModel();
   private BemExplicit eAssembler = new BemExplicit();
@@ -496,8 +495,7 @@ public class Bem2DElasticTestLoadingII extends TestCase {
     vbodyForcesCellssMap.put("cellLQ2", vbodyForces2m);
     vbodyForcesCellssMap.put("cellQL1", vbodyForces3p);
     vbodyForcesCellssMap.put("cellQQ1", vbodyForces3m);
-    BemTestsAuxiliaryClass.applyConstantDomainFieldOverCell(vbodyForcesCellssMap, model,
-        BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
+    BemTestsAuxiliaryClass.applyConstantDomainFieldOverCell(vbodyForcesCellssMap, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
 
     // ------------------------------------
 
@@ -509,7 +507,9 @@ public class Bem2DElasticTestLoadingII extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testAssemble1.
+   **/
   public void testAssemble1() {
 
     if (print) {
@@ -519,16 +519,15 @@ public class Bem2DElasticTestLoadingII extends TestCase {
     }
 
     BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
-    problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR,
-        BemProblemDriver.SELFREGULAR);
-    IVector eSRBoundarySolution = BemTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
-    model.setBoundarySolutionOnNodes(eSRBoundarySolution);
+    problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
+    IVector eSrBoundarySolution = BemTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
+    model.setBoundarySolutionOnNodes(eSrBoundarySolution);
 
     if (print) {
-      System.out.print(BemTestsAuxiliaryClass.printVector(eSRBoundarySolution, print));
+      System.out.print(BemTestsAuxiliaryClass.printVector(eSrBoundarySolution, print));
     }
 
-    BemTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eSRBoundarySolution, 1e-7, print);
+    BemTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eSrBoundarySolution, 1e-7, print);
 
     // --------------------------------------------------------------------------------------------------
 
@@ -565,7 +564,7 @@ public class Bem2DElasticTestLoadingII extends TestCase {
     setE[0] = iAssembler;
     setE[1] = BemProblemDriver.CLASSICAL;
     sets.add(setE);
-    BemTestsAuxiliaryClass.setThreeBIEs(sets);
+    BemTestsAuxiliaryClass.setThreeBies(sets);
     BemTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-6, print);
 
   }
