@@ -32,7 +32,9 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * Geometry class.
+ **/
 public abstract class Geometry {
 
   public static final String BOUNDARY = "BOUNDARY";
@@ -50,103 +52,135 @@ public abstract class Geometry {
   private ArrayList<Node> nodesList;
   private ArrayList<Element> elementsList;
 
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-
-  /** @return The elementType. */
+  /**
+   * @return The elementType.
+   **/
   public String getElementType() {
     return elementType;
   }
 
-  /** @return The elementGeometry. */
+  /**
+   * @return The elementGeometry.
+   **/
   public String getElementGeometry() {
     return elementGeometry;
   }
 
-  /** @return The nunFactorlessElements. */
+  /**
+   * @return The nunFactorlessElements.
+   **/
   public int getFactorlessNumberOfLinearElements() {
     return nunFactorlessElements;
   }
 
-  /** @return The bpv. */
+  /**
+   * @return The bpv.
+   **/
   public BooleanPointValues displacementPrescribed() {
     return bpv;
   }
 
-  /** @return If is a internal. */
+  /**
+   * @return If is a internal.
+   **/
   public boolean isInternal() {
     return internal;
   }
 
-  /** @return The label. */
+  /**
+   * @return The label.
+   **/
   public String getLabel() {
     return label;
   }
 
-  /** @return The nodesList. */
+  /**
+   * @return The nodesList.
+   **/
   public ArrayList<Node> getNodesList() {
     return nodesList;
   }
 
-  /** @return The elementsList. */
+  /**
+   * @return The elementsList.
+   **/
   public ArrayList<Element> getElementsList() {
     return elementsList;
   }
 
-  /** @param elementType The elementType to be set. */
+  /**
+   * @param elementType The elementType to be set.
+   **/
   public void setElementType(String elementType) {
     this.elementType = elementType;
   }
 
-  /** @param elementGeometry The elementGeometry to be set. */
+  /**
+   * @param elementGeometry The elementGeometry to be set.
+   **/
   public void setElementGeometry(String elementGeometry) {
     this.elementGeometry = elementGeometry;
   }
 
-  /** @param nunFactorlessElements The nunFactorlessElements to be set. */
+  /**
+   * @param nunFactorlessElements The nunFactorlessElements to be set.
+   **/
   public void setNunOfFactorlessElements(int nunFactorlessElements) {
     this.nunFactorlessElements = nunFactorlessElements;
   }
 
-  /** @param bpv The bpv to be set. */
+  /**
+   * @param bpv The bpv to be set.
+   **/
   public void setPrescribedDisplacement(BooleanPointValues bpv) {
     this.bpv = bpv;
   }
 
-  /** @param internal The internal status. */
+  /**
+   * @param internal The internal status.
+   **/
   public void setInternal(boolean internal) {
     this.internal = internal;
   }
 
-  /** @param label The label to be set. */
+  /**
+   * @param label The label to be set.
+   **/
   public void setLabel(String label) {
     this.label = label;
   }
 
-  /** @param nodesList The nodesList to be set. */
+  /**
+   * @param nodesList The nodesList to be set.
+   **/
   public void setNodesList(ArrayList<Node> nodesList) {
     this.nodesList = nodesList;
   }
 
-  /** @param elementsList The elementsList to be set. */
+  /**
+   * @param elementsList The elementsList to be set.
+   **/
   public void setElementsList(ArrayList<Element> elementsList) {
     this.elementsList = elementsList;
   }
 
-  /** @param a A BemNode to be added. */
+  /**
+   * @param a A BemNode to be added.
+   **/
   public void add(Node a) {
     nodesList.add(a);
   }
 
-  /** @param a A BemElement to be added. */
+  /**
+   * @param a A BemElement to be added.
+   **/
   public void add(Element a) {
     elementsList.add(a);
   }
 
   /**
    * @param label A String.
-   * @param array An ArrayList<GeometryCorner>.
+   * @param array An ArrayList of GeometryCorner.
    * @return A GeometryCorner.
    */
   public static GeometryCorner getGeometryCorner(String label, ArrayList<GeometryCorner> array) {
@@ -160,7 +194,7 @@ public abstract class Geometry {
 
   /**
    * @param label A String.
-   * @param array An ArrayList<GeometryEdge>.
+   * @param array An ArrayList of GeometryEdge.
    * @return A GeometryEdge.
    */
   public static GeometryEdge getGeometryEdge(String label, ArrayList<GeometryEdge> array) {
@@ -174,7 +208,7 @@ public abstract class Geometry {
 
   /**
    * @param c A GeometryCorner.
-   * @param edges An ArrayList<GeometryElement>.
+   * @param edges An ArrayList of GeometryElement.
    * @return A GeometryEdge[].
    */
   public static GeometryEdge[] getGeometryEdgesByCorner(GeometryCorner c, ArrayList<GeometryEdge> edges) {
@@ -199,7 +233,7 @@ public abstract class Geometry {
 
   /**
    * @param label A String.
-   * @param array An ArrayList<GeometrySurface>.
+   * @param array An ArrayList of GeometrySurface.
    * @return A GeometrySurface.
    */
   public static Geometry getGeometrySurface(String label, ArrayList<GeometrySurface> array) {

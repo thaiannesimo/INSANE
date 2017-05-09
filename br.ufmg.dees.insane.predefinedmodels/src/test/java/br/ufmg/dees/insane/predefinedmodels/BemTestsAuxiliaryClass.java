@@ -28,20 +28,18 @@ package br.ufmg.dees.insane.predefinedmodels;
 
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-import junit.framework.TestCase;
-
 import java.text.DecimalFormat;
+
+import junit.framework.TestCase;
 
 /**
  * A auxiliary test class for PreDefinedModels test classes.
- * 
  * @since January 2014
  */
 public class BemTestsAuxiliaryClass {
 
   /**
    * Verify two vector with an error margin.
-   * 
    * @param ref reference vector.
    * @param v test vector.
    * @param tol precision [unit].
@@ -68,7 +66,6 @@ public class BemTestsAuxiliaryClass {
 
   /**
    * Verify two vector with an error margin.
-   * 
    * @param ref reference double.
    * @param d test double.
    * @param tol precision [unit].
@@ -117,6 +114,7 @@ public class BemTestsAuxiliaryClass {
   }
 
   /**
+   * Prints TestHeader.
    * @param print A boolean
    * @param test A String
    */

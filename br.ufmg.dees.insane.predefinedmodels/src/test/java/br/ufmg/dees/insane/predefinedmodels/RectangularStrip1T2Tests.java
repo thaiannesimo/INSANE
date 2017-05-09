@@ -58,12 +58,9 @@ import junit.framework.TestCase;
 import org.junit.Ignore;
 
 /**
- * A test for the preDefinedModels RectangularStrip1 problem with PURE BENDING
- * boundary conditions. This class tests and compares the results obtained by
- * prescription of: boundary traction, boundary displacements, stress field and
- * strain field. ONLY quadratic elements are used. ONLY continuous boundary and
- * DISCONTINUOUS domain elements.
- * 
+ * A test for the preDefinedModels RectangularStrip1 problem with PURE BENDING boundary conditions. This class tests and
+ * compares the results obtained by prescription of: boundary traction, boundary displacements, stress field and strain
+ * field. ONLY quadratic elements are used. ONLY continuous boundary and DISCONTINUOUS domain elements.
  * @since September 2014
  */
 @Ignore
@@ -83,12 +80,10 @@ public class RectangularStrip1T2Tests extends TestCase {
 
     Solver.setDomainDiscretization(true, false);
 
-    Solver.setElementsContinuity(BoundaryContinuity.IMPOSE_CONTINUITY, 1.0, Math.PI,
-        DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES, 0.6);
+    Solver.setElementsContinuity(BoundaryContinuity.IMPOSE_CONTINUITY, 1.0, Math.PI, DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES, 0.6);
 
     Solver.setMaterialType(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC, ConstitutiveModelSelector.CM_LINEAR_ELASTIC);
-    Solver.setAnalysisTypeAndParameters(AnalysisSelector.STEADY_STATE, IterativeStrategySelector.NONE, 0, 1E-8, 1,
-        false);
+    Solver.setAnalysisTypeAndParameters(AnalysisSelector.STEADY_STATE, IterativeStrategySelector.NONE, 0, 1E-8, 1, false);
     Solver.setToleranceControlParameters(false, 0, 0, 0);
 
     Solver.setElementsShapesTypes(ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.NONE);
@@ -122,40 +117,46 @@ public class RectangularStrip1T2Tests extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testPrescribedTraction.
+   **/
   public void testPrescribedTraction() {
-    BemTestsAuxiliaryClass.printTestHeader(printComparisons,
-        (Thread.currentThread().getStackTrace())[1].getMethodName());
+    BemTestsAuxiliaryClass.printTestHeader(printComparisons, (Thread.currentThread().getStackTrace())[1].getMethodName());
     BemRectangularStrip1.setModelLoadParameters(RectangularStripLoads.PURE_BENDING_I, 1000.);
-    executeAndCheckNodesSolutionsTypeI();
+    executeAndCheckNodesSolutionsType1();
   }
 
-  /**  */
+  /**
+   * testPrescribedDisplacement.
+   */
   public void testPrescribedDisplacement() {
-    BemTestsAuxiliaryClass.printTestHeader(printComparisons,
-        (Thread.currentThread().getStackTrace())[1].getMethodName());
+    BemTestsAuxiliaryClass.printTestHeader(printComparisons, (Thread.currentThread().getStackTrace())[1].getMethodName());
     BemRectangularStrip1.setModelLoadParameters(RectangularStripLoads.PURE_BENDING_II, 1000.);
-    executeAndCheckNodesSolutionsTypeI();
+    executeAndCheckNodesSolutionsType1();
   }
 
-  /**  */
+  /**
+   * testPrescribedStressField.
+   */
   public void testPrescribedStressField() {
-    BemTestsAuxiliaryClass.printTestHeader(printComparisons,
-        (Thread.currentThread().getStackTrace())[1].getMethodName());
+    BemTestsAuxiliaryClass.printTestHeader(printComparisons, (Thread.currentThread().getStackTrace())[1].getMethodName());
     BemRectangularStrip1.setModelLoadParameters(RectangularStripLoads.PURE_BENDING_III, 1000.);
-    executeAndCheckNodesSolutionsTypeII();
+    executeAndCheckNodesSolutionsType2();
   }
 
-  /**  */
+  /**
+   * testPrescribedStrainField.
+   */
   public void testPrescribedStrainField() {
-    BemTestsAuxiliaryClass.printTestHeader(printComparisons,
-        (Thread.currentThread().getStackTrace())[1].getMethodName());
+    BemTestsAuxiliaryClass.printTestHeader(printComparisons, (Thread.currentThread().getStackTrace())[1].getMethodName());
     BemRectangularStrip1.setModelLoadParameters(RectangularStripLoads.PURE_BENDING_IV, 1000.);
-    executeAndCheckNodesSolutionsTypeII();
+    executeAndCheckNodesSolutionsType2();
   }
 
-  /**  */
-  private static void executeAndCheckNodesSolutionsTypeI() {
+  /**
+   * executeAndCheckNodesSolutionsType1.
+   */
+  private static void executeAndCheckNodesSolutionsType1() {
 
     for (AssemblerSelector pAssembler : AssemblerSelector.values()) {
       if (pAssembler == AssemblerSelector.EXPLICIT || pAssembler == AssemblerSelector.IMPLICIT) {
@@ -164,13 +165,10 @@ public class RectangularStrip1T2Tests extends TestCase {
           if (pFirstBie == FirstBieSelector.SBIE) {
 
             for (FirstBieFormulation pFirstBieBoundaryFormulation : FirstBieFormulation.values()) {
-              if (pFirstBieBoundaryFormulation == FirstBieFormulation.C
-                  || pFirstBieBoundaryFormulation == FirstBieFormulation.ICPV
-                  || pFirstBieBoundaryFormulation == FirstBieFormulation.SR) {
+              if (pFirstBieBoundaryFormulation == FirstBieFormulation.C || pFirstBieBoundaryFormulation == FirstBieFormulation.ICPV || pFirstBieBoundaryFormulation == FirstBieFormulation.SR) {
 
                 for (FirstBieFormulation pFirstBieDomainFormulation : FirstBieFormulation.values()) {
-                  if (pFirstBieDomainFormulation == FirstBieFormulation.C
-                      || pFirstBieDomainFormulation == FirstBieFormulation.SR) {
+                  if (pFirstBieDomainFormulation == FirstBieFormulation.C || pFirstBieDomainFormulation == FirstBieFormulation.SR) {
 
                     for (SecondBieSelector pSecondBie : SecondBieSelector.values()) {
                       if (pSecondBie == SecondBieSelector.IVBIE || pSecondBie == SecondBieSelector.DIVBIE) {
@@ -182,38 +180,29 @@ public class RectangularStrip1T2Tests extends TestCase {
                               if (pSecondBieDomainFormulation == SecondBieFormulation.C) {
 
                                 Solver.setBemAssembler(pAssembler, 4);
-                                Solver.setFirstBieFormulations(pFirstBie, pFirstBieBoundaryFormulation,
-                                    pFirstBieDomainFormulation);
-                                Solver.setSecondBieFormulations(pSecondBie, pSecondBieBoundaryFormulation,
-                                    pSecondBieDomainFormulation);
+                                Solver.setFirstBieFormulations(pFirstBie, pFirstBieBoundaryFormulation, pFirstBieDomainFormulation);
+                                Solver.setSecondBieFormulations(pSecondBie, pSecondBieBoundaryFormulation, pSecondBieDomainFormulation);
 
                                 Solver.execute();
-
-                                IVector displacementBoundarySol = Solver.getCurrentBemAnalysis().getBemModel()
-                                    .getBoundaryDisplacementFromNodes();
-                                IVector displacementDomainSol = Solver.getCurrentBemAnalysis().getBemModel()
-                                    .getInternalDisplacementSolutionFromNodesAsVector();
-                                IVector tractionSol = Solver.getCurrentBemAnalysis().getBemModel()
-                                    .getBoundaryTractionFromElmentNodes();
-                                IVector stressSol = Solver.getCurrentBemAnalysis().getBemModel()
-                                    .getSecondVariableFromActiveInitialFieldNodes(Degeneration.DIVAR);
-                                IVector strainSol = Solver.getCurrentBemAnalysis().getBemModel()
-                                    .getSecondVariableFromActiveInitialFieldNodes(Degeneration.IVAR);
 
                                 if (printComparisons) {
                                   System.out.println(Solver.getCurrentBemAnalysis().getBemModel().getLabel() + "\t");
                                 }
 
-                                BemTestsAuxiliaryClass.compareTwoVectors(displacementBoundarySolutionVector,
-                                    displacementBoundarySol, tol, printComparisons);
-                                BemTestsAuxiliaryClass.compareTwoVectors(displacementDomainSolutionVector,
-                                    displacementDomainSol, tol, printComparisons);
-                                BemTestsAuxiliaryClass.compareTwoVectors(tractionSolutionVector, tractionSol, tol,
-                                    printComparisons);
-                                BemTestsAuxiliaryClass.compareTwoVectors(stressSolutionVector, stressSol, tol,
-                                    printComparisons);
-                                BemTestsAuxiliaryClass.compareTwoVectors(strainSolutionVector, strainSol, tol,
-                                    printComparisons);
+                                IVector displacementBoundarySol = Solver.getCurrentBemAnalysis().getBemModel().getBoundaryDisplacementFromNodes();
+                                BemTestsAuxiliaryClass.compareTwoVectors(displacementBoundarySolutionVector, displacementBoundarySol, tol, printComparisons);
+
+                                IVector displacementDomainSol = Solver.getCurrentBemAnalysis().getBemModel().getInternalDisplacementSolutionFromNodesAsVector();
+                                BemTestsAuxiliaryClass.compareTwoVectors(displacementDomainSolutionVector, displacementDomainSol, tol, printComparisons);
+
+                                IVector tractionSol = Solver.getCurrentBemAnalysis().getBemModel().getBoundaryTractionFromElmentNodes();
+                                BemTestsAuxiliaryClass.compareTwoVectors(tractionSolutionVector, tractionSol, tol, printComparisons);
+                                
+                                IVector stressSol = Solver.getCurrentBemAnalysis().getBemModel().getSecondVariableFromActiveInitialFieldNodes(Degeneration.DIVAR);
+                                BemTestsAuxiliaryClass.compareTwoVectors(stressSolutionVector, stressSol, tol, printComparisons);
+                                
+                                IVector strainSol = Solver.getCurrentBemAnalysis().getBemModel().getSecondVariableFromActiveInitialFieldNodes(Degeneration.IVAR);
+                                BemTestsAuxiliaryClass.compareTwoVectors(strainSolutionVector, strainSol, tol, printComparisons);
 
                                 if (printComparisons) {
                                   System.out.println();
@@ -235,8 +224,10 @@ public class RectangularStrip1T2Tests extends TestCase {
     }
   }
 
-  /**  */
-  private static void executeAndCheckNodesSolutionsTypeII() {
+  /**
+   * executeAndCheckNodesSolutionsType2.
+   */
+  private static void executeAndCheckNodesSolutionsType2() {
 
     for (AssemblerSelector pAssembler : AssemblerSelector.values()) {
       if (pAssembler == AssemblerSelector.EXPLICIT || pAssembler == AssemblerSelector.IMPLICIT) {
@@ -245,13 +236,10 @@ public class RectangularStrip1T2Tests extends TestCase {
           if (pFirstBie == FirstBieSelector.SBIE) {
 
             for (FirstBieFormulation pFirstBieBoundaryFormulation : FirstBieFormulation.values()) {
-              if (pFirstBieBoundaryFormulation == FirstBieFormulation.C
-                  || pFirstBieBoundaryFormulation == FirstBieFormulation.ICPV
-                  || pFirstBieBoundaryFormulation == FirstBieFormulation.SR) {
+              if (pFirstBieBoundaryFormulation == FirstBieFormulation.C || pFirstBieBoundaryFormulation == FirstBieFormulation.ICPV || pFirstBieBoundaryFormulation == FirstBieFormulation.SR) {
 
                 for (FirstBieFormulation pFirstBieDomainFormulation : FirstBieFormulation.values()) {
-                  if (pFirstBieDomainFormulation == FirstBieFormulation.C
-                      || pFirstBieDomainFormulation == FirstBieFormulation.SR) {
+                  if (pFirstBieDomainFormulation == FirstBieFormulation.C || pFirstBieDomainFormulation == FirstBieFormulation.SR) {
 
                     for (SecondBieSelector pSecondBie : SecondBieSelector.values()) {
                       if (pSecondBie == SecondBieSelector.IVBIE || pSecondBie == SecondBieSelector.DIVBIE) {
@@ -263,34 +251,26 @@ public class RectangularStrip1T2Tests extends TestCase {
                               if (pSecondBieDomainFormulation == SecondBieFormulation.C) {
 
                                 Solver.setBemAssembler(pAssembler, 4);
-                                Solver.setFirstBieFormulations(pFirstBie, pFirstBieBoundaryFormulation,
-                                    pFirstBieDomainFormulation);
-                                Solver.setSecondBieFormulations(pSecondBie, pSecondBieBoundaryFormulation,
-                                    pSecondBieDomainFormulation);
+                                Solver.setFirstBieFormulations(pFirstBie, pFirstBieBoundaryFormulation, pFirstBieDomainFormulation);
+                                Solver.setSecondBieFormulations(pSecondBie, pSecondBieBoundaryFormulation, pSecondBieDomainFormulation);
 
                                 Solver.execute();
-
-                                IVector displacementBoundarySol = Solver.getCurrentBemAnalysis().getBemModel()
-                                    .getBoundaryDisplacementFromNodes();
-                                IVector displacementDomainSol = Solver.getCurrentBemAnalysis().getBemModel()
-                                    .getInternalDisplacementSolutionFromNodesAsVector();
-                                IVector stressSol = Solver.getCurrentBemAnalysis().getBemModel()
-                                    .getSecondVariableFromActiveInitialFieldNodes(Degeneration.DIVAR);
-                                IVector strainSol = Solver.getCurrentBemAnalysis().getBemModel()
-                                    .getSecondVariableFromActiveInitialFieldNodes(Degeneration.IVAR);
 
                                 if (printComparisons) {
                                   System.out.println(Solver.getCurrentBemAnalysis().getBemModel().getLabel() + "\t");
                                 }
 
-                                BemTestsAuxiliaryClass.compareTwoVectors(displacementBoundarySolutionVector,
-                                    displacementBoundarySol, tol, printComparisons);
-                                BemTestsAuxiliaryClass.compareTwoVectors(displacementDomainSolutionVector,
-                                    displacementDomainSol, tol, printComparisons);
-                                BemTestsAuxiliaryClass.compareTwoVectors(stressSolutionVector, stressSol, tol,
-                                    printComparisons);
-                                BemTestsAuxiliaryClass.compareTwoVectors(strainSolutionVector, strainSol, tol,
-                                    printComparisons);
+                                IVector displacementBoundarySol = Solver.getCurrentBemAnalysis().getBemModel().getBoundaryDisplacementFromNodes();
+                                BemTestsAuxiliaryClass.compareTwoVectors(displacementBoundarySolutionVector, displacementBoundarySol, tol, printComparisons);
+
+                                IVector displacementDomainSol = Solver.getCurrentBemAnalysis().getBemModel().getInternalDisplacementSolutionFromNodesAsVector();
+                                BemTestsAuxiliaryClass.compareTwoVectors(displacementDomainSolutionVector, displacementDomainSol, tol, printComparisons);
+                                
+                                IVector stressSol = Solver.getCurrentBemAnalysis().getBemModel().getSecondVariableFromActiveInitialFieldNodes(Degeneration.DIVAR);
+                                BemTestsAuxiliaryClass.compareTwoVectors(stressSolutionVector, stressSol, tol, printComparisons);
+                                
+                                IVector strainSol = Solver.getCurrentBemAnalysis().getBemModel().getSecondVariableFromActiveInitialFieldNodes(Degeneration.IVAR);
+                                BemTestsAuxiliaryClass.compareTwoVectors(strainSolutionVector, strainSol, tol, printComparisons);
 
                                 if (printComparisons) {
                                   System.out.println();
@@ -315,58 +295,38 @@ public class RectangularStrip1T2Tests extends TestCase {
   // --------------------------------------------------------------------------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-  private static IVector displacementBoundarySolutionVector = new IVector(
-      new double[] { -1.5000, +0.0500, +0.0000, -2.2000, +1.5000, +0.0500, +0.0000, +0.0000, -1.5000, +0.0500, +0.0000,
-          -2.2000, +1.5000, +0.0500, +0.0000, +0.0000, +0.7500, +0.0125, -0.7500, +0.0125, -1.2500, -0.6375, -1.0000,
-          -1.2000, -0.7500, -1.6375, -0.5000, -1.9500, -0.2500, -2.1375, +0.2500, -2.1375, +0.5000, -1.9500, +0.7500,
-          -1.6375, +1.0000, -1.2000, +1.2500, -0.6375, +0.7500, +0.0125, -0.7500, +0.0125, -1.2500, -0.6375, -1.0000,
-          -1.2000, -0.7500, -1.6375, -0.5000, -1.9500, -0.2500, -2.1375, +0.2500, -2.1375, +0.5000, -1.9500, +0.7500,
-          -1.6375, +1.0000, -1.2000, +1.2500, -0.6375 });
+  private static IVector displacementBoundarySolutionVector = new IVector(new double[] { -1.5000, +0.0500, +0.0000, -2.2000, +1.5000, +0.0500, +0.0000, +0.0000, -1.5000, +0.0500, +0.0000, -2.2000,
+      +1.5000, +0.0500, +0.0000, +0.0000, +0.7500, +0.0125, -0.7500, +0.0125, -1.2500, -0.6375, -1.0000, -1.2000, -0.7500, -1.6375, -0.5000, -1.9500, -0.2500, -2.1375, +0.2500, -2.1375, +0.5000,
+      -1.9500, +0.7500, -1.6375, +1.0000, -1.2000, +1.2500, -0.6375, +0.7500, +0.0125, -0.7500, +0.0125, -1.2500, -0.6375, -1.0000, -1.2000, -0.7500, -1.6375, -0.5000, -1.9500, -0.2500, -2.1375,
+      +0.2500, -2.1375, +0.5000, -1.9500, +0.7500, -1.6375, +1.0000, -1.2000, +1.2500, -0.6375 });
 
-  private static IVector displacementDomainSolutionVector = new IVector(
-      new double[] { +0.0000, -2.2500, +0.0000, -0.6875, +0.0000, -1.2500, +0.0000, -1.6875, +0.0000, -2.0000, +0.0000,
-          -2.1875, +0.0000, -2.1875, +0.0000, -2.0000, +0.0000, -1.6875, +0.0000, -1.2500, +0.0000, -0.6875, +0.0000,
-          -2.2375, +0.0000, -2.2375, -0.5000, -1.2375, -0.2500, -1.9875, +0.2500, -1.9875, +0.5000, -1.2375, +0.5000,
-          -1.2375, +0.2500, -1.9875, -0.2500, -1.9875, -0.5000, -1.2375, -1.1200, -0.2580, -0.8000, -1.2180, +0.0000,
-          -0.2900, -1.0000, -0.6555, -0.7000, -0.2775, -0.4000, -1.9680, -0.6000, -1.6555, +0.0000, -2.2180, -0.2000,
-          -2.1555, +0.4000, -1.9680, +0.2000, -2.1555, +0.8000, -1.2180, +0.6000, -1.6555, +1.1200, -0.2580, +0.0000,
-          -0.2900, +1.0000, -0.6555, +0.7000, -0.2775, +0.8000, -1.2180, +1.1200, -0.2580, +1.0000, -0.6555, +0.7000,
-          -0.2775, +0.4000, -1.9680, +0.6000, -1.6555, +0.0000, -2.2180, +0.2000, -2.1555, -0.4000, -1.9680, -0.2000,
-          -2.1555, -0.8000, -1.2180, -0.6000, -1.6555, -1.1200, -0.2580, -0.7000, -0.2775, -1.0000, -0.6555 });
+  private static IVector displacementDomainSolutionVector = new IVector(new double[] { +0.0000, -2.2500, +0.0000, -0.6875, +0.0000, -1.2500, +0.0000, -1.6875, +0.0000, -2.0000, +0.0000, -2.1875,
+      +0.0000, -2.1875, +0.0000, -2.0000, +0.0000, -1.6875, +0.0000, -1.2500, +0.0000, -0.6875, +0.0000, -2.2375, +0.0000, -2.2375, -0.5000, -1.2375, -0.2500, -1.9875, +0.2500, -1.9875, +0.5000,
+      -1.2375, +0.5000, -1.2375, +0.2500, -1.9875, -0.2500, -1.9875, -0.5000, -1.2375, -1.1200, -0.2580, -0.8000, -1.2180, +0.0000, -0.2900, -1.0000, -0.6555, -0.7000, -0.2775, -0.4000, -1.9680,
+      -0.6000, -1.6555, +0.0000, -2.2180, -0.2000, -2.1555, +0.4000, -1.9680, +0.2000, -2.1555, +0.8000, -1.2180, +0.6000, -1.6555, +1.1200, -0.2580, +0.0000, -0.2900, +1.0000, -0.6555, +0.7000,
+      -0.2775, +0.8000, -1.2180, +1.1200, -0.2580, +1.0000, -0.6555, +0.7000, -0.2775, +0.4000, -1.9680, +0.6000, -1.6555, +0.0000, -2.2180, +0.2000, -2.1555, -0.4000, -1.9680, -0.2000, -2.1555,
+      -0.8000, -1.2180, -0.6000, -1.6555, -1.1200, -0.2580, -0.7000, -0.2775, -1.0000, -0.6555 });
 
-  private static IVector tractionSolutionVector = new IVector(new double[] { +1E+3, +0E+0, +0E+0, +0E+0, +5E+2, +0E+0,
-      +0E+0, +0E+0, -1E+3, +0E+0, -5E+2, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0,
-      +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0,
-      +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +1E+3, +0E+0, +0E+0, +0E+0, +5E+2, +0E+0,
-      +0E+0, +0E+0, -1E+3, +0E+0, -5E+2, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0,
-      +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0,
-      +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0 });
+  private static IVector tractionSolutionVector = new IVector(new double[] { +1E+3, +0E+0, +0E+0, +0E+0, +5E+2, +0E+0, +0E+0, +0E+0, -1E+3, +0E+0, -5E+2, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0,
+      +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0,
+      +0E+0, +0E+0, +0E+0, +0E+0, +1E+3, +0E+0, +0E+0, +0E+0, +5E+2, +0E+0, +0E+0, +0E+0, -1E+3, +0E+0, -5E+2, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0,
+      +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0 });
 
-  private static IVector stressSolutionVector = new IVector(new double[] { +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0,
-      +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0,
-      +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +5E+2, +0E+0, +0E+0, -5E+2, +0E+0,
-      +0E+0, +5E+2, +0E+0, +0E+0, +5E+2, +0E+0, +0E+0, +5E+2, +0E+0, +0E+0, +5E+2, +0E+0, +0E+0, -5E+2, +0E+0, +0E+0,
-      -5E+2, +0E+0, +0E+0, -5E+2, +0E+0, +0E+0, -5E+2, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +0E+0,
-      +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +5E+2, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +8E+2, +0E+0,
-      +0E+0, +8E+2, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0,
-      +8E+2, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +5E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0, -8E+2,
-      +0E+0, +0E+0, -8E+2, +0E+0, +0E+0, -5E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0, -8E+2, +0E+0,
-      +0E+0, -8E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0,
-      -8E+2, +0E+0, +0E+0, -5E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0 });
+  private static IVector stressSolutionVector = new IVector(
+      new double[] { +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0,
+          +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +5E+2, +0E+0, +0E+0, -5E+2, +0E+0, +0E+0, +5E+2, +0E+0, +0E+0, +5E+2, +0E+0, +0E+0, +5E+2, +0E+0, +0E+0, +5E+2, +0E+0, +0E+0, -5E+2,
+          +0E+0, +0E+0, -5E+2, +0E+0, +0E+0, -5E+2, +0E+0, +0E+0, -5E+2, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +0E+0, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +5E+2, +0E+0, +0E+0, +8E+2,
+          +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +0E+0,
+          +0E+0, +0E+0, +8E+2, +0E+0, +0E+0, +5E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0, -5E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0, -8E+2,
+          +0E+0, +0E+0, -8E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0, -5E+2, +0E+0, +0E+0, -8E+2, +0E+0, +0E+0 });
 
-  private static IVector strainSolutionVector = new IVector(new double[] { +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0,
-      +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0,
-      +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0,
-      +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +5.0E-4, -1.0E-4, +0.0E+0, -5.0E-4, +1.0E-4, +0.0E+0, +5.0E-4, -1.0E-4,
-      +0.0E+0, +5.0E-4, -1.0E-4, +0.0E+0, +5.0E-4, -1.0E-4, +0.0E+0, +5.0E-4, -1.0E-4, +0.0E+0, -5.0E-4, +1.0E-4,
-      +0.0E+0, -5.0E-4, +1.0E-4, +0.0E+0, -5.0E-4, +1.0E-4, +0.0E+0, -5.0E-4, +1.0E-4, +0.0E+0, +8.0E-4, -1.6E-4,
-      +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +5.0E-4, -1.0E-4,
-      +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +8.0E-4, -1.6E-4,
-      +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +8.0E-4, -1.6E-4,
-      +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +5.0E-4, -1.0E-4,
-      +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -5.0E-4, +1.0E-4,
-      +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -8.0E-4, +1.6E-4,
-      +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -8.0E-4, +1.6E-4,
-      +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -5.0E-4, +1.0E-4, +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0 });
+  private static IVector strainSolutionVector = new IVector(new double[] { +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0,
+      +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +5.0E-4, -1.0E-4,
+      +0.0E+0, -5.0E-4, +1.0E-4, +0.0E+0, +5.0E-4, -1.0E-4, +0.0E+0, +5.0E-4, -1.0E-4, +0.0E+0, +5.0E-4, -1.0E-4, +0.0E+0, +5.0E-4, -1.0E-4, +0.0E+0, -5.0E-4, +1.0E-4, +0.0E+0, -5.0E-4, +1.0E-4,
+      +0.0E+0, -5.0E-4, +1.0E-4, +0.0E+0, -5.0E-4, +1.0E-4, +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +5.0E-4, -1.0E-4,
+      +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +8.0E-4, -1.6E-4,
+      +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +0.0E+0, +0.0E+0, +0.0E+0, +8.0E-4, -1.6E-4, +0.0E+0, +5.0E-4, -1.0E-4, +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -8.0E-4, +1.6E-4,
+      +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -5.0E-4, +1.0E-4, +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -8.0E-4, +1.6E-4,
+      +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0, -5.0E-4, +1.0E-4, +0.0E+0, -8.0E-4, +1.6E-4, +0.0E+0 });
 
 }

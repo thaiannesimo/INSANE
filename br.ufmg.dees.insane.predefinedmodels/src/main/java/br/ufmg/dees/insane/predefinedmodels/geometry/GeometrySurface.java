@@ -37,7 +37,9 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * GeometrySurface class.
+ **/
 public class GeometrySurface extends Geometry {
 
   private ArrayList<GeometryEdge> surfaceBoundaries;
@@ -45,42 +47,47 @@ public class GeometrySurface extends Geometry {
 
   private AreaMeshing areaMeshing;
 
-  /** @return The surfaceBoundaries. */
+  /**
+   * @return The surfaceBoundaries.
+   **/
   public ArrayList<GeometryEdge> getSurfaceBoundaries() {
     return surfaceBoundaries;
   }
 
-  /** @param surfaceBoundaries The surfaceBoundaries to be set. */
+  /**
+   * @param surfaceBoundaries The surfaceBoundaries to be set.
+   **/
   public void setSurfaceBoundaries(ArrayList<GeometryEdge> surfaceBoundaries) {
     this.surfaceBoundaries = surfaceBoundaries;
   }
 
-  /** @return The surfaceBoundariesDirectionSign. */
+  /**
+   * @return The surfaceBoundariesDirectionSign.
+   **/
   public ArrayList<Integer> getSurfaceBoundariesDirectionSign() {
     return surfaceBoundariesDirectionSign;
   }
 
   /**
-   * @param surfaceBoundariesDirectionSign The surfaceBoundariesDirectionSign to
-   *          be set.
+   * @param surfaceBoundariesDirectionSign The surfaceBoundariesDirectionSign to be set.
    */
   public void setSurfaceBoundariesDirectionSign(ArrayList<Integer> surfaceBoundariesDirectionSign) {
     this.surfaceBoundariesDirectionSign = surfaceBoundariesDirectionSign;
   }
 
-  /** @return The areaMeshing. */
+  /**
+   * @return The areaMeshing.
+   **/
   public AreaMeshing getSurfaceAreaMeshing() {
     return areaMeshing;
   }
 
-  /** @param areaMeshing The areaMeshing to be set. */
+  /**
+   * @param areaMeshing The areaMeshing to be set.
+   **/
   public void setSurfaceAreaMeshing(AreaMeshing areaMeshing) {
     this.areaMeshing = areaMeshing;
   }
-
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
 
   /**
    * @param label A String.
@@ -105,8 +112,7 @@ public class GeometrySurface extends Geometry {
    * @param lambdaFactor A Double.
    * @param elementType A String.
    */
-  public GeometrySurface(String label, AreaMeshingLayer initialI, double domainDiscretizationLength,
-      double lambdaFactor, String elementType) {
+  public GeometrySurface(String label, AreaMeshingLayer initialI, double domainDiscretizationLength, double lambdaFactor, String elementType) {
 
     areaMeshing = new AreaMeshingType1(initialI, domainDiscretizationLength, lambdaFactor);
     initInternalArea(label, elementType);
@@ -121,8 +127,7 @@ public class GeometrySurface extends Geometry {
    * @param fixedDirection A double[].
    * @param elementType A String.
    */
-  public GeometrySurface(String label, AreaMeshingLayer initialI, double domainDiscretizationLength,
-      double lambdaFactor, double[] fixedDirection, String elementType) {
+  public GeometrySurface(String label, AreaMeshingLayer initialI, double domainDiscretizationLength, double lambdaFactor, double[] fixedDirection, String elementType) {
 
     areaMeshing = new AreaMeshingType1(initialI, domainDiscretizationLength, lambdaFactor, fixedDirection);
     initInternalArea(label, elementType);
@@ -136,8 +141,7 @@ public class GeometrySurface extends Geometry {
    * @param lambdaFactor A Double.
    * @param elementType A String.
    */
-  public GeometrySurface(String label, AreaMeshingLayer initialI, AreaMeshingLayer finalI, Double lambdaFactor,
-      String elementType) {
+  public GeometrySurface(String label, AreaMeshingLayer initialI, AreaMeshingLayer finalI, Double lambdaFactor, String elementType) {
 
     areaMeshing = new AreaMeshingType2(initialI, finalI, lambdaFactor);
     initInternalArea(label, elementType);
@@ -152,18 +156,13 @@ public class GeometrySurface extends Geometry {
    * @param leftLayer A AreaMeshingLayer.
    * @param elementType A String.
    */
-  public GeometrySurface(String label, AreaMeshingLayer initialLayer, AreaMeshingLayer rightLayer,
-      AreaMeshingLayer finalLayer, AreaMeshingLayer leftLayer, String elementType) {
+  public GeometrySurface(String label, AreaMeshingLayer initialLayer, AreaMeshingLayer rightLayer, AreaMeshingLayer finalLayer, AreaMeshingLayer leftLayer, String elementType) {
 
     areaMeshing = new AreaMeshingType3(initialLayer, rightLayer, finalLayer, leftLayer);
     initInternalArea(label, elementType);
 
   }
-
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-
+  
   /**
    * @param label A String.
    * @param bpv A BooleanPointValues
@@ -176,8 +175,7 @@ public class GeometrySurface extends Geometry {
    * @param s3 An Integer.
    * @param s4 An Integer.
    */
-  public GeometrySurface(String label, BooleanPointValues bpv, GeometryEdge e1, GeometryEdge e2, GeometryEdge e3,
-      GeometryEdge e4, Integer s1, Integer s2, Integer s3, Integer s4) {
+  public GeometrySurface(String label, BooleanPointValues bpv, GeometryEdge e1, GeometryEdge e2, GeometryEdge e3, GeometryEdge e4, Integer s1, Integer s2, Integer s3, Integer s4) {
 
     areaMeshing = new AreaMeshingType3();
 
@@ -212,8 +210,7 @@ public class GeometrySurface extends Geometry {
    * @param s3 An Integer.
    * @param s4 An Integer.
    */
-  public GeometrySurface(String label, GeometryEdge e1, GeometryEdge e2, GeometryEdge e3, GeometryEdge e4, Integer s1,
-      Integer s2, Integer s3, Integer s4) {
+  public GeometrySurface(String label, GeometryEdge e1, GeometryEdge e2, GeometryEdge e3, GeometryEdge e4, Integer s1, Integer s2, Integer s3, Integer s4) {
 
     areaMeshing = new AreaMeshingType3();
 
