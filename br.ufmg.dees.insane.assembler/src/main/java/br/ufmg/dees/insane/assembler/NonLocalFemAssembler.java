@@ -40,6 +40,7 @@ import java.util.Iterator;
 import java.util.ListIterator;
 
 /**
+ * NonLocalFemAssembler.
  * @author Samuel Silva Penna
  * @since October 2010, (13/10/2010)
  * @see FemAssembler
@@ -56,12 +57,11 @@ public class NonLocalFemAssembler extends FemAssembler {
   }
 
   /**
+   * Updates local variables.
    * @throws Exception e
-   * @see br.ufmg.dees.insane.materialMedia.constitutivemodel.filter.nonlocal.NonLocalApproach#updateNonLocalVariables()
    */
   public void updateLocalVariables() throws Exception {
-    // atualiza as deformacoes, contudo, estas nao sao necessariamente as
-    // variaveis nao locais.
+    // atualiza as deformacoes, contudo, estas nao sao necessariamente as variaveis nao locais.
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
@@ -71,8 +71,7 @@ public class NonLocalFemAssembler extends FemAssembler {
         IVector intVar = element.getPointInternalVariables(dgn);
         UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel) dgn.getRepresentation().getCm();
         UnifiedConstitutiveModelFilter filter = (UnifiedConstitutiveModelFilter) cm.getFilter();
-        ((NonLocalApproach) filter).updateLocalVariables(intVar, this.getModel().getGlobalAnalysisModel(),
-            dgn.getMaterial(), dgn.getRepresentation().getConstitutiveVariables(),
+        ((NonLocalApproach) filter).updateLocalVariables(intVar, this.getModel().getGlobalAnalysisModel(), dgn.getMaterial(), dgn.getRepresentation().getConstitutiveVariables(),
             dgn.getRepresentation().getPreviousVariables());
       }
     }
@@ -80,7 +79,6 @@ public class NonLocalFemAssembler extends FemAssembler {
 
   /**
    * Compute the non local variables.
-   * 
    * @param e IVector.
    * @param am AnalysisModel
    * @param mat Material
@@ -88,14 +86,12 @@ public class NonLocalFemAssembler extends FemAssembler {
    * @param previous Constitutive variables.
    * @return return a vector.
    */
-  public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) {
+  public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
    * Compute the non local variables.
-   * 
    * @throws Exception e
    */
   public void updateNonLocalVariables() throws Exception {

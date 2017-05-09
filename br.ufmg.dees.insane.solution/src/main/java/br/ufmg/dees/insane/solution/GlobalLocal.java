@@ -431,7 +431,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       globalAssembler.numberEquations();
       // rps
       if (globalAssembler instanceof GFemAssemblerSparse) { // createGLDofs() changes the sparse pattern. Thus, rebuild it.
-        ((GFemAssemblerSparse) globalAssembler).setSparseDS();
+        ((GFemAssemblerSparse) globalAssembler).setSparseDs();
       }
       // rps
 

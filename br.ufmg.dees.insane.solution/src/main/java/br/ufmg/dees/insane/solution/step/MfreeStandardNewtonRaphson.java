@@ -150,9 +150,9 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
     IVector permutation = new IVector(this.cuu.getNumRow());
     this.cuu.lud(lu, permutation);
     dxpMfree = sel.croutSolver(this.cuu, p, lu, permutation);
-    dxp = ((MfreeAssembler) assembler).getXuFromMLS(dxpMfree);
+    dxp = ((MfreeAssembler) assembler).getXuFromMls(dxpMfree);
     dxqMfree = sel.croutSolver(this.cuu, q, lu, permutation);
-    dxq = ((MfreeAssembler) assembler).getXuFromMLS(dxqMfree);
+    dxq = ((MfreeAssembler) assembler).getXuFromMls(dxqMfree);
 
     // Uses skyline storage, solver LDL^T
     // IVector x = new IVector(p);
@@ -211,8 +211,8 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
       dxqMfree.ludBackSolve(this.cuu, q, permutation);
     }
 
-    dxp = ((MfreeAssembler) assembler).getXuFromMLS(dxpMfree);
-    dxq = ((MfreeAssembler) assembler).getXuFromMLS(dxqMfree);
+    dxp = ((MfreeAssembler) assembler).getXuFromMls(dxpMfree);
+    dxq = ((MfreeAssembler) assembler).getXuFromMls(dxqMfree);
   }
 
   @Override
