@@ -13510,7 +13510,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * @return The xml file root element - an Axiom OMElement object
    * @throws Exception An Exception can be thrown
    */
-  @SuppressWarnings("deprecation")
   public OMElement readXmlFile(String filename) throws Exception {
     // create the parser
     XMLStreamReader parser;

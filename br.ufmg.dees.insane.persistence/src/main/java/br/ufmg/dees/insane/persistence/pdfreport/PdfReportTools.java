@@ -361,7 +361,6 @@ public class PdfReportTools {
    * @return The xml file root element - an Axiom OMElement object
    * @throws Exception An Exception can be thrown
    */
-  @SuppressWarnings("deprecation")
   public static OMElement readXmlFile(String filename) throws Exception {
     // create the parser
     XMLStreamReader parser;
