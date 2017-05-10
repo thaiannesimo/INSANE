@@ -97,24 +97,15 @@ public abstract class EquivalentNodalValue {
     for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
       double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
-      double[] rst = getParentElementNaturalCoords(naturalCoords); // natural
-                                                                   // coordinates
-                                                                   // in the
-                                                                   // parent
-                                                                   // element
-                                                                   // system
+      double[] rst = getParentElementNaturalCoords(naturalCoords); // natural coordinates in the parent element system
 
       IMatrix n = this.getStateVariableFunctionMatrix(rst);
 
-      IVector load = this.getLoadVector(naturalCoords); // Load vector as an
-                                                        // interpolation of the
+      IVector load = this.getLoadVector(naturalCoords); // Load vector as an interpolation of the
                                                         // load function
 
-      double j = this.getTransformationFactor(naturalCoords); // The
-                                                              // transformation
-                                                              // factor between
-                                                              // global and load
-                                                              // natural system
+      double j = this.getTransformationFactor(naturalCoords); // The transformation factor between
+                                                              // global and load natural system
 
       if (element.getAnalysisModel() instanceof Axisymmetric
           || element.getAnalysisModel() instanceof HeatTransferAxisymmetric) {
@@ -156,7 +147,6 @@ public abstract class EquivalentNodalValue {
     }
 
     feq.zero();
-    // int problemDimension = element.getNode(0).getDofLables().getSize();
     int nrowns = 0;
     int ncol = 0;
     int[] integrationOrder = ((GFemElement) this.element).getIntegrationOrder();
@@ -296,159 +286,20 @@ public abstract class EquivalentNodalValue {
     for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
       double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
-      double[] rst = getParentElementNaturalCoords(naturalCoords); // natural
-      // coordinates
-      // in
-      // the
-      // parent
-      // element
-      // system
+      double[] rst = getParentElementNaturalCoords(naturalCoords); // natural coordinates in the
+                                                                  // parent element system
 
       IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
-      IVector load = this.getLoadVector(naturalCoords); // Load vector as
-      // an
-      // interpolation
-      // of the load
-      // function
+      IVector load = this.getLoadVector(naturalCoords); // Load vector as an interpolation of the load function
 
-      double j = this.getTransformationFactor(naturalCoords); // The
-      // transformation
-      // factor
-      // between
-      // global
-      // and load
-      // natural
-      // system
+      double j = this.getTransformationFactor(naturalCoords); // The transformation factor between
+                                                               // global and load natural system
 
       if (element.getAnalysisModel() instanceof Axisymmetric
           || element.getAnalysisModel() instanceof HeatTransferAxisymmetric) {
         j *= this.getAxisymmetricFactor(naturalCoords);
       }
-
-      // quick test
-      // IMatrix cartesianNodalCoordsMatrix =
-      // element.getCartesianNodalCoordsMatrix();
-      // IMatrix naturalCoordsInGlobalCoords = new IMatrix(1,
-      // cartesianNodalCoordsMatrix.getNumCol());
-      // IVector vectorN =
-      // element.getShape().getShapeFunction(naturalCoords,
-      // cartesianNodalCoordsMatrix);
-      // IMatrix vectorNtransp = new IMatrix(1,4);
-      // vectorNtransp.setElement(0,0,vectorN.getElement(0));
-      // vectorNtransp.setElement(0,1,vectorN.getElement(1));
-      // vectorNtransp.setElement(0,2,vectorN.getElement(2));
-      // vectorNtransp.setElement(0,3,vectorN.getElement(3));
-      // naturalCoordsInGlobalCoords=vectorNtransp.mul2(cartesianNodalCoordsMatrix);
-      //
-      // double coordX = naturalCoordsInGlobalCoords.getElement(0,0);
-      // load.setElement(0, -1*coordX+1);
-      // load.setElement(0, 1);
-      // end quick test
-
-      // quick test pegando element load
-      // if(this.elmLoad.getShape() instanceof T6){
-      // ArrayList<PointLoad> pntcN = this.elmLoad.getPointLoadsList();
-      // IMatrix cartesianNodalCoordsMatrix = new IMatrix(6, 3);
-      // for(int a=0; a<6; a++){
-      // cartesianNodalCoordsMatrix.setElement(a, 0,
-      // pntcN.get(a).getCoord().getX());
-      // cartesianNodalCoordsMatrix.setElement(a, 1,
-      // pntcN.get(a).getCoord().getY());
-      // cartesianNodalCoordsMatrix.setElement(a, 2,
-      // pntcN.get(a).getCoord().getZ());
-      // }
-      // IMatrix naturalCoordsInGlobalCoords = new IMatrix(1,
-      // cartesianNodalCoordsMatrix.getNumCol());
-      // IVector vectorN =
-      // this.elmLoad.getShape().getShapeFunction(naturalCoords,
-      // cartesianNodalCoordsMatrix);
-      // IMatrix vectorNtransp = new IMatrix(1,6);
-      // vectorNtransp.setElement(0,0,vectorN.getElement(0));
-      // vectorNtransp.setElement(0,1,vectorN.getElement(1));
-      // vectorNtransp.setElement(0,2,vectorN.getElement(2));
-      // vectorNtransp.setElement(0,3,vectorN.getElement(3));
-      // vectorNtransp.setElement(0,4,vectorN.getElement(4));
-      // vectorNtransp.setElement(0,5,vectorN.getElement(5));
-      // naturalCoordsInGlobalCoords =
-      // vectorNtransp.mul2(cartesianNodalCoordsMatrix);
-      //
-      // double coordX = naturalCoordsInGlobalCoords.getElement(0,0);
-      // double coordY = naturalCoordsInGlobalCoords.getElement(0,1);
-      // if (coordX < 0.5) {
-      // load.setElement(1, (-1.2*coordY+0.12*coordY*coordY)/2);
-      // } else {
-      // load.setElement(1, (1.2*coordY-0.12*coordY*coordY)/2);
-      // }
-      // }
-      // end quick test
-
-      // quick test
-      // if(this.elmLoad.getShape() instanceof T3){
-      // ArrayList<PointLoad> pntcN = this.elmLoad.getPointLoadsList();
-      // IMatrix cartesianNodalCoordsMatrix = new IMatrix(3, 3);
-      // for(int a=0; a<3; a++){
-      // cartesianNodalCoordsMatrix.setElement(a, 0,
-      // pntcN.get(a).getCoord().getX());
-      // cartesianNodalCoordsMatrix.setElement(a, 1,
-      // pntcN.get(a).getCoord().getY());
-      // cartesianNodalCoordsMatrix.setElement(a, 2,
-      // pntcN.get(a).getCoord().getZ());
-      // }
-      // IMatrix naturalCoordsInGlobalCoords = new IMatrix(1,
-      // cartesianNodalCoordsMatrix.getNumCol());
-      // IVector vectorN =
-      // this.elmLoad.getShape().getShapeFunction(naturalCoords,
-      // cartesianNodalCoordsMatrix);
-      // IMatrix vectorNtransp = new IMatrix(1,3);
-      // vectorNtransp.setElement(0,0,vectorN.getElement(0));
-      // vectorNtransp.setElement(0,1,vectorN.getElement(1));
-      // vectorNtransp.setElement(0,2,vectorN.getElement(2));
-      // naturalCoordsInGlobalCoords=vectorNtransp.mul2(cartesianNodalCoordsMatrix);
-      //
-      // double coordX = naturalCoordsInGlobalCoords.getElement(0,0);
-      // double coordY = naturalCoordsInGlobalCoords.getElement(0,1);
-      // System.out.println("aqui");
-      // if (coordX < 0.5){
-      // load.setElement(1, (-24*coordY+120)/2);
-      // System.out.println("frente");
-      // } else {
-      // load.setElement(1, (24*coordY-120)/2);
-      // System.out.println("atras");
-      // }
-      // }
-      // end quick test
-
-      // quick test
-      // if(this.elmLoad.getShape() instanceof T6){
-      // IMatrix cartesianNodalCoordsMatrix =
-      // element.getCartesianNodalCoordsMatrix();
-      // IMatrix naturalCoordsInGlobalCoords = new IMatrix(1,
-      // cartesianNodalCoordsMatrix.getNumCol());
-      // double[] novoNatCoord = new double[3];
-      // novoNatCoord[0] = naturalCoords[0];
-      // novoNatCoord[1] = naturalCoords[1];
-      // novoNatCoord[2] = 1 - novoNatCoord[0] - novoNatCoord[1];
-      //
-      // IVector vectorN =
-      // element.getShape().getShapeFunction(novoNatCoord,
-      // cartesianNodalCoordsMatrix);
-      // IMatrix vectorNtransp = new IMatrix(1,4);
-      // vectorNtransp.setElement(0,0,vectorN.getElement(0));
-      // vectorNtransp.setElement(0,1,vectorN.getElement(1));
-      // vectorNtransp.setElement(0,2,vectorN.getElement(2));
-      // vectorNtransp.setElement(0,3,vectorN.getElement(3));
-      // naturalCoordsInGlobalCoords=vectorNtransp.mul2(cartesianNodalCoordsMatrix);
-      //
-      // double coordX = naturalCoordsInGlobalCoords.getElement(0,0);
-      // double coordY = naturalCoordsInGlobalCoords.getElement(0,1);
-      // if (coordX == 0){
-      // load.setElement(1, (-1.2*coordY+0.12*coordY*coordY)/2);
-      // } else {
-      // load.setElement(1, (1.2*coordY-0.12*coordY*coordY)/2);
-      // }
-      // }
-      // end quick test
 
       n.transpose();
       IVector feqi = n.mul(load);
@@ -496,30 +347,15 @@ public abstract class EquivalentNodalValue {
     for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
       double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
-      double[] rst = getParentElementNaturalCoords(naturalCoords); // natural
-      // coordinates
-      // in
-      // the
-      // parent
-      // element
-      // system
+      double[] rst = getParentElementNaturalCoords(naturalCoords); // natural coordinates in the
+                                                                   // parent element system
 
       IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
-      IVector load = this.getLoadVector(naturalCoords); // Load vector as
-      // an
-      // interpolation
-      // of the load
-      // function
+      IVector load = this.getLoadVector(naturalCoords); // Load vector as an interpolation of the load function
 
-      double j = this.getTransformationFactor(naturalCoords); // The
-      // transformation
-      // factor
-      // between
-      // global
-      // and load
-      // natural
-      // system
+      double j = this.getTransformationFactor(naturalCoords); // The transformation factor between
+                                                               // global and load natural system
 
       if (element.getAnalysisModel() instanceof Axisymmetric
           || element.getAnalysisModel() instanceof HeatTransferAxisymmetric) {
@@ -685,8 +521,7 @@ public abstract class EquivalentNodalValue {
 
       // vai no elemento e pega o load no ponto de gauss
 
-      // A-transforma coordenadas locais do elemento local em coordenadas
-      // globais
+      // A-transforma coordenadas locais do elemento local em coordenadas globais
 
       // 1-pega o shape original
       Shape localShape = this.element.getShape().getOriginalShape();
@@ -694,15 +529,12 @@ public abstract class EquivalentNodalValue {
       // 2-paga coordenadas nodais
       IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
 
-      // 3-calcula o valor em coordenadas globais as coordenadas do ponto
-      // de gauss
+      // 3-calcula o valor em coordenadas globais as coordenadas do ponto de gauss
       IVector glCoordFromLocalElem = new IVector(cN.getNumCol());
       glCoordFromLocalElem.mult(localShape.getShapeFunction(rst, cN), cN);
 
       // B-pega essas coordenadas globais e transforma em coordenadas
       // locais do elemento global
-      // IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0),
-      // glCoordFromLocalElem.getElement(1));
       GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
       // double[] glCoordFromGlobalElem =
       // masterElement.getNaturalCoords(point).getCoords();
@@ -716,7 +548,7 @@ public abstract class EquivalentNodalValue {
       }
 
       // multiplica o N do elemento pelo deslocamento nodal, utilizando
-      // vari���vel no N o ponto encontrado acima
+      // variavel no N o ponto encontrado acima
       Shape masterShape = masterElement.getShape();
       IVector natCoordsInGlobCoords = masterElement.getCartesianPointCoords(naturalCoords);
       ArrayList<ElementNode> incidence = masterElement.getIncidence();
@@ -726,30 +558,17 @@ public abstract class EquivalentNodalValue {
       IVector displacementOnPoint = new IVector(shapeFunction.getSize());
       displacementOnPoint.mult(shapeFunction, nodalDisplacement);
 
-      // this.element.getNaturalCoords(new IPoint3d(x, y, z)).getCoords();
-
       IVector load = this.getLoadVector(naturalCoords);
 
       // pegando o valor da carga no ponto de gauss
 
-      double j = this.getTransformationFactor(naturalCoords); // The
-      // transformation
-      // factor
-      // between
-      // global
-      // and load
-      // natural
-      // system
+      double j = this.getTransformationFactor(naturalCoords); // The transformation factor between
+                                                              // global and load natural system
 
       if (element.getAnalysisModel() instanceof Axisymmetric
           || element.getAnalysisModel() instanceof HeatTransferAxisymmetric) {
         j *= this.getAxisymmetricFactor(naturalCoords);
       }
-
-      // if (((GFemElement) this.element).getElm() instanceof Tetrahedral)
-      // {
-      // j = j / 6;
-      // }
 
       n.transpose();
       IVector feqi = n.mul(load);
@@ -767,19 +586,10 @@ public abstract class EquivalentNodalValue {
       IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
       IVector load = this.getLoadVector(naturalCoords); // Load vector as
-      // an
-      // interpolation
-      // of the load
-      // function
+                                                        // an interpolation of the load function
 
-      double j = this.getTransformationFactor(naturalCoords); // The
-      // transformation
-      // factor
-      // between
-      // global
-      // and load
-      // natural
-      // system
+      double j = this.getTransformationFactor(naturalCoords); // The transformation factor between
+                                                              // global and load natural system
 
       if (element.getAnalysisModel() instanceof Axisymmetric
           || element.getAnalysisModel() instanceof HeatTransferAxisymmetric) {
@@ -806,19 +616,10 @@ public abstract class EquivalentNodalValue {
       IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
       IVector load = this.getLoadVector(naturalCoords); // Load vector as
-      // an
-      // interpolation
-      // of the load
-      // function
+                                                        // an interpolation of the load function
 
-      double j = this.getTransformationFactor(naturalCoords); // The
-      // transformation
-      // factor
-      // between
-      // global
-      // and load
-      // natural
-      // system
+      double j = this.getTransformationFactor(naturalCoords); // The transformation factor between
+                                                              // global and load natural system
 
       if (element.getAnalysisModel() instanceof Axisymmetric
           || element.getAnalysisModel() instanceof HeatTransferAxisymmetric) {
@@ -845,19 +646,10 @@ public abstract class EquivalentNodalValue {
       IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
       IVector load = this.getLoadVector(naturalCoords); // Load vector as
-      // an
-      // interpolation
-      // of the load
-      // function
+                                                        // an interpolation of the load function
 
-      double j = this.getTransformationFactor(naturalCoords); // The
-      // transformation
-      // factor
-      // between
-      // global
-      // and load
-      // natural
-      // system
+      double j = this.getTransformationFactor(naturalCoords); // The transformation factor between
+                                                              // global and load natural system
 
       if (element.getAnalysisModel() instanceof Axisymmetric
           || element.getAnalysisModel() instanceof HeatTransferAxisymmetric) {
@@ -1010,22 +802,8 @@ public abstract class EquivalentNodalValue {
         PointLoad pf;
         pf = pfs.next();
         tnodal.setElement(k, ((pf.getLoads()).getDoublePointValue(i)));
-        // for
-        // all
-        // point
-        // loads,
-        // puts
-        // in
-        // k
-        // position
-        // of
-        // tNi
-        // the
-        // values
-        // associated
-        // with
-        // DOF
-        // i
+        // for all point loads, puts in k position of
+        // tNi the values associated with DOF i
         k++;
       }
       double ti = loadFunction.dot(tnodal);

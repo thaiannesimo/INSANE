@@ -84,7 +84,7 @@ public class GFemParametric extends SolidMech {
 		return "GFemParametric";
 	}
 
-	/** MODIFIED for GLOBAL-LOCAL AND THREESCALE GL ANALYSIS*/
+	/** MODIFIED for GLOBAL-LOCAL AND THREE-SCALE GFEM ANALYSIS*/
 	/** {@inheritDoc} */
 	@SuppressWarnings("unchecked")
 	public IMatrix getC(Element e) throws Exception {
