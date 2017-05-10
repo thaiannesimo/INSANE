@@ -32,7 +32,11 @@ import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.degeneration.Solid;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
+import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation3D;
+import br.ufmg.dees.insane.util.extrapolation.TriangularLagrangeanExtrapolation2D;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.numericalintegration.VolumeGaussPoint;
@@ -62,7 +66,10 @@ public class Tetrahedral extends ParametricElement {
     } else {
       Degeneration dgn = new Solid();
       dgn.setOriginalLabel(dg.getOriginalLabel());
-
+      if ((dgn instanceof Solid) && (dg instanceof Solid)) {
+        ((Solid) dgn).setMaterial(dg.getMaterial());
+      }
+      
       for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
         try {
           (dgn).add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
@@ -102,8 +109,14 @@ public class Tetrahedral extends ParametricElement {
 
   @Override
   public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d) {
-    // TODO Auto-generated method stub
-    return null;
+    LagrangeanExtrapolation3D extra = new LagrangeanExtrapolation3D(a, d);
+    IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
+    IVector values = new IVector(nodeNatCoords.getNumCol());
+    for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
+      IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i));
+      values.setElement(i, extra.extrapolateTo(p));
+    }
+    return values;
   }
 
   @Override

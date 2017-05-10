@@ -115,6 +115,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationOzbo
 import br.ufmg.dees.insane.materialmedia.degeneration.NonLinearPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PlaneShellThickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Solid;
 import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.XFEMPrescribedDegeneration;
@@ -245,6 +246,7 @@ import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.CrackData;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
@@ -398,7 +400,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
  * @since September 2003.
  * @version 14/11/2012, last modified May 2014
  */
-public class PersistenceAsXml extends Observable implements Persistence, Observer, Serializable {
+public class PersistenceAsXml extends Observable implements Persistence, Observer, Serializable { 
 
   private static final long serialVersionUID = 1L;
 
@@ -453,7 +455,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private boolean inputData = false;
 
   /** Define the DiscontinuityType. */
-  String DiscontinuityType = "DiscontinuityByGfem"; //Kelson
+  String DiscontinuityType = "";
   GFemElement element;
   /** Required parameters for crackEnrichment class for CrackGrowthByGfem. */
   private double qCrack;
@@ -545,6 +547,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof GFemModel) {
       fillDiscontinuityByGFEMListFromFile(fileName);
       fillIsWithCrackPropagationFromFile(fileName);
+      fillSurfaceDiscontinuityByGFEMListFromFile(fileName);
     }
   }
 
@@ -4685,6 +4688,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 .equals("XFEMPrescribedDegeneration")) {
               PrescribedDegeneration xFEMpdg = new XFEMPrescribedDegeneration();
               dg = xFEMpdg;
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim()
+                .equals("Solid")) {
+              Solid sdg = new Solid();
+              dg = sdg;
             } else {
               throw new Exception("Invalid Degeneration Class");
             }
@@ -4926,6 +4933,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 ((NonLinearPrescribedDegeneration) dg).setMaterial(model.getMaterial(text));
               } else if (dg instanceof XFEMPrescribedDegeneration) {
                 ((XFEMPrescribedDegeneration) dg).setMaterial(model.getMaterial(text));
+              } else if (dg instanceof Solid) {
+                ((Solid) dg).setMaterial(model.getMaterial(text));
               }
             } // end of Read "<CSMaterial ...>"
 
@@ -7535,6 +7544,77 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } // end of if (!(xmlElement==null))
     } catch (Exception e) {
       System.out.println("Error fill Is With Crack Propagation!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+    }
+  }
+  
+  /**
+   * This method fill the surface discontinuity by GFEM list.
+   * 
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  @SuppressWarnings("unchecked")
+  public void fillSurfaceDiscontinuityByGFEMListFromFile(String fileName) throws Exception {
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+      String text;
+
+      // Read "<Model ...>"
+      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement xmlElement;
+
+      // Read "<DiscontinuityList ...>"
+      OMElement discontinuityListElement = modelElement.getFirstChildWithName(new QName(ns, "DiscontinuityList"));
+      if (!(discontinuityListElement == null)) {
+        Iterator<OMElement> discontinuityListIter = discontinuityListElement.getChildElements();
+        while (discontinuityListIter.hasNext()) {
+          OMElement discontinuityNode = discontinuityListIter.next();
+          if (!(discontinuityNode == null) && (discontinuityNode.getLocalName().trim().equals("Discontinuity"))) {
+            if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("SurfaceDiscontinuityByGfem")) {
+              DiscontinuityType = discontinuityNode.getAttributeValue(new QName(null, "class")).trim();
+              String label = "";
+              String solid = "";
+              String surface = "";
+              int numIntPoints = 100;
+
+              // Read "<label ...>"
+              label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
+
+              // Read "<SolidFileName ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "SolidFileName"));
+              if (!(xmlElement == null)) {
+                solid = xmlElement.getText().trim();
+              } // end of Read "<SolidFileName ...>"
+              
+              // Read "<NumberOfIntegrationPoints ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "NumberOfIntegrationPoints"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                numIntPoints = Integer.parseInt(stk.nextToken());
+              } // end of Read "<NumberOfIntegrationPoints ...>"
+
+              // Read "<SurfaceDiscontinuityFileName ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "SurfaceDiscontinuityFileName"));
+              if (!(xmlElement == null)) {
+                surface = xmlElement.getText().trim();
+              } // end of Read "<SurfaceDiscontinuityFileName ...>"
+
+              if (DiscontinuityType.equals("SurfaceDiscontinuityByGfem")) {
+                ((GFemModel) model).getDiscontinuities2()
+                    .add(new SurfaceDiscontinuityByGfem(label, solid, surface, model, numIntPoints));
+                ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
+                //((GFemElement) this.element).setDiscontinuityType(DiscontinuityType);
+              } 
+            }
+          }
+        }
+      }
+    } catch (Exception e) {
+      System.out.println("Error fill surface discontinuity by GFEM List!");
       System.out.println(e.getLocalizedMessage());
       throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
@@ -12442,7 +12522,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
                     dg = elemDgns2.next();
 
-                    if (!(dg instanceof PrescribedDegeneration)) {
+                    if (!(dg instanceof PrescribedDegeneration) && !(dg instanceof Solid)) {
                       OMElement elmElmDegeneration = fac.createOMElement("ElmDegeneration", "http://www.dees.ufmg.br",
                           null);
                       elmElmDegeneration.addAttribute("label", "" + dg.getLabel(), null);

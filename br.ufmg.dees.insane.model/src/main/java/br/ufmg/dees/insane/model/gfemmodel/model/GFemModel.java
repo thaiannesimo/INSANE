@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.values.ValueCombination;
@@ -66,8 +67,9 @@ public class GFemModel extends FemModel {
   /** This FemModel's discontinuity by GFEM list. */
   private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
   private final ArrayList<CrackGrowthByGfem> discontinuities1 = new ArrayList<CrackGrowthByGfem>();
+  private final ArrayList<SurfaceDiscontinuityByGfem> discontinuities2 = new ArrayList<SurfaceDiscontinuityByGfem>();
 
-  /** DiscontinuityType */
+  /** DiscontinuityType. */
   private String discontinuityType;
   GFemElement element;
 
@@ -91,7 +93,7 @@ public class GFemModel extends FemModel {
   }
 
   /**
-   * @param enrich A kind of enrichment
+   * @param enrich A kind of enrichment.
    */
   public void add(EnrichmentType enrich) {
     this.enrich.add(enrich);
@@ -99,7 +101,7 @@ public class GFemModel extends FemModel {
 
   /**
    * @param label A label
-   * @return A enrichment type with label name
+   * @return A enrichment type with label name.
    */
   public EnrichmentType getEnrichmentType(String label) {
     ListIterator<EnrichmentType> enrich = this.enrich.listIterator();
@@ -347,10 +349,17 @@ public class GFemModel extends FemModel {
   }
 
   /**
-   * @return the discontinuities
+   * @return the discontinuities1
    */
   public ArrayList<CrackGrowthByGfem> getDiscontinuities1() {
     return discontinuities1;
+  }
+  
+  /**
+   * @return the discontinuities2 (surface discontinuities)
+   */
+  public ArrayList<SurfaceDiscontinuityByGfem> getDiscontinuities2() {
+    return discontinuities2;
   }
 
   /**
