@@ -56,12 +56,12 @@ public class Solver {
 
   private static boolean solve = true;
   private static ModelSelector problem = ModelSelector.BEM_CSDA_ARREAINGRAFFEA1982;
-  private static MethodSelector method = MethodSelector.BEM;
+  private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
-  private static int threadsToAssembly = 1;
+  private static int threadsToAssembly = 8;
 
   // -------------------------------------------------------------------------------
 
@@ -73,14 +73,14 @@ public class Solver {
 
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
-  private static int maxNumberOfIterations = 10000;
-  private static double convergenceTolerance = 1E-3;
+  private static int maxNumberOfIterations = 100000;
+  private static double convergenceTolerance = 1E-4;
   private static int convergenceType = 1;
 
   private static boolean toleranceControl = false;
-  private static int numberOfIterationsToChangeTolerance = 30;
-  private static double toleranceIncrementFactor = 1.05;
-  private static double toleranceLimit = 5E-3;
+  private static int numberOfIterationsToChangeTolerance = 3000;
+  private static double toleranceIncrementFactor = 1.01;
+  private static double toleranceLimit = 1E-3;
 
   private static boolean jumpStartLoad = false;
 
@@ -104,8 +104,8 @@ public class Solver {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 100;
-  private static Integer numberOfStepsFinal = 100;
+  private static Integer numberOfStepsInitial = 160;
+  private static Integer numberOfStepsFinal = 160;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
