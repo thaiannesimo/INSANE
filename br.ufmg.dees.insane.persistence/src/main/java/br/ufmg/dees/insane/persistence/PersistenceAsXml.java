@@ -14330,8 +14330,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                       // Creating elements "IPCoord"
                       OMElement elmIPCoord = fac.createOMElement("IPCoord", "http://www.dees.ufmg.br", null);
                       fmt.applyPattern("0.000E00");
-                      IVector ipCoords = elemLoc
-                          .getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+                      IVector ipCoords = elemLoc.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
                       for (int i = 0; i < ipCoords.getSize(); i++) {
                         elmIPCoord.addChild(fac.createOMText(String.valueOf(fmt.format(ipCoords.getElement(i)))));
                         if (i != ipCoords.getSize() - 1) {
@@ -14344,13 +14343,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
                       // Creating elements
                       // "GeneralizedStrains"
-                      OMElement elmSectionStrain = fac.createOMElement(
-                          this.getModel().getProblemDriver().getInternalVariableLabel(), "http://www.dees.ufmg.br",
-                          null);
+                      OMElement elmSectionStrain = fac.createOMElement(this.getModel().getProblemDriver().getInternalVariableLabel(), "http://www.dees.ufmg.br", null);
                       fmt.applyPattern("0.000E00");
                       double[] natCoords = dg.getRepresentation().getNaturalcoords().toDouble();
-                      double[] a = ((GFemElement) elm).getNaturalCoords(new IPoint3d(natCoords[0], natCoords[1]))
-                          .getCoords();
+                      double[] a = ((GFemElement) elm).getNaturalCoords(new IPoint3d(natCoords[0], natCoords[1])).getCoords();
                       IVector intvar = ((GFemElement) elm).getPointInternalVariables(a, elemLoc);
 
                       // if (elemLoc instanceof CompositeElement) {
@@ -14377,9 +14373,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
                       // Creating elements
                       // "GeneralizedStresses"
-                      OMElement elmSectionStress = fac.createOMElement(
-                          this.getModel().getProblemDriver().getInternalDualVariableLabel(), "http://www.dees.ufmg.br",
-                          null);
+                      OMElement elmSectionStress = fac.createOMElement(this.getModel().getProblemDriver().getInternalDualVariableLabel(), "http://www.dees.ufmg.br", null);
                       fmt.applyPattern("0.000E00");
                       IVector dualIntVar = dg.mountDualInternalVariableVector(intvar);
                       // if (elemLoc instanceof CompositeElement) {
@@ -14638,9 +14632,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 elmNode.addAttribute("label", "" + en.getLabel(), null);
 
                 // Creating elements "NodalGeneralizedStrains"
-                OMElement elmNodalStrain = fac.createOMElement(
-                    "Nodal" + this.getModel().getProblemDriver().getInternalVariableLabel(), "http://www.dees.ufmg.br",
-                    null);
+                OMElement elmNodalStrain = fac.createOMElement("Nodal" + this.getModel().getProblemDriver().getInternalVariableLabel(), "http://www.dees.ufmg.br", null);
                 fmt.applyPattern("0.000000000E00"); // rps
 
                 if (intVar != null) {
@@ -14668,9 +14660,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
                 if (intDualVar != null) {
                   // Creating elements "NodalGeneralizedStress"
-                  OMElement elmNodalStress = fac.createOMElement(
-                      "Nodal" + this.getModel().getProblemDriver().getInternalDualVariableLabel(),
-                      "http://www.dees.ufmg.br", null);
+                  OMElement elmNodalStress = fac.createOMElement("Nodal" + this.getModel().getProblemDriver().getInternalDualVariableLabel(), "http://www.dees.ufmg.br", null);
                   fmt.applyPattern("0.000000000E00"); // rps
                   IVector dvar = intDualVar.getColumn(cont);
                   if (elm instanceof CompositeElement) {
@@ -14716,8 +14706,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 // Creating elements "Constitutive variables"
                 if (!(elm.getDegenerations().get(0).getRepresentation() == null) && elm.getDegenerations().get(0)
                     .getRepresentation().getConstitutiveVariables().containsKey(Degeneration.CONSTITUTIVE_VARIABLES)) {
-                  OMElement elmNodalConstVar = fac.createOMElement("NodalConstitutiveVariables",
-                      "http://www.dees.ufmg.br", null);
+                  OMElement elmNodalConstVar = fac.createOMElement("NodalConstitutiveVariables", "http://www.dees.ufmg.br", null);
                   fmt.applyPattern("0.000000000E00");
                   IVector cVar = constVar.getColumn(cont);
                   for (int i = 0; i < cVar.getSize(); i++) {
@@ -14768,8 +14757,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 // Creating element "ElmPreDisplacements"
                 if (en.elementNodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
                   existsElementNodeValues = true;
-                  OMElement elmElmPreDispl = fac.createOMElement("ElmPreDisplacements", "http://www.dees.ufmg.br",
-                      null);
+                  OMElement elmElmPreDispl = fac.createOMElement("ElmPreDisplacements", "http://www.dees.ufmg.br", null);
                   elmElmPreDispl.addAttribute("node", "" + en.getLabel(), null);
                   PointValues pv = en.getElementNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE);
                   for (int i = 0; i < pv.getSize(); i++) {
@@ -14820,8 +14808,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
                 // Creating elements "NodalGeneralizedStrains"
                 OMElement elmNodalStrain = fac.createOMElement(
-                    "Nodal" + this.getModel().getProblemDriver().getInternalVariableLabel(), "http://www.dees.ufmg.br",
-                    null);
+                    "Nodal" + this.getModel().getProblemDriver().getInternalVariableLabel(), "http://www.dees.ufmg.br", null);
                 fmt.applyPattern("0.000000000E00"); // rps
 
                 if (intVar != null) {

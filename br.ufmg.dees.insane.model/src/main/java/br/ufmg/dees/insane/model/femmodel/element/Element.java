@@ -1586,7 +1586,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
     // increment
 
     double tol = 1.0e-10; // Tolerance for convergence
-    int numberOfIterations = 10;
+    int numberOfIterations = 100;
     for (int j = 0; j < numberOfIterations; j++) {
       IMatrix tangent = shape.getGeometricDerivedShapeFunction(stepRST.toDoubleArray(), cn);
       tangent.mul(cn);
