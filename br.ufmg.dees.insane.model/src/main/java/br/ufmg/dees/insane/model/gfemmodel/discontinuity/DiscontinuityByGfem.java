@@ -84,8 +84,9 @@ public class DiscontinuityByGfem {
   private Element lastElement;
 
   /** The discontinuous enrichments. */
-  private DiscontinuousEnrichment enrichment1 = new DiscontinuousEnrichment();
-  private StableDiscontinuousEnrichment enrichment2 = new StableDiscontinuousEnrichment();
+  private DiscontinuousEnrichment enrichment = new DiscontinuousEnrichment();
+
+
   /** The Model. */
   private Model model;
 
@@ -137,10 +138,9 @@ public class DiscontinuityByGfem {
     this.model = model;
     this.elements = model.getElementsList();
     this.approach = approach;
-    this.enrichment1.setLabel(label);
-    this.enrichment1.setDiscontinuity(this);
-    this.enrichment2.setLabel(label);
-    this.enrichment2.setDiscontinuity(this);
+    this.enrichment.setLabel(label);
+    this.enrichment.setDiscontinuity(this);
+
 
     this.buildNotch();
   }
@@ -161,10 +161,8 @@ public class DiscontinuityByGfem {
     this.label = label;
     this.model = model;
     this.elements = model.getElementsList();
-    this.enrichment1.setLabel(label);
-    this.enrichment1.setDiscontinuity(this);
-    this.enrichment2.setLabel(label);
-    this.enrichment2.setDiscontinuity(this);
+    this.enrichment.setLabel(label);
+    this.enrichment.setDiscontinuity(this);
 
     this.buildNotch();
   }
@@ -693,10 +691,8 @@ public class DiscontinuityByGfem {
     this.model = model;
     this.elements = model.getElementsList();
 
-    this.enrichment1.setLabel(label);
-    this.enrichment1.setDiscontinuity(this);
-    this.enrichment2.setLabel(label);
-    this.enrichment2.setDiscontinuity(this);
+    this.enrichment.setLabel(label);
+    this.enrichment.setDiscontinuity(this);
     this.buildCrack(element);
   }
 
@@ -1573,13 +1569,6 @@ public class DiscontinuityByGfem {
   @SuppressWarnings("unchecked")
   private void enrichingNodes(ArrayList<Node> nodesToBeEnriched) {
     ArrayList<String> dOFLabels = elements.get(0).getAnalysisModel().getDOFLabels().getPointValue();
-    EnrichmentType enrichment = null;
-    if (this.getApproach().trim().equals("Standard")){
-      enrichment = this.enrichment1;
-    } else { if (this.getApproach().trim().equals("Stable")){
-      enrichment = this.enrichment2;
-    }
-    }
    
     for (int i = 0; i < nodesToBeEnriched.size(); i++) {
       // Assigns enrichment.
@@ -2087,28 +2076,28 @@ public class DiscontinuityByGfem {
    * @return the enrichment
    */
   public DiscontinuousEnrichment getEnrichment() {
-    return enrichment1;
+    return enrichment;
   }
 
   /**
    * @param enrichment the enrichment to set
    */
   public void setEnrichment(DiscontinuousEnrichment enrichment) {
-    this.enrichment1 = enrichment;
+    this.enrichment = enrichment;
   }
   
   /**
    * @return the stable enrichment
    */
   public StableDiscontinuousEnrichment getStableEnrichment() {
-    return enrichment2;
+    return null;
   }
 
   /**
    * @param enrichment the table enrichment to set
    */
   public void setStableEnrichment(StableDiscontinuousEnrichment enrichment) {
-    this.enrichment2 = enrichment;
+
   }
 
   /**

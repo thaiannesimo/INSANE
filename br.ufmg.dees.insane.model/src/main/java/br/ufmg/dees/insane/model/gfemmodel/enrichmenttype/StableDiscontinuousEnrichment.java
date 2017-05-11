@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityBySGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -70,18 +71,18 @@ public class StableDiscontinuousEnrichment extends EnrichmentType {
     IPoint3d firstPoint = null;
     IPoint3d secondPoint = null;
     IPoint3d analysisPoint = null;
-    if (this.discontinuityType.equals("DiscontinuityByGFEM")) {
+    if (this.discontinuityType.equals("DiscontinuityBySGFEM")) {
       if (this.discontinuity.getElemDiscontinuity().contains(element)) {
-        firstPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
-        secondPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+        firstPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
+        secondPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
         analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
       } else {
         for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
           if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
             firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+                .getElementValues(label + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
             secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+                .getElementValues(label + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
             break;
           }
         }
@@ -857,9 +858,9 @@ public class StableDiscontinuousEnrichment extends EnrichmentType {
    * @param discontinuity
    *          the discontinuity to set
    */
-  public void setDiscontinuity(DiscontinuityByGfem discontinuity) {
+  public void setDiscontinuity(DiscontinuityBySGfem discontinuity) {
     this.discontinuity = discontinuity;
-    this.discontinuityType = "DiscontinuityByGFEM";
+    this.discontinuityType = "DiscontinuityBySGFEM";
   }
 
   @Override
