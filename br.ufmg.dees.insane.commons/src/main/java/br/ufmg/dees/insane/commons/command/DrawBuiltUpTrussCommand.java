@@ -42,6 +42,7 @@ public class DrawBuiltUpTrussCommand implements Command {
   private DrawBuiltUpTrussDialog dlg;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
   public DrawBuiltUpTrussCommand(InternalInterface parent) {
@@ -50,6 +51,7 @@ public class DrawBuiltUpTrussCommand implements Command {
   }
 
   /**
+   * Constructor.
    * @param parent the parent insane interface
    */
   public DrawBuiltUpTrussCommand(InsaneInterface parent) {
@@ -83,6 +85,7 @@ public class DrawBuiltUpTrussCommand implements Command {
   }
 
   /**
+   * DrawBuiltUpTrussDialog.
    * @return dlg
    */
   public DrawBuiltUpTrussDialog getDlg() {

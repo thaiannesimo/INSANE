@@ -38,16 +38,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * An abstract class which contains the signatures for auxiliary classes to
- * assemble the diagonal terms of the first BIE using different formulations.
- * 
+ * An abstract class which contains the signatures for auxiliary classes to assemble the diagonal terms of the first BIE
+ * using different formulations.
  * @since July 2012.
  */
 public abstract class DiagonalTerms {
 
   /**
    * Adds the contribution for the matrix diagonal.
-   * 
    * @param model A BemModel.
    * @param mA A IMatrix.
    * @param mB A IMatrix.
@@ -55,8 +53,7 @@ public abstract class DiagonalTerms {
    * @param bemElement A BemElement.
    * @param coefficients A HashMap with IMatrices.
    */
-  public void contributionForDiagonalTerms(BemModel model, IMatrix mA, IMatrix mB, BemNode ccp, BemElement bemElement,
-      HashMap<String, IMatrix> coefficients) {
+  public void contributionForDiagonalTerms(BemModel model, IMatrix mA, IMatrix mB, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients) {
 
     if (!bemElement.isInternal()) {
 
@@ -74,7 +71,6 @@ public abstract class DiagonalTerms {
 
   /**
    * Adds the contribution for the matrix diagonal.
-   * 
    * @param model A BemModel.
    * @param mAdisp A IMatrix.
    * @param mBdisp A IMatrix.
@@ -84,13 +80,12 @@ public abstract class DiagonalTerms {
    * @param coefficients A HashMap with IMatrices.
    * @param nbnElements An ArrayList with BemElement.
    */
-  public void contributionForDiagonalTermsBoundaryNodes(BemModel model, IMatrix mAdisp, IMatrix mBdisp, BemNode ccp,
-      BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+  public void contributionForDiagonalTermsBoundaryNodes(BemModel model, IMatrix mAdisp, IMatrix mBdisp, BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
+      ArrayList<BemElement> nbnElements) {
   }
 
   /**
    * Adds the contribution for the matrix diagonal.
-   * 
    * @param model A BemModel.
    * @param mAidisp A IMatrix.
    * @param mBidisp A IMatrix.
@@ -100,83 +95,69 @@ public abstract class DiagonalTerms {
    * @param coefficients A HashMap with IMatrices.
    * @param nbnElements An ArrayList with BemElement.
    */
-  public void contributionForDiagonalTermsInternalNodes(BemModel model, IMatrix mAidisp, IMatrix mBidisp, BemNode ccp,
-      BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+  public void contributionForDiagonalTermsInternalNodes(BemModel model, IMatrix mAidisp, IMatrix mBidisp, BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
+      ArrayList<BemElement> nbnElements) {
   }
 
   /**
    * Adds the contribution for the internal displacements evaluation.
-   * 
    * @param bemElement BemElement
    * @param vInternalDisplacements A IVector.
    * @param ccp A BemNode.
    * @param nearestBoundaryNode A BemNode.
    * @param coefficients A HashMap with IMatrices.
    */
-  public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp, BemElement bemElement,
-      BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
+  public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp, BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
   }
 
   /**
    * Adds the contribution for the internal displacements evaluation.
-   * 
    * @param model A BemModel.
    * @param vInternalDisplacements A IVector.
    * @param ccp A BemNode.
    * @param nearestBoundaryNode A BemNode.
    */
-  public void contributionForInternalDisplacementsInfiniteDomain(BemModel model, IVector vInternalDisplacements,
-      BemNode ccp, BemNode nearestBoundaryNode) {
+  public void contributionForInternalDisplacementsInfiniteDomain(BemModel model, IVector vInternalDisplacements, BemNode ccp, BemNode nearestBoundaryNode) {
   }
 
   /**
-   * Adds the contribution of the free term for the internal displacements
-   * evaluation.
-   * 
+   * Adds the contribution of the free term for the internal displacements evaluation.
    * @param vInternalDisplacements A IVector.
    * @param nearestBoundaryNode A BemNode.
    */
-  public void contributionForInternalDisplacementsFreeTerm(IVector vInternalDisplacements,
-      BemNode nearestBoundaryNode) {
+  public void contributionForInternalDisplacementsFreeTerm(IVector vInternalDisplacements, BemNode nearestBoundaryNode) {
   }
 
   /**
    * Adds the contribution of the free term Cij to the matrix diagonal.
-   * 
    * @param mCuu A IMatrix.
    * @param mCup A IMatrix.
    * @param ccp A BemNode.
    * @param nbnElements An ArrayList with BemElements.
    */
-  public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp,
-      ArrayList<BemElement> nbnElements) {
+  public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {
   }
 
   /**
-   * Adds the contribution of the infinite domain change (I-) to the matrix
-   * diagonal.
-   * 
+   * Adds the contribution of the infinite domain change (I-) to the matrix diagonal.
    * @param model A BemModel.
    * @param mCuu A IMatrix.
    * @param mCup A IMatrix.
    * @param ccp A BemNode.
    * @param nbnElements An ArrayList with BemElements.
    */
-  public void contributionForBoundaryDiagonalInfiniteDomain(BemModel model, IMatrix mCuu, IMatrix mCup, BemNode ccp,
-      ArrayList<BemElement> nbnElements) {
+  public void contributionForBoundaryDiagonalInfiniteDomain(BemModel model, IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {
   }
 
   /**
    * Adds the contribution of the matrix diagonal.
-   * 
    * @param mMij A IMatrix.
    * @param mCuu A IMatrix.
    * @param mCup A IMatrix.
    * @param ccp A BemNode.
    * @param nbnElements An ArrayList with BemElements.
    */
-  public void contributionForBoundaryDiagonal(IMatrix mMij, IMatrix mCuu, IMatrix mCup, BemNode ccp,
-      ArrayList<BemElement> nbnElements) {
+  public void contributionForBoundaryDiagonal(IMatrix mMij, IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {
 
     int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
     ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();

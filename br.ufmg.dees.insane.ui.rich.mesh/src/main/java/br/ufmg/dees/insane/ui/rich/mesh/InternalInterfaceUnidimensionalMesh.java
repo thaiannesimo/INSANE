@@ -715,8 +715,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh i
     InsaneInterface frame = (InsaneInterface) this.getOwner();
     frame.getStatusBar().enableStateButtons();
     frame.getStatusBar().setStateButtons();
-    frame.getStatusBar().getKeyBoardButton().setEnabled(false);
-    frame.getStatusBar().getKeyBoardButton().setSelected(false);
+    frame.getStatusBar().getKeyboardButton().setEnabled(false);
+    frame.getStatusBar().getKeyboardButton().setSelected(false);
 
   }
 

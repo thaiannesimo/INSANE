@@ -123,7 +123,7 @@ public class TabbedDialog extends JComponent implements ActionListener {
   }
 
   /**
-   * 
+   * cancel method.
    */
   public void cancel() {
     command = CANCEL_OPTION;

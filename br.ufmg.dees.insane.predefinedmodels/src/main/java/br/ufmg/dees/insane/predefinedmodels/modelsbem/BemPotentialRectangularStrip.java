@@ -50,22 +50,18 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * BemPotentialRectangularStrip class.
+ **/
 public class BemPotentialRectangularStrip extends BemModelInstance {
 
   private static double dC = 10.0;
 
-  // ----------------------------------------------
-
   private static Double length = 200.0;
   private static Double height = 100.0;
 
-  // ----------------------------------------------
-
   private static int nunFactorlessElementsLength = 2;
   private static int nunFactorlessElementsHeight = 1;
-
-  // ----------------------------------------------
 
   @Override
   public void setModelIdentification(BemModel model) {
@@ -100,8 +96,7 @@ public class BemPotentialRectangularStrip extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     // ------------------------------------
 
@@ -137,10 +132,8 @@ public class BemPotentialRectangularStrip extends BemModelInstance {
 
     ArrayList<GeometryEdge> edgesGeometryI = boundaryMesh.get(0).getEdgesGeometry();
 
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("B", edgesGeometryI), 1.0, Solver.getBoundaryLambda(),
-        1.0);
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("D", edgesGeometryI), 1.0, Solver.getBoundaryLambda(),
-        1.0);
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("B", edgesGeometryI), 1.0, Solver.getBoundaryLambda(), 1.0);
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("D", edgesGeometryI), 1.0, Solver.getBoundaryLambda(), 1.0);
 
   }
 
@@ -177,8 +170,7 @@ public class BemPotentialRectangularStrip extends BemModelInstance {
     AreaMeshingLayer finalLayer = new AreaMeshingLayer(rB.getElementsList());
     AreaMeshingLayer leftLayer = new AreaMeshingLayer(rC.getElementsList());
 
-    GeometrySurface faceA = new GeometrySurface("sA", initialLayer, rightLayer, finalLayer, leftLayer,
-        rA.getElementType());
+    GeometrySurface faceA = new GeometrySurface("sA", initialLayer, rightLayer, finalLayer, leftLayer, rA.getElementType());
 
     surfacesGeometryI.add(faceA);
 

@@ -47,10 +47,10 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * FemRectangularStrip4 class.
+ **/
 public class FemRectangularStrip4 extends FemModelInstance {
-
-  // ----------------------------------------------
 
   private static double a = 1.0;
 
@@ -75,13 +75,8 @@ public class FemRectangularStrip4 extends FemModelInstance {
 
   private static RectangularStripLoads load = RectangularStripLoads.UNIFORM_TRACTION_I;
 
-  // ---------------------------------------------------------------------------------------------------------------
-  // ---------------------------------------------------------------------------------------------------------------
-  // ---------------------------------------------------------------------------------------------------------------
-
   @Override
-  public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh, Integer discretizationFactor) {
 
     // ---------------------------------------------------------------------------------------------------------------
     // The essential boundary conditions should not be changed here.
@@ -105,21 +100,20 @@ public class FemRectangularStrip4 extends FemModelInstance {
     // Instantiating geometry edges:
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
-    GeometryEdge edgeDA = new GeometryLine("edgeDA", Mesh.BPV_TF, d, a, nunFactorlessElementsL, Shapes.LINEAR);
-    edgesGeometryI.add(edgeDA);
-    GeometryEdge edgeAB = new GeometryLine("edgeAB", Mesh.BPV_FT, a, b, nunFactorlessElementsL, Shapes.LINEAR);
-    edgesGeometryI.add(edgeAB);
-    GeometryEdge edgeBC = new GeometryLine("edgeBC", Mesh.BPV_FF, b, c, nunFactorlessElementsH, Shapes.LINEAR);
-    edgesGeometryI.add(edgeBC);
-    GeometryEdge edgeCD = new GeometryLine("edgeCD", Mesh.BPV_FF, c, d, nunFactorlessElementsH, Shapes.LINEAR);
-    edgesGeometryI.add(edgeCD);
+    GeometryEdge edgeDa = new GeometryLine("edgeDA", Mesh.BPV_TF, d, a, nunFactorlessElementsL, Shapes.LINEAR);
+    edgesGeometryI.add(edgeDa);
+    GeometryEdge edgeAb = new GeometryLine("edgeAB", Mesh.BPV_FT, a, b, nunFactorlessElementsL, Shapes.LINEAR);
+    edgesGeometryI.add(edgeAb);
+    GeometryEdge edgeBc = new GeometryLine("edgeBC", Mesh.BPV_FF, b, c, nunFactorlessElementsH, Shapes.LINEAR);
+    edgesGeometryI.add(edgeBc);
+    GeometryEdge edgeCd = new GeometryLine("edgeCD", Mesh.BPV_FF, c, d, nunFactorlessElementsH, Shapes.LINEAR);
+    edgesGeometryI.add(edgeCd);
 
     // Instantiating geometry surfaces:
 
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
-    GeometrySurface iSurfaceABCD = new GeometrySurface("iSurfaceABCD", Mesh.BPV_FF, edgeAB, edgeBC, edgeCD, edgeDA, +1,
-        +1, +1, +1);
-    surfacesGeometryI.add(iSurfaceABCD);
+    GeometrySurface iSurfaceAbcd = new GeometrySurface("iSurfaceABCD", Mesh.BPV_FF, edgeAb, edgeBc, edgeCd, edgeDa, +1, +1, +1, +1);
+    surfacesGeometryI.add(iSurfaceAbcd);
 
     // Instantiating geometry to mesh:
 
@@ -139,24 +133,23 @@ public class FemRectangularStrip4 extends FemModelInstance {
 
     switch (load) {
 
-    case UNIFORM_TRACTION_I: // Should not be altered.
+      case UNIFORM_TRACTION_I: // Should not be altered.
 
-      double[] dLoad = new double[] { q, 0.0 };
-      FemLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("edgeBC", mesh.get(0).getEdgesGeometry()),
-          model);
+        double[] dLoad = new double[] { q, 0.0 };
+        FemLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("edgeBC", mesh.get(0).getEdgesGeometry()), model);
 
-      break;
+        break;
 
-    case CUSTOMIZED: // Do all changes and tests in loading conditions here:
+      case CUSTOMIZED: // Do all changes and tests in loading conditions here:
 
-      // -----------------------------------------------------------------------------------
-      // -----------------------------------------------------------------------------------
+        // -----------------------------------------------------------------------------------
+        // -----------------------------------------------------------------------------------
 
-      break;
+        break;
 
-    default:
-      System.out.print("\n Could not apply load. \n\n");
-      throw new UnsupportedOperationException();
+      default:
+        System.out.print("\n Could not apply load. \n\n");
+        throw new UnsupportedOperationException();
     }
 
   }
@@ -164,41 +157,7 @@ public class FemRectangularStrip4 extends FemModelInstance {
   @Override
   public void setDifferentMaterial(Model model) {
 
-    // IPoint3d c = new IPoint3d(0.5 * length, 0.5 * height);
-    // double radius = 0.25 * height;
-    //
-    // ListIterator<Node> nodesList = model.getNodesList().listIterator();
-    // while (nodesList.hasNext()) {
-    //
-    // Node node = nodesList.next();
-    //
-    // if (node.getPoint().distance(c) < radius) {
-    //
-    // ArrayList<Element> ne = FemMesh.getNodeElements(model, node);
-    //
-    // for (Element e : ne) {
-    //
-    // if (model.getMaterialsList().get(1) != null) {
-    //
-    // PrescribedDegeneration dgn = new PrescribedDegeneration();
-    // dgn.setOriginalLabel("PrescribedDegeneration");
-    // dgn.setMaterial(model.getMaterialsList().get(1));
-    // e.getDegenerations().clear();
-    // e.addDegeneration(dgn);
-    //
-    // }
-    //
-    // }
-    //
-    // }
-    //
-    // }
-
   }
-
-  // ---------------------------------------------------------------------------------------------------------------
-  // ---------------------------------------------------------------------------------------------------------------
-  // ---------------------------------------------------------------------------------------------------------------
 
   @Override
   public void setModelIdentification(Model model) {

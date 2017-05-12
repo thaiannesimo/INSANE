@@ -87,7 +87,7 @@ public class InsanePostp {
    * @param frame The new frame.
    */
   private void initMenuFileCommands(InsaneInterface frame) {
-    frame.getItemLoadPostpXMLFile().setCommand(new LoadPostpXmlCommand(frame));
+    frame.getItemLoadPostpXmlFile().setCommand(new LoadPostpXmlCommand(frame));
   }
 
   /**

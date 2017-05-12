@@ -37,6 +37,7 @@ import java.awt.Toolkit;
 import javax.swing.JOptionPane;
 
 /**
+ * PreviewArc command.
  * @author Vilela, Carlos Henrique Belem
  * @since 19 dez 2008
  */
@@ -73,18 +74,18 @@ public class PreviewArcCommand implements Command {
       double[] vector0 = new double[2];
       vector0[0] = aux.getX() - center.getX();
       vector0[1] = aux.getY() - center.getY();
-      IVector iv0 = new IVector(vector0);
 
       double[] vector1 = new double[2];
       vector1[0] = end.getX() - center.getX();
       vector1[1] = end.getY() - center.getY();
-      IVector iv1 = new IVector(vector1);
 
       double[] vector2 = new double[2];
       vector2[0] = start.getX() - center.getX();
       vector2[1] = start.getY() - center.getY();
       IVector iv2 = new IVector(vector2);
 
+      IVector iv0 = new IVector(vector0);
+      IVector iv1 = new IVector(vector1);
       angStart = getAngleBetweenVectors(iv2, iv0);
       angArc = getAngleBetweenVectors(iv1, iv2);
 
@@ -101,7 +102,9 @@ public class PreviewArcCommand implements Command {
         angArc = 5.0;
       }
       int np = (int) Math.round(angArc / angleIncr);
-      double x, y, angle;
+      double x;
+      double y;
+      double angle;
       double z = this.start.getZ();
       double r = this.getRadius();
 
@@ -147,12 +150,18 @@ public class PreviewArcCommand implements Command {
     return angle;
   }
 
-  /** @return the angArc */
+  /**
+   * Returns the angArc.
+   * @return the angArc
+   **/
   public double getAngleArc() {
     return angStart;
   }
 
-  /** @return the angStart */
+  /**
+   * Returns the angStar.
+   * @return the angStart
+   **/
   public double getAngleStart() {
     return angArc;
   }

@@ -95,8 +95,8 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
   private LinkedList<Face> facesList = new LinkedList<Face>();
   private LinkedList<Loop> holesList = new LinkedList<Loop>();
   private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
-  private boolean vertexID = false;
-  private boolean faceID = false;
+  private boolean vertexId = false;
+  private boolean faceId = false;
 
   private InternalInterface intFrame;
   private HalfEdgeDataStructure dataStructure;
@@ -147,12 +147,12 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
     controller.deSelectAll();
 
     if (controller.getView().getViewState().getVertexVisualizable().isLabelOn()) {
-      vertexID = true;
+      vertexId = true;
     } else {
       controller.getView().getViewState().getVertexVisualizable().setLabelOn(true);
     }
     if (controller.getView().getViewState().getFaceVisualizable().isLabelOn()) {
-      faceID = true;
+      faceId = true;
     } else {
       controller.getView().getViewState().getFaceVisualizable().setLabelOn(true);
     }
@@ -232,7 +232,6 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent event) {
         controller.deSelectAll();
 
-        String selectedValue = hList.getSelectedValue() + "";
         int index = (int) Double.parseDouble(((String) hList.getSelectedValue()).split(" ")[1]);
         loop = holesList.get(index);
         verticesList = new LinkedList<Vertex>();
@@ -249,6 +248,7 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 
         removeHoleButton.setEnabled(true);
         updateLists();
+        String selectedValue = hList.getSelectedValue() + "";
         hList.setSelectedValue(selectedValue, true);
         repaintAll();
       }
@@ -262,8 +262,8 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
     removeHoleButton.addActionListener(new ActionListener() {
 
       public void actionPerformed(ActionEvent event) {
-        RemoveHoleCreateFace opKHMF = new RemoveHoleCreateFace(dataStructure);
-        opKHMF.removeHole(face, loop);
+        RemoveHoleCreateFace opKhMf = new RemoveHoleCreateFace(dataStructure);
+        opKhMf.removeHole(face, loop);
         updateLists();
         repaintAll();
         removeHoleButton.setEnabled(false);
@@ -284,17 +284,17 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
       }
     });
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
    */
   private void close() {
-    if (!vertexID) {
+    if (!vertexId) {
       controller.getView().getViewState().getVertexVisualizable().setLabelOn(false);
     }
 
-    if (!faceID) {
+    if (!faceId) {
       controller.getView().getViewState().getFaceVisualizable().setLabelOn(false);
     }
 
@@ -387,4 +387,4 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
   public void actionPerformed(ActionEvent e) {
   }
 
-} // end
+}

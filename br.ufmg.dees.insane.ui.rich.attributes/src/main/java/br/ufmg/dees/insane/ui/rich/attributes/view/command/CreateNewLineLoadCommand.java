@@ -43,6 +43,7 @@ public class CreateNewLineLoadCommand implements Command {
   private LoadingElementsDistributedDialog dlg;
 
   /**
+   * Constructor.
    * @param parent The parent InternalInterface
    * @param dlg the dialog
    */

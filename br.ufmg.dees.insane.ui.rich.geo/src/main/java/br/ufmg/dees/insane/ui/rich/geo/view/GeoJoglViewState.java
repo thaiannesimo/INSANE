@@ -59,7 +59,7 @@ public class GeoJoglViewState extends ViewState implements Serializable {
     setSnap(false);
     setGrid(false);
     super.setAxisMarkSize(0.5);
-    super.setAxisAtBaricenter(true);
+    super.setAxisAtBarycenter(true);
     super.setAxisXPosition(0.0);
     super.setAxisYPosition(0.0);
     super.setAxisZPosition(0.0);

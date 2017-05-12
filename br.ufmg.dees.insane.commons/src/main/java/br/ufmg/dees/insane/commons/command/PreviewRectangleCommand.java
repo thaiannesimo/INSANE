@@ -41,10 +41,10 @@ import javax.swing.JOptionPane;
  * gets the current point of DrawingArea and sets its Shape as a line of a given
  * initial point to this new one.
  *
- * The initial point must be set wen this class is instantiated, otherwise an
+ * <p>The initial point must be set wen this class is instantiated, otherwise an
  * NullPointerException will occur.
  *
- * It does exists to be set as a command of the DrawingArea to do set the Shape
+ * <p>It does exists to be set as a command of the DrawingArea to do set the Shape
  * at run time in order to create a preview when adding a line to the model.
  *
  * <br>
@@ -78,8 +78,6 @@ public class PreviewRectangleCommand implements Command {
     this.da = ((IView) intFrame.getView()).getDrawingArea();
   }
 
-  // ****************************************************************************
-
   /**
    * Gets the DrawingArea current view point and sets its Shape as a rectangle
    * from the initial set point to this one.
@@ -111,8 +109,6 @@ public class PreviewRectangleCommand implements Command {
     }
   }
 
-  // ****************************************************************************
-
   /**
    * Gets the final point of the preview line.
    * 
@@ -122,8 +118,6 @@ public class PreviewRectangleCommand implements Command {
     point = da.getViewPoint(fin);
     return this.point;
   }
-
-  // ****************************************************************************
 
   /**
    * Sets the initial point to the preview line.
@@ -143,11 +137,8 @@ public class PreviewRectangleCommand implements Command {
     return ini;
   }
 
-  // ****************************************************************************
-
   /**
    * Return the array.
-   * 
    * @return the array
    */
   public IPoint3d[] getArray() {
@@ -155,27 +146,23 @@ public class PreviewRectangleCommand implements Command {
   }
 
   /**
+   * Sets the array.
    * @param array the array to set
    */
   public void setArray(IPoint3d[] array) {
     this.array = array;
   }
 
-  // ****************************************************************************
   /**
    * Impossible to undo - not implemented.
    */
   public void undo() {
   }
 
-  // ****************************************************************************
-
   /**
    * Impossible to redo - not implemented.
    */
   public void redo() {
   }
-
-  // ****************************************************************************
 
 }

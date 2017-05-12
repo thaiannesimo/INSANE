@@ -225,8 +225,6 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 
               IPoint3d coords = new IPoint3d(x, y, z);
 
-              // PROBLEMA AKIII.........seta as novas coordenadas
-
               if (dataStructure.getVertex(coords) == null) {
                 vList.get(i).setCoords(coords);
               } else {
@@ -234,15 +232,6 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
                 prov = dataStructure.getVertex(coords);
               }
 
-              // ArrayList<Edge> test =
-              // dataStructure.getEdgesArray(vList.get(i));
-              /*
-               * vList.get(i).getCoords().setX(vList.get(i).getCoords ().getX()
-               * + deltaX); vList.get(i).getCoords().setY
-               * (vList.get(i).getCoords().getY() + deltaY); vList.
-               * get(i).getCoords().setZ(vList.get(i).getCoords ().getZ() +
-               * deltaZ);
-               */
               ArrayList<Edge> vStartEdges = new ArrayList<Edge>();
               ArrayList<Edge> vEndEdges = new ArrayList<Edge>();
 
@@ -286,19 +275,6 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
                   vCtrlList.remove(dataStructure.getVertex(newCenter));
                   vCtrlList.remove(dataStructure.getVertex(newAux));
 
-                  /*
-                   * if (vList.get(i).getCoords().equals(arc.getStart ())) {
-                   * vList.remove(arc.getEnd());
-                   * arc.getEnd().setX(arc.getEnd().getX() + deltaX);
-                   * arc.getEnd().setY(arc.getEnd().getY() + deltaY);
-                   * arc.getEnd().setZ(arc.getEnd().getZ() + deltaZ); } else if
-                   * (vList.get(i).getCoords ().equals(arc.getEnd())) {
-                   * vList.remove(arc.getStart());
-                   * arc.getStart().setX(arc.getStart().getX() + deltaX);
-                   * arc.getStart().setY(arc.getStart().getY() + deltaY);
-                   * arc.getStart().setZ(arc.getStart().getZ() + deltaZ); }
-                   */
-
                   arc.getEnd().setX(arc.getEnd().getX() + deltaX);
                   arc.getEnd().setY(arc.getEnd().getY() + deltaY);
                   arc.getEnd().setZ(arc.getEnd().getZ() + deltaZ);
@@ -312,140 +288,6 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
                   vList.remove(arc.getStart());
 
                   arc.makeAuxiliarPoints();
-
-                  /*
-                   * Arc arc = (Arc) dataStructure.getEdgesArray
-                   * (vList.get(i)).get(j).getShapeCurve();
-                   * 
-                   * IPoint3d newCenter = new IPoint3d(arc.getCenter().getX() +
-                   * deltaX, arc.getCenter().getY() + deltaY,
-                   * arc.getCenter().getZ() + deltaZ);
-                   * 
-                   * arc.getCenter().setX(newCenter.getX());
-                   * arc.getCenter().setY(newCenter.getY());
-                   * arc.getCenter().setZ(newCenter.getZ());
-                   * 
-                   * IPoint3d newAux = new
-                   * IPoint3d(arc.getAuxiliarPoint().getX() + deltaX,
-                   * arc.getAuxiliarPoint().getY() + deltaY,
-                   * arc.getAuxiliarPoint().getZ() + deltaZ);
-                   * 
-                   * arc.getAuxiliarPoint().setX(newAux.getX()) ;
-                   * arc.getAuxiliarPoint().setY(newAux.getY( ));
-                   * arc.getAuxiliarPoint().setZ(newAux.getZ ());
-                   * 
-                   * vCtrlList.remove(dataStructure.getVertex( newCenter));
-                   * vCtrlList.remove(dataStructure .getVertex(newAux));
-                   */
-
-                  /*
-                   * if (((prov.getCoords().getX() !=
-                   * vList.get(i).getCoords().getX()) ||
-                   * (prov.getCoords().getY() !=
-                   * vList.get(i).getCoords().getY()) ||
-                   * (prov.getCoords().getZ() !=
-                   * vList.get(i).getCoords().getZ())) &&
-                   * prov.getCoords().getCoords() != arc.getStart().getCoords()
-                   * && prov.getCoords().getCoords() !=
-                   * arc.getEnd().getCoords()){
-                   */
-                  /*
-                   * if (vList.get(i).getCoords().equals(arc.getStart
-                   * ().getCoords())) { vList.remove(arc.getEnd());
-                   * arc.getEnd().setX(arc.getEnd().getX() + deltaX);
-                   * arc.getEnd().setY(arc.getEnd().getY() + deltaY);
-                   * arc.getEnd().setZ(arc.getEnd().getZ() + deltaZ); } else if
-                   * (vList.get(i).getCoords
-                   * ().equals(arc.getEnd().getCoords())) {
-                   * vList.remove(arc.getStart());
-                   * arc.getStart().setX(arc.getStart().getX() + deltaX);
-                   * arc.getStart().setY(arc.getStart().getY() + deltaY);
-                   * arc.getStart().setZ(arc.getStart().getZ() + deltaZ); }
-                   */
-
-                  /*
-                   * else { if (((x-deltaX) == arc.getEnd().getX()) &&
-                   * ((y-deltaY) == arc.getEnd().getY()) && ((z-deltaZ) ==
-                   * arc.getEnd().getZ())) {
-                   * 
-                   * double dist = Math.sqrt(Math.pow((arc.getStart ().getX()-
-                   * vList.get(i).getCoords().getX()), 2) + Math
-                   * .pow((arc.getStart().getY()-vList.get(
-                   * i).getCoords().getY()), 2) + Math.pow((arc
-                   * .getStart().getZ()-vList.get( i).getCoords().getZ()), 2));
-                   * 
-                   * double ang = arc.getAngArc();
-                   * 
-                   * 
-                   * double deltaXtest = Math.abs((arc.getStart().getX() -
-                   * vList.get(i).getCoords().getX()) / 2); double deltaYtest =
-                   * Math.abs((arc.getStart().getY() -
-                   * vList.get(i).getCoords().getY()) / 2); double deltaZtest =
-                   * Math.abs((arc.getStart().getZ() -
-                   * vList.get(i).getCoords().getZ()) / 2);
-                   * 
-                   * double xtest = 0; double ytest = 0; double ztest = 0;
-                   * 
-                   * if (arc.getStart().getX() > arc.getEnd().getX()) { xtest =
-                   * arc.getStart().getX() - deltaXtest; } else { xtest =
-                   * arc.getStart().getX() + deltaXtest; } if
-                   * (arc.getStart().getY() > arc.getEnd().getY()) { ytest =
-                   * arc.getStart().getY() - deltaYtest; } else { ytest =
-                   * arc.getStart().getY() + deltaYtest; } if
-                   * (arc.getStart().getZ() > arc.getEnd().getZ()) { ztest =
-                   * arc.getStart().getZ() - deltaZtest; } else { ztest =
-                   * arc.getStart().getZ() + deltaZtest; }
-                   * 
-                   * IPoint3d p = new IPoint3d(xtest, ytest, ztest);
-                   * 
-                   * double distMed = Math.sqrt(Math.pow((p.getX
-                   * ()-vList.get(i).getCoords().getX()), 2) + Math
-                   * .pow((p.getY()-vList.get(i).getCoords( ).getY()), 2) +
-                   * Math.pow((p.getZ()-vList.get (i).getCoords().getZ()), 2));
-                   * 
-                   * 
-                   * double height = (dist/2)/Math.tan(Math.toRadians(ang/2));
-                   * 
-                   * double radiustest = Math.sqrt(Math.pow(height, 2)+Math.pow(
-                   * (distMed) , 2));
-                   * 
-                   * double angRaddist = Math.toDegrees(Math.atan
-                   * (height/distMed));
-                   * 
-                   * double angExt1 = Math.toDegrees(Math.atan(
-                   * deltaXtest/deltaYtest));
-                   * 
-                   * double angExt2 = 180 - angRaddist - angExt1 ;
-                   * 
-                   * double centerCoordX = radiustest*Math.cos(
-                   * Math.toRadians(angExt2)); double centerCoordY =
-                   * radiustest*Math.sin(Math.toRadians (angExt2));
-                   * 
-                   * 
-                   * IPoint3d newCenter = new IPoint3d(centerCoordX,
-                   * centerCoordY, arc.getCenter().getZ() + deltaZ);
-                   * 
-                   * arc.getCenter().setX(newCenter.getX());
-                   * arc.getCenter().setY(newCenter.getY());
-                   * arc.getCenter().setZ(newCenter.getZ());
-                   */
-
-                  /*
-                   * vCtrlList.remove(dataStructure.getVertex( newCenter));
-                   * 
-                   * vList.remove(arc.getEnd());
-                   * arc.setEnd(vList.get(i).getCoords());
-                   */
-
-                  /*
-                   * else if (((x-deltaX) == arc.getStart().getX()) &&
-                   * ((y-deltaY) == arc.getStart().getY()) && ((z-deltaZ) ==
-                   * arc.getStart().getZ())) { vList.remove(arc.getStart());
-                   * arc.setStart(vList.get(i).getCoords()); }
-                   * 
-                   * arc.makeAuxiliarPoints();
-                   */
-                  // arc.setNParts(arc.getNParts());
 
                 } else if (dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve() instanceof QuadraticCurve) {
 
@@ -526,9 +368,6 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 
                 } else if (dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve() == null) {
 
-                  // int a =
-                  // dataStructure.getEdgesArray(vList.get(i)).size();
-
                   Vertex test1 = dataStructure.getEdges(vList.get(i)).get(j).getVStart();
                   Vertex test2 = dataStructure.getEdges(vList.get(i)).get(j).getVEnd();
 
@@ -593,9 +432,7 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
       }
     });
 
-    // panel.updateUI();
-
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -607,7 +444,6 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
-} // end
+}

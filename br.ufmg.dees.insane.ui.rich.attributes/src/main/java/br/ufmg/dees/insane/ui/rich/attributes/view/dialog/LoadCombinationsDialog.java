@@ -67,8 +67,11 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
   private static final long serialVersionUID = 1L;
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
-  private JButton btnOk, btnCancel;
-  private JButton buttonToRight, buttonToLeft, buttonSelect;
+  private JButton btnOk;
+  private JButton btnCancel;
+  private JButton buttonToRight;
+  private JButton buttonToLeft;
+  private JButton buttonSelect;
   private Container container;
   private InternalInterfaceAttributes intFrame;
   private InsaneInterface frame;
@@ -123,9 +126,6 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
    */
   private JPanel getMainPanel() {
     Dimension dimMainPanel = new Dimension(w, 130);
-    Dimension dimScrollPanel = new Dimension(160, 170);
-    Dimension dimSmallPanel = new Dimension(170, 230);
-
     JPanel mainPanel = new JPanel();
     mainPanel.setLayout(null);
     mainPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.LIGHT_GRAY));
@@ -134,6 +134,7 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
     JPanel smallPanel1 = new JPanel();
     smallPanel1.setLayout(null);
     smallPanel1.setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLCombCombinations")));
+    Dimension dimSmallPanel = new Dimension(170, 230);
     this.setDimensionComponent(smallPanel1, dimSmallPanel);
     smallPanel1.setLocation(5, 0);
 
@@ -189,6 +190,7 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
     final JScrollPane scrollPane1 = new JScrollPane(combinationsList);
     scrollPane1.setBorder(BorderFactory.createLoweredBevelBorder());
     scrollPane1.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+    Dimension dimScrollPanel = new Dimension(160, 170);
     this.setDimensionComponent(scrollPane1, dimScrollPanel);
     scrollPane1.setLocation(5, 20);
 
@@ -504,16 +506,17 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns panelButtons.
    * @return panelButtons
    */
   private JPanel getPanelButtons() {
-    Dimension dimButtons = new Dimension(100, 25);
 
     JPanel panelButtons = new JPanel();
     this.setDimensionComponent(panelButtons, new Dimension(w, 35));
     panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 5));
 
     btnOk = new JButton(bundle.getString("btnOk"));
+    Dimension dimButtons = new Dimension(100, 25);
     this.setDimensionComponent(btnOk, dimButtons);
     btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
     btnOk.addActionListener(new ActionListener() {

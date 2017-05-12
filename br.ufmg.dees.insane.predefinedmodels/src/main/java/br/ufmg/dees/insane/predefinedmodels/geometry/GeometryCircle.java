@@ -33,7 +33,9 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * GeometryCircle class.
+ **/
 public class GeometryCircle extends GeometryEdge {
 
   private double radius = 0.0;
@@ -50,8 +52,7 @@ public class GeometryCircle extends GeometryEdge {
    * @param thetai A double.
    * @param thetaf A double.
    */
-  public GeometryCircle(String label, GeometryCorner pi, GeometryCorner pf, double radius, IPoint3d center,
-      double thetai, double thetaf) {
+  public GeometryCircle(String label, GeometryCorner pi, GeometryCorner pf, double radius, IPoint3d center, double thetai, double thetaf) {
     checkAngles(thetai, thetaf);
     setPi(pi);
     setPf(pf);
@@ -75,8 +76,8 @@ public class GeometryCircle extends GeometryEdge {
    * @param nunFactorlessElements A int.
    * @param elemType A String.
    */
-  public GeometryCircle(String label, BooleanPointValues bpv, GeometryCorner pi, GeometryCorner pf, double radius,
-      IPoint3d center, double thetai, double thetaf, int nunFactorlessElements, String elemType) {
+  public GeometryCircle(String label, BooleanPointValues bpv, GeometryCorner pi, GeometryCorner pf, double radius, IPoint3d center, double thetai, double thetaf, int nunFactorlessElements,
+      String elemType) {
     checkAngles(thetai, thetaf);
     setElementType(elemType);
     setNunOfFactorlessElements(nunFactorlessElements);
@@ -103,8 +104,7 @@ public class GeometryCircle extends GeometryEdge {
    * @param nunFactorlessElements A int.
    * @param elemType A String.
    */
-  public GeometryCircle(String label, GeometryCorner pi, GeometryCorner pf, double radius, IPoint3d center,
-      double thetai, double thetaf, int nunFactorlessElements, String elemType) {
+  public GeometryCircle(String label, GeometryCorner pi, GeometryCorner pf, double radius, IPoint3d center, double thetai, double thetaf, int nunFactorlessElements, String elemType) {
     checkAngles(thetai, thetaf);
     setElementType(elemType);
     setNunOfFactorlessElements(nunFactorlessElements);

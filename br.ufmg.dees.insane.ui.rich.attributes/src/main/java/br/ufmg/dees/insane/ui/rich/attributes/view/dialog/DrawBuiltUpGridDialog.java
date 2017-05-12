@@ -62,7 +62,7 @@ import javax.swing.border.TitledBorder;
  * @since 10 October 2012
  */
 
-public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
+public class DrawBuiltUpGridDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // labels
@@ -78,8 +78,8 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
   private DecimalField fieldVCoordX;
   private DecimalField fieldVCoordY;
   private DecimalField fieldVCoordZ;
-  private DecimalField fieldDX;
-  private DecimalField fieldDZ;
+  private DecimalField fieldDx;
+  private DecimalField fieldDz;
   private DecimalField fieldSubX;
   private DecimalField fieldSubZ;
 
@@ -111,7 +111,7 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
    * 
    * @param parent the parent
    */
-  public DrawBuildUpGridDialog(InsaneInterface parent) {
+  public DrawBuiltUpGridDialog(InsaneInterface parent) {
     this.owner = parent;
     this.dataStructure = new HalfEdgeDataStructure();
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl");
@@ -206,11 +206,11 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
     labelDistX.setBounds(10, 15, 20, 25);
 
     // field distance x
-    fieldDX = new DecimalField();
-    fieldDX.setText("0.0");
-    fieldDX.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelDistances.add(fieldDX);
-    fieldDX.setBounds(30, 15, 50, 25);
+    fieldDx = new DecimalField();
+    fieldDx.setText("0.0");
+    fieldDx.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelDistances.add(fieldDx);
+    fieldDx.setBounds(30, 15, 50, 25);
 
     // label distance Z
     labelDistZ = new JLabel();
@@ -220,11 +220,11 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
     labelDistZ.setBounds(85, 15, 20, 25);
 
     // field distance Z
-    fieldDZ = new DecimalField();
-    fieldDZ.setText("0.0");
-    fieldDZ.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelDistances.add(fieldDZ);
-    fieldDZ.setBounds(105, 15, 50, 25);
+    fieldDz = new DecimalField();
+    fieldDz.setText("0.0");
+    fieldDz.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelDistances.add(fieldDz);
+    fieldDz.setBounds(105, 15, 50, 25);
 
     // panel subdivisions
     panelSubdivisions = new JPanel();
@@ -285,8 +285,8 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
         }
 
         try {
-          dx = Double.parseDouble(fieldDX.getText());
-          dz = Double.parseDouble(fieldDZ.getText());
+          dx = Double.parseDouble(fieldDx.getText());
+          dz = Double.parseDouble(fieldDz.getText());
         } catch (NumberFormatException nfe) {
           dx = 0;
           dz = 0;
@@ -345,8 +345,8 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
    * This method creates the new frame wall.
    */
   private void create() {
-    InitHeds opMVFS = new InitHeds(dataStructure);
-    opMVFS.addVertex(vCoords);
+    InitHeds opMvfs = new InitHeds(dataStructure);
+    opMvfs.addVertex(vCoords);
     v = dataStructure.getVertex(vCoords);
     if ((v != null) & (dx > 0) & (subX > 0) & (dz > 0) & (subZ > 0)) {
 
@@ -355,28 +355,30 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
 
           // Creates the vertices of the rectangles
           LinkedList<Vertex> vList = new LinkedList<Vertex>();
-          ConstructVertex opMV = new ConstructVertex(dataStructure);
-          ConstructEdge opME = new ConstructEdge(dataStructure);
-          IPoint3d p1, p2, p3, p4;
-          Vertex a1, a2, a3, a4;
+          ConstructVertex opMv = new ConstructVertex(dataStructure);
+          ConstructEdge opMe = new ConstructEdge(dataStructure);
+          Vertex a1;
+          Vertex a2;
+          Vertex a3;
+          Vertex a4;
 
-          p1 = new IPoint3d(x + (dx) * (j - 1), y, z + (dz) * (i - 1));
-          p2 = new IPoint3d(p1.getX() + dx, y, p1.getZ() + dz);
-          p3 = new IPoint3d(p2.getX(), y, p1.getZ());
-          p4 = new IPoint3d(p1.getX(), y, p2.getZ());
+          IPoint3d p1 = new IPoint3d(x + (dx) * (j - 1), y, z + (dz) * (i - 1));
+          IPoint3d p2 = new IPoint3d(p1.getX() + dx, y, p1.getZ() + dz);
+          IPoint3d p3 = new IPoint3d(p2.getX(), y, p1.getZ());
+          IPoint3d p4 = new IPoint3d(p1.getX(), y, p2.getZ());
 
           if ((j == 1) & (i == 1)) {
             vList.add(v);
 
-            opMV.addVertex(p3);
+            opMv.addVertex(p3);
             a3 = dataStructure.getVerticesList().getLast();
             vList.add(a3);
 
-            opMV.addVertex(p2);
+            opMv.addVertex(p2);
             a2 = dataStructure.getVerticesList().getLast();
             vList.add(a2);
 
-            opMV.addVertex(p4);
+            opMv.addVertex(p4);
             a4 = dataStructure.getVerticesList().getLast();
             vList.add(a4);
           }
@@ -385,11 +387,11 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
             a1 = dataStructure.getVertex(p1);
             vList.add(a1);
 
-            opMV.addVertex(p3);
+            opMv.addVertex(p3);
             a3 = dataStructure.getVerticesList().getLast();
             vList.add(a3);
 
-            opMV.addVertex(p2);
+            opMv.addVertex(p2);
             a2 = dataStructure.getVerticesList().getLast();
             vList.add(a2);
 
@@ -404,11 +406,11 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
             a3 = dataStructure.getVertex(p3);
             vList.add(a3);
 
-            opMV.addVertex(p2);
+            opMv.addVertex(p2);
             a2 = dataStructure.getVerticesList().getLast();
             vList.add(a2);
 
-            opMV.addVertex(p4);
+            opMv.addVertex(p4);
             a4 = dataStructure.getVerticesList().getLast();
             vList.add(a4);
           }
@@ -420,7 +422,7 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
             a3 = dataStructure.getVertex(p3);
             vList.add(a3);
 
-            opMV.addVertex(p2);
+            opMv.addVertex(p2);
             a2 = dataStructure.getVerticesList().getLast();
             vList.add(a2);
 
@@ -430,35 +432,35 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
 
           // Create the edges of the rectangles
           if ((j == 1) & (i == 1)) {
-            opME.addEdge(vList.get(0), vList.get(1));
+            opMe.addEdge(vList.get(0), vList.get(1));
 
-            opME.addEdge(vList.get(1), vList.get(2));
+            opMe.addEdge(vList.get(1), vList.get(2));
 
-            opME.addEdge(vList.get(2), vList.get(3));
+            opMe.addEdge(vList.get(2), vList.get(3));
 
-            opME.addEdge(vList.get(3), vList.get(0));
+            opMe.addEdge(vList.get(3), vList.get(0));
           }
 
           if ((j > 1) & (i == 1)) {
-            opME.addEdge(vList.get(1), vList.get(2));
+            opMe.addEdge(vList.get(1), vList.get(2));
 
-            opME.addEdge(vList.get(2), vList.get(3));
+            opMe.addEdge(vList.get(2), vList.get(3));
 
-            opME.addEdge(vList.get(0), vList.get(1));
+            opMe.addEdge(vList.get(0), vList.get(1));
           }
 
           if ((j == 1) & (i > 1)) {
-            opME.addEdge(vList.get(1), vList.get(2));
+            opMe.addEdge(vList.get(1), vList.get(2));
 
-            opME.addEdge(vList.get(2), vList.get(3));
+            opMe.addEdge(vList.get(2), vList.get(3));
 
-            opME.addEdge(vList.get(3), vList.get(0));
+            opMe.addEdge(vList.get(3), vList.get(0));
           }
 
           if ((j > 1) & (i > 1)) {
-            opME.addEdge(vList.get(1), vList.get(2));
+            opMe.addEdge(vList.get(1), vList.get(2));
 
-            opME.addEdge(vList.get(2), vList.get(3));
+            opMe.addEdge(vList.get(2), vList.get(3));
           }
 
         }

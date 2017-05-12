@@ -338,8 +338,8 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
     frame.getStatusBar().getSnapButton().setEnabled(true);
     frame.getStatusBar().getSnapButton().setSelected(false);
 
-    frame.getStatusBar().getKeyBoardButton().setEnabled(true);
-    frame.getStatusBar().getKeyBoardButton().setSelected(false);
+    frame.getStatusBar().getKeyboardButton().setEnabled(true);
+    frame.getStatusBar().getKeyboardButton().setSelected(false);
 
     frame.getStatusBar().getMeshBtn().setEnabled(false);
     frame.getStatusBar().getMeshBtn().setSelected(false);

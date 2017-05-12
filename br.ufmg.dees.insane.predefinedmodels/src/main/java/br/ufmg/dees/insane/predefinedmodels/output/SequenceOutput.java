@@ -43,7 +43,9 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 
-/**  */
+/**
+ * SequenceOutput class.
+ **/
 public class SequenceOutput {
 
   private static ArrayList<String> sequenceOutputFilesInformation = new ArrayList<String>();
@@ -154,8 +156,7 @@ public class SequenceOutput {
           while (list.hasNext()) {
             BemNode n = (BemNode) list.next();
             if (n.isActive() && !n.isInternal()) {
-              s += ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR)).getElement(i)
-                  + "\t";
+              s += ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR)).getElement(i) + "\t";
             }
           }
         }
@@ -166,8 +167,7 @@ public class SequenceOutput {
           while (list.hasNext()) {
             BemNode n = (BemNode) list.next();
             if (n.isActive() && !n.isInternal()) {
-              s += ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR)).getElement(i)
-                  + "\t";
+              s += ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR)).getElement(i) + "\t";
             }
           }
         }
@@ -183,24 +183,24 @@ public class SequenceOutput {
   private static void setFileInformation(File file, String subPath) {
 
     if (!file.exists()) {
-      sequenceOutputFilesInformation
-          .add("[CREATED FILE] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+      sequenceOutputFilesInformation.add("[CREATED FILE] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
     } else {
-      sequenceOutputFilesInformation
-          .add("[SEQUENCE ADDED TO] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+      sequenceOutputFilesInformation.add("[SEQUENCE ADDED TO] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
     }
 
   }
 
-  /** @param print A boolean. */
+  /**
+   * printFileOperationsInformation.
+   * @param print A boolean
+   **/
   public static void printFileOperationsInformation(boolean print) {
     if (print) {
       System.out.print("\n\n");
       for (int i = 0; i < sequenceOutputFilesInformation.size(); i++) {
         System.out.print(sequenceOutputFilesInformation.get(i) + "\n");
       }
-      System.out.print(
-          "\n------------------------------------------------------------------------------------------------------------------");
+      System.out.print("\n------------------------------------------------------------------------------------------------------------------");
     }
   }
 

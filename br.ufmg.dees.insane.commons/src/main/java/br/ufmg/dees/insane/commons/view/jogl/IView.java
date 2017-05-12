@@ -48,7 +48,8 @@ public abstract class IView {
   }
 
   /**
-   * @return the current da.
+   * Returns the current da.
+   * @return the current da
    */
   public DrawingArea getDrawingArea() {
     return drawingArea;
@@ -62,7 +63,8 @@ public abstract class IView {
   }
 
   /**
-   * @return the state.
+   * Returns the state.
+   * @return the state
    */
   public ViewState getViewState() {
     return viewState;
@@ -76,7 +78,8 @@ public abstract class IView {
   }
 
   /**
-   * @return the controller.
+   * Returns the controller.
+   * @return the controller
    */
   public Controller getController() {
     return controller;

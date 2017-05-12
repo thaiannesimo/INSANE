@@ -66,14 +66,14 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // labels
-  private JLabel labelVertexID;
-  private JLabel labelEdgeID;
-  private JLabel labelFaceID;
+  private JLabel labelVertexId;
+  private JLabel labelEdgeId;
+  private JLabel labelFaceId;
 
   // fields
-  private DecimalField fieldVertexID;
-  private DecimalField fieldEdgeID;
-  private DecimalField fieldFaceID;
+  private DecimalField fieldVertexId;
+  private DecimalField fieldEdgeId;
+  private DecimalField fieldFaceId;
 
   // buttons
   private JButton removeVertexButton;
@@ -117,8 +117,6 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
     }
   }
 
-  // ****************************************************************************
-
   /**
    * Initializes the components of the dialog if the model has faces.
    * 
@@ -149,19 +147,19 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
     panelVertex.setBounds(5, 5, 123, 80);
     getContentPane().add(panelVertex);
 
-    // vertex ID label
-    labelVertexID = new JLabel();
-    labelVertexID.setText(bundle.getString("dlgVertexID"));
-    labelVertexID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex.add(labelVertexID);
-    labelVertexID.setBounds(10, 15, 120, 25);
+    // vertex Id label
+    labelVertexId = new JLabel();
+    labelVertexId.setText(bundle.getString("dlgVertexId"));
+    labelVertexId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex.add(labelVertexId);
+    labelVertexId.setBounds(10, 15, 120, 25);
 
-    // vertex ID field
-    fieldVertexID = new DecimalField();
-    fieldVertexID.setText("0");
-    fieldVertexID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex.add(fieldVertexID);
-    fieldVertexID.setBounds(70, 15, 40, 25);
+    // vertex Id field
+    fieldVertexId = new DecimalField();
+    fieldVertexId.setText("0");
+    fieldVertexId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex.add(fieldVertexId);
+    fieldVertexId.setBounds(70, 15, 40, 25);
 
     // remove vertex button
     removeVertexButton = new JButton();
@@ -174,25 +172,25 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent event) {
         vertex = null;
 
-        int vertexIDNum = (int) (Double.parseDouble(fieldVertexID.getText()));
-        String vertexID = (String) (vertexIDNum + "");
+        int vertexIdNum = (int) (Double.parseDouble(fieldVertexId.getText()));
+        String vertexId = (String) (vertexIdNum + "");
 
         for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-          if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vertexID.trim())) {
+          if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vertexId.trim())) {
             vertex = dataStructure.getVerticesList().get(i);
           }
         }
 
         if (vertex != null) {
-          RemoveVertex opKV = new RemoveVertex(dataStructure);
-          opKV.removeVertex(vertex.getId());
+          RemoveVertex opKv = new RemoveVertex(dataStructure);
+          opKv.removeVertex(vertex.getId());
 
           da.recompose();
           da.display();
         }
 
-        fieldVertexID.setText("0");
-        fieldVertexID.repaint();
+        fieldVertexId.setText("0");
+        fieldVertexId.repaint();
         panelVertex.repaint();
       }
     });
@@ -205,19 +203,19 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
     panelEdge.setBounds(133, 5, 123, 80);
     getContentPane().add(panelEdge);
 
-    // edge ID label
-    labelEdgeID = new JLabel();
-    labelEdgeID.setText(bundle.getString("dlgEdgeID"));
-    labelEdgeID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelEdge.add(labelEdgeID);
-    labelEdgeID.setBounds(10, 15, 120, 25);
+    // edge Id label
+    labelEdgeId = new JLabel();
+    labelEdgeId.setText(bundle.getString("dlgEdgeId"));
+    labelEdgeId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelEdge.add(labelEdgeId);
+    labelEdgeId.setBounds(10, 15, 120, 25);
 
-    // edge ID field
-    fieldEdgeID = new DecimalField();
-    fieldEdgeID.setText("0");
-    fieldEdgeID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelEdge.add(fieldEdgeID);
-    fieldEdgeID.setBounds(70, 15, 40, 25);
+    // edge Id field
+    fieldEdgeId = new DecimalField();
+    fieldEdgeId.setText("0");
+    fieldEdgeId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelEdge.add(fieldEdgeId);
+    fieldEdgeId.setBounds(70, 15, 40, 25);
 
     // remove edge button
     removeEdgeButton = new JButton();
@@ -230,25 +228,25 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent event) {
         edge = null;
 
-        int edgeIDNum = (int) (Double.parseDouble(fieldEdgeID.getText()));
-        String edgeID = (String) (edgeIDNum + "");
+        int edgeIdNum = (int) (Double.parseDouble(fieldEdgeId.getText()));
+        String edgeId = (String) (edgeIdNum + "");
 
         for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
-          if ((dataStructure.getEdgesList().get(i).getId().trim()).equals(edgeID.trim())) {
+          if ((dataStructure.getEdgesList().get(i).getId().trim()).equals(edgeId.trim())) {
             edge = dataStructure.getEdgesList().get(i);
           }
         }
 
         if (edge != null) {
-          RemoveEdge opKE = new RemoveEdge(dataStructure);
-          opKE.removeEdge(edge.getId());
+          RemoveEdge opKe = new RemoveEdge(dataStructure);
+          opKe.removeEdge(edge.getId());
 
           da.recompose();
           da.display();
         }
 
-        fieldEdgeID.setText("0");
-        fieldEdgeID.repaint();
+        fieldEdgeId.setText("0");
+        fieldEdgeId.repaint();
         panelEdge.repaint();
       }
     });
@@ -261,19 +259,19 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
     panelFace.setBounds(263, 5, 123, 80);
     getContentPane().add(panelFace);
 
-    // face ID label
-    labelFaceID = new JLabel();
-    labelFaceID.setText(bundle.getString("dlgFaceID"));
-    labelFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelFace.add(labelFaceID);
-    labelFaceID.setBounds(10, 15, 120, 25);
+    // face Id label
+    labelFaceId = new JLabel();
+    labelFaceId.setText(bundle.getString("dlgFaceId"));
+    labelFaceId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelFace.add(labelFaceId);
+    labelFaceId.setBounds(10, 15, 120, 25);
 
-    // face ID field
-    fieldFaceID = new DecimalField();
-    fieldFaceID.setText("0");
-    fieldFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelFace.add(fieldFaceID);
-    fieldFaceID.setBounds(70, 15, 40, 25);
+    // face Id field
+    fieldFaceId = new DecimalField();
+    fieldFaceId.setText("0");
+    fieldFaceId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelFace.add(fieldFaceId);
+    fieldFaceId.setBounds(70, 15, 40, 25);
 
     // remove face button
     removeFaceButton = new JButton();
@@ -286,25 +284,25 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent event) {
         face = null;
 
-        int faceIDNum = (int) (Double.parseDouble(fieldFaceID.getText()));
-        String faceID = (String) (faceIDNum + "");
+        int faceIdNum = (int) (Double.parseDouble(fieldFaceId.getText()));
+        String faceId = (String) (faceIdNum + "");
 
         for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
-          if ((dataStructure.getFacesList().get(i).getId().trim()).equals(faceID.trim())) {
+          if ((dataStructure.getFacesList().get(i).getId().trim()).equals(faceId.trim())) {
             face = dataStructure.getFacesList().get(i);
           }
         }
 
         if (face != null) {
-          RemoveFace opKF = new RemoveFace(dataStructure);
-          opKF.removeFace(face.getId());
+          RemoveFace opKf = new RemoveFace(dataStructure);
+          opKf.removeFace(face.getId());
 
           da.recompose();
           da.display();
         }
 
-        fieldFaceID.setText("0");
-        fieldFaceID.repaint();
+        fieldFaceId.setText("0");
+        fieldFaceId.repaint();
         panelFace.repaint();
       }
     });
@@ -322,24 +320,24 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
         while (dataStructure.getFacesList().size() != 0) {
           for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
             face = dataStructure.getFacesList().get(i);
-            RemoveFace opKF = new RemoveFace(dataStructure);
-            opKF.removeFace(face.getId());
+            RemoveFace opKf = new RemoveFace(dataStructure);
+            opKf.removeFace(face.getId());
           }
         }
 
         while (dataStructure.getEdgesList().size() != 0) {
           for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
             edge = dataStructure.getEdgesList().get(i);
-            RemoveEdge opKE = new RemoveEdge(dataStructure);
-            opKE.removeEdgeOnly(edge.getId());
+            RemoveEdge opKe = new RemoveEdge(dataStructure);
+            opKe.removeEdgeOnly(edge.getId());
           }
         }
 
         while (dataStructure.getVerticesList().size() != 0) {
           for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
             vertex = dataStructure.getVerticesList().get(i);
-            RemoveVertex opKV = new RemoveVertex(dataStructure);
-            opKV.removeVertexOnly(vertex.getId());
+            RemoveVertex opKv = new RemoveVertex(dataStructure);
+            opKv.removeVertexOnly(vertex.getId());
           }
         }
 
@@ -361,10 +359,8 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
       }
     });
 
-  } // end of initComponents1
-
-  // ****************************************************************************
-
+  }
+  
   /**
    * Initializes the components of the dialog if the model has faces.
    * 
@@ -395,19 +391,19 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
     panelVertex.setBounds(5, 5, 133, 80);
     getContentPane().add(panelVertex);
 
-    // vertex ID label
-    labelVertexID = new JLabel();
-    labelVertexID.setText(bundle.getString("dlgVertexID"));
-    labelVertexID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex.add(labelVertexID);
-    labelVertexID.setBounds(10, 15, 120, 25);
+    // vertex Id label
+    labelVertexId = new JLabel();
+    labelVertexId.setText(bundle.getString("dlgVertexId"));
+    labelVertexId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex.add(labelVertexId);
+    labelVertexId.setBounds(10, 15, 120, 25);
 
-    // vertex ID field
-    fieldVertexID = new DecimalField();
-    fieldVertexID.setText("0");
-    fieldVertexID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex.add(fieldVertexID);
-    fieldVertexID.setBounds(90, 15, 30, 25);
+    // vertex Id field
+    fieldVertexId = new DecimalField();
+    fieldVertexId.setText("0");
+    fieldVertexId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex.add(fieldVertexId);
+    fieldVertexId.setBounds(90, 15, 30, 25);
 
     // remove vertex button
     removeVertexButton = new JButton();
@@ -418,28 +414,28 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
     removeVertexButton.addActionListener(new ActionListener() {
 
       public void actionPerformed(ActionEvent event) {
-        String vID = null;
+        String vId = null;
         IPoint3d aux = null;
         try {
-          vID = fieldVertexID.getText().trim();
-          aux = dataStructure.getVertex(vID).getCoords();
+          vId = fieldVertexId.getText().trim();
+          aux = dataStructure.getVertex(vId).getCoords();
         } catch (NumberFormatException nfe) {
-          vID = null;
+          vId = null;
           aux = null;
         } catch (NullPointerException npe) {
-          vID = null;
+          vId = null;
           aux = null;
         }
 
         if (aux != null) {
-          RemoveVertex opKV = new RemoveVertex(dataStructure);
-          opKV.removeVertex(vID);
+          RemoveVertex opKv = new RemoveVertex(dataStructure);
+          opKv.removeVertex(vId);
 
           da.recompose();
           da.display();
 
-          fieldVertexID.setText("0");
-          fieldVertexID.repaint();
+          fieldVertexId.setText("0");
+          fieldVertexId.repaint();
           panelVertex.repaint();
         } else {
           JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgROError1"), bundle.getString("dlgROError"), 2);
@@ -455,19 +451,19 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
     panelEdge.setBounds(143, 5, 133, 80);
     getContentPane().add(panelEdge);
 
-    // edge ID label
-    labelEdgeID = new JLabel();
-    labelEdgeID.setText(bundle.getString("dlgEdgeID"));
-    labelEdgeID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelEdge.add(labelEdgeID);
-    labelEdgeID.setBounds(10, 15, 120, 25);
+    // edge Id label
+    labelEdgeId = new JLabel();
+    labelEdgeId.setText(bundle.getString("dlgEdgeId"));
+    labelEdgeId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelEdge.add(labelEdgeId);
+    labelEdgeId.setBounds(10, 15, 120, 25);
 
-    // edge ID field
-    fieldEdgeID = new DecimalField();
-    fieldEdgeID.setText("0");
-    fieldEdgeID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelEdge.add(fieldEdgeID);
-    fieldEdgeID.setBounds(90, 15, 30, 25);
+    // edge Id field
+    fieldEdgeId = new DecimalField();
+    fieldEdgeId.setText("0");
+    fieldEdgeId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelEdge.add(fieldEdgeId);
+    fieldEdgeId.setBounds(90, 15, 30, 25);
 
     // remove edge button
     removeEdgeButton = new JButton();
@@ -478,29 +474,29 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
     removeEdgeButton.addActionListener(new ActionListener() {
 
       public void actionPerformed(ActionEvent event) {
-        String eID = null;
+        String eId = null;
         IPoint3d aux = null;
         try {
-          eID = fieldEdgeID.getText().trim();
-          aux = dataStructure.getEdge(eID).getVEnd().getCoords();
-          aux = dataStructure.getEdge(eID).getVStart().getCoords();
+          eId = fieldEdgeId.getText().trim();
+          aux = dataStructure.getEdge(eId).getVEnd().getCoords();
+          aux = dataStructure.getEdge(eId).getVStart().getCoords();
         } catch (NumberFormatException nfe) {
-          eID = null;
+          eId = null;
           aux = null;
         } catch (NullPointerException npe) {
-          eID = null;
+          eId = null;
           aux = null;
         }
 
         if (aux != null) {
-          RemoveEdge opKE = new RemoveEdge(dataStructure);
-          opKE.removeEdge(eID);
+          RemoveEdge opKe = new RemoveEdge(dataStructure);
+          opKe.removeEdge(eId);
 
           da.recompose();
           da.display();
 
-          fieldEdgeID.setText("0");
-          fieldEdgeID.repaint();
+          fieldEdgeId.setText("0");
+          fieldEdgeId.repaint();
           panelEdge.repaint();
         } else {
           JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgROError1"), bundle.getString("dlgROError"), 2);
@@ -521,24 +517,24 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
         while (dataStructure.getFacesList().size() != 0) {
           for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
             face = dataStructure.getFacesList().get(i);
-            RemoveFace opKF = new RemoveFace(dataStructure);
-            opKF.removeFace(face.getId());
+            RemoveFace opKf = new RemoveFace(dataStructure);
+            opKf.removeFace(face.getId());
           }
         }
 
         while (dataStructure.getEdgesList().size() != 0) {
           for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
             edge = dataStructure.getEdgesList().get(i);
-            RemoveEdge opKE = new RemoveEdge(dataStructure);
-            opKE.removeEdgeOnly(edge.getId());
+            RemoveEdge opKe = new RemoveEdge(dataStructure);
+            opKe.removeEdgeOnly(edge.getId());
           }
         }
 
         while (dataStructure.getVerticesList().size() != 0) {
           for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
             vertex = dataStructure.getVerticesList().get(i);
-            RemoveVertex opKV = new RemoveVertex(dataStructure);
-            opKV.removeVertexOnly(vertex.getId());
+            RemoveVertex opKv = new RemoveVertex(dataStructure);
+            opKv.removeVertexOnly(vertex.getId());
           }
         }
 
@@ -560,7 +556,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
       }
     });
 
-  } // end of initComponents2
+  }
 
   /**
    * The method disposes this dialog.
@@ -572,7 +568,6 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
-} // end
+}

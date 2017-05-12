@@ -41,6 +41,7 @@ import javax.swing.JComponent;
 import javax.swing.event.InternalFrameListener;
 
 /**
+ * InternalInterfaceAttributes class.
  * @author Samuel Silva Penna
  * @since march 2011 (02/03/2011)
  */
@@ -50,9 +51,6 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
   private Solution solution;
   private int currentProcessing;
 
-  /**
-   * The default serial version ID.
-   */
   private static final long serialVersionUID = 1L;
 
   /**
@@ -66,15 +64,15 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
     InternalInterfaceAttributes in = new GeneralInternalInterfaceAttributes();
 
     if (combinable instanceof FramedStaticLinearAnalysis) {
-
+      //TODO
     } else if (combinable instanceof FramedStaticPhisicallyNonLinearAnalysis) {
-
+      //TODO
     } else if (combinable instanceof FramedDynamicLinearModalAnalysis) {
-
+      //TODO
     } else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
-
+      //TODO
     } else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
-
+      //TODO
     } else if (combinable instanceof PlaneStaticAnalysis) {
       in = new GfemInternalInterfaceAttributes();
     } else {
@@ -85,38 +83,37 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
   }
 
   /**
+   * Sets Coord.
    * @param x coord x
    * @param y coor y
    */
   public void setCoord(String x, String y) {
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.view.InsaneInternalInterface#setModel(br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure)
-   * @param dataStructure heds
-   */
+  @Override
   public void setModel(HalfEdgeDataStructure dataStructure) {
   }
 
   /**
-   * @return component.
+   * Returns BtnExportXmlFem.
+   * @return BtnExportXmlFem
    */
-  public JComponent getBtnExportXMLFem() {
+  public JComponent getBtnExportXmlFem() {
     // TODO Auto-generated method stub
     return null;
   }
 
   /**
-   * @return component.
+   * Returns getItemExportFem.
+   * @return getItemExportFem
    */
-  public JComponent getItemExportFEM() {
+  public JComponent getItemExportFem() {
     // TODO Auto-generated method stub
     return null;
   }
 
   /**
+   * Sets FemModel.
    * @param model the model to set
    */
   public void setFemModel(FemModel model) {
@@ -124,6 +121,7 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
   }
 
   /**
+   * Returns the femModel.
    * @return the femModel
    */
   public FemModel getFemModel() {
@@ -131,6 +129,7 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
   }
 
   /**
+   * Sets Solution.
    * @param solution the solution to set
    */
   public void setSolution(Solution solution) {
@@ -138,6 +137,7 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
   }
 
   /**
+   * Returns Solution.
    * @return the solution
    */
   public Solution getSolution() {
@@ -146,7 +146,6 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
 
   /**
    * Returns the current processing.
-   * 
    * @return the current processing
    */
   public int getCurrentProcessing() {
@@ -155,7 +154,6 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
 
   /**
    * Sets current processing.
-   * 
    * @param currentProcessing The current processing
    *
    */
@@ -163,4 +161,4 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
     this.currentProcessing = currentProcessing;
   }
 
-} // end of this class
+}

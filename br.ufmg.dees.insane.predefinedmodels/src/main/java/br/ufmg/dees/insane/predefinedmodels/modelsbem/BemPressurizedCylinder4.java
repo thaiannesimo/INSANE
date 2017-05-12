@@ -52,23 +52,19 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * BemPressurizedCylinder4 class.
+ **/
 public class BemPressurizedCylinder4 extends BemModelInstance {
 
   private static double dE = 120000.0;
   private static double dNu = 0.3;
 
-  // ----------------------------------------------
-
   private static Double innerRadius = 100.0;
   private static Double outerRadius = 200.0;
 
-  // ----------------------------------------------
-
   private static int nunFactorlessElementsR = 1;
   private static int nunFactorlessElementsT = 2;
-
-  // ----------------------------------------------
 
   @Override
   public void setModelIdentification(BemModel model) {
@@ -116,14 +112,11 @@ public class BemPressurizedCylinder4 extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     // ------------------------------------
 
     ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
-
-    IPoint3d center = new IPoint3d(0.0, 0.0);
 
     GeometryCorner a = new GeometryCorner("a", Mesh.BPV_FT, new IPoint3d(innerRadius, 0.0));
     GeometryCorner b = new GeometryCorner("b", Mesh.BPV_FT, new IPoint3d(outerRadius, 0.0));
@@ -137,12 +130,12 @@ public class BemPressurizedCylinder4 extends BemModelInstance {
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
+    IPoint3d center = new IPoint3d(0.0, 0.0);
+    
     edgesGeometryI.add(new GeometryLine("A", Mesh.BPV_FT, a, b, nunFactorlessElementsR, Shapes.LINEAR));
-    edgesGeometryI.add(new GeometryCircle("B", Mesh.BPV_FF, b, c, outerRadius, center, 0.0, Math.PI / 2.0,
-        nunFactorlessElementsT, Shapes.QUADRATIC));
+    edgesGeometryI.add(new GeometryCircle("B", Mesh.BPV_FF, b, c, outerRadius, center, 0.0, Math.PI / 2.0, nunFactorlessElementsT, Shapes.QUADRATIC));
     edgesGeometryI.add(new GeometryLine("C", Mesh.BPV_TF, c, d, nunFactorlessElementsR, Shapes.LINEAR));
-    edgesGeometryI.add(new GeometryCircle("D", Mesh.BPV_FF, d, a, innerRadius, center, Math.PI / 2.0, 0.0,
-        nunFactorlessElementsT, Shapes.QUADRATIC));
+    edgesGeometryI.add(new GeometryCircle("D", Mesh.BPV_FF, d, a, innerRadius, center, Math.PI / 2.0, 0.0, nunFactorlessElementsT, Shapes.QUADRATIC));
 
     BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI);
 
@@ -160,8 +153,7 @@ public class BemPressurizedCylinder4 extends BemModelInstance {
     // ------------------------------------
 
     double[] dLoad1 = new double[] { 0.0, -181.5 };
-    BemLoadings.applyConstantLoadOnEdgeLocalSystem(dLoad1,
-        GeometryEdge.getGeometryEdge("D", bemMesh.get(0).getEdgesGeometry()), model);
+    BemLoadings.applyConstantLoadOnEdgeLocalSystem(dLoad1, GeometryEdge.getGeometryEdge("D", bemMesh.get(0).getEdgesGeometry()), model);
 
     // ------------------------------------
 
@@ -189,8 +181,7 @@ public class BemPressurizedCylinder4 extends BemModelInstance {
     AreaMeshingLayer finalLayer = new AreaMeshingLayer(rB.getElementsList());
     AreaMeshingLayer leftLayer = new AreaMeshingLayer(rC.getElementsList());
 
-    GeometrySurface faceA = new GeometrySurface("sA", initialLayer, rightLayer, finalLayer, leftLayer,
-        rA.getElementType());
+    GeometrySurface faceA = new GeometrySurface("sA", initialLayer, rightLayer, finalLayer, leftLayer, rA.getElementType());
 
     surfacesGeometryI.add(faceA);
 
@@ -205,8 +196,7 @@ public class BemPressurizedCylinder4 extends BemModelInstance {
 
     double alpha = Math.PI / 8.0;
     IPoint3d ri = new IPoint3d(innerRadius * Math.cos(alpha), innerRadius * Math.sin(alpha));
-    IPoint3d rm = new IPoint3d(0.5 * (innerRadius + outerRadius) * Math.cos(alpha),
-        0.5 * (innerRadius + outerRadius) * Math.sin(alpha));
+    IPoint3d rm = new IPoint3d(0.5 * (innerRadius + outerRadius) * Math.cos(alpha), 0.5 * (innerRadius + outerRadius) * Math.sin(alpha));
     IPoint3d ro = new IPoint3d(outerRadius * Math.cos(alpha), outerRadius * Math.sin(alpha));
 
     internalNodesGeometricElements.add(new GeometryLine("iI", ri, rm));
