@@ -57,7 +57,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * Return the String.
-   * 
    * @return the keyValue the String.
    */
   public String getKeyValue() {
@@ -66,7 +65,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * Set the String to keyValue.
-   * 
    * @param keyValue the keyValue to set
    */
   public void setKeyValue(String keyValue) {
@@ -81,7 +79,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
   }
 
   @Override
-
   public void setDefault() {
     selectColor = Color.YELLOW;
     color = Color.RED;
@@ -98,7 +95,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getColor.
-   * 
    * @return the color
    */
   public Color getColor() {
@@ -107,7 +103,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the Color.
-   * 
    * @param color the color to set
    */
   public void setColor(Color color) {
@@ -115,6 +110,7 @@ public class GeneralVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Returns the selectColor.
    * @return the selectColor
    */
   public Color getSelectColor() {
@@ -122,6 +118,7 @@ public class GeneralVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets the selectColor.
    * @param selectColor the selectColor to set
    */
   public void setSelectColor(Color selectColor) {
@@ -130,7 +127,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabel.
-   * 
    * @return the label
    */
   public String getLabel() {
@@ -139,7 +135,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the String.
-   * 
    * @param label the label to set
    */
   public void setLabel(String label) {
@@ -148,7 +143,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelColor.
-   * 
    * @return the labelColor
    */
   public Color getLabelColor() {
@@ -157,7 +151,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the Color.
-   * 
    * @param labelColor the labelColor to set
    */
   public void setLabelColor(Color labelColor) {
@@ -166,7 +159,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelFontType.
-   * 
    * @return the labelFontType
    */
   public String getLabelFontType() {
@@ -175,7 +167,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the String.
-   * 
    * @param labelFontType the labelFontType to set
    */
   public void setLabelFontType(String labelFontType) {
@@ -184,7 +175,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelSize.
-   * 
    * @return the labelSize
    */
   public int getLabelSize() {
@@ -193,7 +183,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the int.
-   * 
    * @param labelSize the labelSize to set
    */
   public void setLabelSize(int labelSize) {
@@ -202,7 +191,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelStyle.
-   * 
    * @return the labelStyle
    */
   public byte getLabelStyle() {
@@ -211,7 +199,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the byte.
-   * 
    * @param labelStyle the labelStyle to set
    */
   public void setLabelStyle(byte labelStyle) {
@@ -220,7 +207,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the isLabelOn.
-   * 
    * @return the isLabelOn
    */
   public boolean isLabelOn() {
@@ -229,7 +215,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the boolean.
-   * 
    * @param isLabelOn the isLabelOn to set
    */
   public void setLabelOn(boolean isLabelOn) {
@@ -238,7 +223,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the isOn.
-   * 
    * @return the isOn
    */
   public boolean isOn() {
@@ -247,7 +231,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the boolean.
-   * 
    * @param isOn the isOn to set
    */
   public void setIsOn(boolean isOn) {
@@ -256,7 +239,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the isSelectable.
-   * 
    * @return the isSelectable
    */
   public boolean isSelectable() {
@@ -265,7 +247,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the boolean.
-   * 
    * @param isSelectable the isSelectable to set
    */
   public void setSelectable(boolean isSelectable) {
@@ -274,7 +255,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getInvisibleList.
-   * 
    * @return the invisibleList
    */
   public ArrayList<Object> getInvisibleList() {
@@ -283,7 +263,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the ArrayList.
-   * 
    * @param invisibleList the invisibleList to set
    */
   public void setInvisibleList(ArrayList<Object> invisibleList) {
@@ -292,7 +271,6 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the drawUnit the double.
    */
   public double getDrawUnit() {
@@ -301,11 +279,10 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 
   /**
    * Set the double to drawUnit.
-   * 
    * @param drawUnit the drawUnit to set
    */
   public void setDrawUnit(double drawUnit) {
     this.drawUnit = drawUnit;
   }
 
-} // End Of This Class
+}

@@ -35,22 +35,21 @@ import javax.swing.filechooser.FileFilter;
 /**
  * A convenience implementation of FileFilter that filters out all files except
  * for those type extensions that it knows about. This is based on
- * ExampleFileFilter of Sun Microsystems The Java Tutorial (see&nbsp; <a HREF=
+ * ExampleFileFilter of Sun Microsystems The Java Tutorial (see: <a HREF=
  * "http://java.sun.com/docs/books/tutorial/uiswing/components/filechooser.html">
  * http://java.sun.com/docs/books/tutorial/uiswing/components/filechooser.html
  * </a>). <br>
  * Extensions are of the type ".foo", which is typically found on Windows and
  * Unix boxes, but not on Macinthosh. Case is ignored. <br>
  * <br>
- * Example - create a new filter that filerts out all files but gif and jpg
+ * Example - create a new filter that filters out all files but gif and jpg
  * image files: <br>
  * 
  * <pre>
  * 
  *  
  *     JFileChooser chooser = new JFileChooser();
- *     ExampleFileFilter filter = new ExampleFileFilter(
- *                   new String{&quot;gif&quot;, &quot;jpg&quot;}, &quot;JPEG &amp; GIF Images&quot;)
+ *     ExampleFileFilter filter = new ExampleFileFilter(new String{"gif", "jpg"}, "JPEG & GIF Images")
  *     chooser.addChoosableFileFilter(filter);
  *     chooser.showOpenDialog(this);
  * 
@@ -84,7 +83,7 @@ public class ExtensionFileFilter extends FileFilter {
    * <br>
    * 
    * <pre>
-   * new ExampleFileFilter(&quot;jpg&quot;);
+   * new ExampleFileFilter("jpg");
    * </pre>
    * 
    * @see #addExtension
@@ -98,11 +97,10 @@ public class ExtensionFileFilter extends FileFilter {
    * Creates a file filter that accepts the given file type. Example: <br>
    * 
    * <pre>
-   * new ExampleFileFilter(&quot;jpg&quot;, &quot;JPEG Image Images&quot;);
+   * new ExampleFileFilter("jpg", "JPEG Image Images");
    * </pre>
    * 
-   * Note that the "." before the extension is not needed. If provided, it will
-   * be ignored.
+   * <p>Note that the "." before the extension is not needed. If provided, it will be ignored.
    * 
    * @see #addExtension
    * @param extension The desired extension String.
@@ -122,11 +120,10 @@ public class ExtensionFileFilter extends FileFilter {
    * Creates a file filter from the given string array. Example: <br>
    * 
    * <pre>
-   *   new ExampleFileFilter(String {&quot;gif&quot;, &quot;jpg&quot;});
+   *   new ExampleFileFilter(String {"gif", "jpg"});
    * </Pre>
    * 
-   * Note that the &quot;.&quot; before the extension is not needed adn will be
-   * ignored.
+   * <p>Note that the "." before the extension is not needed and will be ignored.
    * 
    * @see #addExtension
    * @param filters An array of String extensions.
@@ -140,10 +137,10 @@ public class ExtensionFileFilter extends FileFilter {
    * <br>
    * 
    * <pre>
-   *   new ExampleFileFilter(String {&quot;gif&quot;, &quot;jpg&quot;}, &quot;Gif and JPG Images&quot;);
+   *   new ExampleFileFilter(String {"gif", "jpg"}, "Gif and JPG Images");
    * </pre>
    * 
-   * Note that the "." before the extension is not needed and will be ignored.
+   * <p>Note that the "." before the extension is not needed and will be ignored.
    * 
    * @see #addExtension
    * @param filters An array of String extensions.
@@ -201,11 +198,11 @@ public class ExtensionFileFilter extends FileFilter {
    * 
    * <pre>
    * ExampleFileFilter filter = new ExampleFileFilter();
-   * filter.addExtension(&quot;jpg&quot;);
-   * filter.addExtension(&quot;tif&quot;);
+   * filter.addExtension("jpg");
+   * filter.addExtension("tif");
    * </pre>
    * 
-   * Note that the "." before the extension is not needed and will be ignored.
+   * <p>Note that the "." before the extension is not needed and will be ignored.
    * 
    * @param extension An String of the desired extension.
    */
@@ -246,7 +243,7 @@ public class ExtensionFileFilter extends FileFilter {
    * Sets the human readable description of this filter. For example: <br>
    * 
    * <pre>
-   * filter.setDescription(&quot;Gif and JPG Images&quot;);
+   * filter.setDescription("Gif and JPG Images");
    * </pre>
    * 
    * @see #setDescription
@@ -261,7 +258,7 @@ public class ExtensionFileFilter extends FileFilter {
 
   /**
    * Determines whether the extension list (.jpg, .gif, etc) should show up in
-   * the human readable description. Only relevent if a description was provided
+   * the human readable description. Only relevant if a description was provided
    * in the constructor or using setDescription();
    * 
    * @see #getDescription
@@ -276,7 +273,7 @@ public class ExtensionFileFilter extends FileFilter {
 
   /**
    * Returns whether the extension list (.jpg, .gif, etc) should show up in the
-   * human readable description. Only relevent if a description was provided in
+   * human readable description. Only relevant if a description was provided in
    * the constructor or using setDescription();
    * 
    * @see #getDescription

@@ -38,12 +38,13 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.LoadCaseIncDialog;
  */
 public class LoadCaseCommand implements Command {
 
-  private /* General */InternalInterfaceAttributes intFrame;
+  private InternalInterfaceAttributes intFrame;
 
   /**
+   * Constructor.
    * @param parent The parent InternalInterface
    */
-  public LoadCaseCommand(/* General */InternalInterfaceAttributes parent) {
+  public LoadCaseCommand(InternalInterfaceAttributes parent) {
     this.intFrame = parent;
 
   }

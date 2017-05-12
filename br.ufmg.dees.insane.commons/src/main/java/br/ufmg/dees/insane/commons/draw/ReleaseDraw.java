@@ -43,6 +43,7 @@ import java.awt.Shape;
 import java.util.ArrayList;
 
 /**
+ * ReleaseDraw class.
  * @author Debora Cordeiro, Carlos Belem, Tulio Antunes
  * @since September 2009 Last Update: December 2012.
  */
@@ -55,16 +56,15 @@ public abstract class ReleaseDraw extends Draw {
   /**
    * Inner class DXI - initial node.
    */
-  public static class DXI extends ReleaseDraw {
+  public static class DxI extends ReleaseDraw {
 
     /**
      * Constructor.
-     * 
      * @param e edge
      * @param view view
      * @param represents represents
      */
-    public DXI(Edge e, IView view, Object represents) {
+    public DxI(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -92,36 +92,19 @@ public abstract class ReleaseDraw extends Draw {
 
         IPoint3d pLeft1 = new IPoint3d(x + (delta / 9.0), y, vo.getZ());
         IPoint3d pLeft2 = new IPoint3d(x + (delta / 9.0), y, vo.getZ() - delta / 3.0);
-        IPoint3d pCenter1 = new IPoint3d(x + (delta / 3.0), y, vo.getZ());
-        IPoint3d pCenter2 = new IPoint3d(x + (delta / 3.0), y, vo.getZ() - delta / 3.0);
-        IPoint3d pRight1 = new IPoint3d(x + (5.0 * delta / 9.0), y, vo.getZ());
-        IPoint3d pRight2 = new IPoint3d(x + (5.0 * delta / 9.0), y, vo.getZ() - delta / 3.0);
-
         plistLeft1.add(this.toGlobalI(pLeft1, false));
         plistLeft2.add(this.toGlobalI(pLeft2, false));
+
+        IPoint3d pCenter1 = new IPoint3d(x + (delta / 3.0), y, vo.getZ());
+        IPoint3d pCenter2 = new IPoint3d(x + (delta / 3.0), y, vo.getZ() - delta / 3.0);
         plistCenter1.add(this.toGlobalI(pCenter1, false));
         plistCenter2.add(this.toGlobalI(pCenter2, false));
+
+        IPoint3d pRight1 = new IPoint3d(x + (5.0 * delta / 9.0), y, vo.getZ());
+        IPoint3d pRight2 = new IPoint3d(x + (5.0 * delta / 9.0), y, vo.getZ() - delta / 3.0);
         plistRight1.add(this.toGlobalI(pRight1, false));
         plistRight2.add(this.toGlobalI(pRight2, false));
       }
-
-      IPoint3d p0 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() + (delta / 9.0), vo.getZ()), false);
-      IPoint3d p1 = this.toGlobalI(new IPoint3d(vo.getX() + (2.0 * delta / 3.0), vo.getY() + (delta / 9.0), vo.getZ()),
-          false);
-
-      IPoint3d p4 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() + (delta / 9.0) + (delta / 20.0), vo.getZ()),
-          false);
-      IPoint3d p5 = this.toGlobalI(
-          new IPoint3d(vo.getX() + (2.0 * delta / 3.0), vo.getY() + (delta / 9.0) + (delta / 20.0), vo.getZ()), false);
-
-      IPoint3d p8 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - (delta / 9.0), vo.getZ()), false);
-      IPoint3d p9 = this.toGlobalI(new IPoint3d(vo.getX() + (2.0 * delta / 3.0), vo.getY() - (delta / 9.0), vo.getZ()),
-          false);
-
-      IPoint3d p12 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - (delta / 9.0) - (delta / 20.0), vo.getZ()),
-          false);
-      IPoint3d p13 = this.toGlobalI(
-          new IPoint3d(vo.getX() + (2.0 * delta / 3.0), vo.getY() - (delta / 9.0) - (delta / 20.0), vo.getZ()), false);
 
       // drawing
       Color color1 = new Color(10, 50, 200);
@@ -140,6 +123,11 @@ public abstract class ReleaseDraw extends Draw {
       gl.glPolygonOffset(0.5f, 0.5f);
 
       // side 1
+      IPoint3d p8 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - (delta / 9.0), vo.getZ()), false);
+      IPoint3d p9 = this.toGlobalI(new IPoint3d(vo.getX() + (2.0 * delta / 3.0), vo.getY() - (delta / 9.0), vo.getZ()), false);
+      IPoint3d p12 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - (delta / 9.0) - (delta / 20.0), vo.getZ()), false);
+      IPoint3d p13 = this.toGlobalI(new IPoint3d(vo.getX() + (2.0 * delta / 3.0), vo.getY() - (delta / 9.0) - (delta / 20.0), vo.getZ()), false);
+
       gl.glBegin(GL2.GL_POLYGON);
       gl.glColor4f(colors1[0] + 0.25f, colors1[1] + 0.25f, colors1[2], 1.0f);
       gl.glVertex3d(p8.getX(), p8.getY(), p8.getZ());
@@ -186,6 +174,11 @@ public abstract class ReleaseDraw extends Draw {
       gl.glFlush();
 
       // side 1
+      IPoint3d p0 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() + (delta / 9.0), vo.getZ()), false);
+      IPoint3d p1 = this.toGlobalI(new IPoint3d(vo.getX() + (2.0 * delta / 3.0), vo.getY() + (delta / 9.0), vo.getZ()), false);
+      IPoint3d p4 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() + (delta / 9.0) + (delta / 20.0), vo.getZ()), false);
+      IPoint3d p5 = this.toGlobalI(new IPoint3d(vo.getX() + (2.0 * delta / 3.0), vo.getY() + (delta / 9.0) + (delta / 20.0), vo.getZ()), false);
+
       gl.glBegin(GL2.GL_POLYGON);
       gl.glColor4f(colors1[0] + 0.25f, colors1[1] + 0.25f, colors1[2], 1.0f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -212,16 +205,15 @@ public abstract class ReleaseDraw extends Draw {
   /**
    * Inner class DXF - final node.
    */
-  public static class DXF extends ReleaseDraw {
+  public static class DxF extends ReleaseDraw {
 
     /**
      * Constructor.
-     * 
      * @param e edge
      * @param view view
      * @param represents represents
      */
-    public DXF(Edge e, IView view, Object represents) {
+    public DxF(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -249,36 +241,19 @@ public abstract class ReleaseDraw extends Draw {
 
         IPoint3d pLeft1 = new IPoint3d(x - (delta / 9.0), y, vo.getZ());
         IPoint3d pLeft2 = new IPoint3d(x - (delta / 9.0), y, vo.getZ());
-        IPoint3d pCenter1 = new IPoint3d(x - (delta / 3.0), y, vo.getZ());
-        IPoint3d pCenter2 = new IPoint3d(x - (delta / 3.0), y, vo.getZ());
-        IPoint3d pRight1 = new IPoint3d(x - (5.0 * delta / 9.0), y, vo.getZ());
-        IPoint3d pRight2 = new IPoint3d(x - (5.0 * delta / 9.0), y, vo.getZ());
-
         plistLeft1.add(this.toGlobalF(pLeft1, false));
         plistLeft2.add(this.toGlobalF(pLeft2, false));
+        
+        IPoint3d pCenter1 = new IPoint3d(x - (delta / 3.0), y, vo.getZ());
+        IPoint3d pCenter2 = new IPoint3d(x - (delta / 3.0), y, vo.getZ());
         plistCenter1.add(this.toGlobalF(pCenter1, false));
         plistCenter2.add(this.toGlobalF(pCenter2, false));
+
+        IPoint3d pRight1 = new IPoint3d(x - (5.0 * delta / 9.0), y, vo.getZ());
+        IPoint3d pRight2 = new IPoint3d(x - (5.0 * delta / 9.0), y, vo.getZ());
         plistRight1.add(this.toGlobalF(pRight1, false));
         plistRight2.add(this.toGlobalF(pRight2, false));
       }
-
-      IPoint3d p0 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() + (delta / 9.0), vo.getZ()), false);
-      IPoint3d p1 = this.toGlobalF(new IPoint3d(vo.getX() - (2.0 * delta / 3.0), vo.getY() + (delta / 9.0), vo.getZ()),
-          false);
-
-      IPoint3d p4 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() + (delta / 9.0) + (delta / 20.0), vo.getZ()),
-          false);
-      IPoint3d p5 = this.toGlobalF(
-          new IPoint3d(vo.getX() - (2.0 * delta / 3.0), vo.getY() + (delta / 9.0) + (delta / 20.0), vo.getZ()), false);
-
-      IPoint3d p8 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - (delta / 9.0), vo.getZ()), false);
-      IPoint3d p9 = this.toGlobalF(new IPoint3d(vo.getX() - (2.0 * delta / 3.0), vo.getY() - (delta / 9.0), vo.getZ()),
-          false);
-
-      IPoint3d p12 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - (delta / 9.0) - (delta / 20.0), vo.getZ()),
-          false);
-      IPoint3d p13 = this.toGlobalF(
-          new IPoint3d(vo.getX() - (2.0 * delta / 3.0), vo.getY() - (delta / 9.0) - (delta / 20.0), vo.getZ()), false);
 
       // drawing
       Color color1 = new Color(10, 50, 200);
@@ -297,6 +272,11 @@ public abstract class ReleaseDraw extends Draw {
       gl.glPolygonOffset(0.5f, 0.5f);
 
       // side 1
+      IPoint3d p8 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - (delta / 9.0), vo.getZ()), false);
+      IPoint3d p9 = this.toGlobalF(new IPoint3d(vo.getX() - (2.0 * delta / 3.0), vo.getY() - (delta / 9.0), vo.getZ()), false);
+      IPoint3d p12 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - (delta / 9.0) - (delta / 20.0), vo.getZ()), false);
+      IPoint3d p13 = this.toGlobalF(new IPoint3d(vo.getX() - (2.0 * delta / 3.0), vo.getY() - (delta / 9.0) - (delta / 20.0), vo.getZ()), false);
+
       gl.glBegin(GL2.GL_POLYGON);
       gl.glColor4f(colors1[0] + 0.25f, colors1[1] + 0.25f, colors1[2], 1.0f);
       gl.glVertex3d(p8.getX(), p8.getY(), p8.getZ());
@@ -343,6 +323,11 @@ public abstract class ReleaseDraw extends Draw {
       gl.glFlush();
 
       // side 1
+      IPoint3d p0 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() + (delta / 9.0), vo.getZ()), false);
+      IPoint3d p1 = this.toGlobalF(new IPoint3d(vo.getX() - (2.0 * delta / 3.0), vo.getY() + (delta / 9.0), vo.getZ()), false);
+      IPoint3d p4 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() + (delta / 9.0) + (delta / 20.0), vo.getZ()), false);
+      IPoint3d p5 = this.toGlobalF(new IPoint3d(vo.getX() - (2.0 * delta / 3.0), vo.getY() + (delta / 9.0) + (delta / 20.0), vo.getZ()), false);
+
       gl.glBegin(GL2.GL_POLYGON);
       gl.glColor4f(colors1[0] + 0.25f, colors1[1] + 0.25f, colors1[2], 1.0f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -369,16 +354,15 @@ public abstract class ReleaseDraw extends Draw {
   /**
    * Inner class DYI - initial node.
    */
-  public static class DYI extends ReleaseDraw {
+  public static class DyI extends ReleaseDraw {
 
     /**
      * Constructor.
-     * 
      * @param e edge
      * @param view view
      * @param represents represents
      */
-    public DYI(Edge e, IView view, Object represents) {
+    public DyI(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -404,38 +388,21 @@ public abstract class ReleaseDraw extends Draw {
         double x = (delta / 9.0) * Math.cos(i) + vo.getX();
         double y = (delta / 9.0) * Math.sin(i) + vo.getY();
 
-        IPoint3d pUp1 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), y + (2.0 * delta / 9.0),
-            vo.getZ() + delta / 3.0);
+        IPoint3d pUp1 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), y + (2.0 * delta / 9.0), vo.getZ() + delta / 3.0);
         IPoint3d pUp2 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), y + (2.0 * delta / 9.0), vo.getZ());
-        IPoint3d pCenter1 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), y, vo.getZ());
-        IPoint3d pCenter2 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), y, vo.getZ() - delta / 3.0);
-        IPoint3d pDown1 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), y - (2.0 * delta / 9.0), vo.getZ());
-        IPoint3d pDown2 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), y - (2.0 * delta / 9.0),
-            vo.getZ() - delta / 3.0);
-
         plistUp1.add(this.toGlobalI(pUp1, false));
         plistUp2.add(this.toGlobalI(pUp2, false));
+
+        IPoint3d pCenter1 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), y, vo.getZ());
+        IPoint3d pCenter2 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), y, vo.getZ() - delta / 3.0);
         plistCenter1.add(this.toGlobalI(pCenter1, false));
         plistCenter2.add(this.toGlobalI(pCenter2, false));
+
+        IPoint3d pDown1 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), y - (2.0 * delta / 9.0), vo.getZ());
+        IPoint3d pDown2 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), y - (2.0 * delta / 9.0), vo.getZ() - delta / 3.0);
         plistDown1.add(this.toGlobalI(pDown1, false));
         plistDown2.add(this.toGlobalI(pDown2, false));
       }
-
-      IPoint3d p0 = this.toGlobalI(
-          new IPoint3d(vo.getX() + (2.0 * delta / 9.0) + delta / 20.0, vo.getY() + delta / 3.0, vo.getZ()), false);
-      IPoint3d p1 = this.toGlobalI(
-          new IPoint3d(vo.getX() + (2.0 * delta / 9.0) + delta / 20.0, vo.getY() - delta / 3.0, vo.getZ()), false);
-
-      IPoint3d p4 = this.toGlobalI(
-          new IPoint3d(vo.getX() + (2.0 * delta / 9.0) + delta / 10.0, vo.getY() + delta / 3.0, vo.getZ()), false);
-      IPoint3d p5 = this.toGlobalI(
-          new IPoint3d(vo.getX() + (2.0 * delta / 9.0) + delta / 10.0, vo.getY() - delta / 3.0, vo.getZ()), false);
-
-      IPoint3d p8 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() + delta / 3.0, vo.getZ()), false);
-      IPoint3d p9 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ()), false);
-
-      IPoint3d p12 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 20.0, vo.getY() + delta / 3.0, vo.getZ()), false);
-      IPoint3d p13 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 20.0, vo.getY() - delta / 3.0, vo.getZ()), false);
 
       // drawing
       Color color1 = new Color(180, 15, 15);
@@ -454,6 +421,11 @@ public abstract class ReleaseDraw extends Draw {
       gl.glPolygonOffset(0.5f, 0.5f);
 
       // side 1
+      IPoint3d p8 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() + delta / 3.0, vo.getZ()), false);
+      IPoint3d p9 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ()), false);
+      IPoint3d p12 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 20.0, vo.getY() + delta / 3.0, vo.getZ()), false);
+      IPoint3d p13 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 20.0, vo.getY() - delta / 3.0, vo.getZ()), false);
+
       gl.glBegin(GL2.GL_POLYGON);
       gl.glColor4f(colors1[0] + 0.25f, colors1[1] + 0.25f, colors1[2], 1.0f);
       gl.glVertex3d(p8.getX(), p8.getY(), p8.getZ());
@@ -500,6 +472,11 @@ public abstract class ReleaseDraw extends Draw {
       gl.glFlush();
 
       // side 1
+      IPoint3d p0 = this.toGlobalI(new IPoint3d(vo.getX() + (2.0 * delta / 9.0) + delta / 20.0, vo.getY() + delta / 3.0, vo.getZ()), false);
+      IPoint3d p1 = this.toGlobalI(new IPoint3d(vo.getX() + (2.0 * delta / 9.0) + delta / 20.0, vo.getY() - delta / 3.0, vo.getZ()), false);
+      IPoint3d p4 = this.toGlobalI(new IPoint3d(vo.getX() + (2.0 * delta / 9.0) + delta / 10.0, vo.getY() + delta / 3.0, vo.getZ()), false);
+      IPoint3d p5 = this.toGlobalI(new IPoint3d(vo.getX() + (2.0 * delta / 9.0) + delta / 10.0, vo.getY() - delta / 3.0, vo.getZ()), false);
+
       gl.glBegin(GL2.GL_POLYGON);
       gl.glColor4f(colors1[0] + 0.25f, colors1[1] + 0.25f, colors1[2], 1.0f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -526,16 +503,15 @@ public abstract class ReleaseDraw extends Draw {
   /**
    * Inner class DYF - final node.
    */
-  public static class DYF extends ReleaseDraw {
+  public static class DyF extends ReleaseDraw {
 
     /**
      * Constructor.
-     * 
      * @param e edge
      * @param view view
      * @param represents represents
      */
-    public DYF(Edge e, IView view, Object represents) {
+    public DyF(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -561,38 +537,21 @@ public abstract class ReleaseDraw extends Draw {
         double x = (delta / 9.0) * Math.cos(i) + vo.getX();
         double y = (delta / 9.0) * Math.sin(i) + vo.getY();
 
-        IPoint3d pUp1 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), y + (2.0 * delta / 9.0),
-            vo.getZ() + delta / 3.0);
+        IPoint3d pUp1 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), y + (2.0 * delta / 9.0), vo.getZ() + delta / 3.0);
         IPoint3d pUp2 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), y + (2.0 * delta / 9.0), vo.getZ());
-        IPoint3d pCenter1 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), y, vo.getZ());
-        IPoint3d pCenter2 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), y, vo.getZ() - delta / 3.0);
-        IPoint3d pDown1 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), y - (2.0 * delta / 9.0), vo.getZ());
-        IPoint3d pDown2 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), y - (2.0 * delta / 9.0),
-            vo.getZ() - delta / 3.0);
-
         plistUp1.add(this.toGlobalF(pUp1, false));
         plistUp2.add(this.toGlobalF(pUp2, false));
+
+        IPoint3d pCenter1 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), y, vo.getZ());
+        IPoint3d pCenter2 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), y, vo.getZ() - delta / 3.0);
         plistCenter1.add(this.toGlobalF(pCenter1, false));
         plistCenter2.add(this.toGlobalF(pCenter2, false));
+
+        IPoint3d pDown1 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), y - (2.0 * delta / 9.0), vo.getZ());
+        IPoint3d pDown2 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), y - (2.0 * delta / 9.0), vo.getZ() - delta / 3.0);
         plistDown1.add(this.toGlobalF(pDown1, false));
         plistDown2.add(this.toGlobalF(pDown2, false));
       }
-
-      IPoint3d p0 = this.toGlobalF(
-          new IPoint3d(vo.getX() - (2.0 * delta / 9.0) - delta / 20.0, vo.getY() + delta / 3.0, vo.getZ()), false);
-      IPoint3d p1 = this.toGlobalF(
-          new IPoint3d(vo.getX() - (2.0 * delta / 9.0) - delta / 20.0, vo.getY() - delta / 3.0, vo.getZ()), false);
-
-      IPoint3d p4 = this.toGlobalF(
-          new IPoint3d(vo.getX() - (2.0 * delta / 9.0) - delta / 10.0, vo.getY() + delta / 3.0, vo.getZ()), false);
-      IPoint3d p5 = this.toGlobalF(
-          new IPoint3d(vo.getX() - (2.0 * delta / 9.0) - delta / 10.0, vo.getY() - delta / 3.0, vo.getZ()), false);
-
-      IPoint3d p8 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() + delta / 3.0, vo.getZ()), false);
-      IPoint3d p9 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ()), false);
-
-      IPoint3d p12 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 20.0, vo.getY() + delta / 3.0, vo.getZ()), false);
-      IPoint3d p13 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 20.0, vo.getY() - delta / 3.0, vo.getZ()), false);
 
       // drawing
       Color color1 = new Color(180, 15, 15);
@@ -611,6 +570,11 @@ public abstract class ReleaseDraw extends Draw {
       gl.glLineWidth(1.0f);
 
       // side 1
+      IPoint3d p8 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() + delta / 3.0, vo.getZ()), false);
+      IPoint3d p9 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ()), false);
+      IPoint3d p12 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 20.0, vo.getY() + delta / 3.0, vo.getZ()), false);
+      IPoint3d p13 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 20.0, vo.getY() - delta / 3.0, vo.getZ()), false);
+
       gl.glBegin(GL2.GL_POLYGON);
       gl.glColor4f(colors1[0] + 0.25f, colors1[1] + 0.25f, colors1[2], 1.0f);
       gl.glVertex3d(p8.getX(), p8.getY(), p8.getZ());
@@ -656,7 +620,12 @@ public abstract class ReleaseDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
-      // side 1
+      // side 1      
+      IPoint3d p0 = this.toGlobalF(new IPoint3d(vo.getX() - (2.0 * delta / 9.0) - delta / 20.0, vo.getY() + delta / 3.0, vo.getZ()), false);
+      IPoint3d p1 = this.toGlobalF(new IPoint3d(vo.getX() - (2.0 * delta / 9.0) - delta / 20.0, vo.getY() - delta / 3.0, vo.getZ()), false);
+      IPoint3d p4 = this.toGlobalF(new IPoint3d(vo.getX() - (2.0 * delta / 9.0) - delta / 10.0, vo.getY() + delta / 3.0, vo.getZ()), false);
+      IPoint3d p5 = this.toGlobalF(new IPoint3d(vo.getX() - (2.0 * delta / 9.0) - delta / 10.0, vo.getY() - delta / 3.0, vo.getZ()), false);
+
       gl.glBegin(GL2.GL_POLYGON);
       gl.glColor4f(colors1[0] + 0.25f, colors1[1] + 0.25f, colors1[2], 1.0f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -683,16 +652,15 @@ public abstract class ReleaseDraw extends Draw {
   /**
    * Inner class DZI - initial node.
    */
-  public static class DZI extends ReleaseDraw {
+  public static class DzI extends ReleaseDraw {
 
     /**
      * Constructor.
-     * 
      * @param e edge
      * @param view view
      * @param represents represents
      */
-    public DZI(Edge e, IView view, Object represents) {
+    public DzI(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -719,37 +687,20 @@ public abstract class ReleaseDraw extends Draw {
         double z = (delta / 9.0) * Math.sin(i) + vo.getZ();
 
         IPoint3d pFront1 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), vo.getY(), z + (2.0 * delta / 9.0));
-        IPoint3d pFront2 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), vo.getY() - (delta / 3.0),
-            z + (2.0 * delta / 9.0));
-        IPoint3d pCenter1 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), vo.getY(), z);
-        IPoint3d pCenter2 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), vo.getY() - (delta / 3.0), z);
-        IPoint3d pBack1 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), vo.getY(), z - (2.0 * delta / 9.0));
-        IPoint3d pBack2 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), vo.getY() - (delta / 3.0),
-            z - (2.0 * delta / 9.0));
-
+        IPoint3d pFront2 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), vo.getY() - (delta / 3.0), z + (2.0 * delta / 9.0));
         plistFront1.add(this.toGlobalI(pFront1, false));
         plistFront2.add(this.toGlobalI(pFront2, false));
+
+        IPoint3d pCenter1 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), vo.getY(), z);
+        IPoint3d pCenter2 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), vo.getY() - (delta / 3.0), z);
         plistCenter1.add(this.toGlobalI(pCenter1, false));
         plistCenter2.add(this.toGlobalI(pCenter2, false));
+
+        IPoint3d pBack1 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), vo.getY(), z - (2.0 * delta / 9.0));
+        IPoint3d pBack2 = new IPoint3d(x + (delta / 9.0) + (delta / 20.0), vo.getY() - (delta / 3.0), z - (2.0 * delta / 9.0));
         plistBack1.add(this.toGlobalI(pBack1, false));
         plistBack2.add(this.toGlobalI(pBack2, false));
       }
-
-      IPoint3d p1 = this.toGlobalI(
-          new IPoint3d(vo.getX() + (2.0 * delta / 9.0) + delta / 20.0, vo.getY(), vo.getZ() + delta / 3.0), false);
-      IPoint3d p2 = this.toGlobalI(
-          new IPoint3d(vo.getX() + (2.0 * delta / 9.0) + delta / 20.0, vo.getY(), vo.getZ() - delta / 3.0), false);
-
-      IPoint3d p5 = this.toGlobalI(
-          new IPoint3d(vo.getX() + (2.0 * delta / 9.0) + delta / 10.0, vo.getY(), vo.getZ() + delta / 3.0), false);
-      IPoint3d p6 = this.toGlobalI(
-          new IPoint3d(vo.getX() + (2.0 * delta / 9.0) + delta / 10.0, vo.getY(), vo.getZ() - delta / 3.0), false);
-
-      IPoint3d p9 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ() + delta / 3.0), false);
-      IPoint3d p10 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ() - delta / 3.0), false);
-
-      IPoint3d p13 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 20.0, vo.getY(), vo.getZ() + delta / 3.0), false);
-      IPoint3d p14 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 20.0, vo.getY(), vo.getZ() - delta / 3.0), false);
 
       // drawing
       Color color1 = new Color(15, 180, 10);
@@ -768,6 +719,11 @@ public abstract class ReleaseDraw extends Draw {
       gl.glPolygonOffset(0.5f, 0.5f);
 
       // side 2
+      IPoint3d p9 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ() + delta / 3.0), false);
+      IPoint3d p10 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ() - delta / 3.0), false);
+      IPoint3d p13 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 20.0, vo.getY(), vo.getZ() + delta / 3.0), false);
+      IPoint3d p14 = this.toGlobalI(new IPoint3d(vo.getX() + delta / 20.0, vo.getY(), vo.getZ() - delta / 3.0), false);
+
       gl.glBegin(GL2.GL_POLYGON);
       gl.glColor4f(colors1[0] + 0.25f, colors1[1] + 0.25f, colors1[2], 1.0f);
       gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
@@ -814,6 +770,11 @@ public abstract class ReleaseDraw extends Draw {
       gl.glFlush();
 
       // side 2
+      IPoint3d p1 = this.toGlobalI(new IPoint3d(vo.getX() + (2.0 * delta / 9.0) + delta / 20.0, vo.getY(), vo.getZ() + delta / 3.0), false);
+      IPoint3d p2 = this.toGlobalI(new IPoint3d(vo.getX() + (2.0 * delta / 9.0) + delta / 20.0, vo.getY(), vo.getZ() - delta / 3.0), false);
+      IPoint3d p5 = this.toGlobalI(new IPoint3d(vo.getX() + (2.0 * delta / 9.0) + delta / 10.0, vo.getY(), vo.getZ() + delta / 3.0), false);
+      IPoint3d p6 = this.toGlobalI(new IPoint3d(vo.getX() + (2.0 * delta / 9.0) + delta / 10.0, vo.getY(), vo.getZ() - delta / 3.0), false);
+
       gl.glBegin(GL2.GL_POLYGON);
       gl.glColor4f(colors1[0] + 0.25f, colors1[1] + 0.25f, colors1[2], 1.0f);
       gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
@@ -840,16 +801,15 @@ public abstract class ReleaseDraw extends Draw {
   /**
    * Inner class DZF - final node.
    */
-  public static class DZF extends ReleaseDraw {
+  public static class DzF extends ReleaseDraw {
 
     /**
      * Constructor.
-     * 
      * @param e edge
      * @param view view
      * @param represents represents
      */
-    public DZF(Edge e, IView view, Object represents) {
+    public DzF(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -876,37 +836,20 @@ public abstract class ReleaseDraw extends Draw {
         double z = (delta / 9.0) * Math.sin(i) + vo.getZ();
 
         IPoint3d pFront1 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), vo.getY(), z + (2.0 * delta / 9.0));
-        IPoint3d pFront2 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), vo.getY() - (delta / 3.0),
-            z + (2.0 * delta / 9.0));
-        IPoint3d pCenter1 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), vo.getY(), z);
-        IPoint3d pCenter2 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), vo.getY() - (delta / 3.0), z);
-        IPoint3d pBack1 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), vo.getY(), z - (2.0 * delta / 9.0));
-        IPoint3d pBack2 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), vo.getY() - (delta / 3.0),
-            z - (2.0 * delta / 9.0));
-
+        IPoint3d pFront2 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), vo.getY() - (delta / 3.0), z + (2.0 * delta / 9.0));
         plistFront1.add(this.toGlobalF(pFront1, false));
         plistFront2.add(this.toGlobalF(pFront2, false));
+
+        IPoint3d pCenter1 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), vo.getY(), z);
+        IPoint3d pCenter2 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), vo.getY() - (delta / 3.0), z);
         plistCenter1.add(this.toGlobalF(pCenter1, false));
         plistCenter2.add(this.toGlobalF(pCenter2, false));
+
+        IPoint3d pBack1 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), vo.getY(), z - (2.0 * delta / 9.0));
+        IPoint3d pBack2 = new IPoint3d(x - (delta / 9.0) - (delta / 20.0), vo.getY() - (delta / 3.0), z - (2.0 * delta / 9.0));
         plistBack1.add(this.toGlobalF(pBack1, false));
         plistBack2.add(this.toGlobalF(pBack2, false));
       }
-
-      IPoint3d p1 = this.toGlobalF(
-          new IPoint3d(vo.getX() - (2.0 * delta / 9.0) - delta / 20.0, vo.getY(), vo.getZ() + delta / 3.0), false);
-      IPoint3d p2 = this.toGlobalF(
-          new IPoint3d(vo.getX() - (2.0 * delta / 9.0) - delta / 20.0, vo.getY(), vo.getZ() - delta / 3.0), false);
-
-      IPoint3d p5 = this.toGlobalF(
-          new IPoint3d(vo.getX() - (2.0 * delta / 9.0) - delta / 10.0, vo.getY(), vo.getZ() + delta / 3.0), false);
-      IPoint3d p6 = this.toGlobalF(
-          new IPoint3d(vo.getX() - (2.0 * delta / 9.0) - delta / 10.0, vo.getY(), vo.getZ() - delta / 3.0), false);
-
-      IPoint3d p9 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ() + delta / 3.0), false);
-      IPoint3d p10 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ() - delta / 3.0), false);
-
-      IPoint3d p13 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 20.0, vo.getY(), vo.getZ() + delta / 3.0), false);
-      IPoint3d p14 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 20.0, vo.getY(), vo.getZ() - delta / 3.0), false);
 
       // drawing
       Color color1 = new Color(15, 180, 15);
@@ -925,6 +868,11 @@ public abstract class ReleaseDraw extends Draw {
       gl.glPolygonOffset(0.5f, 0.5f);
 
       // side 2
+      IPoint3d p9 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ() + delta / 3.0), false);
+      IPoint3d p10 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ() - delta / 3.0), false);
+      IPoint3d p13 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 20.0, vo.getY(), vo.getZ() + delta / 3.0), false);
+      IPoint3d p14 = this.toGlobalF(new IPoint3d(vo.getX() - delta / 20.0, vo.getY(), vo.getZ() - delta / 3.0), false);
+
       gl.glBegin(GL2.GL_POLYGON);
       gl.glColor4f(colors1[0] + 0.25f, colors1[1] + 0.25f, colors1[2], 1.0f);
       gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
@@ -971,6 +919,11 @@ public abstract class ReleaseDraw extends Draw {
       gl.glFlush();
 
       // side 2
+      IPoint3d p1 = this.toGlobalF(new IPoint3d(vo.getX() - (2.0 * delta / 9.0) - delta / 20.0, vo.getY(), vo.getZ() + delta / 3.0), false);
+      IPoint3d p2 = this.toGlobalF(new IPoint3d(vo.getX() - (2.0 * delta / 9.0) - delta / 20.0, vo.getY(), vo.getZ() - delta / 3.0), false);
+      IPoint3d p5 = this.toGlobalF(new IPoint3d(vo.getX() - (2.0 * delta / 9.0) - delta / 10.0, vo.getY(), vo.getZ() + delta / 3.0), false);
+      IPoint3d p6 = this.toGlobalF(new IPoint3d(vo.getX() - (2.0 * delta / 9.0) - delta / 10.0, vo.getY(), vo.getZ() - delta / 3.0), false);
+
       gl.glBegin(GL2.GL_POLYGON);
       gl.glColor4f(colors1[0] + 0.25f, colors1[1] + 0.25f, colors1[2], 1.0f);
       gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
@@ -997,16 +950,15 @@ public abstract class ReleaseDraw extends Draw {
   /**
    * Inner class RX.
    */
-  public static class RXI extends ReleaseDraw {
+  public static class RxI extends ReleaseDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public RXI(Edge e, IView view, Object represents) {
+    public RxI(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -1072,16 +1024,15 @@ public abstract class ReleaseDraw extends Draw {
   /**
    * Inner class RX.
    */
-  public static class RXF extends ReleaseDraw {
+  public static class RxF extends ReleaseDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public RXF(Edge e, IView view, Object represents) {
+    public RxF(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -1145,15 +1096,14 @@ public abstract class ReleaseDraw extends Draw {
   /**
    * Inner class RY.
    */
-  public static class RYI extends ReleaseDraw {
+  public static class RyI extends ReleaseDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      */
-    public RYI(Edge e, IView view) {
+    public RyI(Edge e, IView view) {
       this.setE(e);
       this.setView(view);
 
@@ -1216,15 +1166,14 @@ public abstract class ReleaseDraw extends Draw {
   /**
    * Inner class RY.
    */
-  public static class RYF extends ReleaseDraw {
+  public static class RyF extends ReleaseDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      */
-    public RYF(Edge e, IView view) {
+    public RyF(Edge e, IView view) {
       this.setE(e);
       this.setView(view);
 
@@ -1285,16 +1234,15 @@ public abstract class ReleaseDraw extends Draw {
   /**
    * Inner class RZ.
    */
-  public static class RZI extends ReleaseDraw {
+  public static class RzI extends ReleaseDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public RZI(Edge e, IView view, Object represents) {
+    public RzI(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -1357,16 +1305,15 @@ public abstract class ReleaseDraw extends Draw {
   /**
    * Inner class RZ.
    */
-  public static class RZF extends ReleaseDraw {
+  public static class RzF extends ReleaseDraw {
 
     /**
      * Constructor.
-     * 
      * @param e e
      * @param view view
      * @param represents represents
      */
-    public RZF(Edge e, IView view, Object represents) {
+    public RzF(Edge e, IView view, Object represents) {
       this.setE(e);
       this.setView(view);
       this.setRepresents(represents);
@@ -1426,6 +1373,7 @@ public abstract class ReleaseDraw extends Draw {
   }
 
   /**
+   * Returns the e.
    * @return the e
    */
   public Edge getE() {
@@ -1433,6 +1381,7 @@ public abstract class ReleaseDraw extends Draw {
   }
 
   /**
+   * Sets the e.
    * @param e the e to set
    */
   public void setE(Edge e) {
@@ -1473,13 +1422,15 @@ public abstract class ReleaseDraw extends Draw {
   }
 
   /**
-   * @return the m
+   * Returns the m matrix.
+   * @return the m matrix
    */
   public IMatrix getM() {
     return m;
   }
 
   /**
+   * Sets the m matrix.
    * @param m the m to set
    */
   public void setM(IMatrix m) {
@@ -1487,6 +1438,7 @@ public abstract class ReleaseDraw extends Draw {
   }
 
   /**
+   * Returns the angles.
    * @return the angles
    */
   public double[] getAngles() {
@@ -1494,6 +1446,7 @@ public abstract class ReleaseDraw extends Draw {
   }
 
   /**
+   * Sets the angles.
    * @param angles the angles to set
    */
   public void setAngles(double[] angles) {
@@ -1502,7 +1455,6 @@ public abstract class ReleaseDraw extends Draw {
 
   /**
    * Transforms a point from local to global coordinate system.
-   * 
    * @param point A point in local coordinate system
    * @param r A boolean to an extra rotation
    * @return The point in global coordinate system.
@@ -1536,7 +1488,6 @@ public abstract class ReleaseDraw extends Draw {
 
   /**
    * Transforms a point from local to global coordinate system.
-   * 
    * @param point A point in local coordinate system
    * @param r A boolean to an extra rotation
    * @return The point in global coordinate system.

@@ -38,12 +38,13 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.LoadCombinationsDialog
  */
 public class LoadCombinationsCommand implements Command {
 
-  private /* General */InternalInterfaceAttributes intFrame;
+  private InternalInterfaceAttributes intFrame;
 
   /**
+   * Constructor.
    * @param parent The parent InternalInterface
    */
-  public LoadCombinationsCommand(/* General */InternalInterfaceAttributes parent) {
+  public LoadCombinationsCommand(InternalInterfaceAttributes parent) {
     this.intFrame = parent;
 
   }

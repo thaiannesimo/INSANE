@@ -50,8 +50,6 @@ import java.util.ArrayList;
 /** A class to represent a rectangular strip under traction. */
 public class FemRectangularStrip4 extends FemModelInstance {
 
-  // ----------------------------------------------
-
   private static double a = 1.0;
 
   private static double dE = 20000.0 * a;
@@ -82,13 +80,8 @@ public class FemRectangularStrip4 extends FemModelInstance {
 
   private static RectangularStripLoads load = RectangularStripLoads.UNIFORM_TRACTION_I;
 
-  // -----------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------
-
   @Override
-  public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh, Integer discretizationFactor) {
 
     // -----------------------------------------------------------------------------------
     // The essential boundary conditions should not be changed here.
@@ -116,6 +109,7 @@ public class FemRectangularStrip4 extends FemModelInstance {
     // Instantiating geometry edges:
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
+
     GeometryEdge eda = new GeometryLine("edgeDA", Mesh.BPV_TF, cd, ca, 
         nunFactorlessElementsL, Shapes.LINEAR);
     edgesGeometryI.add(eda);
@@ -179,41 +173,7 @@ public class FemRectangularStrip4 extends FemModelInstance {
   @Override
   public void setDifferentMaterial(Model model) {
 
-    // IPoint3d c = new IPoint3d(0.5 * length, 0.5 * height);
-    // double radius = 0.25 * height;
-    //
-    // ListIterator<Node> nodesList = model.getNodesList().listIterator();
-    // while (nodesList.hasNext()) {
-    //
-    // Node node = nodesList.next();
-    //
-    // if (node.getPoint().distance(c) < radius) {
-    //
-    // ArrayList<Element> ne = FemMesh.getNodeElements(model, node);
-    //
-    // for (Element e : ne) {
-    //
-    // if (model.getMaterialsList().get(1) != null) {
-    //
-    // PrescribedDegeneration dgn = new PrescribedDegeneration();
-    // dgn.setOriginalLabel("PrescribedDegeneration");
-    // dgn.setMaterial(model.getMaterialsList().get(1));
-    // e.getDegenerations().clear();
-    // e.addDegeneration(dgn);
-    //
-    // }
-    //
-    // }
-    //
-    // }
-    //
-    // }
-
   }
-
-  // -----------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------
 
   @Override
   public void setModelIdentification(Model model) {

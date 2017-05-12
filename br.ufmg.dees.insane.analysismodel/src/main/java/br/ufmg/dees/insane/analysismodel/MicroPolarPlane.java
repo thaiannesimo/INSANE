@@ -62,7 +62,7 @@ public abstract class MicroPolarPlane extends MicroPolar {
     b.setElement(1, 0, ((-1) * (a.getElement(0, 1))));
     b.setElement(1, 1, a.getElement(0, 0));
     b.transpose();
-    b.setScale(1.0 / a.determinantLU());
+    b.setScale(1.0 / a.determinantLu());
     return (b);
   }
 

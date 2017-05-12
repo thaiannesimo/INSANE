@@ -41,6 +41,7 @@ public class MakeCircularHoleKeyboardCommand implements Command {
   private InternalInterface parent;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
   public MakeCircularHoleKeyboardCommand(InternalInterface parent) {
@@ -48,9 +49,7 @@ public class MakeCircularHoleKeyboardCommand implements Command {
 
   }
 
-  /**
-   * 
-   */
+  @Override
   public void execute() {
     MakeCircularHoleDialog deg = new MakeCircularHoleDialog(parent, false);
     deg.setVisible(true);

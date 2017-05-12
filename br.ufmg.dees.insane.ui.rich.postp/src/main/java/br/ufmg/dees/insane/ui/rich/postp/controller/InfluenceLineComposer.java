@@ -207,7 +207,6 @@ public class InfluenceLineComposer implements Composable {
         LineDraw line = new LineDraw(vi.getCoords(), vf.getCoords(), this.view, solid);
         lineDraw.add(line);
 
-        Color color = influenceLineVisualizable.getColorsMap().get(key);
         DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) influenceLine[i].getPointsList(), vi.getCoords(),
             vf.getCoords(), this.view);
 
@@ -217,6 +216,7 @@ public class InfluenceLineComposer implements Composable {
         draw.getValues().add(pmin);
 
         draw.setWidth(influenceLineVisualizable.getWidth());
+        Color color = influenceLineVisualizable.getColorsMap().get(key);
         draw.setColor(color);
         draw.setLineOnOff(influenceLineVisualizable.isLineOn());
         draw.setFillOnOff(influenceLineVisualizable.isFillOn());
@@ -236,6 +236,7 @@ public class InfluenceLineComposer implements Composable {
   }
 
   /**
+   * getEffort method.
    * @param list pointsList
    * @param xs xs
    * @return dist
@@ -385,13 +386,14 @@ public class InfluenceLineComposer implements Composable {
       DiagramDraw fD = (DiagramDraw) diagramDraw.get(i);
       // Face f = (Face) fD.getRepresents();
 
-      ArrayList<IPoint3d> pointsList = fD.getPoints();
-      LinkedList<double[]> coordsList = new LinkedList<double[]>();
       double[] temp = new double[3];
       temp[0] = fD.getVi().getX();
       temp[1] = fD.getVi().getY();
       temp[2] = fD.getVi().getZ();
+      LinkedList<double[]> coordsList = new LinkedList<double[]>();
       coordsList.add(temp);
+      
+      ArrayList<IPoint3d> pointsList = fD.getPoints();
       for (int j = 0; j < pointsList.size(); j++) {
         IPoint3d p = fD.toGlobal(pointsList.get(j));
         temp = new double[3];

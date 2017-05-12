@@ -90,7 +90,7 @@ public class HeatTransferAxisymmetric extends HeatTransfer {
     b.setElement(1, 0, -1.0 * jac.getElement(0, 1));
     b.setElement(1, 1, jac.getElement(0, 0));
     b.transpose();
-    b.setScale(1.0 / jac.determinantLU());
+    b.setScale(1.0 / jac.determinantLu());
     return b;
   }
 

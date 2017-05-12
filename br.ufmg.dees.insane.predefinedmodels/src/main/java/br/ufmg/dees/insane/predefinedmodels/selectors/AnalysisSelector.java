@@ -37,15 +37,16 @@ import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
 
-/** */
+/**
+ * AnalysisSelector class.
+ */
 public abstract class AnalysisSelector {
 
   public static final String AUTO = "AUTO";
   public static final String STEADY_STATE = "SS";
   public static final String STATIC_EQUILIBRIUM_PATH = "SEP";
 
-  // Solver types (only for linear elastic analysis - still needs
-  // generalization):
+  // Solver types (only for linear elastic analysis - still needs generalization):
 
   public static final String CROUT = "CROUT";
   public static final String CHOLESKY = "CHOLESKY";
@@ -53,7 +54,8 @@ public abstract class AnalysisSelector {
   public static final String BABUSKA = "BABUSKA";
 
   /**
-   * @param currentNumberOfSteps An int.
+   * create method.
+   * @param currentNumberOfSteps An int
    * @return A Solution.
    */
   public static Solution create(int currentNumberOfSteps) {
@@ -76,7 +78,6 @@ public abstract class AnalysisSelector {
 
     if (Solver.getAnalysis().equals(STATIC_EQUILIBRIUM_PATH)) {
 
-      StaticEquilibriumPath solution = new StaticEquilibriumPath();
       StandardNewtonRaphsonBem step = new StandardNewtonRaphsonBem();
 
       step.setTolerance(Solver.getConvergenceTolerance());
@@ -98,6 +99,7 @@ public abstract class AnalysisSelector {
         step.setSolverAdapter(new BemSolverAdapter());
       }
 
+      StaticEquilibriumPath solution = new StaticEquilibriumPath();
       solution.setStep(step);
       solution.setNumMaxSteps(currentNumberOfSteps);
 
@@ -112,7 +114,6 @@ public abstract class AnalysisSelector {
 
   /**
    * Defines the solver type for evaluation of linear algebraic systems.
-   * 
    * @return An integer.
    */
   public static int selectSolver() {
@@ -159,7 +160,9 @@ public abstract class AnalysisSelector {
 
   }
 
-  /** */
+  /**
+   * Checks AnalysisType.
+   */
   public static void checkAnalysisType() {
 
     if (Solver.getAnalysis().equals(AnalysisSelector.AUTO)) {
@@ -209,7 +212,9 @@ public abstract class AnalysisSelector {
 
   }
 
-  /** */
+  /**
+   * Checks MethodType.
+   */
   public static void checkMethodType() {
 
     if (Solver.getMethod().equals(MethodSelector.AUTO)) {

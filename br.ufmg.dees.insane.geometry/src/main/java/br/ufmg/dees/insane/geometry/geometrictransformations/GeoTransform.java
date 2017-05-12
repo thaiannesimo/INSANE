@@ -38,9 +38,6 @@ import java.io.Serializable;
  */
 public abstract class GeoTransform implements Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   /**
@@ -50,4 +47,4 @@ public abstract class GeoTransform implements Serializable {
    */
   public abstract IMatrix getMatrix();
 
-} // end of this class
+}

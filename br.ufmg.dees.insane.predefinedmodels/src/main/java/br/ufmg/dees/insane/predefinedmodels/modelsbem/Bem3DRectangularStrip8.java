@@ -47,7 +47,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * Bem3DRectangularStrip8 class.
+ **/
 public class Bem3DRectangularStrip8 extends BemModelInstance {
 
   private static double w = 1000.0;
@@ -55,31 +57,22 @@ public class Bem3DRectangularStrip8 extends BemModelInstance {
   private static double dE = 1000.0;
   private static double dNu = 0.2;
 
-  // ----------------------------------------------
-
   private static Double lengthx = 10.0 * w;
   private static Double lengthy = 10.0 * w;
   private static Double lengthz = 1.0 * w;
 
   private static Double q = 1000.0;
 
-  // ----------------------------------------------
-
   private static boolean xyzFixed = false;
-
-  // ----------------------------------------------
 
   private static int nunFactorlessElementsX = 5;
   private static int nunFactorlessElementsY = 5;
   private static int nunFactorlessElementsZ = 1;
 
-  // ----------------------------------------------
-
   @Override
   public void setModelIdentification(BemModel model) {
 
-    model.setLabel(
-        model.getLabel() + "_" + "x" + lengthx.intValue() + "y" + lengthy.intValue() + "z" + lengthz.intValue());
+    model.setLabel(model.getLabel() + "_" + "x" + lengthx.intValue() + "y" + lengthy.intValue() + "z" + lengthz.intValue());
 
     setFactorLessCode("" + nunFactorlessElementsX + nunFactorlessElementsY + nunFactorlessElementsZ);
 
@@ -117,14 +110,11 @@ public class Bem3DRectangularStrip8 extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     // ------------------------------------
 
     ArrayList<GeometryCorner> cornersGeometry = new ArrayList<GeometryCorner>();
-    ArrayList<GeometryEdge> edgesGeometry = new ArrayList<GeometryEdge>();
-    ArrayList<GeometrySurface> surfaceGeometry = new ArrayList<GeometrySurface>();
 
     GeometryCorner fp1 = new GeometryCorner("fp1", Mesh.BPV_TTF, new IPoint3d(0.0, 0.0, 0.5 * +lengthz));
     GeometryCorner bp1 = new GeometryCorner("bp1", Mesh.BPV_TTT, new IPoint3d(0.0, 0.0, 0.5 * -lengthz));
@@ -160,6 +150,7 @@ public class Bem3DRectangularStrip8 extends BemModelInstance {
     GeometryEdge sedge3 = new GeometryLine("sedge3", Mesh.BPV_FFF, bp3, fp3, nunFactorlessElementsZ, Shapes.LINEAR);
     GeometryEdge sedge4 = new GeometryLine("sedge4", Mesh.BPV_TFF, bp4, fp4, nunFactorlessElementsZ, Shapes.LINEAR);
 
+    ArrayList<GeometryEdge> edgesGeometry = new ArrayList<GeometryEdge>();
     edgesGeometry.add(fedge12);
     edgesGeometry.add(bedge12);
     edgesGeometry.add(sedge1);
@@ -173,20 +164,15 @@ public class Bem3DRectangularStrip8 extends BemModelInstance {
     edgesGeometry.add(bedge41);
     edgesGeometry.add(sedge4);
 
-    GeometrySurface faceA = new GeometrySurface("faceA", Mesh.BPV_FTF, bedge12, sedge2, fedge12, sedge1, +1, +1, -1,
-        -1);
-    GeometrySurface faceB = new GeometrySurface("faceB", Mesh.BPV_FFF, bedge23, sedge3, fedge23, sedge2, +1, +1, -1,
-        -1);
-    GeometrySurface faceC = new GeometrySurface("faceC", Mesh.BPV_FFF, bedge34, sedge4, fedge34, sedge3, +1, +1, -1,
-        -1);
-    GeometrySurface faceD = new GeometrySurface("faceD", Mesh.BPV_TFF, bedge41, sedge1, fedge41, sedge4, +1, +1, -1,
-        -1);
+    GeometrySurface faceA = new GeometrySurface("faceA", Mesh.BPV_FTF, bedge12, sedge2, fedge12, sedge1, +1, +1, -1, -1);
+    GeometrySurface faceB = new GeometrySurface("faceB", Mesh.BPV_FFF, bedge23, sedge3, fedge23, sedge2, +1, +1, -1, -1);
+    GeometrySurface faceC = new GeometrySurface("faceC", Mesh.BPV_FFF, bedge34, sedge4, fedge34, sedge3, +1, +1, -1, -1);
+    GeometrySurface faceD = new GeometrySurface("faceD", Mesh.BPV_TFF, bedge41, sedge1, fedge41, sedge4, +1, +1, -1, -1);
 
-    GeometrySurface ffaceA = new GeometrySurface("ffaceA", Mesh.BPV_FFF, fedge41, fedge12, fedge23, fedge34, +1, +1, +1,
-        +1);
-    GeometrySurface bfaceA = new GeometrySurface("bfaceA", Mesh.BPV_FFT, bedge41, bedge34, bedge23, bedge12, -1, -1, -1,
-        -1);
+    GeometrySurface ffaceA = new GeometrySurface("ffaceA", Mesh.BPV_FFF, fedge41, fedge12, fedge23, fedge34, +1, +1, +1, +1);
+    GeometrySurface bfaceA = new GeometrySurface("bfaceA", Mesh.BPV_FFT, bedge41, bedge34, bedge23, bedge12, -1, -1, -1, -1);
 
+    ArrayList<GeometrySurface> surfaceGeometry = new ArrayList<GeometrySurface>();
     surfaceGeometry.add(faceA);
     surfaceGeometry.add(faceB);
     surfaceGeometry.add(faceC);

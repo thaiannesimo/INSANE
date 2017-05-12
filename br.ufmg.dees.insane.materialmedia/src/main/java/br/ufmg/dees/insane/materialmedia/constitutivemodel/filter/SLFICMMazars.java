@@ -77,7 +77,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
     Tensor strains = new Tensor(((Tensor) cv.get(SLFICMSIDamageMazars.STRAIN_TENSOR)));
-    Tensor m = new Tensor(elasticTensor.ijklDOTkl(strains));
+    Tensor m = new Tensor(elasticTensor.ijkldotkl(strains));
     m.scale(-1.0);
     return m;
   }
@@ -310,19 +310,19 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
     cv.put(SLFICMMazars.EQUIVALENT_STRAIN, eqvs);
 
     Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
-    Tensor stress = elasticTensor.ijklDOTkl(strainTensor);
+    Tensor stress = elasticTensor.ijkldotkl(strainTensor);
     cv.put(SLFICMMazars.STRESS_TENSOR, stress);
 
     Tensor principalStress = new Tensor(2);
-    principalStress = elasticTensor.ijklDOTkl(strainEigenvalues);
+    principalStress = elasticTensor.ijkldotkl(strainEigenvalues);
     cv.put(SLFICMMazars.STRESS_EIGENVALUES, principalStress);
 
     Tensor positiveStress = getDecomposedStress(principalStress, 1);
     Tensor negativeStress = getDecomposedStress(principalStress, -1);
 
     Tensor compliance = new Tensor(am.getComplianceTensor(mat.getPs()));
-    Tensor tStrains = compliance.ijklDOTkl(positiveStress);
-    Tensor cStrains = compliance.ijklDOTkl(negativeStress);
+    Tensor tStrains = compliance.ijkldotkl(positiveStress);
+    Tensor cStrains = compliance.ijkldotkl(negativeStress);
 
     double alphaT = this.getAlphaTension(tStrains, cStrains, cv);
     double dAlphaT = this.getAlphaTensioTangent(tStrains, cStrains, cv);

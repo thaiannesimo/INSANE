@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crosssection.controller.CrossSectionController;
 
 /**
+ * FitLimits Command.
  * @author Débora Cordeiro
  *
  */

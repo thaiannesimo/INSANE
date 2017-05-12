@@ -52,7 +52,8 @@ public class MaterialNameDialog extends JDialog implements ActionListener {
   private static final long serialVersionUID = 1L;
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
-  private JButton btnOk, btnCancel;
+  private JButton btnOk;
+  private JButton btnCancel;
   private boolean existName;
   private int optionButton = CANCEL_OPTION;
   private JTextField txtfName;
@@ -83,24 +84,20 @@ public class MaterialNameDialog extends JDialog implements ActionListener {
 
   /** Initializes the components of the dialog. */
   public void initialize() {
-    Dimension dimPanel = new Dimension(290, 35);
-    Dimension dimButtons = new Dimension(85, 25);
     Dimension dimTxtFields = new Dimension(200, 20);
     Dimension dimLabels = new Dimension(50, 20);
 
-    // ----------------------------------------------------------------------
     // Labels
     JLabel lblName = new JLabel(bundle.getString("dlgMaterial_msg9"));
     this.setDimensionComponent(lblName, dimLabels);
 
-    // ----------------------------------------------------------------------
     // TextFields
     int next = (materialNames.length + 1);
     txtfName = new JTextField("M" + next + "-" + currentMatMedia);
     this.setDimensionComponent(txtfName, dimTxtFields);
 
-    // ----------------------------------------------------------------------
     // Buttons
+    Dimension dimButtons = new Dimension(85, 25);
     btnOk = new JButton(bundle.getString("btnOk"));
     this.setDimensionComponent(btnOk, dimButtons);
     btnOk.addActionListener(this);
@@ -110,10 +107,10 @@ public class MaterialNameDialog extends JDialog implements ActionListener {
     btnCancel.addActionListener(this);
     getRootPane().setDefaultButton(btnCancel);
 
-    // ----------------------------------------------------------------------
     // Panels
     JPanel panel1 = new JPanel();
     panel1.setLayout(new FlowLayout(FlowLayout.LEFT));
+    Dimension dimPanel = new Dimension(290, 35);
     this.setDimensionComponent(panel1, dimPanel);
     panel1.add(lblName);
     panel1.add(txtfName);
@@ -124,7 +121,6 @@ public class MaterialNameDialog extends JDialog implements ActionListener {
     panelButtons.add(btnOk);
     panelButtons.add(btnCancel);
 
-    // ----------------------------------------------------------------------
     // The Container
     container = getContentPane();
     container.setLayout(new BorderLayout());
@@ -199,4 +195,4 @@ public class MaterialNameDialog extends JDialog implements ActionListener {
 
   }
 
-} // end
+}

@@ -56,7 +56,8 @@ import javax.swing.JTextField;
 public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
-  private JButton btnOk, btnCancel;
+  private JButton btnOk;
+  private JButton btnCancel;
   private boolean existName;
   private JTextField txtfName;
   private Container container;
@@ -76,9 +77,9 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
   public CreateNewConcLoadDialog(InternalInterface intFrame, LoadingElementsConcentratedDialog dlg) {
     this.dlg = dlg;
     this.concLoads = dlg.getConcLoads();
-    dlg.updateConcLoadsID();
-    this.concLoadNames = dlg.getAllConcLoadID();
-    this.allLoadNames = dlg.getAllLoadID();
+    dlg.updateConcLoadsId();
+    this.concLoadNames = dlg.getAllConcLoadId();
+    this.allLoadNames = dlg.getAllLoadId();
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getLocale());
     this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
         intFrame.getOwner().getLocale());
@@ -89,39 +90,32 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
     this.setModal(true);
   }
 
-  // ****************************************************************************
-
   /** Initializes the components of the dialog. */
   public void initialize() {
-    Dimension dimPanel = new Dimension(290, 35);
-    Dimension dimButtons = new Dimension(85, 25);
-    Dimension dimTxtFields = new Dimension(200, 20);
     Dimension dimLabels = new Dimension(50, 20);
-
     Image ico = Toolkit.getDefaultToolkit()
         .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
 
-    // ----------------------------------------------------------------------
     // Labels
     JLabel lblName = new JLabel(bundle.getString("dlgMaterial_msg9"));
     this.setDimensionComponent(lblName, dimLabels);
 
-    // ----------------------------------------------------------------------
     // TextFields
     int next = (concLoadNames.size() + 1);
     txtfName = new JTextField(bundle2.getString("dlgCNCLTitle") + " " + next);
+    Dimension dimTxtFields = new Dimension(200, 20);
     this.setDimensionComponent(txtfName, dimTxtFields);
 
-    // ----------------------------------------------------------------------
     // Buttons
     btnOk = new JButton(bundle.getString("btnOk"));
+    Dimension dimButtons = new Dimension(85, 25);
     this.setDimensionComponent(btnOk, dimButtons);
     btnOk.addActionListener(new ActionListener() {
 
       public void actionPerformed(ActionEvent event) {
         if (!nameExist()) {
-          dlg.updateConcLoadsID();
+          dlg.updateConcLoadsId();
           if (concLoads != null) {
             concLoads.addItem(txtfName.getText());
             concLoads.setSelectedItem(txtfName.getText());
@@ -142,10 +136,10 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
     });
     getRootPane().setDefaultButton(btnCancel);
 
-    // ----------------------------------------------------------------------
     // Panels
     JPanel panel1 = new JPanel();
     panel1.setLayout(new FlowLayout(FlowLayout.LEFT));
+    Dimension dimPanel = new Dimension(290, 35);
     this.setDimensionComponent(panel1, dimPanel);
     panel1.add(lblName);
     panel1.add(txtfName);
@@ -156,15 +150,12 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
     panelButtons.add(btnOk);
     panelButtons.add(btnCancel);
 
-    // ----------------------------------------------------------------------
     // The Container
     container = getContentPane();
     container.setLayout(new BorderLayout());
     container.add(BorderLayout.CENTER, panel1);
     container.add(BorderLayout.SOUTH, panelButtons);
   }
-
-  // ****************************************************************************
 
   /**
    * Sets the dimensions for the components.
@@ -179,14 +170,10 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
     comp.setMaximumSize(dim);
   }
 
-  // ****************************************************************************
-
   @Override
   public String getName() {
     return this.txtfName.getText();
   }
-
-  // ****************************************************************************
 
   /**
    * Verify if the name of the load already exist.
@@ -211,13 +198,9 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
     return this.existName;
   }
 
-  /**
-   * 
-   * @param e the event
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
-} // end
+}

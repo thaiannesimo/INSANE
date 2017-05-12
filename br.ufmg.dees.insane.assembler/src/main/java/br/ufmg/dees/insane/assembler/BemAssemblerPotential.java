@@ -185,9 +185,9 @@ public class BemAssemblerPotential extends BemAssembler {
     int ccpEq = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue().get(0);
 
     // (* Direct calculation of free term c: *)
-    if (getFirstBIEFormulation(ccp) instanceof DiagonalTermsClassical) {
+    if (getFirstBieFormulation(ccp) instanceof DiagonalTermsClassical) {
       
-      IMatrix matFreeTerm = ((DiagonalTermsClassical) getFirstBIEFormulation(ccp))
+      IMatrix matFreeTerm = ((DiagonalTermsClassical) getFirstBieFormulation(ccp))
           .getFreeTermCij(ccp, ccpElements);     
       
       this.matCuu.addElement(ccpEq - 1, ccpEq - 1, matFreeTerm.getElement(0, 0));

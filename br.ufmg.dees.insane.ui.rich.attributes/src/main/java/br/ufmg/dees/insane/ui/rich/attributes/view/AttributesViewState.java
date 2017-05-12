@@ -67,9 +67,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   private String visibleLoadCombination = "";
   private double maxLoadValue = 0.0;
   private double minLoadValue = 0.0;
-  /**
-   * Comment for <code>serialVersionUID</code>.
-   */
+  
   private static final long serialVersionUID = 1L;
 
   /**
@@ -79,13 +77,14 @@ public class AttributesViewState extends ViewState implements Serializable {
     setSnap(false);
     setGrid(false);
     super.setAxisMarkSize(0.5);
-    super.setAxisAtBaricenter(true);
+    super.setAxisAtBarycenter(true);
     super.setAxisXPosition(0.0);
     super.setAxisYPosition(0.0);
     super.setAxisZPosition(0.0);
   }
 
   /**
+   * Returns the faceVisualizable.
    * @return the faceVisualizable
    */
   public FaceVisualizable getFaceVisualizable() {
@@ -93,6 +92,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the faceVisualizable.
    * @param faceVisualizable the faceVisualizable to set
    */
   public void setFaceVisualizable(FaceVisualizable faceVisualizable) {
@@ -100,8 +100,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
-   * Return the edgeVisualizable.
-   * 
+   * Returns the edgeVisualizable.
    * @return the edgeVisualizable
    */
   public EdgeVisualizable getEdgeVisualizable() {
@@ -109,6 +108,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the edgeVisualizable.
    * @param edgeVisualizable the edgeVisualizable to set
    */
   public void setEdgeVisualizable(EdgeVisualizable edgeVisualizable) {
@@ -116,8 +116,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
-   * Return the vertexVisualizable.
-   * 
+   * Returns the vertexVisualizable.
    * @return the vertexVisualizable
    */
   public VertexVisualizable getVertexVisualizable() {
@@ -125,6 +124,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the vertexVisualizable.
    * @param vertexVisualizable the vertexVisualizable to set
    */
   public void setVertexVisualizable(VertexVisualizable vertexVisualizable) {
@@ -132,8 +132,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
-   * Return the restraintsVisualizable.
-   * 
+   * Returns the restraintsVisualizable.
    * @return the restraintsVisualizable
    */
   public RestraintsVisualizable getRestraintsVisualizable() {
@@ -141,6 +140,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the restraintsVisualizable.
    * @param restraintsVisualizable the restraintsVisualizable to set
    */
   public void setRestraintsVisualizable(RestraintsVisualizable restraintsVisualizable) {
@@ -148,8 +148,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
-   * Return the springsVisualizable.
-   * 
+   * Returns the springsVisualizable.
    * @return the springsVisualizable
    */
   public SpringsVisualizable getSpringsVisualizable() {
@@ -157,6 +156,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the springsVisualizable.
    * @param springsVisualizable the springsVisualizable to set
    */
   public void setSpringsVisualizable(SpringsVisualizable springsVisualizable) {
@@ -164,8 +164,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
-   * Return the preDispVisualizable.
-   * 
+   * Returns the preDispVisualizable.
    * @return the preDispVisualizable
    */
   public PreDisplacementsVisualizable getPreDispVisualizable() {
@@ -173,6 +172,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the preDispVisualizable.
    * @param preDispVisualizable the preDispVisualizable to set
    */
   public void setPreDispVisualizable(PreDisplacementsVisualizable preDispVisualizable) {
@@ -180,8 +180,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
-   * Return the releasesVisualizable.
-   * 
+   * Returns the releasesVisualizable.
    * @return the releasesVisualizable
    */
   public ReleasesVisualizable getReleasesVisualizable() {
@@ -189,6 +188,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the releasesVisualizable.
    * @param releasesVisualizable the releasesVisualizable to set
    */
   public void setReleasesVisualizable(ReleasesVisualizable releasesVisualizable) {
@@ -196,8 +196,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
-   * Return the temperatureVisualizable.
-   * 
+   * Returns the temperatureVisualizable.
    * @return the temperatureVisualizable
    */
   public TemperatureVisualizable getTemperatureVisualizable() {
@@ -205,6 +204,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the temperatureVisualizable.
    * @param temperatureVisualizable the temperatureVisualizable to set
    */
   public void setTemperatureVisualizable(TemperatureVisualizable temperatureVisualizable) {
@@ -212,8 +212,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
-   * Return the preStrainVisualizable.
-   * 
+   * Returns the preStrainVisualizable.
    * @return the preStrainVisualizable
    */
   public PreStrainVisualizable getPreStrainVisualizable() {
@@ -221,6 +220,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the preStrainVisualizable.
    * @param preStrainVisualizable the preStrainVisualizable to set
    */
   public void setPreStrainVisualizable(PreStrainVisualizable preStrainVisualizable) {
@@ -228,8 +228,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
-   * Return the nodalLoadVisualizable.
-   * 
+   * Returns the nodalLoadVisualizable.
    * @return the nodalLoadVisualizable
    */
   public NodalLoadVisualizable getNodalLoadVisualizable() {
@@ -237,6 +236,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the nodalLoadVisualizable.
    * @param nodalLoadVisualizable the nodalLoadVisualizable to set
    */
   public void setNodalLoadVisualizable(NodalLoadVisualizable nodalLoadVisualizable) {
@@ -244,8 +244,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
-   * Return the elementLoadVisualizable.
-   * 
+   * Returns the elementLoadVisualizable.
    * @return the elementLoadVisualizable
    */
   public ElementLoadVisualizable getElementLoadVisualizable() {
@@ -253,6 +252,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the elementLoadVisualizable.
    * @param elementLoadVisualizable the elementLoadVisualizable to set
    */
   public void setElementLoadVisualizable(ElementLoadVisualizable elementLoadVisualizable) {
@@ -260,6 +260,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Returns the visibleLoads.
    * @return the visibleLoads
    */
   public HashMap<String, ArrayList<String>> getVisibleLoads() {
@@ -267,6 +268,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the visibleLoads.
    * @param visibleLoads the visibleLoads to set
    */
   public void setVisibleLoads(HashMap<String, ArrayList<String>> visibleLoads) {
@@ -274,6 +276,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Returns the visibleLoadCombination.
    * @return the visibleLoadCombination
    */
   public String getVisibleLoadCombination() {
@@ -281,6 +284,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the visibleLoadCombination.
    * @param visibleLoadCombination the visibleLoadCombination to set
    */
   public void setVisibleLoadCombination(String visibleLoadCombination) {
@@ -288,7 +292,8 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
-   * @param loadValue load.
+   * Sets loadValue.
+   * @param loadValue load
    */
   public void setLoadValue(double loadValue) {
     if (loadValue > this.maxLoadValue) {
@@ -299,7 +304,8 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
-   * @return max.
+   * Returns AbsMaxLoadValue.
+   * @return AbsMaxLoadValue
    */
   public double getAbsMaxLoadValue() {
     if (Math.abs(maxLoadValue) > Math.abs(minLoadValue)) {
@@ -310,6 +316,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Returns the maxLoadValue.
    * @return the maxLoadValue
    */
   public double getMaxLoadValue() {
@@ -317,6 +324,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets MaxLoadValue.
    * @param maxLoadValue the maxLoadValue to set
    */
   public void setMaxLoadValue(double maxLoadValue) {
@@ -324,6 +332,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Returns the minLoadValue.
    * @return the minLoadValue
    */
   public double getMinLoadValue() {
@@ -331,6 +340,7 @@ public class AttributesViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the minLoadValue.
    * @param minLoadValue the minLoadValue to set
    */
   public void setMinLoadValue(double minLoadValue) {

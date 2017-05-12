@@ -80,16 +80,16 @@ public class PostpModel implements Serializable {
   }
 
   /**
-   * Return the ArrayList<HalfEdgeDataStructure>.
+   * Returns the ArrayList of HalfEdgeDataStructure.
    * 
-   * @return the modelList the ArrayList<HalfEdgeDataStructure>.
+   * @return the modelList the ArrayList of HalfEdgeDataStructure.
    */
   public ArrayList<StepPostp> getModelList() {
     return modelList;
   }
 
   /**
-   * Set the ArrayList<HalfEdgeDataStructure> to modelList.
+   * Sets the ArrayList of HalfEdgeDataStructure to modelList.
    * 
    * @param modelList the modelList to set
    */

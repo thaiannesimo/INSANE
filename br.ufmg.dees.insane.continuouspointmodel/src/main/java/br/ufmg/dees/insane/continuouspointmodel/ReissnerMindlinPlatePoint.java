@@ -125,14 +125,14 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
   @Override
   public String[] getInternalVariablesLabels() {
     // EPSILONxx, EPSILONyy, EPSILONxy, GAMAxz, GAMAyz
-    String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b5xy", "\u03b3xz", "\u03b3yz" };
+    String[] dLabels = { "εxx", "εyy", "εxy", "γxz", "γyz" };
     return dLabels;
   }
 
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAxx, SIGMAyy, TAUxy, TAUxz, TAUyz
-    String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c4xy", "\u03c4xz", "\u03c4yz" };
+    String[] dLabels = { "σxx", "σyy", "τxy", "τxz", "τyz" };
     return dLabels;
   }
 

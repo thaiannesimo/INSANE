@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.commons.command;
 
-import br.ufmg.dees.insane.commons.dialogs.DrawBuiltUpFrameDialog;
+import br.ufmg.dees.insane.commons.dialogs.DrawBuiltUpBeamDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
@@ -34,25 +34,27 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  * Command.
  * 
  */
-public class DrawBuildedUpFrameCommand implements Command {
+public class DrawBuiltUpBeamCommand implements Command {
 
   private InternalInterface intFrame;
   private InsaneInterface frame;
   private boolean owner = false;
-  private DrawBuiltUpFrameDialog dlg;
+  private DrawBuiltUpBeamDialog dlg;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
-  public DrawBuildedUpFrameCommand(InternalInterface parent) {
+  public DrawBuiltUpBeamCommand(InternalInterface parent) {
     this.intFrame = parent;
 
   }
 
   /**
+   * Constructor.
    * @param parent the parent insane interface
    */
-  public DrawBuildedUpFrameCommand(InsaneInterface parent) {
+  public DrawBuiltUpBeamCommand(InsaneInterface parent) {
     this.frame = parent;
     owner = true;
 
@@ -63,11 +65,10 @@ public class DrawBuildedUpFrameCommand implements Command {
    */
   public void execute() {
     if (!owner) {
-      this.dlg = new DrawBuiltUpFrameDialog(intFrame, false);
+      this.dlg = new DrawBuiltUpBeamDialog(intFrame, false);
     } else {
-      this.dlg = new DrawBuiltUpFrameDialog(frame, false);
+      this.dlg = new DrawBuiltUpBeamDialog(frame, false);
     }
-
   }
 
   /**
@@ -84,9 +85,10 @@ public class DrawBuildedUpFrameCommand implements Command {
   }
 
   /**
+   * DrawBuiltUpBeamDialog.
    * @return dlg
    */
-  public DrawBuiltUpFrameDialog getDlg() {
+  public DrawBuiltUpBeamDialog getDlg() {
     return dlg;
   }
 

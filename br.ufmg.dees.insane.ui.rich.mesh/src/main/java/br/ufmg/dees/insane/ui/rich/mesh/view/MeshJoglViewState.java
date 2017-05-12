@@ -45,9 +45,6 @@ public class MeshJoglViewState extends ViewState implements Serializable {
   private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();
   private FaceVisualizable faceVisualizable = new FaceVisualizable();
 
-  /**
-   * Comment for <code>serialVersionUID</code>.
-   */
   private static final long serialVersionUID = 1L;
 
   /**
@@ -57,13 +54,14 @@ public class MeshJoglViewState extends ViewState implements Serializable {
     setSnap(false);
     setGrid(false);
     super.setAxisMarkSize(0.5);
-    super.setAxisAtBaricenter(true);
+    super.setAxisAtBarycenter(true);
     super.setAxisXPosition(0.0);
     super.setAxisYPosition(0.0);
     super.setAxisZPosition(0.0);
   }
 
   /**
+   * Returns the vertexVisualizable.
    * @return the vertexVisualizable
    */
   public VertexVisualizable getVertexVisualizable() {
@@ -71,6 +69,7 @@ public class MeshJoglViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the vertexVisualizable.
    * @param vertexVisualizable the vertexVisualizable to set
    */
   public void setVertexVisualizable(VertexVisualizable vertexVisualizable) {
@@ -78,6 +77,7 @@ public class MeshJoglViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Returns the edgeVisualizable.
    * @return the edgeVisualizable
    */
   public EdgeVisualizable getEdgeVisualizable() {
@@ -85,6 +85,7 @@ public class MeshJoglViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the edgeVisualizable.
    * @param edgeVisualizable the edgeVisualizable to set
    */
   public void setEdgeVisualizable(EdgeVisualizable edgeVisualizable) {
@@ -92,6 +93,7 @@ public class MeshJoglViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Returns the faceVisualizable.
    * @return the faceVisualizable
    */
   public FaceVisualizable getFaceVisualizable() {
@@ -99,6 +101,7 @@ public class MeshJoglViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the faceVisualizable.
    * @param faceVisualizable the faceVisualizable to set
    */
   public void setFaceVisualizable(FaceVisualizable faceVisualizable) {

@@ -55,11 +55,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
 
-
 /** A class to represent a rectangular strip under traction. */
 public class BemRectangularStrip4 extends BemModelInstance {
-
-  // ----------------------------------------------
 
   private static double a = 1.0;
 
@@ -97,13 +94,8 @@ public class BemRectangularStrip4 extends BemModelInstance {
 
   private static RectangularStripLoads load = RectangularStripLoads.UNIFORM_TRACTION_I;
 
-  // -----------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------
-
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     // -----------------------------------------------------------------------------------
     // The essential boundary conditions should not be changed here.
@@ -131,6 +123,7 @@ public class BemRectangularStrip4 extends BemModelInstance {
     // Instantiating geometry edges:
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
+
     GeometryEdge eda = new GeometryLine("edgeDA", Mesh.BPV_TF, cd, ca, 
         nunFactorlessElementsL, Shapes.LINEAR);
     edgesGeometryI.add(eda);
@@ -317,40 +310,6 @@ public class BemRectangularStrip4 extends BemModelInstance {
   @Override
   public void setDifferentMaterialOnNodesDgn(BemModel model) {
 
-    // IPoint3d c = new IPoint3d(0.5 * length, 0.5 * height);
-    // double radius = 0.25 * height;
-    //
-    // ListIterator<Node> nodesList = model.getNodesList().listIterator();
-    // while (nodesList.hasNext()) {
-    //
-    // BemNode node = (BemNode) nodesList.next();
-    //
-    // if (node.getPoint().distance(c) < radius) {
-    //
-    // if (model.getMaterialsList().get(1) != null) {
-    //
-    // AnalysisModel am = model.getGlobalAnalysisModel();
-    // Material mat = model.getMaterialsList().get(1);
-    //
-    // PrescribedDegeneration dgn = new PrescribedDegeneration();
-    // dgn.setOriginalLabel("PrescribedDegeneration");
-    // dgn.setMaterial(mat);
-    // Representation rep = new
-    // Representation(model.getConstitutiveModelsList().get(0), am);
-    // rep.init();
-    // rep.setCartesianCoords(node.getPoint());
-    // rep.getCm().init(rep.getPreviousVariables(),
-    // rep.getConstitutiveVariables(), am, mat);
-    // dgn.setRepresentation(rep);
-    //
-    // node.setDgn(dgn);
-    //
-    // }
-    //
-    // }
-    //
-    // }
-
   }
 
   @Override
@@ -379,7 +338,6 @@ public class BemRectangularStrip4 extends BemModelInstance {
     }
 
   }
-
 
   @Override
   public void setModelIdentification(BemModel model) {
@@ -426,8 +384,7 @@ public class BemRectangularStrip4 extends BemModelInstance {
       return true;
     }
     if (Solver.getMaterial().equals(MaterialSelector.M_CARREIRA_CHU_BOONE_INGRAFFEA)) {
-      MaterialSelector.setCarreiaIngraffea(model, 0, dE, dNu,
-          new double[] { 0.00002, 0.05, 0.05, 20.0, 2.0, 0.0, 0.02 });
+      MaterialSelector.setCarreiaIngraffea(model, 0, dE, dNu, new double[] { 0.00002, 0.05, 0.05, 20.0, 2.0, 0.0, 0.02 });
       return true;
     }
 

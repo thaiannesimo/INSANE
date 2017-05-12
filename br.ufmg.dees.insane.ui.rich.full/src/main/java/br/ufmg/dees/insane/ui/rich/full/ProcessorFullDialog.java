@@ -104,15 +104,27 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
   private int optionButton = CANCEL_OPTION;
-  private JButton btnCancel, btnOk, btnCheck;
+  private JButton btnCancel;
+  private JButton btnOk;
+  private JButton btnCheck;
   private final GeneralInternalInterfaceAttributes intFrame;
-  private JComboBox<String> cmbSolutionAnalysis, cmbSolutionType, cmbConvType;
-  private JComboBox<String> cmbStep, cmbDampingType, cmbModalProblem, cmbDirectionControl;
-  private JCheckBox chkBin, chkXml;
-  private JRadioButton rdbAuto, rdbInter, rdbRemote;
+  private JComboBox<String> cmbSolutionAnalysis;
+  private JComboBox<String> cmbSolutionType;
+  private JComboBox<String> cmbConvType;
+  private JComboBox<String> cmbStep;
+  private JComboBox<String> cmbDampingType;
+  private JComboBox<String> cmbModalProblem;
+  private JComboBox<String> cmbDirectionControl;
+  private JCheckBox chkBin;
+  private JCheckBox chkXml;
+  private JRadioButton rdbAuto;
+  private JRadioButton rdbInter;
+  private JRadioButton rdbRemote;
   private int processorType = 1;
   private final ResourceBundle bundle;
-  private int w, w2, h;
+  private int w;
+  private int w2;
+  private int h;
   private Container container;
   private Solution solution;
   private Step step;
@@ -193,14 +205,14 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   private JPanel getAnalysisPanel() {
 
     Dimension dimAnalysisPanel = new Dimension(w, 45);
-    Dimension dimTxtf = new Dimension(w - 20, 20);
-
+    
     JPanel elemAnalysisPanel = new JPanel();
     elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
     elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
     this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
 
     JLabel label = new JLabel(intFrame.getFemModel().getAnalysisModelsList().get(0).getLabel());
+    Dimension dimTxtf = new Dimension(w - 20, 20);
     this.setDimensionComponent(label, dimTxtf);
 
     elemAnalysisPanel.add(label);
@@ -273,17 +285,17 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   private JPanel getProcessorModePanel() {
 
     Dimension dimProcPanel = new Dimension(w, 50);
-    Dimension dimRadioButton = new Dimension(100, 20);
 
     JPanel procModelPanel = new JPanel();
     procModelPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 0));
     procModelPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgProcessor_msg2")));
     this.setDimensionComponent(procModelPanel, dimProcPanel);
-
+    
     rdbAuto = new JRadioButton();
     rdbAuto.setText(bundle.getString("dlgProcessor_msg3"));
     rdbAuto.setSelected(true);
     rdbAuto.addActionListener(this);
+    Dimension dimRadioButton = new Dimension(100, 20);
     this.setDimensionComponent(rdbAuto, dimRadioButton);
 
     rdbInter = new JRadioButton();
@@ -317,7 +329,6 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   private JPanel getSolutionAnalysisPanel() {
 
     Dimension dimSolPanel = new Dimension(w2, 50);
-    Dimension dimComboBox = new Dimension(w2 - 20, 20);
 
     JPanel solutionCasePanel = new JPanel();
     solutionCasePanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
@@ -325,33 +336,15 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     this.setDimensionComponent(solutionCasePanel, dimSolPanel);
 
     cmbSolutionAnalysis = new JComboBox<String>();
-    cmbSolutionAnalysis.addItem(bundle.getString("dlgSolution_msg1")); // Linear
-                                                                       // Static
-                                                                       // Analisys
-    cmbSolutionAnalysis.addItem(bundle.getString("dlgSolution_msg2")); // Physically
-                                                                       // Non-Linear
-                                                                       // Static
-                                                                       // Analysis
-    cmbSolutionAnalysis.addItem(bundle.getString("dlgSolution_msg51")); // Geometrically
-                                                                        // Non-Linear
-                                                                        // Static
-                                                                        // Analysis
-                                                                        // (Framed)
-    cmbSolutionAnalysis.addItem(bundle.getString("dlgSolution_msg3")); // Geometrically
-                                                                       // Non-Linear
-                                                                       // Static
-                                                                       // Analysis
-                                                                       // (TL)
-    cmbSolutionAnalysis.addItem(bundle.getString("dlgSolution_msg4")); // Geometrically
-                                                                       // Non-Linear
-                                                                       // Static
-                                                                       // Analysis
-                                                                       // (UL)
-    cmbSolutionAnalysis.addItem(bundle.getString("dlgSolution_msg5")); // Dynamic
-                                                                       // Linear
-                                                                       // Analysis
+    cmbSolutionAnalysis.addItem(bundle.getString("dlgSolution_msg1")); // Linear Static Analisys
+    cmbSolutionAnalysis.addItem(bundle.getString("dlgSolution_msg2")); // Physically Non-Linear Static Analysis
+    cmbSolutionAnalysis.addItem(bundle.getString("dlgSolution_msg51")); // Geometrically Non-Linear Static Analysis (Framed)
+    cmbSolutionAnalysis.addItem(bundle.getString("dlgSolution_msg3")); // Geometrically Non-Linear Static Analysis (TL)
+    cmbSolutionAnalysis.addItem(bundle.getString("dlgSolution_msg4")); // Geometrically Non-Linear Static Analysis (UL)
+    cmbSolutionAnalysis.addItem(bundle.getString("dlgSolution_msg5")); // Dynamic Linear Analysis
     cmbSolutionAnalysis.addActionListener(this);
 
+    Dimension dimComboBox = new Dimension(w2 - 20, 20);
     this.setDimensionComponent(cmbSolutionAnalysis, dimComboBox);
 
     solutionCasePanel.add(cmbSolutionAnalysis);
@@ -367,7 +360,6 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   private JPanel getSolutionTypePanel() {
 
     Dimension dimSolPanel = new Dimension(w2, 50);
-    Dimension dimComboBox = new Dimension(w2 - 20, 20);
 
     JPanel solutionTypePanel = new JPanel();
     solutionTypePanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
@@ -375,12 +367,11 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     this.setDimensionComponent(solutionTypePanel, dimSolPanel);
 
     cmbSolutionType = new JComboBox<String>();
-    cmbSolutionType.addItem(bundle.getString("dlgSolution_msg1")); // Linear
-                                                                   // Static
-                                                                   // Analisys
+    cmbSolutionType.addItem(bundle.getString("dlgSolution_msg1")); // Linear Static Analisys
     cmbSolutionType.setEnabled(false);
     cmbSolutionType.addActionListener(this);
 
+    Dimension dimComboBox = new Dimension(w2 - 20, 20);
     this.setDimensionComponent(cmbSolutionType, dimComboBox);
 
     solutionTypePanel.add(cmbSolutionType);
@@ -396,7 +387,6 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   private JPanel getStepPanel() {
 
     Dimension dimSolPanel = new Dimension(w2, 50);
-    Dimension dimComboBox = new Dimension(w2 - 20, 20);
 
     JPanel tempPanel = new JPanel();
     tempPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
@@ -404,10 +394,10 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     this.setDimensionComponent(tempPanel, dimSolPanel);
 
     cmbStep = new JComboBox<String>();
-    cmbStep.addItem(bundle.getString("dlgSolution_msg21")); // Standard Newton
-                                                            // Raphson
-    cmbStep.addItem(bundle.getString("dlgSolution_msg22")); // Modified Newton
-                                                            // Raphson
+    cmbStep.addItem(bundle.getString("dlgSolution_msg21")); // Standard Newton-Raphson
+    cmbStep.addItem(bundle.getString("dlgSolution_msg22")); // Modified Newton-Raphson
+
+    Dimension dimComboBox = new Dimension(w2 - 20, 20);
     this.setDimensionComponent(cmbStep, dimComboBox);
 
     tempPanel.add(cmbStep);
@@ -423,7 +413,6 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   private JPanel getConvTypePanel() {
 
     Dimension dimConvTypePanel = new Dimension(w2, 50);
-    Dimension dimComboBox = new Dimension(w2 - 20, 20);
 
     JPanel tempPanel = new JPanel();
     tempPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
@@ -433,8 +422,9 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     cmbConvType = new JComboBox<String>();
     cmbConvType.addItem(bundle.getString("dlgSolution_msg219")); // Force
     cmbConvType.addItem(bundle.getString("dlgSolution_msg220")); // Displacement
-    cmbConvType.addItem(bundle.getString("dlgSolution_msg221")); // Force and
-                                                                 // Displacement
+    cmbConvType.addItem(bundle.getString("dlgSolution_msg221")); // Force and Displacement
+
+    Dimension dimComboBox = new Dimension(w2 - 20, 20);
     this.setDimensionComponent(cmbConvType, dimComboBox);
 
     tempPanel.add(cmbConvType);
@@ -450,7 +440,6 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   private JPanel getDampingTypePanel() {
 
     Dimension dimSolPanel = new Dimension(w2, 50);
-    Dimension dimComboBox = new Dimension(w2 - 20, 20);
 
     JPanel tempPanel = new JPanel();
     tempPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
@@ -461,6 +450,8 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     cmbDampingType.addItem(bundle.getString("dlgSolution_msg25")); // prescribed
     cmbDampingType.addItem(bundle.getString("dlgSolution_msg26")); // material
     cmbDampingType.addItem(bundle.getString("dlgSolution_msg27")); // rayleigh
+
+    Dimension dimComboBox = new Dimension(w2 - 20, 20);
     this.setDimensionComponent(cmbDampingType, dimComboBox);
 
     tempPanel.add(cmbDampingType);
@@ -476,7 +467,6 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   private JPanel getModalProblemPanel() {
 
     Dimension dimSolPanel = new Dimension(w2, 50);
-    Dimension dimComboBox = new Dimension(w2 - 20, 20);
 
     JPanel tempPanel = new JPanel();
     tempPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
@@ -484,10 +474,10 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     this.setDimensionComponent(tempPanel, dimSolPanel);
 
     cmbModalProblem = new JComboBox<String>();
-    cmbModalProblem.addItem(bundle.getString("dlgSolution_msg29")); // Inverse
-                                                                    // Iteration
-    cmbModalProblem.addItem(bundle.getString("dlgSolution_msg30")); // Subspace
-                                                                    // Iteration
+    cmbModalProblem.addItem(bundle.getString("dlgSolution_msg29")); // Inverse Iteration
+    cmbModalProblem.addItem(bundle.getString("dlgSolution_msg30")); // Subspace Iteration
+
+    Dimension dimComboBox = new Dimension(w2 - 20, 20);
     this.setDimensionComponent(cmbModalProblem, dimComboBox);
 
     tempPanel.add(cmbModalProblem);
@@ -503,7 +493,6 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   private JPanel getDirectionControlPanel() {
 
     Dimension dimSolPanel = new Dimension(w2, 50);
-    Dimension dimComboBox = new Dimension(w2 - 20, 20);
 
     JPanel tempPanel = new JPanel();
     tempPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
@@ -511,12 +500,11 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     this.setDimensionComponent(tempPanel, dimSolPanel);
 
     cmbDirectionControl = new JComboBox<String>();
-    cmbDirectionControl.addItem(bundle.getString("dlgSolution_msg32")); // Direction
-                                                                        // X
-    cmbDirectionControl.addItem(bundle.getString("dlgSolution_msg33")); // Direction
-                                                                        // Y
-    cmbDirectionControl.addItem(bundle.getString("dlgSolution_msg34")); // Direction
-                                                                        // Z
+    cmbDirectionControl.addItem(bundle.getString("dlgSolution_msg32")); // Direction X
+    cmbDirectionControl.addItem(bundle.getString("dlgSolution_msg33")); // Direction Y
+    cmbDirectionControl.addItem(bundle.getString("dlgSolution_msg34")); // Direction Z
+
+    Dimension dimComboBox = new Dimension(w2 - 20, 20);
     this.setDimensionComponent(cmbDirectionControl, dimComboBox);
 
     tempPanel.add(cmbDirectionControl);
@@ -533,79 +521,57 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 
     Dimension dimParPanel = new Dimension(w2 - 10, 435);
 
-    Dimension dimPanelC1 = new Dimension(250, 410);
-    Dimension dimLbl = new Dimension(240, 20);
-
-    Dimension dimPanelC2 = new Dimension(80, 410);
-    Dimension dimTxtf = new Dimension(70, 20);
-
     JPanel parametersPanel = new JPanel();
     parametersPanel.setLayout(new BoxLayout(parametersPanel, BoxLayout.X_AXIS));
     parametersPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgSolution_msg104")));
     this.setDimensionComponent(parametersPanel, dimParPanel);
-
-    JLabel lbl1 = new JLabel(bundle.getString("dlgSolution_msg201")); // "End
-                                                                      // Time"
+    
+    Dimension dimLbl = new Dimension(240, 20);
+    
+    JLabel lbl1 = new JLabel(bundle.getString("dlgSolution_msg201")); // "End Time"
     this.setDimensionComponent(lbl1, dimLbl);
 
-    JLabel lbl2 = new JLabel(bundle.getString("dlgSolution_msg202")); // "Time
-                                                                      // Step
-                                                                      // Length"
+    JLabel lbl2 = new JLabel(bundle.getString("dlgSolution_msg202")); // "Time Step Length"
     this.setDimensionComponent(lbl2, dimLbl);
 
     JLabel lbl3 = new JLabel(bundle.getString("dlgSolution_msg203")); // "Precision"
     this.setDimensionComponent(lbl3, dimLbl);
 
-    JLabel lbl4 = new JLabel(bundle.getString("dlgSolution_msg204")); // "Number
-                                                                      // Of
-                                                                      // Modes"
+    JLabel lbl4 = new JLabel(bundle.getString("dlgSolution_msg204")); // "Number Of Modes"
     this.setDimensionComponent(lbl4, dimLbl);
 
-    JLabel lbl5 = new JLabel(bundle.getString("dlgSolution_msg205")); // "Hilber
-                                                                      // Factor"
+    JLabel lbl5 = new JLabel(bundle.getString("dlgSolution_msg205")); // "Hilber Factor"
     this.setDimensionComponent(lbl5, dimLbl);
 
-    JLabel lbl6 = new JLabel(bundle.getString("dlgSolution_msg206")); // "Newmark
-                                                                      // Factor"
+    JLabel lbl6 = new JLabel(bundle.getString("dlgSolution_msg206")); // "Newmark Factor"
     this.setDimensionComponent(lbl6, dimLbl);
 
-    JLabel lbl7 = new JLabel(bundle.getString("dlgSolution_msg207")); // "Theta
-                                                                      // Factor"
+    JLabel lbl7 = new JLabel(bundle.getString("dlgSolution_msg207")); // "Theta Factor"
     this.setDimensionComponent(lbl7, dimLbl);
 
-    JLabel lbl8 = new JLabel(bundle.getString("dlgSolution_msg208")); // "Numerical
-                                                                      // Damping
-                                                                      // Factor"
+    JLabel lbl8 = new JLabel(bundle.getString("dlgSolution_msg208")); // "Numerical Damping Factor"
     this.setDimensionComponent(lbl8, dimLbl);
 
-    JLabel lbl9 = new JLabel(bundle.getString("dlgSolution_msg209")); // "Num
-                                                                      // Max
-                                                                      // Steps"
+    JLabel lbl9 = new JLabel(bundle.getString("dlgSolution_msg209")); // "Num Max Steps"
     this.setDimensionComponent(lbl9, dimLbl);
 
-    JLabel lbl10 = new JLabel(bundle.getString("dlgSolution_msg210")); // "Num
-                                                                       // Max
-                                                                       // Iterations"
+    JLabel lbl10 = new JLabel(bundle.getString("dlgSolution_msg210")); // "Num Max Iterations"
     this.setDimensionComponent(lbl10, dimLbl);
 
     JLabel lbl11 = new JLabel(bundle.getString("dlgSolution_msg211")); // "Tolerance"
     this.setDimensionComponent(lbl11, dimLbl);
 
-    JLabel lbl12 = new JLabel(bundle.getString("dlgSolution_msg212")); // "Load
-                                                                       // Factor"
+    JLabel lbl12 = new JLabel(bundle.getString("dlgSolution_msg212")); // "Load Factor"
     this.setDimensionComponent(lbl12, dimLbl);
 
-    JLabel lbl13 = new JLabel(bundle.getString("dlgSolution_msg213")); // "Node
-                                                                       // Control"
+    JLabel lbl13 = new JLabel(bundle.getString("dlgSolution_msg213")); // "Node Control"
     this.setDimensionComponent(lbl13, dimLbl);
 
     JLabel lbl14 = new JLabel(bundle.getString("dlgSolution_msg214")); // "ActualDeltaTime"
     this.setDimensionComponent(lbl14, dimLbl);
 
-    JLabel lbl15 = new JLabel(bundle.getString("dlgSolution_msg222")); // "Print
-                                                                       // Step
-                                                                       // Increment"
-    this.setDimensionComponent(lbl14, dimLbl);
+    JLabel lbl15 = new JLabel(bundle.getString("dlgSolution_msg222")); // "Print Step Increment"
+    this.setDimensionComponent(lbl15, dimLbl);
 
     // JLabel lbl3 = new JLabel(); // "Modal Damping Vector"
     // this.setDimensionComponent(lbl3, dimLbl);
@@ -615,6 +581,8 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 
     // JLabel lbl16 = new JLabel(); // "Displacement Max"
     // this.setDimensionComponent(lbl16, dimLbl);
+
+    Dimension dimTxtf = new Dimension(70, 20);
 
     txtfEndTime = new JTextField("1.0");
     this.setDimensionComponent(txtfEndTime, dimTxtf);
@@ -674,7 +642,9 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     flow1 = new FlowLayout();
     flow1.setAlignment(FlowLayout.LEFT);
     flow1.setVgap(7);
-
+    
+    Dimension dimPanelC1 = new Dimension(250, 410);
+    
     JPanel panelC1 = new JPanel();
     this.setDimensionComponent(panelC1, dimPanelC1);
     panelC1.setLayout(flow1);
@@ -695,6 +665,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     panelC1.add(lbl15);
 
     JPanel panelC2 = new JPanel();
+    Dimension dimPanelC2 = new Dimension(80, 410);
     this.setDimensionComponent(panelC2, dimPanelC2);
     panelC2.setLayout(flow1);
     panelC2.add(txtfEndTime);
@@ -725,12 +696,13 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
    * @return panelButtons
    */
   private JPanel getPanelButtons() {
-    Dimension dimButtons = new Dimension(100, 25);
 
     JPanel panelButtons = new JPanel();
     this.setDimensionComponent(panelButtons, new Dimension(w, 35));
     panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
 
+    Dimension dimButtons = new Dimension(100, 25);
+    
     btnOk = new JButton(bundle.getString("btnOk"));
     this.setDimensionComponent(btnOk, dimButtons);
     btnOk.addActionListener(this);
@@ -923,18 +895,18 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   private void makeStep() {
     String stepId = (String) cmbStep.getSelectedItem();
 
-    // Standard Newton Raphson
+    // Standard Newton-Raphson
     if (stepId.equals(bundle.getString("dlgSolution_msg21"))) {
       this.step = new StandardNewtonRaphson();
       this.step.setConvType(convType);
 
-      // Modified Newton Raphson
+      // Modified Newton-Raphson
     } else {
       this.step = new ModifiedNewtonRaphson();
       this.step.setConvType(convType);
     }
 
-    // Orthogonal Residue Standard Newton Raphson
+    // Orthogonal Residue Standard Newton-Raphson
     // } else {
     // this.step = new OrthogonalResidueStandardNewtonRaphson();
     // }
@@ -946,8 +918,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   private void makeModalProblem() {
     String modalProblemId = (String) cmbModalProblem.getSelectedItem();
 
-    if (modalProblemId.equals(bundle.getString("dlgSolution_msg29"))) { // Inverse
-                                                                        // Iteration
+    if (modalProblemId.equals(bundle.getString("dlgSolution_msg29"))) { // Inverse Iteration
       eigenvalueSolver = new InverseIteration();
 
     } else { // Subspace Iteration
@@ -1030,25 +1001,10 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 
       // Physically Non-Linear Analysis or
       // Static Geometrically Non-Linear Analysis
-    } else if ((solCase.equals(bundle.getString("dlgSolution_msg2"))) // Physically
-                                                                      // Non-Linear
-                                                                      // Static
-                                                                      // Analysis
-        || (solCase.equals(bundle.getString("dlgSolution_msg3"))) // Geometrically
-                                                                  // Non-Linear
-                                                                  // Static
-                                                                  // Analysis
-                                                                  // (TL)
-        || (solCase.equals(bundle.getString("dlgSolution_msg4"))) // Geometrically
-                                                                  // Non-Linear
-                                                                  // Static
-                                                                  // Analysis
-                                                                  // (UL)
-        || (solCase.equals(bundle.getString("dlgSolution_msg51")))) { // Geometrically
-                                                                      // Non-Linear
-                                                                      // Static
-                                                                      // Analysis
-                                                                      // (Frame)
+    } else if ((solCase.equals(bundle.getString("dlgSolution_msg2"))) // Physically Non-Linear Static Analysis
+        || (solCase.equals(bundle.getString("dlgSolution_msg3"))) // Geometrically Non-Linear Static Analysis (TL)
+        || (solCase.equals(bundle.getString("dlgSolution_msg4"))) // Geometrically Non-Linear Static Analysis (UL)
+        || (solCase.equals(bundle.getString("dlgSolution_msg51")))) { // Geometrically Non-Linear Static Analysis (Frame)
 
       cmbSolutionType.addItem(bundle.getString("dlgSolution_msg6"));
       cmbSolutionType.addItem(bundle.getString("dlgSolution_msg7"));
@@ -1101,35 +1057,17 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
       // ......................................................................
     } else if (solutionAnalysis.equals(bundle.getString("dlgSolution_msg2"))) {
 
-      if ((anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) // Plane
-                                                                             // Stress
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) // Plane
-                                                                                // Strain
+      if ((anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) // Plane Stress
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) // Plane Strain
           || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9"))) // Axisymmetric
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg10"))) // Euler
-                                                                                 // Space
-                                                                                 // Frame
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg11"))) // Timoshenko
-                                                                                 // Space
-                                                                                 // Frame
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg26"))) // 1D
-                                                                                 // Straight
-                                                                                 // Line
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg27"))) // 2D
-                                                                                 // Straight
-                                                                                 // Line
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg28"))) // 3D
-                                                                                 // Straight
-                                                                                 // Line
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg10"))) // Euler Space Frame
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg11"))) // Timoshenko Space Frame
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg26"))) // 1D Straight Line
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg27"))) // 2D Straight Line
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg28"))) // 3D Straight Line
           || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg29"))) // Solid
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg30"))) // Micropolar
-                                                                                 // Continua
-                                                                                 // Plane
-                                                                                 // Stress
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg31")))) { // Micropolar
-                                                                                    // Continua
-                                                                                    // Plane
-                                                                                    // Strain
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg30"))) // Micropolar Continua Plane Stress
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg31")))) { // Micropolar Continua Plane Strain
         isPossible = true;
         problemDriverKey = "PhysicallyNonLinear";
       }
@@ -1143,39 +1081,27 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
         || (solutionType.equals(bundle.getString("dlgSolution_msg8")))
         || (solutionType.equals(bundle.getString("dlgSolution_msg9")))) {
 
-      if ((anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) // Plane
-                                                                             // Frame
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) // Plane
-                                                                                // Truss
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6")))) { // Space
-                                                                                   // Truss
+      if ((anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) // Plane Frame
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) // Plane Truss
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6")))) { // Space Truss
         isPossible = true;
         problemDriverKey = "FrameGeometricallyNonLinear";
       }
 
       // ......................................................................
       // Geometrically Non-Linear Static Analysis (TL) / Work Control
-      // Geometrically Non-Linear Static Analysis (TL) / Cilindrical Arc Length
-      // Control
+      // Geometrically Non-Linear Static Analysis (TL) / Cylindrical Arc Length Control
       // ......................................................................
     } else if ((solutionAnalysis.equals(bundle.getString("dlgSolution_msg3")))
         && (solutionType.equals(bundle.getString("dlgSolution_msg10")))
         || (solutionType.equals(bundle.getString("dlgSolution_msg11")))) {
 
-      if ((anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) // Plane
-                                                                             // Stress
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) // Plane
-                                                                                // Strain
+      if ((anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) // Plane Stress
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) // Plane Strain
           || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9"))) // Axisymmetric
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg26"))) // 1D
-                                                                                 // Straight
-                                                                                 // Line
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg27"))) // 2D
-                                                                                 // Straight
-                                                                                 // Line
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg28"))) // 3D
-                                                                                 // Straight
-                                                                                 // Line
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg26"))) // 1D Straight Line
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg27"))) // 2D Straight Line
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg28"))) // 3D Straight Line
           || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg29")))) { // Solid
         isPossible = true;
         problemDriverKey = "GeometricallyNonLinearTL";
@@ -1183,27 +1109,18 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 
       // ......................................................................
       // Geometrically Non-Linear Static Analysis (UL) / Work Control
-      // Geometrically Non-Linear Static Analysis (UL) / Cilindrical Arc Length
-      // Control
+      // Geometrically Non-Linear Static Analysis (UL) / Cylindrical Arc Length Control
       // ......................................................................
     } else if ((solutionAnalysis.equals(bundle.getString("dlgSolution_msg4")))
         && (solutionType.equals(bundle.getString("dlgSolution_msg12")))
         || (solutionType.equals(bundle.getString("dlgSolution_msg13")))) {
 
-      if ((anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) // Plane
-                                                                             // Stress
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) // Plane
-                                                                                // Strain
+      if ((anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) // Plane Stress
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) // Plane Strain
           || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9"))) // Axisymmetric
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg26"))) // 1D
-                                                                                 // Straight
-                                                                                 // Line
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg27"))) // 2D
-                                                                                 // Straight
-                                                                                 // Line
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg28"))) // 3D
-                                                                                 // Straight
-                                                                                 // Line
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg26"))) // 1D Straight Line
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg27"))) // 2D Straight Line
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg28"))) // 3D Straight Line
           || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg29")))) { // Solid
         isPossible = true;
         problemDriverKey = "GeometricallyNonLinearUL";
@@ -1212,111 +1129,47 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
       // ......................................................................
       // Dynamic Linear Analysis / Modal Vibration
       // Dynamic Linear Analysis / Displacement Superposition
-      // Dynamic Linear Analysis / Aceleration Superposition
+      // Dynamic Linear Analysis / Acceleration Superposition
       // ......................................................................
     } else if ((solutionAnalysis.equals(bundle.getString("dlgSolution_msg5")))
-        && ((solutionType.equals(bundle.getString("dlgSolution_msg14"))) // "Modal
-                                                                         // Vibration"
-            || (solutionType.equals(bundle.getString("dlgSolution_msg15"))) // "Displacement
-                                                                            // Superposition"
-            || (solutionType.equals(bundle.getString("dlgSolution_msg16"))))) { // "Aceleration
-                                                                                // Superposition"
+        && ((solutionType.equals(bundle.getString("dlgSolution_msg14"))) // "Modal Vibration"
+            || (solutionType.equals(bundle.getString("dlgSolution_msg15"))) // "Displacement Superposition"
+            || (solutionType.equals(bundle.getString("dlgSolution_msg16"))))) { // "Aceleration Superposition"
 
       if ((anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) // Beam
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) // Plane
-                                                                                // Frame
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) // Plane
-                                                                                // Truss
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) // Plane Frame
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) // Plane Truss
           || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) // Grid
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) // Space
-                                                                                // Frame
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6")))) { // Space
-                                                                                   // Truss
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) // Space Frame
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6")))) { // Space Truss
         isPossible = true;
         problemDriverKey = "Frame";
       }
 
       // ......................................................................
-      // Dynamic Linear Analysis / Newmark-Betha
+      // Dynamic Linear Analysis / Newmark-Beta
       // ......................................................................
-    } else if ((solutionAnalysis.equals(bundle.getString("dlgSolution_msg5"))) // Dynamic
-                                                                               // Linear
-                                                                               // Analysis
+    } else if ((solutionAnalysis.equals(bundle.getString("dlgSolution_msg5"))) // Dynamic Linear Analysis
         && (solutionType.equals(bundle.getString("dlgSolution_msg17")))) { // Newmark-Betha
 
-      if ((anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) // Plane
-                                                                             // Stress
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) // Plane
-                                                                                // Strain
+      if ((anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) // Plane Stress
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) // Plane Strain
           || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9"))) // Axisymmetric
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg10"))) // Euler
-                                                                                 // Space
-                                                                                 // Frame
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg11"))) // Timoshenko
-                                                                                 // Space
-                                                                                 // Frame
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg12"))) // Reissner
-                                                                                 // Mindlin
-                                                                                 // Thick
-                                                                                 // Plate
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg13"))) // Reissner
-                                                                                 // Mindlin
-                                                                                 // Thin
-                                                                                 // Plate
-                                                                                 // with
-                                                                                 // Reduced
-                                                                                 // Integration
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg16"))) // Reissner
-                                                                                 // Mindlin
-                                                                                 // Heterosis
-                                                                                 // Thin
-                                                                                 // Plate
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg18"))) // Kirchhoff
-                                                                                 // MZC
-                                                                                 // Thin
-                                                                                 // Plate
-                                                                                 // with
-                                                                                 // Numeric
-                                                                                 // Integration
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg20"))) // Kirchhoff
-                                                                                 // BFS
-                                                                                 // Thin
-                                                                                 // Plate
-                                                                                 // with
-                                                                                 // Numeric
-                                                                                 // Integration
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg22"))) // Kirchhoff
-                                                                                 // CKZ
-                                                                                 // Thin
-                                                                                 // Plate
-                                                                                 // with
-                                                                                 // Numeric
-                                                                                 // Integration
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg24"))) // Kirchhoff
-                                                                                 // Cowper
-                                                                                 // Thin
-                                                                                 // Plate
-                                                                                 // with
-                                                                                 // Numeric
-                                                                                 // Integration
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg26"))) // 1D
-                                                                                 // Straight
-                                                                                 // Line
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg27"))) // 2D
-                                                                                 // Straight
-                                                                                 // Line
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg28"))) // 3D
-                                                                                 // Straight
-                                                                                 // Line
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg10"))) // Euler Space Frame
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg11"))) // Timoshenko Space Frame
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg12"))) // Reissner Mindlin Thick Plate
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg13"))) // Reissner Mindlin Thin Plate with Reduced Integration
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg16"))) // Reissner Mindlin Heterosis Thin Plate
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg18"))) // Kirchhoff MZC Thin Plate with Numeric Integration
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg20"))) // Kirchhoff BFS Thin Plate with NumericIntegration
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg22"))) // Kirchhoff CKZ Thin Plate with Numeric Integration
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg24"))) // Kirchhoff Cowper Thin Plate with Numeric Integration
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg26"))) // 1D Straight Line
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg27"))) // 2D Straight Line
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg28"))) // 3D Straight Line
           || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg29"))) // Solid
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg30"))) // Micropolar
-                                                                                 // Continua
-                                                                                 // Plane
-                                                                                 // Stress
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg31")))) { // Micropolar
-                                                                                    // Continua
-                                                                                    // Plane
-                                                                                    // Strain
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg30"))) // Micropolar Continua Plane Stress
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg31")))) { // Micropolar Continua Plane Strain
         isPossible = true;
         problemDriverKey = "Parametric";
       }
@@ -1324,26 +1177,11 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
       // ......................................................................
       // Dynamic Linear Analysis / Wilson-Theta
       // ......................................................................
-    } else if ((solutionAnalysis.equals(bundle.getString("dlgSolution_msg5"))) // Dynamic
-                                                                               // Linear
-                                                                               // Analysis
+    } else if ((solutionAnalysis.equals(bundle.getString("dlgSolution_msg5"))) // Dynamic Linear Analysis
         && (solutionType.equals(bundle.getString("dlgSolution_msg18")))) { // Wilson-Theta
 
-      if ((anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg14"))) // Reissner
-                                                                              // Mindlin
-                                                                              // Thin
-                                                                              // Plate
-                                                                              // with
-                                                                              // Seletive
-                                                                              // Integration
-          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg17")))) { // Reissner
-                                                                                    // Mindlin
-                                                                                    // Heterosis
-                                                                                    // Thin
-                                                                                    // Plate
-                                                                                    // with
-                                                                                    // Reduced
-                                                                                    // Integration
+      if ((anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg14"))) // Reissner Mindlin Thin Plate with Seletive Integration
+          || (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg17")))) { // Reissner Mindlin Heterosis Thin Plate with Reduced Integration
         isPossible = true;
         problemDriverKey = "ReissnerMindlinThinPlate";
       }
@@ -1351,31 +1189,19 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
       // ......................................................................
       // Dynamic Linear Analysis / Central Difference
       // ......................................................................
-    } else if ((solutionAnalysis.equals(bundle.getString("dlgSolution_msg5"))) // Dynamic
-                                                                               // Linear
-                                                                               // Analysis
-        && (solutionType.equals(bundle.getString("dlgSolution_msg19")))) { // Central
-                                                                           // Difference
+    } else if ((solutionAnalysis.equals(bundle.getString("dlgSolution_msg5"))) // Dynamic Linear Analysis
+        && (solutionType.equals(bundle.getString("dlgSolution_msg19")))) { // Central Difference
 
-      if (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg15"))) { // Reissner
-                                                                               // Mindlin
-                                                                               // Thin
-                                                                               // Plate
-                                                                               // with
-                                                                               // Substitutive
-                                                                               // Shear
-                                                                               // Strain
+      if (anModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg15"))) { // Reissner Mindlin Thin Plate with Substitutive Shear Strain
         isPossible = true;
         problemDriverKey = "RMThinPlateSubstituteShearStrain";
       }
 
       // ......................................................................
-    } // fim do if 1
+    } // end of if 1
 
     return isPossible;
   }
-
-  // ****************************************************************************
 
   /**
    * Locks all solution parameters.
@@ -1404,8 +1230,6 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     txtfPrintStepIncr.setEnabled(false);
   }
 
-  // ****************************************************************************
-
   /**
    * @param solType The String that represents the solution type.
    */
@@ -1419,25 +1243,12 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     if (solType.equals(bundle.getString("dlgSolution_msg1"))) {
       this.lockAllParameters();
 
-    } else if ((solType.equals(bundle.getString("dlgSolution_msg6"))) // Load
-                                                                      // Control
-        || (solType.equals(bundle.getString("dlgSolution_msg8"))) // Generalized
-                                                                  // Displacement
-                                                                  // Control
-        || (solType.equals(bundle.getString("dlgSolution_msg10"))) // Work
-                                                                   // Control
-        || (solType.equals(bundle.getString("dlgSolution_msg11"))) // Cilindrical
-                                                                   // Arc Length
-                                                                   // Control
-        || (solType.equals(bundle.getString("dlgSolution_msg12"))) // Initialy
-                                                                   // Orthogonal
-                                                                   // Arc Length
-                                                                   // Control
-        || (solType.equals(bundle.getString("dlgSolution_msg13")))) { // Iteratively
-                                                                      // Orthogonal
-                                                                      // Arc
-                                                                      // Length
-                                                                      // Control
+    } else if ((solType.equals(bundle.getString("dlgSolution_msg6"))) // Load Control
+        || (solType.equals(bundle.getString("dlgSolution_msg8"))) // Generalized Displacement Control
+        || (solType.equals(bundle.getString("dlgSolution_msg10"))) // Work Control
+        || (solType.equals(bundle.getString("dlgSolution_msg11"))) // Cylindrical Arc Length Control
+        || (solType.equals(bundle.getString("dlgSolution_msg12"))) // Initially Orthogonal Arc Length Control
+        || (solType.equals(bundle.getString("dlgSolution_msg13")))) { // Iteratively Orthogonal Arc Length Control
 
       txtfEndTime.setEnabled(false);
       txtfTimeStepLength.setEnabled(false);
@@ -1533,7 +1344,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
       txtfActualDeltaTime.setEnabled(false);
       txtfPrintStepIncr.setEnabled(false);
 
-      // Displacement Superposition or Aceleration Superposition
+      // Displacement Superposition or Acceleration Superposition
     } else if ((solType.equals(bundle.getString("dlgSolution_msg15")))
         || (solType.equals(bundle.getString("dlgSolution_msg16")))) {
       txtfEndTime.setEnabled(true);
@@ -1558,7 +1369,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
       txtfActualDeltaTime.setEnabled(false);
       txtfPrintStepIncr.setEnabled(true);
 
-      // Newmark-Betha
+      // Newmark-Beta
     } else if (solType.equals(bundle.getString("dlgSolution_msg17"))) {
       txtfEndTime.setEnabled(true);
       txtfTimeStepLength.setEnabled(true);
@@ -1631,8 +1442,6 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
       txtfPrintStepIncr.setEnabled(true);
     }
   }
-
-  // ****************************************************************************
 
   /**
    * Makes the solution.
@@ -1741,7 +1550,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
       sol.setIterativeStrategy(isVector);
       this.solution = sol;
 
-      // Cilindrical Arc Length Control
+      // Cylindrical Arc Length Control
     } else if (solType.equals(bundle.getString("dlgSolution_msg11"))) {
 
       CilindricalArcLengthControl is = new CilindricalArcLengthControl();
@@ -1759,7 +1568,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
       sol.setIterativeStrategy(isVector);
       this.solution = sol;
 
-      // Initialy Orthogonal Arc Length Control
+      // Initially Orthogonal Arc Length Control
     } else if (solType.equals(bundle.getString("dlgSolution_msg12"))) {
 
       InitialOrthogonalArcLengthControl is = new InitialOrthogonalArcLengthControl();
@@ -1820,7 +1629,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
       sol.setTimeStepLength(timeStepLength);
       this.solution = sol;
 
-      // Aceleration Superposition
+      // Acceleration Superposition
     } else if (solType.equals(bundle.getString("dlgSolution_msg16"))) {
 
       AccelerationSuperposition sol = new AccelerationSuperposition();
@@ -1835,7 +1644,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
       sol.setTimeStepLength(timeStepLength);
       this.solution = sol;
 
-      // Newmark-Betha
+      // Newmark-Beta
     } else if (solType.equals(bundle.getString("dlgSolution_msg17"))) {
 
       NewmarkBeta sol = new NewmarkBeta();
@@ -1879,8 +1688,6 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     }
   }
 
-  // ****************************************************************************
-
   /**
    * Sets the dimensions for the components.
    * 
@@ -1894,8 +1701,6 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     comp.setMaximumSize(dim);
   }
 
-  // ****************************************************************************
-
   /**
    * Returns the option_button.
    * 
@@ -1906,6 +1711,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns the solution.
    * @return the solution
    */
   public Solution getSolution() {
@@ -1913,6 +1719,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns the problemDriverKey.
    * @return the problemDriverKey
    */
   public String getProblemDriverKey() {
@@ -1920,6 +1727,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns the chkInteractive.
    * @return the chkInteractive
    */
   public int getProcessorType() {
@@ -1927,6 +1735,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns the chkBin.
    * @return the chkBin
    */
   public JCheckBox getChkBin() {
@@ -1934,11 +1743,11 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns the chkXml.
    * @return the chkXml
    */
   public JCheckBox getChkXml() {
     return chkXml;
   }
 
-  // ****************************************************************************
 }

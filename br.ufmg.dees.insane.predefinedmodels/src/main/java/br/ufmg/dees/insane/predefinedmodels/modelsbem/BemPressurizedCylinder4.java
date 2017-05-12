@@ -58,17 +58,11 @@ public class BemPressurizedCylinder4 extends BemModelInstance {
   private static double dE = 210000.0;
   private static double dNu = 0.3;
 
-  // ----------------------------------------------
-
   private static Double innerRadius = 100.0;
   private static Double outerRadius = 200.0;
 
-  // ----------------------------------------------
-
   private static int nunFactorlessElementsR = 1;
   private static int nunFactorlessElementsT = 2;
-
-  // ----------------------------------------------
 
   @Override
   public void setModelIdentification(BemModel model) {
@@ -118,8 +112,7 @@ public class BemPressurizedCylinder4 extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     // ------------------------------------
 

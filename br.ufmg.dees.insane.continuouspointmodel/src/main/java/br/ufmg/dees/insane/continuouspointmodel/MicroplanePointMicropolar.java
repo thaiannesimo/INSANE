@@ -61,8 +61,8 @@ public class MicroplanePointMicropolar extends MicroplanePoint {
     // GAMMAv, GAMMAd1, GAMMAd2, GAMMAd3, GAMMAtskw1, GAMMAtskw2, GAMMAtskw3,
     // KAPPAn, KAPPAtsym1, KAPPAtsym2, KAPPAtsym3, KAPPAtskw1, KAPPAtskw2,
     // KAPPAtskw3
-    String[] dlabels = { "\u03b3v", "\u03b3d1", "\u03b3d2", "\u03b3d3", "\u03b3tskw1", "\u03b3tskw2", "\u03b3tskw3",
-        "\u03ban", "\u03batsym1", "\u03batsym2", "\u03batsym3", "\u03batskw1", "\u03batskw2", "\u03batskw3" };
+    String[] dlabels = { "γv", "γd1", "γd2", "γd3", "γtskw1", "γtskw2", "γtskw3",
+        "κn", "κtsym1", "κtsym2", "κtsym3", "κtskw1", "κtskw2", "κtskw3" };
     return dlabels;
   }
 
@@ -70,8 +70,8 @@ public class MicroplanePointMicropolar extends MicroplanePoint {
   public String[] getDualInternalVariablesLabels() {
     // SIGMAv, SIGMAd1, SIGMAd2, SIGMAd3, SIGMAtskw1, SIGMAtskw2, SIGMAtskw3,
     // MUn, MUtsym1, MUtsym2, MUtsym3, MUtskw1, MUtskw2, MUtskw3
-    String[] tlabels = { "\u03c3v", "\u03c3d1", "\u03c3d2", "\u03c3d3", "\u03c3tskw1", "\u03c3tskw2", "\u03c3tskw3",
-        "\u03bcn", "\u03bctsym1", "\u03bctsym2", "\u03bctsym3", "\u03bctskw1", "\u03bctskw2", "\u03bctskw3" };
+    String[] tlabels = { "σv", "σd1", "σd2", "σd3", "σtskw1", "σtskw2", "σtskw3",
+        "μn", "μtsym1", "μtsym2", "μtsym3", "μtskw1", "μtskw2", "μtskw3" };
     return tlabels;
   }
 
@@ -93,7 +93,7 @@ public class MicroplanePointMicropolar extends MicroplanePoint {
     n.setElement(1, 0, normal.getElement(1));
     n.setElement(2, 0, normal.getElement(2));
     Tensor iDev = dev.deviatoricIdentity();
-    dev = dev.iDOTijkl(n, iDev);
+    dev = dev.idotijkl(n, iDev);
     return dev;
   }
 
@@ -110,7 +110,7 @@ public class MicroplanePointMicropolar extends MicroplanePoint {
     n.setElement(1, 0, normal.getElement(1));
     n.setElement(2, 0, normal.getElement(2));
     Tensor iDev = devt.deviatoricIdentity();
-    devt = devt.ijklDOTl(iDev, n);
+    devt = devt.ijkldotl(iDev, n);
     return devt;
   }
 
@@ -140,7 +140,7 @@ public class MicroplanePointMicropolar extends MicroplanePoint {
     n.setElement(1, 0, normal.getElement(1));
     n.setElement(2, 0, normal.getElement(2));
     Tensor iSym = tanSym.symmetricIdentity();
-    tanSym = tanSym.iDOTijkl(n, iSym);
+    tanSym = tanSym.idotijkl(n, iSym);
     Tensor aux = (n.kroneckerProduct(n)).kroneckerProduct(n);
     tanSym.sub2(aux);
     return tanSym;
@@ -159,7 +159,7 @@ public class MicroplanePointMicropolar extends MicroplanePoint {
     n.setElement(1, 0, normal.getElement(1));
     n.setElement(2, 0, normal.getElement(2));
     Tensor iAntiSym = tanAntiSym.antiSymmetricIdentity();
-    tanAntiSym = tanAntiSym.iDOTijkl(n, iAntiSym);
+    tanAntiSym = tanAntiSym.idotijkl(n, iAntiSym);
     return tanAntiSym;
   }
 
@@ -170,11 +170,11 @@ public class MicroplanePointMicropolar extends MicroplanePoint {
    * @return The normal projection second order tensor.
    */
   public Tensor getNormalInternalVariableOperator(IVector normal) {
-    Tensor nn = new Tensor(2);
     Tensor n = new Tensor(1);
     n.setElement(0, 0, normal.getElement(0));
     n.setElement(1, 0, normal.getElement(1));
     n.setElement(2, 0, normal.getElement(2));
+    Tensor nn = new Tensor(2);
     nn = n.kroneckerProduct(n);
     return nn;
   }

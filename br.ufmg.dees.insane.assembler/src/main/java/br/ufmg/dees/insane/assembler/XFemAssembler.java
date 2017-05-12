@@ -37,8 +37,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.util.ListIterator;
 
 /**
+ * Assembler for XFEM.
  * @author Kelson Wolff
- * 
  */
 public class XFemAssembler extends FemAssembler {
 
@@ -60,8 +60,8 @@ public class XFemAssembler extends FemAssembler {
   public void numberEquations() {
     this.setSizeOfXu(0);
     this.setSizeOfXp(0);
-    int nbOfStandardDOFs = 0;
-    int nbOfEnrichedDOFs = 0;
+    int nbOfStandardDofs = 0;
+    int nbOfEnrichedDofs = 0;
     int beginningOfIncrement = 0;
     int endOfIncrement = 0;
     Node node;
@@ -70,14 +70,13 @@ public class XFemAssembler extends FemAssembler {
       node = (Node) nodes.next();
 
       if (node.nodeValuesContainsKey("STANDARD_DOF_LABELS") && node.nodeValuesContainsKey("ENRICHED_DOF_LABELS")) {
-        nbOfStandardDOFs = node.getNodeValues("STANDARD_DOF_LABELS").getSize();
-        endOfIncrement = nbOfStandardDOFs;
+        nbOfStandardDofs = node.getNodeValues("STANDARD_DOF_LABELS").getSize();
+        endOfIncrement = nbOfStandardDofs;
       } else {
         endOfIncrement = node.getNumberOfDegreesOfFreedom();
       }
       for (int i = 0; i < endOfIncrement; i++) {
-        if (!node.nodeValuesContainsKey(Node.RESTRAINTS)
-            || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
+        if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
           this.setSizeOfXu(this.getSizeOfXu() + 1);
           node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
         } else {
@@ -92,14 +91,13 @@ public class XFemAssembler extends FemAssembler {
       node = (Node) nodes.next();
 
       if (node.nodeValuesContainsKey("STANDARD_DOF_LABELS") && node.nodeValuesContainsKey("ENRICHED_DOF_LABELS")) {
-        nbOfStandardDOFs = node.getNodeValues("STANDARD_DOF_LABELS").getSize();
-        nbOfEnrichedDOFs = node.getNodeValues("ENRICHED_DOF_LABELS").getSize();
-        beginningOfIncrement = nbOfStandardDOFs;
-        endOfIncrement = nbOfStandardDOFs + nbOfEnrichedDOFs;
+        nbOfStandardDofs = node.getNodeValues("STANDARD_DOF_LABELS").getSize();
+        nbOfEnrichedDofs = node.getNodeValues("ENRICHED_DOF_LABELS").getSize();
+        beginningOfIncrement = nbOfStandardDofs;
+        endOfIncrement = nbOfStandardDofs + nbOfEnrichedDofs;
 
         for (int i = beginningOfIncrement; i < endOfIncrement; i++) {
-          if (!node.nodeValuesContainsKey(Node.RESTRAINTS)
-              || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
+          if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
             this.setSizeOfXu(this.getSizeOfXu() + 1);
             node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
           } else {
@@ -136,8 +134,7 @@ public class XFemAssembler extends FemAssembler {
           int a = redStdEquations[i];
           int b = redEnrEquations[j];
           if (a > 0 && b > 0) {
-            kr.setElement(a - 1, b - 1,
-                kr.getElement(a - 1, b - 1) + c.getElement(i, j + element.getNumberOfStandardDOFs()));
+            kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j + element.getNumberOfStandardDOFs()));
           }
         }
       }
@@ -147,40 +144,34 @@ public class XFemAssembler extends FemAssembler {
           int a = redEnrEquations[i];
           int b = redStdEquations[j];
           if (a > 0 && b > 0) {
-            kr.setElement(a - 1, b - 1,
-                kr.getElement(a - 1, b - 1) + c.getElement(i + element.getNumberOfStandardDOFs(), j));
+            kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i + element.getNumberOfStandardDOFs(), j));
           }
         }
       }
 
-      // Adding element's stiffness matrix relative to enriched nodes to model's
-      // stiffness
-      // matrix
+      // Adding element's stiffness matrix relative to enriched nodes to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfEnrichedDOFs(); i++) {
         for (int j = 0; j < element.getNumberOfEnrichedDOFs(); j++) {
           int a = redEnrEquations[i];
           int b = redEnrEquations[j];
           if (a > 0 && b > 0) {
-            kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1)
-                + c.getElement(i + element.getNumberOfStandardDOFs(), j + element.getNumberOfStandardDOFs()));
+            kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i + element.getNumberOfStandardDOFs(), j + element.getNumberOfStandardDOFs()));
           }
         }
       }
     }
 
     return (kr);
-  };
+  }
 
   /**
    * Numbers the equations of an Element.
-   * <p>
-   * <b><i>Method numberNodeEquations() must have been previously
-   * called.</i></b>
-   * <p>
-   * Positive numbers are related to possible displacements.<br>
+   * 
+   * <p><b><i>Method numberNodeEquations() must have been previously called.</i></b>
+   * 
+   * <p>Positive numbers are related to possible displacements.<br>
    * Negative numbers are related to restraints to that displacement.<br>
    * Zero is related to invalid displacement to that type of AnalysisModel.
-   * 
    * @see #numberNodeEquations
    * @param e xfemelement
    * @return int[]
@@ -198,18 +189,16 @@ public class XFemAssembler extends FemAssembler {
       i += node.getNumberOfStandardDOFs();
     }
     return equations;
-  };
+  }
 
   /**
    * Numbers the equations of an Element.
-   * <p>
-   * <b><i>Method numberNodeEquations() must have been previously
-   * called.</i></b>
-   * <p>
-   * Positive numbers are related to possible displacements.<br>
+   * 
+   * <p><b><i>Method numberNodeEquations() must have been previously called.</i></b>
+   * 
+   * <p>Positive numbers are related to possible displacements.<br>
    * Negative numbers are related to restraints to that displacement.<br>
    * Zero is related to invalid displacement to that type of AnalysisModel.
-   * 
    * @see #numberNod eEquations
    * @param e xfemelement
    * @return int[]
@@ -227,15 +216,9 @@ public class XFemAssembler extends FemAssembler {
       i += node.getNumberOfEnrichedDOFs();
     }
     return equations;
-  };
+  }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.assembler.FemAssembler#getFp()
-   * @return vector
-   * @throws Exception exception
-   */
+  @Override
   public IVector getFp() throws Exception {
     IVector efv = new IVector(this.getSizeOfXu());
     efv.zero();
@@ -243,9 +226,7 @@ public class XFemAssembler extends FemAssembler {
     while (elements.hasNext()) {
       XfemElement element = (XfemElement) elements.next();
       int[] redStdEquations = this.getStandardElementEquations(element);
-      // Adding elements' equivalent DualVariable vector to model's equivalent
-      // DualVariable
-      // vector
+      // Adding elements' equivalent DualVariable vector to model's equivalent DualVariable vector
       IVector efvLocal = element.getF();
       for (int i = 0; i < element.getNumberOfStandardDOFs(); i++) {
         int a = redStdEquations[i];
@@ -254,9 +235,7 @@ public class XFemAssembler extends FemAssembler {
         }
       }
       int[] redEnrEquations = this.getEnrichedElementEquations(element);
-      // Adding elements' equivalent DualVariable vector relative to enriched
-      // nodes to model's
-      // equivalent DualVariable vector
+      // Adding elements' equivalent DualVariable vector relative to enriched nodes to model's equivalent DualVariable vector
       for (int i = 0; i < element.getNumberOfEnrichedDOFs(); i++) {
         int a = redEnrEquations[i];
         if (a > 0) {
@@ -265,7 +244,7 @@ public class XFemAssembler extends FemAssembler {
       }
     }
     return (efv);
-  };
+  }
 
   @Override
   public IVector getXu() {
@@ -321,8 +300,7 @@ public class XFemAssembler extends FemAssembler {
     ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
     while (nodes.hasNext()) {
       Node node = (Node) nodes.next();
-      // Storing nodes' equivalent DualVariable vector to model's prescribed X
-      // vector
+      // Storing nodes' equivalent DualVariable vector to model's prescribed X vector
       if (!node.nodeValuesContainsKey("STANDARD_DOF_LABELS") && !node.nodeValuesContainsKey("ENRICHED_DOF_LABELS")) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           int a = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
@@ -395,8 +373,7 @@ public class XFemAssembler extends FemAssembler {
           int a = redStdEquations[i];
           int b = redEnrEquations[j];
           if (a > 0 && b < 0) {
-            k.setElement(a - 1, (-b) - 1,
-                k.getElement(a - 1, (-b) - 1) + c.getElement(i, j + element.getNumberOfStandardDOFs()));
+            k.setElement(a - 1, (-b) - 1, k.getElement(a - 1, (-b) - 1) + c.getElement(i, j + element.getNumberOfStandardDOFs()));
           }
         }
       }
@@ -406,29 +383,25 @@ public class XFemAssembler extends FemAssembler {
           int a = redEnrEquations[i];
           int b = redStdEquations[j];
           if (a > 0 && b < 0) {
-            k.setElement(a - 1, (-b) - 1,
-                k.getElement(a - 1, (-b) - 1) + c.getElement(i + element.getNumberOfStandardDOFs(), j));
+            k.setElement(a - 1, (-b) - 1, k.getElement(a - 1, (-b) - 1) + c.getElement(i + element.getNumberOfStandardDOFs(), j));
           }
         }
       }
 
-      // Adding element's stiffness matrix relative to enriched nodes to model's
-      // stiffness
-      // matrix
+      // Adding element's stiffness matrix relative to enriched nodes to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfEnrichedDOFs(); i++) {
         for (int j = 0; j < element.getNumberOfEnrichedDOFs(); j++) {
           int a = redEnrEquations[i];
           int b = redEnrEquations[j];
           if (a > 0 && b < 0) {
-            k.setElement(a - 1, (-b) - 1, k.getElement(a - 1, (-b) - 1)
-                + c.getElement(i + element.getNumberOfStandardDOFs(), j + element.getNumberOfStandardDOFs()));
+            k.setElement(a - 1, (-b) - 1, k.getElement(a - 1, (-b) - 1) + c.getElement(i + element.getNumberOfStandardDOFs(), j + element.getNumberOfStandardDOFs()));
           }
         }
       }
     }
 
     return (k);
-  };
+  }
 
   @Override
   public IVector getNp() {
@@ -441,8 +414,7 @@ public class XFemAssembler extends FemAssembler {
           for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
             if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
               pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
-                  pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1)
-                      + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+                  pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
             }
           }
         } else {
@@ -450,8 +422,7 @@ public class XFemAssembler extends FemAssembler {
           for (int i = 0; i < nbOfStdDofs; i++) {
             if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
               pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
-                  pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1)
-                      + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+                  pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
             }
           }
         }
@@ -467,8 +438,7 @@ public class XFemAssembler extends FemAssembler {
           for (int i = nbOfStdDofs; i < (nbOfStdDofs + nbOfEnrDofs); i++) {
             if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
               pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
-                  pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1)
-                      + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+                  pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
             }
           }
         }
@@ -486,9 +456,7 @@ public class XFemAssembler extends FemAssembler {
       XfemElement element = (XfemElement) elements.next();
       int[] redStdEquations = this.getStandardElementEquations(element);
       IVector e = element.getE();
-      // Adding elements' equivalent DualVariable vector to model's equivalent
-      // DualVariable
-      // vector
+      // Adding elements' equivalent DualVariable vector to model's equivalent DualVariable vector
       for (int i = 0; i < element.getNumberOfStandardDOFs(); i++) {
         int a = redStdEquations[i];
         if (a > 0) {
@@ -511,6 +479,11 @@ public class XFemAssembler extends FemAssembler {
     super.setXu(xu);
   }
 
+  /**
+   * Reduces Vector.
+   * @param v vector to be reduced
+   * @return reduced vector
+   */
   public IVector reduceVector(IVector v) {
     int nbOfStdDofs = 0;
     Node node;

@@ -33,10 +33,6 @@ import javax.swing.table.AbstractTableModel;
  * @author Brugiolo, Marco
  *
  */
-/**
- * @author insane
- *
- */
 public class OutputTableModel extends AbstractTableModel {
 
   private static final long serialVersionUID = 1L;
@@ -46,7 +42,7 @@ public class OutputTableModel extends AbstractTableModel {
   private Object[][] cells;
 
   /**
-   * /** Creates new OutputTableModel.
+   * Creates new OutputTableModel.
    * 
    * @param nr Number of rows
    * @param nc Number of columns
@@ -69,7 +65,7 @@ public class OutputTableModel extends AbstractTableModel {
   }
 
   /**
-   * /** Creates new OutputTableModel.
+   * Creates new OutputTableModel.
    * 
    * @param nr Number of rows
    * @param nc Number of columns
@@ -92,7 +88,7 @@ public class OutputTableModel extends AbstractTableModel {
   }
 
   /**
-   * /** Creates new OutputTableModel.
+   * Creates new OutputTableModel.
    * 
    * @param nr Number of rows
    * @param nc Number of columns
@@ -148,6 +144,10 @@ public class OutputTableModel extends AbstractTableModel {
     return false;
   }
 
+  /**
+   * initOutputTable method.
+   * @param obj obj
+   */
   public void initOutputTable(Object[][] obj) {
     for (int i = 0; i < cells.length; i++) {
       for (int j = 0; j < cells[0].length; j++) {
@@ -156,6 +156,11 @@ public class OutputTableModel extends AbstractTableModel {
     }
   }
 
+  /**
+   * initOutputTableColumn method.
+   * @param c c
+   * @param obj obj
+   */
   public void initOutputTableColumn(int c, Object[] obj) {
     for (int i = 0; i < cells.length; i++) {
       cells[i][c] = obj[i];

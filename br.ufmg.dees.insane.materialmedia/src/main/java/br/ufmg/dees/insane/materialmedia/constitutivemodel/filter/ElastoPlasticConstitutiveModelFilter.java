@@ -195,9 +195,9 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 
       Tensor n = this.getInelasticGrad(am, mat, cv).scale2(Math.sqrt(2.0 / 3.0));
 
-      Tensor aux2 = n.ijDOTij(p.ijklDOTkl(n));
+      Tensor aux2 = n.ijdotij(p.ijkldotkl(n));
       double a = -1.0 / (aux2.getElement(0, 0) + 2.0 * h / 3.0);
-      Tensor aux3 = (p.ijklDOTkl(n)).ijVECkl(p.ijklDOTkl(n));
+      Tensor aux3 = (p.ijkldotkl(n)).ijveckl(p.ijkldotkl(n));
       algorMod = p.add2(aux3.scale2(a));
     }
 

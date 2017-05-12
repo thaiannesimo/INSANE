@@ -63,7 +63,7 @@ import javax.swing.border.TitledBorder;
  * @since 10 October 2012
  */
 
-public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionListener {
+public class DrawBuiltUpFSphericalDomeDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // labels
@@ -111,7 +111,9 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
   private int subMeridian;
   private double angleHor;
   private double angleVer;
-  private double x, y, z;
+  private double x;
+  private double y;
+  private double z;
   private double ray;
 
   /**
@@ -119,14 +121,12 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
    * 
    * @param parent the parent
    */
-  public DrawBuildUpFSphericalDomeDialog(InsaneInterface parent) {
+  public DrawBuiltUpFSphericalDomeDialog(InsaneInterface parent) {
     this.owner = parent;
     this.dataStructure = new HalfEdgeDataStructure();
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl");
     initComponents();
   }
-
-  // ****************************************************************************
 
   /**
    * Initializes the components of the dialog.
@@ -405,15 +405,15 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
     getContentPane().add(warning);
     warning.setBounds(5, 255, 300, 25);
 
-  } // end of initComponents
+  }
 
   /**
    * This method creates the dome.
    */
   private void create() {
 
-    InitHeds opMVFS = new InitHeds(dataStructure);
-    opMVFS.addVertex(vCoords);
+    InitHeds opMvfs = new InitHeds(dataStructure);
+    opMvfs.addVertex(vCoords);
 
     int coefZ;
 
@@ -439,7 +439,7 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
 
     for (int i = 1; i <= subTropic; i++) {
       for (int j = 1; j <= subMeridian; j++) {
-        ConstructEdge opME = new ConstructEdge(dataStructure);
+        ConstructEdge opMe = new ConstructEdge(dataStructure);
         IPoint3d p1 = new IPoint3d(x + ray * Math.cos(dangV + auxDangV) * Math.cos(dangH),
             y + ray * Math.cos(dangV + auxDangV) * Math.sin(dangH), z + coefZ * ray * Math.sin(dangV + auxDangV));
         IPoint3d p2 = new IPoint3d(x + ray * Math.cos(dangV) * Math.cos(dangH),
@@ -466,16 +466,16 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
 
         if ((i == 1) & (j == 1)) {
 
-          opMVFS.addVertex(p1);
+          opMvfs.addVertex(p1);
           vList.add(dataStructure.getVertex(p1));
 
-          opMVFS.addVertex(p2);
+          opMvfs.addVertex(p2);
           vList.add(dataStructure.getVerticesList().getLast());
 
-          opMVFS.addVertex(p3);
+          opMvfs.addVertex(p3);
           vList.add(dataStructure.getVerticesList().getLast());
 
-          opMVFS.addVertex(p4);
+          opMvfs.addVertex(p4);
           vList.add(dataStructure.getVerticesList().getLast());
         }
 
@@ -488,21 +488,21 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
           if ((j == subMeridian) & (angleHor == 360)) {
             vList.add(dataStructure.getVertex(p3));
           } else {
-            opMVFS.addVertex(p3);
+            opMvfs.addVertex(p3);
             vList.add(dataStructure.getVerticesList().getLast());
           }
 
           if ((j == subMeridian) & (angleHor == 360)) {
             vList.add(dataStructure.getVertex(p4));
           } else {
-            opMVFS.addVertex(p4);
+            opMvfs.addVertex(p4);
             vList.add(dataStructure.getVerticesList().getLast());
           }
         }
 
         if ((i > 1) & (j == 1)) {
 
-          opMVFS.addVertex(p1);
+          opMvfs.addVertex(p1);
           vList.add(dataStructure.getVerticesList().getLast());
 
           vList.add(dataStructure.getVertex(p2));
@@ -510,7 +510,7 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
           vList.add(dataStructure.getVertex(p3));
 
           if (!((angleVer == 90) & (i == subTropic))) {
-            opMVFS.addVertex(p4);
+            opMvfs.addVertex(p4);
             vList.add(dataStructure.getVerticesList().getLast());
           } else {
             vList.add(dataStructure.getVertex(p4));
@@ -528,50 +528,50 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
           if (((angleVer == 90) & (i == subTropic)) || ((angleHor == 360) & (j == subMeridian))) {
             vList.add(dataStructure.getVertex(p4));
           } else {
-            opMVFS.addVertex(p4);
+            opMvfs.addVertex(p4);
             vList.add(dataStructure.getVerticesList().getLast());
           }
         }
 
         // Create the edges
         if ((i == 1) & (j == 1)) {
-          opME.addEdge(vList.get(0), vList.get(1));
+          opMe.addEdge(vList.get(0), vList.get(1));
 
-          opME.addEdge(vList.get(1), vList.get(2));
+          opMe.addEdge(vList.get(1), vList.get(2));
 
-          opME.addEdge(vList.get(2), vList.get(3));
+          opMe.addEdge(vList.get(2), vList.get(3));
 
-          opME.addEdge(vList.get(3), vList.get(0));
+          opMe.addEdge(vList.get(3), vList.get(0));
         }
 
         if ((i == 1) & (j > 1)) {
-          opME.addEdge(vList.get(1), vList.get(2));
+          opMe.addEdge(vList.get(1), vList.get(2));
 
           if (!((angleHor == 360) & (j == subMeridian))) {
-            opME.addEdge(vList.get(2), vList.get(3));
+            opMe.addEdge(vList.get(2), vList.get(3));
           }
 
-          opME.addEdge(vList.get(3), vList.get(0));
+          opMe.addEdge(vList.get(3), vList.get(0));
         }
 
         if ((i > 1) & (j == 1)) {
-          opME.addEdge(vList.get(0), vList.get(1));
+          opMe.addEdge(vList.get(0), vList.get(1));
 
-          opME.addEdge(vList.get(2), vList.get(3));
+          opMe.addEdge(vList.get(2), vList.get(3));
 
           if (!((angleVer == 90) & (i == subTropic))) {
-            opME.addEdge(vList.get(3), vList.get(0));
+            opMe.addEdge(vList.get(3), vList.get(0));
           }
         }
 
         if ((i > 1) & (j > 1)) {
 
           if (!((angleHor == 360) & (j == subMeridian))) {
-            opME.addEdge(vList.get(2), vList.get(3));
+            opMe.addEdge(vList.get(2), vList.get(3));
           }
 
           if (!((angleVer == 90) & (i == subTropic))) {
-            opME.addEdge(vList.get(3), vList.get(0));
+            opMe.addEdge(vList.get(3), vList.get(0));
           }
         }
         dangH = dangH + auxDangH;

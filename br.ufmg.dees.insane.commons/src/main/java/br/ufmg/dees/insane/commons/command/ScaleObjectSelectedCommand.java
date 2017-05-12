@@ -41,6 +41,7 @@ public class ScaleObjectSelectedCommand implements Command {
   private InternalInterface parent;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
   public ScaleObjectSelectedCommand(InternalInterface parent) {

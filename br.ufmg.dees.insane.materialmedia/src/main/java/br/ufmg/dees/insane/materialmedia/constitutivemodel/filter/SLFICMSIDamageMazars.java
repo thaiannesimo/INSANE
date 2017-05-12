@@ -70,7 +70,7 @@ public class SLFICMSIDamageMazars extends IsotropicConstitutiveModelFilter imple
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
     Tensor strains = new Tensor(((Tensor) cv.get(SLFICMSIDamageMazars.STRAIN_TENSOR)));
-    Tensor m = new Tensor(elasticTensor.ijklDOTkl(strains));
+    Tensor m = new Tensor(elasticTensor.ijkldotkl(strains));
     m.scale(-1.0);
     return m;
   }

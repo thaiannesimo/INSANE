@@ -61,7 +61,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
     Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMMazarsLemaitre.STRAIN_TENSOR)));
-    Tensor m = new Tensor(elasticTensor.ijklDOTkl(strainTensor));
+    Tensor m = new Tensor(elasticTensor.ijkldotkl(strainTensor));
     m.scale(-1.0);
     return m;
   }
@@ -92,7 +92,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
    * @return eqv strain
    */
   protected double getEquivalentStrain(Tensor strainTensor) {
-    Tensor eqvs = new Tensor(strainTensor.ijDOTij(strainTensor));
+    Tensor eqvs = new Tensor(strainTensor.ijdotij(strainTensor));
     double value = Math.sqrt(eqvs.getTensor().getElement(0, 0));
     return value;
   }

@@ -55,13 +55,13 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 /**
- * A dialog to create a predefined Rectangular Pratt Truss.
+ * A dialog to create a predefined Howe Truss.
  * 
  * @author Rodrigo Aragao
  * @since 10 October 2012
  */
 
-public class DrawBuildUpRPrattTrussDialog extends JDialog implements ActionListener {
+public class DrawBuiltUpHoweTrussDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // labels
@@ -92,8 +92,11 @@ public class DrawBuildUpRPrattTrussDialog extends JDialog implements ActionListe
   private HalfEdgeDataStructure dataStructure;
   private ResourceBundle bundle;
 
-  private double x, y, z;
-  private double length, height;
+  private double x;
+  private double y;
+  private double z;
+  private double length;
+  private double height;
   private int sub;
 
   private IPoint3d vCoords;
@@ -103,14 +106,12 @@ public class DrawBuildUpRPrattTrussDialog extends JDialog implements ActionListe
    * 
    * @param parent the parent
    */
-  public DrawBuildUpRPrattTrussDialog(InsaneInterface parent) {
+  public DrawBuiltUpHoweTrussDialog(InsaneInterface parent) {
     this.owner = parent;
     this.dataStructure = new HalfEdgeDataStructure();
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl");
     initComponents();
   }
-
-  // ****************************************************************************
 
   /**
    * Initializes the components of the dialog.
@@ -128,7 +129,7 @@ public class DrawBuildUpRPrattTrussDialog extends JDialog implements ActionListe
     this.setMinimumSize(dim);
 
     this.setResizable(false);
-    this.setTitle(bundle.getString("dlgDRPTTitle"));
+    this.setTitle(bundle.getString("dlgDHTTitle"));
     this.setLocationRelativeTo(this.owner);
     setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -297,49 +298,57 @@ public class DrawBuildUpRPrattTrussDialog extends JDialog implements ActionListe
    * This method creates the shell.
    */
   private void create() {
-
-    InitHeds opMVFS = new InitHeds(dataStructure);
-    opMVFS.addVertex(vCoords);
+    InitHeds opMvfs = new InitHeds(dataStructure);
+    opMvfs.addVertex(vCoords);
 
     // Create the truss
-    ConstructEdge opME = new ConstructEdge(dataStructure);
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
+    double dy = height / (sub / 2);
     double dx = length / sub;
 
     for (int j = 1; j <= sub; j++) {
       LinkedList<Vertex> vList = new LinkedList<Vertex>();
-      IPoint3d p1, p2, p3, p4;
-      Vertex a1, a2, a3, a4;
+      IPoint3d p1;
+      IPoint3d p2;
+      IPoint3d p3;
+      IPoint3d p4;
+      Vertex a1;
+      Vertex a2;
+      Vertex a3;
+      Vertex a4;
 
-      p1 = new IPoint3d(x + dx * (j - 1), y, z);
-      p2 = new IPoint3d(x + dx * (j), y, z);
-      p3 = new IPoint3d(x + dx * (j), y + height, z);
-      p4 = new IPoint3d(x + dx * (j - 1), y + height, z);
-
+      if (j <= (sub / 2)) {
+        p1 = new IPoint3d(x + dx * (j - 1), y, z);
+        p2 = new IPoint3d(x + dx * (j), y, z);
+        p3 = new IPoint3d(x + dx * (j), y + dy * (j), z);
+        p4 = new IPoint3d(x + dx * (j - 1), y + dy * (j - 1), z);
+      } else {
+        p1 = new IPoint3d(x + dx * (j - 1), y, z);
+        p2 = new IPoint3d(x + dx * (j), y, z);
+        p3 = new IPoint3d(x + dx * (j), y + height - dy * (j - (sub / 2)), z);
+        p4 = new IPoint3d(x + dx * (j - 1), y + height - dy * (j - (sub / 2 + 1)), z);
+      }
       if (j == 1) {
         a1 = dataStructure.getVertex(p1);
         vList.add(a1);
 
-        opMVFS.addVertex(p2);
+        opMvfs.addVertex(p2);
         a2 = dataStructure.getVerticesList().getLast();
         vList.add(a2);
 
-        opMVFS.addVertex(p3);
+        opMvfs.addVertex(p3);
         a3 = dataStructure.getVerticesList().getLast();
         vList.add(a3);
-
-        opMVFS.addVertex(p4);
-        a4 = dataStructure.getVerticesList().getLast();
-        vList.add(a4);
       }
       if ((j != 1) & (j != sub)) {
         a1 = dataStructure.getVertex(p1);
         vList.add(a1);
 
-        opMVFS.addVertex(p2);
+        opMvfs.addVertex(p2);
         a2 = dataStructure.getVerticesList().getLast();
         vList.add(a2);
 
-        opMVFS.addVertex(p3);
+        opMvfs.addVertex(p3);
         a3 = dataStructure.getVerticesList().getLast();
         vList.add(a3);
 
@@ -350,13 +359,9 @@ public class DrawBuildUpRPrattTrussDialog extends JDialog implements ActionListe
         a1 = dataStructure.getVertex(p1);
         vList.add(a1);
 
-        opMVFS.addVertex(p2);
+        opMvfs.addVertex(p2);
         a2 = dataStructure.getVerticesList().getLast();
         vList.add(a2);
-
-        opMVFS.addVertex(p3);
-        a3 = dataStructure.getVerticesList().getLast();
-        vList.add(a3);
 
         a4 = dataStructure.getVertex(p4);
         vList.add(a4);
@@ -364,42 +369,34 @@ public class DrawBuildUpRPrattTrussDialog extends JDialog implements ActionListe
 
       // create the edges
       if (j == 1) {
-        opME.addEdge(vList.get(0), vList.get(1));
+        opMe.addEdge(vList.get(0), vList.get(1));
 
-        opME.addEdge(vList.get(1), vList.get(2));
+        opMe.addEdge(vList.get(1), vList.get(2));
 
-        opME.addEdge(vList.get(2), vList.get(3));
-
-        opME.addEdge(vList.get(3), vList.get(0));
-
-        opME.addEdge(vList.get(3), vList.get(1));
+        opMe.addEdge(vList.get(2), vList.get(0));
       }
       if ((j <= (sub / 2)) & (j != 1)) {
-        opME.addEdge(vList.get(0), vList.get(1));
+        opMe.addEdge(vList.get(0), vList.get(1));
 
-        opME.addEdge(vList.get(1), vList.get(2));
+        opMe.addEdge(vList.get(1), vList.get(2));
 
-        opME.addEdge(vList.get(2), vList.get(3));
+        opMe.addEdge(vList.get(2), vList.get(3));
 
-        opME.addEdge(vList.get(3), vList.get(1));
+        opMe.addEdge(vList.get(3), vList.get(1));
       }
       if ((j > (sub / 2)) & (j != sub)) {
-        opME.addEdge(vList.get(0), vList.get(1));
+        opMe.addEdge(vList.get(0), vList.get(1));
 
-        opME.addEdge(vList.get(1), vList.get(2));
+        opMe.addEdge(vList.get(1), vList.get(2));
 
-        opME.addEdge(vList.get(2), vList.get(3));
+        opMe.addEdge(vList.get(2), vList.get(3));
 
-        opME.addEdge(vList.get(0), vList.get(2));
+        opMe.addEdge(vList.get(0), vList.get(2));
       }
       if (j == sub) {
-        opME.addEdge(vList.get(0), vList.get(1));
+        opMe.addEdge(vList.get(0), vList.get(1));
 
-        opME.addEdge(vList.get(1), vList.get(2));
-
-        opME.addEdge(vList.get(2), vList.get(3));
-
-        opME.addEdge(vList.get(0), vList.get(2));
+        opMe.addEdge(vList.get(1), vList.get(2));
       }
     }
   } // end of create
@@ -411,7 +408,7 @@ public class DrawBuildUpRPrattTrussDialog extends JDialog implements ActionListe
   }
 
   /**
-   * This method opens the attributtes window.
+   * This method opens the attributes window.
    */
   public void initAttributtes() {
 
@@ -430,7 +427,7 @@ public class DrawBuildUpRPrattTrussDialog extends JDialog implements ActionListe
 
     intAtrFrame.setModel(dataStructure);
     intAtrFrame.setInitialInterface();
-    intAtrFrame.setTitle("Rectangular Pratt Truss" + dataStructure.getId());
+    intAtrFrame.setTitle("Howe Truss" + dataStructure.getId());
     this.owner.addInternalFrame(intAtrFrame);
     this.owner.getItemSave().setVisible(true);
     this.owner.getItemSaveAs().setVisible(true);

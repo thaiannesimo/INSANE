@@ -46,10 +46,10 @@ public class DeleteEdge {
   /**
    * This operator removes one edge of the model.
    * 
-   * @param mdlHE the half-edge data structure of the model.
+   * @param mdlHe the half-edge data structure of the model.
    */
-  public DeleteEdge(HalfEdgeDataStructure mdlHE) {
-    this.dataStructure = mdlHE;
+  public DeleteEdge(HalfEdgeDataStructure mdlHe) {
+    this.dataStructure = mdlHe;
     this.objectsRemoved = new ArrayList<Object>();
   }
 

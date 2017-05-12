@@ -149,14 +149,24 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
      * Returns the fourth-order tensor with dimension 6 that performs the
      * operation
      * 
-     * | sxx sxy 0 0 0 0 | | exx exy 0 0 0 0 | | syx syy 0 0 0 0 | | eyx eyy 0 0
-     * 0 0 | | 0 0 0 0 0 0 | = E | 0 0 ezz 0 0 0 | | 0 0 0 0 0 mxz/Lf| | 0 0 0 0
-     * 0 kxz*Lf| | 0 0 0 0 0 myz/Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 0 | | 0 0 0
-     * 0 0 0 |
+     * | sxx sxy 0 0 0   0   |     | exx exy  0  0 0   0   | 
+     * | syx syy 0 0 0   0   |     | eyx eyy  0  0 0   0   | 
+     * |  0   0  0 0 0   0   | = E |  0   0  ezz 0 0   0   | 
+     * |  0   0  0 0 0 mxz/Lf|     |  0   0   0  0 0 kxz*Lf| 
+     * |  0   0  0 0 0 myz/Lf|     |  0   0   0  0 0 kyz*Lf| 
+     * |  0   0  0 0 0   0   |     |  0   0   0  0 0   0   |
      * 
-     * The only non-zero components of this tensor are: E1111 = E/(1-v^2) E1122
-     * = Ev/(1-v^2) E2211 = Ev/(1-v^2) E2222 = E/(1-v^2) E1212 = G + a E1221 = G
-     * - a E2112 = G - a E2121 = G + a E4646 = 2G E5656 = 2G
+     * The only non-zero components of this tensor are: 
+     * E1111 = E/(1-v^2) 
+     * E1122 = Ev/(1-v^2) 
+     * E2211 = Ev/(1-v^2) 
+     * E2222 = E/(1-v^2) 
+     * E1212 = G + a 
+     * E1221 = G - a 
+     * E2112 = G - a 
+     * E2121 = G + a 
+     * E4646 = 2G 
+     * E5656 = 2G
      */
 
     Tensor s = new Tensor(4, 6);
@@ -247,10 +257,12 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     /*
      * Returns the compliance matrix
      * 
-     * | exx | | 1/E 0 0 -v/E 0 0 | | sxx | | exy | | 0 (G+a)/4Ga -(G-a)/4Ga 0 0
-     * 0 | | sxy | | eyx | = | 0 -(G-a)/4Ga (G+a)/4Ga 0 0 0 | | syx | | eyy |
-     * |-v/E 0 0 1/E 0 0 | | syy | | kxz Lf | | 0 0 0 0 1/2G 0 | | mxz/Lf | |
-     * kyz Lf | | 0 0 0 0 0 1/2G | | myz/Lf |
+     * | exx |    | 1/E   0          0     -v/E  0  0 | | sxx | 
+     * | exy |    | 0 (G+a)/4Ga -(G-a)/4Ga   0   0  0 | | sxy | 
+     * | eyx | =  | 0 -(G-a)/4Ga (G+a)/4Ga   0   0  0 | | syx | 
+     * | eyy |    |-v/E   0          0      1/E  0  0 | | syy | 
+     * | kxz Lf | | 0     0          0       0 1/2G 0 | | mxz/Lf | 
+     * |kyz Lf |  | 0     0          0       0 0 1/2G | | myz/Lf |
      * 
      */
     IMatrix c = new IMatrix(6, 6);
@@ -735,8 +747,9 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
      * global one (e.g., the three eigenvectors of the symmetric part of the
      * micro-deformation tensor), ordered in lines
      * 
-     * | ux uy uz | 1st director (axis 1) | vx vy vz | 2nd director (axis 2) | 0
-     * 0 1 | 3rd director (axis 3)
+     * | ux uy uz | 1st director (axis 1) 
+     * | vx vy vz | 2nd director (axis 2) 
+     * | 0   0  1 | 3rd director (axis 3)
      * 
      * In case of multiple local system (i.e., one for the micro-deformation
      * tensor and the other for the micro-curvature tensor), rotationVectors is
@@ -744,24 +757,31 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
      * of the correspondent local system (this case should be only used in case
      * of constitutive models with UNCOUPLED loading functions)
      * 
-     * | u1x u1y u1z 0 0 0 | 1st director of the system 1 (axis 1) | v1x v1y v1z
-     * 0 0 0 | 2nd director of the system 1 (axis 2) | 0 0 1 0 0 0 | 3rd
-     * director of the system 1 (axis 3) | 0 0 0 u2x u2y u2z | 1st director of
-     * the system 2 (axis 1) | 0 0 0 v2x v2y v2z | 2nd director of the system 2
-     * (axis 2) | 0 0 0 0 0 1 | 3rd director of the system 2 (axis 3)
+     * | u1x u1y u1z 0   0   0  | 1st director of the system 1 (axis 1) 
+     * | v1x v1y v1z 0   0   0  | 2nd director of the system 1 (axis 2) 
+     * |  0   0   1  0   0   0  | 3rd director of the system 1 (axis 3) 
+     * |  0   0   0 u2x u2y u2z | 1st director of the system 2 (axis 1) 
+     * |  0   0   0 v2x v2y v2z | 2nd director of the system 2 (axis 2) 
+     * |  0   0   0  0   0   1  | 3rd director of the system 2 (axis 3)
      * 
      * In the more general case of two local systems, the transformation matrix
      * is represented in terms of directors components as
      * 
-     * | u1x*u1x u1x*u1y u1y*u1x u1y*u1y 0 0 | | u1x*v1x u1x*v1y u1y*v1x u1y*v1y
-     * 0 0 | | u1x*v1x u1y*v1x u1x*v1y u1y*v1y 0 0 | | v1x*v1x v1x*v1y v1y*v1x
-     * v1y*v1y 0 0 | | 0 0 0 0 u2x u2y | | 0 0 0 0 v2x v2y |
+     * | u1x*u1x u1x*u1y u1y*u1x u1y*u1y  0   0  | 
+     * | u1x*v1x u1x*v1y u1y*v1x u1y*v1y  0   0  | 
+     * | u1x*v1x u1y*v1x u1x*v1y u1y*v1y  0   0  | 
+     * | v1x*v1x v1x*v1y v1y*v1x v1y*v1y  0   0  | 
+     * |    0       0       0       0    u2x u2y | 
+     * |    0       0       0       0    v2x v2y |
      * 
      * or in terms of the rotation angle between the global and local systems as
      * 
-     * | c1*c1 c1*s1 c1*s1 s1*s1 0 0 | |-c1*s1 c1*c1 -s1*s1 s1*c1 0 0 | |-c1*s1
-     * -s1*s1 c1*c1 c1*s1 0 0 | | s1*s1 -c1*s1 -c1*s1 c1*c1 0 0 | | 0 0 0 0 c2
-     * s2 | | 0 0 0 0 -s2 c2 |
+     * | c1*c1  c1*s1  c1*s1  s1*s1  0  0 | 
+     * |-c1*s1  c1*c1 -s1*s1  s1*c1  0  0 | 
+     * |-c1*s1 -s1*s1  c1*c1  c1*s1  0  0 | 
+     * | s1*s1 -c1*s1 -c1*s1  c1*c1  0  0 | 
+     * |   0      0      0      0   c2 s2 | 
+     * |   0      0      0      0  -s2 c2 |
      * 
      * where s and c represent, respectively, the sin and the cos of the
      * rotation angle.
@@ -857,19 +877,23 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
      * matrix rotationVectors is a 3 x 3 matrix, containing the three directors
      * of the local system expressed in the global one, organized in lines
      * 
-     * | ux uy uz | 1st director (axis 1) | vx vy vz | 2nd director (axis 2) | 0
-     * 0 1 | 3rd director (axis 3)
+     * | ux uy uz | 1st director (axis 1) 
+     * | vx vy vz | 2nd director (axis 2) 
+     * |  0  0 1  | 3rd director (axis 3)
      * 
      * For n = 1, the transformation matrix of the micro-strain vector is
      * returned, a 4 x 4 matrix
      * 
-     * | ux*ux ux*uy uy*ux uy*uy | | ux*vx ux*vy uy*vx uy*vy | | ux*vx uy*vx
-     * ux*vy uy*vy | | vx*vx vx*vy vy*vx vy*vy |
+     * | ux*ux ux*uy uy*ux uy*uy | 
+     * | ux*vx ux*vy uy*vx uy*vy | 
+     * | ux*vx uy*vx ux*vy uy*vy | 
+     * | vx*vx vx*vy vy*vx vy*vy |
      * 
      * For n = 2, the trnasformation matrix of the micro-curvature vector is
      * returned, a 2 x 2 matrix
      * 
-     * | u2x u2y | | v2x v2y |
+     * | u2x u2y | 
+     * | v2x v2y |
      * 
      */
     IMatrix te = null;
@@ -947,7 +971,7 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
     id.setValue(1, 1, 1.0);
     id.setValue(2, 2, 1.0);
 
-    Tensor pV = id.ijVECkl(id);
+    Tensor pV = id.ijveckl(id);
 
     return pV.scale(1.0 / 2.0);
 

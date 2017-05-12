@@ -79,7 +79,7 @@ public class MicromorphicClosetPointProjection extends ReturnMappingAlgorithm {
       // computing the elastic stresses
       Tensor elasticStrain = totalStrain.sub3(plasticStrain);
       Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
-      Tensor sigma = elasticTensor.ijklDOTkl(elasticStrain);
+      Tensor sigma = elasticTensor.ijkldotkl(elasticStrain);
       cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
       // computing hardening law
       q = filter.getInternalVariables(am, mat, alpha, cv);

@@ -50,6 +50,7 @@ public class CreateNewLoadingAndLoadCaseCommand implements Command {
   private CreateNewLoadingAndLoadCaseIncDialog dlgInc;
 
   /**
+   * Constructor.
    * @param parent The parent InternalInterface
    * @param loadCaseDialog The LoadCaseDialog that invokes this command
    */
@@ -59,6 +60,7 @@ public class CreateNewLoadingAndLoadCaseCommand implements Command {
   }
 
   /**
+   * Constructor.
    * @param parent The parent InternalInterface
    * @param loadCaseIncDialog The LoadCaseDialog that invokes this command
    */
@@ -89,6 +91,7 @@ public class CreateNewLoadingAndLoadCaseCommand implements Command {
   }
 
   /**
+   * Returns ThreePanelsTableLLR.
    * @return the ThreePanelsTableLLR
    */
   public ThreePanelsTableLlr getTable() {

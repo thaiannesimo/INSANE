@@ -95,14 +95,6 @@ public class ReleasesComposer implements Composable {
   @Override
 
   public void compose() {
-    // if (this.releasesVisualizable.isOn() && !this.viewState.isInAction()) {
-    // if (((MeshJOGLPrepController) ((IViewJOGL)
-    // view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
-    // restraintsCompose();
-    // } else {
-    // restraintsComposeSelection();
-    // }
-    // }
     if (this.releasesVisualizable.isOn()) {
       releasesCompose();
     }
@@ -112,13 +104,6 @@ public class ReleasesComposer implements Composable {
    * The method compose the String.
    */
   private void releasesCompose() {
-    // ViewStateJOGL viewState;
-    //
-    // try {
-    // viewState = meshViewState;
-    // } catch (NullPointerException e) {
-    // viewState = attributesViewState;
-    // }
 
     releasesDraw = new ArrayList<ReleaseDraw>();
     Edge edge = new Edge();
@@ -175,7 +160,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE DX
       if (rdxi) {
-        ReleaseDraw draw = new ReleaseDraw.DXI(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.DxI(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         releasesDraw.add(draw);
@@ -183,7 +168,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE DY
       if (rdyi) {
-        ReleaseDraw draw = new ReleaseDraw.DYI(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.DyI(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         releasesDraw.add(draw);
@@ -191,7 +176,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE DZ
       if (rdzi) {
-        ReleaseDraw draw = new ReleaseDraw.DZI(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.DzI(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         draw.setAngles(combinable.getRotationAngles(matrix));
@@ -200,7 +185,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE RX
       if (rrxi) {
-        ReleaseDraw draw = new ReleaseDraw.RXI(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.RxI(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         draw.setAngles(combinable.getRotationAngles(matrix));
@@ -209,7 +194,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE RY
       if (rryi) {
-        ReleaseDraw draw = new ReleaseDraw.RYI(edge, this.view);
+        ReleaseDraw draw = new ReleaseDraw.RyI(edge, this.view);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         draw.setAngles(combinable.getRotationAngles(matrix));
@@ -218,7 +203,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE RZ
       if (rrzi) {
-        ReleaseDraw draw = new ReleaseDraw.RZI(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.RzI(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         releasesDraw.add(draw);
@@ -251,7 +236,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE DX
       if (rdxf) {
-        ReleaseDraw draw = new ReleaseDraw.DXF(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.DxF(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         releasesDraw.add(draw);
@@ -259,7 +244,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE DY
       if (rdyf) {
-        ReleaseDraw draw = new ReleaseDraw.DYF(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.DyF(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         releasesDraw.add(draw);
@@ -267,7 +252,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE DZ
       if (rdzf) {
-        ReleaseDraw draw = new ReleaseDraw.DZF(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.DzF(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         draw.setAngles(combinable.getRotationAngles(matrix));
@@ -276,7 +261,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE RX
       if (rrxf) {
-        ReleaseDraw draw = new ReleaseDraw.RXF(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.RxF(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         draw.setAngles(combinable.getRotationAngles(matrix));
@@ -285,7 +270,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE RY
       if (rryf) {
-        ReleaseDraw draw = new ReleaseDraw.RYF(edge, this.view);
+        ReleaseDraw draw = new ReleaseDraw.RyF(edge, this.view);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         draw.setAngles(combinable.getRotationAngles(matrix));
@@ -294,7 +279,7 @@ public class ReleasesComposer implements Composable {
 
       // RELEASE RZ
       if (rrzf) {
-        ReleaseDraw draw = new ReleaseDraw.RZF(edge, this.view, edge);
+        ReleaseDraw draw = new ReleaseDraw.RzF(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         releasesDraw.add(draw);
@@ -322,6 +307,11 @@ public class ReleasesComposer implements Composable {
     // TODO Auto-generated method stub
   }
 
+  @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
   @Override
   public void selectAll() {
 
@@ -381,11 +371,6 @@ public class ReleasesComposer implements Composable {
 
   @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 

@@ -39,7 +39,9 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.ElementsGeometry2DSelector;
 
-/**  */
+/**
+ * Shapes class.
+ **/
 public class Shapes {
 
   public static final String CONSTANT = "CONSTANT";
@@ -97,17 +99,6 @@ public class Shapes {
 
     if (loc.equals(Shapes.SURFACE)) {
 
-      // if (Solver.METHOD.equals(MethodSelector.FEM)) {
-      //
-      // if (elemType.equals(Shapes.LINEAR)) {
-      // shape = model.getShape(Q4.class.getSimpleName());
-      // if (shape == null) { shape = new Q4(); model.add(shape); }
-      // return shape;
-      // }
-      //
-      // }
-      //
-      // if (Solver.METHOD.equals(MethodSelector.BEM)) {
       if (elemType.equals(Shapes.CONSTANT) || elemType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
         if (elemGeometry.equals(Shapes.TRIANGULAR)) {
           shape = model.getShape(BT1.class.getSimpleName());
@@ -155,8 +146,6 @@ public class Shapes {
 
     }
 
-    // }
-
     System.out.print("\nError defining shape function while generating mesh.\n\n");
 
     throw new UnsupportedOperationException();
@@ -182,8 +171,7 @@ public class Shapes {
       return elemType;
     }
 
-    System.out.print("\nError defining shape function order while generating mesh.\n" + "<< " + Solver.getShapeType1D()
-        + " >> is not a valid option.\n\n");
+    System.out.print("\nError defining shape function order while generating mesh.\n" + "<< " + Solver.getShapeType1D() + " >> is not a valid option.\n\n");
 
     throw new UnsupportedOperationException();
   }
@@ -210,8 +198,7 @@ public class Shapes {
       return elemType;
     }
 
-    System.out.print("\nError defining shape function order while generating mesh.\n" + "<< " + Solver.getShapeType2D()
-        + " >> is not a valid option.\n\n");
+    System.out.print("\nError defining shape function order while generating mesh.\n" + "<< " + Solver.getShapeType2D() + " >> is not a valid option.\n\n");
 
     throw new UnsupportedOperationException();
   }
@@ -235,8 +222,7 @@ public class Shapes {
       return elemType;
     }
 
-    System.out.print("\nError defining shape function order while generating mesh.\n" + "<< " + Solver.getShapeType3D()
-        + " >> is not a valid option.\n\n");
+    System.out.print("\nError defining shape function order while generating mesh.\n" + "<< " + Solver.getShapeType3D() + " >> is not a valid option.\n\n");
 
     throw new UnsupportedOperationException();
   }
@@ -254,8 +240,7 @@ public class Shapes {
       return QUADRILATERAL;
     }
 
-    System.out.print("\nError defining 2D Elements geometry while generating mesh.\n" + "<< "
-        + Solver.getElementsGeometry2D() + " >> is not a valid option.\n\n");
+    System.out.print("\nError defining 2D Elements geometry while generating mesh.\n" + "<< " + Solver.getElementsGeometry2D() + " >> is not a valid option.\n\n");
 
     throw new UnsupportedOperationException();
   }

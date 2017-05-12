@@ -187,8 +187,8 @@ public class MLFOCMThemodynamicalForceEPTFilter extends MLFConstitutiveModelFilt
     // mOperator.setValue(3, 3, 3, 0.0);
     // }
 
-    Tensor aux = der.ijklpqDOTmpq(mOperator);
-    m = aux.mijklDOTkl(strain);
+    Tensor aux = der.ijklpqdotmpq(mOperator);
+    m = aux.mijkldotkl(strain);
 
     return m;
   }
@@ -260,7 +260,7 @@ public class MLFOCMThemodynamicalForceEPTFilter extends MLFConstitutiveModelFilt
 
     this.unLoadLaw(e, am, mat, cv, previous);
 
-    Tensor stressEigenvalues = this.getElasticTensor(am, mat, cv).ijklDOTkl(strainEigenvalues);
+    Tensor stressEigenvalues = this.getElasticTensor(am, mat, cv).ijkldotkl(strainEigenvalues);
     cv.put(MLFOCMThemodynamicalForceEPTFilter.STRESS_EIGENVALUES, stressEigenvalues);
 
     Tensor y = this.getModifiedThermoForces(am, mat, cv);

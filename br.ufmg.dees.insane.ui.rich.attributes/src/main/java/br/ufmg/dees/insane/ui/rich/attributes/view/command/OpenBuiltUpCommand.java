@@ -33,12 +33,12 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.OpenBuildUpDialog;
 import javax.swing.JFrame;
 
 /**
- * A command to open the OpenBuildUpDialog.
+ * A command to open the OpenBuiltUpDialog.
  * 
  * @author Rodrigo Aragao
  * @since 10 October 2012
  */
-public class OpenBuildUpCommand implements Command {
+public class OpenBuiltUpCommand implements Command {
 
   private JFrame frame;
   private InsaneInterface parent;
@@ -49,7 +49,7 @@ public class OpenBuildUpCommand implements Command {
    * @param parent the parent
    * @param frame the frame
    */
-  public OpenBuildUpCommand(InsaneInterface parent, JFrame frame) {
+  public OpenBuiltUpCommand(InsaneInterface parent, JFrame frame) {
     this.parent = parent;
     this.frame = frame;
   }
@@ -71,13 +71,15 @@ public class OpenBuildUpCommand implements Command {
   }
 
   /**
-   * @return return parent frame
+   * Returns parent frame.
+   * @return parent frame
    */
   public JFrame getFrame() {
     return frame;
   }
 
   /**
+   * Sets parent frame.
    * @param frame sets the parent frame
    */
   public void setFrame(JFrame frame) {

@@ -56,19 +56,18 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
-import junit.framework.TestCase;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import junit.framework.TestCase;
+
 /**
- * A test for the BemAssembler classes. Tests the results of a problem with
- * prescribed displacement different from zero and with a domain load. With the
- * three formulations: ICPV, DCPV and SR.
- * 
+ * A test for the BemAssembler classes. Tests the results of a problem with prescribed displacement different from zero
+ * and with a domain load. With the three formulations: ICPV, DCPV and SR.
  * @since October 2012
  */
-public class Bem2DElasticTestLoadingIII extends TestCase {
+public class Bem2DElasticTestLoading3 extends TestCase {
 
   private BemModel model = new BemModel();
   private BemExplicit eAssembler = new BemExplicit();
@@ -307,7 +306,9 @@ public class Bem2DElasticTestLoadingIII extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testWithPrecribedBoundaryTractionField.
+   **/
   public void testWithPrecribedBoundaryTractionField() {
 
     if (print) {
@@ -339,7 +340,9 @@ public class Bem2DElasticTestLoadingIII extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testWithPrecribedDomainStressField.
+   **/
   public void testWithPrecribedDomainStressField() {
 
     if (print) {
@@ -365,7 +368,9 @@ public class Bem2DElasticTestLoadingIII extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testWithPrecribedDomainStrainField.
+   **/
   public void testWithPrecribedDomainStrainField() {
 
     if (print) {
@@ -391,7 +396,9 @@ public class Bem2DElasticTestLoadingIII extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * checkSolutions.
+   **/
   private void checkSolutions() {
 
     ArrayList<Integer> exceptions = new ArrayList<Integer>();
@@ -401,10 +408,8 @@ public class Bem2DElasticTestLoadingIII extends TestCase {
 
     BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
 
-    problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR,
-        BemProblemDriver.SELFREGULAR);
-    problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.BOUNDARY_RECOVERY,
-        BemProblemDriver.SELFREGULAR);
+    problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
+    problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.BOUNDARY_RECOVERY, BemProblemDriver.SELFREGULAR);
 
     // --------------------------------------------------------------------------------------------------
 
@@ -429,8 +434,7 @@ public class Bem2DElasticTestLoadingIII extends TestCase {
     // --------------------------------------------------------------------------------------------------
 
     BemTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eBoundarySolution, exceptions, print);
-    BemTestsAuxiliaryClass.compareTwoVectors(getInternalDisplacementSolutionReference(), eInternalDisplacementSolution,
-        print);
+    BemTestsAuxiliaryClass.compareTwoVectors(getInternalDisplacementSolutionReference(), eInternalDisplacementSolution, print);
     BemTestsAuxiliaryClass.compareTwoVectors(getStressSolutionReference(), eStressSolution, print);
 
     // --------------------------------------------------------------------------------------------------
@@ -468,12 +472,15 @@ public class Bem2DElasticTestLoadingIII extends TestCase {
     setE[0] = iAssembler;
     setE[1] = BemProblemDriver.CLASSICAL;
     sets.add(setE);
-    BemTestsAuxiliaryClass.setThreeBIEs(sets);
+    BemTestsAuxiliaryClass.setThreeBies(sets);
     BemTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-4, print);
 
   }
 
-  /** @return A vector. */
+  /**
+   * getBoundarySolutionReference.
+   * @return A vector
+   **/
   private IVector getBoundarySolutionReference() {
 
     IVector v = new IVector(16);
@@ -499,7 +506,10 @@ public class Bem2DElasticTestLoadingIII extends TestCase {
 
   }
 
-  /** @return A vector. */
+  /**
+   * getInternalDisplacementSolutionReference.
+   * @return A vector
+   **/
   private IVector getInternalDisplacementSolutionReference() {
 
     IVector v = new IVector(2);
@@ -510,7 +520,10 @@ public class Bem2DElasticTestLoadingIII extends TestCase {
 
   }
 
-  /** @return A vector. */
+  /**
+   * getStressSolutionReference.
+   * @return A vector
+   **/
   private IVector getStressSolutionReference() {
 
     int c = 3;

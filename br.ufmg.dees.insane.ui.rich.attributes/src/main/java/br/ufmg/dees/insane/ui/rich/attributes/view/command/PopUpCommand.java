@@ -44,8 +44,7 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 /**
- * Command to initialialize This class is a implementation of the interface
- * Command.
+ * Command to initialialize. This class is a implementation of the interface Command.
  * 
  * @author Samuel Penna, Roque Pitangueira
  * @see br.ufmg.dees.insane.commons.command.Command
@@ -159,14 +158,6 @@ public class PopUpCommand implements Command {
 
       popup.add(menuItem5);
 
-      // menuItem2 = new JMenuItem("Another popup menu item");
-      // menuItem2.addActionListener(
-      // new ActionListener(){
-      // public void actionPerformed(ActionEvent event){
-      // }
-      // });
-      // popup.add(menuItem2);
-
       MouseListener popupListener = new PopupListener(popup);
       ((IView) parent.getView()).getDrawingArea().addMouseListener(popupListener);
     }
@@ -211,6 +202,7 @@ public class PopUpCommand implements Command {
       }
 
       /**
+       * Returns the popup.
        * @return the popup
        */
       public JPopupMenu getPopup() {
@@ -218,6 +210,7 @@ public class PopUpCommand implements Command {
       }
 
       /**
+       * Sets the popup.
        * @param popup the popup to set
        */
       public void setPopup(JPopupMenu popup) {

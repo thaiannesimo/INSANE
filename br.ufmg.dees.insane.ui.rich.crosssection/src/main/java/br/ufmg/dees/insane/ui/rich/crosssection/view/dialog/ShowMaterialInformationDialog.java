@@ -305,8 +305,7 @@ public class ShowMaterialInformationDialog extends JDialog {
   }
 
   /**
-   * This method returns a String array list with the existing materials names.
-   * 
+   * Returns a String array list with the existing materials names.
    * @return matList the list of existing materials labels.
    */
   public ArrayList<String> getExistingMaterialsList() {
@@ -315,4 +314,4 @@ public class ShowMaterialInformationDialog extends JDialog {
 
     return matList;
   }
-} // end of initComponents
+}

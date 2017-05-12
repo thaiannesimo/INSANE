@@ -71,7 +71,7 @@ public class MicroplaneConstModelLeukartVree extends MicroplaneConstModelLeukart
       devStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(1));
       devStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(2));
       devStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(3));
-      Tensor aux1 = dev.ijkTransposeDOTi(devStress);
+      Tensor aux1 = dev.ijkTransposeDotI(devStress);
       Tensor aux2 = (v.scale(((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(0)).add2(aux1))
           .scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)));
       double aux3 = (3.0 * ((Leukart) mat).getK0K1()) + ((9.0 * Math.pow(((Leukart) mat).getK0K1(), 2.0)
@@ -85,7 +85,7 @@ public class MicroplaneConstModelLeukartVree extends MicroplaneConstModelLeukart
       devStrain.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(1));
       devStrain.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(2));
       devStrain.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(3));
-      Tensor aux5 = devStrain.iDOTijk(dev);
+      Tensor aux5 = devStrain.idotijk(dev);
       Tensor aux6 = v.scale(aux3).add2(aux5.scale(aux4));
       Tensor aux7 = aux2.kroneckerProduct(aux6);
       Tensor aux8 = aux7.scale(derived);

@@ -67,16 +67,13 @@ public class FacesComposer implements Composable {
   private Controller controller;
   private FaceVisualizable faceVisualizable;
   private ArrayList<FaceDraw> facesList;
-  // private ArrayList<FaceDraw> holesList;
   private LinkedList<Face> fList;
   private LinkedList<Loop> loopList;
   private GLUT glut = new GLUT();
   public static final String FACES_COMPOSER = "FACES_COMPOSER";
 
-  // private HashMap<String, boolean[]> isHoleCirc = new HashMap<String,
-  // boolean[]>();
-
   /**
+   * Constructor.
    * @param view the view
    * @param dataStructure the data structure
    */
@@ -139,13 +136,6 @@ public class FacesComposer implements Composable {
         } // end of "if (draw.contains(p))"
       } // end of "for i"
 
-      // for (int i = 0; i < holesList.size(); i++) {
-      // FaceDraw draw = holesList.get(i);
-      // if (draw.contains(p)) {
-      // controller.getSelectedFacesList().remove((Face) draw.getRepresents());
-      // } // end of "if (draw.contains(p))"
-      // } // end of "for i"
-
       da.recompose();
     } // end of "if"
   }
@@ -162,13 +152,6 @@ public class FacesComposer implements Composable {
           controller.getSelectedFacesList().remove((Face) draw.getRepresents());
         }
       } // end of "for i"
-
-      // for (int i = 0; i < holesList.size(); i++) {
-      // FaceDraw draw = holesList.get(i);
-      // if (draw.contains(p)) {
-      // controller.getSelectedFacesList().remove((Face) draw.getRepresents());
-      // } // end of "if (draw.contains(p))"
-      // } // end of "for i"
 
       da.recompose();
     } // end of "if"
@@ -218,7 +201,7 @@ public class FacesComposer implements Composable {
           gl.glColor3i(255, 255, 255);
           gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
           gl.glEnable(GL2.GL_DEPTH_TEST);
-          glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+          glut.glutBitmapString(faceVisualizable.getFontOpenGl(), f.getId());
           gl.glDisable(GL2.GL_DEPTH_TEST);
         }
       }
@@ -239,14 +222,11 @@ public class FacesComposer implements Composable {
     double y = 0;
     double z = 0;
     for (int i = 0; i < verticesList.size(); i++) {
-      // IMatrix m = new IMatrix(4, 4);
-      // m = this.view.getViewStateJOGL().getGeoTransform().getMatrix();
       IMatrix pt = new IMatrix(1, 4);
       pt.setElement(0, 0, (verticesList.get(i)).getCoords().getX());
       pt.setElement(0, 1, (verticesList.get(i)).getCoords().getY());
       pt.setElement(0, 2, (verticesList.get(i)).getCoords().getZ());
       pt.setElement(0, 3, 1);
-      // pt.mul(m);
       x += pt.getElement(0, 0);
       y += pt.getElement(0, 1);
       z += pt.getElement(0, 2);
@@ -285,6 +265,7 @@ public class FacesComposer implements Composable {
   }
 
   /**
+   * Returns the data structure.
    * @return the data structure
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -292,6 +273,7 @@ public class FacesComposer implements Composable {
   }
 
   /**
+   * Sets the data structure.
    * @param dataStructure the data structure to set
    */
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
@@ -313,98 +295,8 @@ public class FacesComposer implements Composable {
   private void makeVerticesList(LinkedList<Vertex> vList, LinkedList<HalfEdge> heList) {
     for (int iii = 0; iii < heList.size(); iii++) {
 
-      // defines the type of face to be composed, based on the type of
-      // edge
-      // Curve shapeCurve = heList.get(iii).getEdge().getShapeCurve();
-      //
-      // // composes a regular face
-      // if (shapeCurve == null) {
       Vertex vertex = heList.get(iii).getVertex();
       vList.add(vertex);
-      //
-      // // composes a circular face
-      // } else if (shapeCurve instanceof Circle) {
-      // Circle auxCurve = (Circle) shapeCurve;
-      // Vertex vertex1 = new Vertex("", auxCurve.getPStart());
-      // vList.add(vertex1);
-      // int np = auxCurve.getAuxiliarPoints().length;
-      // for (int b = 0; b < (np - 1); b++) {
-      // Vertex vertex = new Vertex("", auxCurve.getAuxiliarPoints()[b]);
-      // vList.add(vertex);
-      // }
-      // Vertex vertex2 = new Vertex("", auxCurve.getPStart());
-      // vList.add(vertex2);
-      //
-      // // composes a face with an arc
-      // } else if (shapeCurve instanceof Arc) {
-      // Arc auxCurve = (Arc) shapeCurve;
-      // Vertex vertex1 = new Vertex("", auxCurve.getStart());
-      // vList.add(vertex1);
-      // int np = auxCurve.getAuxiliarPoints().length;
-      // for (int b = 0; b < (np - 1); b++) {
-      // Vertex vertex = new Vertex("", auxCurve.getAuxiliarPoints()[b]);
-      // vList.add(vertex);
-      // }
-      // Vertex vertex2 = new Vertex("", auxCurve.getEnd());
-      // vList.add(vertex2);
-      //
-      // // composes a face with a quadratic curve
-      // } else if (shapeCurve instanceof QuadraticCurve) {
-      // QuadraticCurve auxCurve = (QuadraticCurve) shapeCurve;
-      // Vertex vertex1 = new Vertex("", auxCurve.getPIni());
-      // if
-      // (!vertex1.getCoords().equals(heList.get(iii).getVertex().getCoords()))
-      // {
-      // Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
-      // vList.add(vertex2);
-      // auxCurve.setNParts(100);
-      // int np = auxCurve.getDiscrete().length;
-      // for (int b = (np - 1); b > 0; b--) {
-      // Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
-      // vList.add(vertex);
-      // }
-      // vList.add(vertex1);
-      // } else {
-      // vList.add(vertex1);
-      // auxCurve.setNParts(100);
-      // int np = auxCurve.getDiscrete().length;
-      // for (int b = 0; b < (np - 1); b++) {
-      // Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
-      // vList.add(vertex);
-      // }
-      // Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
-      // vList.add(vertex2);
-      // }
-      //
-      // // composes a face with a cubic curve
-      // } else if (shapeCurve instanceof CubicCurve) {
-      // CubicCurve auxCurve = (CubicCurve) shapeCurve;
-      // Vertex vertex1 = new Vertex("", auxCurve.getPIni());
-      // if
-      // (!vertex1.getCoords().equals(heList.get(iii).getVertex().getCoords()))
-      // {
-      // Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
-      // vList.add(vertex2);
-      // auxCurve.setNParts(100);
-      // int np = auxCurve.getDiscrete().length;
-      // for (int b = (np - 1); b > 0; b--) {
-      // Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
-      // vList.add(vertex);
-      // }
-      // vList.add(vertex1);
-      // } else {
-      // vList.add(vertex1);
-      // auxCurve.setNParts(100);
-      // int np = auxCurve.getDiscrete().length;
-      // for (int b = 0; b < (np - 1); b++) {
-      // Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
-      // vList.add(vertex);
-      // }
-      // Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
-      // vList.add(vertex2);
-      // }
-      // } // end of "if / else if"
-
     } // end of "for iii"
   }
 
@@ -415,20 +307,17 @@ public class FacesComposer implements Composable {
   class TessellCallBack implements GLUtessellatorCallback {
     private GL2 gl;
 
-    // private GLU glu;
-
     /**
-     * 
+     * Constructor.
      * @param gl gl
      * @param glu glu
      */
     public TessellCallBack(GL2 gl, GLU glu) {
       this.gl = gl;
-      // this.glu = glu;
     }
 
     /**
-     * 
+     * Begin method.
      * @param type type
      */
     public void begin(int type) {
@@ -436,14 +325,14 @@ public class FacesComposer implements Composable {
     }
 
     /**
-     * 
+     * End method.
      */
     public void end() {
       gl.glEnd();
     }
 
     /**
-     * 
+     * Vertex method.
      * @param vertexData vertexData
      */
     public void vertex(Object vertexData) {
@@ -459,7 +348,7 @@ public class FacesComposer implements Composable {
     }
 
     /**
-     * 
+     * vertexData method.
      * @param vertexData vertexData
      * @param polygonData polygonData
      */
@@ -494,6 +383,7 @@ public class FacesComposer implements Composable {
     }
 
     /**
+     * combineData method.
      * @param coords coords
      * @param data Object[] data
      * @param weight weight
@@ -505,17 +395,14 @@ public class FacesComposer implements Composable {
     }
 
     /**
+     * error method.
      * @param errnum the number of the error
      */
     public void error(int errnum) {
-      // String estring;
-      //
-      // estring = glu.gluErrorString(errnum);
-      // System.err.println("Tessellation Error: " + estring);
-      // System.exit(0);
     }
 
     /**
+     * beginData method.
      * @param type type
      * @param polygonData polygonData
      */
@@ -524,18 +411,21 @@ public class FacesComposer implements Composable {
     }
 
     /**
+     * endData method.
      * @param polygonData polygonData
      */
     public void endData(Object polygonData) {
     }
 
     /**
+     * edgeFlag method.
      * @param boundaryEdge the boundary edge
      */
     public void edgeFlag(boolean boundaryEdge) {
     }
 
     /**
+     * edgeFlagData method.
      * @param boundaryEdge the boundary edge
      * @param polygonData polygonData
      */
@@ -543,17 +433,17 @@ public class FacesComposer implements Composable {
     }
 
     /**
+     * errorData method.
      * @param errnum the number of the error
      * @param polygonData polygonData
      */
     public void errorData(int errnum, Object polygonData) {
     }
-  } // tessellCallBack
+  }
 
   @Override
   public void removeAll() {
     // TODO Auto-generated method stub
-
   }
 
 }

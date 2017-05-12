@@ -38,16 +38,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * An abstract class which contains the signatures for auxiliary classes to
- * assemble the diagonal terms of the first BIE using different formulations.
- * 
+ * An abstract class which contains the signatures for auxiliary classes to assemble the diagonal terms of the first BIE
+ * using different formulations.
  * @since July 2012.
  */
 public abstract class DiagonalTerms {
 
   /**
    * Adds the contribution for the matrix diagonal.
-   * 
    * @param model A BemModel.
    * @param matA A IMatrix.
    * @param matB A IMatrix.
@@ -76,7 +74,6 @@ public abstract class DiagonalTerms {
 
   /**
    * Adds the contribution for the matrix diagonal.
-   * 
    * @param model A BemModel.
    * @param matAdisp A IMatrix.
    * @param matBdisp A IMatrix.
@@ -93,7 +90,6 @@ public abstract class DiagonalTerms {
 
   /**
    * Adds the contribution for the matrix diagonal.
-   * 
    * @param model A BemModel.
    * @param matAidisp A IMatrix.
    * @param matBidisp A IMatrix.
@@ -110,7 +106,6 @@ public abstract class DiagonalTerms {
 
   /**
    * Adds the contribution for the internal displacements evaluation.
-   * 
    * @param bemElement BemElement
    * @param internalDisplacements A IVector.
    * @param ccp A BemNode.
@@ -123,7 +118,6 @@ public abstract class DiagonalTerms {
 
   /**
    * Adds the contribution for the internal displacements evaluation.
-   * 
    * @param model A BemModel.
    * @param internalDisplacements A IVector.
    * @param ccp A BemNode.
@@ -157,9 +151,7 @@ public abstract class DiagonalTerms {
   }
 
   /**
-   * Adds the contribution of the infinite domain change (I-) to the matrix
-   * diagonal.
-   * 
+   * Adds the contribution of the infinite domain change (I-) to the matrix diagonal.
    * @param model A BemModel.
    * @param matCuu A IMatrix.
    * @param matCup A IMatrix.

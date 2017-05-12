@@ -125,8 +125,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 
   private static DecimalField dcfAngIncr = new DecimalField();
 
-  // private Command cmdInformation = new NotImplementedCommand(this);
-
   // File Commands
   private Command cmdOpenMesh = new OpenMeshCommand(this);
   private Command cmdSaveFile = new SaveMeshCommand(this);
@@ -154,14 +152,14 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
   private Command setSpinMouseCmd; // = new SetSpinMouseCommand(this);
 
-  private Command cmdSetPlanXY = new SetPlanXyCommand(this);
-  private Command cmdSetPlanXZ = new SetPlanXzCommand(this);
-  private Command cmdSetPlanYZ = new SetPlanYzCommand(this);
+  private Command cmdSetPlanXy = new SetPlanXyCommand(this);
+  private Command cmdSetPlanXz = new SetPlanXzCommand(this);
+  private Command cmdSetPlanYz = new SetPlanYzCommand(this);
   private Command cmdRotationX = new SetRotationXCommand(this);
   private Command cmdRotationY = new SetRotationYCommand(this);
   private Command cmdRotationZ = new SetRotationZCommand(this);
-  private Command cmdPerspectiveSE = new SetPerspectiveSeCommand(this);
-  private Command cmdPerspectiveSW = new SetPerspectiveSwCommand(this);
+  private Command cmdPerspectiveSe = new SetPerspectiveSeCommand(this);
+  private Command cmdPerspectiveSw = new SetPerspectiveSwCommand(this);
   private Command cmdHideSelected = new HideSelectionCommand(this);
   private Command cmdShowSelected = new ShowSelectionCommand(this);
   private Command cmdShowAll = new ShowAllCommand(this);
@@ -202,10 +200,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   private Command cmdShowNodesLabels = new ShowVerticesLabelCommand(this);
   private Command cmdShowNodesCoords = new ShowVerticesCoordsCommand(this);
   private Command cmdShowElementsLabels = new ShowEdgesLabelCommand(this);
-
-  // ****************************************************************************
-  // Menu Itens
-  // ****************************************************************************
 
   // Menu File
   private static JMenu menuFile = new JMenu();
@@ -343,10 +337,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   private static CmdMenu itemSetAttributes = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
 
-  // ****************************************************************************
-  // ToolBars Butons
-  // ****************************************************************************
-
   // ToolBar File
   private static JToolBar fileToolBar = new JToolBar();
   private static CmdButton btnOpen = new CmdButton(
@@ -478,8 +468,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   private static CmdButton btnHideSelected = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
 
-  // *****************************************************************************
-
   /**
    * The constructor method. <br>
    * Calls the setInitialInterface() method throwing an exception.
@@ -494,13 +482,12 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   }
 
   /**
-   * @return the internal interface label's.
+   * Returns the internal interface label.
+   * @return the internal interface label
    */
   public String getLabel() {
     return "InternalInterfaceMeshJOGL";
   }
-
-  // ****************************************************************************
 
   /**
    * Initializes the internal frame.
@@ -512,17 +499,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     this.getContentPane().add(this.getDrawArea(), BorderLayout.CENTER);
     this.setFonts();
     this.setInitialInterface();
-    // cmdZoomFit.execute();
-    // ((IViewJOGL) this.getView()).getControllerJOGL().computeBarycenter();
-    // ((IViewJOGL)
-    // this.getView()).getViewStateJOGL().setBasePoint(((IViewJOGL)
-    // this.getView()).getControllerJOGL().getBarycenter());
-    // ((IViewJOGL) this.getView()).getControllerJOGL().fit();
-    // this.getController().fit();
-
   }
-
-  // ****************************************************************************
 
   /** Sets the initial Interface. */
   public void setInitialInterface() {
@@ -541,7 +518,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     da.setGridColor(((IView) this.view).getViewState().getGridColor());
     da.removeAllCommands();
     da.setWheelCommand(cmdZoomWheel);
-    // da.setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(this));
     da.setCursor();
     da.setClickedCommand(null);
 
@@ -568,8 +544,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
         ((IView) this.view).getViewState().getHeight(), ((IView) this.view).getViewState().getWidth() * 2);
   }
 
-  // ****************************************************************************
-
   /**
    * Sets the coordinates to the status bar.
    * 
@@ -587,8 +561,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     owner.setCoord("X= " + x, " |  Y= " + y, " |  Z= ");
   }
 
-  // ****************************************************************************
-
   /**
    * Sets the Mesh Model to this Internal Interface.
    * 
@@ -600,8 +572,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     ((IView) this.view).getController().compose();
   }
 
-  // ****************************************************************************
-
   /**
    * sets Defaults.
    */
@@ -611,7 +581,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     ((MeshJoglViewState) ((MeshJoglView) this.view).getViewState()).getVertexVisualizable().setIsOn(true);
   }
 
-  // ****************************************************************************
   /**
    * Gets the Geometric Model.
    * 
@@ -623,8 +592,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     return dataStructure;
   }
 
-  // ****************************************************************************
-
   /**
    * Returns the current controller.
    * 
@@ -634,17 +601,12 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     return (MeshJoglController) ((MeshJoglView) this.getView()).getController();
   }
 
-  // ****************************************************************************
-
   @Override
   public void update(Observable arg0, Object arg1) {
     this.getView().getDrawingArea().recompose();
-    // this.getModel().setIsModified(true);
     this.setTitle("<+>  " + ((IView) this.view).getController().getModel().getId() + " - " + this.getName());
 
   }
-
-  // ****************************************************************************
 
   /**
    * Return the name of the internal frame.
@@ -655,14 +617,10 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     return this.getName();
   }
 
-  // ****************************************************************************
-
   @Override
   public int getModule() {
     return InsaneConstants.MODULE_MESH;
   }
-
-  // ****************************************************************************
 
   @Override
   public ArrayList<JMenu> getMenuList() {
@@ -674,7 +632,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     menus.add(getMenuSelect());
     menus.add(getMenuSettings());
     menus.add(getMenuMesh());
-    // menus.add(getMenuModel());
     menus.add(getMenuWindow());
     itemDivideFramed.setEnabled(true);
     itemBreak.setEnabled(true);
@@ -686,8 +643,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     return menus;
   }
 
-  // ****************************************************************************
-
   @Override
   public ArrayList<JToolBar> getNorthToolBarList() {
 
@@ -696,14 +651,11 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     tbs.add(getToolBarFile());
     tbs.add(getToolBarSettings());
     tbs.add(getToolBarMesh());
-    // tbs.add(getToolBarModel());
     btnDivideFramed.setEnabled(true);
     btnBreak.setEnabled(true);
 
     return tbs;
   }
-
-  // ****************************************************************************
 
   @Override
   public ArrayList<JToolBar> getEastToolBarList() {
@@ -713,8 +665,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     tbs.add(getToolBarMouse());
     return tbs;
   }
-
-  // ****************************************************************************
 
   @Override
   public ArrayList<JToolBar> getWestToolBarList() {
@@ -728,8 +678,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     return tbs;
   }
 
-  // ****************************************************************************
-
   /** Makes the File menu with its components. */
   private void setMenuFile() {
     InsaneInterface frame = (InsaneInterface) this.getOwner();
@@ -739,8 +687,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     frame.getItemExit().setCommand(cmdExit);
     frame.getItemOpenMesh().setCommand(cmdOpenMesh);
   }
-
-  // ****************************************************************************
 
   @Override
   public void setStateUndoRedo() {
@@ -765,21 +711,15 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     }
   }
 
-  // ****************************************************************************
-
   /** Sets the state of the buttons Grid / Snap / Keyboard. */
   private void setStateButtons() {
     InsaneInterface frame = (InsaneInterface) this.getOwner();
     frame.getStatusBar().enableStateButtons();
     frame.getStatusBar().setStateButtons();
-    frame.getStatusBar().getKeyBoardButton().setEnabled(true); // REVIS�O:
-                                                               // false -->
-                                                               // true
-    frame.getStatusBar().getKeyBoardButton().setSelected(false);
+    frame.getStatusBar().getKeyboardButton().setEnabled(true);
+    frame.getStatusBar().getKeyboardButton().setSelected(false);
 
   }
-
-  // ****************************************************************************
 
   @Override
   public void setAllLabels(Locale currentLoc) {
@@ -957,16 +897,11 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 
   }
 
-  // ****************************************************************************
-
   @Override
   public void actionPerformed(ActionEvent evt) {
-    // ((NewModelMeshCommand)this.cmdNewModel).setFrame((InsaneInterface)this.getOwner());
     CommandHolder obj = (CommandHolder) evt.getSource();
     obj.getCommand().execute();
   }
-
-  // ****************************************************************************
 
   /**
    * Makes the Window menu with its components.
@@ -991,8 +926,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 
     return menuWindow;
   }
-
-  // ***************************************************************************
 
   /**
    * Makes the Settings menu with its components.
@@ -1034,8 +967,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 
     return menuSettings;
   }
-
-  // ***************************************************************************
 
   /**
    * Makes the View menu with its components.
@@ -1123,27 +1054,27 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 
     menuView.add(itemXYPlan);
     itemXYPlan.removeListeners();
-    itemXYPlan.setCommand(cmdSetPlanXY);
+    itemXYPlan.setCommand(cmdSetPlanXy);
     itemXYPlan.addActionListener(this);
 
     menuView.add(itemXZPlan);
     itemXZPlan.removeListeners();
-    itemXZPlan.setCommand(cmdSetPlanXZ);
+    itemXZPlan.setCommand(cmdSetPlanXz);
     itemXZPlan.addActionListener(this);
 
     menuView.add(itemYZPlan);
     itemYZPlan.removeListeners();
-    itemYZPlan.setCommand(cmdSetPlanYZ);
+    itemYZPlan.setCommand(cmdSetPlanYz);
     itemYZPlan.addActionListener(this);
 
     menuView.add(itemPerspectSE);
     itemPerspectSE.removeListeners();
-    itemPerspectSE.setCommand(cmdPerspectiveSE);
+    itemPerspectSE.setCommand(cmdPerspectiveSe);
     itemPerspectSE.addActionListener(this);
 
     menuView.add(itemPerspectSW);
     itemPerspectSW.removeListeners();
-    itemPerspectSW.setCommand(cmdPerspectiveSW);
+    itemPerspectSW.setCommand(cmdPerspectiveSw);
     itemPerspectSW.addActionListener(this);
 
     menuView.addSeparator();
@@ -1183,8 +1114,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     return menuView;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the Edit menu with its components.
    * 
@@ -1222,8 +1151,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 
     return menuEdit;
   }
-
-  // ****************************************************************************
 
   /**
    * Makes the Select menu.
@@ -1271,13 +1198,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     itemSelAllEdges.addActionListener(this);
     itemSelAllEdges.setAccelerator(KeyStroke.getKeyStroke("F6"));
 
-    /*
-     * menuSelect.add(itemSelAllFaces); itemSelAllFaces.removeListeners();
-     * itemSelAllFaces.setCommand(cmdSelectAllFaces);
-     * itemSelAllFaces.addActionListener(this);
-     * itemSelAllFaces.setAccelerator(KeyStroke.getKeyStroke("F7"));
-     */
-
     menuSelect.addSeparator();
 
     menuSelect.add(itemSelectAll);
@@ -1296,8 +1216,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 
     return menuSelect;
   }
-
-  // ****************************************************************************
 
   /**
    * Makes the Mesh menu with its components.
@@ -1341,10 +1259,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 
     return menuMesh;
   }
-
-  // ****************************************************************************
-  // ToolBars
-  // ****************************************************************************
 
   /**
    * Makes the ToolBar File with its components.
@@ -1408,8 +1322,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     return fileToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the ToolBar Mesh with its components.
    * 
@@ -1442,8 +1354,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     return meshToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the ToolBar Settings with its components.
    * 
@@ -1474,8 +1384,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 
     return settingsToolBar;
   }
-
-  // ****************************************************************************
 
   /**
    * Makes the ToolBar Zoom with its components.
@@ -1531,8 +1439,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     return zoomToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the ToolBar Mouse with its components.
    * 
@@ -1572,8 +1478,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     return mouseToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the ToolBar View with its components.
    * 
@@ -1587,31 +1491,31 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     viewToolBar.add(btnXY);
     setDimensionButtons(btnXY);
     btnXY.removeListeners();
-    btnXY.setCommand(cmdSetPlanXY);
+    btnXY.setCommand(cmdSetPlanXy);
     btnXY.addActionListener(this);
 
     viewToolBar.add(btnYZ);
     setDimensionButtons(btnYZ);
     btnYZ.removeListeners();
-    btnYZ.setCommand(cmdSetPlanYZ);
+    btnYZ.setCommand(cmdSetPlanYz);
     btnYZ.addActionListener(this);
 
     viewToolBar.add(btnXZ);
     setDimensionButtons(btnXZ);
     btnXZ.removeListeners();
-    btnXZ.setCommand(cmdSetPlanXZ);
+    btnXZ.setCommand(cmdSetPlanXz);
     btnXZ.addActionListener(this);
 
     viewToolBar.add(btnIsoSE);
     setDimensionButtons(btnIsoSE);
     btnIsoSE.removeListeners();
-    btnIsoSE.setCommand(cmdPerspectiveSE);
+    btnIsoSE.setCommand(cmdPerspectiveSe);
     btnIsoSE.addActionListener(this);
 
     viewToolBar.add(btnIsoSW);
     setDimensionButtons(btnIsoSW);
     btnIsoSW.removeListeners();
-    btnIsoSW.setCommand(cmdPerspectiveSW);
+    btnIsoSW.setCommand(cmdPerspectiveSw);
     btnIsoSW.addActionListener(this);
 
     NumberFormat numberFormat = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
@@ -1653,8 +1557,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     return viewToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the ToolBar Inquiry with its components.
    * 
@@ -1678,8 +1580,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     return inquiryToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the ToolBar Modify with its components.
    * 
@@ -1697,8 +1597,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 
     return modifyToolBar;
   }
-
-  // ****************************************************************************
 
   /**
    * Makes the ToolBar Select with its components.
@@ -1727,13 +1625,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     btnSelectEdge.setCommand(cmdSelectOnlyEdges);
     btnSelectEdge.addActionListener(this);
 
-    /*
-     * selectToolBar.add(btnSelectFace); setDimensionButtons(btnSelectFace);
-     * btnSelectFace.removeListeners();
-     * btnSelectFace.setCommand(cmdSelectOnlyFaces);
-     * btnSelectFace.addActionListener(this);
-     */
-
     selectToolBar.add(btnSelectClear);
     setDimensionButtons(btnSelectClear);
     btnSelectClear.removeListeners();
@@ -1742,8 +1633,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 
     return selectToolBar;
   }
-
-  // ****************************************************************************
 
   /**
    * Makes the Show/Hide ToolBar with its components.
@@ -1777,8 +1666,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     return onOffToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the Show/Hide Element ToolBar with its components.
    * 
@@ -1809,8 +1696,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     return showToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Return the angle increment to rotations.
    * 
@@ -1819,8 +1704,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   public double getAngIncr() {
     return Double.valueOf(dcfAngIncr.getText());
   }
-
-  // ****************************************************************************
 
   /**
    * Sets the dimension for the buttons.
@@ -1836,6 +1719,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   }
 
   /**
+   * Returns the btnSelect.
    * @return the btnSelect
    */
   public static CmdButton getBtnSelect() {
@@ -1843,6 +1727,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   }
 
   /**
+   * Returns the btnSelectEdge.
    * @return the btnSelectEdge
    */
   public static CmdButton getBtnSelectEdge() {
@@ -1850,13 +1735,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   }
 
   /**
-   * @return the btnSelectFace
-   */
-  /*
-   * public static CmdButton getBtnSelectFace() { return btnSelectFace; }
-   */
-
-  /**
+   * Returns the btnSelectVertex.
    * @return the btnSelectVertex
    */
   public static CmdButton getBtnSelectVertex() {
@@ -1864,6 +1743,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   }
 
   /**
+   * Returns the btnSelectBoundary.
    * @return the btnSelectBoundary
    */
   public static CmdButton getBtnSelectBoundary() {
@@ -1872,7 +1752,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 
   /**
    * The method return the getShowNodesButton.
-   * 
    * @return the showNodesButton
    */
   public static CmdButton getShowNodalLoadsButton() {
@@ -1881,7 +1760,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 
   /**
    * The method return the getShowLoadsButton.
-   * 
    * @return the showElementLoadsButton
    */
   public static CmdButton getShowElementLoadsButton() {
@@ -1889,6 +1767,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   }
 
   /**
+   * Returns the showNodesLabelButton.
    * @return the showNodesLabelButton
    */
   public static CmdButton getShowNodesLabelButton() {
@@ -1896,6 +1775,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   }
 
   /**
+   * Returns the showNodesCoordsButton.
    * @return the showNodesCoordsButton
    */
   public static CmdButton getShowNodesCoordsButton() {
@@ -1903,6 +1783,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   }
 
   /**
+   * Returns the showElementsLabelsButton.
    * @return the showElementsLabelsButton
    */
   public static CmdButton getShowElementsLabelsButton() {
@@ -1910,6 +1791,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   }
 
   /**
+   * Returns the showElementsSectionButton.
    * @return the showElementsSectionButton
    */
   public static CmdButton getShowElementsSectionButton() {
@@ -1917,6 +1799,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   }
 
   /**
+   * Returns the itemSelAllVertex.
    * @return the itemSelAllVertex
    */
   public static CmdMenu getItemSelAllVertex() {
@@ -1924,18 +1807,12 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   }
 
   /**
+   * Returns the itemSelAllEdges.
    * @return the itemSelAllEdges
    */
   public static CmdMenu getItemSelAllEdges() {
     return itemSelAllEdges;
   }
-
-  /**
-   * @return the itemSelAllFaces
-   */
-  /*
-   * public static CmdMenu getItemSelAllFaces() { return itemSelAllFaces; }
-   */
 
   /**
    * Updates the state of the show buttons.
@@ -1980,9 +1857,8 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     }
   }
 
-  // ****************************************************************************
-
   /**
+   * Returns the view.
    * @return the view
    */
   public IView getView() {
@@ -1990,6 +1866,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   }
 
   /**
+   * Sets the view.
    * @param view the view to set
    */
   public void setView(IView view) {

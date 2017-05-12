@@ -77,11 +77,11 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
   private DecimalField eFontSizeField;
 
   // check boxes
-  private JCheckBox vIDCheckBox;
+  private JCheckBox vIdCheckBox;
   private JCheckBox vSelectableCheckBox;
   private JCheckBox vOnCheckBox;
   private JCheckBox vShowCoordsCheckBox;
-  private JCheckBox eIDCheckBox;
+  private JCheckBox eIdCheckBox;
   private JCheckBox eSelectableCheckBox;
   private JCheckBox eOnCheckBox;
   private JCheckBox eShowControlPointsCheckBox;
@@ -106,12 +106,15 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 
   private VertexVisualizable vertexVisualizable;
   private EdgeVisualizable edgeVisualizable;
-  // private SpringsVisualizable springVisualizable;
-  // private RestraintsVisualizable restraintsVisualizable;
 
-  private boolean vOn, eOn, vID, eID;
-  private boolean vSel, eSel;
-  private boolean vCoords, eControl;
+  private boolean vOn;
+  private boolean eOn;
+  private boolean vId;
+  private boolean eId;
+  private boolean vSel;
+  private boolean eSel;
+  private boolean vCoords;
+  private boolean eControl;
   private int vMark;
 
   /**
@@ -130,18 +133,12 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 
     this.vertexVisualizable = (VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable();
     this.edgeVisualizable = (EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable();
-    // this.springVisualizable = (SpringsVisualizable)
-    // controller.getComposer("SPRINGS_COMPOSER").getVisualizable();
-    // this.restraintsVisualizable = (RestraintsVisualizable)
-    // controller.getComposer("RESTRAINTS_COMPOSER").getVisualizable();
 
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     getInitialStatus();
     initComponents();
   }
-
-  // ****************************************************************************
 
   /**
    * Initializes the components of the dialog.
@@ -163,8 +160,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
     setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
     getContentPane().setLayout(null);
-
-    // ************************************************************************************************************************************
 
     // panel "vertices"
     verticesPanel = new JPanel();
@@ -203,11 +198,11 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
     vOnCheckBox.setBounds(10, 40, 140, 25);
 
     // checkbox "vertices' IDs"
-    vIDCheckBox = new JCheckBox();
-    vIDCheckBox.setText(bundle.getString("dlgCEVerticesID"));
-    vIDCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
-    verticesPanel.add(vIDCheckBox);
-    vIDCheckBox.setBounds(10, 70, 140, 25);
+    vIdCheckBox = new JCheckBox();
+    vIdCheckBox.setText(bundle.getString("dlgCEVerticesID"));
+    vIdCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
+    verticesPanel.add(vIdCheckBox);
+    vIdCheckBox.setBounds(10, 70, 140, 25);
 
     // checkbox "vertices are selectable?"
     vSelectableCheckBox = new JCheckBox();
@@ -251,8 +246,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
     verticesPanel.add(vShowCoordsCheckBox);
     vShowCoordsCheckBox.setBounds(10, 190, 140, 25);
 
-    // ************************************************************************************************************************************
-
     // panel "edges"
     edgesPanel = new JPanel();
     edgesPanel.setLayout(null);
@@ -290,11 +283,11 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
     eOnCheckBox.setBounds(10, 40, 140, 25);
 
     // checkbox "edges' IDs"
-    eIDCheckBox = new JCheckBox();
-    eIDCheckBox.setText(bundle.getString("dlgCEEdgesID"));
-    eIDCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
-    edgesPanel.add(eIDCheckBox);
-    eIDCheckBox.setBounds(10, 70, 140, 25);
+    eIdCheckBox = new JCheckBox();
+    eIdCheckBox.setText(bundle.getString("dlgCEEdgesID"));
+    eIdCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
+    edgesPanel.add(eIdCheckBox);
+    eIdCheckBox.setBounds(10, 70, 140, 25);
 
     // checkbox "edges are selectable?"
     eSelectableCheckBox = new JCheckBox();
@@ -324,8 +317,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
     edgesPanel.add(eShowControlPointsCheckBox);
     eShowControlPointsCheckBox.setBounds(10, 190, 140, 25);
 
-    // ************************************************************************************************************************************
-
     // apply button
     applyButton = new JButton();
     applyButton.setText(bundle.getString("dlgApply"));
@@ -350,12 +341,12 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
         }
 
         // IDs
-        if (vIDCheckBox.isSelected()) {
+        if (vIdCheckBox.isSelected()) {
           vertexVisualizable.setLabelOn(true);
         } else {
           vertexVisualizable.setLabelOn(false);
         }
-        if (eIDCheckBox.isSelected()) {
+        if (eIdCheckBox.isSelected()) {
           edgeVisualizable.setLabelOn(true);
         } else {
           edgeVisualizable.setLabelOn(false);
@@ -372,14 +363,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
         } else {
           edgeVisualizable.setSelectable(false);
         }
-
-        // font sizes
-        // vertexVisualizable.setLabelSize((int)
-        // Double.parseDouble(vFontSizeField.getText()));
-        // edgeVisualizable.setLabelSize((int)
-        // Double.parseDouble(eFontSizeField.getText()));
-        // faceVisualizable.setLabelSize((int)
-        // Double.parseDouble(fFontSizeField.getText()));
 
         // mark size
         vertexVisualizable.setMarkSize((int) Double.parseDouble(vMarkSizeField.getText()));
@@ -430,12 +413,12 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
         }
 
         // IDs
-        if (vIDCheckBox.isSelected()) {
+        if (vIdCheckBox.isSelected()) {
           vertexVisualizable.setLabelOn(true);
         } else {
           vertexVisualizable.setLabelOn(false);
         }
-        if (eIDCheckBox.isSelected()) {
+        if (eIdCheckBox.isSelected()) {
           edgeVisualizable.setLabelOn(true);
         } else {
           edgeVisualizable.setLabelOn(false);
@@ -452,14 +435,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
         } else {
           edgeVisualizable.setSelectable(false);
         }
-
-        // font sizes
-        // vertexVisualizable.setLabelSize((int)
-        // Double.parseDouble(vFontSizeField.getText()));
-        // edgeVisualizable.setLabelSize((int)
-        // Double.parseDouble(eFontSizeField.getText()));
-        // faceVisualizable.setLabelSize((int)
-        // Double.parseDouble(fFontSizeField.getText()));
 
         // mark size
         vertexVisualizable.setMarkSize((int) Double.parseDouble(vMarkSizeField.getText()));
@@ -511,12 +486,12 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
         }
 
         // IDs
-        if (vID) {
+        if (vId) {
           vertexVisualizable.setLabelOn(true);
         } else {
           vertexVisualizable.setLabelOn(false);
         }
-        if (eID) {
+        if (eId) {
           edgeVisualizable.setLabelOn(true);
         } else {
           edgeVisualizable.setLabelOn(false);
@@ -533,14 +508,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
         } else {
           edgeVisualizable.setSelectable(false);
         }
-
-        // font sizes
-        // vertexVisualizable.setLabelSize((int)
-        // Double.parseDouble(vFontSizeField.getText()));
-        // edgeVisualizable.setLabelSize((int)
-        // Double.parseDouble(eFontSizeField.getText()));
-        // faceVisualizable.setLabelSize((int)
-        // Double.parseDouble(fFontSizeField.getText()));
 
         // mark size
         vertexVisualizable.setMarkSize(vMark);
@@ -568,8 +535,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
       }
     });
 
-    // ************************************************************************************************************************************
-
     // show?
     if (vertexVisualizable.isOn()) {
       vOnCheckBox.setSelected(true);
@@ -584,14 +549,14 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 
     // ID's
     if (vertexVisualizable.isLabelOn()) {
-      vIDCheckBox.setSelected(true);
+      vIdCheckBox.setSelected(true);
     } else {
-      vIDCheckBox.setSelected(false);
+      vIdCheckBox.setSelected(false);
     }
     if (edgeVisualizable.isLabelOn()) {
-      eIDCheckBox.setSelected(true);
+      eIdCheckBox.setSelected(true);
     } else {
-      eIDCheckBox.setSelected(false);
+      eIdCheckBox.setSelected(false);
     }
 
     // selectable?
@@ -626,7 +591,7 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
       eShowControlPointsCheckBox.setSelected(false);
     }
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -641,12 +606,14 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 
   }
 
-  /** */
+  /**
+   * getInitialStatus method.
+   **/
   private void getInitialStatus() {
     vOn = vertexVisualizable.isOn();
     eOn = edgeVisualizable.isOn();
-    vID = vertexVisualizable.isLabelOn();
-    eID = edgeVisualizable.isLabelOn();
+    vId = vertexVisualizable.isLabelOn();
+    eId = edgeVisualizable.isLabelOn();
     vSel = vertexVisualizable.isSelectable();
     eSel = edgeVisualizable.isSelectable();
     vCoords = vertexVisualizable.isCoordsOn();
@@ -654,4 +621,4 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
     vMark = vertexVisualizable.getMarkSize();
   }
 
-} // end
+}

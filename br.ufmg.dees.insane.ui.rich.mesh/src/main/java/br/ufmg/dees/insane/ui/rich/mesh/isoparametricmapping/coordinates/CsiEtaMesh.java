@@ -30,8 +30,7 @@ package br.ufmg.dees.insane.ui.rich.mesh.isoparametricmapping.coordinates;
  * A class to represent the mesh in the local coordinate system for
  * quadrilaterals.
  * 
- * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz
- *         da Silva Pitangueira.
+ * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira
  * @since March, 2014.
  */
 public class CsiEtaMesh {
@@ -44,6 +43,7 @@ public class CsiEtaMesh {
   private int nElements = 0;
 
   /**
+   * Returns mesh.
    * @return mesh
    */
   public CsiEta[] getMesh() {
@@ -51,6 +51,7 @@ public class CsiEtaMesh {
   }
 
   /**
+   * Sets mesh.
    * @param m The mesh to be set.
    */
   public void setMesh(CsiEta[] m) {
@@ -58,6 +59,7 @@ public class CsiEtaMesh {
   }
 
   /**
+   * Returns elementList.
    * @return elementList
    */
   public CsiEtaElement[] getElementList() {
@@ -65,6 +67,7 @@ public class CsiEtaMesh {
   }
 
   /**
+   * Sets elementList.
    * @param l The elementList to be set.
    */
   public void setElementList(CsiEtaElement[] l) {
@@ -72,6 +75,7 @@ public class CsiEtaMesh {
   }
 
   /**
+   * Returns nPoints.
    * @return nPoints
    */
   public int getnPoints() {
@@ -79,6 +83,7 @@ public class CsiEtaMesh {
   }
 
   /**
+   * Sets nPoints.
    * @param nPoints The nPoints to be set.
    */
   public void setnPoints(int nPoints) {
@@ -86,6 +91,7 @@ public class CsiEtaMesh {
   }
 
   /**
+   * Returns hzDivisions.
    * @return hzDivisions
    */
   public int getHzDivisions() {
@@ -93,6 +99,7 @@ public class CsiEtaMesh {
   }
 
   /**
+   * Sets hzDivisions.
    * @param h The hzDivisions to be set.
    */
   public void setHzDivisions(int h) {
@@ -100,6 +107,7 @@ public class CsiEtaMesh {
   }
 
   /**
+   * Returns vtDivisions.
    * @return vtDivisions
    */
   public int getVtDivisions() {
@@ -107,6 +115,7 @@ public class CsiEtaMesh {
   }
 
   /**
+   * Sets vtDivisions.
    * @param v The vtDivisions to be set.
    */
   public void setVtDivisions(int v) {
@@ -114,6 +123,7 @@ public class CsiEtaMesh {
   }
 
   /**
+   * Returns nElements.
    * @return nElements
    */
   public int getnElements() {
@@ -121,7 +131,8 @@ public class CsiEtaMesh {
   }
 
   /**
-   * @param n The nElements to be set.
+   * Sets nElements.
+   * @param n The nElements to be set
    */
   public void setnElements(int n) {
     this.nElements = n;

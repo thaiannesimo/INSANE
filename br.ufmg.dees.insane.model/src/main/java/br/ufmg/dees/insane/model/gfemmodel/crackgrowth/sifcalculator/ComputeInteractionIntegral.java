@@ -123,7 +123,7 @@ public class ComputeInteractionIntegral {
         j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
         j1.setElement(1, 1, jacobian.getElement(0, 0));
         j1.transpose();
-        j1.setScale(1.0 / jacobian.determinantLU());
+        j1.setScale(1.0 / jacobian.determinantLu());
 
         // calculating PUGlobalDerived
         IMatrix puGlobalDerivedShapeFunc = new IMatrix(2, origDerivedShapeFunction.getNumCol());
@@ -205,7 +205,7 @@ public class ComputeInteractionIntegral {
               + (AuxStress.getElement(2) * LocalGradDisp.getElement(0, 0)
                   + AuxStress.getElement(1) * LocalGradDisp.getElement(1, 0)) * dqdx2;
 
-          I[k] += (I1 + I2 - W * dqdx1) * degeneration.getRepresentation().getWeight() * jacobian.determinantLU();
+          I[k] += (I1 + I2 - W * dqdx1) * degeneration.getRepresentation().getWeight() * jacobian.determinantLu();
         }
       }
 

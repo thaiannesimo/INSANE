@@ -51,7 +51,7 @@ public class Trilinear {
   /**
    * The constructor.
    * 
-   * @param transfiniteMeshConstructor
+   * @param transfiniteMeshConstructor transfiniteMeshConstructor
    */
   public Trilinear(TransfiniteMapping transfiniteMeshConstructor) {
     super();
@@ -60,6 +60,7 @@ public class Trilinear {
   }
 
   /**
+   * Returns dataStructure.
    * @return dataStructure
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -67,13 +68,15 @@ public class Trilinear {
   }
 
   /**
-   * @param dataStructure
+   * Sets dataStructure.
+   * @param dataStructure dataStructure
    */
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     this.dataStructure = dataStructure;
   }
 
   /**
+   * Returns outerEdges.
    * @return outerEdges
    */
   public LinkedList<Edge> getOuterEdges() {
@@ -81,7 +84,8 @@ public class Trilinear {
   }
 
   /**
-   * @param outerEdges
+   * Sets outerEdges.
+   * @param outerEdges outerEdges
    */
   public void setOuterEdges(LinkedList<Edge> outerEdges) {
     this.outerEdges = outerEdges;
@@ -144,9 +148,6 @@ public class Trilinear {
     for (int i = 1; i < d + 2; i++) {
 
       for (int j = 1; j < d + 2 - i; j++) {
-
-        int nElement = contFace;
-        Loop loopAux = new Loop(nElement + "");
 
         Vertex knot1 = new Vertex();
         Vertex knot2 = new Vertex();
@@ -223,6 +224,8 @@ public class Trilinear {
         LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
         heList = dataStructure.getHalfEdgesToFace(aux);
 
+        int nElement = contFace;
+        Loop loopAux = new Loop(nElement + "");
         loopAux.setHalfEdgeList(heList);
 
         heList.get(0).setLoop(loopAux);
@@ -236,8 +239,6 @@ public class Trilinear {
         contFace += 1;
 
         if (j != d + 1 - i) {
-          int nElement2 = contFace;
-          Loop loopAux2 = new Loop(nElement2 + "");
 
           Vertex knot12 = new Vertex();
           Vertex knot22 = new Vertex();
@@ -311,6 +312,8 @@ public class Trilinear {
           LinkedList<HalfEdge> heList2 = new LinkedList<HalfEdge>();
           heList2 = dataStructure.getHalfEdgesToFace(aux2);
 
+          int nElement2 = contFace;
+          Loop loopAux2 = new Loop(nElement2 + "");
           loopAux2.setHalfEdgeList(heList2);
 
           heList2.get(0).setLoop(loopAux2);

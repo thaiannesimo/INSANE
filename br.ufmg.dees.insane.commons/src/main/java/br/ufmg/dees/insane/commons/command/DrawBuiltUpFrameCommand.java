@@ -26,36 +26,35 @@
 
 package br.ufmg.dees.insane.commons.command;
 
-import br.ufmg.dees.insane.commons.dialogs.DrawBuiltUpGridDialog;
+import br.ufmg.dees.insane.commons.dialogs.DrawBuiltUpFrameDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * DrawBuildedUpGridDialog - Dialog to create a Grid.
+ * Command.
  * 
- * @author Silveira, Marco Tulio
- * @since 15 February 2011
  */
-
-public class DrawBuildedUpGridCommand implements Command {
+public class DrawBuiltUpFrameCommand implements Command {
 
   private InternalInterface intFrame;
   private InsaneInterface frame;
   private boolean owner = false;
-  private DrawBuiltUpGridDialog dlg;
+  private DrawBuiltUpFrameDialog dlg;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
-  public DrawBuildedUpGridCommand(InternalInterface parent) {
+  public DrawBuiltUpFrameCommand(InternalInterface parent) {
     this.intFrame = parent;
 
   }
 
   /**
+   * Constructor.
    * @param parent the parent insane interface
    */
-  public DrawBuildedUpGridCommand(InsaneInterface parent) {
+  public DrawBuiltUpFrameCommand(InsaneInterface parent) {
     this.frame = parent;
     owner = true;
 
@@ -66,10 +65,11 @@ public class DrawBuildedUpGridCommand implements Command {
    */
   public void execute() {
     if (!owner) {
-      this.dlg = new DrawBuiltUpGridDialog(intFrame, false);
+      this.dlg = new DrawBuiltUpFrameDialog(intFrame, false);
     } else {
-      this.dlg = new DrawBuiltUpGridDialog(frame, false);
+      this.dlg = new DrawBuiltUpFrameDialog(frame, false);
     }
+
   }
 
   /**
@@ -86,9 +86,10 @@ public class DrawBuildedUpGridCommand implements Command {
   }
 
   /**
-   * @return dlg.
+   * DrawBuiltUpFrameDialog.
+   * @return dlg
    */
-  public DrawBuiltUpGridDialog getDlg() {
+  public DrawBuiltUpFrameDialog getDlg() {
     return dlg;
   }
 

@@ -53,8 +53,7 @@ public class MeshJoglView extends IView {
     this.parent = parent;
     super.setViewState(new MeshJoglViewState());
 
-    // Get the default OpenGL profile, reflecting the best for your running
-    // platform
+    // Get the default OpenGL profile, reflecting the best for your running platform
     GLProfile glp = GLProfile.getDefault();
     // Specifies a set of OpenGL capabilities, based on your profile.
     GLCapabilities caps = new GLCapabilities(glp);
@@ -67,13 +66,12 @@ public class MeshJoglView extends IView {
     super.setController(new MeshJoglController(this));
 
     MeshJoglViewState meshViewState = new MeshJoglViewState();
-    // meshViewState.setDistort(false);
-    // meshViewState.initMeshVisualizables;
     super.setViewState(meshViewState);
 
   }
 
   /**
+   * Sets Coords.
    * @param x coord x
    * @param y coord y
    * @param z coord z
@@ -90,9 +88,5 @@ public class MeshJoglView extends IView {
   public InternalInterfaceMesh getParent() {
     return parent;
   }
-
-  /*
-   * public InternalInterfaceFramedStaticLinearMesh getParent() { return parent;
-   * }
-   */
-} // end of this class
+  
+}

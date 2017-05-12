@@ -62,6 +62,7 @@ public class BemPotentialRectangularStrip extends BemModelInstance {
 
   // ----------------------------------------------
 
+
   @Override
   public void setModelIdentification(BemModel model) {
 
@@ -94,8 +95,7 @@ public class BemPotentialRectangularStrip extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     // ------------------------------------
 

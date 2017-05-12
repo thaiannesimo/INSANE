@@ -61,12 +61,8 @@ import java.util.ArrayList;
  */
 public class BemPerfuratedStrip4 extends BemModelInstance {
 
-  // ----------------------------------------------
-
   private static double dE = 70000.0;
   private static double dNu = 0.2;
-
-  // ----------------------------------------------
 
   private static Double halfbase = 10.0;
   private static Double halfheight = 18.0;
@@ -80,14 +76,10 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
 
   private static Double[] dispCtrlParameters = new Double[] { 5., 2., 0.051 };
 
-  // ----------------------------------------------
-
   private static int numberElementsSemiCircle = 2;
   private static int numberElementsBase = 1;
   private static int numberElementsHalfHeightRight = 1;
   private static int numberElementsHalfHeightLeft = 1;
-
-  // ----------------------------------------------
 
   @Override
   public void setModelIdentification(BemModel model) {
@@ -134,8 +126,7 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     if (halfheight > halfbase && numberElementsSemiCircle >= 2 
         && numberElementsSemiCircle % 2 == 0) {
@@ -280,18 +271,13 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
     return false;
   }
 
-  // -------------------------------------------------------------------------------------------
-  // -------------------------------------------------------------------------------------------
-  // -------------------------------------------------------------------------------------------
-
   /**
    * @param pdE A double.
    * @param pdNu A double.
    * @param pmatvonParameters A double.
    * @param pmatmazParameters A double.
    */
-  public static void setModelMaterialParameters(double pdE, double pdNu, double[] pmatvonParameters,
-      double[] pmatmazParameters) {
+  public static void setModelMaterialParameters(double pdE, double pdNu, double[] pmatvonParameters, double[] pmatmazParameters) {
 
     dE = pdE;
     dNu = pdNu;
