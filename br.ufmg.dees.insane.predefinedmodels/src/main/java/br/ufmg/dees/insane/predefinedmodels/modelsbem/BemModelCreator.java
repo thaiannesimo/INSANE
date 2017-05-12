@@ -133,6 +133,15 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_2D_BEAM2)) {
       modI = new Bem2DBeam2();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_3POINT_BENDING_BEAM)) {
+      modI = new BemThreePointBending();
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_L_PANEL)) {
+      modI = new BemLPanel();
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_SIMPLE_BEAM)) {
+      modI = new BemSimpleBeam();
+    }
 
     // ----------------------------------------------------------------
 

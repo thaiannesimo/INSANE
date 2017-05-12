@@ -55,6 +55,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
 
+
 /** A class to represent a rectangular strip under traction. */
 public class BemRectangularStrip4 extends BemModelInstance {
 
@@ -193,7 +194,7 @@ public class BemRectangularStrip4 extends BemModelInstance {
   public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> bemMesh) {
 
     ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeAB", edgesGeometryI), 1.,
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("ab", edgesGeometryI), 1.,
         Solver.getBoundaryLambda(), Solver.getBoundaryLambda());
     LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeBC", edgesGeometryI), 
         Solver.getBoundaryLambda());
@@ -232,8 +233,8 @@ public class BemRectangularStrip4 extends BemModelInstance {
         // -----------------------------------------------------------------------------------
 
         double[] disp1 = new double[] { 2.0, 0.0 };
-        BemLoadings.applyConstantDisp(disp1, Geometry.getGeometryEdge("edgeBC", 
-            mesh.get(0).getEdgesGeometry()), model);
+        BemLoadings.applyConstantDisp(disp1, 
+            Geometry.getGeometryEdge("bc", mesh.get(0).getEdgesGeometry()), model);
 
         // -----------------------------------------------------------------------------------
 
@@ -379,9 +380,6 @@ public class BemRectangularStrip4 extends BemModelInstance {
 
   }
 
-  //-----------------------------------------------------------------------------------
-  //-----------------------------------------------------------------------------------
-  //-----------------------------------------------------------------------------------
 
   @Override
   public void setModelIdentification(BemModel model) {
@@ -477,15 +475,12 @@ public class BemRectangularStrip4 extends BemModelInstance {
 
   }
 
-  // -----------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------
-
   /**
    * @param pdE A double.
    * @param pdNu A double.
    * @param pmatvonParameters A double.
    */
+
   public static void setModelMaterialParameters(double pdE, double pdNu, 
       double[] pmatvonParameters) {
 

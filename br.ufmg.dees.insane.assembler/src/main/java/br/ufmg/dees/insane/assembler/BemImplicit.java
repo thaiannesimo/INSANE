@@ -1096,8 +1096,32 @@ public class BemImplicit extends BemAssembler {
     setmMs(mMs);
     endSecondTimer();
 
-    startSecondTimer("Evaluating [mEeoinv] matrix... ");
-    IMatrix mMsinv = mMs.inverse();
+    startSecondTimer("Evaluating [mMsinv] matrix... ");
+    IMatrix mMsinv = new IMatrix(mMs.getNumRow(), mMs.getNumCol());
+    int[] nullRows = mMs.searchForNullRows();
+    int[] nullCols = mMs.searchForNullCols();
+    //double det = mMs.determinantLU();
+    //print("\n\n Determinant of [mMs] = " + det);
+    if (nullRows.length != 0 || nullCols.length != 0) {
+      double det = mMs.determinantLU();
+      print("\n\n ***** MATRIX [mMs] IS SINGULAR ***** \n\n"
+          + "       Its inverse was setted as identity (det = " + det + ").\n" 
+          + "       Displacement results should not be considered. \n\n");
+      print("       Null rows:\n"
+          + "       ");
+      for (int i = 0; i < nullRows.length; i++) {
+        print(nullRows[i] + " ");
+      }
+      print("\n       Null columns:\n"
+          + "       ");
+      for (int i = 0; i < nullCols.length; i++) {
+        print(nullCols[i] + " ");
+      }
+      print("\n\n");
+      mMsinv.setIdentity();
+    } else {
+      mMsinv.set(mMs.inverse());
+    }
     endSecondTimer();
 
     mMxmMsinv = new IMatrix(mMx);
@@ -1912,7 +1936,6 @@ public class BemImplicit extends BemAssembler {
 
     boolean updated = false;
 
-    //ArrayList<BemElement> newbes = CellActivatorCriteria.check(model);
     if (model.getCellGenCrit() != null) {
 
       ArrayList<BemElement> newbes = model.getCellGenCrit().check(model);
@@ -2329,7 +2352,33 @@ public class BemImplicit extends BemAssembler {
     mMsLocal.followedByBottom(msR);
     msCLocal.followedByBottom(msRC);
     mMsLocal.followedByAtRight(msCLocal);
-    IMatrix mMsinv = mMsLocal.inverse();
+    
+    IMatrix mMsinv = new IMatrix(mMsLocal.getNumRow(), mMsLocal.getNumCol());
+    int[] nullRows = mMs.searchForNullRows();
+    int[] nullCols = mMs.searchForNullCols();
+    //double det = mMs.determinantLU();
+    //print("\n\n Determinant of [mMs] = " + det);
+    if (nullRows.length != 0 || nullCols.length != 0) {
+      double det = mMs.determinantLU();
+      print("\n\n ***** MATRIX [mMs] IS SINGULAR ***** \n\n"
+          + "       Its inverse was setted as identity (det = " + det + ").\n" 
+          + "       Displacement results should not be considered. \n\n");
+      print("       Null rows:\n"
+          + "       ");
+      for (int i = 0; i < nullRows.length; i++) {
+        print(nullRows[i] + " ");
+      }
+      print("\n       Null columns:\n"
+          + "       ");
+      for (int i = 0; i < nullCols.length; i++) {
+        print(nullCols[i] + " ");
+      }
+      print("\n\n");
+      mMsinv.setIdentity();
+    } else {
+      mMsinv.set(mMsLocal.inverse());
+    }
+
     // --------------
     if (isStrainInitialField) {
       msR.mulInMultipleThreads(iSubCnodesOld);
