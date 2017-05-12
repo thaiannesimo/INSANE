@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.analysismodel.BemAnalysisModel;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapter;
-import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterMukherjee;
+import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterStandard;
 import br.ufmg.dees.insane.fundamentalsolution.FundamentalSolution;
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -152,7 +152,7 @@ public class BemImplicit extends BemAssembler {
 
   /** The standard BemImplicit constructor. */
   public BemImplicit() {
-    iAdapter =  new BemImplicitAdapterMukherjee();
+    iAdapter =  new BemImplicitAdapterStandard();
   }
 
   /** A BemImplicit constructor which defines the BemImplicitAdapter to be used.
@@ -749,7 +749,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   @Override
-  public IVector getFp() {
+  public IVector getFp() throws Exception {
 
     BemProblemDriver pd = ((BemProblemDriver) getModel().getProblemDriver());
 

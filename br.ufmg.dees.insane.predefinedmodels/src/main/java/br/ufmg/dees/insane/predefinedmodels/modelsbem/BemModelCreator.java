@@ -27,8 +27,10 @@
 package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.NonLocalBemModel;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.ConstModelType;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.ModelSelector;
 import br.ufmg.dees.insane.solution.Solution;
 
@@ -101,6 +103,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_4)) {
       modI = new BemRectangularStrip4();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_NOTCHED_RECTANGULAR_STRIP_4)) {
+      modI = new BemNotchedRectangularStrip4();
+    }
     if (Solver.getProblem().equals(ModelSelector.BEM_PRESSURIZED_CYLINDER_4)) {
       modI = new BemPressurizedCylinder4();
     }
@@ -121,6 +126,12 @@ public class BemModelCreator {
     }
     if (Solver.getProblem().equals(ModelSelector.BEM_DAMAGED_BEAM)) {
       modI = new BemDamagedBeam();
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_2D_BEAM1)) {
+      modI = new Bem2DBeam1();
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_2D_BEAM2)) {
+      modI = new Bem2DBeam2();
     }
 
     // ----------------------------------------------------------------
@@ -170,7 +181,13 @@ public class BemModelCreator {
     
     long startTime = System.currentTimeMillis();
     
-    BemModel model = new BemModel();
+    BemModel model = null;
+    
+    if (Solver.getConstitutiveModelType().equals(ConstModelType.NON_LOCAL)) {
+      model = new NonLocalBemModel();
+    } else if (Solver.getConstitutiveModelType().equals(ConstModelType.LOCAL)) {
+      model = new BemModel();
+    }
 
     modI.create(model, solution, discretizationFactor, sfactor);
     

@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.BH8;
 import br.ufmg.dees.insane.model.femmodel.shape.BL1;
 import br.ufmg.dees.insane.model.femmodel.shape.BL2;
 import br.ufmg.dees.insane.model.femmodel.shape.BL3;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ1;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ8;
 import br.ufmg.dees.insane.model.femmodel.shape.BT1;
@@ -859,13 +860,44 @@ public class BemElement extends ParametricElement {
       double l3 = bPoints[1].distance(bPoints[2]);
       return (l1 + l2 + l3) / 3.0;
 
-      // double l1 =
-      // getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
-      // double l2 =
-      // getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
-      // double l3 =
-      // getIncidence().get(1).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
-      // return (l1 + l2 + l3) / 3.0;
+    } else {
+      return 0.0;
+    }
+
+  }
+  
+  /**
+   * Evaluate the area or volume of the element. This is a temporary code. 
+   * Needs generalization, using numerical integration.
+   * 
+   * @return a double with the area or volume of the element.
+   */
+  public double getElementVolume() {
+
+    IPoint3d[] bp = getElementsBoundaryPointsList();
+    
+    IPoint3d[] bpExp = new IPoint3d[bp.length + 1];    
+    for (int i = 0; i < bp.length; i++) {
+      bpExp[i] = bp[i];
+    }    
+    bpExp[bp.length] = bp[0];
+
+    if (getShape() instanceof BT1 || getShape() instanceof BT3 
+        || getShape() instanceof BQ1 || getShape() instanceof BQ4) {
+      
+      double aux1 = 0.0;
+      double aux2 = 0.0;
+      
+      for (int i = 0; i < bp.length; i++) {        
+        aux1 = aux1 + (bpExp[i].getX() * bpExp[i+1].getY());
+        aux2 = aux2 + (bpExp[i].getY() * bpExp[i+1].getX());        
+      }
+      
+      if (aux1 > aux2) {
+        return Math.abs((aux1 - aux2) / 2.0);
+      } else {
+        return Math.abs((aux2 - aux1) / 2.0);
+      }
 
     } else {
       return 0.0;
