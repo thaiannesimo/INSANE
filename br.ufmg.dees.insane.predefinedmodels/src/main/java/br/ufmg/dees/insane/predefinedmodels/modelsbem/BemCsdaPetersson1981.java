@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/** This class represents a three point bending of a Notched beam.
+/** This class represents a three point bending problem of a Notched beam.
  *  Reference: Petersson, P. E., (1981), Crack growth and development
  *              of fracture zones in plain concrete and similar materials,
  *              Tech. Report, TVBM-1006, Division of Building Materials,

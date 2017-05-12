@@ -51,12 +51,12 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  public static final String MAIN_FOLDER = "/home/users/insane/mateus/git/insane";
+  public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
 
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_POTENTIAL_CYLINDER;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_ARREAINGRAFFEA1982;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
@@ -105,8 +105,8 @@ public class Solver {
   private static Integer discretizationFactorFinal = 4;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 80;
-  private static Integer numberOfStepsFinal = 80;
+  private static Integer numberOfStepsInitial = 160;
+  private static Integer numberOfStepsFinal = 160;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -1328,6 +1328,8 @@ public class Solver {
     // - Strong Discontinuity analysis 
     
     BEM_CSDA_PETERSSON1981,
+    BEM_CSDA_ARREAINGRAFFEA1982,
+    BEM_CSDA_SHI2000
 
   }
 
