@@ -243,6 +243,7 @@ import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.CrackData;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityBySGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
@@ -459,6 +460,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private double qCrack;
   private double theta0;
   private double lambda;
+  /**
+   * 
+   */
+  private DiscontinuityBySGfem discontinuity = new DiscontinuityBySGfem();
 
   /**
    * Initialize this persistence.
@@ -7407,38 +7412,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
             if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("StableDiscontinuousEnrichment")) {
               enrich = new StableDiscontinuousEnrichment();
-              String label = "";
-              IPoint3d firstPoint = null;
-              IPoint3d secondPoint = null; 
               enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "FirstPoint"));
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "DiscontinuityLabel"));
+              String discontinuityLabel = "";
               if (!(xmlElement == null)) {
                 text = xmlElement.getText().trim();
-                firstPoint = new IPoint3d();
                 StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-                firstPoint.setX(Double.parseDouble(stk.nextToken()));
-                firstPoint.setY(Double.parseDouble(stk.nextToken()));
-                if (stk.hasMoreTokens()) {
-                  firstPoint.setZ(Double.parseDouble(stk.nextToken()));
-                }
-              } // end of Read "<FirstPoint ...>" 
-
-              // Read "<SecondPoint ...>"
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "SecondPoint"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                secondPoint = new IPoint3d();
-                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-                secondPoint.setX(Double.parseDouble(stk.nextToken()));
-                secondPoint.setY(Double.parseDouble(stk.nextToken()));
-                if (stk.hasMoreTokens()) {
-                  secondPoint.setZ(Double.parseDouble(stk.nextToken()));
-                }
-              } // end of Read "<SecondPoint ...>"
-              discontinuityType = "DiscontinuityBySGFEM";
-              ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
-              }
-            
+                discontinuityLabel = stk.nextToken();
+                ((StableDiscontinuousEnrichment) enrich).setDiscontinuityLabel(discontinuityLabel);
+            }
+            }
             if (model instanceof HpCloudModel) {
               ((HpCloudModel) model).add(enrich);
             } else {
@@ -7446,8 +7429,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
           }
         }
-      
-     catch (Exception e) {
+      }
+    } catch (Exception e) {
       System.out.println("Error fill Enrichment Type!");
       System.out.println(e.getLocalizedMessage());
       throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
@@ -7479,12 +7462,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         while (discontinuityListIter.hasNext()) {
           OMElement discontinuityNode = discontinuityListIter.next();
           if (!(discontinuityNode == null) && (discontinuityNode.getLocalName().trim().equals("Discontinuity"))) {  
-            if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("DiscontinuityByGfem") || discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("crackGrowthByGfem")) {
+            if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("DiscontinuityByGfem") || discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("crackGrowthByGfem") || discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("DiscontinuityBySGfem")){
               discontinuityType = discontinuityNode.getAttributeValue(new QName(null, "class")).trim();
               String label = "";
               IPoint3d firstPoint = null;
               IPoint3d secondPoint = null;  
-
+              EnrichmentType enrich;
               // Read "<label ...>"
               label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
 
@@ -7514,11 +7497,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
               } // end of Read "<SecondPoint ...>"
               
-                   
               if (discontinuityType.equals("DiscontinuityByGfem")) {
                   ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
                   } else if (discontinuityType.equals("crackGrowthByGfem")) {
                 ((GFemModel) model).getDiscontinuities1().add(new CrackGrowthByGfem(firstPoint, secondPoint, label, model, this.qCrack, this.lambda, this.theta0));               
+              } else if (discontinuityType.equals("DiscontinuityBySGfem")) {
+                double contEnrich = ((GFemModel) model).getEnrichList().size();
+                for (int i = 0; i <contEnrich; i++){
+                  enrich = ((GFemModel) model).getEnrichList().get(i);
+                  if (enrich instanceof StableDiscontinuousEnrichment){
+                    if (((StableDiscontinuousEnrichment) enrich).getDiscontinuityLabel().trim().equals(label.trim())){
+                      ((GFemModel) model).getDiscontinuities().add(new DiscontinuityBySGfem(firstPoint, secondPoint, label, model, enrich));
+                    }
+                  }
+                }
+                             
               }
             } 
           }
@@ -10569,12 +10562,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmDiscontinuity.addChild(elmSecondPoint);  
         } 
         
-        //Creating element approach of GFEM analysis:
-        OMElement elmApproach = fac.createOMElement("Approach", "http://www.dees.ufmg.br", null);
-        elmApproach.addChild(fac.createOMText(discontinuity.getApproach()));
-        elmDiscontinuity.addChild(elmApproach);
 
-      } // End of creating elements "Discontinuity"
+
+      } 
 
       docOutput = root;
 
