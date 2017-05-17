@@ -55,13 +55,18 @@ public class StableDiscontinuousEnrichment extends EnrichmentType {
 
   /** The discontinuity represented by this discontinuous enrichment. */
   private CrackGrowthByGfem discontinuityCrack;
-  private DiscontinuityByGfem discontinuity;
+  private DiscontinuityBySGfem discontinuity;
   private String discontinuityType;
 
   /**
    * Original FEM Shape used to built the interpolant in SGFEM
    */
   private Shape originalShape;
+  
+  /**
+   * String that identifies the discontinuity that belongs to StableDiscontinuousEnrichment 
+   */
+  private String discontinuityLabel;
 
   @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint,
@@ -71,18 +76,18 @@ public class StableDiscontinuousEnrichment extends EnrichmentType {
     IPoint3d firstPoint = null;
     IPoint3d secondPoint = null;
     IPoint3d analysisPoint = null;
-    if (this.discontinuityType.equals("DiscontinuityBySGFEM")) {
+    if (this.discontinuityType.equals("DiscontinuityBySGfem")) {
       if (this.discontinuity.getElemDiscontinuity().contains(element)) {
-        firstPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
-        secondPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
+        firstPoint = (IPoint3d) element.getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
+        secondPoint = (IPoint3d) element.getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
         analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
       } else {
         for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
           if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
             firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(label + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
+                .getElementValues(discontinuityLabel.trim() + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
             secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(label + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
+                .getElementValues(discontinuityLabel.trim() + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
             break;
           }
         }
@@ -251,18 +256,18 @@ public class StableDiscontinuousEnrichment extends EnrichmentType {
     IPoint3d firstPoint = null;
     IPoint3d secondPoint = null;
     IPoint3d analysisPoint = null;
-    if (this.discontinuityType.equals("DiscontinuityByGFEM")) {
+    if (this.discontinuityType.equals("DiscontinuityBySGfem")) {
       if (this.discontinuity.getElemDiscontinuity().contains(localElement)) {
-        firstPoint = (IPoint3d) localElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
-        secondPoint = (IPoint3d) localElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+        firstPoint = (IPoint3d) localElement.getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
+        secondPoint = (IPoint3d) localElement.getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
         analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
       } else {
         for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
           if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
             firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+                .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
             secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+                .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
             break;
           }
         }
@@ -424,18 +429,18 @@ public class StableDiscontinuousEnrichment extends EnrichmentType {
     IPoint3d firstPoint = null;
     IPoint3d secondPoint = null;
     IPoint3d analysisPoint = null;
-    if (this.discontinuityType.equals("DiscontinuityByGFEM")) {
+    if (this.discontinuityType.equals("DiscontinuityBySGfem")) {
       if (this.discontinuity.getElemDiscontinuity().contains(localElement)) {
-        firstPoint = (IPoint3d) localElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
-        secondPoint = (IPoint3d) localElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+        firstPoint = (IPoint3d) localElement.getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
+        secondPoint = (IPoint3d) localElement.getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
         analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
       } else {
         for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
           if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
             firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+                .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
             secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+                .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
             break;
           }
         }
@@ -597,18 +602,18 @@ public class StableDiscontinuousEnrichment extends EnrichmentType {
     IPoint3d firstPoint = null;
     IPoint3d secondPoint = null;
     IPoint3d analysisPoint = null;
-    if (this.discontinuityType.equals("DiscontinuityByGFEM")) {
+    if (this.discontinuityType.equals("DiscontinuityBySGfem")) {
       if (this.discontinuity.getElemDiscontinuity().contains(localElement)) {
-        firstPoint = (IPoint3d) localElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
-        secondPoint = (IPoint3d) localElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+        firstPoint = (IPoint3d) localElement.getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
+        secondPoint = (IPoint3d) localElement.getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
         analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
       } else {
         for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
           if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
             firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+                .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
             secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+                .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
             break;
           }
         }
@@ -860,14 +865,33 @@ public class StableDiscontinuousEnrichment extends EnrichmentType {
    */
   public void setDiscontinuity(DiscontinuityBySGfem discontinuity) {
     this.discontinuity = discontinuity;
-    this.discontinuityType = "DiscontinuityBySGFEM";
+    this.discontinuityType = "DiscontinuityBySGfem";
   }
+  
+  
 
   @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element) {
     // TODO Auto-generated method stub
     return null;
+  }
+  
+  /**
+   * 
+   * @return discontinuityLabel
+   */
+
+  public String getDiscontinuityLabel() {
+    return discontinuityLabel;
+  }
+  
+  /**
+   * @param discontinuityLabel Label of discontinuity used
+   */
+
+  public void setDiscontinuityLabel(String discontinuityLabel) {
+    this.discontinuityLabel = discontinuityLabel;
   }
 
   @Override
