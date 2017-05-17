@@ -271,7 +271,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
         double strainEnergy = (desl.dot(forc)) / 2;
         int nGL = forc.getSize();
         System.out.println("Strain Energy = " + strainEnergy);
-        System.out.println("Degrees of freedom = " + nGL);
+//        System.out.println("Degrees of freedom = " + nGL);
         // System.out.println(" Strain Energy = " + strainEnergy);
         // System.out.println("Degrees of freedom = " + nGL);
       }
