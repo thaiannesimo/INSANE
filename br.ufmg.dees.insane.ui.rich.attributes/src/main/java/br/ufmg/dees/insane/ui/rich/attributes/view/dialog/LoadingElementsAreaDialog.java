@@ -117,7 +117,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
     this.combinable = intFrame.getCombinable();
     this.loadingsId = combinable.getLoadingsLabels();
     this.areaLoadId = new ArrayList<String>();
-    this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
+    this.leftList = combinable.getAnalysisModelDofLabels().getPointValue();
     numberFormat = NumberFormat.getNumberInstance(Locale.UK);
     numberFormat.setMaximumFractionDigits(3);
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",

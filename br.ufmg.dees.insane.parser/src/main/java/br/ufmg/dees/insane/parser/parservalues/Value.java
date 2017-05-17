@@ -31,9 +31,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import java.util.ArrayList;
 
 /**
+ * Value class.
  * @author Samuel Silva Penna & Roque Pitangueira
  * @since October 2007
- *
  */
 public class Value {
 
@@ -43,7 +43,6 @@ public class Value {
 
   /**
    * The Constructor method for this class.
-   * 
    * @param label THe label of this value
    * @param points The list of points.
    * @param values The list of values
@@ -63,7 +62,6 @@ public class Value {
 
   /**
    * The method return the getLabel.
-   * 
    * @return the label
    */
   public String getLabel() {
@@ -72,7 +70,6 @@ public class Value {
 
   /**
    * The method sets the String.
-   * 
    * @param label the label to set
    */
   public void setLabel(String label) {
@@ -81,7 +78,6 @@ public class Value {
 
   /**
    * The method return the getPoints.
-   * 
    * @return the points
    */
   public ArrayList<IPoint3d> getPoints() {
@@ -90,7 +86,6 @@ public class Value {
 
   /**
    * The method sets the ArrayList.
-   * 
    * @param points the points to set
    */
   public void setPoints(ArrayList<IPoint3d> points) {
@@ -99,7 +94,6 @@ public class Value {
 
   /**
    * The method return the getValues.
-   * 
    * @return the values
    */
   public ArrayList<Double> getValues() {
@@ -108,7 +102,6 @@ public class Value {
 
   /**
    * The method sets the ArrayList.
-   * 
    * @param values the values to set
    */
   public void setValues(ArrayList<Double> values) {

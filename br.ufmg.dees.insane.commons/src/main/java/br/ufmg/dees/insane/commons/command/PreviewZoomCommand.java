@@ -54,9 +54,7 @@ public class PreviewZoomCommand implements Command {
     this.parent = parent;
   }
 
-  /**
-   * 
-   */
+  @Override
   public void execute() {
     try {
       IPoint3d fin = ((IView) parent.getView()).getDrawingArea().getZoomCoord();
@@ -123,6 +121,7 @@ public class PreviewZoomCommand implements Command {
   }
 
   /**
+   * Returns the shape.
    * @return the shape
    */
   public IPoint3d[] getShape() {

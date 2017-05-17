@@ -121,8 +121,8 @@ public class DrawMultilineMouseCommand implements Command {
       }
 
       if (!aux) {
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
 
         if (clicks == 1) {
           first = dataStructure.getVerticesList().getLast();
@@ -134,8 +134,8 @@ public class DrawMultilineMouseCommand implements Command {
     } else {
 
       if (dataStructure.getVerticesList().size() == 0) {
-        InitHeds opMVFS = new InitHeds(dataStructure);
-        opMVFS.addVertex(point);
+        InitHeds opMvfs = new InitHeds(dataStructure);
+        opMvfs.addVertex(point);
 
         if (clicks == 1) {
           first = dataStructure.getVerticesList().getLast();
@@ -153,8 +153,8 @@ public class DrawMultilineMouseCommand implements Command {
           }
         }
 
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
 
         if (clicks == 1) {
           first = dataStructure.getVerticesList().getLast();
@@ -223,8 +223,8 @@ public class DrawMultilineMouseCommand implements Command {
   private void makeEdges(Vertex v1, Vertex v2) {
     if ((v1 != v2) & (v1 != null) & (v2 != null)) {
       if (dataStructure.verifyEdge(v1, v2)) {
-        ConstructEdge opME = new ConstructEdge(dataStructure);
-        opME.addEdge(v1, v2);
+        ConstructEdge opMe = new ConstructEdge(dataStructure);
+        opMe.addEdge(v1, v2);
 
         Edge edge = dataStructure.getEdgesList().getLast();
         eList.add(edge);
@@ -233,7 +233,7 @@ public class DrawMultilineMouseCommand implements Command {
         da.recompose();
         da.display();
       } else {
-        // JOptionPane.showMessageDialog(intFrame, opME.getMessage(),
+        // JOptionPane.showMessageDialog(intFrame, opMe.getMessage(),
         // "Ooops...", 2);
       }
     }

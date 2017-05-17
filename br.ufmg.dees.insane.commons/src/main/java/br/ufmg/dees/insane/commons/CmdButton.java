@@ -33,7 +33,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 
 /**
- *
+ * CmdButton.
  * @author Flavio Fonseca, Roque Pitangueira
  * @since January 2004
  */

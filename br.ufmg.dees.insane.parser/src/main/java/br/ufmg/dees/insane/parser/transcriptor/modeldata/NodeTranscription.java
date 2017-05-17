@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.parser.transcriptor.modeldata;
 
 /**
  * A class that represents the node model in ANSYS.
- * 
  * @author Igor Silva & Samuel Penna
  * @since 14/12/2011
  */
@@ -39,51 +38,48 @@ public class NodeTranscription {
   private double y;
   private double z;
   private String id;
-  private boolean[] restr;
-  private boolean[] restrGL;
+  private boolean[] restraint;
+  private boolean[] restraintDof;
   private EnrichedTranscription enr;
   private ElementTranscription[] elem;
-  private double fEscalar;
-  private int gL;
-  private double cargaX;
-  private double cargaY;
-  private double cargaZ;
+  private double scalarFactor;
+  private int dof;
+  private double loadX;
+  private double loadY;
+  private double loadZ;
 
   /**
    * The constructor of this class.
-   * 
    * @param x coord x
    * @param y coord y
    * @param z coord z
    * @param id id
    * @param rest rest
    * @param enr enr
-   * @param fEscalar fescalar
+   * @param scalarFactor scalarFactor
    * @param gL gl
-   * @param cargaX load x
-   * @param cargaY load y
-   * @param cargaZ load z
+   * @param loadX load x
+   * @param loadY load y
+   * @param laodZ load z
    */
-  public NodeTranscription(double x, double y, double z, String id, boolean[] rest, EnrichedTranscription enr,
-      double fEscalar, int gL, double cargaX, double cargaY, double cargaZ) {
+  public NodeTranscription(double x, double y, double z, String id, boolean[] rest, EnrichedTranscription enr, double scalarFactor, int gL, double loadX, double loadY, double laodZ) {
     super();
     this.x = x;
     this.y = y;
     this.z = z;
     this.id = id;
-    this.restr = rest;
+    this.restraint = rest;
     this.enr = enr;
-    this.fEscalar = fEscalar;
-    this.gL = gL;
-    this.cargaX = cargaX;
-    this.cargaY = cargaY;
-    this.cargaZ = cargaZ;
+    this.scalarFactor = scalarFactor;
+    this.dof = gL;
+    this.loadX = loadX;
+    this.loadY = loadY;
+    this.loadZ = laodZ;
 
   }
 
   /**
    * The constructor of this class.
-   * 
    * @param x coord x
    * @param y coord y
    * @param z coord z
@@ -97,53 +93,53 @@ public class NodeTranscription {
     this.y = y;
     this.z = z;
     this.id = id;
-    this.restr = new boolean[gL + enr.getnG() * gL];
-    for (int i = 0; i < restr.length; i++) {
-      restr[i] = false;
+    this.restraint = new boolean[gL + enr.getnG() * gL];
+    for (int i = 0; i < restraint.length; i++) {
+      restraint[i] = false;
     }
     this.enr = enr;
-    this.gL = gL;
-    this.restrGL = new boolean[gL];
-    this.cargaX = 0.0;
-    this.cargaY = 0.0;
-    this.cargaZ = 0.0;
+    this.dof = gL;
+    this.restraintDof = new boolean[gL];
+    this.loadX = 0.0;
+    this.loadY = 0.0;
+    this.loadZ = 0.0;
 
   }
 
   /**
    * The constructor of this class.
-   * 
    * @param x coord x
    * @param y coord y
    * @param z coord z
    * @param id id
-   * @param gL gl
+   * @param dof dof
    */
-  public NodeTranscription(double x, double y, double z, String id, int gL) {
+  public NodeTranscription(double x, double y, double z, String id, int dof) {
     super();
     this.x = x;
     this.y = y;
     this.z = z;
     this.id = id;
-    this.restr = new boolean[gL];
-    for (int i = 0; i < restr.length; i++) {
-      restr[i] = false;
+    this.restraint = new boolean[dof];
+    for (int i = 0; i < restraint.length; i++) {
+      restraint[i] = false;
     }
-    this.gL = gL;
-    this.restrGL = new boolean[gL];
-    this.cargaX = 0.0;
-    this.cargaY = 0.0;
-    this.cargaZ = 0.0;
+    this.dof = dof;
+    this.restraintDof = new boolean[dof];
+    this.loadX = 0.0;
+    this.loadY = 0.0;
+    this.loadZ = 0.0;
 
   }
 
   /**
+   * dofGfem method.
    * @return string
    */
-  public String grauLibGFEM() {
+  public String dofGfem() {
     String s = "";
 
-    int gL = this.getgL();
+    int gL = this.getDof();
 
     if (gL == 1) {
       s += "Dx ";
@@ -170,12 +166,13 @@ public class NodeTranscription {
   }
 
   /**
+   * dofFem method.
    * @return string
    */
-  public String grauLibFEM() {
+  public String dofFem() {
     String s = "";
 
-    int gL = this.getgL();
+    int gL = this.getDof();
 
     if (gL == 1) {
       s += "Dx";
@@ -189,22 +186,24 @@ public class NodeTranscription {
   }
 
   /**
+   * printRestraint method.
    * @return string
    */
-  public String printRestricao() {
+  public String printRestraint() {
     String s = "";
 
-    for (int i = 0; i < this.getRestr().length - 1; i++) {
-      s += this.getRestr()[i] + " ";
+    for (int i = 0; i < this.getRestraint().length - 1; i++) {
+      s += this.getRestraint()[i] + " ";
     }
-    for (int i = this.getRestr().length - 1; i < this.getRestr().length; i++) {
-      s += this.getRestr()[i] + "";
+    for (int i = this.getRestraint().length - 1; i < this.getRestraint().length; i++) {
+      s += this.getRestraint()[i] + "";
     }
 
     return s;
   }
 
   /**
+   * printCoord method.
    * @return string
    */
   public String printCoord() {
@@ -216,44 +215,46 @@ public class NodeTranscription {
   }
 
   /**
+   * printElmLoad method.
    * @return string
    */
-  public String printCarregamentoElemento() {
+  public String printElmLoad() {
     String s = "";
 
-    if (this.getgL() == 1) {
-      s += "" + this.getCargaX() + "";
-    } else if (this.getgL() == 2) {
-      s += "" + this.getCargaX() + " " + this.getCargaY() + "";
-    } else if (this.getgL() == 3) {
-      s += "" + this.getCargaX() + " " + this.getCargaY() + " " + this.getCargaZ() + "";
+    if (this.getDof() == 1) {
+      s += "" + this.getLoadX() + "";
+    } else if (this.getDof() == 2) {
+      s += "" + this.getLoadX() + " " + this.getLoadY() + "";
+    } else if (this.getDof() == 3) {
+      s += "" + this.getLoadX() + " " + this.getLoadY() + " " + this.getLoadZ() + "";
     }
 
     return s;
   }
 
   /**
+   * printNodalLoad method.
    * @return string
    */
-  public String printCarregamentoNodal() {
+  public String printNodalLoad() {
     String s = "";
 
     if (this.getEnr() == null || this.getEnr().getId().equalsIgnoreCase("Tipo 0")) {
-      if (this.getgL() == 1) {
-        s += "" + this.getCargaX() + "";
-      } else if (this.getgL() == 2) {
-        s += "" + this.getCargaX() + " " + this.getCargaY() + "";
-      } else if (this.getgL() == 3) {
-        s += "" + this.getCargaX() + " " + this.getCargaY() + " " + this.getCargaZ() + "";
+      if (this.getDof() == 1) {
+        s += "" + this.getLoadX() + "";
+      } else if (this.getDof() == 2) {
+        s += "" + this.getLoadX() + " " + this.getLoadY() + "";
+      } else if (this.getDof() == 3) {
+        s += "" + this.getLoadX() + " " + this.getLoadY() + " " + this.getLoadZ() + "";
       }
     } else {
-      double[] zero = new double[this.getgL() * this.getEnr().getnG()];
+      double[] zero = new double[this.getDof() * this.getEnr().getnG()];
       for (int i = 0; i < zero.length; i++) {
         zero[i] = 0.0;
       }
 
-      if (this.getgL() == 1) {
-        s += "" + this.getCargaX() + " ";
+      if (this.getDof() == 1) {
+        s += "" + this.getLoadX() + " ";
         for (int i = 0; i < zero.length - 1; i++) {
           s += zero[i] + " ";
         }
@@ -261,8 +262,8 @@ public class NodeTranscription {
           s += zero[i] + "";
         }
 
-      } else if (this.getgL() == 2) {
-        s += "" + this.getCargaX() + " " + this.getCargaY() + " ";
+      } else if (this.getDof() == 2) {
+        s += "" + this.getLoadX() + " " + this.getLoadY() + " ";
         for (int i = 0; i < zero.length - 1; i++) {
           s += zero[i] + " ";
         }
@@ -270,8 +271,8 @@ public class NodeTranscription {
           s += zero[i] + "";
         }
 
-      } else if (this.getgL() == 3) {
-        s += "" + this.getCargaX() + " " + this.getCargaY() + " " + this.getCargaZ() + " ";
+      } else if (this.getDof() == 3) {
+        s += "" + this.getLoadX() + " " + this.getLoadY() + " " + this.getLoadZ() + " ";
         for (int i = 0; i < zero.length - 1; i++) {
           s += zero[i] + " ";
         }
@@ -285,9 +286,9 @@ public class NodeTranscription {
   }
 
   /**
-   * Escalar factor.
+   * Scalar Factor.
    */
-  public void fatorEscalar() {
+  public void scalarFactor() {
     double dist = 0;
     ElementTranscription[] el = this.getElem();
     for (int i = 0; i < el.length; i++) {
@@ -303,12 +304,11 @@ public class NodeTranscription {
         }
       }
     }
-    this.setfEscalar(dist);
+    this.setScalarFactor(dist);
   }
 
   /**
    * Return the double.
-   * 
    * @return the x the double.
    */
   public double getX() {
@@ -317,7 +317,6 @@ public class NodeTranscription {
 
   /**
    * Set the double to x.
-   * 
    * @param x the x to set
    */
   public void setX(double x) {
@@ -326,7 +325,6 @@ public class NodeTranscription {
 
   /**
    * Return the double.
-   * 
    * @return the y the double.
    */
   public double getY() {
@@ -335,7 +333,6 @@ public class NodeTranscription {
 
   /**
    * Set the double to y.
-   * 
    * @param y the y to set
    */
   public void setY(double y) {
@@ -344,7 +341,6 @@ public class NodeTranscription {
 
   /**
    * Return the double.
-   * 
    * @return the z the double.
    */
   public double getZ() {
@@ -353,7 +349,6 @@ public class NodeTranscription {
 
   /**
    * Set the double to z.
-   * 
    * @param z the z to set
    */
   public void setZ(double z) {
@@ -362,7 +357,6 @@ public class NodeTranscription {
 
   /**
    * Return the String.
-   * 
    * @return the id the String.
    */
   public String getId() {
@@ -371,7 +365,6 @@ public class NodeTranscription {
 
   /**
    * Set the String to id.
-   * 
    * @param id the id to set
    */
   public void setId(String id) {
@@ -380,43 +373,38 @@ public class NodeTranscription {
 
   /**
    * Return the boolean[].
-   * 
    * @return the restr the boolean[].
    */
-  public boolean[] getRestr() {
-    return restr;
+  public boolean[] getRestraint() {
+    return restraint;
   }
 
   /**
    * Set the boolean[] to restr.
-   * 
    * @param restr the restr to set
    */
-  public void setRestr(boolean[] restr) {
-    this.restr = restr;
+  public void setRestraint(boolean[] restr) {
+    this.restraint = restr;
   }
 
   /**
    * Return the boolean[].
-   * 
    * @return the restrGL the boolean[].
    */
-  public boolean[] getRestrGL() {
-    return restrGL;
+  public boolean[] getRestraintDof() {
+    return restraintDof;
   }
 
   /**
    * Set the boolean[] to restrGL.
-   * 
-   * @param restrGL the restrGL to set
+   * @param restrDof the restrGL to set
    */
-  public void setRestrGL(boolean[] restrGL) {
-    this.restrGL = restrGL;
+  public void setRestraintDof(boolean[] restrDof) {
+    this.restraintDof = restrDof;
   }
 
   /**
    * Return the EnrichedTranscription.
-   * 
    * @return the enr the EnrichedTranscription.
    */
   public EnrichedTranscription getEnr() {
@@ -425,7 +413,6 @@ public class NodeTranscription {
 
   /**
    * Set the EnrichedTranscription to enr.
-   * 
    * @param enr the enr to set
    */
   public void setEnr(EnrichedTranscription enr) {
@@ -434,7 +421,6 @@ public class NodeTranscription {
 
   /**
    * Return the ElementTranscription[].
-   * 
    * @return the elem the ElementTranscription[].
    */
   public ElementTranscription[] getElem() {
@@ -443,7 +429,6 @@ public class NodeTranscription {
 
   /**
    * Set the ElementTranscription[] to elem.
-   * 
    * @param elem the elem to set
    */
   public void setElem(ElementTranscription[] elem) {
@@ -452,92 +437,82 @@ public class NodeTranscription {
 
   /**
    * Return the double.
-   * 
    * @return the fEscalar the double.
    */
-  public double getfEscalar() {
-    return fEscalar;
+  public double getScalarFactor() {
+    return scalarFactor;
   }
 
   /**
    * Set the double to fEscalar.
-   * 
-   * @param fEscalar the fEscalar to set
+   * @param scalarFactor the fEscalar to set
    */
-  public void setfEscalar(double fEscalar) {
-    this.fEscalar = fEscalar;
+  public void setScalarFactor(double scalarFactor) {
+    this.scalarFactor = scalarFactor;
   }
 
   /**
    * Return the int.
-   * 
-   * @return the gL the int.
+   * @return the dof the int.
    */
-  public int getgL() {
-    return gL;
+  public int getDof() {
+    return dof;
   }
 
   /**
    * Set the int to gL.
-   * 
-   * @param gL the gL to set
+   * @param dof the gL to set
    */
-  public void setgL(int gL) {
-    this.gL = gL;
+  public void setDof(int dof) {
+    this.dof = dof;
   }
 
   /**
    * Return the double.
-   * 
-   * @return the cargaX the double.
+   * @return the loadX the double.
    */
-  public double getCargaX() {
-    return cargaX;
+  public double getLoadX() {
+    return loadX;
   }
 
   /**
-   * Set the double to cargaX.
-   * 
-   * @param cargaX the cargaX to set
+   * Set the double to loadX.
+   * @param loadX the loadX to set
    */
-  public void setCargaX(double cargaX) {
-    this.cargaX = cargaX;
-  }
-
-  /**
-   * Return the double.
-   * 
-   * @return the cargaY the double.
-   */
-  public double getCargaY() {
-    return cargaY;
-  }
-
-  /**
-   * Set the double to cargaY.
-   * 
-   * @param cargaY the cargaY to set
-   */
-  public void setCargaY(double cargaY) {
-    this.cargaY = cargaY;
+  public void setLoadX(double loadX) {
+    this.loadX = loadX;
   }
 
   /**
    * Return the double.
-   * 
-   * @return the cargaZ the double.
+   * @return the loadY the double.
    */
-  public double getCargaZ() {
-    return cargaZ;
+  public double getLoadY() {
+    return loadY;
   }
 
   /**
-   * Set the double to cargaZ.
-   * 
-   * @param cargaZ the cargaZ to set
+   * Set the double to loadY.
+   * @param loadY the loadY to set
    */
-  public void setCargaZ(double cargaZ) {
-    this.cargaZ = cargaZ;
+  public void setLoadY(double loadY) {
+    this.loadY = loadY;
+  }
+
+  /**
+   * Return the double.
+   * @return the loadZ the double.
+   */
+  public double getLoadZ() {
+    return loadZ;
+  }
+
+  /**
+   * Set the double to loadZ.
+   * @param loadZ the loadZ to set
+   */
+  public void setLoadZ(double loadZ) {
+    this.loadZ = loadZ;
   }
 
 }

@@ -854,8 +854,8 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
     frame.getStatusBar().getSnapButton().setEnabled(false);
     frame.getStatusBar().getSnapButton().setSelected(false);
 
-    frame.getStatusBar().getKeyBoardButton().setEnabled(false);
-    frame.getStatusBar().getKeyBoardButton().setSelected(false);
+    frame.getStatusBar().getKeyboardButton().setEnabled(false);
+    frame.getStatusBar().getKeyboardButton().setSelected(false);
   }
 
   /**

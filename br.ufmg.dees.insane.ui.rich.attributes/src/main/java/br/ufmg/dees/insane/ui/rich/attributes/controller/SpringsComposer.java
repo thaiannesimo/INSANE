@@ -138,21 +138,21 @@ public class SpringsComposer implements Composable {
 
       // SPRING DX
       if (rdx != 0.0) {
-        SpringDraw draw = new SpringDraw.DX(vertex.getCoords(), this.view, vertex);
+        SpringDraw draw = new SpringDraw.Dx(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         springsDraw.add(draw);
       }
 
       // SPRING DY
       if (rdy != 0.0) {
-        SpringDraw draw = new SpringDraw.DY(vertex.getCoords(), this.view, vertex);
+        SpringDraw draw = new SpringDraw.Dy(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         springsDraw.add(draw);
       }
 
       // SPRING DZ
       if (rdz != 0.0) {
-        SpringDraw draw = new SpringDraw.DZ(vertex.getCoords(), this.view, vertex);
+        SpringDraw draw = new SpringDraw.Dz(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         springsDraw.add(draw);
       }
@@ -162,9 +162,9 @@ public class SpringsComposer implements Composable {
         SpringDraw draw;
         if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
             .getAnalysisModel() instanceof Plate) {
-          draw = new SpringDraw.RXPlate(vertex.getCoords(), this.view, vertex);
+          draw = new SpringDraw.RxPlate(vertex.getCoords(), this.view, vertex);
         } else {
-          draw = new SpringDraw.RX(vertex.getCoords(), this.view, vertex);
+          draw = new SpringDraw.Rx(vertex.getCoords(), this.view, vertex);
         }
         draw.setRepresents(vertex);
         springsDraw.add(draw);
@@ -175,9 +175,9 @@ public class SpringsComposer implements Composable {
         SpringDraw draw;
         if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
             .getAnalysisModel() instanceof Plate) {
-          draw = new SpringDraw.RYPlate(vertex.getCoords(), this.view, vertex);
+          draw = new SpringDraw.RyPlate(vertex.getCoords(), this.view, vertex);
         } else {
-          draw = new SpringDraw.RY(vertex.getCoords(), this.view, vertex);
+          draw = new SpringDraw.Ry(vertex.getCoords(), this.view, vertex);
         }
         draw.setRepresents(vertex);
         springsDraw.add(draw);
@@ -185,7 +185,7 @@ public class SpringsComposer implements Composable {
 
       // SPRING RZ
       if (rrz != 0.0) {
-        SpringDraw draw = new SpringDraw.RZ(vertex.getCoords(), this.view, vertex);
+        SpringDraw draw = new SpringDraw.Rz(vertex.getCoords(), this.view, vertex);
         draw.setRepresents(vertex);
         springsDraw.add(draw);
       }

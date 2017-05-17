@@ -171,7 +171,7 @@ public class TemperatureComposer implements Composable {
 
                 // TS
                 if (ts != 0.0) {
-                  TemperatureDraw draw = new TemperatureDraw.DXP(vo, view, null, rot);
+                  TemperatureDraw draw = new TemperatureDraw.DxP(vo, view, null, rot);
                   draw.setRepresents(edges);
                   draw.setOrientation(1);
                   draw.setLabelOn(false);
@@ -180,7 +180,7 @@ public class TemperatureComposer implements Composable {
 
                 // TM
                 if (tm != 0.0) {
-                  TemperatureDraw draw = new TemperatureDraw.DXP(vo, view, null, rot);
+                  TemperatureDraw draw = new TemperatureDraw.DxP(vo, view, null, rot);
                   draw.setRepresents(edges);
                   draw.setOrientation(1);
                   draw.setLabelOn(false);
@@ -189,7 +189,7 @@ public class TemperatureComposer implements Composable {
 
                 // TI
                 if (ti != 0.0) {
-                  TemperatureDraw draw = new TemperatureDraw.DXP(vo, view, null, rot);
+                  TemperatureDraw draw = new TemperatureDraw.DxP(vo, view, null, rot);
                   draw.setRepresents(edges);
                   draw.setOrientation(1);
                   draw.setLabelOn(false);

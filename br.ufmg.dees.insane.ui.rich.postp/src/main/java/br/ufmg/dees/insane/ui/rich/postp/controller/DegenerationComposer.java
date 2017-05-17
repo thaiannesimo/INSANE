@@ -167,7 +167,7 @@ public class DegenerationComposer implements Composable {
       if (this.getVisualizable().isLabelOn()) {
         gl.glRasterPos3f((float) (v.getCoords().getX() - delta), (float) (v.getCoords().getY() - delta),
             (float) (v.getCoords().getZ()));
-        glut.glutBitmapString(degenerationVisualizable.getFontOpenGL(),
+        glut.glutBitmapString(degenerationVisualizable.getFontOpenGl(),
             ((Vertex) degenerationDraw.get(i).getRepresents()).getId());
       }
 
@@ -180,7 +180,7 @@ public class DegenerationComposer implements Composable {
         numberFormat.setMaximumFractionDigits(3);
 
         gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-        glut.glutBitmapString(degenerationVisualizable.getFontOpenGL(),
+        glut.glutBitmapString(degenerationVisualizable.getFontOpenGl(),
             "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
       }
     }

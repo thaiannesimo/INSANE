@@ -34,7 +34,9 @@ import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * BemPerfuratedStrip2AreaMeshingType1 class.
+ **/
 public class BemPerfuratedStrip2AreaMeshingType1 extends BemPerfuratedStrip2 {
 
   @Override
@@ -50,11 +52,9 @@ public class BemPerfuratedStrip2AreaMeshingType1 extends BemPerfuratedStrip2 {
 
     GeometryEdge rD = Geometry.getGeometryEdge("D", edgesGeometryI);
 
-    AreaMeshingLayer initialLayer = new AreaMeshingLayer(AreaMeshingLayer.CUT_ONE_QUARTER, rD.getElementsList(),
-        AreaMeshingLayer.CUT_ONE_QUARTER);
+    AreaMeshingLayer initialLayer = new AreaMeshingLayer(AreaMeshingLayer.CUT_ONE_QUARTER, rD.getElementsList(), AreaMeshingLayer.CUT_ONE_QUARTER);
 
-    GeometrySurface faceA = new GeometrySurface("sI", initialLayer, domainDiscretizationLength, lambdaFactor,
-        rD.getElementType());
+    GeometrySurface faceA = new GeometrySurface("sI", initialLayer, domainDiscretizationLength, lambdaFactor, rD.getElementType());
 
     surfacesGeometryI.add(faceA);
 

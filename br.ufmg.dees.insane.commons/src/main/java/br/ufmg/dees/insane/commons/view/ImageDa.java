@@ -1,5 +1,5 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
+* INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -79,6 +79,7 @@ public class ImageDa extends JComponent {
   }
 
   /**
+   * Returns the image.
    * @return the image
    */
   public Image getImage() {
@@ -86,6 +87,7 @@ public class ImageDa extends JComponent {
   }
 
   /**
+   * Sets the image.
    * @param image the image to set
    */
   public void setImage(Image image) {

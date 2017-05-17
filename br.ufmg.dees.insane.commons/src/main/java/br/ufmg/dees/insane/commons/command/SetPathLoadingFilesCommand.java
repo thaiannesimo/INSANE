@@ -1,5 +1,5 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
+* INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -34,7 +34,7 @@ import java.util.Properties;
 import javax.swing.JFrame;
 
 /**
- *
+ * SetPathLoadingFiles Command.
  * @author Samuel Silva Penna
  * @since June 2014
  */
@@ -79,11 +79,12 @@ public class SetPathLoadingFilesCommand implements Command {
       File propertiesFile = new File(insanePath, "Insane.path");
       properties.store(new FileOutputStream(propertiesFile), "#Insane path file");
     } catch (IOException e) {
-
+      //does nothing
     }
   }
 
   /**
+   * Returns lastFolderPath.
    * @return lastFolderPath
    */
   public String getLastFolderPath() {
@@ -91,6 +92,7 @@ public class SetPathLoadingFilesCommand implements Command {
   }
 
   /**
+   * Sets lastFolderPath.
    * @param lastFolderPath lastFolderPath
    */
   public void setLastFolderPath(String lastFolderPath) {

@@ -63,29 +63,37 @@ import javax.swing.JTextField;
  */
 public class GridSettingsDialog extends JDialog implements ActionListener {
 
-  // -----------------------------------------------------------------------------
   // Fields
-  // -----------------------------------------------------------------------------
-
   private static final long serialVersionUID = 1L;
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
-  private JButton btnApply, btnOk, btnCancel, btnBackground, btnGridColor;
+  private JButton btnApply;
+  private JButton btnOk;
+  private JButton btnCancel;
+  private JButton btnBackground;
+  private JButton btnGridColor;
   private int optionButton = CANCEL_OPTION;
   private Container container;
   private final InternalInterface intFrame;
   private final InsaneInterface frame;
   private final ResourceBundle bundle;
-  private JTextField txtfW, txtfH, txtfDX, txtfDY, txtfGridColor, txtfBackground;
-  private JLabel lblW, lblH, lblDX, lblDY, lblD, lblColor1, lblColor2;
+  private JTextField txtfW;
+  private JTextField txtfH;
+  private JTextField txtfDx;
+  private JTextField txtfDy;
+  private JTextField txtfGridColor;
+  private JTextField txtfBackground;
+  private JLabel lblW;
+  private JLabel lblH;
+  private JLabel lblDx;
+  private JLabel lblDy;
+  private JLabel lblD;
+  private JLabel lblColor1;
+  private JLabel lblColor2;
   private double gridw;
   private double gridh;
   private final ViewState state;
   private NumberFormat numberFormat;
-
-  // -----------------------------------------------------------------------------
-  // Constructor
-  // -----------------------------------------------------------------------------
 
   /**
    * Default constructor.
@@ -124,10 +132,10 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
     this.setDimensionComponent(txtfW, dimTxtFields);
     txtfH = new JTextField(((IView) this.intFrame.getView()).getDrawingArea().getYGridMax() + "");
     this.setDimensionComponent(txtfH, dimTxtFields);
-    txtfDX = new JTextField(((IView) this.intFrame.getView()).getDrawingArea().getGridIncX() + "");
-    this.setDimensionComponent(txtfDX, dimTxtFields);
-    txtfDY = new JTextField(((IView) this.intFrame.getView()).getDrawingArea().getGridIncY() + "");
-    this.setDimensionComponent(txtfDY, dimTxtFields);
+    txtfDx = new JTextField(((IView) this.intFrame.getView()).getDrawingArea().getGridIncX() + "");
+    this.setDimensionComponent(txtfDx, dimTxtFields);
+    txtfDy = new JTextField(((IView) this.intFrame.getView()).getDrawingArea().getGridIncY() + "");
+    this.setDimensionComponent(txtfDy, dimTxtFields);
 
     txtfGridColor = new JTextField();
     txtfGridColor.setEditable(false);
@@ -145,11 +153,11 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
     lblH = new JLabel("Height");
     this.setDimensionComponent(lblH, new Dimension(55, 25));
 
-    lblDX = new JLabel("DX");
-    this.setDimensionComponent(lblDX, new Dimension(55, 25));
+    lblDx = new JLabel("DX");
+    this.setDimensionComponent(lblDx, new Dimension(55, 25));
 
-    lblDY = new JLabel("DY");
-    this.setDimensionComponent(lblDY, new Dimension(55, 25));
+    lblDy = new JLabel("DY");
+    this.setDimensionComponent(lblDy, new Dimension(55, 25));
 
     lblD = new JLabel(bundle.getString("dlgLimDialog_msg7"));
     this.setDimensionComponent(lblD, new Dimension(85, 25));
@@ -160,7 +168,6 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
     lblColor2 = new JLabel(bundle.getString("dlgLimDialog_msg9"));
     this.setDimensionComponent(lblColor2, new Dimension(80, 25));
 
-    // ----------------------------------------------------------------------
     // Buttons
     Dimension dimButtons = new Dimension(85, 25);
 
@@ -185,7 +192,6 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
     this.setDimensionComponent(btnGridColor, new Dimension(100, 25));
     btnGridColor.addActionListener(this);
 
-    // ----------------------------------------------------------------------
     // panel GridSpacing
     FlowLayout layout1 = new FlowLayout(FlowLayout.CENTER);
     layout1.setHgap(15);
@@ -198,20 +204,18 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
     panelGridSpacing.add(txtfW);
     panelGridSpacing.add(lblH);
     panelGridSpacing.add(txtfH);
-    panelGridSpacing.add(lblDX);
-    panelGridSpacing.add(txtfDX);
-    panelGridSpacing.add(lblDY);
-    panelGridSpacing.add(txtfDY);
+    panelGridSpacing.add(lblDx);
+    panelGridSpacing.add(txtfDx);
+    panelGridSpacing.add(lblDy);
+    panelGridSpacing.add(txtfDy);
 
-    // ----------------------------------------------------------------------
     // panel Color
-    FlowLayout layout2 = new FlowLayout(FlowLayout.LEFT);
-    // layout2.setHgap(15);
-
     JPanel panelColor = new JPanel();
     panelColor.setBorder(BorderFactory.createTitledBorder(bundle.getString("uiColorsGridSettings")));
     panelColor.setLayout(new BoxLayout(panelColor, BoxLayout.Y_AXIS));
     this.setDimensionComponent(panelColor, new Dimension(270, 85));
+
+    FlowLayout layout2 = new FlowLayout(FlowLayout.LEFT);
 
     JPanel panelGridColor = new JPanel();
     panelGridColor.setLayout(layout2);
@@ -230,7 +234,6 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
     panelColor.add(panelBackground);
     panelColor.add(panelGridColor);
 
-    // ----------------------------------------------------------------------
     // panelNorth
     JPanel panelNorth = new JPanel();
     panelNorth.setLayout(new BoxLayout(panelNorth, BoxLayout.Y_AXIS));
@@ -238,19 +241,15 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
     panelNorth.add(panelGridSpacing);
     panelNorth.add(panelColor);
 
-    // ----------------------------------------------------------------------
     // panelButtons
     JPanel panelButtons = new JPanel();
     FlowLayout layout3 = new FlowLayout(FlowLayout.CENTER);
-    // layout3.setHgap(35);
     panelButtons.setLayout(layout3);
     this.setDimensionComponent(panelButtons, new Dimension(270, 40));
     panelButtons.add(btnApply);
     panelButtons.add(btnOk);
     panelButtons.add(btnCancel);
-    // panelButtons.add(new JLabel(" "));
-
-    // ----------------------------------------------------------------------
+    
     // The Container
     container = getContentPane();
     container.setLayout(new BorderLayout());
@@ -290,8 +289,6 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
     } else if (e.getSource() == btnApply) {
       this.applySettings();
       this.applyColors();
-      // this.optionButton = OK_OPTION;
-      // this.setVisible(false);
     } else if (e.getSource() == btnBackground) {
       txtfBackground.setBackground(
           JColorChooser.showDialog(this, bundle.getString("dlgLimDialog_msg6"), txtfBackground.getBackground()));
@@ -308,13 +305,12 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 
   /** Apply the chooses. */
   private void applySettings() {
-    ((IView) this.intFrame.getView()).getDrawingArea().setGridIncX(Double.parseDouble(this.txtfDX.getText()));
-    ((IView) this.intFrame.getView()).getDrawingArea().setGridIncY(Double.parseDouble(this.txtfDY.getText()));
+    ((IView) this.intFrame.getView()).getDrawingArea().setGridIncX(Double.parseDouble(this.txtfDx.getText()));
+    ((IView) this.intFrame.getView()).getDrawingArea().setGridIncY(Double.parseDouble(this.txtfDy.getText()));
     ((IView) this.intFrame.getView()).getDrawingArea().setXGridMax(Double.parseDouble(this.txtfW.getText()));
     ((IView) this.intFrame.getView()).getDrawingArea().setXGridMin((-1.0) * (Double.parseDouble(this.txtfW.getText())));
     ((IView) this.intFrame.getView()).getDrawingArea().setYGridMax(Double.parseDouble(this.txtfH.getText()));
     ((IView) this.intFrame.getView()).getDrawingArea().setYGridMin((-1.0) * (Double.parseDouble(this.txtfH.getText())));
-    // ((IViewJOGL) this.intFrame.getView()).getDrawingAreaJogl().recompose();
     ((IView) this.intFrame.getView()).getDrawingArea().display();
   }
 
@@ -323,7 +319,6 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
     InternalInterface intF = (InternalInterface) frame.getDesktop().getSelectedFrame();
     state.setGridColor(txtfGridColor.getBackground());
     state.setBgcolor(txtfBackground.getBackground());
-    // ((IViewJOGL) intF.getView()).getDrawingAreaJogl().recompose();
     ((IView) intF.getView()).getDrawingArea().display();
   }
 
@@ -372,4 +367,4 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
     this.gridh = gridh;
   }
 
-} // end
+}

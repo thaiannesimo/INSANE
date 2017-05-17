@@ -124,8 +124,8 @@ public class DrawRegionSelectedCommand implements Command {
    */
   private void createByVertices() {
     if (verticesList.size() > 2) {
-      ConstructFace opMF = new ConstructFace(dataStructure);
-      opMF.addFaceByVertices(verticesList);
+      ConstructFace opMf = new ConstructFace(dataStructure);
+      opMf.addFaceByVertices(verticesList);
       controller.setModel(dataStructure);
       da.recompose();
       da.display();
@@ -140,8 +140,8 @@ public class DrawRegionSelectedCommand implements Command {
    * @param edge the circular edge
    */
   private void createCircle(Edge edge) {
-    ConstructFace opMF = new ConstructFace(dataStructure);
-    opMF.addCircularFace(edge);
+    ConstructFace opMf = new ConstructFace(dataStructure);
+    opMf.addCircularFace(edge);
     controller.setModel(dataStructure);
     da.recompose();
     da.display();
@@ -162,8 +162,8 @@ public class DrawRegionSelectedCommand implements Command {
         heList = dataStructure.getHalfEdgesToFace(eList);
       }
 
-      ConstructFace opMF = new ConstructFace(dataStructure);
-      opMF.addFace(heList);
+      ConstructFace opMf = new ConstructFace(dataStructure);
+      opMf.addFace(heList);
       controller.setModel(dataStructure);
       da.recompose();
       da.display();

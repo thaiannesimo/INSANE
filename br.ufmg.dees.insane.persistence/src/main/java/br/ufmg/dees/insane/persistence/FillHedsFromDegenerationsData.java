@@ -30,8 +30,6 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-import org.apache.axiom.om.OMElement;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -39,9 +37,11 @@ import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
 
+import org.apache.axiom.om.OMElement;
+
 /**
+ * FillHedsFromDegenerationsData class.
  * @author Samuel Silva Penna
- *
  */
 public class FillHedsFromDegenerationsData {
 
@@ -52,8 +52,7 @@ public class FillHedsFromDegenerationsData {
    * @throws Exception Exception The exception.
    */
   @SuppressWarnings("unchecked")
-  public static void fillDegenerationsListFromFile(HalfEdgeDataStructure heModel, OMElement degenerationListElement,
-      String ns) throws Exception {
+  public static void fillDegenerationsListFromFile(HalfEdgeDataStructure heModel, OMElement degenerationListElement, String ns) throws Exception {
     // todos os labels das degeneracoes existentes no modelo.
     ArrayList<String> degenerationsList = new ArrayList<String>();
     String label = "";
@@ -73,39 +72,29 @@ public class FillHedsFromDegenerationsData {
             degenerationsList.add(label);
             if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PrescribedDegeneration")) {
               heModel.setValue("Degeneration" + "-" + label, "PrescribedDegeneration");
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim()
-                .equals("NonLinearPrescribedDegeneration")) {
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("NonLinearPrescribedDegeneration")) {
               heModel.setValue("Degeneration" + "-" + label, "NonLinearPrescribedDegeneration");
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim()
-                .equals("UnifiedMicroplaneDegeneration")) {
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("UnifiedMicroplaneDegeneration")) {
               heModel.setValue("Degeneration" + "-" + label, "UnifiedMicroplaneDegeneration");
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim()
-                .equals("MicroplaneDegenerationOzbolt")) {
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationOzbolt")) {
               heModel.setValue("Degeneration" + "-" + label, "MicroplaneDegenerationOzbolt");
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim()
-                .equals("MicroplaneDegenerationLeukartVree")) {
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationLeukartVree")) {
               heModel.setValue("Degeneration" + "-" + label, "MicroplaneDegenerationLeukartVree");
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim()
-                .equals("MicroplaneDegenerationLeukartSimo")) {
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationLeukartSimo")) {
               heModel.setValue("Degeneration" + "-" + label, "MicroplaneDegenerationLeukartSimo");
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim()
-                .equals("MicroplaneDegenerationMicrostretchVree")) {
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicrostretchVree")) {
               heModel.setValue("Degeneration" + "-" + label, "MicroplaneDegenerationMicrostretchVree");
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim()
-                .equals("MicroplaneDegenerationMicrostretchSimo")) {
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicrostretchSimo")) {
               heModel.setValue("Degeneration" + "-" + label, "MicroplaneDegenerationMicrostretchSimo");
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim()
-                .equals("MicroplaneDegenerationMicropolarVree")) {
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicropolarVree")) {
               heModel.setValue("Degeneration" + "-" + label, "MicroplaneDegenerationMicropolarVree");
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim()
-                .equals("MicroplaneDegenerationMicropolarSimo")) {
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicropolarSimo")) {
               heModel.setValue("Degeneration" + "-" + label, "MicroplaneDegenerationMicropolarSimo");
             } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("CrossSection")) {
               heModel.setValue("Degeneration" + "-" + label, "CrossSection");
             } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("Thickness")) {
               heModel.setValue("Degeneration" + "-" + label, "Thickness");
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim()
-                .equals("XFEMPrescribedDegeneration")) {
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
               heModel.setValue("Degeneration" + "-" + label, "XFEMPrescribedDegeneration");
             } else {
               throw new Exception("Invalid Degeneration Class");
@@ -121,8 +110,7 @@ public class FillHedsFromDegenerationsData {
                 text = dpElement.getText().trim();
                 String mpLabel = dpElement.getAttributeValue(new QName(null, "label")).trim();
                 if (dpElement.getAttributeValue(new QName(null, "SectionCoord")) != null) {
-                  StringTokenizer stk = new StringTokenizer(
-                      dpElement.getAttributeValue(new QName(null, "SectionCoord")).trim(), " ");
+                  StringTokenizer stk = new StringTokenizer(dpElement.getAttributeValue(new QName(null, "SectionCoord")).trim(), " ");
                   double x = Double.parseDouble(stk.nextToken());
                   double y = Double.parseDouble(stk.nextToken());
                   heModel.setValue("Degeneration" + "-" + label + "-" + "MP-" + mpLabel, new IPoint3d(x, y));
@@ -279,11 +267,9 @@ public class FillHedsFromDegenerationsData {
 
   /**
    * This method fill the cross sections list.
-   * 
-   * @throws Exception The exception.
-   * @param fileName
    * @param root root tag.
    * @param ns namespace.
+   * @throws Exception The exception.
    */
   public void fillMaterialPointGeometryFromFile(OMElement root, String ns) throws Exception {
 
@@ -291,7 +277,6 @@ public class FillHedsFromDegenerationsData {
 
   /**
    * This method fill the cross sections list.
-   * 
    * @throws Exception The exception.
    * @param root root tag
    * @param ns namespace.

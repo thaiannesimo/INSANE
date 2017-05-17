@@ -73,26 +73,12 @@ public class ExitAndSaveCommand implements Command {
         System.exit(0);
       }
 
-      // saveAsFile.execute();
       threadSave = new Thread(saveFile);
       threadSave.start();
       Exit exit = new Exit();
       System.out.println(threadSave.isAlive() + " exit1");
-      // while (threadSave.isAlive()) {
-      // System.out.println(threadSave.isAlive() + " exit2");
-      // }
-
-      // try {
-      //
-      // } catch (InterruptedException e) {
-      // // TODO Auto-generated catch block
-      // e.printStackTrace();
-      // }
-
-      // exit.notify();
       exit.execute();
 
-      //
       threadExit = new Thread(exit);
       try {
         threadSave.join();
@@ -101,29 +87,12 @@ public class ExitAndSaveCommand implements Command {
         // TODO Auto-generated catch block
         e.printStackTrace();
       }
-      // System.exit(0);
     } else if (result == JOptionPane.NO_OPTION) {
       System.exit(0);
 
     } else if (result == JOptionPane.CANCEL_OPTION) {
       parent.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
     }
-
-    // synchronized (saveCompleted) {
-
-    // System.exit(0);
-
-    // System.out.println(saveCompleted);
-    // System.out.println("To no exit");
-    // saveCompleted = saveFile
-    // .getP()
-    // .isSaveCompleted();
-    // while (!saveCompleted) {
-    // saveCompleted = saveFile.getP().isSaveCompleted();
-    // System.out.println(saveCompleted);
-    // }
-
-    // }
   }
 
   /**
@@ -131,7 +100,6 @@ public class ExitAndSaveCommand implements Command {
    */
   public void undo() {
     // TODO Auto-generated method stub
-
   }
 
   /**
@@ -139,35 +107,16 @@ public class ExitAndSaveCommand implements Command {
    */
   public void redo() {
     // TODO Auto-generated method stub
-
   }
 
   class Exit implements Runnable {
 
     public void execute() {
       System.exit(0);
-
-      // try {
-      // wait();
-      // } catch (InterruptedException e) {
-      // // TODO Auto-generated catch block
-      // e.printStackTrace();
-      // }
-      //
     }
 
     public void run() {
       // TODO Auto-generated method stub
-      // System.exit(0);
-      // try {
-      //// System.out.println(thread.isAlive());
-      //// Thread.yield();
-      //// System.out.println(threadSave.isAlive());
-      // } catch (InterruptedException e) {
-      // // TODO Auto-generated catch block
-      // e.printStackTrace();
-      // }
-
     }
 
   }

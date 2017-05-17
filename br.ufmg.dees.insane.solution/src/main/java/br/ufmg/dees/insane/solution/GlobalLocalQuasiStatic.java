@@ -487,7 +487,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
         globalAssembler.numberEquations();
         // createGLDofs() changes the  sparse pattern. Thus, rebuild it.
         if (globalAssembler instanceof GFemAssemblerSparse) { 
-          ((GFemAssemblerSparse) globalAssembler).setSparseDS();
+          ((GFemAssemblerSparse) globalAssembler).setSparseDs();
         }
 
         // BACK to global solution

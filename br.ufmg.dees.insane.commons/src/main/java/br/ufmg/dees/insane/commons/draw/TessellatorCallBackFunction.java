@@ -30,18 +30,16 @@ import com.jogamp.opengl.GL2;
 import com.jogamp.opengl.glu.GLUtessellatorCallback;
 
 /**
- * Tessellator callback implemenation with all the callback routines. You could
- * use GLUtesselatorCallBackAdapter instead.
- * 
+ * Tessellator callback implemenation with all the callback routines. You could use GLUtesselatorCallBackAdapter instead.
  * @author Carlos Belem, Samuel Silva Penna
  * @since 10/04/2009.
- * 
  */
 public class TessellatorCallBackFunction implements GLUtessellatorCallback {
 
   private GL2 gl;
 
   /**
+   * Constructor.
    * @param gl the graphic library.
    */
   public TessellatorCallBackFunction(GL2 gl) {
@@ -58,9 +56,7 @@ public class TessellatorCallBackFunction implements GLUtessellatorCallback {
     gl.glEnd();
   }
 
-  /**
-   * @param vertexData vertexData.
-   */
+  @Override
   public void vertex(Object vertexData) {
     double[] pointer;
     if (vertexData instanceof double[]) {
@@ -73,20 +69,14 @@ public class TessellatorCallBackFunction implements GLUtessellatorCallback {
     }
   }
 
-  /**
-   * @param vertexData vertexData
-   * @param polygonData polygonData
-   */
+  @Override
   public void vertexData(Object vertexData, Object polygonData) {
 
   }
 
   /**
-   * CombineCallback is used to create a new vertex when edges intersect.
-   * coordinate location is trivial to calculate, but weight[4] may be used to
-   * average color, normal, or texture coordinate data. In this program, color
-   * is weighted.
-   * 
+   * CombineCallback is used to create a new vertex when edges intersect. coordinate location is trivial to calculate,
+   * but weight[4] may be used to average color, normal, or texture coordinate data. In this program, color is weighted.
    * @param coords coords
    * @param data Object[] data
    * @param weight weight
@@ -100,62 +90,40 @@ public class TessellatorCallBackFunction implements GLUtessellatorCallback {
     vertex[2] = coords[2];
 
     for (int i = 3; i < 6; i++) {
-      vertex[i] = weight[0] * ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i]
-          + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
+      vertex[i] = weight[0] * ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i] + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
     }
     outData[0] = vertex;
 
   }
 
-  /**
-   * @param coords coords
-   * @param data Object[] data
-   * @param weight weight
-   * @param outData Object[] outData
-   * @param polygonData the polygonData
-   */
+  @Override
   public void combineData(double[] coords, Object[] data, float[] weight, Object[] outData, Object polygonData) {
 
   }
 
-  /**
-   * @param errnum the number of the error
-   */
+  @Override
   public void error(int errnum) {
 
   }
 
-  /**
-   * @param type type
-   * @param polygonData polygonData
-   */
+  @Override
   public void beginData(int type, Object polygonData) {
 
   }
 
-  /**
-   * @param polygonData polygonData
-   */
+  @Override
   public void endData(Object polygonData) {
   }
 
-  /**
-   * @param boundaryEdge the boundary edge
-   */
+  @Override
   public void edgeFlag(boolean boundaryEdge) {
   }
 
-  /**
-   * @param boundaryEdge the boundary edge
-   * @param polygonData polygonData
-   */
+  @Override
   public void edgeFlagData(boolean boundaryEdge, Object polygonData) {
   }
 
-  /**
-   * @param errnum the number of the error
-   * @param polygonData polygonData
-   */
+  @Override
   public void errorData(int errnum, Object polygonData) {
   }
 

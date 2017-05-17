@@ -45,6 +45,7 @@ public class DrawBuiltUpGridCommand implements Command {
   private DrawBuiltUpGridDialog dlg;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
   public DrawBuiltUpGridCommand(InternalInterface parent) {
@@ -53,6 +54,7 @@ public class DrawBuiltUpGridCommand implements Command {
   }
 
   /**
+   * Constructor.
    * @param parent the parent insane interface
    */
   public DrawBuiltUpGridCommand(InsaneInterface parent) {

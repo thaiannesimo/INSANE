@@ -82,7 +82,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getColor.
-   * 
    * @return the color
    */
   public Color getColor() {
@@ -91,7 +90,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the Color.
-   * 
    * @param color the color to set
    */
   public void setColor(Color color) {
@@ -100,7 +98,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * Return the isAxisOn.
-   * 
    * @return the isAxisOn
    */
   public boolean isAxisOn() {
@@ -108,6 +105,7 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets the isAxisOn.
    * @param isAxisOn the isAxisOn to set
    */
   public void setAxisOn(boolean isAxisOn) {
@@ -116,7 +114,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getColorLineLoad.
-   * 
    * @return the colorLineLoad
    */
   public Color getColorLineLoad() {
@@ -125,7 +122,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the Color.
-   * 
    * @param colorLineLoad the colorLineLoad to set
    */
   public void setColorLineLoad(Color colorLineLoad) {
@@ -134,7 +130,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getColorAreaLoad.
-   * 
    * @return the colorAreaLoad
    */
   public Color getColorAreaLoad() {
@@ -143,7 +138,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the Color.
-   * 
    * @param colorAreaLoad the colorAreaLoad to set
    */
   public void setColorAreaLoad(Color colorAreaLoad) {
@@ -152,7 +146,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getColorVolumeLoad.
-   * 
    * @return the colorVolumeLoad
    */
   public Color getColorVolumeLoad() {
@@ -161,7 +154,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the Color.
-   * 
    * @param colorVolumeLoad the colorVolumeLoad to set
    */
   public void setColorVolumeLoad(Color colorVolumeLoad) {
@@ -170,7 +162,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getColorPointLoad.
-   * 
    * @return the colorVolumeLoad
    */
   public Color getColorPointLoad() {
@@ -179,7 +170,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the Color.
-   * 
    * @param colorPointLoad the colorPointLoad to set
    */
   public void setColorPointLoad(Color colorPointLoad) {
@@ -188,7 +178,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabel.
-   * 
    * @return the label
    */
   public String getLabel() {
@@ -197,7 +186,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the String.
-   * 
    * @param label the label to set
    */
   public void setLabel(String label) {
@@ -206,7 +194,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelColor.
-   * 
    * @return the labelColor
    */
   public Color getLabelColor() {
@@ -215,7 +202,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the Color.
-   * 
    * @param labelColor the labelColor to set
    */
   public void setLabelColor(Color labelColor) {
@@ -224,7 +210,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelFontType.
-   * 
    * @return the labelFontType
    */
   public String getLabelFontType() {
@@ -233,7 +218,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the String.
-   * 
    * @param labelFontType the labelFontType to set
    */
   public void setLabelFontType(String labelFontType) {
@@ -242,7 +226,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelSize.
-   * 
    * @return the labelSize
    */
   public int getLabelSize() {
@@ -250,8 +233,7 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
   }
 
   /**
-   * The method sets the int.
-   * 
+   * The method sets the labelSize.
    * @param labelSize the labelSize to set
    */
   public void setLabelSize(int labelSize) {
@@ -260,7 +242,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelStyle.
-   * 
    * @return the labelStyle
    */
   public byte getLabelStyle() {
@@ -269,7 +250,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the byte.
-   * 
    * @param labelStyle the labelStyle to set
    */
   public void setLabelStyle(byte labelStyle) {
@@ -278,7 +258,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the isLabelOn.
-   * 
    * @return the isLabelOn
    */
   public boolean isLabelOn() {
@@ -287,7 +266,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the boolean.
-   * 
    * @param isLabelOn the isLabelOn to set
    */
   public void setLabelOn(boolean isLabelOn) {
@@ -296,7 +274,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the isOn.
-   * 
    * @return the isOn
    */
   public boolean isOn() {
@@ -305,7 +282,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the boolean.
-   * 
    * @param isOn the isOn to set
    */
   public void setIsOn(boolean isOn) {
@@ -314,7 +290,6 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelPlace.
-   * 
    * @return the labelPlace
    */
   public byte getLabelPlace() {
@@ -323,11 +298,10 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the byte.
-   * 
    * @param labelPlace the labelPlace to set
    */
   public void setLabelPlace(byte labelPlace) {
     this.labelPlace = labelPlace;
   }
 
-} // End Of This Class
+}

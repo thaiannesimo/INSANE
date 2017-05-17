@@ -60,29 +60,29 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // labels
-  private JLabel labelEnterID;
+  private JLabel labelEnterId;
   private JLabel labelX;
   private JLabel labelY;
   private JLabel labelZ;
   private JLabel labelEnterX;
   private JLabel labelEnterY;
   private JLabel labelEnterZ;
-  private JLabel labelID;
+  private JLabel labelId;
 
   // fields
-  private DecimalField fieldEnterID;
+  private DecimalField fieldEnterId;
   private DecimalField fieldEnterX;
   private DecimalField fieldEnterY;
   private DecimalField fieldEnterZ;
 
   // buttons
   private JButton getVertexCoordsButton;
-  private JButton getVertexIDButton;
+  private JButton getVertexIdButton;
   private JButton closeButton;
 
   // panels
   private JPanel panelVertexCoords;
-  private JPanel panelVertexID;
+  private JPanel panelVertexId;
 
   private IPoint3d zero = new IPoint3d();
   private Vertex vertex = new Vertex(null, zero);
@@ -105,8 +105,6 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
         intFrame.getOwner().getLocale());
     initComponents();
   }
-
-  // ****************************************************************************
 
   /**
    * Initializes the components of the dialog.
@@ -138,19 +136,19 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
     panelVertexCoords.setBounds(5, 5, 130, 150);
     getContentPane().add(panelVertexCoords);
 
-    // enter vertex ID label
-    labelEnterID = new JLabel();
-    labelEnterID.setText("       ID");
-    labelEnterID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertexCoords.add(labelEnterID);
-    labelEnterID.setBounds(10, 15, 50, 25);
+    // enter vertex Id label
+    labelEnterId = new JLabel();
+    labelEnterId.setText("       Id");
+    labelEnterId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertexCoords.add(labelEnterId);
+    labelEnterId.setBounds(10, 15, 50, 25);
 
-    // enter ID field
-    fieldEnterID = new DecimalField();
-    fieldEnterID.setText("0");
-    fieldEnterID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertexCoords.add(fieldEnterID);
-    fieldEnterID.setBounds(65, 15, 30, 25);
+    // enter Id field
+    fieldEnterId = new DecimalField();
+    fieldEnterId.setText("0");
+    fieldEnterId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertexCoords.add(fieldEnterId);
+    fieldEnterId.setBounds(65, 15, 30, 25);
 
     // get coords button
     getVertexCoordsButton = new JButton();
@@ -164,7 +162,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
         vertex = null;
         boolean aux = false;
         try {
-          vertex = dataStructure.getVertex(fieldEnterID.getText().trim());
+          vertex = dataStructure.getVertex(fieldEnterId.getText().trim());
           labelX.setText("X: " + vertex.getCoords().getX());
           labelY.setText("Y: " + vertex.getCoords().getY());
           labelZ.setText("Z: " + vertex.getCoords().getZ());
@@ -221,68 +219,70 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
     labelZ.setBounds(15, 125, 100, 25);
     panelVertexCoords.updateUI();
 
-    // vertex ID panel
-    panelVertexID = new JPanel();
-    panelVertexID.setLayout(null);
-    panelVertexID.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgVertexID"),
+    // vertex Id panel
+    panelVertexId = new JPanel();
+    panelVertexId.setLayout(null);
+    panelVertexId.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgVertexId"),
         TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-    panelVertexID.setBounds(140, 5, 130, 150);
-    getContentPane().add(panelVertexID);
+    panelVertexId.setBounds(140, 5, 130, 150);
+    getContentPane().add(panelVertexId);
 
     // enter coord X label
     labelEnterX = new JLabel();
     labelEnterX.setText(bundle.getString("dlgCoordX2"));
     labelEnterX.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertexID.add(labelEnterX);
+    panelVertexId.add(labelEnterX);
     labelEnterX.setBounds(10, 15, 50, 25);
 
     // enter coord X field
     fieldEnterX = new DecimalField();
     fieldEnterX.setText("0.0");
     fieldEnterX.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertexID.add(fieldEnterX);
+    panelVertexId.add(fieldEnterX);
     fieldEnterX.setBounds(70, 15, 50, 25);
 
     // enter coord Y label
     labelEnterY = new JLabel();
     labelEnterY.setText(bundle.getString("dlgCoordY2"));
     labelEnterY.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertexID.add(labelEnterY);
+    panelVertexId.add(labelEnterY);
     labelEnterY.setBounds(10, 40, 50, 25);
 
     // enter coord Y field
     fieldEnterY = new DecimalField();
     fieldEnterY.setText("0.0");
     fieldEnterY.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertexID.add(fieldEnterY);
+    panelVertexId.add(fieldEnterY);
     fieldEnterY.setBounds(70, 40, 50, 25);
 
     // enter coord Z label
     labelEnterZ = new JLabel();
     labelEnterZ.setText(bundle.getString("dlgCoordZ2"));
     labelEnterZ.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertexID.add(labelEnterZ);
+    panelVertexId.add(labelEnterZ);
     labelEnterZ.setBounds(10, 65, 55, 25);
 
     // enter coord Z field
     fieldEnterZ = new DecimalField();
     fieldEnterZ.setText("0.0");
     fieldEnterZ.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertexID.add(fieldEnterZ);
+    panelVertexId.add(fieldEnterZ);
     fieldEnterZ.setBounds(70, 65, 50, 25);
 
-    // get vertex ID button
-    getVertexIDButton = new JButton();
-    getVertexIDButton.setText(bundle.getString("dlgVIGetVID"));
-    getVertexIDButton.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertexID.add(getVertexIDButton);
-    getVertexIDButton.setBounds(5, 95, 120, 25);
-    getVertexIDButton.addActionListener(new ActionListener() {
+    // get vertex Id button
+    getVertexIdButton = new JButton();
+    getVertexIdButton.setText(bundle.getString("dlgVIGetVId"));
+    getVertexIdButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertexId.add(getVertexIdButton);
+    getVertexIdButton.setBounds(5, 95, 120, 25);
+    getVertexIdButton.addActionListener(new ActionListener() {
 
       public void actionPerformed(ActionEvent event) {
         boolean aux;
         String id = "";
-        double x, y, z;
+        double x;
+        double y;
+        double z;
         try {
           x = Double.parseDouble(fieldEnterX.getText());
           y = Double.parseDouble(fieldEnterY.getText());
@@ -312,23 +312,23 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
         }
 
         if (aux) {
-          labelID.setText("ID: " + id);
-          labelID.repaint();
+          labelId.setText("Id: " + id);
+          labelId.repaint();
         } else {
           JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVIError2"), bundle.getString("dlgVIError"), 2);
-          labelID.setText("ID: " + bundle.getString("dlgNull"));
-          labelID.repaint();
+          labelId.setText("Id: " + bundle.getString("dlgNull"));
+          labelId.repaint();
         }
 
       }
     });
 
-    // ID label
-    labelID = new JLabel();
-    labelID.setText("ID : " + bundle.getString("dlgNull"));
-    labelID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertexID.add(labelID);
-    labelID.setBounds(15, 125, 100, 25);
+    // Id label
+    labelId = new JLabel();
+    labelId.setText("Id : " + bundle.getString("dlgNull"));
+    labelId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertexId.add(labelId);
+    labelId.setBounds(15, 125, 100, 25);
     panelVertexCoords.updateUI();
 
     // close button
@@ -343,7 +343,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
         close();
       }
     });
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -356,4 +356,4 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
   public void actionPerformed(ActionEvent e) {
   }
 
-} // end
+}

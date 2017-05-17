@@ -42,8 +42,7 @@ import javax.swing.JTextField;
  *
  * @see javax.swing.JTextField
  * 
- * @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque
- *         & Penna, Samuel.
+ * @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel.
  * 
  */
 public class DecimalField extends JTextField {
@@ -51,7 +50,7 @@ public class DecimalField extends JTextField {
   private static final long serialVersionUID = 1L;
 
   /**
-   * The number formater.
+   * The number format.
    */
   private NumberFormat format;
 
@@ -59,8 +58,8 @@ public class DecimalField extends JTextField {
    * Constructor method.
    *
    * @param value The field value.
-   * @param columns The number os columns to show.
-   * @param f The number formater.
+   * @param columns The number of columns to show.
+   * @param f The number format.
    */
   public DecimalField(double value, int columns, NumberFormat f) {
     super(columns);
@@ -150,4 +149,5 @@ public class DecimalField extends JTextField {
   public void setFormat(NumberFormat format) {
     this.format = format;
   }
+  
 }

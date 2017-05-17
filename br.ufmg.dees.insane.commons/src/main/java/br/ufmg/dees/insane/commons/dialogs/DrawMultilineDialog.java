@@ -99,11 +99,8 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
   private ViewState state;
 
   private IPoint3d coords;
-  // private IPoint3d coordsFirst;
-  // private int counter = 0;
   private LinkedList<Vertex> vList = new LinkedList<Vertex>();
   private ArrayList<Edge> eList = new ArrayList<Edge>();
-  // private boolean aux = false;
   private int size;
   private Vertex v3;
 
@@ -198,7 +195,6 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -217,7 +213,6 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -239,7 +234,6 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -254,12 +248,10 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
     addVertexButton.addActionListener(new ActionListener() {
 
       public void actionPerformed(ActionEvent event) {
-        // counter++;
         boolean ac = false;
-        double x, y, z;
-        x = 0;
-        y = 0;
-        z = 0;
+        double x = 0;
+        double y = 0;
+        double z = 0;
         try {
           x = Double.parseDouble(fieldForX.getText());
           y = Double.parseDouble(fieldForY.getText());
@@ -273,8 +265,8 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
           coords = new IPoint3d(x, y, z);
 
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHeds opMVFS = new InitHeds(dataStructure);
-            opMVFS.addVertex(coords);
+            InitHeds opMvFs = new InitHeds(dataStructure);
+            opMvFs.addVertex(coords);
             vList.add(dataStructure.getVertex(coords));
             controller.setModel(dataStructure);
           } else {
@@ -285,8 +277,8 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
             }
 
             if (dataStructure.verifyVertex(coords)) {
-              ConstructVertex opMV = new ConstructVertex(dataStructure);
-              opMV.addVertex(coords);
+              ConstructVertex opMv = new ConstructVertex(dataStructure);
+              opMv.addVertex(coords);
               vList.add(dataStructure.getVertex(coords));
               controller.setModel(dataStructure);
               da.recompose();
@@ -387,7 +379,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
       }
     });
 
-  } // end of initComponents1
+  }
 
   /**
    * Initializes the components of the dialog if the model has no faces.
@@ -457,7 +449,6 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -476,7 +467,6 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -498,7 +488,6 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -514,11 +503,10 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 
       public void actionPerformed(ActionEvent event) {
         boolean ac = false;
-        double x, y, z;
         size = size + 1;
-        x = 0;
-        y = 0;
-        z = 0;
+        double x = 0;
+        double y = 0;
+        double z = 0;
         try {
           x = Double.parseDouble(fieldForX.getText());
           y = Double.parseDouble(fieldForY.getText());
@@ -532,8 +520,8 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
           coords = new IPoint3d(x, y, z);
 
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHeds opMVFS = new InitHeds(dataStructure);
-            opMVFS.addVertex(coords);
+            InitHeds opMvFs = new InitHeds(dataStructure);
+            opMvFs.addVertex(coords);
             vList.add(dataStructure.getVerticesList().getLast());
             controller.setModel(dataStructure);
           } else {
@@ -544,8 +532,8 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
             }
 
             if (dataStructure.verifyVertex(coords)) {
-              ConstructVertex opMV = new ConstructVertex(dataStructure);
-              opMV.addVertex(coords);
+              ConstructVertex opMv = new ConstructVertex(dataStructure);
+              opMv.addVertex(coords);
               vList.add(dataStructure.getVertex(coords));
               controller.setModel(dataStructure);
               da.recompose();
@@ -553,8 +541,8 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
             } else {
               Vertex v = getVertex(coords);
               if (v == null) {
-                ConstructVertex opMV = new ConstructVertex(dataStructure);
-                opMV.addVertex(coords);
+                ConstructVertex opMv = new ConstructVertex(dataStructure);
+                opMv.addVertex(coords);
                 controller.setModel(dataStructure);
               } else {
                 vList.add(v);
@@ -626,7 +614,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
       }
     });
 
-  } // end of initComponents2
+  }
 
   /**
    * The method disposes this dialog.
@@ -643,14 +631,13 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
    * Draws the edges between the created vertices.
    */
   private void makeEdges() {
-    Vertex v1, v2;
-    v2 = vList.getLast();
-    v1 = vList.get(vList.size() - 2);
+    Vertex v2 = vList.getLast();
+    Vertex v1 = vList.get(vList.size() - 2);
 
     if ((v1 != v2) & (v1 != null) & (v2 != null)) {
       if (dataStructure.verifyEdge(v1, v2)) {
-        ConstructEdge opME = new ConstructEdge(dataStructure);
-        opME.addEdge(v1, v2);
+        ConstructEdge opMe = new ConstructEdge(dataStructure);
+        opMe.addEdge(v1, v2);
 
         Edge edge = dataStructure.getEdgesList().getLast();
         eList.add(edge);
@@ -677,8 +664,8 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
   private void closePoly(Vertex v1, Vertex v2) {
     if ((v1 != v2) & (v1 != null) & (v2 != null)) {
       if (dataStructure.verifyEdge(v1, v2)) {
-        ConstructEdge opME = new ConstructEdge(dataStructure);
-        opME.addEdge(v1, v2);
+        ConstructEdge opMe = new ConstructEdge(dataStructure);
+        opMe.addEdge(v1, v2);
 
         Edge edge = dataStructure.getEdgesList().getLast();
         eList.add(edge);
@@ -715,4 +702,4 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
     return null;
   }
 
-} // end
+}

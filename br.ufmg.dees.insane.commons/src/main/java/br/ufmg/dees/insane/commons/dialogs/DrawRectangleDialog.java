@@ -71,22 +71,22 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // labels
-  private JLabel labelV1ID;
+  private JLabel labelV1Id;
   private JLabel labelV1CoordX;
   private JLabel labelV1CoordY;
   private JLabel labelV1CoordZ;
-  private JLabel labelV2ID;
+  private JLabel labelV2Id;
   private JLabel labelV2CoordX;
   private JLabel labelV2CoordY;
   private JLabel labelV2CoordZ;
   private JLabel warning;
 
   // fields
-  private DecimalField fieldV1ID;
+  private DecimalField fieldV1Id;
   private DecimalField fieldV1CoordX;
   private DecimalField fieldV1CoordY;
   private DecimalField fieldV1CoordZ;
-  private DecimalField fieldV2ID;
+  private DecimalField fieldV2Id;
   private DecimalField fieldV2CoordX;
   private DecimalField fieldV2CoordY;
   private DecimalField fieldV2CoordZ;
@@ -112,13 +112,18 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
   private ViewState state;
   private ResourceBundle bundle;
 
-  private String v1ID;
+  private String v1Id;
   private IPoint3d v1Coords;
   private Vertex v1;
-  private String v2ID;
+  private String v2Id;
   private IPoint3d v2Coords;
   private Vertex v2;
-  private double x1, x2, y1, y2, z1, z2;
+  private double x1;
+  private double x2;
+  private double y1;
+  private double y2;
+  private double z1;
+  private double z2;
 
   /**
    * The Constructor method for this class.
@@ -168,29 +173,28 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
     panelVertex1.setBounds(5, 5, 140, 170);
     getContentPane().add(panelVertex1);
 
-    // label vertex 1 ID
-    labelV1ID = new JLabel();
-    labelV1ID.setText(bundle.getString("dlgVertexID"));
-    labelV1ID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex1.add(labelV1ID);
-    labelV1ID.setBounds(10, 38, 85, 25);
+    // label vertex 1 Id
+    labelV1Id = new JLabel();
+    labelV1Id.setText(bundle.getString("dlgVertexId"));
+    labelV1Id.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex1.add(labelV1Id);
+    labelV1Id.setBounds(10, 38, 85, 25);
 
-    // field vertex 1 ID
-    fieldV1ID = new DecimalField();
-    fieldV1ID.setText("0");
-    fieldV1ID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex1.add(fieldV1ID);
-    fieldV1ID.setBounds(100, 38, 30, 25);
-    fieldV1ID.addFocusListener(new FocusListener() {
+    // field vertex 1 Id
+    fieldV1Id = new DecimalField();
+    fieldV1Id.setText("0");
+    fieldV1Id.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex1.add(fieldV1Id);
+    fieldV1Id.setBounds(100, 38, 30, 25);
+    fieldV1Id.addFocusListener(new FocusListener() {
 
       public void focusGained(FocusEvent e) {
-        fieldV1ID.setSelectionStart(0);
-        fieldV1ID.setSelectionEnd(fieldV1ID.getText().length());
+        fieldV1Id.setSelectionStart(0);
+        fieldV1Id.setSelectionEnd(fieldV1Id.getText().length());
       }
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -217,7 +221,6 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -244,7 +247,6 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -274,7 +276,6 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -287,29 +288,28 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
     panelVertex2.setBounds(150, 5, 140, 170);
     getContentPane().add(panelVertex2);
 
-    // label vertex 2 ID
-    labelV2ID = new JLabel();
-    labelV2ID.setText(bundle.getString("dlgVertexID"));
-    labelV2ID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex2.add(labelV2ID);
-    labelV2ID.setBounds(10, 38, 85, 25);
+    // label vertex 2 Id
+    labelV2Id = new JLabel();
+    labelV2Id.setText(bundle.getString("dlgVertexId"));
+    labelV2Id.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex2.add(labelV2Id);
+    labelV2Id.setBounds(10, 38, 85, 25);
 
-    // field vertex 2 ID
-    fieldV2ID = new DecimalField();
-    fieldV2ID.setText("0");
-    fieldV2ID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex2.add(fieldV2ID);
-    fieldV2ID.setBounds(100, 38, 30, 25);
-    fieldV2ID.addFocusListener(new FocusListener() {
+    // field vertex 2 Id
+    fieldV2Id = new DecimalField();
+    fieldV2Id.setText("0");
+    fieldV2Id.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex2.add(fieldV2Id);
+    fieldV2Id.setBounds(100, 38, 30, 25);
+    fieldV2Id.addFocusListener(new FocusListener() {
 
       public void focusGained(FocusEvent e) {
-        fieldV2ID.setSelectionStart(0);
-        fieldV2ID.setSelectionEnd(fieldV2ID.getText().length());
+        fieldV2Id.setSelectionStart(0);
+        fieldV2Id.setSelectionEnd(fieldV2Id.getText().length());
       }
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -336,7 +336,6 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -363,7 +362,6 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -393,7 +391,6 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -411,16 +408,16 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
         try {
           if (existingV1RadioButton.isSelected()) {
             v1 = null;
-            v1ID = fieldV1ID.getText().trim();
-            v1 = dataStructure.getVertex(v1ID);
+            v1Id = fieldV1Id.getText().trim();
+            v1 = dataStructure.getVertex(v1Id);
             x1 = v1.getCoords().getX();
             y1 = v1.getCoords().getY();
             z1 = v1.getCoords().getZ();
           }
           if (existingV2RadioButton.isSelected()) {
             v2 = null;
-            v2ID = fieldV2ID.getText().trim();
-            v2 = dataStructure.getVertex(v2ID);
+            v2Id = fieldV2Id.getText().trim();
+            v2 = dataStructure.getVertex(v2Id);
             x2 = v2.getCoords().getX();
             y2 = v2.getCoords().getY();
             z2 = v2.getCoords().getZ();
@@ -468,50 +465,50 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
             } else {
               if (dataStructure.verifyVertex(v1Coords)) {
                 aux = false;
-                InitHeds opMVFS = new InitHeds(dataStructure);
-                opMVFS.addVertex(v1Coords);
+                InitHeds opMvFs = new InitHeds(dataStructure);
+                opMvFs.addVertex(v1Coords);
                 v1 = dataStructure.getVerticesList().getLast();
               }
             }
 
             if (aux) {
               if (dataStructure.verifyVertex(v1Coords)) {
-                ConstructVertex opMV = new ConstructVertex(dataStructure);
-                opMV.addVertex(v1Coords);
+                ConstructVertex opMv = new ConstructVertex(dataStructure);
+                opMv.addVertex(v1Coords);
                 v1 = dataStructure.getVerticesList().getLast();
               } else {
                 if (newV1RadioButton.isSelected()) {
-                  ConstructVertex opMV = new ConstructVertex(dataStructure);
-                  opMV.addVertex(v1Coords);
+                  ConstructVertex opMv = new ConstructVertex(dataStructure);
+                  opMv.addVertex(v1Coords);
                   v1 = dataStructure.getVerticesList().getLast();
                 } else {
-                  if (dataStructure.getVertex(v1ID).isCtrlVertex()) {
-                    ConstructVertex opMV = new ConstructVertex(dataStructure);
-                    opMV.addVertex(v1Coords);
+                  if (dataStructure.getVertex(v1Id).isCtrlVertex()) {
+                    ConstructVertex opMv = new ConstructVertex(dataStructure);
+                    opMv.addVertex(v1Coords);
                     v1 = dataStructure.getVerticesList().getLast();
                   } else {
-                    v1 = dataStructure.getVertex(v1ID);
+                    v1 = dataStructure.getVertex(v1Id);
                   }
                 }
               }
             }
 
             if (dataStructure.verifyVertex(v2Coords)) {
-              ConstructVertex opMV = new ConstructVertex(dataStructure);
-              opMV.addVertex(v2Coords);
+              ConstructVertex opMv = new ConstructVertex(dataStructure);
+              opMv.addVertex(v2Coords);
               v2 = dataStructure.getVerticesList().getLast();
             } else {
               if (newV2RadioButton.isSelected()) {
-                ConstructVertex opMV = new ConstructVertex(dataStructure);
-                opMV.addVertex(v2Coords);
+                ConstructVertex opMv = new ConstructVertex(dataStructure);
+                opMv.addVertex(v2Coords);
                 v2 = dataStructure.getVerticesList().getLast();
               } else {
-                if (dataStructure.getVertex(v2ID).isCtrlVertex()) {
-                  ConstructVertex opMV = new ConstructVertex(dataStructure);
-                  opMV.addVertex(v2Coords);
+                if (dataStructure.getVertex(v2Id).isCtrlVertex()) {
+                  ConstructVertex opMv = new ConstructVertex(dataStructure);
+                  opMv.addVertex(v2Coords);
                   v2 = dataStructure.getVerticesList().getLast();
                 } else {
-                  v2 = dataStructure.getVertex(v2ID);
+                  v2 = dataStructure.getVertex(v2Id);
                 }
               }
             }
@@ -563,8 +560,8 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
           fieldV1CoordY.setEnabled(false);
           labelV1CoordZ.setEnabled(false);
           fieldV1CoordZ.setEnabled(false);
-          labelV1ID.setEnabled(true);
-          fieldV1ID.setEnabled(true);
+          labelV1Id.setEnabled(true);
+          fieldV1Id.setEnabled(true);
         } else if (!newV1RadioButton.isSelected()) {
           existingV1RadioButton.setSelected(true);
         }
@@ -584,8 +581,8 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newV1RadioButton.isSelected()) {
           existingV1RadioButton.setSelected(false);
-          labelV1ID.setEnabled(false);
-          fieldV1ID.setEnabled(false);
+          labelV1Id.setEnabled(false);
+          fieldV1Id.setEnabled(false);
           labelV1CoordX.setEnabled(true);
           fieldV1CoordX.setEnabled(true);
           labelV1CoordY.setEnabled(true);
@@ -617,8 +614,8 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
           fieldV2CoordY.setEnabled(false);
           labelV2CoordZ.setEnabled(false);
           fieldV2CoordZ.setEnabled(false);
-          labelV2ID.setEnabled(true);
-          fieldV2ID.setEnabled(true);
+          labelV2Id.setEnabled(true);
+          fieldV2Id.setEnabled(true);
         } else if (!newV2RadioButton.isSelected()) {
           existingV2RadioButton.setSelected(true);
         }
@@ -638,8 +635,8 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newV2RadioButton.isSelected()) {
           existingV2RadioButton.setSelected(false);
-          labelV2ID.setEnabled(false);
-          fieldV2ID.setEnabled(false);
+          labelV2Id.setEnabled(false);
+          fieldV2Id.setEnabled(false);
           labelV2CoordX.setEnabled(true);
           fieldV2CoordX.setEnabled(true);
           labelV2CoordY.setEnabled(true);
@@ -664,8 +661,8 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
     labelV1CoordZ.setEnabled(false);
     fieldV1CoordZ.setEnabled(false);
     existingV1RadioButton.setSelected(true);
-    labelV1ID.setEnabled(true);
-    fieldV1ID.setEnabled(true);
+    labelV1Id.setEnabled(true);
+    fieldV1Id.setEnabled(true);
 
     newV2RadioButton.setSelected(false);
     labelV2CoordX.setEnabled(false);
@@ -675,8 +672,8 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
     labelV2CoordZ.setEnabled(false);
     fieldV2CoordZ.setEnabled(false);
     existingV2RadioButton.setSelected(true);
-    labelV2ID.setEnabled(true);
-    fieldV2ID.setEnabled(true);
+    labelV2Id.setEnabled(true);
+    fieldV2Id.setEnabled(true);
 
     // warnings
     warning = new JLabel();
@@ -685,7 +682,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
     getContentPane().add(warning);
     warning.setBounds(5, 210, 300, 25);
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -697,7 +694,6 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
   /**
@@ -706,8 +702,9 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
   private void create() {
     // creates the vertices of the rectangle
     LinkedList<Vertex> vList = new LinkedList<Vertex>();
-    ConstructVertex opMV = new ConstructVertex(dataStructure);
-    IPoint3d p2, p4;
+    ConstructVertex opMv = new ConstructVertex(dataStructure);
+    IPoint3d p2;
+    IPoint3d p4;
 
     if (z1 == z2) {
       p2 = new IPoint3d(x2, y1, z1);
@@ -715,12 +712,12 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
       vList.add(v1);
 
       if (dataStructure.verifyVertex(p2)) {
-        opMV.addVertex(p2);
+        opMv.addVertex(p2);
         vList.add(dataStructure.getVerticesList().getLast());
       } else {
         Vertex v = getVertex(p2);
         if (v == null) {
-          opMV.addVertex(p2);
+          opMv.addVertex(p2);
           vList.add(dataStructure.getVerticesList().getLast());
           controller.setModel(dataStructure);
         } else {
@@ -731,12 +728,12 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
       vList.add(v2);
 
       if (dataStructure.verifyVertex(p4)) {
-        opMV.addVertex(p4);
+        opMv.addVertex(p4);
         vList.add(dataStructure.getVerticesList().getLast());
       } else {
         Vertex v = getVertex(p4);
         if (v == null) {
-          opMV.addVertex(p4);
+          opMv.addVertex(p4);
           vList.add(dataStructure.getVerticesList().getLast());
           controller.setModel(dataStructure);
         } else {
@@ -751,12 +748,12 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
       vList.add(v1);
 
       if (dataStructure.verifyVertex(p2)) {
-        opMV.addVertex(p2);
+        opMv.addVertex(p2);
         vList.add(dataStructure.getVerticesList().getLast());
       } else {
         Vertex v = getVertex(p2);
         if (v == null) {
-          opMV.addVertex(p2);
+          opMv.addVertex(p2);
           vList.add(dataStructure.getVerticesList().getLast());
           controller.setModel(dataStructure);
         } else {
@@ -767,12 +764,12 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
       vList.add(v2);
 
       if (dataStructure.verifyVertex(p4)) {
-        opMV.addVertex(p4);
+        opMv.addVertex(p4);
         vList.add(dataStructure.getVerticesList().getLast());
       } else {
         Vertex v = getVertex(p4);
         if (v == null) {
-          opMV.addVertex(p4);
+          opMv.addVertex(p4);
           vList.add(dataStructure.getVerticesList().getLast());
           controller.setModel(dataStructure);
         } else {
@@ -787,12 +784,12 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
       vList.add(v1);
 
       if (dataStructure.verifyVertex(p2)) {
-        opMV.addVertex(p2);
+        opMv.addVertex(p2);
         vList.add(dataStructure.getVerticesList().getLast());
       } else {
         Vertex v = getVertex(p2);
         if (v == null) {
-          opMV.addVertex(p2);
+          opMv.addVertex(p2);
           vList.add(dataStructure.getVerticesList().getLast());
           controller.setModel(dataStructure);
         } else {
@@ -803,12 +800,12 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
       vList.add(v2);
 
       if (dataStructure.verifyVertex(p4)) {
-        opMV.addVertex(p4);
+        opMv.addVertex(p4);
         vList.add(dataStructure.getVerticesList().getLast());
       } else {
         Vertex v = getVertex(p4);
         if (v == null) {
-          opMV.addVertex(p4);
+          opMv.addVertex(p4);
           vList.add(dataStructure.getVerticesList().getLast());
           controller.setModel(dataStructure);
         } else {
@@ -818,11 +815,11 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
     }
 
     // creates the edges
-    ConstructEdge opME = new ConstructEdge(dataStructure);
-    opME.addEdge(vList.get(0), vList.get(1));
-    opME.addEdge(vList.get(1), vList.get(2));
-    opME.addEdge(vList.get(2), vList.get(3));
-    opME.addEdge(vList.get(3), vList.get(0));
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
+    opMe.addEdge(vList.get(0), vList.get(1));
+    opMe.addEdge(vList.get(1), vList.get(2));
+    opMe.addEdge(vList.get(2), vList.get(3));
+    opMe.addEdge(vList.get(3), vList.get(0));
     controller.setModel(dataStructure);
   }
 
@@ -863,23 +860,23 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
     if (state.isZLocked()) {
       fieldV1CoordZ.setText("" + state.getZ());
     }
-    fieldV1ID.setText("0");
+    fieldV1Id.setText("0");
     fieldV2CoordX.setText("0.0");
     fieldV2CoordY.setText("0.0");
     fieldV2CoordZ.setText("0.0");
     if (state.isZLocked()) {
       fieldV2CoordZ.setText("" + state.getZ());
     }
-    fieldV2ID.setText("0");
+    fieldV2Id.setText("0");
 
     fieldV1CoordX.repaint();
     fieldV1CoordY.repaint();
     fieldV1CoordZ.repaint();
-    fieldV1ID.repaint();
+    fieldV1Id.repaint();
     fieldV2CoordX.repaint();
     fieldV2CoordY.repaint();
     fieldV2CoordZ.repaint();
-    fieldV2ID.repaint();
+    fieldV2Id.repaint();
 
     da.recompose();
     da.display();
@@ -901,4 +898,4 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
     z2 = 0;
   }
 
-} // end
+}

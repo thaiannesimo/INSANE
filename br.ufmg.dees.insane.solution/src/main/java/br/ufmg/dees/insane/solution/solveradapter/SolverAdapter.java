@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class defining a solution form for Newton Raphson Scheme.
- * 
  * @author Samuel Silva Penna
  * @since August 2012
  */
@@ -42,7 +41,6 @@ public abstract class SolverAdapter {
 
   /**
    * Evaluates and returns the xp vector.
-   * 
    * @param c The current equation system matrix.
    * @param p The vector p.
    * @return The xp vector.
@@ -51,7 +49,6 @@ public abstract class SolverAdapter {
 
   /**
    * Evaluates and returns the dxq vector.
-   * 
    * @param c The current equation system matrix.
    * @param q The current vector q.
    * @return The dxq vector.
@@ -66,7 +63,6 @@ public abstract class SolverAdapter {
 
   /**
    * Assigns and updates the solver adaptor variables.
-   * 
    * @param lambda The control variable.
    */
   public void assignAndUpdateSolverVariables(double lambda) {
@@ -74,7 +70,6 @@ public abstract class SolverAdapter {
 
   /**
    * Updates the solver adaptor variables for new active nodes in the model.
-   * 
    * @param factor A double.
    * @return A boolean indicating if new nodes were activated.
    */

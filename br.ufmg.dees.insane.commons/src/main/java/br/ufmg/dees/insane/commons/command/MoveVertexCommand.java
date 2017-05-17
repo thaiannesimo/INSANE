@@ -45,7 +45,6 @@ public class MoveVertexCommand implements Command {
   private DrawingArea da;
 
   /**
-   * 
    * Default constructor.
    * 
    * @param parent The InternalInterfaceGeo
@@ -83,4 +82,4 @@ public class MoveVertexCommand implements Command {
   public void redo() {
   }
 
-} // end of this class
+}

@@ -28,7 +28,9 @@ package br.ufmg.dees.insane.predefinedmodels.geometry;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-/**  */
+/**
+ * GeometryEdge class.
+ **/
 public abstract class GeometryEdge extends Geometry {
 
   private GeometryCorner pi;
@@ -36,26 +38,30 @@ public abstract class GeometryEdge extends Geometry {
 
   public static final String ETA = "ETA";
 
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-
-  /** @return The initial GeometryCorner. */
+  /**
+   * @return The initial GeometryCorner.
+   **/
   public GeometryCorner getPi() {
     return pi;
   }
 
-  /** @return The final GeometryCorner. */
+  /**
+   * @return The final GeometryCorner.
+   **/
   public GeometryCorner getPf() {
     return pf;
   }
 
-  /** @param pi The initial GeometryCorner. */
+  /**
+   * @param pi The initial GeometryCorner.
+   **/
   public void setPi(GeometryCorner pi) {
     this.pi = pi;
   }
 
-  /** @param pf The final GeometryCorner. */
+  /**
+   * @param pf The final GeometryCorner.
+   **/
   public void setPf(GeometryCorner pf) {
     this.pf = pf;
   }
@@ -84,11 +90,9 @@ public abstract class GeometryEdge extends Geometry {
    */
   public abstract double getPointLocation(IPoint3d p);
 
-  /** @return The length. */
+  /**
+   * @return The length.
+   **/
   public abstract double getPerimeterPart();
-
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
 
 }

@@ -96,8 +96,11 @@ public class DrawRectangularPrattTrussDialog extends JDialog implements ActionLi
   private DrawingArea da;
   private ResourceBundle bundle;
 
-  private double x, y, z;
-  private double length, height;
+  private double x;
+  private double y;
+  private double z;
+  private double length;
+  private double height;
   private int sub;
 
   private IPoint3d vCoords;
@@ -119,8 +122,6 @@ public class DrawRectangularPrattTrussDialog extends JDialog implements ActionLi
         intFrame.getOwner().getLocale());
     initComponents();
   }
-
-  // ****************************************************************************
 
   /**
    * Initializes the components of the dialog.
@@ -303,7 +304,7 @@ public class DrawRectangularPrattTrussDialog extends JDialog implements ActionLi
     getContentPane().add(warning);
     warning.setBounds(5, 141, 300, 25);
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -327,12 +328,12 @@ public class DrawRectangularPrattTrussDialog extends JDialog implements ActionLi
     controller.getSelectedFacesList().clear();
 
     // creates the planar subdivision before the loop
-    ConstructVertex opMV = new ConstructVertex(dataStructure);
+    ConstructVertex opMv = new ConstructVertex(dataStructure);
     if (dataStructure.getVerticesList().size() == 0) {
-      InitHeds opMVFS = new InitHeds(dataStructure);
-      opMVFS.addVertex(vCoords);
+      InitHeds opMvFs = new InitHeds(dataStructure);
+      opMvFs.addVertex(vCoords);
     } else {
-      opMV.addVertex(vCoords);
+      opMv.addVertex(vCoords);
     }
 
     if (dataStructure.getFacesList().size() != 0) {
@@ -342,32 +343,34 @@ public class DrawRectangularPrattTrussDialog extends JDialog implements ActionLi
     }
 
     // Create the truss
-    ConstructEdge opME = new ConstructEdge(dataStructure);
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
     double dx = length / sub;
 
     for (int j = 1; j <= sub; j++) {
       LinkedList<Vertex> vList = new LinkedList<Vertex>();
-      IPoint3d p1, p2, p3, p4;
-      Vertex a1, a2, a3, a4;
+      Vertex a1;
+      Vertex a2;
+      Vertex a3;
+      Vertex a4;
 
-      p1 = new IPoint3d(x + dx * (j - 1), y, z);
-      p2 = new IPoint3d(x + dx * (j), y, z);
-      p3 = new IPoint3d(x + dx * (j), y + height, z);
-      p4 = new IPoint3d(x + dx * (j - 1), y + height, z);
+      IPoint3d p1 = new IPoint3d(x + dx * (j - 1), y, z);
+      IPoint3d p2 = new IPoint3d(x + dx * (j), y, z);
+      IPoint3d p3 = new IPoint3d(x + dx * (j), y + height, z);
+      IPoint3d p4 = new IPoint3d(x + dx * (j - 1), y + height, z);
 
       if (j == 1) {
         a1 = dataStructure.getVertex(p1);
         vList.add(a1);
 
-        opMV.addVertex(p2);
+        opMv.addVertex(p2);
         a2 = dataStructure.getVerticesList().getLast();
         vList.add(a2);
 
-        opMV.addVertex(p3);
+        opMv.addVertex(p3);
         a3 = dataStructure.getVerticesList().getLast();
         vList.add(a3);
 
-        opMV.addVertex(p4);
+        opMv.addVertex(p4);
         a4 = dataStructure.getVerticesList().getLast();
         vList.add(a4);
       }
@@ -375,11 +378,11 @@ public class DrawRectangularPrattTrussDialog extends JDialog implements ActionLi
         a1 = dataStructure.getVertex(p1);
         vList.add(a1);
 
-        opMV.addVertex(p2);
+        opMv.addVertex(p2);
         a2 = dataStructure.getVerticesList().getLast();
         vList.add(a2);
 
-        opMV.addVertex(p3);
+        opMv.addVertex(p3);
         a3 = dataStructure.getVerticesList().getLast();
         vList.add(a3);
 
@@ -390,11 +393,11 @@ public class DrawRectangularPrattTrussDialog extends JDialog implements ActionLi
         a1 = dataStructure.getVertex(p1);
         vList.add(a1);
 
-        opMV.addVertex(p2);
+        opMv.addVertex(p2);
         a2 = dataStructure.getVerticesList().getLast();
         vList.add(a2);
 
-        opMV.addVertex(p3);
+        opMv.addVertex(p3);
         a3 = dataStructure.getVerticesList().getLast();
         vList.add(a3);
 
@@ -404,54 +407,53 @@ public class DrawRectangularPrattTrussDialog extends JDialog implements ActionLi
 
       // create the edges
       if (j == 1) {
-        opME.addEdge(vList.get(0), vList.get(1));
+        opMe.addEdge(vList.get(0), vList.get(1));
 
-        opME.addEdge(vList.get(1), vList.get(2));
+        opMe.addEdge(vList.get(1), vList.get(2));
 
-        opME.addEdge(vList.get(2), vList.get(3));
+        opMe.addEdge(vList.get(2), vList.get(3));
 
-        opME.addEdge(vList.get(3), vList.get(0));
+        opMe.addEdge(vList.get(3), vList.get(0));
 
-        opME.addEdge(vList.get(3), vList.get(1));
+        opMe.addEdge(vList.get(3), vList.get(1));
       }
       if ((j <= (sub / 2)) & (j != 1)) {
-        opME.addEdge(vList.get(0), vList.get(1));
+        opMe.addEdge(vList.get(0), vList.get(1));
 
-        opME.addEdge(vList.get(1), vList.get(2));
+        opMe.addEdge(vList.get(1), vList.get(2));
 
-        opME.addEdge(vList.get(2), vList.get(3));
+        opMe.addEdge(vList.get(2), vList.get(3));
 
-        opME.addEdge(vList.get(3), vList.get(1));
+        opMe.addEdge(vList.get(3), vList.get(1));
       }
       if ((j > (sub / 2)) & (j != sub)) {
-        opME.addEdge(vList.get(0), vList.get(1));
+        opMe.addEdge(vList.get(0), vList.get(1));
 
-        opME.addEdge(vList.get(1), vList.get(2));
+        opMe.addEdge(vList.get(1), vList.get(2));
 
-        opME.addEdge(vList.get(2), vList.get(3));
+        opMe.addEdge(vList.get(2), vList.get(3));
 
-        opME.addEdge(vList.get(0), vList.get(2));
+        opMe.addEdge(vList.get(0), vList.get(2));
       }
       if (j == sub) {
-        opME.addEdge(vList.get(0), vList.get(1));
+        opMe.addEdge(vList.get(0), vList.get(1));
 
-        opME.addEdge(vList.get(1), vList.get(2));
+        opMe.addEdge(vList.get(1), vList.get(2));
 
-        opME.addEdge(vList.get(2), vList.get(3));
+        opMe.addEdge(vList.get(2), vList.get(3));
 
-        opME.addEdge(vList.get(0), vList.get(2));
+        opMe.addEdge(vList.get(0), vList.get(2));
       }
     }
 
     controller.setModel(dataStructure);
     da.recompose();
     da.display();
-  } // end of create
+  }
 
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
   /**
@@ -483,4 +485,5 @@ public class DrawRectangularPrattTrussDialog extends JDialog implements ActionLi
 
     fieldSub.repaint();
   }
+  
 }

@@ -174,7 +174,6 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -193,7 +192,6 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -215,7 +213,6 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -231,10 +228,9 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 
       public void actionPerformed(ActionEvent event) {
         boolean ac = false;
-        double x, y, z;
-        x = 0;
-        y = 0;
-        z = 0;
+        double x = 0;
+        double y = 0;
+        double z = 0;
         try {
           x = Double.parseDouble(fieldForX.getText());
           y = Double.parseDouble(fieldForY.getText());
@@ -248,8 +244,8 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
           coords = new IPoint3d(x, y, z);
 
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHeds opMVFS = new InitHeds(dataStructure);
-            opMVFS.addVertex(coords);
+            InitHeds opMvFs = new InitHeds(dataStructure);
+            opMvFs.addVertex(coords);
             controller.setModel(dataStructure);
           } else {
             if (dataStructure.getFacesList().size() != 0) {
@@ -257,8 +253,8 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
                 dataStructure.getFacesList().removeFirst();
               }
             }
-            ConstructVertex opMV = new ConstructVertex(dataStructure);
-            opMV.addVertex(coords);
+            ConstructVertex opMv = new ConstructVertex(dataStructure);
+            opMv.addVertex(coords);
             controller.setModel(dataStructure);
           }
 
@@ -296,9 +292,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
       }
     });
 
-    // panel.updateUI();
-
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -310,7 +304,6 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
-} // end
+}

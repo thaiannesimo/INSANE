@@ -45,7 +45,6 @@ public class RemoveObjectsCommand implements Command {
   private boolean hasFaces;
 
   /**
-   * 
    * Default constructor.
    * 
    * @param parent The InternalInterface

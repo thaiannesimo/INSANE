@@ -40,17 +40,14 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.util.ArrayList;
 
 /**
- * A auxiliary class to assemble the diagonal terms of the first BIE using the
- * classical formulation.
- * 
+ * A auxiliary class to assemble the diagonal terms of the first BIE using the classical formulation.
  * @author Filipe Emanuel
  * @since July 2012
  */
 public class DiagonalTermsClassical extends DiagonalTerms {
 
   @Override
-  public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp,
-      ArrayList<BemElement> nbnElements) {
+  public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {
 
     IMatrix mCij = this.getFreeTermCij(ccp, nbnElements);
 
@@ -59,9 +56,7 @@ public class DiagonalTermsClassical extends DiagonalTerms {
   }
 
   /**
-   * Evaluates the free term Cij for the given node considering the elements
-   * which share it.
-   * 
+   * Evaluates the free term Cij for the given node considering the elements which share it.
    * @param ccp temp
    * @param nbnElements temp.
    * @return The Cij free term.
@@ -148,12 +143,10 @@ public class DiagonalTermsClassical extends DiagonalTerms {
 
         double aux = -1.0 / (8.0 * Math.PI * (1.0 - dNu));
 
-        mFreeTerm.setElement(0, 0,
-            1.0 + aux * (4.0 * (1.0 - dNu) * (Math.PI + dTheta) + Math.sin(2.0 * dTheta1) - Math.sin(2.0 * dTheta2)));
+        mFreeTerm.setElement(0, 0, 1.0 + aux * (4.0 * (1.0 - dNu) * (Math.PI + dTheta) + Math.sin(2.0 * dTheta1) - Math.sin(2.0 * dTheta2)));
         mFreeTerm.setElement(0, 1, aux * (-Math.cos(2.0 * dTheta1) + Math.cos(2.0 * dTheta2)));
         mFreeTerm.setElement(1, 0, mFreeTerm.getElement(0, 1));
-        mFreeTerm.setElement(1, 1,
-            1.0 + aux * (4.0 * (1.0 - dNu) * (Math.PI + dTheta) - Math.sin(2.0 * dTheta1) + Math.sin(2.0 * dTheta2)));
+        mFreeTerm.setElement(1, 1, 1.0 + aux * (4.0 * (1.0 - dNu) * (Math.PI + dTheta) - Math.sin(2.0 * dTheta1) + Math.sin(2.0 * dTheta2)));
 
       }
 
@@ -165,7 +158,6 @@ public class DiagonalTermsClassical extends DiagonalTerms {
 
     if (((BemProblemDriver) nbnElements.get(0).getProblemDriver()).getFundamentalSolution() instanceof Kelvin3D) {
 
-      double nElements = nbnElements.size();
       IMatrix mFreeTerm = new IMatrix(3, 3);
 
       boolean borderStatus = false;
@@ -185,30 +177,32 @@ public class DiagonalTermsClassical extends DiagonalTerms {
 
       double dNu = ccp.getDgn().getMaterial().getMaterialValues().get(Material.POISSON);
 
-      double dAuxI = 1.0 / (4.0 * Math.PI);
-      double dAuxII = -1.0 / (8.0 * Math.PI * (1.0 - dNu));
+      double dAux1 = 1.0 / (4.0 * Math.PI);
+      double dAux2 = -1.0 / (8.0 * Math.PI * (1.0 - dNu));
 
       IMatrix mI = new IMatrix(3, 3);
       mI.setIdentity();
-      mI.scale(dAuxI);
+      mI.scale(dAux1);
 
       double dFac = 0.0;
 
+      double nElements = nbnElements.size();
+      
       for (int i = 0; i < nElements; ++i) {
 
-        double dAuxIII = (vNormal.get(i).cross(vNormal.get(i + 1))).dot(vEdge.get(i));
+        double dAux3 = (vNormal.get(i).cross(vNormal.get(i + 1))).dot(vEdge.get(i));
 
-        if (dAuxIII != 0.0) {
-          dAuxIII = dAuxIII / Math.abs(dAuxIII);
+        if (dAux3 != 0.0) {
+          dAux3 = dAux3 / Math.abs(dAux3);
         }
 
-        dAuxIII = dAuxIII * Math.acos(vNormal.get(i).dot(vNormal.get(i + 1)));
+        dAux3 = dAux3 * Math.acos(vNormal.get(i).dot(vNormal.get(i + 1)));
 
         IMatrix mAuxI = (vEdge.get(i + 1).sub2(vEdge.get(i))).cross(vNormal.get(i + 1)).dyadic(vNormal.get(i + 1));
 
-        mFreeTerm = mFreeTerm.add2(mAuxI.scale2(dAuxII));
+        mFreeTerm = mFreeTerm.add2(mAuxI.scale2(dAux2));
 
-        dFac = dFac + dAuxIII;
+        dFac = dFac + dAux3;
 
       }
 
@@ -225,9 +219,8 @@ public class DiagonalTermsClassical extends DiagonalTerms {
   }
 
   /**
-   * Reorganizes the boundary elements which share the collocation point in an
-   * counterclockwise sense. Attention: 2D boundary elements.
-   * 
+   * Reorganizes the boundary elements which share the collocation point in an counterclockwise sense. Attention: 2D
+   * boundary elements.
    * @param ccp temp
    * @param nbnElements temp.
    */
@@ -252,15 +245,13 @@ public class DiagonalTermsClassical extends DiagonalTerms {
   }
 
   /**
-   * Reorganizes the boundary elements which share the collocation point in an
-   * counterclockwise sense. Attention: 3D boundary elements.
-   * 
+   * Reorganizes the boundary elements which share the collocation point in an counterclockwise sense. Attention: 3D
+   * boundary elements.
    * @param ccp temp
    * @param nbnElements temp.
    * @param borderStatus temp (Attention: Is changed).
    */
-  private void boundaryElementsCounterClockwiseOrdering3D(BemNode ccp, ArrayList<BemElement> nbnElements,
-      boolean borderStatus) {
+  private void boundaryElementsCounterClockwiseOrdering3D(BemNode ccp, ArrayList<BemElement> nbnElements, boolean borderStatus) {
 
     int nElements = nbnElements.size();
 
@@ -324,16 +315,13 @@ public class DiagonalTermsClassical extends DiagonalTerms {
   }
 
   /**
-   * Evaluates all normal and edge vectors for each element which shares the
-   * collocation point.
-   * 
+   * Evaluates all normal and edge vectors for each element which shares the collocation point.
    * @param ccp temp
    * @param nbnElements temp.
    * @param vNormal temp (Attention: Is changed).
    * @param vEdge temp (Attention: Is changed).
    */
-  private void getNormalEdgeVectors(BemNode ccp, ArrayList<BemElement> nbnElements, ArrayList<IVector> vNormal,
-      ArrayList<IVector> vEdge) {
+  private void getNormalEdgeVectors(BemNode ccp, ArrayList<BemElement> nbnElements, ArrayList<IVector> vNormal, ArrayList<IVector> vEdge) {
 
     for (int i = 0; i < nbnElements.size(); i++) {
 
@@ -341,8 +329,7 @@ public class DiagonalTermsClassical extends DiagonalTerms {
 
       double[] nodeNaturalCoords = be.getShape().getNaturalNodalCoords().getColumn(i).toDoubleArray();
       IMatrix cartesianNodalCoordsMatrix = be.getCartesianNodalCoordsMatrix();
-      IMatrix derivedShapeFunction = be.getShape().getDerivedShapeFunction(nodeNaturalCoords,
-          cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = be.getShape().getDerivedShapeFunction(nodeNaturalCoords, cartesianNodalCoordsMatrix);
 
       IVector nodalNormalVector = be.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
       vNormal.add(nodalNormalVector);
@@ -364,7 +351,6 @@ public class DiagonalTermsClassical extends DiagonalTerms {
 
   /**
    * Gets the direction of the edge vector considering the collocation point.
-   * 
    * @param localNode temp
    * @return temp.
    */
@@ -373,33 +359,32 @@ public class DiagonalTermsClassical extends DiagonalTerms {
     int iDir = 0;
 
     switch (localNode) {
-    case 0:
-      iDir = 1;
-      break;
-    case 1:
-      iDir = 0;
-      break;
-    case 2:
-      iDir = 1;
-      break;
-    case 3:
-      iDir = 0;
-      break;
-    case 4:
-      iDir = 0;
-      break;
-    case 5:
-      iDir = 1;
-      break;
-    case 6:
-      iDir = 0;
-      break;
-    case 7:
-      iDir = 1;
-      break;
-    default:
-      throw new UnsupportedOperationException(
-          "Tangent direction for dislacement BIE free term calculation could not be identified.");
+      case 0:
+        iDir = 1;
+        break;
+      case 1:
+        iDir = 0;
+        break;
+      case 2:
+        iDir = 1;
+        break;
+      case 3:
+        iDir = 0;
+        break;
+      case 4:
+        iDir = 0;
+        break;
+      case 5:
+        iDir = 1;
+        break;
+      case 6:
+        iDir = 0;
+        break;
+      case 7:
+        iDir = 1;
+        break;
+      default:
+        throw new UnsupportedOperationException("Tangent direction for dislacement BIE free term calculation could not be identified.");
     }
 
     return iDir;
@@ -407,9 +392,7 @@ public class DiagonalTermsClassical extends DiagonalTerms {
   }
 
   /**
-   * Gets the sign of the edge vector direction considering the collocation
-   * point.
-   * 
+   * Gets the sign of the edge vector direction considering the collocation point.
    * @param localNode temp
    * @return temp.
    */
@@ -418,33 +401,32 @@ public class DiagonalTermsClassical extends DiagonalTerms {
     double dSign = 0;
 
     switch (localNode) {
-    case 0:
-      dSign = 1.0;
-      break;
-    case 1:
-      dSign = -1.0;
-      break;
-    case 2:
-      dSign = -1.0;
-      break;
-    case 3:
-      dSign = 1.0;
-      break;
-    case 4:
-      dSign = -1.0;
-      break;
-    case 5:
-      dSign = -1.0;
-      break;
-    case 6:
-      dSign = 1.0;
-      break;
-    case 7:
-      dSign = 1.0;
-      break;
-    default:
-      throw new UnsupportedOperationException(
-          "Tangent direction for dislacement BIE free term calculation could not be identified.");
+      case 0:
+        dSign = 1.0;
+        break;
+      case 1:
+        dSign = -1.0;
+        break;
+      case 2:
+        dSign = -1.0;
+        break;
+      case 3:
+        dSign = 1.0;
+        break;
+      case 4:
+        dSign = -1.0;
+        break;
+      case 5:
+        dSign = -1.0;
+        break;
+      case 6:
+        dSign = 1.0;
+        break;
+      case 7:
+        dSign = 1.0;
+        break;
+      default:
+        throw new UnsupportedOperationException("Tangent direction for dislacement BIE free term calculation could not be identified.");
     }
 
     return dSign;
@@ -453,7 +435,6 @@ public class DiagonalTermsClassical extends DiagonalTerms {
 
   /**
    * Gets the element sides which share the collocation point.
-   * 
    * @param localNode temp
    * @return temp.
    */
@@ -462,41 +443,40 @@ public class DiagonalTermsClassical extends DiagonalTerms {
     IVector conSides = new IVector(2);
 
     switch (localNode) {
-    case 0:
-      conSides.setElement(0, 3);
-      conSides.setElement(1, 0);
-      break;
-    case 1:
-      conSides.setElement(0, 0);
-      conSides.setElement(1, 1);
-      break;
-    case 2:
-      conSides.setElement(0, 1);
-      conSides.setElement(1, 2);
-      break;
-    case 3:
-      conSides.setElement(0, 2);
-      conSides.setElement(1, 3);
-      break;
-    case 4:
-      conSides.setElement(0, 0);
-      conSides.setElement(1, 0);
-      break;
-    case 5:
-      conSides.setElement(0, 1);
-      conSides.setElement(1, 1);
-      break;
-    case 6:
-      conSides.setElement(0, 2);
-      conSides.setElement(1, 2);
-      break;
-    case 7:
-      conSides.setElement(0, 3);
-      conSides.setElement(1, 3);
-      break;
-    default:
-      throw new UnsupportedOperationException(
-          "Connecting element sides for dislacement BIE free term calculation could not be identified.");
+      case 0:
+        conSides.setElement(0, 3);
+        conSides.setElement(1, 0);
+        break;
+      case 1:
+        conSides.setElement(0, 0);
+        conSides.setElement(1, 1);
+        break;
+      case 2:
+        conSides.setElement(0, 1);
+        conSides.setElement(1, 2);
+        break;
+      case 3:
+        conSides.setElement(0, 2);
+        conSides.setElement(1, 3);
+        break;
+      case 4:
+        conSides.setElement(0, 0);
+        conSides.setElement(1, 0);
+        break;
+      case 5:
+        conSides.setElement(0, 1);
+        conSides.setElement(1, 1);
+        break;
+      case 6:
+        conSides.setElement(0, 2);
+        conSides.setElement(1, 2);
+        break;
+      case 7:
+        conSides.setElement(0, 3);
+        conSides.setElement(1, 3);
+        break;
+      default:
+        throw new UnsupportedOperationException("Connecting element sides for dislacement BIE free term calculation could not be identified.");
     }
 
     return conSides;
@@ -505,7 +485,6 @@ public class DiagonalTermsClassical extends DiagonalTerms {
 
   /**
    * Gets the the local number of nodes in each side.
-   * 
    * @param iSide temp
    * @return temp.
    */
@@ -514,29 +493,28 @@ public class DiagonalTermsClassical extends DiagonalTerms {
     IVector locNodSides = new IVector(3);
 
     switch (iSide) {
-    case 0:
-      locNodSides.setElement(0, 0);
-      locNodSides.setElement(1, 1);
-      locNodSides.setElement(2, 4);
-      break;
-    case 1:
-      locNodSides.setElement(0, 1);
-      locNodSides.setElement(1, 2);
-      locNodSides.setElement(2, 5);
-      break;
-    case 2:
-      locNodSides.setElement(0, 2);
-      locNodSides.setElement(1, 3);
-      locNodSides.setElement(2, 6);
-      break;
-    case 3:
-      locNodSides.setElement(0, 3);
-      locNodSides.setElement(1, 0);
-      locNodSides.setElement(2, 7);
-      break;
-    default:
-      throw new UnsupportedOperationException(
-          "Connecting element sides for dislacement BIE free term calculation could not be identified.");
+      case 0:
+        locNodSides.setElement(0, 0);
+        locNodSides.setElement(1, 1);
+        locNodSides.setElement(2, 4);
+        break;
+      case 1:
+        locNodSides.setElement(0, 1);
+        locNodSides.setElement(1, 2);
+        locNodSides.setElement(2, 5);
+        break;
+      case 2:
+        locNodSides.setElement(0, 2);
+        locNodSides.setElement(1, 3);
+        locNodSides.setElement(2, 6);
+        break;
+      case 3:
+        locNodSides.setElement(0, 3);
+        locNodSides.setElement(1, 0);
+        locNodSides.setElement(2, 7);
+        break;
+      default:
+        throw new UnsupportedOperationException("Connecting element sides for dislacement BIE free term calculation could not be identified.");
     }
 
     return locNodSides;

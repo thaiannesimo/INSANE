@@ -42,8 +42,7 @@ public class ConstitutiveModelSelector {
 
   public static final String AUTO = "AUTO";
   public static final String CM_LINEAR_ELASTIC = "CM_LINEAR_ELASTIC";
-  public static final String CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES 
-      = "CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES";
+  public static final String CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES = "CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES";
   public static final String CM_UNIFIED_SLF_MAZARS = "CM_UNIFIED_SLF_MAZARS";
   public static final String CM_UNIFIED_SLF_MAZARS_LEMAITRE = "CM_UNIFIED_SLF_MAZARS_LEMAITRE";
   public static final String CM_UNIFIED_MLF_OSCM_FD = "CM_UNIFIED_MLF_OSCM_FD";
@@ -72,8 +71,7 @@ public class ConstitutiveModelSelector {
 
       if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES)) {
         ConstitutiveModel cm = ConstitutiveModel.createInstance("SLFOCM_Plasticity_VonMises", "");
-        ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter())
-            .setReturnMappingAlgorithm(new ClosestPointProjection());
+        ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(new ClosestPointProjection());
         model.add(cm);
         return;
       }
@@ -124,15 +122,13 @@ public class ConstitutiveModelSelector {
 
     }
 
-    System.out.print("\nUnable to set constitutive model. \n"
-        + "Undefined constitutive model, or chosen "
-        + "constitutive model and solution are incompatible. \n\n");
+    System.out.print("\nUnable to set constitutive model. \n" + "Undefined constitutive model, or chosen " + "constitutive model and solution are incompatible. \n\n");
     throw new UnsupportedOperationException();
 
   }
 
   /**
-   * A method to check the constitutive model type. 
+   * A method to check the constitutive model type.
    */
   public static void checkConstitutiveModelType() {
 
@@ -142,8 +138,7 @@ public class ConstitutiveModelSelector {
         return;
       }
       if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
-        Solver.setMaterialType(MaterialSelector.M_ELASTOPLASTIC_VON_MISES, 
-            CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES);
+        Solver.setMaterialType(MaterialSelector.M_ELASTOPLASTIC_VON_MISES, CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES);
         return;
       }
       if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS)) {
@@ -167,22 +162,18 @@ public class ConstitutiveModelSelector {
         return;
       }
       if (Solver.getMaterial().equals(MaterialSelector.M_LEMAITRE_CHABOCHE)) {
-        Solver.setMaterialType(MaterialSelector.M_LEMAITRE_CHABOCHE, 
-            CM_UNIFIED_SLF_LEMAITRE_CHABOCHE);
+        Solver.setMaterialType(MaterialSelector.M_LEMAITRE_CHABOCHE, CM_UNIFIED_SLF_LEMAITRE_CHABOCHE);
         return;
       }
       if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT)) {
-        Solver.setMaterialType(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT, 
-            CM_UNIFIED_SLF_SIMO_JU);
+        Solver.setMaterialType(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_SIMO_JU);
         return;
       }
       if (Solver.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) {
-        Solver.setMaterialType(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT, 
-            CM_UNIFIED_SLF_OLIVER);
+        Solver.setMaterialType(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_OLIVER);
         return;
       }
-      System.out.print("\n\nCould not defined constitutive "
-          + "model by using the problem materials. \n\n");
+      System.out.print("\n\nCould not defined constitutive " + "model by using the problem materials. \n\n");
       throw new UnsupportedOperationException();
     }
 

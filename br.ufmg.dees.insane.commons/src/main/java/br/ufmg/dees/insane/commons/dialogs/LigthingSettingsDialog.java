@@ -26,19 +26,14 @@
 
 package br.ufmg.dees.insane.commons.dialogs;
 
-/*
- * NewJFrame.java
- *
- * Created on 22 de Mar�o de 2009, 16:23
- */
 /**
- * 
+ * LigthingSettings Dialog.
  * @author Samuel Silva Penna
  */
 public class LigthingSettingsDialog extends javax.swing.JFrame {
 
   private static final long serialVersionUID = 1L;
-  // Variables declaration - do not modify
+  
   private javax.swing.JButton jButton1;
   private javax.swing.JButton jButton2;
   private javax.swing.JButton jButton3;
@@ -108,7 +103,6 @@ public class LigthingSettingsDialog extends javax.swing.JFrame {
   private javax.swing.JTextField jTextField33;
   private javax.swing.JTextField jTextField4;
   private javax.swing.JTextField jTextField5;
-  // End of variables declaration
 
   /** Creates new form NewJFrame. */
   public LigthingSettingsDialog() {
@@ -532,9 +526,10 @@ public class LigthingSettingsDialog extends javax.swing.JFrame {
     jCheckBox6.setBounds(120, 350, 81, 23);
 
     pack();
-  } // </editor-fold>
+  }
 
   /**
+   * main method.
    * @param args the command line arguments
    */
   public static void main(String[] args) {

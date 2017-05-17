@@ -121,7 +121,7 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
     this.edgeList = edgeList;
     this.combinable = intFrame.getCombinable();
     this.loadingsId = combinable.getLoadingsLabels();
-    this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
+    this.leftList = combinable.getAnalysisModelDofLabels().getPointValue();
     this.lineLoadsList = new ArrayList<DomainLoad>();
     this.lineLoadsId = new ArrayList<String>();
     numberFormat = NumberFormat.getNumberInstance(Locale.UK);

@@ -36,20 +36,19 @@ import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * FemMesh2D class.
+ **/
 public class FemMesh2D extends FemMesh {
-
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
 
   /**
    * @param model A BemModel.
    * @param overallDiscretizationFactor A Integer.
-   * @param cornersGeometry An ArrayList<GeometryCorner>. *
-   * @param edgesGeometry An ArrayList<GeometryElement>.
-   * @param surfacesGeometry An ArrayList<GeometrySurface>.
+   * @param cornersGeometry An ArrayList of GeometryCorner.
+   * @param edgesGeometry An ArrayList of GeometryElement.
+   * @param surfacesGeometry An ArrayList of GeometrySurface.
    */
-  public FemMesh2D(Model model, int overallDiscretizationFactor, ArrayList<GeometryCorner> cornersGeometry,
-      ArrayList<GeometryEdge> edgesGeometry, ArrayList<GeometrySurface> surfacesGeometry) {
+  public FemMesh2D(Model model, int overallDiscretizationFactor, ArrayList<GeometryCorner> cornersGeometry, ArrayList<GeometryEdge> edgesGeometry, ArrayList<GeometrySurface> surfacesGeometry) {
     setModel(model);
     setOverallFactor(overallDiscretizationFactor);
     setCornersGeometry(cornersGeometry);
@@ -76,8 +75,7 @@ public class FemMesh2D extends FemMesh {
     boolean elementsinternal = true;
     boolean elementsactive = true;
 
-    AreaMeshing.createSurfaceMesh(getModel(), getSurfaceGeometry(), nodesinternal, nodesactive, elementsinternal,
-        elementsactive);
+    AreaMeshing.createSurfaceMesh(getModel(), getSurfaceGeometry(), nodesinternal, nodesactive, elementsinternal, elementsactive);
 
   }
 

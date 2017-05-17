@@ -33,14 +33,13 @@ import br.ufmg.dees.insane.predefinedmodels.main.Solver.ModelSelector;
 import br.ufmg.dees.insane.solution.Solution;
 
 /**
- * A class to create a BEM model. 
+ * A class to create a BEM model.
  */
 public class BemModelCreator {
 
   /**
    * @param solution A Solution.
-   * @param discretizationFactor An integer defining the overall 
-   *        discretization factor.
+   * @param discretizationFactor An integer defining the overall discretization factor.
    * @param sfactor An integer defining an overall size factor.
    * @return A Model.
    */
@@ -146,7 +145,7 @@ public class BemModelCreator {
     }
 
     // ----------------------------------------------------------------
-    
+
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_PETERSSON1981)) {
       modI = new BemCsdaPetersson1981();
     }
@@ -156,13 +155,13 @@ public class BemModelCreator {
     if (modI == null) {
       throw new UnsupportedOperationException("\n\nUndefined model for BEM analysis. \n\n");
     }
-    
+
     long startTime = System.currentTimeMillis();
-    
+
     BemModel model = new BemModel();
 
     modI.create(model, solution, discretizationFactor, sfactor);
-    
+
     long endTime = System.currentTimeMillis();
     float seconds = (endTime - startTime) / 1000F;
 
@@ -170,22 +169,16 @@ public class BemModelCreator {
 
     BemProblemDriver pd = ((BemProblemDriver) model.getProblemDriver());
 
-    pd.setFirstBIE(Solver.getFirstBie().toString(), 
-        Solver.getFirstBieBoundaryFormulation().toString(),
-        Solver.getFirstBieDomainFormulation().toString());
-    
-    pd.setSecondBIE(Solver.getSecondBie().toString(), 
-        Solver.getSecondBieBoundaryFormulation().toString(),
-        Solver.getSecondBieDomainFormulation().toString());
+    pd.setFirstBIE(Solver.getFirstBie().toString(), Solver.getFirstBieBoundaryFormulation().toString(), Solver.getFirstBieDomainFormulation().toString());
+
+    pd.setSecondBIE(Solver.getSecondBie().toString(), Solver.getSecondBieBoundaryFormulation().toString(), Solver.getSecondBieDomainFormulation().toString());
     pd.setInitialFieldLabel(Solver.getNonLinearInitialField());
 
-    String pdLabel = BemProblemDriver.class.getSimpleName() + "."
-        + pd.getFundamentalSolution().getClass().getSimpleName() + "." + Solver.getFirstBie() + "."
-        + Solver.getFirstBieBoundaryFormulation() + "." + Solver.getFirstBieDomainFormulation();
+    String pdLabel = BemProblemDriver.class.getSimpleName() + "." + pd.getFundamentalSolution().getClass().getSimpleName() + "." + Solver.getFirstBie() + "." + Solver.getFirstBieBoundaryFormulation()
+        + "." + Solver.getFirstBieDomainFormulation();
 
     if (!Solver.getSecondBie().equals(BemProblemDriver.NONE)) {
-      pdLabel += "." + Solver.getSecondBie() + "." + Solver.getSecondBieBoundaryFormulation() + "."
-          + Solver.getSecondBieDomainFormulation() + "." + Solver.getNonLinearInitialField();
+      pdLabel += "." + Solver.getSecondBie() + "." + Solver.getSecondBieBoundaryFormulation() + "." + Solver.getSecondBieDomainFormulation() + "." + Solver.getNonLinearInitialField();
     }
 
     pd.setLabel(pdLabel);
@@ -193,9 +186,7 @@ public class BemModelCreator {
     // ----------------------------------------------------------------
 
     if (Solver.getPrint()) {
-      System.out
-          .print("\n\nModel with " + model.getNumberOfNodes() 
-          + " nodes generated in [ " + seconds + " seconds ]\n\n");
+      System.out.print("\n\nModel with " + model.getNumberOfNodes() + " nodes generated in [ " + seconds + " seconds ]\n\n");
     }
 
     return model;
