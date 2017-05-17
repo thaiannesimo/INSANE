@@ -257,13 +257,7 @@ public class StressIntensityFactors {
       }
       
     } // end of loop over elements over integration circle
-    double E = 0;
-    if (this.getCrackTipElement().getAnalysisModel() instanceof GFemPlaneStress) {
-      E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase());
-    } else if (this.getCrackTipElement().getAnalysisModel() instanceof GFemPlaneStrain) {
-      E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase()) / 
-          (1 - Math.pow(this.getCrackTipElement().getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"), 2));
-    }
+    double E = this.getElasticModule();
     for (int i = 0; i < I.length; i++) {
       if (i == 0) {
         InteractionIntegral.add(E * I[0] / 2);
@@ -404,13 +398,7 @@ public class StressIntensityFactors {
         }
         
       } // end of loop over elements over integration circle
-      double E = 0;
-      if (this.getCrackTipElement().getAnalysisModel() instanceof GFemPlaneStress) {
-        E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase());
-      } else if (this.getCrackTipElement().getAnalysisModel() instanceof GFemPlaneStrain) {
-        E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase()) / 
-            (1 - Math.pow(this.getCrackTipElement().getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"), 2));
-      }
+      double E = this.getElasticModule();
       for (int i = 0; i < I.length; i++) {
         if (i == 0) {
           InteractionIntegral.add(E * I[0] / 2);
@@ -663,7 +651,7 @@ public class StressIntensityFactors {
    */
   public IVector getAuxEps(Element e, double[] g, int n) {
     IVector auxEpsilon = new IVector(3);
-    double E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase());
+    double E = this.getElasticModule();
     double nu = this.getModel().getMaterialsList().get(0).getMaterialValues("POISSON");
     double[] crackTipCoords = {this.crackTipPoint.getX(), this.crackTipPoint.getY()};
     double[] natCoordsInCartesian = e.getCartesianPointCoords(g).getVector();
@@ -801,7 +789,7 @@ public class StressIntensityFactors {
    */
   public IMatrix getAuxGradDisp(Element e, double[] g, int n) {
     IMatrix auxGradDips = new IMatrix(2, 2);
-    double E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase());
+    double E = this.getElasticModule();
     double nu = this.getModel().getMaterialsList().get(0).getMaterialValues("POISSON");
     double[] crackTipCoords = {this.crackTipPoint.getX(), this.crackTipPoint.getY()};
     double[] natCoordsInCartesian = e.getCartesianPointCoords(g).getVector();
@@ -899,7 +887,7 @@ public class StressIntensityFactors {
    */
   public IVector getAuxEpsPlate(Element e, double[] g, int n) {
     IVector auxEpsilonPlate = new IVector(5);
-    double E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase());
+    double E = this.getElasticModule();
     double nu = this.getModel().getMaterialsList().get(0).getMaterialValues("POISSON");
     double thickness = this.getModel().getDegenerationsList().get(0).getGeometricProperties().getThickness();
     double[] crackTipCoords = {this.crackTipPoint.getX(), this.crackTipPoint.getY()};
@@ -1140,7 +1128,7 @@ public class StressIntensityFactors {
    */
   public IMatrix getAuxGradDispPlate(Element e, double[] g, int n) {
     IMatrix auxGradDipsPlate = new IMatrix(3, 2);
-    double E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase());
+    double E = this.getElasticModule();
     double nu = this.getModel().getMaterialsList().get(0).getMaterialValues("POISSON");
     double thickness = this.getModel().getDegenerationsList().get(0).getGeometricProperties().getThickness();
     double[] crackTipCoords = {this.crackTipPoint.getX(), this.crackTipPoint.getY()};
@@ -1418,7 +1406,7 @@ public class StressIntensityFactors {
   
  public IVector getAuxEps_new(Element e, double[] g, int n) {
     IVector auxEpsilon = new IVector(3);
-    double E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase());
+    double E = getElasticModule();
     double nu = this.getModel().getMaterialsList().get(0).getMaterialValues("POISSON");
     double[] crackTipCoords = {this.crackTipPoint.getX(), this.crackTipPoint.getY()};
     double[] natCoordsInCartesian = e.getCartesianPointCoords(g).getVector();
@@ -1524,7 +1512,7 @@ public class StressIntensityFactors {
 
   public IMatrix getAuxGradDisp_new(Element e, double[] g, int n) {
     IMatrix auxGradDips = new IMatrix(2, 2);
-    double E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase());
+    double E = this.getElasticModule();
     double nu = this.getModel().getMaterialsList().get(0).getMaterialValues("POISSON");
     double[] crackTipCoords = {this.crackTipPoint.getX(), this.crackTipPoint.getY()};
     double[] natCoordsInCartesian = e.getCartesianPointCoords(g).getVector();
@@ -1589,5 +1577,21 @@ public class StressIntensityFactors {
       auxGradDips.setElement(1, 1, du2dr * drdy + du2dt * dtdy);
     }
     return auxGradDips;
+  }
+  
+  /**
+   * 
+   * @return E
+   */
+  public double getElasticModule() {
+    double E = 0;
+    if (this.getModel().getElementsList().get(0).getAnalysisModel() instanceof GFemPlaneStress) {
+      E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase());
+    } else if (this.getModel().getElementsList().get(0).getAnalysisModel() instanceof GFemPlaneStrain) {
+      E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase()) / 
+          (1 - Math.pow(this.getModel().getElementsList().get(0).getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"), 2));
+    }
+    
+    return E;
   }
 }

@@ -239,7 +239,7 @@ public class EnrichedShape extends Shape implements Serializable {
 			if (problemDimension == 1 && nodalTotalMultipliers.size() > 0) {
 			  double newValue = 0;
 				for (int countMultiplier = 0; countMultiplier < nodalTotalMultipliers.get(0).size(); countMultiplier++) {
-				  if (e.getShape().getType().equals(Q4FlatTop.class.getSimpleName())) {
+				  if (e.getShape().getOriginalShape() instanceof Q4FlatTop) {
   					newValue = flatTopShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(0).get(countMultiplier);
   					newShapeFunctionX.add(newValue);
 				  } else {
@@ -251,7 +251,7 @@ public class EnrichedShape extends Shape implements Serializable {
 			if (problemDimension == 2 && nodalTotalMultipliers.size() > 0) {
 			  double newValue = 0;
 				for (int countMultiplier = 0; countMultiplier < nodalTotalMultipliers.get(0).size(); countMultiplier++) {
-				  if (e.getShape().getType().equals(Q4FlatTop.class.getSimpleName())) {
+				  if (e.getShape().getOriginalShape() instanceof Q4FlatTop) {
             newValue = flatTopShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(0).get(countMultiplier);
             newShapeFunctionX.add(newValue);
             newValue = flatTopShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(1).get(countMultiplier);
@@ -267,7 +267,7 @@ public class EnrichedShape extends Shape implements Serializable {
 			if (problemDimension == 3 && nodalTotalMultipliers.size() > 0) {
 			  double newValue = 0;
 				for (int countMultiplier = 0; countMultiplier < nodalTotalMultipliers.get(0).size(); countMultiplier++) {
-				  if (e.getShape().getType().equals(Q4FlatTop.class.getSimpleName())) {
+				  if (e.getShape().getOriginalShape() instanceof Q4FlatTop) {
             newValue = flatTopShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(0).get(countMultiplier);
             newShapeFunctionX.add(newValue);
             newValue = flatTopShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(1).get(countMultiplier);
@@ -630,7 +630,7 @@ public class EnrichedShape extends Shape implements Serializable {
 			// 5 - Multiplica a particao da unidade pelos multiplicadores
 			if (problemDimension == 1 && nodalTotalXDevMultipliers.size() > 0) {
 				for (int countMultiplier = 0; countMultiplier < nodalTotalXDevMultipliers.get(0).size(); countMultiplier++) {
-				  if (e.getShape().getType().equals(Q4FlatTop.class.getSimpleName())) {
+				  if (e.getShape().getOriginalShape() instanceof Q4FlatTop) {
 				    double nextXDevShapeValue = (flatTopShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(0).get(countMultiplier)) + 
 	              (flatTopPuLocalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
 	          newXDerivedShapeFunction0.add(nextXDevShapeValue);
@@ -643,7 +643,7 @@ public class EnrichedShape extends Shape implements Serializable {
 			}
 			if (problemDimension == 2 && nodalTotalXDevMultipliers.size() > 0 && nodalTotalYDevMultipliers.size() > 0) {
 				for (int countMultiplier = 0; countMultiplier < nodalTotalXDevMultipliers.get(0).size(); countMultiplier++) {
-				  if (e.getShape().getType().equals(Q4FlatTop.class.getSimpleName())) {
+				  if (e.getShape().getOriginalShape() instanceof Q4FlatTop) {
 				    double a = flatTopShapeFunction.getElement(contNode); // Nu
             double b = nodalTotalXDevMultipliers.get(0).get(countMultiplier); // u,x
             double c = flatTopPuLocalDerivedShapeFunction.getElement(0, contNode); // Nu,x
@@ -779,9 +779,9 @@ public class EnrichedShape extends Shape implements Serializable {
 		return this.originalShape.getDerivedShapeFunction(g, cN);
 	}
 	
-	public IMatrix getGeometricDerivedShapeFunction(double[] g, IMatrix cN) {
-    return this.originalShape.getDerivedShapeFunction(g, cN);
-  }
+//	public IMatrix getGeometricDerivedShapeFunction(double[] g, IMatrix cN) {
+//    return this.originalShape.getDerivedShapeFunction(g, cN);
+//  }
 
 	/**
 	 * Return the IMatrix containing nodal coordinates of this shape in natural
@@ -859,10 +859,10 @@ public class EnrichedShape extends Shape implements Serializable {
    return this.originalShape.getShapeFunction(g, cn);
   }
   
-  @Override
-  public IVector getGeometricShapeFunction(double[] g, IMatrix cn) {
-   return this.originalShape.getShapeFunction(g, cn);
-  }
+//  @Override
+//  public IVector getGeometricShapeFunction(double[] g, IMatrix cn) {
+//   return this.originalShape.getShapeFunction(g, cn);
+//  }
 
   /**
    * Returns the original shape (PU shape from original FEM shape).

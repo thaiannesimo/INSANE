@@ -229,7 +229,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       }
       // TEMPORARY. It will be discarded after October 2016. // rps
 
-      // System.out.println("Displacement is:\n" + sel.getXVector());
+//       System.out.println("Condition number is:\n" + sel.getAMatrix().cond2norm());
 
       sel.setAMatrix(assembler.getCpu());
       sel.setXVector(assembler.getXu());

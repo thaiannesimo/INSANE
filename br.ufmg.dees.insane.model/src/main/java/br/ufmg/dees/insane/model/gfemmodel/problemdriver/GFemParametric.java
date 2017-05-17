@@ -176,9 +176,6 @@ public class GFemParametric extends SolidMech {
 			// finalStiffnessMatrixPM.add(equivalenteNodalValues.getStiffnessMatrixPMFromElementStep3());
 			// }
 
-			// System.out.println("Imprime o do elemento");
-			// System.out.println(finalStiffnessMatrixPM);
-
 			// add Area Equivalent Node Values
 			if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT)) {
 				ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE_RESTRAINT);
