@@ -69,43 +69,40 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 public class DiscontinuityByGfem {
 
   /** The label of this Discontinuity. */
-  private String label;
+  protected String label;
 
   /** The first point of this discontinuity. */
-  private IPoint3d firstPoint;
+  protected IPoint3d firstPoint;
 
   /** The last point of this discontinuity. */
-  private IPoint3d lastPoint;
+  protected IPoint3d lastPoint;
 
   /** The element that contains the first point of this discontinuity. */
-  private Element firstElement;
+  protected Element firstElement;
 
   /** The element that contains the last point of this discontinuity. */
-  private Element lastElement;
+  protected Element lastElement;
 
   /** The discontinuous enrichments. */
-  private DiscontinuousEnrichment enrichment = new DiscontinuousEnrichment();
+  protected DiscontinuousEnrichment enrichment = new DiscontinuousEnrichment();
+  protected StableDiscontinuousEnrichment enrichment2 = new StableDiscontinuousEnrichment();
 
 
   /** The Model. */
-  private Model model;
+  protected Model model;
 
   /** Model's Elements list. */
-  private ArrayList<Element> elements;
+  protected ArrayList<Element> elements;
 
   /** List of elements that interact with this discontinuity. */
-  private ArrayList<Element> elemDiscontinuity = new ArrayList<Element>();
+  protected ArrayList<Element> elemDiscontinuity = new ArrayList<Element>();
 
   /** List of enriched nodes to represent this discontinuity. */
-  private ArrayList<Node> enrichedNodes = new ArrayList<Node>();
+  protected ArrayList<Node> enrichedNodes = new ArrayList<Node>();
 
   /** The discrete constitutive model. **/
-  private CrackingConstModel discreteConstitutiveModel = new CohesiveCrackConstModel();
+  protected CrackingConstModel discreteConstitutiveModel = new CohesiveCrackConstModel();
 
-  /** The string that distinguishes the approaches used in GFEM when a notch is built**/
-  
-  private String approach; 
-  
   /* The keys */
 
   /** The first point of discontinuity in the element. */
@@ -121,30 +118,6 @@ public class DiscontinuityByGfem {
 
   }
 
-  /**
-   * The constructor of a "linear" Discontinuity (Suitable to represent a
-   * notch under the approaches of Stable GFEM and Standard GFEM).
-   * 
-   * @param firstPoint The first point of this linear Discontinuity (notch).
-   * @param lastPoint The last point of this linear Discontinuity (notch).
-   * @param label Discontinuity's label.
-   * @param model The Model.
-   * @param approach The String that distinguishes the approach of GFEM used. 
-   */
-  public DiscontinuityByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model, String approach) {
-    this.firstPoint = firstPoint;
-    this.lastPoint = lastPoint;
-    this.label = label;
-    this.model = model;
-    this.elements = model.getElementsList();
-    this.approach = approach;
-    this.enrichment.setLabel(label);
-    this.enrichment.setDiscontinuity(this);
-
-
-    this.buildNotch();
-  }
-  
   /**
    * The constructor of a "linear" Discontinuity (Suitable to represent a
    * notch).
@@ -166,13 +139,12 @@ public class DiscontinuityByGfem {
 
     this.buildNotch();
   }
-
-
+  
   /**
    * Build a notch through the representation of a "linear" Discontinuity by the
    * nodal enrichment with discontinuous function.
    */
-  private void buildNotch() {
+  protected void buildNotch() {
     boolean onlyOneElement = false;
     IPoint3d pIni;
     IPoint3d pFin;
@@ -703,7 +675,7 @@ public class DiscontinuityByGfem {
    * @param element An any element that is crossed by this discontinuity
    *          (Identified by nucleation phenomenon).
    */
-  private void buildCrack(Element element) {
+  protected void buildCrack(Element element) {
     ArrayList<ElementLine> elementEdges = element.getShape().getLines(element.getIncidence());
     Element currentElement;
     ArrayList<ElementLine> currentElementEdges;
@@ -1411,7 +1383,7 @@ public class DiscontinuityByGfem {
    * @param element The element that will take into account the cohesion in the
    *          segment of the crack that it contains.
    */
-  private void setsCohesion(Element element) {
+  protected void setsCohesion(Element element) {
     int nPoints = element.getShape().getLineShape().getNumberOfNodes();
 
     IPoint3d pIni = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
@@ -1567,7 +1539,7 @@ public class DiscontinuityByGfem {
    *          discontinuity through GFEM.
    */
   @SuppressWarnings("unchecked")
-  private void enrichingNodes(ArrayList<Node> nodesToBeEnriched) {
+  protected void enrichingNodes(ArrayList<Node> nodesToBeEnriched) {
     ArrayList<String> dOFLabels = elements.get(0).getAnalysisModel().getDOFLabels().getPointValue();
    
     for (int i = 0; i < nodesToBeEnriched.size(); i++) {
@@ -1728,7 +1700,7 @@ public class DiscontinuityByGfem {
    * @return The (IPoint3d) direction vector of the initial segment of this
    *         discontinuity.
    */
-  private IPoint3d getInitialSegmentDirectionByNonLocalPrincipalStrain(Element initialElement, IPoint3d centroid) {
+  protected IPoint3d getInitialSegmentDirectionByNonLocalPrincipalStrain(Element initialElement, IPoint3d centroid) {
     ArrayList<ElementLine> initialElementEdges = initialElement.getShape().getLines(initialElement.getIncidence());
 
     IMatrix coordsVertices = new IMatrix(initialElementEdges.size() + 1, 2);
@@ -1810,7 +1782,7 @@ public class DiscontinuityByGfem {
    * @return The (IPoint3d) direction vector of the segment of this
    *         discontinuity in the current element.
    */
-  private IPoint3d getDiscontinuityDirectionByNonLocalPrincipalStrain(Element currentElement, IPoint3d previousPoint,
+  protected IPoint3d getDiscontinuityDirectionByNonLocalPrincipalStrain(Element currentElement, IPoint3d previousPoint,
       IPoint3d tip) {
     ArrayList<ElementLine> currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
 
@@ -1939,7 +1911,7 @@ public class DiscontinuityByGfem {
    * @return The (IMatrix) nonlocal stress, referred to the global system, at
    *         the provided point.
    */
-  private IMatrix getNonLocalStress(Element element, IVector coords) {
+  protected IMatrix getNonLocalStress(Element element, IVector coords) {
     IPoint3d point = new IPoint3d(coords.toDoubleArray());
 
     ArrayList<ElementLine> elementEdges = element.getShape().getLines(element.getIncidence());
@@ -2090,14 +2062,14 @@ public class DiscontinuityByGfem {
    * @return the stable enrichment
    */
   public StableDiscontinuousEnrichment getStableEnrichment() {
-    return null;
+    return this.enrichment2;
   }
 
   /**
    * @param enrichment the table enrichment to set
    */
   public void setStableEnrichment(StableDiscontinuousEnrichment enrichment) {
-
+    this.enrichment2 = enrichment;
   }
 
   /**
@@ -2141,22 +2113,10 @@ public class DiscontinuityByGfem {
   public void setEnrichedNodes(ArrayList<Node> enrichedNodes) {
     this.enrichedNodes = enrichedNodes;
   }
-  
-  /**
-   * @return GFEM's approach
-   */
 
-  public String getApproach() {
-    return approach;
-  }
-  
-  /**
-   * @param approach GFEM's approach used to built the discontinuity
-   */
 
-  public void setApproach(String approach) {
-    this.approach = approach;
-  }
+  
+
   
 
 }
