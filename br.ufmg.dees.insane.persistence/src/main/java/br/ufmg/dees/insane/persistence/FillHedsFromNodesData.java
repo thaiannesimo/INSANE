@@ -59,8 +59,9 @@ public class FillHedsFromNodesData {
    * @param verticesMap auxiliary map.
    * @throws Exception The exception.
    */
-  public static void fillNodesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap, OMElement modelElement, String ns) throws Exception {
-    if (!heModel.getId().equals("BemModel")) {
+  public static void fillNodesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap,
+      OMElement modelElement, String ns) throws Exception {
+    if (!heModel.getId().equals("BemModel") && !heModel.getId().equals("NonLocalBemModel")) {
       // Read "<NodesList ...>"
       OMElement nodesListElement = modelElement.getFirstChildWithName(new QName(ns, "NodeList"));
       fillFemNodesListFromFile(heModel, verticesMap, nodesListElement, ns);

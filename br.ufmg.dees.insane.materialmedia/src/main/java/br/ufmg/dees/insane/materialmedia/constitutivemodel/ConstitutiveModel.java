@@ -91,6 +91,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFIC
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_LemaitreChaboche;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_Mazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_MazarsLemaitre;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_Oliver;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_SIDamageMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_SimoJu;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFOCM_NonLocal_SODamageDeBorst_Filter;
@@ -600,6 +601,12 @@ public abstract class ConstitutiveModel {
       cm = new UCMSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_SimoJu");
       SLFICM_NonLocal_SimoJu filter = new SLFICM_NonLocal_SimoJu();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_NonLocal_Oliver")) {
+      cm = new UCMSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_Oliver");
+      SLFICMOliver filter = new SLFICM_NonLocal_Oliver();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFGICM_MixedDeviatoricVolumetricMicroPolarMazars")) {

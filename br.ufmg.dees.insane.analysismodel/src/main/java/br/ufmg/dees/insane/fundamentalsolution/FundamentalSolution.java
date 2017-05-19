@@ -109,12 +109,13 @@ public abstract class FundamentalSolution {
   }
 
   /**
-   * Returns the requested material constant.
+   * Returns the requested constant.
    * 
    * @param matValues A map containing the material properties values.
+   * @param le A double (element length).
    * @return The double containing the requested material constant.
    */
-  public double getAnalyticalIntegrationMaterialConstant(HashMap<String, Double> matValues) {
+  public double getAnalyticalIntegrationConstant(HashMap<String, Double> matValues, double le) {
     throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
   }
 

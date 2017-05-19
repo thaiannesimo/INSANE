@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.analysismodel.BemAnalysisModel;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapter;
-import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterMukherjee;
+import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterStandard;
 import br.ufmg.dees.insane.fundamentalsolution.FundamentalSolution;
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -182,7 +182,7 @@ public class BemImplicit extends BemAssembler {
 
   /** The standard BemImplicit constructor. */
   public BemImplicit() {
-    iAdapter = new BemImplicitAdapterMukherjee();
+    iAdapter =  new BemImplicitAdapterStandard();
   }
 
   /**
@@ -533,7 +533,7 @@ public class BemImplicit extends BemAssembler {
     model.setBoundarySolutionOnNodes(this.evaluateSolutionVector(mNx, getXp().scale2(f1)));
     model.setInternalDisplacementSolutionOnNodes(this.evaluateSolutionVector(mNui, getXp().scale2(f1)));
 
-    model.evaluateThirdBIEUsingElasticRelationship(BemProblemDriver.INTERNAL_VARIABLE);
+    model.evaluateThirdBieUsingElasticRelationship(BemProblemDriver.INTERNAL_VARIABLE);
 
   }
 
@@ -779,7 +779,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   @Override
-  public IVector getFp() {
+  public IVector getFp() throws Exception {
 
     BemProblemDriver pd = ((BemProblemDriver) getModel().getProblemDriver());
 
@@ -1120,8 +1120,32 @@ public class BemImplicit extends BemAssembler {
     setmMs(mMs);
     endSecondTimer();
 
-    startSecondTimer("Evaluating [mEeoinv] matrix... ");
-    IMatrix mMsinv = mMs.inverse();
+    startSecondTimer("Evaluating [mMsinv] matrix... ");
+    IMatrix mMsinv = new IMatrix(mMs.getNumRow(), mMs.getNumCol());
+    int[] nullRows = mMs.searchForNullRows();
+    int[] nullCols = mMs.searchForNullCols();
+    //double det = mMs.determinantLU();
+    //print("\n\n Determinant of [mMs] = " + det);
+    if (nullRows.length != 0 || nullCols.length != 0) {
+      double det = mMs.determinantLu();
+      print("\n\n ***** MATRIX [mMs] IS SINGULAR ***** \n\n"
+          + "       Its inverse was setted as identity (det = " + det + ").\n" 
+          + "       Displacement results should not be considered. \n\n");
+      print("       Null rows:\n"
+          + "       ");
+      for (int i = 0; i < nullRows.length; i++) {
+        print(nullRows[i] + " ");
+      }
+      print("\n       Null columns:\n"
+          + "       ");
+      for (int i = 0; i < nullCols.length; i++) {
+        print(nullCols[i] + " ");
+      }
+      print("\n\n");
+      mMsinv.setIdentity();
+    } else {
+      mMsinv.set(mMs.inverse());
+    }
     endSecondTimer();
 
     mMxmMsinv = new IMatrix(mMx);
@@ -1202,32 +1226,29 @@ public class BemImplicit extends BemAssembler {
 
   }
 
-  /**
-   * Assemble the matrix system of the first BIE for the boundary nodes.
+  /** Assemble the matrix system of the first BIE for the boundary nodes.
    * @param matrices A map with the system matrices.
    * @param ccp Current collocation point.
    * @param element Current integration element.
    * @param ccpElements A list with all the boundary elements which share ccp.
-   * @param coefficients A matrix which holds the coefficients with the collocation point at cp.
-   */
-  public void assembleFirstBie(HashMap<String, IMatrix> matrices, BemNode ccp, BemElement element, ArrayList<BemElement> ccpElements, HashMap<String, IMatrix> coefficients) {
+   * @param coefficients A matrix which holds the coefficients with the collocation point at cp. */
+  public void assembleFirstBie(HashMap<String, IMatrix> matrices, BemNode ccp, BemElement element, 
+      ArrayList<BemElement> ccpElements, HashMap<String, IMatrix> coefficients) {
 
     if (!ccp.isInternal()) {
       getFirstBieFormulation(ccp).contributionForDiagonalTerms((BemModel) getModel(), matrices.get(mAdisp), matrices.get(mBdisp), ccp, element, coefficients);
-      assembleBieClassicTerms(BemElement.FIRST_BIE, Node.EQUATIONS, matrices.get(mAdisp), matrices.get(mBdisp), matrices.get(mQdisp), ccp, element, ccpElements, coefficients, 1.0);
+      assembleBieClassicTerms(BemElement.FIRST_BIE, Node.EQUATIONS, matrices.get(mAdisp),matrices.get(mBdisp), matrices.get(mQdisp), ccp, element, ccpElements, coefficients, 1.0);
     } else {
       getFirstBieFormulation(ccp).contributionForDiagonalTerms((BemModel) getModel(), matrices.get(mAidisp), matrices.get(mBidisp), ccp, element, coefficients);
-      assembleBieClassicTerms(BemElement.FIRST_BIE, Node.EQUATIONS, matrices.get(mAidisp), matrices.get(mBidisp), matrices.get(mQidisp), ccp, element, ccpElements, coefficients, -1.0);
+      assembleBieClassicTerms(BemElement.FIRST_BIE, Node.EQUATIONS, matrices.get(mAidisp),matrices.get(mBidisp), matrices.get(mQidisp), ccp, element, ccpElements, coefficients, -1.0);
     }
 
   }
 
-  /**
-   * Adds the contribution of the free terms of the first BIE.
+  /** Adds the contribution of the free terms of the first BIE.
    * @param matrices A map with the system matrices.
    * @param ccp A BemNode.
-   * @param ccpElements An ArrayList with BemElements.
-   */
+   * @param ccpElements An ArrayList with BemElements. */
   public void assembleFirstBieFreeTerms(HashMap<String, IMatrix> matrices, BemNode ccp, ArrayList<BemElement> ccpElements) {
 
     if (!ccp.isInternal()) {
@@ -1844,12 +1865,13 @@ public class BemImplicit extends BemAssembler {
     BemModel model = ((BemModel) getModel());
     BemProblemDriver pd = ((BemProblemDriver) getModel().getProblemDriver());
 
-    if (pd.getSecondBieKey() != BemProblemDriver.NONE && pd.getSecondBIEBoundaryFormulationKey() == BemProblemDriver.NONE) {
-      model.extrapolateToBoundaryNodesSecondAndThirdBIE();
+    if (pd.getSecondBieKey() != BemProblemDriver.NONE 
+        && pd.getSecondBIEBoundaryFormulationKey() == BemProblemDriver.NONE) {
+      model.extrapolateToBoundaryNodesSecondAndThirdBie();
     }
 
     if (model.getGeometricNodesList().size() != 0) {
-      model.extrapolateToGeometricNodesSecondAndThirdBIE();
+      model.extrapolateToGeometricNodesSecondAndThirdBie();
       model.extrapolateToGeometricNodesStateVariables();
     }
 
@@ -1869,10 +1891,9 @@ public class BemImplicit extends BemAssembler {
 
     boolean updated = false;
 
-    // ArrayList<BemElement> newbes = CellActivatorCriteria.check(model);
-    if (model.getCellGC() != null) {
+    if (model.getCellGenCrit() != null) {
 
-      ArrayList<BemElement> newbes = model.getCellGC().check(model);
+      ArrayList<BemElement> newbes = model.getCellGenCrit().check(model);
 
       if (newbes.size() != 0) {
         ((BemModel) getModel()).activateGivenInternalElements(newbes);
@@ -2254,6 +2275,32 @@ public class BemImplicit extends BemAssembler {
     mMsLocal.followedByBottom(msR);
     msCLocal.followedByBottom(msRc);
     mMsLocal.followedByAtRight(msCLocal);
+   
+    IMatrix mMsinv = new IMatrix(mMsLocal.getNumRow(), mMsLocal.getNumCol());
+    int[] nullRows = mMs.searchForNullRows();
+    int[] nullCols = mMs.searchForNullCols();
+    //double det = mMs.determinantLU();
+    //print("\n\n Determinant of [mMs] = " + det);
+    if (nullRows.length != 0 || nullCols.length != 0) {
+      double det = mMs.determinantLu();
+      print("\n\n ***** MATRIX [mMs] IS SINGULAR ***** \n\n"
+          + "       Its inverse was setted as identity (det = " + det + ").\n" 
+          + "       Displacement results should not be considered. \n\n");
+      print("       Null rows:\n"
+          + "       ");
+      for (int i = 0; i < nullRows.length; i++) {
+        print(nullRows[i] + " ");
+      }
+      print("\n       Null columns:\n"
+          + "       ");
+      for (int i = 0; i < nullCols.length; i++) {
+        print(nullCols[i] + " ");
+      }
+      print("\n\n");
+      mMsinv.setIdentity();
+    } else {
+      mMsinv.set(mMsLocal.inverse());
+    }
     // --------------
     if (isStrainInitialField) {
       msR.mulInMultipleThreads(iSubCnodesOld);
@@ -2275,7 +2322,7 @@ public class BemImplicit extends BemAssembler {
     mMx.set(ai);
     mMx.mulInMultipleThreads(mQdispOld);
     // --------------
-    IMatrix mMsinv = mMsLocal.inverse();
+    //IMatrix mMsinv = mMsLocal.inverse();
     mMxmMsinv = new IMatrix(mMx);
     mMxmMsinv.followedByAtRight(mx);
     mMxmMsinv.mulInMultipleThreads(mMsinv);
