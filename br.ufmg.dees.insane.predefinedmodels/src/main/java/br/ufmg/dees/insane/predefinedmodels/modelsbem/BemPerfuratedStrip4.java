@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
 import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.CellActivatorCriteria;
-import br.ufmg.dees.insane.model.bemmodel.element.CellWithEmbeddedDiscontinuityGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCircle;
@@ -53,11 +52,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import java.util.ArrayList;
 
 /**
- * A class representing a perforated strip.
- * Ref.: Aliabadi, M. H.; The Boundary Element Method - vol. 2
- *         Applications in Solids and Structures;
- *         John Wiley and Sons, 2002.
- *         Chapter 6 - page 254.
+ * A class representing a perforated strip. Ref.: Aliabadi, M. H.; The Boundary
+ * Element Method - vol. 2 Applications in Solids and Structures; John Wiley and
+ * Sons, 2002. Chapter 6 - page 254.
  */
 public class BemPerfuratedStrip4 extends BemModelInstance {
 
@@ -71,7 +68,7 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
   private static double q = 0.47 * 243.0;
 
   private static double[] matVonParams0 = new double[] { 243.0, +0.032 * dE };
-  
+
   private static double[] matMazParams0 = new double[] { 0.00011, 0.99, 1500.0 };
 
   private static Double[] dispCtrlParameters = new Double[] { 5., 2., 0.051 };
@@ -85,11 +82,10 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
   public void setModelIdentification(BemModel model) {
 
     model.setLabel(
-        model.getLabel() + "_" + "b" + halfbase.intValue() + "h" 
-            + halfheight.intValue() + "r" + radius.intValue());
+        model.getLabel() + "_" + "b" + halfbase.intValue() + "h" + halfheight.intValue() + "r" + radius.intValue());
 
-    setFactorLessCode("" + numberElementsSemiCircle + numberElementsBase 
-         + numberElementsHalfHeightRight + numberElementsHalfHeightLeft);
+    setFactorLessCode("" + numberElementsSemiCircle + numberElementsBase + numberElementsHalfHeightRight
+        + numberElementsHalfHeightLeft);
 
   }
 
@@ -126,10 +122,10 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
+      Integer discretizationFactor) {
 
-    if (halfheight > halfbase && numberElementsSemiCircle >= 2 
-        && numberElementsSemiCircle % 2 == 0) {
+    if (halfheight > halfbase && numberElementsSemiCircle >= 2 && numberElementsSemiCircle % 2 == 0) {
 
       IPoint3d center = new IPoint3d(0.0, 0.0);
 
@@ -156,27 +152,19 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
 
       ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
-      GeometryEdge eab = new GeometryLine("eab", Mesh.BPV_FT, ca, cb, 
-          numberElementsBase, Shapes.LINEAR);
-      GeometryEdge ebc = new GeometryLine("ebc", Mesh.BPV_FF, cb, cc, 
+      GeometryEdge eab = new GeometryLine("eab", Mesh.BPV_FT, ca, cb, numberElementsBase, Shapes.LINEAR);
+      GeometryEdge ebc = new GeometryLine("ebc", Mesh.BPV_FF, cb, cc, numberElementsSemiCircle / 2, Shapes.LINEAR);
+      GeometryEdge ecd = new GeometryLine("ecd", Mesh.BPV_FF, cc, cd, numberElementsHalfHeightRight, Shapes.LINEAR);
+      GeometryEdge ede = new GeometryLine("ede", Mesh.BPV_FF, cd, ce, numberElementsSemiCircle / 2, Shapes.LINEAR);
+      GeometryEdge eef = new GeometryLine("eef", Mesh.BPV_TF, ce, cf, numberElementsHalfHeightLeft, Shapes.LINEAR);
+      GeometryEdge efg = new GeometryLine("efg", Mesh.BPV_TF, cf, cg, numberElementsBase, Shapes.LINEAR);
+      GeometryEdge egh = new GeometryCircle("egh", Mesh.BPV_FF, cg, ch, radius, center, Math.PI / 2.0, Math.PI / 4.0,
           numberElementsSemiCircle / 2, Shapes.LINEAR);
-      GeometryEdge ecd = new GeometryLine("ecd", Mesh.BPV_FF, cc, cd, 
-          numberElementsHalfHeightRight, Shapes.LINEAR);
-      GeometryEdge ede = new GeometryLine("ede", Mesh.BPV_FF, cd, ce, 
+      GeometryEdge eha = new GeometryCircle("eha", Mesh.BPV_FF, ch, ca, radius, center, Math.PI / 4.0, 0.0,
           numberElementsSemiCircle / 2, Shapes.LINEAR);
-      GeometryEdge eef = new GeometryLine("eef", Mesh.BPV_TF, ce, cf, 
-          numberElementsHalfHeightLeft, Shapes.LINEAR);
-      GeometryEdge efg = new GeometryLine("efg", Mesh.BPV_TF, cf, cg, 
-          numberElementsBase, Shapes.LINEAR);
-      GeometryEdge egh = new GeometryCircle("egh", Mesh.BPV_FF, cg, ch, radius, center, 
-          Math.PI / 2.0, Math.PI / 4.0, numberElementsSemiCircle / 2, Shapes.LINEAR);
-      GeometryEdge eha = new GeometryCircle("eha", Mesh.BPV_FF, ch, ca, radius, center, 
-          Math.PI / 4.0, 0.0, numberElementsSemiCircle / 2, Shapes.LINEAR);
 
-      GeometryEdge iecf = new GeometryLine("edgeCF", cc, cf, 
-          numberElementsSemiCircle / 2, Shapes.LINEAR);
-      GeometryEdge iech = new GeometryLine("ech", cc, ch, 
-          numberElementsBase, Shapes.LINEAR);
+      GeometryEdge iecf = new GeometryLine("edgeCF", cc, cf, numberElementsSemiCircle / 2, Shapes.LINEAR);
+      GeometryEdge iech = new GeometryLine("ech", cc, ch, numberElementsBase, Shapes.LINEAR);
 
       edgesGeometryI.add(eab);
       edgesGeometryI.add(ebc);
@@ -192,19 +180,16 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
 
       ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
-      GeometrySurface internalFacehabc = new GeometrySurface("surfhabc", 
-          eha, eab, ebc, iech, +1, +1, +1, +1);
-      GeometrySurface internalFacecdef = new GeometrySurface("surfcdef", 
-          ecd, ede, eef, iecf, +1, +1, +1, -1);
-      GeometrySurface internalFacecfgh = new GeometrySurface("surfcfgh", 
-          iecf, efg, egh, iech, +1, +1, +1, -1);
+      GeometrySurface internalFacehabc = new GeometrySurface("surfhabc", eha, eab, ebc, iech, +1, +1, +1, +1);
+      GeometrySurface internalFacecdef = new GeometrySurface("surfcdef", ecd, ede, eef, iecf, +1, +1, +1, -1);
+      GeometrySurface internalFacecfgh = new GeometrySurface("surfcfgh", iecf, efg, egh, iech, +1, +1, +1, -1);
 
       surfacesGeometryI.add(internalFacehabc);
       surfacesGeometryI.add(internalFacecdef);
       surfacesGeometryI.add(internalFacecfgh);
 
-      BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, 
-          cornersGeometryI, edgesGeometryI, surfacesGeometryI);
+      BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI,
+          surfacesGeometryI);
 
       // ------------------------------------
 
@@ -223,8 +208,7 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
     // ------------------------------------
 
     double[] dload1 = new double[] { 0.0, q };
-    BemLoadings.applyConstantLoad(dload1, 
-        Geometry.getGeometryEdge("ede", boundaryGeometry), model);
+    BemLoadings.applyConstantLoad(dload1, Geometry.getGeometryEdge("ede", boundaryGeometry), model);
 
     // ------------------------------------
 
@@ -241,8 +225,7 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
 
     internalNodesGeometricElements.add(new GeometryLine("P", rad, sec));
 
-    StrayNodes.meshGeometricElementsForInternalControlPoints(
-        3, 10, model, internalNodesGeometricElements);
+    StrayNodes.meshGeometricElementsForInternalControlPoints(3, 10, model, internalNodesGeometricElements);
 
   }
 
@@ -250,8 +233,7 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
   public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
     if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
-      IterativeStrategySelector
-        .setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
+      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
       return true;
     }
 
@@ -277,7 +259,8 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
    * @param pmatvonParameters A double.
    * @param pmatmazParameters A double.
    */
-  public static void setModelMaterialParameters(double pdE, double pdNu, double[] pmatvonParameters, double[] pmatmazParameters) {
+  public static void setModelMaterialParameters(double pdE, double pdNu, double[] pmatvonParameters,
+      double[] pmatmazParameters) {
 
     dE = pdE;
     dNu = pdNu;
@@ -291,8 +274,7 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
    * @param phalfheight A double.
    * @param pradius A double.
    */
-  public static void setModelDimensionsParameters(double phalfbase, 
-      double phalfheight, double pradius) {
+  public static void setModelDimensionsParameters(double phalfbase, double phalfheight, double pradius) {
 
     halfbase = phalfbase;
     halfheight = phalfheight;
@@ -306,9 +288,8 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
    * @param pnumberElementsHalfHeightRight A int.
    * @param pnumberElementsHalfHeightLeft A int.
    */
-  public static void setModelDircretizationParameters(int pnumberElementsSemiCircle, 
-      int pnumberElementsBase, int pnumberElementsHalfHeightRight, 
-      int pnumberElementsHalfHeightLeft) {
+  public static void setModelDircretizationParameters(int pnumberElementsSemiCircle, int pnumberElementsBase,
+      int pnumberElementsHalfHeightRight, int pnumberElementsHalfHeightLeft) {
 
     numberElementsSemiCircle = pnumberElementsSemiCircle;
     numberElementsBase = pnumberElementsBase;

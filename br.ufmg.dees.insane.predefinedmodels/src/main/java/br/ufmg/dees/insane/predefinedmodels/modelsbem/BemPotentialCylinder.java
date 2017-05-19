@@ -44,12 +44,13 @@ import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh2D;
 import br.ufmg.dees.insane.predefinedmodels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-
 import java.util.ArrayList;
 
-/** A class to represent an infinitely long circular cylinder for potential problems.
- *  Reference: C.A.Brebbia, J.C.F.Telles, L.C.Wrobel - 
- *  Boundary Element Techniques: Theory and Applications in Engineering (page 72) */
+/**
+ * A class to represent an infinitely long circular cylinder for potential
+ * problems. Reference: C.A.Brebbia, J.C.F.Telles, L.C.Wrobel - Boundary Element
+ * Techniques: Theory and Applications in Engineering (page 72)
+ */
 
 public class BemPotentialCylinder extends BemModelInstance {
 
@@ -64,8 +65,7 @@ public class BemPotentialCylinder extends BemModelInstance {
   @Override
   public void setModelIdentification(BemModel model) {
 
-    model.setLabel(
-        model.getLabel() + "_" + "r" + radius.intValue());
+    model.setLabel(model.getLabel() + "_" + "r" + radius.intValue());
 
     setFactorLessCode("" + nunFactorlessElementsR);
 
@@ -109,17 +109,14 @@ public class BemPotentialCylinder extends BemModelInstance {
     cornersGeometryI.add(ca);
     cornersGeometryI.add(cb);
 
-
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
-    edgesGeometryI.add(new GeometryCircle("A", Mesh.BPV_T, ca, cb, 
-        radius, center, 0.0 , Math.PI, nunFactorlessElementsR, Shapes.LINEAR));
-    edgesGeometryI.add(new GeometryCircle("B", Mesh.BPV_T, cb, ca, 
-        radius, center, -1.0 * Math.PI, 0.0,
+    edgesGeometryI.add(new GeometryCircle("A", Mesh.BPV_T, ca, cb, radius, center, 0.0, Math.PI, nunFactorlessElementsR,
+        Shapes.LINEAR));
+    edgesGeometryI.add(new GeometryCircle("B", Mesh.BPV_T, cb, ca, radius, center, -1.0 * Math.PI, 0.0,
         nunFactorlessElementsR, Shapes.LINEAR));
 
-    BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, 
-        cornersGeometryI, edgesGeometryI);
+    BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI);
 
     // ------------------------------------
 
@@ -143,25 +140,24 @@ public class BemPotentialCylinder extends BemModelInstance {
 
   @Override
   public void setUpInternalPoints(BemModel model) {
-    
+
     int nodesCount = 1;
-    
+
     ArrayList<IPoint3d> internalPoints = new ArrayList<IPoint3d>();
-    
+
     internalPoints.add(new IPoint3d(radius / 2.0, 0.0));
 
-
     for (IPoint3d p : internalPoints) {
-      
+
       BemNode ip = new BemNode(p);
       ip.setLabel("IP" + nodesCount);
       ip.setInternal(true);
       ip.setDetached(true);
       model.add(ip);
       nodesCount++;
-      
+
     }
-    
+
   }
 
 }

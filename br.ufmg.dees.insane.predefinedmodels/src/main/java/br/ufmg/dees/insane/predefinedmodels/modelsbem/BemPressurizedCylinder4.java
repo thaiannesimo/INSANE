@@ -52,7 +52,10 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/** A class representing a thick cylinder, modeled as plane strain, for BEM analysis. */
+/**
+ * A class representing a thick cylinder, modeled as plane strain, for BEM
+ * analysis.
+ */
 public class BemPressurizedCylinder4 extends BemModelInstance {
 
   private static double dE = 210000.0;
@@ -67,8 +70,7 @@ public class BemPressurizedCylinder4 extends BemModelInstance {
   @Override
   public void setModelIdentification(BemModel model) {
 
-    model.setLabel(model.getLabel() + "_" + "r" + innerRadius.intValue() 
-        + "r" + outerRadius.intValue());
+    model.setLabel(model.getLabel() + "_" + "r" + innerRadius.intValue() + "r" + outerRadius.intValue());
 
     setFactorLessCode("" + nunFactorlessElementsR + nunFactorlessElementsT);
 
@@ -112,12 +114,13 @@ public class BemPressurizedCylinder4 extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
+      Integer discretizationFactor) {
 
     // ------------------------------------
 
     ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
- 
+
     GeometryCorner ca = new GeometryCorner("a", Mesh.BPV_FT, new IPoint3d(innerRadius, 0.0));
     GeometryCorner cb = new GeometryCorner("b", Mesh.BPV_FT, new IPoint3d(outerRadius, 0.0));
     GeometryCorner cc = new GeometryCorner("c", Mesh.BPV_TF, new IPoint3d(0.0, outerRadius));
@@ -129,20 +132,17 @@ public class BemPressurizedCylinder4 extends BemModelInstance {
     cornersGeometryI.add(cd);
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
-    
+
     IPoint3d center = new IPoint3d(0.0, 0.0);
 
-    edgesGeometryI.add(new GeometryLine("A", Mesh.BPV_FT, ca, cb, 
-        nunFactorlessElementsR, Shapes.LINEAR));
-    edgesGeometryI.add(new GeometryCircle("B", Mesh.BPV_FF, cb, cc, 
-        outerRadius, center, 0.0, Math.PI / 2.0, nunFactorlessElementsT, Shapes.QUADRATIC));
-    edgesGeometryI.add(new GeometryLine("C", Mesh.BPV_TF, cc, cd, 
-        nunFactorlessElementsR, Shapes.LINEAR));
-    edgesGeometryI.add(new GeometryCircle("D", Mesh.BPV_FF, cd, ca, 
-        innerRadius, center, Math.PI / 2.0, 0.0, nunFactorlessElementsT, Shapes.QUADRATIC));
+    edgesGeometryI.add(new GeometryLine("A", Mesh.BPV_FT, ca, cb, nunFactorlessElementsR, Shapes.LINEAR));
+    edgesGeometryI.add(new GeometryCircle("B", Mesh.BPV_FF, cb, cc, outerRadius, center, 0.0, Math.PI / 2.0,
+        nunFactorlessElementsT, Shapes.QUADRATIC));
+    edgesGeometryI.add(new GeometryLine("C", Mesh.BPV_TF, cc, cd, nunFactorlessElementsR, Shapes.LINEAR));
+    edgesGeometryI.add(new GeometryCircle("D", Mesh.BPV_FF, cd, ca, innerRadius, center, Math.PI / 2.0, 0.0,
+        nunFactorlessElementsT, Shapes.QUADRATIC));
 
-    BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, 
-        cornersGeometryI, edgesGeometryI);
+    BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI);
 
     // ------------------------------------
 
@@ -187,8 +187,8 @@ public class BemPressurizedCylinder4 extends BemModelInstance {
     AreaMeshingLayer finalLayer = new AreaMeshingLayer(rb.getElementsList());
     AreaMeshingLayer leftLayer = new AreaMeshingLayer(rc.getElementsList());
 
-    GeometrySurface faceA = new GeometrySurface("sA", 
-        initialLayer, rightLayer, finalLayer, leftLayer, ra.getElementType());
+    GeometrySurface faceA = new GeometrySurface("sA", initialLayer, rightLayer, finalLayer, leftLayer,
+        ra.getElementType());
 
     surfacesGeometryI.add(faceA);
 
@@ -196,23 +196,27 @@ public class BemPressurizedCylinder4 extends BemModelInstance {
 
   }
 
-//  @Override
-//  public void setUpInternalControlNodesForTests(BemModel model) {
-//
-//    ArrayList<GeometryEdge> internalNodesGeometricElements = new ArrayList<GeometryEdge>();
-//
-//    double alpha = Math.PI / 8.0;
-//    IPoint3d ri = new IPoint3d(innerRadius * Math.cos(alpha), innerRadius * Math.sin(alpha));
-//    IPoint3d rm = new IPoint3d(0.5 * (innerRadius + outerRadius) * Math.cos(alpha),
-//        0.5 * (innerRadius + outerRadius) * Math.sin(alpha));
-//    IPoint3d ro = new IPoint3d(outerRadius * Math.cos(alpha), outerRadius * Math.sin(alpha));
-//
-//    internalNodesGeometricElements.add(new GeometryLine("iI", ri, rm));
-//    internalNodesGeometricElements.add(new GeometryLine("iO", ro, rm));
-//
-//    StrayNodes.meshGeometricElementsForInternalControlPointsEvenly(10, 
-//        model, internalNodesGeometricElements);
-//
-//  }
+  // @Override
+  // public void setUpInternalControlNodesForTests(BemModel model) {
+  //
+  // ArrayList<GeometryEdge> internalNodesGeometricElements = new
+  // ArrayList<GeometryEdge>();
+  //
+  // double alpha = Math.PI / 8.0;
+  // IPoint3d ri = new IPoint3d(innerRadius * Math.cos(alpha), innerRadius *
+  // Math.sin(alpha));
+  // IPoint3d rm = new IPoint3d(0.5 * (innerRadius + outerRadius) *
+  // Math.cos(alpha),
+  // 0.5 * (innerRadius + outerRadius) * Math.sin(alpha));
+  // IPoint3d ro = new IPoint3d(outerRadius * Math.cos(alpha), outerRadius *
+  // Math.sin(alpha));
+  //
+  // internalNodesGeometricElements.add(new GeometryLine("iI", ri, rm));
+  // internalNodesGeometricElements.add(new GeometryLine("iO", ro, rm));
+  //
+  // StrayNodes.meshGeometricElementsForInternalControlPointsEvenly(10,
+  // model, internalNodesGeometricElements);
+  //
+  // }
 
 }

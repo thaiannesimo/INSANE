@@ -28,14 +28,11 @@ package br.ufmg.dees.insane.predefinedmodels.output;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
-import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialForCsda;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
@@ -66,7 +63,9 @@ import java.text.DecimalFormatSymbols;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 
-/** */
+/**
+ * CompactOutput class.
+ **/
 public class CompactOutput {
 
   private static ArrayList<String> compactOutputFilesInformation = new ArrayList<String>();
@@ -139,7 +138,7 @@ public class CompactOutput {
   public static String printDateAndExectutionTime(float seconds, boolean print) {
     String s = "";
     if (print) {
-      DecimalFormat exp = new DecimalFormat("0.000");
+      final DecimalFormat exp = new DecimalFormat("0.000");
       DateFormat dateFormat = new SimpleDateFormat("yyyy MMMMM");
       s += "\n\nDate: " + dateFormat.format(System.currentTimeMillis());
       s += "\nExecution time: ";
@@ -414,18 +413,18 @@ public class CompactOutput {
             for (Element e : model.getElementsList()) {
               for (int i = 0; i < e.getIncidence().size(); i++) {
                 if (e.getIncidence().get(i).getLabel().equals(n.getLabel())) {
-                  IMatrix mDIVars = null;
+                  IMatrix mdiVars = null;
                   k++;
                   if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
-                    mDIVars = e.getNodalPointDualInternalVariables();
+                    mdiVars = e.getNodalPointDualInternalVariables();
                   }
                   if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
-                    mDIVars = e.getExtrapolatedValues(Degeneration.DIVAR,
+                    mdiVars = e.getExtrapolatedValues(Degeneration.DIVAR,
                         e.getAnalysisModel().getNumberOfInternalVariables(), e.getDegenerations().size(), false, 0.0,
                         0.0);
                   }
-                  for (int j = 0; j < mDIVars.getNumRow(); j++) {
-                    nodeValues.addElement(j, mDIVars.getElement(j, i));
+                  for (int j = 0; j < mdiVars.getNumRow(); j++) {
+                    nodeValues.addElement(j, mdiVars.getElement(j, i));
                   }
                 }
               }
@@ -462,7 +461,10 @@ public class CompactOutput {
     }
   }
 
-  /** @param print A boolean. */
+  /**
+   * printFileOperationsInformation.
+   * @param print A boolean
+   **/
   public static void printFileOperationsInformation(boolean print) {
     if (print) {
       System.out.print("\n\n");
@@ -646,21 +648,21 @@ public class CompactOutput {
       String stateVar = "";
       String ivar = "";
       String divar = "";
-      String discontNormal = "";
-      String displJump = "";
-      String gradPhi = "";
-      
+      //String discontNormal = "";
+      //String displJump = "";
+      //String gradPhi = "";
+
       // Write displacements values:
 
       for (int i = 0; i < numberOfDoF; i++) {
         double dispComp = n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().get(i);
         stateVar += fmt.format(dispComp) + " \t";
-     }
+      }
 
       if (Solver.getMethod().equals(MethodSelector.BEM)) {
 
         BemNode bn = (BemNode) n;
-        
+
         // Write strain values:
 
         if (bn.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.IVAR)) {
@@ -684,7 +686,7 @@ public class CompactOutput {
           }
 
         }
-        
+
         // Write stress values:
 
         if (bn.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DIVAR)) {
@@ -708,7 +710,7 @@ public class CompactOutput {
           }
 
         }
-        
+
       }
 
       try {
@@ -874,16 +876,13 @@ public class CompactOutput {
    * @param currentStep An integer.
    * @param loadFactorTotal A double.
    */
-  @SuppressWarnings("unused")
   private static void writeTempFile(Model model, String path, int currentStep, double loadFactorTotal) {
 
     double tol = 0.000001;
 
     double b = 60.0;
     double t = 10.0;
-    
-    double displParam = 0.2;
-    
+
     int numClampedElem = 0;
 
     DecimalFormat fmt = new DecimalFormat("0.0000000000E00");
@@ -899,49 +898,51 @@ public class CompactOutput {
     for (int i = 0; i < model.getElementsList().size(); i++) {
 
       BemElement be = (BemElement) model.getElementsList().get(i);
-      
+
       if (be.isActive() && !be.isInternal()) {
-        
+
         int clampedElemNodes = 0;
-        
+
         for (int j = 0; j < be.getIncidence().size(); j++) {
-          
+
           if (be.getIncidence().get(j).getNode().getPoint().getY() < 0.0 + tol
-              && be.getIncidence().get(j).getNode().getPoint().getX() > 0.0 + tol 
+              && be.getIncidence().get(j).getNode().getPoint().getX() > 0.0 + tol
               && be.getIncidence().get(j).getNode().getPoint().getX() < b - tol) {
             clampedElemNodes++;
           }
-          
+
         }
-        
+
         if (clampedElemNodes == be.getIncidence().size()) {
-          
+
           numClampedElem++;
-          
+
           for (int j = 0; j < be.getIncidence().size(); j++) {
-            for (int k = 0; k < reaction.length; k++ ) {
-              
+            for (int k = 0; k < reaction.length; k++) {
+
               if (be.getIncidence().get(j).getElementNodeValues().containsKey(ElementNode.DUAL_VARIABLE)) {
                 reaction[k] += (-1.0 / be.getIncidence().size()) * b * t * be.getIncidence().get(j)
                     .getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue().get(k) / 1000.0;
               }
-              
-            }          
+
+            }
           }
-          
-        }      
-        
+
+        }
+
       }
 
     }
-    
+
     for (int i = 0; i < reaction.length; i++) {
 
       reaction[i] = reaction[i] / numClampedElem;
       r += fmt.format(reaction[i]);
       r += " \t";
-      
+
     }
+    
+    double displParam = 0.2;
 
     disp += fmt.format(loadFactorTotal * displParam);
     disp += " \t";
