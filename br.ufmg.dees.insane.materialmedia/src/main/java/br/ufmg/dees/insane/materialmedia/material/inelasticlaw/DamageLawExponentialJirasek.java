@@ -30,13 +30,10 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing an Exponential Damage law. See article: "Non-local
- * damage mechanics with application to concrete" by Milan Jirasek (2004) in
- * RFGC 8/2004. Failure, Degradation and Instabilities, pages 683 to 707
- * 
+ * A class representing an Exponential Damage law. See article: "Non-local damage mechanics with application to
+ * concrete" by Milan Jirasek (2004) in RFGC 8/2004. Failure, Degradation and Instabilities, pages 683 to 707
  * @author Samuel Silva Penna
  * @since 11/11/2015
- * 
  */
 public class DamageLawExponentialJirasek extends InelasticLaw implements Serializable {
 
@@ -54,7 +51,6 @@ public class DamageLawExponentialJirasek extends InelasticLaw implements Seriali
 
   /**
    * Constructs a DamageLaw Exponential.
-   * 
    * @param parameters The parameters of the Inelastic Law
    */
   public DamageLawExponentialJirasek(HashMap<String, Double> parameters) {
@@ -67,7 +63,6 @@ public class DamageLawExponentialJirasek extends InelasticLaw implements Seriali
 
   /**
    * Return the list of parameters default.
-   * 
    * @return the list of parameters default.
    */
   public static final HashMap<String, Double> getParametersDefault() {
@@ -80,7 +75,6 @@ public class DamageLawExponentialJirasek extends InelasticLaw implements Seriali
 
   /**
    * Constructs a DamageLaw Exponential.
-   * 
    * @param kappa the kappa to set
    * @param kappaF the kappaF to set
    */
@@ -123,8 +117,7 @@ public class DamageLawExponentialJirasek extends InelasticLaw implements Seriali
         dw = 0.0;
       }
       if (eps > kappa) {
-        dw = (-kappa / (eps * eps)) * Math.exp(-(eps - kappa) / (kappaF - kappa))
-            + (kappa / (kappaF - kappa)) * -(kappa / (kappaF - kappa)) * Math.exp(-(eps - kappa) / (kappaF - kappa));
+        dw = (-kappa / (eps * eps)) * Math.exp(-(eps - kappa) / (kappaF - kappa)) + (kappa / (kappaF - kappa)) * -(kappa / (kappaF - kappa)) * Math.exp(-(eps - kappa) / (kappaF - kappa));
       }
     }
     if (eps < 0.0) {
@@ -141,7 +134,6 @@ public class DamageLawExponentialJirasek extends InelasticLaw implements Seriali
 
   /**
    * Return the double.
-   * 
    * @return the kappa the double.
    */
   public double getKappa() {
@@ -150,7 +142,6 @@ public class DamageLawExponentialJirasek extends InelasticLaw implements Seriali
 
   /**
    * Set the double to kappa.
-   * 
    * @param kappa the kappa to set
    */
   public void setKappa(double kappa) {
@@ -158,6 +149,7 @@ public class DamageLawExponentialJirasek extends InelasticLaw implements Seriali
   }
 
   /**
+   * Returns kappaF.
    * @return kappaF
    */
   public double getKappaF() {
@@ -165,9 +157,11 @@ public class DamageLawExponentialJirasek extends InelasticLaw implements Seriali
   }
 
   /**
+   * Sets kappaF.
    * @param kappaF kappaF
    */
   public void setKappaF(double kappaF) {
     this.kappaF = kappaF;
   }
+
 }

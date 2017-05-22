@@ -30,35 +30,32 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
+ * XfemPrescribedDegeneration.
  * @author Kelson Wolff
- *
  */
-public class XFEMPrescribedDegeneration extends PrescribedDegeneration {
+public class XfemPrescribedDegeneration extends PrescribedDegeneration {
 
   private static final long serialVersionUID = 1L;
 
   /**
-   * The position of this Degeneration with regard to crack segment. If position
-   * = 1 this Degeneration is ABOVE crack. If position = -1 this Degeneration is
-   * BELOW crack. If position = 0 this Degeneration is ON crack.
+   * The position of this Degeneration with regard to crack segment. If position = 1 this Degeneration is ABOVE crack.
+   * If position = -1 this Degeneration is BELOW crack. If position = 0 this Degeneration is ON crack.
    */
   private int position;
   private boolean isPickedForCrackDirectionComputation;
 
   /**
-   * 
+   * Constructor.
    */
-  public XFEMPrescribedDegeneration() {
+  public XfemPrescribedDegeneration() {
     // TODO Auto-generated constructor stub
     this.position = 2;
     this.isPickedForCrackDirectionComputation = false;
   }
 
   /**
-   * Gets the position of this Degeneration with regard to crack segment. If
-   * position = 1 this Degeneration is ABOVE crack. If position = -1 this
-   * Degeneration is BELOW crack. If position = 0 this Degeneration is ON crack.
-   * 
+   * Gets the position of this Degeneration with regard to crack segment. If position = 1 this Degeneration is ABOVE
+   * crack. If position = -1 this Degeneration is BELOW crack. If position = 0 this Degeneration is ON crack.
    * @return the position
    */
   public int getPosition() {
@@ -66,10 +63,8 @@ public class XFEMPrescribedDegeneration extends PrescribedDegeneration {
   }
 
   /**
-   * Sets the position of this Degeneration with regard to crack segment. If
-   * position = 1 this Degeneration is ABOVE crack. If position = -1 this
-   * Degeneration is BELOW crack. If position = 0 this Degeneration is ON crack.
-   * 
+   * Sets the position of this Degeneration with regard to crack segment. If position = 1 this Degeneration is ABOVE
+   * crack. If position = -1 this Degeneration is BELOW crack. If position = 0 this Degeneration is ON crack.
    * @param position the position to set
    */
   public void setPosition(int position) {
@@ -92,15 +87,12 @@ public class XFEMPrescribedDegeneration extends PrescribedDegeneration {
 
   /*
    * (non-Javadoc)
-   * 
-   * @see
-   * br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration#clone
-   * ()
+   * @see br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration#clone ()
    */
   @Override
   public Object clone() throws CloneNotSupportedException {
     // TODO Auto-generated method stub
-    XFEMPrescribedDegeneration pdg = new XFEMPrescribedDegeneration();
+    XfemPrescribedDegeneration pdg = new XfemPrescribedDegeneration();
     pdg.setLabel(this.getLabel());
     pdg.setOriginalLabel(this.getOriginalLabel());
     pdg.setRepresentation(this.getRepresentation());
@@ -120,17 +112,14 @@ public class XFEMPrescribedDegeneration extends PrescribedDegeneration {
 
   /*
    * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration#
-   * mountC()
+   * @see br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration# mountC()
    */
   @Override
   public IMatrix mountC() throws Exception {
     // TODO Auto-generated method stub
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
-    return am.modifyDualInternalVariablesOperator(
-        repr.getCm().mountC(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
+    return am.modifyDualInternalVariablesOperator(repr.getCm().mountC(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
   }
 
 }

@@ -35,12 +35,11 @@ import java.util.HashMap;
 
 /**
  * This class represents the Mazars's Equivalent Strain.
- * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 18/08/2012
  * @version 15/09/2013, last modified September 2013.
  */
-public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializable {
+public class MazarsVdEquivStrain extends VdSplitEqvStrain implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -48,10 +47,9 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
   private final double zero = 1.0e-10;
 
   /**
-   * Constructs one null MazarsEquivalentStrain for Constitutive Model based in
-   * Equivalent Strains.
+   * Constructs one null MazarsEquivalentStrain for Constitutive Model based in Equivalent Strains.
    */
-  public MazarsVDEquivStrain() {
+  public MazarsVdEquivStrain() {
   }
 
   @Override
@@ -109,4 +107,5 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
     }
     return aux2;
   }
+
 }

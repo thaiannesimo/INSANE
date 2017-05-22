@@ -37,20 +37,18 @@ import java.util.HashMap;
 
 /**
  * This class represents the Thermodynamic Equivalent Strain.
- * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 18/08/2012
  * @version 15/09/2013, last modified September 2013.
  */
-public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Serializable {
+public class ThermodynamicVdEquivStrain extends VdSplitEqvStrain implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /**
-   * Constructs one null ThermodynamicEquivalentStrain for Constitutive Model
-   * based in Equivalent Strains.
+   * Constructs one null ThermodynamicEquivalentStrain for Constitutive Model based in Equivalent Strains.
    */
-  public ThermodynamicVDEquivStrain() {
+  public ThermodynamicVdEquivStrain() {
   }
 
   @Override
@@ -58,17 +56,17 @@ public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Seri
     double e = mat.getMaterialValues(Material.ELASTICITY);
     double v = mat.getMaterialValues(Material.POISSON);
     AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
-    double kMIC = analysisModel.getLamesFirstParameter(e, v);
-    double gMIC = analysisModel.getLamesSecondParameter(e, v);
+    double kMic = analysisModel.getLamesFirstParameter(e, v);
+    double gMic = analysisModel.getLamesSecondParameter(e, v);
 
     double eV = splitStrain.getElement(0);
-    double aux0 = (1.5 * kMIC * eV * eV);
+    double aux0 = (1.5 * kMic * eV * eV);
     Tensor eD = new Tensor(1);
     eD.setValue(1, splitStrain.getElement(1));
     eD.setValue(2, splitStrain.getElement(2));
     eD.setValue(3, splitStrain.getElement(3));
     double tEd = (eD.idoti(eD)).getValue();
-    double aux1 = (3.0 * gMIC * tEd);
+    double aux1 = (3.0 * gMic * tEd);
     double aux2 = (aux0 + aux1);
     return aux2;
   }
@@ -78,10 +76,10 @@ public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Seri
     double e = mat.getMaterialValues(Material.ELASTICITY);
     double v = mat.getMaterialValues(Material.POISSON);
     AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
-    double kMIC = analysisModel.getLamesFirstParameter(e, v);
+    double kMic = analysisModel.getLamesFirstParameter(e, v);
 
     double eV = splitStrain.getElement(0);
-    double aux0 = (3.0 * kMIC * eV);
+    double aux0 = (3.0 * kMic * eV);
     return aux0;
   }
 
@@ -90,13 +88,14 @@ public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Seri
     double e = mat.getMaterialValues(Material.ELASTICITY);
     double v = mat.getMaterialValues(Material.POISSON);
     AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
-    double gMIC = analysisModel.getLamesSecondParameter(e, v);
+    double gMic = analysisModel.getLamesSecondParameter(e, v);
 
     Tensor eD = new Tensor(1);
     eD.setValue(1, splitStrain.getElement(1));
     eD.setValue(2, splitStrain.getElement(2));
     eD.setValue(3, splitStrain.getElement(3));
-    Tensor aux0 = eD.scale(6.0 * gMIC);
+    Tensor aux0 = eD.scale(6.0 * gMic);
     return aux0;
   }
+
 }

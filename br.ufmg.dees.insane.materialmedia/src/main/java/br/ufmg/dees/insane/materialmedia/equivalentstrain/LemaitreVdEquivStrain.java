@@ -35,12 +35,11 @@ import java.util.HashMap;
 
 /**
  * This class represents the Lemaitre's Equivalent Strain.
- * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 18/08/2012
  * @version 15/09/2013, last modified September 2013.
  */
-public class LemaitreVDEquivStrain extends VDSplitEqvStrain implements Serializable {
+public class LemaitreVdEquivStrain extends VdSplitEqvStrain implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -48,10 +47,9 @@ public class LemaitreVDEquivStrain extends VDSplitEqvStrain implements Serializa
   private final double zero = 1.0e-10;
 
   /**
-   * Constructs one null LemaitreEquivalentStrain for Constitutive Model based
-   * in Equivalent Strains.
+   * Constructs one null LemaitreEquivalentStrain for Constitutive Model based in Equivalent Strains.
    */
-  public LemaitreVDEquivStrain() {
+  public LemaitreVdEquivStrain() {
   }
 
   @Override
@@ -99,4 +97,5 @@ public class LemaitreVDEquivStrain extends VDSplitEqvStrain implements Serializa
     }
     return aux2;
   }
+
 }

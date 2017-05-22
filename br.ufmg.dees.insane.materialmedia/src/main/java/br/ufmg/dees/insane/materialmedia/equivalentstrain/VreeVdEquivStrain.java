@@ -36,12 +36,11 @@ import java.util.HashMap;
 
 /**
  * This class represents the de Vree's Equivalent Strain.
- * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 02/08/2012
  * @version 15/09/2013, last modified September 2013.
  */
-public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable {
+public class VreeVdEquivStrain extends VdSplitEqvStrain implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -49,19 +48,15 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
   private final double zero = 1.0e-10;
 
   /**
-   * Constructs one null VreeEquivalentStrain for Constitutive Model based in
-   * Equivalent Strains.
+   * Constructs one null VreeEquivalentStrain for Constitutive Model based in Equivalent Strains.
    */
-  public VreeVDEquivStrain() {
+  public VreeVdEquivStrain() {
   }
 
   /**
-   * Returns one from the parameters that defines the equivalent strain
-   * described for modified von Mises.
-   * 
+   * Returns one from the parameters that defines the equivalent strain described for modified von Mises.
    * @param mat Material
-   * @return One from the parameters that defines the equivalent strain
-   *         described for modified von Mises.
+   * @return One from the parameters that defines the equivalent strain described for modified von Mises.
    */
   private double getk0k1(Material mat) {
     double ratio = mat.getMaterialValues(MicroplaneMaterial.RATIO);
@@ -71,12 +66,9 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
   }
 
   /**
-   * Returns one from the parameters that defines the equivalent strain
-   * described for modified von Mises.
-   * 
+   * Returns one from the parameters that defines the equivalent strain described for modified von Mises.
    * @param mat Material
-   * @return One from the parameters that defines the equivalent strain
-   *         described for modified von Mises.
+   * @return One from the parameters that defines the equivalent strain described for modified von Mises.
    */
   private double getk2(Material mat) {
     double ratio = mat.getMaterialValues(MicroplaneMaterial.RATIO);
@@ -141,4 +133,5 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
     }
     return aux3;
   }
+
 }

@@ -1309,7 +1309,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * @return vector
    */
   public IVector getMPInternalVariables(Degeneration dg, String mplabel, MaterialPoint mp) {
-    return dg.getMPInternalVariables(mplabel, this.getDegenerationInternalVariables(dg), mp);
+    return dg.getMpInternalVariables(mplabel, this.getDegenerationInternalVariables(dg), mp);
   }
 
   /**
@@ -1322,7 +1322,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    *         point of a degeneration.
    */
   public IVector getMPInternalVariables(Degeneration dg, String mplabel) {
-    return dg.getMPInternalVariables(mplabel, this.getDegenerationInternalVariables(dg));
+    return dg.getMpInternalVariables(mplabel, this.getDegenerationInternalVariables(dg));
   }
 
   /**
@@ -1418,7 +1418,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
         mpInternalVariables.sub(initialStrainTempVar);
       }
     }
-    return dg.getMPDualInternalVariables(mplabel, mpInternalVariables);
+    return dg.getMpDualInternalVariables(mplabel, mpInternalVariables);
   }
 
   /**
@@ -1514,7 +1514,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
         mpInternalVariables.sub(initialStrainTempVar);
       }
     }
-    return dg.getMPDualInternalVariables(mpLabel, mpInternalVariables);
+    return dg.getMpDualInternalVariables(mpLabel, mpInternalVariables);
   }
 
   /**
