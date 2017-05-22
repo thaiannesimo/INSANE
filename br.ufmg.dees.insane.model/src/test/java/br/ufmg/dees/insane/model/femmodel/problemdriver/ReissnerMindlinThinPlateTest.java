@@ -30,7 +30,6 @@ import junit.framework.TestCase;
 
 /**
  * A test of class MZCProblemDriver.
- * 
  * @author Samir
  * @since 16/10/2006
  */
@@ -157,6 +156,9 @@ public class ReissnerMindlinThinPlateTest extends TestCase {
      */
   }
 
+  /**
+   * testGetC.
+   */
   public void testGetC() {
     /*
      * IMatrix c = new IMatrix(26,26); c.setZero();
