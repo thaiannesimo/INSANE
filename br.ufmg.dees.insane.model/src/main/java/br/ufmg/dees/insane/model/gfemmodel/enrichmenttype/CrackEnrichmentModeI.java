@@ -259,6 +259,12 @@ public class CrackEnrichmentModeI extends EnrichmentType {
 			// x_i,y_i
 		}
 		xDerivedMult2.add(dPHIdx);
+		
+		// em Z
+		
+		ArrayList<Double> xDerivedMult3 = new ArrayList<Double>();
+		dPHIdx = 0;
+		xDerivedMult3.add(dPHIdx);
 
 		// all nodal dofs have the same multiplier, then:
 
@@ -266,6 +272,7 @@ public class CrackEnrichmentModeI extends EnrichmentType {
 
 		xDerivedMult.add(xDerivedMult1);
 		xDerivedMult.add(xDerivedMult2);
+		xDerivedMult.add(xDerivedMult3);
 
 		return xDerivedMult;
 
@@ -366,6 +373,12 @@ public class CrackEnrichmentModeI extends EnrichmentType {
 			// x_i,y_i
 		}
 		yDerivedMult2.add(dPHIdy);
+		
+		// em Z
+		
+		ArrayList<Double> yDerivedMult3 = new ArrayList<Double>();
+		dPHIdy = 0;
+		yDerivedMult3.add(dPHIdy);
 
 		// all nodal dofs have the same multiplier, then:
 
@@ -373,6 +386,7 @@ public class CrackEnrichmentModeI extends EnrichmentType {
 
 		yDerivedMult.add(yDerivedMult1);
 		yDerivedMult.add(yDerivedMult2);
+		yDerivedMult.add(yDerivedMult3);
 
 		return yDerivedMult;
 
@@ -756,7 +770,23 @@ public class CrackEnrichmentModeI extends EnrichmentType {
 	@Override
 	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
 		// TODO Auto-generated method stub
-		return null;
+		
+		double dPHIdz = 0;
+		ArrayList<Double> zDerivedMult1 = new ArrayList<Double>();
+		zDerivedMult1.add(dPHIdz);
+		ArrayList<Double> zDerivedMult2 = new ArrayList<Double>();
+		zDerivedMult2.add(dPHIdz);
+		ArrayList<Double> zDerivedMult3 = new ArrayList<Double>();
+		zDerivedMult3.add(dPHIdz);
+
+		ArrayList<ArrayList<Double>> zDerivedMult = new ArrayList<ArrayList<Double>>();
+		
+		zDerivedMult.add(zDerivedMult1);
+		zDerivedMult.add(zDerivedMult2);
+		zDerivedMult.add(zDerivedMult3);
+
+		return zDerivedMult;
+	
 	}
 
 	@Override
