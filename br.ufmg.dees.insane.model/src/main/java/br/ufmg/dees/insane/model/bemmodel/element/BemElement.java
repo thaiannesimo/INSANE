@@ -300,7 +300,7 @@ public class BemElement extends ParametricElement {
 
         // (* Boundary Element *)
 
-        int nSize = getAnalysisModel().getDOFLabels().getSize();
+        int nSize = getAnalysisModel().getDofLabels().getSize();
         for (int n = 0; n < getIncidence().size(); n++) {
           IntPointValues equations = new IntPointValues();
           DoublePointValues dualVar = new DoublePointValues();
@@ -666,7 +666,7 @@ public class BemElement extends ParametricElement {
   public int getNumberOfEquationsForInternalElementNodes() {
 
     if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) {
-      return getAnalysisModel().getDOFLabels().getSize();
+      return getAnalysisModel().getDofLabels().getSize();
     }
 
     if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) {

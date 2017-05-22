@@ -294,7 +294,7 @@ public class BarCell extends Bar {
 
   @Override
   public int getNumberOfDegreesOfFreedom() {
-    return this.getAnalysisModel().getNumberOfDOF(this.getSupportDomain().size());
+    return this.getAnalysisModel().getNumberOfDof(this.getSupportDomain().size());
   }
 
   /**
@@ -303,7 +303,7 @@ public class BarCell extends Bar {
   @Override
   public void setDOFLabels() {
     ArrayList<MfreeNode> incidence = getSupportDomain();
-    ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDOFLabels(incidence.size());
+    ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDofLabels(incidence.size());
     Iterator<MfreeNode> nodes = incidence.iterator();
     int i = 0;
     StringPointValues oldDOFs = new StringPointValues();
@@ -324,7 +324,7 @@ public class BarCell extends Bar {
     }
 
     ArrayList<ElementNode> shapeIncidence = getIncidence();
-    nodalDOFlabels = getAnalysisModel().getDOFLabels(shapeIncidence.size());
+    nodalDOFlabels = getAnalysisModel().getDofLabels(shapeIncidence.size());
     oldDOFs = new StringPointValues();
     newDOFs = new StringPointValues();
     Iterator<ElementNode> elmNodes = shapeIncidence.iterator();
@@ -364,7 +364,7 @@ public class BarCell extends Bar {
       int nDOF = dofLabels.getSize();
       IntPointValues indexes = new IntPointValues();
       for (int j = 0; j < nDOF; j++) {
-        int index = this.getGlobalAnalysisModel().getDOFindex(dofLabels.getStringPointValue(j), nDOF);
+        int index = this.getGlobalAnalysisModel().getDofIndex(dofLabels.getStringPointValue(j), nDOF);
         indexes.addPointValue(index);
       }
       node.setGlobalDOFIndexes(indexes);
@@ -377,7 +377,7 @@ public class BarCell extends Bar {
       int nDOF = dofLabels.getSize();
       IntPointValues indexes = new IntPointValues();
       for (int j = 0; j < nDOF; j++) {
-        int index = this.getGlobalAnalysisModel().getDOFindex(dofLabels.getStringPointValue(j), nDOF);
+        int index = this.getGlobalAnalysisModel().getDofIndex(dofLabels.getStringPointValue(j), nDOF);
         indexes.addPointValue(index);
       }
       node.setGlobalDOFIndexes(indexes);
@@ -735,7 +735,7 @@ public class BarCell extends Bar {
       StringPointValues dofLabels = node.getDofLables();
       int nDOF = dofLabels.getSize();
       for (int i = 0; i < nDOF; i++) {
-        if (nDOF == getGlobalAnalysisModel().getNumberOfDOF(1)) {
+        if (nDOF == getGlobalAnalysisModel().getNumberOfDof(1)) {
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS)
               .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
         } else {
@@ -755,7 +755,7 @@ public class BarCell extends Bar {
    * @return state variables array (e.g. displacements).
    */
   public double[] getStateVariables(ArrayList<MfreeNode> sd) {
-    double[] elmNodeStateVariables = new double[this.getAnalysisModel().getNumberOfDOF(sd.size())];
+    double[] elmNodeStateVariables = new double[this.getAnalysisModel().getNumberOfDof(sd.size())];
     ListIterator<MfreeNode> nodes = sd.listIterator();
     int j = 0;
     while (nodes.hasNext()) {
@@ -764,7 +764,7 @@ public class BarCell extends Bar {
       StringPointValues dofLabels = node.getDofLables();
       int nDOF = dofLabels.getSize();
       for (int i = 0; i < nDOF; i++) {
-        if (nDOF == getGlobalAnalysisModel().getNumberOfDOF(1)) {
+        if (nDOF == getGlobalAnalysisModel().getNumberOfDof(1)) {
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS)
               .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
         } else {

@@ -12984,9 +12984,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         nodes = model.getNodesList().listIterator();
         int ndf;
         if (model.getGlobalAnalysisModel() instanceof CompositeAnalysisModel) {
-          ndf = ((CompositeAnalysisModel) model.getGlobalAnalysisModel()).getParentAnalysisModel().getDOFLabels(1).get(0).getSize();
+          ndf = ((CompositeAnalysisModel) model.getGlobalAnalysisModel()).getParentAnalysisModel().getDofLabels(1).get(0).getSize();
         } else {
-          ndf = model.getGlobalAnalysisModel().getDOFLabels(1).get(0).getSize();
+          ndf = model.getGlobalAnalysisModel().getDofLabels(1).get(0).getSize();
         }
 
         while (nodes.hasNext()) {
@@ -13046,7 +13046,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           OMElement elmIniEqLoad = fac.createOMElement("InitialEquivalentNodalLoad", "http://www.dees.ufmg.br", null);
           elmIniEqLoad.addAttribute("elm", "" + ienl.getElement().getLabel(), null);
           elmIniEqLoad.addAttribute("node", "" + ienl.getNodeLabel(), null);
-          int elmNdf = ienl.getElement().getAnalysisModel().getDOFLabels(1).get(0).getSize();
+          int elmNdf = ienl.getElement().getAnalysisModel().getDofLabels(1).get(0).getSize();
           for (int i = 0; i < elmNdf; i++) {
             elmIniEqLoad.addChild(fac.createOMText(String.valueOf(fmt.format(ienl.getLoad(i)))));
             if (i != elmNdf - 1) {
@@ -13081,7 +13081,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               // Creating DOM element Load
               OMElement elmLoad = fac.createOMElement("Load", "http://www.dees.ufmg.br", null);
               fmt.applyPattern("0.000000E00");
-              int elmNdf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize();
+              int elmNdf = elm.getAnalysisModel().getDofLabels(1).get(0).getSize();
               for (int i = 0; i < elmNdf; i++) {
                 elmLoad.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getLoad(i)))));
                 if (i != elmNdf - 1) {
@@ -13124,7 +13124,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 // Creating DOM element LineLoad
                 OMElement elmLoad = fac.createOMElement("Load", "http://www.dees.ufmg.br", null);
                 fmt.applyPattern("0.000000E00");
-                int elmNdf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize();
+                int elmNdf = elm.getAnalysisModel().getDofLabels(1).get(0).getSize();
                 for (int i = 0; i < elmNdf; i++) {
                   elmLoad.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getLoad(i)))));
                   if (i != elmNdf - 1) {
@@ -13169,7 +13169,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 // Creating DOM element AreaLoad
                 OMElement elmLoad = fac.createOMElement("Load", "http://www.dees.ufmg.br", null);
                 fmt.applyPattern("0.000000E00");
-                int elmNdf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize();
+                int elmNdf = elm.getAnalysisModel().getDofLabels(1).get(0).getSize();
                 for (int i = 0; i < elmNdf; i++) {
                   elmLoad.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getLoad(i)))));
                   if (i != elmNdf - 1) {

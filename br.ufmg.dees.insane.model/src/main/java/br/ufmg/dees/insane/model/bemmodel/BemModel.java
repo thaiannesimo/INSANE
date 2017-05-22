@@ -1186,7 +1186,7 @@ public class BemModel extends Model implements java.io.Serializable {
    */
   public IVector getBoundarySolutionFromNodesAsVector() {
     int numBoundaryNodes = getNumberOfActiveBoundaryNodes();
-    int numDoF = getGlobalAnalysisModel().getDOFLabels().getSize();
+    int numDoF = getGlobalAnalysisModel().getDofLabels().getSize();
     IVector vecXu = new IVector(numBoundaryNodes * numDoF);
     ListIterator<Element> elements = getElementsList().listIterator();
     while (elements.hasNext()) {
@@ -1226,7 +1226,7 @@ public class BemModel extends Model implements java.io.Serializable {
   public IVector collectBoundaryDisplacementFromVectorAndFromNodes(IVector boundarySolution) {
 
     IVector vecDisp = new IVector(getNumberOfActiveBoundaryNodes() 
-        * getGlobalAnalysisModel().getDOFLabels().getSize());
+        * getGlobalAnalysisModel().getDofLabels().getSize());
 
     for (Node n : this.getNodesList()) {
       BemNode bn = (BemNode) n;
@@ -1265,7 +1265,7 @@ public class BemModel extends Model implements java.io.Serializable {
       IVector internalSolution) {
 
     IVector vecDisp = new IVector(getNumberOfActiveNodes() 
-        * getGlobalAnalysisModel().getDOFLabels().getSize());
+        * getGlobalAnalysisModel().getDofLabels().getSize());
 
     ListIterator<Node> nodes = getNodesList().listIterator();
     while (nodes.hasNext()) {
@@ -1313,7 +1313,7 @@ public class BemModel extends Model implements java.io.Serializable {
   public IVector getBoundaryDisplacementFromNodes() {
 
     IVector vecDisp = new IVector(getNumberOfActiveBoundaryNodes() 
-        * getGlobalAnalysisModel().getDOFLabels().getSize());
+        * getGlobalAnalysisModel().getDofLabels().getSize());
 
     for (Node n : this.getNodesList()) {
       BemNode bn = (BemNode) n;
@@ -1340,10 +1340,10 @@ public class BemModel extends Model implements java.io.Serializable {
   public IVector getDisplacementSolutionFromNodesAsVector() {
 
     IVector vecDisp = new IVector(getNumberOfActiveNodes() 
-        * getGlobalAnalysisModel().getDOFLabels().getSize());
+        * getGlobalAnalysisModel().getDofLabels().getSize());
 
     int firstInternalRow = getNumberOfActiveBoundaryNodes() 
-        * getGlobalAnalysisModel().getDOFLabels().getSize();
+        * getGlobalAnalysisModel().getDofLabels().getSize();
 
     ListIterator<Node> nodes = getNodesList().listIterator();
     while (nodes.hasNext()) {
@@ -1431,7 +1431,7 @@ public class BemModel extends Model implements java.io.Serializable {
   public IVector getInternalDisplacementSolutionFromNodesAsVector() {
 
     IVector vecDisp = new IVector(getNumberOfActiveInternalNodes() 
-        * getGlobalAnalysisModel().getDOFLabels().getSize());
+        * getGlobalAnalysisModel().getDofLabels().getSize());
 
     ListIterator<Node> nodes = getNodesList().listIterator();
     while (nodes.hasNext()) {

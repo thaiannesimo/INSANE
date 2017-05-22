@@ -34,15 +34,13 @@ import java.util.HashMap;
 
 /**
  * A class containing the Potential2D set of fundamental solutions.
- * 
  * @author Filipe Emanuel.
  * @since July 2011. Last modified: November 2016.
  */
 public class Potential2D extends FundamentalSolution {
 
   @Override
-  public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector normal,
-      HashMap<String, Double> matValues) {
+  public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector normal, HashMap<String, Double> matValues) {
 
     IVector drdx = new IVector(2);
     double dr = nodeP.computeRadiusAndDirectionData(nodeQ, drdx);
@@ -104,8 +102,7 @@ public class Potential2D extends FundamentalSolution {
   }
 
   @Override
-  public IMatrix getKernelRegularPartFor1dWeaklyIntegration(int key, IPoint3d nodeP, 
-      IPoint3d nodeQ, IVector normal, HashMap<String, Double> matValues, double gxi) {
+  public IMatrix getKernelRegularPartFor1dWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector normal, HashMap<String, Double> matValues, double gxi) {
     switch (key) {
       case FundamentalSolution.U:
         IMatrix kernelPart = new IMatrix(1, 1);
@@ -117,8 +114,7 @@ public class Potential2D extends FundamentalSolution {
   }
 
   @Override
-  public IMatrix getKernelSingularPartFor1dWeaklyIntegration(int key, IPoint3d nodeP, 
-      IPoint3d nodeQ, IVector normal, HashMap<String, Double> matValues) {
+  public IMatrix getKernelSingularPartFor1dWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector normal, HashMap<String, Double> matValues) {
     switch (key) {
       case FundamentalSolution.U:
         IMatrix kernelPart = new IMatrix(1, 1);
@@ -141,10 +137,10 @@ public class Potential2D extends FundamentalSolution {
     }
 
   }
-  
+
   @Override
   public double getAnalyticalIntegrationConstant(HashMap<String, Double> matValues, double le) {
-    
+
     double c1 = (le / (2.0 * Math.PI)) * (Math.log(2.0 / le) + 1.0);
 
     return c1;

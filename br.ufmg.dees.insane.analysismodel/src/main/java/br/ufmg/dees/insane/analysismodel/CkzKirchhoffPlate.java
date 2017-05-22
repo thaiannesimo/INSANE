@@ -34,10 +34,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * A class representing analysis model referring to the triagular plate-bending
- * element nonconforming of three node developed by Cheung, king and Zienkiewicz
- * called CKZ triangle.
- * 
+ * A class representing analysis model referring to the triagular plate-bending element nonconforming of three node
+ * developed by Cheung, king and Zienkiewicz called CKZ triangle.
  * @author Samir Silva
  * @since 18/08/2006
  */
@@ -90,7 +88,7 @@ public class CkzKirchhoffPlate extends KirchhoffPlate implements Serializable {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dz");
     spv.addPointValue("Rx");
@@ -99,9 +97,9 @@ public class CkzKirchhoffPlate extends KirchhoffPlate implements Serializable {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -109,7 +107,7 @@ public class CkzKirchhoffPlate extends KirchhoffPlate implements Serializable {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dz")) {
       return 0;
     } else if (s.trim().equals("Rx")) {
@@ -122,7 +120,7 @@ public class CkzKirchhoffPlate extends KirchhoffPlate implements Serializable {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dz") || s.trim().equals("Rx") || s.trim().equals("Ry")) {
       b = true;
@@ -131,13 +129,13 @@ public class CkzKirchhoffPlate extends KirchhoffPlate implements Serializable {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 3 * n;
   }
 
   @Override
   public IMatrix getStiffnessMatrix(IMatrix cN, double[] properties) {
-    int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize() * cN.getNumRow();
+    int numberOfDegreesOfFreedom = this.getDofLabels(1).get(0).getSize() * cN.getNumRow();
     IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     IVector centroid = this.getCentroid(cN);
 
@@ -155,10 +153,9 @@ public class CkzKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
     IMatrix b = this.getB(x1, x2, x3, y1, y2, y3);
     IMatrix t1 = this.getT(x1, x2, x3, y1, y2, y3);
-    IMatrix ada = this.getADA(x1, x2, x3, y1, y2, y3, elast, v, t);
+    IMatrix ada = this.getAda(x1, x2, x3, y1, y2, y3, elast, v, t);
 
     double a = 0.5 * (x2 * y3 + x3 * y1 + x1 * y2 - x2 * y1 - x1 * y3 - x3 * y2);
-    double cte = 1 / (64 * Math.pow(a, 6));
 
     IMatrix bt = new IMatrix(b.getNumRow(), t1.getNumCol());
     bt.mul(b, t1);
@@ -166,6 +163,8 @@ public class CkzKirchhoffPlate extends KirchhoffPlate implements Serializable {
     IMatrix k1 = new IMatrix(bt.getNumCol(), ada.getNumCol());
     k1.mulTransposeLeft(bt, ada);
 
+    double cte = 1 / (64 * Math.pow(a, 6));
+    
     finalStiffnessMatrix.mul(k1, bt);
     finalStiffnessMatrix.setScale(cte);
 
@@ -192,13 +191,6 @@ public class CkzKirchhoffPlate extends KirchhoffPlate implements Serializable {
     double b2 = y3 - y1;
     double b3 = y1 - y2;
 
-    double a = 0.5 * (x2 * y3 + x3 * y1 + x1 * y2 - x2 * y1 - x1 * y3 - x3 * y2);
-
-    double t = properties[0];
-    double d = properties[3];
-
-    double c = d * t * a / 30240.0;
-
     IMatrix m = new IMatrix(9, 9);
 
     m.setElement(0, 0, 5808);
@@ -253,6 +245,11 @@ public class CkzKirchhoffPlate extends KirchhoffPlate implements Serializable {
       }
     }
 
+    double a = 0.5 * (x2 * y3 + x3 * y1 + x1 * y2 - x2 * y1 - x1 * y3 - x3 * y2);
+    double t = properties[0];
+    double d = properties[3];
+    double c = d * t * a / 30240.0;
+    
     m.setScale(c);
     return m;
   }
@@ -277,13 +274,6 @@ public class CkzKirchhoffPlate extends KirchhoffPlate implements Serializable {
     double b2 = y3 - y1;
     double b3 = y1 - y2;
 
-    double a = 0.5 * (x2 * y3 + x3 * y1 + x1 * y2 - x2 * y1 - x1 * y3 - x3 * y2);
-
-    double t = properties[0];
-    double d = properties[4];
-
-    double c = d * t * a / 30240.0;
-
     IMatrix m = new IMatrix(9, 9);
 
     m.setElement(0, 0, 5808);
@@ -338,25 +328,23 @@ public class CkzKirchhoffPlate extends KirchhoffPlate implements Serializable {
       }
     }
 
+    double a = 0.5 * (x2 * y3 + x3 * y1 + x1 * y2 - x2 * y1 - x1 * y3 - x3 * y2);
+    double t = properties[0];
+    double d = properties[4];
+    double c = d * t * a / 30240.0;
+    
     m.setScale(c);
     return m;
   }
 
   /**
    * Mounts the geometric properties matrix.
-   * 
-   * @param x1 nodal coordinate of the corner 1 in direction x in cartesian
-   *          system.
-   * @param x2 nodal coordinate of the corner 2 in direction x in cartesian
-   *          system.
-   * @param x3 nodal coordinate of the corner 3 in direction x in cartesian
-   *          system.
-   * @param y1 nodal coordinate of the corner 1 in direction y in cartesian
-   *          system.
-   * @param y2 nodal coordinate of the corner 2 in direction y in cartesian
-   *          system.
-   * @param y3 nodal coordinate of the corner 3 in direction y in cartesian
-   *          system.
+   * @param x1 nodal coordinate of the corner 1 in direction x in cartesian system.
+   * @param x2 nodal coordinate of the corner 2 in direction x in cartesian system.
+   * @param x3 nodal coordinate of the corner 3 in direction x in cartesian system.
+   * @param y1 nodal coordinate of the corner 1 in direction y in cartesian system.
+   * @param y2 nodal coordinate of the corner 2 in direction y in cartesian system.
+   * @param y3 nodal coordinate of the corner 3 in direction y in cartesian system.
    * @return B matrix.
    */
   private IMatrix getB(double x1, double x2, double x3, double y1, double y2, double y3) {
@@ -533,19 +521,12 @@ public class CkzKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
   /**
    * Mounts the transformation matrix.
-   * 
-   * @param x1 nodal coordinate of the corner 1 in direction x in cartesian
-   *          system.
-   * @param x2 nodal coordinate of the corner 2 in direction x in cartesian
-   *          system.
-   * @param x3 nodal coordinate of the corner 3 in direction x in cartesian
-   *          system.
-   * @param y1 nodal coordinate of the corner 1 in direction y in cartesian
-   *          system.
-   * @param y2 nodal coordinate of the corner 2 in direction y in cartesian
-   *          system.
-   * @param y3 nodal coordinate of the corner 3 in direction y in cartesian
-   *          system.
+   * @param x1 nodal coordinate of the corner 1 in direction x in cartesian system.
+   * @param x2 nodal coordinate of the corner 2 in direction x in cartesian system.
+   * @param x3 nodal coordinate of the corner 3 in direction x in cartesian system.
+   * @param y1 nodal coordinate of the corner 1 in direction y in cartesian system.
+   * @param y2 nodal coordinate of the corner 2 in direction y in cartesian system.
+   * @param y3 nodal coordinate of the corner 3 in direction y in cartesian system.
    * @return T matrix.
    */
   private IMatrix getT(double x1, double x2, double x3, double y1, double y2, double y3) {
@@ -592,26 +573,18 @@ public class CkzKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
   /**
    * Mounts the material properties matrix.
-   * 
-   * @param x1 nodal coordinate of the corner 1 in direction x in cartesian
-   *          system.
-   * @param x2 nodal coordinate of the corner 2 in direction x in cartesian
-   *          system.
-   * @param x3 nodal coordinate of the corner 3 in direction x in cartesian
-   *          system.
-   * @param y1 nodal coordinate of the corner 1 in direction y in cartesian
-   *          system.
-   * @param y2 nodal coordinate of the corner 2 in direction y in cartesian
-   *          system.
-   * @param y3 nodal coordinate of the corner 3 in direction y in cartesian
-   *          system.
+   * @param x1 nodal coordinate of the corner 1 in direction x in cartesian system.
+   * @param x2 nodal coordinate of the corner 2 in direction x in cartesian system.
+   * @param x3 nodal coordinate of the corner 3 in direction x in cartesian system.
+   * @param y1 nodal coordinate of the corner 1 in direction y in cartesian system.
+   * @param y2 nodal coordinate of the corner 2 in direction y in cartesian system.
+   * @param y3 nodal coordinate of the corner 3 in direction y in cartesian system.
    * @param e young's modulus.
    * @param v Poisson's ratio.
    * @param t thickness of the plate.
    * @return B matrix.
    */
-  private IMatrix getADA(double x1, double x2, double x3, double y1, double y2, double y3, double e, double v,
-      double t) {
+  private IMatrix getAda(double x1, double x2, double x3, double y1, double y2, double y3, double e, double v, double t) {
     IMatrix ada = new IMatrix(7, 7);
 
     double a = 0.5 * (x2 * y3 + x3 * y1 + x1 * y2 - x2 * y1 - x1 * y3 - x3 * y2);
@@ -683,7 +656,6 @@ public class CkzKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
   /**
    * Correct the stiffness matrix for INSANE standard (dz, Rx, Ry).
-   * 
    * @param k stiffness matrix.
    * @return k2 correct stiffness matrix.
    */
@@ -764,12 +736,11 @@ public class CkzKirchhoffPlate extends KirchhoffPlate implements Serializable {
   }
 
   /**
-   * 
+   * signal.
    * @param k k
    * @return signal
    */
   private IMatrix signal(IMatrix k) {
-    IMatrix k1 = new IMatrix(9, 9);
     IMatrix l = new IMatrix(9, 9);
     l.setIdentity();
     l.setElement(2, 2, -1);
@@ -778,6 +749,8 @@ public class CkzKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
     IMatrix aux = new IMatrix(9, 9);
     aux.mulTransposeLeft(k, l);
+
+    IMatrix k1 = new IMatrix(9, 9);
     k1.mulTransposeLeft(aux, l);
 
     return k1;

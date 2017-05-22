@@ -34,15 +34,13 @@ import java.util.HashMap;
 
 /**
  * A class containing the Potential2D set of fundamental solutions.
- * 
  * @author Filipe Emanuel.
  * @since July 2011. Last modified: November 2016.
  */
 public class Potential3D extends FundamentalSolution {
 
   @Override
-  public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector normal,
-      HashMap<String, Double> matValues) {
+  public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector normal, HashMap<String, Double> matValues) {
 
     IVector drdx = new IVector(3);
     double dr = nodeP.computeRadiusAndDirectionData(nodeQ, drdx);

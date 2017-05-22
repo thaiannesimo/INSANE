@@ -324,7 +324,7 @@ public class EmbeddedReinforcement extends Parametric {
 
     ReinforcedElement el = (ReinforcedElement) e;
     CompositeReinforcedConcrete analysisModel = (CompositeReinforcedConcrete) (el.getAnalysisModel());
-    int nDOFParent = analysisModel.getParentAnalysisModel().getNumberOfDOF(el.getParentIncidence().size());
+    int nDOFParent = analysisModel.getParentAnalysisModel().getNumberOfDof(el.getParentIncidence().size());
     int nDOFLayer = el.getLayer(id).getShape().getNumberOfNodes();
     IMatrix finalStiffnessMatrix = new IMatrix(nDOFLayer, nDOFParent);
 

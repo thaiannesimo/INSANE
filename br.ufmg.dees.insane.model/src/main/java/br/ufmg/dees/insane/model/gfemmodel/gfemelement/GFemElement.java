@@ -206,7 +206,7 @@ public class GFemElement extends ParametricElement {
       PointValues dofLabels = node.getNode().getNodeValues(Node.DOF_LABELS);
       int nDOF = dofLabels.getSize();
       for (int i = 0; i < nDOF; i++) {
-        if (nDOF == elm.getGlobalAnalysisModel().getNumberOfDOF(1)) {
+        if (nDOF == elm.getGlobalAnalysisModel().getNumberOfDof(1)) {
           elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE)
               .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
         } else {
@@ -855,7 +855,7 @@ public class GFemElement extends ParametricElement {
    * Sets DOF labels.
    */
   public void setDOFLabels() {
-    ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDOFLabels(this.elm.getIncidence().size());
+    ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDofLabels(this.elm.getIncidence().size());
     ListIterator<ElementNode> nodes = this.elm.getIncidence().listIterator();
     int i = 0;
     StringPointValues oldDOFs = new StringPointValues();

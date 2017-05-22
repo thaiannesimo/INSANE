@@ -437,7 +437,7 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
       // dgDOF should be accounted for by counting the nDOF of each node in
       // degsd list
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;

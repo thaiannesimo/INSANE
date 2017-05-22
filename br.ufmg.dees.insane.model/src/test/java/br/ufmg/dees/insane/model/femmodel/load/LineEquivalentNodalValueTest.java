@@ -73,7 +73,7 @@ public class LineEquivalentNodalValueTest extends TestCase {
     element = new Quadrilateral();
 
     am = new PlaneStress();
-    dl = am.getDOFLabels(4);
+    dl = am.getDofLabels(4);
 
     n1 = new Node(new IPoint3d(0, 0));
     n1.setLabel("1");

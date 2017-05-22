@@ -157,7 +157,7 @@ public class FillHedsFromNodesData {
                   vertex.setValue(Node.DOF_LABELS, dof);
                 } else {
                   AnalysisModel anlModel = AnalysisModel.createInstance((String) heModel.getValue("GlobalAnalysisModel"));
-                  dofLabels = anlModel.getDOFLabels();
+                  dofLabels = anlModel.getDofLabels();
                   vertex.setValue(Node.DOF_LABELS, dof);
                 } // end of Read "<DOFLabels ...>"
 
@@ -390,7 +390,7 @@ public class FillHedsFromNodesData {
                   vertex.setValue(Node.DOF_LABELS, dof);
                 } else {
                   AnalysisModel anlModel = AnalysisModel.createInstance((String) heModel.getValue("GlobalAnalysisModel"));
-                  dofLabels = anlModel.getDOFLabels();
+                  dofLabels = anlModel.getDofLabels();
                   vertex.setValue(Node.DOF_LABELS, dof);
                 } // end of Read "<DOFLabels ...>"
 

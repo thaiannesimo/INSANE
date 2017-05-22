@@ -36,7 +36,6 @@ import java.util.HashMap;
 
 /**
  * A abstract class for BemSolid analysis models.
- * 
  * @author Filipe Emanuel.
  * @since September 2011.
  */
@@ -50,7 +49,7 @@ public class BemSolidElasticity extends BemSolid {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 3 * n;
   }
 
@@ -65,7 +64,7 @@ public class BemSolidElasticity extends BemSolid {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -174,8 +173,7 @@ public class BemSolidElasticity extends BemSolid {
       mBkmia.setElement(5, alpha * iDoF, 0);
       mBkmia.setElement(6, alpha * iDoF, 0);
       mBkmia.setElement(7, alpha * iDoF, 0);
-      mBkmia.setElement(8, alpha * iDoF,
-          -(dLambda / (dLambda + 2 * dMi)) * (xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha)));
+      mBkmia.setElement(8, alpha * iDoF, -(dLambda / (dLambda + 2 * dMi)) * (xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha)));
 
       mBkmia.setElement(0, alpha * iDoF + 1, 0);
       mBkmia.setElement(1, alpha * iDoF + 1, 0);
@@ -185,8 +183,7 @@ public class BemSolidElasticity extends BemSolid {
       mBkmia.setElement(5, alpha * iDoF + 1, 0);
       mBkmia.setElement(6, alpha * iDoF + 1, 0);
       mBkmia.setElement(7, alpha * iDoF + 1, 0);
-      mBkmia.setElement(8, alpha * iDoF + 1,
-          -(dLambda / (dLambda + 2 * dMi)) * (xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha)));
+      mBkmia.setElement(8, alpha * iDoF + 1, -(dLambda / (dLambda + 2 * dMi)) * (xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha)));
 
       mBkmia.setElement(0, alpha * iDoF + 2, 0);
       mBkmia.setElement(1, alpha * iDoF + 2, 0);

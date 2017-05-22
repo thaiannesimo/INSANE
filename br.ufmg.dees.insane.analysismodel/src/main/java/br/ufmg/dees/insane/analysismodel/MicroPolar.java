@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 /**
  * A class representing an analysis model for a micro-polar continuum.
- * 
  * @author Lapo Gori
  * @since May 2016
  */
@@ -38,20 +37,6 @@ public abstract class MicroPolar extends GeneralizedContinuum {
 
   private static final long serialVersionUID = 1L;
 
-  /**
-   * 
-   */
-  public MicroPolar() {
-    // TODO Auto-generated constructor stub
-  }
-
-  /*
-   * (non-Javadoc)
-   * 
-   * @see
-   * br.ufmg.dees.insane.analysismodel.GeneralizedContinuum#getSubTensor(br.ufmg
-   * .dees.insane.util. linearAlgebra.Tensor, int)
-   */
   @Override
   public Tensor getSubTensor(Tensor tn, int n) {
 
@@ -65,24 +50,24 @@ public abstract class MicroPolar extends GeneralizedContinuum {
       int[] finalInd = new int[2];
 
       switch (n) {
-      case 1:
-        initialInd[0] = 1;
-        initialInd[1] = 1;
-        finalInd[0] = 3;
-        finalInd[1] = 3;
-        subTn = tn.getSubTensor(initialInd, finalInd);
-        break;
+        case 1:
+          initialInd[0] = 1;
+          initialInd[1] = 1;
+          finalInd[0] = 3;
+          finalInd[1] = 3;
+          subTn = tn.getSubTensor(initialInd, finalInd);
+          break;
 
-      case 2:
-        initialInd[0] = 4;
-        initialInd[1] = 4;
-        finalInd[0] = 6;
-        finalInd[1] = 6;
-        subTn = tn.getSubTensor(initialInd, finalInd);
-        break;
+        case 2:
+          initialInd[0] = 4;
+          initialInd[1] = 4;
+          finalInd[0] = 6;
+          finalInd[1] = 6;
+          subTn = tn.getSubTensor(initialInd, finalInd);
+          break;
 
-      default:
-        break;
+        default:
+          break;
       }
     } else if (order == 4) { // Fourth-order tensors
 
@@ -90,46 +75,38 @@ public abstract class MicroPolar extends GeneralizedContinuum {
       int[] finalInd = new int[4];
 
       switch (n) {
-      case 1:
-        initialInd[0] = 1;
-        initialInd[1] = 1;
-        initialInd[2] = 1;
-        initialInd[3] = 1;
-        finalInd[0] = 3;
-        finalInd[1] = 3;
-        finalInd[2] = 3;
-        finalInd[3] = 3;
-        subTn = tn.getSubTensor(initialInd, finalInd);
-        break;
+        case 1:
+          initialInd[0] = 1;
+          initialInd[1] = 1;
+          initialInd[2] = 1;
+          initialInd[3] = 1;
+          finalInd[0] = 3;
+          finalInd[1] = 3;
+          finalInd[2] = 3;
+          finalInd[3] = 3;
+          subTn = tn.getSubTensor(initialInd, finalInd);
+          break;
 
-      case 2:
-        initialInd[0] = 4;
-        initialInd[1] = 4;
-        initialInd[2] = 4;
-        initialInd[3] = 4;
-        finalInd[0] = 6;
-        finalInd[1] = 6;
-        finalInd[2] = 6;
-        finalInd[3] = 6;
-        subTn = tn.getSubTensor(initialInd, finalInd);
-        break;
+        case 2:
+          initialInd[0] = 4;
+          initialInd[1] = 4;
+          initialInd[2] = 4;
+          initialInd[3] = 4;
+          finalInd[0] = 6;
+          finalInd[1] = 6;
+          finalInd[2] = 6;
+          finalInd[3] = 6;
+          subTn = tn.getSubTensor(initialInd, finalInd);
+          break;
 
-      default:
-        break;
+        default:
+          break;
       }
     }
 
     return subTn;
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see
-   * br.ufmg.dees.insane.analysismodel.GeneralizedContinuum#setSubTensor(br.ufmg
-   * .dees.insane.util. linearAlgebra.Tensor,
-   * br.ufmg.dees.insane.util.linearAlgebra.Tensor, int)
-   */
   @Override
   public void setSubTensor(Tensor targetTensor, Tensor subTensor, int n) {
 
@@ -141,24 +118,24 @@ public abstract class MicroPolar extends GeneralizedContinuum {
       int[] finalInd = new int[2];
 
       switch (n) {
-      case 1:
-        initialInd[0] = 1;
-        initialInd[1] = 1;
-        finalInd[0] = 3;
-        finalInd[1] = 3;
-        targetTensor.setSubTensor(subTensor, initialInd, finalInd);
-        break;
+        case 1:
+          initialInd[0] = 1;
+          initialInd[1] = 1;
+          finalInd[0] = 3;
+          finalInd[1] = 3;
+          targetTensor.setSubTensor(subTensor, initialInd, finalInd);
+          break;
 
-      case 2:
-        initialInd[0] = 4;
-        initialInd[1] = 4;
-        finalInd[0] = 6;
-        finalInd[1] = 6;
-        targetTensor.setSubTensor(subTensor, initialInd, finalInd);
-        break;
+        case 2:
+          initialInd[0] = 4;
+          initialInd[1] = 4;
+          finalInd[0] = 6;
+          finalInd[1] = 6;
+          targetTensor.setSubTensor(subTensor, initialInd, finalInd);
+          break;
 
-      default:
-        break;
+        default:
+          break;
       }
 
     } else if (order == 4) {
@@ -167,36 +144,34 @@ public abstract class MicroPolar extends GeneralizedContinuum {
       int[] finalInd = new int[4];
 
       switch (n) {
-      case 1:
-        initialInd[0] = 1;
-        initialInd[1] = 1;
-        initialInd[2] = 1;
-        initialInd[3] = 1;
-        finalInd[0] = 3;
-        finalInd[1] = 3;
-        finalInd[2] = 3;
-        finalInd[3] = 3;
-        targetTensor.setSubTensor(subTensor, initialInd, finalInd);
-        break;
+        case 1:
+          initialInd[0] = 1;
+          initialInd[1] = 1;
+          initialInd[2] = 1;
+          initialInd[3] = 1;
+          finalInd[0] = 3;
+          finalInd[1] = 3;
+          finalInd[2] = 3;
+          finalInd[3] = 3;
+          targetTensor.setSubTensor(subTensor, initialInd, finalInd);
+          break;
 
-      case 2:
-        initialInd[0] = 4;
-        initialInd[1] = 4;
-        initialInd[2] = 4;
-        initialInd[3] = 4;
-        finalInd[0] = 6;
-        finalInd[1] = 6;
-        finalInd[2] = 6;
-        finalInd[3] = 6;
-        targetTensor.setSubTensor(subTensor, initialInd, finalInd);
-        break;
+        case 2:
+          initialInd[0] = 4;
+          initialInd[1] = 4;
+          initialInd[2] = 4;
+          initialInd[3] = 4;
+          finalInd[0] = 6;
+          finalInd[1] = 6;
+          finalInd[2] = 6;
+          finalInd[3] = 6;
+          targetTensor.setSubTensor(subTensor, initialInd, finalInd);
+          break;
 
-      default:
-        break;
+        default:
+          break;
       }
-
     }
-
   }
 
 }

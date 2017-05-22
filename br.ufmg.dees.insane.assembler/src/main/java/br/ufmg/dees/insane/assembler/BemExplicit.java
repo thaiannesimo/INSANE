@@ -386,7 +386,7 @@ public class BemExplicit extends BemAssembler {
 
     // (* nSBVar - number of second BIE variables. *)
     int nSbVar = am.getNumberOfDualInternalVariables();
-    int nDoF = am.getDOFLabels().getSize();
+    int nDoF = am.getDofLabels().getSize();
 
     // ---------------------------------------------------------
     // ---------------------------------------------------------

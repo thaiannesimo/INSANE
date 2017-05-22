@@ -222,7 +222,7 @@ public class HpCloudAssembler extends MfreeAssembler {
         // int nDOF = node.getDofLables().getSize();
         int nDof = node.getNumberOfDegreesOfFreedom();
         for (int j = 0; j < nDof; j++) {
-          if (nDof == this.getModel().getGlobalAnalysisModel().getNumberOfDOF(1)) {
+          if (nDof == this.getModel().getGlobalAnalysisModel().getNumberOfDof(1)) {
             equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(node.getGlobalDOFIndexes().getIntPointValue(j));
           } else {
             equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
@@ -812,7 +812,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       int boundaryEquations = Math
-          .abs(this.getSizeOfXu() - ((HpCloudModel) getModel()).getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).size() * this.getModel().getGlobalAnalysisModel().getNumberOfDOF(1));
+          .abs(this.getSizeOfXu() - ((HpCloudModel) getModel()).getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).size() * this.getModel().getGlobalAnalysisModel().getNumberOfDof(1));
       for (int i = boundaryEquations; i < getSizeOfXu(); i++) {
         // for (int i = boundaryEquations; i < getSizeOfXu(); i++) {
         // mlsDisplace.setElement(mlsDisplace.getSize() - equacoesContorno + i -
@@ -837,7 +837,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 
     while (restElements.hasNext()) {
       Element restElement = restElements.next();
-      int nDof = restElement.getGlobalAnalysisModel().getNumberOfDOF(restElement.getShape().getNumberOfNodes());
+      int nDof = restElement.getGlobalAnalysisModel().getNumberOfDof(restElement.getShape().getNumberOfNodes());
       int[] restElementEquations = getFemElementEquations(restElement);
       IVector q = restElement.getQlm();
 
@@ -882,7 +882,7 @@ public class HpCloudAssembler extends MfreeAssembler {
    * @return The Boundary Element equations
    */
   protected int[] getFemElementEquations(Element e) {
-    int[] equations = new int[e.getGlobalAnalysisModel().getNumberOfDOF(e.getShape().getNumberOfNodes())];
+    int[] equations = new int[e.getGlobalAnalysisModel().getNumberOfDof(e.getShape().getNumberOfNodes())];
     int i = 0;
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
@@ -892,7 +892,7 @@ public class HpCloudAssembler extends MfreeAssembler {
         boundaryMfreeNode = boundaryNodes.next().getMfreeNode();
         int dof = boundaryMfreeNode.getNumberOfDegreesOfFreedom();
         for (int j = 0; j < dof; j++) {
-          if (dof == this.getModel().getGlobalAnalysisModel().getNumberOfDOF(1)) {
+          if (dof == this.getModel().getGlobalAnalysisModel().getNumberOfDof(1)) {
             equations[j + i] = boundaryMfreeNode.getNodeValues(Node.EQUATIONS).getIntPointValue(boundaryMfreeNode.getGlobalDOFIndexes().getIntPointValue(j));
           } else {
             equations[j + i] = boundaryMfreeNode.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
@@ -1058,7 +1058,7 @@ public class HpCloudAssembler extends MfreeAssembler {
    * @throws Exception An exception can be thrown
    */
   protected IMatrix getGlm() throws Exception {
-    int femDof = ((HpCloudModel) this.getModel()).getGlobalAnalysisModel().getNumberOfDOF(((HpCloudModel) this.getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).size());
+    int femDof = ((HpCloudModel) this.getModel()).getGlobalAnalysisModel().getNumberOfDof(((HpCloudModel) this.getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).size());
     //////////////////////////
     // inicio teste
     Iterator<MfreeNode> mFreeNodeArrayList = ((HpCloudModel) getModel()).getMfreeNodesList().iterator();
@@ -1079,7 +1079,7 @@ public class HpCloudAssembler extends MfreeAssembler {
       Element boundaryElement = elements.next();
       int[] redEquations = this.getElementEquations(boundaryElement);
       int[] boundaryElementEquations = this.getFemElementEquations(boundaryElement);
-      int femElementDof = boundaryElement.getAnalysisModel().getNumberOfDOF(boundaryElement.getShape().getNumberOfNodes());
+      int femElementDof = boundaryElement.getAnalysisModel().getNumberOfDof(boundaryElement.getShape().getNumberOfNodes());
       int mFreeElementDof = boundaryElement.getNumberOfDegreesOfFreedom();
       IMatrix g = boundaryElement.getGlm();
 

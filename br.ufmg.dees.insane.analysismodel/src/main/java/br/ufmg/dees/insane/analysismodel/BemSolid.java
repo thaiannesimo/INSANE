@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A abstract class for BemSolid analysis models.
- * 
  * @author Filipe Emanuel.
  * @since December 2012.
  */

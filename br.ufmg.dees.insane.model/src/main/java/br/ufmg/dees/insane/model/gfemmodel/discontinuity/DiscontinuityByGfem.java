@@ -1538,7 +1538,7 @@ public class DiscontinuityByGfem {
    */
   @SuppressWarnings("unchecked")
   private void enrichingNodes(ArrayList<Node> nodesToBeEnriched) {
-    ArrayList<String> dOFLabels = elements.get(0).getAnalysisModel().getDOFLabels().getPointValue();
+    ArrayList<String> dOFLabels = elements.get(0).getAnalysisModel().getDofLabels().getPointValue();
 
     for (int i = 0; i < nodesToBeEnriched.size(); i++) {
       // Assigns enrichment.

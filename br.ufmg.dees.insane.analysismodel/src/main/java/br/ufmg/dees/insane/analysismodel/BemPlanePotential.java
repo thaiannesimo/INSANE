@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
  * A class for plane potential BEM analysis models.
- * 
  * @author Rodrigo Peixoto
  * @since November 2016.
  */
@@ -45,7 +44,7 @@ public class BemPlanePotential extends BemPlane {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 1 * n;
   }
 
@@ -60,7 +59,7 @@ public class BemPlanePotential extends BemPlane {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("u");
     return spv;

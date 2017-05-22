@@ -34,7 +34,6 @@ import java.io.Serializable;
 
 /**
  * A class representing an analysis model of a LinkElement.
- * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since September 2012,last modified August 2012
  */
@@ -44,7 +43,6 @@ public abstract class ContactAnalysisModel extends AnalysisModel implements Seri
 
   /**
    * Returns the number of degrees of freedom for this analysis model.
-   * 
    * @return The number of degrees of freedom for this analysis model.
    */
   public abstract int getNdf();
@@ -90,4 +88,5 @@ public abstract class ContactAnalysisModel extends AnalysisModel implements Seri
     }
     return matrixN;
   }
+  
 }

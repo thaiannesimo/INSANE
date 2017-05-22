@@ -115,7 +115,7 @@ public class FemModel extends Model implements java.io.Serializable {
     ArrayList<String> keys = new ArrayList<String>();
     for (int i = 0; i < this.getAnalysisModelsList().size(); i++) {
       AnalysisModel anl = this.getAnalysisModelsList().get(i);
-      StringPointValues dofLabels = anl.getDOFLabels();
+      StringPointValues dofLabels = anl.getDofLabels();
       for (int j = 0; j < dofLabels.getSize(); j++) {
         keys.add(this.getProblemDriver().getStateVariableLabel() + "-" + dofLabels.getPointValue(j));
         keys.add(this.getProblemDriver().getDualVariableLabel() + "-" + dofLabels.getPointValue(j));
