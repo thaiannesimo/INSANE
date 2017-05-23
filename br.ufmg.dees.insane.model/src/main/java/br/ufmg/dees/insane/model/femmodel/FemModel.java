@@ -37,7 +37,6 @@ import java.util.ListIterator;
 
 /**
  * A class representing a FEM model.
- * 
  * @author Flavio Fonseca, Roque Pitangueira, Luciana Camara
  * @since September 2003, last modified August 2012
  */
@@ -62,18 +61,15 @@ public class FemModel extends Model implements java.io.Serializable {
   }
 
   /**
-   * Initiates the static variables of the node, according the Model Problem
-   * Driver.
+   * Initiates the static variables of the node, according the Model Problem Driver.
    */
   public void initKeys() {
     Node.setNodeLabels(Node.STATE_VARIABLE, this.getProblemDriver().getStateVariableLabel());
     Node.setNodeLabels(Node.DERIVED_STATE_VARIABLE, this.getProblemDriver().getDerivedStateVariableLabel());
-    Node.setNodeLabels(Node.SECOND_DERIVED_STATE_VARIABLE,
-        this.getProblemDriver().getSecondDerivedStateVariableLabel());
+    Node.setNodeLabels(Node.SECOND_DERIVED_STATE_VARIABLE, this.getProblemDriver().getSecondDerivedStateVariableLabel());
     Node.setNodeLabels(Node.DUAL_VARIABLE, this.getProblemDriver().getDualVariableLabel());
     Node.setNodeLabels(Node.PRE_STATE_VARIABLE, "Prescribed " + this.getProblemDriver().getStateVariableLabel());
-    Node.setNodeLabels(Node.PRE_DERIVED_STATE_VARIABLE,
-        "Prescribed " + this.getProblemDriver().getDerivedStateVariableLabel());
+    Node.setNodeLabels(Node.PRE_DERIVED_STATE_VARIABLE, "Prescribed " + this.getProblemDriver().getDerivedStateVariableLabel());
     Node.setNodeLabels(Node.PRE_DUAL_VARIABLE, "Prescribed " + this.getProblemDriver().getDualVariableLabel());
     Node.setNodeLabels(Node.UNKNOWN_DUAL_VARIABLE, "Unknown " + this.getProblemDriver().getDualVariableLabel());
     Node.setNodeLabels(Node.COEFFICIENTS_A, this.getProblemDriver().getCoefficientALabel());
@@ -108,7 +104,6 @@ public class FemModel extends Model implements java.io.Serializable {
 
   /**
    * Returns the keys for nodal values.
-   * 
    * @return the keys for nodal values
    */
   public ArrayList<String> getNodeKeys() {
@@ -126,7 +121,6 @@ public class FemModel extends Model implements java.io.Serializable {
 
   /**
    * Returns the keys for element values.
-   * 
    * @return the keys for element values
    */
   public ArrayList<String> getElementKeys() {

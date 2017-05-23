@@ -46,17 +46,8 @@ import java.util.Observer;
 
 /**
  * Class representing Model.
- * 
  * @author Flavio Fonseca, Roque Pitangueira
- * @since September 2003, last modified August 2012
- * @see Node
- * @see Element
- * @see AnalysisModel
- * @see ContinuousPointModel
- * @see Shape
- * @see Degeneration
- * @see ProblemDriver
- * @see MaterialMedia
+ * @since September 2003
  */
 public abstract class Model extends Observable {
 
@@ -106,9 +97,8 @@ public abstract class Model extends Observable {
   private final ArrayList<ConstitutiveModel> constitutiveModels = new ArrayList<ConstitutiveModel>();
 
   /**
-   * This Model's constraint imposition method, such Penalty Method and Lagrange
-   * Multipliers Method. Empty for Standard FEM (Shape Functions with Kronecker
-   * Delta property).
+   * This Model's constraint imposition method, such Penalty Method and Lagrange Multipliers Method. Empty for Standard
+   * FEM (Shape Functions with Kronecker Delta property).
    */
   private String constraintImpositionMethod = "";
 
@@ -135,7 +125,6 @@ public abstract class Model extends Observable {
 
   /**
    * Returns the integration scheme.
-   * 
    * @return the integration scheme.
    */
   public String getIntegrationScheme() {
@@ -144,7 +133,6 @@ public abstract class Model extends Observable {
 
   /**
    * Sets the integration scheme.
-   * 
    * @param integrationScheme The integration scheme to set.
    */
   public void setIntegrationScheme(String integrationScheme) {
@@ -152,7 +140,7 @@ public abstract class Model extends Observable {
   }
 
   /**
-   * 
+   * Sets the list of triangular elements.
    * @param e the triangular element to set
    */
   public void setElementsToTriangulation(Element e) {
@@ -160,7 +148,7 @@ public abstract class Model extends Observable {
   }
 
   /**
-   * 
+   * Returns the list of triangular elements.
    * @return The list of triangular elements
    */
   public ArrayList<Element> getElementsToTriangulation() {
@@ -169,7 +157,6 @@ public abstract class Model extends Observable {
 
   /**
    * Returns the label.
-   * 
    * @return the label
    */
   public String getLabel() {
@@ -178,7 +165,6 @@ public abstract class Model extends Observable {
 
   /**
    * Sets the label;.
-   * 
    * @param label The label to set.
    */
   public void setLabel(String label) {
@@ -187,7 +173,6 @@ public abstract class Model extends Observable {
 
   /**
    * Returns the constraintImpositionMethod.
-   * 
    * @return the constraintImpositionMethod
    */
   public String getConstraintImpositionMethod() {
@@ -196,7 +181,6 @@ public abstract class Model extends Observable {
 
   /**
    * Sets the constraintImpositionMethod;.
-   * 
    * @param c The constraintImpositionMethod to set.
    */
   public void setConstraintImpositionMethod(String c) {
@@ -205,7 +189,6 @@ public abstract class Model extends Observable {
 
   /**
    * Returns the number of LoadCombinations of this Model.
-   * 
    * @return The number of LoadCombinations of this Model.
    */
   public int getNumberOfLoadCombinations() {
@@ -214,7 +197,6 @@ public abstract class Model extends Observable {
 
   /**
    * Returns this Model's LoadCombinations list.
-   * 
    * @return This Model's LoadCombinations list.
    */
   public ArrayList<LoadCombination> getLoadCombinationsList() {
@@ -223,7 +205,6 @@ public abstract class Model extends Observable {
 
   /**
    * Returns the LoadCombination with the specified label.
-   * 
    * @param a The label of the desired LoadCombination.
    * @return The LoadCombination with the specified label.
    */
@@ -241,7 +222,6 @@ public abstract class Model extends Observable {
 
   /**
    * Adds the specified LoadCombination to the LoadCombinations list.
-   * 
    * @param a The LoadCombination to be added to the LoadCombinations list.
    */
   public void add(LoadCombination a) {
@@ -249,60 +229,7 @@ public abstract class Model extends Observable {
   }
 
   /**
-   * Removes the specified LoadCombination.
-   * 
-   * @param a The LoadCombination to be removed.
-   */
-  public void remove(LoadCombination a) {
-    LoadCombination lc;
-    ListIterator<LoadCombination> lcs = loadCombinations.listIterator();
-    while (lcs.hasNext()) {
-      lc = lcs.next();
-      if (lc.getLabel().equals(a.getLabel())) {
-        loadCombinations.remove(lc);
-      }
-    }
-  }
-
-  /**
-   * Returns the number of ScalarFunctions of this Model.
-   * 
-   * @return The number of ScalarFunctions of this Model.
-   */
-  public int getNumberOfScalarFunctions() {
-    return (scalarFunctions.size());
-  }
-
-  /**
-   * Returns this Model's ScalarFunctions list.
-   * 
-   * @return This Model's ScalarFunctions list.
-   */
-  public ArrayList<ScalarFunction> getScalarFunctionsList() {
-    return (scalarFunctions);
-  }
-
-  /**
-   * Returns the ScalarFunction with the specified label.
-   * 
-   * @param a The label of the desired ScalarFunction.
-   * @return The ScalarFunction with the specified label.
-   */
-  public ScalarFunction getScalarFunction(String a) {
-    ScalarFunction sf;
-    ListIterator<ScalarFunction> sfs = scalarFunctions.listIterator();
-    while (sfs.hasNext()) {
-      sf = sfs.next();
-      if (sf.getLabel().equals(a)) {
-        return (sf);
-      }
-    }
-    return (null);
-  }
-
-  /**
    * Adds the specified ScalarFunction to the ScalarFunctions list.
-   * 
    * @param a The ScalarFunction to be added to the ScalarFunctions list.
    */
   public void add(ScalarFunction a) {
@@ -310,60 +237,7 @@ public abstract class Model extends Observable {
   }
 
   /**
-   * Removes the specified ScalarFunctions.
-   * 
-   * @param a The ScalarFunctions to be removed.
-   */
-  public void remove(ScalarFunction a) {
-    ScalarFunction sf;
-    ListIterator<ScalarFunction> sfs = scalarFunctions.listIterator();
-    while (sfs.hasNext()) {
-      sf = sfs.next();
-      if (sf.getLabel().equals(a.getLabel())) {
-        loadCombinations.remove(sf);
-      }
-    }
-  }
-
-  /**
-   * Returns the number of Loading of this Model.
-   * 
-   * @return The number of Loading of this Model.
-   */
-  public int getNumberOfLoading() {
-    return (loadings.size());
-  }
-
-  /**
-   * Returns this Model's Loading list.
-   * 
-   * @return This Model's Loading list.
-   */
-  public ArrayList<FemLoading> getLoadingList() {
-    return (loadings);
-  }
-
-  /**
-   * Returns the Loading with the specified label.
-   * 
-   * @param a The label of the desired Loading.
-   * @return The Loading with the specified label.
-   */
-  public FemLoading getLoading(String a) {
-    FemLoading loading;
-    ListIterator<FemLoading> lcs = loadings.listIterator();
-    while (lcs.hasNext()) {
-      loading = lcs.next();
-      if (loading.getLabel().equals(a)) {
-        return (loading);
-      }
-    }
-    return (null);
-  }
-
-  /**
    * Adds the specified LoadCase to the Loading list.
-   * 
    * @param a The Loading to be added to the Loading list.
    */
   public void add(FemLoading a) {
@@ -384,60 +258,7 @@ public abstract class Model extends Observable {
   }
 
   /**
-   * Removes the specified Loading.
-   * 
-   * @param a The Loading to be removed.
-   */
-  public void remove(FemLoading a) {
-    FemLoading lc;
-    ListIterator<FemLoading> lcs = loadings.listIterator();
-    while (lcs.hasNext()) {
-      lc = lcs.next();
-      if (lc.getLabel().equals(a.getLabel())) {
-        loadings.remove(lc);
-      }
-    }
-  }
-
-  /**
-   * Returns the number of Elements of this Model.
-   * 
-   * @return The number of Elements of this Model.
-   */
-  public int getNumberOfElements() {
-    return (elements.size());
-  }
-
-  /**
-   * Returns this Model's Elements list.
-   * 
-   * @return This Model's Elements list.
-   */
-  public ArrayList<Element> getElementsList() {
-    return (elements);
-  }
-
-  /**
-   * Returns the Element with the specified label.
-   * 
-   * @param a The label of the desired Element.
-   * @return The Element with the specified label.
-   */
-  public Element getElement(String a) {
-    Element elm;
-    ListIterator<Element> elms = elements.listIterator();
-    while (elms.hasNext()) {
-      elm = elms.next();
-      if (elm.getLabel().equals(a)) {
-        return (elm);
-      }
-    }
-    return (null);
-  }
-
-  /**
    * Adds the specified Element to the Element list.
-   * 
    * @param a The Element to be added to the Element list.
    */
   public void add(Element a) {
@@ -445,99 +266,7 @@ public abstract class Model extends Observable {
   }
 
   /**
-   * Removes the specified Element.
-   * 
-   * @param a The Element to be removed.
-   */
-  public void remove(Element a) {
-    Element elm;
-    ListIterator<Element> elms = elements.listIterator();
-    while (elms.hasNext()) {
-      elm = elms.next();
-      if (elm.getLabel().equals(a.getLabel())) {
-        elements.remove(elm);
-      }
-    }
-  }
-
-  /**
-   * Returns the number of Nodes of this Model.
-   * 
-   * @return The number of Nodes of this Model.
-   */
-  public int getNumberOfNodes() {
-    return (nodes.size());
-  }
-
-  /**
-   * Returns this Model's Nodes list.
-   * 
-   * @return This Model's Nodes list.
-   */
-  public ArrayList<Node> getNodesList() {
-    return (nodes);
-  }
-
-  /**
-   * Returns the Node with the specified label.
-   * 
-   * @param a The label of the desired Node.
-   * @return The Node with the specified label.
-   */
-  public Node getNode(String a) {
-    Node node;
-    ListIterator<Node> nds = nodes.listIterator();
-    while (nds.hasNext()) {
-      node = nds.next();
-      if (node.getLabel().equals(a)) {
-        return (node);
-      }
-    }
-    return (null);
-  }
-
-  /**
-   * Returns the Node with the specified coords.
-   * 
-   * @param x The coordinate X of the desired Node.
-   * @param y The coordinate Y of the desired Node.
-   * @return The Node with the specified coords.
-   */
-  public Node getNode(double x, double y) {
-    Node node;
-    ListIterator<Node> nds = nodes.listIterator();
-    while (nds.hasNext()) {
-      node = nds.next();
-      if (node.getPoint().getX() == x && node.getPoint().getY() == y && node.getPoint().getZ() == 0) {
-        return (node);
-      }
-    }
-    return (null);
-  }
-
-  /**
-   * Returns the Node with the specified coords.
-   * 
-   * @param x The coordinate X of the desired Node.
-   * @param y The coordinate Y of the desired Node.
-   * @param z The coordinate Z of the desired Node.
-   * @return The Node with the specified coords.
-   */
-  public Node getNode(double x, double y, double z) {
-    Node node;
-    ListIterator<Node> nds = nodes.listIterator();
-    while (nds.hasNext()) {
-      node = nds.next();
-      if (node.getPoint().getX() == x && node.getPoint().getY() == y && node.getPoint().getZ() == z) {
-        return (node);
-      }
-    }
-    return (null);
-  }
-
-  /**
    * Adds the specified Node to the Nodes list.
-   * 
    * @param a The Node to be added to the Nodes list.
    */
   public void add(Node a) {
@@ -545,60 +274,7 @@ public abstract class Model extends Observable {
   }
 
   /**
-   * Removes the specified Node.
-   * 
-   * @param a The Node to be removed.
-   */
-  public void remove(Node a) {
-    Node node;
-    ListIterator<Node> nds = nodes.listIterator();
-    while (nds.hasNext()) {
-      node = nds.next();
-      if (node.getLabel().equals(a.getLabel())) {
-        nodes.remove(node);
-      }
-    }
-  }
-
-  /**
-   * Returns the number of AnalysisModels of this Model.
-   * 
-   * @return The number of AnalysisModels of this Model.
-   */
-  public int getNumberOfAnalysisModels() {
-    return (analysisModels.size());
-  }
-
-  /**
-   * Returns this Model's AnalysisModels list.
-   * 
-   * @return This Model's AnalysisModels list.
-   */
-  public ArrayList<AnalysisModel> getAnalysisModelsList() {
-    return (analysisModels);
-  }
-
-  /**
-   * Returns the AnalysisModel with the specified label.
-   * 
-   * @param a The label of the desired AnalysisModel.
-   * @return The AnalysisModel with the specified label.
-   */
-  public AnalysisModel getAnalysisModel(String a) {
-    AnalysisModel am;
-    ListIterator<AnalysisModel> ams = analysisModels.listIterator();
-    while (ams.hasNext()) {
-      am = ams.next();
-      if (am.getLabel().equals(a)) {
-        return (am);
-      }
-    }
-    return (null);
-  }
-
-  /**
    * Adds the specified AnalysisModel to the AnalysisModels list.
-   * 
    * @param a The AnalysisModel to be added to the AnalysisModels list.
    */
   public void add(AnalysisModel a) {
@@ -619,62 +295,8 @@ public abstract class Model extends Observable {
   }
 
   /**
-   * Removes the specified AnalysisModel.
-   * 
-   * @param a The AnalysisModel to be removed.
-   */
-  public void remove(AnalysisModel a) {
-    AnalysisModel anl;
-    ListIterator<AnalysisModel> anls = analysisModels.listIterator();
-    while (anls.hasNext()) {
-      anl = anls.next();
-      if (anl.getLabel().equals(a.getLabel())) {
-        analysisModels.remove(anl);
-      }
-    }
-  }
-
-  /**
-   * Returns the number of AnalysisModels of this Model.
-   * 
-   * @return The number of AnalysisModels of this Model.
-   */
-  public int getNumberOfContinuousPointModels() {
-    return (continuousPointModels.size());
-  }
-
-  /**
-   * Returns this Model's ContinuousPointModels list.
-   * 
-   * @return This Model's ContinuousPointModels list.
-   */
-  public ArrayList<ContinuousPointModel> getContinuousPointModelsList() {
-    return (continuousPointModels);
-  }
-
-  /**
-   * Returns the ContinuousPointModel with the specified label.
-   * 
-   * @param a The label of the desired ContinuousPointModel.
-   * @return The ContinuousPointModel with the specified label.
-   */
-  public ContinuousPointModel getContinuousPointModel(String a) {
-    ContinuousPointModel am;
-    ListIterator<ContinuousPointModel> ams = continuousPointModels.listIterator();
-    while (ams.hasNext()) {
-      am = ams.next();
-      if (am.getLabel().equals(a)) {
-        return (am);
-      }
-    }
-    return (null);
-  }
-
-  /**
    * Adds the specified ContinuousPointModel to the ContinuousPointModels list.
-   * 
-   * @param a The ContinuousPointModel to be added to the ContinuousPointModels
-   *          list.
+   * @param a The ContinuousPointModel to be added to the ContinuousPointModels list.
    */
   public void add(ContinuousPointModel a) {
     ContinuousPointModel anl;
@@ -695,60 +317,7 @@ public abstract class Model extends Observable {
   }
 
   /**
-   * Removes the specified ContinuousPointModel.
-   * 
-   * @param a The ContinuousPointModel to be removed.
-   */
-  public void remove(ContinuousPointModel a) {
-    ContinuousPointModel anl;
-    ListIterator<ContinuousPointModel> anls = continuousPointModels.listIterator();
-    while (anls.hasNext()) {
-      anl = anls.next();
-      if (anl.getLabel().equals(a.getLabel())) {
-        continuousPointModels.remove(anl);
-      }
-    }
-  }
-
-  /**
-   * Returns the number of Shapes of this Model.
-   * 
-   * @return The number of Shapes of this Model.
-   */
-  public int getNumberOfShapes() {
-    return (shapes.size());
-  }
-
-  /**
-   * Returns the Shape with the specified label.
-   * 
-   * @param a The label of the desired Shape.
-   * @return The Shape with the specified label.
-   */
-  public Shape getShape(String a) {
-    Shape shape;
-    ListIterator<Shape> shps = shapes.listIterator();
-    while (shps.hasNext()) {
-      shape = shps.next();
-      if (shape.getType().equals(a)) {
-        return (shape);
-      }
-    }
-    return (null);
-  }
-
-  /**
-   * Returns this Model's Shapes list.
-   * 
-   * @return This Model's Shapes list.
-   */
-  public ArrayList<Shape> getShapesList() {
-    return (shapes);
-  }
-
-  /**
    * Adds the specified Shape to the Shapes list.
-   * 
    * @param a The Shape to be added to the Shapes list.
    */
   public void add(Shape a) {
@@ -770,8 +339,404 @@ public abstract class Model extends Observable {
   }
 
   /**
+   * Add a degeneration to this Model.
+   * @param dg The degeneration of this Model.
+   */
+  public void add(Degeneration dg) {
+    this.degenerations.add(dg);
+  }
+
+  /**
+   * Add a material to this Model.
+   * @param mat The material of this Model.
+   */
+  public void add(Material mat) {
+    this.materials.add(mat);
+  }
+
+  /**
+   * Add a ConstitutiveModel to this Model.
+   * @param cm The ConstitutiveModel of this Model.
+   */
+  public void add(ConstitutiveModel cm) {
+    this.constitutiveModels.add(cm);
+  }
+
+  /**
+   * Removes the specified LoadCombination.
+   * @param a The LoadCombination to be removed.
+   */
+  public void remove(LoadCombination a) {
+    LoadCombination lc;
+    ListIterator<LoadCombination> lcs = loadCombinations.listIterator();
+    while (lcs.hasNext()) {
+      lc = lcs.next();
+      if (lc.getLabel().equals(a.getLabel())) {
+        loadCombinations.remove(lc);
+      }
+    }
+  }
+
+  /**
+   * Removes the specified ScalarFunctions.
+   * @param a The ScalarFunctions to be removed.
+   */
+  public void remove(ScalarFunction a) {
+    ScalarFunction sf;
+    ListIterator<ScalarFunction> sfs = scalarFunctions.listIterator();
+    while (sfs.hasNext()) {
+      sf = sfs.next();
+      if (sf.getLabel().equals(a.getLabel())) {
+        loadCombinations.remove(sf);
+      }
+    }
+  }
+
+  /**
+   * Removes the specified Loading.
+   * @param a The Loading to be removed.
+   */
+  public void remove(FemLoading a) {
+    FemLoading lc;
+    ListIterator<FemLoading> lcs = loadings.listIterator();
+    while (lcs.hasNext()) {
+      lc = lcs.next();
+      if (lc.getLabel().equals(a.getLabel())) {
+        loadings.remove(lc);
+      }
+    }
+  }
+
+  /**
+   * Removes the specified Element.
+   * @param a The Element to be removed.
+   */
+  public void remove(Element a) {
+    Element elm;
+    ListIterator<Element> elms = elements.listIterator();
+    while (elms.hasNext()) {
+      elm = elms.next();
+      if (elm.getLabel().equals(a.getLabel())) {
+        elements.remove(elm);
+      }
+    }
+  }
+
+  /**
+   * Removes the specified Node.
+   * @param a The Node to be removed.
+   */
+  public void remove(Node a) {
+    Node node;
+    ListIterator<Node> nds = nodes.listIterator();
+    while (nds.hasNext()) {
+      node = nds.next();
+      if (node.getLabel().equals(a.getLabel())) {
+        nodes.remove(node);
+      }
+    }
+  }
+
+  /**
+   * Removes the specified AnalysisModel.
+   * @param a The AnalysisModel to be removed.
+   */
+  public void remove(AnalysisModel a) {
+    AnalysisModel anl;
+    ListIterator<AnalysisModel> anls = analysisModels.listIterator();
+    while (anls.hasNext()) {
+      anl = anls.next();
+      if (anl.getLabel().equals(a.getLabel())) {
+        analysisModels.remove(anl);
+      }
+    }
+  }
+
+  /**
+   * Removes the specified ContinuousPointModel.
+   * @param a The ContinuousPointModel to be removed.
+   */
+  public void remove(ContinuousPointModel a) {
+    ContinuousPointModel anl;
+    ListIterator<ContinuousPointModel> anls = continuousPointModels.listIterator();
+    while (anls.hasNext()) {
+      anl = anls.next();
+      if (anl.getLabel().equals(a.getLabel())) {
+        continuousPointModels.remove(anl);
+      }
+    }
+  }
+
+  /**
+   * Returns the number of ScalarFunctions of this Model.
+   * @return The number of ScalarFunctions of this Model.
+   */
+  public int getNumberOfScalarFunctions() {
+    return (scalarFunctions.size());
+  }
+
+  /**
+   * Returns this Model's ScalarFunctions list.
+   * @return This Model's ScalarFunctions list.
+   */
+  public ArrayList<ScalarFunction> getScalarFunctionsList() {
+    return (scalarFunctions);
+  }
+
+  /**
+   * Returns the ScalarFunction with the specified label.
+   * @param a The label of the desired ScalarFunction.
+   * @return The ScalarFunction with the specified label.
+   */
+  public ScalarFunction getScalarFunction(String a) {
+    ScalarFunction sf;
+    ListIterator<ScalarFunction> sfs = scalarFunctions.listIterator();
+    while (sfs.hasNext()) {
+      sf = sfs.next();
+      if (sf.getLabel().equals(a)) {
+        return (sf);
+      }
+    }
+    return (null);
+  }
+
+  /**
+   * Returns the number of Loading of this Model.
+   * @return The number of Loading of this Model.
+   */
+  public int getNumberOfLoading() {
+    return (loadings.size());
+  }
+
+  /**
+   * Returns this Model's Loading list.
+   * @return This Model's Loading list.
+   */
+  public ArrayList<FemLoading> getLoadingList() {
+    return (loadings);
+  }
+
+  /**
+   * Returns the Loading with the specified label.
+   * @param a The label of the desired Loading.
+   * @return The Loading with the specified label.
+   */
+  public FemLoading getLoading(String a) {
+    FemLoading loading;
+    ListIterator<FemLoading> lcs = loadings.listIterator();
+    while (lcs.hasNext()) {
+      loading = lcs.next();
+      if (loading.getLabel().equals(a)) {
+        return (loading);
+      }
+    }
+    return (null);
+  }
+
+  /**
+   * Returns the number of Elements of this Model.
+   * @return The number of Elements of this Model.
+   */
+  public int getNumberOfElements() {
+    return (elements.size());
+  }
+
+  /**
+   * Returns this Model's Elements list.
+   * @return This Model's Elements list.
+   */
+  public ArrayList<Element> getElementsList() {
+    return (elements);
+  }
+
+  /**
+   * Returns the Element with the specified label.
+   * @param a The label of the desired Element.
+   * @return The Element with the specified label.
+   */
+  public Element getElement(String a) {
+    Element elm;
+    ListIterator<Element> elms = elements.listIterator();
+    while (elms.hasNext()) {
+      elm = elms.next();
+      if (elm.getLabel().equals(a)) {
+        return (elm);
+      }
+    }
+    return (null);
+  }
+
+  /**
+   * Returns the number of Nodes of this Model.
+   * @return The number of Nodes of this Model.
+   */
+  public int getNumberOfNodes() {
+    return (nodes.size());
+  }
+
+  /**
+   * Returns this Model's Nodes list.
+   * @return This Model's Nodes list.
+   */
+  public ArrayList<Node> getNodesList() {
+    return (nodes);
+  }
+
+  /**
+   * Returns the Node with the specified label.
+   * @param a The label of the desired Node.
+   * @return The Node with the specified label.
+   */
+  public Node getNode(String a) {
+    Node node;
+    ListIterator<Node> nds = nodes.listIterator();
+    while (nds.hasNext()) {
+      node = nds.next();
+      if (node.getLabel().equals(a)) {
+        return (node);
+      }
+    }
+    return (null);
+  }
+
+  /**
+   * Returns the Node with the specified coords.
+   * @param x The coordinate X of the desired Node.
+   * @param y The coordinate Y of the desired Node.
+   * @return The Node with the specified coords.
+   */
+  public Node getNode(double x, double y) {
+    Node node;
+    ListIterator<Node> nds = nodes.listIterator();
+    while (nds.hasNext()) {
+      node = nds.next();
+      if (node.getPoint().getX() == x && node.getPoint().getY() == y && node.getPoint().getZ() == 0) {
+        return (node);
+      }
+    }
+    return (null);
+  }
+
+  /**
+   * Returns the Node with the specified coords.
+   * @param x The coordinate X of the desired Node.
+   * @param y The coordinate Y of the desired Node.
+   * @param z The coordinate Z of the desired Node.
+   * @return The Node with the specified coords.
+   */
+  public Node getNode(double x, double y, double z) {
+    Node node;
+    ListIterator<Node> nds = nodes.listIterator();
+    while (nds.hasNext()) {
+      node = nds.next();
+      if (node.getPoint().getX() == x && node.getPoint().getY() == y && node.getPoint().getZ() == z) {
+        return (node);
+      }
+    }
+    return (null);
+  }
+
+  /**
+   * Returns the number of AnalysisModels of this Model.
+   * @return The number of AnalysisModels of this Model.
+   */
+  public int getNumberOfAnalysisModels() {
+    return (analysisModels.size());
+  }
+
+  /**
+   * Returns this Model's AnalysisModels list.
+   * @return This Model's AnalysisModels list.
+   */
+  public ArrayList<AnalysisModel> getAnalysisModelsList() {
+    return (analysisModels);
+  }
+
+  /**
+   * Returns the AnalysisModel with the specified label.
+   * @param a The label of the desired AnalysisModel.
+   * @return The AnalysisModel with the specified label.
+   */
+  public AnalysisModel getAnalysisModel(String a) {
+    AnalysisModel am;
+    ListIterator<AnalysisModel> ams = analysisModels.listIterator();
+    while (ams.hasNext()) {
+      am = ams.next();
+      if (am.getLabel().equals(a)) {
+        return (am);
+      }
+    }
+    return (null);
+  }
+
+  /**
+   * Returns the number of AnalysisModels of this Model.
+   * @return The number of AnalysisModels of this Model.
+   */
+  public int getNumberOfContinuousPointModels() {
+    return (continuousPointModels.size());
+  }
+
+  /**
+   * Returns this Model's ContinuousPointModels list.
+   * @return This Model's ContinuousPointModels list.
+   */
+  public ArrayList<ContinuousPointModel> getContinuousPointModelsList() {
+    return (continuousPointModels);
+  }
+
+  /**
+   * Returns the ContinuousPointModel with the specified label.
+   * @param a The label of the desired ContinuousPointModel.
+   * @return The ContinuousPointModel with the specified label.
+   */
+  public ContinuousPointModel getContinuousPointModel(String a) {
+    ContinuousPointModel am;
+    ListIterator<ContinuousPointModel> ams = continuousPointModels.listIterator();
+    while (ams.hasNext()) {
+      am = ams.next();
+      if (am.getLabel().equals(a)) {
+        return (am);
+      }
+    }
+    return (null);
+  }
+
+  /**
+   * Returns the number of Shapes of this Model.
+   * @return The number of Shapes of this Model.
+   */
+  public int getNumberOfShapes() {
+    return (shapes.size());
+  }
+
+  /**
+   * Returns the Shape with the specified label.
+   * @param a The label of the desired Shape.
+   * @return The Shape with the specified label.
+   */
+  public Shape getShape(String a) {
+    Shape shape;
+    ListIterator<Shape> shps = shapes.listIterator();
+    while (shps.hasNext()) {
+      shape = shps.next();
+      if (shape.getType().equals(a)) {
+        return (shape);
+      }
+    }
+    return (null);
+  }
+
+  /**
+   * Returns this Model's Shapes list.
+   * @return This Model's Shapes list.
+   */
+  public ArrayList<Shape> getShapesList() {
+    return (shapes);
+  }
+
+  /**
    * Returns the global AnalysisModel of this Model.
-   * 
    * @return The global AnalysisModel of this Model.
    */
   public AnalysisModel getGlobalAnalysisModel() {
@@ -780,7 +745,6 @@ public abstract class Model extends Observable {
 
   /**
    * Sets the global AnalysisModel of this Model.
-   * 
    * @param a The global AnalysisModel of this Model.
    */
   public void setGlobalAnalysisModel(AnalysisModel a) {
@@ -789,7 +753,6 @@ public abstract class Model extends Observable {
 
   /**
    * Returns the ProblemDriver of this Model.
-   * 
    * @return The ProblemDriver of this Model.
    */
   public ProblemDriver getProblemDriver() {
@@ -798,7 +761,6 @@ public abstract class Model extends Observable {
 
   /**
    * Sets the ProblemDriver of this Model.
-   * 
    * @param a The ProblemDriver of this Model.
    */
   public void setProblemDriver(ProblemDriver a) {
@@ -807,7 +769,6 @@ public abstract class Model extends Observable {
 
   /**
    * Returns the degeneration list of this Model.
-   * 
    * @return The degeneration list of this Model.
    */
   public ArrayList<Degeneration> getDegenerationsList() {
@@ -815,17 +776,7 @@ public abstract class Model extends Observable {
   }
 
   /**
-   * Add a degeneration to this Model.
-   * 
-   * @param dg The degeneration of this Model.
-   */
-  public void add(Degeneration dg) {
-    this.degenerations.add(dg);
-  }
-
-  /**
    * Returns the degeneration with the specified label.
-   * 
    * @param label The specified label.
    * @return The degeneration with the specified label.
    */
@@ -842,7 +793,6 @@ public abstract class Model extends Observable {
 
   /**
    * Returns the material list of this Model.
-   * 
    * @return The material list of this Model.
    */
   public ArrayList<Material> getMaterialsList() {
@@ -850,17 +800,7 @@ public abstract class Model extends Observable {
   }
 
   /**
-   * Add a material to this Model.
-   * 
-   * @param mat The material of this Model.
-   */
-  public void add(Material mat) {
-    this.materials.add(mat);
-  }
-
-  /**
    * Returns the material with the specified label.
-   * 
    * @param label The specified label.
    * @return The material with the specified label.
    */
@@ -877,7 +817,6 @@ public abstract class Model extends Observable {
 
   /**
    * Returns the ConstitutiveModel list of this Model.
-   * 
    * @return The ConstitutiveModel list of this Model.
    */
   public ArrayList<ConstitutiveModel> getConstitutiveModelsList() {
@@ -885,17 +824,7 @@ public abstract class Model extends Observable {
   }
 
   /**
-   * Add a ConstitutiveModel to this Model.
-   * 
-   * @param cm The ConstitutiveModel of this Model.
-   */
-  public void add(ConstitutiveModel cm) {
-    this.constitutiveModels.add(cm);
-  }
-
-  /**
    * Returns the ConstitutiveModel with the specified label.
-   * 
    * @param label The specified label.
    * @return The ConstitutiveModel with the specified label.
    */
@@ -912,7 +841,6 @@ public abstract class Model extends Observable {
 
   /**
    * Returns the current Load Combination.
-   * 
    * @return The current Load Combination label.
    */
   public String getCurrentLoadCombination() {
@@ -921,7 +849,6 @@ public abstract class Model extends Observable {
 
   /**
    * Sets the current Load Combination.
-   * 
    * @param currentLoadCombination The current Load Combination to be set.
    */
   public void setCurrentLoadCombination(String currentLoadCombination) {
@@ -985,16 +912,13 @@ public abstract class Model extends Observable {
 
   /**
    * Updates this model.
-   * 
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit) nedeed because of xfemmodel extends femmodel!
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   *           substitution of system.exit) nedeed because of xfemmodel extends femmodel!
    */
   public abstract void update() throws Exception;
 
   /**
    * Sets the penalty parameter.
-   * 
    * @param penaltyParameter The penalty parameter to set
    */
   public void setPenaltyParameter(double penaltyParameter) {
@@ -1003,7 +927,6 @@ public abstract class Model extends Observable {
 
   /**
    * Gets the penalty parameter.
-   * 
    * @return The penalty parameter
    */
   public double getPenaltyParameter() {

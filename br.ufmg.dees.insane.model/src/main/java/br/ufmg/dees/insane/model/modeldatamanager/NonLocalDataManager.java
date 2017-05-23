@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -36,9 +35,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * A class representing a spatial average applied to nonLocalModels,
- * mfreeModels, xfemModel, gfemModels etc.
- * 
+ * A class representing a spatial average applied to nonLocalModels, mfreeModels, xfemModel, gfemModels etc.
  * @author Samuel Silva Penna
  * @since October 2010 (13/10/2010)
  */
@@ -55,7 +52,6 @@ public class NonLocalDataManager extends ModelDataManager {
 
   /**
    * The constructor of this class.
-   * 
    * @param model fem model.
    */
   public NonLocalDataManager(FemModel model) {
@@ -91,13 +87,13 @@ public class NonLocalDataManager extends ModelDataManager {
           }
         }
         current.getRepresentation().setConstitutiveVariables(Degeneration.DOMAIN, nonLocalDomain);
-        current.getRepresentation().setConstitutiveVariables(Degeneration.ORIGIN,
-            current.getRepresentation().getCartesianCoords());
+        current.getRepresentation().setConstitutiveVariables(Degeneration.ORIGIN, current.getRepresentation().getCartesianCoords());
       }
     }
   }
 
   /**
+   * Returns the dimL.
    * @return the dimL
    */
   public double getDimL() {
@@ -105,6 +101,7 @@ public class NonLocalDataManager extends ModelDataManager {
   }
 
   /**
+   * Sets the dimL.
    * @param dimL the dimL to set
    */
   public void setDimL(double dimL) {

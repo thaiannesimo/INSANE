@@ -29,17 +29,13 @@ package br.ufmg.dees.insane.model.modeldatamanager;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
-import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
  * A class representing a spatial average applied to nonLocalModels for BEM analysis.
- * 
  * @author Rodrigo Peixoto
  * @since January 2017
  */
@@ -54,7 +50,6 @@ public class BemNonLocalDataManager extends NonLocalDataManager {
 
   /**
    * The constructor of this class.
-   * 
    * @param model bemModel.
    */
   public BemNonLocalDataManager(BemModel model) {
@@ -78,11 +73,11 @@ public class BemNonLocalDataManager extends NonLocalDataManager {
         double dist = sbn.getPoint().distance(tbn.getPoint());
         if (dist < this.getDimL()) {
           nonLocalDomain.add(tbn.getDgn());
-        }     
+        }
       }
       Degeneration current = sbn.getDgn();
       current.getRepresentation().setConstitutiveVariables(Degeneration.DOMAIN, nonLocalDomain);
-      current.getRepresentation().setConstitutiveVariables(Degeneration.ORIGIN,sbn.getPoint());
+      current.getRepresentation().setConstitutiveVariables(Degeneration.ORIGIN, sbn.getPoint());
     }
   }
 
