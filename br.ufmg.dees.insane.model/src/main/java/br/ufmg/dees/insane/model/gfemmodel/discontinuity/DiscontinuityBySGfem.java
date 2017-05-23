@@ -1,39 +1,15 @@
 package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.ListIterator;
 
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.CrackingConstModel;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
-import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
-import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
-import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
-import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.femmodel.shape.L2;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableDiscontinuousEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
-import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
-import br.ufmg.dees.insane.util.geometry.INaturalCoords;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableLinearDiscontinuousEnrichment;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
-import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
-import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
-import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
  * A class representing a discontinuity by SGFEM.
@@ -47,17 +23,29 @@ public class DiscontinuityBySGfem extends DiscontinuityByGfem {
     
   }
   
-  public DiscontinuityBySGfem (IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model, EnrichmentType enrichment){
+  public DiscontinuityBySGfem (IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model, StableDiscontinuousEnrichment enrich){
     this.firstPoint = firstPoint;
     this.lastPoint = lastPoint;
     this.label = label;
     this.model = model;
     this.elements = model.getElementsList();
-    this.enrichment2 = (StableDiscontinuousEnrichment) enrichment;
+    this.enrichment2 = (StableDiscontinuousEnrichment) enrich;
     this.enrichment2.setDiscontinuity(this);
     
     this.buildNotchSGfem();
+  }  public DiscontinuityBySGfem (IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model, StableLinearDiscontinuousEnrichment enrichment){
+    this.firstPoint = firstPoint;
+    this.lastPoint = lastPoint;
+    this.label = label;
+    this.model = model;
+    this.elements = model.getElementsList();
+    this.enrichment3 = (StableLinearDiscontinuousEnrichment) enrichment;
+    this.enrichment3.setDiscontinuity(this);
+    
+    this.buildNotchSGfem();
   }
+  
+  
   
   private void buildNotchSGfem() {
     boolean onlyOneElement = false;
