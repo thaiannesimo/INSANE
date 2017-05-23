@@ -254,6 +254,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableDiscontinuousEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableLinearDiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
@@ -7422,6 +7423,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 ((StableDiscontinuousEnrichment) enrich).setDiscontinuityLabel(discontinuityLabel);
             }
             }
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("StableLinearDiscontinuousEnrichment")) {
+              enrich = new StableLinearDiscontinuousEnrichment();
+              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "DiscontinuityLabel"));
+              String discontinuityLabel = "";
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                discontinuityLabel = stk.nextToken();
+                ((StableLinearDiscontinuousEnrichment) enrich).setDiscontinuityLabel(discontinuityLabel);
+            }
+            }
             if (model instanceof HpCloudModel) {
               ((HpCloudModel) model).add(enrich);
             } else {
@@ -7507,7 +7520,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   enrich = ((GFemModel) model).getEnrichList().get(i);
                   if (enrich instanceof StableDiscontinuousEnrichment){
                     if (((StableDiscontinuousEnrichment) enrich).getDiscontinuityLabel().trim().equals(label.trim())){
-                      ((GFemModel) model).getDiscontinuities().add(new DiscontinuityBySGfem(firstPoint, secondPoint, label, model, enrich));
+                      ((GFemModel) model).getDiscontinuities().add(new DiscontinuityBySGfem(firstPoint, secondPoint, label, model, (StableDiscontinuousEnrichment) enrich));
+                    }
+                  } else if (enrich instanceof StableLinearDiscontinuousEnrichment) {
+                    if (((StableLinearDiscontinuousEnrichment) enrich).getDiscontinuityLabel().trim().equals(label.trim())){
+                      ((GFemModel) model).getDiscontinuities().add(new DiscontinuityBySGfem(firstPoint, secondPoint, label, model, (StableLinearDiscontinuousEnrichment) enrich));
                     }
                   }
                 }
