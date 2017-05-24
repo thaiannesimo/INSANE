@@ -590,7 +590,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
           sd = (SupportDomain) integrationPoints.next().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
           
           //The vector of equivalent nodal forces associated to this support domain
-          IVector sdEqNodalForces = sd.getE();
+          IVector sdEqNodalForces = sd.getE(domainValue);
           //The equations of the nodes of this support domain
           int[] equations = this.getSupportDomainEquations(sd);
           //Adding the contributions of this support domain to the global vector

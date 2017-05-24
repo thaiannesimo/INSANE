@@ -283,12 +283,13 @@ public class SupportDomain implements Serializable {
   
   /**
    * Returns the vector of equivalent nodal forces of this 
-   * support domain in the global coordinates system.
+   * support domain in the global coordinates system for the 
+   * informed domain value.
+   * @param domainValue the domain value which the equivalent nodal forces vector must be evaluated for
    * @return the vector of equivalent nodal forces
    */
-  public IVector getE() {
-    return this.getProblemDriver().getE(this, (DomainValue) this.getDegeneration()
-        .getMeshFreeValues().get(Degeneration.DOMAIN_VALUE));
+  public IVector getE(DomainValue domainValue) {
+    return this.getProblemDriver().getE(this, domainValue);
   }
   
   

@@ -131,8 +131,8 @@ public class MeshfreeModel extends Model {
   private SuppNodesSelectionStrategy suppNodesSelectionStrategy;
   
   /**
-   * The list of loading of this meshfree model, as provided 
-   * by the input file and processed by the data manager.
+   * The list of loadings of this meshfree model, as provided 
+   * by the input file.
    */
   private ArrayList<Values> meshfreeLoadings = new ArrayList<Values>();
   
