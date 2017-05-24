@@ -37,6 +37,18 @@
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>
     </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>materialmedia</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>util</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
   </dependencies>
   
 </project>
