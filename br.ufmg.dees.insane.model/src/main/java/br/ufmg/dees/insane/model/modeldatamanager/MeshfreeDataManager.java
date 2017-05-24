@@ -185,7 +185,7 @@ public class MeshfreeDataManager extends ModelDataManager {
        * when creating the support domains, support nodes should be created 
        * as in the case of the FEM with the ElementNode class?
        */
-      node.setNodeValues(Node.DOF_LABELS, this.getModel().getGlobalAnalysisModel().getDOFLabels());
+      node.setNodeValues(Node.DOF_LABELS, this.getModel().getGlobalAnalysisModel().getDofLabels());
       
       //TODO restraints?
       

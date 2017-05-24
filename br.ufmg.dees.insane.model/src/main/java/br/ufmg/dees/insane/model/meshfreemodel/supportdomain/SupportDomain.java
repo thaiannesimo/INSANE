@@ -267,7 +267,7 @@ public class SupportDomain implements Serializable {
    * @return the number of degrees of freedom
    */
   public int getNumberOfDegreesOfFreedom() {
-    return this.getAnalysisModel().getNumberOfDOF(this.getNodesList().size());
+    return this.getAnalysisModel().getNumberOfDof(this.getNodesList().size());
   }
 
   /**
