@@ -35,6 +35,7 @@ import com.jogamp.opengl.GLCapabilities;
 import com.jogamp.opengl.GLProfile;
 
 /**
+ * GeoJoglView class.
  * @author Carlos Henrique Belem Vilela
  * @since 22 October 2008
  */
@@ -43,14 +44,14 @@ public class GeoJoglView extends IView {
   private InternalInterfaceGeoJogl parent;
 
   /**
+   * Constructor.
    * @param parent the parent
    */
   public GeoJoglView(InternalInterfaceGeoJogl parent) {
     this.parent = parent;
     super.setViewState(new GeoJoglViewState());
 
-    // Get the default OpenGL profile, reflecting the best for your running
-    // platform
+    // Get the default OpenGL profile, reflecting the best for your running platform
     GLProfile glp = GLProfile.getDefault();
     // Specifies a set of OpenGL capabilities, based on your profile.
     GLCapabilities caps = new GLCapabilities(glp);
@@ -64,6 +65,7 @@ public class GeoJoglView extends IView {
   }
 
   /**
+   * Sets Coords.
    * @param x coord x
    * @param y coord y
    * @param z coord z
@@ -73,6 +75,7 @@ public class GeoJoglView extends IView {
   }
 
   /**
+   * Returns parent.
    * @return parent
    */
   public InternalInterfaceGeoJogl getParent() {
@@ -80,11 +83,11 @@ public class GeoJoglView extends IView {
   }
 
   /**
+   * Sets parent.
    * @param parent the parent
    */
   public void internalInterfaceSolution(InternalInterfaceGeoJogl parent) {
     this.parent = parent;
   }
 
-  // ********************************************************************************************
-} // end of this class
+}

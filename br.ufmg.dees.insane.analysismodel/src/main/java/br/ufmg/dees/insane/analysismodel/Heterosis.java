@@ -34,10 +34,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * A class representing analysis model referring to the quadrilateral
- * plate-bending element of nine node developed by Hughes and Cohen, called
- * Heterosis.
- * 
+ * A class representing analysis model referring to the quadrilateral plate-bending element of nine node developed by
+ * Hughes and Cohen, called Heterosis.
  * @author Samir Silva
  * @since 14/07/2006
  */
@@ -179,8 +177,8 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
   @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(2, 2);
-    jacobian.mul(this.getDL(dl), this.getCN(cN));
-    double detJ = jacobian.determinantLU();
+    jacobian.mul(this.getDl(dl), this.getCn(cN));
+    double detJ = jacobian.determinantLu();
     return (detJ);
   }
 
@@ -193,24 +191,22 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 
   /**
    * Returns the jacobian matrix.
-   * 
    * @param dl The matrix of local derivates.
    * @param cN The matrix of nodal coordinates.
    * @return dl * cN The jacobian matrix.
    */
   public IMatrix getJacobian(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
-    jacobian.mul(this.getDL(dl), this.getCN(cN));
+    jacobian.mul(this.getDl(dl), this.getCn(cN));
     return (jacobian);
   }
 
   /**
-   * Returns the matrix of local derivates.
-   * 
-   * @param dl The matrix of local derivates.
-   * @return auxDl The matrix of local derivates.
+   * Returns the matrix of local derivatives.
+   * @param dl The matrix of local derivatives.
+   * @return auxDl The matrix of local derivatives.
    */
-  private IMatrix getDL(IMatrix dl) {
+  private IMatrix getDl(IMatrix dl) {
     IMatrix auxDl = new IMatrix(2, 8);
     for (int i = 0; i < 2; i++) {
       for (int j = 0; j < 8; j++) {
@@ -222,24 +218,23 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 
   /**
    * Returns the matrix of nodal coordinates.
-   * 
    * @param cN The matrix of nodal coordinates.
    * @return auxCN The matrix of nodal coordinates.
    */
-  private IMatrix getCN(IMatrix cN) {
-    IMatrix auxCN = new IMatrix(8, 2);
+  private IMatrix getCn(IMatrix cN) {
+    IMatrix auxCn = new IMatrix(8, 2);
     for (int i = 0; i < 8; i++) {
       for (int j = 0; j < 2; j++) {
-        auxCN.setElement(i, j, cN.getElement(i, j));
+        auxCn.setElement(i, j, cN.getElement(i, j));
       }
     }
-    return auxCN;
+    return auxCn;
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv1 = this.getDOFLabels();
+    StringPointValues spv1 = this.getDofLabels();
     // spv1.addPointValue("Dz");
     // spv1.addPointValue("Rx");
     // spv1.addPointValue("Ry");
@@ -259,8 +254,8 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
-    if (nDOF == 3) {
+  public int getDofIndex(String s, int nDof) {
+    if (nDof == 3) {
       if (s.trim().equals("Dz")) {
         return 0;
       } else if (s.trim().equals("Rx")) {
@@ -270,7 +265,7 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
       } else {
         return -1;
       }
-    } else if (nDOF == 2) {
+    } else if (nDof == 2) {
       if (s.trim().equals("Rx")) {
         return 0;
       } else if (s.trim().equals("Ry")) {
@@ -284,7 +279,7 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 3 * (n - 1) + 2;
   }
 

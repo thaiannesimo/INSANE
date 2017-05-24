@@ -31,8 +31,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SettingsDialog;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to
- * undo or redo.
+ * This class is an implementation of the interface Command. It's unabled to undo or redo.
  * 
  * @author Vilela, Carlos Henrique Belem
  * @since 14 January 2010
@@ -42,7 +41,8 @@ public class SettingsCommand implements Command {
   private InternalInterface parent;
 
   /**
-   * @param parent the parent internal interface
+   * Constructor.
+   * @param parent parent InternalInterface
    */
   public SettingsCommand(InternalInterface parent) {
     this.parent = parent;

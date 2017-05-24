@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
  * A abstract class for BemHeatTransfer2D analysis models.
- * 
  * @author Filipe Emanuel.
  * @since August 2011.
  */
@@ -45,7 +44,7 @@ public class BemHeatTransfer2D extends BemPlane {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 1 * n;
   }
 
@@ -60,7 +59,7 @@ public class BemHeatTransfer2D extends BemPlane {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("T");
     return spv;

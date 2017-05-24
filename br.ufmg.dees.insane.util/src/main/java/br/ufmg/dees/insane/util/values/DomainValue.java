@@ -37,15 +37,13 @@ import java.util.ArrayList;
  */
 public class DomainValue implements Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   private String id;
   private ArrayList<PointValue> list;
 
   /**
+   * Returns the list.
    * @return the list
    */
   public ArrayList<PointValue> getList() {
@@ -53,14 +51,15 @@ public class DomainValue implements Serializable {
   }
 
   /**
-   * @param list
-   *          the list to set
+   * Sets the list.
+   * @param list the list to set
    */
   public void setList(ArrayList<PointValue> list) {
     this.list = list;
   }
 
   /**
+   * Returns the id.
    * @return the id
    */
   public String getId() {
@@ -68,8 +67,8 @@ public class DomainValue implements Serializable {
   }
 
   /**
-   * @param id
-   *          the id to set
+   * Sets the id.
+   * @param id the id to set
    */
   public void setId(String id) {
     this.id = id;

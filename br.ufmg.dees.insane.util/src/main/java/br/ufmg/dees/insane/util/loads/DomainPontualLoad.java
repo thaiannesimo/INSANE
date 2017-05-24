@@ -37,21 +37,18 @@ import java.util.ArrayList;
  */
 public class DomainPontualLoad extends DomainLoad implements Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor. 
    */
   public DomainPontualLoad() {
     super.setList(new ArrayList<PointLoad>());
   }
 
   /**
-   * @param id
-   *          the label
+   * Constructor.
+   * @param id the label
    */
   public DomainPontualLoad(String id) {
     super.setList(new ArrayList<PointLoad>());

@@ -33,14 +33,11 @@ import java.io.Serializable;
 /**
  * A class representing the visualization properties.
  * 
- * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque
- *         & Penna, Samuel.
+ * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque & Penna, Samuel.
  * @since 2009
  */
 public class BoundaryVisualizable implements Visualizable, Serializable {
-  /**
-   * 
-   */
+
   private static final long serialVersionUID = 1L;
 
   private Color color;

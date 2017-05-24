@@ -35,7 +35,6 @@ import java.util.HashMap;
 
 /**
  * A abstract class for BemPlaneElasticity analysis models.
- * 
  * @author Filipe Emanuel, Rodrigo Peixoto.
  * @since August 2011.
  */
@@ -44,12 +43,12 @@ public abstract class BemPlaneElasticity extends BemPlane {
   private static final long serialVersionUID = 1L;
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 2 * n;
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -170,17 +169,14 @@ public abstract class BemPlaneElasticity extends BemPlane {
   }
 
   /**
-   * Gets the altered Poisson's coefficient due to plane stress state or plane
-   * strain state analysis. * @param dNu The unaltered Poisson's coefficient.
-   * 
+   * Gets the altered Poisson's coefficient due to plane stress state or plane strain state analysis. * @param dNu The
+   * unaltered Poisson's coefficient.
    * @return The altered Poisson's coefficient as a double.
    */
   public abstract double getPoissonCoefficient(double dNu);
 
   /**
-   * Gets the altered Young's modulus due to plane stress state or plane strain
-   * state analysis.
-   * 
+   * Gets the altered Young's modulus due to plane stress state or plane strain state analysis.
    * @param dE The unaltered Young's modulus.
    * @param dNu The unaltered Poisson's coefficient.
    * @return The altered Young's modulus as a double.
@@ -188,9 +184,7 @@ public abstract class BemPlaneElasticity extends BemPlane {
   public abstract double getYoungModulus(double dE, double dNu);
 
   /**
-   * Gets the altered Lamé Parameter \lambda due to plane stress state or plane
-   * strain state analysis.
-   * 
+   * Gets the altered Lamé Parameter \lambda due to plane stress state or plane strain state analysis.
    * @param dE The unaltered Young's modulus.
    * @param dNu The unaltered Poisson's coefficient.
    * @return The altered Lamé Parameter \lambda as a double.

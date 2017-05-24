@@ -50,8 +50,8 @@ public class ImportAnsysFilesStandalone {
   /**
    * Calls the file chooser an encode the fem model as a XML file.
    * 
-   * @param args .
-   * @throws Exception
+   * @param args args
+   * @throws Exception exception
    */
   public static void main(String[] args) {
     File[] files = new File[5];
@@ -64,7 +64,6 @@ public class ImportAnsysFilesStandalone {
     files[2] = new File(path + File.separator + "NLIST.lis");
     files[3] = new File(path + File.separator + "DLIST.lis");
     files[4] = new File(path + File.separator + "ELIST.lis");
-    // files[5] = new File(path + File.separator + "FLIST.lis");
 
     for (int i = 0; i < files.length; i++) {
       File file = files[i];
@@ -80,14 +79,11 @@ public class ImportAnsysFilesStandalone {
       System.exit(1);
     }
 
-    String name = "Ansys-Insane";
-    String fileName = path + File.separator + name + ".xml";
     String elementTypeFile = files[0].getPath();
     String materialListFile = files[1].getPath();
     String nodeListFile = files[2].getPath();
     String restraintsListFile = files[3].getPath();
     String elementListFile = files[4].getPath();
-    // String loadingListFile = files[5].getPath();
 
     TranscriptionAnsysToModelData transcriptor = new TranscriptionAnsysToModelData();
     transcriptor.setElementTypeFile(elementTypeFile);
@@ -95,7 +91,6 @@ public class ImportAnsysFilesStandalone {
     transcriptor.setMaterialListFile(materialListFile);
     transcriptor.setNodeListFile(nodeListFile);
     transcriptor.setRestraintsListFile(restraintsListFile);
-    // transcriptor.setLoadingListFile(loadingListFile);
 
     try {
       transcriptor.fillModelFromAnsys();
@@ -103,10 +98,12 @@ public class ImportAnsysFilesStandalone {
       e1.printStackTrace();
     }
 
+    String name = "Ansys-Insane";
+    String fileName = path + File.separator + name + ".xml";
     XmlWritterAnsysToFemModel writter = new XmlWritterAnsysToFemModel(fileName);
     writter.setModel(transcriptor.getModel());
     try {
-      writter.fillXMLFromModelData();
+      writter.fillXmlFromModelData();
     } catch (IOException e1) {
       e1.printStackTrace();
     }

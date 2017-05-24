@@ -64,9 +64,10 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
   private static final long serialVersionUID = 1L;
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
-  private JButton btnOk, btnCancel;
+  private JButton btnOk;
+  private JButton btnCancel;
   private Container container;
-  private /* InternalInterfaceUnidimensionalMesh */InternalInterfaceMesh intFrame;
+  private InternalInterfaceMesh intFrame;
   private InsaneInterface frame;
   private String gAnModelChoosed;
   private ResourceBundle bundle;
@@ -79,7 +80,7 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
    * 
    * @param parent The InternalInterfaceMesh
    */
-  public ChooseAnalysisModelDialog(/* InternalInterfaceUnidimensionalMesh */InternalInterfaceMesh parent) {
+  public ChooseAnalysisModelDialog(InternalInterfaceMesh parent) {
     this.intFrame = parent;
     this.frame = (InsaneInterface) intFrame.getOwner();
     this.combinable = intFrame.getCombinable();
@@ -133,7 +134,6 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
    */
   private JPanel getAnalysisTypePanel() {
     Dimension dimAnalysisPanel = new Dimension(w, 190);
-    Dimension dimScrollPanel = new Dimension(w - 20, 170);
 
     JPanel anTypePanel = new JPanel();
     anTypePanel.setLayout(new BoxLayout(anTypePanel, BoxLayout.Y_AXIS));
@@ -153,6 +153,7 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
     JScrollPane scrollPanel = new JScrollPane(anModelList);
     scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
     scrollPanel.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+    Dimension dimScrollPanel = new Dimension(w - 20, 170);
     this.setDimensionComponent(scrollPanel, dimScrollPanel);
 
     anTypePanel.add(scrollPanel);
@@ -161,16 +162,17 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
   }
 
   /**
+   * Returns panelButtons.
    * @return panelButtons
    */
   private JPanel getPanelButtons() {
-    Dimension dimButtons = new Dimension(100, 25);
 
     JPanel panelButtons = new JPanel();
     this.setDimensionComponent(panelButtons, new Dimension(w, 35));
     panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
 
     btnOk = new JButton(bundle.getString("btnOk"));
+    Dimension dimButtons = new Dimension(100, 25);
     this.setDimensionComponent(btnOk, dimButtons);
     btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
     btnOk.addActionListener(new ActionListener() {

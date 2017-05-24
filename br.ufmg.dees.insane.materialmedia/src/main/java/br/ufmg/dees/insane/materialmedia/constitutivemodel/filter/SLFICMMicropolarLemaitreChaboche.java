@@ -62,7 +62,7 @@ public class SLFICMMicropolarLemaitreChaboche extends IsotropicConstitutiveModel
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor generalizedElasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		Tensor generalizedStrainTensor = new Tensor(((Tensor) cv.get(SLFICMMicropolarLemaitreChaboche.GENERALIZED_STRAIN_TENSOR)));
-		Tensor m = new Tensor(generalizedElasticTensor.ijklDOTkl(generalizedStrainTensor));
+		Tensor m = new Tensor(generalizedElasticTensor.ijkldotkl(generalizedStrainTensor));
 		m.scale(-1.0);
 		return m;
 	}
@@ -71,7 +71,7 @@ public class SLFICMMicropolarLemaitreChaboche extends IsotropicConstitutiveModel
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor generalizedElasticTensor = am.getDualInternalVariablesOperatorTensor(mat.getPs());
 		Tensor generalizedStrainTensor = ((Tensor) cv.get(SLFICMMicropolarLemaitreChaboche.GENERALIZED_STRAIN_TENSOR));
-		Tensor generalizedStressTensor = generalizedElasticTensor.ijklDOTkl(generalizedStrainTensor);
+		Tensor generalizedStressTensor = generalizedElasticTensor.ijkldotkl(generalizedStrainTensor);
 		double eqvs = (Double) cv.get(SLFICMMicropolarLemaitreChaboche.EQUIVALENT_STRAIN);
 		double e0 = ((LemaitreChabocheMicropolarMaterial) mat).getMaterialValues(Material.ELASTICITY);
 		Tensor n;
@@ -108,7 +108,7 @@ public class SLFICMMicropolarLemaitreChaboche extends IsotropicConstitutiveModel
 	protected double getEquivalentStrain(Tensor generalizedStrainTensor, AnalysisModel am, Material mat) {
 		Tensor generalizedElasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		double e0 = ((LemaitreChabocheMicropolarMaterial) mat).getMaterialValues(Material.ELASTICITY);
-		Tensor aux = generalizedStrainTensor.ijDOTij(generalizedElasticTensor.ijklDOTkl(generalizedStrainTensor));
+		Tensor aux = generalizedStrainTensor.ijdotij(generalizedElasticTensor.ijkldotkl(generalizedStrainTensor));
 		double value = Math.sqrt(aux.getTensor().getElement(0, 0) / e0);
 		return value;
 		

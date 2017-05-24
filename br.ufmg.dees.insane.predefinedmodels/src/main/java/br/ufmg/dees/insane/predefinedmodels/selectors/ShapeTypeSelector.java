@@ -28,7 +28,9 @@ package br.ufmg.dees.insane.predefinedmodels.selectors;
 
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 
-/** */
+/**
+ * ShapeTypeSelector class..
+ */
 public class ShapeTypeSelector {
 
   public static final String CONSTANT = Mesh.CONSTANT;

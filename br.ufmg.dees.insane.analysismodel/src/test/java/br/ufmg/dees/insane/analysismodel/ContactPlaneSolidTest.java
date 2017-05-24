@@ -33,7 +33,6 @@ import junit.framework.TestCase;
 
 /**
  * Test class for ContactPlaneSolid.
- * 
  * @author Saulo Silvestre de Castro
  * @since September 2012
  */
@@ -105,8 +104,7 @@ public class ContactPlaneSolidTest extends TestCase {
   }
 
   /**
-   * Class under test for IMatrix getInternalVariablesOperator(IMatrix d,
-   * IMatrix d2, IVector n, IMatrix c).
+   * Class under test for IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c).
    */
   public void testGetInternalVariablesOperator() {
 
@@ -154,8 +152,7 @@ public class ContactPlaneSolidTest extends TestCase {
   }
 
   /**
-   * Class under test for double getIntegrationFactor(IVector n, IMatrix
-   * cN,GeometricProperties gps).
+   * Class under test for double getIntegrationFactor(IVector n, IMatrix cN,GeometricProperties gps).
    */
   public void testGetJacobianTransformation() {
     double j = 1;
@@ -164,8 +161,7 @@ public class ContactPlaneSolidTest extends TestCase {
   }
 
   /**
-   * Class under test for double getTransformationMatrix(IMatrix dl, IMatrix
-   * cN).
+   * Class under test for double getTransformationMatrix(IMatrix dl, IMatrix cN).
    */
   public void testGetTransformationMatrix() {
     IMatrix t = new IMatrix(24, 24);
@@ -175,19 +171,18 @@ public class ContactPlaneSolidTest extends TestCase {
   }
 
   /**
-   * Class under test for double IMatrix getStateVariablesOperator(IMatrix d,
-   * IVector n, IMatrix c).
+   * Class under test for double IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c).
    */
   public void testGetStateVariablesOperator() {
+
+    IMatrix matrixN = new IMatrix(6, 24);
+    IMatrix aux = new IMatrix(3, 12);
+    matrixN.setZero();
 
     double n1 = nL.getElement(0);
     double n2 = nL.getElement(1);
     double n3 = nL.getElement(2);
     double n4 = nL.getElement(3);
-
-    IMatrix matrixN = new IMatrix(6, 24);
-    IMatrix aux = new IMatrix(3, 12);
-    matrixN.setZero();
 
     aux.setElement(0, 0, n1);
     aux.setElement(0, 3, n2);

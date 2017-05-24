@@ -77,9 +77,7 @@ import java.util.Observer;
 
 /**
  * A class representing a Linear Solver.
- * 
- * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca, Felipe Felix,
- *         Alexandre Lopes
+ * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca, Felipe Felix, Alexandre Lopes
  * @since July 2005, last modified August 2010
  */
 public class SteadyState extends Solution implements Observer, Serializable {
@@ -103,6 +101,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
   }
 
   /**
+   * Returns keys.
    * @return keys
    */
   public String[] getKeys() {
@@ -150,16 +149,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
       long startTime = System.currentTimeMillis();
       IMatrix cuu = assembler.getCuu();
       long endTime = System.currentTimeMillis();
-      System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(),
-          (endTime - startTime));
+      System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
       sel.setAMatrix(cuu);
 
       // Choice of the solver:
-      startTime = System.currentTimeMillis();
       String solverName = new String();
-      if (this.getSolverType() == 1) { // Babuska Method with Pre-Conditioned
-                                       // Conjugate Gradients
-        sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+      if (this.getSolverType() == 1) { // Babuska Method with Pre-Conditioned Conjugate Gradients
+        sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
         solverName = "babuskaSolverWithPCCGDiag";
       } else if (this.getSolverType() == 2) { // Babuska Method with Crout
         sel.babuskaSolverWithCrout(cuu, sel.getBVector());
@@ -169,10 +165,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
         sel.babuskaSolverWithCholesky(cuu, sel.getBVector());
         solverName = "babuskaSolverWithCholesky";
 
-      } else if (this.getSolverType() == 4) { // Babuska Method with with
-                                              // Pre-Conditioned Conjugate
-                                              // Gradients and Cholesky
-        sel.babuskaSolverWithPCCGCholInc(cuu, sel.getBVector());
+      } else if (this.getSolverType() == 4) { // Babuska Method with with Pre-Conditioned Conjugate Gradients and Cholesky
+        sel.babuskaSolverWithPccgCholInc(cuu, sel.getBVector());
         solverName = "babuskaSolverWithPCCGCholInc";
 
       } else if (this.getSolverType() == 5) { // Cholesky Method
@@ -183,8 +177,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
         sel.croutSolver(cuu, sel.getBVector());
         solverName = "Crout";
 
-      } else if (this.getSolverType() == 7) { // Pre-Conditioned Conjugate
-                                              // Gradients Method
+      } else if (this.getSolverType() == 7) { // Pre-Conditioned Conjugate Gradients Method
         sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
         solverName = "preconditionedConjugateGradientsSolver";
 
@@ -214,32 +207,11 @@ public class SteadyState extends Solution implements Observer, Serializable {
         sel.croutSolver(cuu, sel.getBVector());
         solverName = "Default (Crout)";
       }
-
-      endTime = System.currentTimeMillis();
-      System.out.println("Solver type: " + solverName + " took " + (endTime - startTime) + "ms");
-      // System.out.println("Condition number is: " + cuu.cond2norm());
-      // if (!(cuu instanceof SparseMatrix) && !(cuu instanceof SkylineMatrix))
-      // {
-      // IConsole.println("\nCondition number is: " + cuu.normInf() *
-      // cuu.inverse().normInf());
-      // }
-      // if (cuu instanceof SparseMatrix) {
-      // IConsole.println("Umfpack condition number estimate is: " +
-      // ((SparseMatrix) cuu).getConditionNumber());
-      // }
+      System.out.printf("\nSolver type: ", solverName);
+      sel.setAMatrix(cuu);
+      
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
-
-      // TEMPORARY. It will be discarded after October 2016. // rps
-      if (assembler instanceof MfreeAssembler) {
-        ((MfreeAssembler) assembler).setXuMd();
-        ((MfreeAssembler) assembler).setXuMb();
-        // ((MfreeAssembler) assembler).setXu1(sel.getXVector()); // put into
-        // the velocity field the mls parameters
-      }
-      // TEMPORARY. It will be discarded after October 2016. // rps
-
-      // System.out.println("Displacement is:\n" + sel.getXVector());
 
       sel.setAMatrix(assembler.getCpu());
       sel.setXVector(assembler.getXu());
@@ -253,54 +225,33 @@ public class SteadyState extends Solution implements Observer, Serializable {
       assembler.setXp();
       assembler.update();
 
-      // IVector desl = assembler.getX();
-      // IVector forc = assembler.getE();
-      // double strainEnergy = (desl.dot(forc)) / 2;
-      // System.out.println("Strain Energy = " + strainEnergy);
-
       if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
         IVector desl = null;
         IVector desl1 = null;
         if (this.assembler.getModel() instanceof HpCloudModel) {
           desl = xuEn;
           IConsole.println("Displacement parameter = [" + xuEn + "]");
-          // System.out.println("Displacement parameter = [" + xuEn + "]");
           desl1 = assembler.getX();
           IConsole.println("Displacement = [" + desl1 + "]");
-          // System.out.println("Displacement = [" + desl1 + "]");
         } else {
           desl = assembler.getX();
-          // IConsole.println("Displacement = [" + desl + "]");
-          // System.out.println("Displacement = [" + desl + "]");
         }
         IVector forc = assembler.getE();
         IConsole.println("Force = [" + forc + "]");
-        // System.out.println("Force = [" + forc + "]");
 
         forc.add(assembler.getN());
         double strainEnergy = (desl.dot(forc)) / 2;
-        int nGL = forc.getSize();
+        int ngl = forc.getSize();
         System.out.println("Strain Energy = " + strainEnergy);
-        System.out.println("Degrees of freedom = " + nGL);
-        // System.out.println(" Strain Energy = " + strainEnergy);
-        // System.out.println("Degrees of freedom = " + nGL);
+        System.out.println("Degrees of freedom = " + ngl);
       }
 
     } else {
-      // Iterator<LoadCombination> it =
-      // this.assembler.getModel().getLoadCombinationsList().iterator();
-      // while (it.hasNext()) {
-      // assembler.initLoading();
-      // System.out.println("Solving for Load Combination " +
-      // loadCombination.getLabel());
 
       assembler.addLoading(loadCombination);
 
       sel.setBVector(new IVector(assembler.getSizeOfXp()));
 
-      // sel.setAMatrix(assembler.getCpu());
-      // sel.setXVector(assembler.getXu());
-      // sel.solverB();
       sel.subFromBVector(assembler.getEu());
       sel.addToBVector(this.getCppXp());
       // Subtracting possibles dual variables previously set.
@@ -309,20 +260,17 @@ public class SteadyState extends Solution implements Observer, Serializable {
       assembler.setNu(sel.getBVector());
       assembler.setXp();
       assembler.update();
-      // }
     }
   }
 
   /**
    * Returns the Cup*Xp of this Assembler FemModel.
-   * <p>
-   * The data is stored in the same order of equations.<br>
-   * Ex.: CupXp[0] is related to equation -1.
    * 
+   * <p>The data is stored in the same order of equations.<br>
+   * Ex.: CupXp[0] is related to equation -1.
    * @return The Cup*Xp of this Assembler FemModel.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   *           substitution of system.exit)
    */
   private IVector getCupXp() throws Exception {
     IMatrix cup = assembler.getCup();
@@ -334,14 +282,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   /**
    * Returns the Cpp*Xp of this Assembler FemModel.
-   * <p>
-   * The data is stored in the same order of equations.<br>
-   * Ex.: CppXp[0] is related to equation -1.
    * 
+   * <p>The data is stored in the same order of equations.<br>
+   * Ex.: CppXp[0] is related to equation -1.
    * @return The Cpp*Xp of this Assembler FemModel.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   *           substitution of system.exit)
    */
   private IVector getCppXp() throws Exception {
     IMatrix cpp = assembler.getCpp();
@@ -378,27 +324,23 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BfsKirchhoffPlate
-        || am instanceof CkzKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame
-        || am instanceof Grid || am instanceof Heterosis || am instanceof Line1D || am instanceof Line2D
-        || am instanceof Line3D || am instanceof MzcKirchhoffPlate || am instanceof PlaneFrame
-        || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss
-        || am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
-        || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss
-        || am instanceof TimoshenkoSpaceFrame) {
+    if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BfsKirchhoffPlate || am instanceof CkzKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame
+        || am instanceof Grid || am instanceof Heterosis || am instanceof Line1D || am instanceof Line2D || am instanceof Line3D || am instanceof MzcKirchhoffPlate || am instanceof PlaneFrame
+        || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
+        || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss || am instanceof TimoshenkoSpaceFrame) {
       return true;
     }
     return false;
   }
 
   /**
+   * Returns the sel.
    * @return the sel
    */
   public LinearEquationSystems getSel() {
     return sel;
   }
 
-  // b is global coordinate and e1 is the element that b lies on it.
   /**
    * @param b global coordinate
    * @param e1 is the element that b lies on it

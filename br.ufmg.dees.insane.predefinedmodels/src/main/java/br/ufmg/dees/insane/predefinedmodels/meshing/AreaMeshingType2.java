@@ -34,7 +34,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * AreaMeshingType2 class.
+ **/
 public class AreaMeshingType2 extends AreaMeshing {
 
   private Double lambdaFactor = 1.0;
@@ -56,13 +58,8 @@ public class AreaMeshingType2 extends AreaMeshing {
 
   }
 
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-
   @Override
-  public void createSurfaceMesh(Model model, GeometrySurface surfaceGeometry, boolean nodesinternal,
-      boolean nodesactive, boolean elementsinternal, boolean elementsactive) {
+  public void createSurfaceMesh(Model model, GeometrySurface surfaceGeometry, boolean nodesinternal, boolean nodesactive, boolean elementsinternal, boolean elementsactive) {
 
     if (consistencyChecks(surfaceGeometry, getLayersForElements(), finalLayer)) {
 
@@ -79,8 +76,7 @@ public class AreaMeshingType2 extends AreaMeshing {
         }
         getLayersForElements().add(row);
 
-        createInternalNodesForGivenRow(model, surfaceGeometry, getLayersForElements(), finalLayer, previousRow, row,
-            numberOfRows, nodesinternal, nodesactive);
+        createInternalNodesForGivenRow(model, surfaceGeometry, getLayersForElements(), finalLayer, previousRow, row, numberOfRows, nodesinternal, nodesactive);
         createElementsForGivenRow(model, surfaceGeometry, elementsinternal, elementsactive, previousRow, row);
 
         r++;
@@ -92,8 +88,8 @@ public class AreaMeshingType2 extends AreaMeshing {
 
   /**
    * @param model A BemModel.
-   * @param surfaceGeometry An ArrayList<GeometrySurface>.
-   * @param layersForCells An ArrayList<AreaMeshLayer>.
+   * @param surfaceGeometry An ArrayList of GeometrySurface.
+   * @param layersForCells An ArrayList of AreaMeshLayer.
    * @param finalLayer A AreaMeshLayer.
    * @param previousRow A CellMeshingLayer.
    * @param row A CellMeshingLayer.
@@ -101,8 +97,7 @@ public class AreaMeshingType2 extends AreaMeshing {
    * @param nodesinternal A boolean.
    * @param nodesactive A boolean.
    */
-  private void createInternalNodesForGivenRow(Model model, GeometrySurface surfaceGeometry,
-      ArrayList<AreaMeshingLayer> layersForCells, AreaMeshingLayer finalLayer, AreaMeshingLayer previousRow,
+  private void createInternalNodesForGivenRow(Model model, GeometrySurface surfaceGeometry, ArrayList<AreaMeshingLayer> layersForCells, AreaMeshingLayer finalLayer, AreaMeshingLayer previousRow,
       AreaMeshingLayer row, int numberOfRows, boolean nodesinternal, boolean nodesactive) {
 
     int nodesCount = model.getNodesList().size();
@@ -114,8 +109,7 @@ public class AreaMeshingType2 extends AreaMeshing {
     if (layersForCells.indexOf(row) < numberOfRows) {
 
       for (Integer nodeIndex = 0; nodeIndex < numberOfNodes; nodeIndex++) {
-        double[] coords = getCoordsByline(layersForCells.get(0), finalLayer, nodeIndex, layersForCells.indexOf(row),
-            numberOfRows, 0.0);
+        double[] coords = getCoordsByline(layersForCells.get(0), finalLayer, nodeIndex, layersForCells.indexOf(row), numberOfRows, 0.0);
         nodesCount++;
         BemNode n = new BemNode(new IPoint3d(coords[0], coords[1]));
         n.setLabel("" + nodesCount);
@@ -139,8 +133,7 @@ public class AreaMeshingType2 extends AreaMeshing {
     if (elementType.equals(Shapes.QUADRATIC)) {
       for (Integer nodeIndex = 0; nodeIndex < numberOfNodes + aux; nodeIndex++) {
         if (nodeIndex % 2 == 0) {
-          double[] coords = getCoordsByline(layersForCells.get(0), finalLayer, nodeIndex, layersForCells.indexOf(row),
-              numberOfRows, -0.5);
+          double[] coords = getCoordsByline(layersForCells.get(0), finalLayer, nodeIndex, layersForCells.indexOf(row), numberOfRows, -0.5);
           nodesCount++;
           BemNode n = new BemNode(new IPoint3d(coords[0], coords[1]));
           n.setLabel("" + nodesCount);
@@ -154,21 +147,19 @@ public class AreaMeshingType2 extends AreaMeshing {
   }
 
   /**
-   * @param layersForCells An ArrayList<AreaMeshLayer>.
+   * @param layersForCells An ArrayList of AreaMeshLayer.
    * @param finalLayer A AreaMeshLayer.
    * @param lambdaFactor A double.
    * @return A int.
    */
-  private Integer evaluateNumberofRows(ArrayList<AreaMeshingLayer> layersForCells, AreaMeshingLayer finalLayer,
-      double lambdaFactor) {
+  private Integer evaluateNumberofRows(ArrayList<AreaMeshingLayer> layersForCells, AreaMeshingLayer finalLayer, double lambdaFactor) {
 
     int nodeIndex = (layersForCells.get(0).getNodesList().size() - 1) / 2;
     Node n1 = layersForCells.get(0).getNodesList().get(nodeIndex);
     Node n2 = finalLayer.getNodesList().get(nodeIndex);
 
     double d = n1.getPoint().distance(n2.getPoint());
-    double avgLength = lambdaFactor
-        * (getAvgSideLengthOfARow(layersForCells.get(0)) + getAvgSideLengthOfARow(finalLayer)) / 2.0;
+    double avgLength = lambdaFactor * (getAvgSideLengthOfARow(layersForCells.get(0)) + getAvgSideLengthOfARow(finalLayer)) / 2.0;
 
     if (avgLength > d) {
       return 1;
@@ -180,12 +171,11 @@ public class AreaMeshingType2 extends AreaMeshing {
 
   /**
    * @param s A GeometrySurface.
-   * @param layersForCells An ArrayList<AreaMeshLayer>.
+   * @param layersForCells An ArrayList of AreaMeshLayer.
    * @param finalLayer A AreaMeshLayer.
    * @return A boolean.
    */
-  public boolean consistencyChecks(GeometrySurface s, ArrayList<AreaMeshingLayer> layersForCells,
-      AreaMeshingLayer finalLayer) {
+  public boolean consistencyChecks(GeometrySurface s, ArrayList<AreaMeshingLayer> layersForCells, AreaMeshingLayer finalLayer) {
 
     if (layersForCells.get(0).getNodesList().size() != finalLayer.getNodesList().size()) {
       System.out.print("\nWrong paramenters for domain discretization. \n\n");
@@ -193,13 +183,11 @@ public class AreaMeshingType2 extends AreaMeshing {
     }
 
     if (layersForCells.get(0).getElementsList().size() == 0) {
-      System.out.print(
-          "\nNo elements were created to start domain mesh upon. (You can try raising the overall discretization factor.) \n\n");
+      System.out.print("\nNo elements were created to start domain mesh upon. (You can try raising the overall discretization factor.) \n\n");
       throw new UnsupportedOperationException();
     }
 
-    if ((layersForCells.get(0).getElementsList().get(0).getShape().getClass() != finalLayer.getElementsList().get(0)
-        .getShape().getClass())) {
+    if ((layersForCells.get(0).getElementsList().get(0).getShape().getClass() != finalLayer.getElementsList().get(0).getShape().getClass())) {
       System.out.print("\nWrong paramenters for domain discretization. \n\n");
       throw new UnsupportedOperationException();
     }

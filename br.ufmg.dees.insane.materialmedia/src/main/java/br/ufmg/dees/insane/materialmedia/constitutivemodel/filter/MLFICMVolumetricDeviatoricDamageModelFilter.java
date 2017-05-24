@@ -194,7 +194,7 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends MLFConstitutive
       }
     }
 
-    double ee = e.ijDOTij(e).getElement(0, 0);
+    double ee = e.ijdotij(e).getElement(0, 0);
     double jt;
     if (ee > 0.0) {
       jt = 0.5 * 1.0 / (Math.sqrt(ee));
@@ -509,7 +509,7 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends MLFConstitutive
       }
     }
 
-    r = Math.sqrt(e.ijDOTij(e).getElement(0, 0));
+    r = Math.sqrt(e.ijdotij(e).getElement(0, 0));
 
     return r;
   }

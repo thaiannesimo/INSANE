@@ -65,7 +65,8 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
   private static final long serialVersionUID = 1L;
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
-  private JButton btnOk, btnCancel;
+  private JButton btnOk;
+  private JButton btnCancel;
   private Container container;
   private InternalInterfaceAttributes intFrame;
   private InsaneInterface frame;
@@ -118,7 +119,6 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
    */
   private JPanel getConstModelTypePanel() {
     Dimension dimConstModelPanel = new Dimension(w, 190);
-    Dimension dimScrollPanel = new Dimension(w - 20, 165);
 
     JPanel constModelTypePanel = new JPanel();
     constModelTypePanel.setLayout(new BoxLayout(constModelTypePanel, BoxLayout.Y_AXIS));
@@ -146,6 +146,7 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
         .setMaximum(constModelList.getModel().getSize() * constModelList.getFixedCellHeight());
     scrollPanel.getVerticalScrollBar()
         .setValue(constModelList.getSelectedIndex() * constModelList.getFixedCellHeight());
+    Dimension dimScrollPanel = new Dimension(w - 20, 165);
     this.setDimensionComponent(scrollPanel, dimScrollPanel);
 
     constModelTypePanel.add(scrollPanel);
@@ -196,21 +197,21 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
   }
 
   /**
+   * Returns panelButtons.
    * @return panelButtons
    */
   private JPanel getPanelButtons() {
-    Dimension dimButtons = new Dimension(100, 25);
 
     JPanel panelButtons = new JPanel();
     this.setDimensionComponent(panelButtons, new Dimension(w, 35));
     panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
 
     btnOk = new JButton(bundle.getString("btnOk"));
+    Dimension dimButtons = new Dimension(100, 25);
     this.setDimensionComponent(btnOk, dimButtons);
     btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
     btnOk.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent event) {
-        String constitutiveModelLabel = constModelList.getSelectedValue();
         boolean withCrackPropagation = isWithCrackPropagation.isSelected();
         boolean onlyOneCrack = isOnlyOneCrack.isSelected();
 
@@ -222,6 +223,7 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
         ((PlaneStaticAnalysis) combinable).setWithCrackPropagation(withCrackPropagation);
         ((PlaneStaticAnalysis) combinable).setOnlyOneCrack(onlyOneCrack);
 
+        String constitutiveModelLabel = constModelList.getSelectedValue();
         if (!constitutiveModelLabel.equals(combinable.getConstitutiveModelLabel())
             || (constitutiveModelLabel.equals(PlaneStaticAnalysis.LINEAR_ANALYSIS) && hasChanged)) {
           combinable.setConstitutiveModelLabel(constitutiveModelLabel);

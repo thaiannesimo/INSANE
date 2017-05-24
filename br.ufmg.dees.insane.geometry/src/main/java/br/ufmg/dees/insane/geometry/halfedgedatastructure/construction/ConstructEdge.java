@@ -63,6 +63,7 @@ public class ConstructEdge {
     try {
       lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
     } catch (Exception e) {
+      //does nothing
     }
     this.edge.setId((lastEdgeId + 1) + "");
     this.edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
@@ -98,6 +99,7 @@ public class ConstructEdge {
     try {
       lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
     } catch (Exception e) {
+      //does nothing
     }
     this.edge.setId((lastEdgeId + 1) + "");
     edge.setShapeCurve(curve);
@@ -123,29 +125,6 @@ public class ConstructEdge {
     this.dataStructure.getEdgesList().add(edge);
   }
 
-  // /**
-  // * Adds an edge into the planar subdivision.
-  // * @param v1 the first vertex
-  // * @param v2 the second vertex
-  // * @param center the central vertex
-  // * @param curve the shape curve
-  // */
-  // public void addEdge(Vertex v1, Vertex v2, Vertex center, Curve curve) {
-  // this.edge = new Edge(v1, v2);
-  // int lastEdgeId = 0;
-  // try {
-  // lastEdgeId =
-  // Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
-  // } catch (Exception e) {
-  // this.edge.setId((lastEdgeId + 1) + "");
-  // }
-  // edge.setCenter(center);
-  // edge.setShapeCurve(curve);
-  // edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
-  // edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
-  // this.dataStructure.getEdgesList().add(edge);
-  // }
-
   /**
    * Adds an edge into the planar subdivision.
    * 
@@ -160,6 +139,7 @@ public class ConstructEdge {
     try {
       lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
     } catch (Exception e) {
+      //does nothing
     }
     this.edge.setId((lastEdgeId + 1) + "");
     edge.setCenter(center);
@@ -203,6 +183,7 @@ public class ConstructEdge {
     try {
       lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
     } catch (Exception e) {
+      //does nothing
     }
     this.edge.setId((lastEdgeId + 1) + "");
     this.edge.setControl1(control1);
@@ -235,6 +216,7 @@ public class ConstructEdge {
   }
 
   /**
+   * Returns the edge.
    * @return the edge
    */
   public Edge getEdge() {
@@ -242,6 +224,7 @@ public class ConstructEdge {
   }
 
   /**
+   * Sets the edge.
    * @param edge the edge
    */
   public void setEdge(Edge edge) {

@@ -120,6 +120,7 @@ public final class SplashScreen extends Window {
       try {
         media.waitForID(0);
       } catch (InterruptedException ie) {
+        //does nothing
       }
     }
 

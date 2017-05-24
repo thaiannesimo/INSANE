@@ -32,8 +32,8 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import java.util.ResourceBundle;
 
 /**
- * @author Vilela, Carlos Henrique Belem, Penna, Samuel & Pitangueira, Roque &
- *         Fonseca, Flavio
+ * Keyboard Command.
+ * @author Vilela, Carlos Henrique Belem, Penna, Samuel & Pitangueira, Roque & Fonseca, Flavio
  * @since november 2008
  */
 public class KeyboardCommand implements Command {

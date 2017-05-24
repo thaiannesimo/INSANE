@@ -43,10 +43,7 @@ public class DrawRegionCommand implements Command {
   private Controller controller;
   private DrawingArea da;
 
-  // *****************************************************************************
-
   /**
-   * 
    * Default constructor.
    * 
    * @param parent The InternalInterfaceGeo
@@ -57,8 +54,6 @@ public class DrawRegionCommand implements Command {
     this.da = ((IView) intFrame.getView()).getDrawingArea();
   }
 
-  // ***************************************************************************
-
   /**
    * The execute method.<br>
    */
@@ -67,35 +62,25 @@ public class DrawRegionCommand implements Command {
     boolean e = controller.getSelectedEdgesList().size() == 0;
     boolean f = controller.getSelectedFacesList().size() == 0;
 
-    // da.removeAllCommands();
-
     if (v && e && f) {
       new DrawRegionNoneSelectedCommand(intFrame).execute();
     } else {
       controller.getSelectedVerticesList().clear();
       controller.getSelectedFacesList().clear();
-      // da.setClickedCommand(new DrawRegionSelectedCommand(intFrame));
       new DrawRegionSelectedCommand(intFrame).execute();
     }
 
-    // da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
     da.setCursor();
     da.setShape(null);
     da.setMovedCommand(new DoesNothingCommand());
   }
 
-  // ****************************************************************************
-
   /** Impossible to undo - not implemented. */
   public void undo() {
   }
-
-  // ****************************************************************************
 
   /** Impossible to redo - not implemented. */
   public void redo() {
   }
 
-  // ****************************************************************************
-
-} // end of this class
+}

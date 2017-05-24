@@ -64,7 +64,7 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
     Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
     Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
     double hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv).getElement(0, 0);
-    Tensor delta = new Tensor(damageGrad.ijVECkl(loadingGrad)); // ijVECkl is
+    Tensor delta = new Tensor(damageGrad.ijveckl(loadingGrad)); // ijVECkl is
                                                                 // replaced by
                                                                 // tensProd
     IMatrix r;
@@ -111,7 +111,7 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
     Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
     Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
     double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getElement(0, 0);
-    Tensor delta = new Tensor(damageGrad.ijVECkl(loadingGrad));
+    Tensor delta = new Tensor(damageGrad.ijveckl(loadingGrad));
     Tensor deltaL = new Tensor(delta.scale(hardSoft));
     tangentOperator = new Tensor(secantOperator.add2(deltaL));
     IMatrix r = cpm.reduceToMatrix(tangentOperator);
@@ -141,11 +141,11 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
     Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
     Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
     double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getValue();
-    Tensor delta = new Tensor(damageGrad.ijVECkl(loadingGrad)); // ijVECkl2 is
+    Tensor delta = new Tensor(damageGrad.ijveckl(loadingGrad)); // ijVECkl2 is
                                                                 // replaced by
                                                                 // tensProd
     Tensor deltaL = new Tensor(delta.scale2(hardSoft));
-    Tensor tangentOperator = new Tensor(secantOperator.ijklADDijkl(deltaL));
+    Tensor tangentOperator = new Tensor(secantOperator.ijkladdijkl(deltaL));
     return tangentOperator;
   }
 

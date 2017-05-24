@@ -35,6 +35,7 @@ import com.jogamp.opengl.GLCapabilities;
 import com.jogamp.opengl.GLProfile;
 
 /**
+ * PostpView class.
  * @author Samuel Penna
  */
 public class PostpView extends IView {
@@ -65,6 +66,7 @@ public class PostpView extends IView {
   }
 
   /**
+   * Sets coords.
    * @param x coord x
    * @param y coord y
    * @param z coord z

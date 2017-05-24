@@ -34,31 +34,29 @@ import java.util.HashMap;
 
 /**
  * A class containing the Potential2D set of fundamental solutions.
- * 
  * @author Filipe Emanuel.
- * @since July 2011
+ * @since July 2011. Last modified: November 2016.
  */
 public class Potential3D extends FundamentalSolution {
 
   @Override
-  public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,
-      HashMap<String, Double> matValues) {
+  public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector normal, HashMap<String, Double> matValues) {
 
-    IVector vDrDx = new IVector(3);
-    double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
+    IVector drdx = new IVector(3);
+    double dr = nodeP.computeRadiusAndDirectionData(nodeQ, drdx);
 
     switch (key) {
 
       case FundamentalSolution.U:
 
         IMatrix statU = new IMatrix(1, 1);
-        statU.setElement(0, 0, 1 / (4.0 * Math.PI * matValues.get("CONDUCTIVITY") * dR));
+        statU.setElement(0, 0, 1 / (4.0 * Math.PI * dr));
         return statU;
 
       case FundamentalSolution.T:
 
         IMatrix statT = new IMatrix(1, 1);
-        statT.setElement(0, 0, -vNormal.dot(vDrDx) / (4.0 * Math.PI * dR * dR));
+        statT.setElement(0, 0, -normal.dot(drdx) / (4.0 * Math.PI * dr * dr));
         return statT;
 
       default:

@@ -112,23 +112,22 @@ public class CubicCurve extends Curve implements Serializable, Cloneable {
    * Discretizes this curve.
    */
   public void discrete() {
-    double nx, ny, t;
-    double p1x, p1y, p2x, p2y, ctrl1x, ctrl1y, ctrl2x, ctrl2y;
-    p1x = pIni.getX();
-    p1y = pIni.getY();
-    p2x = pEnd.getX();
-    p2y = pEnd.getY();
-    ctrl1x = ctrl1.getX();
-    ctrl1y = ctrl1.getY();
-    ctrl2x = ctrl2.getX();
-    ctrl2y = ctrl2.getY();
+    double t;
+    double p1x = pIni.getX();
+    double p1y = pIni.getY();
+    double p2x = pEnd.getX();
+    double p2y = pEnd.getY();
+    double ctrl1x = ctrl1.getX();
+    double ctrl1y = ctrl1.getY();
+    double ctrl2x = ctrl2.getX();
+    double ctrl2y = ctrl2.getY();
     IPoint3d[] mapping = new IPoint3d[this.getNParts() + 1];
     for (int count = 0; count <= this.getNParts(); count++) {
       t = (double) count / this.getNParts();
-      nx = -p1x * Math.pow(t, 3) + 3 * p1x * Math.pow(t, 2) + p1x + p2x * Math.pow(t, 3) + 3 * Math.pow(t, 3) * ctrl1x
+      double nx = -p1x * Math.pow(t, 3) + 3 * p1x * Math.pow(t, 2) + p1x + p2x * Math.pow(t, 3) + 3 * Math.pow(t, 3) * ctrl1x
           - 6 * Math.pow(t, 2) * ctrl1x - 3 * t * p1x + 3 * t * ctrl1x - 3 * Math.pow(t, 3) * ctrl2x
           + 3 * Math.pow(t, 2) * ctrl2x;
-      ny = -p1y * Math.pow(t, 3) + 3 * p1y * Math.pow(t, 2) + p1y + p2y * Math.pow(t, 3) + 3 * Math.pow(t, 3) * ctrl1y
+      double ny = -p1y * Math.pow(t, 3) + 3 * p1y * Math.pow(t, 2) + p1y + p2y * Math.pow(t, 3) + 3 * Math.pow(t, 3) * ctrl1y
           - 6 * Math.pow(t, 2) * ctrl1y - 3 * t * p1y + 3 * t * ctrl1y - 3 * Math.pow(t, 3) * ctrl2y
           + 3 * Math.pow(t, 2) * ctrl2y;
       mapping[count] = new IPoint3d(nx, ny, pIni.getZ());
@@ -144,20 +143,21 @@ public class CubicCurve extends Curve implements Serializable, Cloneable {
    * @return an array of IPoint3d with the discrete points of this curve
    */
   public IPoint3d getPoint(double t) {
-    double nx, ny;
-    double p1x, p1y, p2x, p2y, ctrl1x, ctrl1y, ctrl2x, ctrl2y;
-    p1x = pIni.getX();
-    p1y = pIni.getY();
-    p2x = pEnd.getX();
-    p2y = pEnd.getY();
-    ctrl1x = ctrl1.getX();
-    ctrl1y = ctrl1.getY();
-    ctrl2x = ctrl2.getX();
-    ctrl2y = ctrl2.getY();
-    nx = -p1x * Math.pow(t, 3) + 3 * p1x * Math.pow(t, 2) + p1x + p2x * Math.pow(t, 3) + 3 * Math.pow(t, 3) * ctrl1x
+    
+    double p1x = pIni.getX();
+    double p1y = pIni.getY();
+    double p2x = pEnd.getX();
+    double p2y = pEnd.getY();
+
+    double ctrl1x = ctrl1.getX();
+    double ctrl1y = ctrl1.getY();
+    double ctrl2x = ctrl2.getX();
+    double ctrl2y = ctrl2.getY();
+    
+    double nx = -p1x * Math.pow(t, 3) + 3 * p1x * Math.pow(t, 2) + p1x + p2x * Math.pow(t, 3) + 3 * Math.pow(t, 3) * ctrl1x
         - 6 * Math.pow(t, 2) * ctrl1x - 3 * t * p1x + 3 * t * ctrl1x - 3 * Math.pow(t, 3) * ctrl2x
         + 3 * Math.pow(t, 2) * ctrl2x;
-    ny = -p1y * Math.pow(t, 3) + 3 * p1y * Math.pow(t, 2) + p1y + p2y * Math.pow(t, 3) + 3 * Math.pow(t, 3) * ctrl1y
+    double ny = -p1y * Math.pow(t, 3) + 3 * p1y * Math.pow(t, 2) + p1y + p2y * Math.pow(t, 3) + 3 * Math.pow(t, 3) * ctrl1y
         - 6 * Math.pow(t, 2) * ctrl1y - 3 * t * p1y + 3 * t * ctrl1y - 3 * Math.pow(t, 3) * ctrl2y
         + 3 * Math.pow(t, 2) * ctrl2y;
     IPoint3d[] mapping = new IPoint3d[1];
@@ -176,8 +176,8 @@ public class CubicCurve extends Curve implements Serializable, Cloneable {
   }
 
   /**
-   * @param ctrl1
-   *          the ctrl1 to set
+   * Sets the ctrl1.
+   * @param ctrl1 the ctrl1 to set
    */
   public void setCtrl1(IPoint3d ctrl1) {
     this.ctrl1 = ctrl1;
@@ -193,24 +193,24 @@ public class CubicCurve extends Curve implements Serializable, Cloneable {
   }
 
   /**
-   * @param ctrl2
-   *          the ctrl2 to set
+   * Sets the ctrl2.
+   * @param ctrl2 the ctrl2 to set
    */
   public void setCtrl2(IPoint3d ctrl2) {
     this.ctrl2 = ctrl2;
   }
 
   /**
-   * @param ini
-   *          the pIni to set
+   * Sets the pIni.
+   * @param ini the pIni to set
    */
   public void setPIni(IPoint3d ini) {
     pIni = ini;
   }
 
   /**
-   * @param end
-   *          the pEnd to set
+   * Sets the pEnd.
+   * @param end the pEnd to set
    */
   public void setPEnd(IPoint3d end) {
     pEnd = end;

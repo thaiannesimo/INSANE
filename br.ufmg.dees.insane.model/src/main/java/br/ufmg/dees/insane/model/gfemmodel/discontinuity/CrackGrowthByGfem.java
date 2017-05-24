@@ -1700,7 +1700,7 @@ public class CrackGrowthByGfem {
   @SuppressWarnings("unchecked")
   private void enrichingNodes(ArrayList<Node> nodesToBeEnrichedByHeavisied, ArrayList<Node> nodesToBeEnrichedByNearTip,
       ArrayList<Node> nodesToBeEnrichedByPoly) {
-    ArrayList<String> dOFLabels = elements.get(0).getAnalysisModel().getDOFLabels().getPointValue();
+    ArrayList<String> dOFLabels = elements.get(0).getAnalysisModel().getDofLabels().getPointValue();
 
     for (int i = 0; i < nodesToBeEnrichedByHeavisied.size(); i++) {
       // Assigns Heaviside enrichment.

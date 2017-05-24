@@ -39,8 +39,7 @@ import java.nio.file.Path;
  * This class is an implementation of the interface Command. It's unabled to
  * undo or redo.
  * 
- * @author Procopio, Carlos & Amorim, Maria & Sales, Gabriel & Dolabela, Mateus
- *         & Bernis, Anna.
+ * @author Procopio, Carlos & Amorim, Maria & Sales, Gabriel & Dolabela, Mateus & Bernis, Anna.
  * @since 2015
  */
 
@@ -98,21 +97,22 @@ public class SaveXmlCommand implements Command, Runnable {
           saveFile();
           aux = true;
         } else {
-          SaveAsXmlCommand sAXC = new SaveAsXmlCommand(parent, extension, p);
-          sAXC.execute();
-          this.returnVal = sAXC.getReturnVal();
+          SaveAsXmlCommand saxc = new SaveAsXmlCommand(parent, extension, p);
+          saxc.execute();
+          this.returnVal = saxc.getReturnVal();
           aux = true;
         }
       } catch (Exception e) {
-        SaveAsXmlCommand sAXC = new SaveAsXmlCommand(parent, extension, p);
-        sAXC.execute();
-        this.returnVal = sAXC.getReturnVal();
+        SaveAsXmlCommand saxc = new SaveAsXmlCommand(parent, extension, p);
+        saxc.execute();
+        this.returnVal = saxc.getReturnVal();
         aux = true;
       }
     }
   }
 
   /**
+   * execute2 method.
    * @throws Exception e
    */
   public void execute2() throws Exception {
@@ -147,15 +147,15 @@ public class SaveXmlCommand implements Command, Runnable {
           saveFile();
           aux = true;
         } else {
-          SaveAsXmlCommand sAXC = new SaveAsXmlCommand(parent, extension, p);
-          sAXC.execute();
-          this.returnVal = sAXC.getReturnVal();
+          SaveAsXmlCommand saxc = new SaveAsXmlCommand(parent, extension, p);
+          saxc.execute();
+          this.returnVal = saxc.getReturnVal();
           aux = true;
         }
       } catch (Exception e) {
-        SaveAsXmlCommand sAXC = new SaveAsXmlCommand(parent, extension, p);
-        sAXC.execute();
-        this.returnVal = sAXC.getReturnVal();
+        SaveAsXmlCommand saxc = new SaveAsXmlCommand(parent, extension, p);
+        saxc.execute();
+        this.returnVal = saxc.getReturnVal();
         aux = true;
       }
     }

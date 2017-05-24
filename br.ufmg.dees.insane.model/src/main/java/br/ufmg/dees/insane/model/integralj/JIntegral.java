@@ -29,9 +29,7 @@ package br.ufmg.dees.insane.model.integralj;
 import br.ufmg.dees.insane.model.parser.FemParser;
 
 /**
- * A class representing a J integral calculation for LEFM crack propagation
- * process.
- * 
+ * A class representing a J integral calculation for LEFM crack propagation process.
  * @author Mohammad Malekan, Samuel Penna, Felicio Barros, Roque Pitangueira
  * @since June 2016
  */
@@ -39,14 +37,17 @@ public class JIntegral {
 
   FemParser JpathPoints;
 
-  public double J_integralCalculator() {
-    double J_integral = 0;
+  /**
+   * Calculates jIntegral.
+   * @return jIntegral
+   */
+  public double jintegralCalculator() {
+    double jIntegral = 0;
 
     for (int i = 0; i < JpathPoints.getNodesOnOuterPoly().size(); i++) {
-      double[] point = { JpathPoints.getNodesOnOuterPoly().get(i).get(1),
-          JpathPoints.getNodesOnOuterPoly().get(i).get(2) };
+      //double[] point = { JpathPoints.getNodesOnOuterPoly().get(i).get(1), JpathPoints.getNodesOnOuterPoly().get(i).get(2) };
       // J_integral += ;
     }
-    return J_integral;
+    return jIntegral;
   }
 }

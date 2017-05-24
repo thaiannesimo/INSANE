@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.ui.rich.full;
 import br.ufmg.dees.insane.commons.CmdButton;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuildUpCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuiltUpCommand;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.command.OpenCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXmlCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
@@ -49,6 +49,7 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 
 /**
+ * NewStartMenuDialog class.
  * @author Samuel Silva Penna
  */
 public class NewStartMenuDialog extends JFrame {
@@ -66,7 +67,7 @@ public class NewStartMenuDialog extends JFrame {
   // INSANE tools
   private final CmdButton toolSolverFromFile = new CmdButton();
   private final CmdButton toolPosFromFile = new CmdButton();
-  private final CmdButton toolXYZPlot = new CmdButton();
+  private final CmdButton toolXyzPlot = new CmdButton();
   private final CmdButton logoAbout = new CmdButton();
 
   private InsaneInterface frame;
@@ -96,7 +97,6 @@ public class NewStartMenuDialog extends JFrame {
     this.setPreferredSize(dim);
     this.setMaximumSize(dim);
     this.setMinimumSize(dim);
-
     this.setResizable(false);
     this.setTitle(bundle.getString("dlgNSMDTitle"));
     this.setLocationRelativeTo(this.frame);
@@ -115,7 +115,7 @@ public class NewStartMenuDialog extends JFrame {
     // Static Linear Analysis of:
     JLabel title1 = new JLabel("Analysis options:");
     title1.setBounds(10, 5, 200, 20);
-    Font toolFont = new Font(Font.SERIF, Font.ITALIC, 12);
+    
     title1.setBackground(background);
     Font titleFont = new Font(Font.SERIF, Font.BOLD, 12);
     title1.setFont(titleFont);
@@ -130,6 +130,7 @@ public class NewStartMenuDialog extends JFrame {
     this.toolLinearFrameModels.setBackground(background);
     this.toolLinearFrameModels.setBorderPainted(true);
     // this.toolLinearFrameModels.setFocusable(false);
+    Font toolFont = new Font(Font.SERIF, Font.ITALIC, 12);
     this.toolLinearFrameModels.setFont(toolFont);
     this.toolLinearFrameModels.removeListeners();
     this.toolLinearFrameModels.addActionListener(this.frame);
@@ -173,7 +174,7 @@ public class NewStartMenuDialog extends JFrame {
     this.toolLinarPreDefModels.removeListeners();
     this.toolLinarPreDefModels.addActionListener(frame);
     this.toolLinarPreDefModels.setEnabled(true);
-    this.toolLinarPreDefModels.setCommand(new OpenBuildUpCommand(frame, this));
+    this.toolLinarPreDefModels.setCommand(new OpenBuiltUpCommand(frame, this));
     this.panel.add(this.toolLinarPreDefModels);
 
     JLabel lb3 = new JLabel("Predefined");
@@ -230,18 +231,18 @@ public class NewStartMenuDialog extends JFrame {
     // XYZPlot
     ImageIcon img55 = new ImageIcon(Toolkit.getDefaultToolkit()
         .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/initialdialog/XYZPlotTool.gif")));
-    this.toolXYZPlot.setIcon(img55);
-    this.toolXYZPlot.setToolTipText("XYZPlot");
-    this.toolXYZPlot.setBounds(260, 170, 70, 70);
-    this.toolXYZPlot.setBackground(background);
-    this.toolXYZPlot.setBorderPainted(true);
+    this.toolXyzPlot.setIcon(img55);
+    this.toolXyzPlot.setToolTipText("XYZPlot");
+    this.toolXyzPlot.setBounds(260, 170, 70, 70);
+    this.toolXyzPlot.setBackground(background);
+    this.toolXyzPlot.setBorderPainted(true);
     // this.toolXYZPlot.setFocusable(false);
-    this.toolXYZPlot.setFont(toolFont);
-    this.toolXYZPlot.removeListeners();
-    this.toolXYZPlot.addActionListener(frame);
-    this.toolXYZPlot.setEnabled(true);
-    this.toolXYZPlot.setCommand(new LoadXyzPlotCommand(frame));
-    this.panel.add(this.toolXYZPlot);
+    this.toolXyzPlot.setFont(toolFont);
+    this.toolXyzPlot.removeListeners();
+    this.toolXyzPlot.addActionListener(frame);
+    this.toolXyzPlot.setEnabled(true);
+    this.toolXyzPlot.setCommand(new LoadXyzPlotCommand(frame));
+    this.panel.add(this.toolXyzPlot);
 
     JLabel lb6 = new JLabel("XYZPlot");
     lb6.setBounds(260, 215, 150, 70);

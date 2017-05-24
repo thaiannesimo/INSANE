@@ -76,7 +76,7 @@ public class ReinforcedElement extends CompositeElement {
    */
   public int getParentNumberOfDegreesOfFreedom() {
 
-    return ((CompositeAnalysisModel) this.getAnalysisModel()).getParentNumberOfDOF(this.getParentIncidence().size());
+    return ((CompositeAnalysisModel) this.getAnalysisModel()).getParentNumberOfDof(this.getParentIncidence().size());
 
   }
 
@@ -139,7 +139,7 @@ public class ReinforcedElement extends CompositeElement {
 
     ArrayList<ElementNode> incidence = this.getParentIncidence();
     ArrayList<StringPointValues> nodalDOFlabels = ((CompositeReinforcedConcrete) (this.getAnalysisModel()))
-        .getParentAnalysisModel().getDOFLabels(incidence.size());
+        .getParentAnalysisModel().getDofLabels(incidence.size());
     ListIterator<ElementNode> nodes = incidence.listIterator();
     int i = 0;
     StringPointValues oldDOFs = new StringPointValues();
@@ -167,7 +167,7 @@ public class ReinforcedElement extends CompositeElement {
       ArrayList<ElementNode> layerincidence = l.getIncidence();
 
       ArrayList<StringPointValues> layerNodalDOFlabels = ((ReinforcedLayer) l).getBondAnalysisModel()
-          .getDOFLabels(layerincidence.size());
+          .getDofLabels(layerincidence.size());
       ListIterator<ElementNode> layerNodes = layerincidence.listIterator();
       i = 0;
       StringPointValues layerOldDOFs = new StringPointValues();
@@ -514,7 +514,7 @@ public class ReinforcedElement extends CompositeElement {
     for (int j = 0; j < numberOfIterations; j++) {
       IMatrix tangent = this.getShape().getDerivedShapeFunction(stepRST.toDoubleArray(), cn);
       tangent.mul(cn);
-      double detOfTangent = tangent.determinantLU();
+      double detOfTangent = tangent.determinantLu();
       if (Math.abs(detOfTangent) < 1.0e-8) {
         System.out.println("*** Warning @ getNaturalCoords(@Element # " + this.getLabel()
             + "): determinant of this matrix (" + tangent.getNumRow() + "x" + tangent.getNumCol() + ") = "
@@ -564,7 +564,7 @@ public class ReinforcedElement extends CompositeElement {
   public IVector getPointInternalVariablesOfLayer(double[] a, int i) {
 
     ReinforcedLayer layer = (ReinforcedLayer) this.getLayer(i);
-    IVector layerDispl = new IVector(layer.getStateVariables(this.getAnalysisModel().getNumberOfDOF(1)));
+    IVector layerDispl = new IVector(layer.getStateVariables(this.getAnalysisModel().getNumberOfDof(1)));
     IVector parentDispl = new IVector(this.getParentStateVariables());
     IVector displ = new IVector(parentDispl.getSize() + layerDispl.getSize());
     displ.add2(parentDispl, 0);

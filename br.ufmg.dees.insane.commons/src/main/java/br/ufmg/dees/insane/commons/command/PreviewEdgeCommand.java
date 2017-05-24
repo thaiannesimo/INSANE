@@ -41,10 +41,10 @@ import javax.swing.JOptionPane;
  * gets the current point of DrawingArea and sets its Shape as a line of a given
  * initial point to this new one.
  *
- * The initial point must be set when this class is instantiated, otherwise an
+ * <p>The initial point must be set when this class is instantiated, otherwise an
  * NullPointerException will occur.
  *
- * It does exists to be set as a command of the DrawingArea to do set the Shape
+ * <p>It does exists to be set as a command of the DrawingArea to do set the Shape
  * at run time in order to create a preview when adding a line to the model.
  *
  * <br>
@@ -66,8 +66,6 @@ public class PreviewEdgeCommand implements Command {
   private IPoint3d ini;
   private IPoint3d fin;
   private Point point;
-
-  // ****************************************************************************
 
   /**
    * Creates new PreviewLineCommand and gets the DrawingArea from parent.
@@ -126,15 +124,11 @@ public class PreviewEdgeCommand implements Command {
     return ini;
   }
 
-  // ****************************************************************************
-
   /**
    * Impossible to undo - not implemented.
    */
   public void undo() {
   }
-
-  // ****************************************************************************
 
   /**
    * Impossible to redo - not implemented.
@@ -142,5 +136,4 @@ public class PreviewEdgeCommand implements Command {
   public void redo() {
   }
 
-  // ****************************************************************************
 }

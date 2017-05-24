@@ -38,9 +38,6 @@ import java.io.Serializable;
  */
 public class ThreeVanishingPoint extends Perspective implements Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   private double fx;
@@ -134,4 +131,4 @@ public class ThreeVanishingPoint extends Perspective implements Serializable {
     this.fz = fz;
   }
 
-} // end of this class
+}

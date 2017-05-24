@@ -59,7 +59,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
   @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor m = this.getInelasticGrad(am, mat, cv); // m = stress based
-    Tensor mb = this.getElasticTensor(am, mat, cv).ijklDOTkl(m); // mb = strain
+    Tensor mb = this.getElasticTensor(am, mat, cv).ijkldotkl(m); // mb = strain
                                                                  // based
     mb.scale(-1.0);
     return mb;
@@ -68,7 +68,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
   @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = this.getInelasticGrad(am, mat, cv); // n = stress based
-    Tensor nb = this.getElasticTensor(am, mat, cv).ijklDOTkl(n); // nb = strain
+    Tensor nb = this.getElasticTensor(am, mat, cv).ijkldotkl(n); // nb = strain
                                                                  // based
     return nb;
   }
@@ -92,7 +92,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
       d.getTensor().setIdentity();
       d.scale(-(1.0 / 3.0) * trSig);
       Tensor s = sig.add2(d);
-      double norm = Math.sqrt(s.ijDOTij(s).getElement(0, 0));
+      double norm = Math.sqrt(s.ijdotij(s).getElement(0, 0));
       s.scale(Math.sqrt(3.0 / 2.0) * (1.0 / norm));
       return s;
     }
@@ -106,7 +106,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
     Tensor n = this.getInelasticGrad(am, mat, cv);
     Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
 
-    Tensor dH = n.ijDOTij(elasticTensor.ijklDOTkl(m));
+    Tensor dH = n.ijdotij(elasticTensor.ijkldotkl(m));
 
     Tensor h = new Tensor(0);
     double alpha = ((IVector) cv.get(SLFEPCMVonMises.ALPHA)).getElement(0);
@@ -138,7 +138,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
     aux.setElement(1, 1, -(1.0 / 3.0) * tr);
     aux.setElement(2, 2, -(1.0 / 3.0) * tr);
     Tensor s = sig.add2(aux);
-    Tensor fi = s.ijDOTij(s);
+    Tensor fi = s.ijdotij(s);
     fi.scale(1.0 / 2.0);
     return fi.getElement(0, 0);
   }
@@ -329,7 +329,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
     // m = [(3/2) ^ 0.5] * s[n+1]ij / norm[s[n+1]ij]
     Tensor m = this.getInelasticGrad(am, mat, cv);
     // normM = (3/2) * 0.5
-    double normM = Math.sqrt(m.ijDOTij(m).getElement(0, 0));
+    double normM = Math.sqrt(m.ijdotij(m).getElement(0, 0));
     // a = s[n+1]ij / norm[s[n+1]ij]
     Tensor a = m.scale2(1.0 / normM);
 
@@ -339,11 +339,11 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
     // i is the 4th order identity tensor:
     // i = I(ijkl) = (1/2) * [d(ik) * d(jl) + d(il) * d(jk)]
     // where d(ij) is the Kronecker Delta
-    i.setTensor((d.ikVECjl(d)).getTensor());
+    i.setTensor((d.ikvecjl(d)).getTensor());
 
     // aux = 1(ij) VEC 1(kl), where 1(ij) = d(ij) is the
     // 2nd order identity tensor
-    Tensor aux = d.ijVECkl(d);
+    Tensor aux = d.ijveckl(d);
     // aux1 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl)
 
     Tensor aux1 = i.sub3(aux.scale2(1.0 / 3.0));
@@ -359,7 +359,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
     // aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
     // -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
-    Tensor aux2 = aux1.sub3(a.ijVECkl(a));
+    Tensor aux2 = aux1.sub3(a.ijveckl(a));
     Tensor d2fds2 = new Tensor(4);
     // ((3/2) / [(3/2) ^ 0.5] * norm[s[n+1]ij]) * aux2
     d2fds2 = aux2.scale2(3.0 / (qvm * 2.0));
@@ -467,13 +467,13 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
       double h = ((Hardenable) mat).getInelasticModulus(alpha);
 
       Tensor n = this.getInelasticGrad(am, mat, cv).scale2(Math.sqrt(2.0 / 3.0));
-      Tensor nn = n.ijVECkl(n);
+      Tensor nn = n.ijveckl(n);
 
       Tensor d = new Tensor(2);
       d.getTensor().setIdentity();
       Tensor is = new Tensor(4);
-      is.setTensor((d.ikVECjl(d)).getTensor());
-      Tensor ii = d.ijVECkl(d);
+      is.setTensor((d.ikvecjl(d)).getTensor());
+      Tensor ii = d.ijveckl(d);
       Tensor id = is.add2(ii.scale(-1.0 / 3.0));
 
       double a = (-6.0 * dgamma * Math.pow(g, 2.0)) / (q);
@@ -565,7 +565,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
     Tensor m = this.getInelasticGrad(am, mat, cv);
 
-    double normM = Math.sqrt(m.ijDOTij(m).getElement(0, 0));
+    double normM = Math.sqrt(m.ijdotij(m).getElement(0, 0));
 
     Tensor a = m.scale2(1.0 / normM);
 
@@ -573,8 +573,8 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
     d.getTensor().setIdentity();
     Tensor i = new Tensor(4);
 
-    i.setTensor((d.ikVECjl(d)).getTensor());
-    Tensor aux = d.ijVECkl(d);
+    i.setTensor((d.ikvecjl(d)).getTensor());
+    Tensor aux = d.ijveckl(d);
     Tensor aux1 = i.sub3(aux.scale2(1.0 / 3.0));
     /*
      * if (am instanceof PlaneStress) { Tensor p = new Tensor(4); p.setValue(1,
@@ -585,7 +585,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
     // aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
     // -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
-    Tensor aux2 = aux1.sub3(a.ijVECkl(a));
+    Tensor aux2 = aux1.sub3(a.ijveckl(a));
     Tensor d2fds2 = new Tensor(4);
     double dGamma = (Double) cv.get(SLFEPCMVonMises.PLASTIC_MULTIPLIER);
     d2fds2 = aux2.scale2((3.0 * dGamma) / (qvm * 2.0));

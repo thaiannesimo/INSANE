@@ -43,10 +43,10 @@ public class DeleteFace {
   /**
    * This operator removes one face of the model.
    * 
-   * @param mdlHE the half-edge data structure of the model.
+   * @param mdlHe the half-edge data structure of the model.
    */
-  public DeleteFace(HalfEdgeDataStructure mdlHE) {
-    this.dataStructure = mdlHE;
+  public DeleteFace(HalfEdgeDataStructure mdlHe) {
+    this.dataStructure = mdlHe;
     this.objectsRemoved = new ArrayList<Object>();
   }
 

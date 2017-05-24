@@ -165,52 +165,52 @@ public class OpenBuildUpDialog extends JDialog implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     if (e.getSource() == btnBeam) {
-      DrawBuildUpBeamDialog deg = new DrawBuildUpBeamDialog(parent);
+      DrawBuiltUpBeamDialog deg = new DrawBuiltUpBeamDialog(parent);
       deg.setVisible(true);
       this.dispose();
     }
     if (e.getSource() == btnPlaneFrame) {
-      DrawBuildUpPlaneFrameDialog deg = new DrawBuildUpPlaneFrameDialog(parent);
+      DrawBuiltUpPlaneFrameDialog deg = new DrawBuiltUpPlaneFrameDialog(parent);
       deg.setVisible(true);
       this.dispose();
     }
     if (e.getSource() == btnSpaceFrame) {
-      DrawBuildUpSpaceFrameDialog deg = new DrawBuildUpSpaceFrameDialog(parent);
+      DrawBuiltUpSpaceFrameDialog deg = new DrawBuiltUpSpaceFrameDialog(parent);
       deg.setVisible(true);
       this.dispose();
     }
     if (e.getSource() == btnGrid) {
-      DrawBuildUpGridDialog deg = new DrawBuildUpGridDialog(parent);
+      DrawBuiltUpGridDialog deg = new DrawBuiltUpGridDialog(parent);
       deg.setVisible(true);
       this.dispose();
     }
     if (e.getSource() == btnPrattTruss) {
-      DrawBuildUpPrattTrussDialog deg = new DrawBuildUpPrattTrussDialog(parent);
+      DrawBuiltUpPrattTrussDialog deg = new DrawBuiltUpPrattTrussDialog(parent);
       deg.setVisible(true);
       this.dispose();
     }
     if (e.getSource() == btnRPrattTruss) {
-      DrawBuildUpRPrattTrussDialog deg = new DrawBuildUpRPrattTrussDialog(parent);
+      DrawBuiltUpRPrattTrussDialog deg = new DrawBuiltUpRPrattTrussDialog(parent);
       deg.setVisible(true);
       this.dispose();
     }
     if (e.getSource() == btnHoweTruss) {
-      DrawBuildUpHoweTrussDialog deg = new DrawBuildUpHoweTrussDialog(parent);
+      DrawBuiltUpHoweTrussDialog deg = new DrawBuiltUpHoweTrussDialog(parent);
       deg.setVisible(true);
       this.dispose();
     }
     if (e.getSource() == btnRHoweTruss) {
-      DrawBuildUpRHoweTrussDialog deg = new DrawBuildUpRHoweTrussDialog(parent);
+      DrawBuiltUpRHoweTrussDialog deg = new DrawBuiltUpRHoweTrussDialog(parent);
       deg.setVisible(true);
       this.dispose();
     }
     if (e.getSource() == btnFSphericalDome) {
-      DrawBuildUpFSphericalDomeDialog deg = new DrawBuildUpFSphericalDomeDialog(parent);
+      DrawBuiltUpFSphericalDomeDialog deg = new DrawBuiltUpFSphericalDomeDialog(parent);
       deg.setVisible(true);
       this.dispose();
     }
     if (e.getSource() == btnFCylindricalShell) {
-      DrawBuildUpFCylindricalShellDialog deg = new DrawBuildUpFCylindricalShellDialog(parent);
+      DrawBuiltUpFCylindricalShellDialog deg = new DrawBuiltUpFCylindricalShellDialog(parent);
       deg.setVisible(true);
       this.dispose();
     }

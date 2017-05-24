@@ -35,7 +35,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a shell.
- * 
  * @author Flavio Ajeje, Roque Pitangueira
  * @since 15/03/2009
  */
@@ -181,7 +180,6 @@ public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements 
 
   @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
-    IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
     IMatrix cNmod = new IMatrix(6, 2);
     cNmod.setElement(0, 0, cN.getElement(0, 0));
     cNmod.setElement(0, 1, cN.getElement(0, 1));
@@ -195,8 +193,9 @@ public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements 
     cNmod.setElement(4, 1, cN.getElement(2, 1));
     cNmod.setElement(5, 0, (cN.getElement(2, 0) + cN.getElement(0, 0)) / 2.0);
     cNmod.setElement(5, 1, (cN.getElement(2, 1) + cN.getElement(0, 1)) / 2.0);
+    IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
     jacobian.mul(dl, cNmod);
-    double detJ = jacobian.determinantLU();
+    double detJ = jacobian.determinantLu();
     return detJ;
   }
 
@@ -216,7 +215,7 @@ public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements 
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dz") || s.trim().equals("Rx") || s.trim().equals("Ry")) {
       b = true;
@@ -225,7 +224,7 @@ public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements 
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dz");
     spv.addPointValue("Rx");
@@ -234,9 +233,9 @@ public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements 
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -244,7 +243,7 @@ public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements 
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dz")) {
       return 0;
     } else if (s.trim().equals("Rx")) {
@@ -262,7 +261,7 @@ public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements 
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 3 * n;
   }
 

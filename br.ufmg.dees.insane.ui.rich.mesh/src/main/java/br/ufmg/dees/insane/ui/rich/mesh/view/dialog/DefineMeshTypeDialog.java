@@ -48,8 +48,7 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 /**
- * @author
- * 
+ * DefineMeshType Dialog.
  */
 public class DefineMeshTypeDialog extends JDialog implements ActionListener {
 
@@ -68,11 +67,11 @@ public class DefineMeshTypeDialog extends JDialog implements ActionListener {
   private InternalInterfacePlaneMesh intFrame;
   private Controller controller;
   private DrawingArea da;
-  // private ResourceBundle bundle;
 
   /**
-   * @param parent
-   * @param modal
+   * DefineMeshTypeDialog method.
+   * @param parent parent
+   * @param modal modal
    */
   public DefineMeshTypeDialog(InternalInterfacePlaneMesh parent, boolean modal) {
     super(parent.getOwner(), modal);
@@ -80,14 +79,11 @@ public class DefineMeshTypeDialog extends JDialog implements ActionListener {
     this.intFrame = parent;
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
-    // this.bundle =
-    // ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
-    // intFrame.getOwner().getLocale());
     initComponents();
   }
 
   /**
-   * 
+   * initComponents.
    */
   public void initComponents() {
     Image ico = Toolkit.getDefaultToolkit()
@@ -219,24 +215,17 @@ public class DefineMeshTypeDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent event) {
 
         if (transfiniteMapping.isSelected()) {
-          // controller.getModel().setValue("meshType", "transfiniteMapping");
           intFrame.setMeshType("transfiniteMapping");
         }
         if (randomNodeGeneration.isSelected()) {
-          // controller.getModel().setValue("meshType", "transfiniteMapping");
           intFrame.setMeshType("randomNodeGeneration");
         }
         if (randomNodeGenerationVariableDistance.isSelected()) {
-          // controller.getModel().setValue("meshType", "transfiniteMapping");
           intFrame.setMeshType("randomNodeGenerationVariableDistance");
         }
         if (gridBased.isSelected()) {
-          // controller.getModel().setValue("meshType", "transfiniteMapping");
           intFrame.setMeshType("gridBased");
         }
-
-        // intFrame.getMenuList();
-        // intFrame.getNorthToolBarList();
 
         intFrame.getView().getViewState().getEdgeVisualizable().setMarkOn(false);
         controller.deSelectAll();
@@ -277,16 +266,12 @@ public class DefineMeshTypeDialog extends JDialog implements ActionListener {
     intFrame = null;
     controller = null;
     da = null;
-    // bundle = null;
 
   }
 
-  /**
-   * @param e
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
 }

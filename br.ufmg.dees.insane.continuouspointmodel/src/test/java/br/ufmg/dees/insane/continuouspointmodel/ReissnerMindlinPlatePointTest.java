@@ -39,7 +39,7 @@ import junit.framework.TestCase;
  */
 public class ReissnerMindlinPlatePointTest extends TestCase {
 
-  private ReissnerMindlinPlatePoint rMPP;
+  private ReissnerMindlinPlatePoint rmpp;
   private IMatrix e;
   private IMatrix c;
 
@@ -49,7 +49,7 @@ public class ReissnerMindlinPlatePointTest extends TestCase {
 
   @Override
   protected void setUp() throws Exception {
-    rMPP = new ReissnerMindlinPlatePoint();
+    rmpp = new ReissnerMindlinPlatePoint();
 
     e = new IMatrix(6, 6);
     e.setZero();
@@ -106,7 +106,7 @@ public class ReissnerMindlinPlatePointTest extends TestCase {
     l.setElement(3, 3, 1);
     l.setElement(4, 4, 1);
 
-    assertEquals(l, rMPP.getInternalVariableOperator(null, null, null, c));
+    assertEquals(l, rmpp.getInternalVariableOperator(null, null, null, c));
   }
 
   /**
@@ -129,21 +129,21 @@ public class ReissnerMindlinPlatePointTest extends TestCase {
     d.setElement(3, 3, (5 * g / 6));
     d.setElement(4, 4, (5 * g / 6));
 
-    assertEquals(d, rMPP.getDualInternalVariableOperator(e));
+    assertEquals(d, rmpp.getDualInternalVariableOperator(e));
   }
 
   /**
    * testGetNumberOfInternalVariables.
    */
   public void testGetNumberOfInternalVariables() {
-    assertEquals("error", 5, rMPP.getNumberOfInternalVariables(), 0);
+    assertEquals("error", 5, rmpp.getNumberOfInternalVariables(), 0);
   }
 
   /**
    * testGetNumberOfDualInternalVariables.
    */
   public void testGetNumberOfDualInternalVariables() {
-    assertEquals("error", 5, rMPP.getNumberOfDualInternalVariables(), 0);
+    assertEquals("error", 5, rmpp.getNumberOfDualInternalVariables(), 0);
   }
 
   /**
@@ -158,7 +158,7 @@ public class ReissnerMindlinPlatePointTest extends TestCase {
     v.setElement(3, 4);
     v.setElement(4, 5);
 
-    assertEquals(v, rMPP.expandVector(iV));
+    assertEquals(v, rmpp.expandVector(iV));
   }
 
   /**
@@ -177,7 +177,7 @@ public class ReissnerMindlinPlatePointTest extends TestCase {
     m.setElement(2, 0, 4);
     m.setElement(2, 1, 5);
 
-    assertEquals(m, rMPP.toTensor(iV));
+    assertEquals(m, rmpp.toTensor(iV));
   }
 
   /**
@@ -192,7 +192,7 @@ public class ReissnerMindlinPlatePointTest extends TestCase {
     v.setElement(3, 4);
     v.setElement(4, 5);
 
-    assertEquals(v, rMPP.reducedVector(a));
+    assertEquals(v, rmpp.reducedVector(a));
   }
 
   /**
@@ -207,7 +207,7 @@ public class ReissnerMindlinPlatePointTest extends TestCase {
     v.setElement(3, 4);
     v.setElement(4, 5);
 
-    assertEquals(v, rMPP.toVector(a1));
+    assertEquals(v, rmpp.toVector(a1));
   }
 
 }

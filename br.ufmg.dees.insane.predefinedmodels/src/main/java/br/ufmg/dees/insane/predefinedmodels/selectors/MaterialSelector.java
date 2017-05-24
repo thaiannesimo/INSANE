@@ -83,7 +83,7 @@ public class MaterialSelector {
 
       if (Solver.getMaterial().equals(M_ELASTOPLASTIC_VON_MISES)) {
         model.add(new VonMises());
-        model.add(new VonMises());
+        // model.add(new VonMises());
         return;
       }
 
@@ -109,8 +109,7 @@ public class MaterialSelector {
         return;
       }
 
-      if (Solver.getMaterial().equals(M_SIMO_JU) || Solver.getMaterial().equals(M_OLIVER)
-          || Solver.getMaterial().equals(M_SIMO_JU_WITH_STRONG_DISCONT)
+      if (Solver.getMaterial().equals(M_SIMO_JU) || Solver.getMaterial().equals(M_OLIVER) || Solver.getMaterial().equals(M_SIMO_JU_WITH_STRONG_DISCONT)
           || Solver.getMaterial().equals(M_OLIVER_WITH_STRONG_DISCONT)) {
         model.add(new SimoJuMaterial());
         // model.add(new SimoJuMaterial());
@@ -125,9 +124,7 @@ public class MaterialSelector {
 
     }
 
-    System.out.print(
-        "\nUnable to set material. \n" 
-            + "Chosen material and solution are incompatible, or undefined material. \n\n");
+    System.out.print("\nUnable to set material. \n" + "Chosen material and solution are incompatible, or undefined material. \n\n");
     throw new UnsupportedOperationException();
 
   }
@@ -152,14 +149,12 @@ public class MaterialSelector {
    * @param dnu A double.
    * @param params A double[].
    */
-  public static void setLinearVonMises(Model model, int pos, 
-      double de, double dnu, double[] params) {
+  public static void setLinearVonMises(Model model, int pos, double de, double dnu, double[] params) {
 
     model.getMaterialsList().get(pos).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, de);
     model.getMaterialsList().get(pos).setMaterialValues(ElastoPlasticMaterial.POISSON, dnu);
     model.getMaterialsList().get(pos).setMaterialValues(ElastoPlasticMaterial.YIELDING, params[0]);
-    ((ElastoPlasticMaterial) model.getMaterialsList().get(pos))
-      .setInelasticLaw(new HardeningLawLinear(params[1]));
+    ((ElastoPlasticMaterial) model.getMaterialsList().get(pos)).setInelasticLaw(new HardeningLawLinear(params[1]));
 
   }
 
@@ -170,8 +165,7 @@ public class MaterialSelector {
    * @param dnu A double.
    * @param params A double[].
    */
-  public static void setExponentialVonMises(Model model, int pos, 
-      double de, double dnu, double[] params) {
+  public static void setExponentialVonMises(Model model, int pos, double de, double dnu, double[] params) {
 
     model.getMaterialsList().get(pos).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, de);
     model.getMaterialsList().get(pos).setMaterialValues(ElastoPlasticMaterial.POISSON, dnu);
@@ -180,8 +174,7 @@ public class MaterialSelector {
     parameters.put(InelasticLaw.ALPHA, params[1]);
     parameters.put(InelasticLaw.BETHA, params[2]);
     parameters.put(InelasticLaw.KAPPA, params[3]);
-    ((ElastoPlasticMaterial) model.getMaterialsList().get(pos))
-      .setInelasticLaw(new HardeningLawExponential(parameters));
+    ((ElastoPlasticMaterial) model.getMaterialsList().get(pos)).setInelasticLaw(new HardeningLawExponential(parameters));
 
   }
 
@@ -192,13 +185,11 @@ public class MaterialSelector {
    * @param dnu A double.
    * @param params A double[].
    */
-  public static void setExponentialMazarsLemaitre(Model model, int pos,
-      double de, double dnu, double[] params) {
+  public static void setExponentialMazarsLemaitre(Model model, int pos, double de, double dnu, double[] params) {
 
     model.getMaterialsList().get(pos).setMaterialValues(Material.ELASTICITY, de);
     model.getMaterialsList().get(pos).setMaterialValues(Material.POISSON, dnu);
-    ((MazarsLemaitreMaterial) model.getMaterialsList().get(pos))
-        .setDamageLaw(new DamageLawExponential(params[0], params[1], params[2]));
+    ((MazarsLemaitreMaterial) model.getMaterialsList().get(pos)).setDamageLaw(new DamageLawExponential(params[0], params[1], params[2]));
 
   }
 
@@ -209,13 +200,11 @@ public class MaterialSelector {
    * @param dnu A double.
    * @param params A double[].
    */
-  public static void setExponentialJu(Model model, int pos, 
-      double de, double dnu, double[] params) {
+  public static void setExponentialJu(Model model, int pos, double de, double dnu, double[] params) {
 
     model.getMaterialsList().get(pos).setMaterialValues(Material.ELASTICITY, de);
     model.getMaterialsList().get(pos).setMaterialValues(Material.POISSON, dnu);
-    ((JuMaterial) model.getMaterialsList().get(pos))
-        .setDamageLaw(new DamageLawExponential(params[0], params[1], params[2]));
+    ((JuMaterial) model.getMaterialsList().get(pos)).setDamageLaw(new DamageLawExponential(params[0], params[1], params[2]));
 
   }
 
@@ -226,33 +215,31 @@ public class MaterialSelector {
    * @param dnu A double.
    * @param params A double[].
    */
-  public static void setExponentialSimoJu(Model model, int pos, 
-      double de, double dnu, double[] params) {
+  public static void setExponentialSimoJu(Model model, int pos, double de, double dnu, double[] params) {
 
     model.getMaterialsList().get(pos).setMaterialValues(Material.ELASTICITY, de);
     model.getMaterialsList().get(pos).setMaterialValues(Material.POISSON, dnu);
-    ((SimoJuMaterial) model.getMaterialsList().get(pos))
-        .setDamageLaw(new DamageLawExponential(params[0], params[1], params[2]));
+    ((SimoJuMaterial) model.getMaterialsList().get(pos)).setDamageLaw(new DamageLawExponential(params[0], params[1], params[2]));
 
   }
 
-  /**@param model A model.
+  /**
+   * @param model A model.
    * @param pos An int.
    * @param de A double.
    * @param dnu A double.
    * @param params A double[].
-   * @param sd A boolean for direct SD regime with elastic limit. */
-  public static void setExponentialForCsdaSimoJu(Model model, int pos, 
-      double de, double dnu, double[] params, boolean sd) {
+   * @param sd A boolean for direct SD regime with elastic limit.
+   */
+  public static void setExponentialForCsdaSimoJu(Model model, int pos, double de, double dnu, double[] params, boolean sd) {
 
     // params[0] = Gf, params[1] = ro, params[2] = k, params[3] = beta.
-    // If sd = true, strong discontinuity regime directly begins after the 
+    // If sd = true, strong discontinuity regime directly begins after the
     // elastic regime and no bifurcation analysis is performed.
 
     model.getMaterialsList().get(pos).setMaterialValues(Material.ELASTICITY, de);
     model.getMaterialsList().get(pos).setMaterialValues(Material.POISSON, dnu);
-    ((SimoJuMaterial) model.getMaterialsList().get(pos)).setDamageLaw(
-        new DamageLawExponentialForCsda(params[0], params[1], params[2], params[3], sd));
+    ((SimoJuMaterial) model.getMaterialsList().get(pos)).setDamageLaw(new DamageLawExponentialForCsda(params[0], params[1], params[2], params[3], sd));
 
   }
 
@@ -263,13 +250,11 @@ public class MaterialSelector {
    * @param dnu A double.
    * @param params A double[].
    */
-  public static void setExponentialLemaitreChaboche(Model model, int pos, 
-      double de, double dnu, double[] params) {
+  public static void setExponentialLemaitreChaboche(Model model, int pos, double de, double dnu, double[] params) {
 
     model.getMaterialsList().get(pos).setMaterialValues(Material.ELASTICITY, de);
     model.getMaterialsList().get(pos).setMaterialValues(Material.POISSON, dnu);
-    ((LemaitreChabocheMaterial) model.getMaterialsList().get(pos))
-        .setDamageLaw(new DamageLawExponential(params[0], params[1], params[2]));
+    ((LemaitreChabocheMaterial) model.getMaterialsList().get(pos)).setDamageLaw(new DamageLawExponential(params[0], params[1], params[2]));
 
   }
 
@@ -280,8 +265,7 @@ public class MaterialSelector {
    * @param dnu A double.
    * @param params A double[].
    */
-  public static void setMazars(Model model, int pos, 
-      double de, double dnu, double[] params) {
+  public static void setMazars(Model model, int pos, double de, double dnu, double[] params) {
 
     model.getMaterialsList().get(pos).setMaterialValues(Material.ELASTICITY, de);
     model.getMaterialsList().get(pos).setMaterialValues(Material.POISSON, dnu);
@@ -301,8 +285,7 @@ public class MaterialSelector {
    * @param dnu A double.
    * @param params A double[].
    */
-  public static void setCarreiaIngraffea(Model model, int pos, 
-      double de, double dnu, double[] params) {
+  public static void setCarreiaIngraffea(Model model, int pos, double de, double dnu, double[] params) {
 
     model.getMaterialsList().get(pos).setMaterialValues(Material.ELASTICITY, de);
     model.getMaterialsList().get(pos).setMaterialValues(Material.POISSON, dnu);

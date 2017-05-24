@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.commons.command;
 
 /**
+ * Command interface.
  * @author Fonseca, Flavio & Pitangueira, Roque
  */
 public interface Command {

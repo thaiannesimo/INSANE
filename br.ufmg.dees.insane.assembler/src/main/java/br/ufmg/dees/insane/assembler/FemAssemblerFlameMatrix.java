@@ -34,18 +34,13 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import java.util.ListIterator;
 
 /**
- * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F
- * partitioned in the form. <br>
+ * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F partitioned in the form. <br>
  * 
- * | Auu | Aup | |X"u| | Buu | Bup | |X'u| | Cuu | Cup | |Xu| |Rp| |Fp| <br>
- * |-----|-----| |---| + |-----|-----| |---| + |-----|-----| |--| = |--| - |--|
- * <br>
+ * <p>| Auu | Aup | |X"u| | Buu | Bup | |X'u| | Cuu | Cup | |Xu| |Rp| |Fp| <br>
+ * |-----|-----| |---| + |-----|-----| |---| + |-----|-----| |--| = |--| - |--|<br>
  * | Apu | App | |X"p| | Bpu | Bpp | |X'p| | Cpu | Cpp | |Xp| |Ru| |Fu| <br>
- * 
- * @author Roque Pitangueira, Marcos Fonseca, Samir Silva, Flavio Fonseca,
- *         Jamile Fuina
- * @since July 2005, last modified September 2007, Flame Matrix storage Ramon P
- *        Silva 2015
+ * @author Roque Pitangueira, Marcos Fonseca, Samir Silva, Flavio Fonseca, Jamile Fuina
+ * @since July 2005, last modified September 2007, Flame Matrix storage Ramon P Silva 2015
  */
 public class FemAssemblerFlameMatrix extends FemAssembler {
 
@@ -78,8 +73,7 @@ public class FemAssemblerFlameMatrix extends FemAssembler {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1,
-                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
@@ -114,8 +108,7 @@ public class FemAssemblerFlameMatrix extends FemAssembler {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1,
-                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
@@ -150,8 +143,7 @@ public class FemAssemblerFlameMatrix extends FemAssembler {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1,
-                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }

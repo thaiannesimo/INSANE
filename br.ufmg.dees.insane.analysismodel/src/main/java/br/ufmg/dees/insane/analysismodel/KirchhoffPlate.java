@@ -31,9 +31,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * A class representing analysis model referring to the elements of Kirchhoff
- * Plate.
- * 
+ * A class representing analysis model referring to the elements of Kirchhoff Plate.
  * @author Samir Silva, Jamile Fuina
  * @since 30/05/2006, last modified June 2008
  */
@@ -98,6 +96,87 @@ public abstract class KirchhoffPlate extends Plate {
     IMatrix r = new IMatrix(3, 3);
     r.setIdentity();
     return r;
+  }
+
+  /**
+   * Returns the rotation matrix for a frame in the space.
+   * @param cN The matrix containing nodal coordinates in cartesian system.
+   * @return The local stiffness matrix for the type of FrameAnalysisModel.
+   */
+  private IMatrix getRotationMatrix(IMatrix cN) {
+    int i = 0;
+    int j = 1;
+    int m = cN.getNumRow() - 1;
+    double xi = cN.getElement(i, 0);
+    double yi = cN.getElement(i, 1);
+    double zi = cN.getElement(i, 2);
+    double xj = cN.getElement(j, 0);
+    double yj = cN.getElement(j, 1);
+    double zj = cN.getElement(j, 2);
+    double xm = cN.getElement(m, 0);
+    double ym = cN.getElement(m, 1);
+    double zm = cN.getElement(m, 2);
+
+    // Calculates the direction cosines of the z local axis
+    double xim = xm - xi;
+    double yim = ym - yi;
+    double zim = zm - zi;
+    double xij = xj - xi;
+    double yij = yj - yi;
+    double zij = zj - zi;
+    double lzx = yij * zim - zij * yim;
+    double lzy = xim * zij - zim * xij;
+    double lzz = xij * yim - yij * xim;
+    double dz = Math.sqrt(lzx * lzx + lzy * lzy + lzz * lzz);
+    lzx = lzx / dz;
+    lzy = lzy / dz;
+    lzz = lzz / dz;
+
+    double lxx = 0.0;
+    double lxy = 0.0;
+    double lxz = 0.0;
+    double lyx = 0.0;
+    double lyy = 0.0;
+    double lyz = 0.0;
+
+    // Calculates the direction cosines of the x local axis
+    if (lzx == 0.0 && lzy == 0) {
+      lxx = 1.0;
+      lxy = 0.0;
+      lxz = 0.0;
+    } else {
+      lxx = -1.0 / Math.sqrt(1.0 + (lzx / lzy) * (lzx / lzy));
+      lxy = 1.0 / Math.sqrt(1.0 + (lzy / lzx) * (lzy / lzx));
+      lxz = 0.0;
+    }
+
+    // Calculates the direction cosines of the y local axis
+    if (lzx == 0.0 && lzy == 0) {
+      lyx = 0.0;
+      lyy = 1.0;
+      lyz = 0.0;
+    } else {
+      lyx = -lxy * lzz;
+      lyy = lzz * lxx;
+      lyz = lzx * lxy - lzy * lxx;
+      double dy = Math.sqrt(lyx * lyx + lyy * lyy + lyz * lyz);
+      lyx = lyx / dy;
+      lyy = lyy / dy;
+      lyz = lyz / dy;
+    }
+
+    IMatrix l = new IMatrix(3, 3);
+    l.setElement(0, 0, lxx);
+    l.setElement(0, 1, lxy);
+    l.setElement(0, 2, lxz);
+    l.setElement(1, 0, lyx);
+    l.setElement(1, 1, lyy);
+    l.setElement(1, 2, lyz);
+    l.setElement(2, 0, lzx);
+    l.setElement(2, 1, lzy);
+    l.setElement(2, 2, lzz);
+
+    return l;
   }
 
   @Override
@@ -256,13 +335,12 @@ public abstract class KirchhoffPlate extends Plate {
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
     jacobian.mul(dl, cN);
-    double detJ = jacobian.determinantLU();
+    double detJ = jacobian.determinantLu();
     return detJ;
   }
 
   /**
    * Returns the mass matrix.
-   * 
    * @param cN the cartesian nodal coords matrix.
    * @param properties an array containing the properties.
    * @return the mass matrix
@@ -271,7 +349,6 @@ public abstract class KirchhoffPlate extends Plate {
 
   /**
    * Returns the damping matrix.
-   * 
    * @param cN the cartesian nodal coords matrix.
    * @param properties an array containing the properties.
    * @return the damping matrix
@@ -280,7 +357,6 @@ public abstract class KirchhoffPlate extends Plate {
 
   /**
    * Returns the stiffness matrix.
-   * 
    * @param cN the cartesian nodal coords matrix.
    * @param properties an array containing the properties.
    * @return the stiffness matrix
@@ -289,7 +365,6 @@ public abstract class KirchhoffPlate extends Plate {
 
   /**
    * Returns the centroid of the element.
-   * 
    * @param cN The matrix containing nodal coordinates in cartesian system.
    * @return the centroid of the element.
    */
@@ -300,21 +375,17 @@ public abstract class KirchhoffPlate extends Plate {
     double x = (cN.getElement(0, 0) + cN.getElement(1, 0)) / 2;
     double y = (cN.getElement(0, 1) + cN.getElement(1, 1)) / 2;
 
-    double xAF = 0.0;
-    double yAF = 0.0;
+    double xAf = 0.0;
+    double yAf = 0.0;
     double af = 0.0;
 
     for (int i = 0; i < (n - 1); i++) {
-      double a = 0.0;
-      double xo = 0.0;
-      double yo = 0.0;
-      double x1 = 0.0;
-      double y1 = 0.0;
-      double x2 = 0.0;
-      double y2 = 0.0;
 
-      x1 = cN.getElement((i + 1), 0);
-      y1 = cN.getElement((i + 1), 1);
+      double x1 = cN.getElement((i + 1), 0);
+      double y1 = cN.getElement((i + 1), 1);
+      double x2;
+      double y2;
+
       if (i == (n - 2)) {
         x2 = cN.getElement(0, 0);
         y2 = cN.getElement(0, 1);
@@ -323,17 +394,17 @@ public abstract class KirchhoffPlate extends Plate {
         y2 = cN.getElement((i + 2), 1);
       }
 
-      a = 0.5 * (x * y1 + y * x2 + y2 * x1 - y1 * x2 - y * x1 - x * y2);
-      xo = (x + x1 + x2) / 3;
-      yo = (y + y1 + y2) / 3;
+      double a = 0.5 * (x * y1 + y * x2 + y2 * x1 - y1 * x2 - y * x1 - x * y2);
+      double xo = (x + x1 + x2) / 3;
+      double yo = (y + y1 + y2) / 3;
 
-      xAF = xAF + (xo * a);
-      yAF = yAF + (yo * a);
+      xAf = xAf + (xo * a);
+      yAf = yAf + (yo * a);
       af = af + a;
     }
 
-    c.setElement(0, (xAF / af));
-    c.setElement(1, (yAF / af));
+    c.setElement(0, (xAf / af));
+    c.setElement(1, (yAf / af));
 
     return c;
   }
@@ -359,85 +430,4 @@ public abstract class KirchhoffPlate extends Plate {
     return localCoords;
   }
 
-  /**
-   * Returns the rotation matrix for a frame in the space.
-   * 
-   * @param cN The matrix containing nodal coordinates in cartesian system.
-   * @return The local stiffness matrix for the type of FrameAnalysisModel.
-   */
-  private IMatrix getRotationMatrix(IMatrix cN) {
-    int i = 0;
-    int j = 1;
-    int m = cN.getNumRow() - 1;
-    double xi = cN.getElement(i, 0);
-    double yi = cN.getElement(i, 1);
-    double zi = cN.getElement(i, 2);
-    double xj = cN.getElement(j, 0);
-    double yj = cN.getElement(j, 1);
-    double zj = cN.getElement(j, 2);
-    double xm = cN.getElement(m, 0);
-    double ym = cN.getElement(m, 1);
-    double zm = cN.getElement(m, 2);
-
-    // Calculates the direction cosines of the z local axis
-    double xim = xm - xi;
-    double yim = ym - yi;
-    double zim = zm - zi;
-    double xij = xj - xi;
-    double yij = yj - yi;
-    double zij = zj - zi;
-    double lzx = yij * zim - zij * yim;
-    double lzy = xim * zij - zim * xij;
-    double lzz = xij * yim - yij * xim;
-    double dz = Math.sqrt(lzx * lzx + lzy * lzy + lzz * lzz);
-    lzx = lzx / dz;
-    lzy = lzy / dz;
-    lzz = lzz / dz;
-
-    double lxx = 0.0;
-    double lxy = 0.0;
-    double lxz = 0.0;
-    double lyx = 0.0;
-    double lyy = 0.0;
-    double lyz = 0.0;
-
-    // Calculates the direction cosines of the x local axis
-    if (lzx == 0.0 && lzy == 0) {
-      lxx = 1.0;
-      lxy = 0.0;
-      lxz = 0.0;
-    } else {
-      lxx = -1.0 / Math.sqrt(1.0 + (lzx / lzy) * (lzx / lzy));
-      lxy = 1.0 / Math.sqrt(1.0 + (lzy / lzx) * (lzy / lzx));
-      lxz = 0.0;
-    }
-
-    // Calculates the direction cosines of the y local axis
-    if (lzx == 0.0 && lzy == 0) {
-      lyx = 0.0;
-      lyy = 1.0;
-      lyz = 0.0;
-    } else {
-      lyx = -lxy * lzz;
-      lyy = lzz * lxx;
-      lyz = lzx * lxy - lzy * lxx;
-      double dy = Math.sqrt(lyx * lyx + lyy * lyy + lyz * lyz);
-      lyx = lyx / dy;
-      lyy = lyy / dy;
-      lyz = lyz / dy;
-    }
-
-    IMatrix l = new IMatrix(3, 3);
-    l.setElement(0, 0, lxx);
-    l.setElement(0, 1, lxy);
-    l.setElement(0, 2, lxz);
-    l.setElement(1, 0, lyx);
-    l.setElement(1, 1, lyy);
-    l.setElement(1, 2, lyz);
-    l.setElement(2, 0, lzx);
-    l.setElement(2, 1, lzy);
-    l.setElement(2, 2, lzz);
-
-    return l;
-  }
 }

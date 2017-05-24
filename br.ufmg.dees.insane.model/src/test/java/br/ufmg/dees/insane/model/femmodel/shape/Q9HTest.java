@@ -33,7 +33,6 @@ import junit.framework.TestCase;
 
 /**
  * A test of class Q9H.
- * 
  * @author Samir
  * @since 16/10/2006
  */

@@ -78,13 +78,26 @@ public class TestPim2DStrategy {
     Edge e2 = new Edge("e2", v2, v3);
     Edge e3 = new Edge("e3", v3, v1);
     
-    //Setting the loop
+    //Setting the loop2
     Loop loop = new Loop("loop1");
     LinkedList<HalfEdge> he = new LinkedList<HalfEdge>();
     he.add(e1.getRightHalfEdge());
     he.add(e2.getRightHalfEdge());
     he.add(e3.getRightHalfEdge());
     loop.setHalfEdgeList(he);
+    e1.getRightHalfEdge().setLoop(loop);
+    e2.getRightHalfEdge().setLoop(loop);
+    e3.getRightHalfEdge().setLoop(loop);
+    
+    Loop loop2 = new Loop("loop2");
+    LinkedList<HalfEdge> he2 = new LinkedList<>();
+    he2.add(e1.getLeftHalfEdge());
+    he2.add(e2.getLeftHalfEdge());
+    he2.add(e3.getLeftHalfEdge());
+    loop2.setHalfEdgeList(he2);
+    e1.getLeftHalfEdge().setLoop(loop2);
+    e2.getLeftHalfEdge().setLoop(loop2);
+    e3.getLeftHalfEdge().setLoop(loop2);
     
     //Setting the face
     Face face = new Face("face1", loop);

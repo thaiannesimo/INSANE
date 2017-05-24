@@ -326,7 +326,6 @@ public class MaterialsComposer implements Composable {
 
     gl.glEnable(GL2.GL_DEPTH_TEST);
     for (int k = 0; k < this.facesDraw.size(); k++) {
-      FaceDraw face = ((FaceDraw) this.facesDraw.get(k));
 
       // if (selectedFaces.contains(face.getRepresents())) {
       // face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
@@ -339,6 +338,7 @@ public class MaterialsComposer implements Composable {
       gl.glPolygonOffset(0.6f, 0.6f);
       // double[] factor = new double[10];
       // gl.glGetDoublev(GL2.GL_POLYGON_OFFSET_FACTOR,factor,0);
+      FaceDraw face = ((FaceDraw) this.facesDraw.get(k));
       face.setIntensity(materialsVisualizable.getIntensity());
       face.draw(gl);
       gl.glDisable(GL2.GL_POLYGON_OFFSET_FILL);
@@ -404,7 +404,7 @@ public class MaterialsComposer implements Composable {
           gl.glColor3i(255, 255, 255);
           gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
           gl.glEnable(GL2.GL_DEPTH_TEST);
-          glut.glutBitmapString(materialsVisualizable.getFontOpenGL(), face.getId());
+          glut.glutBitmapString(materialsVisualizable.getFontOpenGl(), face.getId());
           gl.glDisable(GL2.GL_DEPTH_TEST);
         }
       }
@@ -464,6 +464,11 @@ public class MaterialsComposer implements Composable {
       }
       this.view.getDrawingArea().recompose();
     }
+  }
+
+  @Override
+  public void select(Point p) {
+    // TODO Auto-generated method stub
   }
 
   @Override
@@ -542,11 +547,6 @@ public class MaterialsComposer implements Composable {
 
   @Override
   public void deSelectAll() {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(Point p) {
     // TODO Auto-generated method stub
   }
 

@@ -28,20 +28,17 @@ package br.ufmg.dees.insane.model.mesh.nodegeneration;
 
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.ConstrainedDelaunay;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
 import br.ufmg.dees.insane.model.mesh.Mesh;
 
 import java.util.LinkedList;
-import java.util.ListIterator;
 
 /**
  * The class responsible for generating the random mesh.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since July, 2015.
  */
 public class RandomMesh extends Mesh {
@@ -65,6 +62,7 @@ public class RandomMesh extends Mesh {
   }
 
   /**
+   * Returns originalDataStructure.
    * @return originalDataStructure
    */
   public HalfEdgeDataStructure getOriginalDataStructure() {
@@ -72,6 +70,7 @@ public class RandomMesh extends Mesh {
   }
 
   /**
+   * Returns newDataStructure.
    * @return newDataStructure
    */
   public HalfEdgeDataStructure getNewDataStructure() {
@@ -79,6 +78,7 @@ public class RandomMesh extends Mesh {
   }
 
   /**
+   * Returns outerEdges.
    * @return outerEdges
    */
   public LinkedList<Edge> getOuterEdges() {
@@ -86,7 +86,8 @@ public class RandomMesh extends Mesh {
   }
 
   /**
-   * @param outerEdges
+   * Sets outerEdges.
+   * @param outerEdges outerEdges
    */
   public void setOuterEdges(LinkedList<Edge> outerEdges) {
     this.outerEdges = outerEdges;
@@ -100,10 +101,9 @@ public class RandomMesh extends Mesh {
     Boundary boundary = new Boundary(originalDataStructure);
     boundary.divideBoundary(elementSize);
 
-
     Cavendish cavendish = new Cavendish(elementSize, boundary);
     cavendish.fillNodes();
-    cavendish.fillHEDS();
+    cavendish.fillHeds();
 
     LinkedList<Vertex> inverted = new LinkedList<Vertex>();
 
@@ -113,49 +113,15 @@ public class RandomMesh extends Mesh {
       i += -1;
     } while (i >= 0);
 
-
     double tol = elementSize * 0.000000001;
     ConstrainedDelaunay delaunay = new ConstrainedDelaunay(inverted);
     delaunay.setTolerance(tol);
     delaunay.compute();
 
-
     delaunay.applyBoundaryRestrictions(boundary);
     newDataStructure = delaunay.fillHalfEdge();
 
   }
-  
-  /**
-   * Test triangolazione per facce
-   */
-  public void generateMesh2() {
-    
-    Boundary boundary = new Boundary(originalDataStructure);
-    boundary.divideBoundary(elementSize);
-
-
-    Cavendish cavendish = new Cavendish(elementSize, boundary);
-    cavendish.fillNodes();
-    cavendish.fillHEDS();//Non ci sono facce in questa struttura di dati
-    
-    this.newDataStructure = cavendish.getNewDataStructure();
-    
-    ListIterator<Face> faces = this.newDataStructure.getFacesList().listIterator();
-    Face face;
-    while(faces.hasNext()) {
-      face = faces.next();
-      LinkedList<Vertex> vertices = face.getInternalVertices();
-      
-      double tol = elementSize * 0.000000001;
-      ConstrainedDelaunay delaunay = new ConstrainedDelaunay(vertices);
-      delaunay.setTolerance(tol);
-      delaunay.compute();
-
-
-      delaunay.applyBoundaryRestrictions(boundary);
-      newDataStructure = delaunay.fillHalfEdge3();
-    }
-    
-  }
 
 }
+

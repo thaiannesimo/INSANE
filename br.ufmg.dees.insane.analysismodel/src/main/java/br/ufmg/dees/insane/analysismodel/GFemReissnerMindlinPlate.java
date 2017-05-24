@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a generalized Reissner Mindlin Plate.
- * 
  * @author Felicio Bruzzi, Roque Pitangueira
  * @since 10/28/2013, last modified October 2013
  */
@@ -128,15 +127,4 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     return matrixN;
   }
 
-  // @Override
-  // public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
-  // int nDoF = n.getSize();
-  // IMatrix matrixN = new IMatrix(3, (3 * nDoF));
-  // for (int i = 0; i < nDoF; i++) {
-  // for (int j = 0; j < 3; j++) {
-  // matrixN.setElement(j, (3 * i) + j, (n.getElement(i)));
-  // }
-  // }
-  // return matrixN;
-  // }
 }

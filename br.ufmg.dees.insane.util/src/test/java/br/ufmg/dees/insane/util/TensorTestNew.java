@@ -318,9 +318,9 @@ public class TensorTestNew extends TestCase {
     for (int i = 1; i <= 3; i++) {
       for (int j = 1; j <= 3; j++) {
         if (i == j) {
-          assertEquals("error", 3.0, t2Test.ijADDij(t2Test2).getValue(i, j), 0.0);
+          assertEquals("error", 3.0, t2Test.ijaddij(t2Test2).getValue(i, j), 0.0);
         } else if (i != j) {
-          assertEquals("error", 1.0, t2Test.ijADDij(t2Test2).getValue(i, j), 0.0);
+          assertEquals("error", 1.0, t2Test.ijaddij(t2Test2).getValue(i, j), 0.0);
         }
       }
     }
@@ -334,7 +334,7 @@ public class TensorTestNew extends TestCase {
       for (int j = 1; j <= 3; j++) {
         for (int k = 1; k <= 3; k++) {
           for (int l = 1; l <= 3; l++) {
-            assertEquals("error", 2.0, t4Test.ijklADDijkl(t4Test).getValue(i, j, k, l), 0.0);
+            assertEquals("error", 2.0, t4Test.ijkladdijkl(t4Test).getValue(i, j, k, l), 0.0);
           }
         }
       }
@@ -378,7 +378,7 @@ public class TensorTestNew extends TestCase {
    * another third order tensor, resulting in a fourth order tensor.
    */
   public void testTensorpijDotPkl() {
-    Tensor result = t3Test.pijDOTpkl(t3Test2);
+    Tensor result = t3Test.pijdotpkl(t3Test2);
     for (int i = 1; i <= 3; i++) {
       for (int j = 1; j <= 3; j++) {
         for (int k = 1; k <= 3; k++) {
@@ -403,7 +403,7 @@ public class TensorTestNew extends TestCase {
    * another firth order tensor, resulting in a second order tensor.
    */
   public void testTensorpijDotP() {
-    Tensor result = t3Test2.pijDOTp(t1Test);
+    Tensor result = t3Test2.pijdotp(t1Test);
     for (int i = 1; i <= 3; i++) {
       for (int j = 1; j <= 3; j++) {
         if (i == j) {
@@ -420,7 +420,7 @@ public class TensorTestNew extends TestCase {
    * another fourth order tensor, resulting in a third order tensor.
    */
   public void testTensoriDotIjkl() {
-    Tensor result = t1Test.iDOTijkl(t4Test);
+    Tensor result = t1Test.idotijkl(t4Test);
     for (int j = 1; j <= 3; j++) {
       for (int k = 1; k <= 3; k++) {
         for (int l = 1; l <= 3; l++) {
@@ -439,7 +439,7 @@ public class TensorTestNew extends TestCase {
    * another first order tensor, resulting in a third order tensor.
    */
   public void testTensorijklDotL() {
-    Tensor result = t4Test.ijklDOT2l(t1Test);
+    Tensor result = t4Test.ijkldot2l(t1Test);
     for (int i = 1; i <= 3; i++) {
       for (int j = 1; j <= 3; j++) {
         for (int k = 1; k <= 3; k++) {
@@ -458,7 +458,7 @@ public class TensorTestNew extends TestCase {
    * firth order tensor, resulting in a zero order tensor.
    */
   public void testTensorpDotP() {
-    Tensor result = t1Test.iDOTi(t1Test);
+    Tensor result = t1Test.idoti(t1Test);
     assertEquals("error", 3.0, result.getValue(), 0.0);
   }
 
@@ -467,7 +467,7 @@ public class TensorTestNew extends TestCase {
    * another second order tensor, resulting in a zero order tensor.
    */
   public void testTensorijDotJi() {
-    Tensor result = t2Test.ijDOTij(t2Test2);
+    Tensor result = t2Test.ijdotij(t2Test2);
     assertEquals("error", 6.0, result.getValue(), 0.0);
   }
 
@@ -476,7 +476,7 @@ public class TensorTestNew extends TestCase {
    * another second order tensor, resulting in a first order tensor.
    */
   public void testTensorijkDotJi() {
-    Tensor result = t3Test2.ijkDOTij(t2Test);
+    Tensor result = t3Test2.ijkdotij(t2Test);
     for (int k = 1; k <= 3; k++) {
       assertEquals("error", 6.0, result.getValue(k), 0.0);
     }
@@ -511,8 +511,8 @@ public class TensorTestNew extends TestCase {
    * with another second order tensor, resulting in a fourth order tensor.
    */
   public void testTensorijVecKl() {
-    Tensor result1 = t2Test.ijVECkl(t2Test2);
-    Tensor result2 = t2Test.ijVECkl(t2Test2);
+    Tensor result1 = t2Test.ijveckl(t2Test2);
+    Tensor result2 = t2Test.ijveckl(t2Test2);
     for (int i = 1; i <= 3; i++) {
       for (int j = 1; j <= 3; j++) {
         for (int k = 1; k <= 3; k++) {
@@ -533,7 +533,7 @@ public class TensorTestNew extends TestCase {
    * with another second order tensor, resulting in a fourth order tensor.
    */
   public void testTensorijVecKl2() {
-    Tensor result = t2Test.ijVECkl(t2Test2);
+    Tensor result = t2Test.ijveckl(t2Test2);
     for (int i = 1; i <= 3; i++) {
       for (int j = 1; j <= 3; j++) {
         for (int k = 1; k <= 3; k++) {

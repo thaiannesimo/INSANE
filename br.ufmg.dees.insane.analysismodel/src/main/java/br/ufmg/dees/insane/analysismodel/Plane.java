@@ -37,7 +37,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing Plane.
- * 
  * @author Jamile Fuina
  * @since 05/05/2005
  */
@@ -90,11 +89,10 @@ public abstract class Plane extends AnalysisModel {
   }
 
   /**
-   * completar.
-   * 
-   * @param e completar
-   * @param b completar
-   * @return completar
+   * Returns Deviatoric Internal Variables.
+   * @param e e
+   * @param b b
+   * @return Deviatoric Internal Variables
    */
   public IVector getDeviatoricInternalVariables(IVector e, IMatrix b) {
     throw new UnsupportedOperationException("Operation not supported");
@@ -104,13 +102,12 @@ public abstract class Plane extends AnalysisModel {
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(2, 2);
     jacobian.mul(dl, cN);
-    double detJ = jacobian.determinantLU();
+    double detJ = jacobian.determinantLu();
     return detJ;
   }
 
   /**
    * Returns the jacobian matrix.
-   * 
    * @param dl The matrix of local derivates
    * @param cN The matrix of nodal coordinates.
    * @return dl * cN The jacobian matrix.
@@ -123,7 +120,6 @@ public abstract class Plane extends AnalysisModel {
 
   /**
    * Returns the inverse of jacobian matrix.
-   * 
    * @param a The jacobian matrix.
    * @return the inverse of jacobian matrix.
    */
@@ -134,7 +130,7 @@ public abstract class Plane extends AnalysisModel {
     b.setElement(1, 0, -1.0 * a.getElement(0, 1));
     b.setElement(1, 1, a.getElement(0, 0));
     b.transpose();
-    b.setScale(1.0 / a.determinantLU());
+    b.setScale(1.0 / a.determinantLu());
     return b;
   }
 
@@ -227,8 +223,7 @@ public abstract class Plane extends AnalysisModel {
 
     te.setElement(2, 0, 2.0 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
     te.setElement(2, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
-    te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1)
-        + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+    te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
 
     return te;
   }
@@ -251,8 +246,7 @@ public abstract class Plane extends AnalysisModel {
 
     ts.setElement(2, 0, 2 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
     ts.setElement(2, 1, 2 * eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
-    ts.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1)
-        + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+    ts.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
 
     ts.transpose();
     return ts;
@@ -267,7 +261,6 @@ public abstract class Plane extends AnalysisModel {
 
   /**
    * Returns the rotation matrix of an edge in a frame in the space.
-   * 
    * @param cN The matrix containing nodal coordinates in cartesian system.
    * @return The rotation matrix of an edge for the type of AnalysisModel.
    */
@@ -302,7 +295,7 @@ public abstract class Plane extends AnalysisModel {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -310,9 +303,9 @@ public abstract class Plane extends AnalysisModel {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -320,7 +313,7 @@ public abstract class Plane extends AnalysisModel {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -331,7 +324,7 @@ public abstract class Plane extends AnalysisModel {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx") || s.trim().equals("Dy")) {
       b = true;
@@ -340,7 +333,7 @@ public abstract class Plane extends AnalysisModel {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 2 * n;
   }
 
@@ -475,9 +468,7 @@ public abstract class Plane extends AnalysisModel {
     double y1 = Math.sqrt(x1); // y1 = + or - Math.sqrt(x1)
     double y2 = Math.sqrt(x2); // y2 = + or - Math.sqrt(x2)
 
-    if (y1 <= (1.0 + tolerance) || y2 <= (1.0 + tolerance)) { // 0.0 <=
-                                                              // |cos(psi)| <=
-                                                              // 1.0
+    if (y1 <= (1.0 + tolerance) || y2 <= (1.0 + tolerance)) { // 0.0 <= |cos(psi)| <= 1.0
       return true;
     }
     return false;

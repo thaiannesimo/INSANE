@@ -40,7 +40,6 @@ import java.io.PrintStream;
 
 /**
  * Class responsible for writing a file with model information from Nastran.
- * 
  * @author Frederico Mol
  * @since 15/05/2013
  */
@@ -52,7 +51,6 @@ public class XmlWritterNastranToMeshlessModel {
 
   /**
    * The constructor of this class.
-   * 
    * @param fileName file
    */
   public XmlWritterNastranToMeshlessModel(String fileName) {
@@ -61,9 +59,10 @@ public class XmlWritterNastranToMeshlessModel {
   }
 
   /**
+   * fillXmlFromModelData method.
    * @throws IOException e
    */
-  public void fillXMLFromModelData() throws IOException {
+  public void fillXmlFromModelData() throws IOException {
 
     String nomeArq = fileName;
     File arquivodesaida = new File(nomeArq);
@@ -71,8 +70,7 @@ public class XmlWritterNastranToMeshlessModel {
     PrintStream text = new PrintStream(fo);
 
     text.println("<?xml version='1.0' encoding='utf-8'?>");
-    text.println(
-        "<Insane xmlns='http://www.dees.ufmg.br' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='http://www.dees.ufmg.br insane.xsd'>\n");
+    text.println("<Insane xmlns='http://www.dees.ufmg.br' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='http://www.dees.ufmg.br insane.xsd'>\n");
     text.println("<Solution class='SteadyState'>");
     text.println("</Solution>");
     text.println();
@@ -114,8 +112,8 @@ public class XmlWritterNastranToMeshlessModel {
       // text.println("\t <Coord>" + nos[i].printCoord() + "</Coord>");
       text.println("\t     <Coord>" + nos[i].getX() + " " + nos[i].getY() + " " + "</Coord>");
       text.println("\t     <NodeValues>");
-      text.println("\t       <DOFLabels>" + nos[i].grauLibFEM() + "</DOFLabels>");
-      text.println("\t       <Restraints>" + nos[i].printRestricao() + "</Restraints>");
+      text.println("\t       <DOFLabels>" + nos[i].dofFem() + "</DOFLabels>");
+      text.println("\t       <Restraints>" + nos[i].printRestraint() + "</Restraints>");
       text.println("\t     </NodeValues>");
       text.println("\t  </Node>");
     }
@@ -140,11 +138,10 @@ public class XmlWritterNastranToMeshlessModel {
     ElementTranscription[] elementos = model.getElements();
     text.println("\t<ElementList>");
     for (int i = 0; i < elementos.length; i++) {
-      text.println(
-          "\t  <Element class='" + elementos[i].getClasse() + "' label='" + "C0" + elementos[i].getId() + "'>");
+      text.println("\t  <Element class='" + elementos[i].getClasse() + "' label='" + "C0" + elementos[i].getId() + "'>");
       text.println("\t     <Incidence>" + elementos[i].printInc() + "</Incidence>");
       text.println("\t     <AnalysisModel>" + elementos[i].getMd().getAnalysis() + "</AnalysisModel>");
-      text.println("\t     <ConstitutiveModel>" + elementos[i].getModConst() + "</ConstitutiveModel>");
+      text.println("\t     <ConstitutiveModel>" + elementos[i].getConstitutiveModel() + "</ConstitutiveModel>");
       text.println("\t     <IntegrationOrder>" + "10 10 1" + "</IntegrationOrder>");
       text.println("\t     <ElmDegenerations>" + elementos[i].getSec().getId() + "</ElmDegenerations>");
       text.println("\t  </Element>");
@@ -153,29 +150,6 @@ public class XmlWritterNastranToMeshlessModel {
     text.println();
     text.println("</Model>");
     text.println();
-    //
-    // text.println("\t<LoadingList>");
-    // text.println("\t <Loading label='C1'>");
-    // text.println("\t <NodeLoad node='1'>0 0 0</NodeLoad>");
-    // text.println("\t </Loading>");
-    // text.println("\t</LoadingList>");
-    // text.println();
-    //
-    // text.println("\t<ScalarFunctions>");
-    // text.println("\t <ScalarFunction type='ConstantFunction'
-    // label='Constant'>");
-    // text.println("\t <Amplitude>" + 1.0 + "</Amplitude>");
-    // text.println("\t </ScalarFunction>");
-    // text.println("\t</ScalarFunctions>");
-    // text.println();
-    //
-    // text.println("\t<LoadCombinations>");
-    // text.println("\t <LoadCombination label='1_PP'>");
-    // text.println("\t <LoadCase loading='C1' inc='false'
-    // scalarFunction='Constant' />");
-    // text.println("\t </LoadCombination>");
-    // text.println("\t</LoadCombinations>");
-    // text.println();
 
     text.println("</Insane>");
     text.close();
@@ -183,7 +157,6 @@ public class XmlWritterNastranToMeshlessModel {
 
   /**
    * Return the TranscriptionModel.
-   * 
    * @return the model the TranscriptionModel.
    */
   public TranscriptionModel getModel() {
@@ -192,7 +165,6 @@ public class XmlWritterNastranToMeshlessModel {
 
   /**
    * Set the TranscriptionModel to model.
-   * 
    * @param model the model to set
    */
   public void setModel(TranscriptionModel model) {
@@ -201,7 +173,6 @@ public class XmlWritterNastranToMeshlessModel {
 
   /**
    * Return the String.
-   * 
    * @return the fileName the String.
    */
   public String getFileName() {
@@ -210,7 +181,6 @@ public class XmlWritterNastranToMeshlessModel {
 
   /**
    * Set the String to fileName.
-   * 
    * @param fileName the fileName to set
    */
   public void setFileName(String fileName) {

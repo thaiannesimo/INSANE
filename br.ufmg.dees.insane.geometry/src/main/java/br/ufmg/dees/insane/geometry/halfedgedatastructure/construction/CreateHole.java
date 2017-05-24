@@ -88,8 +88,8 @@ public class CreateHole {
 
     // Adding the internal loop to the main face.
     faceOriginal.getLoopList().add(intLoop);
-    RemoveFace opKF = new RemoveFace(dataStructure);
-    opKF.removeFace(faceHole.getId());
+    RemoveFace opKf = new RemoveFace(dataStructure);
+    opKf.removeFace(faceHole.getId());
 
     return faceOriginal;
   }
@@ -103,8 +103,8 @@ public class CreateHole {
   public void makeHoleByVertices(Face faceOriginal, LinkedList<Vertex> vList) {
     if (vList.size() > 2) {
 
-      ConstructFace opMF = new ConstructFace(dataStructure);
-      opMF.addFaceByVertices(vList);
+      ConstructFace opMf = new ConstructFace(dataStructure);
+      opMf.addFaceByVertices(vList);
       this.faceHole = dataStructure.getFacesList().getLast();
 
       this.makeHole(faceOriginal, this.faceHole);
@@ -120,11 +120,9 @@ public class CreateHole {
    * @return the original face
    */
   public Face makeCircularHole(Face faceOriginal, Edge edge) {
-    ConstructFace opMF = new ConstructFace(dataStructure);
-    opMF.addCircularFace(edge);
+    ConstructFace opMf = new ConstructFace(dataStructure);
+    opMf.addCircularFace(edge);
     faceHole = dataStructure.getFacesList().getLast();
-
-    // this.makeHole(faceOriginal, this.faceHole);
 
     Loop loopFaceHole = faceHole.getLoopList().get(0);
 
@@ -141,8 +139,8 @@ public class CreateHole {
 
     // Adding the internal loop to the main face.
     faceOriginal.getLoopList().add(intLoop);
-    RemoveFace opKF = new RemoveFace(dataStructure);
-    opKF.removeFace(faceHole.getId());
+    RemoveFace opKf = new RemoveFace(dataStructure);
+    opKf.removeFace(faceHole.getId());
 
     return faceOriginal;
   }

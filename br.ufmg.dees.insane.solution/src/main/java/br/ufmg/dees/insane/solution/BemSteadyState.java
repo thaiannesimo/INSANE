@@ -42,7 +42,6 @@ import java.util.Observer;
 
 /**
  * A class representing a Linear Solver.
- * 
  * @author Filipe Emanuel, Roque Pitangueira
  * @since October 2012.
  */
@@ -78,7 +77,6 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
 
   /**
    * Returns the Cup*Xp of the assembler.
-   * 
    * @return The Cup*Xp of the assembler.
    * @throws Exception Exception
    */
@@ -93,21 +91,21 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
   private void solve() {
 
     switch (solverType) {
-    case 1:
-      sel.choleskySolver(sel.getAMatrix(), sel.getBVector());
-      break;
-    case 2:
-      sel.croutSolver(sel.getAMatrix(), sel.getBVector());
-      break;
-    case 3:
-      sel.preconditionedConjugateGradientsSolver(sel.getAMatrix(), sel.getBVector());
-      break;
-    case 4:
-      sel.babuskaSolverWithPCCGDiag(sel.getAMatrix(), sel.getBVector());
-      break;
-    default:
-      sel.croutSolver();
-      break;
+      case 1:
+        sel.choleskySolver(sel.getAMatrix(), sel.getBVector());
+        break;
+      case 2:
+        sel.croutSolver(sel.getAMatrix(), sel.getBVector());
+        break;
+      case 3:
+        sel.preconditionedConjugateGradientsSolver(sel.getAMatrix(), sel.getBVector());
+        break;
+      case 4:
+        sel.babuskaSolverWithPccgDiag(sel.getAMatrix(), sel.getBVector());
+        break;
+      default:
+        sel.croutSolver();
+        break;
     }
 
   }
@@ -131,12 +129,18 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
     return false;
   }
 
-  /** @return int. */
+  /**
+   * Returns SolverType.
+   * @return SolverType
+   **/
   public int getSolverType() {
     return solverType;
   }
 
-  /** @param solverType int. */
+  /**
+   * Sets SolverType.
+   * @param solverType SolverType
+   **/
   public void setSolverType(int solverType) {
     this.solverType = solverType;
   }
@@ -153,8 +157,7 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
   }
 
   /**
-   * Returns....
-   * 
+   * update method.
    * @param o o
    * @param arg arg
    */

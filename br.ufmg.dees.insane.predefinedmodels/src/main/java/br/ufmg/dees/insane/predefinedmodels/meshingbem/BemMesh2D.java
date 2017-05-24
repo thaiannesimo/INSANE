@@ -42,19 +42,18 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * BemMesh2D class.
+ **/
 public class BemMesh2D extends BemMesh {
-
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
 
   /**
    * @param model A BemModel.
    * @param overallDiscretizationFactor A Integer.
-   * @param cornersGeometry An ArrayList<GeometryCorner>. *
-   * @param edgesGeometry An ArrayList<GeometryElement>.
+   * @param cornersGeometry An ArrayList of GeometryCorner.
+   * @param edgesGeometry An ArrayList of GeometryElement.
    */
-  public BemMesh2D(BemModel model, int overallDiscretizationFactor, ArrayList<GeometryCorner> cornersGeometry,
-      ArrayList<GeometryEdge> edgesGeometry) {
+  public BemMesh2D(BemModel model, int overallDiscretizationFactor, ArrayList<GeometryCorner> cornersGeometry, ArrayList<GeometryEdge> edgesGeometry) {
     setModel(model);
     setOverallFactor(overallDiscretizationFactor);
     setCornersGeometry(cornersGeometry);
@@ -66,12 +65,11 @@ public class BemMesh2D extends BemMesh {
   /**
    * @param model A BemModel.
    * @param overallDiscretizationFactor A Integer.
-   * @param cornersGeometry An ArrayList<GeometryCorner>. *
-   * @param edgesGeometry An ArrayList<GeometryElement>.
-   * @param surfacesGeometry An ArrayList<GeometrySurface>.
+   * @param cornersGeometry An ArrayList of GeometryCorner.
+   * @param edgesGeometry An ArrayList of GeometryElement.
+   * @param surfacesGeometry An ArrayList of GeometrySurface.
    */
-  public BemMesh2D(BemModel model, int overallDiscretizationFactor, ArrayList<GeometryCorner> cornersGeometry,
-      ArrayList<GeometryEdge> edgesGeometry, ArrayList<GeometrySurface> surfacesGeometry) {
+  public BemMesh2D(BemModel model, int overallDiscretizationFactor, ArrayList<GeometryCorner> cornersGeometry, ArrayList<GeometryEdge> edgesGeometry, ArrayList<GeometrySurface> surfacesGeometry) {
     setModel(model);
     setOverallFactor(overallDiscretizationFactor);
     setCornersGeometry(cornersGeometry);
@@ -101,8 +99,7 @@ public class BemMesh2D extends BemMesh {
     boolean elementsinternal = true;
     boolean elementsactive = true;
 
-    AreaMeshing.createSurfaceMesh(getModel(), getSurfaceGeometry(), nodesinternal, nodesactive, elementsinternal,
-        elementsactive);
+    AreaMeshing.createSurfaceMesh(getModel(), getSurfaceGeometry(), nodesinternal, nodesactive, elementsinternal, elementsactive);
 
   }
 
@@ -134,31 +131,26 @@ public class BemMesh2D extends BemMesh {
    * @param bpv temp.
    * @param discretizationFactor temp.
    */
-  public static void createSquareBoundary(BemModel model, ArrayList<BemMesh> bemMesh, IPoint3d center, double length,
-      int oneSideNumberOfElements, BooleanPointValues bpv, int discretizationFactor) {
+  public static void createSquareBoundary(BemModel model, ArrayList<BemMesh> bemMesh, IPoint3d center, double length, int oneSideNumberOfElements, BooleanPointValues bpv, int discretizationFactor) {
 
     ArrayList<GeometryCorner> cornersGeometry = new ArrayList<GeometryCorner>();
 
-    GeometryCorner cNE = new GeometryCorner("cNE", bpv,
-        new IPoint3d(+0.5 * length + center.getX(), +0.5 * length + center.getY()));
-    GeometryCorner cSE = new GeometryCorner("cSE", bpv,
-        new IPoint3d(+0.5 * length + center.getX(), -0.5 * length + center.getY()));
-    GeometryCorner cSW = new GeometryCorner("cSW", bpv,
-        new IPoint3d(-0.5 * length + center.getX(), -0.5 * length + center.getY()));
-    GeometryCorner cNW = new GeometryCorner("cNW", bpv,
-        new IPoint3d(-0.5 * length + center.getX(), +0.5 * length + center.getY()));
+    GeometryCorner cNe = new GeometryCorner("cNE", bpv, new IPoint3d(+0.5 * length + center.getX(), +0.5 * length + center.getY()));
+    GeometryCorner cSe = new GeometryCorner("cSE", bpv, new IPoint3d(+0.5 * length + center.getX(), -0.5 * length + center.getY()));
+    GeometryCorner cSw = new GeometryCorner("cSW", bpv, new IPoint3d(-0.5 * length + center.getX(), -0.5 * length + center.getY()));
+    GeometryCorner cNw = new GeometryCorner("cNW", bpv, new IPoint3d(-0.5 * length + center.getX(), +0.5 * length + center.getY()));
 
-    cornersGeometry.add(cNE);
-    cornersGeometry.add(cSE);
-    cornersGeometry.add(cSW);
-    cornersGeometry.add(cNW);
+    cornersGeometry.add(cNe);
+    cornersGeometry.add(cSe);
+    cornersGeometry.add(cSw);
+    cornersGeometry.add(cNw);
 
     ArrayList<GeometryEdge> edgesGeometry = new ArrayList<GeometryEdge>();
 
-    edgesGeometry.add(new GeometryLine("sS", bpv, cNE, cSE, oneSideNumberOfElements, Shapes.LINEAR));
-    edgesGeometry.add(new GeometryLine("sE", bpv, cSE, cSW, oneSideNumberOfElements, Shapes.LINEAR));
-    edgesGeometry.add(new GeometryLine("sN", bpv, cSW, cNW, oneSideNumberOfElements, Shapes.LINEAR));
-    edgesGeometry.add(new GeometryLine("sW", bpv, cNW, cNE, oneSideNumberOfElements, Shapes.LINEAR));
+    edgesGeometry.add(new GeometryLine("sS", bpv, cNe, cSe, oneSideNumberOfElements, Shapes.LINEAR));
+    edgesGeometry.add(new GeometryLine("sE", bpv, cSe, cSw, oneSideNumberOfElements, Shapes.LINEAR));
+    edgesGeometry.add(new GeometryLine("sN", bpv, cSw, cNw, oneSideNumberOfElements, Shapes.LINEAR));
+    edgesGeometry.add(new GeometryLine("sW", bpv, cNw, cNe, oneSideNumberOfElements, Shapes.LINEAR));
 
     BemMesh boundary = new BemMesh2D(model, discretizationFactor, cornersGeometry, edgesGeometry);
 
@@ -175,8 +167,8 @@ public class BemMesh2D extends BemMesh {
    * @param bpv temp.
    * @param discretizationFactor temp.
    */
-  public static void createCircularBoundary(BemModel model, ArrayList<BemMesh> bemMesh, IPoint3d center, double radius,
-      int oneFourthNumberOfElements, BooleanPointValues bpv, int discretizationFactor) {
+  public static void createCircularBoundary(BemModel model, ArrayList<BemMesh> bemMesh, IPoint3d center, double radius, int oneFourthNumberOfElements, BooleanPointValues bpv,
+      int discretizationFactor) {
 
     ArrayList<GeometryCorner> cornersGeometry = new ArrayList<GeometryCorner>();
 
@@ -192,14 +184,10 @@ public class BemMesh2D extends BemMesh {
 
     ArrayList<GeometryEdge> edgesGeometry = new ArrayList<GeometryEdge>();
 
-    edgesGeometry.add(new GeometryCircle("NE", bpv, cn, ce, radius, center, +Math.PI / 2.0, 0.0,
-        oneFourthNumberOfElements, Shapes.QUADRATIC));
-    edgesGeometry.add(new GeometryCircle("SE", bpv, ce, cs, radius, center, 0.0, -Math.PI / 2.0,
-        oneFourthNumberOfElements, Shapes.QUADRATIC));
-    edgesGeometry.add(new GeometryCircle("SW", bpv, cs, cw, radius, center, -Math.PI / 2.0, -Math.PI,
-        oneFourthNumberOfElements, Shapes.QUADRATIC));
-    edgesGeometry.add(new GeometryCircle("NW", bpv, cw, cn, radius, center, Math.PI, Math.PI / 2.0,
-        oneFourthNumberOfElements, Shapes.QUADRATIC));
+    edgesGeometry.add(new GeometryCircle("NE", bpv, cn, ce, radius, center, +Math.PI / 2.0, 0.0, oneFourthNumberOfElements, Shapes.QUADRATIC));
+    edgesGeometry.add(new GeometryCircle("SE", bpv, ce, cs, radius, center, 0.0, -Math.PI / 2.0, oneFourthNumberOfElements, Shapes.QUADRATIC));
+    edgesGeometry.add(new GeometryCircle("SW", bpv, cs, cw, radius, center, -Math.PI / 2.0, -Math.PI, oneFourthNumberOfElements, Shapes.QUADRATIC));
+    edgesGeometry.add(new GeometryCircle("NW", bpv, cw, cn, radius, center, Math.PI, Math.PI / 2.0, oneFourthNumberOfElements, Shapes.QUADRATIC));
 
     BemMesh boundary = new BemMesh2D(model, discretizationFactor, cornersGeometry, edgesGeometry);
 

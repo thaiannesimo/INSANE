@@ -53,6 +53,7 @@ import javax.swing.JSeparator;
 import javax.swing.WindowConstants;
 
 /**
+ * Translation Dialog.
  * @author Samuel Silva Penna
  */
 public class TranslationDialog extends JDialog {

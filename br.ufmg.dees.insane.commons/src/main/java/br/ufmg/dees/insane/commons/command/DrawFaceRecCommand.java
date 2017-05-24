@@ -39,14 +39,11 @@ public class DrawFaceRecCommand implements Command {
 
   private InternalInterface intFrame;
 
-  // *****************************************************************************
-
   /** This constructor default. */
   public DrawFaceRecCommand() {
   }
 
   /**
-   * 
    * Default constructor.
    * 
    * @param parent The InternalInterfaceGeo
@@ -54,8 +51,6 @@ public class DrawFaceRecCommand implements Command {
   public DrawFaceRecCommand(InternalInterface parent) {
     this.intFrame = parent;
   }
-
-  // ***************************************************************************
 
   /**
    * The execute method.<br>
@@ -70,26 +65,17 @@ public class DrawFaceRecCommand implements Command {
       ((IView) intFrame.getView()).getDrawingArea().setClickedCommand(new DrawFaceRecMouseCommand(intFrame));
     }
 
-    // ((IViewJOGL)
-    // intFrame.getView()).getDrawingAreaJogl().setRightClickedCommand(new
-    // CancelCommandJOGL(intFrame));
     ((IView) intFrame.getView()).getDrawingArea().setCursor();
     ((IView) intFrame.getView()).getDrawingArea().setShape(null);
     ((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
   }
 
-  // ****************************************************************************
-
   /** Impossible to undo - not implemented. */
   public void undo() {
   }
-
-  // ****************************************************************************
 
   /** Impossible to redo - not implemented. */
   public void redo() {
   }
 
-  // ****************************************************************************
-
-} // end of this class
+}
