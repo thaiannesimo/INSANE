@@ -162,9 +162,10 @@ public abstract class ProblemDriver implements Serializable {
    * 
    * @param sd the support domain for which the vector will be mounted
    * @param domainValue the domain value which this sd is associated to
+   * @param ipCouter an index defining the integration point of the domain value that is being considered
    * @return the vector with the R values
    */
-  public IVector getE(SupportDomain sd, DomainValue domainValue) {
+  public IVector getE(SupportDomain sd, DomainValue domainValue, int ipCounter) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 

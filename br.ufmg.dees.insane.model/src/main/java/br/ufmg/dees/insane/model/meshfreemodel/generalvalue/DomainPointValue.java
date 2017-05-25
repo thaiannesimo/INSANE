@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
  * @author Lapo Gori
@@ -37,6 +38,11 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
  */
 public class DomainPointValue extends DomainValue {
 
+  /**
+   * A point value representing this domain value.
+   */
+  private PointValue pointValue;
+  
   /**
    * 
    */
@@ -59,6 +65,22 @@ public class DomainPointValue extends DomainValue {
   public DomainPointValue(String id, String nature) {
     super(id, nature);
     // TODO Auto-generated constructor stub
+  }
+  
+  /**
+   * Returns the point value defining this domain value.
+   * @return the point value defining this domain value
+   */
+  public PointValue getPointValue() {
+    return pointValue;
+  }
+
+  /**
+   * Set the point value defining this domain value.
+   * @param pointValue the point value to set
+   */
+  public void setPointValue(PointValue pointValue) {
+    this.pointValue = pointValue;
   }
 
   /* (non-Javadoc)

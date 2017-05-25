@@ -585,12 +585,14 @@ public class MeshfreeAssembler implements Assembler, Serializable {
         ListIterator<Degeneration> integrationPoints = domainValue.getIntegrationPoints()
             .listIterator();
         SupportDomain sd;
+        int ipCounter = 0; //A counter for the integration points
         
         while (integrationPoints.hasNext()) {
+          
           sd = (SupportDomain) integrationPoints.next().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
           
           //The vector of equivalent nodal forces associated to this support domain
-          IVector sdEqNodalForces = sd.getE(domainValue);
+          IVector sdEqNodalForces = sd.getE(domainValue, ipCounter);
           //The equations of the nodes of this support domain
           int[] equations = this.getSupportDomainEquations(sd);
           //Adding the contributions of this support domain to the global vector
@@ -601,6 +603,9 @@ public class MeshfreeAssembler implements Assembler, Serializable {
             }
           } //End loop support domain degrees of freedom
         } //End loop over integration points of a domain value
+        
+        ipCounter++;
+        
       } //End loop over the domain values of a set of values
     } //End loop over the sets of values of this load combination
     

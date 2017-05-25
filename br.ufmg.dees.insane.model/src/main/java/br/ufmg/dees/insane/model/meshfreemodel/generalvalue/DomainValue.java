@@ -30,7 +30,6 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
  * A class representing a generic value in a domain. 
@@ -49,87 +48,96 @@ public abstract class DomainValue {
    * string below.
    */
   private String nature;
-  
-  /**
-   * A point value representing this domain value.
-   */
-  private PointValue pointValue;
  
-  
   /**
    * A shape function describing the variation of this value in the domain.
    */
   private Shape shape;
   
   /**
+   * A key representing a dual variable.
+   */
+  public static final String DUAL_VARIABLE = "DUAL_VARIABLE";
+  
+  /**
    * A key representing a point dual variable.
    */
-  private static final String POINT_DUAL_VARIABLE = "POINT_DUAL_VARIABLE";
+  public static final String POINT_DUAL_VARIABLE = "POINT_DUAL_VARIABLE";
   
   /**
    * A key representing a line dual variable.
    */
-  private static final String LINE_DUAL_VARIABLE = "LINE_DUAL_VARIABLE";
+  public static final String LINE_DUAL_VARIABLE = "LINE_DUAL_VARIABLE";
   
   /**
    * A key representing an area dual variable.
    */
-  private static final String AREA_DUAL_VARIABLE = "AREA_DUAL_VARIABLE";
+  public static final String AREA_DUAL_VARIABLE = "AREA_DUAL_VARIABLE";
   
   /**
    * A key representing a volume dual variable.
    */
-  private static final String VOLUME_DUAL_VARIABLE = "VOLUME_DUAL_VARIABLE";
+  public static final String VOLUME_DUAL_VARIABLE = "VOLUME_DUAL_VARIABLE";
+  
+  /**
+   * A key representing an initial internal variable.
+   */
+  public static final String INITIAL_INTERNAL_VARIABLE = "INITIAL_INTERNAL_VARIABLE";
   
   /**
    * A key representing a line initial internal variable.
    */
-  private static final String LINE_INITIAL_INTERNAL_VARIABLE = "LINE_INITIAL_INTERNAL_VARIABLE";
+  public static final String LINE_INITIAL_INTERNAL_VARIABLE = "LINE_INITIAL_INTERNAL_VARIABLE";
   
   /**
    * A key representing an area initial internal variable. 
    */
-  private static final String AREA_INITIAL_INTERNAL_VARIABLE = "AREA_INITIAL_INTERNAL_VARIABLE";
+  public static final String AREA_INITIAL_INTERNAL_VARIABLE = "AREA_INITIAL_INTERNAL_VARIABLE";
   
   /**
    * A key representing a volume initial internal variable.
    */
-  private static final String VOLUME_INITIAL_INTERNAL_VARIABLE = "VOLUME_INITIAL_INTERNAL_VARIABLE";
+  public static final String VOLUME_INITIAL_INTERNAL_VARIABLE = "VOLUME_INITIAL_INTERNAL_VARIABLE";
+  
+  /**
+   * A key representing a temperature variation.
+   */
+  public static final String TEMPERATURE_VARIATION = "TEMPERATURE_VARIATION";
   
   /**
    * A key representing a temperature variation on a line.
    */
-  private static final String LINE_TEMPERATURE_VARIATION = "LINE_TEMPERATURE_VARIATION";
+  public static final String LINE_TEMPERATURE_VARIATION = "LINE_TEMPERATURE_VARIATION";
   
   /**
    * A key representing a temperature variation on an area.
    */
-  private static final String AREA_TEMPERATURE_VARIATION = "AREA_TEMPERATURE_VARIATION";
+  public static final String AREA_TEMPERATURE_VARIATION = "AREA_TEMPERATURE_VARIATION";
   
   /**
    * A key representing a temperature variation in a volume.
    */
-  private static final String VOLUME_TEMPERATURE_VARIATION = "VOLUME_TEMPERATURE_VARIATION";
+  public static final String VOLUME_TEMPERATURE_VARIATION = "VOLUME_TEMPERATURE_VARIATION";
   
   /**
    * A key representing a restraint on a point.
    */
-  private static final String POINT_RESTRAINT = "POINT_RESTRAINT";
+  public static final String POINT_RESTRAINT = "POINT_RESTRAINT";
   
   /**
    * A key representing a restraint on a line.
    */
-  private static final String LINE_RESTRAINT = "LINE_RESTRAINT";
+  public static final String LINE_RESTRAINT = "LINE_RESTRAINT";
   
   /**
    * A key representing a restraint on an area.
    */
-  private static final String AREA_RESTRAINT = "AREA_RESTRAINT";
+  public static final String AREA_RESTRAINT = "AREA_RESTRAINT";
   
   /**
    * A key representing a restraint on a volume.
    */
-  private static final String VOLUME_RESTRAINT = "VOLUME_RESTRAINT";
+  public static final String VOLUME_RESTRAINT = "VOLUME_RESTRAINT";
   
   /**
    * Construct an empty domain value. 
@@ -187,23 +195,21 @@ public abstract class DomainValue {
   public void setNature(String nature) {
     this.nature = nature;
   }
-
-  /**
-   * Returns the point value defining this domain value.
-   * @return the point value defining this domain value
-   */
-  public PointValue getPointValue() {
-    return pointValue;
-  }
-
-  /**
-   * Set the point value defining this domain value.
-   * @param pointValue the point value to set
-   */
-  public void setPointValue(PointValue pointValue) {
-    this.pointValue = pointValue;
-  }
   
+  /**
+   * @return the shape
+   */
+  public Shape getShape() {
+    return shape;
+  }
+
+  /**
+   * @param shape the shape to set
+   */
+  public void setShape(Shape shape) {
+    this.shape = shape;
+  }
+
   /**
    * Init this domain value.
    * @param dominion the dominion of the domain analysis model where the value lies.

@@ -26,12 +26,11 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 
-import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementValue;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * A class providing equivalent nodal values in the nodes of a support domain, 
+ * A class providing equivalent nodal values at the nodes of a support domain, 
  * associated to a generic value prescribed in the integration domain which 
  * the support domain belongs to.
  * 
@@ -47,32 +46,20 @@ public abstract class MeshfreeEquivalentNodalValue {
   private SupportDomain sd;
   
   /**
-   * A value prescribed on the integration domain which the 
-   * support domain belongs to.
+   * The object defining the value associated to the support domain.
    */
-  private ElementValue value;
+  private DomainValue domainValue;
+  
+  /**
+   * Index defining the integration point of the domain value which the support domain correspond to.
+   */
+  private int ipCounter;
 
   /**
-   * Construct an empty class.
+   * Return the vector of equivalent nodal values.
+   * @return the vector of equivalent nodal values
    */
-  public MeshfreeEquivalentNodalValue() {
-    
-  }
-  
-  /**
-   * Constructs the class an set the support domain and the value.
-   * @param sd the support domain
-   * @param value the value
-   */
-  public MeshfreeEquivalentNodalValue(SupportDomain sd, ElementValue value) {
-    this.sd = sd;
-    this.value = value;
-  }
-  
-  public IVector getEquivalentNodalValues() {
-    //TODO
-    return null;
-  }
+  public abstract IVector getEquivalentNodalValues();
 
   /**
    * Returns the support domain.
@@ -91,21 +78,50 @@ public abstract class MeshfreeEquivalentNodalValue {
   }
 
   /**
-   * Returns the value.
-   * @return the value
+   * Returns the domain value.
+   * @return the domain value
    */
-  public ElementValue getValue() {
-    return value;
+  public DomainValue getDomainValue() {
+    return domainValue;
   }
 
   /**
-   * Set the value.
-   * @param value the value to set
+   * Set the domain value.
+   * @param domainValue the domain value to set
    */
-  public void setValue(ElementValue value) {
-    this.value = value;
+  public void setDomainValue(DomainValue domainValue) {
+    this.domainValue = domainValue;
+  }
+
+  /**
+   * Returns the index defining the integration point of the domain value which the support domain correspond to.
+   * @return the ipCounter
+   */
+  public int getIpCounter() {
+    return ipCounter;
+  }
+
+  /**
+   * Set the index defining the integration point of the domain value which the support domain correspond to.
+   * @param ipCounter the ipCounter to set
+   */
+  public void setIpCounter(int ipCounter) {
+    this.ipCounter = ipCounter;
+  }
+
+  /**
+   * Instances factory.
+   * @param st a string defining the value type
+   * @return an instance of the class 
+   */
+  public static MeshfreeEquivalentNodalValue createInstance(String st) {
+    
+    if (st.equals(DomainValue.DUAL_VARIABLE)) {
+      return new LoadEquivalentNodalValue();
+    }
+    
+    return null;
+    
   }
   
-  
-
 }

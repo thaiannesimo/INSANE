@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.SolidMech;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.MeshfreeEquivalentNodalValue;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
@@ -138,13 +139,18 @@ public class MeshfreeSolidMechProbDriver extends SolidMech {
   }
 
   @Override
-  public IVector getE(SupportDomain sd, DomainValue domainValue) {
+  public IVector getE(SupportDomain sd, DomainValue domainValue, int ipCounter) {
     
-    //Initializing the vector of equivalent nodal loads of the informed support domain
-    IVector eqLoad = new IVector(sd.getNumberOfDegreesOfFreedom());
+    /*
+     * Creating an instance of the class MeshfreeEquivalentNodalValue depending on the 
+     * type of value defined by the variable domainValue.
+     */
+    MeshfreeEquivalentNodalValue eqNodalValue = MeshfreeEquivalentNodalValue.createInstance(domainValue.getNature());
+    eqNodalValue.setSd(sd);
+    eqNodalValue.setDomainValue(domainValue);
+    eqNodalValue.setIpCounter(ipCounter);
     
-    // TODO Auto-generated method stub
-    return super.getE(sd, domainValue);
+    return eqNodalValue.getEquivalentNodalValues();
   }
 
   /* (non-Javadoc)

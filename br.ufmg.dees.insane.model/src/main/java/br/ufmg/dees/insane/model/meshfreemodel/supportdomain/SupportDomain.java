@@ -286,10 +286,11 @@ public class SupportDomain implements Serializable {
    * support domain in the global coordinates system for the 
    * informed domain value.
    * @param domainValue the domain value which the equivalent nodal forces vector must be evaluated for
+   * @param ipCounter an index defining the integration point of the domain value that is being considered
    * @return the vector of equivalent nodal forces
    */
-  public IVector getE(DomainValue domainValue) {
-    return this.getProblemDriver().getE(this, domainValue);
+  public IVector getE(DomainValue domainValue, int ipCounter) {
+    return this.getProblemDriver().getE(this, domainValue, ipCounter);
   }
   
   
