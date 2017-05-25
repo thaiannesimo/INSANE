@@ -1013,7 +1013,8 @@ public final class ComputationalGeometry {
    * @param externalPoint The external point which one would project on the line.
    * @return The projection of the external point on the line.
    */
-  public static IPoint3d getProjectionPoint(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d externalPoint) {
+  public static IPoint3d getProjectionPoint(IPoint3d linePoint1, IPoint3d linePoint2, 
+      IPoint3d externalPoint) {
     IVector p1 = new IVector(linePoint1);
     IVector p2 = new IVector(linePoint2);
     IVector p3 = new IVector(externalPoint);
@@ -1023,7 +1024,7 @@ public final class ComputationalGeometry {
     
     double dot1 = p1p2.dot(p1p3);
     double dot2 = p1p2.dot(p1p2);
-    IVector proj = p1p2.scale2(dot1/dot2);
+    IVector proj = p1p2.scale2(dot1 / dot2);
     
     IVector p4 = p1.add2(proj);
     
@@ -1042,37 +1043,76 @@ public final class ComputationalGeometry {
    * @return <code>true</code> if the circle is completely inside or 
    *         <code>false</code> otherwise. 
    */
-  public static boolean checkCircleInsidePolygon(IPoint3d center, double radius, ArrayList<Edge> polygon) {
-    boolean isInside = true;
-    for (int i = 0; i < polygon.size(); i++) {
-      Edge boundaryEdge = polygon.get(i);
-      IPoint3d linePoint1 = boundaryEdge.getVStart().getCoords();
-      IPoint3d linePoint2 = boundaryEdge.getVEnd().getCoords(); 
-      IPoint3d projectionPoint = getProjectionPoint(linePoint1, linePoint2, center);
-      double distance = center.distance(projectionPoint);
-      if (distance < radius) {
-        isInside = false;
-        break;
-      } else {
-        isInside = true;
-      }     
+  public static boolean checkCircleInsidePolygon(IPoint3d center, double radius, 
+      ArrayList<Edge> polygon) {
+    boolean isInside = false;
+    // If the center is inside the polygon, perform other checks
+    if (isPointInPolygonByRayCast(polygon, center)) {
+      for (int i = 0; i < polygon.size(); i++) {
+        Edge boundaryEdge = polygon.get(i);
+        IPoint3d linePoint1 = boundaryEdge.getVStart().getCoords();
+        IPoint3d linePoint2 = boundaryEdge.getVEnd().getCoords(); 
+        IPoint3d projectionPoint = getProjectionPoint(linePoint1, linePoint2, center);
+        double distance = center.distance(projectionPoint);
+        if (distance > radius) {
+          isInside = true;
+        } else {
+          isInside = false;
+          break;
+        }  
+      }      
     }
     return isInside;
   }
   
   /**
+   * Checks whether a circle (represented by its center and radius) is completely 
+   * inside a polygon. The distances between the circle and the polygon's edges 
+   * are limited by a factor which sets some minimal distance within those 
+   * geometrical entities. 
+   *  
+   * @param center The circle's center.
+   * @param radius The circle's radio.
+   * @param polygon List of boundary edges of the polygon.
+   * @param minDistLimiter Factor which acts as a limiter of minimum distance.
+   * @return <code>true</code> if the circle is completely inside or 
+   *         <code>false</code> otherwise. 
+   */
+  public static boolean checkCircleInsidePolygon(IPoint3d center, double radius, 
+      ArrayList<Edge> polygon, double minDistLimiter) {
+    boolean isInside = false;
+    // If the center is inside the polygon, perform other checks
+    if (isPointInPolygonByRayCast(polygon, center)) {
+      for (int i = 0; i < polygon.size(); i++) {
+        Edge boundaryEdge = polygon.get(i);
+        IPoint3d linePoint1 = boundaryEdge.getVStart().getCoords();
+        IPoint3d linePoint2 = boundaryEdge.getVEnd().getCoords(); 
+        IPoint3d projectionPoint = getProjectionPoint(linePoint1, linePoint2, center);
+        double distance = center.distance(projectionPoint);
+        if (distance > (1 + minDistLimiter) * radius) {
+          isInside = true;
+        } else {
+          isInside = false;
+          break;
+        }  
+      }      
+    }
+    return isInside;
+  }
+    
+  /**
    * Checks whether a circle (represented by its center and radius) overlaps 
    * another circle (literally overlaps or simply touches the other one).
    *  
    * @param center1 The first circle's center.
-   * @param radius1 The first circle's radio.
+   * @param radius1 The first circle's radius.
    * @param center2 The second circle's center.
-   * @param radius2 The second circle's radio.
+   * @param radius2 The second circle's radius.
    * @return <code>true</code> if they overlap or 
    *         <code>false</code> otherwise. 
    */
   public static boolean checkCircleOverlapCircle(IPoint3d center1, double radius1, 
-      IPoint3d center2, double radius2 ) {
+      IPoint3d center2, double radius2) {
     boolean overlap = false;
     double distance = center1.distance(center2);
     if (distance <= radius1 + radius2) {
@@ -1082,10 +1122,36 @@ public final class ComputationalGeometry {
   }
   
   /**
+   * Checks whether a circle (2) (represented by its center and radius) overlaps 
+   * another circle (1). The distance between the two circles is limited by a 
+   * factor which sets some minimal distance within them. 
+   *  
+   * @param center1 The first circle's center.
+   * @param radius1 The first circle's radius.
+   * @param center2 The second circle's center.
+   * @param radius2 The second circle's radius.
+   * @param minDistLimiter Factor which acts as a limiter of minimum distance between 
+   *     the two circles. 
+   * @return <code>true</code> if they overlap or 
+   *         <code>false</code> otherwise. 
+   */
+  public static boolean checkCircleOverlapCircle(IPoint3d center1, double radius1, 
+      IPoint3d center2, double radius2, double minDistLimiter) {
+    boolean overlap = false;
+    double distance = center1.distance(center2);
+    if (distance <= radius1 + (1 + minDistLimiter) * radius2) {
+      overlap = true;
+    }
+    return overlap;
+  }
+  
+  
+  
+  /**
    * Returns the bounding box of a polygon , i.e., the minimum and maximum X 
    * and Y coordinates of the polygon. 2D Only.
    * 
-   * (Sorts the vertices by X and Y coords. and returns the extremes of the list)
+   * </p>(Sorts the vertices by X and Y coords. and returns the extremes of the list)
    * 
    * @param polygon List containing the boundary edges of a polygon.
    * @return List containing the extremum coords (Pmin, Pmax) of the boundary.
@@ -1128,7 +1194,7 @@ public final class ComputationalGeometry {
    * Returns the bounding box of a polygon , i.e., the minimum and maximum X 
    * and Y coordinates of the polygon. 2D Only.
    * 
-   * (Sorts the vertices by X and Y coords. and returns the extremes of the list)
+   * </p>(Sorts the vertices by X and Y coords. and returns the extremes of the list)
    * 
    * @param polygon List containing the boundary vertices of a polygon.
    * @return List containing the extremum coords (Xmin, Xmax, Ymin, Ymax) of the boundary.
@@ -1160,9 +1226,9 @@ public final class ComputationalGeometry {
   
   /**
    * Returns true if the given point is inside the boundary of the
-   * given polygon. 
+   * given polygon.  
    * 
-   * Identical to isPointInPolygon(), but this method receive
+   * </p>Identical to isPointInPolygon(), but this method receive
    * a list of Vertex's, instead of IPoint3d's. 
    * 
    * @param point The point to check.
@@ -1178,16 +1244,16 @@ public final class ComputationalGeometry {
       return false;
     }
 
-    IPoint3d pInitial;
-    IPoint3d pFinal;
+    IPoint3d initialP;
+    IPoint3d finalP;
     for (int i = 0; i < vertices.size(); i++) {
-      pInitial = vertices.get(i).getCoords();
+      initialP = vertices.get(i).getCoords();
       if ((i + 1) != vertices.size()) {
-        pFinal = vertices.get(i + 1).getCoords();
+        finalP = vertices.get(i + 1).getCoords();
       } else {
-        pFinal = vertices.get(0).getCoords();
+        finalP = vertices.get(0).getCoords();
       }
-      if (isPointOnStraightLine(point, pInitial, pFinal)) {
+      if (isPointOnStraightLine(point, initialP, finalP)) {
         return false;
       }
     }
@@ -1197,7 +1263,8 @@ public final class ComputationalGeometry {
     boolean oddNodes = false;
     double x2 = vertices.get(verticesNum - 1).getCoords().getX();
     double y2 = vertices.get(verticesNum - 1).getCoords().getY();
-    double x1, y1;
+    double x1;
+    double y1;
     for (int i = 0; i < verticesNum; x2 = x1, y2 = y1, ++i) {
       x1 = vertices.get(i).getCoords().getX();
       y1 = vertices.get(i).getCoords().getY();
@@ -1247,7 +1314,7 @@ public final class ComputationalGeometry {
     
     /* If the relative position indicators of two colinear points have different signs
      * (i.e. the initial point and the final point are on different sides of the other line),
-     * then its line crosses the other line  
+     * then its line crosses the other one  
      */
     boolean intersect = ((checkLine1AndInitPoint2 * checkLine1AndFinalPoint2) <= 0) 
         && ((checkLine2AndInitPoint1 * checkLine2AndFinalPoint1 <= 0));
@@ -1366,11 +1433,29 @@ public final class ComputationalGeometry {
       }
     }
     
-//    System.out.println("Intersections: " + intersectionCount);
+    // System.out.println("Intersections: " + intersectionCount);
     
     // If intersectionCount is even the point is outside the polygon; 
     // if it is odd, the point lies inside the polygon.
     return (intersectionCount % 2 != 0);    
+  }
+  
+  /**
+   * Checks whether a given point is inside a circle or not.
+   *  
+   * @param point The investigated point.
+   * @param center The center of the circle.
+   * @param radius The radius of the circle.
+   * @return <code>true</code> if the point is inside the circle.
+   *         <code>false</code> otherwise.
+   */
+  public static boolean isPointInCircle(IPoint3d point, IPoint3d center, double radius) {
+    boolean isInside = false;
+    double distance = point.distance(center);
+    if (distance <= radius) {
+      isInside = true;
+    }
+    return isInside;
   }
      
 } // end of this class
