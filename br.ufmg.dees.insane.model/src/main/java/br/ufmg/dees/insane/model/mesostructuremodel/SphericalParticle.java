@@ -85,7 +85,7 @@ public class SphericalParticle extends Particle {
   }
   
   public double getArea() {
-    double area = 0.5 * Math.PI * Math.pow(this.getCharacteristicDimension(), 2);
+    double area = Math.PI * Math.pow(this.getCharacteristicDimension(), 2);
     return area;
   }
 
