@@ -26,56 +26,20 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 
-import java.util.ArrayList;
-
-import br.ufmg.dees.insane.util.values.PointValue;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 
 /**
  * @author Lapo Gori
- * @since 5 de abr de 2017
+ * @since april 2017
  *
  */
-public class DomainVolumeValue extends DomainFieldValue {
-
-  /**
-   * 
-   */
-  public DomainVolumeValue() {
-    // TODO Auto-generated constructor stub
-  }
-
-  /**
-   * @param nature
-   */
-  public DomainVolumeValue(String nature) {
-    super(nature);
-    // TODO Auto-generated constructor stub
-  }
-
-  /**
-   * @param id
-   * @param nature
-   */
-  public DomainVolumeValue(String id, String nature) {
-    super(id, nature);
-    // TODO Auto-generated constructor stub
-  }
-
-  /**
-   * @param id
-   * @param nature
-   * @param value
-   */
-  public DomainVolumeValue(String id, String nature, ArrayList<PointValue> value) {
-    super(id, nature, value);
-    // TODO Auto-generated constructor stub
-  }
+public class DomainVolumeValue extends DomainValue {
 
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue#init(int)
    */
   @Override
-  public void init(int dominion) {
+  public void init(AnalysisModel am) {
     // TODO Auto-generated method stub
 
   }

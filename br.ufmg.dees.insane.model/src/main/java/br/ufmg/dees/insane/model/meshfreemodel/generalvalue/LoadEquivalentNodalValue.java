@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -47,20 +48,42 @@ public class LoadEquivalentNodalValue extends MeshfreeEquivalentNodalValue {
     IVector feq = new IVector(this.getSd().getNumberOfDegreesOfFreedom());
     
     //The natural coordinates of the integration point
-    double[] iPointNaturalCoords = ((NaturalCoordsShape) this.getDomainValue().getShape())
+    double[] iPointNaturalCoords = ((NaturalCoordsShape) this.getDomainValue().getIntCell().getShape())
         .getIntegrationPointsNaturalCoords(this.getDomainValue().getIntegrationPoints().size())
         .getColumn(this.getIpCounter()).toDoubleArray();
     
     //The weight of the integration point
-    double iPointWeight = ((NaturalCoordsShape) this.getDomainValue().getShape())
+    double iPointWeight = ((NaturalCoordsShape) this.getDomainValue().getIntCell().getShape())
         .getIntegrationPointsWeights(this.getDomainValue().getIntegrationPoints().size())
         .getElement(getIpCounter());
     
-    //The matrix of shape functions interpolating the load
-    IMatrix loadShapeFunctions = 
+    //Shape functions of the load
+    IVector loadShapeFunctions = this.getDomainValue().getIntCell().getShape()
+        .getShapeFunction(iPointNaturalCoords, null);
+    IMatrix loadShapeFunctionsDer = this.getDomainValue().getIntCell().getShape()
+        .getDerivedShapeFunction(iPointNaturalCoords, null);
     
-    // TODO Auto-generated method stub
-    return null;
+    //The matrix of shape functions interpolating the load
+    IMatrix loadInterpolator = this.getDomainValue().getIntCell().getAnalysisModel()
+        .getStateVariablesOperator(loadShapeFunctionsDer, loadShapeFunctions, null);
+    
+    //The vector of domain values
+    IVector domValues = this.getDomainValue().getValuesVector();
+    
+    //The Jacobian transformation
+    double jac = this.getDomainValue().getIntCell().getJacobianTransformation(this.getSd().getDegeneration());
+    
+    //The support domain shape functions matrix
+    IVector aux1 = (IVector) this.getSd().getDegeneration().getMeshFreeValues()
+        .get(Degeneration.MESHFREE_SHAPE_FUNCTIONS); 
+    IMatrix aux2 = (IMatrix) this.getSd().getDegeneration().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS_FIRST_DERIVATIVE);
+    IMatrix n = this.getSd().getAnalysisModel().getStateVariablesOperator(aux2, aux1, null);
+    IMatrix nT = n.transpose3();
+    
+    feq = nT.mul(loadInterpolator.mul(domValues));
+    feq.scale(iPointWeight * jac); 
+    
+    return feq;
   }
 
 }

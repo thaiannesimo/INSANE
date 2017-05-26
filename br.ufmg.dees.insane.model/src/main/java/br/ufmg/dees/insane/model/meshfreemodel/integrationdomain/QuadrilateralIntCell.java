@@ -64,7 +64,7 @@ public class QuadrilateralIntCell extends IntegrationCell {
         representation.setWeight(ip.getWeight(integrationOrder[0] - 1, i) 
             * ip.getWeight(integrationOrder[1] - 1, j));
         //Set the analysis model and the constitutive model of the representation 
-        representation.setAnalysisModel(this.getAnalisysModel());
+        representation.setAnalysisModel(this.getAnalysisModel());
         representation.setCm(this.getConstitutiveModel());
         //Assign the representation to a degeneration
         this.getDegenerations().get(counter - 1).setRepresentation(representation);

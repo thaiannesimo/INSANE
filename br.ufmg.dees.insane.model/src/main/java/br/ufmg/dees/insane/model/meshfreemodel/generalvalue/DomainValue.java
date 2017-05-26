@@ -28,8 +28,11 @@ package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
  * A class representing a generic value in a domain. 
@@ -48,11 +51,21 @@ public abstract class DomainValue {
    * string below.
    */
   private String nature;
- 
+  
   /**
-   * A shape function describing the variation of this value in the domain.
+   * A list of point values defining this domain value.
    */
-  private Shape shape;
+  private ArrayList<PointValue> value = new ArrayList<>();
+  
+  /**
+   * The integration cell associated to this field domain value.
+   */
+  private IntegrationCell intCell;
+  
+  /**
+   * The integration order used to integrate this field domain value.
+   */
+  private int[] integrationOrder; 
   
   /**
    * A key representing a dual variable.
@@ -197,29 +210,97 @@ public abstract class DomainValue {
   }
   
   /**
-   * @return the shape
+   * Return the list of point values defining this domain value.
+   * @return the list of point values
    */
-  public Shape getShape() {
-    return shape;
+  public ArrayList<PointValue> getValue() {
+    return value;
   }
 
   /**
-   * @param shape the shape to set
+   * Set the list of point values defining this domain value.
+   * @param value the list of point values to set
    */
-  public void setShape(Shape shape) {
-    this.shape = shape;
+  public void setValue(ArrayList<PointValue> value) {
+    this.value = value;
   }
-
-  /**
-   * Init this domain value.
-   * @param dominion the dominion of the domain analysis model where the value lies.
-   */
-  public abstract void init(int dominion);
   
   /**
-   * Returns the integration points associated to this domain value.
-   * @return
+   * Add a point value to the list of point values defining 
+   * this domain value.
+   * @param value the point value to be added to the list
    */
-  public abstract ArrayList<Degeneration> getIntegrationPoints();
+  public void addValue(PointValue value) {
+    this.value.add(value);
+  }
+
+  /**
+   * Returns the integration cell of this domain field variable.
+   * @return the integration cell of this domain field variable
+   */
+  public IntegrationCell getIntCell() {
+    return intCell;
+  }
+
+  /**
+   * Set the integration cell of this domain field variable.
+   * @param intCell the integration cell to set
+   */
+  public void setIntCell(IntegrationCell intCell) {
+    this.intCell = intCell;
+  }
+
+  /**
+   * Returns the integration order of this field domain value.
+   * @return the integration order 
+   */
+  public int[] getIntegrationOrder() {
+    return integrationOrder;
+  }
+
+  /**
+   * Set the integration order of this field domain value.
+   * @param integrationOrder the integration order to set
+   */
+  public void setIntegrationOrder(int[] integrationOrder) {
+    this.integrationOrder = integrationOrder;
+  }
+
+  /**
+   * Returns the integration points associated to this domain value.
+   * @return the integration points associated to this domain value
+   */
+  public ArrayList<Degeneration> getIntegrationPoints() {
+    return this.getIntCell().getDegenerations();
+  }
+  
+  /**
+   * Init this domain value.
+   * @param am The base analysis model for this domain value
+   */
+  public abstract void init(AnalysisModel am);
+  
+  /**
+   * Returns a vector containing all the values of this domain value.
+   * @return a vector containing the values of this domain value
+   */
+  public IVector getValuesVector() {
+    
+    //The size of the values vector
+    int size = this.value.size() * this.value.get(0).getSize();
+    
+    //Initialization of the values vector
+    IVector v = new IVector(size);
+    
+    //Loop over the point values
+    for (int i = 0; i < this.value.size(); i++) {
+      //Loop over the values inside each point value
+      for (int j = 0; j < this.value.get(0).getSize(); j++) {
+        v.setElement(2 * i + j, this.value.get(i).getValue(j));  
+      }
+    }
+    return v;
+    
+  }
 
 }

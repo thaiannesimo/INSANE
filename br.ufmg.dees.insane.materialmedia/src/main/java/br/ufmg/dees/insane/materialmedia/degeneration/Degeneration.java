@@ -133,7 +133,7 @@ public abstract class Degeneration implements Serializable {
   private ArrayList<MaterialPoint> materialPoints = new ArrayList<MaterialPoint>();
   
   /** The mesh free values of this Degeneration. */
-  private HashMap<String, Object> meshFreeValues;
+  private HashMap<String, Object> meshFreeValues = new HashMap<>();
   
   /** Constructs a Prescribed Degeneration. */
   public Degeneration() {

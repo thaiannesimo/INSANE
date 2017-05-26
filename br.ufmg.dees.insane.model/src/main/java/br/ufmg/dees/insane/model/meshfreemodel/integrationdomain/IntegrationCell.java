@@ -70,7 +70,7 @@ public abstract class IntegrationCell {
   /**
    * The analysis model of this integration cell.
    */
-  private AnalysisModel analisysModel;
+  private AnalysisModel analysisModel;
   
   /**
    * The constitutive model associated to this integration cell.
@@ -180,16 +180,16 @@ public abstract class IntegrationCell {
    * Returns the analysis model of this integration cell.
    * @return the analisys model of this integration cell
    */
-  public AnalysisModel getAnalisysModel() {
-    return analisysModel;
+  public AnalysisModel getAnalysisModel() {
+    return analysisModel;
   }
 
   /**
    * Set the analysis model of this integration cell.
-   * @param analisysModel the analysis model to set
+   * @param analysisModel the analysis model to set
    */
-  public void setAnalisysModel(AnalysisModel analisysModel) {
-    this.analisysModel = analisysModel;
+  public void setAnalysisModel(AnalysisModel analysisModel) {
+    this.analysisModel = analysisModel;
   }
 
   /**
@@ -237,7 +237,7 @@ public abstract class IntegrationCell {
     IMatrix coords = this.getLocalCartesianVerticesCoordsMatrix();
     //The derived shape functions of this quadrilateral cell
     IMatrix derivedShape = this.getShape().getDerivedShapeFunction(point, coords);
-    return this.getAnalisysModel().getJacobianTransformation(derivedShape, coords);
+    return this.getAnalysisModel().getJacobianTransformation(derivedShape, coords);
   }
   
   /**
@@ -257,7 +257,7 @@ public abstract class IntegrationCell {
    * @return the cartesian local coordinates of the vertices of this integration cell
    */
   public IMatrix getLocalCartesianVerticesCoordsMatrix() {
-    return this.getAnalisysModel().getLocalCartesianNodalCoordsMatrix(
+    return this.getAnalysisModel().getLocalCartesianNodalCoordsMatrix(
         this.getGlobalCartesianVerticesCoordsMatrix());
   }
 
@@ -267,13 +267,13 @@ public abstract class IntegrationCell {
    * @return the cartesian coordinates of the vertices of this integration cell
    */
   public IMatrix getGlobalCartesianVerticesCoordsMatrix() {
-    IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalisysModel().getGeometricDominion());
+    IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getGeometricDominion());
     ListIterator<IPoint3d> vertices = this.getIncidence().listIterator();
     IPoint3d vertex;
     int position = 0;
     while (vertices.hasNext()) {
       vertex = vertices.next();
-      for (int i = 0; i < this.getAnalisysModel().getGeometricDominion(); i++) {
+      for (int i = 0; i < this.getAnalysisModel().getGeometricDominion(); i++) {
         cN.setElement(position, i, vertex.getCoords()[i]);
       }
       position++;

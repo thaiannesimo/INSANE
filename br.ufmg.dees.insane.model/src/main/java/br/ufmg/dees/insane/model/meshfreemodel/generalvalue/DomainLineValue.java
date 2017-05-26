@@ -26,11 +26,11 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 
-import java.util.ArrayList;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.analysismodel.Line2D;
-import br.ufmg.dees.insane.analysismodel.Line3D;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.LineValue;
+import br.ufmg.dees.insane.analysismodel.ValueAnalysisModel;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.femmodel.shape.L3;
 import br.ufmg.dees.insane.model.femmodel.shape.L4;
@@ -38,48 +38,15 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.UnidimensionalI
 import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
+ * A class representing a generic value distributed onto a line.
  * @author Lapo Gori
  * @since april 2017
  *
  */
-public class DomainLineValue extends DomainFieldValue {
-
-  /**
-   * 
-   */
-  public DomainLineValue() {
-    // TODO Auto-generated constructor stub
-  }
-
-  /**
-   * @param nature
-   */
-  public DomainLineValue(String nature) {
-    super(nature);
-    // TODO Auto-generated constructor stub
-  }
-
-  /**
-   * @param id
-   * @param nature
-   */
-  public DomainLineValue(String id, String nature) {
-    super(id, nature);
-    // TODO Auto-generated constructor stub
-  }
-
-  /**
-   * @param id
-   * @param nature
-   * @param value
-   */
-  public DomainLineValue(String id, String nature, ArrayList<PointValue> value) {
-    super(id, nature, value);
-    // TODO Auto-generated constructor stub
-  }
+public class DomainLineValue extends DomainValue {
 
   @Override
-  public void init(int dominion) {
+  public void init(AnalysisModel am) {
     
     //The number of vertices of this line
     int numberOfVertices = this.getValue().size();
@@ -108,18 +75,12 @@ public class DomainLineValue extends DomainFieldValue {
         break;
     }
     
-    //Setting the analysis model
-    //TODO see if it works with these analysis models
-    switch (dominion) {
-      case 2:
-        this.getIntCell().setAnalisysModel(new Line2D());
-        break;
-      case 3:
-        this.getIntCell().setAnalisysModel(new Line3D());
-        break;
-      default:
-        break;
-    }
+    //Setting the analysis model and the base analysis model
+    this.getIntCell().setAnalysisModel(new LineValue());
+    ((ValueAnalysisModel) this.getIntCell().getAnalysisModel()).setBaseAnalysisModel(am);
+    
+    //Setting the integration order
+    this.getIntCell().initDegenerations(this.getIntegrationOrder());
     
   }
 

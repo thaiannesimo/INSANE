@@ -155,7 +155,7 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
         
         //Generation of the two one-dimensional integration cells of this face
         UnidimensionalIntCell cell1 = new UnidimensionalIntCell();
-        cell1.setAnalisysModel((AnalysisModel) face.getValue(MeshfreeModel.ANALYSIS_MODEL));
+        cell1.setAnalysisModel((AnalysisModel) face.getValue(MeshfreeModel.ANALYSIS_MODEL));
         cell1.setConstitutiveModel((ConstitutiveModel) face.getValue(MeshfreeModel.CONSTITUTIVE_MODEL));
         cell1.setMaterial((Material) face.getValue(MeshfreeModel.MATERIAL));
         cell1.addVertex(midP1);
@@ -163,7 +163,7 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
         cell1.setShape(new L2());
         
         UnidimensionalIntCell cell2 = new UnidimensionalIntCell();
-        cell2.setAnalisysModel((AnalysisModel) face.getValue(MeshfreeModel.ANALYSIS_MODEL));
+        cell2.setAnalysisModel((AnalysisModel) face.getValue(MeshfreeModel.ANALYSIS_MODEL));
         cell2.setConstitutiveModel((ConstitutiveModel) face.getValue(MeshfreeModel.CONSTITUTIVE_MODEL));
         cell2.setMaterial((Material) face.getValue(MeshfreeModel.MATERIAL));
         cell2.addVertex(centroid);
@@ -215,7 +215,7 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
       TriangularIntCell intCell = new TriangularIntCell();
       
       //Setting the parameters of the cell
-      intCell.setAnalisysModel((AnalysisModel) triFace.getValues().get(MeshfreeModel.ANALYSIS_MODEL));
+      intCell.setAnalysisModel((AnalysisModel) triFace.getValues().get(MeshfreeModel.ANALYSIS_MODEL));
       intCell.setConstitutiveModel((ConstitutiveModel) triFace.getValues().get(MeshfreeModel.CONSTITUTIVE_MODEL));
       intCell.setMaterial((Material) triFace.getValues().get(MeshfreeModel.MATERIAL));
       
@@ -274,7 +274,7 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
       
       //Setting the parameters of the cell
       //TODO //See which analysis model should be associated to the linear cell
-      intCell.setAnalisysModel((AnalysisModel) face.getValues().get(MeshfreeModel.ANALYSIS_MODEL));
+      intCell.setAnalysisModel((AnalysisModel) face.getValues().get(MeshfreeModel.ANALYSIS_MODEL));
       intCell.setConstitutiveModel((ConstitutiveModel) face.getValues().get(MeshfreeModel.CONSTITUTIVE_MODEL));
       intCell.setMaterial((Material) face.getValues().get(MeshfreeModel.MATERIAL));
       

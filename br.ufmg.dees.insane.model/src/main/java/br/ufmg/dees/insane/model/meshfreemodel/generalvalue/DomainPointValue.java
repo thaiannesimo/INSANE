@@ -26,81 +26,22 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 
-import java.util.ArrayList;
-
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.util.values.PointValue;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 
 /**
  * @author Lapo Gori
- * @since 5 de abr de 2017
+ * @since april 2017
  *
  */
 public class DomainPointValue extends DomainValue {
-
-  /**
-   * A point value representing this domain value.
-   */
-  private PointValue pointValue;
-  
-  /**
-   * 
-   */
-  public DomainPointValue() {
-    // TODO Auto-generated constructor stub
-  }
-
-  /**
-   * @param nature
-   */
-  public DomainPointValue(String nature) {
-    super(nature);
-    // TODO Auto-generated constructor stub
-  }
-
-  /**
-   * @param id
-   * @param nature
-   */
-  public DomainPointValue(String id, String nature) {
-    super(id, nature);
-    // TODO Auto-generated constructor stub
-  }
-  
-  /**
-   * Returns the point value defining this domain value.
-   * @return the point value defining this domain value
-   */
-  public PointValue getPointValue() {
-    return pointValue;
-  }
-
-  /**
-   * Set the point value defining this domain value.
-   * @param pointValue the point value to set
-   */
-  public void setPointValue(PointValue pointValue) {
-    this.pointValue = pointValue;
-  }
 
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue#init(int)
    */
   @Override
-  public void init(int dominion) {
+  public void init(AnalysisModel am) {
     // TODO Auto-generated method stub
 
   }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue#getIntegrationPoints()
-   */
-  @Override
-  public ArrayList<Degeneration> getIntegrationPoints() {
-    // TODO Auto-generated method stub
-    return null;
-  }
   
-  
-
 }
