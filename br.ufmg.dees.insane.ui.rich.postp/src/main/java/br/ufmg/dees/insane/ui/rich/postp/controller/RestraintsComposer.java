@@ -136,21 +136,21 @@ public class RestraintsComposer implements Composable {
 
         // Restraints DX
         if (rdx) {
-          Draw draw = new RestraintsDraw.DX(vertex.getCoords(), this.view, vertex);
+          Draw draw = new RestraintsDraw.Dx(vertex.getCoords(), this.view, vertex);
           draw.setRepresents(vertex);
           restraintsDraw.add(draw);
         }
 
         // Restraints DY
         if (rdy) {
-          Draw draw = new RestraintsDraw.DY(vertex.getCoords(), this.view, vertex);
+          Draw draw = new RestraintsDraw.Dy(vertex.getCoords(), this.view, vertex);
           draw.setRepresents(vertex);
           restraintsDraw.add(draw);
         }
 
         // Restraints DZ
         if (rdz) {
-          Draw draw = new RestraintsDraw.DZ(vertex.getCoords(), this.view, vertex);
+          Draw draw = new RestraintsDraw.Dz(vertex.getCoords(), this.view, vertex);
           draw.setRepresents(vertex);
           restraintsDraw.add(draw);
         }
@@ -160,9 +160,9 @@ public class RestraintsComposer implements Composable {
           Draw draw;
           if (((String) this.view.getController().getModel().getValue("GlobalAnalysisModel"))
               .equals("ReissnerMindlinPlate")) {
-            draw = new RestraintsDraw.RXPlate(vertex.getCoords(), this.view, vertex);
+            draw = new RestraintsDraw.RxPlate(vertex.getCoords(), this.view, vertex);
           } else {
-            draw = new RestraintsDraw.RX(vertex.getCoords(), this.view, vertex);
+            draw = new RestraintsDraw.Rx(vertex.getCoords(), this.view, vertex);
           }
           draw.setRepresents(vertex);
           restraintsDraw.add(draw);
@@ -173,9 +173,9 @@ public class RestraintsComposer implements Composable {
           Draw draw;
           if (((String) this.view.getController().getModel().getValue("GlobalAnalysisModel"))
               .equals("ReissnerMindlinPlate")) {
-            draw = new RestraintsDraw.RYPlate(vertex.getCoords(), this.view, vertex);
+            draw = new RestraintsDraw.RyPlate(vertex.getCoords(), this.view, vertex);
           } else {
-            draw = new RestraintsDraw.RY(vertex.getCoords(), this.view, vertex);
+            draw = new RestraintsDraw.Ry(vertex.getCoords(), this.view, vertex);
           }
           draw.setRepresents(vertex);
           restraintsDraw.add(draw);
@@ -183,7 +183,7 @@ public class RestraintsComposer implements Composable {
 
         // Restraint RZ
         if (rrz) {
-          Draw draw = new RestraintsDraw.RZ(vertex.getCoords(), this.view, vertex);
+          Draw draw = new RestraintsDraw.Rz(vertex.getCoords(), this.view, vertex);
           draw.setRepresents(vertex);
           restraintsDraw.add(draw);
         }
@@ -234,42 +234,42 @@ public class RestraintsComposer implements Composable {
 
         // Restraints DX
         if (rdx) {
-          Draw draw = new RestraintsDraw.DX(vertex.getCoords(), this.view, vertex);
+          Draw draw = new RestraintsDraw.Dx(vertex.getCoords(), this.view, vertex);
           draw.setRepresents(vertex);
           restraintsDraw.add(draw);
         }
 
         // Restraints DY
         if (rdy) {
-          Draw draw = new RestraintsDraw.DY(vertex.getCoords(), this.view, vertex);
+          Draw draw = new RestraintsDraw.Dy(vertex.getCoords(), this.view, vertex);
           draw.setRepresents(vertex);
           restraintsDraw.add(draw);
         }
 
         // Restraints DZ
         if (rdz) {
-          Draw draw = new RestraintsDraw.DZ(vertex.getCoords(), this.view, vertex);
+          Draw draw = new RestraintsDraw.Dz(vertex.getCoords(), this.view, vertex);
           draw.setRepresents(vertex);
           restraintsDraw.add(draw);
         }
 
         // Restraint RX
         if (rrx) {
-          Draw draw = new RestraintsDraw.RX(vertex.getCoords(), this.view, vertex);
+          Draw draw = new RestraintsDraw.Rx(vertex.getCoords(), this.view, vertex);
           draw.setRepresents(vertex);
           restraintsDraw.add(draw);
         }
 
         // Restraint RY
         if (rry) {
-          Draw draw = new RestraintsDraw.RY(vertex.getCoords(), this.view, vertex);
+          Draw draw = new RestraintsDraw.Ry(vertex.getCoords(), this.view, vertex);
           draw.setRepresents(vertex);
           restraintsDraw.add(draw);
         }
 
         // Restraint RZ
         if (rrz) {
-          Draw draw = new RestraintsDraw.RZ(vertex.getCoords(), this.view, vertex);
+          Draw draw = new RestraintsDraw.Rz(vertex.getCoords(), this.view, vertex);
           draw.setRepresents(vertex);
           restraintsDraw.add(draw);
         }
@@ -299,6 +299,11 @@ public class RestraintsComposer implements Composable {
     // TODO Auto-generated method stub
   }
 
+  @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
   @Override
   public void selectAll() {
 
@@ -353,11 +358,6 @@ public class RestraintsComposer implements Composable {
 
   @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 

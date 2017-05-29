@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementArea;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementVolume;
+import br.ufmg.dees.insane.model.femmodel.shape.Q4FlatTop;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeII;
@@ -77,17 +78,10 @@ public class EnrichedShape extends Shape implements Serializable {
 		// verifying if is global-local step 3 analysis - if is step 3, now the
 		// element is global - to verify if the element is in step 3, observe if
 		// there is more than 1 element son
-//		String globalLocalType = "";
 		if (((ParametricElement) elementSon).isStep3()) {
 		  ParametricElement elementFather = ((ParametricElement) e.getElementValues("GLOBAL_ELEMENT"));
 			e = elementFather;
-//			globalLocalType = "GlobalLocal";
 		}
-//		else if (((GFemElement) elementSon).isStep3SubLocal()) {
-//			GFemElement elementFather = ((GFemElement) e.getElementValues("SUB_GLOBAL_ELEMENT"));
-//			e = elementFather;
-//			globalLocalType = "GlobalLocalThreeScale";
-//		}
 
 		IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
 		IVector originalShapeFunction = originalShape.getShapeFunction(g, cN);
@@ -379,7 +373,7 @@ public class EnrichedShape extends Shape implements Serializable {
 				j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
 				j1.setElement(1, 1, jacobian.getElement(0, 0));
 				j1.transpose();
-				j1.setScale(1.0 / jacobian.determinantLU());
+				j1.setScale(1.0 / jacobian.determinantLu());
 			} else if (problemDimension == 3) {
 				j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
 				j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
@@ -392,7 +386,7 @@ public class EnrichedShape extends Shape implements Serializable {
 				j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
 				j1.transpose();
-				j1.setScale((1.0 / (jacobian.determinantLU())));
+				j1.setScale((1.0 / (jacobian.determinantLu())));
 			}
 		} else {
 			j1 = new IMatrix(1, 1);

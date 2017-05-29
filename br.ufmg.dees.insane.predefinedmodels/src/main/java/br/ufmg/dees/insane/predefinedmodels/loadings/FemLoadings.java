@@ -49,7 +49,9 @@ import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 import java.util.HashMap;
 
-/** */
+/**
+ * FemLoadings class.
+ **/
 public class FemLoadings {
 
   /**
@@ -258,12 +260,10 @@ public class FemLoadings {
         if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.LINEAR)) {
           for (int j = 0; j < pv.getSize(); j++) {
             if (k == 0) {
-              pv.setPointValueAsDouble(j,
-                  pv.getDoublePointValue(j) + (eTf[j] + 2. * eTi[j]) * (1. / 6.) * elementsLentgh);
+              pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + (eTf[j] + 2. * eTi[j]) * (1. / 6.) * elementsLentgh);
             }
             if (k == 1) {
-              pv.setPointValueAsDouble(j,
-                  pv.getDoublePointValue(j) + (2. * eTf[j] + eTi[j]) * (1. / 6.) * elementsLentgh);
+              pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + (2. * eTf[j] + eTi[j]) * (1. / 6.) * elementsLentgh);
             }
           }
         }
@@ -299,16 +299,17 @@ public class FemLoadings {
 
     if (bpv == Mesh.BPV_T | bpv == Mesh.BPV_TT || bpv == Mesh.BPV_TTT) {
 
-      System.out.print("\nCheck model's boundary conditions definitions. \n"
-          + "Currently trying to prescribe displacement values and tractions at the same \n"
-          + "geometric element at the same time. \n\n");
+      System.out
+          .print("\nCheck model's boundary conditions definitions. \n" + "Currently trying to prescribe displacement values and tractions at the same \n" + "geometric element at the same time. \n\n");
 
       throw new UnsupportedOperationException();
     }
 
   }
 
-  /** @param model A BemModel. */
+  /**
+   * @param model A BemModel.
+   **/
   public static void setUpLoadingObjects(Model model) {
 
     ScalarFunction scalarFunction = new ConstantFunction();

@@ -36,7 +36,6 @@ import java.util.HashMap;
 
 /**
  * A class defining a Displacement Control.
- * 
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
@@ -66,7 +65,6 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 
   /**
    * (non-Javadoc).
-   * 
    * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
    * @param map map
    */
@@ -78,7 +76,6 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 
   /**
    * (non-Javadoc).
-   * 
    * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#getKeys()
    * @return keys
    */
@@ -93,9 +90,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 
   /**
    * Creates new Displacement Control with given attributes.
-   * 
-   * @param loadFactor the displacement adopted to the Displacement Control
-   *          Strategy
+   * @param loadFactor the displacement adopted to the Displacement Control Strategy
    * @param nodeControl node label
    * @param directionControl direction
    */
@@ -154,7 +149,6 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 
   /**
    * Sets node control.
-   * 
    * @param no node label
    */
   public void setNodeControl(String no) {
@@ -170,7 +164,6 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 
   /**
    * Sets direction control.
-   * 
    * @param dir direction
    */
   public void setDirectionControl(int dir) {
@@ -191,17 +184,14 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 
   /**
    * Returns the displacement control equation number.
-   * 
    * @return the eqCtrl.
    */
   public int getDisplacementControlEquation() {
 
-    int eqNumber = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS)
-        .getIntPointValue(directionControl - 1);
+    int eqNumber = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
 
     if (this.step.getAssembler().getModel() instanceof BemModel) {
-      return eqNumber
-          - ((BemModel) this.step.getAssembler().getModel()).getNumberOfRestrictedDoFsUntilADefinedEqNumber(eqNumber);
+      return eqNumber - ((BemModel) this.step.getAssembler().getModel()).getNumberOfRestrictedDoFsUntilADefinedEqNumber(eqNumber);
     } else {
       return eqNumber;
     }

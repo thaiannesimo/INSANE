@@ -60,19 +60,15 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
 
   public DistributionFunction function;
 
-  /* The keys of the applicable constitutive models */
-
   /**
-   * Constructor default.
+   * Default constructor.
    */
   public NonLocalStaticAnalysis() {
 
   }
 
   /**
-   * Constructs a NonLocalStaticAnalysis() By FEM or GFEM and assigns the chosen
-   * analysis model.
-   * 
+   * Constructs a NonLocalStaticAnalysis() By FEM or GFEM and assigns the chosen analysis model.
    * @param analysisModelLabel the label of the chosen analysis model
    */
   public NonLocalStaticAnalysis(String analysisModelLabel) {
@@ -98,18 +94,19 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
   }
 
   /**
-   * @return the label of this class.
+   * Returns the label of this class.
+   * @return the label of this class
    */
   public String getLabel() {
     return "Non Local Static Analysis";
   }
 
-  // public DistributionFunction createFunction(String functionlabel) {
-  // function = DistributionFunction.createInstance(functionlabel);
-  // return function;
-  // }
-
-  public DistributionFunction InitFunctions(String label) {
+  /**
+   * initFunctions method.
+   * @param label label
+   * @return DistributionFunction
+   */
+  public DistributionFunction initFunctions(String label) {
     if (GaussianDistribution.class.getSimpleName().equals(label)) {
       function = new GaussianDistribution();
     } else if (StepDistribution.class.getSimpleName().equals(label)) {
@@ -125,7 +122,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
   }
 
   @Override
-  protected ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE() {
+  protected ArrayList<AnalysisModel> getValidAnalysisModelsFromInsane() {
     ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
     anlModelList.add(new PlaneStress());
     anlModelList.add(new PlaneStrain());
@@ -133,7 +130,10 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
     return anlModelList;
   }
 
-  // array de strings com os nomes das funcoes
+  /**
+   * Returns StaticDistributionFunctions.
+   * @return StaticDistributionFunctions
+   */
   public String[] getStaticDistributionFunctions() {
     String[] functionslabel = new String[6];
     for (int i = 0; i < DistributionFunction.getInstanciables().size(); i++) {
@@ -144,7 +144,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
 
   @Override
   public String[] getConstitutiveModelTypes() {
-    // renumerar
+    // renumber
     String[] types = new String[9];
     types[0] = PlaneStaticAnalysis.LINEAR_ANALYSIS;
     types[1] = PlaneStaticAnalysis.SLFICM_MAZARS;
@@ -156,214 +156,17 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
     types[7] = PlaneStaticAnalysis.SLFICM_SI_DAMAGE_MAZARS;
     types[8] = PlaneStaticAnalysis.SLFOCM_SO_DAMAGE_DEBORST;
 
-    // types[8] = PlaneStaticAnalysis.SLFICM_IFI_DAMAGE;
-    // types[1] = PlaneStaticAnalysis.FIXED_SMEARED_CRACKING;
-    // types[2] = PlaneStaticAnalysis.ROTATING_SMEARED_CRACKING;
-    // types[12] = PlaneStaticAnalysis.SLFEPCM_LEMAITRE;
-    // types[13] = PlaneStaticAnalysis.SLFOCM_PLASTICITY_VONMISES;
-    // types[14] = PlaneStaticAnalysis.SLFEPCM_MIX_HARDENING_VONMISES;
-    // types[15] = PlaneStaticAnalysis.SLFEPCM_DRUCKER_PRAGER;
-    // types[16] = PlaneStaticAnalysis.SLFEPCM_RANKINE;
-    // types[17] = PlaneStaticAnalysis.MLFOCM_THEMODYNAMICAL_FORCE_DAMAGE;
-    // types[18] = PlaneStaticAnalysis.SLFOCM_PSEUDO_RANKINE;
-    // types[19] = PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DAMAGE_MODEL;
-    // types[20] =
-    // PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL;
     return types;
   }
-  // public void setConstitutiveModelLabel(String constitutiveModelLabel) {
-  //
-  // super.setConstitutiveModelLabel(constitutiveModelLabel);
-  //
-  // this.getMaterialsMap().clear();
-  //
-  // ArrayList<String> aux = new ArrayList<String>();
-  //
-  // aux = this.getDegenerationsKeys();
-  //
-  // for (int i = 0; i < aux.size(); i++) {
-  // if (this.getDegenerationsMap().get(aux.get(i)) instanceof
-  // PrescribedDegeneration) {
-  // ((PrescribedDegeneration)
-  // this.getDegenerationsMap().get(aux.get(i))).setMaterial(null);
-  // }
-  // }
-  //
-  // String text = null;
-  //
-  // if
-  // (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.LINEAR_ANALYSIS))
-  // {
-  // text = LinearElasticConstModel.class.getSimpleName();
-  //
-  // this.setConstitutiveModel(ConstitutiveModel.createInstance(text,
-  // this.getAnalysisModelLabel()));
-  //
-  // //setting the default Material
-  //
-  // this.addMaterial("Material", "LinearElasticIsotropic",
-  // this.getValidMaterialMap("LinearElasticIsotropic"));
-  //
-  //
-  // //setting the default Material at default Degeneration
-  // this.setMaterialAtDegeneration("Section", "PrescribedDegeneration",
-  // "Material");
-  //
-  // } else if
-  // (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_MAZARS))
-  // {
-  // text = "SLFICM_Mazars";
-  //
-  // this.setConstitutiveModel(ConstitutiveModel.createInstance(text,
-  // this.getAnalysisModelLabel()));
-  //
-  // //setting the default Material
-  // this.addMaterial("Material", "MazarsDamage",
-  // this.getValidMaterialMap("MazarsDamage"));
-  //
-  // //setting the default Material at default Degeneration
-  // this.setMaterialAtDegeneration("Section", "PrescribedDegeneration",
-  // "Material");
-  //
-  // } else if
-  // (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_DEVREE))
-  // {
-  // text = "SLFICM_SIDamage_DeVree";
-  //
-  // this.setConstitutiveModel(ConstitutiveModel.createInstance(text,
-  // this.getAnalysisModelLabel()));
-  //
-  // //setting the default Material
-  // this.addMaterial("Material", "DeVreeMaterial",
-  // this.getValidMaterialMap("DeVreeMaterial"));
-  // this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-  // InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-  //
-  // //setting the default Material at default Degeneration
-  // this.setMaterialAtDegeneration("Section", "PrescribedDegeneration",
-  // "Material");
-  //
-  // } else if
-  // (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_LEMAITRE_CHABOCHE))
-  // {
-  // text = "SLFICM_SIDamage_LemaitreChaboche";
-  //
-  // this.setConstitutiveModel(ConstitutiveModel.createInstance(text,
-  // this.getAnalysisModelLabel()));
-  //
-  // //setting the default Material
-  // this.addMaterial("Material", "LemaitreChabocheMaterial",
-  // this.getValidMaterialMap("LemaitreChabocheMaterial"));
-  // this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-  // InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-  //
-  // //setting the default Material at default Degeneration
-  // this.setMaterialAtDegeneration("Section", "PrescribedDegeneration",
-  // "Material");
-  //
-  // } else if
-  // (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_MAZARS_LEMAITRE))
-  // {
-  // text = "SLFICM_MazarsLemaitre";
-  //
-  // this.setConstitutiveModel(ConstitutiveModel.createInstance(text,
-  // this.getAnalysisModelLabel()));
-  //
-  // //setting the default Material
-  // this.addMaterial("Material", "MazarsLemaitreMaterial",
-  // this.getValidMaterialMap("MazarsLemaitreMaterial"));
-  // this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-  // InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-  //
-  // //setting the default Material at default Degeneration
-  // this.setMaterialAtDegeneration("Section", "PrescribedDegeneration",
-  // "Material");
-  //
-  // } else if
-  // (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SIMO_JU))
-  // {
-  // text = "SLFICM_SimoJu";
-  //
-  // this.setConstitutiveModel(ConstitutiveModel.createInstance(text,
-  // this.getAnalysisModelLabel()));
-  //
-  // //setting the default Material
-  // this.addMaterial("Material", "SimoJuMaterial",
-  // this.getValidMaterialMap("SimoJuMaterial"));
-  // this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-  // InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-  //
-  // //setting the default Material at default Degeneration
-  // this.setMaterialAtDegeneration("Section", "PrescribedDegeneration",
-  // "Material");
-  //
-  // } else if
-  // (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_JU))
-  // {
-  // text = "SLFICM_Ju";
-  //
-  // this.setConstitutiveModel(ConstitutiveModel.createInstance(text,
-  // this.getAnalysisModelLabel()));
-  //
-  // //setting the default Material
-  // this.addMaterial("Material", "JuMaterial",
-  // this.getValidMaterialMap("JuMaterial"));
-  // this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-  // InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-  //
-  // //setting the default Material at default Degeneration
-  // this.setMaterialAtDegeneration("Section", "PrescribedDegeneration",
-  // "Material");
-  //
-  // } else if
-  // (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_MAZARS))
-  // {
-  // text = "SLFICM_SIDamage_Mazars";
-  //
-  // this.setConstitutiveModel(ConstitutiveModel.createInstance(text,
-  // this.getAnalysisModelLabel()));
-  //
-  // //setting the default Material
-  // this.addMaterial("Material", "MazarsMaterial",
-  // this.getValidMaterialMap("MazarsMaterial"));
-  // this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-  // InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-  //
-  // //setting the default Material at default Degeneration
-  // this.setMaterialAtDegeneration("Section", "PrescribedDegeneration",
-  // "Material");
-  //
-  // } else if
-  // (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFOCM_SO_DAMAGE_DEBORST))
-  // {
-  // text = "SLFOCM_SODamage_DeBorst";
-  //
-  // this.setConstitutiveModel(ConstitutiveModel.createInstance(text,
-  // this.getAnalysisModelLabel()));
-  //
-  // //setting the default Material
-  // this.addMaterial("Material", "DeBorstMaterial",
-  // this.getValidMaterialMap("DeBorstMaterial"));
-  // this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawExponential.DESCRIPTION,
-  // InelasticLaw.getParameters(DamageLawExponential.DESCRIPTION)));
-  //
-  // //setting the default Material at default Degeneration
-  // this.setMaterialAtDegeneration("Section", "PrescribedDegeneration",
-  // "Material");
-  //
-  // }
-  //
-  // }
 
   /**
    * Builder of the finite element model.
-   * 
    * @param dataStructure the data structure
    * @return femModel
    */
   public NonLocalFemModel buildFemModel(HalfEdgeDataStructure dataStructure) {
     NonLocalFemModel model;
-    ArrayList<String> dOFLabels = super.getAnalysisModelDOFLabels().getPointValue();
+    ArrayList<String> dofLabels = super.getAnalysisModelDofLabels().getPointValue();
 
     // the constitutive models
     String text = null;
@@ -407,7 +210,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
     model.setGlobalAnalysisModel(this.getAnalysisModel());
     model.add(this.getAnalysisModel());
 
-    // Convertendo HEDS em FEM Model
+    // Converting HEDS to FEM Model
 
     // creating the nodes
     for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
@@ -426,21 +229,21 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
       DoublePointValues preDisplacements = new DoublePointValues();
       preDisplacements.setPoint(vertex.getCoords());
 
-      for (int j = 0; j < dOFLabels.size(); j++) {
+      for (int j = 0; j < dofLabels.size(); j++) {
         try {
-          restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + dOFLabels.get(j)));
+          restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           restraints.addPointValue(false);
         }
 
         try {
-          springs.addPointValue((Double) vertex.getValue("SPRING-" + dOFLabels.get(j)));
+          springs.addPointValue((Double) vertex.getValue("SPRING-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           springs.addPointValue(0.0);
         }
 
         try {
-          preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
+          preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           preDisplacements.addPointValue(0.0);
         }
@@ -450,10 +253,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
       node.setNodeValues(Node.RESTRAINTS, restraints);
       node.setNodeValues(Node.COEFFICIENTS_C, springs);
       node.setNodeValues(Node.PRE_STATE_VARIABLE, preDisplacements);
-
-      /*****************************************/
       node.setAngle(0.0);
-      /*****************************************/
 
       model.add(node);
     }
@@ -474,31 +274,25 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
       element.setLabel(face.getId());
       element.setAnalysisModel(super.getAnalysisModel());
       element.setProblemDriver(super.getProblemDriver());
-      /*****************************************/
       if (element instanceof Triangular) {
-        element.setShape(super.getNCSTriangularShape());
+        element.setShape(super.getNcsTriangularShape());
       } else {
-        element.setShape(super.getNCSQuadrilateralShape());
+        element.setShape(super.getNcsQuadrilateralShape());
       }
-      /*****************************************/
       element.setConstitutiveModel(super.getConstitutiveModel());
       element.addDegeneration((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
 
-      /*****************************************/
-      if (!model.getDegenerationsList()
-          .contains((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))) {
+      if (!model.getDegenerationsList().contains((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))) {
         model.add((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
       }
 
-      if (!model.getMaterialsList()
-          .contains(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial())) {
+      if (!model.getMaterialsList().contains(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial())) {
         model.add(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial());
       }
 
       if (!model.getConstitutiveModelsList().contains(super.getConstitutiveModel())) {
         model.add(super.getConstitutiveModel());
       }
-      /*****************************************/
       incidence.clear();
       HalfEdge halfEdge;
       for (int j = 0; j < face.getLoopList().get(0).getHalfEdgeList().size(); j++) {
@@ -516,9 +310,9 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
         DoublePointValues preDisplacements = new DoublePointValues();
         preDisplacements.setPoint(incidence.get(j).getCoords());
 
-        for (int k = 0; k < dOFLabels.size(); k++) {
+        for (int k = 0; k < dofLabels.size(); k++) {
           try {
-            preDisplacements.addPointValue((Double) incidence.get(j).getValue("PREDISPLACEMENT-" + dOFLabels.get(k)));
+            preDisplacements.addPointValue((Double) incidence.get(j).getValue("PREDISPLACEMENT-" + dofLabels.get(k)));
           } catch (NullPointerException e) {
             preDisplacements.addPointValue(0.0);
           }
@@ -526,9 +320,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
 
         elementNode.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacements);
 
-        /*****************************************/
         elementNode.setAngle(0.0);
-        /*****************************************/
 
         list.add(elementNode);
       }
@@ -552,8 +344,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
 
       newLoading.setNodalValues(mapNodal);
 
-      // the point loads and line loads on the edges of the element and
-      // the area loads on the face of the element
+      // the point loads and line loads on the edges of the element and the area loads on the face of the element
       ArrayList<String> keysPLoad = new ArrayList<String>();
       keysPLoad.addAll(loading.getElementLoads().keySet());
       HashMap<Element, ArrayList<PointLoad>> mapPLoad = new HashMap<Element, ArrayList<PointLoad>>();
@@ -572,11 +363,8 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
             }
           }
 
-          double[][] m = {
-              { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(),
-                  edge.getVStart().getCoords().getZ() },
-              { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(),
-                  edge.getVEnd().getCoords().getZ() } };
+          double[][] m = { { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ() },
+              { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ() } };
           IMatrix matrix = new IMatrix(m);
           IMatrix rot = this.getEdgeRotationMatrix(matrix);
           IMatrix rotation = new IMatrix(rot.getMatrix());
@@ -595,9 +383,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
               temp.mul(rotation, pVector);
 
               PointLoad pl = new PointLoad();
-              pl.setCoord(edge.getVStart().getCoords().getX() + temp.getElement(0),
-                  edge.getVStart().getCoords().getY() + temp.getElement(1),
-                  edge.getVStart().getCoords().getZ() + temp.getElement(2));
+              pl.setCoord(edge.getVStart().getCoords().getX() + temp.getElement(0), edge.getVStart().getCoords().getY() + temp.getElement(1), edge.getVStart().getCoords().getZ() + temp.getElement(2));
               pl.setLoad(domainLoads.get(k).getList().get(0).getLoads());
 
               pointLoads.add(pl);
@@ -612,20 +398,17 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
               IVector temp2 = new IVector(p2Vector.getSize());
               temp2.mul(rotation, p2Vector);
 
-              ElementLoad el = new ElementLineLoad();
-
               PointLoad pl1 = new PointLoad();
-              pl1.setCoord(edge.getVStart().getCoords().getX() + temp1.getElement(0),
-                  edge.getVStart().getCoords().getY() + temp1.getElement(1),
+              pl1.setCoord(edge.getVStart().getCoords().getX() + temp1.getElement(0), edge.getVStart().getCoords().getY() + temp1.getElement(1),
                   edge.getVStart().getCoords().getZ() + temp1.getElement(2));
               pl1.setLoad(domainLoads.get(k).getList().get(0).getLoads());
 
               PointLoad pl2 = new PointLoad();
-              pl2.setCoord(edge.getVStart().getCoords().getX() + temp2.getElement(0),
-                  edge.getVStart().getCoords().getY() + temp2.getElement(1),
+              pl2.setCoord(edge.getVStart().getCoords().getX() + temp2.getElement(0), edge.getVStart().getCoords().getY() + temp2.getElement(1),
                   edge.getVStart().getCoords().getZ() + temp2.getElement(2));
               pl2.setLoad(domainLoads.get(k).getList().get(1).getLoads());
 
+              ElementLoad el = new ElementLineLoad();
               ((ElementLineLoad) el).add(pl1);
               ((ElementLineLoad) el).add(pl2);
               ((ElementLineLoad) el).initShape();
@@ -638,10 +421,8 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
           boolean found = false;
 
           for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
-            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList()
-                .size(); l++) {
-              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId()
-                  .equals(keysPLoad.get(j))) {
+            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().size(); l++) {
+              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId().equals(keysPLoad.get(j))) {
                 key = dataStructure.getFacesList().get(k).getId();
                 found = true;
                 break;
@@ -709,16 +490,12 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
 
         if (keysIniEq.get(j).split("-")[1].trim().equals("I")) {
 
-          InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
-
           String key = "";
           boolean found = false;
 
           for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
-            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList()
-                .size(); l++) {
-              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId()
-                  .equals(keysIniEq.get(j).split("-")[0].trim())) {
+            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().size(); l++) {
+              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId().equals(keysIniEq.get(j).split("-")[0].trim())) {
                 key = dataStructure.getFacesList().get(k).getId();
                 found = true;
                 break;
@@ -741,6 +518,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
             }
           }
 
+          InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
           iniEqLoad.setElement(model.getElement(key));
           iniEqLoad.setNodeLabel(edge.getVStart().getId());
           iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
@@ -749,16 +527,12 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
 
         } else if (keysIniEq.get(j).split("-")[1].trim().equals("F")) {
 
-          InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
-
           String key = "";
           boolean found = false;
 
           for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
-            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList()
-                .size(); l++) {
-              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId()
-                  .equals(keysIniEq.get(j).split("-")[0].trim())) {
+            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().size(); l++) {
+              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId().equals(keysIniEq.get(j).split("-")[0].trim())) {
                 key = dataStructure.getFacesList().get(k).getId();
                 found = true;
                 break;
@@ -781,6 +555,7 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
             }
           }
 
+          InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
           iniEqLoad.setElement(model.getElement(key));
           iniEqLoad.setNodeLabel(edge.getVEnd().getId());
           iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
@@ -836,10 +611,15 @@ public class NonLocalStaticAnalysis extends PlaneStaticAnalysis implements Seria
     return model;
   }
 
+  @Override
   public HashMap<String, Double> getFunctionsMap() {
     return this.function.getParametersMap();
   }
 
+  /**
+   * Sets Parameters.
+   * @param par parameters to set
+   */
   public void setParameters(Double[] par) {
     this.function.setParameters(par);
   }

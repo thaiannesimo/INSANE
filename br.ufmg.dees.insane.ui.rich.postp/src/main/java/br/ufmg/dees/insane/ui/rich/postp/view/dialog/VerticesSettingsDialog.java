@@ -538,7 +538,7 @@ public class VerticesSettingsDialog extends JDialog {
   }
 
   /**
-   * 
+   * approvedPerform method.
    */
   private void approvedPerform() {
     if (allWindowsCheckBox.isSelected()) {
@@ -546,8 +546,6 @@ public class VerticesSettingsDialog extends JDialog {
         if ((this.intFrame.getOwner().getDesktop()).getAllFrames()[i] instanceof GeneralInternalInterfacePostp) {
           VertexVisualizable vertexVisualizable = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) (this.intFrame
               .getOwner().getDesktop()).getAllFrames()[i]).getView()).getViewState()).getVertexVisualizable();
-          VertexStateVisualizable vertexStateVisualizable = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) (this.intFrame
-              .getOwner().getDesktop()).getAllFrames()[i]).getView()).getViewState()).getVertexStateVisualizable();
           vertexVisualizable.setLabelFontType((String) this.fontComboBox.getSelectedItem());
           vertexVisualizable.setLabelSize(Integer.parseInt((String) this.fontSizeComboBox.getSelectedItem()));
           if (plainRadioButton.isSelected()) {
@@ -571,6 +569,10 @@ public class VerticesSettingsDialog extends JDialog {
 
           vertexVisualizable.setMarkSize(Integer.parseInt(this.markSizeTextField.getText()));
           vertexVisualizable.setColor(this.verticesColorField.getBackground());
+          
+          VertexStateVisualizable vertexStateVisualizable = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) (this.intFrame
+              .getOwner().getDesktop()).getAllFrames()[i]).getView()).getViewState()).getVertexStateVisualizable();
+          
           vertexStateVisualizable.setMarkSize(Integer.parseInt(this.markStateSizeTextField.getText()));
           vertexStateVisualizable.setColor(this.verticesStateColorField.getBackground());
 
@@ -584,8 +586,6 @@ public class VerticesSettingsDialog extends JDialog {
     } else if (selectedWindowCheckBox.isSelected()) {
       VertexVisualizable vertexVisualizable = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState())
           .getVertexVisualizable();
-      VertexStateVisualizable vertexStateVisualizable = ((PostpViewState) ((IView) this.intFrame.getView())
-          .getViewState()).getVertexStateVisualizable();
 
       vertexVisualizable.setLabelFontType((String) this.fontComboBox.getSelectedItem());
       vertexVisualizable.setLabelSize(Integer.parseInt((String) this.fontSizeComboBox.getSelectedItem()));
@@ -610,6 +610,10 @@ public class VerticesSettingsDialog extends JDialog {
 
       vertexVisualizable.setMarkSize(Integer.parseInt(this.markSizeTextField.getText()));
       vertexVisualizable.setColor(this.verticesColorField.getBackground());
+      
+      VertexStateVisualizable vertexStateVisualizable = ((PostpViewState) ((IView) this.intFrame.getView())
+          .getViewState()).getVertexStateVisualizable();
+      
       vertexStateVisualizable.setMarkSize(Integer.parseInt(this.markStateSizeTextField.getText()));
       vertexStateVisualizable.setColor(this.verticesStateColorField.getBackground());
 
@@ -650,6 +654,7 @@ public class VerticesSettingsDialog extends JDialog {
   }
 
   /**
+   * main class.
    * @param args the command line arguments
    */
   public static void main(String[] args) {

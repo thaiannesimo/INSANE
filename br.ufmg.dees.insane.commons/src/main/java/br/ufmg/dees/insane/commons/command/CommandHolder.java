@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.commons.command;
 
 /**
+ * CommandHolder interface.
  * @author Fonseca,Flavio & Pitangueira, Roque
  * @since January 2004
  */

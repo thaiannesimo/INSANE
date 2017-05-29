@@ -103,7 +103,7 @@ public class AddGraphicDialog extends JDialog {
   private final JPanel createPane = new JPanel();
   private JPanel contentPane;
   private String[] keysValues;
-  private String[] keysValuesDG;
+  private String[] keysValuesDg;
   private ArrayList<Vertex> selection = new ArrayList<Vertex>();
   private final ArrayList<ISequence> sequences = new ArrayList<ISequence>();
   private Axis xAxis;
@@ -194,8 +194,8 @@ public class AddGraphicDialog extends JDialog {
           onNodes.setSelected(true);
           onDegeneration.setSelected(false);
         } else {
-          xAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValuesDG));
-          yAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValuesDG));
+          xAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValuesDg));
+          yAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValuesDg));
           onNodes.setSelected(false);
           onDegeneration.setSelected(true);
         }
@@ -208,8 +208,8 @@ public class AddGraphicDialog extends JDialog {
     onDegeneration.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent event) {
         if (onDegeneration.isSelected()) {
-          xAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValuesDG));
-          yAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValuesDG));
+          xAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValuesDg));
+          yAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValuesDg));
           onNodes.setSelected(false);
           onDegeneration.setSelected(true);
         } else {
@@ -344,16 +344,12 @@ public class AddGraphicDialog extends JDialog {
       }
     });
 
-    JLabel iniStep = new JLabel(bundle.getString("dlgStep") + " i");
-
     initialStepField = new JComboBox<String>();
     initialStepField.setEditable(false);
     initialStepField.setBackground(Color.WHITE);
     initialStepField.setAutoscrolls(true);
     initialStepField.setModel(new DefaultComboBoxModel(this.stepLabels));
     initialStepField.setSelectedIndex(0);
-
-    JLabel finStep = new JLabel(bundle.getString("dlgStep") + " j");
 
     finalStepField = new JComboBox<String>();
     finalStepField.setEditable(false);
@@ -388,6 +384,9 @@ public class AddGraphicDialog extends JDialog {
     addComponent(contentPane, viewSequenceButton, 580, 30, 125, 25);
     addComponent(contentPane, clearSelectionButton, 580, 60, 125, 25);
 
+    JLabel iniStep = new JLabel(bundle.getString("dlgStep") + " i");
+    JLabel finStep = new JLabel(bundle.getString("dlgStep") + " j");
+    
     addComponent(contentPane, iniStep, 580, 90, 75, 25);
     addComponent(contentPane, finStep, 655, 90, 75, 25);
     addComponent(contentPane, initialStepField, 580, 120, 75, 25);
@@ -728,11 +727,10 @@ public class AddGraphicDialog extends JDialog {
   }
 
   /**
-   * The method find the max and minimum to x and y coordinates of the draw's
-   * points.
+   * The method find the max and minimum to x and y coordinates of the draw's points.
    * 
-   * @return limits the draw's limits
    * @param pointsList The list of points.
+   * @return limits the draw's limits
    */
   public Rectangle2D.Double findMinMax(ArrayList<IPoint3d> pointsList) {
 
@@ -853,17 +851,17 @@ public class AddGraphicDialog extends JDialog {
    * 
    * @return the keysValuesDG
    */
-  public String[] getKeysValuesDG() {
-    return keysValuesDG;
+  public String[] getKeysValuesDg() {
+    return keysValuesDg;
   }
 
   /**
    * Set String[] to keysValuesDG.
    * 
-   * @param keysValuesDG the keysValuesDG to set
+   * @param keysValuesDg the keysValuesDG to set
    */
-  public void setKeysValuesDG(String[] keysValuesDG) {
-    this.keysValuesDG = keysValuesDG;
+  public void setKeysValuesDg(String[] keysValuesDg) {
+    this.keysValuesDg = keysValuesDg;
   }
 
   /**
@@ -916,7 +914,7 @@ public class AddGraphicDialog extends JDialog {
    * 
    * @return the xyPlotViewState
    */
-  public XyzPlotViewState getXYZPlotViewState() {
+  public XyzPlotViewState getXyzPlotViewState() {
     return xyPlotViewState;
   }
 

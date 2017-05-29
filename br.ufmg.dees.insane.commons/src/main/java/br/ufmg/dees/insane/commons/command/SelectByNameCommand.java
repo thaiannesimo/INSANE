@@ -42,6 +42,7 @@ public class SelectByNameCommand implements Command {
   private boolean hasFaces;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    * @param hasFaces a boolean indicating whether the model has faces or not
    */

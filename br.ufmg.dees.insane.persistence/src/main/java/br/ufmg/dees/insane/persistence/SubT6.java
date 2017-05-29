@@ -27,13 +27,14 @@
 package br.ufmg.dees.insane.persistence;
 
 /**
+ * SubT6 class.
  * @author Lapo Gori
  * @since november 2015
- *
  */
 public class SubT6 extends SubParametricTriangular {
 
   /**
+   * Constructor.
    * @param nNodes number of nodes
    */
   public SubT6(int nNodes) {
@@ -41,11 +42,6 @@ public class SubT6 extends SubParametricTriangular {
     // TODO Auto-generated constructor stub
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.persistence.SubParametricElement#generatesNodes()
-   */
   @Override
   public void generatesNodes() {
 

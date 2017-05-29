@@ -112,17 +112,15 @@ public class ProcessorCommand implements Command {
    * @param femAssembler assembler
    */
   private void solver(FemModel femModel, Solution solution, FemAssembler femAssembler) {
-    int nError = 0;
-
     // String aux = frame.getMeshName();
 
-    PersistenceAsXml pXML = new PersistenceAsXml();
-    pXML.setModel(femModel);
-    pXML.setSolution(solution);
-    pXML.init();
-    pXML.getModel().addObserver(pXML);
-    pXML.setPath("Area de Trabalho");
-    pXML.setFileName("model");
+    PersistenceAsXml pXml = new PersistenceAsXml();
+    pXml.setModel(femModel);
+    pXml.setSolution(solution);
+    pXml.init();
+    pXml.getModel().addObserver(pXml);
+    pXml.setPath("Area de Trabalho");
+    pXml.setFileName("model");
     // PersistenceAsXML.setPath(frame.getPath());
     // PersistenceAsXML.setFileName(aux);
 
@@ -130,7 +128,7 @@ public class ProcessorCommand implements Command {
     // PersistenceAsInsane.setFileName(aux);
     // PersistenceAsInsane.setSimpleName(aux);
 
-    final ShowConsoleWriter console = new ShowConsoleWriter(frame, pXML);
+    final ShowConsoleWriter console = new ShowConsoleWriter(frame, pXml);
     // final SolverClassJOGL solver = new SolverClassJOGL(intFrame.getOwner(),
     // pXML, pInsane,
     // femModel);
@@ -138,7 +136,7 @@ public class ProcessorCommand implements Command {
     // pInsane);
     // final Solver solver = new Solver(pXML);
     final Thread t1 = new Thread(console);
-    final InnerSolver s = new InnerSolver(pXML, femAssembler, intFrame);
+    final InnerSolver s = new InnerSolver(pXml, intFrame);
     console.setCurrentThread(s);
     t1.start();
     s.start();
@@ -166,6 +164,7 @@ public class ProcessorCommand implements Command {
     };
     n.start();
 
+    int nError = 0;
     if (nError == 0) {
       // double loadFactor = 0;
       // int stepLabel = 0;

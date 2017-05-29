@@ -40,6 +40,7 @@ import java.awt.Shape;
 import java.util.ArrayList;
 
 /**
+ * CylinderDraw class.
  * @author Debora Cordeiro
  * @since 2010
  */
@@ -53,7 +54,6 @@ public class CylinderDraw extends Draw {
 
   /**
    * The constructor of this class. The constructor of this class.
-   * 
    * @param ray r
    * @param height h
    * @param precision p
@@ -75,14 +75,12 @@ public class CylinderDraw extends Draw {
 
     for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
 
-      IPoint3d p1 = new IPoint3d(vo.getX() + Math.cos(i) * ray, vo.getY() + height / 2.0,
-          vo.getZ() + Math.sin(i) * ray);
+      IPoint3d p1 = new IPoint3d(vo.getX() + Math.cos(i) * ray, vo.getY() + height / 2.0, vo.getZ() + Math.sin(i) * ray);
       p1 = this.translate(p1);
       p1 = this.rotate(p1);
       p1 = this.translateBack(p1);
 
-      IPoint3d p2 = new IPoint3d(vo.getX() + Math.cos(i) * ray, vo.getY() - height / 2.0,
-          vo.getZ() + Math.sin(i) * ray);
+      IPoint3d p2 = new IPoint3d(vo.getX() + Math.cos(i) * ray, vo.getY() - height / 2.0, vo.getZ() + Math.sin(i) * ray);
       p2 = this.translate(p2);
       p2 = this.rotate(p2);
       p2 = this.translateBack(p2);
@@ -106,10 +104,8 @@ public class CylinderDraw extends Draw {
       gl.glBegin(GL2.GL_POLYGON);
 
       Vertex v1 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-      Vertex v2 = new Vertex("",
-          new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-      Vertex v3 = new Vertex("",
-          new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
+      Vertex v2 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
+      Vertex v3 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
       double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
       gl.glNormal3d(normal[0], normal[1], normal[2]);
       gl.glVertex3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ());
@@ -123,12 +119,10 @@ public class CylinderDraw extends Draw {
     }
 
     gl.glBegin(GL2.GL_POLYGON);
-    gl.glVertex3d(list2.get(list2.size() - 1).getX(), list2.get(list2.size() - 1).getY(),
-        list2.get(list2.size() - 1).getZ());
+    gl.glVertex3d(list2.get(list2.size() - 1).getX(), list2.get(list2.size() - 1).getY(), list2.get(list2.size() - 1).getZ());
     gl.glVertex3d(list2.get(0).getX(), list2.get(0).getY(), list2.get(0).getZ());
     gl.glVertex3d(list1.get(0).getX(), list1.get(0).getY(), list1.get(0).getZ());
-    gl.glVertex3d(list1.get(list1.size() - 1).getX(), list1.get(list1.size() - 1).getY(),
-        list1.get(list1.size() - 1).getZ());
+    gl.glVertex3d(list1.get(list1.size() - 1).getX(), list1.get(list1.size() - 1).getY(), list1.get(list1.size() - 1).getZ());
     gl.glEnd();
 
     gl.glPopMatrix();
@@ -140,15 +134,10 @@ public class CylinderDraw extends Draw {
 
   /**
    * Transforms a point from global to local coordinate system.
-   * 
    * @param point A point in global coordinate system
    * @return The point in global coordinate system.
    */
   public IPoint3d rotate(IPoint3d point) {
-
-    // System.out.println("p:" + " x: " + point.getX() + " y : " + point.getY()
-    // + " z : " +
-    // point.getZ());
 
     IPoint3d p = new IPoint3d(point.getX(), point.getY(), point.getZ());
     IVector pVector = p.toVector();
@@ -162,7 +151,6 @@ public class CylinderDraw extends Draw {
 
   /**
    * Translates.
-   * 
    * @param p p
    * @return translated point
    */
@@ -173,7 +161,6 @@ public class CylinderDraw extends Draw {
 
   /**
    * Translates back.
-   * 
    * @param p p
    * @return back translated point
    */
@@ -206,6 +193,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Returns the ray.
    * @return the ray
    */
   public double getRay() {
@@ -213,6 +201,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Sets the ray.
    * @param ray the ray to set
    */
   public void setRay(double ray) {
@@ -220,6 +209,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Returns the height.
    * @return the height
    */
   public double getHeight() {
@@ -227,6 +217,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Sets the height.
    * @param height the height to set
    */
   public void setHeight(double height) {
@@ -234,6 +225,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Returns the precision.
    * @return the precision
    */
   public int getPrecision() {
@@ -241,6 +233,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Sets the precision.
    * @param precision the precision to set
    */
   public void setPrecision(int precision) {
@@ -248,6 +241,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Returns the vo.
    * @return the vo
    */
   public IPoint3d getVo() {
@@ -255,6 +249,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Sets the vo.
    * @param vo the vo to set
    */
   public void setVo(IPoint3d vo) {
@@ -262,6 +257,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Returns the m matrix.
    * @return the m
    */
   public IMatrix getM() {
@@ -269,6 +265,7 @@ public class CylinderDraw extends Draw {
   }
 
   /**
+   * Sets the m matrix.
    * @param m the m to set
    */
   public void setM(IMatrix m) {

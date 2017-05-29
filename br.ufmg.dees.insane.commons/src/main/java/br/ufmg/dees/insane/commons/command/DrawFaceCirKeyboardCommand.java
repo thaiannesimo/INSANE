@@ -41,6 +41,7 @@ public class DrawFaceCirKeyboardCommand implements Command {
   private InternalInterface parent;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
   public DrawFaceCirKeyboardCommand(InternalInterface parent) {
@@ -48,9 +49,7 @@ public class DrawFaceCirKeyboardCommand implements Command {
 
   }
 
-  /**
-   * The execute method.
-   */
+  @Override
   public void execute() {
     DrawFaceCirDialog dlg = new DrawFaceCirDialog(parent, false);
     dlg.setVisible(true);

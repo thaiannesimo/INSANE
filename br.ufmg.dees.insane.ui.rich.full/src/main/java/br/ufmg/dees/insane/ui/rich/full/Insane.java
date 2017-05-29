@@ -101,14 +101,14 @@ public class Insane {
     frame.getItemOpen().setCommand(new OpenCommand(frame));
     frame.getItemOpenGeometry().setCommand(new OpenGeoCommand(frame));
     frame.getItemOpenMesh().setCommand(new OpenMeshCommand(frame));
-    frame.getItemOpenJOGLResults().setVisible(false);
+    frame.getItemOpenJoglResults().setVisible(false);
     frame.getItemSave().setVisible(false);
     frame.getItemSaveAs().setVisible(false);
     frame.getItemOpenAttributes().setCommand(new ImportGfemXmlCommand(frame));
     frame.getItemAnsysToInsaneFiles().setCommand(new ImportAnsysFilesCommand(frame));
     frame.getItemAbaqusToInsaneFiles().setCommand(new ImportAbaqusFilesCommand(frame));
     frame.getItemMeshlessnodes().setCommand(new ImportMeshlessNodesCommand(frame));
-    frame.getItemLoadPostpXMLFile().setCommand(new LoadPostpXmlCommand(frame));
+    frame.getItemLoadPostpXmlFile().setCommand(new LoadPostpXmlCommand(frame));
     frame.getItemOpenLinearAnalysisResults().setCommand(new ImportPostpXmlCommand(frame));
     frame.getItemOpenInfluenceLine().setCommand(new LoadPostpXmlCommand(frame));
     frame.getItemOpenModalAnalysisResults().setCommand(new LoadPostpXmlCommand(frame));
@@ -177,10 +177,10 @@ public class Insane {
       // Internationalizing Swing Elements for portuguese
       if (currentLocale.getLanguage().equals(new Locale("pt", "", "").getLanguage())) {
         // ColorChooser
-        UIManager.put("ColorChooser.sampleText", "Texto Exemplo");
+        UIManager.put("ColorChooser.sampleText", "Texto exemplo");
         UIManager.put("ColorChooser.swatchesNameText", "Escolher");
         UIManager.put("ColorChooser.resetText", "Restaurar");
-        UIManager.put("ColorChooser.previewText", "Pr\u00e9-Visualizar");
+        UIManager.put("ColorChooser.previewText", "Pré-visualizar");
         UIManager.put("ColorChooser.cancelText", "Cancelar");
         UIManager.put("ColorChooser.swatchesRecentText", "Recentes:");
         UIManager.put("ColorChooser.rgbBlueText", "Azul");
@@ -188,40 +188,41 @@ public class Insane {
         UIManager.put("ColorChooser.rgbRedText", "Vermelho");
         // OptionPane
         UIManager.put("OptionPane.cancelButtonText", "Cancelar");
-        UIManager.put("OptionPane.noButtonText", "N\u00e3o");
+        UIManager.put("OptionPane.noButtonText", "Não");
         UIManager.put("OptionPane.okButtonText", "OK");
         UIManager.put("OptionPane.yesButtonText", "Sim");
         // FileChooser
         UIManager.put("FileChooser.acceptAllFileFilterText", "Todos os Arquivos (*.*)");
         UIManager.put("FileChooser.cancelButtonText", "Cancelar");
-        UIManager.put("FileChooser.cancelButtonToolTipText", "Abortar di\u00e1logo de escolha de arquivos");
+        UIManager.put("FileChooser.cancelButtonToolTipText", "Abortar diálogo de escolha de arquivos");
         UIManager.put("FileChooser.detailsViewButtonAccessibleName", "Detalhes");
         UIManager.put("FileChooser.detailsViewButtonToolTipText", "Detalhes");
-        UIManager.put("FileChooser.directoryDescriptionText", "Diret\u00f3rio");
-        UIManager.put("FileChooser.fileDescriptionText", "Arquivo Gen\u00e9rico");
-        UIManager.put("FileChooser.fileNameLabelText", "Nome do Arquivo:");
+        UIManager.put("FileChooser.directoryDescriptionText", "Diretório");
+        UIManager.put("FileChooser.fileDescriptionText", "Arquivo genérico");
+        UIManager.put("FileChooser.fileNameLabelText", "Nome do arquivo:");
         UIManager.put("FileChooser.filesOfTypeLabelText", "Arquivos do tipo:");
         UIManager.put("FileChooser.helpButtonText", "Ajuda");
-        UIManager.put("FileChooser.helpButtonToolTipText", "Ajuda do di\u00e1logo de escolha de arquivo");
+        UIManager.put("FileChooser.helpButtonToolTipText", "Ajuda do diálogo de escolha de arquivo");
         UIManager.put("FileChooser.homeFolderAccessibleName", "Home");
         UIManager.put("FileChooser.homeFolderToolTipText", "Home");
         UIManager.put("FileChooser.listViewButtonAccessibleName", "Listar");
         UIManager.put("FileChooser.listViewButtonToolTipText", "Listar");
         UIManager.put("FileChooser.lookInLabelText", "Procurar em:");
         UIManager.put("FileChooser.saveInLabelText", "Salvar em:");
-        UIManager.put("FileChooser.newFolderAccessibleNam", "Nova Pasta");
+        UIManager.put("FileChooser.newFolderAccessibleNam", "Nova pasta");
         UIManager.put("FileChooser.newFolderErrorText", "Erro ao criar nova pasta:");
-        UIManager.put("FileChooser.newFolderToolTipText", "Criar Nova Pasta");
+        UIManager.put("FileChooser.newFolderToolTipText", "Criar nova pasta");
         UIManager.put("FileChooser.openButtonText", "Abrir");
         UIManager.put("FileChooser.openButtonToolTipText", "Abrir arquivo selecionado");
         UIManager.put("FileChooser.saveButtonText", "Salvar");
         UIManager.put("FileChooser.saveButtonToolTipText", "Salvar arquivo selecionado");
         UIManager.put("FileChooser.updateButtonText", "Atualizar");
-        UIManager.put("FileChooser.updateButtonToolTipText", "Atualizar lista de diret\u00f3rios");
+        UIManager.put("FileChooser.updateButtonToolTipText", "Atualizar lista de diretórios");
         UIManager.put("FileChooser.upFolderAccessibleName", "Acima");
-        UIManager.put("FileChooser.upFolderToolTipText", "Um n\u00edvel acima");
+        UIManager.put("FileChooser.upFolderToolTipText", "Um nível acima");
       }
     } catch (Exception e) {
+      //does nothing
     }
     // setting system properties
     System.setProperty("sun.java2d.noddraw", "true");
@@ -292,10 +293,10 @@ public class Insane {
     System.out.println(
         "User: " + System.getProperty("user.name") + " has a home directory at: " + System.getProperty("user.home"));
     System.out.println("Desktop environment appears to be: " + System.getProperty("sun.desktop"));
-    File[] roots = File.listRoots();
     System.out.println("Filesystem Information.");
     System.out.println("Temp directory is: " + System.getProperty("java.io.tmpdir"));
     System.out.println();
+    File[] roots = File.listRoots();
     for (File root : roots) {
       System.out.println("File system root path: " + root.getAbsolutePath());
       System.out.println("Total space (Megabytes): " + root.getTotalSpace() / 1048576);

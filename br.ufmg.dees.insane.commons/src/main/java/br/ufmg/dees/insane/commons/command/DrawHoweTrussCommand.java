@@ -40,14 +40,11 @@ public class DrawHoweTrussCommand implements Command {
 
   private InternalInterface intFrame;
 
-  // *****************************************************************************
-
   /** This constructor default. */
   public DrawHoweTrussCommand() {
   }
 
   /**
-   * 
    * Default constructor.
    * 
    * @param parent The InternalInterfaceGeo
@@ -55,8 +52,6 @@ public class DrawHoweTrussCommand implements Command {
   public DrawHoweTrussCommand(InternalInterface parent) {
     this.intFrame = parent;
   }
-
-  // ***************************************************************************
 
   /**
    * The execute method.<br>
@@ -74,18 +69,12 @@ public class DrawHoweTrussCommand implements Command {
     ((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
   }
 
-  // ****************************************************************************
-
   /** Impossible to undo - not implemented. */
   public void undo() {
   }
-
-  // ****************************************************************************
 
   /** Impossible to redo - not implemented. */
   public void redo() {
   }
 
-  // ****************************************************************************
-
-} // end of this class
+}

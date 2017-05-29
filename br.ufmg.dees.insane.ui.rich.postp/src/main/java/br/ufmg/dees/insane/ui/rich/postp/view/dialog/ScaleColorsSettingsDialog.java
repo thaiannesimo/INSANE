@@ -56,6 +56,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 /**
+ * ScaleColorsSettingsDialog class.
  * @author Samuel Silva Penna, Roque Pitangueira
  */
 public class ScaleColorsSettingsDialog extends JDialog {

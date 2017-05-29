@@ -56,9 +56,7 @@ public class LimitsDialogCommand implements Command {
     this.parent = parent;
   }
 
-  /**
-   * 
-   */
+  @Override
   public void execute() {
     SetLimitsDialog dlg = new SetLimitsDialog(parent, (IView) parent.getView());
     dlg.setVisible(true);
@@ -77,6 +75,7 @@ public class LimitsDialogCommand implements Command {
   }
 
   /**
+   * Returns the parent.
    * @return the parent
    */
   public InternalInterface getParent() {
@@ -84,6 +83,7 @@ public class LimitsDialogCommand implements Command {
   }
 
   /**
+   * Sets the parent.
    * @param parent the parent to set
    */
   public void setParent(InternalInterface parent) {

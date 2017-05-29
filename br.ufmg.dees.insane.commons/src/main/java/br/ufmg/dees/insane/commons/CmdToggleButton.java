@@ -33,6 +33,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JToggleButton;
 
 /**
+ * CmdToggleButton.
  * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
  * @since January 2004
  */

@@ -36,8 +36,6 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
-import org.apache.axiom.om.OMElement;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -47,22 +45,23 @@ import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
 
+import org.apache.axiom.om.OMElement;
+
 /**
+ * FillHedsFromElementLayersData class.
  * @author Samuel Silva Penna
- * 
  */
 public class FillHedsFromElementLayersData {
 
   /**
    * @param heModel the half edge data structure of mesh
-   * @param verticesMap auxiliar map.
+   * @param verticesMap auxiliary map.
    * @param elementListElement element list
    * @param ns namespace
    * @throws Exception e
    */
   @SuppressWarnings("unchecked")
-  public static void fillElementsLayersListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap,
-      OMElement elementListElement, String ns) throws Exception {
+  public static void fillElementsLayersListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap, OMElement elementListElement, String ns) throws Exception {
     // HalfEdgeDataStructure hemLayers = new HalfEdgeDataStructure();
     LinkedList<Solid> solids = heModel.getSolidsList();
     LinkedList<Vertex> vertices = heModel.getVerticesList();
@@ -120,16 +119,16 @@ public class FillHedsFromElementLayersData {
                   LinkedList<Vertex> vList = new LinkedList<Vertex>();
                   for (int i = 0; i < incidence.size(); i++) {
                     Vertex v = verticesMap.get(incidence.get(i));
-                    v.getFacesID().add(label);
+                    v.getFacesId().add(label);
                     vList.add(v);
                   }
                   createFace(heModel, vList, label, solid);
                 } else if (text.equals("L3")) {
                   solid.setValue("Shape", "L3");
 
-                  verticesMap.get(incidence.get(0)).getFacesID().add(label);
-                  verticesMap.get(incidence.get(1)).getFacesID().add(label);
-                  verticesMap.get(incidence.get(2)).getFacesID().add(label);
+                  verticesMap.get(incidence.get(0)).getFacesId().add(label);
+                  verticesMap.get(incidence.get(1)).getFacesId().add(label);
+                  verticesMap.get(incidence.get(2)).getFacesId().add(label);
 
                   LinkedList<Vertex> vList = new LinkedList<Vertex>();
                   vList.add(verticesMap.get(incidence.get(0)));
@@ -143,10 +142,10 @@ public class FillHedsFromElementLayersData {
 
                 } else if (text.equals("L4")) {
                   solid.setValue("Shape", "L4");
-                  verticesMap.get(incidence.get(0)).getFacesID().add(label);
-                  verticesMap.get(incidence.get(1)).getFacesID().add(label);
-                  verticesMap.get(incidence.get(2)).getFacesID().add(label);
-                  verticesMap.get(incidence.get(3)).getFacesID().add(label);
+                  verticesMap.get(incidence.get(0)).getFacesId().add(label);
+                  verticesMap.get(incidence.get(1)).getFacesId().add(label);
+                  verticesMap.get(incidence.get(2)).getFacesId().add(label);
+                  verticesMap.get(incidence.get(3)).getFacesId().add(label);
 
                   LinkedList<Vertex> vList = new LinkedList<Vertex>();
                   vList.add(verticesMap.get(incidence.get(0)));
@@ -256,9 +255,9 @@ public class FillHedsFromElementLayersData {
                     // Read <ElmNode>
                     if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("ElmLayerNode"))) {
                       Iterator<OMElement> elmNodeIter = elmNodeVal.getChildElements();
-                      String nodeID = (elmNodeVal.getAttributeValue(new QName(null, "label"))).trim();
+                      String nodeId = (elmNodeVal.getAttributeValue(new QName(null, "label"))).trim();
 
-                      Vertex v = verticesMap.get(nodeID);
+                      Vertex v = verticesMap.get(nodeId);
 
                       if (v.getValues().containsKey("cont")) {
                         int value = (Integer) v.getValue("cont") + 1;
@@ -298,8 +297,7 @@ public class FillHedsFromElementLayersData {
                             }
 
                           }
-                        } // End of
-                          // <NodalGeneralizedStrains>
+                        } // End of <NodalGeneralizedStrains>
 
                         // Read <NodalStresses>
                         if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("Nodal" + "Stress"))) {
@@ -350,18 +348,18 @@ public class FillHedsFromElementLayersData {
                 LinkedList<Vertex> gaussPoints = new LinkedList<Vertex>();
                 xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "ElmLayersDegenerationList"));
                 if (!(xmlElement == null)) {
-                  Iterator<OMElement> elmDGIter = xmlElement.getChildElements();
+                  Iterator<OMElement> elmDgIter = xmlElement.getChildElements();
 
-                  while (elmDGIter.hasNext()) {
-                    OMElement elmDGVal = elmDGIter.next();
+                  while (elmDgIter.hasNext()) {
+                    OMElement elmDgVal = elmDgIter.next();
 
                     Vertex gaussPoint = new Vertex();
                     // Read <layerDegeneration>
-                    if (!(elmDGVal == null) && (elmDGVal.getLocalName().trim().equals("layerDegeneration"))) {
-                      Iterator<OMElement> dgIter = elmDGVal.getChildElements();
+                    if (!(elmDgVal == null) && (elmDgVal.getLocalName().trim().equals("layerDegeneration"))) {
+                      Iterator<OMElement> dgIter = elmDgVal.getChildElements();
 
-                      String gpID = label + "-" + (elmDGVal.getAttributeValue(new QName(null, "label"))).trim();
-                      gaussPoint.setId(gpID);
+                      String gpId = label + "-" + (elmDgVal.getAttributeValue(new QName(null, "label"))).trim();
+                      gaussPoint.setId(gpId);
                       while (dgIter.hasNext()) {
                         OMElement dgValue = dgIter.next();
 
@@ -394,8 +392,7 @@ public class FillHedsFromElementLayersData {
                           for (int i = 0; i < tokens; i++) {
                             gaussPoint.setValue(intDualVar.getPointValue(i), Double.parseDouble(stk.nextToken()));
                           }
-                        } // End of
-                          // <GeneralizedStresses>
+                        } // End of <GeneralizedStresses>
                       }
                     } // End of <ElmDegeneration>
                     gaussPoints.add(gaussPoint);
@@ -412,7 +409,7 @@ public class FillHedsFromElementLayersData {
 
         for (int i = 0; i < vertices.size(); i++) {
           Vertex v = vertices.get(i);
-          double cont = v.getFacesID().size();
+          double cont = v.getFacesId().size();
           for (int j = 0; j < intVar.getSize(); j++) {
             String key = intVar.getPointValue(j);
             if (v.getValues().containsKey(key)) {
@@ -433,19 +430,15 @@ public class FillHedsFromElementLayersData {
   }
 
   /**
-   * The method fill a face through their vertices and the face id and put it in
-   * the planar subdivision. Edges list of the face are filled, as well as the
-   * half-Edges list and Loops list. At last the face is added in the model.
-   * 
+   * The method fill a face through their vertices and the face id and put it in the planar subdivision. Edges list of
+   * the face are filled, as well as the half-Edges list and Loops list. At last the face is added in the model.
    * @param heModel data structure.
    * @param vertices The List of vertices of this face.
    * @param faceId The identification of this face.
    * @param planarSubdivision heds.
    */
-  public static void createFace(HalfEdgeDataStructure heModel, LinkedList<Vertex> vertices, String faceId,
-      Solid planarSubdivision) {
+  public static void createFace(HalfEdgeDataStructure heModel, LinkedList<Vertex> vertices, String faceId, Solid planarSubdivision) {
     LinkedList<Edge> edges = heModel.getEdgesList();
-    LinkedList<Face> faces = heModel.getFacesList();
 
     int i;
     Edge edge;
@@ -511,12 +504,12 @@ public class FillHedsFromElementLayersData {
     face.setPlanarSubdivision(planarSubdivision);
     loop.setFace(face);
     planarSubdivision.getFacesList().add(face);
+    LinkedList<Face> faces = heModel.getFacesList();
     faces.add(face);
   }
 
   /**
    * Returns the vertex.
-   * 
    * @param solid The heds.
    * @param id The vertex identification.
    * @return the specified vertex
@@ -533,7 +526,6 @@ public class FillHedsFromElementLayersData {
 
   /**
    * Returns the vertex.
-   * 
    * @param vertices the vertices list.
    * @param id The vertex identification.
    * @return the specified vertex
@@ -549,9 +541,7 @@ public class FillHedsFromElementLayersData {
   }
 
   /**
-   * The method check if a vertex exist in a linkedList. If they are equals
-   * return true if are not return false.
-   * 
+   * The method check if a vertex exist in a linkedList. If they are equals return true if are not return false.
    * @param vertex The vertex.
    * @param verticesList The linkedList
    * @return compare true or false.
@@ -571,9 +561,7 @@ public class FillHedsFromElementLayersData {
   }
 
   /**
-   * The method search in a linkedList a vertex equals to the vertex passed as
-   * parameter.
-   * 
+   * The method search in a linkedList a vertex equals to the vertex passed as parameter.
    * @param vertex The vertex
    * @param verticesList The linkedList
    * @return The vertex founded
@@ -593,9 +581,7 @@ public class FillHedsFromElementLayersData {
   }
 
   /**
-   * The method check if an edges exist in a linkedlist. If they are equals
-   * return true if are not return false.
-   * 
+   * The method check if an edges exist in a linkedlist. If they are equals return true if are not return false.
    * @param edge The edge.
    * @param edgesList The linkedList.
    * @return compare true or false.
@@ -605,11 +591,9 @@ public class FillHedsFromElementLayersData {
     ListIterator<Edge> itr = edgesList.listIterator();
     while (itr.hasNext()) {
       Edge ed = itr.next();
-      if (ed.getVStart().getId().equals(edge.getVStart().getId())
-          && ed.getVEnd().getId().equals(edge.getVEnd().getId())) {
+      if (ed.getVStart().getId().equals(edge.getVStart().getId()) && ed.getVEnd().getId().equals(edge.getVEnd().getId())) {
         return true;
-      } else if (ed.getVStart().getId().equals(edge.getVEnd().getId())
-          && ed.getVEnd().getId().equals(edge.getVStart().getId())) {
+      } else if (ed.getVStart().getId().equals(edge.getVEnd().getId()) && ed.getVEnd().getId().equals(edge.getVStart().getId())) {
         return true;
       } else {
         continue;
@@ -619,9 +603,7 @@ public class FillHedsFromElementLayersData {
   }
 
   /**
-   * The method search in a linkedList an edge equals to the edge passed as
-   * parameter.
-   * 
+   * The method search in a linkedList an edge equals to the edge passed as parameter.
    * @param edge The edge.
    * @param edgesList The linkedList.
    * @return The edge founded.
@@ -631,11 +613,9 @@ public class FillHedsFromElementLayersData {
     ListIterator<Edge> itr = edgesList.listIterator();
     while (itr.hasNext()) {
       Edge ed = itr.next();
-      if (ed.getVStart().getId().equals(edge.getVStart().getId())
-          && ed.getVEnd().getId().equals(edge.getVEnd().getId())) {
+      if (ed.getVStart().getId().equals(edge.getVStart().getId()) && ed.getVEnd().getId().equals(edge.getVEnd().getId())) {
         edgeReturn = ed;
-      } else if (ed.getVStart().getId().equals(edge.getVEnd().getId())
-          && ed.getVEnd().getId().equals(edge.getVStart().getId())) {
+      } else if (ed.getVStart().getId().equals(edge.getVEnd().getId()) && ed.getVEnd().getId().equals(edge.getVStart().getId())) {
         edgeReturn = ed;
       }
     }

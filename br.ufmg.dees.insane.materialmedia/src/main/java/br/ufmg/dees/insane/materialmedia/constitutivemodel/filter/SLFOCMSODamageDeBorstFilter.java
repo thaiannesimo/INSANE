@@ -112,7 +112,7 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
     double ess = strains.getElement(1, 1);
     double ens = strains.getElement(0, 1) * 2.0;
     Tensor dCS = getSecantTensor(am, mat, cv);
-    Tensor res = dCS.ijklDOTkl((Tensor) cv.get(SLFOCMSODamageDeBorstFilter.STRAIN_EIGENVALUES));
+    Tensor res = dCS.ijkldotkl((Tensor) cv.get(SLFOCMSODamageDeBorstFilter.STRAIN_EIGENVALUES));
     double d33 = 0.0;
     if ((enn - ess) != 0.0) {
       d33 = (-1.0) * (res.getElement(0, 0) - res.getElement(1, 1)) / (2.0 * (enn - ess));
@@ -132,7 +132,7 @@ public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter impl
     sD.setElement(0, 4, v * d33);
     sD.scale(-1.0);
 
-    Tensor m = new Tensor(sD.ijklDOTkl(strains));
+    Tensor m = new Tensor(sD.ijkldotkl(strains));
 
     return m;
   }

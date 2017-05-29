@@ -36,38 +36,30 @@ import java.util.Observable;
 import java.util.Observer;
 
 /**
- * A class defining a solution for the discretized equation Ax" + Bx' + Cx = R -
- * F.
- * 
+ * A class defining a solution for the discretized equation Ax" + Bx' + Cx = R - F.
  * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005
  */
 public abstract class Solution extends Observable {
 
   private int solverType;
-  private int GlobalSolverType;
-  private int LocalSolverType;
-  private int GlobalLocalSolverType;
-  private int GlobalLocalIterations;
 
   /**
    * Solves the discretized equation Ax" + Bx' + Cx = R - F.
-   * 
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   *           substitution of system.exit)
    */
   public abstract void execute() throws Exception;
 
   /**
+   * Returns this Assembler.
    * @return this Assembler
    */
   public abstract Assembler getAssembler();
 
   /**
    * Sets the assembler.
-   * 
-   * @param assembler the assmbler to set.
+   * @param assembler the assembler to set.
    */
   public abstract void setAssembler(Assembler assembler);
 
@@ -77,28 +69,31 @@ public abstract class Solution extends Observable {
   }
 
   /**
+   * Returns the loadCombination.
    * @return the loadCombination
    */
   public abstract LoadCombination getLoadCombination();
 
   /**
+   * Returns the restraintCombination.
    * @return the restraintCombination
    */
   public abstract ValueCombination getRestraintCombination();
 
   /**
+   * Sets LoadCombination.
    * @param loadCombination the loadCombination to set
    */
   public abstract void setLoadCombination(LoadCombination loadCombination);
 
   /**
+   * Sets RestraintCombination.
    * @param rc the restraintCombination to set
    */
   public abstract void setRestraintCombination(ValueCombination rc);
 
   /**
    * Returns a list with all instanciable solutions.
-   * 
    * @return A list with all instanciable solutions.
    */
   public static ArrayList<Solution> getInstanciables() {
@@ -117,19 +112,15 @@ public abstract class Solution extends Observable {
 
   /**
    * Checks if an given analysisModel is combinable with this solution.
-   * 
    * @param am The analysis model to be checked.
-   * @return Returns true if the analysis model is combinable with this
-   *         solution.
+   * @return Returns true if the analysis model is combinable with this solution.
    */
   public abstract boolean isCombinable(AnalysisModel am);
 
   /**
    * Generates a list of the solutions that combine with a given analysis model.
-   * 
    * @param am The given analysis model
-   * @return An array with the solutions that combine with the given analysis
-   *         model
+   * @return An array with the solutions that combine with the given analysis model
    */
   public static ArrayList<Solution> getCombinables(AnalysisModel am) {
     ArrayList<Solution> solList = new ArrayList<Solution>();
@@ -145,7 +136,6 @@ public abstract class Solution extends Observable {
 
   /**
    * Creates an instance of AnalysisModel according with its label.
-   * 
    * @param am The string label of the analysis model to be created
    * @return An instance of AnalysisModel according with its label
    */
@@ -161,72 +151,19 @@ public abstract class Solution extends Observable {
   }
 
   /**
-   * @return solvertupe
+   * Returns solver type.
+   * @return solvertype
    */
   public int getSolverType() {
     return solverType;
   }
 
   /**
+   * Sets solver type.
    * @param solverType solverType
    */
   public void setSolverType(int solverType) {
     this.solverType = solverType;
   }
-
-  /**
-   * @return GlobalSolvertupe
-   */
-  public int getGlobalSolverType() {
-    return GlobalSolverType;
-  }
-
-  /**
-   * @param GlobalSolverType GlobalSolverType
-   */
-  public void setGlobalSolverType(int GlobalSolverType) {
-    this.GlobalSolverType = GlobalSolverType;
-  }
-
-  /**
-   * @return LocalSolvertupe
-   */
-  public int getLocalSolverType() {
-    return LocalSolverType;
-  }
-
-  /**
-   * @param LocalSolverType LocalSolverType
-   */
-  public void setLocalSolverType(int LocalSolverType) {
-    this.LocalSolverType = LocalSolverType;
-  }
-
-  /**
-   * @return GlobalLocalSolvertupe
-   */
-  public int getGlobalLocalSolverType() {
-    return GlobalLocalSolverType;
-  }
-
-  /**
-   * @param solverType solverType
-   */
-  public void setGlobalLocalSolverType(int GlobalLocalSolverType) {
-    this.GlobalLocalSolverType = GlobalLocalSolverType;
-  }
-
-  /**
-   * @return GlobalLocalIterations
-   */
-  public int getGlobalLocalIterations() {
-    return GlobalLocalIterations;
-  }
-
-  /**
-   * @param globalLocalIterations globalLocalIterations
-   */
-  public void setGlobalLocalIterations(int globalLocalIterations) {
-    GlobalLocalIterations = globalLocalIterations;
-  }
+  
 }

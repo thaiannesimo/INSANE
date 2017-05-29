@@ -36,6 +36,7 @@ import java.awt.Toolkit;
 import javax.swing.JOptionPane;
 
 /**
+ * PreviewQuad Command.
  * @author Vilela, Carlos Henrique Belem
  * @since 19 dez 2008
  */
@@ -50,8 +51,6 @@ public class PreviewQuadCommand implements Command {
   private double angStart;
   private double angArc;
 
-  // ****************************************************************************
-
   /**
    * Creates new PreviewQuadCommand and gets the DrawingArea from parent.
    *
@@ -62,8 +61,6 @@ public class PreviewQuadCommand implements Command {
     this.da = ((IView) intFrame.getView()).getDrawingArea();
   }
 
-  // ****************************************************************************
-
   /**
    * Gets the DrawingArea current view point and sets its Shape as a line from
    * the initial set point to this one.
@@ -71,16 +68,19 @@ public class PreviewQuadCommand implements Command {
   public void execute() {
     try {
       end = da.getWorldPoint();
-      int np = 100;
 
-      double nx, ny, t, n;
-      double p1x, p1y, p2x, p2y, ctrlx, ctrly;
-      p1x = start.getX();
-      p1y = start.getY();
-      p2x = end.getX();
-      p2y = end.getY();
-      ctrlx = control.getX();
-      ctrly = control.getY();
+      double nx;
+      double ny;
+      double t;
+      double n;
+      double p1x = start.getX();
+      double p1y = start.getY();
+      double p2x = end.getX();
+      double p2y = end.getY();
+      double ctrlx = control.getX();
+      double ctrly = control.getY();
+      
+      int np = 100;
       auxiliarPoints = new IPoint3d[np + 1];
       for (int count = 0; count <= np; count++) {
         t = (double) count / np;
@@ -100,21 +100,22 @@ public class PreviewQuadCommand implements Command {
     }
   }
 
-  // ****************************************************************************
-
-  /** @return the angArc */
+  /** 
+   * Returns the angArc.
+   * @return the angArc
+   **/
   public double getAngleArc() {
     return angStart;
   }
 
-  // ****************************************************************************
-
-  /** @return the angStart */
+  /**
+   * Returns the angStart.
+   * @return the angStart
+   **/
   public double getAngleStart() {
     return angArc;
   }
-
-  // ****************************************************************************
+  
   /**
    * Sets the arc start point.
    * 
@@ -123,8 +124,6 @@ public class PreviewQuadCommand implements Command {
   public void setStartPoint(IPoint3d s) {
     this.start = s;
   }
-
-  // ****************************************************************************
 
   /**
    * Sets the control point.
@@ -135,8 +134,6 @@ public class PreviewQuadCommand implements Command {
     this.control = control;
   }
 
-  // ****************************************************************************
-
   /**
    * Sets the arc end point.
    * 
@@ -146,20 +143,16 @@ public class PreviewQuadCommand implements Command {
     this.end = end;
   }
 
-  // ****************************************************************************
   /**
    * Impossible to undo - not implemented.
    */
   public void undo() {
   }
 
-  // ****************************************************************************
-
   /**
    * Impossible to redo - not implemented.
    */
   public void redo() {
   }
-
-  // ****************************************************************************
+  
 }

@@ -47,12 +47,12 @@ public class InverseIteration extends EigenvalueSolver implements java.io.Serial
     IVector p = new IVector(this.getA().getNumRow());
     this.getA().lud(lu, p);
 
-    double dv1 = 0, dv2 = 1; // deviations
+    double dv1 = 0;
+    double dv2 = 1; // deviations
 
     IVector psl = new IVector(this.getA().getNumRow()); // Pseudo Static Load
     IVector phii = new IVector(this.getPhi().getNumRow()); // phi(i) vector
-    IVector phisa = new IVector(this.getA().getNumRow()); // phi(i) vector one
-                                                          // step ahead
+    IVector phisa = new IVector(this.getA().getNumRow()); // phi(i) vector one step ahead
 
     for (int i = 0; i < this.getPhi().getNumCol(); i++) {
       phii.set(this.getPhi().getColumn(i));
@@ -69,13 +69,12 @@ public class InverseIteration extends EigenvalueSolver implements java.io.Serial
           this.getSel().croutSolver(this.getA(), psl);
           phisa = this.getSel().getXVector();
 
-        } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate
-                                                // Gradients method
+        } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
           this.getSel().preconditionedConjugateGradientsSolver(this.getA(), psl);
           phisa = this.getSel().getXVector();
 
         } else if (this.getSolverType() == 4) { // Babuska Method
-          this.getSel().babuskaSolverWithPCCGDiag(this.getA(), psl);
+          this.getSel().babuskaSolverWithPccgDiag(this.getA(), psl);
           phisa = this.getSel().getXVector();
 
         } else {

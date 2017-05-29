@@ -39,9 +39,6 @@ import java.io.Serializable;
  */
 public class CentroidVisualizable implements Visualizable, Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   private Color color = new Color(0, 255, 0);
@@ -157,6 +154,7 @@ public class CentroidVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Return if is selectable.
    * @return the selectable
    */
   public boolean isSelectable() {

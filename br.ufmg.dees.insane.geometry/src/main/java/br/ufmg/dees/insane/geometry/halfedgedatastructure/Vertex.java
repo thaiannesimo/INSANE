@@ -42,7 +42,6 @@ import java.util.List;
  */
 public class Vertex implements Serializable {
 
-  /**   */
   private static final long serialVersionUID = 1L;
 
   private String id;
@@ -51,7 +50,7 @@ public class Vertex implements Serializable {
   private ArrayList<String> keys;
   private boolean isCtrlVertex = false;
   private boolean isNotMovable = false;
-  private ArrayList<String> facesID;
+  private ArrayList<String> facesId;
   private static final double TOLERANCE = 0.000000000001;
 
   /**
@@ -60,7 +59,7 @@ public class Vertex implements Serializable {
   public Vertex() {
     this.values = new HashMap<String, Object>();
     this.keys = new ArrayList<String>();
-    this.facesID = new ArrayList<String>();
+    this.facesId = new ArrayList<String>();
   }
 
   /**
@@ -192,6 +191,7 @@ public class Vertex implements Serializable {
   }
 
   /**
+   * Sets CtrlVertex.
    * @param isCtrlVertex the isCtrlVertex to set
    */
   public void setCtrlVertex(boolean isCtrlVertex) {
@@ -208,6 +208,7 @@ public class Vertex implements Serializable {
   }
 
   /**
+   * Sets NotMovable.
    * @param isNotMovable the isNotMovable to set
    */
   public void setNotMovable(boolean isNotMovable) {
@@ -215,21 +216,21 @@ public class Vertex implements Serializable {
   }
 
   /**
-   * Return the ArrayList<String>.
+   * Returns the ArrayList of String.
    * 
-   * @return the facesID the ArrayList<String>.
+   * @return the facesId the ArrayList of String.
    */
-  public ArrayList<String> getFacesID() {
-    return facesID;
+  public ArrayList<String> getFacesId() {
+    return facesId;
   }
 
   /**
-   * Set the ArrayList<String> to facesID.
+   * Set the ArrayList of String to facesID.
    * 
-   * @param facesID the facesID to set
+   * @param facesId the facesID to set
    */
-  public void setFacesID(ArrayList<String> facesID) {
-    this.facesID = facesID;
+  public void setFacesId(ArrayList<String> facesId) {
+    this.facesId = facesId;
   }
 
   /**
@@ -247,9 +248,6 @@ public class Vertex implements Serializable {
     Vertex verticeA = new Vertex();
     Vertex verticeB = new Vertex();
     Vertex verticeC = new Vertex();
-    double angle = 0.0;
-    double dx = 0.0;
-    double dy = 0.0;
 
     if (edgeF.getVStart().getId().equalsIgnoreCase(edgeI.getVStart().getId())) {
       verticeA = edgeI.getVEnd();
@@ -272,10 +270,10 @@ public class Vertex implements Serializable {
       verticeC = edgeF.getVStart();
     }
 
-    dx = (verticeB.getCoords().getX() - verticeA.getCoords().getX());
-    dy = (verticeB.getCoords().getY() - verticeA.getCoords().getY());
+    double dx = (verticeB.getCoords().getX() - verticeA.getCoords().getX());
+    double dy = (verticeB.getCoords().getY() - verticeA.getCoords().getY());
 
-    angle = Math.acos(dx / Math.sqrt(dx * dx + dy * dy));
+    double angle = Math.acos(dx / Math.sqrt(dx * dx + dy * dy));
 
     if (dy < 0) {
       angle = 2 * Math.PI - angle;
@@ -353,7 +351,10 @@ public class Vertex implements Serializable {
     double totalAngle = 0.0;
     double teta = 0.0;
     for (int i = 0; i < polygonal.size(); ++i) {
-      double x1, y1, x2, y2;
+      double x1;
+      double y1;
+      double x2;
+      double y2;
       if (i != (polygonal.size() - 1)) {
         x1 = polygonal.get(i).getCoords().getX() - this.getCoords().getX();
         y1 = polygonal.get(i).getCoords().getY() - this.getCoords().getY();

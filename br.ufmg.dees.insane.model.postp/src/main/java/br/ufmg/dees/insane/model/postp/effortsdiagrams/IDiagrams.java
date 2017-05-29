@@ -103,6 +103,7 @@ public class IDiagrams implements Serializable {
   }
 
   /**
+   * Returns the analysisModel.
    * @return the analysisModel
    */
   public String getAnalysisModel() {
@@ -110,6 +111,7 @@ public class IDiagrams implements Serializable {
   }
 
   /**
+   * Sets the analysisModel.
    * @param analysisModel the analysisModel to set
    */
   public void setAnalysisModel(String analysisModel) {
@@ -138,6 +140,7 @@ public class IDiagrams implements Serializable {
   }
 
   /**
+   * Sets the displacements labels.
    * @param displacementLabels displacements
    */
   public void setDisplacementLabels(StringPointValues displacementLabels) {
@@ -152,6 +155,7 @@ public class IDiagrams implements Serializable {
   }
 
   /**
+   * Sets the global displacements.
    * @param globalDisp displacements
    */
   public void setGlobalDisp(IVector globalDisp) {

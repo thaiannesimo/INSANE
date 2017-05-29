@@ -91,7 +91,6 @@ public class Triangulation {
     // int cont = 0;
     for (int i = 0; i < this.delaunay.getTris().size(); i++) {
       TriangleD t = this.delaunay.getTris().elementAt(i);
-      LinkedList<Vertex> vertices = new LinkedList<Vertex>();
       Vertex v1 = new Vertex(t.getEdge().getP1().getLabel(),
           new IPoint3d(t.getEdge().getP1().getX(), t.getEdge().getP1().getY(), t.getEdge().getP1().getZ()));
       v1.setValues(t.getEdge().getP1().getValues());
@@ -103,6 +102,7 @@ public class Triangulation {
           new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(),
               t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getNextE().getNextE().getP1().getZ()));
       v3.setValues(t.getEdge().getNextE().getNextE().getP1().getValues());
+      LinkedList<Vertex> vertices = new LinkedList<Vertex>();
       vertices.add(v1);
       vertices.add(v2);
       vertices.add(v3);
@@ -119,7 +119,7 @@ public class Triangulation {
    * @return The halfedge data structure.
    */
   public HalfEdgeDataStructure fillHalfEdge() {
-    HalfEdgeDataStructure hEDS = new HalfEdgeDataStructure();
+    HalfEdgeDataStructure hEds = new HalfEdgeDataStructure();
     LinkedList<Edge> outerEdges = new LinkedList<Edge>();
     int contEdge = 1;
     int contFace = 1;
@@ -171,13 +171,13 @@ public class Triangulation {
       }
 
       if (!alreadyExists1) {
-        hEDS.getVerticesList().add(v1);
+        hEds.getVerticesList().add(v1);
       }
       if (!alreadyExists2) {
-        hEDS.getVerticesList().add(v2);
+        hEds.getVerticesList().add(v2);
       }
       if (!alreadyExists3) {
-        hEDS.getVerticesList().add(v3);
+        hEds.getVerticesList().add(v3);
       }
 
       Edge newEdge1 = new Edge(v1, v2);
@@ -209,19 +209,19 @@ public class Triangulation {
       }
 
       if (!alreadyExists1) {
-        hEDS.getEdgesList().add(contEdge - 1, newEdge1);
+        hEds.getEdgesList().add(contEdge - 1, newEdge1);
         contEdge += 1;
         outerEdges.add(newEdge1);
       }
 
       if (!alreadyExists2) {
-        hEDS.getEdgesList().add(contEdge - 1, newEdge2);
+        hEds.getEdgesList().add(contEdge - 1, newEdge2);
         contEdge += 1;
         outerEdges.add(newEdge2);
       }
 
       if (!alreadyExists3) {
-        hEDS.getEdgesList().add(contEdge - 1, newEdge3);
+        hEds.getEdgesList().add(contEdge - 1, newEdge3);
         contEdge += 1;
         outerEdges.add(newEdge3);
       }
@@ -245,7 +245,7 @@ public class Triangulation {
       aux.add(newEdge3);
 
       LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-      heList = hEDS.getHalfEdgesToFace(aux);
+      heList = hEds.getHalfEdgesToFace(aux);
 
       Loop loopAux = new Loop("T" + contFace);
       loopAux.setHalfEdgeList(heList);
@@ -257,12 +257,12 @@ public class Triangulation {
       Face faceAux = new Face(("T" + contFace) + "", loopAux);
       loopAux.setFace(faceAux);
 
-      hEDS.addFace(faceAux);
+      hEds.addFace(faceAux);
       contFace++;
     }
-    this.setHalfEdge(hEDS);
-    hEDS.setId("DelaunayHalfEdgeModel");
-    return hEDS;
+    this.setHalfEdge(hEds);
+    hEds.setId("DelaunayHalfEdgeModel");
+    return hEds;
   }
 
   /**

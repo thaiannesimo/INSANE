@@ -23,11 +23,57 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.material.BilinearPlasticIsotropic;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteCarreira;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteEC2;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteIzzudin2002;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteNB1;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteSun1993;
+import br.ufmg.dees.insane.materialmedia.material.DamageableMaterial;
+import br.ufmg.dees.insane.materialmedia.material.DeBorstMaterial;
+import br.ufmg.dees.insane.materialmedia.material.DruckerPrager;
+import br.ufmg.dees.insane.materialmedia.material.ExponentialSoftening;
+import br.ufmg.dees.insane.materialmedia.material.FMBMBilinear;
+import br.ufmg.dees.insane.materialmedia.material.FMBMBilinearCarreira;
+import br.ufmg.dees.insane.materialmedia.material.FMBMBilinearIngraffea;
+import br.ufmg.dees.insane.materialmedia.material.FMBMCarreira;
+import br.ufmg.dees.insane.materialmedia.material.FMBMCarreiraBilinear;
+import br.ufmg.dees.insane.materialmedia.material.FMBMCarreiraIngraffea;
+import br.ufmg.dees.insane.materialmedia.material.FMBMShearMaterial;
+import br.ufmg.dees.insane.materialmedia.material.FMBMStandardTrilinear;
+import br.ufmg.dees.insane.materialmedia.material.FMBMTrilinear;
+import br.ufmg.dees.insane.materialmedia.material.IFIMaterial;
+import br.ufmg.dees.insane.materialmedia.material.JuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.JuMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.LemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.Leukart;
+import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
+import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
+import br.ufmg.dees.insane.materialmedia.material.LinearElasticOrthotropic;
+import br.ufmg.dees.insane.materialmedia.material.LinearPlasticIsotropic;
+import br.ufmg.dees.insane.materialmedia.material.MazarsDamage;
+import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.MazarsMaterial;
+import br.ufmg.dees.insane.materialmedia.material.MazarsMicropolarDamage;
+import br.ufmg.dees.insane.materialmedia.material.MazarsModifiedDamage;
+import br.ufmg.dees.insane.materialmedia.material.Ottosen;
+import br.ufmg.dees.insane.materialmedia.material.Ozbolt;
+import br.ufmg.dees.insane.materialmedia.material.PolarLinearElasticIsotropic;
+import br.ufmg.dees.insane.materialmedia.material.PolarMicroplaneDamage;
+import br.ufmg.dees.insane.materialmedia.material.PolarVonMises;
+import br.ufmg.dees.insane.materialmedia.material.PseudoRankineDamage;
+import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.SimoJuMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.StretchPolarLinearElasticIsotropic;
+import br.ufmg.dees.insane.materialmedia.material.StretchPolarMicroplaneDamage;
+import br.ufmg.dees.insane.materialmedia.material.ThermoForceMaterial;
+import br.ufmg.dees.insane.materialmedia.material.VonMises;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.documentation.Documentable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -40,7 +86,7 @@ import java.util.HashMap;
  * A class representing Material.
  * 
  * @author Marcos Fonseca, Jamile Fuina, Flavio Fonseca, Samuel Silva Penna
- * @since 04/05/2005, last modified 27/11/2015
+ * @since 04/05/2005, last modified 27/11/2016
  * 
  */
 public abstract class Material implements Serializable, Documentable {
@@ -251,11 +297,9 @@ public abstract class Material implements Serializable, Documentable {
   public double getShearModulus() {
     double shearModulus;
     try {
-      shearModulus = this.getMaterialValues(Material.ELASTICITY).doubleValue()
-          / (2.0 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue()));
+      shearModulus = this.getMaterialValues(Material.ELASTICITY).doubleValue() / (2.0 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue()));
     } catch (NullPointerException e) {
-      shearModulus = this.getMaterialValues(Material.E0).doubleValue()
-          / (2.0 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue()));
+      shearModulus = this.getMaterialValues(Material.E0).doubleValue() / (2.0 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue()));
     }
     return shearModulus;
   }
@@ -271,7 +315,8 @@ public abstract class Material implements Serializable, Documentable {
   public abstract boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am);
 
   /**
-   * Generates a list of the materials that combine with a given analysis model.
+   * Generates a list of the materials that combine with a given analysis
+   * model.
    * 
    * @param constModel The given Constitutive model
    * @param am am.
@@ -305,229 +350,27 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new ConcreteSun1993());
     imats.add(new Leukart());
     imats.add(new LeukartRammMaterial());
-    imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0)); // Parametros
-                                                                                   // default
-                                                                                   // do
-                                                                                   // aco:
-                                                                                   // E
-                                                                                   // =
-                                                                                   // 2.0e8
-                                                                                   // kN/m�;
-                                                                                   // G
-                                                                                   // =
-                                                                                   // 7.7e7
-                                                                                   // kN/m�;
-                                                                                   // ni
-                                                                                   // =
-                                                                                   // 0.3;
-                                                                                   // shearFactor
-                                                                                   // =
-                                                                                   // 1.0;
-                                                                                   // coef.
-                                                                                   // de
-                                                                                   // dilatacao
-                                                                                   // termica
-                                                                                   // =
-                                                                                   // 1.2e-5
-                                                                                   // 1/C�;
-                                                                                   // densidade
-                                                                                   // especifica
-                                                                                   // =
-                                                                                   // 7850.0
-                                                                                   // kg/m�
-    imats.add(new LinearElasticOrthotropic(2.0e8, 2.0e8, 2.0e8, 0.3, 0.3, 0.3, 7.7e7, 7.7e7, 7.7e7)); // double
-                                                                                                      // e1,
-                                                                                                      // double
-                                                                                                      // e2,
-                                                                                                      // double
-                                                                                                      // e3,
-                                                                                                      // double
-                                                                                                      // nu12,
-                                                                                                      // double
-                                                                                                      // nu13,
-                                                                                                      // double
-                                                                                                      // nu23,
-                                                                                                      // double
-                                                                                                      // g12,
-                                                                                                      // double
-                                                                                                      // g13,
-                                                                                                      // double
-                                                                                                      // g23
+    imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0)); // Parametros default do aco: E = 2.0e8 kN/m�; G = 7.7e7 kN/m�; ni = 0.3; shearFactor = 1.0; coef. de dilatacao termica = 1.2e-5 1/C�; densidade especifica = 7850.0 kg/m�
+    imats.add(new LinearElasticOrthotropic(2.0e8, 2.0e8, 2.0e8, 0.3, 0.3, 0.3, 7.7e7, 7.7e7, 7.7e7)); // double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12, double g13, double g23
     imats.add(new LinearPlasticIsotropic());
     imats.add(new Ozbolt());
     imats.add(new PolarLinearElasticIsotropic());
-    imats.add(new FMBMBilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05)); // double
-                                                                                       // e0,
-                                                                                       // double
-                                                                                       // ni,
-                                                                                       // double
-                                                                                       // e2,
-                                                                                       // double
-                                                                                       // fc,
-                                                                                       // double
-                                                                                       // ft,
-                                                                                       // double
-                                                                                       // lc,
-                                                                                       // double
-                                                                                       // gf,
-                                                                                       // double
-                                                                                       // bth
-    imats.add(new FMBMBilinearCarreira(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.00028, 0.05)); // double
-                                                                                         // e0,
-                                                                                         // double
-                                                                                         // ni,
-                                                                                         // double
-                                                                                         // e2,
-                                                                                         // double
-                                                                                         // fc,
-                                                                                         // double
-                                                                                         // ft,
-                                                                                         // double
-                                                                                         // et,
-                                                                                         // double
-                                                                                         // bth
-    imats.add(new FMBMBilinearIngraffea(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05)); // double
-                                                                                                // e0,
-                                                                                                // double
-                                                                                                // ni,
-                                                                                                // double
-                                                                                                // e2,
-                                                                                                // double
-                                                                                                // fc,
-                                                                                                // double
-                                                                                                // ft,
-                                                                                                // double
-                                                                                                // h,
-                                                                                                // double
-                                                                                                // gf,
-                                                                                                // double
-                                                                                                // bth
-    imats.add(new FMBMCarreira(20000.0, 0.2, 20.0, 0.002, 2.0, 0.00028, 0.05)); // double
-                                                                                // e0,
-                                                                                // double
-                                                                                // ni,
-                                                                                // double
-                                                                                // fc,
-                                                                                // double
-                                                                                // ec,
-                                                                                // double
-                                                                                // ft,
-                                                                                // double
-                                                                                // et,
-                                                                                // double
-                                                                                // bth
-    imats.add(new FMBMCarreiraBilinear(20000.0, 2000.0, 20.0, 0.002, 2.0, 0.2, 0.05, 0.00002, 0.05)); // double
-                                                                                                      // e0,
-                                                                                                      // double
-                                                                                                      // e2,
-                                                                                                      // double
-                                                                                                      // fc,
-                                                                                                      // double
-                                                                                                      // ec,
-                                                                                                      // double
-                                                                                                      // ft,
-                                                                                                      // double
-                                                                                                      // ni,
-                                                                                                      // double
-                                                                                                      // lc,
-                                                                                                      // double
-                                                                                                      // gf,
-                                                                                                      // double
-                                                                                                      // bth
-    imats.add(new FMBMCarreiraIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05)); // double
-                                                                                               // e0,
-                                                                                               // double
-                                                                                               // ni,
-                                                                                               // double
-                                                                                               // lc,
-                                                                                               // double
-                                                                                               // gf,
-                                                                                               // double
-                                                                                               // fc,
-                                                                                               // double
-                                                                                               // ft,
-                                                                                               // double
-                                                                                               // ec,
-                                                                                               // double
-                                                                                               // bth
-    imats.add(new FMBMShearMaterial(20000.0, 0.2, 8333.33, 1.0, 0.00002, 0.05, 0.05, 20.0, 2.0)); // double
-                                                                                                  // e0,
-                                                                                                  // double
-                                                                                                  // ni,
-                                                                                                  // double
-                                                                                                  // d0II,
-                                                                                                  // double
-                                                                                                  // tu,
-                                                                                                  // double
-                                                                                                  // gfs,
-                                                                                                  // double
-                                                                                                  // lc,
-                                                                                                  // double
-                                                                                                  // bth,
-                                                                                                  // double
-                                                                                                  // fc,
-                                                                                                  // double
-                                                                                                  // ft
-    imats.add(new FMBMStandardTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.5, 2.0, 0.05, 0.00002, 0.05)); // double
-                                                                                                          // e0,
-                                                                                                          // double
-                                                                                                          // ni,
-                                                                                                          // double
-                                                                                                          // e2,
-                                                                                                          // double
-                                                                                                          // fc,
-                                                                                                          // double
-                                                                                                          // ft,
-                                                                                                          // double
-                                                                                                          // alpha,
-                                                                                                          // double
-                                                                                                          // sp1,
-                                                                                                          // double
-                                                                                                          // lc,
-                                                                                                          // double
-                                                                                                          // gf,
-                                                                                                          // double
-                                                                                                          // bth
-    imats.add(new FMBMTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 1.0, 0.001, 3.57, 0.05)); // double
-                                                                                           // e0,
-                                                                                           // double
-                                                                                           // ni,
-                                                                                           // double
-                                                                                           // e2,
-                                                                                           // double
-                                                                                           // fc,
-                                                                                           // double
-                                                                                           // ft,
-                                                                                           // double
-                                                                                           // ftr1,
-                                                                                           // double
-                                                                                           // ftr3,
-                                                                                           // double
-                                                                                           // lcs,
-                                                                                           // double
-                                                                                           // bth
-    imats.add(new MazarsDamage(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007)); // double
-                                                                                      // e0,
-                                                                                      // double
-                                                                                      // ni,
-                                                                                      // double
-                                                                                      // aT,
-                                                                                      // double
-                                                                                      // aC,
-                                                                                      // double
-                                                                                      // bT,
-                                                                                      // double
-                                                                                      // bC,
-                                                                                      // double
-                                                                                      // ko
+    imats.add(new FMBMBilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05)); // double e0, double ni, double e2, double fc, double ft, double lc, double gf, double bth
+    imats.add(new FMBMBilinearCarreira(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.00028, 0.05)); // double e0, double ni, double e2, double fc, double ft, double et, double bth
+    imats.add(new FMBMBilinearIngraffea(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05)); // double e0, double ni, double e2, double fc, double ft, double h, double gf, double bth
+    imats.add(new FMBMCarreira(20000.0, 0.2, 20.0, 0.002, 2.0, 0.00028, 0.05)); // double e0, double ni, double fc, double ec, double ft, double et, double bth
+    imats.add(new FMBMCarreiraBilinear(20000.0, 2000.0, 20.0, 0.002, 2.0, 0.2, 0.05, 0.00002, 0.05)); // double e0, double e2, double fc, double ec, double ft, double ni, double lc, double gf, double bth
+    imats.add(new FMBMCarreiraIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05)); // double e0, double ni, double lc, double gf, double fc, double ft, double ec, double bth
+    imats.add(new FMBMShearMaterial(20000.0, 0.2, 8333.33, 1.0, 0.00002, 0.05, 0.05, 20.0, 2.0)); // double e0, double ni, double d0II, double tu, double gfs, double lc, double bth, double fc, double ft
+    imats.add(new FMBMStandardTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.5, 2.0, 0.05, 0.00002, 0.05)); // double e0, double ni, double e2, double fc, double ft, double alpha, double sp1, double lc, double gf, double bth
+    imats.add(new FMBMTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 1.0, 0.001, 3.57, 0.05)); // double e0, double ni, double e2, double fc, double ft, double ftr1, double ftr3, double lcs, double bth
+    imats.add(new MazarsDamage(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007)); // double e0, double ni, double aT, double aC, double bT, double bC, double ko
     imats.add(new MazarsMicropolarDamage());
     imats.add(new MazarsMicropolarMaterial());
-    imats.add(new DeBorstMaterial(20000.0, 0.2, 0.05)); // double e0, double ni,
-                                                        // double bth
-    imats.add(new DeVreeMaterial(20000.0, 0.2, 10.0)); // double e0, double ni,
-                                                       // double kr
-    imats.add(new LemaitreChabocheMaterial(20000.0, 0.2)); // double e0, double
-                                                           // ni
+    imats.add(new DeBorstMaterial(20000.0, 0.2, 0.05)); // double e0, double ni, double bth
+    imats.add(new OrthotropicDamageMicropolarMaterial());
+    imats.add(new DeVreeMaterial(20000.0, 0.2, 10.0)); // double e0, double ni, double kr
+    imats.add(new LemaitreChabocheMaterial(20000.0, 0.2)); // double e0, double ni
     imats.add(new LemaitreChabocheMicropolarMaterial());
     imats.add(new MazarsLemaitreMaterial(20000.0, 0.2)); // double e0, double ni
     imats.add(new MazarsLemaitreMicropolarMaterial());
@@ -537,139 +380,19 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new IFIMaterial(20000.0, 0.2)); // double e0, double ni
     imats.add(new JuMaterial(20000.0, 0.2)); // double e0, double ni
     imats.add(new JuMicropolarMaterial());
-    imats.add(new MazarsMaterial(20000.0, 0.2, 0.00007)); // double e0, double
-                                                          // ni, double ko
-    imats.add(new LemaitreMaterial(20000.0, -2000.0, 0.2, 2.0, 0.00000025, 1.0)); // double
-                                                                                  // elast,
-                                                                                  // double
-                                                                                  // hardening,
-                                                                                  // double
-                                                                                  // ni,
-                                                                                  // double
-                                                                                  // fy,
-                                                                                  // double
-                                                                                  // r,
-                                                                                  // double
-                                                                                  // s
-    imats.add(new VonMises(20000.0, -2000.0, 0.2, 2.0)); // double elast, double
-                                                         // hardening, double
-                                                         // ni, double fy
-    imats.add(new VonMises(20000.0, -2000.0, 200.0, 0.2, 2.0)); // double elast,
-                                                                // double
-                                                                // hardening,
-                                                                // double
-                                                                // kinematichardening,
-                                                                // double ni,
-                                                                // double fy
-    imats.add(new DruckerPrager(20000.0, -2000.0, 0.2, 2.0, 0.54, 0.54, 1)); // double
-                                                                             // elast,
-                                                                             // double
-                                                                             // hardening,
-                                                                             // double
-                                                                             // ni,
-                                                                             // double
-                                                                             // fy,
-                                                                             // double
-                                                                             // frictional,
-                                                                             // double
-                                                                             // dilatancy
-    imats.add(new PolarVonMises(20000.0, -2000.0, 0.2, 2.0, 2000.0, 0.1, 1.25, 0.1)); // double
-                                                                                      // elast,
-                                                                                      // double
-                                                                                      // hardening,
-                                                                                      // double
-                                                                                      // ni,
-                                                                                      // double
-                                                                                      // fy,
-                                                                                      // double
-                                                                                      // alpha,
-                                                                                      // double
-                                                                                      // eta,
-                                                                                      // double
-                                                                                      // lf,
-                                                                                      // double
-                                                                                      // lt
+    imats.add(new MazarsMaterial(20000.0, 0.2, 0.00007)); // double e0, double ni, double ko
+    imats.add(new LemaitreMaterial(20000.0, -2000.0, 0.2, 2.0, 0.00000025, 1.0)); // double elast, double hardening, double ni, double fy, double r, double s
+    imats.add(new VonMises(20000.0, -2000.0, 0.2, 2.0)); // double elast, double hardening, double ni, double fy
+    imats.add(new VonMises(20000.0, -2000.0, 200.0, 0.2, 2.0)); // double elast, double hardening, double kinematichardening, double ni, double fy
+    imats.add(new DruckerPrager(20000.0, -2000.0, 0.2, 2.0, 0.54, 0.54, 1)); // double elast, double hardening, double ni, double fy, double frictional, double dilatancy
+    imats.add(new PolarVonMises(20000.0, -2000.0, 0.2, 2.0, 2000.0, 0.1, 1.25, 0.1)); // double elast, double hardening, double ni, double fy, double alpha, double eta, double lf, double lt
     imats.add(new ThermoForceMaterial(20000.0, 0.2)); // double e0, double ni
-    imats.add(new PseudoRankineDamage(20000.0, 0.2, 2.0, 0.05, 5.0, 0.00002)); // double
-                                                                               // e0,
-                                                                               // double
-                                                                               // ni,
-                                                                               // double
-                                                                               // ft,
-                                                                               // double
-                                                                               // bth,
-                                                                               // double
-                                                                               // b,
-                                                                               // double
-                                                                               // gf
-    imats.add(new BidissipativeMaterial(20000.0, 0.2, 3.6, 2.0, 0.1, 5.0, 0.75, 36.0, 20.0, 0.3, // double
-                                                                                                 // e0,
-                                                                                                 // double
-                                                                                                 // ni,
-                                                                                                 // double
-                                                                                                 // ft0,
-                                                                                                 // double
-                                                                                                 // fte,
-                                                                                                 // double
-                                                                                                 // dt0,
-                                                                                                 // double
-                                                                                                 // ct,
-                                                                                                 // double
-                                                                                                 // btht,
-                                                                                                 // double
-                                                                                                 // fc0,
-                                                                                                 // double
-                                                                                                 // fce,
-                                                                                                 // double
-                                                                                                 // dc0,
-                                                                                                 // double
-                                                                                                 // cc,
-                                                                                                 // double
-                                                                                                 // bthc,
-                                                                                                 // double
-                                                                                                 // a1,
-                                                                                                 // double
-                                                                                                 // p1,
-                                                                                                 // double
-                                                                                                 // a,
-                                                                                                 // double
-                                                                                                 // p,
-                                                                                                 // double
-                                                                                                 // b,
-                                                                                                 // double
-                                                                                                 // q,
-                                                                                                 // double
-                                                                                                 // a2,
-                                                                                                 // double
-                                                                                                 // p2,
-                                                                                                 // double
-                                                                                                 // at,
-                                                                                                 // double
-                                                                                                 // bt,
-                                                                                                 // double
-                                                                                                 // ac,
-                                                                                                 // double
-                                                                                                 // bc,
-                                                                                                 // double
-                                                                                                 // kt,
-                                                                                                 // double
-                                                                                                 // kc,
-                                                                                                 // double
-                                                                                                 // alpha
+    imats.add(new PseudoRankineDamage(20000.0, 0.2, 2.0, 0.05, 5.0, 0.00002)); // double e0, double ni, double ft, double bth, double b, double gf                                                          
+    imats.add(new BidissipativeMaterial(20000.0, 0.2, 3.6, 2.0, 0.1, 5.0, 0.75, 36.0, 20.0, 0.3, // double e0, double ni, double ft0, double fte, double dt0, double ct, double btht, double fc0, double fce, double dc0, double cc, double bthc, double a1, double p1, double a, double p, double b, double q, double a2, double p2, double at, double bt, double ac, double bc, double kt, double kc, double alpha
         5.0, 0.75, 0.00007, 1.85, 0.0005, 0.75, 5.043, 2.0, 0.002, 2.25, 0.3333, 3.5, 0.0025, 3.0, 9.1, 370.0, 0.3));
     imats.add(new VolumetricMaterial(20000.0, 0.2)); // double e0, double ni
-    imats.add(new VolumetricDeviatoricMaterial(20000.0, 0.2)); // double e0,
-                                                               // double ni
-    imats.add(new ConcreteCohesiveCrack(20000.0, 0.2, 0.00002, 2.0, 416.67)); // double
-                                                                              // elast,
-                                                                              // double
-                                                                              // ni,
-                                                                              // double
-                                                                              // gf,
-                                                                              // double
-                                                                              // ft,
-                                                                              // double
-                                                                              // dint
+    imats.add(new VolumetricDeviatoricMaterial(20000.0, 0.2)); // double e0, double ni
+    imats.add(new ConcreteCohesiveCrack(20000.0, 0.2, 0.00002, 2.0, 416.67)); // double elast, double ni, double gf, double ft, double dint
     return imats;
   }
 
@@ -694,7 +417,7 @@ public abstract class Material implements Serializable, Documentable {
     return dmats;
   }
 
-  @Override
+  /** {@inheritDoc} */
   public HashMap<String, String> getDocument() {
     return null;
   }
@@ -823,6 +546,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (DeBorstMaterial.class.getSimpleName().equals(mat)) {
       material = new DeBorstMaterial();
+    }
+    if (OrthotropicDamageMicropolarMaterial.class.getSimpleName().equals(mat)){
+      material = new OrthotropicDamageMicropolarMaterial();
     }
     if (SimoJuMaterial.class.getSimpleName().equals(mat)) {
       material = new SimoJuMaterial();
@@ -1009,6 +735,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof DeBorstMaterial) {
       return DeBorstMaterial.class.getSimpleName();
     }
+    if (mat instanceof OrthotropicDamageMicropolarMaterial) {
+      return OrthotropicDamageMicropolarMaterial.class.getSimpleName();
+    }
     if (mat instanceof SimoJuMaterial) {
       return SimoJuMaterial.class.getSimpleName();
     }
@@ -1079,7 +808,7 @@ public abstract class Material implements Serializable, Documentable {
    * Return if the material requires damage law.
    * 
    * @param mat The material to which it is determined whether damage law is
-   *          required.
+   *            required.
    * 
    * @return If damage law is required
    */
@@ -1198,6 +927,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof DeBorstMaterial) {
       return true;
     }
+    if (mat instanceof OrthotropicDamageMicropolarMaterial) {
+      return true;
+    }
     if (mat instanceof SimoJuMaterial) {
       return true;
     }
@@ -1217,9 +949,6 @@ public abstract class Material implements Serializable, Documentable {
       return true;
     }
     if (mat instanceof MazarsMaterial) {
-      return true;
-    }
-    if (mat instanceof MazarsMicropolarMaterial) {
       return true;
     }
     if (mat instanceof MazarsLemaitreMaterial) {
@@ -1263,7 +992,6 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Return the DamageLaw.
-   * 
    * @return the damageLaw the DamageLaw.
    */
   public InelasticLaw getDamageLaw() {
@@ -1272,16 +1000,15 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Set the DamageLaw to damageLaw.
-   * 
    * @param damageLaw the damageLaw to set
    */
   public void setDamageLaw(InelasticLaw damageLaw) {
     throw new UnsupportedOperationException("Operation not supported");
   }
-
+  
   /**
-   * Return the bulk modulus of this material according to the analysis model.
-   * 
+   * Return the bulk modulus of this material according to 
+   * the analysis model.
    * @param am The analysis model
    * @return the bulk modulus
    */
@@ -1291,4 +1018,3 @@ public abstract class Material implements Serializable, Documentable {
     return am.getBulkModulus(elasticity, poisson);
   }
 }
-

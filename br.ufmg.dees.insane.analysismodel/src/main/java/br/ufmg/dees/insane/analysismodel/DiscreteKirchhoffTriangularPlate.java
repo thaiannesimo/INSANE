@@ -196,7 +196,7 @@ public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements 
     cNmod.setElement(5, 0, (cN.getElement(2, 0) + cN.getElement(0, 0)) / 2.0);
     cNmod.setElement(5, 1, (cN.getElement(2, 1) + cN.getElement(0, 1)) / 2.0);
     jacobian.mul(dl, cNmod);
-    double detJ = jacobian.determinantLU();
+    double detJ = jacobian.determinantLu();
     return detJ;
   }
 

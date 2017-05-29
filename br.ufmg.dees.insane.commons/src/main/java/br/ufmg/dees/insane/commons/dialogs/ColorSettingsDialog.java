@@ -64,7 +64,7 @@ public class ColorSettingsDialog extends JDialog {
   private JLabel labelColorCtrlPts;
   private JLabel labelColorEdges;
   private JLabel labelColorFaces;
-  private JLabel labelColorFacesID;
+  private JLabel labelColorFacesId;
   private JLabel labelColorDrawingArea;
   private JLabel labelColorGrid;
   private JLabel labelColorSelectionsV;
@@ -76,7 +76,7 @@ public class ColorSettingsDialog extends JDialog {
   private JButton btnColorCtrlPts;
   private JButton btnColorEdges;
   private JButton btnColorFaces;
-  private JButton btnColorFacesID;
+  private JButton btnColorFacesId;
   private JButton btnColorDrawingArea;
   private JButton btnColorGrid;
   private JButton btnColorSelectionsV;
@@ -165,11 +165,11 @@ public class ColorSettingsDialog extends JDialog {
     labelColorFaces.setBounds(10, 110, 120, 25);
 
     // faces' ids
-    labelColorFacesID = new JLabel();
-    labelColorFacesID.setText(bundle.getString("dlgCSFID"));
-    labelColorFacesID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panel.add(labelColorFacesID);
-    labelColorFacesID.setBounds(10, 140, 120, 25);
+    labelColorFacesId = new JLabel();
+    labelColorFacesId.setText(bundle.getString("dlgCSFId"));
+    labelColorFacesId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(labelColorFacesId);
+    labelColorFacesId.setBounds(10, 140, 120, 25);
 
     // drawing area
     labelColorDrawingArea = new JLabel();
@@ -264,19 +264,19 @@ public class ColorSettingsDialog extends JDialog {
     });
     panel.add(btnColorFaces);
 
-    // faces' IDs
-    btnColorFacesID = new JButton();
-    btnColorFacesID.setBackground(state.getFaceVisualizable().getLabelColor());
-    btnColorFacesID.setBounds(130, 140, 100, 25);
-    btnColorFacesID.addActionListener(new ActionListener() {
+    // faces' Ids
+    btnColorFacesId = new JButton();
+    btnColorFacesId.setBackground(state.getFaceVisualizable().getLabelColor());
+    btnColorFacesId.setBounds(130, 140, 100, 25);
+    btnColorFacesId.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
-        btnColorFacesID.setBackground(JColorChooser.showDialog(intFrame, "", btnColorFacesID.getBackground()));
-        state.getFaceVisualizable().setLabelColor(btnColorFacesID.getBackground());
+        btnColorFacesId.setBackground(JColorChooser.showDialog(intFrame, "", btnColorFacesId.getBackground()));
+        state.getFaceVisualizable().setLabelColor(btnColorFacesId.getBackground());
         ((IView) intFrame.getView()).getDrawingArea().recompose();
         setVisible(true);
       }
     });
-    panel.add(btnColorFacesID);
+    panel.add(btnColorFacesId);
 
     // drawing area
     btnColorDrawingArea = new JButton();
@@ -530,4 +530,5 @@ public class ColorSettingsDialog extends JDialog {
     });
     panel.add(btnColorSelectionsE);
   }
+  
 }

@@ -198,6 +198,7 @@ public class Face implements Serializable {
   }
 
   /**
+   * Returns the internalVertices.
    * @return the internalVertices
    */
   public LinkedList<Vertex> getInternalVertices() {

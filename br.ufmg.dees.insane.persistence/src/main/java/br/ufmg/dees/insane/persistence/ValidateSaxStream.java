@@ -26,9 +26,6 @@
 
 package br.ufmg.dees.insane.persistence;
 
-import org.xml.sax.SAXException;
-import org.xml.sax.XMLReader;
-
 import java.io.File;
 import java.io.IOException;
 
@@ -39,11 +36,12 @@ import javax.xml.validation.SchemaFactory;
 import javax.xml.validation.Validator;
 import javax.xml.validation.ValidatorHandler;
 
+import org.xml.sax.SAXException;
+import org.xml.sax.XMLReader;
+
 /**
  * This class Validates a XML file against The insane.xsd XML Schema.
- * 
- * @author Luciana Camara, adapted from
- *         http://java.sun.com/developer/EJTechTips/2005/tt1025.html
+ * @author Luciana Camara, adapted from http://java.sun.com/developer/EJTechTips/2005/tt1025.html
  * @since May 26, 2007
  */
 public class ValidateSaxStream {
@@ -52,7 +50,6 @@ public class ValidateSaxStream {
 
   /**
    * Passes the schema against which the SAX Stream needs to be validated.
-   * 
    * @param schema the schema
    * @throws SAXException A SAXException can be thrown
    */
@@ -64,6 +61,7 @@ public class ValidateSaxStream {
   }
 
   /**
+   * Validates Xml.
    * @param filename the command line arguments
    * @return a message
    */
@@ -71,7 +69,7 @@ public class ValidateSaxStream {
     try {
       String s = "insane.xsd";
       ValidateSaxStream vss = new ValidateSaxStream(s);
-      vss.validateSAXStream(vss.getSAXReader(), filename);
+      vss.validateSaxStream(vss.getSaxReader(), filename);
       return "The Validation of " + filename + " is ok!";
     } catch (Exception ex) {
       return "Not validated! \n" + ex.getLocalizedMessage();
@@ -79,14 +77,15 @@ public class ValidateSaxStream {
   }
 
   /**
+   * Validate Xml Heds.
    * @param filename the command line arguments
    * @return a message
    */
-  public static String validateXmlHEDS(String filename) {
+  public static String validateXmlHeds(String filename) {
     try {
       String s = "insaneHEDS.xsd";
       ValidateSaxStream vss = new ValidateSaxStream(s);
-      vss.validateSAXStream(vss.getSAXReader(), filename);
+      vss.validateSaxStream(vss.getSaxReader(), filename);
       return "The Validation of " + filename + " is ok!";
     } catch (Exception ex) {
       return "Not validated! \n" + ex.getLocalizedMessage();
@@ -94,15 +93,14 @@ public class ValidateSaxStream {
   }
 
   /**
-   * Validates SAXStream against the given schema. This function makes use of
-   * <code>ValidatorHandler</code> to validate SAX events.
-   * 
+   * Validates SAXStream against the given schema. This function makes use of <code>ValidatorHandler</code> to validate
+   * SAX events.
    * @param reader SAXDriver
    * @param xml path to XML file
    * @throws SAXException SAXException
    * @throws IOException IOException
    */
-  public void validateSAXStream(XMLReader reader, String xml) throws SAXException, IOException {
+  public void validateSaxStream(XMLReader reader, String xml) throws SAXException, IOException {
     ValidatorHandler vh = getValidatorHandler();
     // key is to set "ValidatorHandler" as ContentHandler for the
     // SAXDriver so that SAX event can be validated by this "ValidatorHandler"
@@ -112,7 +110,6 @@ public class ValidateSaxStream {
 
   /**
    * Returns new ValidatorHandler instance.
-   * 
    * @return ValidatorHandler New ValidatorHandler instance.
    * @throws SAXException SAXException
    * @throws IOException IOException
@@ -130,7 +127,6 @@ public class ValidateSaxStream {
 
   /**
    * Returns new Validator instance.
-   * 
    * @return Validator new Validator instance.
    */
   public Validator getValidator() {
@@ -141,12 +137,11 @@ public class ValidateSaxStream {
 
   /**
    * Returns SAX reader.
-   * 
    * @return SAX reader
    * @throws ParserConfigurationException ParserConfigurationException
    * @throws SAXException SAXException
    */
-  protected XMLReader getSAXReader() throws ParserConfigurationException, SAXException {
+  protected XMLReader getSaxReader() throws ParserConfigurationException, SAXException {
     // create SAXReader
     SAXParserFactory spf = SAXParserFactory.newInstance();
     spf.setNamespaceAware(true);
@@ -155,9 +150,7 @@ public class ValidateSaxStream {
 
   /**
    * MyErrorHandler.
-   * 
    * @author Luciana Camara
-   *
    */
   public class MyErrorHandler implements org.xml.sax.ErrorHandler {
 
@@ -168,27 +161,27 @@ public class ValidateSaxStream {
     }
 
     /**
-     * @param sAXParseException sAXParseException
+     * @param saxParseException sAXParseException
      * @throws org.xml.sax.SAXException org.xml.sax.SAXException
      */
-    public void error(org.xml.sax.SAXParseException sAXParseException) throws org.xml.sax.SAXException {
-      throw new org.xml.sax.SAXException("ERROR: " + sAXParseException.toString());
+    public void error(org.xml.sax.SAXParseException saxParseException) throws org.xml.sax.SAXException {
+      throw new org.xml.sax.SAXException("ERROR: " + saxParseException.toString());
     }
 
     /**
-     * @param sAXParseException sAXParseException
+     * @param saxParseException sAXParseException
      * @throws org.xml.sax.SAXException org.xml.sax.SAXException
      */
-    public void fatalError(org.xml.sax.SAXParseException sAXParseException) throws org.xml.sax.SAXException {
-      throw new org.xml.sax.SAXException("FATAL ERROR: " + sAXParseException.toString());
+    public void fatalError(org.xml.sax.SAXParseException saxParseException) throws org.xml.sax.SAXException {
+      throw new org.xml.sax.SAXException("FATAL ERROR: " + saxParseException.toString());
     }
 
     /**
-     * @param sAXParseException sAXParseException
+     * @param saxParseException sAXParseException
      * @throws org.xml.sax.SAXException org.xml.sax.SAXException
      */
-    public void warning(org.xml.sax.SAXParseException sAXParseException) throws org.xml.sax.SAXException {
-      throw new org.xml.sax.SAXException("WARNING: " + sAXParseException.toString());
+    public void warning(org.xml.sax.SAXParseException saxParseException) throws org.xml.sax.SAXException {
+      throw new org.xml.sax.SAXException("WARNING: " + saxParseException.toString());
     }
 
   }

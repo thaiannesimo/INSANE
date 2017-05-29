@@ -1,5 +1,5 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
+* INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -40,8 +40,7 @@ import java.util.LinkedList;
 /**
  * A class to represent the mesh the local coordinate system for triangles.
  * 
- * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz
- *         da Silva Pitangueira.
+ * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira.
  * @since March, 2014.
  */
 public class IsoParametricMeshConstructor {
@@ -61,6 +60,7 @@ public class IsoParametricMeshConstructor {
   }
 
   /**
+   * Returns dataStructure.
    * @return dataStructure
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -68,6 +68,7 @@ public class IsoParametricMeshConstructor {
   }
 
   /**
+   * Sets dataStructure.
    * @param dataStructure The dataStructure to be set.
    */
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
@@ -75,6 +76,7 @@ public class IsoParametricMeshConstructor {
   }
 
   /**
+   * Returns outerEdges.
    * @return outerEdges
    */
   public LinkedList<Edge> getOuterEdges() {
@@ -82,6 +84,7 @@ public class IsoParametricMeshConstructor {
   }
 
   /**
+   * Sets outerEdges.
    * @param outerEdges The outerEdges to be set.
    */
   public void setOuterEdges(LinkedList<Edge> outerEdges) {
@@ -103,6 +106,7 @@ public class IsoParametricMeshConstructor {
       if ((initial.getFacesList().get(i).getLoopList().size() == 1)
           && ((initial.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().size() == 3)
               || (initial.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().size() == 4))) {
+        //does nothing
       } else {
         ok = false;
       }
@@ -129,8 +133,6 @@ public class IsoParametricMeshConstructor {
 
         if (face.getLoopList().getFirst().getHalfEdgeList().size() == 4) {
 
-          Quadrilateral constructor = new Quadrilateral(this);
-
           ArrayList<Edge> edgeList = new ArrayList<Edge>();
 
           for (int j = 0; j < 4; j++) {
@@ -148,6 +150,7 @@ public class IsoParametricMeshConstructor {
           int h = Divisions.getNumberOfDivisions(faceAux.getLoopList().getFirst().getHalfEdgeList().get(0).getEdge());
           int v = Divisions.getNumberOfDivisions(faceAux.getLoopList().getFirst().getHalfEdgeList().get(1).getEdge());
 
+          Quadrilateral constructor = new Quadrilateral(this);
           constructor.generateQuadrilateralMesh(faceAux, h, v);
 
           this.setDataStructure(constructor.getDataStructure());

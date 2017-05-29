@@ -40,6 +40,7 @@ import java.awt.Shape;
 import java.util.ArrayList;
 
 /**
+ * ConeDraw class.
  * @author Debora Cordeiro
  * @since 2010
  */
@@ -84,10 +85,6 @@ public class ConeDraw extends Draw {
 
       list.add(p);
 
-      // System.out.println("p:" + " x: " + list.get(list.size() - 1).getX() + "
-      // y : " +
-      // list.get(list.size() - 1).getY() + " z : " + list.get(list.size() -
-      // 1).getZ());
     }
 
     gl.glEnable(GL2.GL_LIGHT0); // Enable Default Light
@@ -156,6 +153,7 @@ public class ConeDraw extends Draw {
   }
 
   /**
+   * Returns the ray.
    * @return the ray
    */
   public double getRay() {
@@ -163,6 +161,7 @@ public class ConeDraw extends Draw {
   }
 
   /**
+   * Sets the ray.
    * @param ray the ray to set
    */
   public void setRay(double ray) {
@@ -170,6 +169,7 @@ public class ConeDraw extends Draw {
   }
 
   /**
+   * Returns the height.
    * @return the height
    */
   public double getHeight() {
@@ -177,6 +177,7 @@ public class ConeDraw extends Draw {
   }
 
   /**
+   * Sets the height.
    * @param height the height to set
    */
   public void setHeight(double height) {
@@ -184,6 +185,7 @@ public class ConeDraw extends Draw {
   }
 
   /**
+   * Returns the precision.
    * @return the precision
    */
   public int getPrecision() {
@@ -191,6 +193,7 @@ public class ConeDraw extends Draw {
   }
 
   /**
+   * Sets the precision.
    * @param precision the precision to set
    */
   public void setPrecision(int precision) {
@@ -198,6 +201,7 @@ public class ConeDraw extends Draw {
   }
 
   /**
+   * Returns the vo.
    * @return the vo
    */
   public IPoint3d getVo() {
@@ -205,6 +209,7 @@ public class ConeDraw extends Draw {
   }
 
   /**
+   * Sets the vo.
    * @param vo the vo to set
    */
   public void setVo(IPoint3d vo) {
@@ -213,15 +218,10 @@ public class ConeDraw extends Draw {
 
   /**
    * Transforms a point from global to local coordinate system.
-   * 
    * @param point A point in global coordinate system
    * @return The point in global coordinate system.
    */
   public IPoint3d rotate(IPoint3d point) {
-
-    // System.out.println("p:" + " x: " + point.getX() + " y : " + point.getY()
-    // + " z : " +
-    // point.getZ());
 
     IPoint3d p = new IPoint3d(point.getX(), point.getY(), point.getZ());
     IVector pVector = p.toVector();
@@ -235,7 +235,6 @@ public class ConeDraw extends Draw {
 
   /**
    * Translates.
-   * 
    * @param p p
    * @return translated point
    */
@@ -246,7 +245,6 @@ public class ConeDraw extends Draw {
 
   /**
    * Translates back.
-   * 
    * @param p p
    * @return back translated point
    */
@@ -256,6 +254,7 @@ public class ConeDraw extends Draw {
   }
 
   /**
+   * Return the m matrix.
    * @return the m
    */
   public IMatrix getM() {
@@ -263,6 +262,7 @@ public class ConeDraw extends Draw {
   }
 
   /**
+   * Sets the m matrix.
    * @param m the m to set
    */
   public void setM(IMatrix m) {

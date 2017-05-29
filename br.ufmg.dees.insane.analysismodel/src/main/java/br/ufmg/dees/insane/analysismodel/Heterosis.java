@@ -180,7 +180,7 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(2, 2);
     jacobian.mul(this.getDL(dl), this.getCN(cN));
-    double detJ = jacobian.determinantLU();
+    double detJ = jacobian.determinantLu();
     return (detJ);
   }
 

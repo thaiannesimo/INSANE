@@ -71,7 +71,7 @@ public abstract class BemPlane extends BemAnalysisModel {
       case 2:
 
         jacobian = dl.mul2(cN);
-        double detJ = jacobian.determinantLU();
+        double detJ = jacobian.determinantLu();
         return detJ;
 
       default:

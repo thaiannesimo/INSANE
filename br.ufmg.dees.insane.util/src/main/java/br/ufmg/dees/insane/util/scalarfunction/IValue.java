@@ -32,8 +32,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
+ * The IValue class.
  * @author Samuel Silva Penna
- *
  */
 public class IValue implements Serializable {
 
@@ -65,6 +65,7 @@ public class IValue implements Serializable {
   }
 
   /**
+   * Returns the label.
    * @return the label
    */
   public String getLabel() {
@@ -72,14 +73,15 @@ public class IValue implements Serializable {
   }
 
   /**
-   * @param label
-   *          the label to set
+   * Sets the label.
+   * @param label the label to set
    */
   public void setLabel(String label) {
     this.label = label;
   }
 
   /**
+   * Returns the points.
    * @return the points
    */
   public ArrayList<IPoint3d> getPoints() {
@@ -87,14 +89,15 @@ public class IValue implements Serializable {
   }
 
   /**
-   * @param points
-   *          the points to set
+   * Sets the points.
+   * @param points the points to set
    */
   public void setPoints(ArrayList<IPoint3d> points) {
     this.points = points;
   }
 
   /**
+   * Returns the values.
    * @return the values
    */
   public ArrayList<Double> getValues() {
@@ -102,16 +105,16 @@ public class IValue implements Serializable {
   }
 
   /**
-   * @param values
-   *          the values to set
+   * Sets the values.
+   * @param values the values to set
    */
   public void setValues(ArrayList<Double> values) {
     this.values = values;
   }
 
   /**
+   * The PontualValue class.
    * @author Samuel Silva Penna
-   *
    */
   public static class PontualValue extends IValue implements Serializable {
 

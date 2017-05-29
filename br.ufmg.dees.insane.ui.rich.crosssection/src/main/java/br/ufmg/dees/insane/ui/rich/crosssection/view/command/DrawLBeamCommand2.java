@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.ui.rich.crosssection.view.dialog.DrawLBeamDialog2;
  * This class is an implementation of the interface Command. It's unabled to
  * undo or redo.
  * 
- * @author Carlos Henrique Bel??m Vilela & Debora Coelho cordeiro ; Edited:
+ * @author Carlos Henrique Belém Vilela & Debora Coelho cordeiro ; Edited:
  *         Procopio, Carlos & Amorim, Maria & Sales, Gabriel (02/07/2015).
  * @since 2008
  */
@@ -44,8 +44,7 @@ public class DrawLBeamCommand2 implements Command {
   private InternalInterfaceDegeneration parent;
 
   /**
-   * the {@link Constructor#}.
-   * 
+   * Constructor.   * 
    * @param parent the internal interface
    */
   public DrawLBeamCommand2(InternalInterfaceDegeneration parent) {
@@ -53,9 +52,7 @@ public class DrawLBeamCommand2 implements Command {
 
   }
 
-  /**
-   * 
-   */
+  @Override
   public void execute() {
     ((IView) parent.getView()).getDrawingArea().removeAllCommands();
 

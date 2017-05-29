@@ -76,7 +76,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 
   private static final long serialVersionUID = 1L;
 
-  private JButton btnOK;
+  private JButton btnOk;
   private JButton btnCancel;
 
   public static final int OK_OPTION = 0;
@@ -93,8 +93,8 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
   private ResourceBundle bundle2;
   private Combinable combinable;
   private ArrayList<String> leftList;
-  private ArrayList<String> solutionStrategiesID;
-  private String[] stepsID;
+  private ArrayList<String> solutionStrategiesId;
+  private String[] stepsId;
 
   private Image ico;
   private String sol;
@@ -104,8 +104,6 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 
   private FemAssembler femAssembler;
   private Solution solution;
-
-  // ****************************************************************************
 
   /**
    * Default constructor.
@@ -118,12 +116,12 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
     this.combinable = intFrame.getCombinable();
     this.sol = combinable.getSolutionName();
     if (combinable.getValidIterativeStrategyTypes() != null) {
-      this.solutionStrategiesID = combinable.getValidIterativeStrategyTypes();
+      this.solutionStrategiesId = combinable.getValidIterativeStrategyTypes();
     } else {
-      solutionStrategiesID.add("Not Supported");
+      solutionStrategiesId.add("Not Supported");
     }
 
-    this.stepsID = combinable.getValidStepsFromINSANE();
+    this.stepsId = combinable.getValidStepsFromInsane();
 
     this.leftList = new ArrayList<String>(10);
     this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
@@ -148,7 +146,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
     container = getContentPane();
     container.setLayout(new BoxLayout(container, BoxLayout.Y_AXIS));
     container.add(getSolutiontypePanel());
-    container.add(getISPanel());
+    container.add(getIsPanel());
     container.add(getStepPanel());
     container.add(getTab());
     container.add(getPanelButtons());
@@ -159,7 +157,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
    * 
    * @return elemAnalysisPanel
    */
-  private JPanel getISPanel() {
+  private JPanel getIsPanel() {
 
     Dimension dimLoadingPanel = new Dimension(w, 60);
 
@@ -172,11 +170,11 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
     solutionStrategies = new JComboBox<String>();
     this.setDimensionComponent(solutionStrategies, dimComboBox);
 
-    for (int i = 0; i < solutionStrategiesID.size(); i++) {
-      solutionStrategies.addItem(solutionStrategiesID.get(i));
+    for (int i = 0; i < solutionStrategiesId.size(); i++) {
+      solutionStrategies.addItem(solutionStrategiesId.get(i));
     }
 
-    if (solutionStrategiesID.size() != 0) {
+    if (solutionStrategiesId.size() != 0) {
       try {
         String solutionStrategie = ((IterativeStrategy[]) this.combinable.getSolutionMap().get("ITERATIVE_STRATEGY"))[0]
             .getClass().getName().substring(47);
@@ -210,11 +208,11 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
     step = new JComboBox<String>();
     this.setDimensionComponent(step, dimComboBox);
 
-    for (int i = 0; i < stepsID.length; i++) {
-      step.addItem(stepsID[i]);
+    for (int i = 0; i < stepsId.length; i++) {
+      step.addItem(stepsId[i]);
     }
 
-    if (stepsID.length != 0) {
+    if (stepsId.length != 0) {
       try {
         String solutionStep = ((Step) this.combinable.getSolutionMap().get("STEP")).getClass().getName().substring(34);
         step.setSelectedItem(solutionStep);
@@ -238,13 +236,13 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
   private JPanel getSolutiontypePanel() {
 
     Dimension dimAnalysisPanel = new Dimension(w, 45);
-    Dimension dimTxtf = new Dimension(w - 20, 20);
 
     JPanel elemAnalysisPanel = new JPanel();
     elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
     elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder("Solution"));
     this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
 
+    Dimension dimTxtf = new Dimension(w - 20, 20);
     JLabel label = new JLabel(sol);
     this.setDimensionComponent(label, dimTxtf);
 
@@ -289,10 +287,10 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
    * @return panelButtons
    */
   private JPanel getPanelButtons() {
-    btnOK = new JButton("OK");
-    this.setDimensionComponent(btnOK, dimButtons);
-    btnOK.addActionListener(this);
-    getRootPane().setDefaultButton(btnOK);
+    btnOk = new JButton("OK");
+    this.setDimensionComponent(btnOk, dimButtons);
+    btnOk.addActionListener(this);
+    getRootPane().setDefaultButton(btnOk);
 
     btnCancel = new JButton("Cancel");
     this.setDimensionComponent(btnCancel, dimButtons);
@@ -303,7 +301,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
     this.setDimensionComponent(panelButtons, new Dimension(w, 35));
     panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
 
-    panelButtons.add(btnOK);
+    panelButtons.add(btnOk);
     panelButtons.add(btnCancel);
     return panelButtons;
   }
@@ -384,7 +382,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
   @Override
   public void actionPerformed(ActionEvent e) {
 
-    if (e.getSource() == btnOK) {
+    if (e.getSource() == btnOk) {
 
       try {
 
@@ -437,7 +435,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
       updateValues();
 
     } else if (e.getSource() == step) {
-
+      //does nothing
     }
 
   }
@@ -447,6 +445,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
   }
 
   /**
+   * Returns if is ok.
    * @return the ok
    */
   public boolean isOk() {
@@ -454,6 +453,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
   }
 
   /**
+   * Sets if is ok.
    * @param ok the ok to set
    */
   public void setOk(boolean ok) {
@@ -461,6 +461,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
   }
 
   /**
+   * Returns the optionButton.
    * @return the optionButton
    */
   public int getOptionButton() {
@@ -468,6 +469,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
   }
 
   /**
+   * Sets the optionButton.
    * @param optionButton the optionButton to set
    */
   public void setOptionButton(int optionButton) {
@@ -475,6 +477,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
   }
 
   /**
+   * Returns the okOption.
    * @return the okOption
    */
   public static int getOkOption() {
@@ -482,6 +485,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
   }
 
   /**
+   * Returns the cancelOption.
    * @return the cancelOption
    */
   public static int getCancelOption() {
@@ -489,6 +493,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
   }
 
   /**
+   * Returns the femAssembler.
    * @return the femAssembler
    */
   public FemAssembler getFemAssembler() {
@@ -496,6 +501,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
   }
 
   /**
+   * Sets the femAssembler.
    * @param femAssembler the femAssembler to set
    */
   public void setFemAssembler(FemAssembler femAssembler) {
@@ -503,6 +509,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
   }
 
   /**
+   * Returns the solution.
    * @return the solution
    */
   public Solution getSolution() {
@@ -510,6 +517,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
   }
 
   /**
+   * Sets the solution.
    * @param solution the solution to set
    */
   public void setSolution(Solution solution) {

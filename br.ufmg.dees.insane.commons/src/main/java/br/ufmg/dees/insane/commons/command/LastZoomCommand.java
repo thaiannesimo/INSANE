@@ -35,6 +35,7 @@ import java.util.ResourceBundle;
 import javax.swing.JInternalFrame;
 
 /**
+ * LastZoom Command.
  * @author Samuel Penna, Debora Cordeiro
  */
 public class LastZoomCommand implements Command {

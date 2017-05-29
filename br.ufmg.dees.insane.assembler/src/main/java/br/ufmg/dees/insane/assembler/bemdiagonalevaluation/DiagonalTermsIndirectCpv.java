@@ -35,20 +35,17 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * A auxiliary class to assemble the diagonal terms of the first BIE using the
- * indirect formulation.
- * 
+ * A auxiliary class to assemble the diagonal terms of the first BIE using the indirect formulation.
  * @author Filipe Emanuel
  * @since July 2012
  */
 public abstract class DiagonalTermsIndirectCpv extends DiagonalTerms {
 
   @Override
-  public void contributionForDiagonalTermsBoundaryNodes(BemModel model, IMatrix mAdisp, IMatrix mBdisp, BemNode ccp,
-      BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+  public void contributionForDiagonalTermsBoundaryNodes(BemModel model, IMatrix mAdisp, IMatrix mBdisp, BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
+      ArrayList<BemElement> nbnElements) {
 
-    String coefficientsId = contributionForBoundaryDiagonalTermsDueToProblem(ccp, bemElement, coefficients,
-        nbnElements);
+    String coefficientsId = contributionForBoundaryDiagonalTermsDueToProblem(ccp, bemElement, coefficients, nbnElements);
 
     int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
     IMatrix mTijen = coefficients.get(coefficientsId);
@@ -65,16 +62,15 @@ public abstract class DiagonalTermsIndirectCpv extends DiagonalTerms {
   }
 
   @Override
-  public void contributionForDiagonalTermsInternalNodes(BemModel model, IMatrix mAidisp, IMatrix mBidisp, BemNode ccp,
-      BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+  public void contributionForDiagonalTermsInternalNodes(BemModel model, IMatrix mAidisp, IMatrix mBidisp, BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
+      ArrayList<BemElement> nbnElements) {
 
     contributionForBoundaryDiagonalTermsDueToProblem(ccp, bemElement, coefficients, nbnElements);
 
   }
 
   @Override
-  public void contributionForBoundaryDiagonalInfiniteDomain(BemModel model, IMatrix mCuu, IMatrix mCup, BemNode ccp,
-      ArrayList<BemElement> nbnElements) {
+  public void contributionForBoundaryDiagonalInfiniteDomain(BemModel model, IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {
 
     if (model.hasInfiniteDomain()) {
 
@@ -90,28 +86,23 @@ public abstract class DiagonalTermsIndirectCpv extends DiagonalTerms {
 
   /**
    * Adds the contribution due to the type of problem.
-   * 
    * @param ccp temp.
    * @param bemElement temp.
    * @param coefficients temp.
    * @param nbnElements temp.
    * @return The matrix to be added to the diagonal.
    */
-  public abstract String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement,
-      HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements);
+  public abstract String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements);
 
   /**
-   * Cancels the coefficients regularly integrated for the singular point (used
-   * when considering rigid body motion during the matrix system formulation).
-   * 
+   * Cancels the coefficients regularly integrated for the singular point (used when considering rigid body motion
+   * during the matrix system formulation).
    * @param cp The current collocation node.
    * @param be The boundary element to be integrated.
-   * @param coefficients A matrix to hold the coefficients with the collocation
-   *          point at cp.
+   * @param coefficients A matrix to hold the coefficients with the collocation point at cp.
    * @param key A string to identified which matrix in the map.
    */
-  protected void cancelStronglySingularContribution(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients,
-      String key) {
+  protected void cancelStronglySingularContribution(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients, String key) {
     int iNodeLocId = be.coincidesWithWhichIncidence(cp);
     for (int j = 0; j < cp.getNumberOfDegreesOfFreedom(); j++) {
       for (int k = 0; k < cp.getNumberOfDegreesOfFreedom(); k++) {

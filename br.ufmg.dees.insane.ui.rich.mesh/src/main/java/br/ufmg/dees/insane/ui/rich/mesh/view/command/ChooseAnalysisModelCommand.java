@@ -41,6 +41,7 @@ public class ChooseAnalysisModelCommand implements Command {
   private InternalInterfaceMesh intFrame;
 
   /**
+   * Constructor.
    * @param parent The parent InternalInterface
    */
   public ChooseAnalysisModelCommand(InternalInterfaceMesh parent) {

@@ -41,9 +41,6 @@ import java.util.HashMap;
  */
 public class DiscretizationVisualizable implements Visualizable, Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
   private Color colorLine = new Color(255, 255, 0);
   private HashMap<String, Color> colorBodyList = new HashMap<String, Color>();
@@ -160,6 +157,7 @@ public class DiscretizationVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Returns the colorLine.
    * @return the colorLine
    */
   public Color getColorLine() {
@@ -167,6 +165,7 @@ public class DiscretizationVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets the colorLine.
    * @param colorLine the colorLine to set
    */
   public void setColorLine(Color colorLine) {
@@ -174,6 +173,7 @@ public class DiscretizationVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Returns if is selectable.
    * @return the selectable
    */
   public boolean isSelectable() {
@@ -181,6 +181,7 @@ public class DiscretizationVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets if is selectable.
    * @param selectable the selectable to set
    */
   public void setSelectable(boolean selectable) {
@@ -188,6 +189,7 @@ public class DiscretizationVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Returns the colorBodyList.
    * @return the colorBodyList
    */
   public HashMap<String, Color> getColorBodyList() {
@@ -195,6 +197,7 @@ public class DiscretizationVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets the colorBodyList.
    * @param colorBodyList the colorBodyList to set
    */
   public void setColorBodyList(HashMap<String, Color> colorBodyList) {
@@ -202,6 +205,7 @@ public class DiscretizationVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Returns the invisibleList.
    * @return the invisibleList
    */
   public ArrayList<Object> getInvisibleList() {
@@ -209,6 +213,7 @@ public class DiscretizationVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets the invisibleList.
    * @param invisibleList the invisibleList to set
    */
   public void setInvisibleList(ArrayList<Object> invisibleList) {

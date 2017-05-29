@@ -43,6 +43,7 @@ public class CreateNewConcLoadCommand implements Command {
   private LoadingElementsConcentratedDialog auxDlg;
 
   /**
+   * Constructor.
    * @param parent The parent InternalInterface
    * @param auxDlg The dialog LoadingElementsConcentratedDialog
    */

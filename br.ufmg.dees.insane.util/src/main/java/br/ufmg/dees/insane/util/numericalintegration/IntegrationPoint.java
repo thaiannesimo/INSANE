@@ -82,6 +82,7 @@ public class IntegrationPoint {
   }
 
   /**
+   * Returns the gaussCoords.
    * @return the gaussCoords
    */
   public double[][] getGaussCoords() {
@@ -89,14 +90,15 @@ public class IntegrationPoint {
   }
 
   /**
-   * @param gaussCoords
-   *          the gaussCoords to set
+   * Sets the gaussCoords.
+   * @param gaussCoords the gaussCoords to set
    */
   public void setGaussCoords(double[][] gaussCoords) {
     this.gaussCoords = gaussCoords;
   }
 
   /**
+   * Returns the gaussWeights.
    * @return the gaussWeights
    */
   public double[][] getGaussWeights() {
@@ -104,8 +106,8 @@ public class IntegrationPoint {
   }
 
   /**
-   * @param gaussWeights
-   *          the gaussWeights to set
+   * Sets the gaussWeights.
+   * @param gaussWeights the gaussWeights to set
    */
   public void setGaussWeights(double[][] gaussWeights) {
     this.gaussWeights = gaussWeights;
@@ -122,28 +124,28 @@ public class IntegrationPoint {
 
     switch (type) {
 
-    case 1:
-      ip = new GaussPoint();
-      break;
-
-    case 2:
-      ip = new AreaGaussPoint();
-      break;
-
-    case 3:
-      ip = new VolumeGaussPoint();
-      break;
-
-    case 4:
-      ip = new LogarithmicGaussPoint();
-      break;
-
-    case 5:
-      ip = new TriangularAreaGaussPoint();
-      break;
-
-    default:
-      throw new UnsupportedOperationException("undefined integration point type!");
+      case 1:
+        ip = new GaussPoint();
+        break;
+  
+      case 2:
+        ip = new AreaGaussPoint();
+        break;
+  
+      case 3:
+        ip = new VolumeGaussPoint();
+        break;
+  
+      case 4:
+        ip = new LogarithmicGaussPoint();
+        break;
+  
+      case 5:
+        ip = new TriangularAreaGaussPoint();
+        break;
+  
+      default:
+        throw new UnsupportedOperationException("undefined integration point type!");
     }
 
     return ip;
@@ -162,15 +164,15 @@ public class IntegrationPoint {
 
     switch (integrationPointType) {
 
-    case 0:
-      return new GaussPoint();
-    // break;
-
-    case 2:
-      return new GaussLobattoPoint();
-    // break;
-    default:
-      throw new UnsupportedOperationException("Integration Point not supported!");
+      case 0:
+        return new GaussPoint();
+      // break;
+  
+      case 2:
+        return new GaussLobattoPoint();
+      // break;
+      default:
+        throw new UnsupportedOperationException("Integration Point not supported!");
     }
   }
 
@@ -208,60 +210,60 @@ public class IntegrationPoint {
 
       switch (iNumberNaturalCoords) {
 
-      case 0:
-        for (int i = 0; i < 1; i++) {
-          double[] point = new double[1];
-          point[0] = 1.0;
-          gaussPoints.add(point);
-          double weight = 1.0;
-          gaussWeights.add(weight);
-        }
-        break;
-
-      case 1:
-        for (int i = 0; i < integrationOrder; i++) {
-          double[] point = new double[iNumberNaturalCoords];
-          point[0] = iIntegrationPoints.getCoord(integrationOrder - 1, i);
-          gaussPoints.add(point);
-          double weight = iIntegrationPoints.getWeight(integrationOrder - 1, i);
-          gaussWeights.add(weight);
-        }
-        break;
-
-      case 2:
-        for (int i = 0; i < integrationOrder; i++) {
-          for (int j = 0; j < integrationOrder; j++) {
-            double[] point = new double[iNumberNaturalCoords];
-            point[0] = iIntegrationPoints.getCoord(integrationOrder - 1, i);
-            point[1] = iIntegrationPoints.getCoord(integrationOrder - 1, j);
+        case 0:
+          for (int i = 0; i < 1; i++) {
+            double[] point = new double[1];
+            point[0] = 1.0;
             gaussPoints.add(point);
-            double weight = iIntegrationPoints.getWeight(integrationOrder - 1, i)
-                * iIntegrationPoints.getWeight(integrationOrder - 1, j);
+            double weight = 1.0;
             gaussWeights.add(weight);
           }
-        }
-        break;
-
-      case 3:
-        for (int i = 0; i < integrationOrder; i++) {
-          for (int j = 0; j < integrationOrder; j++) {
-            for (int z = 0; z < integrationOrder; z++) {
+          break;
+  
+        case 1:
+          for (int i = 0; i < integrationOrder; i++) {
+            double[] point = new double[iNumberNaturalCoords];
+            point[0] = iIntegrationPoints.getCoord(integrationOrder - 1, i);
+            gaussPoints.add(point);
+            double weight = iIntegrationPoints.getWeight(integrationOrder - 1, i);
+            gaussWeights.add(weight);
+          }
+          break;
+  
+        case 2:
+          for (int i = 0; i < integrationOrder; i++) {
+            for (int j = 0; j < integrationOrder; j++) {
               double[] point = new double[iNumberNaturalCoords];
               point[0] = iIntegrationPoints.getCoord(integrationOrder - 1, i);
               point[1] = iIntegrationPoints.getCoord(integrationOrder - 1, j);
-              point[2] = iIntegrationPoints.getCoord(integrationOrder - 1, z);
               gaussPoints.add(point);
               double weight = iIntegrationPoints.getWeight(integrationOrder - 1, i)
-                  * iIntegrationPoints.getWeight(integrationOrder - 1, j)
-                  * iIntegrationPoints.getWeight(integrationOrder - 1, z);
+                  * iIntegrationPoints.getWeight(integrationOrder - 1, j);
               gaussWeights.add(weight);
             }
           }
-        }
-        break;
-
-      default:
-        throw new UnsupportedOperationException("Integration points array not supported!");
+          break;
+  
+        case 3:
+          for (int i = 0; i < integrationOrder; i++) {
+            for (int j = 0; j < integrationOrder; j++) {
+              for (int z = 0; z < integrationOrder; z++) {
+                double[] point = new double[iNumberNaturalCoords];
+                point[0] = iIntegrationPoints.getCoord(integrationOrder - 1, i);
+                point[1] = iIntegrationPoints.getCoord(integrationOrder - 1, j);
+                point[2] = iIntegrationPoints.getCoord(integrationOrder - 1, z);
+                gaussPoints.add(point);
+                double weight = iIntegrationPoints.getWeight(integrationOrder - 1, i)
+                    * iIntegrationPoints.getWeight(integrationOrder - 1, j)
+                    * iIntegrationPoints.getWeight(integrationOrder - 1, z);
+                gaussWeights.add(weight);
+              }
+            }
+          }
+          break;
+  
+        default:
+          throw new UnsupportedOperationException("Integration points array not supported!");
       }
     }
   }
