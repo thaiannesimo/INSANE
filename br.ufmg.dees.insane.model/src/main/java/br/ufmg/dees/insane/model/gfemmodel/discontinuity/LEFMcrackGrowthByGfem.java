@@ -1853,7 +1853,7 @@ public class LEFMcrackGrowthByGfem {
       nodesToBeEnrichedByCrackEnrModeILastPoint.addAll(nodesToBeEnrichedByNearTipP2);
     }
   
-    ArrayList<String> dOFLabels = elements.get(0).getAnalysisModel().getDOFLabels().getPointValue();    
+    ArrayList<String> dOFLabels = elements.get(0).getAnalysisModel().getDofLabels().getPointValue();    
     
     for (int i = 0; i < nodesToBeEnrichedByHeavisied.size(); i++) { 
       // Assigns Heaviside enrichment.
