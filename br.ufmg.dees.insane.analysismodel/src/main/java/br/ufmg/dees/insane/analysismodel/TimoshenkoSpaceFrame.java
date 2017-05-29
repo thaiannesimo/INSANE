@@ -37,7 +37,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing TimoSpaceFrame.
- * 
  * @author Marcos Fonseca, Roque Pitangueira, Jamile Fuina
  * @since 31/05/2005, last modified June 2008
  */
@@ -176,17 +175,14 @@ public class TimoshenkoSpaceFrame extends AnalysisModel implements Serializable 
 
   @Override
   public String[] getInternalVariablesLabels() {
-    String[] dLabels = { "GeneralizedStrain_ea", "GeneralizedStrain_gy", "GeneralizedStrain_gz", "GeneralizedStrain_kx",
-        "GeneralizedStrain_ky", "GeneralizedStrain_kz" };
-    // String[] dLabels = {"\u03b5a", "\u03b3y", "\u03b3z", "\u03c8x",
-    // "\u03bay", "\u03baz"};
+    String[] dLabels = { "GeneralizedStrain_ea", "GeneralizedStrain_gy", "GeneralizedStrain_gz", "GeneralizedStrain_kx", "GeneralizedStrain_ky", "GeneralizedStrain_kz" };
+    // String[] dLabels = {"\u03b5a", "\u03b3y", "\u03b3z", "\u03c8x", "\u03bay", "\u03baz"};
     return dLabels;
   }
 
   @Override
   public String[] getDualInternalVariablesLabels() {
-    String[] dLabels = { "GeneralizedStress_Nx", "GeneralizedStress_Vy", "GeneralizedStress_Vz", "GeneralizedStress_Tx",
-        "GeneralizedStress_My", "GeneralizedStress_Mz" };
+    String[] dLabels = { "GeneralizedStress_Nx", "GeneralizedStress_Vy", "GeneralizedStress_Vz", "GeneralizedStress_Tx", "GeneralizedStress_My", "GeneralizedStress_Mz" };
     return dLabels;
   }
 
@@ -294,8 +290,7 @@ public class TimoshenkoSpaceFrame extends AnalysisModel implements Serializable 
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix aux = new IMatrix(1, 3);
     aux.mul(dl, cN);
-    return Math.sqrt(Math.pow(aux.getElement(0, 0), 2.0) + Math.pow(aux.getElement(0, 1), 2.0)
-        + Math.pow(aux.getElement(0, 2), 2.0));
+    return Math.sqrt(Math.pow(aux.getElement(0, 0), 2.0) + Math.pow(aux.getElement(0, 1), 2.0) + Math.pow(aux.getElement(0, 2), 2.0));
   }
 
   @Override
@@ -308,14 +303,11 @@ public class TimoshenkoSpaceFrame extends AnalysisModel implements Serializable 
     IMatrix transf = new IMatrix(dl.getNumCol() * 6, dl.getNumCol() * 6);
     IMatrix r = new IMatrix(1, 3);
     r.mul(dl, cN);
-    double moduloR = Math.sqrt(
-        Math.pow(r.getElement(0, 0), 2.0) + Math.pow(r.getElement(0, 1), 2.0) + Math.pow(r.getElement(0, 2), 2.0));
+    double moduloR = Math.sqrt(Math.pow(r.getElement(0, 0), 2.0) + Math.pow(r.getElement(0, 1), 2.0) + Math.pow(r.getElement(0, 2), 2.0));
     double n = (r.getElement(0, 2) / moduloR);
     IMatrix aux = new IMatrix(3, 3);
 
-    // Setting the value of the matrix for an element whose local x axis is not
-    // parallel to the
-    // global z axis
+    // Setting the value of the matrix for an element whose local x axis is not parallel to the global z axis
     if (n != 1 && n != -1) {
 
       // Setting the value of the variable l, m, n and d
@@ -333,18 +325,14 @@ public class TimoshenkoSpaceFrame extends AnalysisModel implements Serializable 
       aux.setElement(2, 1, -m * n / d);
       aux.setElement(2, 2, d);
 
-      // Setting the value of the matrix for an element whose positive local x
-      // axis is parallel to
-      // the global positive z axis
+      // Setting the value of the matrix for an element whose positive local x axis is parallel to the global positive z axis
     } else if (n == 1) {
       // Setting the value of the aux matrix
       aux.setElement(0, 2, 1);
       aux.setElement(1, 1, 1);
       aux.setElement(2, 0, -1);
 
-      // Setting the value of the matrix for an element whose positive local x
-      // axis opposites the
-      // global positive z axis
+      // Setting the value of the matrix for an element whose positive local x axis opposites the global positive z axis
     } else {
       // Setting the value of the aux matrix
       aux.setElement(0, 2, -1);
@@ -353,9 +341,7 @@ public class TimoshenkoSpaceFrame extends AnalysisModel implements Serializable 
 
     }
 
-    // Inserting the aux matrix at the postions (0,0) til
-    // (dl.getNumCol()*this.getNdf()-3,dl.getNumCol()*this.getNdf()-3) of the
-    // matrix
+    // Inserting the aux matrix at the positions (0,0) til (dl.getNumCol()*this.getNdf()-3,dl.getNumCol()*this.getNdf()-3) of the matrix
     for (int i = 0; i < (dl.getNumCol() * 6) / 3; i++) {
       aux.copySubMatrix(0, 0, 3, 3, 3 * i, 3 * i, transf);
     }
@@ -387,7 +373,7 @@ public class TimoshenkoSpaceFrame extends AnalysisModel implements Serializable 
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -399,9 +385,9 @@ public class TimoshenkoSpaceFrame extends AnalysisModel implements Serializable 
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -409,7 +395,7 @@ public class TimoshenkoSpaceFrame extends AnalysisModel implements Serializable 
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -428,17 +414,16 @@ public class TimoshenkoSpaceFrame extends AnalysisModel implements Serializable 
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
-    if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("Dz") || s.trim().equals("Rx")
-        || s.trim().equals("Ry") || s.trim().equals("Rz")) {
+    if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("Dz") || s.trim().equals("Rx") || s.trim().equals("Ry") || s.trim().equals("Rz")) {
       b = true;
     }
     return b;
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 6 * n;
   }
 
@@ -453,4 +438,5 @@ public class TimoshenkoSpaceFrame extends AnalysisModel implements Serializable 
     temperatureAffectedInternalVariables.addPointValue(false);
     return temperatureAffectedInternalVariables;
   }
+
 }

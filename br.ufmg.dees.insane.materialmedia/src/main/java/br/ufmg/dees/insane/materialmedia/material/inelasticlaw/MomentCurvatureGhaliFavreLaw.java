@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialmedia.material.inelasticlaw;
 
 /**
  * A class representing constitutiveModel for moment curvature models.
- * 
  * @author Leandro Mota Peres, Roque Pitangueira, Samuel Penna
  * @since September 2013
  */
@@ -47,7 +46,6 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
 
   /**
    * Returns the value of tangent modulus for a given slip.
-   * 
    * @param c curvature
    * @return Tangent modulus
    */
@@ -57,8 +55,7 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
       tangentModulus = (mr / cr);
     } else if (c <= cy) {
       tangentModulus = ((c * c + 4 * (1 / 29200 * i2r) * (bb * mr * (mr / (29200 * i2r) - cr))))
-          - (c + (c * c + 4 * (1 / 29200 * i2r) * (bb * mr * (mr / (29200 * i2r) - cr))))
-              / (2 * (29200 * i2r) * (2 * (29200 * i2r)));
+          - (c + (c * c + 4 * (1 / 29200 * i2r) * (bb * mr * (mr / (29200 * i2r) - cr)))) / (2 * (29200 * i2r) * (2 * (29200 * i2r)));
     } else {
       tangentModulus = ((mu - my) / (cu - cy));
     }
@@ -67,7 +64,6 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
 
   /**
    * Returns the value of secant modulus for a given slip.
-   * 
    * @param c curvature
    * @return Secant modulus
    */
@@ -76,18 +72,15 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
     if (c <= cr) {
       secantModulus = (mr / cr);
     } else if (c <= cy) {
-      secantModulus = (c + Math.sqrt(c * c + 4 * (1 / 29200 * i2r) * (bb * mr * (mr / (29200 * i2r) - cr))))
-          / (2 * (29200 * i2r) * c);
+      secantModulus = (c + Math.sqrt(c * c + 4 * (1 / 29200 * i2r) * (bb * mr * (mr / (29200 * i2r) - cr)))) / (2 * (29200 * i2r) * c);
     } else {
       secantModulus = (((mu - my) * c + my * cu - mu * cy) / (cu - cy)) / c;
     }
     return secantModulus;
-  };
+  }
 
   /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw#getLabel()
+   * Returns label.
    * @return label
    */
   public String getLabel() {
@@ -95,9 +88,7 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
   }
 
   /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw#setLabel(java.lang.String)
+   * Sets label.
    * @param label label
    */
   public void setLabel(String label) {
@@ -115,6 +106,7 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns mr.
    * @return mr
    */
   public double getMr() {
@@ -122,6 +114,7 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets mr.
    * @param mr mr
    */
   public void setMr(double mr) {
@@ -129,6 +122,7 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns my.
    * @return my
    */
   public double getMy() {
@@ -136,6 +130,7 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets my.
    * @param my my
    */
   public void setMy(double my) {
@@ -143,6 +138,7 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns mu.
    * @return mu
    */
   public double getMu() {
@@ -150,6 +146,7 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets mu.
    * @param mu mu
    */
   public void setMu(double mu) {
@@ -157,6 +154,7 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns cr.
    * @return cr
    */
   public double getCr() {
@@ -164,6 +162,7 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets cr.
    * @param cr cr
    */
   public void setCr(double cr) {
@@ -171,6 +170,7 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns cy.
    * @return cy
    */
   public double getCy() {
@@ -178,6 +178,7 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets cy.
    * @param cy cy
    */
   public void setCy(double cy) {
@@ -185,6 +186,7 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns cu.
    * @return cu
    */
   public double getCu() {
@@ -192,6 +194,7 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets cu.
    * @param cu cu
    */
   public void setCu(double cu) {
@@ -199,6 +202,7 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns i2r.
    * @return i2r
    */
   public double getI2r() {
@@ -206,6 +210,7 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets i2r.
    * @param i2r i2r
    */
   public void setI2r(double i2r) {
@@ -213,6 +218,7 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns bb.
    * @return bb
    */
   public double getBb() {
@@ -220,6 +226,7 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets bb.
    * @param bb bb
    */
   public void setBb(double bb) {

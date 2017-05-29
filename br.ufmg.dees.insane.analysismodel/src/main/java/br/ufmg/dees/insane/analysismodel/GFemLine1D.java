@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing GfemLine_1D.
- * 
  * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira
  * @since 2/2011
  */
@@ -62,6 +61,15 @@ public class GFemLine1D extends Line1D implements GFemAnalysisModel {
   }
 
   @Override
+  public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
+    IMatrix b = new IMatrix(1, dG.getNumCol());
+    for (int i = 0; i < b.getNumCol(); i++) {
+      b.setElement(0, i, dG.getElement(0, i));
+    }
+    return b;
+  }
+
+  @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
     IMatrix t = new IMatrix(dl.getNumCol(), dl.getNumCol());
     t.setIdentity();
@@ -69,19 +77,10 @@ public class GFemLine1D extends Line1D implements GFemAnalysisModel {
   }
 
   @Override
-  public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
-    IMatrix b = new IMatrix(1, dG.getNumCol());
-    for (int i = 0; i < b.getNumCol(); i++) {
-      b.setElement(0, i, dG.getElement(0, i));
-    }
-
-    return b;
-  }
-
-  @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
     return n;
   }
+
 
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n) {
@@ -90,3 +89,4 @@ public class GFemLine1D extends Line1D implements GFemAnalysisModel {
   }
 
 }
+

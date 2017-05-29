@@ -31,8 +31,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * A class representing an one-dimentional Heat Transfer analysis model of.
- * 
+ * A class representing an one-dimensional Heat Transfer analysis model of.
  * @author Guilherme Botelho, Roque Pitangueira
  * @since December 2010, last modified march 2011
  */

@@ -30,20 +30,24 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-import junit.framework.TestCase;
-
 import java.util.HashMap;
+
+import junit.framework.TestCase;
 
 /**
  * A test of the class ReissnerMindlinPlate.
- * 
  * @author Adimar Fernandes Maia.
  * @since September 2012.
  */
 public class ReissnerMindlinTest extends TestCase {
 
   private FundamentalSolution fundSol;
-  private IPoint3d p1, p2, p3, p4, p5, p6;
+  private IPoint3d p1;
+  private IPoint3d p2;
+  private IPoint3d p3;
+  private IPoint3d p4;
+  private IPoint3d p5;
+  private IPoint3d p6;
   private IVector vnormal;
   private HashMap<String, Double> matValues;
 
@@ -75,7 +79,9 @@ public class ReissnerMindlinTest extends TestCase {
     vnormal.setElement(1, 0.9615);
   }
 
-  /**  */
+  /**
+   * testGetUKernel.
+   **/
   public void testGetUKernel() {
 
     IMatrix m1 = fundSol.getKernel(FundamentalSolution.U, p1, p2, vnormal, matValues);
@@ -115,7 +121,9 @@ public class ReissnerMindlinTest extends TestCase {
     assertEquals("error", 1, +3.84926029518707e+1 / m3.getElement(2, 2), 1e-5);
   }
 
-  /**  */
+  /**
+   * testGetTKernel.
+   **/
   public void testGetTKernel() {
 
     IMatrix m1 = fundSol.getKernel(FundamentalSolution.T, p1, p2, vnormal, matValues);
@@ -155,7 +163,9 @@ public class ReissnerMindlinTest extends TestCase {
     assertEquals("error", 1, -7.59471653179731e-3 / m3.getElement(2, 2), 1e-5);
   }
 
-  /**  */
+  /**
+   * testGetU3Kernel.
+   **/
   public void testGetU3Kernel() {
 
     IMatrix m1 = fundSol.getKernel(ReissnerMindlinPlate.U3, p1, p2, vnormal, matValues);
@@ -177,7 +187,9 @@ public class ReissnerMindlinTest extends TestCase {
     assertEquals("error", 1, 3.849274742162460e+1 / m3.getElement(2, 2), 1e-6);
   }
 
-  /**  */
+  /**
+   * testGetSKernel.
+   **/
   public void testGetSKernel() {
 
     IMatrix m1 = fundSol.getKernel(FundamentalSolution.D, p1, p2, vnormal, matValues);
@@ -199,7 +211,9 @@ public class ReissnerMindlinTest extends TestCase {
     assertEquals("error", 1, -6.36619754652022074 / m1.getElement(4, 2), 1e-6);
   }
 
-  /**  */
+  /**
+   * testGetDKernel.
+   **/
   public void testGetDKernel() {
 
     IMatrix m1 = fundSol.getKernel(FundamentalSolution.S, p1, p2, vnormal, matValues);
@@ -220,4 +234,5 @@ public class ReissnerMindlinTest extends TestCase {
     assertEquals("error", 1, 249671.260264980840 / m1.getElement(3, 2), 1e-4);
     assertEquals("error", 1, -46114.466665396925 / m1.getElement(4, 2), 1e-4);
   }
+  
 }

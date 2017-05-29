@@ -47,11 +47,12 @@ import java.util.ArrayList;
 public class DiagonalTermsClassical extends DiagonalTerms {
 
   @Override
-  public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {
+  public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix matCuu, IMatrix matCup,
+      BemNode ccp, ArrayList<BemElement> nbnElements) {
 
-    IMatrix mCij = this.getFreeTermCij(ccp, nbnElements);
+    IMatrix matCij = this.getFreeTermCij(ccp, nbnElements);
 
-    contributionForBoundaryDiagonal(mCij, mCuu, mCup, ccp, nbnElements);
+    contributionForBoundaryDiagonal(matCij, matCuu, matCup, ccp, nbnElements);
 
   }
 
@@ -61,96 +62,106 @@ public class DiagonalTermsClassical extends DiagonalTerms {
    * @param nbnElements temp.
    * @return The Cij free term.
    */
-  private IMatrix getFreeTermCij(BemNode ccp, ArrayList<BemElement> nbnElements) {
+  public IMatrix getFreeTermCij(BemNode ccp, ArrayList<BemElement> nbnElements) {
 
-    if (((BemProblemDriver) nbnElements.get(0).getProblemDriver()).getFundamentalSolution() instanceof Potential2D) {
+    if (((BemProblemDriver) nbnElements.get(0).getProblemDriver())
+        .getFundamentalSolution() instanceof Potential2D) {
 
-      double nElements = nbnElements.size();
+      double numElements = nbnElements.size();
 
-      IMatrix mFreeTerm = new IMatrix(1, 1);
+      IMatrix matFreeTerm = new IMatrix(1, 1);
 
-      if (nElements == 1) {
+      if (numElements == 1) {
 
-        mFreeTerm.setElement(0, 0, 0.5);
+        matFreeTerm.setElement(0, 0, 0.5);
 
       } else {
 
         boundaryElementsCounterClockwiseOrdering2D(ccp, nbnElements);
 
-        IVector vNormal1 = nbnElements.get(0).getNodeNormal(ccp);
-        IVector vNormal2 = nbnElements.get(1).getNodeNormal(ccp);
+        IVector normal1 = nbnElements.get(0).getNodeNormal(ccp);
+        IVector normal2 = nbnElements.get(1).getNodeNormal(ccp);
 
-        double dTheta1 = Math.atan2(vNormal1.getElement(1), vNormal1.getElement(0));
-        double dTheta2 = Math.atan2(vNormal2.getElement(1), vNormal2.getElement(0));
-        double dTheta = dTheta2 - dTheta1;
+        double dtheta1 = Math.atan2(normal1.getElement(1), normal1.getElement(0));
+        double dtheta2 = Math.atan2(normal2.getElement(1), normal2.getElement(0));
+        double dtheta = dtheta2 - dtheta1;
 
-        if ((Math.abs(dTheta) - Math.PI) > 1.0E-5) {
-          if (dTheta >= 0.0) {
-            dTheta = dTheta - 2.0 * Math.PI;
+        if ((Math.abs(dtheta) - Math.PI) > 1.0E-5) {
+          if (dtheta >= 0.0) {
+            dtheta = dtheta - 2.0 * Math.PI;
           } else {
-            dTheta = dTheta + 2.0 * Math.PI;
+            dtheta = dtheta + 2.0 * Math.PI;
           }
         }
 
-        mFreeTerm.setElement(0, 0, (Math.PI - dTheta) / (2.0 * Math.PI));
+        matFreeTerm.setElement(0, 0, (Math.PI - dtheta) / (2.0 * Math.PI));
 
       }
 
-      return (mFreeTerm);
+      return (matFreeTerm);
     }
 
     // ---------------------------------------------------------------------------------
 
-    if (((BemProblemDriver) nbnElements.get(0).getProblemDriver()).getFundamentalSolution() instanceof Kelvin2D) {
+    if (((BemProblemDriver) nbnElements.get(0).getProblemDriver())
+        .getFundamentalSolution() instanceof Kelvin2D) {
 
-      double nElements = nbnElements.size();
+      double numElements = nbnElements.size();
 
-      IMatrix mFreeTerm = new IMatrix(2, 2);
+      IMatrix matFreeTerm = new IMatrix(2, 2);
 
-      if (nElements == 1) {
+      if (numElements == 1) {
 
-        mFreeTerm.setElement(0, 0, 0.5);
-        mFreeTerm.setElement(0, 1, 0.0);
-        mFreeTerm.setElement(1, 0, 0.0);
-        mFreeTerm.setElement(1, 1, 0.5);
+        matFreeTerm.setElement(0, 0, 0.5);
+        matFreeTerm.setElement(0, 1, 0.0);
+        matFreeTerm.setElement(1, 0, 0.0);
+        matFreeTerm.setElement(1, 1, 0.5);
 
       } else {
 
         boundaryElementsCounterClockwiseOrdering2D(ccp, nbnElements);
 
-        IVector vNormal1 = nbnElements.get(0).getNodeNormal(ccp);
-        IVector vNormal2 = nbnElements.get(1).getNodeNormal(ccp);
+        IVector normal1 = nbnElements.get(0).getNodeNormal(ccp);
+        IVector normal2 = nbnElements.get(1).getNodeNormal(ccp);
 
-        double dTheta1 = Math.atan2(vNormal1.getElement(1), vNormal1.getElement(0));
-        double dTheta2 = Math.atan2(vNormal2.getElement(1), vNormal2.getElement(0));
-        double dTheta = dTheta2 - dTheta1;
+        double dtheta1 = Math.atan2(normal1.getElement(1), normal1.getElement(0));
+        double dtheta2 = Math.atan2(normal2.getElement(1), normal2.getElement(0));
+        double dtheta = dtheta2 - dtheta1;
 
-        if ((Math.abs(dTheta) - Math.PI) > 1.0E-5) {
-          if (dTheta >= 0.0) {
-            dTheta = dTheta - 2.0 * Math.PI;
+        if ((Math.abs(dtheta) - Math.PI) > 1.0E-5) {
+          if (dtheta >= 0.0) {
+            dtheta = dtheta - 2.0 * Math.PI;
           } else {
-            dTheta = dTheta + 2.0 * Math.PI;
+            dtheta = dtheta + 2.0 * Math.PI;
           }
         }
 
-        double dNu = ccp.getDgn().getMaterial().getMaterialValues().get(Material.POISSON);
+        double nu = ccp.getDgn().getMaterial().getMaterialValues().get(Material.POISSON);
 
         // (* OBS. Considering the altered Nu (Poisson's coefficient) to
         // evaluate the Cij taking in account Plane Stress. *)
         if (nbnElements.get(0).getAnalysisModel() instanceof BemPlaneElasticity) {
-          dNu = ((BemPlaneElasticity) nbnElements.get(0).getAnalysisModel()).getPoissonCoefficient(dNu);
+          nu = ((BemPlaneElasticity) nbnElements.get(0)
+              .getAnalysisModel()).getPoissonCoefficient(nu);
         }
 
-        double aux = -1.0 / (8.0 * Math.PI * (1.0 - dNu));
+        double aux = -1.0 / (8.0 * Math.PI * (1.0 - nu));
 
-        mFreeTerm.setElement(0, 0, 1.0 + aux * (4.0 * (1.0 - dNu) * (Math.PI + dTheta) + Math.sin(2.0 * dTheta1) - Math.sin(2.0 * dTheta2)));
-        mFreeTerm.setElement(0, 1, aux * (-Math.cos(2.0 * dTheta1) + Math.cos(2.0 * dTheta2)));
-        mFreeTerm.setElement(1, 0, mFreeTerm.getElement(0, 1));
-        mFreeTerm.setElement(1, 1, 1.0 + aux * (4.0 * (1.0 - dNu) * (Math.PI + dTheta) - Math.sin(2.0 * dTheta1) + Math.sin(2.0 * dTheta2)));
+        matFreeTerm.setElement(0, 0,
+            1.0 + aux * (4.0 * (1.0 - nu) * (Math.PI + dtheta) 
+                + Math.sin(2.0 * dtheta1) - Math.sin(2.0 * dtheta2)));
+        
+        matFreeTerm.setElement(0, 1, aux * (-Math.cos(2.0 * dtheta1) + Math.cos(2.0 * dtheta2)));
+        
+        matFreeTerm.setElement(1, 0, matFreeTerm.getElement(0, 1));
+        
+        matFreeTerm.setElement(1, 1,
+            1.0 + aux * (4.0 * (1.0 - nu) * (Math.PI + dtheta) 
+                - Math.sin(2.0 * dtheta1) + Math.sin(2.0 * dtheta2)));
 
       }
 
-      return mFreeTerm;
+      return matFreeTerm;
 
     }
 

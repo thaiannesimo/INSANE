@@ -38,7 +38,6 @@ import java.util.ListIterator;
 
 /**
  * A class representing a fem parser for LEFM crack propagation process.
- * 
  * @author Mohammad Malekan, Samuel Penna, Felicio Barros, Roque Pitangueira
  * @since June 2016
  */
@@ -46,18 +45,21 @@ public class FemParser {
 
   private FemModel model;
   private ComputationalGeometry geometry;
-  private JIntegralPath crackTipPoint;
   private JIntegralPath pathRadius;
   private Polygon outerPoly;
   private Polygon innerPoly;
   private ArrayList<ArrayList<Double>> nodesOnOuterPoly = new ArrayList<ArrayList<Double>>();
 
+  /**
+   * Returns OuterPolygon.
+   * @return OuterPolygon
+   */
   public Polygon getOuterPolygon() {
     double radius = pathRadius.getPathOuterRadius();
     double[] theta0 = { 45, 135, 225, 315 };
 
-    int xp[] = new int[4];
-    int yp[] = new int[4];
+    int[] xp = new int[4];
+    int[] yp = new int[4];
     for (int i = 0; i < theta0.length; i++) {
       double x = radius * Math.cos(theta0[i]);
       xp[i] = (int) x;
@@ -70,12 +72,16 @@ public class FemParser {
     return outerPoly;
   }
 
+  /**
+   * Returns InnerPolygon.
+   * @return InnerPolygon
+   */
   public Polygon getInnerPolygon() {
     double radius = pathRadius.getpPathInnerRadius();
     double[] theta0 = { 45, 135, 225, 315 };
 
-    int xp[] = new int[4];
-    int yp[] = new int[4];
+    int[] xp = new int[4];
+    int[] yp = new int[4];
     for (int i = 0; i < theta0.length; i++) {
       double x = radius * Math.cos(theta0[i]);
       xp[i] = (int) x;
@@ -88,6 +94,10 @@ public class FemParser {
     return innerPoly;
   }
 
+  /**
+   * Returns ElementsOverPath.
+   * @return ElementsOverPath
+   */
   public ArrayList<Element> getElementsOverPath() {
     ArrayList<Element> listOfElement = new ArrayList<Element>();
     ListIterator<Element> elements = this.model.getElementsList().listIterator();
@@ -104,11 +114,9 @@ public class FemParser {
       int nodeOnOuterPolygon = 0;
       for (int i = 0; i < element.getIncidence().size(); i++) {
         // check if node is over the outer polygon
-        if (geometry.pointInPolygon(xpOutPoly, ypOutPoly, element.getIncidence().get(i).getX(),
-            element.getIncidence().get(i).getY())) {
+        if (geometry.pointInPolygon(xpOutPoly, ypOutPoly, element.getIncidence().get(i).getX(), element.getIncidence().get(i).getY())) {
           nodeOnOuterPolygon = i;
-          if (geometry.pointInPolygon(xpInPoly, ypInPoly, element.getIncidence().get(i).getX(),
-              element.getIncidence().get(i).getY())) {
+          if (geometry.pointInPolygon(xpInPoly, ypInPoly, element.getIncidence().get(i).getX(), element.getIncidence().get(i).getY())) {
             listOfElement.add(element);
             // Storing nodes over the outer polygon
             ArrayList<Double> node = new ArrayList<Double>();
@@ -126,6 +134,7 @@ public class FemParser {
   }
 
   /**
+   * Returns nodesOnOuterPoly.
    * @return nodesOnOuterPoly
    */
   public ArrayList<ArrayList<Double>> getNodesOnOuterPoly() {

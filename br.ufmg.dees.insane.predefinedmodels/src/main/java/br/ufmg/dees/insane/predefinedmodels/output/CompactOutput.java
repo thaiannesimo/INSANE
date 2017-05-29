@@ -28,8 +28,6 @@ package br.ufmg.dees.insane.predefinedmodels.output;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -67,7 +65,7 @@ import java.util.ArrayList;
 
 /**
  * CompactOutput class.
- */
+ **/
 public class CompactOutput {
 
   private static ArrayList<String> compactOutputFilesInformation = new ArrayList<String>();
@@ -97,10 +95,12 @@ public class CompactOutput {
         fstream = new FileWriter(file);
         BufferedWriter out = new BufferedWriter(fstream);
 
-        out.write("------------------------------------------------------------------------------------------------\n\n");
+        out.write(
+            "------------------------------------------------------------------------------------------------\n\n");
         out.write(printModelInfo(model, subPath, Solver.getWrite()));
         out.write(printSolutionInfo(solution, Solver.getWrite()));
-        out.write("\n\n------------------------------------------------------------------------------------------------");
+        out.write(
+            "\n\n------------------------------------------------------------------------------------------------");
         out.write(printCoordinates(model, Solver.getWrite()));
         out.write(printNodalLoads(model, Solver.getWrite()));
         out.write(printElementsNodesNumbers(model, Solver.getWrite()));
@@ -112,7 +112,8 @@ public class CompactOutput {
           out.write(printPreviousVariable(model, Degeneration.DIVAR, Solver.getWrite()));
 
           if (model.getConstitutiveModelsList().get(0) instanceof UCMSingleLoadingFunction) {
-            if (((UCMSingleLoadingFunction) model.getConstitutiveModelsList().get(0)).getFilter() instanceof SLFEPCMVonMises) {
+            if (((UCMSingleLoadingFunction) model.getConstitutiveModelsList().get(0))
+                .getFilter() instanceof SLFEPCMVonMises) {
               out.write(printPreviousVariable(model, SLFEPCMVonMises.PLASTIC_STRAIN, Solver.getWrite()));
             }
           }
@@ -137,12 +138,12 @@ public class CompactOutput {
   public static String printDateAndExectutionTime(float seconds, boolean print) {
     String s = "";
     if (print) {
+      final DecimalFormat exp = new DecimalFormat("0.000");
       DateFormat dateFormat = new SimpleDateFormat("yyyy MMMMM");
       s += "\n\nDate: " + dateFormat.format(System.currentTimeMillis());
       s += "\nExecution time: ";
       s += Integer.toString((int) (seconds / 3600.0)) + " hours ";
       s += Integer.toString((int) (seconds % 3600) / 60) + " minutes ";
-      DecimalFormat exp = new DecimalFormat("0.000");
       s += exp.format(seconds % 60) + " seconds";
     }
     return s;
@@ -310,7 +311,8 @@ public class CompactOutput {
 
     if (Solver.getMethod().equals(MethodSelector.BEM)) {
 
-      if (print && (Solver.getSecondBie().equals(SecondBieSelector.DIVBIE) || Solver.getSecondBie().equals(SecondBieSelector.IVBIE))) {
+      if (print && (Solver.getSecondBie().equals(SecondBieSelector.DIVBIE)
+          || Solver.getSecondBie().equals(SecondBieSelector.IVBIE))) {
         s += "\n\n" + key + "\n";
         for (Node n : model.getNodesList()) {
           BemNode bn = (BemNode) n;
@@ -380,7 +382,9 @@ public class CompactOutput {
                   mIVars = e.getNodalPointInternalVariables();
                 }
                 if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
-                  mIVars = e.getExtrapolatedValues(Degeneration.IVAR, e.getAnalysisModel().getNumberOfInternalVariables(), e.getDegenerations().size(), false, 0.0, 0.0);
+                  mIVars = e.getExtrapolatedValues(Degeneration.IVAR,
+                      e.getAnalysisModel().getNumberOfInternalVariables(), e.getDegenerations().size(), false, 0.0,
+                      0.0);
                 }
                 for (int j = 0; j < mIVars.getNumRow(); j++) {
                   nodeValues.addElement(j, mIVars.getElement(j, i));
@@ -409,16 +413,18 @@ public class CompactOutput {
             for (Element e : model.getElementsList()) {
               for (int i = 0; i < e.getIncidence().size(); i++) {
                 if (e.getIncidence().get(i).getLabel().equals(n.getLabel())) {
-                  IMatrix mDiVars = null;
+                  IMatrix mdiVars = null;
                   k++;
                   if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
-                    mDiVars = e.getNodalPointDualInternalVariables();
+                    mdiVars = e.getNodalPointDualInternalVariables();
                   }
                   if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
-                    mDiVars = e.getExtrapolatedValues(Degeneration.DIVAR, e.getAnalysisModel().getNumberOfInternalVariables(), e.getDegenerations().size(), false, 0.0, 0.0);
+                    mdiVars = e.getExtrapolatedValues(Degeneration.DIVAR,
+                        e.getAnalysisModel().getNumberOfInternalVariables(), e.getDegenerations().size(), false, 0.0,
+                        0.0);
                   }
-                  for (int j = 0; j < mDiVars.getNumRow(); j++) {
-                    nodeValues.addElement(j, mDiVars.getElement(j, i));
+                  for (int j = 0; j < mdiVars.getNumRow(); j++) {
+                    nodeValues.addElement(j, mdiVars.getElement(j, i));
                   }
                 }
               }
@@ -447,9 +453,11 @@ public class CompactOutput {
    */
   private static void setFileInformation(File file, String subPath) {
     if (!file.exists()) {
-      compactOutputFilesInformation.add("[CREATED FILE] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+      compactOutputFilesInformation
+          .add("[CREATED FILE] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
     } else {
-      compactOutputFilesInformation.add("[MODIFIED RESULTS IN] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+      compactOutputFilesInformation
+          .add("[MODIFIED RESULTS IN] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
     }
   }
 
@@ -463,12 +471,14 @@ public class CompactOutput {
       for (int i = 0; i < compactOutputFilesInformation.size(); i++) {
         System.out.print(compactOutputFilesInformation.get(i) + "\n");
       }
-      System.out.print("\n------------------------------------------------------------------------------------------------------------------\n\n");
+      System.out.print(
+          "\n------------------------------------------------------------------------------------------------------------------\n\n");
     }
   }
 
   /**
    * Prints a vector.
+   * 
    * @param v A IVector.
    * @param print A boolean.
    * @return A string to be printed.
@@ -552,7 +562,8 @@ public class CompactOutput {
           s += " >> Inactive";
         }
         s += " >> " + element.getShape().getClass().getSimpleName();
-        if (element.getElementValues().containsKey(Element.LAMBDA) && element.getElementValues(Element.LAMBDA) != null) {
+        if (element.getElementValues().containsKey(Element.LAMBDA)
+            && element.getElementValues(Element.LAMBDA) != null) {
           s += " >>";
           double[] lb = (double[]) element.getElementValues(Element.LAMBDA);
           for (int j = 0; j < lb.length; j++) {
@@ -569,13 +580,15 @@ public class CompactOutput {
           for (int i = 0; i < element.getIncidence().size(); i++) {
             s += "\n" + element.getIncidence().get(i).getNode().getLabel();
             if (element.getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.TRACTION_PRESCRIBED)) {
-              ArrayList<Boolean> bpv = element.getIncidence().get(i).getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue();
+              ArrayList<Boolean> bpv = element.getIncidence().get(i)
+                  .getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue();
               for (int j = 0; j < bpv.size(); j++) {
                 s += "\t" + bpv.get(j);
               }
             }
             if (element.getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.DUAL_VARIABLE)) {
-              ArrayList<Double> array = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue();
+              ArrayList<Double> array = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE)
+                  .getDoublePointValue();
               for (int j = 0; j < array.size(); j++) {
                 s += "\t" + array.get(j);
               }
@@ -614,35 +627,17 @@ public class CompactOutput {
    * @param currentStep A int.
    * @param loadFactorTotal loadFactorTotal.
    */
-  public static void writeNodalResults(Model model, Solution solution, String path, int currentStep, double loadFactorTotal) {
+  public static void writeNodalResults(Model model, Solution solution, String path, int currentStep,
+      double loadFactorTotal) {
 
     writeDiscontElemFile(model, path, currentStep, loadFactorTotal);
 
-    // writeTempFile(model, path, currentStep, loadFactorTotal);
+    writeTempFile(model, path, currentStep, loadFactorTotal);
 
     DecimalFormat fmt = new DecimalFormat("0.0000000000E00");
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
-
-    double[] uMin = new double[model.getGlobalAnalysisModel().getDominion()];
-    double[] uMax = new double[model.getGlobalAnalysisModel().getDominion()];
-    double[] uMean = new double[model.getGlobalAnalysisModel().getDominion()];
-    double[] du = new double[model.getGlobalAnalysisModel().getDominion()];
-
-    double[] eMin = new double[model.getGlobalAnalysisModel().getNumberOfInternalVariables()];
-    double[] eMax = new double[model.getGlobalAnalysisModel().getNumberOfInternalVariables()];
-    double[] eMean = new double[model.getGlobalAnalysisModel().getNumberOfInternalVariables()];
-    double[] de = new double[model.getGlobalAnalysisModel().getNumberOfInternalVariables()];
-
-    double[] sMin = new double[model.getGlobalAnalysisModel().getNumberOfDualInternalVariables()];
-    double[] sMax = new double[model.getGlobalAnalysisModel().getNumberOfDualInternalVariables()];
-    double[] sMean = new double[model.getGlobalAnalysisModel().getNumberOfDualInternalVariables()];
-    double[] ds = new double[model.getGlobalAnalysisModel().getNumberOfDualInternalVariables()];
-
-    String stateVarGrad = "";
-    String ivarGrad = "";
-    String divarGrad = "";
 
     for (Node n : model.getNodesList()) {
 
@@ -653,28 +648,22 @@ public class CompactOutput {
       String stateVar = "";
       String ivar = "";
       String divar = "";
-      String discontNormal = "";
-      String displJump = "";
-      String gradPhi = "";
-      // String aux = "";
+      //String discontNormal = "";
+      //String displJump = "";
+      //String gradPhi = "";
+
+      // Write displacements values:
 
       for (int i = 0; i < numberOfDoF; i++) {
         double dispComp = n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().get(i);
         stateVar += fmt.format(dispComp) + " \t";
-        if (n.equals(model.getNodesList().get(0))) {
-          uMin[i] = dispComp;
-          uMax[i] = dispComp;
-        } else if (dispComp < uMin[i]) {
-          uMin[i] = dispComp;
-        } else if (dispComp > uMax[i]) {
-          uMax[i] = dispComp;
-        }
-        uMean[i] = uMean[i] + dispComp;
       }
 
       if (Solver.getMethod().equals(MethodSelector.BEM)) {
 
         BemNode bn = (BemNode) n;
+
+        // Write strain values:
 
         if (bn.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.IVAR)) {
 
@@ -683,20 +672,12 @@ public class CompactOutput {
             numberOfIntVar = v.getSize();
             for (int i = 0; i < v.getSize(); i++) {
               ivar += fmt.format(v.getElement(i)) + " \t";
-              if (n.equals(model.getNodesList().get(0))) {
-                eMin[i] = v.getElement(i);
-                eMax[i] = v.getElement(i);
-              } else if (v.getElement(i) < eMin[i]) {
-                eMin[i] = v.getElement(i);
-              } else if (v.getElement(i) > eMax[i]) {
-                eMax[i] = v.getElement(i);
-              }
-              eMean[i] = eMean[i] + v.getElement(i);
             }
           }
 
           if (bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR) instanceof Tensor) {
-            IMatrix m = ((Tensor) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR)).getTensor();
+            IMatrix m = ((Tensor) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR))
+                .getTensor();
             for (int i = 0; i < m.getNumRow(); i++) {
               for (int j = 0; j < m.getNumCol(); j++) {
                 ivar += fmt.format(m.getElement(i, j)) + " \t";
@@ -706,6 +687,8 @@ public class CompactOutput {
 
         }
 
+        // Write stress values:
+
         if (bn.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DIVAR)) {
 
           if (bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof IVector) {
@@ -713,20 +696,12 @@ public class CompactOutput {
             numberOfDualIntVar = v.getSize();
             for (int i = 0; i < v.getSize(); i++) {
               divar += fmt.format(v.getElement(i)) + " \t";
-              if (n.equals(model.getNodesList().get(0))) {
-                sMin[i] = v.getElement(i);
-                sMax[i] = v.getElement(i);
-              } else if (v.getElement(i) < sMin[i]) {
-                sMin[i] = v.getElement(i);
-              } else if (v.getElement(i) > sMax[i]) {
-                sMax[i] = v.getElement(i);
-              }
-              sMean[i] = sMean[i] + v.getElement(i);
             }
           }
 
           if (bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof Tensor) {
-            IMatrix m = ((Tensor) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR)).getTensor();
+            IMatrix m = ((Tensor) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR))
+                .getTensor();
             for (int i = 0; i < m.getNumRow(); i++) {
               for (int j = 0; j < m.getNumCol(); j++) {
                 divar += fmt.format(m.getElement(i, j)) + " \t";
@@ -734,198 +709,6 @@ public class CompactOutput {
             }
           }
 
-        }
-
-        if (bn.getDgn() instanceof BemDegenerationForCsda) {
-          IVector vNormal = ((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector();
-          IVector vDisplJump = ((BemDegenerationForCsda) bn.getDgn()).getDisplacementJumpVector();
-          IVector vGradPhi = ((BemDegenerationForCsda) bn.getDgn()).getGeometricGradientVector();
-          for (int i = 0; i < vNormal.getSize(); i++) {
-            discontNormal += fmt.format(vNormal.getElement(i)) + " \t";
-          }
-          for (int i = 0; i < vDisplJump.getSize(); i++) {
-            displJump += fmt.format(vDisplJump.getElement(i)) + " \t";
-          }
-          for (int i = 0; i < vGradPhi.getSize(); i++) {
-            gradPhi += fmt.format(vGradPhi.getElement(i)) + " \t";
-          }
-
-          double damageVar = 0.0;
-          double kappa = 0.0;
-          double elim = 0.0;
-          if (((UnifiedConstitutiveModel) bn.getDgn().getRepresentation().getCm()).getFilter() instanceof IsotropicConstitutiveModelFilter) {
-            damageVar = (Double) bn.getDgn().getRepresentation().getConstitutiveVariables(IsotropicConstitutiveModelFilter.SDAMAGE);
-            kappa = (Double) bn.getDgn().getRepresentation().getConstitutiveVariables(IsotropicConstitutiveModelFilter.KAPPA);
-            // elim = ((DamageLawExponentialForCsda) bn.getDgn().getMaterial().getDamageLaw()).getKappa();
-          }
-
-          try {
-
-            (new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-            File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "node" + n.getLabel() + "_DiscontParam.txt");
-
-            if (file.exists() && currentStep == 0) {
-              file.delete();
-            }
-
-            if (currentStep == 0) {
-
-              FileWriter fstream = new FileWriter(file);
-              BufferedWriter out = new BufferedWriter(fstream);
-              out.write("NODE: " + n.getLabel() + "\n\n");
-              out.write("Discontinuity Parameters:" + "\n\n");
-              String spaces18 = "                  ";
-              String spaces22 = "                      ";
-              if (numberOfDoF == 2 && numberOfIntVar == 3 && numberOfDualIntVar == 3) {
-                out.write(" " + "Step" + "    " + "LF" + spaces22 + "N1" + spaces22 + "N2" + spaces22 + "[[U1]]" + spaces18 + "[[U2]]" + spaces18 + "d_Phi1" + spaces18 + "d_Phi2" + spaces18
-                    + "Damage variable" + "         " + "Kappa " + spaces18 + "Kappa Lim" + "\n");
-              }
-              out.close();
-
-            }
-
-            FileWriter fstream = new FileWriter(file, true);
-            BufferedWriter out = new BufferedWriter(fstream);
-
-            String s = " " + currentStep + " \t" + fmt.format(loadFactorTotal) + " \t" + discontNormal + displJump + gradPhi + fmt.format(damageVar) + " \t" + fmt.format(kappa) + " \t"
-                + fmt.format(elim);
-
-            out.write(s + "\n");
-
-            out.close();
-
-          } catch (IOException e) {
-            throw new UnsupportedOperationException("Exception.");
-          }
-
-        }
-
-        if (((UnifiedConstitutiveModel) bn.getDgn().getRepresentation().getCm()).getFilter() instanceof IsotropicConstitutiveModelFilter) {
-
-          double damageVar = 0.0;
-          double kappa = 0.0;
-          double elim = 0.0;
-
-          damageVar = (Double) bn.getDgn().getRepresentation().getConstitutiveVariables(IsotropicConstitutiveModelFilter.SDAMAGE);
-          kappa = (Double) bn.getDgn().getRepresentation().getConstitutiveVariables(IsotropicConstitutiveModelFilter.KAPPA);
-          elim = (bn.getDgn().getMaterial().getDamageLaw()).getKappa0();
-
-          try {
-
-            (new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-            File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "node" + n.getLabel() + "_DamagetParam.txt");
-
-            if (file.exists() && currentStep == 0) {
-              file.delete();
-            }
-
-            if (currentStep == 0) {
-
-              FileWriter fstream = new FileWriter(file);
-              BufferedWriter out = new BufferedWriter(fstream);
-              out.write("NODE: " + n.getLabel() + "\n\n");
-              out.write("Damage Parameters:" + "\n\n");
-              String spaces18 = "                  ";
-              String spaces22 = "                      ";
-              if (numberOfDoF == 2 && numberOfIntVar == 3 && numberOfDualIntVar == 3) {
-                out.write(" " + "Step" + "    " + "LF" + spaces22 + "Damage variable" + "         " + "Kappa " + spaces18 + "Kappa Lim" + "\n");
-              }
-              out.close();
-
-            }
-
-            FileWriter fstream = new FileWriter(file, true);
-            BufferedWriter out = new BufferedWriter(fstream);
-
-            String s = " " + currentStep + " \t" + fmt.format(loadFactorTotal) + " \t" + discontNormal + displJump + gradPhi + fmt.format(damageVar) + " \t" + fmt.format(kappa) + " \t"
-                + fmt.format(elim);
-
-            out.write(s + "\n");
-
-            out.close();
-
-          } catch (IOException e) {
-            throw new UnsupportedOperationException("Exception.");
-          }
-
-        }
-
-        // if
-        // (bn.getDgn().getRepresentation().getConstitutiveVariables().containsKey(SLFEPCMVonMises.INTERNAL_VARIABLES))
-        // {
-        // aux += ((IVector)
-        // bn.getDgn().getRepresentation().getConstitutiveVariables().get(SLFEPCMVonMises.INTERNAL_VARIABLES)).getElement(0)
-        // + "\t";
-        // }
-
-      } else if (Solver.getMethod().equals(MethodSelector.FEM)) {
-
-        int count1 = 0;
-        IVector vIntVar = new IVector(1);
-        IVector vIntDualVar = new IVector(1);
-
-        for (Element e : model.getElementsList()) {
-
-          int count2 = 0;
-
-          for (ElementNode en : e.getIncidence()) {
-
-            count2++;
-
-            if (en.getNode().equals(n)) {
-
-              count1++;
-              int nRowsE = e.getAnalysisModel().getNumberOfInternalVariables();
-              int nRowsS = e.getAnalysisModel().getNumberOfDualInternalVariables();
-              int nCols = e.getDegenerations().size();
-              IMatrix mIntVar = e.getExtrapolatedValues(Degeneration.IVAR, nRowsE, nCols, false, 0.0, 0.0);
-              IMatrix mIntDualVar = e.getExtrapolatedValues(Degeneration.DIVAR, nRowsS, nCols, false, 0.0, 0.0);
-              if (count1 == 1) {
-                vIntVar.setSize(nRowsE);
-                vIntDualVar.setSize(nRowsS);
-                vIntVar.set(mIntVar.getColumn(count2 - 1));
-                vIntDualVar.set(mIntDualVar.getColumn(count2 - 1));
-              } else {
-                vIntVar.add(mIntVar.getColumn(count2 - 1));
-                vIntDualVar.add(mIntDualVar.getColumn(count2 - 1));
-              }
-
-            }
-
-          }
-
-        }
-
-        if (count1 != 0) {
-          vIntVar.scale(1.0 / count1);
-          vIntDualVar.scale(1.0 / count1);
-        }
-
-        numberOfIntVar = vIntVar.getSize();
-        numberOfDualIntVar = vIntDualVar.getSize();
-        for (int i = 0; i < vIntVar.getSize(); i++) {
-          ivar += fmt.format(vIntVar.getElement(i)) + " \t";
-          if (n.equals(model.getNodesList().get(0))) {
-            eMin[i] = vIntVar.getElement(i);
-            eMax[i] = vIntVar.getElement(i);
-          } else if (vIntVar.getElement(i) < eMin[i]) {
-            eMin[i] = vIntVar.getElement(i);
-          } else if (vIntVar.getElement(i) > eMax[i]) {
-            eMax[i] = vIntVar.getElement(i);
-          }
-          eMean[i] = eMean[i] + vIntVar.getElement(i);
-        }
-        for (int i = 0; i < vIntDualVar.getSize(); i++) {
-          divar += fmt.format(vIntDualVar.getElement(i)) + " \t";
-          if (n.equals(model.getNodesList().get(0))) {
-            sMin[i] = vIntDualVar.getElement(i);
-            sMax[i] = vIntDualVar.getElement(i);
-          } else if (vIntDualVar.getElement(i) < sMin[i]) {
-            sMin[i] = vIntDualVar.getElement(i);
-          } else if (vIntDualVar.getElement(i) > sMax[i]) {
-            sMax[i] = vIntDualVar.getElement(i);
-          }
-          sMean[i] = sMean[i] + vIntDualVar.getElement(i);
         }
 
       }
@@ -944,15 +727,12 @@ public class CompactOutput {
           FileWriter fstream = new FileWriter(file);
           BufferedWriter out = new BufferedWriter(fstream);
           out.write("NODE: " + n.getLabel() + "\n\n");
-          // out.write("Step" + "\t" + "Load Factor" + "\t" + "State Variables"
-          // + "\t" + "Internal Variables" + "\t" + "Dual Internal Variables" +
-          // "\t" + "aux" + "\n\n");
           out.write("Step, Load Factor, State Variables, Internal Variables and Dual Internal Variables:" + "\n\n");
           String spaces21 = "                     ";
           String spaces22 = "                      ";
           if (numberOfDoF == 2 && numberOfIntVar == 3 && numberOfDualIntVar == 3) {
-            out.write(" " + "Step" + "    " + "LF" + spaces22 + "U1" + spaces22 + "U2" + spaces22 + "E11" + spaces21 + "E22" + spaces21 + "E12" + spaces21 + "S11" + spaces21 + "S22" + spaces21 + "S12"
-                + spaces21 + "\n");
+            out.write(" " + "Step" + "    " + "LF" + spaces22 + "U1" + spaces22 + "U2" + spaces22 + "E11" + spaces21
+                + "E22" + spaces21 + "E12" + spaces21 + "S11" + spaces21 + "S22" + spaces21 + "S12" + spaces21 + "\n");
           }
           out.close();
 
@@ -961,8 +741,6 @@ public class CompactOutput {
         FileWriter fstream = new FileWriter(file, true);
         BufferedWriter out = new BufferedWriter(fstream);
 
-        // String s = currentStep + "\t" + loadFactorTotal + "\t" + stateVar +
-        // ivar + divar + aux;
         String s = " " + currentStep + " \t" + fmt.format(loadFactorTotal) + " \t" + stateVar + ivar + divar;
 
         out.write(s + "\n");
@@ -975,154 +753,11 @@ public class CompactOutput {
 
     }
 
-    for (int i = 0; i < model.getGlobalAnalysisModel().getDominion(); i++) {
-      uMean[i] = uMean[i] / model.getNumberOfNodes();
-      du[i] = uMax[i] - uMin[i];
-      stateVarGrad += " \t" + fmt.format(uMin[i]) + " \t" + fmt.format(uMax[i]) + " \t" + fmt.format(uMean[i]) + " \t" + fmt.format(du[i]);
-    }
-
-    for (int i = 0; i < model.getGlobalAnalysisModel().getNumberOfInternalVariables(); i++) {
-      eMean[i] = eMean[i] / model.getNumberOfNodes();
-      de[i] = eMax[i] - eMin[i];
-      ivarGrad += " \t" + fmt.format(eMin[i]) + " \t" + fmt.format(eMax[i]) + " \t" + fmt.format(eMean[i]) + " \t" + fmt.format(de[i]);
-    }
-
-    for (int i = 0; i < model.getGlobalAnalysisModel().getNumberOfDualInternalVariables(); i++) {
-      sMean[i] = sMean[i] / model.getNumberOfNodes();
-      ds[i] = sMax[i] - sMin[i];
-      divarGrad += " \t" + fmt.format(sMin[i]) + " \t" + fmt.format(sMax[i]) + " \t" + fmt.format(sMean[i]) + " \t" + fmt.format(ds[i]);
-    }
-
-    try {
-
-      (new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-      File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "GradValuesStateVar.txt");
-
-      if (file.exists() && currentStep == 0) {
-        file.delete();
-      }
-
-      if (currentStep == 0) {
-
-        FileWriter fstream = new FileWriter(file);
-        BufferedWriter out = new BufferedWriter(fstream);
-        out.write("Minimum, maximum, mean and gradient (max - min) displacement values: " + "\n\n");
-        out.write("Step, Load Factor, Comp 1 (min, max, mean, grad), Comp 2 (min, max, mean, grad), ..." + "\n\n");
-        String spaces17 = "                 ";
-        String spaces18 = "                  ";
-        String spaces21 = "                     ";
-        String spaces22 = "                      ";
-        if (model.getGlobalAnalysisModel().getDominion() == 2 && model.getGlobalAnalysisModel().getNumberOfInternalVariables() == 3
-            && model.getGlobalAnalysisModel().getNumberOfDualInternalVariables() == 3) {
-          out.write(" " + "Step" + "    " + "LF" + spaces22 + "U1-min" + spaces18 + "U1-max" + spaces18 + "U1-mean" + spaces17 + "dU1" + spaces21 + "U2-min" + spaces18 + "U2-max" + spaces18
-              + "U2-mean" + spaces17 + "dU2" + "\n");
-
-        }
-        out.close();
-
-      }
-
-      FileWriter fstream = new FileWriter(file, true);
-      BufferedWriter out = new BufferedWriter(fstream);
-
-      String s = " " + currentStep + " \t" + fmt.format(loadFactorTotal) + stateVarGrad;
-
-      out.write(s + "\n");
-
-      out.close();
-
-    } catch (IOException e) {
-      throw new UnsupportedOperationException("Exception.");
-    }
-
-    try {
-
-      (new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-      File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "GradValuesIntVar.txt");
-
-      if (file.exists() && currentStep == 0) {
-        file.delete();
-      }
-
-      if (currentStep == 0) {
-
-        FileWriter fstream = new FileWriter(file);
-        BufferedWriter out = new BufferedWriter(fstream);
-        out.write("Minimum, maximum, mean and gradient (max - min) strain values: " + "\n\n");
-        out.write("Step, Load Factor, Comp 1 (min, max, mean, grad), Comp 2 (min, max, mean, grad), ..." + "\n\n");
-        String spaces16 = "                ";
-        String spaces17 = "                 ";
-        String spaces20 = "                    ";
-        String spaces22 = "                      ";
-        if (model.getGlobalAnalysisModel().getDominion() == 2 && model.getGlobalAnalysisModel().getNumberOfInternalVariables() == 3
-            && model.getGlobalAnalysisModel().getNumberOfDualInternalVariables() == 3) {
-          out.write(" " + "Step" + "    " + "LF" + spaces22 + "E11-min" + spaces17 + "E11-max" + spaces17 + "E11-mean" + spaces16 + "dE11" + spaces20 + "E22-min" + spaces17 + "E22-max" + spaces17
-              + "E22-mean" + spaces16 + "dE22" + spaces20 + "E12-min" + spaces17 + "E12-max" + spaces17 + "E12-mean" + spaces16 + "dE12" + "\n");
-
-        }
-        out.close();
-
-      }
-
-      FileWriter fstream = new FileWriter(file, true);
-      BufferedWriter out = new BufferedWriter(fstream);
-
-      String s = " " + currentStep + " \t" + fmt.format(loadFactorTotal) + ivarGrad;
-
-      out.write(s + "\n");
-
-      out.close();
-
-    } catch (IOException e) {
-      throw new UnsupportedOperationException("Exception.");
-    }
-
-    try {
-
-      (new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-      File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "GradValuesDualIntVar.txt");
-
-      if (file.exists() && currentStep == 0) {
-        file.delete();
-      }
-
-      if (currentStep == 0) {
-
-        FileWriter fstream = new FileWriter(file);
-        BufferedWriter out = new BufferedWriter(fstream);
-        out.write("Minimum, maximum, mean and gradient (max - min) stress values: " + "\n\n");
-        out.write("Step, Load Factor, Comp 1 (min, max, mean, grad), Comp 2 (min, max, mean, grad), ..." + "\n\n");
-        String spaces16 = "                ";
-        String spaces17 = "                 ";
-        String spaces20 = "                    ";
-        String spaces22 = "                      ";
-        if (model.getGlobalAnalysisModel().getDominion() == 2 && model.getGlobalAnalysisModel().getNumberOfInternalVariables() == 3
-            && model.getGlobalAnalysisModel().getNumberOfDualInternalVariables() == 3) {
-          out.write(" " + "Step" + "    " + "LF" + spaces22 + "S11-min" + spaces17 + "S11-max" + spaces17 + "S11-mean" + spaces16 + "dS11" + spaces20 + "S22-min" + spaces17 + "S22-max" + spaces17
-              + "S22-mean" + spaces16 + "dS22" + spaces20 + "S12-min" + spaces17 + "S12-max" + spaces17 + "S12-mean" + spaces16 + "dS12" + "\n");
-
-        }
-        out.close();
-
-      }
-
-      FileWriter fstream = new FileWriter(file, true);
-      BufferedWriter out = new BufferedWriter(fstream);
-
-      String s = " " + currentStep + " \t" + fmt.format(loadFactorTotal) + divarGrad;
-
-      out.write(s + "\n");
-
-      out.close();
-
-    } catch (IOException e) {
-      throw new UnsupportedOperationException("Exception.");
-    }
-
   }
 
   /**
    * A method to write discontinuity tracking parameters.
+   * 
    * @param model A BemModel.
    * @param path A string.
    * @param currentStep An integer.
@@ -1147,7 +782,8 @@ public class CompactOutput {
       FileWriter fstream = new FileWriter(file, true);
       BufferedWriter out = new BufferedWriter(fstream);
 
-      out.write(" *** Step: " + currentStep + "; LF: " + fmt.format(loadFactorTotal) + " ***" + "\n\n Active cells with embedded discontinuity:\n");
+      out.write(" *** Step: " + currentStep + "; LF: " + fmt.format(loadFactorTotal) + " ***"
+          + "\n\n Active cells with embedded discontinuity:\n");
 
       for (int i = 0; i < model.getElementsList().size(); i++) {
 
@@ -1158,45 +794,65 @@ public class CompactOutput {
           out.write("\n  *** Element: " + elem.getLabel() + "\n\n  Incidence:\n");
 
           for (int j = 0; j < elem.getIncidence().size(); j++) {
-            out.write("  " + elem.getIncidence().get(j).getLabel() + " (" + elem.getIncidence().get(j).getNode().getX() + ", " + elem.getIncidence().get(j).getNode().getY() + ")\n");
+            out.write("  " + elem.getIncidence().get(j).getLabel() + " (" + elem.getIncidence().get(j).getNode().getX()
+                + ", " + elem.getIncidence().get(j).getNode().getY() + ")\n");
           }
 
           out.write("\n  Geometric Incidences:\n");
 
           for (int j = 0; j < ((BemConstantElement) elem).getGeometricIncidences().size(); j++) {
-            out.write("  " + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + " (" + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getX() + ", "
+            out.write("  " + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + " ("
+                + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getX() + ", "
                 + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getY() + ")\n");
           }
 
-          out.write("\n  Discontinuity activated = " + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontActiveStatus() + "\n");
+          out.write("\n  Discontinuity activated = "
+              + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                  .getDiscontActiveStatus()
+              + "\n");
 
-          out.write("\n  Discontinuity bandwidth = " + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontinuityBandwidth());
+          out.write("\n  Discontinuity bandwidth = "
+              + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                  .getDiscontinuityBandwidth());
 
-          out.write("\n\n  Discontinuity normal dir = " + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontinuityNormalVector().getElement(0))
-              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontinuityNormalVector().getElement(1)));
+          out.write("\n\n  Discontinuity normal dir = "
+              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                  .getDiscontinuityNormalVector().getElement(0))
+              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                  .getDiscontinuityNormalVector().getElement(1)));
 
           out.write("\n\n  Initial discont. edge =");
           for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().size(); j++) {
-            out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().get(j).getLabel());
+            out.write(
+                "   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().get(j).getLabel());
           }
-          out.write("\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscont) elem).getInitDiscontPos()));
+          out.write(
+              "\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscont) elem).getInitDiscontPos()));
 
           out.write("\n\n  Final discont. edge =");
           for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalEdge().size(); j++) {
             out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalEdge().get(j).getLabel());
           }
-          out.write("\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscont) elem).getFinalDiscontPos()));
+          out.write(
+              "\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscont) elem).getFinalDiscontPos()));
 
           out.write("\n\n  Affected incidences =");
           for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().size(); j++) {
             out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
           }
 
-          out.write("\n\n  Geometric Grad vector = " + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getGeometricGradientVector().getElement(0))
-              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getGeometricGradientVector().getElement(1)));
+          out.write("\n\n  Geometric Grad vector = "
+              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                  .getGeometricGradientVector().getElement(0))
+              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                  .getGeometricGradientVector().getElement(1)));
 
-          out.write("\n\n  Displacement jump vector = " + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDisplacementJumpVector().getElement(0))
-              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDisplacementJumpVector().getElement(1)) + "\n");
+          out.write("\n\n  Displacement jump vector = "
+              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                  .getDisplacementJumpVector().getElement(0))
+              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                  .getDisplacementJumpVector().getElement(1))
+              + "\n");
 
         }
 
@@ -1214,47 +870,63 @@ public class CompactOutput {
 
   /**
    * Temporary write file.
+   * 
    * @param model A model.
    * @param path A string.
    * @param currentStep An integer.
    * @param loadFactorTotal A double.
    */
-  @SuppressWarnings("unused")
   private static void writeTempFile(Model model, String path, int currentStep, double loadFactorTotal) {
 
     double tol = 0.000001;
 
-    double t = 50.0;
+    double b = 60.0;
+    double t = 10.0;
+
+    int numClampedElem = 0;
 
     DecimalFormat fmt = new DecimalFormat("0.0000000000E00");
-    DecimalFormat fmt2 = new DecimalFormat("0.0000000000000000E00");
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
-    fmt2.setDecimalFormatSymbols(fsym);
 
     double[] reaction = new double[model.getGlobalAnalysisModel().getDominion()];
+
+    String r = "";
+    String disp = "";
 
     for (int i = 0; i < model.getElementsList().size(); i++) {
 
       BemElement be = (BemElement) model.getElementsList().get(i);
 
-      if (!be.isInternal() && be.getIncidence().size() == 2) {
+      if (be.isActive() && !be.isInternal()) {
 
-        if (be.getIncidence().get(0).getNode().getPoint().getX() < (0.0 + tol) && be.getIncidence().get(1).getNode().getPoint().getX() < (0.0 + tol)) {
+        int clampedElemNodes = 0;
 
-          double[] elemReaction = new double[model.getGlobalAnalysisModel().getDominion()];
-          double elemSize = be.getIncidence().get(0).getNode().getPoint().distance(be.getIncidence().get(1).getNode().getPoint());
+        for (int j = 0; j < be.getIncidence().size(); j++) {
 
-          for (int j = 0; j < be.getIncidence().size(); j++) {
-            if (be.getIncidence().get(j).getElementNodeValues().containsKey(ElementNode.DUAL_VARIABLE)) {
-              elemReaction[0] += -0.5 * elemSize * be.getIncidence().get(j).getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue().get(0) * t / 1000.0;
-              elemReaction[1] += -0.5 * elemSize * be.getIncidence().get(j).getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue().get(1) * t / 1000.0;
-            }
+          if (be.getIncidence().get(j).getNode().getPoint().getY() < 0.0 + tol
+              && be.getIncidence().get(j).getNode().getPoint().getX() > 0.0 + tol
+              && be.getIncidence().get(j).getNode().getPoint().getX() < b - tol) {
+            clampedElemNodes++;
           }
 
-          reaction[0] += elemReaction[0];
-          reaction[1] += elemReaction[1];
+        }
+
+        if (clampedElemNodes == be.getIncidence().size()) {
+
+          numClampedElem++;
+
+          for (int j = 0; j < be.getIncidence().size(); j++) {
+            for (int k = 0; k < reaction.length; k++) {
+
+              if (be.getIncidence().get(j).getElementNodeValues().containsKey(ElementNode.DUAL_VARIABLE)) {
+                reaction[k] += (-1.0 / be.getIncidence().size()) * b * t * be.getIncidence().get(j)
+                    .getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue().get(k) / 1000.0;
+              }
+
+            }
+          }
 
         }
 
@@ -1262,19 +934,22 @@ public class CompactOutput {
 
     }
 
-    String r = "";
-    r += fmt.format(reaction[0]);
-    r += " \t";
-    r += fmt.format(reaction[1]);
+    for (int i = 0; i < reaction.length; i++) {
 
-    String disp = "";
-    disp += fmt.format(loadFactorTotal * model.getNodesList().get(5).getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().get(0));
-    disp += " \t";
-    disp += fmt.format(loadFactorTotal * model.getNodesList().get(5).getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().get(1));
+      reaction[i] = reaction[i] / numClampedElem;
+      r += fmt.format(reaction[i]);
+      r += " \t";
+
+    }
+    
+    double displParam = 0.2;
+
+    disp += fmt.format(loadFactorTotal * displParam);
     disp += " \t";
 
-    System.out.println("\n Displacement = " + loadFactorTotal * model.getNodesList().get(5).getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().get(0));
-    System.out.println(" Reaction = " + reaction[0] + "\n");
+    System.out.println("\n Displacement = " + loadFactorTotal * displParam);
+    System.out.println(" Reaction - Rx = " + reaction[0]);
+    System.out.println(" Reaction - Ry = " + reaction[1] + "\n");
 
     try {
 
@@ -1291,7 +966,8 @@ public class CompactOutput {
         BufferedWriter out = new BufferedWriter(fstream);
         out.write("Reaction results:" + "\n\n");
         String spaces22 = "                      ";
-        out.write(" " + "Step" + "    " + "LF" + spaces22 + "U1" + spaces22 + "U2" + spaces22 + "R1" + spaces22 + "R2" + "\n");
+        out.write(" " + "Step" + "    " + "LF" + spaces22 + "UY" + spaces22 + "RX" + spaces22 + "RY" + spaces22 + "RZ"
+            + "\n");
         out.close();
 
       }

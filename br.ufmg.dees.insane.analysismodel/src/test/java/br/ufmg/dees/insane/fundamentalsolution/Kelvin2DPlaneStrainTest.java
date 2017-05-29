@@ -30,14 +30,13 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-import junit.framework.TestCase;
-
 import java.text.DecimalFormat;
 import java.util.HashMap;
 
+import junit.framework.TestCase;
+
 /**
  * A test of class Kelvin2D EPD.
- * 
  * @author Luiza Barroso, Carolina Resende, Rodrigo Peixoto.
  * @since May 2011.
  */
@@ -137,7 +136,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
   private IVector stressDueInitialStress = new IVector(iDIV);
   private IVector stressDueInitialStrain = new IVector(iDIV);
 
-  /**  */
+  /**
+   * testGetUKernel.
+   **/
   public void testGetUKernel() {
 
     IMatrix m = mUij;
@@ -145,18 +146,20 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     double u11 = -0.200498998768613e-004;
     double u12 = -0.000555950954946e-004;
 
-    double u21 = -0.000555950954946e-004;
-    double u22 = -0.249614944627908e-004;
-
     assertEquals("error", 1.0, u11 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, u12 / m.getElement(0, 1), diff);
+
+    double u21 = -0.000555950954946e-004;
+    double u22 = -0.249614944627908e-004;
 
     assertEquals("error", 1.0, u21 / m.getElement(1, 0), diff);
     assertEquals("error", 1.0, u22 / m.getElement(1, 1), diff);
 
   }
 
-  /**  */
+  /**
+   * testGetTKernel.
+   **/
   public void testGetTKernel() {
 
     IMatrix m = mTij;
@@ -164,18 +167,20 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     double t11 = 0.005640943206423;
     double t12 = -0.004242078360009;
 
-    double t21 = 0.004140339930303;
-    double t22 = 0.001146860445378;
-
     assertEquals("error", 1.0, t11 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, t12 / m.getElement(0, 1), diff);
+
+    double t21 = 0.004140339930303;
+    double t22 = 0.001146860445378;
 
     assertEquals("error", 1.0, t21 / m.getElement(1, 0), diff);
     assertEquals("error", 1.0, t22 / m.getElement(1, 1), diff);
 
   }
 
-  /**  */
+  /**
+   * testGetEKernel.
+   **/
   public void testGetEKernel() {
 
     IMatrix m = mEijk;
@@ -184,13 +189,13 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     double e12 = -0.397006106569008e-006;
     double e13 = 2 * (-0.011279664439489e-006);
 
-    double e21 = -0.004493197649124e-006;
-    double e22 = -0.000091038196023e-006;
-    double e23 = 2 * (0.202626709122520e-006);
-
     assertEquals("error", 1.0, e11 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, e12 / m.getElement(0, 1), diff);
     assertEquals("error", 1.0, e13 / m.getElement(0, 2), diff);
+
+    double e21 = -0.004493197649124e-006;
+    double e22 = -0.000091038196023e-006;
+    double e23 = 2 * (0.202626709122520e-006);
 
     assertEquals("error", 1.0, e21 / m.getElement(1, 0), diff);
     assertEquals("error", 1.0, e22 / m.getElement(1, 1), diff);
@@ -198,7 +203,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetRKernel.
+   **/
   public void testGetRKernel() {
 
     IMatrix m = mRijk;
@@ -207,13 +214,13 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     double r12 = -0.008517391331960;
     double r13 = 2 * (-0.000241994555083);
 
-    double r21 = -0.000096397314994;
-    double r22 = -0.000001953138576;
-    double r23 = 2 * (0.004347164810181);
-
     assertEquals("error", 1.0, r11 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, r12 / m.getElement(0, 1), diff);
     assertEquals("error", 1.0, r13 / m.getElement(0, 2), diff);
+
+    double r21 = -0.000096397314994;
+    double r22 = -0.000001953138576;
+    double r23 = 2 * (0.004347164810181);
 
     assertEquals("error", 1.0, r21 / m.getElement(1, 0), diff);
     assertEquals("error", 1.0, r22 / m.getElement(1, 1), diff);
@@ -221,7 +228,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetDKernel.
+   **/
   public void testGetDKernel() {
 
     IMatrix m = mDkij;
@@ -229,24 +238,26 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     double d11 = -0.021381947474101;
     double d12 = 0.000143644101513;
 
-    double d21 = 0.004342800265967;
-    double d22 = 0.000049199925095;
-
-    double d31 = 0.000241994555083;
-    double d32 = -0.004347164810181;
-
     assertEquals("error", 1.0, d11 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, d12 / m.getElement(0, 1), diff);
 
+    double d21 = 0.004342800265967;
+    double d22 = 0.000049199925095;
+
     assertEquals("error", 1.0, d21 / m.getElement(1, 0), diff);
     assertEquals("error", 1.0, d22 / m.getElement(1, 1), diff);
+
+    double d31 = 0.000241994555083;
+    double d32 = -0.004347164810181;
 
     assertEquals("error", 1.0, d31 / m.getElement(2, 0), diff);
     assertEquals("error", 1.0, d32 / m.getElement(2, 1), diff);
 
   }
 
-  /**  */
+  /**
+   * testGetSKernel.
+   **/
   public void testGetSKernel() {
 
     IMatrix m = mSkij;
@@ -254,24 +265,26 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     double s11 = -11.206217931433667;
     double s12 = 14.468139175826153;
 
-    double s21 = 3.733436752853363;
-    double s22 = 14.122605332096835;
-
-    double s31 = 14.468139175826151;
-    double s32 = 3.733436752853363;
-
     assertEquals("error", 1.0, s11 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, s12 / m.getElement(0, 1), diff);
 
+    double s21 = 3.733436752853363;
+    double s22 = 14.122605332096835;
+
     assertEquals("error", 1.0, s21 / m.getElement(1, 0), diff);
     assertEquals("error", 1.0, s22 / m.getElement(1, 1), diff);
+
+    double s31 = 14.468139175826151;
+    double s32 = 3.733436752853363;
 
     assertEquals("error", 1.0, s31 / m.getElement(2, 0), diff);
     assertEquals("error", 1.0, s32 / m.getElement(2, 1), diff);
 
   }
 
-  /**  */
+  /**
+   * testGetWKernel.
+   **/
   public void testGetWKernel() {
 
     IMatrix m = mWijkl;
@@ -280,21 +293,21 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     double w12 = 0.001025413693312;
     double w13 = 2 * (0.000046754988222);
 
-    double w21 = 0.000350632488355;
-    double w22 = 0.000351690806601;
-    double w23 = 2 * (-0.000015579672410);
-
-    double w31 = 0.000039117035848;
-    double w32 = -0.000023217624784;
-    double w33 = 2 * (0.000688023090833);
-
     assertEquals("error", 1.0, w11 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, w12 / m.getElement(0, 1), diff);
     assertEquals("error", 1.0, w13 / m.getElement(0, 2), diff);
 
+    double w21 = 0.000350632488355;
+    double w22 = 0.000351690806601;
+    double w23 = 2 * (-0.000015579672410);
+
     assertEquals("error", 1.0, w21 / m.getElement(1, 0), diff);
     assertEquals("error", 1.0, w22 / m.getElement(1, 1), diff);
     assertEquals("error", 1.0, w23 / m.getElement(1, 2), diff);
+
+    double w31 = 0.000039117035848;
+    double w32 = -0.000023217624784;
+    double w33 = 2 * (0.000688023090833);
 
     assertEquals("error", 1.0, w31 / m.getElement(2, 0), diff);
     assertEquals("error", 1.0, w32 / m.getElement(2, 1), diff);
@@ -302,7 +315,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetVKernel.
+   **/
   public void testGetVKernel() {
 
     IMatrix m = mVijkl;
@@ -311,21 +326,21 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     double v12 = 21.999283030097324;
     double v13 = 2 * (1.003084146109332);
 
-    double v21 = 7.522489119439689;
-    double v22 = 7.545194338591723;
-    double v23 = 2 * (-0.334247167847681);
-
-    double v31 = 0.839219086435228;
-    double v32 = -0.498112227521786;
-    double v33 = 2 * (14.760886074768504);
-
     assertEquals("error", 1.0, v11 / m.getElement(0, 0), 1e-13);
     assertEquals("error", 1.0, v12 / m.getElement(0, 1), diff);
     assertEquals("error", 1.0, v13 / m.getElement(0, 2), diff);
 
+    double v21 = 7.522489119439689;
+    double v22 = 7.545194338591723;
+    double v23 = 2 * (-0.334247167847681);
+
     assertEquals("error", 1.0, v21 / m.getElement(1, 0), diff);
     assertEquals("error", 1.0, v22 / m.getElement(1, 1), diff);
     assertEquals("error", 1.0, v23 / m.getElement(1, 2), diff);
+
+    double v31 = 0.839219086435228;
+    double v32 = -0.498112227521786;
+    double v33 = 2 * (14.760886074768504);
 
     assertEquals("error", 1.0, v31 / m.getElement(2, 0), diff);
     assertEquals("error", 1.0, v32 / m.getElement(2, 1), diff);
@@ -333,7 +348,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetDeKernel.
+   **/
   public void testGetDeKernel() {
 
     IMatrix m = mDekij;
@@ -341,24 +358,26 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     double de11 = -0.802056088029510e-006;
     double de12 = 0.004493197649124e-006;
 
-    double de21 = 0.397006106569008e-006;
-    double de22 = 0.000091038196023e-006;
-
-    double de31 = 0.011279664439489e-006;
-    double de32 = -0.202626709122520e-006;
-
     assertEquals("error", 1.0, de11 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, de12 / m.getElement(0, 1), diff);
 
+    double de21 = 0.397006106569008e-006;
+    double de22 = 0.000091038196023e-006;
+
     assertEquals("error", 1.0, de21 / m.getElement(1, 0), diff);
     assertEquals("error", 1.0, de22 / m.getElement(1, 1), diff);
+
+    double de31 = 0.011279664439489e-006;
+    double de32 = -0.202626709122520e-006;
 
     assertEquals("error", 1.0, de31 / m.getElement(2, 0), diff);
     assertEquals("error", 1.0, de32 / m.getElement(2, 1), diff);
 
   }
 
-  /**  */
+  /**
+   * testGetSeKernel.
+   **/
   public void testGetSeKernel() {
 
     IMatrix m = mSekij;
@@ -366,24 +385,26 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     double se11 = -0.436998320709182e-003;
     double se12 = 0.347878587300568e-003;
 
-    double se21 = 0.259357395323111e-003;
-    double se22 = 0.331772829018444e-003;
-
-    double se31 = 0.674377797100877e-003;
-    double se32 = 0.174020088029803e-003;
-
     assertEquals("error", 1.0, se11 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, se12 / m.getElement(0, 1), diff);
 
+    double se21 = 0.259357395323111e-003;
+    double se22 = 0.331772829018444e-003;
+
     assertEquals("error", 1.0, se21 / m.getElement(1, 0), diff);
     assertEquals("error", 1.0, se22 / m.getElement(1, 1), diff);
+
+    double se31 = 0.674377797100877e-003;
+    double se32 = 0.174020088029803e-003;
 
     assertEquals("error", 1.0, se31 / m.getElement(2, 0), diff);
     assertEquals("error", 1.0, se32 / m.getElement(2, 1), diff);
 
   }
 
-  /**  */
+  /**
+   * testGetWeKernel.
+   **/
   public void testGetWeKernel() {
 
     IMatrix m = mWeijkl;
@@ -392,21 +413,21 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     double we12 = 0.320696041634709e-007;
     double we13 = 2 * (0.018232932475789e-007);
 
-    double we21 = 0.320696041634709e-007;
-    double we22 = 0.006665501372880e-007;
-    double we23 = 2 * (-0.010822021039045e-007);
-
-    double we31 = 0.018232932475789e-007;
-    double we32 = -0.010822021039045e-007;
-    double we33 = 2 * (0.320696041634709e-007);
-
     assertEquals("error", 1.0, we11 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, we12 / m.getElement(0, 1), diff);
     assertEquals("error", 1.0, we13 / m.getElement(0, 2), diff);
 
+    double we21 = 0.320696041634709e-007;
+    double we22 = 0.006665501372880e-007;
+    double we23 = 2 * (-0.010822021039045e-007);
+
     assertEquals("error", 1.0, we21 / m.getElement(1, 0), diff);
     assertEquals("error", 1.0, we22 / m.getElement(1, 1), diff);
     assertEquals("error", 1.0, we23 / m.getElement(1, 2), diff);
+
+    double we31 = 0.018232932475789e-007;
+    double we32 = -0.010822021039045e-007;
+    double we33 = 2 * (0.320696041634709e-007);
 
     assertEquals("error", 1.0, we31 / m.getElement(2, 0), diff);
     assertEquals("error", 1.0, we32 / m.getElement(2, 1), diff);
@@ -414,7 +435,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetVeKernel.
+   **/
   public void testGetVeKernel() {
 
     IMatrix m = mVeijkl;
@@ -423,21 +446,21 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     double ve12 = 0.000688023090833;
     double ve13 = 2 * (0.000039117035848);
 
-    double ve21 = 0.000688023090833;
-    double ve22 = 0.000014300204122;
-    double ve23 = 2 * (-0.000023217624784);
-
-    double ve31 = 0.000039117035848;
-    double ve32 = -0.000023217624784;
-    double ve33 = 2 * (0.000688023090833);
-
     assertEquals("error", 1.0, ve11 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, ve12 / m.getElement(0, 1), diff);
     assertEquals("error", 1.0, ve13 / m.getElement(0, 2), diff);
 
+    double ve21 = 0.000688023090833;
+    double ve22 = 0.000014300204122;
+    double ve23 = 2 * (-0.000023217624784);
+
     assertEquals("error", 1.0, ve21 / m.getElement(1, 0), diff);
     assertEquals("error", 1.0, ve22 / m.getElement(1, 1), diff);
     assertEquals("error", 1.0, ve23 / m.getElement(1, 2), diff);
+
+    double ve31 = 0.000039117035848;
+    double ve32 = -0.000023217624784;
+    double ve33 = 2 * (0.000688023090833);
 
     assertEquals("error", 1.0, ve31 / m.getElement(2, 0), diff);
     assertEquals("error", 1.0, ve32 / m.getElement(2, 1), diff);
@@ -445,7 +468,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetFreeTermMatrixF.
+   **/
   public void testGetFreeTermMatrixF() {
 
     IMatrix m = mFijkl;
@@ -454,21 +479,21 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     double f12 = -0.003311258278146;
     double f13 = 0.0;
 
-    double f21 = -0.003311258278146;
-    double f22 = -0.334437086092715;
-    double f23 = 0.0;
-
-    double f31 = 0.0;
-    double f32 = 0.0;
-    double f33 = 2 * (-0.165562913907285);
-
     assertEquals("error", 1.0, f11 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, f12 / m.getElement(0, 1), diff);
     assertEquals("error", f13, m.getElement(0, 2), 1e-12);
 
+    double f21 = -0.003311258278146;
+    double f22 = -0.334437086092715;
+    double f23 = 0.0;
+
     assertEquals("error", 1.0, f21 / m.getElement(1, 0), diff);
     assertEquals("error", 1.0, f22 / m.getElement(1, 1), diff);
     assertEquals("error", f23, m.getElement(1, 2), 1e-12);
+
+    double f31 = 0.0;
+    double f32 = 0.0;
+    double f33 = 2 * (-0.165562913907285);
 
     assertEquals("error", f31, m.getElement(2, 0), 1e-12);
     assertEquals("error", f32, m.getElement(2, 1), 1e-12);
@@ -476,7 +501,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetFreeTermMatrixFe.
+   **/
   public void testGetFreeTermMatrixFe() {
 
     IMatrix m = mFeijkl;
@@ -485,21 +512,21 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     double fe12 = -0.077170914521578e-004;
     double fe13 = 0.0;
 
-    double fe21 = -0.077170914521578e-004;
-    double fe22 = 0.234599580145596e-004;
-    double fe23 = 0.0;
-
-    double fe31 = 0.0;
-    double fe32 = 0.0;
-    double fe33 = 2 * (0.155885247333587e-004);
-
     assertEquals("error", 1.0, fe11 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, fe12 / m.getElement(0, 1), diff);
     assertEquals("error", fe13, m.getElement(0, 2), 1e-12);
 
+    double fe21 = -0.077170914521578e-004;
+    double fe22 = 0.234599580145596e-004;
+    double fe23 = 0.0;
+
     assertEquals("error", 1.0, fe21 / m.getElement(1, 0), diff);
     assertEquals("error", 1.0, fe22 / m.getElement(1, 1), diff);
     assertEquals("error", fe23, m.getElement(1, 2), 1e-12);
+
+    double fe31 = 0.0;
+    double fe32 = 0.0;
+    double fe33 = 2 * (0.155885247333587e-004);
 
     assertEquals("error", fe31, m.getElement(2, 0), 1e-12);
     assertEquals("error", fe32, m.getElement(2, 1), 1e-12);
@@ -507,7 +534,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetFreeTermMatrixH.
+   **/
   public void testGetFreeTermMatrixH() {
 
     IMatrix m = mHijkl;
@@ -516,21 +545,21 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     double h12 = -0.071039921274502e+003;
     double h13 = 0.0;
 
-    double h21 = -0.071039921274502e+003;
-    double h22 = -7.175032048724699e+003;
-    double h23 = 0.0;
-
-    double h31 = 0.0;
-    double h32 = 0.0;
-    double h33 = 2 * (-3.551996063725099e+003);
-
     assertEquals("error", 1.0, h11 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, h12 / m.getElement(0, 1), diff);
     assertEquals("error", h13, m.getElement(0, 2), 1e-12);
 
+    double h21 = -0.071039921274502e+003;
+    double h22 = -7.175032048724699e+003;
+    double h23 = 0.0;
+
     assertEquals("error", 1.0, h21 / m.getElement(1, 0), diff);
     assertEquals("error", 1.0, h22 / m.getElement(1, 1), diff);
     assertEquals("error", h23, m.getElement(1, 2), 1e-12);
+
+    double h31 = 0.0;
+    double h32 = 0.0;
+    double h33 = 2 * (-3.551996063725099e+003);
 
     assertEquals("error", h31, m.getElement(2, 0), 1e-12);
     assertEquals("error", h32, m.getElement(2, 1), 1e-12);
@@ -538,7 +567,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testGetFreeTermMatrixHe.
+   **/
   public void testGetFreeTermMatrixHe() {
 
     IMatrix m = mHeijkl;
@@ -547,21 +578,21 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     double he12 = -0.165562913907285;
     double he13 = 0.0;
 
-    double he21 = -0.165562913907285;
-    double he22 = 0.503311258278146;
-    double he23 = 0.0;
-
-    double he31 = 0.0;
-    double he32 = 0.0;
-    double he33 = 2 * (0.334437086092715);
-
     assertEquals("error", 1.0, he11 / m.getElement(0, 0), diff);
     assertEquals("error", 1.0, he12 / m.getElement(0, 1), diff);
     assertEquals("error", he13, m.getElement(0, 2), 1e-12);
 
+    double he21 = -0.165562913907285;
+    double he22 = 0.503311258278146;
+    double he23 = 0.0;
+
     assertEquals("error", 1.0, he21 / m.getElement(1, 0), diff);
     assertEquals("error", 1.0, he22 / m.getElement(1, 1), diff);
     assertEquals("error", he23, m.getElement(1, 2), 1e-12);
+
+    double he31 = 0.0;
+    double he32 = 0.0;
+    double he33 = 2 * (0.334437086092715);
 
     assertEquals("error", he31, m.getElement(2, 0), 1e-12);
     assertEquals("error", he32, m.getElement(2, 1), 1e-12);
@@ -569,7 +600,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testDijkDeijk.
+   **/
   public void testDijkDeijk() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDoF; j++) {
@@ -583,7 +616,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     checkPlaneStrainElasticStressStrainRelation(stress, strain);
   }
 
-  /**  */
+  /**
+   * testSijkSeijk.
+   **/
   public void testSijkSeijk() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDoF; j++) {
@@ -597,7 +632,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     checkPlaneStrainElasticStressStrainRelation(stress, strain);
   }
 
-  /**  */
+  /**
+   * testWijklWeijkl.
+   **/
   public void testWijklWeijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
@@ -611,7 +648,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     checkPlaneStrainElasticStressStrainRelation(stress, strain);
   }
 
-  /**  */
+  /**
+   * testVijklVeijkl.
+   **/
   public void testVijklVeijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
@@ -625,7 +664,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     checkPlaneStrainElasticStressStrainRelation(stress, strain);
   }
 
-  /**  */
+  /**
+   * testFijklFeijkl.
+   **/
   public void testFijklFeijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
@@ -641,7 +682,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     checkPlaneStrainElasticStressStrainRelation(stress, strain);
   }
 
-  /**  */
+  /**
+   * testHijklHeijkl.
+   **/
   public void testHijklHeijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
@@ -657,8 +700,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     checkPlaneStrainElasticStressStrainRelation(stress, strain);
   }
 
-  //
-  /**  */
+  /**
+   * testWeijklVeijkl.
+   **/
   public void testWeijklVeijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
@@ -672,7 +716,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     assertVectors(strainDueInitialStress, strainDueInitialStrain);
   }
 
-  /**  */
+  /**
+   * testWijklVijkl.
+   **/
   public void testWijklVijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
@@ -686,7 +732,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     assertVectors(stressDueInitialStress, stressDueInitialStrain);
   }
 
-  /**  */
+  /**
+   * testFeijklHeijkl.
+   **/
   public void testFeijklHeijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
@@ -700,7 +748,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     assertVectors(strainDueInitialStress, strainDueInitialStrain);
   }
 
-  /**  */
+  /**
+   * testFijklHijkl.
+   **/
   public void testFijklHijkl() {
     for (int i = 0; i < iDIV; i++) {
       for (int j = 0; j < iDIV; j++) {
@@ -714,7 +764,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     assertVectors(stressDueInitialStress, stressDueInitialStrain);
   }
 
-  /**  */
+  /**
+   * testEijRijk.
+   **/
   public void testEijRijk() {
     for (int i = 0; i < iDoF; i++) {
       for (int j = 0; j < iDIV; j++) {
@@ -729,8 +781,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
   }
 
   /**
-   * @param v1 The first vector.
-   * @param v2 The second vector.
+   * assertVectors.
+   * @param v1 The first vector
+   * @param v2 The second vector
    */
   private void assertVectors(IVector v1, IVector v2) {
 
@@ -756,8 +809,9 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
   }
 
   /**
-   * @param stress A vector containing the (3) stress components.
-   * @param strain A vector containing the (3) strain components.
+   * checkPlaneStrainElasticStressStrainRelation.
+   * @param stress A vector containing the (3) stress components
+   * @param strain A vector containing the (3) strain components
    */
   private static void checkPlaneStrainElasticStressStrainRelation(IVector stress, IVector strain) {
 
@@ -808,4 +862,5 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
     assertEquals("error", 1, d12 / (c1 * s12), 1e-10);
 
   }
+  
 }

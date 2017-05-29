@@ -130,7 +130,7 @@ public class BemExplicit extends BemAssembler {
 
     if (pd.getSecondBieKey() != BemProblemDriver.NONE) {
       this.evaluateSecondBie();
-      model.evaluateThirdBIEUsingElasticRelationship(pd.getSecondBieKey());
+      model.evaluateThirdBieUsingElasticRelationship(pd.getSecondBieKey());
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -139,8 +139,9 @@ public class BemExplicit extends BemAssembler {
     // (* This method is only called if the second BIE boundary formulation is
     // equal to NONE. *)
 
-    if (pd.getSecondBieKey() != BemProblemDriver.NONE && pd.getSecondBIEBoundaryFormulationKey() == BemProblemDriver.NONE) {
-      model.extrapolateToBoundaryNodesSecondAndThirdBIE();
+    if (pd.getSecondBieKey() != BemProblemDriver.NONE
+        && pd.getSecondBIEBoundaryFormulationKey() == BemProblemDriver.NONE) {
+      model.extrapolateToBoundaryNodesSecondAndThirdBie();
     }
 
   }
@@ -385,7 +386,7 @@ public class BemExplicit extends BemAssembler {
 
     // (* nSBVar - number of second BIE variables. *)
     int nSbVar = am.getNumberOfDualInternalVariables();
-    int nDoF = am.getDOFLabels().getSize();
+    int nDoF = am.getDofLabels().getSize();
 
     // ---------------------------------------------------------
     // ---------------------------------------------------------
@@ -854,7 +855,8 @@ public class BemExplicit extends BemAssembler {
 
       getFirstBieFormulation(ccp).contributionForDiagonalTerms((BemModel) getModel(), mCuu, mCup, ccp, element, coefficients);
 
-      assembleBieClassicTerms(BemElement.FIRST_BIE, Node.EQUATIONS, mCuu, mCup, null, ccp, element, ccpElements, coefficients, 1.0);
+      assembleBieClassicTerms(BemElement.FIRST_BIE, Node.EQUATIONS, mCuu, mCup, null, ccp, element, ccpElements,
+          coefficients, 1.0);
 
     }
 

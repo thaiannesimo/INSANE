@@ -32,7 +32,6 @@ import junit.framework.TestCase;
 
 /**
  * A class representing LinearElasticOrthotropicTest.
- * 
  * @author Marcos Fonseca, Ramon P Silva
  * @since 10/06/2005, last modified September 2007
  */
@@ -59,7 +58,6 @@ public class LinearElasticOrthotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPs().
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPs0() throws Exception {
@@ -87,7 +85,6 @@ public class LinearElasticOrthotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPt().
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPt0() throws Exception {
@@ -115,7 +112,6 @@ public class LinearElasticOrthotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPs(e positiva).
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPsPositiva() throws Exception {
@@ -143,7 +139,6 @@ public class LinearElasticOrthotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPs(e negativa).
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPsNegativa() throws Exception {
@@ -172,7 +167,6 @@ public class LinearElasticOrthotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPt(e positiva).
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPtPositiva() throws Exception {
@@ -200,7 +194,6 @@ public class LinearElasticOrthotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPt(e negativa).
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPtNegativa() throws Exception {
@@ -229,7 +222,6 @@ public class LinearElasticOrthotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getUnload().
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetUnload() throws Exception {

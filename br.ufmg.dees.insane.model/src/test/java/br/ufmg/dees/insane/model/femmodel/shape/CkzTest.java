@@ -33,7 +33,6 @@ import junit.framework.TestCase;
 
 /**
  * A test of class CKZ.
- * 
  * @author Samir
  * @since 16/10/2006
  */
@@ -162,4 +161,5 @@ public class CkzTest extends TestCase {
 
     assertEquals(natCoords, shp.getNaturalNodalCoords());
   }
+
 }

@@ -163,7 +163,11 @@ public class BemAnalysis implements Observer {
 
     modelId1 = BemModelInstance.getModelLabel(model);
 
-    modelId2 = modelId1 + "_S" + currentParameterFactor + "_F" + currentDiscretizationFactor + "_N" + model.getNumberOfActiveBoundaryNodes();
+    //modelId2 = modelId1 + "_S" + currentParameterFactor + "_F" + currentDiscretizationFactor + "_N"
+    //+ model.getNumberOfActiveBoundaryNodes();
+    
+    modelId2 = "S" + currentParameterFactor + "_F" + currentDiscretizationFactor + "_N"
+        + model.getNumberOfActiveBoundaryNodes();
 
     if (solution instanceof StaticEquilibriumPath) {
       modelId2 += "_" + currentNumberOfSteps + "steps";

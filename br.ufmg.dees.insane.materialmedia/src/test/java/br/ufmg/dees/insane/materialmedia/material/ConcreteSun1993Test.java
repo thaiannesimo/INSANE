@@ -32,7 +32,6 @@ import junit.framework.TestCase;
 
 /**
  * A class representing ConcreteSun1993Test.
- * 
  * @author Marcos Fonseca
  * @since 12/12/2005
  */

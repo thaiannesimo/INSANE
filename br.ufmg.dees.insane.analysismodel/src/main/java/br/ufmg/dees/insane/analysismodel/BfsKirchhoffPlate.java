@@ -34,10 +34,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * A class representing analysis model referring to the rectangular
- * plate-bending element conforming of four node developed by Bogner, Fox and
- * Schmit, called BFS.
- * 
+ * A class representing analysis model referring to the rectangular plate-bending element conforming of four node
+ * developed by Bogner, Fox and Schmit, called BFS.
  * @author Samir Silva
  * @since 26/07/2006
  */
@@ -64,7 +62,7 @@ public class BfsKirchhoffPlate extends KirchhoffPlate implements Serializable {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dz");
     spv.addPointValue("Rx");
@@ -74,9 +72,9 @@ public class BfsKirchhoffPlate extends KirchhoffPlate implements Serializable {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -84,7 +82,7 @@ public class BfsKirchhoffPlate extends KirchhoffPlate implements Serializable {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dz")) {
       return 0;
     } else if (s.trim().equals("Rx")) {
@@ -99,7 +97,7 @@ public class BfsKirchhoffPlate extends KirchhoffPlate implements Serializable {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dz") || s.trim().equals("Rx") || s.trim().equals("Ry") || s.trim().equals("Wxy")) {
       b = true;
@@ -108,7 +106,7 @@ public class BfsKirchhoffPlate extends KirchhoffPlate implements Serializable {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 4 * n;
   }
 
@@ -125,16 +123,12 @@ public class BfsKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
   @Override
   public IMatrix getStiffnessMatrix(IMatrix cN, double[] properties) {
-    int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize() * cN.getNumRow();
+    int numberOfDegreesOfFreedom = this.getDofLabels(1).get(0).getSize() * cN.getNumRow();
     IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-    double a1 = (Math.abs(cN.getElement(1, 0) - cN.getElement(0, 0))
-        + Math.abs(cN.getElement(3, 0) - cN.getElement(2, 0))) / 2;
-    double a2 = (Math.abs(cN.getElement(1, 1) - cN.getElement(0, 1))
-        + Math.abs(cN.getElement(3, 1) - cN.getElement(2, 1))) / 2;
-    double b1 = (Math.abs(cN.getElement(3, 1) - cN.getElement(0, 1))
-        + Math.abs(cN.getElement(2, 1) - cN.getElement(1, 1))) / 2;
-    double b2 = (Math.abs(cN.getElement(3, 0) - cN.getElement(0, 0))
-        + Math.abs(cN.getElement(2, 0) - cN.getElement(1, 0))) / 2;
+    double a1 = (Math.abs(cN.getElement(1, 0) - cN.getElement(0, 0)) + Math.abs(cN.getElement(3, 0) - cN.getElement(2, 0))) / 2;
+    double a2 = (Math.abs(cN.getElement(1, 1) - cN.getElement(0, 1)) + Math.abs(cN.getElement(3, 1) - cN.getElement(2, 1))) / 2;
+    double b1 = (Math.abs(cN.getElement(3, 1) - cN.getElement(0, 1)) + Math.abs(cN.getElement(2, 1) - cN.getElement(1, 1))) / 2;
+    double b2 = (Math.abs(cN.getElement(3, 0) - cN.getElement(0, 0)) + Math.abs(cN.getElement(2, 0) - cN.getElement(1, 0))) / 2;
 
     double a = this.getCte(a1, a2);
     double b = this.getCte(b1, b2);
@@ -152,22 +146,13 @@ public class BfsKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
   @Override
   public IMatrix getMassMatrix(IMatrix cN, double[] properties) {
-    double a1 = (Math.abs(cN.getElement(1, 0) - cN.getElement(0, 0))
-        + Math.abs(cN.getElement(3, 0) - cN.getElement(2, 0))) / 4;
-    double a2 = (Math.abs(cN.getElement(1, 1) - cN.getElement(0, 1))
-        + Math.abs(cN.getElement(3, 1) - cN.getElement(2, 1))) / 4;
-    double b1 = (Math.abs(cN.getElement(3, 1) - cN.getElement(0, 1))
-        + Math.abs(cN.getElement(2, 1) - cN.getElement(1, 1))) / 4;
-    double b2 = (Math.abs(cN.getElement(3, 0) - cN.getElement(0, 0))
-        + Math.abs(cN.getElement(2, 0) - cN.getElement(1, 0))) / 4;
+    double a1 = (Math.abs(cN.getElement(1, 0) - cN.getElement(0, 0)) + Math.abs(cN.getElement(3, 0) - cN.getElement(2, 0))) / 4;
+    double a2 = (Math.abs(cN.getElement(1, 1) - cN.getElement(0, 1)) + Math.abs(cN.getElement(3, 1) - cN.getElement(2, 1))) / 4;
+    double b1 = (Math.abs(cN.getElement(3, 1) - cN.getElement(0, 1)) + Math.abs(cN.getElement(2, 1) - cN.getElement(1, 1))) / 4;
+    double b2 = (Math.abs(cN.getElement(3, 0) - cN.getElement(0, 0)) + Math.abs(cN.getElement(2, 0) - cN.getElement(1, 0))) / 4;
 
     double a = this.getCte(a1, a2);
     double b = this.getCte(b1, b2);
-
-    double t = properties[0];
-    double d = properties[3];
-
-    double c = d * t * a * b / 11025.0;
 
     IMatrix m = new IMatrix(16, 16);
 
@@ -314,28 +299,23 @@ public class BfsKirchhoffPlate extends KirchhoffPlate implements Serializable {
       }
     }
 
+    double t = properties[0];
+    double d = properties[3];
+    double c = d * t * a * b / 11025.0;
+    
     m.setScale(c);
     return m;
   }
 
   @Override
   public IMatrix getDampingMatrix(IMatrix cN, double[] properties) {
-    double a1 = (Math.abs(cN.getElement(1, 0) - cN.getElement(0, 0))
-        + Math.abs(cN.getElement(3, 0) - cN.getElement(2, 0))) / 4;
-    double a2 = (Math.abs(cN.getElement(1, 1) - cN.getElement(0, 1))
-        + Math.abs(cN.getElement(3, 1) - cN.getElement(2, 1))) / 4;
-    double b1 = (Math.abs(cN.getElement(3, 1) - cN.getElement(0, 1))
-        + Math.abs(cN.getElement(2, 1) - cN.getElement(1, 1))) / 4;
-    double b2 = (Math.abs(cN.getElement(3, 0) - cN.getElement(0, 0))
-        + Math.abs(cN.getElement(2, 0) - cN.getElement(1, 0))) / 4;
+    double a1 = (Math.abs(cN.getElement(1, 0) - cN.getElement(0, 0)) + Math.abs(cN.getElement(3, 0) - cN.getElement(2, 0))) / 4;
+    double a2 = (Math.abs(cN.getElement(1, 1) - cN.getElement(0, 1)) + Math.abs(cN.getElement(3, 1) - cN.getElement(2, 1))) / 4;
+    double b1 = (Math.abs(cN.getElement(3, 1) - cN.getElement(0, 1)) + Math.abs(cN.getElement(2, 1) - cN.getElement(1, 1))) / 4;
+    double b2 = (Math.abs(cN.getElement(3, 0) - cN.getElement(0, 0)) + Math.abs(cN.getElement(2, 0) - cN.getElement(1, 0))) / 4;
 
     double a = this.getCte(a1, a2);
     double b = this.getCte(b1, b2);
-
-    double t = properties[0];
-    double d = properties[4];
-
-    double c = d * t * a * b / 11025.0;
 
     IMatrix m = new IMatrix(16, 16);
 
@@ -482,13 +462,16 @@ public class BfsKirchhoffPlate extends KirchhoffPlate implements Serializable {
       }
     }
 
+    double t = properties[0];
+    double d = properties[4];
+    double c = d * t * a * b / 11025.0;
+    
     m.setScale(c);
     return m;
   }
 
   /**
    * Mounts the stiffness matrix K.
-   * 
    * @param a half of the length of the side of the element in direction x.
    * @param b half of the length of the side of the element in direction y.
    * @param v Poisson's ratio.
@@ -497,293 +480,157 @@ public class BfsKirchhoffPlate extends KirchhoffPlate implements Serializable {
   private IMatrix getK(double a, double b, double v) {
     double k = (1 - v) / 2;
 
-    double k11 = (12.0 / (175 * b * b * b * a * a * a))
-        * (42 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a + 84 * k * a * a * b * b);
-    double k12 = (2.0 / (175 * b * b * b * a * a))
-        * (126 * b * b * v * a * a + 195 * b * b * b * b + 55 * a * a * a * a + 42 * k * a * a * b * b);
-    double k13 = (2.0 / (175 * b * b * a * a * a))
-        * (126 * b * b * v * a * a + 55 * b * b * b * b + 195 * a * a * a * a + 42 * k * a * a * b * b);
-    double k14 = (1.0 / (350 * b * b * a * a))
-        * (77 * b * b * v * a * a + 110 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
-    double k15 = (6.0 / (175 * b * b * b * a * a * a))
-        * (-84 * b * b * v * a * a - 130 * b * b * b * b + 45 * a * a * a * a - 168 * k * a * a * b * b);
-    double k16 = (-1.0 / (175 * b * b * b * a * a))
-        * (-42 * b * b * v * a * a - 390 * b * b * b * b + 65 * a * a * a * a - 84 * k * a * a * b * b);
-    double k17 = (1.0 / (175 * b * b * a * a * a))
-        * (-252 * b * b * v * a * a - 110 * b * b * b * b + 135 * a * a * a * a - 84 * k * a * a * b * b);
-    double k18 = (-1.0 / (350 * b * b * a * a))
-        * (-42 * b * b * v * a * a - 110 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
-    double k19 = (-18.0 / (175 * b * b * b * a * a * a))
-        * (-28 * b * b * v * a * a + 15 * b * b * b * b + 15 * a * a * a * a - 56 * k * a * a * b * b);
-    double k110 = (1.0 / (175 * b * b * b * a * a))
-        * (-42 * b * b * v * a * a + 135 * b * b * b * b + 65 * a * a * a * a - 84 * k * a * a * b * b);
-    double k111 = (1.0 / (175 * b * b * a * a * a))
-        * (-42 * b * b * v * a * a + 65 * b * b * b * b + 135 * a * a * a * a - 84 * k * a * a * b * b);
-    double k112 = (-1.0 / (350 * b * b * a * a))
-        * (-7 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
-    double k113 = (-6.0 / (175 * b * b * b * a * a * a))
-        * (84 * b * b * v * a * a - 45 * b * b * b * b + 130 * a * a * a * a + 168 * k * a * a * b * b);
-    double k114 = (-1.0 / (175 * b * b * b * a * a))
-        * (252 * b * b * v * a * a - 135 * b * b * b * b + 110 * a * a * a * a + 84 * k * a * a * b * b);
-    double k115 = (1.0 / (175 * b * b * a * a * a))
-        * (42 * b * b * v * a * a - 65 * b * b * b * b + 390 * a * a * a * a + 84 * k * a * a * b * b);
-    double k116 = (1.0 / (350 * b * b * a * a))
-        * (42 * b * b * v * a * a - 65 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
+    double k11 = (12.0 / (175 * b * b * b * a * a * a)) * (42 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a + 84 * k * a * a * b * b);
+    double k12 = (2.0 / (175 * b * b * b * a * a)) * (126 * b * b * v * a * a + 195 * b * b * b * b + 55 * a * a * a * a + 42 * k * a * a * b * b);
+    double k13 = (2.0 / (175 * b * b * a * a * a)) * (126 * b * b * v * a * a + 55 * b * b * b * b + 195 * a * a * a * a + 42 * k * a * a * b * b);
+    double k14 = (1.0 / (350 * b * b * a * a)) * (77 * b * b * v * a * a + 110 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
+    double k15 = (6.0 / (175 * b * b * b * a * a * a)) * (-84 * b * b * v * a * a - 130 * b * b * b * b + 45 * a * a * a * a - 168 * k * a * a * b * b);
+    double k16 = (-1.0 / (175 * b * b * b * a * a)) * (-42 * b * b * v * a * a - 390 * b * b * b * b + 65 * a * a * a * a - 84 * k * a * a * b * b);
+    double k17 = (1.0 / (175 * b * b * a * a * a)) * (-252 * b * b * v * a * a - 110 * b * b * b * b + 135 * a * a * a * a - 84 * k * a * a * b * b);
+    double k18 = (-1.0 / (350 * b * b * a * a)) * (-42 * b * b * v * a * a - 110 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
+    double k19 = (-18.0 / (175 * b * b * b * a * a * a)) * (-28 * b * b * v * a * a + 15 * b * b * b * b + 15 * a * a * a * a - 56 * k * a * a * b * b);
+    double k110 = (1.0 / (175 * b * b * b * a * a)) * (-42 * b * b * v * a * a + 135 * b * b * b * b + 65 * a * a * a * a - 84 * k * a * a * b * b);
+    double k111 = (1.0 / (175 * b * b * a * a * a)) * (-42 * b * b * v * a * a + 65 * b * b * b * b + 135 * a * a * a * a - 84 * k * a * a * b * b);
+    double k112 = (-1.0 / (350 * b * b * a * a)) * (-7 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
+    double k113 = (-6.0 / (175 * b * b * b * a * a * a)) * (84 * b * b * v * a * a - 45 * b * b * b * b + 130 * a * a * a * a + 168 * k * a * a * b * b);
+    double k114 = (-1.0 / (175 * b * b * b * a * a)) * (252 * b * b * v * a * a - 135 * b * b * b * b + 110 * a * a * a * a + 84 * k * a * a * b * b);
+    double k115 = (1.0 / (175 * b * b * a * a * a)) * (42 * b * b * v * a * a - 65 * b * b * b * b + 390 * a * a * a * a + 84 * k * a * a * b * b);
+    double k116 = (1.0 / (350 * b * b * a * a)) * (42 * b * b * v * a * a - 65 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
 
-    double k22 = (4.0 / (175 * b * b * b * a))
-        * (14 * b * b * v * a * a + 65 * b * b * b * b + 5 * a * a * a * a + 28 * k * a * a * b * b);
-    double k23 = (1.0 / (350 * b * b * a * a))
-        * (427 * b * b * v * a * a + 110 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
-    double k24 = (2.0 / (525 * b * b * a))
-        * (42 * b * b * v * a * a + 55 * b * b * b * b + 15 * a * a * a * a + 14 * k * a * a * b * b);
-    double k25 = (1.0 / (175 * b * b * b * a * a))
-        * (-42 * b * b * v * a * a - 390 * b * b * b * b + 65 * a * a * a * a - 84 * k * a * a * b * b);
-    double k26 = (-1.0 / (175 * b * b * b * a))
-        * (14 * b * b * v * a * a - 130 * b * b * b * b + 15 * a * a * a * a + 28 * k * a * a * b * b);
-    double k27 = (1.0 / (350 * b * b * a * a))
-        * (-42 * b * b * v * a * a - 110 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
-    double k28 = (-1.0 / (1050 * b * b * a))
-        * (42 * b * b * v * a * a - 110 * b * b * b * b + 45 * a * a * a * a + 14 * k * a * a * b * b);
-    double k29 = (-1.0 / (175 * b * b * b * a * a))
-        * (-42 * b * b * v * a * a + 135 * b * b * b * b + 65 * a * a * a * a - 84 * k * a * a * b * b);
-    double k210 = (1.0 / (175 * b * b * b * a))
-        * (14 * b * b * v * a * a + 45 * b * b * b * b + 15 * a * a * a * a + 28 * k * a * a * b * b);
-    double k211 = (1.0 / (350 * b * b * a * a))
-        * (-7 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
-    double k212 = (-1.0 / (1050 * b * b * a))
-        * (7 * b * b * v * a * a + 65 * b * b * b * b + 45 * a * a * a * a + 14 * k * a * a * b * b);
-    double k213 = (-1.0 / (175 * b * b * b * a * a))
-        * (252 * b * b * v * a * a - 135 * b * b * b * b + 110 * a * a * a * a + 84 * k * a * a * b * b);
-    double k214 = (-2.0 / (175 * b * b * b * a))
-        * (28 * b * b * v * a * a - 45 * b * b * b * b + 10 * a * a * a * a + 56 * k * a * a * b * b);
-    double k215 = (1.0 / (350 * b * b * a * a))
-        * (42 * b * b * v * a * a - 65 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
-    double k216 = (1.0 / (525 * b * b * a))
-        * (14 * b * b * v * a * a - 65 * b * b * b * b + 30 * a * a * a * a + 28 * k * a * a * b * b);
+    double k22 = (4.0 / (175 * b * b * b * a)) * (14 * b * b * v * a * a + 65 * b * b * b * b + 5 * a * a * a * a + 28 * k * a * a * b * b);
+    double k23 = (1.0 / (350 * b * b * a * a)) * (427 * b * b * v * a * a + 110 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
+    double k24 = (2.0 / (525 * b * b * a)) * (42 * b * b * v * a * a + 55 * b * b * b * b + 15 * a * a * a * a + 14 * k * a * a * b * b);
+    double k25 = (1.0 / (175 * b * b * b * a * a)) * (-42 * b * b * v * a * a - 390 * b * b * b * b + 65 * a * a * a * a - 84 * k * a * a * b * b);
+    double k26 = (-1.0 / (175 * b * b * b * a)) * (14 * b * b * v * a * a - 130 * b * b * b * b + 15 * a * a * a * a + 28 * k * a * a * b * b);
+    double k27 = (1.0 / (350 * b * b * a * a)) * (-42 * b * b * v * a * a - 110 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
+    double k28 = (-1.0 / (1050 * b * b * a)) * (42 * b * b * v * a * a - 110 * b * b * b * b + 45 * a * a * a * a + 14 * k * a * a * b * b);
+    double k29 = (-1.0 / (175 * b * b * b * a * a)) * (-42 * b * b * v * a * a + 135 * b * b * b * b + 65 * a * a * a * a - 84 * k * a * a * b * b);
+    double k210 = (1.0 / (175 * b * b * b * a)) * (14 * b * b * v * a * a + 45 * b * b * b * b + 15 * a * a * a * a + 28 * k * a * a * b * b);
+    double k211 = (1.0 / (350 * b * b * a * a)) * (-7 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
+    double k212 = (-1.0 / (1050 * b * b * a)) * (7 * b * b * v * a * a + 65 * b * b * b * b + 45 * a * a * a * a + 14 * k * a * a * b * b);
+    double k213 = (-1.0 / (175 * b * b * b * a * a)) * (252 * b * b * v * a * a - 135 * b * b * b * b + 110 * a * a * a * a + 84 * k * a * a * b * b);
+    double k214 = (-2.0 / (175 * b * b * b * a)) * (28 * b * b * v * a * a - 45 * b * b * b * b + 10 * a * a * a * a + 56 * k * a * a * b * b);
+    double k215 = (1.0 / (350 * b * b * a * a)) * (42 * b * b * v * a * a - 65 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
+    double k216 = (1.0 / (525 * b * b * a)) * (14 * b * b * v * a * a - 65 * b * b * b * b + 30 * a * a * a * a + 28 * k * a * a * b * b);
 
-    double k33 = (4.0 / (175 * b * a * a * a))
-        * (14 * b * b * v * a * a + 5 * b * b * b * b + 65 * a * a * a * a + 28 * k * a * a * b * b);
-    double k34 = (2.0 / (525 * b * a * a))
-        * (42 * b * b * v * a * a + 15 * b * b * b * b + 55 * a * a * a * a + 14 * k * a * a * b * b);
-    double k35 = (1.0 / (175 * b * b * a * a * a))
-        * (-252 * b * b * v * a * a - 110 * b * b * b * b + 135 * a * a * a * a - 84 * k * a * a * b * b);
-    double k36 = (-1.0 / (350 * b * b * a * a))
-        * (-42 * b * b * v * a * a - 110 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
-    double k37 = (2.0 / (175 * b * a * a * a))
-        * (-28 * b * b * v * a * a - 10 * b * b * b * b + 45 * a * a * a * a - 56 * k * a * a * b * b);
-    double k38 = (-1.0 / (525 * b * a * a))
-        * (-14 * b * b * v * a * a - 30 * b * b * b * b + 65 * a * a * a * a - 28 * k * a * a * b * b);
-    double k39 = (-1.0 / (175 * b * b * a * a * a))
-        * (-42 * b * b * v * a * a + 65 * b * b * b * b + 135 * a * a * a * a - 84 * k * a * a * b * b);
-    double k310 = (1.0 / (350 * b * b * a * a))
-        * (-7 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
-    double k311 = (1.0 / (175 * b * a * a * a))
-        * (14 * b * b * v * a * a + 15 * b * b * b * b + 45 * a * a * a * a + 28 * k * a * a * b * b);
-    double k312 = (-1.0 / (1050 * b * a * a))
-        * (7 * b * b * v * a * a + 45 * b * b * b * b + 65 * a * a * a * a + 14 * k * a * a * b * b);
-    double k313 = (-1.0 / (175 * b * b * a * a * a))
-        * (42 * b * b * v * a * a - 65 * b * b * b * b + 390 * a * a * a * a + 84 * k * a * a * b * b);
-    double k314 = (-1.0 / (350 * b * b * a * a))
-        * (42 * b * b * v * a * a - 65 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
-    double k315 = (1.0 / (175 * b * a * a * a))
-        * (-14 * b * b * v * a * a - 15 * b * b * b * b + 130 * a * a * a * a - 28 * k * a * a * b * b);
-    double k316 = (1.0 / (1050 * b * a * a))
-        * (-42 * b * b * v * a * a - 45 * b * b * b * b + 110 * a * a * a * a - 14 * k * a * a * b * b);
+    double k33 = (4.0 / (175 * b * a * a * a)) * (14 * b * b * v * a * a + 5 * b * b * b * b + 65 * a * a * a * a + 28 * k * a * a * b * b);
+    double k34 = (2.0 / (525 * b * a * a)) * (42 * b * b * v * a * a + 15 * b * b * b * b + 55 * a * a * a * a + 14 * k * a * a * b * b);
+    double k35 = (1.0 / (175 * b * b * a * a * a)) * (-252 * b * b * v * a * a - 110 * b * b * b * b + 135 * a * a * a * a - 84 * k * a * a * b * b);
+    double k36 = (-1.0 / (350 * b * b * a * a)) * (-42 * b * b * v * a * a - 110 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
+    double k37 = (2.0 / (175 * b * a * a * a)) * (-28 * b * b * v * a * a - 10 * b * b * b * b + 45 * a * a * a * a - 56 * k * a * a * b * b);
+    double k38 = (-1.0 / (525 * b * a * a)) * (-14 * b * b * v * a * a - 30 * b * b * b * b + 65 * a * a * a * a - 28 * k * a * a * b * b);
+    double k39 = (-1.0 / (175 * b * b * a * a * a)) * (-42 * b * b * v * a * a + 65 * b * b * b * b + 135 * a * a * a * a - 84 * k * a * a * b * b);
+    double k310 = (1.0 / (350 * b * b * a * a)) * (-7 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
+    double k311 = (1.0 / (175 * b * a * a * a)) * (14 * b * b * v * a * a + 15 * b * b * b * b + 45 * a * a * a * a + 28 * k * a * a * b * b);
+    double k312 = (-1.0 / (1050 * b * a * a)) * (7 * b * b * v * a * a + 45 * b * b * b * b + 65 * a * a * a * a + 14 * k * a * a * b * b);
+    double k313 = (-1.0 / (175 * b * b * a * a * a)) * (42 * b * b * v * a * a - 65 * b * b * b * b + 390 * a * a * a * a + 84 * k * a * a * b * b);
+    double k314 = (-1.0 / (350 * b * b * a * a)) * (42 * b * b * v * a * a - 65 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
+    double k315 = (1.0 / (175 * b * a * a * a)) * (-14 * b * b * v * a * a - 15 * b * b * b * b + 130 * a * a * a * a - 28 * k * a * a * b * b);
+    double k316 = (1.0 / (1050 * b * a * a)) * (-42 * b * b * v * a * a - 45 * b * b * b * b + 110 * a * a * a * a - 14 * k * a * a * b * b);
 
-    double k44 = (4.0 / (1575 * b * a))
-        * (14 * b * b * v * a * a + 15 * b * b * b * b + 15 * a * a * a * a + 28 * k * a * a * b * b);
-    double k45 = (1.0 / (350 * b * b * a * a))
-        * (-42 * b * b * v * a * a - 110 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
-    double k46 = (-1.0 / (1050 * b * b * a))
-        * (42 * b * b * v * a * a - 110 * b * b * b * b + 45 * a * a * a * a + 14 * k * a * a * b * b);
-    double k47 = (1.0 / (525 * b * a * a))
-        * (-14 * b * b * v * a * a - 30 * b * b * b * b + 65 * a * a * a * a - 28 * k * a * a * b * b);
-    double k48 = (-1.0 / (1575 * b * a))
-        * (14 * b * b * v * a * a - 30 * b * b * b * b + 45 * a * a * a * a + 28 * k * a * a * b * b);
-    double k49 = (-1.0 / (350 * b * b * a * a))
-        * (-7 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
-    double k410 = (1.0 / (1050 * b * b * a))
-        * (7 * b * b * v * a * a + 65 * b * b * b * b + 45 * a * a * a * a + 14 * k * a * a * b * b);
-    double k411 = (1.0 / (1050 * b * a * a))
-        * (7 * b * b * v * a * a + 45 * b * b * b * b + 65 * a * a * a * a + 14 * k * a * a * b * b);
-    double k412 = (-1.0 / (3150 * b * a))
-        * (-7 * b * b * v * a * a + 45 * b * b * b * b + 45 * a * a * a * a - 14 * k * a * a * b * b);
-    double k413 = (-1.0 / (350 * b * b * a * a))
-        * (42 * b * b * v * a * a - 65 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
-    double k414 = (-1.0 / (525 * b * b * a))
-        * (14 * b * b * v * a * a - 65 * b * b * b * b + 30 * a * a * a * a + 28 * k * a * a * b * b);
-    double k415 = (1.0 / (1050 * b * a * a))
-        * (-42 * b * b * v * a * a - 45 * b * b * b * b + 110 * a * a * a * a - 14 * k * a * a * b * b);
-    double k416 = (1.0 / (1575 * b * a))
-        * (-14 * b * b * v * a * a - 45 * b * b * b * b + 30 * a * a * a * a - 28 * k * a * a * b * b);
+    double k44 = (4.0 / (1575 * b * a)) * (14 * b * b * v * a * a + 15 * b * b * b * b + 15 * a * a * a * a + 28 * k * a * a * b * b);
+    double k45 = (1.0 / (350 * b * b * a * a)) * (-42 * b * b * v * a * a - 110 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
+    double k46 = (-1.0 / (1050 * b * b * a)) * (42 * b * b * v * a * a - 110 * b * b * b * b + 45 * a * a * a * a + 14 * k * a * a * b * b);
+    double k47 = (1.0 / (525 * b * a * a)) * (-14 * b * b * v * a * a - 30 * b * b * b * b + 65 * a * a * a * a - 28 * k * a * a * b * b);
+    double k48 = (-1.0 / (1575 * b * a)) * (14 * b * b * v * a * a - 30 * b * b * b * b + 45 * a * a * a * a + 28 * k * a * a * b * b);
+    double k49 = (-1.0 / (350 * b * b * a * a)) * (-7 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
+    double k410 = (1.0 / (1050 * b * b * a)) * (7 * b * b * v * a * a + 65 * b * b * b * b + 45 * a * a * a * a + 14 * k * a * a * b * b);
+    double k411 = (1.0 / (1050 * b * a * a)) * (7 * b * b * v * a * a + 45 * b * b * b * b + 65 * a * a * a * a + 14 * k * a * a * b * b);
+    double k412 = (-1.0 / (3150 * b * a)) * (-7 * b * b * v * a * a + 45 * b * b * b * b + 45 * a * a * a * a - 14 * k * a * a * b * b);
+    double k413 = (-1.0 / (350 * b * b * a * a)) * (42 * b * b * v * a * a - 65 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
+    double k414 = (-1.0 / (525 * b * b * a)) * (14 * b * b * v * a * a - 65 * b * b * b * b + 30 * a * a * a * a + 28 * k * a * a * b * b);
+    double k415 = (1.0 / (1050 * b * a * a)) * (-42 * b * b * v * a * a - 45 * b * b * b * b + 110 * a * a * a * a - 14 * k * a * a * b * b);
+    double k416 = (1.0 / (1575 * b * a)) * (-14 * b * b * v * a * a - 45 * b * b * b * b + 30 * a * a * a * a - 28 * k * a * a * b * b);
 
-    double k55 = (12.0 / (175 * b * b * b * a * a * a))
-        * (42 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a + 84 * k * a * a * b * b);
-    double k56 = (-2.0 / (175 * b * b * b * a * a))
-        * (126 * b * b * v * a * a + 195 * b * b * b * b + 55 * a * a * a * a + 42 * k * a * a * b * b);
-    double k57 = (2.0 / (175 * b * b * a * a * a))
-        * (126 * b * b * v * a * a + 55 * b * b * b * b + 195 * a * a * a * a + 42 * k * a * a * b * b);
-    double k58 = (-1.0 / (350 * b * b * a * a))
-        * (77 * b * b * v * a * a + 110 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
-    double k59 = (-6.0 / (175 * b * b * b * a * a * a))
-        * (84 * b * b * v * a * a - 45 * b * b * b * b + 130 * a * a * a * a + 168 * k * a * a * b * b);
-    double k510 = (1.0 / (175 * b * b * b * a * a))
-        * (252 * b * b * v * a * a - 135 * b * b * b * b + 110 * a * a * a * a + 84 * k * a * a * b * b);
-    double k511 = (1.0 / (175 * b * b * a * a * a))
-        * (42 * b * b * v * a * a - 65 * b * b * b * b + 390 * a * a * a * a + 84 * k * a * a * b * b);
-    double k512 = (-1.0 / (350 * b * b * a * a))
-        * (42 * b * b * v * a * a - 65 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
-    double k513 = (-18.0 / (175 * b * b * b * a * a * a))
-        * (-28 * b * b * v * a * a + 15 * b * b * b * b + 15 * a * a * a * a - 56 * k * a * a * b * b);
-    double k514 = (-1.0 / (175 * b * b * b * a * a))
-        * (-42 * b * b * v * a * a + 135 * b * b * b * b + 65 * a * a * a * a - 84 * k * a * a * b * b);
-    double k515 = (1.0 / (175 * b * b * a * a * a))
-        * (-42 * b * b * v * a * a + 65 * b * b * b * b + 135 * a * a * a * a - 84 * k * a * a * b * b);
-    double k516 = (1.0 / (350 * b * b * a * a))
-        * (-7 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
+    double k55 = (12.0 / (175 * b * b * b * a * a * a)) * (42 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a + 84 * k * a * a * b * b);
+    double k56 = (-2.0 / (175 * b * b * b * a * a)) * (126 * b * b * v * a * a + 195 * b * b * b * b + 55 * a * a * a * a + 42 * k * a * a * b * b);
+    double k57 = (2.0 / (175 * b * b * a * a * a)) * (126 * b * b * v * a * a + 55 * b * b * b * b + 195 * a * a * a * a + 42 * k * a * a * b * b);
+    double k58 = (-1.0 / (350 * b * b * a * a)) * (77 * b * b * v * a * a + 110 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
+    double k59 = (-6.0 / (175 * b * b * b * a * a * a)) * (84 * b * b * v * a * a - 45 * b * b * b * b + 130 * a * a * a * a + 168 * k * a * a * b * b);
+    double k510 = (1.0 / (175 * b * b * b * a * a)) * (252 * b * b * v * a * a - 135 * b * b * b * b + 110 * a * a * a * a + 84 * k * a * a * b * b);
+    double k511 = (1.0 / (175 * b * b * a * a * a)) * (42 * b * b * v * a * a - 65 * b * b * b * b + 390 * a * a * a * a + 84 * k * a * a * b * b);
+    double k512 = (-1.0 / (350 * b * b * a * a)) * (42 * b * b * v * a * a - 65 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
+    double k513 = (-18.0 / (175 * b * b * b * a * a * a)) * (-28 * b * b * v * a * a + 15 * b * b * b * b + 15 * a * a * a * a - 56 * k * a * a * b * b);
+    double k514 = (-1.0 / (175 * b * b * b * a * a)) * (-42 * b * b * v * a * a + 135 * b * b * b * b + 65 * a * a * a * a - 84 * k * a * a * b * b);
+    double k515 = (1.0 / (175 * b * b * a * a * a)) * (-42 * b * b * v * a * a + 65 * b * b * b * b + 135 * a * a * a * a - 84 * k * a * a * b * b);
+    double k516 = (1.0 / (350 * b * b * a * a)) * (-7 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
 
-    double k66 = (4.0 / (175 * b * b * b * a))
-        * (14 * b * b * v * a * a + 65 * b * b * b * b + 5 * a * a * a * a + 28 * k * a * a * b * b);
-    double k67 = (-1.0 / (350 * b * b * a * a))
-        * (427 * b * b * v * a * a + 110 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
-    double k68 = (2.0 / (525 * b * b * a))
-        * (42 * b * b * v * a * a + 55 * b * b * b * b + 15 * a * a * a * a + 14 * k * a * a * b * b);
-    double k69 = (1.0 / (175 * b * b * b * a * a))
-        * (252 * b * b * v * a * a - 135 * b * b * b * b + 110 * a * a * a * a + 84 * k * a * a * b * b);
-    double k610 = (-2.0 / (175 * b * b * b * a))
-        * (28 * b * b * v * a * a - 45 * b * b * b * b + 10 * a * a * a * a + 56 * k * a * a * b * b);
-    double k611 = (-1.0 / (350 * b * b * a * a))
-        * (42 * b * b * v * a * a - 65 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
-    double k612 = (1.0 / (525 * b * b * a))
-        * (14 * b * b * v * a * a - 65 * b * b * b * b + 30 * a * a * a * a + 28 * k * a * a * b * b);
-    double k613 = (1.0 / (175 * b * b * b * a * a))
-        * (-42 * b * b * v * a * a + 135 * b * b * b * b + 65 * a * a * a * a - 84 * k * a * a * b * b);
-    double k614 = (1.0 / (175 * b * b * b * a))
-        * (14 * b * b * v * a * a + 45 * b * b * b * b + 15 * a * a * a * a + 28 * k * a * a * b * b);
-    double k615 = (-1.0 / (350 * b * b * a * a))
-        * (-7 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
-    double k616 = (-1.0 / (1050 * b * b * a))
-        * (7 * b * b * v * a * a + 65 * b * b * b * b + 45 * a * a * a * a + 14 * k * a * a * b * b);
+    double k66 = (4.0 / (175 * b * b * b * a)) * (14 * b * b * v * a * a + 65 * b * b * b * b + 5 * a * a * a * a + 28 * k * a * a * b * b);
+    double k67 = (-1.0 / (350 * b * b * a * a)) * (427 * b * b * v * a * a + 110 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
+    double k68 = (2.0 / (525 * b * b * a)) * (42 * b * b * v * a * a + 55 * b * b * b * b + 15 * a * a * a * a + 14 * k * a * a * b * b);
+    double k69 = (1.0 / (175 * b * b * b * a * a)) * (252 * b * b * v * a * a - 135 * b * b * b * b + 110 * a * a * a * a + 84 * k * a * a * b * b);
+    double k610 = (-2.0 / (175 * b * b * b * a)) * (28 * b * b * v * a * a - 45 * b * b * b * b + 10 * a * a * a * a + 56 * k * a * a * b * b);
+    double k611 = (-1.0 / (350 * b * b * a * a)) * (42 * b * b * v * a * a - 65 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
+    double k612 = (1.0 / (525 * b * b * a)) * (14 * b * b * v * a * a - 65 * b * b * b * b + 30 * a * a * a * a + 28 * k * a * a * b * b);
+    double k613 = (1.0 / (175 * b * b * b * a * a)) * (-42 * b * b * v * a * a + 135 * b * b * b * b + 65 * a * a * a * a - 84 * k * a * a * b * b);
+    double k614 = (1.0 / (175 * b * b * b * a)) * (14 * b * b * v * a * a + 45 * b * b * b * b + 15 * a * a * a * a + 28 * k * a * a * b * b);
+    double k615 = (-1.0 / (350 * b * b * a * a)) * (-7 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
+    double k616 = (-1.0 / (1050 * b * b * a)) * (7 * b * b * v * a * a + 65 * b * b * b * b + 45 * a * a * a * a + 14 * k * a * a * b * b);
 
-    double k77 = (4.0 / (175 * b * a * a * a))
-        * (14 * b * b * v * a * a + 5 * b * b * b * b + 65 * a * a * a * a + 28 * k * a * a * b * b);
-    double k78 = (-2.0 / (525 * b * a * a))
-        * (42 * b * b * v * a * a + 15 * b * b * b * b + 55 * a * a * a * a + 14 * k * a * a * b * b);
-    double k79 = (-1.0 / (175 * b * b * a * a * a))
-        * (42 * b * b * v * a * a - 65 * b * b * b * b + 390 * a * a * a * a + 84 * k * a * a * b * b);
-    double k710 = (1.0 / (350 * b * b * a * a))
-        * (42 * b * b * v * a * a - 65 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
-    double k711 = (1.0 / (175 * b * a * a * a))
-        * (-14 * b * b * v * a * a - 15 * b * b * b * b + 130 * a * a * a * a - 28 * k * a * a * b * b);
-    double k712 = (-1.0 / (1050 * b * a * a))
-        * (-42 * b * b * v * a * a - 45 * b * b * b * b + 110 * a * a * a * a - 14 * k * a * a * b * b);
-    double k713 = (-1.0 / (175 * b * b * a * a * a))
-        * (-42 * b * b * v * a * a + 65 * b * b * b * b + 135 * a * a * a * a - 84 * k * a * a * b * b);
-    double k714 = (-1.0 / (350 * b * b * a * a))
-        * (-7 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
-    double k715 = (1.0 / (175 * b * a * a * a))
-        * (14 * b * b * v * a * a + 15 * b * b * b * b + 45 * a * a * a * a + 28 * k * a * a * b * b);
-    double k716 = (1.0 / (1050 * b * a * a))
-        * (7 * b * b * v * a * a + 45 * b * b * b * b + 65 * a * a * a * a + 14 * k * a * a * b * b);
+    double k77 = (4.0 / (175 * b * a * a * a)) * (14 * b * b * v * a * a + 5 * b * b * b * b + 65 * a * a * a * a + 28 * k * a * a * b * b);
+    double k78 = (-2.0 / (525 * b * a * a)) * (42 * b * b * v * a * a + 15 * b * b * b * b + 55 * a * a * a * a + 14 * k * a * a * b * b);
+    double k79 = (-1.0 / (175 * b * b * a * a * a)) * (42 * b * b * v * a * a - 65 * b * b * b * b + 390 * a * a * a * a + 84 * k * a * a * b * b);
+    double k710 = (1.0 / (350 * b * b * a * a)) * (42 * b * b * v * a * a - 65 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
+    double k711 = (1.0 / (175 * b * a * a * a)) * (-14 * b * b * v * a * a - 15 * b * b * b * b + 130 * a * a * a * a - 28 * k * a * a * b * b);
+    double k712 = (-1.0 / (1050 * b * a * a)) * (-42 * b * b * v * a * a - 45 * b * b * b * b + 110 * a * a * a * a - 14 * k * a * a * b * b);
+    double k713 = (-1.0 / (175 * b * b * a * a * a)) * (-42 * b * b * v * a * a + 65 * b * b * b * b + 135 * a * a * a * a - 84 * k * a * a * b * b);
+    double k714 = (-1.0 / (350 * b * b * a * a)) * (-7 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
+    double k715 = (1.0 / (175 * b * a * a * a)) * (14 * b * b * v * a * a + 15 * b * b * b * b + 45 * a * a * a * a + 28 * k * a * a * b * b);
+    double k716 = (1.0 / (1050 * b * a * a)) * (7 * b * b * v * a * a + 45 * b * b * b * b + 65 * a * a * a * a + 14 * k * a * a * b * b);
 
-    double k88 = (4.0 / (1575 * b * a))
-        * (14 * b * b * v * a * a + 15 * b * b * b * b + 15 * a * a * a * a + 28 * k * a * a * b * b);
-    double k89 = (1.0 / (350 * b * b * a * a))
-        * (42 * b * b * v * a * a - 65 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
-    double k810 = (-1.0 / (525 * b * b * a))
-        * (14 * b * b * v * a * a - 65 * b * b * b * b + 30 * a * a * a * a + 28 * k * a * a * b * b);
-    double k811 = (-1.0 / (1050 * b * a * a))
-        * (-42 * b * b * v * a * a - 45 * b * b * b * b + 110 * a * a * a * a - 14 * k * a * a * b * b);
-    double k812 = (1.0 / (1575 * b * a))
-        * (-14 * b * b * v * a * a - 45 * b * b * b * b + 30 * a * a * a * a - 28 * k * a * a * b * b);
-    double k813 = (1.0 / (350 * b * b * a * a))
-        * (-7 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
-    double k814 = (1.0 / (1050 * b * b * a))
-        * (7 * b * b * v * a * a + 65 * b * b * b * b + 45 * a * a * a * a + 14 * k * a * a * b * b);
-    double k815 = (-1.0 / (1050 * b * a * a))
-        * (7 * b * b * v * a * a + 45 * b * b * b * b + 65 * a * a * a * a + 14 * k * a * a * b * b);
-    double k816 = (-1.0 / (3150 * b * a))
-        * (-7 * b * b * v * a * a + 45 * b * b * b * b + 45 * a * a * a * a - 14 * k * a * a * b * b);
+    double k88 = (4.0 / (1575 * b * a)) * (14 * b * b * v * a * a + 15 * b * b * b * b + 15 * a * a * a * a + 28 * k * a * a * b * b);
+    double k89 = (1.0 / (350 * b * b * a * a)) * (42 * b * b * v * a * a - 65 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
+    double k810 = (-1.0 / (525 * b * b * a)) * (14 * b * b * v * a * a - 65 * b * b * b * b + 30 * a * a * a * a + 28 * k * a * a * b * b);
+    double k811 = (-1.0 / (1050 * b * a * a)) * (-42 * b * b * v * a * a - 45 * b * b * b * b + 110 * a * a * a * a - 14 * k * a * a * b * b);
+    double k812 = (1.0 / (1575 * b * a)) * (-14 * b * b * v * a * a - 45 * b * b * b * b + 30 * a * a * a * a - 28 * k * a * a * b * b);
+    double k813 = (1.0 / (350 * b * b * a * a)) * (-7 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
+    double k814 = (1.0 / (1050 * b * b * a)) * (7 * b * b * v * a * a + 65 * b * b * b * b + 45 * a * a * a * a + 14 * k * a * a * b * b);
+    double k815 = (-1.0 / (1050 * b * a * a)) * (7 * b * b * v * a * a + 45 * b * b * b * b + 65 * a * a * a * a + 14 * k * a * a * b * b);
+    double k816 = (-1.0 / (3150 * b * a)) * (-7 * b * b * v * a * a + 45 * b * b * b * b + 45 * a * a * a * a - 14 * k * a * a * b * b);
 
-    double k99 = (12.0 / (175 * b * b * b * a * a * a))
-        * (42 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a + 84 * k * a * a * b * b);
-    double k910 = (-2.0 / (175 * b * b * b * a * a))
-        * (126 * b * b * v * a * a + 195 * b * b * b * b + 55 * a * a * a * a + 42 * k * a * a * b * b);
-    double k911 = (-2.0 / (175 * b * b * a * a * a))
-        * (126 * b * b * v * a * a + 55 * b * b * b * b + 195 * a * a * a * a + 42 * k * a * a * b * b);
-    double k912 = (1.0 / (350 * b * b * a * a))
-        * (77 * b * b * v * a * a + 110 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
-    double k913 = (6.0 / (175 * b * b * b * a * a * a))
-        * (-84 * b * b * v * a * a - 130 * b * b * b * b + 45 * a * a * a * a - 168 * k * a * a * b * b);
-    double k914 = (1.0 / (175 * b * b * b * a * a))
-        * (-42 * b * b * v * a * a - 390 * b * b * b * b + 65 * a * a * a * a - 84 * k * a * a * b * b);
-    double k915 = (-1.0 / (175 * b * b * a * a * a))
-        * (-252 * b * b * v * a * a - 110 * b * b * b * b + 135 * a * a * a * a - 84 * k * a * a * b * b);
-    double k916 = (-1.0 / (350 * b * b * a * a))
-        * (-42 * b * b * v * a * a - 110 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
+    double k99 = (12.0 / (175 * b * b * b * a * a * a)) * (42 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a + 84 * k * a * a * b * b);
+    double k910 = (-2.0 / (175 * b * b * b * a * a)) * (126 * b * b * v * a * a + 195 * b * b * b * b + 55 * a * a * a * a + 42 * k * a * a * b * b);
+    double k911 = (-2.0 / (175 * b * b * a * a * a)) * (126 * b * b * v * a * a + 55 * b * b * b * b + 195 * a * a * a * a + 42 * k * a * a * b * b);
+    double k912 = (1.0 / (350 * b * b * a * a)) * (77 * b * b * v * a * a + 110 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
+    double k913 = (6.0 / (175 * b * b * b * a * a * a)) * (-84 * b * b * v * a * a - 130 * b * b * b * b + 45 * a * a * a * a - 168 * k * a * a * b * b);
+    double k914 = (1.0 / (175 * b * b * b * a * a)) * (-42 * b * b * v * a * a - 390 * b * b * b * b + 65 * a * a * a * a - 84 * k * a * a * b * b);
+    double k915 = (-1.0 / (175 * b * b * a * a * a)) * (-252 * b * b * v * a * a - 110 * b * b * b * b + 135 * a * a * a * a - 84 * k * a * a * b * b);
+    double k916 = (-1.0 / (350 * b * b * a * a)) * (-42 * b * b * v * a * a - 110 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
 
-    double k1010 = (4.0 / (175 * b * b * b * a))
-        * (14 * b * b * v * a * a + 65 * b * b * b * b + 5 * a * a * a * a + 28 * k * a * a * b * b);
-    double k1011 = (1.0 / (350 * b * b * a * a))
-        * (427 * b * b * v * a * a + 110 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
-    double k1012 = (-2.0 / (525 * b * b * a))
-        * (42 * b * b * v * a * a + 55 * b * b * b * b + 15 * a * a * a * a + 14 * k * a * a * b * b);
-    double k1013 = (-1.0 / (175 * b * b * b * a * a))
-        * (-42 * b * b * v * a * a - 390 * b * b * b * b + 65 * a * a * a * a - 84 * k * a * a * b * b);
-    double k1014 = (-1.0 / (175 * b * b * b * a))
-        * (14 * b * b * v * a * a - 130 * b * b * b * b + 15 * a * a * a * a + 28 * k * a * a * b * b);
-    double k1015 = (1.0 / (350 * b * b * a * a))
-        * (-42 * b * b * v * a * a - 110 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
-    double k1016 = (1.0 / (1050 * b * b * a))
-        * (42 * b * b * v * a * a - 110 * b * b * b * b + 45 * a * a * a * a + 14 * k * a * a * b * b);
+    double k1010 = (4.0 / (175 * b * b * b * a)) * (14 * b * b * v * a * a + 65 * b * b * b * b + 5 * a * a * a * a + 28 * k * a * a * b * b);
+    double k1011 = (1.0 / (350 * b * b * a * a)) * (427 * b * b * v * a * a + 110 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
+    double k1012 = (-2.0 / (525 * b * b * a)) * (42 * b * b * v * a * a + 55 * b * b * b * b + 15 * a * a * a * a + 14 * k * a * a * b * b);
+    double k1013 = (-1.0 / (175 * b * b * b * a * a)) * (-42 * b * b * v * a * a - 390 * b * b * b * b + 65 * a * a * a * a - 84 * k * a * a * b * b);
+    double k1014 = (-1.0 / (175 * b * b * b * a)) * (14 * b * b * v * a * a - 130 * b * b * b * b + 15 * a * a * a * a + 28 * k * a * a * b * b);
+    double k1015 = (1.0 / (350 * b * b * a * a)) * (-42 * b * b * v * a * a - 110 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
+    double k1016 = (1.0 / (1050 * b * b * a)) * (42 * b * b * v * a * a - 110 * b * b * b * b + 45 * a * a * a * a + 14 * k * a * a * b * b);
 
-    double k1111 = (4.0 / (175 * b * a * a * a))
-        * (14 * b * b * v * a * a + 5 * b * b * b * b + 65 * a * a * a * a + 28 * k * a * a * b * b);
-    double k1112 = (-2.0 / (525 * b * a * a))
-        * (42 * b * b * v * a * a + 15 * b * b * b * b + 55 * a * a * a * a + 14 * k * a * a * b * b);
-    double k1113 = (-1.0 / (175 * b * b * a * a * a))
-        * (-252 * b * b * v * a * a - 110 * b * b * b * b + 135 * a * a * a * a - 84 * k * a * a * b * b);
-    double k1114 = (-1.0 / (350 * b * b * a * a))
-        * (-42 * b * b * v * a * a - 110 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
-    double k1115 = (2.0 / (175 * b * a * a * a))
-        * (-28 * b * b * v * a * a - 10 * b * b * b * b + 45 * a * a * a * a - 56 * k * a * a * b * b);
-    double k1116 = (1.0 / (525 * b * a * a))
-        * (-14 * b * b * v * a * a - 30 * b * b * b * b + 65 * a * a * a * a - 28 * k * a * a * b * b);
+    double k1111 = (4.0 / (175 * b * a * a * a)) * (14 * b * b * v * a * a + 5 * b * b * b * b + 65 * a * a * a * a + 28 * k * a * a * b * b);
+    double k1112 = (-2.0 / (525 * b * a * a)) * (42 * b * b * v * a * a + 15 * b * b * b * b + 55 * a * a * a * a + 14 * k * a * a * b * b);
+    double k1113 = (-1.0 / (175 * b * b * a * a * a)) * (-252 * b * b * v * a * a - 110 * b * b * b * b + 135 * a * a * a * a - 84 * k * a * a * b * b);
+    double k1114 = (-1.0 / (350 * b * b * a * a)) * (-42 * b * b * v * a * a - 110 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
+    double k1115 = (2.0 / (175 * b * a * a * a)) * (-28 * b * b * v * a * a - 10 * b * b * b * b + 45 * a * a * a * a - 56 * k * a * a * b * b);
+    double k1116 = (1.0 / (525 * b * a * a)) * (-14 * b * b * v * a * a - 30 * b * b * b * b + 65 * a * a * a * a - 28 * k * a * a * b * b);
 
-    double k1212 = (4.0 / (1575 * b * a))
-        * (14 * b * b * v * a * a + 15 * b * b * b * b + 15 * a * a * a * a + 28 * k * a * a * b * b);
-    double k1213 = (1.0 / (350 * b * b * a * a))
-        * (-42 * b * b * v * a * a - 110 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
-    double k1214 = (1.0 / (1050 * b * b * a))
-        * (42 * b * b * v * a * a - 110 * b * b * b * b + 45 * a * a * a * a + 14 * k * a * a * b * b);
-    double k1215 = (-1.0 / (525 * b * a * a))
-        * (-14 * b * b * v * a * a - 30 * b * b * b * b + 65 * a * a * a * a - 28 * k * a * a * b * b);
-    double k1216 = (-1.0 / (1575 * b * a))
-        * (14 * b * b * v * a * a - 30 * b * b * b * b + 45 * a * a * a * a + 28 * k * a * a * b * b);
+    double k1212 = (4.0 / (1575 * b * a)) * (14 * b * b * v * a * a + 15 * b * b * b * b + 15 * a * a * a * a + 28 * k * a * a * b * b);
+    double k1213 = (1.0 / (350 * b * b * a * a)) * (-42 * b * b * v * a * a - 110 * b * b * b * b + 65 * a * a * a * a - 14 * k * a * a * b * b);
+    double k1214 = (1.0 / (1050 * b * b * a)) * (42 * b * b * v * a * a - 110 * b * b * b * b + 45 * a * a * a * a + 14 * k * a * a * b * b);
+    double k1215 = (-1.0 / (525 * b * a * a)) * (-14 * b * b * v * a * a - 30 * b * b * b * b + 65 * a * a * a * a - 28 * k * a * a * b * b);
+    double k1216 = (-1.0 / (1575 * b * a)) * (14 * b * b * v * a * a - 30 * b * b * b * b + 45 * a * a * a * a + 28 * k * a * a * b * b);
 
-    double k1313 = (12.0 / (175 * b * b * b * a * a * a))
-        * (42 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a + 84 * k * a * a * b * b);
-    double k1314 = (2.0 / (175 * b * b * b * a * a))
-        * (126 * b * b * v * a * a + 195 * b * b * b * b + 55 * a * a * a * a + 42 * k * a * a * b * b);
-    double k1315 = (-2.0 / (175 * b * b * a * a * a))
-        * (126 * b * b * v * a * a + 55 * b * b * b * b + 195 * a * a * a * a + 42 * k * a * a * b * b);
-    double k1316 = (-1.0 / (350 * b * b * a * a))
-        * (77 * b * b * v * a * a + 110 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
+    double k1313 = (12.0 / (175 * b * b * b * a * a * a)) * (42 * b * b * v * a * a + 65 * b * b * b * b + 65 * a * a * a * a + 84 * k * a * a * b * b);
+    double k1314 = (2.0 / (175 * b * b * b * a * a)) * (126 * b * b * v * a * a + 195 * b * b * b * b + 55 * a * a * a * a + 42 * k * a * a * b * b);
+    double k1315 = (-2.0 / (175 * b * b * a * a * a)) * (126 * b * b * v * a * a + 55 * b * b * b * b + 195 * a * a * a * a + 42 * k * a * a * b * b);
+    double k1316 = (-1.0 / (350 * b * b * a * a)) * (77 * b * b * v * a * a + 110 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
 
-    double k1414 = (4.0 / (175 * b * b * b * a))
-        * (14 * b * b * v * a * a + 65 * b * b * b * b + 5 * a * a * a * a + 28 * k * a * a * b * b);
-    double k1415 = (-1.0 / (350 * b * b * a * a))
-        * (427 * b * b * v * a * a + 110 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
-    double k1416 = (-2.0 / (525 * b * b * a))
-        * (42 * b * b * v * a * a + 55 * b * b * b * b + 15 * a * a * a * a + 14 * k * a * a * b * b);
+    double k1414 = (4.0 / (175 * b * b * b * a)) * (14 * b * b * v * a * a + 65 * b * b * b * b + 5 * a * a * a * a + 28 * k * a * a * b * b);
+    double k1415 = (-1.0 / (350 * b * b * a * a)) * (427 * b * b * v * a * a + 110 * b * b * b * b + 110 * a * a * a * a + 14 * k * a * a * b * b);
+    double k1416 = (-2.0 / (525 * b * b * a)) * (42 * b * b * v * a * a + 55 * b * b * b * b + 15 * a * a * a * a + 14 * k * a * a * b * b);
 
-    double k1515 = (4.0 / (175 * b * a * a * a))
-        * (14 * b * b * v * a * a + 5 * b * b * b * b + 65 * a * a * a * a + 28 * k * a * a * b * b);
-    double k1516 = (2.0 / (525 * b * a * a))
-        * (42 * b * b * v * a * a + 15 * b * b * b * b + 55 * a * a * a * a + 14 * k * a * a * b * b);
+    double k1515 = (4.0 / (175 * b * a * a * a)) * (14 * b * b * v * a * a + 5 * b * b * b * b + 65 * a * a * a * a + 28 * k * a * a * b * b);
+    double k1516 = (2.0 / (525 * b * a * a)) * (42 * b * b * v * a * a + 15 * b * b * b * b + 55 * a * a * a * a + 14 * k * a * a * b * b);
 
-    double k1616 = (4.0 / (1575 * b * a))
-        * (14 * b * b * v * a * a + 15 * b * b * b * b + 15 * a * a * a * a + 28 * k * a * a * b * b);
+    double k1616 = (4.0 / (1575 * b * a)) * (14 * b * b * v * a * a + 15 * b * b * b * b + 15 * a * a * a * a + 28 * k * a * a * b * b);
 
     IMatrix k1 = new IMatrix(16, 16);
 
@@ -1063,7 +910,7 @@ public class BfsKirchhoffPlate extends KirchhoffPlate implements Serializable {
   }
 
   /**
-   * 
+   * getCte.
    * @param x x
    * @param y y
    * @return cte

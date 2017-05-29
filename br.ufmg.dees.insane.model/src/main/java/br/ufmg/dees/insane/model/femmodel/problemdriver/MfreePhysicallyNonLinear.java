@@ -272,7 +272,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       // dgDOF should be accounted for by counting the nDOF of each node in
       // degsd list
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -536,7 +536,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       // dgDOF should be accounted for by counting the nDOF of each node in
       // degsd list
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -657,7 +657,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       // Assembler do Segundo termo local em coordenadas globais colocando na
       // finalStifenesMatrix as contribuicoes de cada celula
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -780,7 +780,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       // Assembler do Segundo termo local em coordenadas globais colocando na
       // finalStifenesMatrix as contribuicoes de cada celula
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -904,7 +904,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       force.scale(weight * jac * coeff);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -1026,7 +1026,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       force.scale(weight * jac * coeff);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;

@@ -31,7 +31,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Damage Material.
- * 
  * @author Samuel Silva Penna September 2012
  */
 public class DamageLawExponentialGeers extends InelasticLaw implements Serializable {
@@ -55,7 +54,6 @@ public class DamageLawExponentialGeers extends InelasticLaw implements Serializa
 
   /**
    * Constructs a DamageLaw Exponential Geers.
-   * 
    * @param parameters The parameters of the Inelastic Law
    */
   public DamageLawExponentialGeers(HashMap<String, Double> parameters) {
@@ -72,7 +70,6 @@ public class DamageLawExponentialGeers extends InelasticLaw implements Serializa
 
   /**
    * Return the list of parameters default.
-   * 
    * @return the list of parameters default.
    */
   public static final HashMap<String, Double> getParametersDefault() {
@@ -87,7 +84,6 @@ public class DamageLawExponentialGeers extends InelasticLaw implements Serializa
 
   /**
    * Return an specified secant material properties.
-   * 
    * @param eps equivalente strain.
    * @return an secant material properties
    */
@@ -99,8 +95,7 @@ public class DamageLawExponentialGeers extends InelasticLaw implements Serializa
         w = 0.0;
       }
       if (eps > k0) {
-        w = 1.0 - (1.0 - (k0 / eps)) * Math.pow(cg * (k0 / eps), n1)
-            - Math.pow(k0 / eps, n2) * Math.exp(-n * (eps - k0));
+        w = 1.0 - (1.0 - (k0 / eps)) * Math.pow(cg * (k0 / eps), n1) - Math.pow(k0 / eps, n2) * Math.exp(-n * (eps - k0));
       }
     }
     if (eps < 0.0) {
@@ -120,7 +115,6 @@ public class DamageLawExponentialGeers extends InelasticLaw implements Serializa
 
   /**
    * Return an specified tangent material properties.
-   * 
    * @param eps equivalente strain.
    * @return an tangent material properties
    */
@@ -132,10 +126,8 @@ public class DamageLawExponentialGeers extends InelasticLaw implements Serializa
         dw = 0.0;
       }
       if (eps > k0) {
-        dw = -(k0 / Math.pow(eps, 2.0)) * Math.pow(cg * k0 / eps, n1)
-            + (-1.0 + k0 / eps) * n1 * Math.pow(cg * k0 / eps, n1 - 1.0) * (-cg * k0 / Math.pow(eps, 2.0))
-            + (-n2 * Math.pow(k0 / eps, n2 - 1.0) * (-k0 / Math.pow(eps, 2.0)) * Math.exp(-n * (eps - k0)))
-            - Math.pow(k0 / eps, n2) * (-n) * Math.exp(-n * (eps - k0));
+        dw = -(k0 / Math.pow(eps, 2.0)) * Math.pow(cg * k0 / eps, n1) + (-1.0 + k0 / eps) * n1 * Math.pow(cg * k0 / eps, n1 - 1.0) * (-cg * k0 / Math.pow(eps, 2.0))
+            + (-n2 * Math.pow(k0 / eps, n2 - 1.0) * (-k0 / Math.pow(eps, 2.0)) * Math.exp(-n * (eps - k0))) - Math.pow(k0 / eps, n2) * (-n) * Math.exp(-n * (eps - k0));
       }
     }
     if (eps < 0.0) {
@@ -151,6 +143,7 @@ public class DamageLawExponentialGeers extends InelasticLaw implements Serializa
   }
 
   /**
+   * Returns n parameter.
    * @return n parameter
    */
   public double getN() {
@@ -158,6 +151,7 @@ public class DamageLawExponentialGeers extends InelasticLaw implements Serializa
   }
 
   /**
+   * Sets n parameter.
    * @param n sets n parameter
    */
   public void setN(double n) {
@@ -165,6 +159,7 @@ public class DamageLawExponentialGeers extends InelasticLaw implements Serializa
   }
 
   /**
+   * Returns n1 parameter.
    * @return n1 parameter
    */
   public double getN1() {
@@ -172,6 +167,7 @@ public class DamageLawExponentialGeers extends InelasticLaw implements Serializa
   }
 
   /**
+   * Sets n1 parameter.
    * @param n1 sets n1 parameter
    */
   public void setN1(double n1) {
@@ -179,6 +175,7 @@ public class DamageLawExponentialGeers extends InelasticLaw implements Serializa
   }
 
   /**
+   * Returns n2 parameter.
    * @return n2 parameter
    */
   public double getN2() {
@@ -186,6 +183,7 @@ public class DamageLawExponentialGeers extends InelasticLaw implements Serializa
   }
 
   /**
+   * Sets N2.
    * @param n2 sets n2 parameter
    */
   public void setN2(double n2) {
@@ -193,6 +191,7 @@ public class DamageLawExponentialGeers extends InelasticLaw implements Serializa
   }
 
   /**
+   * Returns k0.
    * @return k0
    */
   public double getK0() {
@@ -200,6 +199,7 @@ public class DamageLawExponentialGeers extends InelasticLaw implements Serializa
   }
 
   /**
+   * Sets K0.
    * @param k0 sets k0 parameter
    */
   public void setK0(double k0) {
@@ -207,6 +207,7 @@ public class DamageLawExponentialGeers extends InelasticLaw implements Serializa
   }
 
   /**
+   * Returns cg.
    * @return cg
    */
   public double getCg() {
@@ -214,6 +215,7 @@ public class DamageLawExponentialGeers extends InelasticLaw implements Serializa
   }
 
   /**
+   * Sets Cg.
    * @param cg sets cg parameter
    */
   public void setCg(double cg) {

@@ -41,7 +41,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a SpaceFrame analysis model of a FrameElement.
- *
  * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna, Jamile Fuina
  * @since September 2003, last modified June 2008
  */
@@ -68,17 +67,14 @@ public class SpaceFrame extends FrameElmAnalysis {
   @Override
   public String[] getInternalVariablesLabels() {
     // EPSILONa, GAMAy, GAMAz, PSIx, KAPAy, KAPAz
-    String[] dLabels = { "GeneralizedStrain_ea", "GeneralizedStrain_gy", "GeneralizedStrain_gz", "GeneralizedStrain_kx",
-        "GeneralizedStrain_ky", "GeneralizedStrain_kz" };
-    // String[] dLabels = {"\u03b5a", "\u03b3y", "\u03b3z", "\u03c8x",
-    // "\u03bay", "\u03baz"};
+    String[] dLabels = { "GeneralizedStrain_ea", "GeneralizedStrain_gy", "GeneralizedStrain_gz", "GeneralizedStrain_kx", "GeneralizedStrain_ky", "GeneralizedStrain_kz" };
+    // String[] dLabels = {"\u03b5a", "\u03b3y", "\u03b3z", "\u03c8x", "\u03bay", "\u03baz"};
     return dLabels;
   }
 
   @Override
   public String[] getDualInternalVariablesLabels() {
-    String[] dLabels = { "GeneralizedStress_Nx", "GeneralizedStress_Vy", "GeneralizedStress_Vz", "GeneralizedStress_Tx",
-        "GeneralizedStress_My", "GeneralizedStress_Mz" };
+    String[] dLabels = { "GeneralizedStress_Nx", "GeneralizedStress_Vy", "GeneralizedStress_Vz", "GeneralizedStress_Tx", "GeneralizedStress_My", "GeneralizedStress_Mz" };
     return dLabels;
   }
 
@@ -93,7 +89,7 @@ public class SpaceFrame extends FrameElmAnalysis {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -105,9 +101,9 @@ public class SpaceFrame extends FrameElmAnalysis {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -115,7 +111,7 @@ public class SpaceFrame extends FrameElmAnalysis {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -134,17 +130,16 @@ public class SpaceFrame extends FrameElmAnalysis {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
-    if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("Dz") || s.trim().equals("Rx")
-        || s.trim().equals("Ry") || s.trim().equals("Rz")) {
+    if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("Dz") || s.trim().equals("Rx") || s.trim().equals("Ry") || s.trim().equals("Rz")) {
       b = true;
     }
     return b;
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 6 * n;
   }
 
@@ -255,8 +250,7 @@ public class SpaceFrame extends FrameElmAnalysis {
     double d = Math.sqrt(Math.pow(l, 2) + Math.pow(m, 2));
 
     // Setting the value of the matrix for an element whose local x axis is not
-    // parallel to the
-    // global z axis
+    // parallel to the global z axis
     if (n != 1 && n != -1) {
       // Setting the value of the aux matrix
       aux.setElement(0, 0, l);
@@ -276,32 +270,28 @@ public class SpaceFrame extends FrameElmAnalysis {
       aux.copySubMatrix(0, 0, 3, 3, 9, 9, mat);
 
       // Setting the value of the matrix for an element whose positive local x
-      // axis is parallel to
-      // the global positive z axis
+      // axis is parallel to the global positive z axis
     } else if (n == 1) {
       // Setting the value of the aux matrix
       aux.setElement(0, 2, 1);
       aux.setElement(1, 1, 1);
       aux.setElement(2, 0, -1);
 
-      // Inserting the aux matrix at the postions (0,0), (3,3), (6,6) and (9,9)
-      // of the matrix
+      // Inserting the aux matrix at the positions (0,0), (3,3), (6,6) and (9,9) of the matrix
       aux.copySubMatrix(0, 0, 3, 3, 0, 0, mat);
       aux.copySubMatrix(0, 0, 3, 3, 3, 3, mat);
       aux.copySubMatrix(0, 0, 3, 3, 6, 6, mat);
       aux.copySubMatrix(0, 0, 3, 3, 9, 9, mat);
 
       // Setting the value of the matrix for an element whose positive local x
-      // axis opposites the
-      // global positive z axis
+      // axis opposites the global positive z axis
     } else {
       // Setting the value of the aux matrix
       aux.setElement(0, 2, -1);
       aux.setElement(1, 1, 1);
       aux.setElement(2, 0, 1);
 
-      // Inserting the aux matrix at the postions (0,0), (3,3), (6,6) and (9,9)
-      // of the matrix
+      // Inserting the aux matrix at the positions (0,0), (3,3), (6,6) and (9,9) of the matrix
       aux.copySubMatrix(0, 0, 3, 3, 0, 0, mat);
       aux.copySubMatrix(0, 0, 3, 3, 3, 3, mat);
       aux.copySubMatrix(0, 0, 3, 3, 6, 6, mat);
@@ -327,8 +317,7 @@ public class SpaceFrame extends FrameElmAnalysis {
     IMatrix r = new IMatrix(3, 3);
 
     // Setting the value of the matrix for an element whose local x axis is not
-    // parallel to the
-    // global z axis
+    // parallel to the global z axis
     if (n != 1 && n != -1) {
       r.setElement(0, 0, l);
       r.setElement(0, 1, m);
@@ -340,16 +329,14 @@ public class SpaceFrame extends FrameElmAnalysis {
       r.setElement(2, 2, d);
 
       // Setting the value of the matrix for an element whose positive local x
-      // axis is parallel to
-      // the global positive z axis
+      // axis is parallel to the global positive z axis
     } else if (n == 1) {
       // Setting the value of the aux matrix
       r.setElement(0, 2, 1);
       r.setElement(1, 1, 1);
       r.setElement(2, 0, -1);
       // Setting the value of the matrix for an element whose positive local x
-      // axis opposites the
-      // global positive z axis
+      // axis opposites the global positive z axis
     } else {
       // Setting the value of the aux matrix
       r.setElement(0, 2, -1);
@@ -687,8 +674,7 @@ public class SpaceFrame extends FrameElmAnalysis {
   }
 
   @Override
-  public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs,
-      ArrayList<PointValueArray> lfs) {
+  public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs, ArrayList<PointValueArray> lfs) {
     // Adding the initial node forces
     double fx = ifs.getElement(0);
     double fy = ifs.getElement(1);
@@ -731,12 +717,13 @@ public class SpaceFrame extends FrameElmAnalysis {
         double dfx = (pointForceB.getDoublePointValue(0) - pointForceA.getDoublePointValue(0)) * dX / (xB - xA);
         double dfy = (pointForceB.getDoublePointValue(1) - pointForceA.getDoublePointValue(1)) * dX / (xB - xA);
         double dfz = (pointForceB.getDoublePointValue(2) - pointForceA.getDoublePointValue(2)) * dX / (xB - xA);
-        double dmx = (pointForceB.getDoublePointValue(3) - pointForceA.getDoublePointValue(3)) * dX / (xB - xA);
-        double dmy = (pointForceB.getDoublePointValue(4) - pointForceA.getDoublePointValue(4)) * dX / (xB - xA);
-        double dmz = (pointForceB.getDoublePointValue(5) - pointForceA.getDoublePointValue(5)) * dX / (xB - xA);
         fx += pointForceA.getDoublePointValue(0) * dX + dfx * dX / 2.0;
         fy += pointForceA.getDoublePointValue(1) * dX + dfy * dX / 2.0;
         fz += pointForceA.getDoublePointValue(2) * dX + dfz * dX / 2.0;
+        
+        double dmx = (pointForceB.getDoublePointValue(3) - pointForceA.getDoublePointValue(3)) * dX / (xB - xA);
+        double dmy = (pointForceB.getDoublePointValue(4) - pointForceA.getDoublePointValue(4)) * dX / (xB - xA);
+        double dmz = (pointForceB.getDoublePointValue(5) - pointForceA.getDoublePointValue(5)) * dX / (xB - xA);
         mx += pointForceA.getDoublePointValue(3) * dX + dmx * dX / 2.0;
         my += pointForceA.getDoublePointValue(4) * dX + dmy * dX / 2.0;
         mz += pointForceA.getDoublePointValue(5) * dX + dmz * dX / 2.0;
@@ -762,8 +749,7 @@ public class SpaceFrame extends FrameElmAnalysis {
   }
 
   @Override
-  public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da,
-      double[] ps) {
+  public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da, double[] ps) {
     // forces at section A
     double fxA = fa.getDoublePointValue(0);
     double mxA = fa.getDoublePointValue(3);
@@ -828,4 +814,5 @@ public class SpaceFrame extends FrameElmAnalysis {
 
     return deform;
   }
+
 }

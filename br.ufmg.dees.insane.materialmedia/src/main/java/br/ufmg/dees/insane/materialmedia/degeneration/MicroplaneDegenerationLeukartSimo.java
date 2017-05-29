@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 /**
+ * MicroplaneDegenerationLeukartSimo.
  * @author Jamile Fuina 10/09/2008
  */
 public class MicroplaneDegenerationLeukartSimo extends MicroplaneDegenerationLeukart {
@@ -46,18 +47,17 @@ public class MicroplaneDegenerationLeukartSimo extends MicroplaneDegenerationLeu
    * The constructor.
    */
   public MicroplaneDegenerationLeukartSimo() {
-    this.setMicroplaneCM(new MicroplaneConstModelLeukartSimo());
-    this.setMicroplanePM(new MicroplanePointLeukart());
+    this.setMicroplaneCm(new MicroplaneConstModelLeukartSimo());
+    this.setMicroplanePm(new MicroplanePointLeukart());
   }
 
   @Override
-  public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {
+  public IVector getMpInternalVariables(String mplabel, IVector dgintvar) {
     IVector mpintvar = new IVector(4);
     MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
     IVector normal = mp.getNormal();
     Tensor v = ((MicroplanePointLeukart) mp.getContinuousPointModel()).getVolInternalVariableOperator();
-    IMatrix aux = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(dgintvar,
-        mp.getMaterial().getPt());
+    IMatrix aux = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(dgintvar, mp.getMaterial().getPt());
     Tensor e = ((MicroplanePointLeukart) mp.getContinuousPointModel()).toTensor(aux);
     Tensor ev = v.ijdotij(e);
     Tensor dev = ((MicroplanePointLeukart) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal);

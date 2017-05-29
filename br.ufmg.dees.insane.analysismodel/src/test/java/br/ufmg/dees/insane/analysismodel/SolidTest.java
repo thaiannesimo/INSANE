@@ -32,7 +32,6 @@ import junit.framework.TestCase;
 
 /**
  * Test class for PlaneStress.
- * 
  * @author Jamile Fuina
  * @since 02/05/08
  */

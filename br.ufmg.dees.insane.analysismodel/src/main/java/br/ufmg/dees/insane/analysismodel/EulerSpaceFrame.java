@@ -37,7 +37,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing EulerSpaceFrame.
- * 
  * @author Marcos Fonseca, Roque Pitangueira, Jamile Fuina
  * @since 14/12/2005, last modified June 2008
  */
@@ -172,16 +171,14 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
 
   @Override
   public String[] getInternalVariablesLabels() {
-    String[] dLabels = { "GeneralizedStrain_ea", "GeneralizedStrain_kx", "GeneralizedStrain_ky",
-        "GeneralizedStrain_kz" };
+    String[] dLabels = { "GeneralizedStrain_ea", "GeneralizedStrain_kx", "GeneralizedStrain_ky", "GeneralizedStrain_kz" };
     // String[] dLabels = {"\u03b5a", "\u03c8x", "\u03bay", "\u03baz"};
     return dLabels;
   }
 
   @Override
   public String[] getDualInternalVariablesLabels() {
-    String[] dLabels = { "GeneralizedStress_Nx", "GeneralizedStress_Tx", "GeneralizedStress_My",
-        "GeneralizedStress_Mz" };
+    String[] dLabels = { "GeneralizedStress_Nx", "GeneralizedStress_Tx", "GeneralizedStress_My", "GeneralizedStress_Mz" };
     return dLabels;
   }
 
@@ -304,8 +301,7 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
       dl2.setElement(0, i, dl.getElement(0, 3 * i));
     }
     aux.mul(dl2, cN);
-    return Math.sqrt(Math.pow(aux.getElement(0, 0), 2.0) + Math.pow(aux.getElement(0, 1), 2.0)
-        + Math.pow(aux.getElement(0, 2), 2.0));
+    return Math.sqrt(Math.pow(aux.getElement(0, 0), 2.0) + Math.pow(aux.getElement(0, 1), 2.0) + Math.pow(aux.getElement(0, 2), 2.0));
   }
 
   @Override
@@ -317,8 +313,7 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
     }
     IMatrix r = new IMatrix(1, 3);
     r.mul(dl2, cN);
-    double moduloR = Math.sqrt(
-        Math.pow(r.getElement(0, 0), 2.0) + Math.pow(r.getElement(0, 1), 2.0) + Math.pow(r.getElement(0, 2), 2.0));
+    double moduloR = Math.sqrt(Math.pow(r.getElement(0, 0), 2.0) + Math.pow(r.getElement(0, 1), 2.0) + Math.pow(r.getElement(0, 2), 2.0));
     double n = (r.getElement(0, 2) / moduloR);
     IMatrix aux = new IMatrix(3, 3);
 
@@ -391,7 +386,7 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -403,9 +398,9 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -413,7 +408,7 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -432,17 +427,16 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
-    if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("Dz") || s.trim().equals("Rx")
-        || s.trim().equals("Ry") || s.trim().equals("Rz")) {
+    if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("Dz") || s.trim().equals("Rx") || s.trim().equals("Ry") || s.trim().equals("Rz")) {
       b = true;
     }
     return b;
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 6 * n;
   }
 
@@ -457,10 +451,11 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
   }
 
   /**
-   * @param e ?
-   * @return ?
+   * Returns Thermal Strain Coefficient.
+   * @param e e
+   * @return Thermal Strain Coefficient
    */
-  public double getThermalStrainCoeficient(IMatrix e) {
+  public double getThermalStrainCoefficient(IMatrix e) {
     return 1.0;
   }
 

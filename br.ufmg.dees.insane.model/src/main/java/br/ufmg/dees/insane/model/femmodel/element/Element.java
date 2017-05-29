@@ -665,7 +665,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
     // ndf += node.getNumberOfDegreesOfFreedom();
     // }
     // return ndf;
-    return this.getAnalysisModel().getNumberOfDOF(this.getIncidence().size());
+    return this.getAnalysisModel().getNumberOfDof(this.getIncidence().size());
   }
 
   /**
@@ -805,7 +805,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * @return The cartesian nodal displacements matrix.
    */
   public IMatrix getCartesianNodalDisplacementsMatrix() {
-    IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getDOFLabels().getSize());
+    IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getDofLabels().getSize());
     ListIterator<ElementNode> nds = this.getIncidence().listIterator();
     int position = 0;
     while (nds.hasNext()) {
@@ -825,7 +825,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public IVector getCartesianNodalDisplacementsVector() {
     IVector elmNodeDisp = new IVector(this.getNumberOfDegreesOfFreedom());
-    int ndfPerNode = this.getAnalysisModel().getDOFLabels().getSize();
+    int ndfPerNode = this.getAnalysisModel().getDofLabels().getSize();
     ListIterator<ElementNode> nodes = incidence.listIterator();
     int j = 0;
     while (nodes.hasNext()) {
@@ -851,7 +851,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * Sets DOF labels.
    */
   public void setDOFLabels() {
-    ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDOFLabels(incidence.size());
+    ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDofLabels(incidence.size());
     ListIterator<ElementNode> nodes = incidence.listIterator();
     int i = 0;
     StringPointValues oldDOFs = new StringPointValues();
@@ -959,7 +959,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
       StringPointValues dofLabels = node.getDofLables();
       int nDOF = dofLabels.getSize();
       for (int i = 0; i < nDOF; i++) {
-        if (nDOF == this.globalAnalysisModel.getNumberOfDOF(1)) {
+        if (nDOF == this.globalAnalysisModel.getNumberOfDof(1)) {
           elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE)
               .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
         } else {
@@ -1310,7 +1310,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * @return vector
    */
   public IVector getMPInternalVariables(Degeneration dg, String mplabel, MaterialPoint mp) {
-    return dg.getMPInternalVariables(mplabel, this.getDegenerationInternalVariables(dg), mp);
+    return dg.getMpInternalVariables(mplabel, this.getDegenerationInternalVariables(dg), mp);
   }
 
   /**
@@ -1323,7 +1323,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    *         point of a degeneration.
    */
   public IVector getMPInternalVariables(Degeneration dg, String mplabel) {
-    return dg.getMPInternalVariables(mplabel, this.getDegenerationInternalVariables(dg));
+    return dg.getMpInternalVariables(mplabel, this.getDegenerationInternalVariables(dg));
   }
 
   /**
@@ -1419,7 +1419,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
         mpInternalVariables.sub(initialStrainTempVar);
       }
     }
-    return dg.getMPDualInternalVariables(mplabel, mpInternalVariables);
+    return dg.getMpDualInternalVariables(mplabel, mpInternalVariables);
   }
 
   /**
@@ -1515,7 +1515,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
         mpInternalVariables.sub(initialStrainTempVar);
       }
     }
-    return dg.getMPDualInternalVariables(mpLabel, mpInternalVariables);
+    return dg.getMpDualInternalVariables(mpLabel, mpInternalVariables);
   }
 
   /**
@@ -1684,7 +1684,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
       int nDOF = dofLabels.getSize();
       IntPointValues indexes = new IntPointValues();
       for (int j = 0; j < nDOF; j++) {
-        int index = this.getGlobalAnalysisModel().getDOFindex(dofLabels.getStringPointValue(j), nDOF);
+        int index = this.getGlobalAnalysisModel().getDofIndex(dofLabels.getStringPointValue(j), nDOF);
         indexes.addPointValue(index);
       }
       node.setGlobalDOFIndexes(indexes);

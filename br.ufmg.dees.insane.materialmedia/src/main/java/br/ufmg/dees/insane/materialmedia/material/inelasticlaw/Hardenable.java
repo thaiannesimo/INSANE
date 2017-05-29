@@ -28,23 +28,21 @@ package br.ufmg.dees.insane.materialmedia.material.inelasticlaw;
 
 /**
  * A interface representing a material capable to harden or soften.
- * 
  * @author Samuel Silva Penna
  * @since March 2013
  */
 public interface Hardenable {
 
   /**
-   * Return an specified inelastic modulus of the material. The inelastic
-   * modulus is a parameter to
-   * 
+   * Return an specified inelastic modulus of the material. The inelastic modulus is a parameter to
    * @param eps internal variable.
    * @return The inelastic modulus of the material.
    */
   public double getInelasticModulus(double eps);
 
   /**
-   * @return the hardening/softening law.
+   * Returns the hardening/softening law.
+   * @return the hardening/softening law
    */
   public InelasticLaw getInelasticLaw();
 

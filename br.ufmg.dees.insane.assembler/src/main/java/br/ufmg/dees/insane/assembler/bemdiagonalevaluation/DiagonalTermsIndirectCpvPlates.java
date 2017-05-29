@@ -101,7 +101,7 @@ public class DiagonalTermsIndirectCpvPlates extends DiagonalTermsIndirectCpv {
    */
   private void diagPlateTransformation(IMatrix mTij, BemNode ccp, BemElement bemElement, ArrayList<BemElement> nbnElements) {
 
-    int iDoF = bemElement.getAnalysisModel().getDOFLabels().getSize();
+    int iDoF = bemElement.getAnalysisModel().getDofLabels().getSize();
     BemProblemDriver pd = (BemProblemDriver) bemElement.getProblemDriver();
     FundamentalSolution fs = pd.getFundamentalSolution();
 

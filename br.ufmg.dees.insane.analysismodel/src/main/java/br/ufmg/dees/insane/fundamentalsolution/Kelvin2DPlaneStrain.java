@@ -34,7 +34,6 @@ import java.util.HashMap;
 
 /**
  * A class containing the Kelvin2DPlaneStrain set of fundamental solutions.
- * 
  * @author Filipe Emanuel, Rodrigo Peixoto.
  * @since May 2012.
  */
@@ -61,8 +60,7 @@ public class Kelvin2DPlaneStrain extends Kelvin2D {
 
     // prepare necessary constants
     double c3 = 1.0 - 2.0 * dNu; // auxiliary constant
-    double c6 = -1.0 / (4.0 * Math.PI * (1.0 - dNu) * dR); // another auxiliary
-                                                           // constant
+    double c6 = -1.0 / (4.0 * Math.PI * (1.0 - dNu) * dR); // another auxiliary constant
 
     double r1 = vDrDx.getVector()[0];
     double r2 = vDrDx.getVector()[1];
