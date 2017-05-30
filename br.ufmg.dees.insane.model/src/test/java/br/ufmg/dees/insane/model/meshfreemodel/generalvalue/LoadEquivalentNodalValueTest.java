@@ -142,7 +142,21 @@ public class LoadEquivalentNodalValueTest {
   public void test() {
     
     IVector feq = this.equivalentNodalVal.getEquivalentNodalValues();
+    System.out.println("----------------------------------------");
+    System.out.println("Testing the class LoadEquivalentNodalValueTest");
+    System.out.println("----------------------------------------");
+    
     System.out.println(feq.toString());
+    assertTrue(feq.getElement(0) == 0.375);
+    assertTrue(feq.getElement(1) == 0.0);
+    assertTrue(feq.getElement(2) == 0.375);
+    assertTrue(feq.getElement(3) == 0.0);
+    assertTrue(feq.getElement(4) == 0.375);
+    assertTrue(feq.getElement(5) == 0.0);
+    assertTrue(feq.getElement(6) == 0.375);
+    assertTrue(feq.getElement(7) == 0.0);
+    
+    System.out.println("----------------------------------------");
     
   }
 
