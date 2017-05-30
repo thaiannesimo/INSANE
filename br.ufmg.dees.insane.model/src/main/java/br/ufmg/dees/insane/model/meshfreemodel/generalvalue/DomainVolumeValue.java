@@ -39,7 +39,7 @@ public class DomainVolumeValue extends DomainValue {
    * @see br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue#init(int)
    */
   @Override
-  public void init(AnalysisModel am) {
+  public void init() {
     // TODO Auto-generated method stub
 
   }

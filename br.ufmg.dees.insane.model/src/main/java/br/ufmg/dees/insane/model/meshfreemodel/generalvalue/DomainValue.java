@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.ValueAnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -66,6 +67,11 @@ public abstract class DomainValue {
    * The integration order used to integrate this field domain value.
    */
   private int[] integrationOrder; 
+  
+  /**
+   * The base analysis model of this domain value.
+   */
+  private AnalysisModel baseAnalysisModel;
   
   /**
    * A key representing a dual variable.
@@ -267,6 +273,22 @@ public abstract class DomainValue {
   }
 
   /**
+   * Returns the base analysis model of this domain value.
+   * @return the base analysis model of this domain value
+   */
+  public AnalysisModel getBaseAnalysisModel() {
+    return baseAnalysisModel;
+  }
+
+  /**
+   * Set the base analysis model of this domain value.
+   * @param baseAnalysisModel the base analysis model to set
+   */
+  public void setBaseAnalysisModel(AnalysisModel baseAnalysisModel) {
+    this.baseAnalysisModel = baseAnalysisModel;
+  }
+
+  /**
    * Returns the integration points associated to this domain value.
    * @return the integration points associated to this domain value
    */
@@ -278,7 +300,7 @@ public abstract class DomainValue {
    * Init this domain value.
    * @param am The base analysis model for this domain value
    */
-  public abstract void init(AnalysisModel am);
+  public abstract void init();
   
   /**
    * Returns a vector containing all the values of this domain value.
@@ -286,16 +308,22 @@ public abstract class DomainValue {
    */
   public IVector getValuesVector() {
     
-    //The size of the values vector
-    int size = this.value.size() * this.value.get(0).getSize();
+    /*
+     * The size of the values vector, as the product of the 
+     * number of vertices of the integration cell and the 
+     * number of degrees of freedom of the base analysis model.
+     */
+    int nOfVertices = this.getIntCell().getIncidence().size();
+    int nOfDofs = ((ValueAnalysisModel) this.getIntCell().getAnalysisModel()).getBaseAnalysisModel().getDofLabels().getSize();
+    int size = nOfVertices * nOfDofs;
     
     //Initialization of the values vector
     IVector v = new IVector(size);
     
     //Loop over the point values
-    for (int i = 0; i < this.value.size(); i++) {
+    for (int i = 0; i < nOfVertices; i++) {
       //Loop over the values inside each point value
-      for (int j = 0; j < this.value.get(0).getSize(); j++) {
+      for (int j = 0; j < nOfDofs; j++) {
         v.setElement(2 * i + j, this.value.get(i).getValue(j));  
       }
     }

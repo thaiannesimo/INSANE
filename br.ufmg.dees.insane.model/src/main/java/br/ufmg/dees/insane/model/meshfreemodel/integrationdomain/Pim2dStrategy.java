@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ExtractBoundaryEdges;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
@@ -158,6 +159,7 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
         cell1.setAnalysisModel((AnalysisModel) face.getValue(MeshfreeModel.ANALYSIS_MODEL));
         cell1.setConstitutiveModel((ConstitutiveModel) face.getValue(MeshfreeModel.CONSTITUTIVE_MODEL));
         cell1.setMaterial((Material) face.getValue(MeshfreeModel.MATERIAL));
+        cell1.getDegenerations().add((Degeneration) face.getValue(MeshfreeModel.DEGENERATION));
         cell1.addVertex(midP1);
         cell1.addVertex(centroid);
         cell1.setShape(new L2());
@@ -166,6 +168,7 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
         cell2.setAnalysisModel((AnalysisModel) face.getValue(MeshfreeModel.ANALYSIS_MODEL));
         cell2.setConstitutiveModel((ConstitutiveModel) face.getValue(MeshfreeModel.CONSTITUTIVE_MODEL));
         cell2.setMaterial((Material) face.getValue(MeshfreeModel.MATERIAL));
+        cell2.getDegenerations().add((Degeneration) face.getValue(MeshfreeModel.DEGENERATION));
         cell2.addVertex(centroid);
         cell2.addVertex(midP2);
         cell2.setShape(new L2());

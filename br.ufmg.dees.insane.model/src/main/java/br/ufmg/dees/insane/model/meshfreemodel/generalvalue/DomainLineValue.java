@@ -31,6 +31,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.LineValue;
 import br.ufmg.dees.insane.analysismodel.ValueAnalysisModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.femmodel.shape.L3;
 import br.ufmg.dees.insane.model.femmodel.shape.L4;
@@ -43,16 +44,26 @@ import br.ufmg.dees.insane.util.values.PointValue;
  * @since april 2017
  *
  */
-public class DomainLineValue extends DomainValue {
+public class DomainLineValue extends DomainValue { 
 
-  @Override
-  public void init(AnalysisModel am) {
+  /**
+   * Constructor that creates an instance of this class and 
+   * set its integration cell. 
+   */
+  public DomainLineValue() {
     
-    //The number of vertices of this line
-    int numberOfVertices = this.getValue().size();
+    super();
     
     //Create a new unidimensional cell
     this.setIntCell(new UnidimensionalIntCell()); 
+    
+  }
+
+  @Override
+  public void init() {
+    
+    //The number of vertices of this line
+    int numberOfVertices = this.getValue().size();
     
     //Setting the incidence of the cell
     ListIterator<PointValue> pointValues = this.getValue().listIterator();
@@ -77,10 +88,17 @@ public class DomainLineValue extends DomainValue {
     
     //Setting the analysis model and the base analysis model
     this.getIntCell().setAnalysisModel(new LineValue());
-    ((ValueAnalysisModel) this.getIntCell().getAnalysisModel()).setBaseAnalysisModel(am);
+    ((ValueAnalysisModel) this.getIntCell().getAnalysisModel()).setBaseAnalysisModel(this.getBaseAnalysisModel());
     
-    //Setting the integration order
+    //Init the integration cell and the degenerations
+    this.getIntCell().createDegenerations(this.getIntegrationOrder());
     this.getIntCell().initDegenerations(this.getIntegrationOrder());
+    ListIterator<Degeneration> degenerations = this.getIntCell().getDegenerations().listIterator();
+    Degeneration degeneration;
+    while (degenerations.hasNext()) {
+      degeneration = degenerations.next();
+      degeneration.init();
+    }
     
   }
 

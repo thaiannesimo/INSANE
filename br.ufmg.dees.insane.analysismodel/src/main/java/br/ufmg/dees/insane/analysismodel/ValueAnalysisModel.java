@@ -117,22 +117,22 @@ public abstract class ValueAnalysisModel extends AnalysisModel {
 
   @Override
   public int getNumberOfInternalVariables() {
-    throw new UnsupportedOperationException("Operation not supported");
+    return this.baseAnalysisModel.getNumberOfInternalVariables();
   }
 
   @Override
   public int getNumberOfDualInternalVariables() {
-    throw new UnsupportedOperationException("Operation not supported");
+    return this.baseAnalysisModel.getNumberOfDualInternalVariables();
   }
 
   @Override
   public String[] getInternalVariablesLabels() {
-    throw new UnsupportedOperationException("Operation not supported");
+    return this.baseAnalysisModel.getInternalVariablesLabels();
   }
 
   @Override
   public String[] getDualInternalVariablesLabels() {
-    throw new UnsupportedOperationException("Operation not supported");
+    return this.baseAnalysisModel.getDualInternalVariablesLabels();
   }
 
   @Override
@@ -143,8 +143,7 @@ public abstract class ValueAnalysisModel extends AnalysisModel {
 
   @Override
   public int getDominion() {
-    // TODO Auto-generated method stub
-    return 0;
+    return this.baseAnalysisModel.getDominion();
   }
 
   @Override
@@ -164,7 +163,7 @@ public abstract class ValueAnalysisModel extends AnalysisModel {
 
   @Override
   public int getNumberOfDof(int n) {
-    throw new UnsupportedOperationException("Operation not supported");
+    return this.baseAnalysisModel.getNumberOfDof(n);
   }
 
   @Override

@@ -28,122 +28,122 @@ package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 
 import static org.junit.Assert.*;
 
+import java.util.HashMap;
+
 import org.junit.Before;
 import org.junit.Test;
 
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
+ * A JUnit test for the class LoadEquivalentNodalValues for mesh free loads.
+ * 
  * @author Lapo Gori
  * @since may 2017
  *
  */
 public class LoadEquivalentNodalValueTest {
   
-  private LoadEquivalentNodalValue eqNodalValue = new LoadEquivalentNodalValue();
-  
-  private AnalysisModel baseAm = new PlaneStress();
+  private LoadEquivalentNodalValue equivalentNodalVal = new LoadEquivalentNodalValue();
 
+  /**
+   * @throws java.lang.Exception
+   */
   @Before
   public void setUp() throws Exception {
+    
+    /*
+     * Setting the domain value.
+     */
+    DomainLineValue domainValue = new  DomainLineValue();
+    
+    //Setting the initial degeneration (should be the same of the base support domain)
+    domainValue.getIntegrationPoints().add(new PrescribedDegeneration());
+    
+    //Setting the point values
+    PointValue pt1 = new PointValue();
+    pt1.setCoord(new IPoint3d(1.0, 0.5));
+    DoublePointValues doublePointVal1 = new DoublePointValues();
+    doublePointVal1.addPointValue(1.0);
+    doublePointVal1.addPointValue(0.0);
+    pt1.setValue(doublePointVal1);
+    
+    PointValue pt2 = new PointValue();
+    pt2.setCoord(new IPoint3d(1.0, 1.5));
+    DoublePointValues doublePointVal2 = new DoublePointValues();
+    doublePointVal2.addPointValue(2.0);
+    doublePointVal2.addPointValue(0.0);
+    pt2.setValue(doublePointVal2);
+    
+    domainValue.addValue(pt1);
+    domainValue.addValue(pt2);
+    
+    //Setting the attributes
+    domainValue.setNature(DomainValue.DUAL_VARIABLE);
+    int[] integrationOrder = {1, 0, 0};
+    domainValue.setIntegrationOrder(integrationOrder);
+    domainValue.setBaseAnalysisModel(new PlaneStress());
+    
+    //Setting the constitutive model and the material of the integration cell
+    LinearElasticConstModel cm = new LinearElasticConstModel();
+    LinearElasticIsotropic mat = new LinearElasticIsotropic();
+    domainValue.getIntCell().setConstitutiveModel(cm);
+    domainValue.getIntCell().setMaterial(mat);
+    
+    domainValue.init();
     
     /*
      * Setting the support domain
      */
     SupportDomain sd = new SupportDomain();
-    sd.setAnalysisModel(this.baseAm);
+    sd.setDegeneration(domainValue.getIntegrationPoints().get(0));
+    sd.setAnalysisModel(domainValue.getIntCell().getAnalysisModel());
     
-    //Nodes
+    //Setting the nodes
+    
     MeshfreeNode node1 = new MeshfreeNode(new IPoint3d(0.0, 0.0));
     MeshfreeNode node2 = new MeshfreeNode(new IPoint3d(2.0, 0.0));
     MeshfreeNode node3 = new MeshfreeNode(new IPoint3d(2.0, 2.0));
     MeshfreeNode node4 = new MeshfreeNode(new IPoint3d(0.0, 2.0));
+    
     sd.addNode(node1);
     sd.addNode(node2);
     sd.addNode(node3);
     sd.addNode(node4);
     
-    //Degeneration
-    Degeneration dgSd = new PrescribedDegeneration();
-    Representation rep = new Representation();
-    rep.setCartesianCoords(new IPoint3d(1.0, 1.0));
-    rep.setCm(new LinearElasticConstModel());
-    rep.setAnalysisModel(baseAm);
-
-    
-    
-    dgSd.setRepresentation(rep);
-    dgSd.init();
-    
-    //Shape functions
-    double[] aux = {0.25, 0.25, 0.25, 0.25};
-    IVector shapeFunct = new IVector(aux);
-    dgSd.getMeshFreeValues().put(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shapeFunct);
-//    dgSd.setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shapeFunct);
+    //Setting the shape functions
+    double[] shapeVector = {0.25, 0.25, 0.25, 0.25};
+    IVector shapeFunctions = new IVector(shapeVector);
+    IMatrix shapeFunctionsDerivatives = new IMatrix(2, 4);
+    sd.getDegeneration().setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shapeFunctions);
+    sd.getDegeneration().setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS_FIRST_DERIVATIVE, shapeFunctionsDerivatives);
     
     /*
-     * Setting the load
+     * Setting the load equivalent nodal values class
      */
-    DomainLineValue load = new DomainLineValue();
-    load.setNature(DomainValue.DUAL_VARIABLE);
-    
-    //Values
-    PointValue ptValue1 = new PointValue();
-    ptValue1.setCoord(1.0, 0.5, 0.0);
-    DoublePointValues dbPointVal1 = new DoublePointValues();
-    dbPointVal1.addDoublePointValue(0, 1.0);
-    dbPointVal1.addDoublePointValue(1, 0.0);
-    ptValue1.setValue(dbPointVal1);
-    
-    PointValue ptValue2 = new PointValue();
-    ptValue2.setCoord(1.0, 1.5, 0.0);
-    DoublePointValues dbPointVal2 = new DoublePointValues();
-    dbPointVal2.addDoublePointValue(0, 2.0);
-    dbPointVal2.addDoublePointValue(1, 0.0);
-    ptValue2.setValue(dbPointVal2);
-    
-    load.addValue(ptValue1);
-    load.addValue(ptValue2);
-    
-    int[] intOrd = {1, 0, 0};
-    load.setIntegrationOrder(intOrd);
-    
-    //Init
-    load.init(baseAm);
-    
-    /*
-     * Setting the equivalent nodal value 
-     */
-    eqNodalValue.setSd(sd);
-    eqNodalValue.setDomainValue(load);
-    eqNodalValue.setIpCounter(0);
-    
-    
+    equivalentNodalVal.setDomainValue(domainValue);
+    equivalentNodalVal.setSd(sd);
+    equivalentNodalVal.setIpCounter(0);
     
   }
 
-  /**
-   * Test method for {@link br.ufmg.dees.insane.model.meshfreemodel.generalvalue.LoadEquivalentNodalValue#getEquivalentNodalValues()}.
-   */
   @Test
-  public void testGetEquivalentNodalValues() {
+  public void test() {
     
-    @SuppressWarnings("unused")
-    IVector feq = this.eqNodalValue.getEquivalentNodalValues();
+    IVector feq = this.equivalentNodalVal.getEquivalentNodalValues();
+    System.out.println(feq.toString());
     
-    fail("Not yet implemented");
   }
 
 }
