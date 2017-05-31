@@ -114,7 +114,7 @@ public class MeshfreeModel extends Model {
   private ArrayList<IntegrationDomain> naturalBoundaryIntegrationDomains = new ArrayList<IntegrationDomain>();
   
   /**
-   * Indicates the scheme adopted for the suppor nodes selection stategy.
+   * Indicates the scheme adopted for the support nodes selection strategy.
    */
   private String supportNodesSelectionScheme;
   
