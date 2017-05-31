@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.LineValue;
 import br.ufmg.dees.insane.analysismodel.ValueAnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -87,8 +86,10 @@ public class DomainLineValue extends DomainValue {
     }
     
     //Setting the analysis model and the base analysis model
-    this.getIntCell().setAnalysisModel(new LineValue());
-    ((ValueAnalysisModel) this.getIntCell().getAnalysisModel()).setBaseAnalysisModel(this.getBaseAnalysisModel());
+    LineValue am = new LineValue();
+    am.setBaseAnalysisModel(this.getBaseAnalysisModel());
+    this.getIntCell().setAnalysisModel(am);
+    
     
     //Init the integration cell and the degenerations
     this.getIntCell().createDegenerations(this.getIntegrationOrder());
