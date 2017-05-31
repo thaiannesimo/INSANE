@@ -104,16 +104,14 @@ public class MeshfreeModel extends Model {
    * The list of integration domains placed on the essential boundary of the 
    * domain of the problem.
    */
-  private ArrayList<IntegrationDomain> essentialBoundaryIntegrationDomains = 
-      new ArrayList<IntegrationDomain>();
+  private ArrayList<IntegrationDomain> essentialBoundaryIntegrationDomains = new ArrayList<IntegrationDomain>();
   
   /**
    * The list of integration domains placed on the essential boundary of the 
    * domain of the problem.
    */
   //TODO ????????????????????? serve?
-  private ArrayList<IntegrationDomain> naturalBoundaryIntegrationDomains = new 
-      ArrayList<IntegrationDomain>();
+  private ArrayList<IntegrationDomain> naturalBoundaryIntegrationDomains = new ArrayList<IntegrationDomain>();
   
   /**
    * Indicates the scheme adopted for the suppor nodes selection stategy.
