@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMDeVree;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMSimoJu;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -41,51 +41,46 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * This class represents a isotropic de Vree constitutive model.
- * 
+ * This class represents a isotropic Simo/Ju constitutive model. '
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
-public class SLFICM_NonLocal_DeVree extends SLFICMDeVree implements Serializable, NonLocalApproach {
+public class SlfiCmNonLocalSimoJu extends SLFICMSimoJu implements NonLocalApproach, Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /** Constructs this Constitutive Model. */
-  public SLFICM_NonLocal_DeVree() {
+  public SlfiCmNonLocalSimoJu() {
 
   }
 
-  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  @Override
+  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor strainTensor = new Tensor(2);
-    strainTensor.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
+    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
 
     double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
-    cv.put(SLFICMDeVree.EQUIVALENT_STRAIN, eqvs);
+    cv.put(SLFICMSimoJu.EQUIVALENT_STRAIN, eqvs);
   }
 
-  /**
-   * @throws Exception
-   */
-  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  @Override
+  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.updateNonLocalVariables(e, am, mat, cv, previous);
 
-    double eqvStrain = (Double) cv.get(SLFICMDeVree.EQUIVALENT_STRAIN);
-    double preMaxStrain = (Double) previous.get(SLFICM_NonLocal_DeVree.KAPPA);
-    double curEQVS = eqvStrain;
-    if (preMaxStrain <= curEQVS) {
-      cv.put(SLFICM_NonLocal_DeVree.KAPPA, curEQVS);
+    double eqvStrain = (Double) cv.get(SLFICMSimoJu.EQUIVALENT_STRAIN);
+    double preMaxStrain = (Double) previous.get(SLFICMSimoJu.KAPPA);
+    double curEqvs = eqvStrain;
+    if (preMaxStrain <= curEqvs) {
+      cv.put(SLFICMSimoJu.KAPPA, curEqvs);
     } else {
-      cv.put(SLFICM_NonLocal_DeVree.KAPPA, preMaxStrain);
+      cv.put(SLFICMSimoJu.KAPPA, preMaxStrain);
     }
-
     this.unLoadLaw(e, am, mat, cv, previous);
   }
 
   @SuppressWarnings("unchecked")
-  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  @Override
+  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
     ArrayList<Object> values = new ArrayList<Object>();
     ArrayList<Object> weights = new ArrayList<Object>();
@@ -94,7 +89,7 @@ public class SLFICM_NonLocal_DeVree extends SLFICMDeVree implements Serializable
       Degeneration dg = degenerations.get(i);
       points.add(i, dg.getRepresentation().getCartesianCoords());
 
-      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SLFICMDeVree.EQUIVALENT_STRAIN);
+      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SLFICMSimoJu.EQUIVALENT_STRAIN);
 
       double[] vec = new double[1];
       vec[0] = eqvStrain;
@@ -113,7 +108,7 @@ public class SLFICM_NonLocal_DeVree extends SLFICMDeVree implements Serializable
     nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
     nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
     IVector nonLocalValues = nlocal.getSpatialAverageVector();
-    cv.put(SLFICMDeVree.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+    cv.put(SLFICMSimoJu.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
   }
 
 }

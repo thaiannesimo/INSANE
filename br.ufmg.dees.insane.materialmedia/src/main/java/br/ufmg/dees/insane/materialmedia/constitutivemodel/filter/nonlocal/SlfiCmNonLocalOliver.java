@@ -42,24 +42,20 @@ import java.util.HashMap;
 
 /**
  * This class represents a isotropic Oliver constitutive model. '
- * 
  * @author Rodrigo Peixoto
  * @since 18/01/2017
  */
-public class SLFICM_NonLocal_Oliver extends SLFICMOliver implements NonLocalApproach, Serializable {
+public class SlfiCmNonLocalOliver extends SLFICMOliver implements NonLocalApproach, Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /** Constructs this Constitutive Model. */
-  public SLFICM_NonLocal_Oliver() {
+  public SlfiCmNonLocalOliver() {
 
   }
 
-  /**
-   * Updates the local constitutive variables.
-   */
-  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, 
-      HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+  @Override
+  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor strainTensor = new Tensor(2);
     strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
 
@@ -67,19 +63,16 @@ public class SLFICM_NonLocal_Oliver extends SLFICMOliver implements NonLocalAppr
     cv.put(SLFICMOliver.EQUIVALENT_STRAIN, eqvs);
   }
 
-  /**
-   * @throws Exception
-   */
-  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  @Override
+  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 
     this.updateNonLocalVariables(e, am, mat, cv, previous);
 
     double eqvStrain = (Double) cv.get(SLFICMOliver.EQUIVALENT_STRAIN);
     double preMaxStrain = (Double) previous.get(SLFICMOliver.KAPPA);
-    double curEQVS = eqvStrain;
-    if (preMaxStrain <= curEQVS) {
-      cv.put(SLFICMOliver.KAPPA, curEQVS);
+    double curEqvs = eqvStrain;
+    if (preMaxStrain <= curEqvs) {
+      cv.put(SLFICMOliver.KAPPA, curEqvs);
     } else {
       cv.put(SLFICMOliver.KAPPA, preMaxStrain);
     }
@@ -87,8 +80,8 @@ public class SLFICM_NonLocal_Oliver extends SLFICMOliver implements NonLocalAppr
   }
 
   @SuppressWarnings("unchecked")
-  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  @Override
+  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
     ArrayList<Object> values = new ArrayList<Object>();
     ArrayList<Object> weights = new ArrayList<Object>();
@@ -97,8 +90,7 @@ public class SLFICM_NonLocal_Oliver extends SLFICMOliver implements NonLocalAppr
       Degeneration dg = degenerations.get(i);
       points.add(i, dg.getRepresentation().getCartesianCoords());
 
-      double eqvStrain = (Double) dg.getRepresentation()
-          .getConstitutiveVariables(SLFICMOliver.EQUIVALENT_STRAIN);
+      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SLFICMOliver.EQUIVALENT_STRAIN);
 
       double[] vec = new double[1];
       vec[0] = eqvStrain;

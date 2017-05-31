@@ -27,12 +27,10 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMSIDamageMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMazarsLemaitre;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.statistics.SpatialAverage;
@@ -43,63 +41,47 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * This class represents a standard isotropic damage proposed by de Borst using
- * Mazars equivalent strain.
- * 
- * See article: A unified framework for concrete damage and fracture models
- * including size effects by Rene de Borst and Miguek A. Gutierrez, in
- * International Journal of Fracture, vol 95, pp 261-277, 1999.
- * 
+ * This class represents a non local isotropic Mazars/Lemaitre constitutive model.
  * @author Samuel Silva Penna
- * @since 25/05/2010
+ * @since 23/04/2015
  */
-public class SLFICM_NonLocal_SIDamageMazars extends SLFICMSIDamageMazars implements NonLocalApproach, Serializable {
+public class SlfiCmNonLocalMazarsLemaitre extends SLFICMMazarsLemaitre implements Serializable, NonLocalApproach {
 
   private static final long serialVersionUID = 1L;
 
   /** Constructs this Constitutive Model. */
-  public SLFICM_NonLocal_SIDamageMazars() {
+  public SlfiCmNonLocalMazarsLemaitre() {
 
   }
 
-  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  @Override
+  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     // super.updateConstitutivesVariables(e, am, mat, cv, previous);
+
     Tensor strainTensor = new Tensor(2);
     strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
-    // cv.put(SLFICMSIDamageMazars.STRAIN_TENSOR, strainTensor);
 
-    Tensor strainEigenvalues = new Tensor(2);
-    IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
-    IMatrix values = r3.getD();
-    strainEigenvalues.setTensor(values);
-    // cv.put(SLFICMSIDamageMazars.STRAIN_EIGENVALUES, strainEigenvalues);
-
-    double eqvs = this.getEquivalentStrain(strainEigenvalues);
-    cv.put(SLFICMSIDamageMazars.EQUIVALENT_STRAIN, eqvs);
+    double eqvs = this.getEquivalentStrain(strainTensor);
+    cv.put(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN, eqvs);
   }
 
-  /**
-   * @throws Exception
-   */
-  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  @Override
+  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.updateNonLocalVariables(e, am, mat, cv, previous);
-
-    double eqvStrain = (Double) cv.get(SLFICM_NonLocal_SIDamageMazars.EQUIVALENT_STRAIN);
-    double preMaxStrain = (Double) previous.get(SLFICM_NonLocal_SIDamageMazars.KAPPA);
-    double curEQVS = eqvStrain;
-    if (preMaxStrain <= curEQVS) {
-      cv.put(SLFICM_NonLocal_SIDamageMazars.KAPPA, curEQVS);
+    double eqvStrain = (Double) cv.get(SlfiCmNonLocalSiDamageMazars.EQUIVALENT_STRAIN);
+    double preMaxStrain = (Double) previous.get(SlfiCmNonLocalSiDamageMazars.KAPPA);
+    double curEqvs = eqvStrain;
+    if (preMaxStrain <= curEqvs) {
+      cv.put(SlfiCmNonLocalSiDamageMazars.KAPPA, curEqvs);
     } else {
-      cv.put(SLFICM_NonLocal_SIDamageMazars.KAPPA, preMaxStrain);
+      cv.put(SlfiCmNonLocalSiDamageMazars.KAPPA, preMaxStrain);
     }
     this.unLoadLaw(e, am, mat, cv, previous);
   }
 
   @SuppressWarnings("unchecked")
-  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  @Override
+  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
     ArrayList<Object> values = new ArrayList<Object>();
     ArrayList<Object> weights = new ArrayList<Object>();
@@ -108,17 +90,16 @@ public class SLFICM_NonLocal_SIDamageMazars extends SLFICMSIDamageMazars impleme
       Degeneration dg = degenerations.get(i);
       points.add(i, dg.getRepresentation().getCartesianCoords());
 
-      double eqvStrain = (Double) dg.getRepresentation()
-          .getConstitutiveVariables(SLFICM_NonLocal_SIDamageMazars.EQUIVALENT_STRAIN);
+      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SlfiCmNonLocalMazarsLemaitre.EQUIVALENT_STRAIN);
       // double curSDAMAGE =
-      // (Double)cv.get(SLFICM_NonLocal_SIDamageMazars.SDAMAGE);
+      // (Double)cv.get(SLFICM_NonLocal_MazarsLemaitre.SDAMAGE);
       // double curTDAMAGE =
-      // (Double)cv.get(SLFICM_NonLocal_SIDamageMazars.TDAMAGE);
+      // (Double)cv.get(SLFICM_NonLocal_MazarsLemaitre.TDAMAGE);
 
       double[] vec = new double[1];
       vec[0] = eqvStrain;
-      // vec[0] = curSDAMAGE;
-      // vec[1] = curTDAMAGE;
+      // vec[1] = curSDAMAGE;
+      // vec[2] = curTDAMAGE;
 
       IVector localValues = new IVector(vec);
       values.add(i, localValues);
@@ -134,11 +115,11 @@ public class SLFICM_NonLocal_SIDamageMazars extends SLFICMSIDamageMazars impleme
     nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
     nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
     IVector nonLocalValues = nlocal.getSpatialAverageVector();
-    cv.put(SLFICM_NonLocal_SIDamageMazars.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
-    // cv.put(SLFICM_NonLocal_SIDamageMazars.SDAMAGE,
-    // nonLocalValues.getElement(0));
-    // cv.put(SLFICM_NonLocal_SIDamageMazars.TDAMAGE,
+    cv.put(SlfiCmNonLocalMazarsLemaitre.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+    // cv.put(SLFICM_NonLocal_MazarsLemaitre.SDAMAGE,
     // nonLocalValues.getElement(1));
+    // cv.put(SLFICM_NonLocal_MazarsLemaitre.TDAMAGE,
+    // nonLocalValues.getElement(2));
   }
 
 }

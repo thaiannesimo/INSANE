@@ -27,12 +27,10 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMRotationalSCPlaneStressFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMLemaitreChaboche;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.statistics.SpatialAverage;
@@ -43,72 +41,68 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * This class represents a smeared cracking fixed direction constitutive model
- * with multiples loading functions.
+ * This class represents a non local isotropic damage Lemaitre and Chaboche
+ * constitutive model. '
  * 
  * @author Samuel Silva Penna
- * @since 23/06/2010
+ * @since 14/07/2015
  */
-public class MLFOCM_NonLocal_RotationalSCPlaneStressFilter extends MLFOCMRotationalSCPlaneStressFilter
-    implements Serializable, NonLocalApproach {
+public class SlfiCmNonLocalLemaitreChaboche extends SLFICMLemaitreChaboche implements NonLocalApproach, Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  public void updateLocalVariables(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
-    IVector e = new IVector(el);
+  /** Constructs this Constitutive Model. */
+  public SlfiCmNonLocalLemaitreChaboche() {
 
-    IMatrix aux = am.getActiveInternalVariablesTensor(e);
-    aux.trim(2, 2);
-    IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
-    IMatrix values = ievd.getD();
-
-    Tensor strainEigenvalues = new Tensor(2);
-    strainEigenvalues.setTensor(values);
-    cv.put(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES, strainEigenvalues);
-
-    IMatrix eigenvectors = new IMatrix(3, 3);
-    eigenvectors = new IMatrix(ievd.getV());
-    eigenvectors.transpose();
-    IMatrix transMatrix = am.getStrainTransformationMatrix(eigenvectors);
-    cv.put(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
   }
 
-  /**
-   * @throws Exception
-   */
+  @Override
+  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+      HashMap<Object, Object> previous) throws Exception {
+    // super.updateConstitutivesVariables(e, am, mat, cv, previous);
+    Tensor strainTensor = new Tensor(2);
+    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+
+    double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
+    cv.put(SLFICMLemaitreChaboche.EQUIVALENT_STRAIN, eqvs);
+  }
+
+  @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
     this.updateNonLocalVariables(e, am, mat, cv, previous);
+
+    double eqvStrain = (Double) cv.get(SLFICMLemaitreChaboche.EQUIVALENT_STRAIN);
+    double preMaxStrain = (Double) previous.get(SLFICMLemaitreChaboche.KAPPA);
+    double curEqvs = eqvStrain;
+    if (preMaxStrain <= curEqvs) {
+      cv.put(SLFICMLemaitreChaboche.KAPPA, curEqvs);
+    } else {
+      cv.put(SLFICMLemaitreChaboche.KAPPA, preMaxStrain);
+    }
     this.unLoadLaw(e, am, mat, cv, previous);
   }
 
+  @SuppressWarnings("unchecked")
+  @Override
   public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
     ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
     ArrayList<Object> values = new ArrayList<Object>();
-    // ArrayList<Object> values2 = new ArrayList<Object>();
     ArrayList<Object> weights = new ArrayList<Object>();
     ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
     for (int i = 0; i < degenerations.size(); i++) {
       Degeneration dg = degenerations.get(i);
       points.add(i, dg.getRepresentation().getCartesianCoords());
 
-      Tensor aux = ((Tensor) dg.getRepresentation()
-          .getConstitutiveVariables(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES));
-      double ev1 = aux.getElement(0, 0);
-      double ev2 = aux.getElement(1, 1);
+      double eqvStrain = (Double) dg.getRepresentation()
+          .getConstitutiveVariables(SLFICMLemaitreChaboche.EQUIVALENT_STRAIN);
 
-      double[] vec = new double[2];
-      vec[0] = ev1;
-      vec[1] = ev2;
+      double[] vec = new double[1];
+      vec[0] = eqvStrain;
 
       IVector localValues = new IVector(vec);
       values.add(i, localValues);
-
-      // IMatrix auxM =
-      // ((IMatrix)dg.getRepresentation().getConstitutiveVariables(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX));
-      // values2.add(i, auxM);
 
       double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
       double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
@@ -121,22 +115,7 @@ public class MLFOCM_NonLocal_RotationalSCPlaneStressFilter extends MLFOCMRotatio
     nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
     nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
     IVector nonLocalValues = nlocal.getSpatialAverageVector();
-    Tensor evl = new Tensor(2);
-    evl.setValue(1, 1, nonLocalValues.getElement(0));
-    evl.setValue(2, 2, nonLocalValues.getElement(1));
-    cv.put(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES, evl);
-
-    // SpatialAverage nlocal2 = new SpatialAverage();
-    // nlocal2.setPoints(points);
-    // nlocal2.setValues(values2);
-    // nlocal2.setWeight(weights);
-    // nlocal2.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
-    // nlocal2.setDistributionFunction((DistributionFunction)
-    // cv.get(Degeneration.ALPHA));
-    // IMatrix transMatrix = nlocal2.getSpatialAverageMatrix();
-    // cv.put(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX,
-    // transMatrix);
-
+    cv.put(SLFICMLemaitreChaboche.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
   }
 
 }

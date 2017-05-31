@@ -28,10 +28,13 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMSimoJu;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.statistics.SpatialAverage;
@@ -42,40 +45,83 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * This class represents a isotropic Ju constitutive model. '
- * 
+ * This class represents a nonlocal version of classic isotropic damage Mazars constitutive model.
  * @author Samuel Silva Penna
- * @since 12/05/2010
+ * @since 15/07/2015
  */
-public class SLFICM_NonLocal_Ju extends SLFICMJu implements NonLocalApproach, Serializable {
+public class SlfiCmNonLocalMazars extends SLFICMMazars implements NonLocalApproach, Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /** Constructs this Constitutive Model. */
-  public SLFICM_NonLocal_Ju() {
+  public SlfiCmNonLocalMazars() {
 
   }
 
-  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  @Override
+  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor strainTensor = new Tensor(2);
-    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
-    double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
-    cv.put(SLFICMJu.EQUIVALENT_STRAIN, eqvs);
+    IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs());
+    strainTensor.setTensor(acv);
+    cv.put(SLFICMMazars.STRAIN_TENSOR, strainTensor);
+
+    Tensor strainEigenvalues = new Tensor(2);
+    IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(acv);
+    IMatrix values = r3.getD();
+    strainEigenvalues.setTensor(values);
+    cv.put(SLFICMMazars.STRAIN_EIGENVALUES, strainEigenvalues);
+
+    IMatrix eigenvectors = new IMatrix(3, 3);
+    eigenvectors = new IMatrix(r3.getV());
+    eigenvectors.transpose();
+    cv.put(SLFICMMazars.STRAIN_EIGENVECTORS, eigenvectors);
+
+    double eqvs = this.getEquivalentStrain(strainEigenvalues);
+    cv.put(SLFICMMazars.EQUIVALENT_STRAIN, eqvs);
+
+    Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
+    Tensor stress = elasticTensor.ijkldotkl(strainTensor);
+    cv.put(SLFICMMazars.STRESS_TENSOR, stress);
+
+    Tensor principalStress = new Tensor(2);
+    principalStress = elasticTensor.ijkldotkl(strainEigenvalues);
+    cv.put(SLFICMMazars.STRESS_EIGENVALUES, principalStress);
+
+    Tensor positiveStress = getDecomposedStress(principalStress, 1);
+    Tensor negativeStress = getDecomposedStress(principalStress, -1);
+
+    Tensor compliance = new Tensor(am.getComplianceTensor(mat.getPs()));
+    Tensor tStrains = compliance.ijkldotkl(positiveStress);
+    Tensor cStrains = compliance.ijkldotkl(negativeStress);
+
+    double alphaT = this.getAlphaTension(tStrains, cStrains, cv);
+    double dAlphaT = this.getAlphaTensioTangent(tStrains, cStrains, cv);
+    if (alphaT > 1.0) {
+      alphaT = 1.0;
+      dAlphaT = 0.0;
+    } else if (alphaT < 0) {
+      alphaT = 0.0;
+      dAlphaT = 0.0;
+    }
+
+    double alphaC = 1.0 - alphaT;
+    double dAlphaC = -dAlphaT;
+
+    cv.put(SLFICMMazars.ALPHA_T, alphaT);
+    cv.put(SLFICMMazars.ALPHA_C, alphaC);
+    cv.put(SLFICMMazars.D_ALPHA_T, dAlphaT);
+    cv.put(SLFICMMazars.D_ALPHA_C, dAlphaC);
   }
 
-  /**
-   * @throws Exception
-   */
-  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  @Override
+  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.updateNonLocalVariables(e, am, mat, cv, previous);
 
-    double eqvStrain = (Double) cv.get(SLFICMJu.EQUIVALENT_STRAIN);
-    double preMaxStrain = (Double) previous.get(SLFICMJu.KAPPA);
-    double curEQVS = eqvStrain;
-    if (preMaxStrain <= curEQVS) {
-      cv.put(SLFICMJu.KAPPA, curEQVS);
+    double eqvStrain = (Double) cv.get(SLFICMMazars.EQUIVALENT_STRAIN);
+    double preMaxStrain = (Double) previous.get(SLFICMMazars.KAPPA);
+    double curEqvs = eqvStrain;
+    if (preMaxStrain <= curEqvs) {
+      cv.put(SLFICMJu.KAPPA, curEqvs);
     } else {
       cv.put(SLFICMJu.KAPPA, preMaxStrain);
     }
@@ -83,8 +129,8 @@ public class SLFICM_NonLocal_Ju extends SLFICMJu implements NonLocalApproach, Se
   }
 
   @SuppressWarnings("unchecked")
-  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  @Override
+  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
     ArrayList<Object> values = new ArrayList<Object>();
     ArrayList<Object> weights = new ArrayList<Object>();
@@ -93,7 +139,7 @@ public class SLFICM_NonLocal_Ju extends SLFICMJu implements NonLocalApproach, Se
       Degeneration dg = degenerations.get(i);
       points.add(i, dg.getRepresentation().getCartesianCoords());
 
-      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SLFICMSimoJu.EQUIVALENT_STRAIN);
+      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SLFICMMazars.EQUIVALENT_STRAIN);
 
       double[] vec = new double[1];
       vec[0] = eqvStrain;

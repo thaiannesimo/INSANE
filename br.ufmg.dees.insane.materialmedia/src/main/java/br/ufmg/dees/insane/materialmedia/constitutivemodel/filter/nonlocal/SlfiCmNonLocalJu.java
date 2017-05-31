@@ -27,7 +27,8 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSODamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMSimoJu;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -41,77 +42,47 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * This class represents a seared constitutive model.
+ * This class represents a isotropic Ju constitutive model. '
  * 
  * @author Samuel Silva Penna
- * @since 26/05/2010
+ * @since 12/05/2010
  */
-public class SLFOCM_NonLocal_SODamageDeBorst_Filter extends SLFOCMSODamageDeBorstFilter
-    implements NonLocalApproach, Serializable {
+public class SlfiCmNonLocalJu extends SLFICMJu implements NonLocalApproach, Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   /** Constructs this Constitutive Model. */
-  public SLFOCM_NonLocal_SODamageDeBorst_Filter() {
+  public SlfiCmNonLocalJu() {
 
   }
 
   @Override
-  public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    Tensor n = new Tensor(2);
-    n.setElement(0, 0, 1);
-    // IVector aux = new IVector(1);
-    // try {
-    // aux = computeNonLocalGradient(am, mat, cv);
-    // } catch (Exception e) {
-    // e.printStackTrace();
-    // }
-    // n.setElement(0, 0, (Double)
-    // cv.get(SLFOCM_NonLocal_SODamageDeBorst_Filter.EQUIVALENT_STRAIN));
-    return n;
-  }
-
   public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
-    super.updateConstitutivesVariables(e, am, mat, cv, previous);
+    Tensor strainTensor = new Tensor(2);
+    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
+    cv.put(SLFICMJu.EQUIVALENT_STRAIN, eqvs);
   }
 
-  /**
-   * @throws Exception
-   */
+  @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
     this.updateNonLocalVariables(e, am, mat, cv, previous);
 
-    double eqvStrain = (Double) cv.get(SLFOCM_NonLocal_SODamageDeBorst_Filter.EQUIVALENT_STRAIN);
-
-    // Computing the crack limit
-    // double et = ((ExponentialDamage)
-    // mat).getMaterialValues(ExponentialDamage.KAPPA_0);
-    //
-    // // Checking if starts cracking
-    // if (Math.abs(et) - Math.abs(eqvStrain) <
-    // SLFOCM_NonLocal_SODamageDeBorst_Filter.ZERO && eqvStrain > 0.0) {
-    // cv.put(SLFOCM_NonLocal_SODamageDeBorst_Filter.IS_DAMAGE, new
-    // Boolean(true));
-    // previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX,
-    // transMatrix);
-    // }
-
-    // Computing the history variable.
-    double preMaxStrain = (Double) previous.get(SLFOCM_NonLocal_SODamageDeBorst_Filter.KAPPA);
-    if (preMaxStrain <= eqvStrain) {
-      cv.put(SLFOCM_NonLocal_SODamageDeBorst_Filter.KAPPA, eqvStrain);
+    double eqvStrain = (Double) cv.get(SLFICMJu.EQUIVALENT_STRAIN);
+    double preMaxStrain = (Double) previous.get(SLFICMJu.KAPPA);
+    double curEqvs = eqvStrain;
+    if (preMaxStrain <= curEqvs) {
+      cv.put(SLFICMJu.KAPPA, curEqvs);
     } else {
-      cv.put(SLFOCM_NonLocal_SODamageDeBorst_Filter.KAPPA, preMaxStrain);
+      cv.put(SLFICMJu.KAPPA, preMaxStrain);
     }
     this.unLoadLaw(e, am, mat, cv, previous);
   }
 
   @SuppressWarnings("unchecked")
+  @Override
   public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
     ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
@@ -122,11 +93,11 @@ public class SLFOCM_NonLocal_SODamageDeBorst_Filter extends SLFOCMSODamageDeBors
       Degeneration dg = degenerations.get(i);
       points.add(i, dg.getRepresentation().getCartesianCoords());
 
-      Tensor eigenvalues = (Tensor) dg.getRepresentation()
-          .getConstitutiveVariables(SLFOCM_NonLocal_SODamageDeBorst_Filter.STRAIN_EIGENVALUES);
+      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SLFICMSimoJu.EQUIVALENT_STRAIN);
 
       double[] vec = new double[1];
-      vec[0] = this.getEquivalentStrain(eigenvalues);
+      vec[0] = eqvStrain;
+
       IVector localValues = new IVector(vec);
       values.add(i, localValues);
 
@@ -141,7 +112,7 @@ public class SLFOCM_NonLocal_SODamageDeBorst_Filter extends SLFOCMSODamageDeBors
     nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
     nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
     IVector nonLocalValues = nlocal.getSpatialAverageVector();
-    cv.put(SLFOCM_NonLocal_SODamageDeBorst_Filter.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+    cv.put(SLFICMSimoJu.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
   }
 
 }
